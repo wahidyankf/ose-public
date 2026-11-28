@@ -254,3 +254,11 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
 - Serena's language server failed to start during the unit (a kotlin archive error). The unit used the Read, Edit, and script tools instead of symbol tools.
 - Not done: the lesson route was not widened to `{lesson...}`, and the tree-tag removal is blocked. The real corpus has no English `youtube` shortcode and no real translated pair. Both are recorded as decisions for the owner.
 - Search and discovery still read only the catalog (courses and legacy). A page outside the catalog is served and reachable, but it is not in the sitemap or the feed yet. That gap is recorded in the 002 content-tree section.
+
+## P4-Tree coordinator follow-up
+
+- Locale-switch tag: corpus has no translated pair, verified by a scan of the relative paths under `apps/ayokoding-www/content/en` and `content/id` (only the root `_index.md` shares a path) and of frontmatter keys (no translation or alternate key). The scenario now carries `@fixture`, the fixture-only tag that the fe fixture config selects and the real-corpus config excludes.
+- YouTube tag: not removed. The Gherkin is not English-specific, and an Indonesian witness exists by rule. The served page drops the shortcode: no `data-youtube` attribute, no video ID, and no iframe. Binding it would fail, so the tag stays until product work or a decision on the options in `delivery.md`.
+- Lesson route: not widened. The nested-lesson RED premise does not hold on the real corpus. The live service serves 436 nested course lessons at 200, and none renders an empty course key. A regression lock covers nested keys.
+- Generic progress control: a page outside a course rendered empty progress keys. The lesson template now renders the progress region only for pages with a course. That RED test failed before the guard.
+- Finding for the owner: 114 of 550 nested course sources have no frontmatter block (for example `code/README.md` files). The loader excludes sources without a title, so these return 404 at their canonical path. Serving them needs a decision on a derived title.

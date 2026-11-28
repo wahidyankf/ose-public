@@ -948,7 +948,9 @@ tree groups close.
   - Note: `tree.go` holds `Lookup` and `Children`; `Node` is an alias of `Page`, and `Page` gained `Path` and `IsSection`. The loader serves every markdown file, and `GET /{locale}/{slug...}` serves them. The section template is `templates/section.html`. The `SafePath` rule guards the generic route.
 - [ ] [AI] GREEN: widen the lesson route to `{lesson...}` and prove the existing flat-lesson scenarios
       still pass unchanged.
-  - Note: not done as written. The lesson route was not widened to `{lesson...}`. The generic route `GET /{locale}/{slug...}` serves nested lessons, and the flat-lesson scenarios pass unchanged. Decide whether this item is satisfied by the generic route.
+  - Note: not done as written, and the RED step cannot be produced. The lesson route was not widened to `{lesson...}`. The RED premise (a nested real-corpus lesson renders empty progress keys) does not hold: the live service serves 436 of 550 nested course lessons at 200, and none of them renders an empty `data-course`. The other 114 nested sources are 404 because they have no frontmatter block, so the loader excludes them (a separate finding, recorded in `learnings.md`). A regression lock for nested lesson keys is in `internal/web/content_tree_test.go`. Stopped here for the coordinator to decide.
+- [x] [AI] ADDED during coordinator follow-up: a page outside a course renders no progress control. RED: `TestGenericPageRendersNoProgressControl` failed on `/en/tools/guide` (empty `data-course` and `data-page="/..."`). GREEN: `lesson.html` renders the progress region only when `.Page.Course` is set.
+  - Note: commit `ffb863309`. Flat-lesson scenarios and the Unit BDD suite pass unchanged. Live check: `/en/about-ayokoding` renders no `data-progress-region`.
 - [x] [AI] REFACTOR: unify the three previous per-kind lookups behind the tree and delete them; rerun
       all quick tests.
   - Note: Interpretation: the three lookups were the lesson `Find`, the legacy `Find`, and the `routeSlug` mapping that made link targets follow the old track-name rule. All three are deleted, and the catalog listings read the same store. Tests were rewritten to `Lookup` with canonical paths, and the quick target reruns green.
@@ -960,8 +962,10 @@ tree groups close.
   - Note: `content/README.md` indexes and names the be home. `002-architecture-and-content.md` describes the content tree as built, and the architecture page has no route list to change.
 - [ ] [AI] Do C6.
 
-- [ ] [AI] GREEN (remove the tree tags): remove `@fixture-until-p4-tree` from "The locale switch preserves an available translated destination" in `shell/bilingual-shell.feature` and from the YouTube scenario in `content/content-rendering.feature`. Gate: the fe real-corpus config runs both, and `grep -rn "@fixture-until-p4-tree" specs/` is empty.
-  - Note: blocked. The real corpus has no English `youtube` shortcode (0 English files; 45 Indonesian files), and no real translated pair exists, so the tags cannot be removed honestly. Evidence is the corpus grep in the final report. Decide whether to add a witness.
+- [x] [AI] GREEN (locale-switch tree tag): replace `@fixture-until-p4-tree` on "The locale switch preserves an available translated destination" in `shell/bilingual-shell.feature` with the durable fixture-only tag `@fixture`.
+  - Note: corpus has no translated pair, verified by a scan of the relative paths under `apps/ayokoding-www/content/en` and `content/id` (one shared path, the root `_index.md`) and of the frontmatter keys (no translation or alternate key). `@fixture` is the repo's fixture-only tag: the fe fixture config selects it and the real-corpus config excludes it. Commit `cb3f48893`. Recorded in `learnings.md`.
+- [ ] [AI] GREEN (YouTube tree tag): remove `@fixture-until-p4-tree` from the YouTube scenario in `content/content-rendering.feature`, binding it to the real corpus with an Indonesian witness. Gate: `grep -rn "@fixture-until-p4-tree" specs/` is empty.
+  - Note: STOPPED for a decision. The Gherkin is not English-specific, and the witness by rule is `id/konten-video/cerita-programmer/cerita-programmer-0000001-initial-commit` (line 8, `{{< youtube 9h4FwIq4DNE >}}`). The served page returns 200 but contains neither `data-youtube` nor the video ID, and no iframe. `pipeline.go` emits `<div data-youtube="...">`, and no code outside its tests reads that attribute, so the scenario's "responsive video iframe" is not delivered. Removing the tag would need product work. Options: (a) render the YouTube shortcode in a follow-up commit on this branch; (b) tag AYB-048 `@fixture`, which misstates it because a real witness exists; (c) keep the tag, so the gate stays red.
 
 ### P4-Redirects — AC-15: The real redirect table
 

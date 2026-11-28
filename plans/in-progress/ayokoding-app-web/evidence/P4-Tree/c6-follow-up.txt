@@ -1,0 +1,38 @@
+P4-Tree coordinator follow-up: RED, nested-lesson sweep, YouTube witness, locale-pair check
+
+1. RED: generic progress control (before the template guard)
+Command: go test ./internal/web -run 'TestGenericPageRendersNoProgressControl|TestNestedLessonRendersItsCourseAndSlugInProgressKeys'
+Result:
+  --- FAIL: TestGenericPageRendersNoProgressControl
+      a generic page renders a progress control with empty keys
+  FAIL
+The nested-lesson test passed on the fixture corpus before the guard (regression lock, not RED).
+
+2. GREEN: after the guard (lesson.html renders the progress region only when .Page.Course is set)
+Command: go test ./internal/web -count=1 -> ok
+Command: AYOKODING_BDD_ADAPTER=unit go test ./tests/bdd -count=1 -> ok
+
+3. Nested course lessons on the real corpus, served by the built app
+Sources under learn/courses at depth 4 or more, excluding _index.md: 550
+Served 200 with non-empty data-course and data-lesson: 436
+Served 200 with an empty data-course: 0
+Returned 404: 114
+Cause of the 404s: all 114 have no frontmatter block (verified by a scan of the source files, which counts 114
+sources without a frontmatter block and 0 with a frontmatter block but no title). The loader excludes them.
+
+4. Live generic page after the guard
+Command: GET /en/about-ayokoding -> 200, data-progress-region count 0
+
+5. YouTube witness by rule (first Indonesian source with a youtube shortcode)
+Source: id/konten-video/cerita-programmer/cerita-programmer-0000001-initial-commit.md, line 8, {{< youtube ... >}}
+Served route: /id/konten-video/cerita-programmer/cerita-programmer-0000001-initial-commit -> 200
+data-youtube attribute in the page: none
+Video ID in the page: none
+iframe elements in the page: none (one match is a CSS rule)
+The renderer emits data-youtube (pipeline.go) and no other code reads it, so the scenario's iframe is not delivered.
+
+6. Locale pair check
+Command: a scan of the relative paths under apps/ayokoding-www/content/en and content/id, and of frontmatter keys
+en sources: 3275; id sources: 125
+Same relative path in both locales: 1 (_index.md)
+Frontmatter keys naming a translation, alternate, locale, or language: none

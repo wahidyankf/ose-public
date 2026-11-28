@@ -43,8 +43,9 @@ Then("the header, footer, and primary controls use that language", async ({ page
 
 Given("a reader is on a page with a translation in the other supported locale", async ({ page }) => {
   stateFor(page).locale = "en";
-  // Fixture-owned: the seeded go-basics lesson has an Indonesian translation. The real corpus has no id/learn tree,
-  // so this scenario carries @fixture-until-p4-tree and runs only on the parity fixture.
+  // Fixture-owned: the seeded go-basics lesson has an Indonesian translation. The real corpus has no translated en/id
+  // pair (no translation frontmatter, and only the root _index.md shares a path across locales), so this scenario
+  // carries @fixture and runs only on the parity fixture.
   await gotoPage(page, "/en/learn/courses/go-basics/learning/hello-world");
 });
 

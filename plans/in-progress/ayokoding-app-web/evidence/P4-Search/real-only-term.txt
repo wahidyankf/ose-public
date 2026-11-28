@@ -1,0 +1,10 @@
+Real-corpus-only witness recorded by the P4-Search RED step (evidence/P4-Search/c1-start.txt has the survey).
+
+term: absinthe
+page-link: href="/en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe"
+page title: GraphQL Absinthe (English legacy lesson, one title hit in the real corpus, no hit in the fixture)
+
+The HTTP-12 success check greps for the page-link text above in the htmx fragment. Each result carries that
+attribute once, so the expected count is 1.
+
+Indonesian witness for the locale scenario: gelombang (one id title hit, no en hit).

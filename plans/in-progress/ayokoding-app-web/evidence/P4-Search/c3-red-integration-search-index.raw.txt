@@ -1,0 +1,9 @@
+=== RUN   TestSearchIndexFindsARealCorpusTitleWordInItsLocale
+    search_index_test.go:29: the real-corpus page /en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe is not found by its title word
+--- FAIL: TestSearchIndexFindsARealCorpusTitleWordInItsLocale (5.13s)
+=== RUN   TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale
+    search_index_test.go:45: the Indonesian title word must find its real-corpus page
+--- FAIL: TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale (4.98s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	10.483s
+FAIL

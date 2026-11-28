@@ -1,0 +1,6 @@
+=== RUN   TestSearchIndexFindsARealCorpusTitleWordInItsLocale
+--- PASS: TestSearchIndexFindsARealCorpusTitleWordInItsLocale (8.53s)
+=== RUN   TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale
+--- PASS: TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale (8.69s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	17.529s

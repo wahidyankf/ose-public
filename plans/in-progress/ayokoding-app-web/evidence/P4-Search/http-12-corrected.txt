@@ -1,0 +1,13 @@
+HTTP-12 rerun (corrected failure line), owned service on port 3102, default configuration
+ready GET /en status=200
+curl: curl 8.7.1 (x86_64-apple-darwin24.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.64.0
+
+Success (term absinthe; page-link substituted from evidence/P4-Search/real-only-term.txt):
+  curl -sS 'http://localhost:3102/htmx/search?q=absinthe&limit=20' | grep -c 'href="/en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe"'
+  result: 1
+
+Failure (corrected):
+  curl -sS 'http://localhost:3102/htmx/search?q=golang&limit=abc' | grep -c 'data-code="invalid_search"'
+  result: 1
+  (the superseded grep for 'invalid-search' printed 0; see http-12.txt)
+rss-kb-at-ready=303232

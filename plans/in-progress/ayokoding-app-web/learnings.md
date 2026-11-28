@@ -280,3 +280,28 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   `evidence/P4-Redirects/http-06a-first-run.txt` (the original run) and `http-06a.txt` (the rerun).
 - A failure recipe needs the same check as its success line: state the oracle it mirrors, and run it against that oracle
   before judging the implementation.
+
+## P4-Search index from the tree (execution)
+
+- The canned five-entry index is gone. `search.Build` indexes the visible non-section pages of each locale plus the two
+  tool pages, and `seed.go` builds the index from the same tree the server loads. The real-corpus scenarios now search
+  the real index, so the `@fixture-until-p4-search` tags were removed from the two browser scenarios. Evidence:
+  `evidence/P4-Search/c3-red-*.raw.txt` (RED) and `c4-green-*.raw.txt` (GREEN).
+- Two expectations changed on purpose. The excerpt now comes from the page description, so the marker in the browser
+  step and the Go glue reads `First program` (it was a hand-written `first program`). The be real-corpus binding for
+  `hello` no longer asserts the fixture-only `go-basics` URL, because the real corpus has no such course; it asserts a
+  non-empty result list of English routes. Both are expectation changes, not weakened checks: the real corpus is the
+  oracle for these scenarios, and the fixture page is still asserted by the fixture-only scenarios.
+- The "no source path or progress record" check reads the result list only. The page layout carries progress hooks on
+  every page, so a check over the whole reply fails for every page. The first GREEN run caught this; the check now
+  scopes to the `data-search-results` list.
+- A real-corpus scenario that passed only because the canned index leaked into the real-corpus start is a binding defect
+  once the index is real. Check each moved scenario's expected URL against the corpus it now runs on.
+- Memory is recorded unevaluated in `evidence/P4-Search/memory.md`, with no threshold, as tech-doc 006 requires.
+- HTTP-12 failure line corrected: the recipe grepped `invalid-search`, a typo. The API contract (tech-docs 004) and the
+  checklist name the code `invalid_search`, and the template renders `data-code="invalid_search"`. The failure line now
+  greps `data-code="invalid_search"` and expects `1`; the prose "inline invalid-search state" stays. The first run
+  (`evidence/P4-Search/http-12.txt`) printed 0 for the typo and is kept as the record; the corrected run is
+  `evidence/P4-Search/http-12-corrected.txt`. The success line's `<page-link>` is a placeholder for the recorded page
+  link, so the substituted run is the pass. This mirrors the P4-Redirects HTTP-06a correction: a recipe needs the same
+  oracle check as its implementation before it judges the code.

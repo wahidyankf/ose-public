@@ -19,24 +19,24 @@ until then.
 
 ### Delivery Branch Inventory
 
-| Branch                                                                           | Mode                | Lifecycle state | Proof                                                                                                                                                                                                                                                 |
-| -------------------------------------------------------------------------------- | ------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ayokoding-app-web`                                                              | `provisioned`       | active          | Branch of the earlier worktree, which is no longer listed; classify before cleanup.                                                                                                                                                                   |
-| `ayokoding-app-web-go-htmx`                                                      | `planned`           | delivered       | Go+htmx stack rewrite of this plan, merged as PR #761 at `0205fdb3e`.                                                                                                                                                                                 |
-| `ayokoding-app-web-exec`                                                         | `delivery`          | delivered       | Phase 0 baseline + Phase 1 (harness, shared data, rules) merged as PR #763.                                                                                                                                                                           |
-| `ayokoding-app-web-p2`                                                           | `delivery`          | delivered       | Phase 2 complete app, tools codec migration, and first manual-findings repair merged as PR #766 at `29d35c2ef81f274a749833064c2e3a2d810609c9`.                                                                                                        |
-| `plan/ayokoding-app-web-parity`                                                  | `delivery`          | active          | The 2026-11-28 plan amendment (documents only), branched from `origin/main` at `71c7ae840`.                                                                                                                                                           |
-| `ayokoding-web-p3-e2e`                                                           | `planned`           | planned         | `P3-E2E`: both e2e homes under their final names.                                                                                                                                                                                                     |
-| `ayokoding-web-p3-corpus`                                                        | `delivery`          | active          | `P3-Corpus`: real corpus by default. Committed on the branch; PR pending.                                                                                                                                                                             |
-| `ayokoding-web-p3-render`                                                        | `delivered-locally` | active          | `P3-Render`: the authored structures the fixture config served; committed on the branch, PR pending.                                                                                                                                                  |
-| `ayokoding-web-p3-inventory`                                                     | `delivered-locally` | active          | `P3-Inventory`: committed URL inventory, export, and gap report; committed on the branch, PR pending.                                                                                                                                                 |
-| `ayokoding-web-p4-tree`                                                          | `delivered-locally` | active          | `P4-Tree`: one content tree and the generic route; committed on the branch, PR pending.                                                                                                                                                               |
-| `ayokoding-web-p4-redirects`                                                     | `delivery`          | active          | `P4-Redirects`: the redirect table, the chain follower, and the drift guard; committed on the branch, PR pending. REFACTOR, C4, C5, C6 and HTTP-06a are done; the HTTP-06a failure line was corrected under the owner's decision (see the checklist). |
-| `ayokoding-web-p4-search`                                                        | `planned`           | planned         | Phase 4 unit.                                                                                                                                                                                                                                         |
-| `ayokoding-web-p5-surfaces`, `-p5-discovery`, `-p5-cache`                        | `planned`           | planned         | Phase 5 units.                                                                                                                                                                                                                                        |
-| `ayokoding-web-p6-harness`, `-p6-shell`, `-p6-content`, `-p6-learn`, `-p6-pages` | `planned`           | planned         | Phase 6 units.                                                                                                                                                                                                                                        |
-| `ayokoding-web-p7-crawl`, `-p7-fe`                                               | `planned`           | planned         | Phase 7 units.                                                                                                                                                                                                                                        |
-| `ayokoding-web-p8-hardening`                                                     | `planned`           | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                                           |
+| Branch                                                                           | Mode                | Lifecycle state | Proof                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------- | ------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ayokoding-app-web`                                                              | `provisioned`       | active          | Branch of the earlier worktree, which is no longer listed; classify before cleanup.                                                                                                                                                   |
+| `ayokoding-app-web-go-htmx`                                                      | `planned`           | delivered       | Go+htmx stack rewrite of this plan, merged as PR #761 at `0205fdb3e`.                                                                                                                                                                 |
+| `ayokoding-app-web-exec`                                                         | `delivery`          | delivered       | Phase 0 baseline + Phase 1 (harness, shared data, rules) merged as PR #763.                                                                                                                                                           |
+| `ayokoding-app-web-p2`                                                           | `delivery`          | delivered       | Phase 2 complete app, tools codec migration, and first manual-findings repair merged as PR #766 at `29d35c2ef81f274a749833064c2e3a2d810609c9`.                                                                                        |
+| `plan/ayokoding-app-web-parity`                                                  | `delivery`          | active          | The 2026-11-28 plan amendment (documents only), branched from `origin/main` at `71c7ae840`.                                                                                                                                           |
+| `ayokoding-web-p3-e2e`                                                           | `planned`           | planned         | `P3-E2E`: both e2e homes under their final names.                                                                                                                                                                                     |
+| `ayokoding-web-p3-corpus`                                                        | `delivery`          | active          | `P3-Corpus`: real corpus by default. Committed on the branch; PR pending.                                                                                                                                                             |
+| `ayokoding-web-p3-render`                                                        | `delivered-locally` | active          | `P3-Render`: the authored structures the fixture config served; committed on the branch, PR pending.                                                                                                                                  |
+| `ayokoding-web-p3-inventory`                                                     | `delivered-locally` | active          | `P3-Inventory`: committed URL inventory, export, and gap report; committed on the branch, PR pending.                                                                                                                                 |
+| `ayokoding-web-p4-tree`                                                          | `delivered-locally` | active          | `P4-Tree`: one content tree and the generic route; committed on the branch, PR pending.                                                                                                                                               |
+| `ayokoding-web-p4-redirects`                                                     | `delivered`         | delivered       | `P4-Redirects`: the redirect table, the chain follower, and the drift guard; merged as PR #798 at `28937407a`. The HTTP-06a failure line was corrected under the owner's decision (see the checklist).                                |
+| `ayokoding-web-p4-search`                                                        | `delivery`          | active          | `P4-Search`: the search index built from the content tree for both locales; committed on the branch `ayokoding-web-p4-search`, PR pending and not pushed. The Phase 4 Gate item "both apps run together" is open (see the checklist). |
+| `ayokoding-web-p5-surfaces`, `-p5-discovery`, `-p5-cache`                        | `planned`           | planned         | Phase 5 units.                                                                                                                                                                                                                        |
+| `ayokoding-web-p6-harness`, `-p6-shell`, `-p6-content`, `-p6-learn`, `-p6-pages` | `planned`           | planned         | Phase 6 units.                                                                                                                                                                                                                        |
+| `ayokoding-web-p7-crawl`, `-p7-fe`                                               | `planned`           | planned         | Phase 7 units.                                                                                                                                                                                                                        |
+| `ayokoding-web-p8-hardening`                                                     | `planned`           | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                           |
 
 Append every delivery branch before use and record the merged PR plus reviewed 40-character head
 SHA. Resolve the worktree route against the selected repository at runtime and reconcile with
@@ -704,7 +704,7 @@ write-out variable; the executor records `rtk curl --version` in each unit's evi
 - **HTTP-12 Real-corpus search.** Success: `rtk curl -sS 'http://localhost:3102/htmx/search?q=<term>&limit=20' | grep -c '<page-link>'`
   prints `1`, where `<term>`, `<page-link>` are the title word and page link that the P4-Search RED step records in
   `plans/in-progress/ayokoding-app-web/evidence/P4-Search/real-only-term.txt`, a word found only in the real corpus.
-  Failure: `rtk curl -sS 'http://localhost:3102/htmx/search?q=golang&limit=abc' | grep -c 'invalid-search'` must print `1`,
+  Failure: `rtk curl -sS 'http://localhost:3102/htmx/search?q=golang&limit=abc' | grep -c 'data-code="invalid_search"'` must print `1`,
   the inline invalid-search state.
 
 ## Phase 3: Real Corpus, E2E Homes, and URL Inventory
@@ -1018,36 +1018,55 @@ tree groups close.
 time for both locales and never crosses locales. **Proof:** the two AC-17 scenarios pass at all layers, and the
 memory measurement is recorded.
 
-- [ ] [AI] Do C1 and C2 for the two AC-17 scenarios.
-- [ ] [AI] RED (Unit and Integration): index vectors over an in-memory two-locale tree and over the real
+- [x] [AI] Do C1 and C2 for the two AC-17 scenarios. Note: C1 facts in `evidence/P4-Search/c1-start.txt`; C2 static
+      check `c2-static-red.raw.txt` (1018 scenarios, no findings; it cannot fail for referenced files, as recorded).
+- [x] [AI] RED (Unit and Integration): index vectors over an in-memory two-locale tree and over the real
       corpus (a title word that exists only in the real corpus is found; an English word is not found
-      in `id`). Save failures.
-- [ ] [AI] RED (E2E): bind the real-corpus browser scenario (fe home) and the HTTP locale scenario (be
-      home). Save failures.
-- [ ] [AI] RED (measurement): with the real corpus loaded in the current canned-index build, record the process's
+      in `id`). Save failures. Note: `c3-red-search-unit.raw.txt`, `c3-red-integration-search-index.raw.txt`,
+      `c3-red-godog-unit.raw.txt`, `c3-red-godog-integration.raw.txt`.
+- [x] [AI] RED (E2E): bind the real-corpus browser scenario (fe home) and the HTTP locale scenario (be
+      home). Save failures. Note: `c3-red-fe-e2e.raw.txt` (real-corpus 3 failed) and `c3-red-be-e2e.raw.txt`
+      (real-corpus 1 failed).
+- [x] [AI] RED (measurement): with the real corpus loaded in the current canned-index build, record the process's
       resident memory and the exact command in `evidence/P4-Search/memory.md`. Save the output. This is a measurement,
-      not a pass or fail check.
-- [ ] [AI] GREEN: implement `internal/search/build.go` over the tree; keep draft rules; keep the existing
-      query validation and result limit.
-- [ ] [AI] REFACTOR: delete the canned index and its loader; rerun quick tests.
-- [ ] [AI] Record the figure in `evidence/P4-Search/memory.md`, unevaluated: state the
+      not a pass or fail check. Note: 242640 KiB at ready (`memory.md`).
+- [x] [AI] GREEN: implement `internal/search/build.go` over the tree; keep draft rules; keep the existing
+      query validation and result limit. Note: `search.Build` plus `Searchable`; query validation and limit unchanged.
+      Unit godog 122/122, integration godog 111/111 (`c4-green-godog-*.raw.txt`).
+- [x] [AI] REFACTOR: delete the canned index and its loader; rerun quick tests. Note: the five-entry canned literal is
+      removed from `seed.go`; `test:quick` passes (`c4-test-quick.raw.txt`).
+- [x] [AI] Record the figure in `evidence/P4-Search/memory.md`, unevaluated: state the
       number and the command, and set no threshold, as [006](./tech-docs/006-parity-program-design.md) requires.
-- [ ] [AI] Start the new app as an owned service on port 3102 with its default configuration. Run recipes HTTP-12 (cite their ids), save the output under `evidence/P4-Search/`, and stop the service.
-- [ ] [AI] Do C4.
-- [ ] [AI] Do C5.
-- [ ] [AI] Do C6.
+      Note: post-GREEN 306560 KiB, rerun 303232 KiB; no threshold (`memory.md`).
+- [x] [AI] Start the new app as an owned service on port 3102 with its default configuration. Run recipes HTTP-12 (cite their ids), save the output under `evidence/P4-Search/`, and stop the service.
+      Note: HTTP-12 passes as corrected (`http-12-corrected.txt`). The failure line was corrected from `invalid-search`
+      to `data-code="invalid_search"` per tech-docs 004; the first run is kept in `http-12.txt`. Recipe typo; see
+      learnings.md.
+- [x] [AI] Do C4. Note: `ayokoding-web:test:quick` (unit coverage 99.0%), `test:unit` under `GOTOOLCHAIN=go1.26.9`
+      (99.0%), `build`, `test:integration`, fe e2e (real-corpus 264, fixture 16), be e2e (fixture 5, real-corpus 31).
+      Typecheck and lint of the fe home are in `test:quick`.
+- [x] [AI] Do C5. Note: search README, app README (`internal/search` line), 002 architecture (tree store and the
+      as-built index), and the learnings P4-Search entry. No rule changes; the search-proof is the unit and godog runs.
+- [ ] [AI] Do C6. Note: not done. Push and PR are not authorized in this run; the branch is committed locally only.
 
-- [ ] [AI] GREEN (remove the search tags): remove `@fixture-until-p4-search` from "Results stay within the current locale" and "Choosing a result closes search and opens its destination" in `search/search.feature`. Those scenarios run on the real search index this unit builds from the tree. Gate: the fe real-corpus config runs both, and `grep -rn "@fixture-until-p4-search" specs/` is empty.
+- [x] [AI] GREEN (remove the search tags): remove `@fixture-until-p4-search` from "Results stay within the current locale" and "Choosing a result closes search and opens its destination" in `search/search.feature`. Those scenarios run on the real search index this unit builds from the tree. Gate: the fe real-corpus config runs both, and `grep -rn "@fixture-until-p4-search" specs/` is empty. Note: both ran in fe real-corpus (`c4-green-fe-e2e.raw.txt`); grep empty (`c4-tag-check.txt`).
 
 ### Phase 4 Gate
 
 Gate inputs, in the DAG order: `P4-Tree`, `P4-Redirects`, `P4-Search`.
 
-- [ ] [AI] Rerun the gap report. Tree, nested-lesson, Indonesian, redirect, and search groups are empty;
-      the remaining groups name units of Phase 5.
-- [ ] [AI] Confirm the old app's code is unchanged (`git diff --stat <phase-3-merge-sha> HEAD -- apps/ayokoding-www
+- [x] [AI] Rerun the gap report. Tree, nested-lesson, Indonesian, redirect, and search groups are empty;
+      the remaining groups name units of Phase 5. Note: `evidence/Phase-4-Gate/gap-report.txt` (pass 3286, redirect 1,
+      fail 4). The four fails are `/en/browse`, `/en/tools`, `/id/browse`, `/id/tools` (P5-Surfaces). The one redirect
+      row is the root `/` 308, which was already in the P4-Tree report; it carries no cause.
+- [x] [AI] Confirm the old app's code is unchanged (`git diff --stat <phase-3-merge-sha> HEAD -- apps/ayokoding-www
 ':(exclude)apps/ayokoding-www/content'` is empty). Content-only changes under `apps/ayokoding-www/content` are allowed
-      and are reported separately. Confirm both apps run together.
+      and are reported separately. Note: the stat is empty (`evidence/Phase-4-Gate/old-app-diff-stat.txt`, base
+      `de721fcdc`); the content-only diff is empty too.
+- [ ] [AI] Confirm both apps run together. Note: NOT CONFIRMED. The new app ran as an owned service on 3102 (HTTP-12 and the
+      gap report); the old app's server was not started, and `ayokoding-www:test:quick` fails one unit test (`path-order-nav.steps.tsx`,
+      focus after dismissal) in `evidence/Phase-4-Gate/both-apps-www-test-quick.raw.txt`. The old app has no change on
+      this branch and no dependency on the new app, so the failure is not from this unit; it is a blocker for the owner.
 
 > **Pause Safety:** Every authored page and redirect resolves on `main`; discovery and entry pages are
 > next. Resume from the gap report and the branch inventory.

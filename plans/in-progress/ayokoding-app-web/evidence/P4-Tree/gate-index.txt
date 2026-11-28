@@ -59,3 +59,14 @@ Coordinator follow-up (commits ffb863309, cb3f48893; code state at cb3f48893)
 - Locale-pair check: one shared relative path across en and id (the root _index.md); no translation or alternate
   frontmatter key (c6-follow-up.txt)
 - rhino gate run --surface pull-request: run on the final HEAD after the docs commit; result in the final report.
+
+Coordinator follow-up 2 (commit 13e5344ef; code state at 13e5344ef)
+- YouTube embed RED (fe real corpus, AYB-048 untagged, before the renderer): 3 failed (one per browser), 252 passed
+- YouTube embed GREEN: ayokoding-web-fe-e2e:test:e2e -> 255 passed (real corpus), 22 passed (fixture)
+- ayokoding-web:test:quick (local toolchain and GOTOOLCHAIN=go1.26.9) -> pass
+- Unit coverage gate (COVERAGE_MINIMUM=99), local and GOTOOLCHAIN=go1.26.9 -> 99.0% both
+- ayokoding-web:test:integration -> pass
+- ayokoding-web-be-e2e:test:e2e -> 5 + 28 passed (33 of 33)
+- ./rhino behaviour coverage validate -> checked 1014 scenarios, no findings
+- Frontmatter-less nested sources: 114; verbatim matches in the parity inventory: 0 (c7-yt-and-inventory.txt)
+- Output: c7-yt-and-inventory.txt

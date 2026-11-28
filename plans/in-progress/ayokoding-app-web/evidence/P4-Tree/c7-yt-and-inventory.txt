@@ -1,0 +1,40 @@
+P4-Tree coordinator follow-up 2: YouTube embed (AYB-048) and frontmatter-less nested sources
+
+1. Old site rendering (apps/ayokoding-www/src/features/content/shell/youtube.tsx)
+   wrapper: aspect-video; iframe: src https://www.youtube.com/embed/<ID>, title "YouTube video", allow
+   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowFullScreen,
+   loading lazy. The old site uses youtube.com, not a privacy domain.
+   New app: the same attributes, with youtube-nocookie.com. The privacy domain is kept because
+   TestLessonEmbedsPrivacyHardenedVideo pins it. This is a deviation from the coordinator's "match the old site"
+   that needs a decision.
+
+2. CSP: no Content-Security-Policy or frame-src is set anywhere in apps/ayokoding-web, its e2e homes, or infra.
+   Command: grep -rln "frame-src|Content-Security-Policy" over those paths -> no output. No header change was needed.
+
+3. RED (before the renderer)
+   Go: go test ./internal/content -run 'YouTube|PagePolicyAdmits'
+       --- FAIL: TestPagePolicyAdmitsOnlyTheYouTubeEmbedFrame
+           the YouTube embed did not survive the sanitiser: "<div></div>"
+       --- FAIL: TestYouTubeShortcodeRendersAnAccessibleEmbed
+           youtube embed lacks data-youtube-embed: "\n"
+   fe real corpus (Indonesian witness, AYB-048 untagged): 3 failed, one per browser
+       Then the "YouTube video" is available to the reader -> Expected substring: "YouTube video"
+       252 passed. The raw-block gate omitted the <div data-youtube> marker, so the page had no embed.
+
+4. GREEN
+   Go: go test ./internal/content ./internal/web ./tests/bdd (AYOKODING_BDD_ADAPTER=unit) -> ok
+   Coverage gate (COVERAGE_MINIMUM=99): 99.0% under the local toolchain and under GOTOOLCHAIN=go1.26.9
+   Quick target: pass under the local toolchain and under GOTOOLCHAIN=go1.26.9
+   Integration target: pass
+   Backend e2e: 5 + 28 passed (33 of 33)
+   Frontend e2e (commit 13e5344ef): see the final run line in gate-index.txt
+   Behaviour coverage validate: checked 1014 scenarios, no findings
+
+5. Frontmatter-less nested sources (coordinator item 3)
+   Command: scan apps/ayokoding-www/content/en/learn/courses for .md files at depth 4 or more, excluding _index.md,
+   with no leading "---" frontmatter block: 114 sources (the same 114 that answer 404 on the live service).
+   Command: for each of those 114 canonical URLs (/en/learn/courses/...), a verbatim search of
+   apps/ayokoding-web-be-e2e/fixtures/www-url-inventory.json with grep -F for the quoted URL.
+   Result: 0 of 114 found. The inventory holds 2007 entries under /en/learn/courses/, so the URL format matches.
+   Conclusion: the parity inventory does not list them, so the old site's inventory does not require them. Parity
+   holds. No change was made for these sources.

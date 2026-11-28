@@ -1,0 +1,55 @@
+package content
+
+import (
+	"sort"
+	"strings"
+)
+
+// Node is one authored source of the content tree, addressed by its canonical route path. It is the same record as
+// Page: the tree and the catalog share one store, so a lesson, a section, and a generic page resolve the same way.
+type Node = Page
+
+// Lookup resolves one canonical route path of a locale. Drafts stay hidden unless ShowDrafts is set. The path must be
+// the exact canonical path; no alias, collapsed folder, or hostile segment is a key of the tree.
+func (s *FakeStore) Lookup(locale, path string) (Node, bool) {
+	for _, node := range s.pages {
+		if node.Locale != locale || node.Path != path {
+			continue
+		}
+		if node.Draft && !s.showDrafts {
+			return Node{}, false
+		}
+		return node, true
+	}
+	return Node{}, false
+}
+
+// Children lists the visible direct children of a section or page path, ordered by weight, then title. A nested
+// source is a child of its own folder, never of the folder above it.
+func (s *FakeStore) Children(locale, path string) []Node {
+	var children []Node
+	for _, node := range s.pages {
+		if node.Locale != locale || node.Path == path || parentPath(node.Path) != path {
+			continue
+		}
+		if node.Draft && !s.showDrafts {
+			continue
+		}
+		children = append(children, node)
+	}
+	sort.SliceStable(children, func(i, j int) bool {
+		if children[i].Weight != children[j].Weight {
+			return children[i].Weight < children[j].Weight
+		}
+		return children[i].Title < children[j].Title
+	})
+	return children
+}
+
+// parentPath returns the route path one level above a canonical path; a top-level path has the locale home as parent.
+func parentPath(path string) string {
+	if index := strings.LastIndex(path, "/"); index >= 0 {
+		return path[:index]
+	}
+	return ""
+}

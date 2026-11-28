@@ -1,0 +1,9 @@
+C1 start facts for P4-Tree (AC-14)
+
+- Branch: ayokoding-web-p4-tree, in the one worktree the plan declares (<repo>/worktrees/ayokoding-app-web).
+- Base: de721fcdc feat(ayokoding-web): generate the old site's URL inventory and gap report (#794) (P3-Inventory).
+- origin/main at start: de721fcdc. Commits on origin/main not in HEAD: 0.
+- Worktree status at start: clean.
+- Gap report read: evidence/P3-Inventory/gap-report.md. Its P4-Tree groups are nested lesson 1366, Indonesian tree 123,
+  and no tree route 15 (total 1504). Its other groups are missing browse or tools index 4 (P5-Surfaces), pass 1782, redirect 1.
+- The Delivery Branch Inventory row for this branch is `planned`; it is updated to `delivered-locally` at the unit's end.

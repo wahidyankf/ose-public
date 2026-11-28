@@ -85,10 +85,13 @@ corpus is mutated by a test. Application configuration derives paths independent
 
 ## Content tree
 
-The loader reads every Markdown file under `<content root>/<locale>/` into one slug-keyed tree, not only
-the course and legacy subtrees. The generic route, the sidebar, the search index, and the discovery
-documents all read that tree, so a page cannot be served and missing from the sitemap, or searchable and
-unreachable. The tree and its route rules are in
+As built in `P4-Tree`, the loader reads every Markdown file under `<content root>/<locale>/` into one tree
+keyed by canonical route path. A section (`_index.md`) is addressed by its directory, and the locale home is the
+empty path. `Lookup` resolves one path, and `Children` lists the direct children of a section, ordered by weight and
+then title. The generic route `GET /{locale}/{slug...}` serves every node, and the specific routes win over it. The
+lesson sidebar links by canonical path. The catalog pages (courses and legacy) still feed the course listings, the
+lesson neighbours, the sitemap, and the feed; the search index is a separate store. So a page outside the catalog is
+served and reachable, but it is not yet listed in the sitemap or the feed. The route rules are in
 [006](./006-parity-program-design.md#one-content-tree-g3-g4).
 
 ## Go rendering pipeline

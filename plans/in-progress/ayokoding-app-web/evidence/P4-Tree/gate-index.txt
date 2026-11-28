@@ -1,0 +1,72 @@
+P4-Tree gate index (AC-14: one content tree and the generic route)
+
+Each row is one run on this branch (ayokoding-web-p4-tree, base de721fcdc), through HIPPO unless marked direct.
+
+RED (C3, before GREEN)
+- go test, focused tree and route tests (internal/content, internal/web)  -> FAIL, 8 of 9 tests (one guard passed); c3-red-unit.raw.txt
+- godog Unit bindings (AYOKODING_BDD_ADAPTER=unit)                       -> FAIL, 3 of 118 scenarios; c3-red-godog-unit.raw.txt
+- godog Integration bindings (real binary, real corpus)                  -> FAIL, 3 of 107 scenarios; c3-red-godog-integration.raw.txt
+- be home E2E, real-corpus config                                        -> FAIL, 3 of 28; c3-red-be-e2e.raw.txt
+- static behaviour check at the RED point (pre Scenario Outline)         -> 15 findings; c2-static-red.txt
+  Deviation: the checklist names `./rhino behaviour coverage validate --rules`; this CLI has no --rules option, so the
+  target ran without it.
+
+GREEN and REFACTOR (C4)
+- static behaviour check (./rhino behaviour coverage validate)            -> checked 1014 scenarios, no findings
+- ayokoding-web:test:quick (typecheck, lint, unit gate, browser unit,
+  behaviour coverage)                                                     -> pass; unit coverage 99.0% (minimum 99%)
+- godog Unit suite (AYOKODING_BDD_ADAPTER=unit)                           -> pass; c4-unit-bdd.raw.txt
+- ayokoding-web:test:integration                                          -> pass
+- ayokoding-web:build                                                     -> pass
+- ayokoding-web-be-e2e:test:e2e (fixture 5, real corpus 28)               -> pass, 33 of 33
+- ayokoding-web-fe-e2e:test:e2e (real corpus 252, fixture 25)             -> pass, 277 of 277
+- unit coverage gate under GOTOOLCHAIN=go1.26.9 (scripts/coverage-gate.sh) -> 99.0% (minimum 99%) pass
+
+Manual HTTP (owned service on port 3102, default configuration, stopped afterwards; direct curl 8.7.1)
+- HTTP-01 success: /en/learn/courses/just-enough-python -> 200; .../learning/beginner -> 200
+- HTTP-01 failure: .../learning/not-a-real-parity-page -> 404
+- HTTP-02 success: /id/belajar/manusia -> 200, <html lang="id"
+- HTTP-02 failure: /id/belajar/not-a-real-parity-page -> 404
+  Output: c4-http-01-02.txt
+
+Gap report (against the running service, cmd/parity gap-report)
+- P3 baseline: pass 1782, redirect 1, fail 1508 (3291 inventory URLs)
+- P4-Tree:     pass 3286, redirect 1, fail 4   (3291 inventory URLs)
+- Tree groups closed: nested lesson (1366), Indonesian tree (123), no tree route (15) are all pass.
+- Remaining 4 fails are the P5-Surfaces groups (/en/browse, /en/tools, /id/browse, /id/tools).
+  Output: gap-report.md
+
+Not run in this unit
+- rhino gate run --surface pull-request (run at the end, after the commits; see the final report).
+- Push: none. C6 is not run.
+
+Coordinator follow-up (commits ffb863309, cb3f48893; code state at cb3f48893)
+- ayokoding-web:test:quick (local toolchain)                              -> pass; behaviour coverage 1014 scenarios, no findings
+- ayokoding-web:test:quick (GOTOOLCHAIN=go1.26.9)                         -> pass
+- unit coverage gate, local toolchain (COVERAGE_MINIMUM=99)               -> 99.0% (minimum 99%) pass
+- unit coverage gate, GOTOOLCHAIN=go1.26.9                                -> 99.0% (minimum 99%) pass
+- ayokoding-web:test:integration                                          -> pass
+- ayokoding-web-be-e2e:test:e2e (fixture 5, real corpus 28)               -> pass, 33 of 33
+- ayokoding-web-fe-e2e:test:e2e (real corpus 252, fixture 25)             -> pass, 277 of 277
+- ./rhino behaviour coverage validate                                     -> checked 1014 scenarios, no findings
+- Unit BDD suite (AYOKODING_BDD_ADAPTER=unit)                             -> pass
+- RED then GREEN, generic progress control: output in c6-follow-up.txt
+- Gap report rerun on the built app: pass 3286, fail 4 (same rows as the P4-Tree report, whitespace only)
+- Nested course lessons on the real corpus: 550 sources; 436 serve 200 with non-empty course keys; 114 return 404
+  because they have no frontmatter block (c6-follow-up.txt)
+- YouTube witness (Indonesian, first page with a youtube shortcode): 200, no data-youtube and no video ID in the page
+  (c6-follow-up.txt). The YouTube tree tag stays.
+- Locale-pair check: one shared relative path across en and id (the root _index.md); no translation or alternate
+  frontmatter key (c6-follow-up.txt)
+- rhino gate run --surface pull-request: run on the final HEAD after the docs commit; result in the final report.
+
+Coordinator follow-up 2 (commit 13e5344ef; code state at 13e5344ef)
+- YouTube embed RED (fe real corpus, AYB-048 untagged, before the renderer): 3 failed (one per browser), 252 passed
+- YouTube embed GREEN: ayokoding-web-fe-e2e:test:e2e -> 255 passed (real corpus), 22 passed (fixture)
+- ayokoding-web:test:quick (local toolchain and GOTOOLCHAIN=go1.26.9) -> pass
+- Unit coverage gate (COVERAGE_MINIMUM=99), local and GOTOOLCHAIN=go1.26.9 -> 99.0% both
+- ayokoding-web:test:integration -> pass
+- ayokoding-web-be-e2e:test:e2e -> 5 + 28 passed (33 of 33)
+- ./rhino behaviour coverage validate -> checked 1014 scenarios, no findings
+- Frontmatter-less nested sources: 114; verbatim matches in the parity inventory: 0 (c7-yt-and-inventory.txt)
+- Output: c7-yt-and-inventory.txt

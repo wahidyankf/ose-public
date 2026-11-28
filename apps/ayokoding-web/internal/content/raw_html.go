@@ -12,7 +12,7 @@ import (
 // allowedRawBlock names the raw HTML blocks the page pipeline passes to the sanitiser: the shortcode component
 // markers that TransformShortcodes writes and their closing div, and the details and summary disclosure elements.
 // Every other raw HTML block stays omitted.
-var allowedRawBlock = regexp.MustCompile(`(?i)^\s*(<div\s+data-(callout|tabs|tab|steps)[\s=>]|</div>\s*$|<details[\s>]|</details>\s*$|<summary[\s>]|</summary>\s*$)`)
+var allowedRawBlock = regexp.MustCompile(`(?i)^\s*(<div\s+data-(callout|tabs|tab|steps|youtube-embed)[\s=>]|</div>\s*$|<details[\s>]|</details>\s*$|<summary[\s>]|</summary>\s*$)`)
 
 // rawHTMLBlockRenderer replaces goldmark's default raw-HTML handling, which omits every raw block. It writes an
 // allowed block through unchanged, so the sanitiser decides what survives, and omits every other block as before.

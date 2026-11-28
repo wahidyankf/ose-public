@@ -243,3 +243,30 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   read, expand, encode, and emit steps and the gap report's redirect-set, probe, unreachable, and class steps now each have
   direct unit tests. The split adds no behaviour, and the inventory regenerates byte-identically. The history was reordered
   locally before any push, so the code commit reads 1,256 lines instead of "about 1,200".
+
+## P4-Tree (AC-14)
+
+- The content tree is keyed by canonical route path. A section is addressed by its directory, and the locale home is the empty path. The old `routeSlug` mapping that sent a track overview to `learning/learning` is retired. The canonical track overview is `learning/overview`, which matches the old site's file-path slugs. Link targets and the lesson sidebar follow the same paths.
+- `Node` is an alias of `Page`, so one record backs the tree, the lesson template, and the listings. The unit test asserted a `Section` bool, but `Page.Section` already holds a string label, so the test field became `IsSection`.
+- The literal `..` cases are not handled by the new pre-check. The mux already answers them with a cleaning redirect, and the existing asset tests pin that redirect. Encoded dot segments reach the generic route, where the safe-path rule refuses them.
+- An unavailable catalog now answers 500 on the generic route, as the documented content contract says. The earlier legacy route answered 404, which was an inconsistency and is now corrected.
+- The `GET /` catch-all became unreachable once the locale and generic routes existed, because the root is redirected before the mux runs. It is removed, and its coverage gap closed with it.
+- Serena's language server failed to start during the unit (a kotlin archive error). The unit used the Read, Edit, and script tools instead of symbol tools.
+- Not done: the lesson route was not widened to `{lesson...}`, and the tree-tag removal is blocked. The real corpus has no English `youtube` shortcode and no real translated pair. Both are recorded as decisions for the owner.
+- Search and discovery still read only the catalog (courses and legacy). A page outside the catalog is served and reachable, but it is not in the sitemap or the feed yet. That gap is recorded in the 002 content-tree section.
+
+## P4-Tree coordinator follow-up
+
+- Locale-switch tag: corpus has no translated pair, verified by a scan of the relative paths under `apps/ayokoding-www/content/en` and `content/id` (only the root `_index.md` shares a path) and of frontmatter keys (no translation or alternate key). The scenario now carries `@fixture`, the fixture-only tag that the fe fixture config selects and the real-corpus config excludes.
+- YouTube tag: not removed. The Gherkin is not English-specific, and an Indonesian witness exists by rule. The served page drops the shortcode: no `data-youtube` attribute, no video ID, and no iframe. Binding it would fail, so the tag stays until product work or a decision on the options in `delivery.md`.
+- Lesson route: not widened. The nested-lesson RED premise does not hold on the real corpus. The live service serves 436 nested course lessons at 200, and none renders an empty course key. A regression lock covers nested keys.
+- Generic progress control: a page outside a course rendered empty progress keys. The lesson template now renders the progress region only for pages with a course. That RED test failed before the guard.
+- Finding for the owner: 114 of 550 nested course sources have no frontmatter block (for example `code/README.md` files). The loader excludes sources without a title, so these return 404 at their canonical path. Serving them needs a decision on a derived title.
+
+## P4-Tree coordinator follow-up 2 (YouTube embed, inventory check)
+
+- Lesson route: satisfied by the generic route `GET /{locale}/{slug...}`, which gives nested lessons their course and slug context. The route was not widened: there was no failing behaviour to drive it (TDD), and a second route would add complexity with no behaviour change (Simplicity Over Complexity). The regression lock is the nested-key test in `internal/web/content_tree_test.go`. Evidence: `evidence/P4-Tree/c6-follow-up.txt`.
+- Frontmatter-less nested sources: a scan of `apps/ayokoding-www/content/en/learn/courses` found 114 nested sources without a frontmatter block. A verbatim search of their 114 canonical URLs in `apps/ayokoding-web-be-e2e/fixtures/www-url-inventory.json` (`grep -F` for each quoted URL) found 0 matches, and the inventory holds 2007 `/en/learn/courses/` entries. The parity inventory does not require them, so parity holds and nothing changed for them.
+- YouTube embed: the old site renders `{{< youtube ID >}}` with an `aspect-video` wrapper and an iframe (title "YouTube video", the allow list, full-screen, lazy loading) on `youtube.com`. The new app matches those attributes. Its domain is `youtube-nocookie.com`, because `TestLessonEmbedsPrivacyHardenedVideo` pins the privacy embed and forbids `youtube.com`. The owner must confirm this deviation from "match the old site".
+- The shortcode was dropped at sanitisation, not at the source: the raw-block gate and the page policy did not admit the `data-youtube` marker. The embed is admitted only in its validated shape, and the fixture seed calls the same `YouTubeEmbedHTML` function.
+- No CSP or `frame-src` is set anywhere in the app, its e2e homes, or infra, so no header change was needed.

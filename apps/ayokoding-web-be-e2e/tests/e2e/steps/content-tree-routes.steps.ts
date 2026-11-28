@@ -1,0 +1,138 @@
+// Content-tree steps over HTTP for the HTTP boundary adapter. Every step is a GET through the request context; the
+// addresses come from the real corpus by rule (support/tree.ts). No step drives a browser.
+import { createBdd } from "playwright-bdd";
+import { expect } from "@playwright/test";
+import { bodyOf, fetchText, statusOf } from "../support/http";
+import { corpusRoot, firstPageOfEachKind, nestedLesson, sectionChildren, type TreePage } from "../support/tree";
+
+const { Given, When, Then } = createBdd();
+
+// Behaviour corpus binding (contract C13). The HTTP home runs the whole content-tree-routes feature on the real corpus.
+// @scenario specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature: *
+
+// treeScenario is the state one scenario carries from its Given steps through its Then steps.
+type TreeScenario = {
+  pages: TreePage[];
+  replies: { status: number; body: string }[];
+  collapsed: string;
+  canonical: string;
+  section: string;
+  children: string[];
+  specific: string;
+  marker: string;
+};
+
+const scenarios = new WeakMap<object, TreeScenario>();
+
+// scenarioOf returns the content-tree state of the scenario, creating it on first use.
+function scenarioOf(request: object): TreeScenario {
+  const existing = scenarios.get(request);
+  if (existing !== undefined) return existing;
+  const created: TreeScenario = {
+    pages: [],
+    replies: [],
+    collapsed: "",
+    canonical: "",
+    section: "",
+    children: [],
+    specific: "",
+    marker: "",
+  };
+  scenarios.set(request, created);
+  return created;
+}
+
+Given("the corpus holds the first page of each kind of authored page", async ({ request }) => {
+  scenarioOf(request).pages = firstPageOfEachKind();
+});
+
+When("a reader requests the canonical path of each of those pages", async ({ request }) => {
+  const scenario = scenarioOf(request);
+  scenario.replies = [];
+  for (const page of scenario.pages) {
+    await fetchText(request, page.target);
+    scenario.replies.push({ status: statusOf(request), body: bodyOf(request) });
+  }
+});
+
+Then("every request answers 200", async ({ request }) => {
+  const scenario = scenarioOf(request);
+  expect(scenario.replies.length).toBeGreaterThan(0);
+  for (const reply of scenario.replies) {
+    expect(reply.status).toBe(200);
+  }
+});
+
+Then("each page is served in its own locale", async ({ request }) => {
+  const scenario = scenarioOf(request);
+  scenario.pages.forEach((page, index) => {
+    expect(scenario.replies[index]?.body).toContain(`<html lang="${page.locale}"`);
+  });
+});
+
+Given("a nested lesson sits in a folder under its learning track", async ({ request }) => {
+  const nested = nestedLesson();
+  const scenario = scenarioOf(request);
+  scenario.canonical = nested.canonical;
+  scenario.collapsed = nested.collapsed;
+});
+
+When("a reader requests the lesson with that folder left out", async ({ request }) => {
+  await fetchText(request, scenarioOf(request).collapsed);
+});
+
+Then("the lesson's full path answers 200", async ({ request }) => {
+  await fetchText(request, scenarioOf(request).canonical);
+  expect(statusOf(request)).toBe(200);
+});
+
+Given("a section holds child pages with authored weights and titles", async ({ request }) => {
+  const section = sectionChildren();
+  const scenario = scenarioOf(request);
+  scenario.section = section.section;
+  scenario.children = section.children;
+});
+
+When("a reader requests the section's path", async ({ request }) => {
+  await fetchText(request, scenarioOf(request).section);
+});
+
+Then("the section lists each child in weight order, then by title", async ({ request }) => {
+  expect(statusOf(request)).toBe(200);
+  let last = -1;
+  for (const child of scenarioOf(request).children) {
+    const position = bodyOf(request).indexOf(`href="${child}"`);
+    expect(position, `section misses the child link ${child}`).toBeGreaterThanOrEqual(0);
+    expect(position, `child ${child} is out of order`).toBeGreaterThan(last);
+    last = position;
+  }
+});
+
+When("a reader requests the path {string}", async ({ request }, target: string) => {
+  await fetchText(request, target);
+});
+
+Then("no response body names the corpus root", async ({ request }) => {
+  for (const root of ["apps/ayokoding", "unit-repo", corpusRoot]) {
+    expect(bodyOf(request), `response names ${root}`).not.toContain(root);
+  }
+});
+
+Given("a content page sits at the address of a specific route", async ({ request }) => {
+  const scenario = scenarioOf(request);
+  scenario.specific = "/en/learn/courses";
+  scenario.marker = "<h1>Courses</h1>";
+});
+
+When("a reader requests that address", async ({ request }) => {
+  await fetchText(request, scenarioOf(request).specific);
+});
+
+Then("the specific route's page answers", async ({ request }) => {
+  expect(statusOf(request)).toBe(200);
+  expect(bodyOf(request)).toContain(scenarioOf(request).marker);
+});
+
+Then("the content page does not answer", async ({ request }) => {
+  expect(bodyOf(request)).not.toContain("data-content-tree");
+});

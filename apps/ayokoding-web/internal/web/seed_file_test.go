@@ -96,7 +96,7 @@ func fileBacked(contentDir, manifestsDir, showDrafts string) seedSources {
 
 func TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots(t *testing.T) {
 	deps := web.SeedFixtureDeps("parity", seedSources{}.sources())
-	page, ok := deps.Content.Find("en", "go-basics", "hello-world")
+	page, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world")
 	if !ok || page.Title != "Hello World" {
 		t.Fatalf("canned lesson = %+v, %v; want Hello World", page, ok)
 	}
@@ -107,14 +107,14 @@ func TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots(t *testing.T) {
 
 func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
-	page, ok := deps.Content.Find("en", "go-basics", "hello-world")
+	page, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world")
 	if !ok || page.Title != "Hello World" {
 		t.Fatalf("file lesson = %+v, %v; want Hello World", page, ok)
 	}
 	if got := page.BodyHTML; got == "" || !strings.Contains(got, "Served from disk.") {
 		t.Fatalf("file body = %q, want rendered disk content", got)
 	}
-	if _, ok := deps.Content.Find("en", "go-basics", "draft-note"); ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); ok {
 		t.Fatal("draft must stay hidden without AYOKODING_WEB_SHOW_DRAFTS=true")
 	}
 	path, ok := deps.Paths.Path("careers/backend")
@@ -138,7 +138,7 @@ func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
 
 func TestSeedFileDepsHonorsShowDrafts(t *testing.T) {
 	deps := seedParity(t, fileBacked("/content", "", "true").sources())
-	if _, ok := deps.Content.Find("en", "go-basics", "draft-note"); !ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); !ok {
 		t.Fatal("draft must resolve with AYOKODING_WEB_SHOW_DRAFTS=true")
 	}
 }
@@ -149,7 +149,7 @@ func TestSeedFileDepsHonorsShowDrafts(t *testing.T) {
 func TestSeedFixtureDepsHonorsShowDraftsWithoutSourceRoot(t *testing.T) {
 	sources := seedSources{env: map[string]string{"AYOKODING_WEB_SHOW_DRAFTS": "true"}}
 	deps := web.SeedFixtureDeps("parity", sources.sources())
-	if _, ok := deps.Content.Find("en", "go-basics", "draft-note"); !ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/draft-note"); !ok {
 		t.Fatal("canned draft must resolve with AYOKODING_WEB_SHOW_DRAFTS=true and no source root")
 	}
 }
@@ -266,7 +266,7 @@ func TestSeedFileDepsRefusesAnUnreadableContentRootFile(t *testing.T) {
 
 func TestSeedUnavailableCatalogStaysEmpty(t *testing.T) {
 	deps := web.SeedFixtureDeps("unavailable-catalog", seedSources{}.sources())
-	if _, ok := deps.Content.Find("en", "go-basics", "hello-world"); ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world"); ok {
 		t.Fatal("unavailable catalog must not resolve lessons")
 	}
 }

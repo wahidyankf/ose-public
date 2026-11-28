@@ -207,7 +207,7 @@ func (w *World) StepAvailableReader(result string) error {
 		"callout": "labeled admonition and authored body",
 		"tabs":    "selected tab's authored panel",
 		"steps":   "ordered numbered learning steps",
-		"youtube": "responsive video iframe",
+		"youtube": "YouTube video",
 	} {
 		if w.shortcode == marker && want != result {
 			return fail("shortcode %q result = %q, want %q", marker, result, want)

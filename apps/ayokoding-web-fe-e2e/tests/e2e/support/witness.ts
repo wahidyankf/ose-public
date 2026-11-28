@@ -172,6 +172,26 @@ export function servedLearnPageWhere(rule: (text: string) => boolean, reason: st
   return found;
 }
 
+// servedPageInLocaleWhere returns the first published page under one locale's content tree, in relative-path order,
+// whose source satisfies the rule. It reaches pages outside en/learn, such as the Indonesian konten-video tree.
+export function servedPageInLocaleWhere(
+  locale: string,
+  rule: (text: string) => boolean,
+  reason: string,
+): { route: string; text: string } {
+  const root = path.join(contentRoot, locale);
+  for (const file of markdownFiles(root).sort()) {
+    const text = readFileSync(file, "utf8");
+    if (!isPublished(text) || !rule(text)) continue;
+    const trail = path
+      .relative(root, file)
+      .split(path.sep)
+      .map((segment) => segment.replace(/\.md$/, ""));
+    return { route: `/${locale}/${trail.join("/")}`, text };
+  }
+  throw new Error(`no published ${locale} page in the real corpus has ${reason}`);
+}
+
 export function learningPages(): LearningPage[] {
   if (learningCache === undefined) {
     learningCache = coursePages().filter((page) => page.kind === "learning");
@@ -201,7 +221,7 @@ export function coursePageWhere(rule: (text: string) => boolean, reason: string)
 }
 
 // trackOverviewWhere returns the first published track overview (the learning overview of a course) whose source
-// satisfies the rule. The overview is served at its track route, learning/learning, as the router maps it.
+// satisfies the rule. The overview is served at its track route, learning/overview, as the router maps it.
 export function trackOverviewWhere(rule: (text: string) => boolean, reason: string): LearningPage {
   for (const entry of readdirSync(coursesRoot).sort()) {
     const file = path.join(coursesRoot, entry, "learning", "overview.md");
@@ -216,7 +236,7 @@ export function trackOverviewWhere(rule: (text: string) => boolean, reason: stri
       course: entry,
       slug: "overview",
       kind: "learning",
-      route: `/en/learn/courses/${entry}/learning/learning`,
+      route: `/en/learn/courses/${entry}/learning/overview`,
       title: fieldOf(frontmatterOf(text), "title"),
       weight: 0,
       text,

@@ -1,0 +1,20 @@
+{{define "section"}}<!doctype html>
+<html lang="{{.Shell.Lang}}" data-theme-hook>
+  <head>
+    {{template "head" .Shell}}
+  </head>
+  <body>
+    {{template "header" .Shell}}
+    <main id="main" tabindex="-1">
+      <h1>{{.Title}}</h1>
+      {{.BodyHTML}}
+      <ul data-content-tree>
+        {{range .Children}}
+        <li><a href="/{{$.Shell.Lang}}/{{.Path}}">{{.Title}}</a></li>
+        {{end}}
+      </ul>
+    </main>
+    {{template "footer" .Shell}}
+  </body>
+</html>
+{{end}}

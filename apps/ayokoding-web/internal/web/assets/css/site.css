@@ -299,6 +299,24 @@ article.article-body .callout {
 }
 
 /* Authored callouts show their type as a label; authored steps sit on a rule that marks the sequence. */
+/* An authored YouTube embed keeps a 16:9 frame, as the old site's aspect-video wrapper does. */
+article.article-body [data-youtube-embed] {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+article.article-body [data-youtube-embed] iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 article.article-body [data-callout] {
   border: 1px solid var(--ayk-border);
   border-inline-start: 4px solid var(--ayk-primary);

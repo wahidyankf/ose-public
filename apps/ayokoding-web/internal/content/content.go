@@ -16,10 +16,13 @@ import (
 // source track inside a course ("learning", "drilling", "course" for the
 // course overview, "legacy" for legacy pages); fixture pages leave it empty.
 type Page struct {
-	Locale       string
-	Course       string
-	Slug         string
-	Kind         string
+	Locale string
+	Course string
+	Slug   string
+	Kind   string
+	// Path is the canonical route path below the locale: the source path without .md, with a section
+	// (_index.md) addressed by its directory. The empty path is the locale home.
+	Path         string
 	Title        string
 	Description  string
 	BodyHTML     string
@@ -28,11 +31,12 @@ type Page struct {
 	Weight       int
 	Section      string
 	SectionTitle string
+	// IsSection marks a section (_index.md) source; sections list their children instead of rendering a lesson.
+	IsSection bool
 }
 
-// FakeStore is the P1H in-memory content double. P2 replaces it with the
-// file-backed catalog; the method set stays. The loader tracks consumed
-// sources so the learn-wide sweep reports only unserved markdown.
+// FakeStore is the content double and the tree of every authored source. The loader tracks consumed sources so
+// every markdown file lands in the tree or is reported as excluded.
 type FakeStore struct {
 	pages      []Page
 	diagnostic []string
@@ -40,9 +44,30 @@ type FakeStore struct {
 	consumed   map[string]bool
 }
 
-// NewFakeStore seeds the in-memory double.
+// NewFakeStore seeds the in-memory double. A seeded page without a Path takes the path its course, kind, and slug imply.
 func NewFakeStore(pages []Page) *FakeStore {
+	for index := range pages {
+		if pages[index].Path == "" && !pages[index].IsSection {
+			pages[index].Path = routePath(pages[index])
+		}
+	}
 	return &FakeStore{pages: pages, consumed: map[string]bool{}}
+}
+
+// routePath derives the canonical path of a seeded page from its course, kind, and slug.
+func routePath(page Page) string {
+	kind := page.Kind
+	switch {
+	case page.Course == KindLegacy:
+		return "learn/legacy/" + page.Slug
+	case page.Course == "":
+		return page.Slug
+	case kind == KindCourse:
+		return "learn/courses/" + page.Course + "/" + page.Slug
+	case kind == "":
+		kind = KindLearning
+	}
+	return "learn/courses/" + page.Course + "/" + kind + "/" + page.Slug
 }
 
 // ShowDrafts enables draft routes for owned test fixtures.
@@ -50,11 +75,12 @@ func (s *FakeStore) ShowDrafts(enabled bool) {
 	s.showDrafts = enabled
 }
 
-// Published lists visible pages for a locale in catalog order.
+// Published lists visible course and legacy pages for a locale in catalog order. Sections and generic pages are
+// addressable through the tree but are not catalog entries.
 func (s *FakeStore) Published(locale string) []Page {
 	var visible []Page
 	for _, page := range s.pages {
-		if page.Locale != locale {
+		if page.Locale != locale || page.Course == "" || page.IsSection {
 			continue
 		}
 		if page.Draft && !s.showDrafts {
@@ -69,19 +95,6 @@ func (s *FakeStore) Published(locale string) []Page {
 		return visible[i].Title < visible[j].Title
 	})
 	return visible
-}
-
-// Find resolves one lesson; drafts stay hidden unless ShowDrafts is set.
-func (s *FakeStore) Find(locale, course, slug string) (Page, bool) {
-	for _, page := range s.pages {
-		if page.Locale == locale && page.Course == course && page.Slug == slug {
-			if page.Draft && !s.showDrafts {
-				return Page{}, false
-			}
-			return page, true
-		}
-	}
-	return Page{}, false
 }
 
 // Diagnostics reports skipped-source warnings such as invalid frontmatter.

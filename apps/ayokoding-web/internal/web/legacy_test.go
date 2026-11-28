@@ -63,12 +63,12 @@ func TestLegacyMissingPageIsLocalizedNotFound(t *testing.T) {
 	}
 }
 
-func TestLegacyUnavailableCatalogIsNotFound(t *testing.T) {
+func TestLegacyUnavailableCatalogIsServerError(t *testing.T) {
 	deps := web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)
 	handler := web.NewServer(web.Config{Port: 3102}, deps).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/software-engineering/testing")
-	if recorder.Code != http.StatusNotFound {
-		t.Fatalf("unavailable legacy status = %d, want 404", recorder.Code)
+	if recorder.Code != http.StatusInternalServerError {
+		t.Fatalf("unavailable legacy status = %d, want 500", recorder.Code)
 	}
 }
 

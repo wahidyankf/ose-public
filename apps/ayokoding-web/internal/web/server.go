@@ -74,6 +74,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/home.html",
 		"templates/learn.html",
 		"templates/lesson.html",
+		"templates/section.html",
 		"templates/catalog.html",
 		"templates/course.html",
 		"templates/path.html",
@@ -103,13 +104,12 @@ func NewServer(cfg Config, deps Deps) *Server {
 	server.mux.HandleFunc("GET /{locale}/learn", server.handleLearnHome)
 	server.mux.HandleFunc("GET /{locale}/learn/courses", server.handleCatalog)
 	server.mux.HandleFunc("GET /{locale}/learn/courses/{course}", server.handleCourse)
-	server.mux.HandleFunc("GET /{locale}/learn/courses/{course}/{kind}/{lesson}", server.handleLesson)
 	server.mux.HandleFunc("GET /{locale}/learn/paths", server.handlePathsHub)
 	server.mux.HandleFunc("GET /{locale}/learn/paths/{rest...}", server.handlePathOrCategory)
-	server.mux.HandleFunc("GET /{locale}/learn/legacy", server.handleLegacy)
-	server.mux.HandleFunc("GET /{locale}/learn/legacy/{rest...}", server.handleLegacy)
+	// The generic content route serves every other authored source at its canonical path. The specific routes
+	// above win over it, so a content page never answers at a specific route's address.
+	server.mux.HandleFunc("GET /{locale}/{slug...}", server.handleTree)
 	server.mux.HandleFunc("GET /{locale}", server.handleHome)
-	server.mux.HandleFunc("GET /", server.handleCatchAll)
 	return server
 }
 
@@ -120,6 +120,10 @@ func NewServer(cfg Config, deps Deps) *Server {
 func (s *Server) Handler() http.Handler {
 	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		path := request.URL.Path
+		if unsafeRequestPath(request) {
+			s.notFound(writer, request, requestLocale(path))
+			return
+		}
 		if destination, status, ok := ResolveOrderedRedirect(path); ok {
 			redirectWithQuery(writer, request, destination, status)
 			return
@@ -311,11 +315,32 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 	s.render(writer, "learn", map[string]any{"Shell": s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")})
 }
 
-func (s *Server) handleLesson(writer http.ResponseWriter, request *http.Request) {
+// unsafeRequestPath reports whether a request path carries an encoded separator, an encoded backslash, an encoded NUL,
+// or a decoded backslash or NUL byte. Those requests answer the localized not-found page before the mux can resolve
+// them. A literal dot segment keeps the mux's cleaning redirect, and an encoded dot segment reaches the generic route,
+// where the safe-path rule refuses it.
+func unsafeRequestPath(request *http.Request) bool {
+	escaped := strings.ToLower(request.URL.EscapedPath())
+	if strings.Contains(escaped, "%2f") || strings.Contains(escaped, "%5c") || strings.Contains(escaped, "%00") {
+		return true
+	}
+	return strings.ContainsAny(request.URL.Path, "\\\x00")
+}
+
+// requestLocale returns the locale a request path names, or the default locale when it names none.
+func requestLocale(requestPath string) string {
+	segments := strings.Split(strings.TrimPrefix(requestPath, "/"), "/")
+	if IsSupportedLocale(segments[0]) {
+		return segments[0]
+	}
+	return "en"
+}
+
+// handleTree serves every authored source at its canonical path. A section lists its direct children; every other
+// source renders with the lesson layout, so a course lesson keeps its progress and its previous and next links.
+func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
-	course := request.PathValue("course")
-	kind := request.PathValue("kind")
-	lesson := request.PathValue("lesson")
+	target := request.PathValue("slug")
 	if !IsSupportedLocale(locale) {
 		s.notFound(writer, request, "en")
 		return
@@ -323,30 +348,37 @@ func (s *Server) handleLesson(writer http.ResponseWriter, request *http.Request)
 	if s.unavailable(writer) {
 		return
 	}
-	if !content.SafeSlug(course) || !content.SafeSlug(lesson) {
+	if !content.SafePath(target) {
 		s.notFound(writer, request, locale)
 		return
 	}
-	if kind != "learning" && kind != "drilling" {
-		s.notFound(writer, request, locale)
-		return
-	}
-	page, ok := s.deps.Content.Find(locale, course, lesson)
+	node, ok := s.deps.Content.Lookup(locale, target)
 	if !ok {
 		s.notFound(writer, request, locale)
 		return
 	}
+	canonical := "/" + locale + "/" + target
+	if node.IsSection {
+		data := map[string]any{
+			"Shell":    s.baseShell(locale, node.Title, node.Description, canonical),
+			"Title":    node.Title,
+			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
+			"Children": s.deps.Content.Children(locale, target),
+		}
+		s.render(writer, "section", data)
+		return
+	}
 	pathID := request.URL.Query().Get("path")
-	pathActive := pathID != "" && s.deps.Paths.PathContains(pathID, course)
-	prevURL, nextURL := s.neighbors(locale, course, kind, lesson, pathID, pathActive)
+	pathActive := pathID != "" && node.Course != "" && s.deps.Paths.PathContains(pathID, node.Course)
+	prevURL, nextURL := s.neighbors(locale, node, pathID, pathActive)
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, page.Title, page.Description, "/"+locale+"/learn/courses/"+course+"/"+kind+"/"+lesson),
-		"Page":        page,
-		"Kind":        kind,
-		"BodyHTML":    template.HTML(page.BodyHTML), // sanitized by the page pipeline
+		"Shell":       s.baseShell(locale, node.Title, node.Description, canonical),
+		"Page":        node,
+		"Kind":        node.Kind,
+		"BodyHTML":    template.HTML(node.BodyHTML), // sanitized by the page pipeline
 		"PathID":      pathID,
 		"PathActive":  pathActive,
-		"TOC":         page.TOC,
+		"TOC":         node.TOC,
 		"PrevURL":     prevURL,
 		"NextURL":     nextURL,
 		"MarkLabel":   markLabel(locale, true),
@@ -355,28 +387,31 @@ func (s *Server) handleLesson(writer http.ResponseWriter, request *http.Request)
 	s.render(writer, "lesson", data)
 }
 
-// neighbors resolves the previous/next lesson controls, preserving valid
-// path context in the destination URLs.
-func (s *Server) neighbors(locale, course, kind, lesson, pathID string, pathActive bool) (prev, next string) {
-	var slugs []string
-	for _, page := range s.deps.Content.Published(locale) {
-		if page.Course == course {
-			slugs = append(slugs, page.Slug)
+// neighbors resolves the previous and next controls among the catalog pages of the same course and kind, preserving
+// valid path context in the destination URLs.
+func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next string) {
+	if page.Course == "" {
+		return "", ""
+	}
+	var siblings []content.Page
+	for _, candidate := range s.deps.Content.Published(locale) {
+		if candidate.Course == page.Course && candidate.Kind == page.Kind {
+			siblings = append(siblings, candidate)
 		}
 	}
 	suffix := ""
 	if pathActive {
 		suffix = "?path=" + pathID
 	}
-	for index, slug := range slugs {
-		if slug != lesson {
+	for index, sibling := range siblings {
+		if sibling.Path != page.Path {
 			continue
 		}
 		if index > 0 {
-			prev = "/" + locale + "/learn/courses/" + course + "/" + kind + "/" + slugs[index-1] + suffix
+			prev = "/" + locale + "/" + siblings[index-1].Path + suffix
 		}
-		if index+1 < len(slugs) {
-			next = "/" + locale + "/learn/courses/" + course + "/" + kind + "/" + slugs[index+1] + suffix
+		if index+1 < len(siblings) {
+			next = "/" + locale + "/" + siblings[index+1].Path + suffix
 		}
 	}
 	return prev, next
@@ -569,39 +604,6 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 	s.render(writer, "path", data)
 }
 
-// handleLegacy serves the legacy content bucket: learn/legacy/** pages load
-// through the same file-backed catalog as lessons, addressed by their path
-// below learn/legacy. Unknown routes keep the localized not-found experience.
-func (s *Server) handleLegacy(writer http.ResponseWriter, request *http.Request) {
-	locale := request.PathValue("locale")
-	rest := request.PathValue("rest")
-	if !IsSupportedLocale(locale) {
-		s.notFound(writer, request, "en")
-		return
-	}
-	if !content.SafePath(rest) {
-		s.notFound(writer, request, locale)
-		return
-	}
-	page, ok := s.deps.Content.Find(locale, "legacy", rest)
-	if !ok {
-		s.notFound(writer, request, locale)
-		return
-	}
-	data := map[string]any{
-		"Shell":      s.baseShell(locale, page.Title, page.Description, "/"+locale+"/learn/legacy/"+rest),
-		"Page":       page,
-		"Kind":       "legacy",
-		"BodyHTML":   template.HTML(page.BodyHTML),
-		"PathID":     "",
-		"PathActive": false,
-		"TOC":        page.TOC,
-		"PrevURL":    "",
-		"NextURL":    "",
-	}
-	s.render(writer, "lesson", data)
-}
-
 func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
 	if !IsSupportedLocale(locale) {
@@ -717,17 +719,6 @@ func (s *Server) handleCalculatorFragment(writer http.ResponseWriter, request *h
 	}
 }
 
-// handleCatchAll renders the localized not-found experience. Ordered
-// redirects and the inventory run in Handler middleware before the mux.
-func (s *Server) handleCatchAll(writer http.ResponseWriter, request *http.Request) {
-	segments := strings.Split(strings.TrimPrefix(request.URL.Path, "/"), "/")
-	locale := "en"
-	if len(segments) > 0 && IsSupportedLocale(segments[0]) {
-		locale = segments[0]
-	}
-	s.notFound(writer, request, locale)
-}
-
 func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, locale string) {
 	_ = request
 	writer.Header().Set("Cache-Control", "no-store")
@@ -744,7 +735,7 @@ func (s *Server) discoveryURLs() []string {
 	var lessons []string
 	for _, locale := range []string{"en", "id"} {
 		for _, page := range s.deps.Content.Published(locale) {
-			lessons = append(lessons, "https://ayokoding.example/"+locale+"/learn/courses/"+page.Course+"/learning/"+page.Slug)
+			lessons = append(lessons, "https://ayokoding.example/"+locale+"/"+page.Path)
 		}
 	}
 	sort.Strings(lessons)

@@ -13,11 +13,13 @@ import (
 	"github.com/yuin/goldmark/util"
 )
 
-// RenderContext names the page a body renders for: its locale and its
-// locale-relative content slug, the on-disk path without the .md extension.
+// RenderContext names the page a body renders for: its locale, its
+// locale-relative content slug (the on-disk path without the .md extension),
+// and whether the body is a section, whose relative links resolve from its own directory.
 type RenderContext struct {
-	Locale string
-	Slug   string
+	Locale    string
+	Slug      string
+	IsSection bool
 }
 
 // RenderedBody is the sanitized body HTML of one page and its table of contents.
@@ -29,7 +31,7 @@ type RenderedBody struct {
 // RenderPage runs the real page pipeline over one Markdown body: the Hugo shortcodes become component markup
 // first, then the GFM Markdown is converted and sanitized. The loader and the served lesson both use it.
 func RenderPage(source string, context RenderContext) RenderedBody {
-	links := &LinkContext{Locale: context.Locale, Slug: context.Slug}
+	links := &LinkContext{Locale: context.Locale, Slug: context.Slug, IsSection: context.IsSection}
 	var toc []Heading
 	converter := newConverter(
 		util.Prioritized(linkRewriter{context: links}, 100),
@@ -123,7 +125,14 @@ func pagePolicy() *bluemonday.Policy {
 	empty := regexp.MustCompile(`^$`)
 	policy.AllowAttrs("data-callout").Matching(regexp.MustCompile(`^(warning|info|tip)$`)).OnElements("div")
 	policy.AllowAttrs("data-tabs").Matching(regexp.MustCompile(`^[^<>"']{1,200}$`)).OnElements("div")
-	policy.AllowAttrs("data-tab", "data-steps").Matching(empty).OnElements("div")
+	policy.AllowAttrs("data-tab", "data-steps", "data-youtube-embed").Matching(empty).OnElements("div")
+	// The YouTube embed admits one frame shape: a privacy-enhanced embed URL for a valid ID, the fixed title, the allow
+	// list, full-screen permission, and lazy loading. A frame with any other source loses its src.
+	policy.AllowAttrs("src").Matching(regexp.MustCompile(`^https://www\.youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}$`)).OnElements("iframe")
+	policy.AllowAttrs("title").Matching(regexp.MustCompile(`^YouTube video$`)).OnElements("iframe")
+	policy.AllowAttrs("allow").Matching(regexp.MustCompile(`^accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture$`)).OnElements("iframe")
+	policy.AllowAttrs("allowfullscreen").Matching(empty).OnElements("iframe")
+	policy.AllowAttrs("loading").Matching(regexp.MustCompile(`^lazy$`)).OnElements("iframe")
 	policy.AllowAttrs("class").Matching(regexp.MustCompile(`^(mermaid|math-display)$`)).OnElements("div")
 	policy.AllowAttrs("class").Matching(regexp.MustCompile(`^(math-inline|math-display)$`)).OnElements("span")
 	// A task-list checkbox is the only input the pipeline produces: goldmark's task extension writes it inside a list

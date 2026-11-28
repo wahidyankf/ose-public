@@ -116,8 +116,8 @@ func TestTransformShortcodes(t *testing.T) {
 			t.Fatalf("tabs transform misses %q in %q", marker, got)
 		}
 	}
-	got = content.TransformShortcodes("{{< youtube abc123 >}}")
-	if !strings.Contains(got, `<div data-youtube="abc123"></div>`) {
+	got = content.TransformShortcodes("{{< youtube 9h4FwIq4DNE >}}")
+	if !strings.Contains(got, `<div data-youtube-embed>`) || !strings.Contains(got, `/embed/9h4FwIq4DNE`) {
 		t.Fatalf("youtube transform = %q", got)
 	}
 	got = content.TransformShortcodes("{{% steps %}}\n1. Do it\n{{% /steps %}}")

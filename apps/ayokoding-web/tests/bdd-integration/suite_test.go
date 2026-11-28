@@ -18,6 +18,7 @@ import (
 //
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature: *
+// @scenario specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/local-development/local-development.feature: *
@@ -66,6 +67,7 @@ func TestContract(t *testing.T) {
 			registerShellSteps(ctx, world)
 			registerRoutesSteps(ctx, world)
 			registerContentSteps(ctx, world)
+			registerContentTreeSteps(ctx, world)
 			registerCoursesSteps(ctx, world)
 			registerSearchSteps(ctx, world)
 			registerDiscoverySteps(ctx, world)

@@ -291,3 +291,23 @@ func realUnreadableDir() (string, func(), error) {
 	}
 	return dir, cleanup, nil
 }
+
+// realContentDir is the real content root: the repository's default corpus, found from the test directory.
+func realContentDir() string {
+	dir := realWorkingDir()
+	for start := dir; ; {
+		if _, err := os.Stat(filepath.Join(dir, "repo-config.yml")); err == nil {
+			return filepath.Join(dir, filepath.FromSlash(treeContentRel))
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return filepath.Join(start, filepath.FromSlash(treeContentRel))
+		}
+		dir = parent
+	}
+}
+
+// realContentFS is the real content tree the content-tree scenarios read.
+func realContentFS() fs.FS {
+	return os.DirFS(realContentDir())
+}

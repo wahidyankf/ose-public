@@ -305,3 +305,15 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   `evidence/P4-Search/http-12-corrected.txt`. The success line's `<page-link>` is a placeholder for the recorded page
   link, so the substituted run is the pass. This mirrors the P4-Redirects HTTP-06a correction: a recipe needs the same
   oracle check as its implementation before it judges the code.
+- Both apps together (Phase 4 Gate): the old app's dev target and the new app ran at the same time on 3101 and 3102;
+  both answered `/en` with 200 (`evidence/Phase-4-Gate/both-apps-run.txt`). The old app's dev target rewrites
+  `apps/ayokoding-www/next-env.d.ts` and creates `apps/ayokoding-www/AGENTS.md`; both were reverted, and the old-app diff
+  is empty again. Running the dev target in a gate-checked tree needs that revert, or the old-app gate fails.
+- Pre-existing defect, outside this unit: `apps/ayokoding-www/tests/unit/fe-steps/path-order-nav.steps.tsx`, scenario
+  "Focus moves into the path drawer and returns to its control on dismissal", fails its return-focus assertion (line 425)
+  intermittently. Three isolated HIPPO runs (`evidence/Phase-4-Gate/www-path-order-nav-run-{1,2,3}.raw.txt`) gave two
+  failures and one pass with the same code, so it is timing-dependent, not a fixed fault. Hypothesis, not verified: the
+  drawer restores focus in `onCloseAutoFocus` (`mobile-nav.tsx`), which runs when Radix's focus scope unmounts, and the
+  test flushes once with `await act(async () => {})` before asserting, so it races that restore. Diagnosis:
+  `evidence/Phase-4-Gate/www-path-order-nav-diagnosis.txt`. The fix belongs in the old app's test or focus timing, owned
+  under the old-app-unchanged gate; it is not patched here, and it is not retried, slept, or skipped.

@@ -1,0 +1,17 @@
+Both apps run together: both servers were running at the same time, owned by this session.
+old app: ayokoding-www dev target as defined in its project.json (generate-indexes, then next-with-port dev), default port 3101
+new app: ayokoding-web built binary (dist), AYOKODING_WEB_PORT=3102, default configuration, real corpus
+
+Simultaneous checks (curl, status code):
+GET old http://127.0.0.1:3101/en -> 200
+GET new http://127.0.0.1:3102/en -> 200
+GET old http://127.0.0.1:3101/en/learn/courses -> 200
+GET new http://127.0.0.1:3102/en/learn/courses -> 200
+GET old http://127.0.0.1:3101/ -> 308 (root redirect)
+GET new http://127.0.0.1:3102/ -> 308 (root redirect)
+
+Side effect of the old app's dev target (recorded, then reverted):
+- The first and retried dev runs regenerated apps/ayokoding-www/next-env.d.ts (two import lines now point at .next/dev/types) and generated an untracked apps/ayokoding-www/AGENTS.md (Next's agent-rules notice).
+- Both were reverted: next-env.d.ts restored from HEAD, AGENTS.md removed. The old-app diff after the revert is empty (old-app-diff-after-both-apps-run.txt), and apps/ayokoding-www shows no status lines.
+- The first start attempt printed the old app's ready line and then exited with code 1 at a security-upgrade notice from Next (retry was the same command). The retry answered 200 and stayed up for the run.
+- The new app's first start ran from the session's root directory and could not find its corpus; it was restarted from the worktree root (the corpus default is relative to the working directory).

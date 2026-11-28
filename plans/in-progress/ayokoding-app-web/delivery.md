@@ -1063,10 +1063,13 @@ Gate inputs, in the DAG order: `P4-Tree`, `P4-Redirects`, `P4-Search`.
 ':(exclude)apps/ayokoding-www/content'` is empty). Content-only changes under `apps/ayokoding-www/content` are allowed
       and are reported separately. Note: the stat is empty (`evidence/Phase-4-Gate/old-app-diff-stat.txt`, base
       `de721fcdc`); the content-only diff is empty too.
-- [ ] [AI] Confirm both apps run together. Note: NOT CONFIRMED. The new app ran as an owned service on 3102 (HTTP-12 and the
-      gap report); the old app's server was not started, and `ayokoding-www:test:quick` fails one unit test (`path-order-nav.steps.tsx`,
-      focus after dismissal) in `evidence/Phase-4-Gate/both-apps-www-test-quick.raw.txt`. The old app has no change on
-      this branch and no dependency on the new app, so the failure is not from this unit; it is a blocker for the owner.
+- [x] [AI] Confirm both apps run together. Note: both were running at the same time: the old app's dev target (port
+      3101, `/en` 200) and the new app (port 3102, `/en` 200), then both stopped. Evidence: `evidence/Phase-4-Gate/both-apps-run.txt`.
+      The old app's dev run regenerated `next-env.d.ts` and created `AGENTS.md`; both were reverted, and the old-app diff is
+      empty again (`old-app-diff-after-both-apps-run.txt`). Separately, `ayokoding-www:test:quick` fails one unit test
+      (`path-order-nav.steps.tsx`, focus after dismissal). Three isolated runs gave 2 fail and 1 pass, so it is an
+      intermittent pre-existing defect outside this unit; the diagnosis is in `evidence/Phase-4-Gate/www-path-order-nav-diagnosis.txt`.
+      Not fixed here (the old-app-unchanged gate binds); recorded in learnings.md for the owner.
 
 > **Pause Safety:** Every authored page and redirect resolves on `main`; discovery and entry pages are
 > next. Resume from the gap report and the branch inventory.

@@ -1,0 +1,14 @@
+www path-order-nav diagnosis (diagnostics only; no code or test change)
+Defect: apps/ayokoding-www tests/unit/fe-steps/path-order-nav.steps.tsx, scenario 'Focus moves into the path drawer and returns to its control on dismissal', step 'focus moves into the drawer and returns to the control when the drawer is dismissed'.
+Failing assertion: line 425, expect(document.activeElement).toBe(trigger) after Escape (the focus-in assertion at line 422 passes).
+Single-file isolation: npm exec nx -- run ayokoding-www:test:unit --skip-nx-cache -- tests/unit/fe-steps/path-order-nav.steps.tsx, one HIPPO job per run (standard tier, ephemeral).
+
+run 1: FAIL. Tests 1 failed | 25 passed (26). Assertion: focus on body, not trigger (run-1 raw output: www-path-order-nav-run-1.raw.txt)
+run 2: PASS. Tests 26 passed (26). Exit 1 only from the single-file coverage thresholds (lines 8.47 percent against 99; not a test failure)
+run 3: FAIL. Tests 1 failed | 25 passed (26). Same assertion (www-path-order-nav-run-3.raw.txt)
+
+Classification: intermittent, not deterministic (2 of 3 isolated runs fail the same assertion; one passes). Same test file, same code, no changes between runs.
+
+Root-cause hypothesis (not verified): the drawer restores focus in onCloseAutoFocus (apps/ayokoding-www/src/features/app-shell/shell/mobile-nav.tsx line 138-140), which calls lastTriggerRef.current.focus(). Radix runs the close-focus step when the FocusScope unmounts, which is scheduled after the Escape keydown and may run on a later timer. The test flushes once with await act(async () => {}) before asserting, so the assertion races the restore. Where it passes, the timer has run first. A timing-dependent focus restore fits both the intermittent result and the focus-in assertion passing.
+Verification of the hypothesis needs a test change (flush the timer, or wait for the focus to change), which is out of scope here: the old-app-unchanged gate binds, so nothing is patched in this unit.
+Status: pre-existing defect outside P4-Search. Repo rule: a flaky test is a defect to fix at its root cause, never retried, slept, skipped, or quarantined.

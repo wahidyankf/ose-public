@@ -164,3 +164,30 @@ func TestSpecificRouteWinsOverTheGenericRoute(t *testing.T) {
 		t.Fatalf("GET /en/tools/guide status = %d, want the generic route to serve the page", guide.Code)
 	}
 }
+
+// TestGenericPageRendersNoProgressControl locks that a page outside a course renders no progress control, because its
+// progress keys would be empty. A lesson's progress control names its course and slug.
+func TestGenericPageRendersNoProgressControl(t *testing.T) {
+	handler := treeRouteHandler(t, treeRouteCorpus())
+	recorder := request(t, handler, http.MethodGet, "/en/tools/guide")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("GET /en/tools/guide status = %d, want 200", recorder.Code)
+	}
+	body := recorder.Body.String()
+	if strings.Contains(body, "data-progress-region") || strings.Contains(body, `data-page="/`) {
+		t.Fatal("a generic page renders a progress control with empty keys")
+	}
+}
+
+// TestNestedLessonRendersItsCourseAndSlugInProgressKeys locks that a nested lesson's progress control names its course
+// and its full slug.
+func TestNestedLessonRendersItsCourseAndSlugInProgressKeys(t *testing.T) {
+	handler := treeRouteHandler(t, treeRouteCorpus())
+	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/capstone/project")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("GET nested lesson status = %d, want 200", recorder.Code)
+	}
+	if !strings.Contains(recorder.Body.String(), `data-page="go-basics/capstone/project"`) {
+		t.Fatal("a nested lesson progress control lacks its course and slug")
+	}
+}

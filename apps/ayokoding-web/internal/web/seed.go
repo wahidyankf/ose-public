@@ -90,7 +90,7 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 			{Title: "Halo Dunia", Section: "Go Basics", Excerpt: "program pertama", URL: "/id/learn/courses/go-basics/learning/hello-world", Locale: "id", Kind: "lesson", Body: "halo dunia program pertama"},
 		}),
 		Benchmark: mustSharedBenchmark(),
-		Redirects: map[string]string{"/en/old-guide": "/en/learn/courses/go-basics/learning/hello-world"},
+		Redirects: fixtureRedirects(fixture),
 	}
 	calculatorDataset, calculatorMatrix := mustSharedCalculator()
 	deps.Calculator = calculatorDataset
@@ -100,6 +100,16 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 		return deps
 	}
 	return deps
+}
+
+// fixtureRedirects is the one fixture-only old address (tech-docs/006 G2). Only a
+// selected fixture serves it; the default corpus answers through the ordered
+// table in redirects.go alone, so the canned map never reaches production.
+func fixtureRedirects(fixture string) map[string]string {
+	if fixture == "" {
+		return nil
+	}
+	return map[string]string{"/en/old-guide": "/en/learn/courses/go-basics/learning/hello-world"}
 }
 
 // SeedDeps builds the Deps a configuration serves. A selected fixture serves

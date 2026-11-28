@@ -62,8 +62,9 @@ owners; it runs no browser or server here.
 - `internal/parity` — parity inventory and gap report logic; reads only through an injected host.
 - `internal/web` — router, config, templates, fixture seed. The ordered redirect table is `redirects.go`; its drift test
   `redirects_drift_test.go` compares every rule with `testdata/www-redirects.json`; `redirect_chain.go` follows a chain.
-- `internal/content`, `internal/coursepaths`, `internal/search`,
-  `internal/tools/benchmark`, `internal/tools/calculator` — domain doubles.
+- `internal/content`, `internal/coursepaths`, `internal/tools/benchmark`, `internal/tools/calculator` — domain doubles.
+- `internal/search` — the locale-scoped index. `build.go` `Build` indexes the content tree at startup, with the two tool
+  pages in each locale; `search.go` answers the queries.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.
 - `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.
 - `assets/js` — browser progress stubs (Vitest wiring lands in P2).

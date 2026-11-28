@@ -9,7 +9,7 @@ import (
 // TestSearchMatchesForwardPrefixes locks the forward-prefix token contract:
 // a partial leading token still reaches its entry.
 func TestSearchMatchesForwardPrefixes(t *testing.T) {
-	index := search.NewFakeIndex([]search.Entry{
+	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first program", URL: "/en/learn/go-basics/hello-world", Locale: "en", Kind: "lesson", Body: "print hello"},
 	})
 	for _, query := range []string{"hel", "hell", "hello", "wor"} {
@@ -25,7 +25,7 @@ func TestSearchMatchesForwardPrefixes(t *testing.T) {
 // TestSearchResultCarriesExcerpt locks the result card contract every result
 // needs for its title/section/excerpt rendering.
 func TestSearchResultCarriesExcerpt(t *testing.T) {
-	index := search.NewFakeIndex([]search.Entry{
+	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first program", URL: "/en/learn/go-basics/hello-world", Locale: "en", Kind: "lesson", Body: "print hello"},
 	})
 	results := index.Search("hello", "en", 20)
@@ -45,7 +45,7 @@ func TestSearchLimitBoundaries(t *testing.T) {
 		{Title: "Hello One", Section: "S", Excerpt: "e", URL: "/en/1", Locale: "en", Kind: "lesson", Body: "hello one"},
 		{Title: "Hello Two", Section: "S", Excerpt: "e", URL: "/en/2", Locale: "en", Kind: "lesson", Body: "hello two"},
 	}
-	index := search.NewFakeIndex(entries)
+	index := search.NewIndex(entries)
 	if results := index.Search("hello", "en", 0); len(results) != 2 {
 		t.Fatalf("zero limit results = %d, want default window with 2", len(results))
 	}

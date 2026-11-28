@@ -1,7 +1,6 @@
 package search
 
 import (
-	"sort"
 	"strings"
 )
 
@@ -19,20 +18,35 @@ type Entry struct {
 	Body    string
 }
 
-// FakeIndex is the P1H in-memory search double. P2 replaces prefix matching
-// with the ported FlexSearch-parity vectors; the method set stays.
-type FakeIndex struct {
-	entries []Entry
+// Index answers locale-scoped queries over its entries. Each entry's tokens are computed once, when the index is built,
+// so a query tokenizes only its own terms. Build fills the index from the content tree.
+type Index struct {
+	entries []indexed
 }
 
-// NewFakeIndex seeds the in-memory double.
-func NewFakeIndex(entries []Entry) *FakeIndex {
-	return &FakeIndex{entries: entries}
+// indexed is an entry with its title and body tokens.
+type indexed struct {
+	entry       Entry
+	titleTokens []string
+	bodyTokens  []string
+}
+
+// NewIndex indexes the given entries as they are.
+func NewIndex(entries []Entry) *Index {
+	index := &Index{entries: make([]indexed, 0, len(entries))}
+	for _, entry := range entries {
+		index.entries = append(index.entries, indexed{
+			entry:       entry,
+			titleTokens: tokenize(entry.Title),
+			bodyTokens:  tokenize(entry.Body + " " + entry.Section),
+		})
+	}
+	return index
 }
 
 // Search returns locale-scoped forward-prefix matches, titles before bodies,
 // de-duplicated, capped to limit (default 20, hard cap 50).
-func (x *FakeIndex) Search(query, locale string, limit int) []Entry {
+func (x *Index) Search(query, locale string, limit int) []Entry {
 	if limit <= 0 {
 		limit = 20
 	}
@@ -45,20 +59,20 @@ func (x *FakeIndex) Search(query, locale string, limit int) []Entry {
 	}
 	var titles, bodies []Entry
 	seen := map[string]bool{}
-	for _, entry := range x.entries {
-		if entry.Locale != locale {
+	for _, item := range x.entries {
+		if item.entry.Locale != locale {
 			continue
 		}
-		if seen[entry.URL] {
+		if seen[item.entry.URL] {
 			continue
 		}
-		switch matchEntry(entry, terms) {
+		switch matchEntry(item, terms) {
 		case matchTitle:
-			seen[entry.URL] = true
-			titles = append(titles, entry)
+			seen[item.entry.URL] = true
+			titles = append(titles, item.entry)
 		case matchBody:
-			seen[entry.URL] = true
-			bodies = append(bodies, entry)
+			seen[item.entry.URL] = true
+			bodies = append(bodies, item.entry)
 		case matchNone:
 		}
 	}
@@ -77,40 +91,30 @@ const (
 	matchBody
 )
 
-// matchEntry reports a forward-prefix token hit, preferring titles.
-func matchEntry(entry Entry, terms []string) matchKind {
-	titleTokens := tokenize(entry.Title)
-	bodyTokens := tokenize(entry.Body + " " + entry.Section)
+// matchEntry reports whether every query term hits the entry's title or body by forward prefix, and whether a term
+// hits its title, which ranks the entry first.
+func matchEntry(item indexed, terms []string) matchKind {
 	for _, term := range terms {
-		titleHit := false
-		for _, token := range titleTokens {
-			if strings.HasPrefix(token, term) {
-				titleHit = true
-				break
-			}
-		}
-		if titleHit {
-			continue
-		}
-		bodyHit := false
-		for _, token := range bodyTokens {
-			if strings.HasPrefix(token, term) {
-				bodyHit = true
-				break
-			}
-		}
-		if !bodyHit {
+		if !hasPrefixToken(item.titleTokens, term) && !hasPrefixToken(item.bodyTokens, term) {
 			return matchNone
 		}
 	}
 	for _, term := range terms {
-		for _, token := range titleTokens {
-			if strings.HasPrefix(token, term) {
-				return matchTitle
-			}
+		if hasPrefixToken(item.titleTokens, term) {
+			return matchTitle
 		}
 	}
 	return matchBody
+}
+
+// hasPrefixToken reports whether any token starts with the term.
+func hasPrefixToken(tokens []string, term string) bool {
+	for _, token := range tokens {
+		if strings.HasPrefix(token, term) {
+			return true
+		}
+	}
+	return false
 }
 
 // tokenize lowercases words for prefix comparison.
@@ -122,6 +126,5 @@ func tokenize(text string) []string {
 			tokens = append(tokens, trimmed)
 		}
 	}
-	sort.Strings(tokens)
 	return tokens
 }

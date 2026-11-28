@@ -145,3 +145,22 @@ Then("focus returns to the control that opened it", async ({ page }) => {
   expect(stateFor(page).focus).toBe("search-opener");
   expect(bodyOf(page)).toContain("data-search-dialog");
 });
+
+// The witness page is checked in, so the real-corpus start serves it; its title word is the search term.
+// The witness word and page are recorded in evidence/P4-Search (c1-start.txt).
+const realOnlyTerm = "absinthe";
+const realOnlyPageHref =
+  'href="/en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe"';
+
+Given("a page exists in the real corpus and in no fixture", async () => {
+  // The real-corpus start serves the checked-in witness page; the fixture config never selects this scenario.
+});
+
+When("a reader searches for a term from that page", async ({ page }) => {
+  await fetchText(page, `/htmx/search?q=${realOnlyTerm}`, { headers: { "HX-Request": "true" } });
+});
+
+Then("the search fragment lists that page", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain(realOnlyPageHref);
+});

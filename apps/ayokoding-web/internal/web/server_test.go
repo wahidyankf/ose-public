@@ -735,7 +735,7 @@ func TestSearchFragment(t *testing.T) {
 		t.Fatalf("search status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	if !strings.Contains(body, "Hello World") || !strings.Contains(body, "first program") {
+	if !strings.Contains(body, "Hello World") || !strings.Contains(body, "First program") {
 		t.Fatalf("search misses title or excerpt, got %q", body)
 	}
 	empty := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/search?q=%20%20")

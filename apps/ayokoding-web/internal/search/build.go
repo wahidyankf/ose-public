@@ -1,0 +1,90 @@
+package search
+
+import (
+	"html"
+	"regexp"
+	"strings"
+	"unicode/utf8"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+)
+
+// bodyClip bounds the indexed text of one page to its opening 2000 characters, as the previous site's pre-built index
+// does, so a long lesson costs a bounded amount of memory.
+const bodyClip = 2000
+
+// excerptClip bounds an excerpt that falls back to the opening text of a page.
+const excerptClip = 150
+
+// toolLocales are the locales the two tool pages are served in. The tool pages have no markdown source, so their
+// entries are static.
+var toolLocales = []string{"en", "id"}
+
+var (
+	tagPattern   = regexp.MustCompile(`<[^>]*>`)
+	spacePattern = regexp.MustCompile(`\s+`)
+)
+
+// Build indexes the searchable pages of the content tree and the static tool entries of every locale. A lesson's
+// section path is its course title, looked up in courseTitles, or else the page's section title. A page's body is its
+// plain text, clipped to its opening characters. The excerpt is the page description, or else its opening text.
+func Build(pages []content.Page, courseTitles map[string]string) *Index {
+	entries := make([]Entry, 0, len(pages)+2*len(toolLocales))
+	for _, page := range pages {
+		entries = append(entries, pageEntry(page, courseTitles))
+	}
+	return NewIndex(append(entries, toolEntries()...))
+}
+
+// pageEntry turns one tree page into its index entry.
+func pageEntry(page content.Page, courseTitles map[string]string) Entry {
+	text := plainText(page.BodyHTML)
+	section := page.SectionTitle
+	kind := "page"
+	if page.Course != "" {
+		kind = "lesson"
+		if title, ok := courseTitles[page.Course]; ok {
+			section = title
+		}
+	}
+	excerpt := page.Description
+	if excerpt == "" {
+		excerpt = clip(text, excerptClip)
+	}
+	return Entry{
+		Title:   page.Title,
+		Section: section,
+		Excerpt: excerpt,
+		URL:     "/" + page.Locale + "/" + page.Path,
+		Locale:  page.Locale,
+		Kind:    kind,
+		Body:    clip(text, bodyClip),
+	}
+}
+
+// toolEntries are the two interactive tool pages, in every locale they are served in.
+func toolEntries() []Entry {
+	var entries []Entry
+	for _, locale := range toolLocales {
+		entries = append(entries,
+			Entry{Title: "AI Benchmark", Section: "Tools", Excerpt: "compare models", URL: "/" + locale + "/tools/ai-benchmark", Locale: locale, Kind: "tool", Body: "benchmark compare models"},
+			Entry{Title: "Cost Calculator", Section: "Tools", Excerpt: "living costs", URL: "/" + locale + "/tools/cost-of-living-calculator", Locale: locale, Kind: "tool", Body: "calculator living costs savings"},
+		)
+	}
+	return entries
+}
+
+// plainText strips the markup of a rendered body, decodes its entities, and collapses its whitespace. Each tag becomes
+// a space, so two words that sit either side of a tag stay two words.
+func plainText(markup string) string {
+	text := html.UnescapeString(tagPattern.ReplaceAllString(markup, " "))
+	return strings.TrimSpace(spacePattern.ReplaceAllString(text, " "))
+}
+
+// clip returns the first limit characters of text.
+func clip(text string, limit int) string {
+	if utf8.RuneCountInString(text) <= limit {
+		return text
+	}
+	return string([]rune(text)[:limit])
+}

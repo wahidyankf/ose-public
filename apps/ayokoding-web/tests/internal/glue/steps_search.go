@@ -63,7 +63,7 @@ func (w *World) StepResultsLinkOnlyLocaleSPublishedContent() error {
 }
 
 func (w *World) StepEachResultShowsTitleSectionPathMatchingExcerpt() error {
-	for _, marker := range []string{"Hello World", "Go Basics", "first program"} {
+	for _, marker := range []string{"Hello World", "Go Basics", "First program"} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}

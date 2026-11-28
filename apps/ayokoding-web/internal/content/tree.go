@@ -46,6 +46,25 @@ func (s *FakeStore) Children(locale, path string) []Node {
 	return children
 }
 
+// Searchable lists the pages the search index reads: every visible page of every locale that is not a section, in
+// locale and route order. Drafts stay out unless ShowDrafts is set.
+func (s *FakeStore) Searchable() []Page {
+	var pages []Page
+	for _, node := range s.pages {
+		if node.IsSection || (node.Draft && !s.showDrafts) {
+			continue
+		}
+		pages = append(pages, node)
+	}
+	sort.SliceStable(pages, func(i, j int) bool {
+		if pages[i].Locale != pages[j].Locale {
+			return pages[i].Locale < pages[j].Locale
+		}
+		return pages[i].Path < pages[j].Path
+	})
+	return pages
+}
+
 // parentPath returns the route path one level above a canonical path; a top-level path has the locale home as parent.
 func parentPath(path string) string {
 	if index := strings.LastIndex(path, "/"); index >= 0 {

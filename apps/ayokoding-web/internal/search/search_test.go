@@ -6,8 +6,8 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
 )
 
-func fixtureIndex() *search.FakeIndex {
-	return search.NewFakeIndex([]search.Entry{
+func fixtureIndex() *search.Index {
+	return search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first program", URL: "/en/learn/go-basics/hello-world", Locale: "en", Kind: "lesson", Body: "print hello"},
 		{Title: "Halo Dunia", Section: "Go Basics", Excerpt: "program pertama", URL: "/id/learn/go-basics/hello-world", Locale: "id", Kind: "lesson", Body: "cetak halo"},
 		{Title: "AI Benchmark", Section: "Tools", Excerpt: "compare models", URL: "/en/tools/ai-benchmark", Locale: "en", Kind: "tool", Body: "benchmark models compare"},
@@ -84,7 +84,7 @@ func TestSearchMergesTitleBeforeBody(t *testing.T) {
 }
 
 func TestSearchDeduplicatesByURL(t *testing.T) {
-	index := search.NewFakeIndex([]search.Entry{
+	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first", URL: "/en/a", Locale: "en", Kind: "lesson", Body: "hello"},
 		{Title: "Hello World Copy", Section: "Go Basics", Excerpt: "second", URL: "/en/a", Locale: "en", Kind: "lesson", Body: "hello again"},
 	})
@@ -94,7 +94,7 @@ func TestSearchDeduplicatesByURL(t *testing.T) {
 }
 
 func TestSearchTruncatesToLimit(t *testing.T) {
-	index := search.NewFakeIndex([]search.Entry{
+	index := search.NewIndex([]search.Entry{
 		{Title: "Hello One", Section: "S", Excerpt: "e", URL: "/en/1", Locale: "en", Kind: "lesson", Body: "hello one"},
 		{Title: "Hello Two", Section: "S", Excerpt: "e", URL: "/en/2", Locale: "en", Kind: "lesson", Body: "hello two"},
 		{Title: "Hello Three", Section: "S", Excerpt: "e", URL: "/en/3", Locale: "en", Kind: "lesson", Body: "hello three"},

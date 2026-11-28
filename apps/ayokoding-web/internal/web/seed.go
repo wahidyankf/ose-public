@@ -82,19 +82,13 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 			},
 			[]string{"broken-manifest.json"},
 		),
-		Index: search.NewFakeIndex([]search.Entry{
-			{Title: "Hello World", Section: "Go Basics", Excerpt: "first program", URL: "/en/learn/courses/go-basics/learning/hello-world", Locale: "en", Kind: "lesson", Body: "hello world first program"},
-			{Title: "Setup", Section: "Go Basics", Excerpt: "prepare tools", URL: "/en/learn/courses/go-basics/learning/setup", Locale: "en", Kind: "lesson", Body: "setup prepare tools"},
-			{Title: "AI Benchmark", Section: "Tools", Excerpt: "compare models", URL: "/en/tools/ai-benchmark", Locale: "en", Kind: "tool", Body: "benchmark compare models"},
-			{Title: "Cost Calculator", Section: "Tools", Excerpt: "living costs", URL: "/en/tools/cost-of-living-calculator", Locale: "en", Kind: "tool", Body: "calculator living costs savings"},
-			{Title: "Halo Dunia", Section: "Go Basics", Excerpt: "program pertama", URL: "/id/learn/courses/go-basics/learning/hello-world", Locale: "id", Kind: "lesson", Body: "halo dunia program pertama"},
-		}),
 		Benchmark: mustSharedBenchmark(),
 		Redirects: fixtureRedirects(fixture),
 	}
 	calculatorDataset, calculatorMatrix := mustSharedCalculator()
 	deps.Calculator = calculatorDataset
 	deps.Matrix = calculatorMatrix
+	deps.Index = search.Build(canned.Searchable(), courseTitles(deps.Paths))
 	if empty {
 		deps.CatalogErr = errUnavailableCatalog
 		return deps
@@ -204,7 +198,17 @@ func overlayFiles(fallback Deps, sources Sources, contentDir, manifestsDir strin
 	}
 	diagnostics := append(manifests.Diagnostics(), malformed...)
 	fallback.Paths = coursepaths.NewFakeStore(manifests.Paths(), courses, diagnostics)
+	fallback.Index = search.Build(store.Searchable(), courseTitles(fallback.Paths))
 	return fallback, nil
+}
+
+// courseTitles names each course by its identifier. The search index shows a lesson under its course title.
+func courseTitles(paths *coursepaths.FakeStore) map[string]string {
+	titles := map[string]string{}
+	for _, course := range paths.Courses() {
+		titles[course.ID] = course.Title
+	}
+	return titles
 }
 
 // supportedLocaleList lists the served locales in stable order.

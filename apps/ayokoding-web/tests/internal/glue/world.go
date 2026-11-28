@@ -60,6 +60,8 @@ type World struct {
 	// local-dev journey state.
 	flagPort string
 	hashes   map[string]string
+	// content-tree journey state.
+	tree treeState
 	// realCorpus marks a default-corpus scenario that launches with no fixture.
 	realCorpus bool
 	// exitCode and exitStderr keep a refused launch for its Then step.

@@ -94,6 +94,8 @@
         "{projectRoot}/scripts/coverage-gate.sh",
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
+        "{projectRoot}/internal/**/testdata/**/*",
+        "{workspaceRoot}/apps/ayokoding-www/src/redirects/**/*",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature"
       ],
@@ -182,6 +184,8 @@
         "{projectRoot}/scripts/**/*",
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
+        "{projectRoot}/internal/**/testdata/**/*",
+        "{workspaceRoot}/apps/ayokoding-www/src/redirects/**/*",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature",
         "{projectRoot}/assets/js/**/*",

@@ -38,6 +38,7 @@ var RehomedCourseSlugs = []string{
 	"just-enough-lua",
 	"just-enough-nvim",
 	"just-enough-python",
+	"just-enough-typescript",
 	"networking-essentials",
 	"object-oriented-design-and-patterns",
 	"object-oriented-programming-essentials",
@@ -134,16 +135,18 @@ func contentNamespaceRules() []redirectRule {
 }
 
 // learnReorgRules preserves the historical within-/en/learn/ renames in file
-// order; the three by-example parent pages are temporary (307).
+// order. The three by-example parent pages are permanent here (308, D14): the
+// www modules declare them temporary, and the drift test allowlists exactly
+// that difference.
 func learnReorgRules() []redirectRule {
 	return []redirectRule{
-		{source: "/en/learn/software-engineering/software-architecture/by-example", destination: "/en/learn/software-engineering/software-architecture/by-example/overview", permanent: false},
-		{source: "/en/learn/software-engineering/system-design/by-example", destination: "/en/learn/software-engineering/system-design/by-example/overview", permanent: false},
+		{source: "/en/learn/software-engineering/software-architecture/by-example", destination: "/en/learn/software-engineering/software-architecture/by-example/overview", permanent: true},
+		{source: "/en/learn/software-engineering/system-design/by-example", destination: "/en/learn/software-engineering/system-design/by-example/overview", permanent: true},
 		{source: "/en/learn/software-engineering/software-architecture/cases/:path*", destination: "/en/learn/software-engineering/software-architecture/by-example/cases/:path*", permanent: true},
 		{source: "/en/learn/software-engineering/system-design/cases/:path*", destination: "/en/learn/software-engineering/system-design/by-example/cases/:path*", permanent: true},
 		{source: "/en/learn/software-engineering/infrastructure/concepts/how-to/:path*", destination: "/en/learn/software-engineering/infrastructure/by-example/:path*", permanent: true},
 		{source: "/en/learn/software-engineering/infrastructure/concepts/:path*", destination: "/en/learn/software-engineering/infrastructure/by-concept/:path*", permanent: true},
-		{source: "/en/learn/information-security/by-example", destination: "/en/learn/information-security/by-example/foundations", permanent: false},
+		{source: "/en/learn/information-security/by-example", destination: "/en/learn/information-security/by-example/foundations", permanent: true},
 		{source: "/en/learn/information-security/concepts/explanation/:path*", destination: "/en/learn/information-security/by-concept/:path*", permanent: true},
 		{source: "/en/learn/information-security/foundations/by-example/:path*", destination: "/en/learn/information-security/by-example/foundations/:path*", permanent: true},
 		{source: "/en/learn/information-security/foundations/:path*", destination: "/en/learn/information-security/by-concept/:path*", permanent: true},

@@ -45,14 +45,31 @@ func TestOrderedRedirectContentNamespaceStripsC(t *testing.T) {
 	}
 }
 
-func TestOrderedRedirectLearnReorgTemporaryUses307(t *testing.T) {
+// TestOrderedRedirectByExampleParentsAnswer308 pins D14: the three by-example
+// parents, once temporary in the www modules, answer 308 and keep the query.
+func TestOrderedRedirectByExampleParentsAnswer308(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
-	code, location := redirectTarget(t, handler, "/en/learn/software-engineering/software-architecture/by-example")
-	if code != http.StatusTemporaryRedirect {
-		t.Fatalf("learn-reorg temporary status = %d, want 307", code)
-	}
-	if location != "/en/learn/software-engineering/software-architecture/by-example/overview" {
-		t.Fatalf("learn-reorg Location = %q", location)
+	for _, tt := range []struct{ source, location string }{
+		{
+			source:   "/en/learn/software-engineering/software-architecture/by-example",
+			location: "/en/learn/software-engineering/software-architecture/by-example/overview",
+		},
+		{
+			source:   "/en/learn/software-engineering/system-design/by-example",
+			location: "/en/learn/software-engineering/system-design/by-example/overview",
+		},
+		{
+			source:   "/en/learn/information-security/by-example?from=nav",
+			location: "/en/learn/information-security/by-example/foundations?from=nav",
+		},
+	} {
+		code, location := redirectTarget(t, handler, tt.source)
+		if code != http.StatusPermanentRedirect {
+			t.Fatalf("by-example parent %s status = %d, want 308", tt.source, code)
+		}
+		if location != tt.location {
+			t.Fatalf("by-example parent %s Location = %q, want %q", tt.source, location, tt.location)
+		}
 	}
 }
 

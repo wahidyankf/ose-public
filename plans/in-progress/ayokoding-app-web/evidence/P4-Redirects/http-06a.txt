@@ -1,17 +1,16 @@
-HTTP-06a Permanent by-example redirect status and target (service on localhost:3102, default configuration)
-GET /en/learn/information-security/by-example
+HTTP-06a Permanent by-example redirect status and target (owned service on localhost:3102, default configuration, real corpus), rerun after the recipe correction
+GET /en/learn/information-security/by-example (success: 308 and expected Location)
 308 /en/learn/information-security/by-example/foundations
 curl exit=0
-GET /en/learn/software-engineering/software-architecture/by-example
+GET /en/learn/software-engineering/software-architecture/by-example (success: 308 and expected Location)
 308 /en/learn/software-engineering/software-architecture/by-example/overview
 curl exit=0
-GET /en/learn/software-engineering/system-design/by-example
+GET /en/learn/software-engineering/system-design/by-example (success: 308 and expected Location)
 308 /en/learn/software-engineering/system-design/by-example/overview
 curl exit=0
-Failure line: not-a-real-parity-page must print 404
-308
+GET /en/learn/information-security/by-example/not-a-real-parity-page (failure check, first response: 308 to legacy)
+308 /en/learn/legacy/information-security/by-example/not-a-real-parity-page
 curl exit=0
-Follow probe for the failure address (same service, same run):
-rtk curl -sS -L -o /dev/null -w '%{http_code} %{url_effective} hops=%{num_redirects}' http://localhost:3102/en/learn/information-security/by-example/not-a-real-parity-page
-404 http://localhost:3102/en/learn/legacy/information-security/by-example/not-a-real-parity-page hops=1
-The first response is 308 to the legacy address. The www oracle has the same catch-all for every domain child (apps/ayokoding-www/src/redirects/learn-three-bucket.ts, sources /en/learn/<domain>/:path*), so the failure line's 404 at the first response is not reachable without diverging from the export. Result recorded, not hidden: the HTTP-06a item is not ticked.
+GET /en/learn/information-security/by-example/not-a-real-parity-page followed with --max-redirs 5 (must print 404 1)
+404 1
+curl exit=0

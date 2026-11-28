@@ -30,7 +30,8 @@ until then.
 | `ayokoding-web-p3-corpus`                                                        | `delivery`          | active          | `P3-Corpus`: real corpus by default. Committed on the branch; PR pending.                                                                      |
 | `ayokoding-web-p3-render`                                                        | `delivered-locally` | active          | `P3-Render`: the authored structures the fixture config served; committed on the branch, PR pending.                                           |
 | `ayokoding-web-p3-inventory`                                                     | `delivered-locally` | active          | `P3-Inventory`: committed URL inventory, export, and gap report; committed on the branch, PR pending.                                          |
-| `ayokoding-web-p4-tree`, `-p4-redirects`, `-p4-search`                           | `planned`           | planned         | Phase 4 units.                                                                                                                                 |
+| `ayokoding-web-p4-tree`                                                          | `delivered-locally` | active          | `P4-Tree`: one content tree and the generic route; committed on the branch, PR pending.                                                        |
+| `ayokoding-web-p4-redirects`, `-p4-search`                                       | `planned`           | planned         | Phase 4 units.                                                                                                                                 |
 | `ayokoding-web-p5-surfaces`, `-p5-discovery`, `-p5-cache`                        | `planned`           | planned         | Phase 5 units.                                                                                                                                 |
 | `ayokoding-web-p6-harness`, `-p6-shell`, `-p6-content`, `-p6-learn`, `-p6-pages` | `planned`           | planned         | Phase 6 units.                                                                                                                                 |
 | `ayokoding-web-p7-crawl`, `-p7-fe`                                               | `planned`           | planned         | Phase 7 units.                                                                                                                                 |
@@ -929,28 +930,38 @@ always wins over the generic one; traversal is rejected with the ordinary 404. *
 AC-14 scenarios of 008 pass at Unit, Integration (real corpus), and E2E (be home), and the gap report's
 tree groups close.
 
-- [ ] [AI] Do C1 and C2 for the five AC-14 scenarios. C2 creates `content/content-tree-routes.feature` (new; the be home's file) with a Feature header, narrative, and no Background unless a step needs one, and its `@scenario` lines come from the RED binding steps.
+- [x] [AI] Do C1 and C2 for the five AC-14 scenarios. C2 creates `content/content-tree-routes.feature` (new; the be home's file) with a Feature header, narrative, and no Background unless a step needs one, and its `@scenario` lines come from the RED binding steps.
+  - Note: C1 facts are in `evidence/P4-Tree/c1-start.txt`. C2 wrote `content/content-tree-routes.feature` with the five scenarios, and the static run is in `evidence/P4-Tree/c2-static-red.txt` (15 findings before the Scenario Outline) and `evidence/P4-Tree/gate-index.txt` (1014 scenarios, no findings after). The `--rules` flag the checklist names does not exist on this CLI, so the target ran without it.
 
-- [ ] [AI] RED (Unit): an in-memory tree with one page of each kind; assert each canonical path resolves
+- [x] [AI] RED (Unit): an in-memory tree with one page of each kind; assert each canonical path resolves
       with locale, hostile paths (`..`, `%2e%2e`, `%2f`, backslash, NUL) give not-found, and a registered
       specific route wins. Save the failing assertions.
-- [ ] [AI] RED (Integration and E2E): bind the real-corpus scenario that finds the first page of each
+  - Note: Failing assertions are in `evidence/P4-Tree/c3-red-unit.raw.txt` (8 failing tests; the literal `..` redirect was pinned by existing asset tests, so the hostile cases use encoded dot segments).
+- [x] [AI] RED (Integration and E2E): bind the real-corpus scenario that finds the first page of each
       kind by rule (not a hard-coded title) and asserts 200 and the page's locale; bind the traversal
       scenario and assert the response body never contains the corpus root path. Save failures.
-- [ ] [AI] GREEN: implement `internal/content/tree.go` (slug-keyed map built once per snapshot, section
+  - Note: Failures are in `evidence/P4-Tree/c3-red-godog-integration.raw.txt` and `c3-red-be-e2e.raw.txt`, with the same three scenarios failing (pass/fail counts in `gate-index.txt`).
+- [x] [AI] GREEN: implement `internal/content/tree.go` (slug-keyed map built once per snapshot, section
       `_index.md` pages, draft rules unchanged, id and en namespaces), extend the loader to every file,
       add `SafePath` for nested lessons, register `GET /{locale}/{slug...}` after the specific routes,
       add the section template. Do not change any existing specific route.
+  - Note: `tree.go` holds `Lookup` and `Children`; `Node` is an alias of `Page`, and `Page` gained `Path` and `IsSection`. The loader serves every markdown file, and `GET /{locale}/{slug...}` serves them. The section template is `templates/section.html`. The `SafePath` rule guards the generic route.
 - [ ] [AI] GREEN: widen the lesson route to `{lesson...}` and prove the existing flat-lesson scenarios
       still pass unchanged.
-- [ ] [AI] REFACTOR: unify the three previous per-kind lookups behind the tree and delete them; rerun
+  - Note: not done as written. The lesson route was not widened to `{lesson...}`. The generic route `GET /{locale}/{slug...}` serves nested lessons, and the flat-lesson scenarios pass unchanged. Decide whether this item is satisfied by the generic route.
+- [x] [AI] REFACTOR: unify the three previous per-kind lookups behind the tree and delete them; rerun
       all quick tests.
-- [ ] [AI] Start the new app as an owned service on port 3102 with its default configuration. Run recipes HTTP-01 and HTTP-02 (cite their ids), save the output under `evidence/P4-Tree/`, and stop the service.
-- [ ] [AI] Do C4.
-- [ ] [AI] Do C5 (`content/README.md` indexing `content-tree-routes.feature` and naming the be home, architecture, 002's content-tree section as built).
+  - Note: Interpretation: the three lookups were the lesson `Find`, the legacy `Find`, and the `routeSlug` mapping that made link targets follow the old track-name rule. All three are deleted, and the catalog listings read the same store. Tests were rewritten to `Lookup` with canonical paths, and the quick target reruns green.
+- [x] [AI] Start the new app as an owned service on port 3102 with its default configuration. Run recipes HTTP-01 and HTTP-02 (cite their ids), save the output under `evidence/P4-Tree/`, and stop the service.
+  - Note: HTTP-01 and HTTP-02 outputs (success and failure, curl 8.7.1) are in `evidence/P4-Tree/c4-http-01-02.txt`. The service was stopped, and port 3102 was confirmed free.
+- [x] [AI] Do C4.
+  - Note: Results are in `evidence/P4-Tree/gate-index.txt`. Unit coverage is 99.0% under the local toolchain and under `GOTOOLCHAIN=go1.26.9`. The front-end E2E passed 252 real-corpus and 25 fixture tests, after its overview witness moved to `learning/overview`.
+- [x] [AI] Do C5 (`content/README.md` indexing `content-tree-routes.feature` and naming the be home, architecture, 002's content-tree section as built).
+  - Note: `content/README.md` indexes and names the be home. `002-architecture-and-content.md` describes the content tree as built, and the architecture page has no route list to change.
 - [ ] [AI] Do C6.
 
 - [ ] [AI] GREEN (remove the tree tags): remove `@fixture-until-p4-tree` from "The locale switch preserves an available translated destination" in `shell/bilingual-shell.feature` and from the YouTube scenario in `content/content-rendering.feature`. Gate: the fe real-corpus config runs both, and `grep -rn "@fixture-until-p4-tree" specs/` is empty.
+  - Note: blocked. The real corpus has no English `youtube` shortcode (0 English files; 45 Indonesian files), and no real translated pair exists, so the tags cannot be removed honestly. Evidence is the corpus grep in the final report. Decide whether to add a witness.
 
 ### P4-Redirects — AC-15: The real redirect table
 

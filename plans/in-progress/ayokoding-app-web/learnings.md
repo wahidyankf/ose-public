@@ -243,3 +243,14 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   read, expand, encode, and emit steps and the gap report's redirect-set, probe, unreachable, and class steps now each have
   direct unit tests. The split adds no behaviour, and the inventory regenerates byte-identically. The history was reordered
   locally before any push, so the code commit reads 1,256 lines instead of "about 1,200".
+
+## P4-Tree (AC-14)
+
+- The content tree is keyed by canonical route path. A section is addressed by its directory, and the locale home is the empty path. The old `routeSlug` mapping that sent a track overview to `learning/learning` is retired. The canonical track overview is `learning/overview`, which matches the old site's file-path slugs. Link targets and the lesson sidebar follow the same paths.
+- `Node` is an alias of `Page`, so one record backs the tree, the lesson template, and the listings. The unit test asserted a `Section` bool, but `Page.Section` already holds a string label, so the test field became `IsSection`.
+- The literal `..` cases are not handled by the new pre-check. The mux already answers them with a cleaning redirect, and the existing asset tests pin that redirect. Encoded dot segments reach the generic route, where the safe-path rule refuses them.
+- An unavailable catalog now answers 500 on the generic route, as the documented content contract says. The earlier legacy route answered 404, which was an inconsistency and is now corrected.
+- The `GET /` catch-all became unreachable once the locale and generic routes existed, because the root is redirected before the mux runs. It is removed, and its coverage gap closed with it.
+- Serena's language server failed to start during the unit (a kotlin archive error). The unit used the Read, Edit, and script tools instead of symbol tools.
+- Not done: the lesson route was not widened to `{lesson...}`, and the tree-tag removal is blocked. The real corpus has no English `youtube` shortcode and no real translated pair. Both are recorded as decisions for the owner.
+- Search and discovery still read only the catalog (courses and legacy). A page outside the catalog is served and reachable, but it is not in the sitemap or the feed yet. That gap is recorded in the 002 content-tree section.

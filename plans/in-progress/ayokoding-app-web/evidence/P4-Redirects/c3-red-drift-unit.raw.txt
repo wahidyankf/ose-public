@@ -1,0 +1,5 @@
+--- FAIL: TestRedirectTableMatchesWwwExportRuleByRule (0.00s)
+    redirects_drift_test.go:42: Go table holds 86 rules, export holds 87
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.296s
+FAIL

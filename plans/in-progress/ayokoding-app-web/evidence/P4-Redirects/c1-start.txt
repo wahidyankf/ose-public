@@ -1,0 +1,28 @@
+P4-Redirects C1 start facts (AC-15: the real redirect table)
+
+Branch: ayokoding-web-p4-redirects, cut from origin/main fcab1dc73 (P4-Tree merged as #796).
+Worktree: worktrees/ayokoding-app-web/ (the one worktree this plan declares).
+Commits on main since the last unit: none. fcab1dc73 is the P4-Tree merge itself.
+
+Facts read before any step was written:
+- Redirect modules: apps/ayokoding-www/src/redirects/ (six modules). Rule counts per module are in modules.md.
+- Committed export apps/ayokoding-web/internal/web/testdata/www-redirects.json: 87 rules.
+- The documented export command was run into the scratchpad only. Its output is byte-identical to the committed
+  export (cmp). Nothing was written to the tracked file.
+- Permanent-false rules in the export: the three by-example parents only:
+  /en/learn/software-engineering/software-architecture/by-example
+  /en/learn/software-engineering/system-design/by-example
+  /en/learn/information-security/by-example
+- REHOMED_COURSE_SLUGS in course-rehome.ts has 37 entries; just-enough-typescript sits after just-enough-python.
+  RehomedCourseSlugs in apps/ayokoding-web/internal/web/redirects.go has 36 entries (the gap the checklist names).
+  The Go table therefore holds 86 rules until the slug is added, and 87 after.
+- Go status mapping (redirects.go lines 221 to 223): permanent true gives 308, permanent false gives 307.
+  The three parents are permanent false at redirects.go lines 140, 141, and 146.
+- Existing redirects_test.go pins the parent at 307 (TestOrderedRedirectLearnReorgTemporaryUses307). The checklist
+  renames and rewrites that test.
+- redirects_export_test.go already embeds the export and pins 87 rules and the three temporary sources. It stays green.
+- Tech-docs cited: 006 "Redirect table (G2)" and "URL compatibility contract (G9)", D14 in 005, recipe HTTP-06a in
+  delivery.md, and the two redirect rows of 008 (AC-15, P4-Redirects).
+- Scenario layers from 008: "A temporary redirect of the previous site becomes permanent" (Unit: redirect table lookup;
+  Integration: httptest request; E2E: be home, real-corpus config). "A redirect chain ends in a successful page within
+  five hops" (Unit: crawl function over redirect fixtures; Integration: real redirect table; E2E: be home).

@@ -1,0 +1,34 @@
+=== RUN   TestRedirectTableMatchesWwwExportRuleByRule
+--- PASS: TestRedirectTableMatchesWwwExportRuleByRule (0.00s)
+=== RUN   TestCommittedRedirectExportMatchesTheWwwModules
+--- PASS: TestCommittedRedirectExportMatchesTheWwwModules (0.00s)
+=== RUN   TestRedirectChainReportsLoopWithoutRequestingAfterIt
+--- PASS: TestRedirectChainReportsLoopWithoutRequestingAfterIt (0.00s)
+=== RUN   TestRedirectChainFailsSixthHopBeforeRequestingIt
+--- PASS: TestRedirectChainFailsSixthHopBeforeRequestingIt (0.00s)
+=== RUN   TestRedirectChainAcceptsFiveHopsEndingInPage
+--- PASS: TestRedirectChainAcceptsFiveHopsEndingInPage (0.00s)
+=== RUN   TestRedirectChainAnswersPageWithoutHops
+--- PASS: TestRedirectChainAnswersPageWithoutHops (0.00s)
+=== RUN   TestRedirectChainRejectsTemporaryRedirectWithoutRetry
+--- PASS: TestRedirectChainRejectsTemporaryRedirectWithoutRetry (0.00s)
+=== RUN   TestRedirectChainStopsOnFetchErrorWithoutRetry
+--- PASS: TestRedirectChainStopsOnFetchErrorWithoutRetry (0.00s)
+=== RUN   TestOrderedRedirectLocaleEntryFirst
+--- PASS: TestOrderedRedirectLocaleEntryFirst (0.00s)
+=== RUN   TestOrderedRedirectContentNamespaceStripsC
+--- PASS: TestOrderedRedirectContentNamespaceStripsC (0.00s)
+=== RUN   TestOrderedRedirectByExampleParentsAnswer308
+--- PASS: TestOrderedRedirectByExampleParentsAnswer308 (0.00s)
+=== RUN   TestOrderedRedirectCourseRehomeWinsOverLegacyBucket
+--- PASS: TestOrderedRedirectCourseRehomeWinsOverLegacyBucket (0.00s)
+=== RUN   TestOrderedRedirectLearnHomeExactOnly
+--- PASS: TestOrderedRedirectLearnHomeExactOnly (0.00s)
+=== RUN   TestOrderedRedirectThreeBucketLast
+--- PASS: TestOrderedRedirectThreeBucketLast (0.00s)
+=== RUN   TestOrderedRedirectPreservesQuery
+--- PASS: TestOrderedRedirectPreservesQuery (0.00s)
+=== RUN   TestOrderedRedirectRetiredRootsToCourses
+--- PASS: TestOrderedRedirectRetiredRootsToCourses (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.321s

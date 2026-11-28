@@ -1,9 +1,6 @@
 package web
 
-import (
-	"net/http"
-	"strings"
-)
+import "strings"
 
 // Ordered redirect sources mirror apps/ayokoding-www/src/redirects/*.ts and
 // next.config.ts redirects() order: localeEntry, contentNamespace,
@@ -221,11 +218,7 @@ func ResolveOrderedRedirect(path string) (string, int, bool) {
 		if !ok {
 			continue
 		}
-		status := http.StatusPermanentRedirect
-		if !rule.permanent {
-			status = http.StatusTemporaryRedirect
-		}
-		return destination, status, true
+		return destination, redirectStatus(rule.permanent), true
 	}
 	return "", 0, false
 }

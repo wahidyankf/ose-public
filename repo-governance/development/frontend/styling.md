@@ -12,7 +12,7 @@ CSS and Tailwind v4 conventions for all frontend applications in the open-sharia
 - [Tailwind Directives and Utility-First Approach](./styling/tailwind-directives-and-utility-first-approach.md) — the globals.css directive set, and applying styles as utility classes in TSX.
 - [`!important` and `@apply` Rules](./styling/important-and-apply-rules.md) — never use `!important` (with one documented exception), and `@apply` only inside `@layer base`.
 - [Inline Styles, Class Ordering, and Defensive CSS](./styling/inline-styles-class-ordering-and-defensive-css.md) — no inline `style={}`, automatic class sorting, and overflow/truncation patterns.
-- [Responsive Design and Touch Targets](./styling/responsive-design-and-touch-targets.md) — mobile-first breakpoints, container queries, and the 44×44px minimum tap target.
+- [Responsive Design and Touch Targets](./styling/responsive-design-and-touch-targets.md) — mobile-first breakpoints, container queries, the 44×44px minimum tap target, and layout invariants asserted by geometry tests.
 - [Content Visibility, Font Loading, and Fluid Typography](./styling/content-visibility-fonts-and-typography.md) — never hide content on mobile, `next/font` usage, and `clamp()` for smooth text scaling.
 
 ## Principles Implemented/Respected

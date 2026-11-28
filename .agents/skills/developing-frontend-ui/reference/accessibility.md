@@ -82,8 +82,9 @@ className = "focus-visible:ring-2 focus-visible:ring-destructive/20 dark:focus-v
 
 ## Hit Target Sizes
 
-| Context     | Minimum | Tailwind            |
-| ----------- | ------- | ------------------- |
-| Desktop     | 24px    | `min-h-6 min-w-6`   |
-| Mobile      | 44px    | `min-h-11 min-w-11` |
-| Icon button | 36px    | `size-9`            |
+| Context                   | Minimum | Tailwind            |
+| ------------------------- | ------- | ------------------- |
+| Desktop                   | 24px    | `min-h-6 min-w-6`   |
+| Mobile                    | 44px    | `min-h-11 min-w-11` |
+| Coarse pointer, any width | 44px    | `min-h-11 min-w-11` |
+| Icon button               | 36px    | `size-9`            |

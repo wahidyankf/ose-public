@@ -28,6 +28,10 @@ The `color-accessibility` convention remains the master reference for diagrams. 
 - [OKLCH Naming and Usage](./design-tokens/oklch-naming-and-usage.md) — the OKLCH naming convention, and dynamic runtime hue backgrounds.
 - [When to Create a New Token, and Anti-Patterns](./design-tokens/when-to-create-and-anti-patterns.md) — the three-question decision rule, and four common token mistakes.
 
+## Touch-Target Token
+
+The minimum interactive size is a structural token. It belongs in the shared token package beside the spacing, radius, and type scales, and no application overrides it. A control refers to that token by name instead of repeating a literal size, so a change to the minimum is made once. The minimum and its viewport rules are in [Responsive Design and Touch Targets](styling/responsive-design-and-touch-targets.md#touch-targets).
+
 ## Principles Implemented/Respected
 
 This convention implements the following core principles:

@@ -18,6 +18,10 @@ Each app pairs with dedicated E2E runner projects for end-to-end testing.
 Each product app has its own dedicated E2E runner (`*-be-e2e`, `*-fe-e2e`) scoped to that product's
 scenarios.
 
+## Layout Geometry Tests
+
+The layout invariants in [Responsive Design and Touch Targets](../../frontend/styling/responsive-design-and-touch-targets.md#layout-invariants-are-measured) are geometry tests in the app's `*-fe-e2e` runner, at fixed viewports, on the built-artifact fixture below. They run under `test:e2e`, which runs on a schedule or on `main`, never per pull request, as [Test Levels and Targets](../../quality/checks/test-and-gate-contract/004-test-levels-and-targets.md) requires.
+
 ## Server Fixture Standard
 
 A Playwright `webServer` fixture must serve a built artifact — the app's `start` target or its

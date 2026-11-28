@@ -62,6 +62,10 @@ type World struct {
 	hashes   map[string]string
 	// content-tree journey state.
 	tree treeState
+	// url-compatibility journey state: the chain start, and the chain outcome.
+	chainStart  string
+	chainResult web.ChainResult
+	chainErr    error
 	// realCorpus marks a default-corpus scenario that launches with no fixture.
 	realCorpus bool
 	// exitCode and exitStderr keep a refused launch for its Then step.

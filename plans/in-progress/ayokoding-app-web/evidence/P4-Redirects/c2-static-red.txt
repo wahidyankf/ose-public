@@ -1,0 +1,24 @@
+P4-Redirects C2 static RED (new feature file, before any binding)
+
+Feature: specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature (new)
+
+Commands (each one HIPPO job, exit status kept without a pipe):
+- rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:behaviour:coverage
+  -> hippo exit 1; Nx: "Running target test:behaviour:coverage for project ayokoding-web failed"
+- rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:behaviour:coverage
+  -> hippo exit 1; Nx: "Running target test:behaviour:coverage for project ayokoding-web-be-e2e failed"
+
+The checklist names a `--rules B01,B02,B03` flag. The target's command is `./rhino behaviour coverage validate`
+and passes no rules flag, so the run used the target as written (the same deviation P4-Tree recorded).
+
+Findings, verbatim, identical in both homes (six lines; every new scenario is unbound at all three layers):
+
+[behaviour-coverage] specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature:7 B01: scenario `A temporary redirect of the previous site becomes permanent` has no `@scenario` reference from a unit test file
+[behaviour-coverage] specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature:7 B02: scenario `A temporary redirect of the previous site becomes permanent` has no integration reference and no valid exemption at that level
+[behaviour-coverage] specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature:7 B03: scenario `A temporary redirect of the previous site becomes permanent` has no e2e reference and no valid exemption at that level
+[behaviour-coverage] specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature:11 B01: scenario `A redirect chain ends in a successful page within five hops` has no `@scenario` reference from a unit test file
+[behaviour-coverage] specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature:11 B02: scenario `A redirect chain ends in a successful page within five hops` has no integration reference and no valid exemption at that level
+[behaviour-coverage] specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature:11 B03: scenario `A redirect chain ends in a successful page within five hops` has no e2e reference and no valid exemption at that level
+
+No other finding appears in either run. The feature at this run had no Background, so the scenario lines are 7 and
+11. A later edit added a Background and moved the scenarios down; the bindings are recorded in the GREEN evidence.

@@ -1,0 +1,6 @@
+=== RUN   TestSeedDepsDefaultDoesNotServeTheFixtureRedirect
+    corpus_test.go:156: the default start answered the fixture-only address with 308, want 404
+--- FAIL: TestSeedDepsDefaultDoesNotServeTheFixtureRedirect (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.373s
+FAIL

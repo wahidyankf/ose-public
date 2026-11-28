@@ -1,0 +1,4 @@
+=== RUN   TestSeedDepsDefaultDoesNotServeTheFixtureRedirect
+--- PASS: TestSeedDepsDefaultDoesNotServeTheFixtureRedirect (0.01s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.315s

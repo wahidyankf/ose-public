@@ -1,0 +1,16 @@
+HTTP-06a Permanent by-example redirect status and target (owned service on localhost:3102, default configuration, real corpus), rerun after the recipe correction
+GET /en/learn/information-security/by-example (success: 308 and expected Location)
+308 /en/learn/information-security/by-example/foundations
+curl exit=0
+GET /en/learn/software-engineering/software-architecture/by-example (success: 308 and expected Location)
+308 /en/learn/software-engineering/software-architecture/by-example/overview
+curl exit=0
+GET /en/learn/software-engineering/system-design/by-example (success: 308 and expected Location)
+308 /en/learn/software-engineering/system-design/by-example/overview
+curl exit=0
+GET /en/learn/information-security/by-example/not-a-real-parity-page (failure check, first response: 308 to legacy)
+308 /en/learn/legacy/information-security/by-example/not-a-real-parity-page
+curl exit=0
+GET /en/learn/information-security/by-example/not-a-real-parity-page followed with --max-redirs 5 (must print 404 1)
+404 1
+curl exit=0

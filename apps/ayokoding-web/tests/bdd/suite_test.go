@@ -26,6 +26,7 @@ import (
 // @scenario specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature: *
+// @scenario specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/search/search.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/search/search-http.feature: *
@@ -69,6 +70,7 @@ func TestContract(t *testing.T) {
 			registerCommonSteps(ctx, world)
 			registerShellSteps(ctx, world)
 			registerRoutesSteps(ctx, world)
+			registerUrlCompatibilitySteps(ctx, world)
 			registerContentSteps(ctx, world)
 			registerContentTreeSteps(ctx, world)
 			registerCoursesSteps(ctx, world)

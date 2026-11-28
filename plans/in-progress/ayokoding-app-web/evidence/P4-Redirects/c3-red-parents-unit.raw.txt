@@ -1,0 +1,5 @@
+--- FAIL: TestOrderedRedirectByExampleParentsAnswer308 (0.00s)
+    redirects_test.go:68: by-example parent /en/learn/software-engineering/software-architecture/by-example status = 307, want 308
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.434s
+FAIL

@@ -1,0 +1,6 @@
+=== RUN   TestRedirectStatusFollowsPermanence
+    redirect_status_test.go:13: permanent rule status = 0, want 308
+--- FAIL: TestRedirectStatusFollowsPermanence (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.376s
+FAIL

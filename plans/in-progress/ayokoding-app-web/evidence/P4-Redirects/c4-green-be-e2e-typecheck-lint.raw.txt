@@ -1,0 +1,22 @@
+
+ NX   Running targets typecheck, lint for project ayokoding-web-be-e2e:
+
+- ayokoding-web-be-e2e
+
+
+
+> nx run ayokoding-web-be-e2e:lint
+
+> npx oxlint .
+
+
+> nx run ayokoding-web-be-e2e:typecheck
+
+> npx tsc --noEmit
+
+
+
+
+ NX   Successfully ran targets typecheck, lint for project ayokoding-web-be-e2e
+
+

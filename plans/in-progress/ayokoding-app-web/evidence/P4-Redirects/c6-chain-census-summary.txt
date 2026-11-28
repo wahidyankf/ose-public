@@ -1,0 +1,29 @@
+C6 chain census over the redirect table (P4-Redirects)
+
+Sources: 87 (the committed export internal/web/testdata/www-redirects.json; the Go ordered table answers the same 87).
+  Literal sources: 20. Each ends 200 on the served real corpus.
+  Wildcard sources (suffix :path*): 67.
+
+Served corpus: default configuration (no fixture), real corpus, localhost:3102, binary built from the branch at the
+REFACTOR commit. Each start is followed with web.FollowRedirectChain (one request per address, no retry, five-hop cap).
+
+Method for wildcard sources: the census tries a synthetic child "sample-page" and every tail that the source prefix or
+the destination prefix reaches among the literal parts of all 87 sources and destinations. 623 starts were tried in all.
+The synthetic child alone gave a maximum of 2 hops; a tail that matches a literal rule adds a hop (for example
+/en/c/learn/human takes 3 hops, the chain of the earlier HTTP probe).
+
+Result:
+  Longest chain ending 200: 3 hops.
+    /en/c/learn/human -> /en/learn/human -> /en/learn/personal-development -> /en/learn/legacy/personal-development (200)
+    (the same 3-hop shape starts from the /EN, /En, /eN, and /en/c/learn wildcard sources with the tail learn/human)
+  Longest chain of any outcome: 3 hops (same chains).
+  Wildcard sources with at least one candidate ending 200: 11 of 67.
+  Wildcard sources with no candidate ending 200: 56 of 67. Their real children are not among the rule tails, so the
+  census found no 200 for them. For those 56, the hop counts are a lower bound, not a proven maximum. No chain in
+  this census exceeds 3 hops, and the follower refuses any chain beyond five hops at run time.
+
+Superseded run: a first census with the synthetic child only (sample-page) gave a maximum of 2 hops. It is not kept as
+evidence because the widened run replaces it.
+
+The temporary census test file was deleted after its run; the repository holds no census code.
+Raw output: c6-chain-census-run.raw.txt. Per-source rows: c6-chain-census.tsv.

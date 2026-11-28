@@ -270,3 +270,13 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
 - YouTube embed: the old site renders `{{< youtube ID >}}` with an `aspect-video` wrapper and an iframe (title "YouTube video", the allow list, full-screen, lazy loading) on `youtube.com`. The new app matches those attributes. Its domain is `youtube-nocookie.com`, because `TestLessonEmbedsPrivacyHardenedVideo` pins the privacy embed and forbids `youtube.com`. The owner must confirm this deviation from "match the old site".
 - The shortcode was dropped at sanitisation, not at the source: the raw-block gate and the page policy did not admit the `data-youtube` marker. The embed is admitted only in its validated shape, and the fixture seed calls the same `YouTubeEmbedHTML` function.
 - No CSP or `frame-src` is set anywhere in the app, its e2e homes, or infra, so no header change was needed.
+
+## P4-Redirects HTTP-06a recipe correction (execution)
+
+- The HTTP-06a failure line expected a first-response 404 for a child of a relocated domain. The www oracle
+  (`apps/ayokoding-www/src/redirects/learn-three-bucket.ts`, catch-all `/en/learn/<domain>/:path*` to `legacy`) answers 308
+  first, so the app matched the export and the recipe was wrong. Under D14 and the owner's decision, the recipe now asserts a
+  first 308 to the `legacy` destination and a 404 within the five-hop cap, never a 200 and never a loop. Evidence:
+  `evidence/P4-Redirects/http-06a-first-run.txt` (the original run) and `http-06a.txt` (the rerun).
+- A failure recipe needs the same check as its success line: state the oracle it mirrors, and run it against that oracle
+  before judging the implementation.

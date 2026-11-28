@@ -2,6 +2,8 @@ package web_test
 
 import (
 	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -132,6 +134,26 @@ func TestSeedDepsDefaultServesTheRealCorpus(t *testing.T) {
 	}
 	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world"); ok {
 		t.Fatal("the default start must not serve the fixture-only lesson go-basics/hello-world")
+	}
+}
+
+// TestSeedDepsDefaultDoesNotServeTheFixtureRedirect pins tech-docs/006 G2: the
+// one-entry canned redirect is a fixture seed value only, so the default start
+// answers its address through the ordered table alone, which has no such rule.
+func TestSeedDepsDefaultDoesNotServeTheFixtureRedirect(t *testing.T) {
+	cfg, err := web.ResolveConfig(nil, noLauncher)
+	if err != nil {
+		t.Fatalf("ResolveConfig: %v", err)
+	}
+	deps, err := web.SeedDeps(cfg, repoSources("/repo/apps/ayokoding-web", nil, corpusRepo()))
+	if err != nil {
+		t.Fatalf("SeedDeps: %v", err)
+	}
+	recorder := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodGet, "/en/old-guide?from=local", nil)
+	web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler().ServeHTTP(recorder, request)
+	if recorder.Code != http.StatusNotFound {
+		t.Fatalf("the default start answered the fixture-only address with %d, want 404", recorder.Code)
 	}
 }
 

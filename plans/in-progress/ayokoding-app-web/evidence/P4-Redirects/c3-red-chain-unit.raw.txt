@@ -1,0 +1,15 @@
+--- FAIL: TestRedirectChainReportsLoopWithoutRequestingAfterIt (0.00s)
+    redirect_chain_test.go:61: error = <nil>, want a redirect loop
+--- FAIL: TestRedirectChainFailsSixthHopBeforeRequestingIt (0.00s)
+    redirect_chain_test.go:72: error = <nil>, want a chain that exceeds five hops
+--- FAIL: TestRedirectChainAcceptsFiveHopsEndingInPage (0.00s)
+    redirect_chain_test.go:89: result = {Hops:0 Final: Status:0}, want 5 hops ending at /h5 with 200
+--- FAIL: TestRedirectChainAnswersPageWithoutHops (0.00s)
+    redirect_chain_test.go:97: result = {Hops:0 Final: Status:0}, error = <nil>, want the page itself with no hops
+--- FAIL: TestRedirectChainRejectsTemporaryRedirectWithoutRetry (0.00s)
+    redirect_chain_test.go:106: error = nil, want a temporary redirect to fail the chain
+--- FAIL: TestRedirectChainStopsOnFetchErrorWithoutRetry (0.00s)
+    redirect_chain_test.go:119: error = nil, want the failed fetch to be returned
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.488s
+FAIL

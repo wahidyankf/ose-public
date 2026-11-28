@@ -60,7 +60,8 @@ owners; it runs no browser or server here.
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
 - `cmd/parity` — parity tools entry (`inventory`, `gap-report`); see above.
 - `internal/parity` — parity inventory and gap report logic; reads only through an injected host.
-- `internal/web` — router, config, templates, fixture seed.
+- `internal/web` — router, config, templates, fixture seed. The ordered redirect table is `redirects.go`; its drift test
+  `redirects_drift_test.go` compares every rule with `testdata/www-redirects.json`; `redirect_chain.go` follows a chain.
 - `internal/content`, `internal/coursepaths`, `internal/search`,
   `internal/tools/benchmark`, `internal/tools/calculator` — domain doubles.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.

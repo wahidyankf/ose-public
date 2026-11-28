@@ -45,6 +45,7 @@ Interactive elements must meet minimum touch target sizes:
 
 - **Desktop**: 24 × 24 px minimum (WCAG 2.2 Target Size, Level AA)
 - **Mobile viewports** (≤768px): 44 × 44 px minimum
+- **Coarse pointers**, such as touch screens, at every width: 44 × 44 px minimum, as [Responsive Design and Touch Targets](../styling/responsive-design-and-touch-targets.md#touch-targets) requires
 
 Use padding to extend hit area without changing visual size:
 

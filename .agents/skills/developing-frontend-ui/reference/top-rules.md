@@ -11,7 +11,7 @@
 7. **Define variants with CVA** — export from `.variants.ts` for reuse
 8. **Every visual token needs a `.dark` counterpart** — verify contrast in both modes
 9. **Mobile-first responsive** — start with base styles, add `md:`, `lg:` prefixes
-10. **Minimum hit targets** — 24px desktop, 44px mobile
+10. **Minimum hit targets** — 24px desktop, 44px mobile, 44px on coarse pointers at every width
 
 ## Do Not
 

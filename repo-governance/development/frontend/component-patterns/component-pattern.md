@@ -1,5 +1,5 @@
 ---
-description: React.ComponentProps over forwardRef, importing Radix from the unified radix-ui package, the data-slot attribute, and the cn() class-merging utility
+description: React.ComponentProps over forwardRef, importing Radix from the unified radix-ui package, the data-slot attribute, the cn() class-merging utility, and one shared component per recurring element
 when_to_use: Use when writing a new component's function signature, importing a Radix primitive, or merging class names.
 ---
 
@@ -66,6 +66,10 @@ Every component root element carries a `data-slot` attribute identifying the com
 <div data-slot="card" ... />
 <header data-slot="card-header" ... />
 ```
+
+## Shared Components for Recurring Elements
+
+A small element that recurs, such as an icon button or a dismissible inline message, is one shared component, and every feature uses it. A feature never ships its own copy, because a defect fixed in one copy remains in the others. The shared component takes its minimum size from the touch-target token in [Design Tokens](../design-tokens.md), and a test sweep checks every control on a surface against that minimum, as [Responsive Design and Touch Targets](../styling/responsive-design-and-touch-targets.md#touch-targets) requires.
 
 ## `cn()` Utility
 

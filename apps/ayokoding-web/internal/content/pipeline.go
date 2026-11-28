@@ -157,7 +157,7 @@ func TransformShortcodes(source string) string {
 	result = replaceShortcode(result,
 		`{{<\s*youtube\s+([^\s>]+)\s*>}}`,
 		func(groups []string) string {
-			return `<div data-youtube="` + groups[1] + `"></div>`
+			return YouTubeEmbedHTML(groups[1])
 		})
 	result = replaceShortcode(result,
 		`{{% steps %}}([\s\S]*?){{% /steps %}}`,

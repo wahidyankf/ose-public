@@ -125,7 +125,14 @@ func pagePolicy() *bluemonday.Policy {
 	empty := regexp.MustCompile(`^$`)
 	policy.AllowAttrs("data-callout").Matching(regexp.MustCompile(`^(warning|info|tip)$`)).OnElements("div")
 	policy.AllowAttrs("data-tabs").Matching(regexp.MustCompile(`^[^<>"']{1,200}$`)).OnElements("div")
-	policy.AllowAttrs("data-tab", "data-steps").Matching(empty).OnElements("div")
+	policy.AllowAttrs("data-tab", "data-steps", "data-youtube-embed").Matching(empty).OnElements("div")
+	// The YouTube embed admits one frame shape: a privacy-enhanced embed URL for a valid ID, the fixed title, the allow
+	// list, full-screen permission, and lazy loading. A frame with any other source loses its src.
+	policy.AllowAttrs("src").Matching(regexp.MustCompile(`^https://www\.youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}$`)).OnElements("iframe")
+	policy.AllowAttrs("title").Matching(regexp.MustCompile(`^YouTube video$`)).OnElements("iframe")
+	policy.AllowAttrs("allow").Matching(regexp.MustCompile(`^accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture$`)).OnElements("iframe")
+	policy.AllowAttrs("allowfullscreen").Matching(empty).OnElements("iframe")
+	policy.AllowAttrs("loading").Matching(regexp.MustCompile(`^lazy$`)).OnElements("iframe")
 	policy.AllowAttrs("class").Matching(regexp.MustCompile(`^(mermaid|math-display)$`)).OnElements("div")
 	policy.AllowAttrs("class").Matching(regexp.MustCompile(`^(math-inline|math-display)$`)).OnElements("span")
 	// A task-list checkbox is the only input the pipeline produces: goldmark's task extension writes it inside a list

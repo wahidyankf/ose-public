@@ -14,6 +14,7 @@ import {
   primaryCourse,
   primaryPage,
   servedLearnPageWhere,
+  servedPageInLocaleWhere,
   trackOverviewWhere,
 } from "../support/witness";
 
@@ -157,21 +158,18 @@ const shortcodeWitnesses: Record<string, (text: string) => boolean> = {
   callout: (text) => /\{\{<\s*callout\s+type="(warning|info|tip)"/.test(outsideFences(text)),
   tabs: (text) => /\{\{<\s*tabs\s+items=/.test(outsideFences(text)),
   steps: (text) => /\{\{%\s*steps\s*%\}\}/.test(outsideFences(text)),
+  youtube: (text) => /\{\{<\s*youtube\s+[A-Za-z0-9_-]{11}\s*>\}\}/.test(outsideFences(text)),
 };
-
-// The YouTube row stays on the parity fixture until P4-Tree delivers the shortcode (@fixture-until-p4-tree).
-const fixtureShortcodeRoute = "/en/learn/courses/go-basics/learning/hello-world";
 
 Given("a lesson contains a {string} shortcode fixture", async ({ page }, format: string) => {
   stateFor(page).shortcode = format;
-  let route: string;
-  if (format === "youtube") {
-    route = fixtureShortcodeRoute;
-  } else {
-    const rule = shortcodeWitnesses[format];
-    if (rule === undefined) throw new Error(`no real-corpus witness rule for ${format}`);
-    route = servedLearnPageWhere(rule, `a ${format} shortcode`).route;
-  }
+  const rule = shortcodeWitnesses[format];
+  if (rule === undefined) throw new Error(`no real-corpus witness rule for ${format}`);
+  // The real corpus has no English youtube shortcode, so the YouTube witness is the first Indonesian page with one.
+  const route =
+    format === "youtube"
+      ? servedPageInLocaleWhere("id", rule, "a youtube shortcode").route
+      : servedLearnPageWhere(rule, `a ${format} shortcode`).route;
   stateFor(page).lessonRoute = route;
   await gotoPage(page, route);
 });

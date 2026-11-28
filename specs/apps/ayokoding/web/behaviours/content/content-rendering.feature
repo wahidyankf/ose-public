@@ -58,11 +58,10 @@ Feature: Shared learning content rendering
       | steps   | ordered numbered learning steps      |
 
   # Behaviour: AYB-048
-  @fixture-until-p4-tree
-  Scenario: A YouTube shortcode shows a responsive video iframe
+  Scenario: A YouTube shortcode shows an embedded video
     Given a lesson contains a "youtube" shortcode fixture
     When a reader opens the fixture and activates its supported controls
-    Then the "responsive video iframe" is available to the reader
+    Then the "YouTube video" is available to the reader
 
   Scenario: Relative Markdown links resolve from a section index
     Given a section index contains a relative Markdown link with a heading fragment

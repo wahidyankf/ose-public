@@ -346,15 +346,15 @@ func frontEffort(value any) string {
 // idLessonHooksHTML mirrors the hook-bearing enrichment on the Indonesian
 // fixture lesson so renderer proof covers both locales. Markers stay
 // identical across locales; only the authored tab panel copy is localized.
-const idLessonHooksHTML = `<div class="tabs"><div class="tab-panel">panel authored yang dipilih</div></div>` +
+var idLessonHooksHTML = `<div class="tabs"><div class="tab-panel">panel authored yang dipilih</div></div>` +
 	`<span class="math-inline">inline mathematical notation</span>` +
 	`<span class="math-display">display mathematical notation</span>` +
 	`<div class="mermaid" role="img" aria-label="diagram" data-chart="graph TD; A-->B">an accessible SVG diagram</div>` +
-	`<div class="youtube"><iframe title="responsive video iframe" src="https://www.youtube-nocookie.com/embed/abc"></iframe></div>`
+	content.YouTubeEmbedHTML("9h4FwIq4DNE")
 
 // lessonBodyHTML is the canned rich lesson used by rendering scenarios. P2
 // generates it through the goldmark pipeline; the markers are the contract.
-const lessonBodyHTML = `` +
+var lessonBodyHTML = `` +
 	`<h2 id="setup">Setup</h2><p>Hello.</p>` +
 	`<table><tr><td>cell</td></tr></table>` +
 	`<ul class="task-list"><li>step</li></ul>` +
@@ -362,7 +362,7 @@ const lessonBodyHTML = `` +
 	`<div class="admonition callout"><p>labeled admonition and authored body</p></div>` +
 	`<div class="tabs"><div class="tab-panel">selected tab's authored panel</div></div>` +
 	`<ol class="steps"><li>ordered numbered learning steps</li></ol>` +
-	`<div class="youtube"><iframe title="responsive video iframe" src="https://www.youtube-nocookie.com/embed/abc"></iframe></div>` +
+	content.YouTubeEmbedHTML("9h4FwIq4DNE") +
 	`<span class="math-inline">inline mathematical notation</span>` +
 	`<span class="math-display">display mathematical notation</span>` +
 	`<div class="mermaid" role="img" aria-label="diagram" data-chart="graph TD; A-->B">an accessible SVG diagram</div>` +

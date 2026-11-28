@@ -29,7 +29,7 @@ func TestPublishedHidesDraftsAndOrdersByWeight(t *testing.T) {
 
 func TestFindResolvesLesson(t *testing.T) {
 	store := content.NewFakeStore(fixturePages())
-	page, ok := store.Find("en", "go-basics", "hello-world")
+	page, ok := store.Lookup("en", "learn/courses/go-basics/learning/hello-world")
 	if !ok {
 		t.Fatal("published lesson must resolve")
 	}
@@ -40,14 +40,14 @@ func TestFindResolvesLesson(t *testing.T) {
 
 func TestFindHidesDraftRoute(t *testing.T) {
 	store := content.NewFakeStore(fixturePages())
-	if _, ok := store.Find("en", "go-basics", "draft-note"); ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/draft-note"); ok {
 		t.Fatal("draft route must not resolve")
 	}
 }
 
 func TestFindMissingReturnsFalse(t *testing.T) {
 	store := content.NewFakeStore(fixturePages())
-	if _, ok := store.Find("en", "go-basics", "nope"); ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/nope"); ok {
 		t.Fatal("missing lesson must not resolve")
 	}
 }
@@ -59,7 +59,7 @@ func TestShowDraftsRevealsDraftsForFixtures(t *testing.T) {
 	if len(pages) != 3 {
 		t.Fatalf("published pages with drafts = %d, want 3", len(pages))
 	}
-	if _, ok := store.Find("en", "go-basics", "draft-note"); !ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/draft-note"); !ok {
 		t.Fatal("draft route must resolve when drafts are shown")
 	}
 }

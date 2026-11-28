@@ -83,21 +83,22 @@ func loadFixture(t *testing.T) *content.FakeStore {
 func TestLoadFSMapsCourseLessons(t *testing.T) {
 	store := loadFixture(t)
 	for _, want := range []struct {
+		path string
 		slug string
 		kind string
 	}{
-		{"overview", "course"},
-		{"learning", "learning"},
-		{"beginner", "learning"},
-		{"capstone/overview", "learning"},
-		{"drilling", "drilling"},
+		{"learn/courses/go-basics/overview", "overview", "course"},
+		{"learn/courses/go-basics/learning/overview", "learning", "learning"},
+		{"learn/courses/go-basics/learning/beginner", "beginner", "learning"},
+		{"learn/courses/go-basics/learning/capstone/overview", "capstone/overview", "learning"},
+		{"learn/courses/go-basics/drilling/overview", "drilling", "drilling"},
 	} {
-		page, ok := store.Find("en", "go-basics", want.slug)
+		page, ok := store.Lookup("en", want.path)
 		if !ok {
-			t.Fatalf("Find(go-basics, %q) must resolve", want.slug)
+			t.Fatalf("Lookup(%q) must resolve", want.path)
 		}
-		if page.Course != "go-basics" || page.Slug != want.slug || page.Kind != want.kind {
-			t.Fatalf("page = %+v, want course/slug/kind go-basics/%q/%q", page, want.slug, want.kind)
+		if page.Course != "go-basics" || page.Slug != want.slug || page.Kind != want.kind || page.Path != want.path {
+			t.Fatalf("page = %+v, want course/slug/kind/path go-basics/%q/%q/%q", page, want.slug, want.kind, want.path)
 		}
 		if page.Locale != "en" || page.Title == "" || page.BodyHTML == "" {
 			t.Fatalf("page = %+v, want locale, title, and rendered body", page)
@@ -107,7 +108,7 @@ func TestLoadFSMapsCourseLessons(t *testing.T) {
 
 func TestLoadFSMapsLegacyPages(t *testing.T) {
 	store := loadFixture(t)
-	page, ok := store.Find("en", "legacy", "deep/nested/page")
+	page, ok := store.Lookup("en", "learn/legacy/deep/nested/page")
 	if !ok {
 		t.Fatal("legacy rest-joined slug must resolve")
 	}
@@ -118,48 +119,51 @@ func TestLoadFSMapsLegacyPages(t *testing.T) {
 
 func TestLoadFSExcludesInvalidFrontmatterWithDiagnostic(t *testing.T) {
 	store := loadFixture(t)
-	if _, ok := store.Find("en", "go-basics", "bad"); ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/bad"); ok {
 		t.Fatal("invalid frontmatter must not publish")
 	}
-	if _, ok := store.Find("en", "go-basics", "untitled"); ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/untitled"); ok {
 		t.Fatal("missing title must not publish")
 	}
 	diagnostics := strings.Join(store.Diagnostics(), "\n")
-	for _, marker := range []string{"bad.md", "untitled.md", "ghost.md", "assets/note.md"} {
+	for _, marker := range []string{"bad.md", "untitled.md", "ghost.md"} {
 		if !strings.Contains(diagnostics, marker) {
 			t.Fatalf("diagnostics must identify %q, got %q", marker, diagnostics)
 		}
 	}
 }
 
-func TestLoadFSSkipsUnservedMarkdownWithDiagnostic(t *testing.T) {
+func TestLoadFSServesEverySourceAtItsCanonicalPath(t *testing.T) {
 	store := loadFixture(t)
-	for _, slug := range []string{"note", "about-ayokoding", "ikhtisar"} {
-		if _, ok := store.Find("en", "legacy", slug); ok {
-			t.Fatalf("unserved %q must not publish", slug)
+	for _, want := range []struct{ locale, path string }{
+		{"en", "learn/courses/go-basics/assets/note"},
+		{"en", "learn/legacy/deep"},
+		{"en", "rants/2023/note"},
+		{"en", "about-ayokoding"},
+		{"id", "belajar/ikhtisar"},
+	} {
+		if _, ok := store.Lookup(want.locale, want.path); !ok {
+			t.Fatalf("source %s/%s must resolve at its canonical path", want.locale, want.path)
 		}
+	}
+	if node, ok := store.Lookup("en", "learn/courses/go-basics/learning"); !ok || !node.IsSection {
+		t.Fatal("a section must resolve at its directory as a section node")
 	}
 	if len(store.Published("id")) != 0 {
-		t.Fatal("locale without a learn/ tree must contribute no pages")
-	}
-	diagnostics := strings.Join(store.Diagnostics(), "\n")
-	for _, marker := range []string{"rants", "about-ayokoding", "section-metadata", "belajar", "no learn/ tree"} {
-		if !strings.Contains(diagnostics, marker) {
-			t.Fatalf("diagnostics must record skipped %q, got %q", marker, diagnostics)
-		}
+		t.Fatal("generic pages must stay out of the catalog")
 	}
 	if len(store.Published("fr")) != 0 {
-		t.Fatal("locale with learn/ but no courses or legacy must contribute no pages")
+		t.Fatal("locale with learn/ but no courses or legacy must contribute no catalog pages")
 	}
 }
 
 func TestLoadFSKeepsDraftsHidden(t *testing.T) {
 	store := loadFixture(t)
-	if _, ok := store.Find("en", "go-basics", "draft-note"); ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/draft-note"); ok {
 		t.Fatal("draft lesson must stay hidden by default")
 	}
 	store.ShowDrafts(true)
-	if _, ok := store.Find("en", "go-basics", "draft-note"); !ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/draft-note"); !ok {
 		t.Fatal("draft lesson must resolve when drafts are shown")
 	}
 }

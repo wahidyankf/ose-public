@@ -42,9 +42,9 @@ func TestRenderPageGap2RelativeMarkdownLinkBecomesRoute(t *testing.T) {
 	}
 }
 
-func TestRenderPageGap2TrackOverviewLinkTargetsTheRouteThatServesIt(t *testing.T) {
+func TestRenderPageGap2TrackOverviewLinkTargetsTheOverviewRoute(t *testing.T) {
 	body := content.RenderPage("Prior: [Other track](../../other/learning/overview.md).\n", lessonContext).HTML
-	if !strings.Contains(body, `href="/en/learn/courses/other/learning/learning"`) {
+	if !strings.Contains(body, `href="/en/learn/courses/other/learning/overview"`) {
 		t.Fatalf("overview link does not target the served track route: %q", body)
 	}
 }

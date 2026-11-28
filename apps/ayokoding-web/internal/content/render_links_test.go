@@ -7,10 +7,10 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 )
 
-// A course overview is served at the course route, and a nested overview keeps its own route.
-func TestRenderPageCourseOverviewLinkTargetsTheCourseRoute(t *testing.T) {
+// A course overview is served at its own overview route, and a nested overview keeps its own route.
+func TestRenderPageCourseOverviewLinkTargetsTheOverviewRoute(t *testing.T) {
 	body := content.RenderPage("[Other course](../../other/overview.md)\n", lessonContext).HTML
-	if !strings.Contains(body, `href="/en/learn/courses/other"`) {
+	if !strings.Contains(body, `href="/en/learn/courses/other/overview"`) {
 		t.Fatalf("course overview link does not target the course route: %q", body)
 	}
 }

@@ -201,7 +201,7 @@ export function coursePageWhere(rule: (text: string) => boolean, reason: string)
 }
 
 // trackOverviewWhere returns the first published track overview (the learning overview of a course) whose source
-// satisfies the rule. The overview is served at its track route, learning/learning, as the router maps it.
+// satisfies the rule. The overview is served at its track route, learning/overview, as the router maps it.
 export function trackOverviewWhere(rule: (text: string) => boolean, reason: string): LearningPage {
   for (const entry of readdirSync(coursesRoot).sort()) {
     const file = path.join(coursesRoot, entry, "learning", "overview.md");
@@ -216,7 +216,7 @@ export function trackOverviewWhere(rule: (text: string) => boolean, reason: stri
       course: entry,
       slug: "overview",
       kind: "learning",
-      route: `/en/learn/courses/${entry}/learning/learning`,
+      route: `/en/learn/courses/${entry}/learning/overview`,
       title: fieldOf(frontmatterOf(text), "title"),
       weight: 0,
       text,

@@ -127,10 +127,10 @@ func TestSeedDepsDefaultServesTheRealCorpus(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
-	if _, ok := deps.Content.Find("en", "just-enough-python", "beginner"); !ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/just-enough-python/learning/beginner"); !ok {
 		t.Fatal("the default start must serve the real lesson just-enough-python/beginner")
 	}
-	if _, ok := deps.Content.Find("en", "go-basics", "hello-world"); ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world"); ok {
 		t.Fatal("the default start must not serve the fixture-only lesson go-basics/hello-world")
 	}
 }
@@ -155,7 +155,7 @@ func TestSeedDepsFixtureSelectionServesTheCannedCorpus(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
-	if _, ok := deps.Content.Find("en", "go-basics", "hello-world"); !ok {
+	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world"); !ok {
 		t.Fatal("a selected parity fixture must serve the canned lesson go-basics/hello-world")
 	}
 }

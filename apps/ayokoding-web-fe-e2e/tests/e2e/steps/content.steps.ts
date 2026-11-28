@@ -238,7 +238,7 @@ When("a reader follows that link", async ({ page }) => {
 
 Then("the destination is resolved relative to that section's directory", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
-  // The overview is served at learning/learning, so the section directory is its learning/ route.
+  // The overview is served at learning/overview, so the section directory is its learning/ route.
   const overviewRoute = stateFor(page).lessonRoute ?? "";
   const directory = overviewRoute.replace(/\/[^/]+$/, "/");
   const path = new URL(page.url()).pathname;

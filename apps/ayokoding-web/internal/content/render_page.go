@@ -13,11 +13,13 @@ import (
 	"github.com/yuin/goldmark/util"
 )
 
-// RenderContext names the page a body renders for: its locale and its
-// locale-relative content slug, the on-disk path without the .md extension.
+// RenderContext names the page a body renders for: its locale, its
+// locale-relative content slug (the on-disk path without the .md extension),
+// and whether the body is a section, whose relative links resolve from its own directory.
 type RenderContext struct {
-	Locale string
-	Slug   string
+	Locale    string
+	Slug      string
+	IsSection bool
 }
 
 // RenderedBody is the sanitized body HTML of one page and its table of contents.
@@ -29,7 +31,7 @@ type RenderedBody struct {
 // RenderPage runs the real page pipeline over one Markdown body: the Hugo shortcodes become component markup
 // first, then the GFM Markdown is converted and sanitized. The loader and the served lesson both use it.
 func RenderPage(source string, context RenderContext) RenderedBody {
-	links := &LinkContext{Locale: context.Locale, Slug: context.Slug}
+	links := &LinkContext{Locale: context.Locale, Slug: context.Slug, IsSection: context.IsSection}
 	var toc []Heading
 	converter := newConverter(
 		util.Prioritized(linkRewriter{context: links}, 100),

@@ -205,26 +205,11 @@ func ResolveContentHref(href string, context *LinkContext) string {
 	} else {
 		slug = strings.TrimSuffix(slug, "/_index")
 	}
-	url := ContentURL(context.Locale, routeSlug(slug))
+	url := ContentURL(context.Locale, slug)
 	if hash != "" {
 		return url + hash
 	}
 	return url
-}
-
-// routeSlug maps an on-disk slug to the slug the app serves it under, the way LoadFS names pages. A track overview
-// (learn/courses/<course>/<kind>/overview) is served as the lesson named after its kind, and a course overview
-// (learn/courses/<course>/overview) is served at the course route. Every other slug is unchanged.
-func routeSlug(slug string) string {
-	parts := strings.Split(slug, "/")
-	switch {
-	case len(parts) == 5 && parts[0] == "learn" && parts[1] == "courses" && parts[4] == "overview" &&
-		(parts[3] == KindLearning || parts[3] == KindDrilling):
-		return strings.Join([]string{parts[0], parts[1], parts[2], parts[3], parts[3]}, "/")
-	case len(parts) == 4 && parts[0] == "learn" && parts[1] == "courses" && parts[3] == "overview":
-		return strings.Join(parts[:3], "/")
-	}
-	return slug
 }
 
 // splitHash separates one href into its path and its heading fragment.

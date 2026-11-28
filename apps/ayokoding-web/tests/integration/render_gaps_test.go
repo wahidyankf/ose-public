@@ -70,7 +70,7 @@ func TestRenderGap1ServedLessonRendersShortcodes(t *testing.T) {
 // Gap 2 over HTTP: the overview's relative link to a sibling lesson is served as that lesson's route.
 func TestRenderGap2ServedOverviewLinksToSiblingLesson(t *testing.T) {
 	server := renderGapServer(t)
-	status, body := renderGapPage(t, server, "/en/learn/courses/frontend-essentials/learning/learning")
+	status, body := renderGapPage(t, server, "/en/learn/courses/frontend-essentials/learning/overview")
 	if status != http.StatusOK {
 		t.Fatalf("GET overview = %d, want 200", status)
 	}

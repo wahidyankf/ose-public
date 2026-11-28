@@ -48,10 +48,10 @@ func TestContentLoadsDiskFixtureThroughOperatingSystemAdapter(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadFS over disk: %v", err)
 	}
-	if _, ok := store.Find("en", "go-basics", "beginner"); !ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/beginner"); !ok {
 		t.Fatal("disk lesson must resolve")
 	}
-	if _, ok := store.Find("en", "go-basics", "overview"); !ok {
+	if _, ok := store.Lookup("en", "learn/courses/go-basics/overview"); !ok {
 		t.Fatal("disk course overview must resolve to the course slug")
 	}
 	diagnostics := strings.Join(store.Diagnostics(), "\n")
@@ -87,15 +87,15 @@ func TestContentLoadsRealCorpusFromDisk(t *testing.T) {
 	if got := len(store.Published("en")); got < 1500 {
 		t.Fatalf("real en pages = %d, want at least 1500", got)
 	}
-	page, ok := store.Find("en", "backend-essentials-with-go", "beginner")
+	page, ok := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/beginner")
 	if !ok || page.Title != "Beginner Examples" || page.Kind != "learning" {
 		t.Fatalf("real lesson = %+v, %v; want Beginner Examples/learning", page, ok)
 	}
-	track, ok := store.Find("en", "backend-essentials-with-go", "learning")
+	track, ok := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/overview")
 	if !ok || track.Title != "Overview" {
 		t.Fatalf("real kind overview = %+v, %v; want track landing", track, ok)
 	}
-	legacy, ok := store.Find("en", "legacy", "software-engineering/automation-testing/tools/vitest/by-example/intermediate")
+	legacy, ok := store.Lookup("en", "learn/legacy/software-engineering/automation-testing/tools/vitest/by-example/intermediate")
 	if !ok || legacy.Title != "Intermediate" {
 		t.Fatalf("real legacy page = %+v, %v; want Intermediate", legacy, ok)
 	}

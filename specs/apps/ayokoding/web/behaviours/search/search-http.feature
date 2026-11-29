@@ -12,3 +12,10 @@ Feature: Locale-scoped site search over HTTP
     Given matching published content exists in both supported locales
     When a reader opens the search page for the matching term in one locale
     Then the search page lists the matching results for that locale only
+
+  @real-corpus
+  Scenario: Search covers the Indonesian trees and stays within the locale
+    Given the real corpus publishes pages in both supported locales
+    When a reader submits a valid query in one locale
+    Then only that locale's published content and tools appear
+    And the result contains no source path or progress record

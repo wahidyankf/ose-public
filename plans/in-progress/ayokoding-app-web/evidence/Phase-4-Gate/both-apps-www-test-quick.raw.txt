@@ -1,0 +1,197 @@
+
+> nx run ayokoding-www:"test:quick"
+
+> npm exec -- nx run ayokoding-www:typecheck
+
+
+[2m> [22m[2mnx run[22m ayokoding-www:typecheck
+
+[2m> [22mtsc --noEmit
+
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtypecheck[22m for project ayokoding-www[39m
+
+
+> npm exec -- nx run ayokoding-www:lint
+
+
+[2m> [22m[2mnx run[22m ayokoding-www:lint
+
+[2m> [22mnpx oxlint --jsx-a11y-plugin . && npx oxlint -c oxlint-unit-hermetic.json tests/unit && if grep -rnE 'new Date\(\s*\)' tests/unit --include='*.ts' --include='*.tsx'; then echo 'ERROR: new Date() with no argument reads the real clock in tests/unit; pass a fixed instant'; exit 1; fi
+
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-56-microtask-schedule/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-33-signal-effect/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-37-computed-cache/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-71-diamond-glitch/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-44-dispose-avoids-leak/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-72-topological-order/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-75-effect-scope-dispose/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-73-diamond-single-recompute/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-78-event-delegation-root/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-45-component-function/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+src/features/course-paths/shell/course-header.tsx:44:13: warning jsx-a11y(prefer-tag-over-role): Prefer `section` over `role` attribute `region`. help: Replace HTML elements with `role` attribute `region` to corresponding semantic HTML tag `section`.
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-64-template-literal-html/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-62-compiled-updates/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-35-computed-derive/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-61-ref-getter-setter/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-79-view-function-full/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-42-effect-cleanup/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-65-template-static-dynamic/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-59-proxy-track/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-40-observer-subscribe/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-66-template-update-holes/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-57-raf-schedule/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-69-fiber-unit-of-work/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+src/features/cost-of-living-calculator/shell/controls.tsx:58:13: warning jsx-a11y(prefer-tag-over-role): Prefer `input` over `role` attribute `radio`. help: Replace HTML elements with `role` attribute `radio` to corresponding semantic HTML tag `input`.
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-55-batching-multiple-sets/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-43-dispose-effect/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-60-proxy-trigger/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-39-fine-grained-update/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-74-cleanup-on-unmount/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+src/features/ai-benchmark/shell/model-table.tsx:142:9: warning jsx-a11y(no-noninteractive-tabindex): `tabIndex` should only be declared on interactive elements. help: The `tabIndex` attribute should be removed.
+src/features/ai-benchmark/shell/model-table.tsx:140:9: warning jsx-a11y(prefer-tag-over-role): Prefer `section` over `role` attribute `region`. help: Replace HTML elements with `role` attribute `region` to corresponding semantic HTML tag `section`.
+src/features/learning-progress/shell/lesson-nav.tsx:106:10: warning jsx-a11y(prefer-tag-over-role): Prefer `output` over `role` attribute `status`. help: Replace HTML elements with `role` attribute `status` to corresponding semantic HTML tag `output`.
+tests/unit/features/course-paths/shell/route-paths-hub.test.tsx:142:33: warning eslint(no-useless-escape): Unnecessary escape character '~' help: Replace `\~` with `~`.
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-77-signal-batch-consistency/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+src/features/learning-progress/shell/reset-progress-control.tsx:69:9: warning jsx-a11y(prefer-tag-over-role): Prefer `output` over `role` attribute `status`. help: Replace HTML elements with `role` attribute `status` to corresponding semantic HTML tag `output`.
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-38-reactive-graph-build/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-70-diamond-problem/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-58-proxy-reactive/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+src/app/[locale]/tools/ai-benchmark/benchmark-content.tsx:120:11: warning jsx-a11y(prefer-tag-over-role): Prefer `output` over `role` attribute `status`. help: Replace HTML elements with `role` attribute `status` to corresponding semantic HTML tag `output`.
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-34-effect-dependency-track/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/capstone/code/run.ts:15:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/capstone/code/run.ts:19:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-41-observer-unsubscribe/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-68-custom-renderer/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-80-reactive-ui-capstone/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-76-nested-effects/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-67-reconciler-host-config/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-36-computed-lazy/example.ts:40:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+content/en/learn/courses/build-your-own-reactive-ui/learning/code/ex-63-compiled-vs-vdom/example.ts:26:3: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+tests/unit/features/course-paths/shell/category-landing.test.tsx:66:33: warning eslint(no-useless-escape): Unnecessary escape character '~' help: Replace `\~` with `~`.
+tests/unit/features/course-paths/shell/category-landing.test.tsx:145:33: warning eslint(no-useless-escape): Unnecessary escape character '~' help: Replace `\~` with `~`.
+content/en/learn/courses/advanced-frontend/learning/code/ex-76-rtl-testing-behaviour/example.ts:35:7: warning eslint(no-unused-vars): Variable 'byClass' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+content/en/learn/courses/advanced-frontend/learning/code/ex-34-optimistic-update/example.ts:34:7: warning eslint(no-unused-vars): Variable 'failed' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+content/en/learn/courses/advanced-frontend/drilling/code/kata-05-controlled-mode-switch/after/example.ts:7:20: warning eslint(no-unused-vars): Parameter 'value' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
+content/en/learn/courses/advanced-frontend/learning/code/ex-01-csr-render/example.ts:8:7: warning eslint(no-unused-vars): Variable 'SHELL_HTML' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+content/en/learn/courses/advanced-frontend/learning/code/ex-49-form-error-summary/example.ts:20:20: warning eslint(no-unused-vars): Parameter 'errors' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
+content/en/learn/courses/advanced-frontend/learning/code/ex-59-suspense-for-data/example.ts:40:12: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+tests/unit/features/course-paths/shell/arc-landing.test.tsx:93:33: warning eslint(no-useless-escape): Unnecessary escape character '~' help: Replace `\~` with `~`.
+content/en/learn/courses/just-enough-typescript/drilling/code/kata-07-import-type-runtime-value/before/main.ts:3:15: warning eslint(no-unused-vars): Type 'ApiError' is imported but never used. help: Consider removing this import.
+content/en/learn/courses/just-enough-typescript/learning/code/ex-77-eslint-clean/bad.ts:3:9: warning eslint(no-unused-vars): Variable 'unused' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+src/features/ai-benchmark/shell/benchmark-filters.tsx:67:46: warning jsx-a11y(prefer-tag-over-role): Prefer `output` over `role` attribute `status`. help: Replace HTML elements with `role` attribute `status` to corresponding semantic HTML tag `output`.
+content/en/learn/courses/frontend-essentials/learning/code/ex-79-responsive-grid-component/verify.mjs:11:16: warning eslint(no-unused-vars): Function 'columnCount' is declared but never used. help: Consider removing this declaration.
+tests/unit/features/search/shell/search-dialog.test.tsx:32:17: warning jsx-a11y(prefer-tag-over-role): Prefer `dialog` over `role` attribute `dialog`. help: Replace HTML elements with `role` attribute `dialog` to corresponding semantic HTML tag `dialog`.
+content/en/learn/courses/frontend-essentials/learning/code/ex-68-discriminated-union-exhaustive/example.ts:10:10: warning eslint(no-unused-vars): Function 'render' is declared but never used. help: Consider removing this declaration.
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mlint[22m for project ayokoding-www[39m
+
+
+> npm exec -- nx run ayokoding-www:test:unit
+
+
+[2m> [22m[2mnx run[22m ayokoding-www:"test:unit"
+
+[2m> [22mif grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\b(it|test|describe)\.(skip|only|todo)\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && npx vitest run --project unit --project unit-fe --coverage --coverage.thresholds.lines=99 --testTimeout=60000
+
+[33mThe plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the [1mresolve.tsconfigPaths[22m option. You can remove the plugin and set [1mresolve.tsconfigPaths: true[22m in your Vite config instead.[39m
+[33mThe plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the [1mresolve.tsconfigPaths[22m option. You can remove the plugin and set [1mresolve.tsconfigPaths: true[22m in your Vite config instead.[39m
+[33mThe plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the [1mresolve.tsconfigPaths[22m option. You can remove the plugin and set [1mresolve.tsconfigPaths: true[22m in your Vite config instead.[39m
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m<repo>/apps/ayokoding-www[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ [31m❯[39m [30m[46m unit-fe [49m[39m tests/unit/fe-steps/path-order-nav.steps.tsx [2m([22m[2m26 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 458[2mms[22m[39m
+[31m       [31m×[31m Then focus moves into the drawer and returns to the control when the drawer is dismissed[39m[32m 25[2mms[22m[39m
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m unit-fe [49m[39m tests/unit/fe-steps/path-order-nav.steps.tsx[2m > [22mFeature: Path-order navigation[2m > [22mScenario: Focus moves into the path drawer and returns to its control on dismissal[2m > [22mThen focus moves into the drawer and returns to the control when the drawer is dismissed
+[31m[1mAssertionError[22m: expected <body style><div>…(1)</div></body> to be <button type="button" …(4)></button> // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[31m+ <body[39m
+[31m+   style=""[39m
+[31m+ >[39m
+[31m+   <div>[39m
+[31m+     <div[39m
+[31m+       class="mt-4 flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm md:hidden"[39m
+[31m+     >[39m
+[31m+       <span>[39m
+[31m+         on path[39m
+[31m+          · [39m
+[31m+         course[39m
+[31m+          [39m
+[31m+         2[39m
+[31m+          [39m
+[31m+         of[39m
+[31m+          [39m
+[31m+         3[39m
+[31m+       </span>[39m
+[2m        <button[22m
+[2m          aria-controls="mobile-nav-drawer"[22m
+[2m          aria-expanded="false"[22m
+[2m          aria-label="View path: Open path course list — Python Fundamentals, course 2 of 3"[22m
+[2m          class="flex min-h-11 items-center px-2 font-medium underline underline-offset-2 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"[22m
+[2m          type="button"[22m
+[2m        >[22m
+[2m          View path[22m
+[2m        </button>[22m
+[31m+     </div>[39m
+[31m+   </div>[39m
+[31m+ </body>[39m
+
+[36m [2m❯[22m Object.fn tests/unit/fe-steps/path-order-nav.steps.tsx:[2m425:38[22m[39m
+    [90m423|[39m       fireEvent[33m.[39m[34mkeyDown[39m(document[33m,[39m { key[33m:[39m [32m"Escape"[39m[33m,[39m code[33m:[39m [32m"Escape"[39m })[33m;[39m
+    [90m424|[39m       [35mawait[39m [34mact[39m([35masync[39m () [33m=>[39m {})[33m;[39m
+    [90m425|[39m       [34mexpect[39m(document[33m.[39mactiveElement)[33m.[39m[34mtoBe[39m(trigger)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m426|[39m     })[33m;[39m
+    [90m427|[39m   })[33m;[39m
+[90m [2m❯[22m ../../node_modules/@amiceli/vitest-cucumber/dist/src/vitest/describe/describe-scenario.js:[2m86:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m244 passed[39m[22m[90m (245)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4447 passed[39m[22m[90m (4448)[39m
+[2m   Start at [22m 06:32:30
+[2m   Duration [22m 135.05s[2m (transform 15.86s, setup 8.75s, import 74.11s, tests 269.19s, environment 75.21s)[22m
+
+Warning: command "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\b(it|test|describe)\.(skip|only|todo)\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && npx vitest run --project unit --project unit-fe --coverage --coverage.thresholds.lines=99 --testTimeout=60000" exited with non-zero status code
+[2m[31m[39m[22m
+
+[7m[1m[31m NX [39m[22m[27m  [31mRunning target [1mtest:unit[22m for project ayokoding-www failed[39m
+
+[2mFailed tasks:[22m
+
+[2m-[22m ayokoding-www:test:unit
+
+[2mHint: run the command with[22m --verbose [2mfor more details.[22m
+
+Warning: command "npm exec -- nx run ayokoding-www:test:unit" exited with non-zero status code
+
+
+ NX   Running target test:quick for project ayokoding-www failed
+
+Failed tasks:
+
+- ayokoding-www:test:quick
+
+Hint: run the command with --verbose for more details.
+

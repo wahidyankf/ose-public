@@ -1,0 +1,24 @@
+HTTP-12 Real-corpus search, run against the owned service (default configuration, port 3102)
+Service: apps/ayokoding-web/dist/ayokoding-web built by ayokoding-web:build in this unit; started with AYOKODING_WEB_PORT=3102 and stopped after the run.
+Ready check: GET /en returned 200.
+curl: curl 8.7.1 (x86_64-apple-darwin24.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.64.0
+
+Success line, with the recipe's <term> and <page-link> substituted from evidence/P4-Search/real-only-term.txt:
+  curl -sS 'http://localhost:3102/htmx/search?q=absinthe&limit=20' | grep -c 'href="/en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe"'
+  result: 1 (matches the recipe's expected 1)
+
+Success line, literal placeholder as written in the recipe:
+  curl -sS 'http://localhost:3102/htmx/search?q=absinthe&limit=20' | grep -c '<page-link>'
+  result: 0. The literal string <page-link> is a placeholder, not markup, so the recipe needs the substitution above.
+
+Failure line, as written in the recipe:
+  curl -sS 'http://localhost:3102/htmx/search?q=golang&limit=abc' | grep -c 'invalid-search'
+  result: 0 (recipe expects 1). CONTRADICTION: the app renders the inline state with data-code="invalid_search"
+  (internal/web/templates/search.html line 31).
+
+Failure marker as the app renders it:
+  curl -sS 'http://localhost:3102/htmx/search?q=golang&limit=abc' | grep -c 'data-code="invalid_search"'
+  result: 1
+
+Outcome: the success line passes with substitution. The failure line contradicts the app; the run stops here and the
+recipe needs the owner's correction (invalid-search versus invalid_search) before the step can pass.

@@ -14,7 +14,6 @@ Feature: Locale-scoped site search
     And the search input receives focus
 
   # Behaviour: AYB-036
-  @fixture-until-p4-search
   Scenario: Results stay within the current locale
     Given matching published content exists in both supported locales
     When a reader searches for the matching term in one locale
@@ -27,7 +26,6 @@ Feature: Locale-scoped site search
     Then the earlier results disappear
     And the dialog remains usable without an error
 
-  @fixture-until-p4-search
   Scenario: Choosing a result closes search and opens its destination
     Given a reader has search results for a published page
     When the reader chooses that result
@@ -44,3 +42,9 @@ Feature: Locale-scoped site search
     When the reader presses Escape
     Then the search dialog closes
     And focus returns to the control that opened it
+
+  @real-corpus
+  Scenario: Search finds a page that exists only in the real corpus
+    Given a page exists in the real corpus and in no fixture
+    When a reader searches for a term from that page
+    Then the search fragment lists that page

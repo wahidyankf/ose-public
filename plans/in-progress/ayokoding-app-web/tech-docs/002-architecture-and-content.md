@@ -90,8 +90,8 @@ keyed by canonical route path. A section (`_index.md`) is addressed by its direc
 empty path. `Lookup` resolves one path, and `Children` lists the direct children of a section, ordered by weight and
 then title. The generic route `GET /{locale}/{slug...}` serves every node, and the specific routes win over it. The
 lesson sidebar links by canonical path. The catalog pages (courses and legacy) still feed the course listings, the
-lesson neighbours, the sitemap, and the feed; the search index is a separate store. So a page outside the catalog is
-served and reachable, but it is not yet listed in the sitemap or the feed. The route rules are in
+lesson neighbours, the sitemap, and the feed. The search index reads the whole tree (`P4-Search`). So a page outside
+the catalog is served, reachable, and searchable, but it is not yet listed in the sitemap or the feed. The route rules are in
 [006](./006-parity-program-design.md#one-content-tree-g3-g4).
 
 ## Go rendering pipeline
@@ -131,6 +131,12 @@ ordering vectors from `ContentService` against synthetic fixtures before porting
 semantics and those vectors are the contract, not FlexSearch's implementation or numeric scores.
 An empty dialog input clears results; a malformed htmx fragment request returns a stable inline
 validation state. No Node process or prebuilt Next search-data file is required at runtime.
+
+As built in `P4-Search`, `internal/search` `Build` indexes the visible non-section pages of every locale in the content
+tree, with the two tool pages in each locale. A lesson's section path is its course title, else its section title. An
+excerpt is the page description, else its opening text. The indexed body is the page's plain text, clipped to its
+opening 2000 characters, as the previous site's pre-built index clips it. The index is built once, from the tree the
+server loads at startup, and replaces the five-entry canned index.
 
 ## Shared tools data
 

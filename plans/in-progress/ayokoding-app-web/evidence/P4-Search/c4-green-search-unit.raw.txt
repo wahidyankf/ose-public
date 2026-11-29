@@ -1,0 +1,251 @@
+=== RUN   TestBuildIndexesEachLocaleInItsOwnLanguage
+--- PASS: TestBuildIndexesEachLocaleInItsOwnLanguage (0.00s)
+=== RUN   TestBuildLeavesOutSectionsAndDrafts
+--- PASS: TestBuildLeavesOutSectionsAndDrafts (0.00s)
+=== RUN   TestBuildNamesALessonByItsCourseTitle
+--- PASS: TestBuildNamesALessonByItsCourseTitle (0.00s)
+=== RUN   TestBuildNamesAPageOutsideCoursesBySectionTitle
+--- PASS: TestBuildNamesAPageOutsideCoursesBySectionTitle (0.00s)
+=== RUN   TestBuildExcerptIsTheDescriptionOrTheLeadingText
+--- PASS: TestBuildExcerptIsTheDescriptionOrTheLeadingText (0.00s)
+=== RUN   TestBuildBodyIsPlainTextClippedToItsOpeningWords
+--- PASS: TestBuildBodyIsPlainTextClippedToItsOpeningWords (0.00s)
+=== RUN   TestBuildKeepsToolEntriesInEveryLocale
+--- PASS: TestBuildKeepsToolEntriesInEveryLocale (0.00s)
+=== RUN   TestSearchMatchesForwardPrefixes
+--- PASS: TestSearchMatchesForwardPrefixes (0.00s)
+=== RUN   TestSearchResultCarriesExcerpt
+--- PASS: TestSearchResultCarriesExcerpt (0.00s)
+=== RUN   TestSearchLimitBoundaries
+--- PASS: TestSearchLimitBoundaries (0.00s)
+=== RUN   TestSearchStaysInLocale
+--- PASS: TestSearchStaysInLocale (0.00s)
+=== RUN   TestEmptyQueryClearsResults
+--- PASS: TestEmptyQueryClearsResults (0.00s)
+=== RUN   TestSearchFindsTools
+--- PASS: TestSearchFindsTools (0.00s)
+=== RUN   TestSearchRespectsLimit
+--- PASS: TestSearchRespectsLimit (0.00s)
+=== RUN   TestSearchDefaultsAndClampsLimit
+--- PASS: TestSearchDefaultsAndClampsLimit (0.00s)
+=== RUN   TestSearchMatchesBodyOnlyTerms
+--- PASS: TestSearchMatchesBodyOnlyTerms (0.00s)
+=== RUN   TestSearchRequiresEveryTerm
+--- PASS: TestSearchRequiresEveryTerm (0.00s)
+=== RUN   TestSearchMergesTitleBeforeBody
+--- PASS: TestSearchMergesTitleBeforeBody (0.00s)
+=== RUN   TestSearchDeduplicatesByURL
+--- PASS: TestSearchDeduplicatesByURL (0.00s)
+=== RUN   TestSearchTruncatesToLimit
+--- PASS: TestSearchTruncatesToLimit (0.00s)
+=== RUN   TestSearchNegativeLimitFallsBack
+--- PASS: TestSearchNegativeLimitFallsBack (0.00s)
+=== RUN   TestSearchPunctuationOnlyClears
+--- PASS: TestSearchPunctuationOnlyClears (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	0.318s
+=== RUN   TestMathNodesDumpWithoutSource
+MathInline {
+    Pos: -1
+    TeX: x
+}
+MathDisplay {
+    Pos: -1
+    RawText: ""
+    HasBlankPreviousLines: false
+}
+--- PASS: TestMathNodesDumpWithoutSource (0.00s)
+=== RUN   TestPagePolicyAdmitsOnlyTheYouTubeEmbedFrame
+--- PASS: TestPagePolicyAdmitsOnlyTheYouTubeEmbedFrame (0.00s)
+=== RUN   TestPublishedHidesDraftsAndOrdersByWeight
+--- PASS: TestPublishedHidesDraftsAndOrdersByWeight (0.00s)
+=== RUN   TestFindResolvesLesson
+--- PASS: TestFindResolvesLesson (0.00s)
+=== RUN   TestFindHidesDraftRoute
+--- PASS: TestFindHidesDraftRoute (0.00s)
+=== RUN   TestFindMissingReturnsFalse
+--- PASS: TestFindMissingReturnsFalse (0.00s)
+=== RUN   TestShowDraftsRevealsDraftsForFixtures
+--- PASS: TestShowDraftsRevealsDraftsForFixtures (0.00s)
+=== RUN   TestDiagnosticsRoundTrip
+--- PASS: TestDiagnosticsRoundTrip (0.00s)
+=== RUN   TestSplitFrontmatterVariants
+--- PASS: TestSplitFrontmatterVariants (0.00s)
+=== RUN   TestParseFrontmatterEmptyAndInvalid
+--- PASS: TestParseFrontmatterEmptyAndInvalid (0.00s)
+=== RUN   TestSplitFrontmatter
+--- PASS: TestSplitFrontmatter (0.00s)
+=== RUN   TestParseFrontmatter
+--- PASS: TestParseFrontmatter (0.00s)
+=== RUN   TestRenderMarkdownKeepsStructure
+--- PASS: TestRenderMarkdownKeepsStructure (0.00s)
+=== RUN   TestSanitizeRemovesEventHandlers
+--- PASS: TestSanitizeRemovesEventHandlers (0.00s)
+=== RUN   TestRenderPageTOCTextKeepsEmphasisAndCodeWords
+--- PASS: TestRenderPageTOCTextKeepsEmphasisAndCodeWords (0.00s)
+=== RUN   TestLoadFSMapsCourseLessons
+--- PASS: TestLoadFSMapsCourseLessons (0.01s)
+=== RUN   TestLoadFSMapsLegacyPages
+--- PASS: TestLoadFSMapsLegacyPages (0.01s)
+=== RUN   TestLoadFSExcludesInvalidFrontmatterWithDiagnostic
+--- PASS: TestLoadFSExcludesInvalidFrontmatterWithDiagnostic (0.01s)
+=== RUN   TestLoadFSServesEverySourceAtItsCanonicalPath
+--- PASS: TestLoadFSServesEverySourceAtItsCanonicalPath (0.01s)
+=== RUN   TestLoadFSKeepsDraftsHidden
+--- PASS: TestLoadFSKeepsDraftsHidden (0.01s)
+=== RUN   TestLoadFSFailsClosedOnKindCollision
+--- PASS: TestLoadFSFailsClosedOnKindCollision (0.00s)
+=== RUN   TestLoadFSMissingRootFails
+--- PASS: TestLoadFSMissingRootFails (0.00s)
+=== RUN   TestLoadFSUnreadableCoursesFails
+--- PASS: TestLoadFSUnreadableCoursesFails (0.00s)
+=== RUN   TestRenderPageMathInlineDoubleDollarIsDisplayMode
+--- PASS: TestRenderPageMathInlineDoubleDollarIsDisplayMode (0.00s)
+=== RUN   TestRenderPageMathOpenerNeedsANonSpaceCharacter
+--- PASS: TestRenderPageMathOpenerNeedsANonSpaceCharacter (0.00s)
+=== RUN   TestRenderPageMathUnclosedOrEscapedDollarStaysText
+--- PASS: TestRenderPageMathUnclosedOrEscapedDollarStaysText (0.00s)
+=== RUN   TestRenderPageMathBlockInterruptsAParagraph
+--- PASS: TestRenderPageMathBlockInterruptsAParagraph (0.00s)
+=== RUN   TestRenderPageMathBlockRunsToTheEndWhenUnclosed
+--- PASS: TestRenderPageMathBlockRunsToTheEndWhenUnclosed (0.00s)
+=== RUN   TestRenderPageInlineMathStartsALine
+--- PASS: TestRenderPageInlineMathStartsALine (0.00s)
+=== RUN   TestRenderPageIndentedDelimiterIsCodeNotMath
+--- PASS: TestRenderPageIndentedDelimiterIsCodeNotMath (0.00s)
+=== RUN   TestSafeSlugAcceptsIdentities
+--- PASS: TestSafeSlugAcceptsIdentities (0.00s)
+=== RUN   TestSafeSlugRejectsUnsafeIdentities
+--- PASS: TestSafeSlugRejectsUnsafeIdentities (0.00s)
+=== RUN   TestSlugifyHeading
+--- PASS: TestSlugifyHeading (0.00s)
+=== RUN   TestNormalizeHeadingLevels
+=== RUN   TestNormalizeHeadingLevels/clamps_at_h2
+=== RUN   TestNormalizeHeadingLevels/single_title
+=== RUN   TestNormalizeHeadingLevels/later_h2_after_h3_normalizes
+=== RUN   TestNormalizeHeadingLevels/title-first_body_shifts_up
+=== RUN   TestNormalizeHeadingLevels/already_h2_stays
+=== RUN   TestNormalizeHeadingLevels/deep_first_shifts_down
+=== RUN   TestNormalizeHeadingLevels/clamps_at_h6
+--- PASS: TestNormalizeHeadingLevels (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/clamps_at_h2 (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/single_title (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/later_h2_after_h3_normalizes (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/title-first_body_shifts_up (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/already_h2_stays (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/deep_first_shifts_down (0.00s)
+    --- PASS: TestNormalizeHeadingLevels/clamps_at_h6 (0.00s)
+=== RUN   TestExtractTOC
+--- PASS: TestExtractTOC (0.00s)
+=== RUN   TestTransformShortcodes
+--- PASS: TestTransformShortcodes (0.00s)
+=== RUN   TestTransformShortcodesNeverEmitsTemplateDirectives
+--- PASS: TestTransformShortcodesNeverEmitsTemplateDirectives (0.00s)
+=== RUN   TestResolveContentHref
+=== RUN   TestResolveContentHref/current_dir
+=== RUN   TestResolveContentHref/section_dir_itself
+=== RUN   TestResolveContentHref/nil_context_unchanged
+=== RUN   TestResolveContentHref/mailto_unchanged
+=== RUN   TestResolveContentHref/section_parent_section
+=== RUN   TestResolveContentHref/query_only_anchor_passthrough
+=== RUN   TestResolveContentHref/external_unchanged
+=== RUN   TestResolveContentHref/anchor_unchanged
+=== RUN   TestResolveContentHref/leaf_sibling
+=== RUN   TestResolveContentHref/section_child
+=== RUN   TestResolveContentHref/asset_unchanged
+=== RUN   TestResolveContentHref/section_child_with_fragment
+=== RUN   TestResolveContentHref/home_index_target
+=== RUN   TestResolveContentHref/dotdot_file
+=== RUN   TestResolveContentHref/site_root_unchanged
+=== RUN   TestResolveContentHref/leaf_sibling_with_fragment
+=== RUN   TestResolveContentHref/leaf_parent
+=== RUN   TestResolveContentHref/section_index_target
+--- PASS: TestResolveContentHref (0.00s)
+    --- PASS: TestResolveContentHref/current_dir (0.00s)
+    --- PASS: TestResolveContentHref/section_dir_itself (0.00s)
+    --- PASS: TestResolveContentHref/nil_context_unchanged (0.00s)
+    --- PASS: TestResolveContentHref/mailto_unchanged (0.00s)
+    --- PASS: TestResolveContentHref/section_parent_section (0.00s)
+    --- PASS: TestResolveContentHref/query_only_anchor_passthrough (0.00s)
+    --- PASS: TestResolveContentHref/external_unchanged (0.00s)
+    --- PASS: TestResolveContentHref/anchor_unchanged (0.00s)
+    --- PASS: TestResolveContentHref/leaf_sibling (0.00s)
+    --- PASS: TestResolveContentHref/section_child (0.00s)
+    --- PASS: TestResolveContentHref/asset_unchanged (0.00s)
+    --- PASS: TestResolveContentHref/section_child_with_fragment (0.00s)
+    --- PASS: TestResolveContentHref/home_index_target (0.00s)
+    --- PASS: TestResolveContentHref/dotdot_file (0.00s)
+    --- PASS: TestResolveContentHref/site_root_unchanged (0.00s)
+    --- PASS: TestResolveContentHref/leaf_sibling_with_fragment (0.00s)
+    --- PASS: TestResolveContentHref/leaf_parent (0.00s)
+    --- PASS: TestResolveContentHref/section_index_target (0.00s)
+=== RUN   TestContentURL
+=== RUN   TestContentURL/indonesian
+=== RUN   TestContentURL/trims_slashes
+=== RUN   TestContentURL/with_path_context
+=== RUN   TestContentURL/locale_home
+=== RUN   TestContentURL/index_is_home
+=== RUN   TestContentURL/lesson
+--- PASS: TestContentURL (0.00s)
+    --- PASS: TestContentURL/indonesian (0.00s)
+    --- PASS: TestContentURL/trims_slashes (0.00s)
+    --- PASS: TestContentURL/with_path_context (0.00s)
+    --- PASS: TestContentURL/locale_home (0.00s)
+    --- PASS: TestContentURL/index_is_home (0.00s)
+    --- PASS: TestContentURL/lesson (0.00s)
+=== RUN   TestFencedCodeShowsLanguageLabelAndPreLanguage
+--- PASS: TestFencedCodeShowsLanguageLabelAndPreLanguage (0.00s)
+=== RUN   TestFencedCodeCarriesCopyControlWithLabels
+--- PASS: TestFencedCodeCarriesCopyControlWithLabels (0.00s)
+=== RUN   TestFencedCodeKeepsVerbatimSourceInsidePre
+--- PASS: TestFencedCodeKeepsVerbatimSourceInsidePre (0.00s)
+=== RUN   TestFencedCodeWithoutLanguageStillGetsCopyControl
+--- PASS: TestFencedCodeWithoutLanguageStillGetsCopyControl (0.00s)
+=== RUN   TestMermaidFenceIsNotWrappedAsCode
+--- PASS: TestMermaidFenceIsNotWrappedAsCode (0.00s)
+=== RUN   TestInlineCodeGetsNoCopyControl
+--- PASS: TestInlineCodeGetsNoCopyControl (0.00s)
+=== RUN   TestRenderPageCourseOverviewLinkTargetsTheOverviewRoute
+--- PASS: TestRenderPageCourseOverviewLinkTargetsTheOverviewRoute (0.00s)
+=== RUN   TestRenderPageNestedOverviewLinkKeepsItsOwnRoute
+--- PASS: TestRenderPageNestedOverviewLinkKeepsItsOwnRoute (0.00s)
+=== RUN   TestRenderPageGap1ShortcodesBecomeComponentMarkup
+--- PASS: TestRenderPageGap1ShortcodesBecomeComponentMarkup (0.00s)
+=== RUN   TestRenderPageGap2RelativeMarkdownLinkBecomesRoute
+--- PASS: TestRenderPageGap2RelativeMarkdownLinkBecomesRoute (0.00s)
+=== RUN   TestRenderPageGap2TrackOverviewLinkTargetsTheOverviewRoute
+--- PASS: TestRenderPageGap2TrackOverviewLinkTargetsTheOverviewRoute (0.00s)
+=== RUN   TestRenderPageGap3MermaidFenceKeepsItsDiagramHook
+--- PASS: TestRenderPageGap3MermaidFenceKeepsItsDiagramHook (0.00s)
+=== RUN   TestRenderPageGap3MathKeepsItsKatexHooks
+--- PASS: TestRenderPageGap3MathKeepsItsKatexHooks (0.00s)
+=== RUN   TestRenderPageGap3DollarAmountsStayText
+--- PASS: TestRenderPageGap3DollarAmountsStayText (0.00s)
+=== RUN   TestRenderPageGap4TableOfContentsLinksBodyHeadings
+--- PASS: TestRenderPageGap4TableOfContentsLinksBodyHeadings (0.00s)
+=== RUN   TestRenderPageGap5BodyHeadingsStartAtH2
+--- PASS: TestRenderPageGap5BodyHeadingsStartAtH2 (0.00s)
+=== RUN   TestRenderPageGap6TaskListKeepsCheckboxes
+--- PASS: TestRenderPageGap6TaskListKeepsCheckboxes (0.00s)
+=== RUN   TestRenderPageGap6AuthoredInputOutsideAListIsOmitted
+--- PASS: TestRenderPageGap6AuthoredInputOutsideAListIsOmitted (0.00s)
+=== RUN   TestRenderPageGap7RawDetailsBlockSurvives
+--- PASS: TestRenderPageGap7RawDetailsBlockSurvives (0.00s)
+=== RUN   TestRenderPageGap7OtherRawHTMLStaysOmitted
+--- PASS: TestRenderPageGap7OtherRawHTMLStaysOmitted (0.00s)
+=== RUN   TestTreeLooksUpEveryKindByItsCanonicalPath
+--- PASS: TestTreeLooksUpEveryKindByItsCanonicalPath (0.01s)
+=== RUN   TestTreeAddressesOnlyCanonicalPaths
+--- PASS: TestTreeAddressesOnlyCanonicalPaths (0.01s)
+=== RUN   TestTreeChildrenAreDirectAndOrderedByWeightThenTitle
+--- PASS: TestTreeChildrenAreDirectAndOrderedByWeightThenTitle (0.01s)
+=== RUN   TestTreeHidesDraftsUnlessShown
+--- PASS: TestTreeHidesDraftsUnlessShown (0.01s)
+=== RUN   TestSeededPagesTakeTheCanonicalPathTheirKindImplies
+--- PASS: TestSeededPagesTakeTheCanonicalPathTheirKindImplies (0.00s)
+=== RUN   TestYouTubeShortcodeRendersAnAccessibleEmbed
+--- PASS: TestYouTubeShortcodeRendersAnAccessibleEmbed (0.00s)
+=== RUN   TestYouTubeShortcodeOmitsAMalformedID
+--- PASS: TestYouTubeShortcodeOmitsAMalformedID (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	0.706s

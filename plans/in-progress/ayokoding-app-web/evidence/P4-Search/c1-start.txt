@@ -1,0 +1,31 @@
+C1 start for P4-Search (AC-17), 2026-11-29
+
+Branch: ayokoding-web-p4-search, created from origin/main at 28937407a (P4-Redirects, PR #798).
+HEAD at start: 28937407aa9963245bc5565846f6bc0a4c81b5b0. Worktree: <repo>/worktrees/ayokoding-app-web (the
+single declared worktree). git status --porcelain was empty at start.
+
+Commits that landed on main since the last unit (P4-Tree at fcab1dc73), read in full:
+- 33e1690fb docs(governance): assert layout invariants with geometry tests (#797). Eleven governance files
+  (frontend accessibility, styling, design tokens, UI verification). No app code changed.
+- 28937407a feat(ayokoding-web): serve the real redirect table and follow redirect chains (#798). Redirect
+  table, chain follower, drift guard, the be-home url-compatibility binding, and the P4-Redirects evidence.
+
+Reconciliation with the plan:
+- The Delivery Branch Inventory row for ayokoding-web-p4-redirects says "delivery, PR pending". Commit 28937407a
+  is that unit on main, so the row is updated to the merged PR #798 at 28937407a.
+- The row for ayokoding-web-p4-search is "planned". It becomes "delivery" with this branch.
+- P4-Tree left the search and discovery readers on the catalog only (learnings, P4-Tree). The canned search index
+  (seed.go, five hand-written entries) is still the search source. This unit replaces it.
+
+Old-site search facts (the parity oracle), read from apps/ayokoding-www:
+- The index is built from every markdown source that is not a section and not a draft
+  (features/content/shell/generate-search-data.ts and service.ts buildSearchIndexFromFiles).
+- The pre-built path clips each body to its first 2000 characters after stripping markdown (generate-search-data.ts).
+- Two static tool documents per locale are added (features/content/core/static-search-docs.ts).
+- Matching is FlexSearch with forward tokenization over title and content. Results are title-ranked first.
+- Each result carries title, slug, excerpt, and locale. The excerpt is the text around the first match.
+
+Witness terms for the RED steps (found by a title-word survey of the real corpus, not in the canned fixture):
+- English real-only term: absinthe. Its one title hit is en/learn/legacy/software-engineering/programming-languages/
+  elixir/in-the-field/graphql-absinthe.md, titled "GraphQL Absinthe". No Indonesian file contains it.
+- Indonesian term: gelombang. Its one title hit is an id/konten-video page. No English file contains it.

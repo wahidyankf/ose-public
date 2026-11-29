@@ -47,7 +47,7 @@ var staticFiles = map[string]string{
 type Deps struct {
 	Content    *content.FakeStore
 	Paths      *coursepaths.FakeStore
-	Index      *search.FakeIndex
+	Index      *search.Index
 	Benchmark  *benchmark.Dataset
 	Calculator calculator.Dataset
 	Matrix     calculator.RoleMatrix

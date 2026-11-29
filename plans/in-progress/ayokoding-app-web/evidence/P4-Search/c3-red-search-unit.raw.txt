@@ -1,0 +1,53 @@
+=== RUN   TestBuildIndexesEachLocaleInItsOwnLanguage
+    build_test.go:31: English query results = [], want the English lesson only
+--- FAIL: TestBuildIndexesEachLocaleInItsOwnLanguage (0.00s)
+=== RUN   TestBuildLeavesOutSectionsAndDrafts
+--- PASS: TestBuildLeavesOutSectionsAndDrafts (0.00s)
+=== RUN   TestBuildNamesALessonByItsCourseTitle
+    build_test.go:57: lesson section = [], want the course title Go Basics
+--- FAIL: TestBuildNamesALessonByItsCourseTitle (0.00s)
+=== RUN   TestBuildNamesAPageOutsideCoursesBySectionTitle
+    build_test.go:66: generic page = [], want URL /en/about-ayokoding in section Start
+--- FAIL: TestBuildNamesAPageOutsideCoursesBySectionTitle (0.00s)
+=== RUN   TestBuildExcerptIsTheDescriptionOrTheLeadingText
+    build_test.go:75: description excerpt = [], want First program
+--- FAIL: TestBuildExcerptIsTheDescriptionOrTheLeadingText (0.00s)
+=== RUN   TestBuildBodyIsPlainTextClippedToItsOpeningWords
+    build_test.go:92: opening body word results = 0, want 1
+--- FAIL: TestBuildBodyIsPlainTextClippedToItsOpeningWords (0.00s)
+=== RUN   TestBuildKeepsToolEntriesInEveryLocale
+    build_test.go:104: English tool results = [], want the benchmark tool
+--- FAIL: TestBuildKeepsToolEntriesInEveryLocale (0.00s)
+=== RUN   TestSearchMatchesForwardPrefixes
+--- PASS: TestSearchMatchesForwardPrefixes (0.00s)
+=== RUN   TestSearchResultCarriesExcerpt
+--- PASS: TestSearchResultCarriesExcerpt (0.00s)
+=== RUN   TestSearchLimitBoundaries
+--- PASS: TestSearchLimitBoundaries (0.00s)
+=== RUN   TestSearchStaysInLocale
+--- PASS: TestSearchStaysInLocale (0.00s)
+=== RUN   TestEmptyQueryClearsResults
+--- PASS: TestEmptyQueryClearsResults (0.00s)
+=== RUN   TestSearchFindsTools
+--- PASS: TestSearchFindsTools (0.00s)
+=== RUN   TestSearchRespectsLimit
+--- PASS: TestSearchRespectsLimit (0.00s)
+=== RUN   TestSearchDefaultsAndClampsLimit
+--- PASS: TestSearchDefaultsAndClampsLimit (0.00s)
+=== RUN   TestSearchMatchesBodyOnlyTerms
+--- PASS: TestSearchMatchesBodyOnlyTerms (0.00s)
+=== RUN   TestSearchRequiresEveryTerm
+--- PASS: TestSearchRequiresEveryTerm (0.00s)
+=== RUN   TestSearchMergesTitleBeforeBody
+--- PASS: TestSearchMergesTitleBeforeBody (0.00s)
+=== RUN   TestSearchDeduplicatesByURL
+--- PASS: TestSearchDeduplicatesByURL (0.00s)
+=== RUN   TestSearchTruncatesToLimit
+--- PASS: TestSearchTruncatesToLimit (0.00s)
+=== RUN   TestSearchNegativeLimitFallsBack
+--- PASS: TestSearchNegativeLimitFallsBack (0.00s)
+=== RUN   TestSearchPunctuationOnlyClears
+--- PASS: TestSearchPunctuationOnlyClears (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	0.493s
+FAIL

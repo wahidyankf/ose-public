@@ -27,6 +27,13 @@ func registerSearchSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^the search dialog is open$`, world.StepSearchDialogOpen)
 	ctx.When(`^the reader presses Escape$`, world.StepReaderPressesEscape)
 	ctx.Step(`^focus returns to the control that opened it$`, world.StepFocusReturnsControlOpened)
+	ctx.Given(`^a page exists in the real corpus and in no fixture$`, world.StepSearchGivenRealOnlyPage)
+	ctx.When(`^a reader searches for a term from that page$`, world.StepSearchWhenTermFromPage)
+	ctx.Then(`^the search fragment lists that page$`, world.StepSearchThenFragmentListsPage)
+	ctx.Given(`^the real corpus publishes pages in both supported locales$`, world.StepSearchGivenBothLocales)
+	ctx.When(`^a reader submits a valid query in one locale$`, world.StepSearchWhenIndonesianQuery)
+	ctx.Then(`^only that locale's published content and tools appear$`, world.StepSearchThenOnlyLocaleResults)
+	ctx.Then(`^the result contains no source path or progress record$`, world.StepSearchThenNoSourcePathOrProgress)
 	ctx.When(`^a reader opens the search page for the matching term in one locale$`, world.StepReaderOpensSearchPageMatchingTerm)
 	ctx.Then(`^the search page lists the matching results for that locale only$`, world.StepSearchPageListsMatchingResultsForLocale)
 }

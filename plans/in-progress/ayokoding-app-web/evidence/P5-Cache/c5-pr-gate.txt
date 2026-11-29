@@ -1,0 +1,29 @@
+# rhino gate run --surface pull-request --base afb10069579f04278a53a80324c39798ee57b4a0 --head f659ce1cf1a71baf00c6f174017f45b9d29a03db
+# run as: ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- ./rhino gate run ...
+[gate] public-safety-tree passed
+[gate] public-safety-commit-message passed
+[gate] commit-message passed
+[gate] commit-range-message passed
+[gate] public-safety-range passed
+[gate] remote-dispatch-refusal passed
+[gate] format-staged passed
+[gate] repo-config passed
+[gate] harness-adapters passed
+[gate] agent-hooks-worktree-create passed
+[gate] governance-vendor passed
+[gate] governance-quality-gates passed
+[gate] env-validate passed
+[gate] markdownlint passed
+[gate] md-mermaid passed
+[gate] md-mermaid-repository passed
+[gate] md-readme-index passed
+[gate] md-internal-link passed
+[gate] word-budget passed
+[gate] shellcheck passed
+[gate] hadolint passed
+[gate] actionlint passed
+[gate] md-heading-hierarchy passed
+[gate] md-naming passed
+[gate] md-frontmatter passed
+[gate] convention-emoji passed
+exit=0

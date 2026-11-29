@@ -81,7 +81,9 @@ Then("its cache headers equal the original response's", async ({ request }) => {
 });
 
 When(/^a reader requests a (search fragment|missing page)$/, async ({ request }, kind: string) => {
-  await fetchText(request, uncachedRoutes[kind]);
+  const route = uncachedRoutes[kind];
+  if (route === undefined) throw new Error(`no uncached route is bound to the "${kind}" case`);
+  await fetchText(request, route);
 });
 
 Then("the response carries Cache-Control no-store", async ({ request }) => {

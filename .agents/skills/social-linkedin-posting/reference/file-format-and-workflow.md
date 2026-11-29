@@ -70,6 +70,6 @@ reach LinkedIn.
    the baseline, compare it with the final completed `origin/main` state, and write baseline →
    result rather than an intermediate changelog. Lead with the most significant structural
    changes; compress routine synchronized changes into single clauses. Active voice, professional
-   tone, benefits-focused.
+   tone, benefits-focused. Review the body against the [infrastructure naming rule](hard-constraints-and-measurement.md#infrastructure-provider-and-service-names).
 4. **Measure** the body (command in reference module 01) and **trim until ≤ 3,000** characters.
 5. **Write** the file at the correct path/filename. Report the final character count to the caller.

@@ -15,7 +15,7 @@ character body limit measured mechanically, never estimated.
 ## Reference Modules
 
 - [hard-constraints-and-measurement.md](reference/hard-constraints-and-measurement.md) —
-  the character-limit rule and measurement command, the no-vanity-metrics rule
+  the character-limit rule and measurement command, the no-vanity-metrics rule, and infrastructure naming
 - [file-format-and-workflow.md](reference/file-format-and-workflow.md) — the file path/name
   convention, the post template, and the 5-step establish-window→write workflow
 

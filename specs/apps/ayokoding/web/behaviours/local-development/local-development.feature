@@ -56,6 +56,20 @@ Feature: Independent local development
     Then startup fails with a diagnostic naming AYOKODING_WEB_CONTENT_DIR
     And no rewrite listener starts
 
+  # Behaviour: AYB-060
+  Scenario Outline: An invalid site origin stops startup with a message
+    Given AYOKODING_WEB_SITE_URL is set to "<origin>"
+    When the rewrite is launched and fails to start
+    Then startup fails with a message naming "AYOKODING_WEB_SITE_URL"
+    And no rewrite listener starts
+
+    Examples:
+      | origin                       |
+      | site.example                 |
+      | ftp://site.example           |
+      | https://site.example/learn   |
+      | https://site.example?lang=en |
+
   # Behaviour: AYB-032
   # Behaviour: AYB-033
   # Behaviour: AYB-034

@@ -1,0 +1,14 @@
+c3-green-unit exit=0
+c4r5-test-quick exit=0
+c4r5-fe-test-quick exit=0
+c4r5-be-test-quick exit=0
+c4r5-build exit=0
+c4r5-test-integration exit=0
+c4r5-be-e2e exit=0
+c4r5-fe-e2e exit=0
+c4r5-toolchain-unit exit=0
+c6-unit-local exit=0
+c6-unit-toolchain exit=0
+c7-gap-report exit=0
+c8-godog-unit exit=0
+c8-godog-integration exit=0

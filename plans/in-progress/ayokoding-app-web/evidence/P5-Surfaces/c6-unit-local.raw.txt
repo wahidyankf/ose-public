@@ -1,0 +1,40 @@
+
+ NX   Running target test:unit for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js
+
+
+  internal/web/assets/dist/progress.js  9.2kb
+
+⚡ Done in 6ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:"test:unit"
+
+> if grep -rn --include='*_test.go' -E '\.(Skip|Skipf|SkipNow)\(' internal cmd tests; then echo 'test:unit forbids skipped tests' >&2; exit 1; fi; COVERAGE_MINIMUM=99 ./scripts/coverage-gate.sh
+
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	2.313s	coverage: 15.1% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	1.593s	coverage: 8.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	2.118s	coverage: 8.0% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	2.653s	coverage: 2.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	2.823s	coverage: 12.3% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	3.459s	coverage: 24.3% of statements in ./internal/..., ./cmd/...
+	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata		coverage: 0.0% of statements
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	8.951s	coverage: 63.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	3.378s	coverage: 13.1% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	3.447s	coverage: 1.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	13.667s	coverage: 65.0% of statements in ./internal/..., ./cmd/...
+unit coverage total 99.1% (minimum 99%)
+
+
+
+ NX   Successfully ran target test:unit for project ayokoding-web and 1 task it depends on
+
+

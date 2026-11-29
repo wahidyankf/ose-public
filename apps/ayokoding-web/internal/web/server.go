@@ -72,6 +72,9 @@ func NewServer(cfg Config, deps Deps) *Server {
 	server.pages = template.Must(template.ParseFS(templates,
 		"templates/layout.html",
 		"templates/home.html",
+		"templates/card.html",
+		"templates/browse.html",
+		"templates/tools.html",
 		"templates/learn.html",
 		"templates/lesson.html",
 		"templates/section.html",
@@ -99,6 +102,8 @@ func NewServer(cfg Config, deps Deps) *Server {
 	server.mux.HandleFunc("GET /assets/vendor/{rest...}", server.handleVendor)
 	server.mux.HandleFunc("GET /favicon.ico", server.handleFavicon)
 	server.mux.HandleFunc("GET /{locale}/search", server.handleSearch)
+	server.mux.HandleFunc("GET /{locale}/browse", server.handleBrowse)
+	server.mux.HandleFunc("GET /{locale}/tools", server.handleTools)
 	server.mux.HandleFunc("GET /{locale}/tools/ai-benchmark", server.handleBenchmark)
 	server.mux.HandleFunc("GET /{locale}/tools/cost-of-living-calculator", server.handleCalculator)
 	server.mux.HandleFunc("GET /{locale}/learn", server.handleLearnHome)
@@ -297,15 +302,6 @@ func (s *Server) render(writer http.ResponseWriter, name string, data any) {
 	}
 }
 
-func (s *Server) handleHome(writer http.ResponseWriter, request *http.Request) {
-	locale := request.PathValue("locale")
-	if !IsSupportedLocale(locale) {
-		s.notFound(writer, request, "en")
-		return
-	}
-	s.render(writer, "home", map[string]any{"Shell": s.baseShell(locale, "AyoKoding", "Learn", "/"+locale)})
-}
-
 func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
 	if !IsSupportedLocale(locale) {
@@ -363,7 +359,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 			"Shell":    s.baseShell(locale, node.Title, node.Description, canonical),
 			"Title":    node.Title,
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
-			"Children": s.deps.Content.Children(locale, target),
+			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
 		}
 		s.render(writer, "section", data)
 		return

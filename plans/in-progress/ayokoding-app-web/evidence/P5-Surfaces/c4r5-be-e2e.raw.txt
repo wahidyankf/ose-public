@@ -1,0 +1,78 @@
+
+ NX   Running target test:e2e for project ayokoding-web-be-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web-be-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && if [ -n "$BASE_URL" ]; then npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; else npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; fi
+
+
+Running 12 tests using 1 worker
+
+  ✓   1 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:10:7 › Shared learning content rendering over HTTP › A draft lesson's route returns not found @fixture (370ms)
+  ✓   2 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:17:7 › Shared learning content rendering over HTTP › A draft lesson is absent from search results @fixture (8ms)
+  ✓   3 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:24:7 › Shared learning content rendering over HTTP › With AYOKODING_WEB_SHOW_DRAFTS set to true a draft lesson is shown @fixture (240ms)
+  ✓   4 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:6:7 › Independent local development over HTTP › A fixture is served only when one is selected @fixture (8ms)
+  ✓   5 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:10:7 › Canonical routes and learning navigation over HTTP › A fixture-only old URL redirects 308 to its current page @fixture (11ms)
+  ✓   6 [http-specs] › tests/e2e/htmx-fragments.spec.ts:8:5 › search falls back to full-page results without scripts (346ms)
+  ✓   7 [http-specs] › tests/e2e/htmx-fragments.spec.ts:15:5 › empty search input clears results without an error (6ms)
+  ✓   8 [http-specs] › tests/e2e/htmx-fragments.spec.ts:22:5 › benchmark filters fall back to full-page rendering (7ms)
+  ✓   9 [http-specs] › tests/e2e/htmx-fragments.spec.ts:32:5 › benchmark recovers unknown filter values with defaults (4ms)
+  ✓  10 [http-specs] › tests/e2e/htmx-fragments.spec.ts:39:5 › calculator inputs fall back to full-page rendering (4ms)
+  ✓  11 [http-specs] › tests/e2e/htmx-fragments.spec.ts:49:5 › calculator rejects invalid arithmetic with an inline state (3ms)
+  ✓  12 [http-specs] › tests/e2e/htmx-fragments.spec.ts:56:5 › pages expose the htmx hooks the fragments will use (3ms)
+
+  12 passed (2.3s)
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/worktrees/ayokoding-app-web/apps/ayokoding-www/content, manifests <repo>/worktrees/ayokoding-app-web/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 33 tests using 1 worker
+
+  ✓   1 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:10:7 › Shared learning content rendering over HTTP › A lesson page is readable without browser scripts (373ms)
+  ✓   2 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:17:7 › Shared learning content rendering over HTTP › A missing page returns the locale's not-found experience (14ms)
+  ✓   3 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:6:7 › One content tree and the generic route over HTTP › Every kind of authored page is served at its canonical path (526ms)
+  ✓   4 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:13:7 › One content tree and the generic route over HTTP › A nested lesson requested with its folders collapsed is not found (534ms)
+  ✓   5 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:20:7 › One content tree and the generic route over HTTP › A section path lists its children by authored title and order @real-corpus (532ms)
+  ✓   6 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:28:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #1 (7ms)
+  ✓   7 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:34:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #2 (8ms)
+  ✓   8 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:40:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #3 (5ms)
+  ✓   9 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:46:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #4 (9ms)
+  ✓  10 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:54:7 › One content tree and the generic route over HTTP › A specific route wins over the generic content route (8ms)
+  ✓  11 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:10:7 › Published-content discovery › A content page carries its title, description, and canonical URL (13ms)
+  ✓  12 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:15:7 › Published-content discovery › Alternate-language links list only available translations (7ms)
+  ✓  13 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:20:7 › Published-content discovery › The sitemap reflects the current published corpus (15ms)
+  ✓  14 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:28:7 › Published-content discovery › The feed exposes the current published entries (19ms)
+  ✓  15 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:35:7 › Published-content discovery › Robots instructions retain the current crawling contract (7ms)
+  ✓  16 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:8:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #1 (4ms)
+  ✓  17 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:13:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #2 (3ms)
+  ✓  18 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:18:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #3 (3ms)
+  ✓  19 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:23:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #4 (3ms)
+  ✓  20 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:28:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #5 (3ms)
+  ✓  21 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:35:7 › Independent local development over HTTP › A default start serves the real content corpus @real-corpus (6ms)
+  ✓  22 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature.spec.js:10:7 › Browse and tools index over HTTP › The browse page lists every top-level section of the locale (12ms)
+  ✓  23 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature.spec.js:16:7 › Browse and tools index over HTTP › The tools index lists both tools with their descriptions in the locale (20ms)
+  ✓  24 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:10:7 › Canonical routes and learning navigation over HTTP › The root enters the default locale (7ms)
+  ✓  25 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:18:9 › Canonical routes and learning navigation over HTTP › Uppercase locale entries resolve to lowercase URLs › Example #1 (5ms)
+  ✓  26 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:23:9 › Canonical routes and learning navigation over HTTP › Uppercase locale entries resolve to lowercase URLs › Example #2 (5ms)
+  ✓  27 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:28:9 › Canonical routes and learning navigation over HTTP › Uppercase locale entries resolve to lowercase URLs › Example #3 (5ms)
+  ✓  28 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:37:9 › Canonical routes and learning navigation over HTTP › An old URL redirects 308 to its current page › Example #1 (8ms)
+  ✓  29 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:46:7 › Canonical routes and learning navigation over HTTP › A legacy archived page URL shows the archived page (7ms)
+  ✓  30 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:10:7 › Old-site URL compatibility over HTTP › A temporary redirect of the previous site becomes permanent (4ms)
+  ✓  31 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:15:7 › Old-site URL compatibility over HTTP › A redirect chain ends in a successful page within five hops (8ms)
+  ✓  32 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/search/search-http.feature.spec.js:10:7 › Locale-scoped site search over HTTP › The search page route returns results for a query without the dialog (13ms)
+  ✓  33 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/search/search-http.feature.spec.js:16:7 › Locale-scoped site search over HTTP › Search covers the Indonesian trees and stays within the locale @real-corpus (8ms)
+
+  33 passed (11.6s)
+
+
+
+ NX   Successfully ran target test:e2e for project ayokoding-web-be-e2e and 2 tasks it depends on
+
+Nx read the output from the cache instead of running the command for 2 out of 3 tasks.
+

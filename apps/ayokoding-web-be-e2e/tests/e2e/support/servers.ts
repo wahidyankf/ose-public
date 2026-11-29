@@ -56,17 +56,16 @@ export async function startOwnedBinary(env: Record<string, string>): Promise<Spa
       throw new Error(`Go server on ${port} exited before it was ready: ${errors}`);
     }
     try {
-      const response = await fetch(`${url}/en`);
-      await response.text().catch(() => undefined);
-      if (response.status === 200) {
-        return {
-          port,
-          url,
-          close: async () => {
-            child.kill("SIGTERM");
-          },
-        };
-      }
+      await (await fetch(`${url}/en`)).text().catch(() => undefined);
+      // Ready means the listener answers HTTP. The status is each scenario's assertion: the unavailable-catalog
+      // fixture answers 500 at /en by design (AYB-009), so a 200 requirement would never pass for it.
+      return {
+        port,
+        url,
+        close: async () => {
+          child.kill("SIGTERM");
+        },
+      };
     } catch {
       // Not listening yet.
     }

@@ -27,11 +27,11 @@ The home consumes `specs/apps/ayokoding/web/behaviours/` and owns no corpus. `pl
 feature file except the nine HTTP-only files, which `ayokoding-web-be-e2e` binds. Its tags select no data mode.
 
 The config has one `bdd-<browser>` project and one `specs-<browser>` project per browser. The `specs-<browser>` projects run
-`tests/e2e/browser-progress.spec.ts`, `tests/e2e/htmx-fragments.spec.ts`, and `tests/e2e/playwright-owned-server.spec.ts`.
+`tests/e2e/browser-progress.spec.ts` and `tests/e2e/playwright-owned-server.spec.ts`. The htmx fragment spec moved to the
+HTTP home (`ayokoding-web-be-e2e`) in `P5-Surfaces`, as request-level tests.
 
-Until `P3-Corpus` removes the switch, the config sets `AYOKODING_WEB_FIXTURE=parity`. Its label is "real-corpus (fixture
-until P3-Corpus)". The `htmx-fragments` spec stays in this home for the same reason as the browser scenarios; `P3-Corpus` decides its fixture-or-corpus data.
-fixture config.
+`playwright.fixture.config.ts` runs the browser scenarios that need the parity fixture (`AYOKODING_WEB_FIXTURE=parity`, port
+3191): those tagged `@fixture`, which have no real-corpus witness.
 
 ## Server and settings
 

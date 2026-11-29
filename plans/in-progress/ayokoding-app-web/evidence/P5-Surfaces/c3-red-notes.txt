@@ -1,0 +1,22 @@
+C3 dynamic RED for P5-Surfaces, before any production code (the GREEN step comes after).
+
+Layers and the focused or full selection that produced each file:
+- Unit, Go (c3-red-unit.raw.txt): go test ./internal/web/ -run 'TestBrowse|TestTools|TestLanding' -v.
+  9 tests: 6 FAIL on an assertion (browse status 404, tools status 404, landing body misses the section card,
+  landing orders, landing career cap, landing unavailable catalog 200 instead of 500). 3 PASS before GREEN:
+  - TestBrowseRejectsAnUnsupportedLocale and TestToolsIndexRejectsAnUnsupportedLocale: /fr/browse and /fr/tools
+    already answer 404 through the generic content route. These are guard locks, kept.
+  - TestBrowseUnavailableCatalogIsGeneric: /en/browse already answers 500 through the generic route, which checks
+    the unavailable catalog. It passes for the generic route's reason, not the browse handler's. The browse handler
+    must check the catalog itself after GREEN; the test stays as the contract lock.
+- Unit, godog (c3-red-godog-unit.raw.txt): go test ./tests/bdd/. 125 scenarios, 122 passed, 3 failed. The three
+  failures are the new scenarios: "en browse status = 404", "en tools status = 404", and "body misses
+  data-landing-section=learn". No undefined or ambiguous step.
+- Integration, godog (c3-red-godog-integration.raw.txt): go test ./tests/bdd-integration/. 114 scenarios, 111 passed,
+  3 failed, the same three new scenarios.
+- E2E, be home (c3-red-be-e2e.raw.txt): ayokoding-web-be-e2e:test:e2e. 31 passed, 2 failed: the browse and tools
+  scenarios of entry-pages-http.feature (Expected 200, Received 404).
+- E2E, fe home (c3-red-fe-e2e.raw.txt): ayokoding-web-fe-e2e:test:e2e. 264 passed, 3 failed: the landing scenario in
+  chromium, firefox, and webkit (body misses data-landing-section).
+
+Exit codes of each run are in c3-red-exits.txt. The static check that preceded these bindings is c2-static-red.raw.txt.

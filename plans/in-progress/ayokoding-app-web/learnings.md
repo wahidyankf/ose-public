@@ -317,3 +317,36 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   test flushes once with `await act(async () => {})` before asserting, so it races that restore. Diagnosis:
   `evidence/Phase-4-Gate/www-path-order-nav-diagnosis.txt`. The fix belongs in the old app's test or focus timing, owned
   under the old-app-unchanged gate; it is not patched here, and it is not retried, slept, or skipped.
+
+## P5-Surfaces (AC-16)
+
+- The plan contradicts itself on the fe fixture config. The GREEN item says to delete `playwright.fixture.config.ts`
+  because it "holds no spec", but its NOTE says the two `@fixture` scenarios in `courses/course-catalog-and-paths.feature`
+  bind that config and stay there. The config is kept, and only its `specs-chromium` htmx project is removed. The
+  "revert the fe fixture wiring" item is not applied as written, because removing the config would orphan those two
+  scenarios. The `@fixture-until-p4-search` tags are gone. Its filter part in the fixture config was removed
+  (`tags: "@fixture"`), and the two course-catalog scenarios still run there. The real-corpus config's
+  `not @fixture-until-p4-search` exclusion is dead as well; it is left for a later cleanup. The owner confirmed this
+  reading, so it is not an open decision.
+- The htmx fragment spec moved with `git mv` into the be home, and its rewrite is request-level with no browser. It is
+  bound by an `http-specs` project in `playwright.fixture.config.ts`, which the be home runs under the fixture switch.
+  The rewrite diff is `evidence/P5-Surfaces/htmx-rewrite.diff`.
+- The landing shows at most four learning-path cards (`entryPathCardCap`). That is a stated decision in the glue and in
+  `entrypages.go`, asserted by the landing tests.
+- Two guard tests passed before GREEN: unsupported locales answer 404 and an unavailable catalog answers 500, both
+  through the generic route. They stay as contract locks. The browse handler must still check the catalog itself, and
+  the test for it passing before GREEN was for the generic route's reason.
+- Readiness changed on purpose. Every probe (the Go glue's `waitReady` and the two e2e `servers.ts` probes) required a
+  200 from `/en`. The unavailable-catalog fixture answers 500 at `/en` by design (AYB-009), so no server became ready
+  for that scenario. Each probe now accepts any HTTP answer as ready, and each scenario asserts its own status. The
+  assertions did not change. This is a change to the definition of ready, not a loosened check.
+- Lint findings fixed in the same unit: `os.DirFS` in unit-scope glue moved to `host_real.go`, and two De Morgan
+  conditions. One test assertion was wrong: the shared header links to `/en/learn/courses`, so the absent-check now reads
+  the card markers, not the bare path.
+- Nx can read `test:unit` from cache, so a `test:quick` line that says "existing outputs match the cache" is not a run.
+  The coverage evidence is the uncached pair `evidence/P5-Surfaces/c6-unit-local.raw.txt` (99.1%) and
+  `c6-unit-toolchain.raw.txt`, which prints `go version go1.26.9` and 99.0% against the 99% minimum.
+- The runner waits on `pgrep -f "[h]ippo run"`, which also waits on another session's HIPPO job. The gap report waited
+  about 20 minutes behind one. No other session's job was stopped; only this unit's own jobs were.
+- Recipes HTTP-03 and HTTP-10 matched every expected value with no recipe correction. The gap report has `fail: 0`
+  (3290 pass rows), and the browse and tools rows pass. It was 4 fails before this unit.

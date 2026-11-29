@@ -197,7 +197,9 @@ func startBinary(binary string, args []string, env map[string]string) (func(), e
 	}, nil
 }
 
-// waitReady polls until the server answers or the deadline passes.
+// waitReady polls until the server answers an HTTP request or the deadline passes. Readiness means the listener
+// serves HTTP; the status is the scenario's assertion, not the probe's. The unavailable-catalog fixture answers 500
+// at /en by design (AYB-009), so a 200 requirement here would never pass for that fixture.
 func waitReady(url string) error {
 	host := strings.TrimPrefix(url, "http://")
 	host = strings.TrimPrefix(host, "https://")
@@ -213,9 +215,7 @@ func waitReady(url string) error {
 			if err == nil {
 				_, _ = io.Copy(io.Discard, response.Body)
 				_ = response.Body.Close()
-				if response.StatusCode == http.StatusOK {
-					return nil
-				}
+				return nil
 			}
 		}
 		time.Sleep(200 * time.Millisecond)
@@ -310,4 +310,9 @@ func realContentDir() string {
 // realContentFS is the real content tree the content-tree scenarios read.
 func realContentFS() fs.FS {
 	return os.DirFS(realContentDir())
+}
+
+// realRepoFS is the real repository root the entry-page scenarios read the manifests and the content tree from.
+func realRepoFS() fs.FS {
+	return os.DirFS(filepath.Join(realContentDir(), "..", "..", ".."))
 }

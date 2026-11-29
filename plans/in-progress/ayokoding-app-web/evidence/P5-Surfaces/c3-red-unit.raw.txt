@@ -1,0 +1,27 @@
+=== RUN   TestBrowseListsEachLocalesTopLevelSections
+    entrypages_test.go:63: en browse status = 404, want 200
+--- FAIL: TestBrowseListsEachLocalesTopLevelSections (0.01s)
+=== RUN   TestBrowseRejectsAnUnsupportedLocale
+--- PASS: TestBrowseRejectsAnUnsupportedLocale (0.00s)
+=== RUN   TestBrowseUnavailableCatalogIsGeneric
+--- PASS: TestBrowseUnavailableCatalogIsGeneric (0.00s)
+=== RUN   TestToolsIndexListsBothToolsInTheLocale
+    entrypages_test.go:119: en tools status = 404, want 200
+--- FAIL: TestToolsIndexListsBothToolsInTheLocale (0.00s)
+=== RUN   TestToolsIndexRejectsAnUnsupportedLocale
+--- PASS: TestToolsIndexRejectsAnUnsupportedLocale (0.00s)
+=== RUN   TestLandingListsSectionsAndCareerPaths
+    entrypages_test.go:167: body misses "data-landing-section=\"learn\""
+--- FAIL: TestLandingListsSectionsAndCareerPaths (0.00s)
+=== RUN   TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb
+    entrypages_test.go:198: body misses "data-landing-section=\"belajar\""
+--- FAIL: TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb (0.00s)
+=== RUN   TestLandingShowsAtMostFourCareerCards
+    entrypages_test.go:218: landing shows 0 career cards, want 4
+--- FAIL: TestLandingShowsAtMostFourCareerCards (0.00s)
+=== RUN   TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog
+    entrypages_test.go:230: unavailable catalog landing status = 200, want 500
+--- FAIL: TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.350s
+FAIL

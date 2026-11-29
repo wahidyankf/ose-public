@@ -1,0 +1,23 @@
+C1 start for P5-Surfaces (AC-16), 2026-11-29
+
+Branch: ayokoding-web-p5-surfaces, created from origin/main at 37503e568 (P4-Search, PR #799, with the Phase 4 Gate).
+HEAD at start: 37503e5685819b0cdfaf85f1dc0274612adac5f6. Worktree: <repo>/worktrees/ayokoding-app-web (the single
+declared worktree). git status --porcelain was empty at start.
+
+Commits on origin/main since the last unit (P4-Search branch base 28937407a), read in full:
+- 37503e568 feat(ayokoding-web): index search from the content tree (#799). Search index built from the tree for both
+  locales, the P4-Search evidence, and the Phase 4 Gate evidence (gap report, old-app diff, both-apps run). The gate
+  left "both apps run together" recorded, with the old app's focus test noted as a pre-existing intermittent defect.
+
+Reconciliation with the plan:
+- Delivery Branch Inventory row for ayokoding-web-p4-search: `delivery`/active becomes `delivered` with PR #799 at
+  37503e568 (the squash of this branch onto main).
+- Delivery Branch Inventory row for ayokoding-web-p5-surfaces: `planned` becomes `active` with this branch.
+- The Phase 4 gap report (evidence/Phase-4-Gate/gap-report.txt) has exactly 4 fails: /en/browse, /en/tools,
+  /id/browse, /id/tools, all in the group "missing browse or tools index", unit P5-Surfaces.
+- Old-app oracle read for this unit: apps/ayokoding-www/src/app/[locale]/page.tsx (landing), features/app-shell/shell/
+  landing.tsx, hero.tsx, tools-teaser.tsx, features/content/shell/browse-index.tsx, the browse and tools route pages,
+  features/content/core/landing-sections.ts (overrides and order), and features/i18n/core/translations.ts (en and id).
+- Old landing path cards are the careers/ manifests, capped at four (hero.tsx HERO_CAREERS_CARD_CAP). The real corpus
+  holds exactly four careers manifests.
+- Recipe HTTP-03 and HTTP-10 are the recipes this unit runs; HTTP-04 and HTTP-05 belong to P5-Cache.

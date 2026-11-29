@@ -1,0 +1,5 @@
+c3-red-unit.raw.txt exit=1
+c3-red-godog-unit.raw.txt exit=1
+c3-red-godog-integration.raw.txt exit=1
+c3-red-be-e2e.raw.txt exit=1
+c3-red-fe-e2e.raw.txt exit=1

@@ -8,9 +8,9 @@
     <main id="main" tabindex="-1">
       <h1>{{.Title}}</h1>
       {{.BodyHTML}}
-      <ul data-content-tree>
-        {{range .Children}}
-        <li><a href="/{{$.Shell.Lang}}/{{.Path}}">{{.Title}}</a></li>
+      <ul class="cards" data-content-tree>
+        {{range .Cards}}
+        <li>{{template "card" .}}</li>
         {{end}}
       </ul>
     </main>

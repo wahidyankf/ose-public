@@ -1,0 +1,20 @@
+{{define "browse"}}<!doctype html>
+<html lang="{{.Shell.Lang}}" data-theme-hook>
+  <head>
+    {{template "head" .Shell}}
+  </head>
+  <body>
+    {{template "header" .Shell}}
+    <main id="main" tabindex="-1">
+      <h1>{{.Copy.BrowseTitle}}</h1>
+      <p>{{.Copy.BrowseIntro}}</p>
+      <ul class="cards" data-browse-list>
+        {{range .Sections}}
+        <li data-browse-section="{{.Slug}}">{{template "card" .Card}}</li>
+        {{end}}
+      </ul>
+    </main>
+    {{template "footer" .Shell}}
+  </body>
+</html>
+{{end}}

@@ -68,7 +68,8 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 	}
 	indexes(t, enBody, `data-browse-section="learn"`, `href="/en/learn"`, `data-browse-section="rants"`, `href="/en/rants"`,
 		"Browse every AyoKoding section in one place.")
-	for _, absent := range []string{"about-ayokoding", "learn/courses", "Courses", "Konten Video"} {
+	// The shared header links to some pages, so the absent check reads the section cards only.
+	for _, absent := range []string{`data-browse-section="about-ayokoding"`, `data-browse-section="learn/courses"`, "Konten Video"} {
 		if strings.Contains(enBody, absent) {
 			t.Fatalf("en browse must not list %q", absent)
 		}
@@ -83,7 +84,7 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 		t.Fatalf("id browse lists %d sections, want 3", got)
 	}
 	order := indexes(t, idBody, `data-browse-section="belajar"`, `data-browse-section="celoteh"`, `data-browse-section="konten-video"`)
-	if !(order[0] < order[1] && order[1] < order[2]) {
+	if order[0] >= order[1] || order[1] >= order[2] {
 		t.Fatalf("id browse sections out of tree order: %v", order)
 	}
 	indexes(t, idBody, `href="/id/belajar"`, "Jelajahi seluruh bagian AyoKoding dalam satu tempat.")
@@ -196,7 +197,7 @@ func TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb(t *testing.T) {
 	}
 	body := recorder.Body.String()
 	order := indexes(t, body, `data-landing-section="belajar"`, `data-landing-section="celoteh"`, `data-landing-section="konten-video"`)
-	if !(order[0] < order[1] && order[1] < order[2]) {
+	if order[0] >= order[1] || order[1] >= order[2] {
 		t.Fatalf("id landing sections out of order: %v", order)
 	}
 	indexes(t, body, "Bahasa, arsitektur, dan desain sistem — lewat contoh.", "Jelajahi bagian ini.")

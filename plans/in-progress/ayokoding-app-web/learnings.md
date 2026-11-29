@@ -350,3 +350,60 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   about 20 minutes behind one. No other session's job was stopped; only this unit's own jobs were.
 - Recipes HTTP-03 and HTTP-10 matched every expected value with no recipe correction. The gap report has `fail: 0`
   (3290 pass rows), and the browse and tools rows pass. It was 4 fails before this unit.
+
+## P5-Discovery (AC-18)
+
+- The origin is one validated setting. `--site-url`, then `AYOKODING_WEB_SITE_URL`, then `https://www.ayokoding.com`.
+  An absolute http or https origin with no path, query, fragment, or user information is accepted, and one trailing
+  slash is trimmed. A set but empty value is refused, because the variable is set. Each refusal names its source. The
+  refusals are locked by a table in `config_site_test.go` and a process-level Outline in `local-development.feature`
+  (AYB-060).
+- The sitemap reads the content tree, not the catalog alone. `FakeStore.Visible(locale)` lists every visible non-section
+  page, so a page held only by the tree is listed (`TestSitemapAndFeedReadTheContentTree`). The static index and tool
+  routes, the course and path landings, and the visible pages make up the sitemap.
+- Size limit, resolved between two contract documents. [004](./tech-docs/004-api-contract-delta.md) illustrates a
+  sitemap index for a large catalog. [006](./tech-docs/006-parity-program-design.md) and 004's own rule ("a larger corpus
+  fails the sitemap scenario rather than serving an invalid file") require a loud failure. This unit follows 006 and
+  004's rule: a sitemap over 50,000 URLs or 50 MB answers the generic 500, and no sitemap index is built. The Unit lock is
+  a synthetic 50,001-page catalog and a single 50 MB route. The real corpus is far below both limits, so its size
+  scenario is a bound assertion that passes on the small corpus.
+- Publication dates come from frontmatter. `content.Page.Date` is parsed from RFC 3339 (with offsets and fractional
+  seconds), RFC 1123 (GMT), plain, and slash forms. An absent or unparseable date stays the zero time, so no `pubDate`
+  or `lastmod` is invented. The fixture hello-world lesson is dated 2025-03-16 00:20 UTC.
+- Feed items are English non-section visible pages. Each carries a CDATA title and description, a link and guid under
+  the origin, and a `pubDate` in GMT when dated. The channel carries an `atom:link` self reference.
+- Robots: the existing unit test pinned the relative line `Sitemap: /sitemap.xml`. The contract makes the line absolute,
+  so that assertion now pins `Sitemap: https://www.ayokoding.com/sitemap.xml` for the default origin. This is a contract
+  change, not a loosened check.
+- Documentation check moved to the integration suite. The RED for the `.env.example` and README check ran in the unit
+  scope first, and it failed by assertion naming AYOKODING_WEB_SITE_URL. The forbidigo rule in the unit scope bans
+  `os.ReadFile` (contract C21: unit scope reads no disk). The check now lives in
+  `tests/integration/docs_settings_test.go`, where disk reads are allowed. This departs from the checklist wording "a
+  Unit test"; the PR body states it.
+- Refusal process bound. The integration refusal helper had no deadline and could hang on an accepting binary. It now
+  runs under a 15-second context and returns 124, mirroring the fe helper.
+- `StepStartupFailsWithMessageNaming` judged only the in-process start error. It now reads stderr when the process
+  exits non-zero, so the process-boundary refusal is judged on the message the operator sees.
+- Static C2 check. The feature files are already referenced by `@scenario ...: *` bindings, so a static check cannot
+  fail on them. The dynamic RED is the proof. The RED evidence is `evidence/P5-Discovery/c3-red-*`.
+- Coverage. The first `test:unit` attempt measured 98.8% against 99%. The new code had unreachable encoder and template
+  error branches, two unreachable empty-path guards, and untested branches. The branches were simplified or covered
+  (byte limit, nil course catalog, bare `--site-url`), and the gate measured 99.1%.
+- Harness hygiene. A RED run of the fe refusal Outline, where startup was accepted, left the accepted binary running
+  after the scenario failed, and it was reparented to init. Those processes were stopped by PID. The GREEN refusal path
+  exits at once, so the leak no longer occurs. The accepted-start path does not stop its process on assertion failure.
+  This is recorded as a follow-up for the fe launch helper.
+- Delegation. The code and test edits of this unit were made by the dispatched `swe-developer` agent, which satisfies
+  the SWE-delegation rule in AGENTS.md. An earlier version of this note, in commit 8d736dd38, wrongly said that no
+  dispatch tool was available; that claim is withdrawn.
+- Evidence hygiene. The owned-service recipes record the curl version only, with no verbose or banner output. The
+  evidence grep covers the host-banner patterns listed in the delivery checklist.
+- Environment contract. The first pull-request gate stopped at `env-validate`: the validator reads Go literals and
+  requires every variable a Go service reads to be declared in the `repo-config.yml` contract for its `.env.example`.
+  The key is declared in f500a627e, and the example line is uncommented with its public default, as the port is. The
+  attempt record is kept as `evidence/P5-Discovery/final-gate-attempt1-*`. The C5 search now includes `repo-config.yml`,
+  because it is a normative surface.
+- Pull-request gate attempts. Attempt 2 stopped at `md-mermaid`: the validator caps each node label at 20 characters,
+  counted with the node's wrapper. The architecture diagram's two labels were shortened in 881913fbf. The gate on
+  881913fbf passed all 26 checks with exit 0 (`evidence/P5-Discovery/final-gate-pr.raw.txt`). The record commit that
+  follows adds only the gate record and this note, so the gated code and plan tree are unchanged.

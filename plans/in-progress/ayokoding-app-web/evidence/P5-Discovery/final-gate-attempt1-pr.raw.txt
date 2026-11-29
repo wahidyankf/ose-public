@@ -1,0 +1,14 @@
+[gate] public-safety-tree passed
+[gate] public-safety-commit-message passed
+[gate] commit-message passed
+[gate] commit-range-message passed
+[gate] public-safety-range passed
+[gate] remote-dispatch-refusal passed
+[gate] format-staged passed
+[gate] repo-config passed
+[gate] harness-adapters passed
+[gate] agent-hooks-worktree-create passed
+[gate] governance-vendor passed
+[gate] governance-quality-gates passed
+[gate] env-validate failed
+[gate] env-validate reported a finding at pull-request

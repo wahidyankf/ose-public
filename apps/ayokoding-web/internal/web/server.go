@@ -68,6 +68,9 @@ type Server struct {
 
 // NewServer builds the route table.
 func NewServer(cfg Config, deps Deps) *Server {
+	if cfg.SiteURL == "" {
+		cfg.SiteURL = DefaultSiteURL
+	}
 	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux()}
 	server.pages = template.Must(template.ParseFS(templates,
 		"templates/layout.html",
@@ -87,9 +90,6 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/calculator-fragment.html",
 		"templates/notfound.html",
 		"templates/search.html",
-		"templates/sitemap.xml",
-		"templates/feed.xml",
-		"templates/robots.txt",
 	))
 	server.mux.HandleFunc("GET /sitemap.xml", server.handleSitemap)
 	server.mux.HandleFunc("GET /feed.xml", server.handleFeed)
@@ -274,7 +274,7 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 	}
 	var alternates []altLink
 	if IsSupportedLocale(other) {
-		alternates = []altLink{{Locale: other, URL: "/" + other}}
+		alternates = []altLink{{Locale: other, URL: s.cfg.SiteURL + "/" + other}}
 	}
 	labels := map[string]string{
 		"toggle": "Toggle theme", "light": "Light", "dark": "Dark", "resize": "Resize panel",
@@ -286,7 +286,7 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 	}
 	return shell{
 		Lang: locale, Title: title, Description: description,
-		Canonical: canonical, Alternates: alternates,
+		Canonical: s.cfg.SiteURL + canonical, Alternates: alternates,
 		OtherLocale: other, ThemeHook: true,
 		ThemeToggleLabel: labels["toggle"], ThemeLightLabel: labels["light"],
 		ThemeDarkLabel: labels["dark"], ResizeLabel: labels["resize"],
@@ -725,40 +725,6 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	})
 }
 
-// discoveryURLs lists canonical published routes for sitemap and feed.
-func (s *Server) discoveryURLs() []string {
-	urls := []string{"https://ayokoding.example/en", "https://ayokoding.example/id"}
-	var lessons []string
-	for _, locale := range []string{"en", "id"} {
-		for _, page := range s.deps.Content.Published(locale) {
-			lessons = append(lessons, "https://ayokoding.example/"+locale+"/"+page.Path)
-		}
-	}
-	sort.Strings(lessons)
-	return append(urls, lessons...)
-}
-
-func (s *Server) handleSitemap(writer http.ResponseWriter, request *http.Request) {
-	_ = request
-	if s.unavailable(writer) {
-		return
-	}
-	writer.Header().Set("Cache-Control", "no-store")
-	writer.Header().Set("Content-Type", "application/xml; charset=utf-8")
-	_ = s.pages.ExecuteTemplate(writer, "sitemap", map[string]any{"URLs": s.discoveryURLs()})
-}
-
-func (s *Server) handleFeed(writer http.ResponseWriter, request *http.Request) {
-	_ = request
-	if s.unavailable(writer) {
-		return
-	}
-	writer.Header().Set("Cache-Control", "no-store")
-	writer.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
-	entries := s.deps.Content.Published("en")
-	_ = s.pages.ExecuteTemplate(writer, "feed", map[string]any{"Entries": entries})
-}
-
 // serverUnavailableHTML is the generic catalog-failure page. It names no
 // source path, listener, environment value, or browser state.
 const serverUnavailableHTML = `<!doctype html>` +
@@ -782,14 +748,4 @@ func (s *Server) serverError(writer http.ResponseWriter) {
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusInternalServerError)
 	_, _ = writer.Write([]byte(serverUnavailableHTML))
-}
-
-// robotsContract is the current crawling contract served as plain text.
-const robotsContract = "User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n"
-
-func (s *Server) handleRobots(writer http.ResponseWriter, request *http.Request) {
-	_ = request
-	writer.Header().Set("Cache-Control", "no-store")
-	writer.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	_ = s.pages.ExecuteTemplate(writer, "robots", robotsContract)
 }

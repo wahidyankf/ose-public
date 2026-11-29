@@ -1,0 +1,4 @@
+# HTTP-08 Configured-origin sitemap (AYOKODING_WEB_SITE_URL=http://localhost:3102)
+status: 200
+entries not on the configured origin: 0
+entries on the configured origin: 2725

@@ -39,6 +39,11 @@ than falling back silently.
 | organiclever-be      | `ORGANICLEVER_BE_PORT`      |
 | ose-be               | `OSE_BE_PORT`               |
 
+ayokoding-web also takes a site origin, which is not a port: `AYOKODING_WEB_SITE_URL` (or `--site-url`) sets the origin
+the sitemap, feed, robots `Sitemap` line, and canonical links are built from. It defaults to
+`https://www.ayokoding.com`, and it must be an absolute http or https origin with no path, query, fragment, or user
+information. An invalid value stops startup with a message that names the setting.
+
 ```bash
 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www --port=4000       # flag
 OSE_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www # variable

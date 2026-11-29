@@ -44,6 +44,31 @@ flowchart LR
     class SOURCES,INVENTORY gray
 ```
 
+### Site origin and discovery
+
+The launcher resolves one site origin: `--site-url`, then `AYOKODING_WEB_SITE_URL`, then `https://www.ayokoding.com`.
+`internal/web/config.go` validates it as an absolute http or https origin with no path, query, fragment, or user
+information, and an invalid value stops startup. `internal/web/discovery.go` builds the sitemap, the feed, and the robots
+`Sitemap` line from that origin and from the content tree (`Visible`), so a page held only by the tree is listed. The
+sitemap lists the index and tool routes, the course and path landings, and every visible page; it fails loudly with the
+generic server error when it would exceed 50,000 URLs or 50 MB. Canonical and alternate links use the same origin.
+
+```mermaid
+%% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
+flowchart LR
+    accTitle: Site origin and discovery boundary
+    accDescr: The launcher reads the site origin from a flag or environment variable, or uses the public default. The server builds the sitemap, feed, robots sitemap line, and canonical links from that origin and the content tree. A crawler or a reader receives those documents.
+    OWNER(["Operator or test"]) -->|sets origin| LAUNCH[["Launcher<br/>ResolveConfig"]]
+    LAUNCH -->|validated origin| SERVER["Discovery documents"]
+    TREE[("Content tree<br/>Visible pages")] -->|pages and dates| SERVER
+    SERVER -->|absolute URLs| CRAWLER(["Crawler"])
+    classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
+    classDef teal fill:#029E73,stroke:#000000,color:#000000,stroke-width:2px
+    classDef gray fill:#808080,stroke:#000000,color:#000000,stroke-width:2px
+    class LAUNCH teal
+    class TREE gray
+```
+
 ## Design location
 
 The [rewrite plan](../../../../plans/in-progress/ayokoding-app-web/README.md) carries the

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"os"
 	"path"
 	"strconv"
@@ -15,6 +16,9 @@ const (
 	DefaultPort = 3102
 	TestPort    = 3191
 )
+
+// DefaultSiteURL is the public origin every absolute discovery URL is built from when no setting names another.
+const DefaultSiteURL = "https://www.ayokoding.com"
 
 // Supported locales served under /{locale}.
 var supportedLocales = map[string]bool{"en": true, "id": true}
@@ -30,6 +34,8 @@ const (
 type Config struct {
 	Port    int
 	Fixture string
+	// SiteURL is the origin every absolute URL is built from. The launcher validates it; NewServer defaults it.
+	SiteURL string
 }
 
 // errInvalidPort reports a malformed listener override.
@@ -51,6 +57,27 @@ func parsePort(source, value string) (int, error) {
 	return port, nil
 }
 
+// errInvalidSiteURL reports a site origin that is not an absolute http or https origin.
+type errInvalidSiteURL struct {
+	source string
+	value  string
+}
+
+func (e *errInvalidSiteURL) Error() string {
+	return fmt.Sprintf("invalid %s %q: want an absolute http or https origin with no path, query, fragment, or user information", e.source, e.value)
+}
+
+// parseSiteURL validates one site origin and returns it without a single trailing slash.
+func parseSiteURL(source, value string) (string, error) {
+	trimmed := strings.TrimSuffix(value, "/")
+	parsed, err := url.Parse(trimmed)
+	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" ||
+		parsed.User != nil || parsed.Path != "" || parsed.RawQuery != "" || parsed.ForceQuery || parsed.Fragment != "" {
+		return "", &errInvalidSiteURL{source: source, value: value}
+	}
+	return trimmed, nil
+}
+
 // Environment reads one launcher variable. The binary passes OSEnvironment;
 // unit tests and the BDD glue pass a recorded map, so no process state moves.
 type Environment func(key string) (string, bool)
@@ -63,7 +90,7 @@ func noEnvironment(string) (string, bool) { return "", false }
 // os.LookupEnv reads, then serves the snapshot through the Environment seam
 // so ResolveConfig and the seed keep reading injected values under test.
 func OSEnvironment() Environment {
-	values := make(map[string]string, 5)
+	values := make(map[string]string, 6)
 	if value, ok := os.LookupEnv("AYOKODING_WEB_PORT"); ok {
 		values["AYOKODING_WEB_PORT"] = value
 	}
@@ -75,6 +102,9 @@ func OSEnvironment() Environment {
 	}
 	if value, ok := os.LookupEnv("AYOKODING_WEB_SHOW_DRAFTS"); ok {
 		values["AYOKODING_WEB_SHOW_DRAFTS"] = value
+	}
+	if value, ok := os.LookupEnv("AYOKODING_WEB_SITE_URL"); ok {
+		values["AYOKODING_WEB_SITE_URL"] = value
 	}
 	if value, ok := os.LookupEnv("AYOKODING_WEB_FIXTURE"); ok {
 		values["AYOKODING_WEB_FIXTURE"] = value
@@ -91,9 +121,11 @@ func OSEnvironment() Environment {
 // fixtures; with neither set, no fixture is selected and the real corpus serves.
 // The environment is injected so the resolution reads no process state under test.
 func ResolveConfig(args []string, environment Environment) (Config, error) {
-	cfg := Config{Port: DefaultPort}
+	cfg := Config{Port: DefaultPort, SiteURL: DefaultSiteURL}
 	flagPort := ""
 	flagFixture := ""
+	flagSite := ""
+	siteFlagSet := false
 	for index := 0; index < len(args); index++ {
 		argument := args[index]
 		name, value, hasValue := strings.Cut(argument, "=")
@@ -117,6 +149,11 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 			if flagFixture, err = takeNext(); err != nil {
 				return Config{}, err
 			}
+		case "--site-url":
+			if flagSite, err = takeNext(); err != nil {
+				return Config{}, err
+			}
+			siteFlagSet = true
 		default:
 			return Config{}, fmt.Errorf("unknown flag %q", argument)
 		}
@@ -133,6 +170,19 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 			return Config{}, err
 		}
 		cfg.Port = port
+	}
+	if siteFlagSet {
+		site, err := parseSiteURL("--site-url", flagSite)
+		if err != nil {
+			return Config{}, err
+		}
+		cfg.SiteURL = site
+	} else if value, ok := environment("AYOKODING_WEB_SITE_URL"); ok {
+		site, err := parseSiteURL("AYOKODING_WEB_SITE_URL", value)
+		if err != nil {
+			return Config{}, err
+		}
+		cfg.SiteURL = site
 	}
 	fixture := flagFixture
 	if fixture == "" {

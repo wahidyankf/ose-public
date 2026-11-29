@@ -110,7 +110,7 @@ func TestRobotsContractAndUnknownText(t *testing.T) {
 	if got := recorder.Header().Get("Content-Type"); got != "text/plain; charset=utf-8" {
 		t.Fatalf("robots Content-Type = %q", got)
 	}
-	for _, marker := range []string{"User-agent: *", "Allow: /", "Sitemap: /sitemap.xml"} {
+	for _, marker := range []string{"User-agent: *", "Allow: /", "Sitemap: https://www.ayokoding.com/sitemap.xml"} {
 		if !strings.Contains(recorder.Body.String(), marker) {
 			t.Fatalf("robots misses %q", marker)
 		}

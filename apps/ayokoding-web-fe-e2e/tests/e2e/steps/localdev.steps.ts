@@ -279,6 +279,12 @@ Then("the course catalog answers with status {string}", async ({ page }, status:
 });
 
 // The unreadable root is a directory with no permissions, which the launcher must refuse before it opens a listener.
+// The site origin the scenario names is the only launcher variable the refusal sets. The shared launch-and-refuse steps
+// below then run the built binary with it, and the binary must exit non-zero before it opens a listener.
+Given("AYOKODING_WEB_SITE_URL is set to {string}", async ({ page }, origin: string) => {
+  stateFor(page).corpusEnv = { ...stateFor(page).corpusEnv, AYOKODING_WEB_SITE_URL: origin };
+});
+
 // The scenario removes it when it closes, restoring its permissions first.
 Given("AYOKODING_WEB_CONTENT_DIR names a content directory that cannot be read", async ({ page }) => {
   const root = mkdtempSync(path.join(os.tmpdir(), "ayokoding-web-unreadable-"));

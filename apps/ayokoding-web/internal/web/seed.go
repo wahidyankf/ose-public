@@ -8,6 +8,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
@@ -48,7 +49,7 @@ var CannedSources = Sources{Environment: noEnvironment}
 func SeedFixtureDeps(fixture string, sources Sources) Deps {
 	empty := fixture == FixtureUnavailableCatalog
 	pages := []content.Page{
-		{Locale: "en", Course: "go-basics", Slug: "hello-world", Title: "Hello World", Description: "First program", Section: "start", SectionTitle: "Start", Weight: 1, BodyHTML: lessonBodyHTML, TOC: []content.Heading{{ID: "setup", Text: "Setup", Level: 2}}},
+		{Locale: "en", Course: "go-basics", Slug: "hello-world", Title: "Hello World", Description: "First program", Date: time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC), Section: "start", SectionTitle: "Start", Weight: 1, BodyHTML: lessonBodyHTML, TOC: []content.Heading{{ID: "setup", Text: "Setup", Level: 2}}},
 		{Locale: "en", Course: "legacy", Slug: "software-engineering", Title: "Legacy Software Engineering", Description: "Archived canonical content", Section: "legacy", SectionTitle: "Legacy", Weight: 0, BodyHTML: "<p>Archived canonical content.</p>"},
 		{Locale: "en", Course: "go-basics", Slug: "setup", Title: "Setup", Description: "Prepare tools", Section: "start", SectionTitle: "Start", Weight: 0, BodyHTML: "<p>Prepare.</p>"},
 		{Locale: "en", Course: "go-basics", Slug: "draft-note", Title: "Draft", Description: "Unpublished", Weight: 2, Draft: true, BodyHTML: "<p>Draft.</p>"},

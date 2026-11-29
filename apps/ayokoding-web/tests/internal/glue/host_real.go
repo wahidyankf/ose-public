@@ -7,6 +7,7 @@ package glue
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -154,16 +155,25 @@ func (w *World) callRemote(base, method, target string) error {
 	return nil
 }
 
+// refusalDeadline bounds a failure scenario's launch. A launch that does not exit within it was accepted, so it is
+// reported as exit 124 (the same code the e2e helper reports), and the scenario fails on its assertion, not a hang.
+const refusalDeadline = 15 * time.Second
+
 // realLaunchExpectExit runs the binary to completion for failure scenarios.
 func realLaunchExpectExit(args []string, env map[string]string) (int, string, error) {
 	var stderr bytes.Buffer
-	cmd := exec.Command(SuiteBinary, args...)
+	ctx, cancel := context.WithTimeout(context.Background(), refusalDeadline)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, SuiteBinary, args...)
 	cmd.Env = os.Environ()
 	for key, value := range env {
 		cmd.Env = append(cmd.Env, key+"="+value)
 	}
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
+		if ctx.Err() != nil {
+			return 124, stderr.String(), nil
+		}
 		var exit *exec.ExitError
 		if errors.As(err, &exit) {
 			return exit.ExitCode(), stderr.String(), nil

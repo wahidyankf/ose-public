@@ -65,6 +65,25 @@ func (s *FakeStore) Searchable() []Page {
 	return pages
 }
 
+// Visible lists the pages of one locale that a reader can reach: every non-section source a draft-free reader sees,
+// in weight then title order. The sitemap and the feed read this list, so a page held only by the tree is listed.
+func (s *FakeStore) Visible(locale string) []Page {
+	var visible []Page
+	for _, node := range s.pages {
+		if node.Locale != locale || node.IsSection || (node.Draft && !s.showDrafts) {
+			continue
+		}
+		visible = append(visible, node)
+	}
+	sort.SliceStable(visible, func(i, j int) bool {
+		if visible[i].Weight != visible[j].Weight {
+			return visible[i].Weight < visible[j].Weight
+		}
+		return visible[i].Title < visible[j].Title
+	})
+	return visible
+}
+
 // parentPath returns the route path one level above a canonical path; a top-level path has the locale home as parent.
 func parentPath(path string) string {
 	if index := strings.LastIndex(path, "/"); index >= 0 {

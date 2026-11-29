@@ -1,0 +1,3 @@
+# HTTP-08 failure case (default origin, no AYOKODING_WEB_SITE_URL)
+entries not on the configured origin (http://localhost:3102): 2725
+robots sitemap line on the configured origin: 0

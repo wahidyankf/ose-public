@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/renderer"
@@ -22,9 +23,11 @@ type Page struct {
 	Kind   string
 	// Path is the canonical route path below the locale: the source path without .md, with a section
 	// (_index.md) addressed by its directory. The empty path is the locale home.
-	Path         string
-	Title        string
-	Description  string
+	Path        string
+	Title       string
+	Description string
+	// Date is the frontmatter publication date; the zero time when the source names none.
+	Date         time.Time
 	BodyHTML     string
 	TOC          []Heading
 	Draft        bool

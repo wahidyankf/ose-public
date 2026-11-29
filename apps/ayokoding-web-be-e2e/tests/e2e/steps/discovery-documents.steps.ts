@@ -2,9 +2,39 @@
 import { createBdd } from "playwright-bdd";
 import { expect } from "@playwright/test";
 import { bodyOf, fetchText, headerOf, statusOf } from "../support/http";
-import { courseFile, courseRoute, frontmatterDescription, frontmatterTitle, lessonRoute } from "../support/witness";
+import { siteOrigin } from "../support/origin";
+import {
+  courseFile,
+  courseRoute,
+  frontmatterDeclared,
+  frontmatterDescription,
+  frontmatterTitle,
+  lessonFile,
+  lessonRoute,
+} from "../support/witness";
 
 const { Given, When, Then } = createBdd();
+
+// The sitemap route classes of the real corpus: both locale roots, the browse and tools indexes with their tool pages,
+// the catalog, a course landing, a path landing, and a lesson. Each is one witness the real corpus serves.
+const sitemapRouteClasses = [
+  "/en",
+  "/id",
+  "/en/browse",
+  "/id/browse",
+  "/en/tools",
+  "/id/tools",
+  "/en/tools/ai-benchmark",
+  "/en/tools/cost-of-living-calculator",
+  "/en/learn/courses",
+  courseRoute,
+  "/en/learn/paths/careers/interview-ready/software-engineer",
+  lessonRoute,
+];
+
+// The protocol limits a sitemap file may not exceed (sitemaps.org, read 2026-11-28).
+const sitemapMaxURLs = 50000;
+const sitemapMaxBytes = 50 * 1024 * 1024;
 
 // Behaviour corpus binding (contract C13). The HTTP home runs the whole feature; no scenario is exempt.
 // @scenario specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature: *
@@ -19,6 +49,11 @@ Then("its HTML contains the current title, description, and canonical URL", asyn
   expect(bodyOf(request)).toContain(`<meta name="description" content="${frontmatterDescription(courseFile)}"`);
   expect(bodyOf(request)).toContain('rel="canonical"');
   expect(bodyOf(request)).toContain(courseRoute);
+});
+
+Then("its canonical link uses the configured origin", async ({ request }) => {
+  expect(statusOf(request)).toBe(200);
+  expect(bodyOf(request)).toContain(`rel="canonical" href="${siteOrigin}${courseRoute}"`);
 });
 
 Then("alternate-language links identify only available translations", async ({ request }) => {
@@ -50,6 +85,22 @@ Then("draft and removed routes are absent", async ({ request }) => {
   expect(bodyOf(request)).not.toContain("removed-page");
 });
 
+Then("the sitemap lists every canonical route class under the configured origin", async ({ request }) => {
+  for (const route of sitemapRouteClasses) {
+    expect(bodyOf(request)).toContain(`<loc>${siteOrigin}${route}</loc>`);
+  }
+});
+
+Then("the sitemap lists no more than 50000 URLs", async ({ request }) => {
+  const count = bodyOf(request).split("<loc>").length - 1;
+  expect(count).toBeGreaterThan(0);
+  expect(count).toBeLessThanOrEqual(sitemapMaxURLs);
+});
+
+Then("the sitemap stays within 50 MB", async ({ request }) => {
+  expect(Buffer.byteLength(bodyOf(request), "utf8")).toBeLessThanOrEqual(sitemapMaxBytes);
+});
+
 When("a reader requests the RSS feed", async ({ request }) => {
   await fetchText(request, "/feed.xml", { headers: { Accept: "application/rss+xml" } });
 });
@@ -60,10 +111,28 @@ Then("it receives a successful XML feed response", async ({ request }) => {
 });
 
 Then("feed entries have the existing ordering, metadata, and canonical destinations", async ({ request }) => {
-  for (const marker of ["<item>", "https://ayokoding.example/en/learn/"]) {
+  for (const marker of ["<item>", `${siteOrigin}/en/learn/`]) {
     expect(bodyOf(request)).toContain(marker);
   }
   expect(bodyOf(request)).not.toContain("Draft");
+});
+
+Then("each feed entry links under the configured origin", async ({ request }) => {
+  const links = [...bodyOf(request).matchAll(/<link>([^<]*)<\/link>/g)].map((match) => match[1] ?? "");
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    expect(link.startsWith(siteOrigin), link).toBe(true);
+  }
+});
+
+Then("each dated feed entry carries its publication date as pubDate", async ({ request }) => {
+  // The witness lesson declares a frontmatter date, so its feed entry must carry the pubDate.
+  expect(frontmatterDeclared(lessonFile, "date")).toBe(true);
+  const entry = bodyOf(request)
+    .split("<item>")
+    .find((item) => item.includes(`${lessonRoute}</link>`));
+  expect(entry, "feed has no entry for the witness lesson").toBeDefined();
+  expect(entry).toContain("<pubDate>");
 });
 
 Then("draft pages are absent", async ({ request }) => {
@@ -80,7 +149,14 @@ Then("it receives a successful plain-text robots response", async ({ request }) 
 });
 
 Then("the crawling directives and sitemap reference match the current site contract", async ({ request }) => {
-  for (const marker of ["User-agent: *", "Allow: /", "Sitemap: /sitemap.xml"]) {
+  for (const marker of ["User-agent: *", "Allow: /"]) {
     expect(bodyOf(request)).toContain(marker);
   }
+});
+
+Then("the sitemap reference is an absolute URL under the configured origin", async ({ request }) => {
+  const lines = bodyOf(request)
+    .split("\n")
+    .map((line) => line.replace(/\r$/, ""));
+  expect(lines).toContain(`Sitemap: ${siteOrigin}/sitemap.xml`);
 });

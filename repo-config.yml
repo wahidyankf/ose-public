@@ -1163,6 +1163,7 @@ environment:
       keys:
         [
           AYOKODING_WEB_PORT,
+          AYOKODING_WEB_SITE_URL,
           AYOKODING_WEB_CONTENT_DIR,
           AYOKODING_WEB_MANIFESTS_DIR,
           AYOKODING_WEB_SHOW_DRAFTS,

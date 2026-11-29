@@ -1,0 +1,1 @@
+go vet ./tests/... exit 0 with no output (the glue compiles before the RED runs).

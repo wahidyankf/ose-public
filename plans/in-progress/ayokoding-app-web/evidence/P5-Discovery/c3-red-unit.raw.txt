@@ -1,0 +1,73 @@
+=== RUN   TestDocumentedSettingsNameTheSiteOrigin
+    config_docs_test.go:19: ../../.env.example does not name the setting AYOKODING_WEB_SITE_URL
+--- FAIL: TestDocumentedSettingsNameTheSiteOrigin (0.00s)
+=== RUN   TestResolveConfigSiteURLDefaultsToPublicOrigin
+    config_site_test.go:15: default site URL = "", want https://www.ayokoding.com
+--- FAIL: TestResolveConfigSiteURLDefaultsToPublicOrigin (0.00s)
+=== RUN   TestResolveConfigSiteURLFromEnvironment
+    config_site_test.go:26: site URL = "", want http://localhost:3102
+--- FAIL: TestResolveConfigSiteURLFromEnvironment (0.00s)
+=== RUN   TestResolveConfigSiteURLFlagWinsOverEnvironment
+    config_site_test.go:34: ResolveConfig: unknown flag "--site-url"
+--- FAIL: TestResolveConfigSiteURLFlagWinsOverEnvironment (0.00s)
+=== RUN   TestResolveConfigSiteURLAcceptsRootPathOrigin
+    config_site_test.go:49: site URL = "", want the origin without its trailing slash
+--- FAIL: TestResolveConfigSiteURLAcceptsRootPathOrigin (0.00s)
+=== RUN   TestResolveConfigRefusesInvalidSiteURL
+    config_site_test.go:68: site URL "site.example" was accepted, want a refusal
+--- FAIL: TestResolveConfigRefusesInvalidSiteURL (0.00s)
+=== RUN   TestResolveConfigSiteURLFlagIsValidatedAndNamed
+    config_site_test.go:81: valid --site-url refused: unknown flag "--site-url"
+--- FAIL: TestResolveConfigSiteURLFlagIsValidatedAndNamed (0.00s)
+=== RUN   TestSitemapListsEveryRouteClassUnderConfiguredOrigin
+    discovery_contract_test.go:42: sitemap misses /en under the configured origin
+--- FAIL: TestSitemapListsEveryRouteClassUnderConfiguredOrigin (0.01s)
+=== RUN   TestSitemapEntriesCarryDateAndSitemapPriority
+    discovery_contract_test.go:57: sitemap entry for the dated lesson misses "<loc>http://localhost:3102/en/learn/courses/go-basics/learning/hello-world</loc><lastmod>2025-03-16T00:20:00Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>"
+--- FAIL: TestSitemapEntriesCarryDateAndSitemapPriority (0.00s)
+=== RUN   TestSitemapFailsLoudlyOverProtocolLimit
+    discovery_contract_test.go:77: oversized sitemap status = 200, want 500 (fail loudly, never an invalid file)
+--- FAIL: TestSitemapFailsLoudlyOverProtocolLimit (0.07s)
+=== RUN   TestFeedLinksUseConfiguredOriginAndCarryDates
+    discovery_contract_test.go:97: feed misses "<atom:link href=\"http://localhost:3102/feed.xml\" rel=\"self\""
+--- FAIL: TestFeedLinksUseConfiguredOriginAndCarryDates (0.00s)
+=== RUN   TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin
+    discovery_contract_test.go:116: robots misses the absolute sitemap line for the configured origin; body "User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n"
+--- FAIL: TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin (0.00s)
+=== RUN   TestCanonicalAndAlternateLinksUseConfiguredOrigin
+    discovery_contract_test.go:129: lesson head misses "<link rel=\"canonical\" href=\"http://localhost:3102/en/learn/courses/go-basics/learning/hello-world\" />"
+--- FAIL: TestCanonicalAndAlternateLinksUseConfiguredOrigin (0.00s)
+=== RUN   TestDefaultOriginWhenNoneConfigured
+    discovery_contract_test.go:139: robots with no configured origin misses the public sitemap line; body "User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n"
+--- FAIL: TestDefaultOriginWhenNoneConfigured (0.00s)
+=== RUN   TestSitemapAndFeedReadTheContentTree
+    discovery_contract_test.go:152: sitemap misses a page that only the content tree holds
+--- FAIL: TestSitemapAndFeedReadTheContentTree (0.00s)
+=== RUN   TestSitemapListsOnlyPublished
+--- PASS: TestSitemapListsOnlyPublished (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.400s
+=== RUN   TestLoadFSReadsFrontmatterDate
+=== RUN   TestLoadFSReadsFrontmatterDate/rfc3339_with_an_offset
+    load_date_test.go:40: date "2025-03-16T07:20:00+07:00" parsed to 0001-01-01 00:00:00 +0000 UTC, want 2025-03-16 00:20:00 +0000 UTC
+=== RUN   TestLoadFSReadsFrontmatterDate/rfc3339_with_fractional_seconds
+    load_date_test.go:40: date "2025-03-16T00:20:00.500Z" parsed to 0001-01-01 00:00:00 +0000 UTC, want 2025-03-16 00:20:00.5 +0000 UTC
+=== RUN   TestLoadFSReadsFrontmatterDate/rfc1123_gmt
+    load_date_test.go:40: date "Sun, 16 Mar 2025 00:20:00 GMT" parsed to 0001-01-01 00:00:00 +0000 UTC, want 2025-03-16 00:20:00 +0000 UTC
+=== RUN   TestLoadFSReadsFrontmatterDate/plain_date
+    load_date_test.go:40: date "2025-03-16" parsed to 0001-01-01 00:00:00 +0000 UTC, want 2025-03-16 00:00:00 +0000 UTC
+=== RUN   TestLoadFSReadsFrontmatterDate/slash_date
+    load_date_test.go:40: date "2025/03/16" parsed to 0001-01-01 00:00:00 +0000 UTC, want 2025-03-16 00:00:00 +0000 UTC
+=== RUN   TestLoadFSReadsFrontmatterDate/unparseable_date
+--- FAIL: TestLoadFSReadsFrontmatterDate (0.00s)
+    --- FAIL: TestLoadFSReadsFrontmatterDate/rfc3339_with_an_offset (0.00s)
+    --- FAIL: TestLoadFSReadsFrontmatterDate/rfc3339_with_fractional_seconds (0.00s)
+    --- FAIL: TestLoadFSReadsFrontmatterDate/rfc1123_gmt (0.00s)
+    --- FAIL: TestLoadFSReadsFrontmatterDate/plain_date (0.00s)
+    --- FAIL: TestLoadFSReadsFrontmatterDate/slash_date (0.00s)
+    --- PASS: TestLoadFSReadsFrontmatterDate/unparseable_date (0.00s)
+=== RUN   TestLoadFSLeavesDateZeroWhenAbsent
+--- PASS: TestLoadFSLeavesDateZeroWhenAbsent (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	0.455s
+FAIL

@@ -1,0 +1,7 @@
+build=0
+test-quick=0
+test-integration=0
+test-unit-uncached=0
+test-unit-go1.26.9=0
+be-e2e=0
+fe-e2e=0

@@ -1,0 +1,68 @@
+
+> nx run ayokoding-web:"test:quick"
+
+> npm exec -- nx run ayokoding-web:typecheck
+
+
+[7m[1m[36m NX [39m[22m[27m  [36mRunning target [1mtypecheck[22m for project ayokoding-web and [1m1[22m task it depends on:[39m
+
+[2m[36m[39m[22m
+
+[2m> [22m[2mnx run[22m ayokoding-web:"build:assets"  [2m[existing outputs match the cache, left as is][22m
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js
+
+
+  internal/web/assets/dist/progress.js  9.2kb
+
+⚡ Done in 2ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+[2m> [22m[2mnx run[22m ayokoding-web:typecheck
+
+[2m> [22mgo build ./... && go vet ./...
+
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtypecheck[22m for project ayokoding-web and [1m1[22m task it depends on[39m
+
+[2mNx read the output from the cache instead of running the command for 1 out of 2 tasks.[22m
+
+> npm exec -- nx run ayokoding-web:lint
+
+
+[2m> [22m[2mnx run[22m ayokoding-web:lint
+
+[2m> [22mgo tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+internal/web/config_docs_test.go:13:15: use of `os.ReadFile` forbidden because "unit scope reads no environment or disk; inject the environment or a fs.FS double" (forbidigo)
+		raw, err := os.ReadFile(file)
+		            ^
+1 issues:
+* forbidigo: 1
+Warning: command "go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js" exited with non-zero status code
+[2m[31m[39m[22m
+
+[7m[1m[31m NX [39m[22m[27m  [31mRunning target [1mlint[22m for project ayokoding-web failed[39m
+
+[2mFailed tasks:[22m
+
+[2m-[22m ayokoding-web:lint
+
+[2mHint: run the command with[22m --verbose [2mfor more details.[22m
+
+Warning: command "npm exec -- nx run ayokoding-web:lint" exited with non-zero status code
+
+
+ NX   Running target test:quick for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:test:quick
+
+Hint: run the command with --verbose for more details.
+

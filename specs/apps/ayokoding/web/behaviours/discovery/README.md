@@ -8,4 +8,5 @@
 ## Contents
 
 - [Discovery documents](./discovery-documents.feature) — canonical metadata, locale links,
-  sitemap visibility, RSS entries, and robots responses. Bindings are implemented.
+  sitemap visibility and size limit, RSS entries and publication dates, the configured site origin, and robots
+  responses. Bindings are implemented.

@@ -23,6 +23,11 @@ function witnessText(relative: string): string {
   return readFileSync(path.join(contentRoot, relative), "utf8");
 }
 
+// frontmatterDeclared reports whether a witness file declares one top-level frontmatter field.
+export function frontmatterDeclared(relative: string, key: string): boolean {
+  return new RegExp(`^${key}:`, "m").test(witnessText(relative));
+}
+
 // frontmatterValue returns one top-level frontmatter field of a witness file.
 function frontmatterValue(relative: string, key: string): string {
   const match = new RegExp(`^${key}:\\s*"?([^"\\n]+?)"?\\s*$`, "m").exec(witnessText(relative));

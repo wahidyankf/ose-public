@@ -31,7 +31,7 @@ The config has one `bdd-<browser>` project and one `specs-<browser>` project per
 HTTP home (`ayokoding-web-be-e2e`) in `P5-Surfaces`, as request-level tests.
 
 `playwright.fixture.config.ts` runs the browser scenarios that need the parity fixture (`AYOKODING_WEB_FIXTURE=parity`, port
-3191): those tagged `@fixture`, which have no real-corpus witness, and any tagged `@fixture-until-p4-search`.
+3191): those tagged `@fixture`, which have no real-corpus witness.
 
 ## Server and settings
 

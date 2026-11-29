@@ -4,9 +4,9 @@ import { defineBddConfig } from "playwright-bdd";
 
 // Fixture config for the browser boundary. It runs the browser scenarios that need the parity fixture: those tagged
 // @fixture, which have no real-corpus witness (an empty path category, a malformed manifest, the parity bilingual
-// shell), and those tagged @fixture-until-p4-search, whose product behaviour is not real yet. The real-corpus config
-// excludes these tags, so each of these runs exactly once, on the fixture. The request-level htmx spec moved to the
-// HTTP home's fixture config. It starts its own server on 3191 with the parity fixture and never reuses a listener.
+// shell, and the two course-catalog scenarios). The real-corpus config excludes @fixture, so each of these runs exactly
+// once, on the fixture. The request-level htmx spec moved to the HTTP home's fixture config. It starts its own server on
+// 3191 with the parity fixture and never reuses a listener.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/web/behaviours");
 
@@ -27,7 +27,7 @@ const httpOnlyFeatures = [
 const bddTestDir = defineBddConfig({
   featuresRoot: workspaceRoot,
   features: [path.join(behaviours, "**/*.feature"), ...httpOnlyFeatures],
-  tags: "@fixture or @fixture-until-p4-search",
+  tags: "@fixture",
   steps: "./tests/e2e/steps/**/*.steps.ts",
   outputDir: ".features-gen/fe-fixture",
 });

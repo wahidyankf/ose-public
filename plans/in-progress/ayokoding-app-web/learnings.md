@@ -393,8 +393,9 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   after the scenario failed, and it was reparented to init. Those processes were stopped by PID. The GREEN refusal path
   exits at once, so the leak no longer occurs. The accepted-start path does not stop its process on assertion failure.
   This is recorded as a follow-up for the fe launch helper.
-- Dispatch deviation. AGENTS.md requires dispatching code edits to a `swe-*` agent. This unit ran without a dispatch
-  tool, so its code and test edits were made directly. The PR body states this.
+- Delegation. The code and test edits of this unit were made by the dispatched `swe-developer` agent, which satisfies
+  the SWE-delegation rule in AGENTS.md. An earlier version of this note, in commit 8d736dd38, wrongly said that no
+  dispatch tool was available; that claim is withdrawn.
 - Evidence hygiene. The owned-service recipes record the curl version only, with no verbose or banner output. The
   evidence grep covers the host-banner patterns listed in the delivery checklist.
 - Environment contract. The first pull-request gate stopped at `env-validate`: the validator reads Go literals and

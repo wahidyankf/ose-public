@@ -402,3 +402,7 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   The key is declared in f500a627e, and the example line is uncommented with its public default, as the port is. The
   attempt record is kept as `evidence/P5-Discovery/final-gate-attempt1-*`. The C5 search now includes `repo-config.yml`,
   because it is a normative surface.
+- Pull-request gate attempts. Attempt 2 stopped at `md-mermaid`: the validator caps each node label at 20 characters,
+  counted with the node's wrapper. The architecture diagram's two labels were shortened in 881913fbf. The gate on
+  881913fbf passed all 26 checks with exit 0 (`evidence/P5-Discovery/final-gate-pr.raw.txt`). The record commit that
+  follows adds only the gate record and this note, so the gated code and plan tree are unchanged.

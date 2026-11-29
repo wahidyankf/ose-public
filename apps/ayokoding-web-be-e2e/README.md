@@ -29,16 +29,13 @@ The home consumes `specs/apps/ayokoding/web/behaviours/`. It owns no corpus.
 
 - `playwright.real-corpus.config.ts` binds the nine HTTP-only files, `not @fixture`.
 - `playwright.fixture.config.ts` binds the same nine files, `@fixture and not @fixture-unavailable`. It runs the parity
-  fixture.
+  fixture. Its `http-specs` project runs the request-level `htmx-fragments.spec.ts` over the same fixture, with no browser.
 
 The nine files are `content/content-rendering-http.feature`, `navigation/routes-and-navigation-http.feature`,
 `search/search-http.feature`, `local-development/local-development-http.feature`, `discovery/discovery-documents.feature`,
 and the later-unit files `content/content-tree-routes.feature`, `navigation/url-compatibility.feature`,
 `navigation/entry-pages-http.feature`, `discovery/http-caching.feature`. A file that a later unit creates matches nothing
 until it exists.
-
-Until `P3-Corpus` removes the switch, the real-corpus config still sets `AYOKODING_WEB_FIXTURE=parity`. Its label is
-"real-corpus (fixture until P3-Corpus)".
 
 ## Server and settings
 

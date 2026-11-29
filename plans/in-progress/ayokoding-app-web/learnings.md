@@ -442,3 +442,12 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
 - Owned service. The real corpus loads after the process starts, so a fixed two-second wait probed a closed port.
   The recipe script now polls `/en` for up to 60 seconds, and it records the 304 body size from curl's
   `size_download`, because curl writes no output file for an empty body.
+- Missed typecheck. CI failed at `ayokoding-web-be-e2e:typecheck` on `uncachedRoutes[kind]`, a `string | undefined`
+  under `noUncheckedIndexedAccess`. The local C4 ran `ayokoding-web:test:quick`, the build, the integration suite, and
+  the be home's `test:e2e`, but never the be home's own `typecheck`, `lint`, or `test:quick`. Playwright transpiles
+  the steps without type checking, so `test:e2e` passed. The local pull-request gate runs repository checks and no
+  Nx targets, so it could not catch it either. Only CI's `nx affected -t typecheck,lint,test:quick` covers the e2e
+  homes. The step now throws a clear error when a case has no
+  bound route. The C4 text in the per-unit checklist names no `typecheck` or `lint` for the e2e homes, so each unit
+  that edits a home's steps must add them to its own C4 line. The template is not edited here; it is a candidate for a
+  later change.

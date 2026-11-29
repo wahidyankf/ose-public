@@ -47,6 +47,8 @@ A good update is a small story, not a changelog. It should:
 Before publishing, check factual accuracy, links, readability on a phone, and
 LinkedIn’s current character limit. Do not include credentials, internal
 operational detail, or private repository information.
+Follow the [infrastructure naming rule](../.agents/skills/social-linkedin-posting/reference/hard-constraints-and-measurement.md#infrastructure-provider-and-service-names)
+when describing OSE's infrastructure.
 
 ## Status and historical records
 

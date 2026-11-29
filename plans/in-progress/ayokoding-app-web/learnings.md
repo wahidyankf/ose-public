@@ -397,3 +397,8 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   tool, so its code and test edits were made directly. The PR body states this.
 - Evidence hygiene. The owned-service recipes record the curl version only, with no verbose or banner output. The
   evidence grep covers the host-banner patterns listed in the delivery checklist.
+- Environment contract. The first pull-request gate stopped at `env-validate`: the validator reads Go literals and
+  requires every variable a Go service reads to be declared in the `repo-config.yml` contract for its `.env.example`.
+  The key is declared in f500a627e, and the example line is uncommented with its public default, as the port is. The
+  attempt record is kept as `evidence/P5-Discovery/final-gate-attempt1-*`. The C5 search now includes `repo-config.yml`,
+  because it is a normative surface.

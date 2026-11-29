@@ -1,0 +1,1258 @@
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web-fe-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts
+
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/worktrees/ayokoding-app-web/apps/ayokoding-www/content, manifests <repo>/worktrees/ayokoding-app-web/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 267 tests using 1 worker
+
+  ✓    1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (856ms)
+  ✓    2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (124ms)
+  ✓    3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.4s)
+  ✓    4 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (201ms)
+  ✓    5 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (1.1s)
+  ✓    6 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (138ms)
+  ✓    7 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (190ms)
+  ✓    8 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (832ms)
+  ✓    9 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (1.1s)
+  ✓   10 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (791ms)
+  ✓   11 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (95ms)
+  ✓   12 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (202ms)
+  ✓   13 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (804ms)
+  ✓   14 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.2s)
+  ✓   15 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (1.6s)
+  ✓   16 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (1.1s)
+  ✓   17 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (890ms)
+  ✓   18 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (111ms)
+  ✓   19 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (125ms)
+  ✓   20 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (114ms)
+  ✓   21 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (87ms)
+  ✓   22 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (113ms)
+  ✓   23 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (85ms)
+  ✓   24 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (99ms)
+  ✓   25 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (74ms)
+  ✓   26 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (200ms)
+  ✓   27 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (200ms)
+  ✓   28 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (118ms)
+  ✓   29 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (157ms)
+  ✓   30 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (182ms)
+  ✓   31 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (192ms)
+  ✓   32 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (120ms)
+  ✓   33 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (158ms)
+  ✓   34 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (111ms)
+  ✓   35 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (147ms)
+  ✓   36 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (177ms)
+  ✓   37 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:6:7 › Independent local development › The web app serves its entry pages on port 3102 by default (8.6s)
+  ✓   38 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:11:7 › Independent local development › A prefixed port override changes only the rewrite listener (8.6s)
+  ✓   39 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:18:7 › Independent local development › An explicit port flag wins over the prefixed environment value (8.6s)
+  ✓   40 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:26:7 › Independent local development › A generic PORT variable does not retarget the rewrite (8.6s)
+  ✓   41 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:32:7 › Independent local development › An invalid port override fails before accepting requests (55ms)
+  ✓   42 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:39:7 › Independent local development › Browsing course pages leaves the content files unchanged (1.2s)
+  ✓   43 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:45:7 › Independent local development › AYOKODING_WEB_CONTENT_DIR and AYOKODING_WEB_MANIFESTS_DIR point the app at another corpus (256ms)
+  ✓   44 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:51:7 › Independent local development › An unreadable content directory stops startup before the listener opens (56ms)
+  ✓   45 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:58:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (67ms)
+  ✓   46 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:65:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #1 (55ms)
+  ✓   47 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:70:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #2 (56ms)
+  ✓   48 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:79:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #1 (279ms)
+  ✓   49 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:84:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #2 (251ms)
+  ✘   50 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus (93ms)
+  ✓   51 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:10:7 › Canonical routes and learning navigation › The sidebar marks the active page and opens its ancestors (763ms)
+  ✓   52 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:16:7 › Canonical routes and learning navigation › Breadcrumbs link to the section and course ancestors (116ms)
+  ✓   53 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:22:7 › Canonical routes and learning navigation › A lesson follows the selected path's sequence (138ms)
+  ✓   54 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:29:7 › Canonical routes and learning navigation › Browser back restores the previous content location (179ms)
+  ✓   55 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:38:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #1 (55ms)
+  ✓   56 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:43:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #2 (54ms)
+  ✓   57 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:6:7 › Parity tools for the old site's URL inventory › The URL inventory lists each page once, sorted, with no host (201ms)
+  ✓   58 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:13:7 › Parity tools for the old site's URL inventory › The gap report classifies each URL by its status and follows no redirect (174ms)
+  ✓   59 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:10:7 › Locale-scoped site search › The keyboard shortcut opens search with input focus (136ms)
+  ✓   60 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:16:7 › Locale-scoped site search › Results stay within the current locale (535ms)
+  ✓   61 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:23:7 › Locale-scoped site search › Empty search input does not display stale results (68ms)
+  ✓   62 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:30:7 › Locale-scoped site search › Choosing a result closes search and opens its destination (595ms)
+  ✓   63 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:37:7 › Locale-scoped site search › Search includes both interactive tools (55ms)
+  ✓   64 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:42:7 › Locale-scoped site search › Escape returns focus to the search opener (82ms)
+  ✓   65 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:49:7 › Locale-scoped site search › Search finds a page that exists only in the real corpus @real-corpus (54ms)
+  ✓   66 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (80ms)
+  ✓   67 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (82ms)
+  ✓   68 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (84ms)
+  ✓   69 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (105ms)
+  ✓   70 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (106ms)
+  ✓   71 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (116ms)
+  ✓   72 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (90ms)
+  ✓   73 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (156ms)
+  ✓   74 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (165ms)
+  ✓   75 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:10:7 › AI model benchmark comparison › Benchmark figures and ordering match the published reference results (66ms)
+  ✓   76 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:16:7 › AI model benchmark comparison › A benchmark URL restores all supported filter state (98ms)
+  ✓   77 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:23:7 › AI model benchmark comparison › Invalid benchmark URL values fall back to the default filters (100ms)
+  ✓   78 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:30:7 › AI model benchmark comparison › Benchmark results show their sources, dates, notes, and methodology (97ms)
+  ✓   79 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:37:7 › AI model benchmark comparison › A benchmark filter with no matches shows an empty result (83ms)
+  ✓   80 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (64ms)
+  ✓   81 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (97ms)
+  ✓   82 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (54ms)
+  ✓   83 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (99ms)
+  ✓   84 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (98ms)
+  ✓   85 [specs-chromium] › tests/e2e/browser-progress.spec.ts:30:5 › completion survives a reload without uploading progress (457ms)
+  ✓   86 [specs-chromium] › tests/e2e/browser-progress.spec.ts:42:5 › the current v1 record remains readable (123ms)
+  ✓   87 [specs-chromium] › tests/e2e/browser-progress.spec.ts:56:5 › invalid saved progress recovers to an empty valid state (123ms)
+  ✓   88 [specs-chromium] › tests/e2e/playwright-owned-server.spec.ts:18:5 › Playwright starts its own Go server on port 3191 and never reuses a listener (0ms)
+  ✓   89 [specs-chromium] › tests/e2e/playwright-owned-server.spec.ts:24:5 › the owned server and the base URL name no development port (0ms)
+  ✓   90 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.3s)
+  ✓   91 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (230ms)
+  ✓   92 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.3s)
+  ✓   93 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (295ms)
+  ✓   94 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (990ms)
+  ✓   95 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (255ms)
+  ✓   96 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (351ms)
+  ✓   97 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (724ms)
+  ✓   98 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (960ms)
+  ✓   99 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (1.2s)
+  ✓  100 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (1.1s)
+  ✓  101 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (329ms)
+  ✓  102 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (672ms)
+  ✓  103 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.0s)
+  ✓  104 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (1.5s)
+  ✓  105 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (993ms)
+  ✓  106 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (732ms)
+  ✓  107 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (255ms)
+  ✓  108 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (280ms)
+  ✓  109 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (781ms)
+  ✓  110 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (267ms)
+  ✓  111 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (213ms)
+  ✓  112 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (182ms)
+  ✓  113 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (239ms)
+  ✓  114 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (198ms)
+  ✓  115 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (491ms)
+  ✓  116 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (466ms)
+  ✓  117 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (220ms)
+  ✓  118 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (265ms)
+  ✓  119 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (1.3s)
+  ✓  120 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (540ms)
+  ✓  121 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (277ms)
+  ✓  122 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (300ms)
+  ✓  123 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (300ms)
+  ✓  124 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (396ms)
+  ✓  125 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (274ms)
+  ✓  126 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:6:7 › Independent local development › The web app serves its entry pages on port 3102 by default (8.9s)
+  ✓  127 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:11:7 › Independent local development › A prefixed port override changes only the rewrite listener (8.7s)
+  ✓  128 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:18:7 › Independent local development › An explicit port flag wins over the prefixed environment value (8.6s)
+  ✓  129 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:26:7 › Independent local development › A generic PORT variable does not retarget the rewrite (8.8s)
+  ✓  130 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:32:7 › Independent local development › An invalid port override fails before accepting requests (160ms)
+  ✓  131 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:39:7 › Independent local development › Browsing course pages leaves the content files unchanged (1.4s)
+  ✓  132 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:45:7 › Independent local development › AYOKODING_WEB_CONTENT_DIR and AYOKODING_WEB_MANIFESTS_DIR point the app at another corpus (355ms)
+  ✓  133 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:51:7 › Independent local development › An unreadable content directory stops startup before the listener opens (153ms)
+  ✓  134 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:58:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (153ms)
+  ✓  135 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:65:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #1 (149ms)
+  ✓  136 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:70:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #2 (148ms)
+  ✓  137 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:79:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #1 (360ms)
+  ✓  138 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:84:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #2 (368ms)
+  ✘  139 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus (644ms)
+  ✓  140 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:10:7 › Canonical routes and learning navigation › The sidebar marks the active page and opens its ancestors (1.2s)
+  ✓  141 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:16:7 › Canonical routes and learning navigation › Breadcrumbs link to the section and course ancestors (234ms)
+  ✓  142 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:22:7 › Canonical routes and learning navigation › A lesson follows the selected path's sequence (236ms)
+  ✓  143 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:29:7 › Canonical routes and learning navigation › Browser back restores the previous content location (269ms)
+  ✓  144 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:38:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #1 (151ms)
+  ✓  145 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:43:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #2 (147ms)
+  ✓  146 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:6:7 › Parity tools for the old site's URL inventory › The URL inventory lists each page once, sorted, with no host (287ms)
+  ✓  147 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:13:7 › Parity tools for the old site's URL inventory › The gap report classifies each URL by its status and follows no redirect (270ms)
+  ✓  148 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:10:7 › Locale-scoped site search › The keyboard shortcut opens search with input focus (230ms)
+  ✓  149 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:16:7 › Locale-scoped site search › Results stay within the current locale (891ms)
+  ✓  150 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:23:7 › Locale-scoped site search › Empty search input does not display stale results (188ms)
+  ✓  151 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:30:7 › Locale-scoped site search › Choosing a result closes search and opens its destination (588ms)
+  ✓  152 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:37:7 › Locale-scoped site search › Search includes both interactive tools (145ms)
+  ✓  153 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:42:7 › Locale-scoped site search › Escape returns focus to the search opener (207ms)
+  ✓  154 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:49:7 › Locale-scoped site search › Search finds a page that exists only in the real corpus @real-corpus (151ms)
+  ✓  155 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (199ms)
+  ✓  156 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (187ms)
+  ✓  157 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (208ms)
+  ✓  158 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (249ms)
+  ✓  159 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (1.0s)
+  ✓  160 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (366ms)
+  ✓  161 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (224ms)
+  ✓  162 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (607ms)
+  ✓  163 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (268ms)
+  ✓  164 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:10:7 › AI model benchmark comparison › Benchmark figures and ordering match the published reference results (162ms)
+  ✓  165 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:16:7 › AI model benchmark comparison › A benchmark URL restores all supported filter state (196ms)
+  ✓  166 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:23:7 › AI model benchmark comparison › Invalid benchmark URL values fall back to the default filters (219ms)
+  ✓  167 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:30:7 › AI model benchmark comparison › Benchmark results show their sources, dates, notes, and methodology (203ms)
+  ✓  168 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:37:7 › AI model benchmark comparison › A benchmark filter with no matches shows an empty result (192ms)
+  ✓  169 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (1.2s)
+  ✓  170 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (292ms)
+  ✓  171 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (204ms)
+  ✓  172 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (210ms)
+  ✓  173 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (214ms)
+  ✓  174 [specs-firefox] › tests/e2e/browser-progress.spec.ts:30:5 › completion survives a reload without uploading progress (1.2s)
+  ✓  175 [specs-firefox] › tests/e2e/browser-progress.spec.ts:42:5 › the current v1 record remains readable (227ms)
+  ✓  176 [specs-firefox] › tests/e2e/browser-progress.spec.ts:56:5 › invalid saved progress recovers to an empty valid state (253ms)
+  ✓  177 [specs-firefox] › tests/e2e/playwright-owned-server.spec.ts:18:5 › Playwright starts its own Go server on port 3191 and never reuses a listener (0ms)
+  ✓  178 [specs-firefox] › tests/e2e/playwright-owned-server.spec.ts:24:5 › the owned server and the base URL name no development port (0ms)
+  ✓  179 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.2s)
+  ✓  180 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (262ms)
+  ✓  181 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.3s)
+  ✓  182 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (336ms)
+  ✓  183 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (1.3s)
+  ✓  184 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (302ms)
+  ✓  185 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (331ms)
+  ✓  186 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (737ms)
+  ✓  187 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (947ms)
+  ✓  188 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (668ms)
+  ✓  189 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (273ms)
+  ✓  190 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (361ms)
+  ✓  191 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (783ms)
+  ✓  192 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.2s)
+  ✓  193 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (3.4s)
+  ✓  194 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (1.3s)
+  ✓  195 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (780ms)
+  ✓  196 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (261ms)
+  ✓  197 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (265ms)
+  ✓  198 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (257ms)
+  ✓  199 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (240ms)
+  ✓  200 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (260ms)
+  ✓  201 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (243ms)
+  ✓  202 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (273ms)
+  ✓  203 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (216ms)
+  ✓  204 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (356ms)
+  ✓  205 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (365ms)
+  ✓  206 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (269ms)
+  ✓  207 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (310ms)
+  ✓  208 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (324ms)
+  ✓  209 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (322ms)
+  ✓  210 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (271ms)
+  ✓  211 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (315ms)
+  ✓  212 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (324ms)
+  ✓  213 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (438ms)
+  ✓  214 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (504ms)
+  ✓  215 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:6:7 › Independent local development › The web app serves its entry pages on port 3102 by default (8.7s)
+  ✓  216 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:11:7 › Independent local development › A prefixed port override changes only the rewrite listener (8.7s)
+  ✓  217 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:18:7 › Independent local development › An explicit port flag wins over the prefixed environment value (8.7s)
+  ✓  218 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:26:7 › Independent local development › A generic PORT variable does not retarget the rewrite (8.7s)
+  ✓  219 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:32:7 › Independent local development › An invalid port override fails before accepting requests (190ms)
+  ✓  220 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:39:7 › Independent local development › Browsing course pages leaves the content files unchanged (1.5s)
+  ✓  221 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:45:7 › Independent local development › AYOKODING_WEB_CONTENT_DIR and AYOKODING_WEB_MANIFESTS_DIR point the app at another corpus (405ms)
+  ✓  222 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:51:7 › Independent local development › An unreadable content directory stops startup before the listener opens (211ms)
+  ✓  223 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:58:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (214ms)
+  ✓  224 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:65:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #1 (212ms)
+  ✓  225 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:70:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #2 (207ms)
+  ✓  226 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:79:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #1 (417ms)
+  ✓  227 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:84:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #2 (388ms)
+  ✘  228 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus (256ms)
+  ✓  229 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:10:7 › Canonical routes and learning navigation › The sidebar marks the active page and opens its ancestors (965ms)
+  ✓  230 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:16:7 › Canonical routes and learning navigation › Breadcrumbs link to the section and course ancestors (270ms)
+  ✓  231 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:22:7 › Canonical routes and learning navigation › A lesson follows the selected path's sequence (300ms)
+  ✓  232 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:29:7 › Canonical routes and learning navigation › Browser back restores the previous content location (344ms)
+  ✓  233 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:38:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #1 (218ms)
+  ✓  234 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:43:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #2 (192ms)
+  ✓  235 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:6:7 › Parity tools for the old site's URL inventory › The URL inventory lists each page once, sorted, with no host (312ms)
+  ✓  236 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:13:7 › Parity tools for the old site's URL inventory › The gap report classifies each URL by its status and follows no redirect (318ms)
+  ✓  237 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:10:7 › Locale-scoped site search › The keyboard shortcut opens search with input focus (279ms)
+  ✓  238 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:16:7 › Locale-scoped site search › Results stay within the current locale (605ms)
+  ✓  239 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:23:7 › Locale-scoped site search › Empty search input does not display stale results (203ms)
+  ✓  240 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:30:7 › Locale-scoped site search › Choosing a result closes search and opens its destination (585ms)
+  ✓  241 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:37:7 › Locale-scoped site search › Search includes both interactive tools (206ms)
+  ✓  242 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:42:7 › Locale-scoped site search › Escape returns focus to the search opener (260ms)
+  ✓  243 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:49:7 › Locale-scoped site search › Search finds a page that exists only in the real corpus @real-corpus (210ms)
+  ✓  244 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (260ms)
+  ✓  245 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (243ms)
+  ✓  246 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (237ms)
+  ✓  247 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (246ms)
+  ✓  248 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (276ms)
+  ✓  249 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (295ms)
+  ✓  250 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (266ms)
+  ✓  251 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (318ms)
+  ✓  252 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (311ms)
+  ✓  253 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:10:7 › AI model benchmark comparison › Benchmark figures and ordering match the published reference results (199ms)
+  ✓  254 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:16:7 › AI model benchmark comparison › A benchmark URL restores all supported filter state (235ms)
+  ✓  255 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:23:7 › AI model benchmark comparison › Invalid benchmark URL values fall back to the default filters (250ms)
+  ✓  256 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:30:7 › AI model benchmark comparison › Benchmark results show their sources, dates, notes, and methodology (250ms)
+  ✓  257 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:37:7 › AI model benchmark comparison › A benchmark filter with no matches shows an empty result (236ms)
+  ✓  258 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (202ms)
+  ✓  259 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (222ms)
+  ✓  260 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (191ms)
+  ✓  261 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (252ms)
+  ✓  262 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (250ms)
+  ✓  263 [specs-webkit] › tests/e2e/browser-progress.spec.ts:30:5 › completion survives a reload without uploading progress (724ms)
+  ✓  264 [specs-webkit] › tests/e2e/browser-progress.spec.ts:42:5 › the current v1 record remains readable (265ms)
+  ✓  265 [specs-webkit] › tests/e2e/browser-progress.spec.ts:56:5 › invalid saved progress recovers to an empty valid state (282ms)
+  ✓  266 [specs-webkit] › tests/e2e/playwright-owned-server.spec.ts:18:5 › Playwright starts its own Go server on port 3191 and never reuses a listener (0ms)
+  ✓  267 [specs-webkit] › tests/e2e/playwright-owned-server.spec.ts:24:5 › the owned server and the base URL name no development port (0ms)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus › Then the page shows a card for each top-level section and for each landing path 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "data-landing-section=\"learn\""
+    Received string:    "<!DOCTYPE html><html lang=\"en\" data-theme-hook=\"\" data-sidebar=\"\" style=\"--sidebar-width: 240px\" data-theme=\"light\"><head>
+        <meta charset=\"utf-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+    <title>AyoKoding</title>
+    <meta name=\"description\" content=\"Learn\">
+    <link rel=\"canonical\" href=\"/en\">
+    <link rel=\"stylesheet\" href=\"/assets/css/site.css\">
+    <link rel=\"alternate\" hreflang=\"id\" href=\"/id\">·
+    <style>
+      main {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      img,
+      table,
+      iframe {
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
+      @media (max-width: 767px) {
+        [data-nav=\"mobile\"] {
+          display: block;
+        }
+        [data-sidebar] {
+          --sidebar-width: 100%;
+        }
+      }
+      @media (min-width: 768px) {
+        [data-nav=\"mobile\"] {
+          display: none;
+        }
+      }
+    </style>
+    <script src=\"/assets/js/htmx.min.js\" defer=\"\"></script>
+    <script src=\"/assets/js/progress.js\" defer=\"\" data-progress-key=\"ayokoding-learn-progress-v1\"></script>
+    <script src=\"/assets/js/copy.js\" defer=\"\"></script>·
+      <style>      .htmx-indicator{opacity:0}      .htmx-request .htmx-indicator{opacity:1; transition: opacity 200ms ease-in;}      .htmx-request.htmx-indicator{opacity:1; transition: opacity 200ms ease-in;}      </style></head>
+      <body>
+        <a class=\"skip-link\" href=\"#main\">Skip to content</a>
+    <header data-shell=\"header\">
+      <nav aria-label=\"primary\">
+        <a href=\"/en\">Home</a>
+        <a href=\"/en/learn/courses\">Courses</a>
+      </nav>
+      <nav aria-label=\"locale\">
+        <span aria-current=\"true\" data-locale-active=\"\">English</span>
+        <a href=\"/id\" data-locale-switch=\"\" hreflang=\"id\">Indonesia</a>
+      </nav>
+      <button type=\"button\" data-nav-opener=\"\" aria-expanded=\"false\">Menu</button>
+      <button type=\"button\" data-search-opener=\"\" aria-haspopup=\"dialog\">Search</button>
+      <button type=\"button\" data-theme-toggle=\"\" aria-pressed=\"false\" aria-label=\"Toggle theme\" data-light-label=\"Light\" data-dark-label=\"Dark\">
+        <span data-theme-name=\"\">Light</span>
+      </button>
+    </header>
+    <nav id=\"mobile-nav\" data-nav=\"mobile\" data-close-on-escape=\"\" hidden=\"\">
+      <button type=\"button\" data-nav-closer=\"\">Close</button>
+    </nav>
+    <div data-search-dialog=\"\" hidden=\"\">
+      <form method=\"get\" action=\"/en/search\" data-search-form=\"\" hx-get=\"/htmx/search\" hx-target=\"[data-search-results-live]\" hx-swap=\"innerHTML\" hx-trigger=\"submit, input changed delay:300ms from:[data-search-input]\">
+        <input type=\"search\" name=\"q\" value=\"\" data-search-input=\"\" data-search-shortcut=\"\" aria-label=\"search\">
+      </form>
+      <div data-search-results-live=\"\"></div>
+    </div>
+    <script>
+      (function () {
+        var lastSearchOpener = null;
+        function searchDialog() {
+          return document.querySelector(\"[data-search-dialog]\");
+        }
+        function searchInput() {
+          return document.querySelector(\"[data-search-input]\");
+        }
+        function searchOpener() {
+          return document.querySelector(\"[data-search-opener]\");
+        }
+        document.addEventListener(\"click\", function (event) {
+          var skip = event.target && event.target.closest ? event.target.closest(\".skip-link\") : null;
+          if (skip) {····································
+            var main = document.getElementById(\"main\");
+            if (main) {
+              event.preventDefault();
+              main.focus();
+              try {
+                history.replaceState(null, \"\", \"#main\");
+              } catch (e) {}
+            }
+            return;
+          }
+          var opener = event.target && event.target.closest ? event.target.closest(\"[data-search-opener]\") : null;
+          if (opener) {
+            lastSearchOpener = opener;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute(\"hidden\");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          var navOpener = event.target && event.target.closest ? event.target.closest(\"[data-nav-opener]\") : null;
+          if (navOpener) {
+            var nav = document.querySelector(\"#mobile-nav\");
+            if (nav) {
+              nav.removeAttribute(\"hidden\");
+              navOpener.setAttribute(\"aria-expanded\", \"true\");
+            }
+            return;
+          }
+          var closer = event.target && event.target.closest ? event.target.closest(\"[data-nav-closer]\") : null;
+          if (closer) {
+            var panel = document.querySelector(\"#mobile-nav\");
+            if (panel) panel.setAttribute(\"hidden\", \"\");
+            var openerBtn = document.querySelector(\"[data-nav-opener]\");
+            if (openerBtn) {
+              openerBtn.setAttribute(\"aria-expanded\", \"false\");
+              openerBtn.focus();
+            }
+          }
+        });··········
+        function preserveLocaleSwitchHrefs() {
+          try {
+            var path = window.location.pathname || \"/\";
+            var segments = path.split(\"/\").filter(Boolean);
+            var links = document.querySelectorAll(\"[data-locale-switch]\");
+            for (var i = 0; i < links.length; i++) {
+              var link = links[i];
+              var target = link.getAttribute(\"hreflang\") || \"\";
+              if (!target) continue;
+              var rest = segments.slice(1).join(\"/\");
+              var href = \"/\" + target + (rest ? \"/\" + rest : \"\") + window.location.search;
+              link.setAttribute(\"href\", href);
+            }
+          } catch (e) {}
+        }
+        if (document.readyState === \"loading\") {
+          document.addEventListener(\"DOMContentLoaded\", function () {
+            preserveLocaleSwitchHrefs();
+            enhanceContentHooks();
+          });
+        } else {
+          preserveLocaleSwitchHrefs();
+          enhanceContentHooks();
+        }····················
+        function loadVendorScript(src) {
+          return new Promise(function (resolve, reject) {
+            if (document.querySelector('script[data-vendor-src=\"' + src + '\"]')) {
+              resolve();
+              return;
+            }
+            var script = document.createElement(\"script\");
+            script.src = src;
+            script.setAttribute(\"data-vendor-src\", src);
+            script.onload = function () {
+              resolve();
+            };
+            script.onerror = function () {
+              reject(new Error(\"vendor script failed: \" + src));
+            };
+            document.head.appendChild(script);
+          });
+        }
+        function ensureVendorStylesheet(href) {
+          if (document.querySelector('link[data-vendor-href=\"' + href + '\"]')) return;
+          var link = document.createElement(\"link\");
+          link.rel = \"stylesheet\";
+          link.href = href;
+          link.setAttribute(\"data-vendor-href\", href);
+          document.head.appendChild(link);
+        }
+        function renderDiagrams(nodes) {
+          if (!window.mermaid) return;
+          try {
+            window.mermaid.initialize({ startOnLoad: false, theme: \"default\", securityLevel: \"loose\" });
+          } catch (e) {}
+          nodes.forEach(function (node, index) {
+            var chart = node.getAttribute(\"data-chart\") || node.textContent || \"\";
+            if (!chart.trim()) return;
+            var id = \"mermaid-\" + index + \"-\" + Math.random().toString(36).slice(2, 9);
+            try {
+              window.mermaid
+                .render(id, chart)
+                .then(function (result) {
+                  node.innerHTML = result.svg;
+                })
+                .catch(function (err) {
+                  console.warn(\"[mermaid] Failed to render diagram:\", err);
+                });
+            } catch (err) {
+              console.warn(\"[mermaid] Failed to render diagram:\", err);
+            }
+          });
+        }
+        function renderMath(nodes) {
+          if (!window.katex) return;
+          nodes.forEach(function (node) {
+            var tex = node.getAttribute(\"data-tex\") || node.textContent || \"\";
+            if (!tex.trim()) return;
+            try {
+              window.katex.render(tex, node, {
+                displayMode: node.classList.contains(\"math-display\"),
+                throwOnError: false,
+              });
+            } catch (err) {
+              console.warn(\"[katex] Failed to render math:\", err);
+            }
+          });
+        }
+        function enhanceContentHooks() {
+          var diagrams = Array.from(document.querySelectorAll(\".mermaid, [data-mermaid]\"));
+          var maths = Array.from(document.querySelectorAll(\".math-inline, .math-display, [data-math]\"));
+          if (diagrams.length > 0) {
+            loadVendorScript(\"/assets/vendor/mermaid/mermaid.min.js\")
+              .then(function () {
+                renderDiagrams(diagrams);
+              })
+              .catch(function (err) {
+                console.warn(\"[mermaid] Renderer unavailable:\", err);
+              });
+          }
+          if (maths.length > 0) {
+            ensureVendorStylesheet(\"/assets/vendor/katex/katex.min.css\");
+            loadVendorScript(\"/assets/vendor/katex/katex.min.js\")
+              .then(function () {
+                renderMath(maths);
+              })
+              .catch(function (err) {
+                console.warn(\"[katex] Renderer unavailable:\", err);
+              });
+          }
+        }
+        document.addEventListener(\"keydown\", function (event) {
+          var isShortcut = (event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === \"k\";
+          if (isShortcut) {
+            event.preventDefault();
+            lastSearchOpener = document.activeElement;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute(\"hidden\");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          if (event.key === \"Escape\") {
+            var openDialog = searchDialog();
+            if (openDialog && !openDialog.hasAttribute(\"hidden\")) {
+              openDialog.setAttribute(\"hidden\", \"\");
+              if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+              else {
+                var fallback = searchOpener();
+                if (fallback) fallback.focus();
+              }
+            }
+            var nav = document.querySelector(\"#mobile-nav\");
+            if (nav && !nav.hasAttribute(\"hidden\")) {
+              nav.setAttribute(\"hidden\", \"\");
+              var navOpener = document.querySelector(\"[data-nav-opener]\");
+              if (navOpener) {
+                navOpener.setAttribute(\"aria-expanded\", \"false\");
+                navOpener.focus();
+              }
+            }
+          }
+        });
+      })();
+    </script>·
+        <main id=\"main\" tabindex=\"-1\" data-theme=\"light\">
+          <h1>Learn</h1>
+          <p data-lesson-meta=\"\" data-public-metadata=\"\">Learn</p>
+        </main>·····
+    <footer data-shell=\"footer\"><p>AyoKoding</p></footer>·····
+    </body></html>"
+
+       at tests/e2e/steps/entry-pages.steps.ts:57
+
+      55 |   const body = bodyOf(page);
+      56 |   for (const slug of englishSections()) {
+    > 57 |     expect(body).toContain(`data-landing-section="${slug}"`);
+         |                  ^
+      58 |   }
+      59 |   for (const id of careerPathIds()) {
+      60 |     expect(body).toContain(`data-landing-path="${id}"`);
+        at Object.<anonymous> (<repo>/worktrees/ayokoding-app-web/apps/ayokoding-web-fe-e2e/tests/e2e/steps/entry-pages.steps.ts:57:18)
+        at <repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/worktrees/ayokoding-app-web/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:13:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus › Then the page shows a card for each top-level section and for each landing path 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "data-landing-section=\"learn\""
+    Received string:    "<!DOCTYPE html><html lang=\"en\" data-theme-hook=\"\" data-sidebar=\"\" style=\"--sidebar-width: 240px\" data-theme=\"light\"><head>
+        <meta charset=\"utf-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+    <title>AyoKoding</title>
+    <meta name=\"description\" content=\"Learn\">
+    <link rel=\"canonical\" href=\"/en\">
+    <link rel=\"stylesheet\" href=\"/assets/css/site.css\">
+    <link rel=\"alternate\" hreflang=\"id\" href=\"/id\">·
+    <style>
+      main {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      img,
+      table,
+      iframe {
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
+      @media (max-width: 767px) {
+        [data-nav=\"mobile\"] {
+          display: block;
+        }
+        [data-sidebar] {
+          --sidebar-width: 100%;
+        }
+      }
+      @media (min-width: 768px) {
+        [data-nav=\"mobile\"] {
+          display: none;
+        }
+      }
+    </style>
+    <script src=\"/assets/js/htmx.min.js\" defer=\"\"></script>
+    <script src=\"/assets/js/progress.js\" defer=\"\" data-progress-key=\"ayokoding-learn-progress-v1\"></script>
+    <script src=\"/assets/js/copy.js\" defer=\"\"></script>·
+      <style>      .htmx-indicator{opacity:0}      .htmx-request .htmx-indicator{opacity:1; transition: opacity 200ms ease-in;}      .htmx-request.htmx-indicator{opacity:1; transition: opacity 200ms ease-in;}      </style></head>
+      <body>
+        <a class=\"skip-link\" href=\"#main\">Skip to content</a>
+    <header data-shell=\"header\">
+      <nav aria-label=\"primary\">
+        <a href=\"/en\">Home</a>
+        <a href=\"/en/learn/courses\">Courses</a>
+      </nav>
+      <nav aria-label=\"locale\">
+        <span aria-current=\"true\" data-locale-active=\"\">English</span>
+        <a href=\"/id\" data-locale-switch=\"\" hreflang=\"id\">Indonesia</a>
+      </nav>
+      <button type=\"button\" data-nav-opener=\"\" aria-expanded=\"false\">Menu</button>
+      <button type=\"button\" data-search-opener=\"\" aria-haspopup=\"dialog\">Search</button>
+      <button type=\"button\" data-theme-toggle=\"\" aria-pressed=\"false\" aria-label=\"Toggle theme\" data-light-label=\"Light\" data-dark-label=\"Dark\">
+        <span data-theme-name=\"\">Light</span>
+      </button>
+    </header>
+    <nav id=\"mobile-nav\" data-nav=\"mobile\" data-close-on-escape=\"\" hidden=\"\">
+      <button type=\"button\" data-nav-closer=\"\">Close</button>
+    </nav>
+    <div data-search-dialog=\"\" hidden=\"\">
+      <form method=\"get\" action=\"/en/search\" data-search-form=\"\" hx-get=\"/htmx/search\" hx-target=\"[data-search-results-live]\" hx-swap=\"innerHTML\" hx-trigger=\"submit, input changed delay:300ms from:[data-search-input]\">
+        <input type=\"search\" name=\"q\" value=\"\" data-search-input=\"\" data-search-shortcut=\"\" aria-label=\"search\">
+      </form>
+      <div data-search-results-live=\"\"></div>
+    </div>
+    <script>
+      (function () {
+        var lastSearchOpener = null;
+        function searchDialog() {
+          return document.querySelector(\"[data-search-dialog]\");
+        }
+        function searchInput() {
+          return document.querySelector(\"[data-search-input]\");
+        }
+        function searchOpener() {
+          return document.querySelector(\"[data-search-opener]\");
+        }
+        document.addEventListener(\"click\", function (event) {
+          var skip = event.target && event.target.closest ? event.target.closest(\".skip-link\") : null;
+          if (skip) {····································
+            var main = document.getElementById(\"main\");
+            if (main) {
+              event.preventDefault();
+              main.focus();
+              try {
+                history.replaceState(null, \"\", \"#main\");
+              } catch (e) {}
+            }
+            return;
+          }
+          var opener = event.target && event.target.closest ? event.target.closest(\"[data-search-opener]\") : null;
+          if (opener) {
+            lastSearchOpener = opener;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute(\"hidden\");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          var navOpener = event.target && event.target.closest ? event.target.closest(\"[data-nav-opener]\") : null;
+          if (navOpener) {
+            var nav = document.querySelector(\"#mobile-nav\");
+            if (nav) {
+              nav.removeAttribute(\"hidden\");
+              navOpener.setAttribute(\"aria-expanded\", \"true\");
+            }
+            return;
+          }
+          var closer = event.target && event.target.closest ? event.target.closest(\"[data-nav-closer]\") : null;
+          if (closer) {
+            var panel = document.querySelector(\"#mobile-nav\");
+            if (panel) panel.setAttribute(\"hidden\", \"\");
+            var openerBtn = document.querySelector(\"[data-nav-opener]\");
+            if (openerBtn) {
+              openerBtn.setAttribute(\"aria-expanded\", \"false\");
+              openerBtn.focus();
+            }
+          }
+        });··········
+        function preserveLocaleSwitchHrefs() {
+          try {
+            var path = window.location.pathname || \"/\";
+            var segments = path.split(\"/\").filter(Boolean);
+            var links = document.querySelectorAll(\"[data-locale-switch]\");
+            for (var i = 0; i < links.length; i++) {
+              var link = links[i];
+              var target = link.getAttribute(\"hreflang\") || \"\";
+              if (!target) continue;
+              var rest = segments.slice(1).join(\"/\");
+              var href = \"/\" + target + (rest ? \"/\" + rest : \"\") + window.location.search;
+              link.setAttribute(\"href\", href);
+            }
+          } catch (e) {}
+        }
+        if (document.readyState === \"loading\") {
+          document.addEventListener(\"DOMContentLoaded\", function () {
+            preserveLocaleSwitchHrefs();
+            enhanceContentHooks();
+          });
+        } else {
+          preserveLocaleSwitchHrefs();
+          enhanceContentHooks();
+        }····················
+        function loadVendorScript(src) {
+          return new Promise(function (resolve, reject) {
+            if (document.querySelector('script[data-vendor-src=\"' + src + '\"]')) {
+              resolve();
+              return;
+            }
+            var script = document.createElement(\"script\");
+            script.src = src;
+            script.setAttribute(\"data-vendor-src\", src);
+            script.onload = function () {
+              resolve();
+            };
+            script.onerror = function () {
+              reject(new Error(\"vendor script failed: \" + src));
+            };
+            document.head.appendChild(script);
+          });
+        }
+        function ensureVendorStylesheet(href) {
+          if (document.querySelector('link[data-vendor-href=\"' + href + '\"]')) return;
+          var link = document.createElement(\"link\");
+          link.rel = \"stylesheet\";
+          link.href = href;
+          link.setAttribute(\"data-vendor-href\", href);
+          document.head.appendChild(link);
+        }
+        function renderDiagrams(nodes) {
+          if (!window.mermaid) return;
+          try {
+            window.mermaid.initialize({ startOnLoad: false, theme: \"default\", securityLevel: \"loose\" });
+          } catch (e) {}
+          nodes.forEach(function (node, index) {
+            var chart = node.getAttribute(\"data-chart\") || node.textContent || \"\";
+            if (!chart.trim()) return;
+            var id = \"mermaid-\" + index + \"-\" + Math.random().toString(36).slice(2, 9);
+            try {
+              window.mermaid
+                .render(id, chart)
+                .then(function (result) {
+                  node.innerHTML = result.svg;
+                })
+                .catch(function (err) {
+                  console.warn(\"[mermaid] Failed to render diagram:\", err);
+                });
+            } catch (err) {
+              console.warn(\"[mermaid] Failed to render diagram:\", err);
+            }
+          });
+        }
+        function renderMath(nodes) {
+          if (!window.katex) return;
+          nodes.forEach(function (node) {
+            var tex = node.getAttribute(\"data-tex\") || node.textContent || \"\";
+            if (!tex.trim()) return;
+            try {
+              window.katex.render(tex, node, {
+                displayMode: node.classList.contains(\"math-display\"),
+                throwOnError: false,
+              });
+            } catch (err) {
+              console.warn(\"[katex] Failed to render math:\", err);
+            }
+          });
+        }
+        function enhanceContentHooks() {
+          var diagrams = Array.from(document.querySelectorAll(\".mermaid, [data-mermaid]\"));
+          var maths = Array.from(document.querySelectorAll(\".math-inline, .math-display, [data-math]\"));
+          if (diagrams.length > 0) {
+            loadVendorScript(\"/assets/vendor/mermaid/mermaid.min.js\")
+              .then(function () {
+                renderDiagrams(diagrams);
+              })
+              .catch(function (err) {
+                console.warn(\"[mermaid] Renderer unavailable:\", err);
+              });
+          }
+          if (maths.length > 0) {
+            ensureVendorStylesheet(\"/assets/vendor/katex/katex.min.css\");
+            loadVendorScript(\"/assets/vendor/katex/katex.min.js\")
+              .then(function () {
+                renderMath(maths);
+              })
+              .catch(function (err) {
+                console.warn(\"[katex] Renderer unavailable:\", err);
+              });
+          }
+        }
+        document.addEventListener(\"keydown\", function (event) {
+          var isShortcut = (event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === \"k\";
+          if (isShortcut) {
+            event.preventDefault();
+            lastSearchOpener = document.activeElement;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute(\"hidden\");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          if (event.key === \"Escape\") {
+            var openDialog = searchDialog();
+            if (openDialog && !openDialog.hasAttribute(\"hidden\")) {
+              openDialog.setAttribute(\"hidden\", \"\");
+              if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+              else {
+                var fallback = searchOpener();
+                if (fallback) fallback.focus();
+              }
+            }
+            var nav = document.querySelector(\"#mobile-nav\");
+            if (nav && !nav.hasAttribute(\"hidden\")) {
+              nav.setAttribute(\"hidden\", \"\");
+              var navOpener = document.querySelector(\"[data-nav-opener]\");
+              if (navOpener) {
+                navOpener.setAttribute(\"aria-expanded\", \"false\");
+                navOpener.focus();
+              }
+            }
+          }
+        });
+      })();
+    </script>·
+        <main id=\"main\" tabindex=\"-1\" data-theme=\"light\">
+          <h1>Learn</h1>
+          <p data-lesson-meta=\"\" data-public-metadata=\"\">Learn</p>
+        </main>·····
+    <footer data-shell=\"footer\"><p>AyoKoding</p></footer>·····
+    </body></html>"
+
+       at tests/e2e/steps/entry-pages.steps.ts:57
+
+      55 |   const body = bodyOf(page);
+      56 |   for (const slug of englishSections()) {
+    > 57 |     expect(body).toContain(`data-landing-section="${slug}"`);
+         |                  ^
+      58 |   }
+      59 |   for (const id of careerPathIds()) {
+      60 |     expect(body).toContain(`data-landing-path="${id}"`);
+        at Object.<anonymous> (<repo>/worktrees/ayokoding-app-web/apps/ayokoding-web-fe-e2e/tests/e2e/steps/entry-pages.steps.ts:57:18)
+        at <repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/worktrees/ayokoding-app-web/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:13:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus › Then the page shows a card for each top-level section and for each landing path 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "data-landing-section=\"learn\""
+    Received string:    "<!DOCTYPE html><html lang=\"en\" data-theme-hook=\"\" data-sidebar=\"\" style=\"--sidebar-width: 240px\" data-theme=\"light\"><head>
+        <meta charset=\"utf-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+    <title>AyoKoding</title>
+    <meta name=\"description\" content=\"Learn\">
+    <link rel=\"canonical\" href=\"/en\">
+    <link rel=\"stylesheet\" href=\"/assets/css/site.css\">
+    <link rel=\"alternate\" hreflang=\"id\" href=\"/id\">·
+    <style>
+      main {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      img,
+      table,
+      iframe {
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
+      @media (max-width: 767px) {
+        [data-nav=\"mobile\"] {
+          display: block;
+        }
+        [data-sidebar] {
+          --sidebar-width: 100%;
+        }
+      }
+      @media (min-width: 768px) {
+        [data-nav=\"mobile\"] {
+          display: none;
+        }
+      }
+    </style>
+    <script src=\"/assets/js/htmx.min.js\" defer=\"\"></script>
+    <script src=\"/assets/js/progress.js\" defer=\"\" data-progress-key=\"ayokoding-learn-progress-v1\"></script>
+    <script src=\"/assets/js/copy.js\" defer=\"\"></script>·
+      <style>      .htmx-indicator{opacity:0}      .htmx-request .htmx-indicator{opacity:1; transition: opacity 200ms ease-in;}      .htmx-request.htmx-indicator{opacity:1; transition: opacity 200ms ease-in;}      </style></head>
+      <body>
+        <a class=\"skip-link\" href=\"#main\">Skip to content</a>
+    <header data-shell=\"header\">
+      <nav aria-label=\"primary\">
+        <a href=\"/en\">Home</a>
+        <a href=\"/en/learn/courses\">Courses</a>
+      </nav>
+      <nav aria-label=\"locale\">
+        <span aria-current=\"true\" data-locale-active=\"\">English</span>
+        <a href=\"/id\" data-locale-switch=\"\" hreflang=\"id\">Indonesia</a>
+      </nav>
+      <button type=\"button\" data-nav-opener=\"\" aria-expanded=\"false\">Menu</button>
+      <button type=\"button\" data-search-opener=\"\" aria-haspopup=\"dialog\">Search</button>
+      <button type=\"button\" data-theme-toggle=\"\" aria-pressed=\"false\" aria-label=\"Toggle theme\" data-light-label=\"Light\" data-dark-label=\"Dark\">
+        <span data-theme-name=\"\">Light</span>
+      </button>
+    </header>
+    <nav id=\"mobile-nav\" data-nav=\"mobile\" data-close-on-escape=\"\" hidden=\"\">
+      <button type=\"button\" data-nav-closer=\"\">Close</button>
+    </nav>
+    <div data-search-dialog=\"\" hidden=\"\">
+      <form method=\"get\" action=\"/en/search\" data-search-form=\"\" hx-get=\"/htmx/search\" hx-target=\"[data-search-results-live]\" hx-swap=\"innerHTML\" hx-trigger=\"submit, input changed delay:300ms from:[data-search-input]\">
+        <input type=\"search\" name=\"q\" value=\"\" data-search-input=\"\" data-search-shortcut=\"\" aria-label=\"search\">
+      </form>
+      <div data-search-results-live=\"\"></div>
+    </div>
+    <script>
+      (function () {
+        var lastSearchOpener = null;
+        function searchDialog() {
+          return document.querySelector(\"[data-search-dialog]\");
+        }
+        function searchInput() {
+          return document.querySelector(\"[data-search-input]\");
+        }
+        function searchOpener() {
+          return document.querySelector(\"[data-search-opener]\");
+        }
+        document.addEventListener(\"click\", function (event) {
+          var skip = event.target && event.target.closest ? event.target.closest(\".skip-link\") : null;
+          if (skip) {····································
+            var main = document.getElementById(\"main\");
+            if (main) {
+              event.preventDefault();
+              main.focus();
+              try {
+                history.replaceState(null, \"\", \"#main\");
+              } catch (e) {}
+            }
+            return;
+          }
+          var opener = event.target && event.target.closest ? event.target.closest(\"[data-search-opener]\") : null;
+          if (opener) {
+            lastSearchOpener = opener;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute(\"hidden\");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          var navOpener = event.target && event.target.closest ? event.target.closest(\"[data-nav-opener]\") : null;
+          if (navOpener) {
+            var nav = document.querySelector(\"#mobile-nav\");
+            if (nav) {
+              nav.removeAttribute(\"hidden\");
+              navOpener.setAttribute(\"aria-expanded\", \"true\");
+            }
+            return;
+          }
+          var closer = event.target && event.target.closest ? event.target.closest(\"[data-nav-closer]\") : null;
+          if (closer) {
+            var panel = document.querySelector(\"#mobile-nav\");
+            if (panel) panel.setAttribute(\"hidden\", \"\");
+            var openerBtn = document.querySelector(\"[data-nav-opener]\");
+            if (openerBtn) {
+              openerBtn.setAttribute(\"aria-expanded\", \"false\");
+              openerBtn.focus();
+            }
+          }
+        });··········
+        function preserveLocaleSwitchHrefs() {
+          try {
+            var path = window.location.pathname || \"/\";
+            var segments = path.split(\"/\").filter(Boolean);
+            var links = document.querySelectorAll(\"[data-locale-switch]\");
+            for (var i = 0; i < links.length; i++) {
+              var link = links[i];
+              var target = link.getAttribute(\"hreflang\") || \"\";
+              if (!target) continue;
+              var rest = segments.slice(1).join(\"/\");
+              var href = \"/\" + target + (rest ? \"/\" + rest : \"\") + window.location.search;
+              link.setAttribute(\"href\", href);
+            }
+          } catch (e) {}
+        }
+        if (document.readyState === \"loading\") {
+          document.addEventListener(\"DOMContentLoaded\", function () {
+            preserveLocaleSwitchHrefs();
+            enhanceContentHooks();
+          });
+        } else {
+          preserveLocaleSwitchHrefs();
+          enhanceContentHooks();
+        }····················
+        function loadVendorScript(src) {
+          return new Promise(function (resolve, reject) {
+            if (document.querySelector('script[data-vendor-src=\"' + src + '\"]')) {
+              resolve();
+              return;
+            }
+            var script = document.createElement(\"script\");
+            script.src = src;
+            script.setAttribute(\"data-vendor-src\", src);
+            script.onload = function () {
+              resolve();
+            };
+            script.onerror = function () {
+              reject(new Error(\"vendor script failed: \" + src));
+            };
+            document.head.appendChild(script);
+          });
+        }
+        function ensureVendorStylesheet(href) {
+          if (document.querySelector('link[data-vendor-href=\"' + href + '\"]')) return;
+          var link = document.createElement(\"link\");
+          link.rel = \"stylesheet\";
+          link.href = href;
+          link.setAttribute(\"data-vendor-href\", href);
+          document.head.appendChild(link);
+        }
+        function renderDiagrams(nodes) {
+          if (!window.mermaid) return;
+          try {
+            window.mermaid.initialize({ startOnLoad: false, theme: \"default\", securityLevel: \"loose\" });
+          } catch (e) {}
+          nodes.forEach(function (node, index) {
+            var chart = node.getAttribute(\"data-chart\") || node.textContent || \"\";
+            if (!chart.trim()) return;
+            var id = \"mermaid-\" + index + \"-\" + Math.random().toString(36).slice(2, 9);
+            try {
+              window.mermaid
+                .render(id, chart)
+                .then(function (result) {
+                  node.innerHTML = result.svg;
+                })
+                .catch(function (err) {
+                  console.warn(\"[mermaid] Failed to render diagram:\", err);
+                });
+            } catch (err) {
+              console.warn(\"[mermaid] Failed to render diagram:\", err);
+            }
+          });
+        }
+        function renderMath(nodes) {
+          if (!window.katex) return;
+          nodes.forEach(function (node) {
+            var tex = node.getAttribute(\"data-tex\") || node.textContent || \"\";
+            if (!tex.trim()) return;
+            try {
+              window.katex.render(tex, node, {
+                displayMode: node.classList.contains(\"math-display\"),
+                throwOnError: false,
+              });
+            } catch (err) {
+              console.warn(\"[katex] Failed to render math:\", err);
+            }
+          });
+        }
+        function enhanceContentHooks() {
+          var diagrams = Array.from(document.querySelectorAll(\".mermaid, [data-mermaid]\"));
+          var maths = Array.from(document.querySelectorAll(\".math-inline, .math-display, [data-math]\"));
+          if (diagrams.length > 0) {
+            loadVendorScript(\"/assets/vendor/mermaid/mermaid.min.js\")
+              .then(function () {
+                renderDiagrams(diagrams);
+              })
+              .catch(function (err) {
+                console.warn(\"[mermaid] Renderer unavailable:\", err);
+              });
+          }
+          if (maths.length > 0) {
+            ensureVendorStylesheet(\"/assets/vendor/katex/katex.min.css\");
+            loadVendorScript(\"/assets/vendor/katex/katex.min.js\")
+              .then(function () {
+                renderMath(maths);
+              })
+              .catch(function (err) {
+                console.warn(\"[katex] Renderer unavailable:\", err);
+              });
+          }
+        }
+        document.addEventListener(\"keydown\", function (event) {
+          var isShortcut = (event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === \"k\";
+          if (isShortcut) {
+            event.preventDefault();
+            lastSearchOpener = document.activeElement;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute(\"hidden\");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          if (event.key === \"Escape\") {
+            var openDialog = searchDialog();
+            if (openDialog && !openDialog.hasAttribute(\"hidden\")) {
+              openDialog.setAttribute(\"hidden\", \"\");
+              if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+              else {
+                var fallback = searchOpener();
+                if (fallback) fallback.focus();
+              }
+            }
+            var nav = document.querySelector(\"#mobile-nav\");
+            if (nav && !nav.hasAttribute(\"hidden\")) {
+              nav.setAttribute(\"hidden\", \"\");
+              var navOpener = document.querySelector(\"[data-nav-opener]\");
+              if (navOpener) {
+                navOpener.setAttribute(\"aria-expanded\", \"false\");
+                navOpener.focus();
+              }
+            }
+          }
+        });
+      })();
+    </script>·
+        <main id=\"main\" tabindex=\"-1\" data-theme=\"light\">
+          <h1>Learn</h1>
+          <p data-lesson-meta=\"\" data-public-metadata=\"\">Learn</p>
+        </main>·····
+    <footer data-shell=\"footer\"><p>AyoKoding</p></footer>·····
+    </body></html>"
+
+       at tests/e2e/steps/entry-pages.steps.ts:57
+
+      55 |   const body = bodyOf(page);
+      56 |   for (const slug of englishSections()) {
+    > 57 |     expect(body).toContain(`data-landing-section="${slug}"`);
+         |                  ^
+      58 |   }
+      59 |   for (const id of careerPathIds()) {
+      60 |     expect(body).toContain(`data-landing-path="${id}"`);
+        at Object.<anonymous> (<repo>/worktrees/ayokoding-app-web/apps/ayokoding-web-fe-e2e/tests/e2e/steps/entry-pages.steps.ts:57:18)
+        at <repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/worktrees/ayokoding-app-web/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/worktrees/ayokoding-app-web/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:13:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-0383e-ctions-and-paths-that-exist-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus 
+  264 passed (3.7m)
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

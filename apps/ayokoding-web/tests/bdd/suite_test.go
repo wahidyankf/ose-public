@@ -24,6 +24,8 @@ import (
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/local-development/local-development.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature: *
+// @scenario specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature: *
+// @scenario specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature: *
@@ -73,6 +75,7 @@ func TestContract(t *testing.T) {
 			registerUrlCompatibilitySteps(ctx, world)
 			registerContentSteps(ctx, world)
 			registerContentTreeSteps(ctx, world)
+			registerEntryPagesSteps(ctx, world)
 			registerCoursesSteps(ctx, world)
 			registerSearchSteps(ctx, world)
 			registerDiscoverySteps(ctx, world)

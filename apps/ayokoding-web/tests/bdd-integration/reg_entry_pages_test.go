@@ -1,0 +1,20 @@
+package bddintegration
+
+import (
+	"github.com/cucumber/godog"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/internal/glue"
+)
+
+func registerEntryPagesSteps(ctx *godog.ScenarioContext, world *glue.World) {
+	ctx.Given(`^the corpus has sections and the manifests define paths$`, world.StepEntryGivenSectionsAndPaths)
+	ctx.When(`^a reader requests a locale landing page$`, world.StepEntryWhenLandingRequested)
+	ctx.Then(`^the page shows a card for each top-level section and for each landing path$`, world.StepEntryThenCardForEachSectionAndPath)
+	ctx.Then(`^no card names an item that the corpus or manifests do not contain$`, world.StepEntryThenNoCardForMissingItem)
+	ctx.Given(`^the English tree has two top-level sections and the Indonesian tree has three$`, world.StepEntryGivenTwoAndThreeSections)
+	ctx.When(`^a reader requests the browse page of each locale$`, world.StepEntryWhenBrowseRequested)
+	ctx.Then(`^each page lists exactly its locale's sections with links in that locale$`, world.StepEntryThenBrowseListsSections)
+	ctx.When(`^a reader requests the tools index in a locale$`, world.StepEntryWhenToolsRequested)
+	ctx.Then(`^both tools appear with that locale's link text and description$`, world.StepEntryThenBothToolsAppear)
+	ctx.Then(`^each link opens its tool page$`, world.StepEntryThenEachToolLinkOpens)
+}

@@ -62,6 +62,8 @@ type World struct {
 	hashes   map[string]string
 	// content-tree journey state.
 	tree treeState
+	// entry-page journey state: the reply each locale's index page gave.
+	entry entryState
 	// url-compatibility journey state: the chain start, and the chain outcome.
 	chainStart  string
 	chainResult web.ChainResult

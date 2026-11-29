@@ -1,0 +1,4 @@
+non-section English sources (*.md excluding _index.md): 2345
+of which carry no title line (the loader excludes them): 118
+of which draft true: 0
+feed-count.txt = total - no-title - drafts = 2227

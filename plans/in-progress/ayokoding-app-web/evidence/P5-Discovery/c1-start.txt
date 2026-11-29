@@ -1,0 +1,27 @@
+C1 start for P5-Discovery (AC-18), 2026-11-29
+
+Branch: ayokoding-web-p5-discovery, created from origin/main at e94013ee1 (P5-Surfaces, PR #800, squashed).
+HEAD at start: e94013ee17a9e70253f4de78478cd386daf1d1aa. Worktree: <repo>/worktrees/ayokoding-app-web (the single
+declared worktree). git status --porcelain was empty at start.
+
+Commits on origin/main since the last unit (P5-Surfaces branch base 37503e568), read in full:
+- e94013ee1 feat(ayokoding-web): serve the locale landing, browse, and tools index (#800). Adds entrypages.go, the
+  card, home, browse, tools, and section templates, the routes ahead of the generic route in server.go, the be
+  request-level htmx spec with its http-specs project, and the P5-Surfaces evidence. The squash carries the
+  P5-Surfaces commits in the order their bodies record: specify, bind, implement, move the htmx spec, record.
+  The code diff of server.go and the templates was read in full. It confirms that discoveryURLs still hard-codes
+  https://ayokoding.example, that robotsContract is relative, and that the sitemap and feed still read the catalog
+  store (Published) rather than the content tree.
+
+Reconciliation with the plan:
+- Delivery Branch Inventory: ayokoding-web-p5-surfaces becomes delivered as PR #800 at e94013ee1. A row for
+  ayokoding-web-p5-discovery is active on this branch, and ayokoding-web-p5-cache is a separate planned row.
+- The discovery surfaces are in scope as the 008 rows name them: the sitemap, feed, and robots each have an
+  edit or add row; the invalid-origin case is an add row in local-development.feature (fe home).
+- The gap report stays for the Phase 5 Gate, which is not part of this unit.
+- Tech-doc contracts read for this unit: 004 Sitemap, RSS, and Robots sections; 006 Discovery documents and origin
+  (G6); 008 AC-18 rows. Old-app oracles read: apps/ayokoding-www/src/app/sitemap.ts, robots.ts,
+  app/feed.xml/route.ts, src/lib/site-url.ts, and features/content/core/content-url.ts.
+- Recipes this unit runs: HTTP-08, HTTP-09, HTTP-11 (default-origin failure of HTTP-08 as well). HTTP-04 to HTTP-06b
+  belong to P5-Cache.
+- Learnings read: all P4 entries and the P5-Surfaces entry (plan lines 247 to 353 of learnings.md).

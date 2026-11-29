@@ -1,0 +1,5 @@
+build=0
+test-quick=1
+test-integration=0
+test-unit-uncached=1
+test-unit-go1.26.9=1

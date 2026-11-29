@@ -52,11 +52,9 @@ correctness edges still serialize.
 
 ## Quality Gates
 
-Hooks/CI lint Markdown and cross-language warnings. Instruction files have word budgets; READMEs
-need annotated indexes.
-
 **See**: [governance-word-budget.md](./repo-governance/conventions/structure/governance-word-budget.md),
-[governance-readme-completeness.md](./repo-governance/conventions/structure/governance-readme-completeness.md)
+[governance-readme-completeness.md](./repo-governance/conventions/structure/governance-readme-completeness.md),
+[cross-language-lint-strictness.md](./repo-governance/development/quality/cross-language-lint-strictness.md)
 
 ## Git Workflow
 
@@ -102,7 +100,7 @@ Never commit secrets; real values only in uncommitted `.env*` (except `.env.exam
 
 Maintain tasks; plan non-trivial work in the harness task list unless the user literally requests a
 repository plan. Exhaust instructions, repository evidence, history, safe diagnostics, and bounded
-reversible assumptions before asking the user; never assume material authority or preference. Preserve
+reversible assumptions before asking the user; never assume material authority or preference. Hand the user only steps needing their own access, presence, or a new decision. Preserve
 user-set rules across compaction/handoff; reconcile before resuming. N+1 agents (N=3). Reconcile `git status` with the
 ledger. Hand-author canonicals (`agents/`, `.agents/skills/`); generate routes together. New worktree: follow
 [worktree setup](./repo-governance/development/workflow/worktree-setup.md). Poll CI every 2

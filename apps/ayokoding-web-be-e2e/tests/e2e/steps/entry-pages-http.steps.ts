@@ -18,10 +18,11 @@ type Reply = { status: number; body: string };
 const replies = new WeakMap<APIRequestContext, Map<string, Reply>>();
 
 const locales = ["en", "id"] as const;
-const otherLocale: Record<string, string> = { en: "id", id: "en" };
+type Locale = (typeof locales)[number];
+const otherLocale: Record<Locale, Locale> = { en: "id", id: "en" };
 
 // tools is the tools index copy the old site's translations define for each locale.
-const tools: Record<string, { slug: string; link: string; desc: string }[]> = {
+const tools: Record<Locale, { slug: string; link: string; desc: string }[]> = {
   en: [
     {
       slug: "cost-of-living-calculator",
@@ -126,7 +127,8 @@ Then("each link opens its tool page", async ({ request }) => {
   const pages = pagesFor(request);
   for (const locale of locales) {
     const page = pages.get(locale) as Reply;
-    const links = [...new Set([...page.body.matchAll(/href="(\/(?:en|id)\/tools\/[^"]+)"/g)].map((m) => m[1]))];
+    const captured = [...page.body.matchAll(/href="(\/(?:en|id)\/tools\/[^"]+)"/g)].map((m) => m[1]);
+    const links = [...new Set(captured.filter((link): link is string => link !== undefined))];
     expect(links.length, `${locale} tool links`).toBe(tools[locale].length);
     for (const link of links) {
       await fetchText(request, link);

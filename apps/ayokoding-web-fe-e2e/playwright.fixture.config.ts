@@ -2,15 +2,13 @@ import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
-// Fixture config for the browser boundary. It runs three things that need the parity fixture: the htmx spec over
-// go-basics/learning/hello-world (data-count 109, SGD 4,718); the browser scenarios tagged @fixture, which have no
-// real-corpus witness (an empty path category, a malformed manifest); and the scenarios tagged
-// @fixture-until-p4-search, whose product behaviour is not real yet. The real-corpus config excludes these tags, so
-// each of these runs exactly once, on the fixture. It starts its own server on 3191 with the
-// parity fixture and never reuses a listener.
+// Fixture config for the browser boundary. It runs the browser scenarios that need the parity fixture: those tagged
+// @fixture, which have no real-corpus witness (an empty path category, a malformed manifest, the parity bilingual
+// shell), and those tagged @fixture-until-p4-search, whose product behaviour is not real yet. The real-corpus config
+// excludes these tags, so each of these runs exactly once, on the fixture. The request-level htmx spec moved to the
+// HTTP home's fixture config. It starts its own server on 3191 with the parity fixture and never reuses a listener.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/web/behaviours");
-const fixtureSpecs = ["htmx-fragments.spec.ts"];
 
 // The nine HTTP-only feature files (008) belong to the be home, even when one carries @fixture.
 const httpOnlyFeatures = [
@@ -72,11 +70,5 @@ export default defineConfig({
       testDir: bddTestDir,
       use: { ...device },
     })),
-    {
-      name: "specs-chromium",
-      testDir: "tests/e2e",
-      testMatch: fixtureSpecs,
-      use: { ...devices["Desktop Chrome"] },
-    },
   ],
 });

@@ -4,9 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
-	"os"
 	"path"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -107,7 +105,7 @@ func (w *World) entryRepoFS() fs.FS {
 		}
 		return sub
 	}
-	return os.DirFS(filepath.Join(realContentDir(), "..", "..", ".."))
+	return realRepoFS()
 }
 
 // entrySections lists the top-level sections of a locale in tree order (weight, then title), read from the same

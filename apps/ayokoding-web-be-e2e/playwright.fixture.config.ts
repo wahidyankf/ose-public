@@ -3,10 +3,14 @@ import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
 // Fixture config for the HTTP boundary: the scenarios that need deterministic
-// fixture data the real corpus cannot supply (see evidence/P3-E2E/fixture-scenarios.md).
+// fixture data the real corpus cannot supply (see evidence/P3-E2E/fixture-scenarios.md),
+// and the request-level htmx fallback spec, which reads the parity fixture's pages.
 // It starts its own server on 3191 with the parity fixture and never reuses a listener.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/web/behaviours");
+
+// The request-level htmx spec reads the parity fixture's pages over HTTP, so it runs in this config and in no browser.
+const httpSpecFiles = ["htmx-fragments.spec.ts"];
 
 // The nine HTTP-only feature files (008). A file a later unit creates matches nothing until it exists.
 const httpOnlyFeatures = [
@@ -59,6 +63,11 @@ export default defineConfig({
     {
       name: "bdd-http",
       testDir,
+    },
+    {
+      name: "http-specs",
+      testDir: "tests/e2e",
+      testMatch: httpSpecFiles,
     },
   ],
 });

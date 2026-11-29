@@ -105,20 +105,19 @@ export async function spawnBinary(env: Record<string, string>, args: string[] = 
   const deadline = Date.now() + 15000;
   for (;;) {
     try {
-      const response = await fetch(`${url}/en`);
-      await response.text().catch(() => undefined);
-      if (response.status === 200) {
-        return {
-          port,
-          url,
-          env: { ...env },
-          args: [...args],
-          stderr: () => errors,
-          close: async () => {
-            child.kill("SIGTERM");
-          },
-        };
-      }
+      await (await fetch(`${url}/en`)).text().catch(() => undefined);
+      // Ready means the listener answers HTTP. The status is each scenario's assertion: the unavailable-catalog
+      // fixture answers 500 at /en by design (AYB-009), so a 200 requirement would never pass for it.
+      return {
+        port,
+        url,
+        env: { ...env },
+        args: [...args],
+        stderr: () => errors,
+        close: async () => {
+          child.kill("SIGTERM");
+        },
+      };
     } catch {
       // Not listening yet.
     }

@@ -35,7 +35,7 @@ const testDir = defineBddConfig({
   outputDir: ".features-gen/fe-real-corpus",
 });
 
-// htmx-fragments.spec.ts moved to playwright.fixture.config.ts: it asserts fixture content the real corpus lacks.
+// htmx-fragments.spec.ts moved to the HTTP home's fixture config: it asserts fixture content the real corpus lacks.
 const specFiles = ["browser-progress.spec.ts", "playwright-owned-server.spec.ts"];
 
 const browsers = [

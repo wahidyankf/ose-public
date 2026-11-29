@@ -407,3 +407,47 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   counted with the node's wrapper. The architecture diagram's two labels were shortened in 881913fbf. The gate on
   881913fbf passed all 26 checks with exit 0 (`evidence/P5-Discovery/final-gate-pr.raw.txt`). The record commit that
   follows adds only the gate record and this note, so the gated code and plan tree are unchanged.
+
+## P5-Cache (AC-19)
+
+- Serena. `get_symbols_overview` failed on the Go files with the same kotlin language-server archive error seen in
+  P4-Tree. Symbol reads and edits used file reads and exact-text edits instead.
+- Background removed. The feature's shared Background ("the app is running", which asserts 200 at `/en`) cannot pass
+  against the unavailable-catalog server, which answers 500 by design, as in AYB-009. The Background was removed from
+  `discovery/http-caching.feature` during GREEN. Scenarios that need the app running state it themselves.
+- Guard locks. The "Responses that must not be stored say so" Outline and the catalog-failure scenario passed before
+  GREEN, because the old app already sent `no-store` for them. They are recorded as guard locks, as in P5-Surfaces. The
+  static C2 check cannot fail on pre-referenced files, so the dynamic RED evidence is the proof.
+- One writer. `internal/web/cache.go` is the only code that writes `Cache-Control` and `ETag`. Handlers name a class
+  (revalidate, immutable, redirect, no-store), and fixture mode forces `no-store` and no validator. The per-handler
+  `no-store` calls were replaced by the helper. `permanentRedirect` and `redirectWithQuery` were removed.
+- Generation. The validator's generation is the process start time in base36. The content store loads once at start,
+  so a restart is the only event that changes content, and a reload is a restart. The ETag is
+  `"<generation>-<first 8 bytes of sha256(RequestURI)>"`, so two pages never share a validator.
+- Asset versions. The layout links each fingerprinted asset as its static path plus `?v=<hash>`. The hash is the first
+  12 hex characters of sha256 of the embedded file, memoized per name. The query is emitted by the `assetQuery` template
+  function after the static path. Emitting the whole URL inside a JavaScript string let `html/template` escape the `/`
+  to `\/`, which broke the existing mermaid marker test. The HTTP-05 recipe's grep still matches the static path.
+- Render order. `render` revalidates before it executes the template, so a 304 skips the template work. It buffers the
+  output, so a template failure answers the generic 500 with `no-store` and no validator.
+- Existing test contracts changed on purpose. `TestHTMLResponsesAreNotStored` became
+  `TestHTMLResponsesRevalidate`, and `TestRedirectsAreNotStored` became `TestRedirectsCacheOneHour`, because pages
+  and permanent redirects are now cacheable by the table. The stylesheet assertion now expects `?v=`.
+- Readiness. The unavailable-catalog Playwright config waits on the listening port, not on a 200 probe, because that
+  catalog answers 500. The fixture-scenarios row for the catalog scenario is recorded in `P3-E2E`.
+- Coverage. The first `test:unit` measured 98.9% against 99%, because the new 304 branches of the sitemap, feed,
+  robots, vendor asset, and favicon were not reached. Two tests now reach them, and the gate measured 99.1%.
+- Lint. `golangci-lint fmt --diff` reported one extra blank line in `server.go` and one over-indented call in the
+  integration suite. `golangci-lint fmt` fixed both, and no logic changed.
+- Owned service. The real corpus loads after the process starts, so a fixed two-second wait probed a closed port.
+  The recipe script now polls `/en` for up to 60 seconds, and it records the 304 body size from curl's
+  `size_download`, because curl writes no output file for an empty body.
+- Missed typecheck. CI failed at `ayokoding-web-be-e2e:typecheck` on `uncachedRoutes[kind]`, a `string | undefined`
+  under `noUncheckedIndexedAccess`. The local C4 ran `ayokoding-web:test:quick`, the build, the integration suite, and
+  the be home's `test:e2e`, but never the be home's own `typecheck`, `lint`, or `test:quick`. Playwright transpiles
+  the steps without type checking, so `test:e2e` passed. The local pull-request gate runs repository checks and no
+  Nx targets, so it could not catch it either. Only CI's `nx affected -t typecheck,lint,test:quick` covers the e2e
+  homes. The step now throws a clear error when a case has no
+  bound route. The C4 text in the per-unit checklist names no `typecheck` or `lint` for the e2e homes, so each unit
+  that edits a home's steps must add them to its own C4 line. The template is not edited here; it is a candidate for a
+  later change.

@@ -65,7 +65,10 @@ owners; it runs no browser or server here.
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
 - `cmd/parity` — parity tools entry (`inventory`, `gap-report`); see above.
 - `internal/parity` — parity inventory and gap report logic; reads only through an injected host.
-- `internal/web` — router, config, templates, fixture seed. The entry pages (locale landing, browse index, tools index)
+- `internal/web` — router, config, templates, fixture seed. `cache.go` is the one place that writes `Cache-Control` and
+  `ETag`: pages and discovery documents revalidate with a strong validator and answer 304, fingerprinted assets (the
+  `?v=` the layout links) are immutable for a year, permanent redirects are cached for an hour, and fragments, errors,
+  and every fixture-mode response are `no-store`. The entry pages (locale landing, browse index, tools index)
   are `entrypages.go` with the shared `templates/card.html` partial; their specific routes sit ahead of the generic
   `/{locale}/{slug...}` route. The ordered redirect table is `redirects.go`; its drift test
   `redirects_drift_test.go` compares every rule with `testdata/www-redirects.json`; `redirect_chain.go` follows a chain.

@@ -53,6 +53,15 @@ information, and an invalid value stops startup. `internal/web/discovery.go` bui
 sitemap lists the index and tool routes, the course and path landings, and every visible page; it fails loudly with the
 generic server error when it would exceed 50,000 URLs or 50 MB. Canonical and alternate links use the same origin.
 
+### Production caching
+
+`internal/web/cache.go` is the one writer of `Cache-Control` and `ETag`. Every handler names its response class and the
+helper writes the policy: pages and discovery documents revalidate with a strong validator built from the server's
+snapshot generation and the request target; the layout links each fingerprinted asset with a content-hash `?v=` query,
+which is immutable for a year; a permanent redirect is cached for an hour; fragments, the generic 404 and 500 responses,
+and every response of a fixture launch are `no-store`. The generation is fixed at process start, because the content
+store loads once at start, so a restart changes every validator.
+
 ```mermaid
 %% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
 flowchart LR

@@ -62,7 +62,7 @@ func (w *World) StepExistingSiteSConfiguredPortRemainsUnchanged() error {
 			return err
 		}
 	}
-	return w.callRemote("http://127.0.0.1:3101", http.MethodGet, "/en")
+	return w.callRemote("http://127.0.0.1:3101", http.MethodGet, "/en", nil)
 }
 
 func (w *World) StepAyokodingWebPortContainsOneValidPort() error {

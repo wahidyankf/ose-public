@@ -942,7 +942,7 @@ func TestShellLinksStylesheet(t *testing.T) {
 		if recorder.Code != http.StatusOK {
 			t.Fatalf("%s status = %d, want 200", target, recorder.Code)
 		}
-		if !strings.Contains(recorder.Body.String(), `<link rel="stylesheet" href="/assets/css/site.css"`) {
+		if !strings.Contains(recorder.Body.String(), `<link rel="stylesheet" href="/assets/css/site.css?v=`) {
 			t.Fatalf("%s shell must link the token-grounded stylesheet", target)
 		}
 	}

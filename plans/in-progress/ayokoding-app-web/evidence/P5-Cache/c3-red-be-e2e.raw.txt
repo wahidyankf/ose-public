@@ -1,0 +1,266 @@
+
+ NX   Running target test:e2e for project ayokoding-web-be-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+> nx run ayokoding-web-be-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && if [ -n "$BASE_URL" ]; then npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; else npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; fi
+
+
+Running 12 tests using 1 worker
+
+  ✓   1 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:10:7 › Shared learning content rendering over HTTP › A draft lesson's route returns not found @fixture (361ms)
+  ✓   2 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:17:7 › Shared learning content rendering over HTTP › A draft lesson is absent from search results @fixture (8ms)
+  ✓   3 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:24:7 › Shared learning content rendering over HTTP › With AYOKODING_WEB_SHOW_DRAFTS set to true a draft lesson is shown @fixture (242ms)
+  ✓   4 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:6:7 › Independent local development over HTTP › A fixture is served only when one is selected @fixture (9ms)
+  ✓   5 [bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:10:7 › Canonical routes and learning navigation over HTTP › A fixture-only old URL redirects 308 to its current page @fixture (12ms)
+  ✓   6 [http-specs] › tests/e2e/htmx-fragments.spec.ts:8:5 › search falls back to full-page results without scripts (348ms)
+  ✓   7 [http-specs] › tests/e2e/htmx-fragments.spec.ts:15:5 › empty search input clears results without an error (5ms)
+  ✓   8 [http-specs] › tests/e2e/htmx-fragments.spec.ts:22:5 › benchmark filters fall back to full-page rendering (6ms)
+  ✓   9 [http-specs] › tests/e2e/htmx-fragments.spec.ts:32:5 › benchmark recovers unknown filter values with defaults (4ms)
+  ✓  10 [http-specs] › tests/e2e/htmx-fragments.spec.ts:39:5 › calculator inputs fall back to full-page rendering (5ms)
+  ✓  11 [http-specs] › tests/e2e/htmx-fragments.spec.ts:49:5 › calculator rejects invalid arithmetic with an inline state (4ms)
+  ✓  12 [http-specs] › tests/e2e/htmx-fragments.spec.ts:56:5 › pages expose the htmx hooks the fragments will use (4ms)
+
+  12 passed (2.3s)
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 42 tests using 1 worker
+
+  ✓   1 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:10:7 › Shared learning content rendering over HTTP › A lesson page is readable without browser scripts (362ms)
+  ✓   2 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:17:7 › Shared learning content rendering over HTTP › A missing page returns the locale's not-found experience (16ms)
+  ✓   3 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:6:7 › One content tree and the generic route over HTTP › Every kind of authored page is served at its canonical path (560ms)
+  ✓   4 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:13:7 › One content tree and the generic route over HTTP › A nested lesson requested with its folders collapsed is not found (531ms)
+  ✓   5 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:20:7 › One content tree and the generic route over HTTP › A section path lists its children by authored title and order @real-corpus (505ms)
+  ✓   6 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:28:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #1 (6ms)
+  ✓   7 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:34:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #2 (5ms)
+  ✓   8 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:40:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #3 (5ms)
+  ✓   9 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:46:9 › One content tree and the generic route over HTTP › A path with traversal or encoded separators returns the not-found page › Example #4 (9ms)
+  ✓  10 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature.spec.js:54:7 › One content tree and the generic route over HTTP › A specific route wins over the generic content route (7ms)
+  ✓  11 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:10:7 › Published-content discovery › A content page carries its title, description, and canonical URL (14ms)
+  ✓  12 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:16:7 › Published-content discovery › Alternate-language links list only available translations (7ms)
+  ✓  13 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:21:7 › Published-content discovery › The sitemap reflects the current published corpus (16ms)
+  ✓  14 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:29:7 › Published-content discovery › The sitemap lists every canonical route class under the configured origin (17ms)
+  ✓  15 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:35:7 › Published-content discovery › A sitemap stays within the protocol's size limit @real-corpus (12ms)
+  ✓  16 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:41:7 › Published-content discovery › The feed exposes the current published entries (555ms)
+  ✓  17 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/discovery-documents.feature.spec.js:50:7 › Published-content discovery › Robots instructions retain the current crawling contract (9ms)
+  ✘  18 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:10:7 › Production caching › A page can be revalidated without a body (13ms)
+  ✓  19 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:19:9 › Production caching › Responses that must not be stored say so › Example #1 (371ms)
+  ✓  20 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:24:9 › Production caching › Responses that must not be stored say so › Example #2 (8ms)
+  ✘  21 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:31:7 › Production caching › Two different pages never share a validator (20ms)
+  ✘  22 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:37:7 › Production caching › Fingerprinted assets are cached for a year (391ms)
+  ✘  23 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:43:7 › Production caching › An asset requested without its fingerprint is revalidated (371ms)
+  ✘  24 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:49:7 › Production caching › A permanent redirect may be cached briefly (383ms)
+  ✓  25 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:8:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #1 (357ms)
+  ✓  26 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:13:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #2 (5ms)
+  ✓  27 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:18:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #3 (9ms)
+  ✓  28 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:23:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #4 (4ms)
+  ✓  29 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:28:9 › Independent local development over HTTP › Static assets and the favicon are served; an unknown asset returns 404 › Example #5 (4ms)
+  ✓  30 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:35:7 › Independent local development over HTTP › A default start serves the real content corpus @real-corpus (9ms)
+  ✓  31 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature.spec.js:10:7 › Browse and tools index over HTTP › The browse page lists every top-level section of the locale (21ms)
+  ✓  32 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature.spec.js:16:7 › Browse and tools index over HTTP › The tools index lists both tools with their descriptions in the locale (31ms)
+  ✓  33 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:10:7 › Canonical routes and learning navigation over HTTP › The root enters the default locale (8ms)
+  ✓  34 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:18:9 › Canonical routes and learning navigation over HTTP › Uppercase locale entries resolve to lowercase URLs › Example #1 (11ms)
+  ✓  35 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:23:9 › Canonical routes and learning navigation over HTTP › Uppercase locale entries resolve to lowercase URLs › Example #2 (6ms)
+  ✓  36 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:28:9 › Canonical routes and learning navigation over HTTP › Uppercase locale entries resolve to lowercase URLs › Example #3 (5ms)
+  ✓  37 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:37:9 › Canonical routes and learning navigation over HTTP › An old URL redirects 308 to its current page › Example #1 (10ms)
+  ✓  38 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:46:7 › Canonical routes and learning navigation over HTTP › A legacy archived page URL shows the archived page (7ms)
+  ✓  39 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:10:7 › Old-site URL compatibility over HTTP › A temporary redirect of the previous site becomes permanent (4ms)
+  ✓  40 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:15:7 › Old-site URL compatibility over HTTP › A redirect chain ends in a successful page within five hops (10ms)
+  ✓  41 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/search/search-http.feature.spec.js:10:7 › Locale-scoped site search over HTTP › The search page route returns results for a query without the dialog (15ms)
+  ✓  42 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/search/search-http.feature.spec.js:16:7 › Locale-scoped site search over HTTP › Search covers the Indonesian trees and stays within the locale @real-corpus (11ms)
+
+
+  1) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:10:7 › Production caching › A page can be revalidated without a body › Given a reader holds a page response and its validator 
+
+    Error: page response carries no ETag
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not ""
+
+       at ../../tests/e2e/steps/http-caching.steps.ts:60
+
+      58 |   expect(statusOf(request)).toBe(200);
+      59 |   const validator = headerOf(request, "etag");
+    > 60 |   expect(validator, "page response carries no ETag").not.toBe("");
+         |                                                          ^
+      61 |   recall(request).validator = validator;
+      62 |   recall(request).original = {
+      63 |     "cache-control": headerOf(request, "cache-control"),
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:60:58)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:11:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-04946--revalidated-without-a-body-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-04946--revalidated-without-a-body-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-04946--revalidated-without-a-body-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:31:7 › Production caching › Two different pages never share a validator › Then the two ETag values differ 
+
+    Error: first page carries no ETag
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not ""
+
+       at ../../tests/e2e/steps/http-caching.steps.ts:112
+
+      110 | Then("the two ETag values differ", async ({ request }) => {
+      111 |   const [first, second] = recall(request).etags;
+    > 112 |   expect(first, "first page carries no ETag").not.toBe("");
+          |                                                   ^
+      113 |   expect(second, "second page carries no ETag").not.toBe("");
+      114 |   expect(first).not.toBe(second);
+      115 | });
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:112:51)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:34:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a7959-ges-never-share-a-validator-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a7959-ges-never-share-a-validator-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a7959-ges-never-share-a-validator-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:37:7 › Production caching › Fingerprinted assets are cached for a year › Given a fingerprinted asset 
+
+    Error: page links no fingerprinted htmx asset
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+       at ../../tests/e2e/steps/http-caching.steps.ts:48
+
+      46 |   expect(statusOf(request)).toBe(200);
+      47 |   const match = fingerprintedAssetPattern.exec(bodyOf(request));
+    > 48 |   expect(match, "page links no fingerprinted htmx asset").not.toBeNull();
+         |                                                               ^
+      49 |   return (match as RegExpExecArray)[0];
+      50 | }
+      51 |
+        at fingerprintedAssetRoute (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:48:63)
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:118:28)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:38:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-588c3-ssets-are-cached-for-a-year-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-588c3-ssets-are-cached-for-a-year-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-588c3-ssets-are-cached-for-a-year-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:43:7 › Production caching › An asset requested without its fingerprint is revalidated › Given the same asset requested without its fingerprint 
+
+    Error: page links no fingerprinted htmx asset
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+       at ../../tests/e2e/steps/http-caching.steps.ts:48
+
+      46 |   expect(statusOf(request)).toBe(200);
+      47 |   const match = fingerprintedAssetPattern.exec(bodyOf(request));
+    > 48 |   expect(match, "page links no fingerprinted htmx asset").not.toBeNull();
+         |                                                               ^
+      49 |   return (match as RegExpExecArray)[0];
+      50 | }
+      51 |
+        at fingerprintedAssetRoute (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:48:63)
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:122:21)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:44:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-00985--fingerprint-is-revalidated-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-00985--fingerprint-is-revalidated-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-00985--fingerprint-is-revalidated-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:49:7 › Production caching › A permanent redirect may be cached briefly › Then the response carries Cache-Control public, max-age=3600 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "public, max-age=3600"
+    Received: "no-store"
+
+       at ../../tests/e2e/steps/http-caching.steps.ts:53
+
+      51 |
+      52 | function expectHeader(request: APIRequestContext, name: string, want: string): void {
+    > 53 |   expect(headerOf(request, name)).toBe(want);
+         |                                   ^
+      54 | }
+      55 |
+      56 | Given("a reader holds a page response and its validator", async ({ request }) => {
+        at expectHeader (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:53:35)
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-be-e2e/tests/e2e/steps/http-caching.steps.ts:145:3)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:52:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-d2ac9-irect-may-be-cached-briefly-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d2ac9-irect-may-be-cached-briefly-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-d2ac9-irect-may-be-cached-briefly-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:10:7 › Production caching › A page can be revalidated without a body 
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:31:7 › Production caching › Two different pages never share a validator 
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:37:7 › Production caching › Fingerprinted assets are cached for a year 
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:43:7 › Production caching › An asset requested without its fingerprint is revalidated 
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature.spec.js:49:7 › Production caching › A permanent redirect may be cached briefly 
+  37 passed (17.2s)
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && if [ -n "$BASE_URL" ]; then npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; else npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; fi" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-be-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-be-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

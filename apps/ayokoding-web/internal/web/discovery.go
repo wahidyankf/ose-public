@@ -99,7 +99,6 @@ func (s *Server) renderSitemap(entries []sitemapEntry) (string, bool) {
 }
 
 func (s *Server) handleSitemap(writer http.ResponseWriter, request *http.Request) {
-	_ = request
 	if s.unavailable(writer) {
 		return
 	}
@@ -108,7 +107,9 @@ func (s *Server) handleSitemap(writer http.ResponseWriter, request *http.Request
 		s.serverError(writer)
 		return
 	}
-	writer.Header().Set("Cache-Control", "no-store")
+	if s.revalidate(writer, request) {
+		return
+	}
 	writer.Header().Set("Content-Type", "application/xml; charset=utf-8")
 	_, _ = writer.Write([]byte(document))
 }
@@ -122,7 +123,6 @@ type feedEntry struct {
 }
 
 func (s *Server) handleFeed(writer http.ResponseWriter, request *http.Request) {
-	_ = request
 	if s.unavailable(writer) {
 		return
 	}
@@ -137,14 +137,17 @@ func (s *Server) handleFeed(writer http.ResponseWriter, request *http.Request) {
 	}
 	var document bytes.Buffer
 	_ = discoveryTemplates.ExecuteTemplate(&document, "feed", map[string]any{"Origin": origin, "Entries": entries})
-	writer.Header().Set("Cache-Control", "no-store")
+	if s.revalidate(writer, request) {
+		return
+	}
 	writer.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
 	_, _ = writer.Write(document.Bytes())
 }
 
 func (s *Server) handleRobots(writer http.ResponseWriter, request *http.Request) {
-	_ = request
-	writer.Header().Set("Cache-Control", "no-store")
+	if s.revalidate(writer, request) {
+		return
+	}
 	writer.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	_ = discoveryTemplates.ExecuteTemplate(writer, "robots", s.cfg.SiteURL)
 }

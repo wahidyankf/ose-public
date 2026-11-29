@@ -8,38 +8,39 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
-// TestHTMLResponsesAreNotStored locks the 004 common constraint: HTML and
-// discovery responses use Cache-Control: no-store locally so authoring
-// reloads stay observable.
-func TestHTMLResponsesAreNotStored(t *testing.T) {
+// TestHTMLResponsesRevalidate locks the production caching table for pages and discovery documents: each revalidates
+// with a strong validator, and only the missing page is stored as no-store.
+func TestHTMLResponsesRevalidate(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{
 		"/en",
 		"/en/learn/courses/go-basics/learning/hello-world",
-		"/en/learn/courses/go-basics/learning/nope",
 		"/en/search?q=hello",
 		"/sitemap.xml",
 		"/feed.xml",
 		"/robots.txt",
 	} {
 		recorder := request(t, handler, http.MethodGet, target)
-		if got := recorder.Header().Get("Cache-Control"); got != "no-store" {
-			t.Fatalf("GET %s Cache-Control = %q, want no-store", target, got)
+		if got := recorder.Header().Get("Cache-Control"); got != "public, max-age=0, must-revalidate" {
+			t.Fatalf("GET %s Cache-Control = %q, want public, max-age=0, must-revalidate", target, got)
 		}
+	}
+	missing := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/nope")
+	if got := missing.Header().Get("Cache-Control"); got != "no-store" {
+		t.Fatalf("missing page Cache-Control = %q, want no-store", got)
 	}
 }
 
-// TestRedirectsAreNotStored extends the no-store contract to 308s, matching
-// the manual wire recipe's redirect expectations.
-func TestRedirectsAreNotStored(t *testing.T) {
+// TestRedirectsCacheOneHour applies the redirect rule of the production caching table to the 308s of the old URLs.
+func TestRedirectsCacheOneHour(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{"/", "/EN?from=local", "/en/old-guide?from=local"} {
 		recorder := request(t, handler, http.MethodGet, target)
 		if recorder.Code != http.StatusPermanentRedirect {
 			t.Fatalf("GET %s status = %d, want 308", target, recorder.Code)
 		}
-		if got := recorder.Header().Get("Cache-Control"); got != "no-store" {
-			t.Fatalf("GET %s Cache-Control = %q, want no-store", target, got)
+		if got := recorder.Header().Get("Cache-Control"); got != "public, max-age=3600" {
+			t.Fatalf("GET %s Cache-Control = %q, want public, max-age=3600", target, got)
 		}
 	}
 }

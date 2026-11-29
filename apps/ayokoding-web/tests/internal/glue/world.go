@@ -64,6 +64,8 @@ type World struct {
 	tree treeState
 	// entry-page journey state: the reply each locale's index page gave.
 	entry entryState
+	// caching journey state: the validators, responses, and target of the production-caching scenarios.
+	caching cachingState
 	// url-compatibility journey state: the chain start, and the chain outcome.
 	chainStart  string
 	chainResult web.ChainResult

@@ -1,6 +1,7 @@
 package web
 
 import (
+	"bytes"
 	"embed"
 	"html/template"
 	"net/http"
@@ -64,6 +65,8 @@ type Server struct {
 	deps  Deps
 	mux   *http.ServeMux
 	pages *template.Template
+	// generation names this server's content snapshot; every strong validator it issues carries it.
+	generation string
 }
 
 // NewServer builds the route table.
@@ -71,8 +74,8 @@ func NewServer(cfg Config, deps Deps) *Server {
 	if cfg.SiteURL == "" {
 		cfg.SiteURL = DefaultSiteURL
 	}
-	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux()}
-	server.pages = template.Must(template.ParseFS(templates,
+	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux(), generation: newGeneration()}
+	server.pages = template.Must(template.New("pages").Funcs(template.FuncMap{"assetQuery": assetQuery}).ParseFS(templates,
 		"templates/layout.html",
 		"templates/home.html",
 		"templates/card.html",
@@ -130,15 +133,15 @@ func (s *Server) Handler() http.Handler {
 			return
 		}
 		if destination, status, ok := ResolveOrderedRedirect(path); ok {
-			redirectWithQuery(writer, request, destination, status)
+			s.redirect(writer, request, destination, status)
 			return
 		}
 		if destination, err := CanonicalRedirect(s.deps.Redirects, path); err == nil {
-			permanentRedirect(writer, request, destination)
+			s.redirect(writer, request, destination, http.StatusPermanentRedirect)
 			return
 		}
 		if len(path) > 1 && strings.HasSuffix(path, "/") {
-			permanentRedirect(writer, request, strings.TrimSuffix(path, "/"))
+			s.redirect(writer, request, strings.TrimSuffix(path, "/"), http.StatusPermanentRedirect)
 			return
 		}
 		s.mux.ServeHTTP(writer, request)
@@ -164,8 +167,10 @@ func (s *Server) handleAsset(writer http.ResponseWriter, request *http.Request) 
 	if path.Ext(embedded) == ".css" {
 		contentType = "text/css; charset=utf-8"
 	}
+	if s.assetPolicy(writer, request, embedded) {
+		return
+	}
 	writer.Header().Set("Content-Type", contentType)
-	writer.Header().Set("Cache-Control", "no-store")
 	_, _ = writer.Write(body)
 }
 
@@ -188,13 +193,16 @@ func (s *Server) handleVendor(writer http.ResponseWriter, request *http.Request)
 		s.notFound(writer, request, "en")
 		return
 	}
-	body, err := staticAssets.ReadFile("assets/vendor/" + rest)
+	embedded := "assets/vendor/" + rest
+	body, err := staticAssets.ReadFile(embedded)
 	if err != nil {
 		s.notFound(writer, request, "en")
 		return
 	}
+	if s.assetPolicy(writer, request, embedded) {
+		return
+	}
 	writer.Header().Set("Content-Type", contentType)
-	writer.Header().Set("Cache-Control", "no-store")
 	_, _ = writer.Write(body)
 }
 
@@ -202,31 +210,16 @@ func (s *Server) handleVendor(writer http.ResponseWriter, request *http.Request)
 // free. No locale or content negotiation applies; the icon is identical for
 // every page.
 func (s *Server) handleFavicon(writer http.ResponseWriter, request *http.Request) {
-	_ = request
 	body, err := staticAssets.ReadFile("assets/favicon.svg")
 	if err != nil {
 		s.serverError(writer)
 		return
 	}
-	writer.Header().Set("Content-Type", "image/svg+xml")
-	writer.Header().Set("Cache-Control", "no-store")
-	_, _ = writer.Write(body)
-}
-
-// permanentRedirect issues a 308 preserving the request query string.
-// Discovery and page responses stay uncached locally so authoring reloads
-// remain observable.
-func permanentRedirect(writer http.ResponseWriter, request *http.Request, destination string) {
-	redirectWithQuery(writer, request, destination, http.StatusPermanentRedirect)
-}
-
-// redirectWithQuery issues a redirect preserving the request query string.
-func redirectWithQuery(writer http.ResponseWriter, request *http.Request, destination string, status int) {
-	if raw := request.URL.RawQuery; raw != "" {
-		destination += "?" + raw
+	if s.revalidate(writer, request) {
+		return
 	}
-	writer.Header().Set("Cache-Control", "no-store")
-	http.Redirect(writer, request, destination, status)
+	writer.Header().Set("Content-Type", "image/svg+xml")
+	_, _ = writer.Write(body)
 }
 
 // altLink is one available translation of the current document.
@@ -293,13 +286,21 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 	}
 }
 
-// render writes one HTML page with the shared shell.
-func (s *Server) render(writer http.ResponseWriter, name string, data any) {
-	writer.Header().Set("Cache-Control", "no-store")
-	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := s.pages.ExecuteTemplate(writer, name, data); err != nil {
-		http.Error(writer, "render", http.StatusInternalServerError)
+// render writes one HTML page with the shared shell. The page revalidates with its strong validator, and a matching
+// If-None-Match gets 304 before the template runs. The template renders into a buffer first, so a failure answers the
+// generic 500 with no validator and no partial page.
+func (s *Server) render(writer http.ResponseWriter, request *http.Request, name string, data any) {
+	if s.revalidate(writer, request) {
+		return
 	}
+	var page bytes.Buffer
+	if err := s.pages.ExecuteTemplate(&page, name, data); err != nil {
+		writer.Header().Del("ETag")
+		s.serverError(writer)
+		return
+	}
+	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, _ = writer.Write(page.Bytes())
 }
 
 func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Request) {
@@ -308,7 +309,7 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	s.render(writer, "learn", map[string]any{"Shell": s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")})
+	s.render(writer, request, "learn", map[string]any{"Shell": s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")})
 }
 
 // unsafeRequestPath reports whether a request path carries an encoded separator, an encoded backslash, an encoded NUL,
@@ -361,7 +362,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
 			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
 		}
-		s.render(writer, "section", data)
+		s.render(writer, request, "section", data)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
@@ -380,7 +381,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"MarkLabel":   markLabel(locale, true),
 		"UnmarkLabel": markLabel(locale, false),
 	}
-	s.render(writer, "lesson", data)
+	s.render(writer, request, "lesson", data)
 }
 
 // neighbors resolves the previous and next controls among the catalog pages of the same course and kind, preserving
@@ -454,7 +455,7 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"PathID":        pathID,
 		"PathActive":    pathActive,
 	}
-	s.render(writer, "course", data)
+	s.render(writer, request, "course", data)
 }
 
 func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request) {
@@ -489,7 +490,7 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 		"Shell":  s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses"),
 		"Groups": groups,
 	}
-	s.render(writer, "catalog", data)
+	s.render(writer, request, "catalog", data)
 }
 
 // phaseView is one rendered roadmap phase with stable position numbers.
@@ -537,7 +538,7 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 		"Shell":  s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
 		"Groups": groups,
 	}
-	s.render(writer, "path", data)
+	s.render(writer, request, "path", data)
 }
 
 // handlePathOrCategory serves one variable-depth path landing, or the
@@ -576,7 +577,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 			"Path":   path,
 			"Phases": phases,
 		}
-		s.render(writer, "path", data)
+		s.render(writer, request, "path", data)
 		return
 	}
 	var names []string
@@ -597,7 +598,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		"Category": id,
 		"Names":    names,
 	}
-	s.render(writer, "path", data)
+	s.render(writer, request, "path", data)
 }
 
 func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request) {
@@ -624,7 +625,7 @@ func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request)
 		"Results": results,
 		"Query":   query.Get("q"),
 	}
-	s.render(writer, "search-page", data)
+	s.render(writer, request, "search-page", data)
 }
 
 func (s *Server) handleBenchmark(writer http.ResponseWriter, request *http.Request) {
@@ -638,7 +639,7 @@ func (s *Server) handleBenchmark(writer http.ResponseWriter, request *http.Reque
 		"Shell":    s.baseShell(locale, "AI Benchmark", "Compare models", "/"+locale+"/tools/ai-benchmark"),
 		"Fragment": fragment,
 	}
-	s.render(writer, "benchmark", data)
+	s.render(writer, request, "benchmark", data)
 }
 
 // firstQueryValue reads the first value of a query key following the old
@@ -659,7 +660,7 @@ func (s *Server) handleBenchmarkFragment(writer http.ResponseWriter, request *ht
 	query.Del("locale")
 	fragment := benchmark.DecodeFragment(query, s.deps.Benchmark, locale)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-	writer.Header().Set("Cache-Control", "no-store")
+	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/ai-benchmark", fragment.Encoded, fragment.Invalid))
 	if err := s.pages.ExecuteTemplate(writer, "benchmark-fragment", fragment); err != nil {
 		s.serverError(writer)
@@ -691,7 +692,7 @@ func (s *Server) handleCalculator(writer http.ResponseWriter, request *http.Requ
 		"Shell":    s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
 		"Fragment": fragment,
 	}
-	s.render(writer, "calculator", data)
+	s.render(writer, request, "calculator", data)
 }
 
 // handleCalculatorFragment serves the htmx calculator partial without
@@ -708,7 +709,7 @@ func (s *Server) handleCalculatorFragment(writer http.ResponseWriter, request *h
 	query.Del("locale")
 	fragment := calculator.DecodeFragment(query, s.deps.Calculator, s.deps.Matrix, locale)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-	writer.Header().Set("Cache-Control", "no-store")
+	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/cost-of-living-calculator", fragment.Encoded, fragment.Invalid))
 	if err := s.pages.ExecuteTemplate(writer, "calculator-fragment", fragment); err != nil {
 		s.serverError(writer)
@@ -717,7 +718,7 @@ func (s *Server) handleCalculatorFragment(writer http.ResponseWriter, request *h
 
 func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, locale string) {
 	_ = request
-	writer.Header().Set("Cache-Control", "no-store")
+	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusNotFound)
 	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{
@@ -744,7 +745,7 @@ func (s *Server) unavailable(writer http.ResponseWriter) bool {
 // serverError answers a generic 500 for an unavailable catalog instead of
 // masking the outage as an empty page or a miss.
 func (s *Server) serverError(writer http.ResponseWriter) {
-	writer.Header().Set("Cache-Control", "no-store")
+	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusInternalServerError)
 	_, _ = writer.Write([]byte(serverUnavailableHTML))

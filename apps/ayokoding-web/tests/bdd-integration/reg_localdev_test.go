@@ -46,4 +46,5 @@ func registerLocaldevSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the rewrite is launched and fails to start$`, world.StepRewriteLaunchedFailsToStart)
 	ctx.Then(`^startup fails with a diagnostic naming AYOKODING_WEB_CONTENT_DIR$`, world.StepStartupFailsNamingContentDir)
 	ctx.Step(`^no rewrite listener starts$`, world.StepNoRewriteListenerStarts)
+	ctx.Given(`^AYOKODING_WEB_SITE_URL is set to "([^"]*)"$`, world.StepSiteURLIsSetTo)
 }

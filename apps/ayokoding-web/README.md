@@ -15,6 +15,11 @@ AYOKODING_WEB_PORT=3200 go run ./cmd/ayokoding-web
 Port precedence: `--port` flag, then `AYOKODING_WEB_PORT`, then 3102. Bare
 `PORT` is ignored. Test servers use `AYOKODING_WEB_PORT=3191`.
 
+Site origin precedence: `--site-url` flag, then `AYOKODING_WEB_SITE_URL`, then `https://www.ayokoding.com`. The origin
+is an absolute http or https origin with no path, query, fragment, or user information (one trailing slash is
+accepted). The sitemap, feed, robots `Sitemap` line, and canonical and alternate links are built from it. An invalid
+origin stops startup with a message that names the setting.
+
 ## Corpus
 
 A default start serves the real corpus: the repository's content and course manifests. The launcher finds the

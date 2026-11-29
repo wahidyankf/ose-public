@@ -137,13 +137,18 @@ func (w *World) StepRewriteStartsWithArgument(argument string) error {
 	return nil
 }
 
-// StepStartupFailsWithMessageNaming checks the refused startup names the bad input.
+// StepStartupFailsWithMessageNaming checks the refused startup names the bad input. A refusal from a launch that ran
+// the binary is judged by its exit and stderr; a refusal from the in-process resolution by its error.
 func (w *World) StepStartupFailsWithMessageNaming(naming string) error {
-	if w.startErr == nil {
+	refusal := w.startErr
+	if w.exitCode != 0 {
+		refusal = errors.New(w.exitStderr)
+	}
+	if refusal == nil {
 		return fail("startup was accepted; want a refusal naming %s", naming)
 	}
-	if !strings.Contains(w.startErr.Error(), naming) {
-		return fail("message %q misses %s", w.startErr.Error(), naming)
+	if !strings.Contains(refusal.Error(), naming) {
+		return fail("message %q misses %s", refusal.Error(), naming)
 	}
 	return nil
 }

@@ -1,1 +1,4 @@
-{{define "robots"}}{{.}}{{end}}
+{{define "robots"}}User-agent: *
+Allow: /
+Sitemap: {{.}}/sitemap.xml
+{{end}}

@@ -1,6 +1,7 @@
 import path from "node:path";
 import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
+import { siteOrigin } from "./tests/e2e/support/origin";
 
 // Real-corpus config for the HTTP boundary. The server starts with no fixture selected, so it serves the real corpus.
 // The read-only BASE_URL mode runs only this config, against that address, and starts no server.
@@ -56,6 +57,7 @@ export default defineConfig({
         cwd: workspaceRoot,
         env: {
           AYOKODING_WEB_PORT: "3191",
+          AYOKODING_WEB_SITE_URL: siteOrigin,
         },
       },
   projects: [

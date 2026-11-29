@@ -8,6 +8,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // Corpus track names inside a course. Course overviews live at the course
@@ -228,6 +229,7 @@ func (s *FakeStore) readSource(fsys fs.FS, locale, full, display string) (Page, 
 		TOC:         rendered.TOC,
 		Draft:       frontBool(meta["draft"]),
 		Weight:      frontInt(meta["weight"]),
+		Date:        frontDate(meta["date"]),
 		IsSection:   isSection,
 	}, true
 }
@@ -249,6 +251,26 @@ func frontInt(value any) int {
 		}
 	}
 	return 0
+}
+
+// frontDateLayouts lists the date forms the corpus writes besides RFC 3339. RFC 3339 with an offset or fractional
+// seconds is parsed first; RFC 1123 names GMT; the plain and slash forms carry no time, so they mean midnight UTC.
+var frontDateLayouts = []string{time.RFC3339Nano, time.RFC1123, "2006-01-02", "2006/01/02"}
+
+// frontDate coerces the optional publication date. A date that names no known form, or none at all, is the zero time,
+// so no pubDate or lastmod is invented for it.
+func frontDate(value any) time.Time {
+	switch date := value.(type) {
+	case time.Time:
+		return date
+	case string:
+		for _, layout := range frontDateLayouts {
+			if parsed, err := time.Parse(layout, strings.TrimSpace(date)); err == nil {
+				return parsed
+			}
+		}
+	}
+	return time.Time{}
 }
 
 // frontBool coerces the optional draft flag.

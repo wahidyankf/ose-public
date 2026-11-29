@@ -130,8 +130,8 @@ func realStubListener(port int) (func(), error) {
 	return func() { _ = server.Close() }, nil
 }
 
-// callRemote performs one request against a live test server.
-func (w *World) callRemote(base, method, target string) error {
+// callRemote performs one request, carrying the given headers, against a live test server.
+func (w *World) callRemote(base, method, target string, headers http.Header) error {
 	url := base + target
 	if strings.HasPrefix(target, "http") {
 		url = target
@@ -139,6 +139,9 @@ func (w *World) callRemote(base, method, target string) error {
 	request, err := http.NewRequest(method, url, nil)
 	if err != nil {
 		return fmt.Errorf("bdd: build request: %w", err)
+	}
+	for name, values := range headers {
+		request.Header[name] = values
 	}
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {

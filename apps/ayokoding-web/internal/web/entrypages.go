@@ -199,7 +199,7 @@ func (s *Server) handleHome(writer http.ResponseWriter, request *http.Request) {
 		return
 	}
 	text := entryCopies[locale]
-	s.render(writer, "home", map[string]any{
+	s.render(writer, request, "home", map[string]any{
 		"Shell":    s.baseShell(locale, "AyoKoding", text.HeroIntro, "/"+locale),
 		"Copy":     text,
 		"Paths":    s.landingPaths(locale),
@@ -218,7 +218,7 @@ func (s *Server) handleBrowse(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 	text := entryCopies[locale]
-	s.render(writer, "browse", map[string]any{
+	s.render(writer, request, "browse", map[string]any{
 		"Shell":    s.baseShell(locale, text.BrowseTitle, text.BrowseIntro, "/"+locale+"/browse"),
 		"Copy":     text,
 		"Sections": s.browseSections(locale),
@@ -237,7 +237,7 @@ func (s *Server) handleTools(writer http.ResponseWriter, request *http.Request) 
 		{ID: "cost-of-living-calculator", Card: entryCard{Href: "/" + locale + "/tools/cost-of-living-calculator", Title: text.CalcLink, Description: text.CalcDesc}},
 		{ID: "ai-benchmark", Card: entryCard{Href: "/" + locale + "/tools/ai-benchmark", Title: text.BenchLink, Description: text.BenchDesc}},
 	}
-	s.render(writer, "tools", map[string]any{
+	s.render(writer, request, "tools", map[string]any{
 		"Shell": s.baseShell(locale, text.ToolsTitle, text.ToolsTitle, "/"+locale+"/tools"),
 		"Copy":  text,
 		"Tools": tools,

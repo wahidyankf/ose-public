@@ -47,12 +47,20 @@ func (w *World) freePort() (int, error) {
 // call performs one recorded request against the in-process handler (unit)
 // or the scenario server (integration/e2e).
 func (w *World) call(method, target string) error {
+	return w.callWith(method, target, nil)
+}
+
+// callWith performs one recorded request that carries the given request headers.
+func (w *World) callWith(method, target string, headers http.Header) error {
 	w.requests = append(w.requests, recordedRequest{method: method, target: target})
 	if w.baseURL != "" {
-		return w.callRemote(w.baseURL, method, target)
+		return w.callRemote(w.baseURL, method, target, headers)
 	}
 	recorder := httptest.NewRecorder()
 	request := httptest.NewRequest(method, target, nil)
+	for name, values := range headers {
+		request.Header[name] = values
+	}
 	w.handler.ServeHTTP(recorder, request)
 	w.status = recorder.Code
 	w.header = recorder.Header()

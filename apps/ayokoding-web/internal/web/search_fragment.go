@@ -81,7 +81,7 @@ func (s *Server) handleSearchFragment(writer http.ResponseWriter, request *http.
 		return
 	}
 	query, limit, ok := parseFragmentQuery(request.URL.RawQuery)
-	writer.Header().Set("Cache-Control", "no-store")
+	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if !ok {
 		_ = s.pages.ExecuteTemplate(writer, "search-invalid", map[string]any{"Query": ""})

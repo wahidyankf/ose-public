@@ -324,8 +324,10 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   because it "holds no spec", but its NOTE says the two `@fixture` scenarios in `courses/course-catalog-and-paths.feature`
   bind that config and stay there. The config is kept, and only its `specs-chromium` htmx project is removed. The
   "revert the fe fixture wiring" item is not applied as written, because removing the config would orphan those two
-  scenarios. The owner should confirm this reading. The `@fixture-until-p4-search` tags are gone, so that part of the
-  config's tag filter selects nothing today.
+  scenarios. The `@fixture-until-p4-search` tags are gone. Its filter part in the fixture config was removed
+  (`tags: "@fixture"`), and the two course-catalog scenarios still run there. The real-corpus config's
+  `not @fixture-until-p4-search` exclusion is dead as well; it is left for a later cleanup. The owner confirmed this
+  reading, so it is not an open decision.
 - The htmx fragment spec moved with `git mv` into the be home, and its rewrite is request-level with no browser. It is
   bound by an `http-specs` project in `playwright.fixture.config.ts`, which the be home runs under the fixture switch.
   The rewrite diff is `evidence/P5-Surfaces/htmx-rewrite.diff`.

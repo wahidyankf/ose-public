@@ -1,0 +1,6 @@
+# HTTP-05 Immutable hashed assets (owned service, default configuration)
+linked asset: /assets/js/htmx.min.js?v=e9f26af92e82
+success: Cache-Control: public, max-age=31536000, immutable
+failure: plain asset: Cache-Control: public, max-age=0, must-revalidate
+failure: immutable count in plain asset headers: 0
+failure: not-a-real-asset.js printed 404 (the check needs 404)

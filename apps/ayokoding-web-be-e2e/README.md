@@ -5,16 +5,16 @@ corpus in `specs/apps/ayokoding/web/behaviours/` through `request` only. It has 
 
 ## Targets
 
-| Target                    | What it runs                                                                                                                                                                                                                            |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `typecheck`               | `npx tsc --noEmit`                                                                                                                                                                                                                      |
-| `lint`                    | `npx oxlint .`                                                                                                                                                                                                                          |
-| `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`. It starts no server and no browser.                                                                                                                                                     |
-| `test:e2e`                | The fixture config, then the real-corpus config, one after another, on port 3191. With `BASE_URL` set, only the real-corpus config runs, against that address, and no server starts. `dependsOn` the `build` target of `ayokoding-web`. |
-| `test:behaviour:coverage` | `./rhino behaviour coverage validate`                                                                                                                                                                                                   |
-| `test:e2e:ui`             | The real-corpus config in Playwright UI mode                                                                                                                                                                                            |
-| `test:e2e:report`         | The Playwright HTML report                                                                                                                                                                                                              |
-| `deps:audit`              | `npm audit`                                                                                                                                                                                                                             |
+| Target                    | What it runs                                                                                                                                                                                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `typecheck`               | `npx tsc --noEmit`                                                                                                                                                                                                                                                           |
+| `lint`                    | `npx oxlint .`                                                                                                                                                                                                                                                               |
+| `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`. It starts no server and no browser.                                                                                                                                                                                          |
+| `test:e2e`                | The fixture config, then the unavailable-catalog config, then the real-corpus config, one after another, on port 3191. With `BASE_URL` set, only the real-corpus config runs, against that address, and no server starts. `dependsOn` the `build` target of `ayokoding-web`. |
+| `test:behaviour:coverage` | `./rhino behaviour coverage validate`                                                                                                                                                                                                                                        |
+| `test:e2e:ui`             | The real-corpus config in Playwright UI mode                                                                                                                                                                                                                                 |
+| `test:e2e:report`         | The Playwright HTML report                                                                                                                                                                                                                                                   |
+| `deps:audit`              | `npm audit`                                                                                                                                                                                                                                                                  |
 
 Layers this home omits, and why:
 
@@ -30,6 +30,9 @@ The home consumes `specs/apps/ayokoding/web/behaviours/`. It owns no corpus.
 - `playwright.real-corpus.config.ts` binds the nine HTTP-only files, `not @fixture`.
 - `playwright.fixture.config.ts` binds the same nine files, `@fixture and not @fixture-unavailable`. It runs the parity
   fixture. Its `http-specs` project runs the request-level `htmx-fragments.spec.ts` over the same fixture, with no browser.
+- `playwright.unavailable-catalog.config.ts` binds the same nine files, `@fixture-unavailable`. It starts the launcher with
+  `--fixture unavailable-catalog`, so the catalog is down. Its readiness is the listening port, not a 200, because that
+  catalog answers 500 by design.
 
 The nine files are `content/content-rendering-http.feature`, `navigation/routes-and-navigation-http.feature`,
 `search/search-http.feature`, `local-development/local-development-http.feature`, `discovery/discovery-documents.feature`,

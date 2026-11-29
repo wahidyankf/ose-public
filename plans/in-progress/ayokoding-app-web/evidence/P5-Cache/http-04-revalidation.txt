@@ -1,0 +1,4 @@
+# HTTP-04 Revalidation with If-None-Match (owned service, default configuration)
+etag: "dn7j5uqa40zs-200d0e05a2f2462c"
+success: 304 (printed 304), body bytes 0
+failure: not-the-current-etag printed 200 (the check needs 200)

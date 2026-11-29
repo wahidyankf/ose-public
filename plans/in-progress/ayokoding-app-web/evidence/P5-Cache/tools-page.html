@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme-hook>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tools</title>
+    <meta name="description" content="Tools" />
+    <link rel="canonical" href="https://www.ayokoding.com/en/tools" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=3296f2b3889d" />
+    <link rel="alternate" hreflang="id" href="https://www.ayokoding.com/id" />
+
+    <style>
+      main {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      img,
+      table,
+      iframe {
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
+      @media (max-width: 767px) {
+        [data-nav="mobile"] {
+          display: block;
+        }
+        [data-sidebar] {
+          --sidebar-width: 100%;
+        }
+      }
+      @media (min-width: 768px) {
+        [data-nav="mobile"] {
+          display: none;
+        }
+      }
+    </style>
+    <script src="/assets/js/htmx.min.js?v=e9f26af92e82" defer></script>
+    <script src="/assets/js/progress.js?v=a0e288988237" defer data-progress-key="ayokoding-learn-progress-v1"></script>
+    <script src="/assets/js/copy.js?v=15153d01c299" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header data-shell="header">
+      <nav aria-label="primary">
+        <a href="/en">Home</a>
+        <a href="/en/learn/courses">Courses</a>
+      </nav>
+      <nav aria-label="locale">
+        <span aria-current="true" data-locale-active>English</span>
+        <a href="/id" data-locale-switch hreflang="id">Indonesia</a>
+      </nav>
+      <button type="button" data-nav-opener aria-expanded="false">Menu</button>
+      <button type="button" data-search-opener aria-haspopup="dialog">Search</button>
+      <button
+        type="button"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label="Toggle theme"
+        data-light-label="Light"
+        data-dark-label="Dark"
+      >
+        <span data-theme-name>Light</span>
+      </button>
+    </header>
+    <nav id="mobile-nav" data-nav="mobile" data-close-on-escape hidden>
+      <button type="button" data-nav-closer>Close</button>
+    </nav>
+    <div data-search-dialog hidden>
+      <form
+        method="get"
+        action="/en/search"
+        data-search-form
+        hx-get="/htmx/search"
+        hx-target="[data-search-results-live]"
+        hx-swap="innerHTML"
+        hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
+      >
+        <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
+      </form>
+      <div data-search-results-live></div>
+    </div>
+    <script>
+      (function () {
+        var lastSearchOpener = null;
+        function searchDialog() {
+          return document.querySelector("[data-search-dialog]");
+        }
+        function searchInput() {
+          return document.querySelector("[data-search-input]");
+        }
+        function searchOpener() {
+          return document.querySelector("[data-search-opener]");
+        }
+        document.addEventListener("click", function (event) {
+          var skip = event.target && event.target.closest ? event.target.closest(".skip-link") : null;
+          if (skip) {
+            var main = document.getElementById("main");
+            if (main) {
+              event.preventDefault();
+              main.focus();
+              try {
+                history.replaceState(null, "", "#main");
+              } catch (e) {}
+            }
+            return;
+          }
+          var opener = event.target && event.target.closest ? event.target.closest("[data-search-opener]") : null;
+          if (opener) {
+            lastSearchOpener = opener;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute("hidden");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;
+          if (navOpener) {
+            var nav = document.querySelector("#mobile-nav");
+            if (nav) {
+              nav.removeAttribute("hidden");
+              navOpener.setAttribute("aria-expanded", "true");
+            }
+            return;
+          }
+          var closer = event.target && event.target.closest ? event.target.closest("[data-nav-closer]") : null;
+          if (closer) {
+            var panel = document.querySelector("#mobile-nav");
+            if (panel) panel.setAttribute("hidden", "");
+            var openerBtn = document.querySelector("[data-nav-opener]");
+            if (openerBtn) {
+              openerBtn.setAttribute("aria-expanded", "false");
+              openerBtn.focus();
+            }
+          }
+        });
+
+        function preserveLocaleSwitchHrefs() {
+          try {
+            var path = window.location.pathname || "/";
+            var segments = path.split("/").filter(Boolean);
+            var links = document.querySelectorAll("[data-locale-switch]");
+            for (var i = 0; i < links.length; i++) {
+              var link = links[i];
+              var target = link.getAttribute("hreflang") || "";
+              if (!target) continue;
+              var rest = segments.slice(1).join("/");
+              var href = "/" + target + (rest ? "/" + rest : "") + window.location.search;
+              link.setAttribute("href", href);
+            }
+          } catch (e) {}
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", function () {
+            preserveLocaleSwitchHrefs();
+            enhanceContentHooks();
+          });
+        } else {
+          preserveLocaleSwitchHrefs();
+          enhanceContentHooks();
+        }
+
+        function loadVendorScript(src) {
+          return new Promise(function (resolve, reject) {
+            if (document.querySelector('script[data-vendor-src="' + src + '"]')) {
+              resolve();
+              return;
+            }
+            var script = document.createElement("script");
+            script.src = src;
+            script.setAttribute("data-vendor-src", src);
+            script.onload = function () {
+              resolve();
+            };
+            script.onerror = function () {
+              reject(new Error("vendor script failed: " + src));
+            };
+            document.head.appendChild(script);
+          });
+        }
+        function ensureVendorStylesheet(href) {
+          if (document.querySelector('link[data-vendor-href="' + href + '"]')) return;
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          link.setAttribute("data-vendor-href", href);
+          document.head.appendChild(link);
+        }
+        function renderDiagrams(nodes) {
+          if (!window.mermaid) return;
+          try {
+            window.mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+          } catch (e) {}
+          nodes.forEach(function (node, index) {
+            var chart = node.getAttribute("data-chart") || node.textContent || "";
+            if (!chart.trim()) return;
+            var id = "mermaid-" + index + "-" + Math.random().toString(36).slice(2, 9);
+            try {
+              window.mermaid
+                .render(id, chart)
+                .then(function (result) {
+                  node.innerHTML = result.svg;
+                })
+                .catch(function (err) {
+                  console.warn("[mermaid] Failed to render diagram:", err);
+                });
+            } catch (err) {
+              console.warn("[mermaid] Failed to render diagram:", err);
+            }
+          });
+        }
+        function renderMath(nodes) {
+          if (!window.katex) return;
+          nodes.forEach(function (node) {
+            var tex = node.getAttribute("data-tex") || node.textContent || "";
+            if (!tex.trim()) return;
+            try {
+              window.katex.render(tex, node, {
+                displayMode: node.classList.contains("math-display"),
+                throwOnError: false,
+              });
+            } catch (err) {
+              console.warn("[katex] Failed to render math:", err);
+            }
+          });
+        }
+        function enhanceContentHooks() {
+          var diagrams = Array.from(document.querySelectorAll(".mermaid, [data-mermaid]"));
+          var maths = Array.from(document.querySelectorAll(".math-inline, .math-display, [data-math]"));
+          if (diagrams.length > 0) {
+            loadVendorScript("/assets/vendor/mermaid/mermaid.min.js?v=4e86b9b51a6e")
+              .then(function () {
+                renderDiagrams(diagrams);
+              })
+              .catch(function (err) {
+                console.warn("[mermaid] Renderer unavailable:", err);
+              });
+          }
+          if (maths.length > 0) {
+            ensureVendorStylesheet("/assets/vendor/katex/katex.min.css?v=a5df70f82643");
+            loadVendorScript("/assets/vendor/katex/katex.min.js?v=35a4eb97a6ea")
+              .then(function () {
+                renderMath(maths);
+              })
+              .catch(function (err) {
+                console.warn("[katex] Renderer unavailable:", err);
+              });
+          }
+        }
+        document.addEventListener("keydown", function (event) {
+          var isShortcut = (event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === "k";
+          if (isShortcut) {
+            event.preventDefault();
+            lastSearchOpener = document.activeElement;
+            var dialog = searchDialog();
+            if (dialog) dialog.removeAttribute("hidden");
+            var input = searchInput();
+            if (input) input.focus();
+            return;
+          }
+          if (event.key === "Escape") {
+            var openDialog = searchDialog();
+            if (openDialog && !openDialog.hasAttribute("hidden")) {
+              openDialog.setAttribute("hidden", "");
+              if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+              else {
+                var fallback = searchOpener();
+                if (fallback) fallback.focus();
+              }
+            }
+            var nav = document.querySelector("#mobile-nav");
+            if (nav && !nav.hasAttribute("hidden")) {
+              nav.setAttribute("hidden", "");
+              var navOpener = document.querySelector("[data-nav-opener]");
+              if (navOpener) {
+                navOpener.setAttribute("aria-expanded", "false");
+                navOpener.focus();
+              }
+            }
+          }
+        });
+      })();
+    </script>
+
+    <main id="main" tabindex="-1">
+      <h1>Tools</h1>
+      <ul class="cards" data-tools-list>
+        <li data-tool="cost-of-living-calculator">
+          <a class="card" href="/en/tools/cost-of-living-calculator"
+            ><span class="card-title">Cost of Living Calculator</span>
+            <span class="card-description"
+              >Compare monthly living costs, savings, and the minimum role needed across cities.</span
+            ></a
+          >
+        </li>
+
+        <li data-tool="ai-benchmark">
+          <a class="card" href="/en/tools/ai-benchmark"
+            ><span class="card-title">AI Model Benchmark</span>
+            <span class="card-description"
+              >Compare coding models by independently measured capability tier and API price, and find substitutes in
+              Command Code or OpenCode Go.</span
+            ></a
+          >
+        </li>
+      </ul>
+    </main>
+
+    <footer data-shell="footer"><p>AyoKoding</p></footer>
+  </body>
+</html>

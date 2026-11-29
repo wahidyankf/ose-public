@@ -1,0 +1,4 @@
+# HTTP-06b Permanent redirect cache lifetime (owned service, default configuration)
+308 public, max-age=3600
+308 public, max-age=3600
+308 public, max-age=3600

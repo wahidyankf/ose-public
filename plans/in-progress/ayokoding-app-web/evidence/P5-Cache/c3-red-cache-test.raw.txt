@@ -1,0 +1,44 @@
+=== RUN   TestFixtureModeAnswersNoStoreOnEveryResponse
+--- PASS: TestFixtureModeAnswersNoStoreOnEveryResponse (0.05s)
+=== RUN   TestDefaultModeRevalidatesPagesWithAStrongValidator
+    cache_test.go:54: page Cache-Control = "no-store", want public, max-age=0, must-revalidate
+--- FAIL: TestDefaultModeRevalidatesPagesWithAStrongValidator (0.04s)
+=== RUN   TestDefaultModeFragmentAndMissingPageAreNoStore
+--- PASS: TestDefaultModeFragmentAndMissingPageAreNoStore (0.04s)
+=== RUN   TestRevalidationAnswersNotModifiedWithTheSameHeaders
+    cache_test.go:81: revalidation status = 200, want 304
+--- FAIL: TestRevalidationAnswersNotModifiedWithTheSameHeaders (0.04s)
+=== RUN   TestValidatorsDifferPerRouteAndStayStable
+    cache_test.go:100: browse ETag "" and tools ETag "" must be present and differ
+--- FAIL: TestValidatorsDifferPerRouteAndStayStable (0.05s)
+=== RUN   TestCatalogFailureResponsesAreNoStoreInDefaultMode
+--- PASS: TestCatalogFailureResponsesAreNoStoreInDefaultMode (0.04s)
+=== RUN   TestUnavailableCatalogFixtureResponsesAreNoStore
+--- PASS: TestUnavailableCatalogFixtureResponsesAreNoStore (0.04s)
+=== RUN   TestFingerprintedAssetIsImmutableAndAPlainRequestRevalidates
+    cache_test.go:142: versioned asset Cache-Control = "no-store", want immutable for a year
+--- FAIL: TestFingerprintedAssetIsImmutableAndAPlainRequestRevalidates (0.04s)
+=== RUN   TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored
+    cache_test.go:173: 308 Cache-Control = "no-store", want public, max-age=3600
+--- FAIL: TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored (0.04s)
+=== RUN   TestRenderFailureAnswersNoStoreWithoutAValidator
+--- PASS: TestRenderFailureAnswersNoStoreWithoutAValidator (0.00s)
+=== RUN   TestIfNoneMatchReadsListsWeakValuesAndTheWildcard
+    cache_test.go:213: ifNoneMatch("\"g0-old\", \"g1-abc\"") = false, want true
+--- FAIL: TestIfNoneMatchReadsListsWeakValuesAndTheWildcard (0.00s)
+=== RUN   TestAssetVersionFingerprintsEmbeddedFilesOnly
+    cache_test.go:222: asset version "" has 0 characters, want 12
+--- FAIL: TestAssetVersionFingerprintsEmbeddedFilesOnly (0.00s)
+=== RUN   TestAssetHrefLinksKnownAssetsAndRefusesUnknownOnes
+    cache_test.go:240: assetHref = "", want "/assets/js/htmx.min.js?v="
+--- FAIL: TestAssetHrefLinksKnownAssetsAndRefusesUnknownOnes (0.00s)
+=== RUN   TestEmbeddedForMapsEachServedNameToItsFile
+    cache_test.go:260: embeddedFor("/assets/css/site.css") = "", false; want "assets/css/site.css", true
+--- FAIL: TestEmbeddedForMapsEachServedNameToItsFile (0.00s)
+=== RUN   TestRenderFailure
+--- PASS: TestRenderFailure (0.00s)
+=== RUN   TestUnavailableCatalogFixture
+--- PASS: TestUnavailableCatalogFixture (0.04s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.878s
+FAIL

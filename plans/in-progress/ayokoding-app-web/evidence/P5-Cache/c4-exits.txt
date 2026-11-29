@@ -1,0 +1,9 @@
+build: exit=0
+test:quick: exit=0
+integration: exit=0
+be-home test:e2e: exit=0
+be-home test:behaviour:coverage: exit=0
+fe-home test:e2e: not run (not affected; apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts excludes discovery/http-caching.feature by name)
+test:unit, uncached, local toolchain: exit=0
+test:unit, uncached, GOTOOLCHAIN=go1.26.9: exit=0
+owned-service recipes (HTTP-04, HTTP-05, HTTP-06b): exit=0, see http-04-revalidation.txt, http-05-immutable-assets.txt, http-06b-redirect-cache.txt

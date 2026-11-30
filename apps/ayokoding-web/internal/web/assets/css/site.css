@@ -1369,3 +1369,175 @@ ul[data-search-results] li p {
     padding: 1.25rem 1rem 3rem;
   }
 }
+
+/* Lesson chrome: the context bar above the heading, the reserved storage-notice line, the last-updated line, and the
+   action row below the body. Sizes follow the old app's learning-progress shell, so the lesson keeps its geometry. */
+article.article-body .lesson-context {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 4.75rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-context {
+    min-height: 4.5rem;
+  }
+}
+
+article.article-body .lesson-context-course {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+article.article-body .lesson-context-course:hover {
+  color: var(--ayk-primary);
+}
+
+article.article-body .lesson-context-count {
+  display: flex;
+  height: 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-context-count > span {
+  white-space: nowrap;
+}
+
+article.article-body .lesson-meter {
+  display: block;
+  width: 4rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-meter {
+    width: 6rem;
+  }
+}
+
+article.article-body .lesson-meter-track {
+  display: block;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+}
+
+article.article-body .lesson-meter-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: oklch(55.5% 0.163 48.998);
+}
+
+article.article-body .storage-notice {
+  height: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body p.last-updated {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle,
+article.article-body .lesson-nav-primary {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle {
+  border: 1px solid var(--ayk-border);
+  background: transparent;
+  color: inherit;
+}
+
+article.article-body .lesson-nav-prev {
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav-toggle {
+  cursor: pointer;
+}
+
+article.article-body .lesson-nav-primary {
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ayk-primary);
+  gap: 0;
+  padding: 0.5rem 1rem;
+  color: var(--ayk-primary-fg);
+}
+
+article.article-body .lesson-nav-primary-title {
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+article.article-body .lesson-nav-primary-sub {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav-prev,
+  article.article-body .lesson-nav-toggle,
+  article.article-body .lesson-nav-primary {
+    width: auto;
+  }
+
+  article.article-body .lesson-nav-primary {
+    align-items: flex-end;
+  }
+}

@@ -1,5 +1,28 @@
 package glue
 
+import "regexp"
+
+// closedMobilePanel and closedMobileOverlay match the mobile navigation panel and its overlay as the page renders them
+// while closed: each element carries the hidden attribute.
+var (
+	closedMobilePanel   = regexp.MustCompile(`<nav[^>]*\sid="mobile-nav"[^>]*\shidden[\s>]`)
+	closedMobileOverlay = regexp.MustCompile(`<div[^>]*\sdata-nav-overlay[^>]*\shidden[\s>]`)
+)
+
+// StepMobileNavPanelAndOverlayClosed checks the served page renders the mobile panel and its overlay closed.
+func (w *World) StepMobileNavPanelAndOverlayClosed() error {
+	if err := w.mustStatus(200); err != nil {
+		return err
+	}
+	if !closedMobilePanel.MatchString(w.body) {
+		return fail("mobile navigation panel is not rendered closed")
+	}
+	if !closedMobileOverlay.MatchString(w.body) {
+		return fail("mobile navigation overlay is not rendered closed")
+	}
+	return nil
+}
+
 func (w *World) StepReaderOpensHomePage(locale string) error {
 	w.locale = locale
 	return w.get("/" + locale)

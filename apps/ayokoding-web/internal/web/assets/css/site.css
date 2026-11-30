@@ -1,113 +1,393 @@
 /*
- * AyoKoding Go shell stylesheet. Every color, radius, and spacing value is
- * grounded in the existing token sources — no new product design:
- * - structural tokens: libs/web-ui-token/src/tokens.css
- *   (--color-background/foreground/card/muted/border/primary/ring, radius)
- * - brand overrides: apps/ayokoding-www/src/app/globals.css @theme block
- *   (primary/ring blue hsl(221.2 83.2% 53.3%), sidebar tokens)
- * - warm neutrals + radius scale: libs/web-ui-token/src/ayokoding.css
- *   (--warm-0…900, --radius 0.75rem)
- * - dark values: apps/ayokoding-www/src/app/globals.css .dark block
- * Plain CSS (no Tailwind processing): the same values, served as-is.
+ * AyoKoding shell stylesheet. Plain CSS, served as-is. Every value is copied by name from the old app (the source of
+ * each value is named beside it):
+ * - colour tokens (--ayk-*): libs/web-ui-token/src/ayokoding.css and apps/ayokoding-www/src/app/globals.css
+ *   (the @theme and .dark blocks), mapped to their old names as listed below.
+ * - type, spacing, and the article body: Tailwind v4 defaults (node_modules/tailwindcss/theme.css and preflight.css)
+ *   and the @tailwindcss/typography DEFAULT and base modifiers and the prose-neutral palette
+ *   (node_modules/@tailwindcss/typography/src/styles.js), with the prose modifiers of
+ *   apps/ayokoding-www/src/features/content/shell/markdown-renderer.tsx.
+ * - header, footer, and mobile sheet: apps/ayokoding-www/src/features/app-shell/shell/{header,footer}.tsx and the
+ *   sheet primitive in libs/web-ui/src/primitives/sheet/sheet.tsx.
  */
 
 :root {
+  /* --color-background (ayokoding.css: var(--warm-0)) */
   --ayk-bg: oklch(99% 0.006 85);
+  /* --color-foreground (var(--warm-900)) */
   --ayk-fg: oklch(18% 0.016 70);
+  /* --color-card (#ffffff) */
   --ayk-card: #ffffff;
+  /* --color-muted (var(--warm-100)) */
   --ayk-muted: oklch(94% 0.012 85);
+  /* --color-muted-foreground (var(--warm-500)) */
   --ayk-muted-fg: oklch(48% 0.018 80);
+  /* --color-border (var(--warm-200)) */
   --ayk-border: oklch(88% 0.014 85);
+  /* --color-accent (var(--hue-terracotta-wash)) */
+  --ayk-accent: oklch(95% 0.04 30);
+  /* --color-primary (globals.css @theme) */
   --ayk-primary: hsl(221.2 83.2% 53.3%);
+  /* --color-primary-foreground (globals.css @theme) */
   --ayk-primary-fg: hsl(210 40% 98%);
+  /* --color-ring (globals.css @theme) */
   --ayk-ring: hsl(221.2 83.2% 53.3%);
+  /* --radius (ayokoding.css @theme, after tokens.css) */
   --ayk-radius: 0.75rem;
+  /* --font-sans (tailwindcss/theme.css): the body font stack */
+  --ayk-font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* --font-mono (tailwindcss/theme.css) */
+  --ayk-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* --breakpoint-2xl (96rem) is the header container width (max-w-screen-2xl) */
+  --ayk-header-maxw: 96rem;
+  /* the content column keeps the 80rem width the shell already used */
   --ayk-maxw: 80rem;
   --ayk-reading: 48rem;
+  /* h-16 on the header row */
   --ayk-header-h: 4rem;
+  /* prose-neutral palette (typography styles.js: neutral block), light values */
+  --ayk-prose-body: oklch(37.1% 0 0);
+  --ayk-prose-headings: var(--ayk-fg);
+  --ayk-prose-bold: oklch(20.5% 0 0);
+  --ayk-prose-counters: oklch(55.6% 0 0);
+  --ayk-prose-bullets: oklch(87% 0 0);
+  --ayk-prose-hr: oklch(92.2% 0 0);
+  --ayk-prose-quotes: oklch(20.5% 0 0);
+  --ayk-prose-quote-border: oklch(92.2% 0 0);
+  --ayk-prose-code: oklch(20.5% 0 0);
+  --ayk-prose-pre-code: oklch(92.2% 0 0);
+  --ayk-prose-th-border: oklch(87% 0 0);
+  --ayk-prose-td-border: oklch(92.2% 0 0);
+  /* shadow-lg (ayokoding.css @theme) */
+  --ayk-shadow-lg: 0 12px 24px -6px oklch(20% 0.02 75 / 0.12), 0 4px 8px -4px oklch(20% 0.02 75 / 0.08);
 }
 
 [data-theme="dark"] {
+  /* .dark block of globals.css */
   --ayk-bg: hsl(222.2 84% 4.9%);
   --ayk-fg: hsl(210 40% 98%);
   --ayk-card: hsl(222.2 84% 4.9%);
   --ayk-muted: hsl(217.2 32.6% 17.5%);
   --ayk-muted-fg: hsl(215 20.2% 65.1%);
   --ayk-border: hsl(217.2 32.6% 17.5%);
+  --ayk-accent: hsl(217.2 32.6% 17.5%);
   --ayk-primary: hsl(217.2 91.2% 59.8%);
   --ayk-primary-fg: hsl(222.2 47.4% 11.2%);
   --ayk-ring: hsl(224.3 76.3% 48%);
+  /* prose-invert palette (typography styles.js: neutral block, invert values) */
+  --ayk-prose-body: oklch(87% 0 0);
+  --ayk-prose-headings: var(--ayk-fg);
+  --ayk-prose-bold: #ffffff;
+  --ayk-prose-counters: oklch(70.8% 0 0);
+  --ayk-prose-bullets: oklch(43.9% 0 0);
+  --ayk-prose-hr: oklch(37.1% 0 0);
+  --ayk-prose-quotes: oklch(97% 0 0);
+  --ayk-prose-quote-border: oklch(37.1% 0 0);
+  --ayk-prose-code: #ffffff;
+  --ayk-prose-pre-code: oklch(87% 0 0);
+  --ayk-prose-th-border: oklch(43.9% 0 0);
+  --ayk-prose-td-border: oklch(37.1% 0 0);
 }
 
+/* Base: the preflight values of Tailwind (html line height, body font, smoothing) and the body rules of globals.css. */
 html {
   background: var(--ayk-bg);
   color: var(--ayk-fg);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--ayk-bg);
   color: var(--ayk-fg);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: var(--ayk-font-sans);
   font-feature-settings:
     "rlig" 1,
     "calt" 1;
-  line-height: 1.6;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Shell chrome: sticky header, readable column, quiet footer. */
+/* Preflight: links inherit colour and decoration; the article body sets its own link colour below. */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Header: sticky, 4rem row, background at 60% with an 8px backdrop blur (bg-background/60, backdrop-blur). */
 [data-shell="header"] {
   position: sticky;
   top: 0;
   z-index: 40;
+  width: 100%;
+  box-sizing: border-box;
   border-bottom: 1px solid var(--ayk-border);
-  background: var(--ayk-bg);
-  box-sizing: border-box;
-  width: 100%;
+  background: color-mix(in oklab, var(--ayk-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+[data-shell-inner] {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  max-width: var(--ayk-maxw);
+  gap: 0.5rem;
+  height: var(--ayk-header-h);
+  max-width: var(--ayk-header-maxw);
   margin-inline: auto;
-  padding: 0.75rem 1rem;
-}
-
-[data-shell="header"] nav[aria-label="primary"] {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-  margin-inline-end: auto;
-}
-
-[data-shell="header"] a {
-  font-weight: 600;
-}
-
-[data-shell="header"] nav[aria-label="primary"] a:first-child {
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
-}
-
-[data-shell="footer"] {
-  border-top: 1px solid var(--ayk-border);
-  margin-top: auto;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  color: var(--ayk-muted-fg);
+  padding-inline: 1rem;
   box-sizing: border-box;
-  width: 100%;
 }
 
+/* sm:gap-4 */
+@media (min-width: 40rem) {
+  [data-shell-inner] {
+    gap: 1rem;
+  }
+}
+
+/* text-lg font-bold tracking-tight: the brand link. */
+[data-shell="header"] [data-brand] {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* text-sm font-medium, gap-6: the primary navigation, shown from the md breakpoint. */
+[data-shell="header"] nav[aria-label="primary"] {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+[data-shell="header"] nav[aria-label="primary"] a {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--ayk-fg) 80%, transparent);
+}
+
+[data-shell="header"] nav[aria-label="primary"] a:hover,
+[data-shell="header"] nav[aria-label="primary"] a[aria-current="page"] {
+  color: var(--ayk-fg);
+}
+
+[data-shell="header"] nav[aria-label="primary"] a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--ayk-primary);
+  text-underline-offset: 4px;
+}
+
+[data-shell="header"] .ayk-spacer {
+  flex: 1 1 auto;
+}
+
+/* Controls: the Button primitive's ghost (icon) and outline (small) variants. */
+[data-shell="header"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+[data-shell="header"] button:hover {
+  background: var(--ayk-accent);
+}
+
+[data-shell="header"] button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+/* Menu opens the sheet below the md breakpoint only (md:hidden). */
+[data-shell="header"] [data-nav-opener] {
+  display: inline-flex;
+}
+
+@media (min-width: 48rem) {
+  [data-shell="header"] [data-nav-opener] {
+    display: none;
+  }
+
+  [data-shell="header"] nav[aria-label="primary"] {
+    display: flex;
+  }
+}
+
+/* Search: outline, small (h-8, px-3, text-sm font-medium, text-muted-foreground, shadow-xs), full label from sm up. */
+[data-shell="header"] [data-search-opener] {
+  width: auto;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ayk-border);
+  background: var(--ayk-bg);
+  color: var(--ayk-muted-fg);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+[data-shell="header"] [data-search-opener]:hover {
+  background: var(--ayk-accent);
+  color: var(--ayk-fg);
+}
+
+/* Below the sm breakpoint the search control shows its icon only (sm:hidden label, icon-only button). */
+@media (max-width: 39.99rem) {
+  [data-search-label] {
+    display: none;
+  }
+
+  [data-shell="header"] [data-search-opener] {
+    width: 2.25rem;
+    padding: 0;
+  }
+}
+
+/* Locale switch: two text links, the current language in full ink. */
+nav[aria-label="locale"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+nav[aria-label="locale"] a {
+  color: var(--ayk-muted-fg);
+}
+
+nav[aria-label="locale"] [data-locale-active] {
+  color: var(--ayk-fg);
+}
+
+/* Theme toggle: sun in light, moon in dark (the lucide icons of the old toggle). */
+[data-theme-toggle] .ayk-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] [data-theme-toggle] .ayk-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] [data-theme-toggle] .ayk-icon-moon {
+  display: block;
+}
+
+[data-theme-toggle] {
+  position: relative;
+}
+
+/* The visible label is for the name only; the button's aria-label carries the accessible name. */
+.ayk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile sheet: a left panel over a dimmed overlay, 280px (the default width preset), below the md breakpoint. */
+[data-nav-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+[data-nav="mobile"] {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  width: 280px;
+  max-width: 100%;
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--ayk-bg);
+  border-inline-end: 1px solid var(--ayk-border);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+[data-nav="mobile"] [data-nav-title] {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+[data-nav="mobile"] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-nav="mobile"] li a {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+[data-nav-closer] {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ayk-fg);
+}
+
+[data-nav-closer]:hover {
+  background: var(--ayk-accent);
+}
+
+[data-nav-closer] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 48rem) {
+  [data-nav="mobile"],
+  [data-nav-overlay] {
+    display: none !important;
+  }
+}
+
+/* Main column: px-4, py-8 at the base size (the 2rem top pad is the shell's own). */
 main {
   width: 100%;
   max-width: var(--ayk-maxw);
@@ -130,38 +410,12 @@ h2 {
   margin: 2rem 0 0.75rem;
 }
 
-a {
-  color: var(--ayk-primary);
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
 /* Controls: buttons, inputs, selects share the token border and radius. */
 button,
 input,
 select {
   font: inherit;
   color: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: 1px solid var(--ayk-border);
-  background: var(--ayk-card);
-  border-radius: var(--ayk-radius);
-  padding: 0.375rem 0.75rem;
-}
-
-button:hover {
-  border-color: var(--ayk-primary);
-}
-
-button[aria-pressed="true"] {
-  background: var(--ayk-primary);
-  border-color: var(--ayk-primary);
-  color: var(--ayk-primary-fg);
 }
 
 input,
@@ -179,6 +433,70 @@ button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--ayk-ring);
   outline-offset: 2px;
+}
+
+/* Footer: the old footer, py-10 with a four-column link grid (grid-cols-2, sm:3, lg:4) and a copyright line. */
+[data-shell="footer"] {
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+  border-top: 1px solid var(--ayk-border);
+  padding-block: 2.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+[data-shell="footer"] > div {
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+[data-shell="footer"] nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 40rem) {
+  [data-shell="footer"] nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-shell="footer"] nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+[data-shell="footer"] h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--ayk-fg);
+}
+
+[data-shell="footer"] nav a {
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+[data-shell="footer"] nav a:hover {
+  color: var(--ayk-fg);
+}
+
+[data-shell="footer"] .ayk-copyright {
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ayk-border);
+  color: var(--ayk-muted-fg);
+}
+
+[data-shell="footer"] .ayk-copyright a:hover {
+  color: var(--ayk-fg);
 }
 
 /* Catalog, paths, and course lists read as cards in the old product. */
@@ -213,38 +531,249 @@ nav[data-breadcrumbs] {
 
 article.article-body {
   max-width: var(--ayk-reading);
+  font-size: 1rem;
+  line-height: 1.75rem;
+  color: var(--ayk-prose-body);
 }
 
-article.article-body h1:first-child {
+article.article-body > :first-child {
   margin-top: 0;
 }
 
+article.article-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* prose base: paragraphs are my-4 with leading-7 (prose-p:my-4, prose-p:leading-7). */
+article.article-body p {
+  margin: 1rem 0;
+  line-height: 1.75rem;
+}
+
+/* prose base headings: the DEFAULT modifier colours and weights, with font-semibold from the markdown renderer. */
+article.article-body h1,
+article.article-body h2,
+article.article-body h3,
+article.article-body h4 {
+  color: var(--ayk-prose-headings);
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+
+article.article-body h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  margin: 0 0 0.8888889em;
+}
+
+article.article-body h2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin: 3em 0 1em;
+}
+
+article.article-body h3 {
+  font-size: 1.25rem;
+  line-height: 2rem;
+  margin: 1.6em 0 0.6em;
+}
+
+article.article-body h4 {
+  line-height: 1.5rem;
+  margin: 1.5em 0 0.5em;
+}
+
+article.article-body h2 + *,
+article.article-body h3 + *,
+article.article-body h4 + * {
+  margin-top: 0;
+}
+
+article.article-body strong {
+  color: var(--ayk-prose-bold);
+  font-weight: 600;
+}
+
+article.article-body a {
+  color: var(--ayk-primary);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+article.article-body ul,
+article.article-body ol {
+  margin: 1.25em 0;
+  padding-inline-start: 1.625em;
+}
+
+article.article-body ul {
+  list-style-type: disc;
+}
+
+article.article-body ol {
+  list-style-type: decimal;
+}
+
+article.article-body li {
+  margin: 0.5em 0;
+}
+
+article.article-body ul > li,
+article.article-body ol > li {
+  padding-inline-start: 0.375em;
+}
+
+article.article-body ul > li::marker {
+  color: var(--ayk-prose-bullets);
+}
+
+article.article-body ol > li::marker {
+  font-weight: 400;
+  color: var(--ayk-prose-counters);
+}
+
+article.article-body blockquote {
+  margin: 2em 0;
+  padding-inline-start: 1em;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ayk-prose-quotes);
+  border-inline-start: 0.25rem solid var(--ayk-prose-quote-border);
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+article.article-body blockquote p:first-of-type::before {
+  content: open-quote;
+}
+
+article.article-body blockquote p:last-of-type::after {
+  content: close-quote;
+}
+
+article.article-body hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--ayk-prose-hr);
+}
+
+article.article-body hr + * {
+  margin-top: 0;
+}
+
+/* Images and figures: prose margins, centred (globals.css base rules). */
 article.article-body img {
   display: block;
-  margin-inline: auto;
+  margin: 2em auto;
   max-width: 100%;
   height: auto;
 }
 
-article.article-body table {
-  border-collapse: collapse;
+article.article-body figure:not([data-rehype-pretty-code-figure]) {
+  display: block;
+  margin: 2em auto;
   max-width: 100%;
-  overflow-x: auto;
+  text-align: center;
 }
 
-article.article-body th,
-article.article-body td {
-  border: 1px solid var(--ayk-border);
-  padding: 0.375rem 0.625rem;
+article.article-body figcaption {
+  font-size: 0.875em;
+  line-height: 1.4286em;
+  margin-top: 0.857em;
 }
 
+/* Inline code: a chip without backticks (prose-code:before/after none, bg-muted, px-1.5, py-0.5, rounded). */
+article.article-body :not(pre) > code {
+  background-color: var(--ayk-muted);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+
+article.article-body code {
+  font-family: var(--ayk-font-mono);
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--ayk-prose-code);
+}
+
+article.article-body code::before,
+article.article-body code::after {
+  content: none;
+}
+
+article.article-body h1 code,
+article.article-body h2 code,
+article.article-body h3 code,
+article.article-body h4 code,
+article.article-body blockquote code,
+article.article-body a code {
+  color: inherit;
+}
+
+/* Code blocks: the globals.css .prose pre values, which pin the light and dark surfaces. */
 article.article-body pre {
-  background: var(--ayk-muted);
-  color: var(--ayk-fg);
+  background-color: #f6f8fa !important;
+  color: #24292e !important;
   padding: 1rem;
-  border-radius: var(--ayk-radius);
+  border-radius: 0.5rem;
   overflow-x: auto;
+  font-family: var(--ayk-font-mono);
   font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 1.7142857em 0;
+}
+
+[data-theme="dark"] article.article-body pre {
+  background-color: #24292e !important;
+  color: #e1e4e8 !important;
+}
+
+/* Tables: prose table, th, and td, with the border and padding values of the base modifier. */
+article.article-body table {
+  width: 100%;
+  table-layout: auto;
+  margin: 2em 0;
+  font-size: 0.875em;
+  line-height: 1.7142857;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+article.article-body thead {
+  border-bottom: 1px solid var(--ayk-prose-th-border);
+}
+
+article.article-body th {
+  color: var(--ayk-prose-headings);
+  font-weight: 600;
+  vertical-align: bottom;
+  text-align: start;
+  padding: 0 0.5714286em 0.5714286em 0.5714286em;
+}
+
+article.article-body tbody tr {
+  border-bottom: 1px solid var(--ayk-prose-td-border);
+}
+
+article.article-body tbody tr:last-child {
+  border-bottom: 0;
+}
+
+article.article-body td {
+  vertical-align: baseline;
+  text-align: start;
+  padding: 0.5714286em 0.5714286em 0.5714286em 0.5714286em;
+}
+
+article.article-body th:first-child,
+article.article-body td:first-child {
+  padding-inline-start: 0;
+}
+
+article.article-body th:last-child,
+article.article-body td:last-child {
+  padding-inline-end: 0;
 }
 
 /* A fenced block is wrapped so its copy control stays outside the scrolling pre. */
@@ -265,10 +794,6 @@ article.article-body pre {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-}
-
-article.article-body code {
-  overflow-wrap: anywhere;
 }
 
 article.article-body details {
@@ -298,7 +823,6 @@ article.article-body .callout {
   color: inherit;
 }
 
-/* Authored callouts show their type as a label; authored steps sit on a rule that marks the sequence. */
 /* An authored YouTube embed keeps a 16:9 frame, as the old site's aspect-video wrapper does. */
 article.article-body [data-youtube-embed] {
   position: relative;
@@ -317,6 +841,7 @@ article.article-body [data-youtube-embed] iframe {
   border: 0;
 }
 
+/* Authored callouts show their type as a label; authored steps sit on a rule that marks the sequence. */
 article.article-body [data-callout] {
   border: 1px solid var(--ayk-border);
   border-inline-start: 4px solid var(--ayk-primary);

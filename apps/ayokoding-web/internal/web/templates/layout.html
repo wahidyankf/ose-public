@@ -73,7 +73,7 @@
       </svg>
     </button>
     <a href="/{{.Lang}}" data-brand>AyoKoding</a>
-    <nav aria-label="primary">
+    <nav aria-label="Primary">
       <a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a>
       <a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a>
     </nav>
@@ -95,13 +95,13 @@
       </svg>
       <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
     </button>
-    <nav aria-label="locale">
+    <div data-locale>
       {{if eq .OtherLocale "en"}}<a href="/en" data-locale-switch hreflang="en">English</a>
       <span aria-current="true" data-locale-active>Indonesia</span>{{else}}<span aria-current="true" data-locale-active
         >English</span
       >
       <a href="/id" data-locale-switch hreflang="id">Indonesia</a>{{end}}
-    </nav>
+    </div>
     <button
       type="button"
       data-theme-toggle
@@ -153,13 +153,7 @@
   </div>
 </header>
 <div data-nav-overlay hidden></div>
-<nav
-  id="mobile-nav"
-  data-nav="mobile"
-  aria-label="{{if eq .Lang `id`}}Menu utama{{else}}Main menu{{end}}"
-  data-close-on-escape
-  hidden
->
+<div id="mobile-nav" data-nav="mobile" data-close-on-escape hidden>
   <p data-nav-title>AyoKoding</p>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
@@ -181,7 +175,7 @@
     <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
     <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
   </ul>
-</nav>
+</div>
 <div data-search-dialog hidden>
   <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>
     <form
@@ -511,7 +505,7 @@
 {{end}}{{define "footer"}}
 <footer data-shell="footer">
   <div>
-    <nav aria-label="footer">
+    <nav aria-label="Footer">
       <div>
         <h2>{{if eq .Lang "id"}}Belajar{{else}}Learn{{end}}</h2>
         <a href="/{{.Lang}}/browse">{{if eq .Lang "id"}}Jelajahi semua{{else}}Browse all{{end}}</a>
@@ -527,6 +521,9 @@
       </div>
       <div>
         <h2>{{if eq .Lang "id"}}Tentang{{else}}About{{end}}</h2>
+        <a href="/{{.Lang}}/{{if eq .Lang `id`}}tentang-ayokoding{{else}}about-ayokoding{{end}}"
+          >{{if eq .Lang "id"}}Tentang AyoKoding{{else}}About AyoKoding{{end}}</a
+        >
         <a href="/{{.Lang}}/{{if eq .Lang `id`}}syarat-dan-ketentuan{{else}}terms-and-conditions{{end}}"
           >{{if eq .Lang "id"}}Syarat &amp; Ketentuan{{else}}Terms &amp; Conditions{{end}}</a
         >

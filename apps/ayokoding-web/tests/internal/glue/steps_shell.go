@@ -5,7 +5,7 @@ import "regexp"
 // closedMobilePanel and closedMobileOverlay match the mobile navigation panel and its overlay as the page renders them
 // while closed: each element carries the hidden attribute.
 var (
-	closedMobilePanel   = regexp.MustCompile(`<nav[^>]*\sid="mobile-nav"[^>]*\shidden[\s>]`)
+	closedMobilePanel   = regexp.MustCompile(`<div[^>]*\sid="mobile-nav"[^>]*\shidden[\s>]`)
 	closedMobileOverlay = regexp.MustCompile(`<div[^>]*\sdata-nav-overlay[^>]*\shidden[\s>]`)
 )
 
@@ -36,7 +36,7 @@ func (w *World) StepDocumentLanguage(locale string) error {
 }
 
 func (w *World) StepHeaderFooterPrimaryControlsUseLanguage() error {
-	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="primary">`} {
+	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="Primary">`} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}

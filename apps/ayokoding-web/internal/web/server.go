@@ -405,11 +405,12 @@ type pageLink struct {
 	Title string
 }
 
-// neighbors resolves the previous and next lesson controls from the course's lesson sequence, which crosses every
-// section of the course, and preserves valid path context in the destination URLs.
+// neighbors resolves the previous and next controls. A course lesson takes them from the course's lesson sequence,
+// which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
+// neighbours among the non-section pages of its own level, as the old app's computePrevNext does, and a section has none.
 func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
 	if page.Course == "" {
-		return pageLink{}, pageLink{}
+		return s.levelNeighbors(locale, page)
 	}
 	sequence := s.lessonSequence(locale, page.Course)
 	suffix := ""
@@ -428,6 +429,41 @@ func (s *Server) neighbors(locale string, page content.Page, pathID string, path
 		}
 	}
 	return prev, next
+}
+
+// levelNeighbors returns the non-section pages before and after a page among the pages of its own level, in the order
+// the tree lists them. A section is never a neighbour, and a section page has none of its own.
+func (s *Server) levelNeighbors(locale string, page content.Page) (prev, next pageLink) {
+	if page.IsSection {
+		return pageLink{}, pageLink{}
+	}
+	var level []content.Page
+	for _, sibling := range s.deps.Content.Children(locale, levelParent(page.Path)) {
+		if !sibling.IsSection {
+			level = append(level, sibling)
+		}
+	}
+	for index, sibling := range level {
+		if sibling.Path != page.Path {
+			continue
+		}
+		if index > 0 {
+			prev = pageLink{URL: "/" + locale + "/" + level[index-1].Path, Title: level[index-1].Title}
+		}
+		if index+1 < len(level) {
+			next = pageLink{URL: "/" + locale + "/" + level[index+1].Path, Title: level[index+1].Title}
+		}
+		return prev, next
+	}
+	return pageLink{}, pageLink{}
+}
+
+// levelParent is the route path one level up, or "" for a page at the root of its locale.
+func levelParent(path string) string {
+	if index := strings.LastIndex(path, "/"); index >= 0 {
+		return path[:index]
+	}
+	return ""
 }
 
 // lessonSequence walks a course depth first, the order the course navigation uses: siblings at each level sort by

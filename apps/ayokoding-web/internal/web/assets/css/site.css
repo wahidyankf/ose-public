@@ -164,21 +164,21 @@ a {
 }
 
 /* text-sm font-medium, gap-6: the primary navigation, shown from the md breakpoint. */
-[data-shell="header"] nav[aria-label="primary"] {
+[data-shell="header"] nav[aria-label="Primary"] {
   display: none;
   align-items: center;
   gap: 1.5rem;
 }
 
-[data-shell="header"] nav[aria-label="primary"] a {
+[data-shell="header"] nav[aria-label="Primary"] a {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
   color: color-mix(in oklab, var(--ayk-fg) 80%, transparent);
 }
 
-[data-shell="header"] nav[aria-label="primary"] a:hover,
-[data-shell="header"] nav[aria-label="primary"] a[aria-current="page"] {
+[data-shell="header"] nav[aria-label="Primary"] a:hover,
+[data-shell="header"] nav[aria-label="Primary"] a[aria-current="page"] {
   color: var(--ayk-fg);
   text-decoration: underline;
   text-decoration-color: var(--ayk-primary);
@@ -226,7 +226,7 @@ a {
     display: none;
   }
 
-  [data-shell="header"] nav[aria-label="primary"] {
+  [data-shell="header"] nav[aria-label="Primary"] {
     display: flex;
   }
 }
@@ -264,7 +264,7 @@ a {
 }
 
 /* Locale switch: two text links, the current language in full ink. */
-nav[aria-label="locale"] {
+[data-locale] {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -274,11 +274,11 @@ nav[aria-label="locale"] {
   white-space: nowrap;
 }
 
-nav[aria-label="locale"] a {
+[data-locale] a {
   color: var(--ayk-muted-fg);
 }
 
-nav[aria-label="locale"] [data-locale-active] {
+[data-locale] [data-locale-active] {
   color: var(--ayk-fg);
 }
 
@@ -1540,4 +1540,83 @@ article.article-body .lesson-nav-primary-sub {
   article.article-body .lesson-nav-primary {
     align-items: flex-end;
   }
+}
+
+/* Page navigation: the previous and next pages of a plain page, the old app's PrevNext (mt-12, border-t, pt-6, a column
+   of two links that becomes a row from 40rem with the links pushed apart). An empty slot keeps the row's place when one
+   neighbour is missing, as the old app's empty div does. The article's paragraph and link rules are scoped out here. */
+article.article-body .page-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  article.article-body .page-nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .page-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+article.article-body .page-nav a:hover {
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav .page-nav-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+article.article-body .page-nav-label {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+article.article-body .page-nav-title {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav a:hover .page-nav-title {
+  color: var(--ayk-primary);
+}
+
+article.article-body .page-nav svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+article.article-body .page-nav-empty {
+  display: block;
+}
+
+/* Nested lists take the prose's 0.75em margins, not the top-level 1.25em (the typography plugin's nested-list rule). */
+article.article-body ul ul,
+article.article-body ul ol,
+article.article-body ol ul,
+article.article-body ol ol {
+  margin: 0.75em 0;
+}
+
+/* The sr-only status line keeps its -1px margin inside the article, where the paragraph rule would give it 1rem. */
+article.article-body .ayk-sr-only {
+  margin: -1px;
 }

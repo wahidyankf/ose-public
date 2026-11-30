@@ -84,7 +84,7 @@ func TestShellServesBothLocalesWithChrome(t *testing.T) {
 			`lang="` + locale + `"`,
 			`data-shell="header"`,
 			`data-shell="footer"`,
-			`<nav aria-label="primary">`,
+			`<nav aria-label="Primary">`,
 			`href="#main"`,
 			`id="main"`,
 			`:focus-visible`,

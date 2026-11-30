@@ -87,11 +87,55 @@
               <p data-progress-status role="status" aria-live="polite" class="ayk-sr-only"></p>
               {{if .PathActive}}<span data-path-context="{{.PathID}}"></span>{{end}}
             </nav>
+            {{else if or .Prev.URL .Next.URL}}
+            <nav aria-label="Page navigation" class="page-nav">
+              {{if .Prev.URL}}
+              <a class="page-nav-prev" href="{{.Prev.URL}}">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>
+                  <span class="page-nav-label">{{if eq .Shell.Lang "id"}}Sebelumnya{{else}}Previous{{end}}</span>
+                  <span class="page-nav-title">{{.Prev.Title}}</span>
+                </span>
+              </a>
+              {{else}}<span class="page-nav-empty"></span>{{end}} {{if .Next.URL}}
+              <a class="page-nav-next" href="{{.Next.URL}}">
+                <span>
+                  <span class="page-nav-label">{{if eq .Shell.Lang "id"}}Selanjutnya{{else}}Next{{end}}</span>
+                  <span class="page-nav-title">{{.Next.Title}}</span>
+                </span>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </a>
+              {{else}}<span class="page-nav-empty"></span>{{end}}
+            </nav>
             {{end}}
           </article>
-          {{if .TOC}}
           <aside class="toc-rail">
-            <nav aria-label="table of contents" data-toc>
+            {{if .TOC}}
+            <nav aria-label="Table of contents" data-toc>
               <h3>{{if eq .Shell.Lang "id"}}Di halaman ini{{else}}On this page{{end}}</h3>
               <ul>
                 {{range .TOC}}
@@ -99,8 +143,8 @@
                 {{end}}
               </ul>
             </nav>
+            {{end}}
           </aside>
-          {{end}}
         </div>
       </div>
     </main>

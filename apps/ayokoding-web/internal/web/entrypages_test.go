@@ -175,10 +175,14 @@ func TestLandingListsSectionsAndCareerPaths(t *testing.T) {
 	if got := strings.Count(body, "data-landing-section="); got != 2 {
 		t.Fatalf("en landing lists %d sections, want 2", got)
 	}
-	for _, absent := range []string{"about-ayokoding", "SQL Skills", "Explore this section."} {
+	for _, absent := range []string{"SQL Skills", "Explore this section."} {
 		if strings.Contains(body, absent) {
 			t.Fatalf("en landing must not show %q", absent)
 		}
+	}
+	// The about page is listed only by the footer's About column, never as a landing entry.
+	if got := strings.Count(body, `href="/en/about-ayokoding"`); got != 1 {
+		t.Fatalf("en landing links the about page %d times, want 1 (the footer)", got)
 	}
 }
 

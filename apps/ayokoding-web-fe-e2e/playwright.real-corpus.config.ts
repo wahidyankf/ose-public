@@ -36,7 +36,7 @@ const testDir = defineBddConfig({
 });
 
 // htmx-fragments.spec.ts moved to the HTTP home's fixture config: it asserts fixture content the real corpus lacks.
-const specFiles = ["browser-progress.spec.ts", "playwright-owned-server.spec.ts"];
+const specFiles = ["browser-progress.spec.ts", "lesson-breadcrumb.spec.ts", "playwright-owned-server.spec.ts"];
 
 // The server answers every page with an ETag and `max-age=0, must-revalidate` (http-caching.feature). A second
 // navigation to the same URL in one page, such as a Given and a When that both open a route, therefore sends a

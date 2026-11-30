@@ -1,0 +1,18 @@
+# C6 post-merge verification: P6-Harness (PR #807)
+# read on 2026-11-30 with gh (read-only) and /usr/bin/git; no GitHub or git write was made
+
+$ gh pr view 807 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,baseRefName,mergedAt,mergeCommit
+number: 807
+state: MERGED
+title: feat(ayokoding-web): add the pixel-diff command and design-parity harness (P6-Harness)
+branch: ayokoding-web-p6-harness -> main
+head (40-char): f732e3ac74a2cfa6af4602b5a802dc27cd10f506
+merged at: 2026-11-30T11:04:52Z
+merge commit: 2241da449c3f4bffe403355895bc566b8c82328d
+exit=0
+
+$ git diff --stat 6d9ade568 2241da449 | tail -1
+ 86 files changed, 19773 insertions(+), 58 deletions(-)
+
+$ gate and reviews at the merged head
+rhino pull-request gate: 26 of 26 checks passed; push leak review: pass; pull-request leak review: pass; pr-quality-gate: success

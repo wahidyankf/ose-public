@@ -17,12 +17,13 @@
             <p class="mt-8 text-sm text-muted-foreground">
               {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}} {{.LastUpdated}}
             </p>
-            {{end}}
+            {{end}} {{if .Cards}}
             <ul class="cards" data-content-tree>
               {{range .Cards}}
               <li>{{template "card" .}}</li>
               {{end}}
             </ul>
+            {{end}}
           </article>
         </div>
       </div>

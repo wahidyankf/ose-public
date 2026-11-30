@@ -40,6 +40,7 @@ const specFiles = [
   "browser-progress.spec.ts",
   "lesson-breadcrumb.spec.ts",
   "lesson-sequence.spec.ts",
+  "section-children.spec.ts",
   "playwright-owned-server.spec.ts",
 ];
 

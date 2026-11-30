@@ -1,0 +1,2 @@
+1:ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	193.345s
+EXIT=0

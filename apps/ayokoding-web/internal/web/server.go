@@ -361,7 +361,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 			"Shell":    page,
 			"Title":    node.Title,
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
-			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
+			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), node.BodyHTML),
 			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}

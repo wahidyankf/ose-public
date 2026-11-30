@@ -22,6 +22,11 @@ Feature: One content tree and the generic route over HTTP
     When a reader requests the section's path
     Then the section lists each child in weight order, then by title
 
+  Scenario: A section whose authored body already links its children lists each child once
+    Given a section links each of its child pages in its authored body
+    When a reader requests the section's path
+    Then each child of the section is linked once in the page content
+
   Scenario Outline: A path with traversal or encoded separators returns the not-found page
     When a reader requests the path "<path>"
     Then the response status is 404

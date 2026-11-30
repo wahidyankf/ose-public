@@ -63,3 +63,8 @@ Feature: Bilingual accessible shell
     When the reader opens another content page
     Then the sidebar uses the saved width
     And the content remains reachable at the current viewport size
+
+  # Behaviour: AYB-061
+  Scenario: The closed mobile navigation panel and its overlay stay hidden on phones
+    When a reader opens a representative course page at "375" pixels wide
+    Then the mobile navigation panel and its overlay are closed

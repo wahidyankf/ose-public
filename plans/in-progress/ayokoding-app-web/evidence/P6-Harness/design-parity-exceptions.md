@@ -158,3 +158,26 @@ the union includes it. The per-region list is too long to review row by row, so 
 | not found          | id     | /id/learn/courses/not-a-real-parity-page                       |   768 | dark  |     105 | 0, 12, 768, 1135                       |   768 x 1135 | page heights differ (768x1147 and 768x800); landmarks differ (old 7 entries, new 7); headings differ (old 5 entries, new 1); focus differ (old 22 entries, new 9)          | pending        |
 | not found          | id     | /id/learn/courses/not-a-real-parity-page                       |  1280 | light |     100 | 0, 12, 1280, 1043                      |  1280 x 1043 | page heights differ (1280x1055 and 1280x800); landmarks differ (old 7 entries, new 7); headings differ (old 5 entries, new 1); focus differ (old 22 entries, new 9)        | pending        |
 | not found          | id     | /id/learn/courses/not-a-real-parity-page                       |  1280 | dark  |     100 | 0, 12, 1280, 1043                      |  1280 x 1043 | page heights differ (1280x1055 and 1280x800); landmarks differ (old 7 entries, new 7); headings differ (old 5 entries, new 1); focus differ (old 22 entries, new 9)        | pending        |
+
+## P6-Shell residual rows
+
+Added by P6-Shell after the header and footer phases. Each row is a residual difference the shell work does not remove.
+Owner decision: pending for every row. No row is accepted here; the owner accepts or asks for a fix at the Phase 6 gate.
+
+Correction to the theme-default note above: a fresh probe (`evidence/P6-Shell/theme-default.md`) reads the old app with no
+stored theme as light (`html` class `light`, light background). The new app also renders light. The baseline statement
+that the old app renders dark is not reproduced. No row in this file depends on it. The baseline rows are unchanged.
+
+Measurement limit: the harness is full-page and reports union boxes and region counts, not per-region boxes. The header
+and footer effects are therefore read as the change in each page class (see `evidence/P6-Shell/tokens-diff.md`,
+`header-diff.md`, `footer-diff.md`), not as isolated shell regions.
+
+| ID     | Residual difference                                                                                                               | Scope                    | Evidence                                                | Owner decision |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------- | -------------- |
+| P6S-01 | Primary navigation labels: old Learn and Tools; new Home and Courses (AYB-014 asserts Home and Courses in the primary nav)        | Header, all pages        | `header-diff.md`; `bilingual-shell.feature` AYB-014     | pending        |
+| P6S-02 | Locale control: old dropdown with a globe icon; new two locale links with an active marker                                        | Header, all pages        | `header-diff.md`                                        | pending        |
+| P6S-03 | Mobile sheet content: old drawer holds the course tree; new sheet holds only the primary links                                    | Phone widths, sheet open | `footer-diff.md`; `c5-propagation.md`                   | pending        |
+| P6S-04 | Footer About column: old links to About AyoKoding; new has no About link (the English landing contract forbids `about-ayokoding`) | Footer, all pages        | `footer-diff.md`; `entrypages_test.go`                  | pending        |
+| P6S-05 | Theme control: old three choices (Light, Dark, System); new two-state toggle with no System choice                                | Header, theme            | `theme-default.md`                                      | pending        |
+| P6S-06 | Lesson and course page body: sidebar, breadcrumbs, progress controls, and page chrome differ                                      | Lesson and course pages  | `tokens-diff.md` lesson and course rows; P6-Pages scope | pending        |
+| P6S-07 | Landing hero: old 60px hero heading and layout; new landing layout is P6-Pages scope                                              | Landing pages            | `tokens-diff.md` landing rows; P6-Pages scope           | pending        |

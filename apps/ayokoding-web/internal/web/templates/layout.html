@@ -32,16 +32,8 @@
     left: 0;
   }
   @media (max-width: 767px) {
-    [data-nav="mobile"] {
-      display: block;
-    }
     [data-sidebar] {
       --sidebar-width: 100%;
-    }
-  }
-  @media (min-width: 768px) {
-    [data-nav="mobile"] {
-      display: none;
     }
   }
 </style>
@@ -56,32 +48,139 @@
   >{{if eq .Lang "id"}}Lewati ke konten{{else}}Skip to content{{end}}</a
 >
 <header data-shell="header">
-  <nav aria-label="primary">
-    <a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a>
-    <a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a>
-  </nav>
-  <nav aria-label="locale">
-    {{if eq .OtherLocale "en"}}<a href="/en" data-locale-switch hreflang="en">English</a>
-    <span aria-current="true" data-locale-active>Indonesia</span>{{else}}<span aria-current="true" data-locale-active
-      >English</span
+  <div data-shell-inner>
+    <button
+      type="button"
+      data-nav-opener
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="{{if eq .Lang `id`}}Buka menu navigasi{{else}}Open navigation menu{{end}}"
     >
-    <a href="/id" data-locale-switch hreflang="id">Indonesia</a>{{end}}
-  </nav>
-  <button type="button" data-nav-opener aria-expanded="false">{{if eq .Lang "id"}}Menu{{else}}Menu{{end}}</button>
-  <button type="button" data-search-opener aria-haspopup="dialog">{{if eq .Lang "id"}}Cari{{else}}Search{{end}}</button>
-  <button
-    type="button"
-    data-theme-toggle
-    aria-pressed="false"
-    aria-label="{{.ThemeToggleLabel}}"
-    data-light-label="{{.ThemeLightLabel}}"
-    data-dark-label="{{.ThemeDarkLabel}}"
-  >
-    <span data-theme-name>{{if eq .Lang "id"}}Terang{{else}}Light{{end}}</span>
-  </button>
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </svg>
+    </button>
+    <a href="/{{.Lang}}" data-brand>AyoKoding</a>
+    <nav aria-label="primary">
+      <a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a>
+      <a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a>
+    </nav>
+    <span class="ayk-spacer"></span>
+    <button type="button" data-search-opener aria-haspopup="dialog">
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </svg>
+      <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
+    </button>
+    <nav aria-label="locale">
+      {{if eq .OtherLocale "en"}}<a href="/en" data-locale-switch hreflang="en">English</a>
+      <span aria-current="true" data-locale-active>Indonesia</span>{{else}}<span aria-current="true" data-locale-active
+        >English</span
+      >
+      <a href="/id" data-locale-switch hreflang="id">Indonesia</a>{{end}}
+    </nav>
+    <button
+      type="button"
+      data-theme-toggle
+      aria-pressed="false"
+      aria-label="{{.ThemeToggleLabel}}"
+      data-light-label="{{.ThemeLightLabel}}"
+      data-dark-label="{{.ThemeDarkLabel}}"
+    >
+      <svg
+        class="ayk-icon-sun"
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </svg>
+      <svg
+        class="ayk-icon-moon"
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+        />
+      </svg>
+      <span data-theme-name class="ayk-sr-only">{{if eq .Lang "id"}}Terang{{else}}Light{{end}}</span>
+    </button>
+  </div>
 </header>
-<nav id="mobile-nav" data-nav="mobile" data-close-on-escape hidden>
-  <button type="button" data-nav-closer>{{if eq .Lang "id"}}Tutup{{else}}Close{{end}}</button>
+<div data-nav-overlay hidden></div>
+<nav
+  id="mobile-nav"
+  data-nav="mobile"
+  aria-label="{{if eq .Lang `id`}}Menu utama{{else}}Main menu{{end}}"
+  data-close-on-escape
+  hidden
+>
+  <p data-nav-title>AyoKoding</p>
+  <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <ul>
+    <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
+    <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
+  </ul>
 </nav>
 <div data-search-dialog hidden>
   <form
@@ -108,6 +207,21 @@
     }
     function searchOpener() {
       return document.querySelector("[data-search-opener]");
+    }
+    // setMobileNav opens or closes the mobile sheet and its overlay, and keeps the opener's aria-expanded in step.
+    function setMobileNav(open) {
+      var panel = document.querySelector("#mobile-nav");
+      var dim = document.querySelector("[data-nav-overlay]");
+      var opener = document.querySelector("[data-nav-opener]");
+      if (panel) {
+        if (open) panel.removeAttribute("hidden");
+        else panel.setAttribute("hidden", "");
+      }
+      if (dim) {
+        if (open) dim.removeAttribute("hidden");
+        else dim.setAttribute("hidden", "");
+      }
+      if (opener) opener.setAttribute("aria-expanded", open ? "true" : "false");
     }
     document.addEventListener("click", function (event) {
       var skip = event.target && event.target.closest ? event.target.closest(".skip-link") : null;
@@ -137,22 +251,15 @@
       }
       var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;
       if (navOpener) {
-        var nav = document.querySelector("#mobile-nav");
-        if (nav) {
-          nav.removeAttribute("hidden");
-          navOpener.setAttribute("aria-expanded", "true");
-        }
+        setMobileNav(true);
         return;
       }
       var closer = event.target && event.target.closest ? event.target.closest("[data-nav-closer]") : null;
-      if (closer) {
-        var panel = document.querySelector("#mobile-nav");
-        if (panel) panel.setAttribute("hidden", "");
+      var overlay = event.target && event.target.closest ? event.target.closest("[data-nav-overlay]") : null;
+      if (closer || overlay) {
+        setMobileNav(false);
         var openerBtn = document.querySelector("[data-nav-opener]");
-        if (openerBtn) {
-          openerBtn.setAttribute("aria-expanded", "false");
-          openerBtn.focus();
-        }
+        if (openerBtn) openerBtn.focus();
       }
     });
     // Preserve the current path across locale switches, mirroring the old
@@ -172,14 +279,21 @@
         }
       } catch (e) {}
     }
+    // The footer's copyright year is the current year, set in the browser.
+    function setCopyrightYear() {
+      var years = document.querySelectorAll("[data-year]");
+      for (var i = 0; i < years.length; i++) years[i].textContent = String(new Date().getFullYear());
+    }
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () {
         preserveLocaleSwitchHrefs();
         enhanceContentHooks();
+        setCopyrightYear();
       });
     } else {
       preserveLocaleSwitchHrefs();
       enhanceContentHooks();
+      setCopyrightYear();
     }
     // Render authored diagrams and math through the vendored libraries the
     // old app uses (mermaid in the browser, KaTeX in the browser), on
@@ -295,17 +409,51 @@
         }
         var nav = document.querySelector("#mobile-nav");
         if (nav && !nav.hasAttribute("hidden")) {
-          nav.setAttribute("hidden", "");
+          setMobileNav(false);
           var navOpener = document.querySelector("[data-nav-opener]");
-          if (navOpener) {
-            navOpener.setAttribute("aria-expanded", "false");
-            navOpener.focus();
-          }
+          if (navOpener) navOpener.focus();
         }
       }
     });
   })();
 </script>
 {{end}}{{define "footer"}}
-<footer data-shell="footer"><p>AyoKoding</p></footer>
+<footer data-shell="footer">
+  <div>
+    <nav aria-label="footer">
+      <div>
+        <h2>{{if eq .Lang "id"}}Belajar{{else}}Learn{{end}}</h2>
+        <a href="/{{.Lang}}/browse">{{if eq .Lang "id"}}Jelajahi semua{{else}}Browse all{{end}}</a>
+      </div>
+      <div>
+        <h2>{{if eq .Lang "id"}}Alat{{else}}Tools{{end}}</h2>
+        <a href="/{{.Lang}}/tools/cost-of-living-calculator"
+          >{{if eq .Lang "id"}}Kalkulator Biaya Hidup{{else}}Cost of Living Calculator{{end}}</a
+        >
+        <a href="/{{.Lang}}/tools/ai-benchmark"
+          >{{if eq .Lang "id"}}Tolok Ukur Model AI{{else}}AI Model Benchmark{{end}}</a
+        >
+      </div>
+      <div>
+        <h2>{{if eq .Lang "id"}}Tentang{{else}}About{{end}}</h2>
+        <a href="/{{.Lang}}/{{if eq .Lang `id`}}syarat-dan-ketentuan{{else}}terms-and-conditions{{end}}"
+          >{{if eq .Lang "id"}}Syarat &amp; Ketentuan{{else}}Terms &amp; Conditions{{end}}</a
+        >
+      </div>
+      <div>
+        <h2>{{if eq .Lang "id"}}Proyek{{else}}Project{{end}}</h2>
+        <a href="https://github.com/wahidyankf/ose-public" target="_blank" rel="noopener noreferrer"
+          >{{if eq .Lang "id"}}Proyek Open-Source{{else}}Open-Source Project{{end}}</a
+        >
+      </div>
+    </nav>
+    <p class="ayk-copyright">
+      &copy; <span data-year></span> AyoKoding &middot;
+      <a href="https://github.com/wahidyankf/ose-public/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"
+        >MIT</a
+      >
+      &middot; {{if eq .Lang "id"}}Proyek Open-Source{{else}}Open-Source Project{{end}}
+    </p>
+  </div>
+</footer>
 {{end}}

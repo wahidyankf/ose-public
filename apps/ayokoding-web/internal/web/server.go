@@ -434,7 +434,7 @@ func (s *Server) neighbors(locale string, page content.Page, pathID string, path
 // levelNeighbors returns the non-section pages before and after a page among the pages of its own level, in the order
 // the tree lists them. A section is never a neighbour. Sections do not reach this path: they render without a pager.
 func (s *Server) levelNeighbors(locale string, page content.Page) (prev, next pageLink) {
-	var level []content.Page
+	level := []content.Page{}
 	index := -1
 	for _, sibling := range s.deps.Content.Children(locale, levelParent(page.Path)) {
 		if sibling.IsSection {

@@ -36,7 +36,7 @@ flowchart LR
     accTitle: Parity tools development boundary
     accDescr: The repository owner runs the parity tools. The tools read the saved sitemap, the redirect export, and the route tree, and write the URL inventory. They also send one request per inventory URL to the new app on a local port.
     OWNER(["Repository owner"]) -->|runs the commands| PARITY[["Parity tools<br/>cmd/parity"]]
-    HARNESS(["Design-parity harness<br/>fe home"]) -->|spawns pixel-diff| PARITY
+    HARNESS(["Parity harness<br/>fe e2e home"]) -->|spawns pixel-diff| PARITY
     PARITY -->|reads saved inputs| SOURCES[("Saved sitemap,<br/>redirect export,<br/>route tree")]
     PARITY -->|writes inventory| INVENTORY[("URL inventory<br/>JSON file")]
     PARITY -->|one request per URL| APP["ayokoding-web<br/>local port"]

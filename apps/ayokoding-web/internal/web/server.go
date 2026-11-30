@@ -356,39 +356,53 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	}
 	canonical := "/" + locale + "/" + target
 	if node.IsSection {
+		page := s.baseShell(locale, node.Title, node.Description, canonical)
 		data := map[string]any{
-			"Shell":    s.baseShell(locale, node.Title, node.Description, canonical),
+			"Shell":    page,
 			"Title":    node.Title,
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
 			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
+			"Sidebar":  sidebarFor(s.deps.Content, locale, node, page.ResizeLabel),
+			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
 		s.render(writer, request, "section", data)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && node.Course != "" && s.deps.Paths.PathContains(pathID, node.Course)
-	prevURL, nextURL := s.neighbors(locale, node, pathID, pathActive)
+	prev, next := s.neighbors(locale, node, pathID, pathActive)
+	page := s.baseShell(locale, node.Title, node.Description, canonical)
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, node.Title, node.Description, canonical),
+		"Shell":       page,
 		"Page":        node,
 		"Kind":        node.Kind,
 		"BodyHTML":    template.HTML(node.BodyHTML), // sanitized by the page pipeline
 		"PathID":      pathID,
 		"PathActive":  pathActive,
 		"TOC":         node.TOC,
-		"PrevURL":     prevURL,
-		"NextURL":     nextURL,
+		"PrevURL":     prev.URL,
+		"NextURL":     next.URL,
+		"Prev":        prev,
+		"Next":        next,
 		"MarkLabel":   markLabel(locale, true),
 		"UnmarkLabel": markLabel(locale, false),
+		"Sidebar":     sidebarFor(s.deps.Content, locale, node, page.ResizeLabel),
+		"Crumbs":      breadcrumbTrail(locale, node.Path),
 	}
 	s.render(writer, request, "lesson", data)
 }
 
+// pageLink is a previous or next control: the destination URL and the title the control shows.
+type pageLink struct {
+	URL   string
+	Title string
+}
+
 // neighbors resolves the previous and next controls among the catalog pages of the same course and kind, preserving
 // valid path context in the destination URLs.
-func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next string) {
+func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
 	if page.Course == "" {
-		return "", ""
+		return pageLink{}, pageLink{}
 	}
 	var siblings []content.Page
 	for _, candidate := range s.deps.Content.Published(locale) {
@@ -405,10 +419,10 @@ func (s *Server) neighbors(locale string, page content.Page, pathID string, path
 			continue
 		}
 		if index > 0 {
-			prev = "/" + locale + "/" + siblings[index-1].Path + suffix
+			prev = pageLink{URL: "/" + locale + "/" + siblings[index-1].Path + suffix, Title: siblings[index-1].Title}
 		}
 		if index+1 < len(siblings) {
-			next = "/" + locale + "/" + siblings[index+1].Path + suffix
+			next = pageLink{URL: "/" + locale + "/" + siblings[index+1].Path + suffix, Title: siblings[index+1].Title}
 		}
 	}
 	return prev, next

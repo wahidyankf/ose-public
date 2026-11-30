@@ -49,6 +49,11 @@ var CannedSources = Sources{Environment: noEnvironment}
 func SeedFixtureDeps(fixture string, sources Sources) Deps {
 	empty := fixture == FixtureUnavailableCatalog
 	pages := []content.Page{
+		// The section indexes on the path to the go-basics lessons, so the sidebar tree has ancestors to open.
+		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", IsSection: true, Weight: 1},
 		{Locale: "en", Course: "go-basics", Slug: "hello-world", Title: "Hello World", Description: "First program", Date: time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC), Section: "start", SectionTitle: "Start", Weight: 1, BodyHTML: lessonBodyHTML, TOC: []content.Heading{{ID: "setup", Text: "Setup", Level: 2}}},
 		{Locale: "en", Course: "legacy", Slug: "software-engineering", Title: "Legacy Software Engineering", Description: "Archived canonical content", Section: "legacy", SectionTitle: "Legacy", Weight: 0, BodyHTML: "<p>Archived canonical content.</p>"},
 		{Locale: "en", Course: "go-basics", Slug: "setup", Title: "Setup", Description: "Prepare tools", Section: "start", SectionTitle: "Start", Weight: 0, BodyHTML: "<p>Prepare.</p>"},

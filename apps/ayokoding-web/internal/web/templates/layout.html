@@ -183,18 +183,20 @@
   </ul>
 </nav>
 <div data-search-dialog hidden>
-  <form
-    method="get"
-    action="/{{.Lang}}/search"
-    data-search-form
-    hx-get="/htmx/search"
-    hx-target="[data-search-results-live]"
-    hx-swap="innerHTML"
-    hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
-  >
-    <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
-  </form>
-  <div data-search-results-live></div>
+  <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>
+    <form
+      method="get"
+      action="/{{.Lang}}/search"
+      data-search-form
+      hx-get="/htmx/search"
+      hx-target="[data-search-results-live]"
+      hx-swap="innerHTML"
+      hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
+    >
+      <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
+    </form>
+    <div data-search-results-live></div>
+  </div>
 </div>
 <script>
   (function () {
@@ -417,6 +419,78 @@
     });
   })();
 </script>
+{{end}}{{define "sidebar"}}
+<aside data-sidebar-nav data-active-page="{{.Active}}">
+  <nav aria-label="Sidebar navigation">
+    <ul>
+      {{template "sidebar-items" .Items}}
+    </ul>
+  </nav>
+  <div
+    data-sidebar-resize
+    role="separator"
+    aria-orientation="vertical"
+    tabindex="0"
+    aria-label="{{.ResizeLabel}}"
+  ></div>
+</aside>
+{{end}}{{define "sidebar-items"}}{{range .}}{{if .HasChildren}}{{if .Open}}
+<li>
+  <details open>
+    <summary>{{template "sidebar-link" .}}</summary>
+    <ul>
+      {{template "sidebar-items" .Children}}
+    </ul>
+  </details>
+</li>
+{{else}}
+<li>
+  <details>
+    <summary>{{template "sidebar-link" .}}</summary>
+  </details>
+</li>
+{{end}}{{else}}
+<li>{{template "sidebar-link" .}}</li>
+{{end}}{{end}}{{end}}{{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
+>{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
+<nav aria-label="Breadcrumb" data-breadcrumbs>
+  <ol>
+    {{range $index, $crumb := .}}{{if $crumb.Middle}}
+    <li data-crumb-middle>{{else}}</li>
+    <li>
+      {{end}}{{if $index}}<svg
+        aria-hidden="true"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" /></svg
+      >{{end}}<a href="{{$crumb.Href}}">{{$crumb.Label}}</a>
+    </li>
+    {{if and (eq $index 0) (gt (len $) 3)}}
+    <li data-crumb-ellipsis>
+      <svg
+        aria-hidden="true"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" /></svg
+      ><span aria-hidden="true">…</span><span class="ayk-sr-only">More breadcrumb items</span>
+    </li>
+    {{end}} {{end}}
+  </ol>
+</nav>
 {{end}}{{define "footer"}}
 <footer data-shell="footer">
   <div>

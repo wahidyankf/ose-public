@@ -1,0 +1,44 @@
+# C6 post-merge verification: P6-Shell (PR #809)
+# read on 2026-11-30 with gh (read-only) and /usr/bin/git; no GitHub or git write was made
+
+$ gh pr view 809 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,baseRefName,mergedAt,mergeCommit
+number: 809
+state: MERGED
+title: feat(ayokoding-web): match the old site shell styling
+branch: ayokoding-web-p6-shell -> main
+head (40-char): 5980c1b9bd5cae0f24f0ff85e15bffc2330092d6
+merged at: 2026-11-30T15:52:36Z
+merge commit: d259cad85e1477f9feaff6fabd63bc08156ff8f5
+base of the reviewed change (from the PR body): 40d80e7e7ca2b3f4766d62088274bd96f123d961
+
+$ /usr/bin/git diff --stat 40d80e7e7 d259cad85 | tail -1
+ 49 files changed, 9781 insertions(+), 151 deletions(-)
+
+$ gh run view 46442832796 -R wahidyankf/ose-public --json attempt,conclusion,headSha,status,event,displayTitle,workflowName,createdAt,updatedAt
+attempt: 2
+conclusion: success
+headSha: 5980c1b9bd5cae0f24f0ff85e15bffc2330092d6
+workflowName: pr-quality-gate
+
+$ gh run view 46442832796 -R wahidyankf/ose-public --attempt 1 --json jobs --jq '.jobs[] | select(.conclusion!="success") | {name,conclusion}'
+{"conclusion":"failure","name":"TypeScript quality gate"}
+{"conclusion":"failure","name":"Quality gate"}
+Exit 1 of the attempt 1 TypeScript quality gate is per the coordinator's record. The attempt 1 job log holds no
+test-failure marker for the ayokoding-www test:unit step (a search for Test Files, FAIL, Command failed, and ERR_
+finds none), so the failing assertion cannot be read from GitHub.
+
+$ local rerun at the same head (per the coordinator's record, not re-run here)
+ayokoding-www:test:unit at 5980c1b9bd5cae0f24f0ff85e15bffc2330092d6: pass (245 files, 4448 tests)
+
+$ gh pr checks 809 --repo wahidyankf/ose-public
+16 of 16 checks pass. Fifteen are jobs of run 46442832796 (attempt 2, pr-quality-gate):
+.NET integration, .NET quality gate, AyoKoding examples check (shard 1 of 1), AyoKoding examples result,
+Detect affected languages, Flutter quality gate, Go integration, Go quality gate, Plan AyoKoding examples check,
+Python integration, Python quality gate, Quality gate, Repository policy, TypeScript integration,
+TypeScript quality gate.
+The sixteenth, Validate env-contract surfaces (no drift), is a job of run 46442832673 (validate-env, attempt 1, success).
+
+$ gate and reviews at the reviewed head
+rhino pull-request gate: 26 of 26 checks passed at head 5980c1b9bd5cae0f24f0ff85e15bffc2330092d6 over base 40d80e7e7 (from the PR body's Proof section)
+push leak review: pass (harness-held; reported by the coordinator, not readable from GitHub)
+pull-request leak review: pass (harness-held; reported by the coordinator, not readable from GitHub)

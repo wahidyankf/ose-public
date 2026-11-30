@@ -435,7 +435,7 @@ func (s *Server) neighbors(locale string, page content.Page, pathID string, path
 // (learning/overview, else the first page of learning, else the top-level overview) and is empty when none exists.
 func (s *Server) lessonSequence(locale, course string) []content.Page {
 	root := "learn/courses/" + course
-	var walk []content.Page
+	walk := []content.Page{}
 	var visit func(parent string)
 	visit = func(parent string) {
 		children := s.deps.Content.Children(locale, parent)

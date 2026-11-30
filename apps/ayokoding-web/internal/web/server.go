@@ -432,30 +432,26 @@ func (s *Server) neighbors(locale string, page content.Page, pathID string, path
 }
 
 // levelNeighbors returns the non-section pages before and after a page among the pages of its own level, in the order
-// the tree lists them. A section is never a neighbour, and a section page has none of its own.
+// the tree lists them. A section is never a neighbour. Sections do not reach this path: they render without a pager.
 func (s *Server) levelNeighbors(locale string, page content.Page) (prev, next pageLink) {
-	if page.IsSection {
-		return pageLink{}, pageLink{}
-	}
 	var level []content.Page
+	index := -1
 	for _, sibling := range s.deps.Content.Children(locale, levelParent(page.Path)) {
-		if !sibling.IsSection {
-			level = append(level, sibling)
-		}
-	}
-	for index, sibling := range level {
-		if sibling.Path != page.Path {
+		if sibling.IsSection {
 			continue
 		}
-		if index > 0 {
-			prev = pageLink{URL: "/" + locale + "/" + level[index-1].Path, Title: level[index-1].Title}
+		if sibling.Path == page.Path {
+			index = len(level)
 		}
-		if index+1 < len(level) {
-			next = pageLink{URL: "/" + locale + "/" + level[index+1].Path, Title: level[index+1].Title}
-		}
-		return prev, next
+		level = append(level, sibling)
 	}
-	return pageLink{}, pageLink{}
+	if index > 0 {
+		prev = pageLink{URL: "/" + locale + "/" + level[index-1].Path, Title: level[index-1].Title}
+	}
+	if index >= 0 && index+1 < len(level) {
+		next = pageLink{URL: "/" + locale + "/" + level[index+1].Path, Title: level[index+1].Title}
+	}
+	return prev, next
 }
 
 // levelParent is the route path one level up, or "" for a page at the root of its locale.

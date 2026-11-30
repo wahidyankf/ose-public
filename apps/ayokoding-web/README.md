@@ -70,7 +70,9 @@ owners; it runs no browser or server here.
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
 - `cmd/parity` — parity tools entry (`inventory`, `gap-report`, `pixel-diff`); see above.
 - `internal/parity` — parity inventory, gap report, and pixel diff logic; reads only through an injected host.
-- `internal/web` — router, config, templates, fixture seed. `cache.go` is the one place that writes `Cache-Control` and
+- `internal/web` — router, config, templates, fixture seed. `sidebar.go` builds the content sidebar tree and
+  `breadcrumbs.go` the breadcrumb trail; `templates/layout.html` defines the shared `sidebar`, `breadcrumb`, and search
+  dialog partials. `cache.go` is the one place that writes `Cache-Control` and
   `ETag`: pages and discovery documents revalidate with a strong validator and answer 304, fingerprinted assets (the
   `?v=` the layout links) are immutable for a year, permanent redirects are cached for an hour, and fragments, errors,
   and every fixture-mode response are `no-store`. The entry pages (locale landing, browse index, tools index)

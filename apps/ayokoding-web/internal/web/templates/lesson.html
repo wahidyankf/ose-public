@@ -11,7 +11,24 @@
         <div class="content-column">
           <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
             {{template "breadcrumb" .Crumbs}} {{if .Page.Course}}
-            <p data-progress-slot="storage-notice" class="h-5 text-sm text-muted-foreground">
+            <nav aria-label="{{.Chrome.ContextLabel}}" data-progress-slot="context-bar" class="lesson-context">
+              <a class="lesson-context-course" href="{{.Chrome.CourseURL}}">{{.Chrome.CourseTitle}}</a>
+              <div
+                class="lesson-context-count"
+                data-course-progress
+                data-course="{{.Page.Course}}"
+                data-total="{{.Chrome.Total}}"
+                data-count-pattern="{{.Chrome.PagesDone}}"
+              >
+                <span>{{.Chrome.PageOf}}</span>
+                <span aria-hidden="true">·</span>
+                <span data-course-count></span>
+                <span class="lesson-meter" aria-hidden="true"
+                  ><span class="lesson-meter-track"><span data-course-fill></span></span
+                ></span>
+              </div>
+            </nav>
+            <p data-progress-slot="storage-notice" class="storage-notice">
               <span data-progress-blocked hidden
                 >{{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab
                 ini ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this
@@ -22,13 +39,32 @@
             <h1>{{.Page.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
             {{if .LastUpdated}}
-            <p class="mt-8 text-sm text-muted-foreground">
+            <p class="last-updated">
               {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}} {{.LastUpdated}}
             </p>
             {{end}} {{if .Page.Course}}
-            <div data-progress-region data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
+            <nav
+              aria-label="Page navigation"
+              data-lesson-nav
+              data-progress-region
+              data-course="{{.Page.Course}}"
+              data-lesson="{{.Page.Slug}}"
+              class="lesson-nav"
+            >
+              {{if .Prev.URL}}
+              <a href="{{.Prev.URL}}" data-prev class="lesson-nav-prev">
+                <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
+                <span data-nav-title>{{.Prev.Title}}</span>
+              </a>
+              {{else}}
+              <a href="{{.Chrome.CourseURL}}" data-back-course class="lesson-nav-prev">
+                <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
+                <span data-nav-title>{{.Chrome.CourseTitle}}</span>
+              </a>
+              {{end}}
               <button
                 type="button"
+                class="lesson-nav-toggle"
                 data-progress-control="complete-trigger"
                 data-page="{{.Page.Course}}/{{.Page.Slug}}"
                 data-mark-label="{{.MarkLabel}}"
@@ -37,51 +73,19 @@
               >
                 {{.MarkLabel}}
               </button>
-              <p data-progress-status role="status" aria-live="polite"></p>
-            </div>
-            {{end}} {{if or .Prev.URL .Next.URL .PathActive}}
-            <nav aria-label="Page navigation" data-lesson-nav>
-              {{if .Prev.URL}}
-              <a href="{{.Prev.URL}}" data-prev>
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-                <span>
-                  <span data-nav-label>{{if eq .Shell.Lang "id"}}Sebelumnya{{else}}Previous{{end}}</span>
-                  <span data-nav-title>{{.Prev.Title}}</span>
-                </span>
+              <a
+                href="{{.Chrome.PrimaryURL}}"
+                class="lesson-nav-primary"
+                data-progress-control="lesson-primary"
+                data-page="{{.Page.Course}}/{{.Page.Slug}}"
+                {{if
+                .Next.URL}}data-next{{end}}
+              >
+                <span class="lesson-nav-primary-title">{{.Chrome.ContinueLabel}} →</span>
+                <span class="lesson-nav-primary-sub">{{.Chrome.PrimarySub}}</span>
               </a>
-              {{else}}<span></span>{{end}} {{if .Next.URL}}
-              <a href="{{.Next.URL}}" data-next>
-                <span>
-                  <span data-nav-label>{{if eq .Shell.Lang "id"}}Selanjutnya{{else}}Next{{end}}</span>
-                  <span data-nav-title>{{.Next.Title}}</span>
-                </span>
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </a>
-              {{else}}<span></span>{{end}} {{if .PathActive}}<span data-path-context="{{.PathID}}"></span>{{end}}
+              <p data-progress-status role="status" aria-live="polite" class="ayk-sr-only"></p>
+              {{if .PathActive}}<span data-path-context="{{.PathID}}"></span>{{end}}
             </nav>
             {{end}}
           </article>

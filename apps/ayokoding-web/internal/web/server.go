@@ -395,6 +395,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Crumbs":      crumbs,
 	}
 	data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
+	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
 }
 

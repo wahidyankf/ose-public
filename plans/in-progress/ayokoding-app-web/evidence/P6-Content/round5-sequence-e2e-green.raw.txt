@@ -1,0 +1,10 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✓  1 [specs-chromium] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course (151ms)
+  ✓  2 [specs-firefox] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course (728ms)
+  ✓  3 [specs-webkit] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course (427ms)
+
+  3 passed (13.3s)
+EXIT=0

@@ -402,34 +402,76 @@ type pageLink struct {
 	Title string
 }
 
-// neighbors resolves the previous and next controls among the catalog pages of the same course and kind, preserving
-// valid path context in the destination URLs.
+// neighbors resolves the previous and next lesson controls from the course's lesson sequence, which crosses every
+// section of the course, and preserves valid path context in the destination URLs.
 func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
 	if page.Course == "" {
 		return pageLink{}, pageLink{}
 	}
-	var siblings []content.Page
-	for _, candidate := range s.deps.Content.Published(locale) {
-		if candidate.Course == page.Course && candidate.Kind == page.Kind {
-			siblings = append(siblings, candidate)
-		}
-	}
+	sequence := s.lessonSequence(locale, page.Course)
 	suffix := ""
 	if pathActive {
 		suffix = "?path=" + pathID
 	}
-	for index, sibling := range siblings {
+	for index, sibling := range sequence {
 		if sibling.Path != page.Path {
 			continue
 		}
 		if index > 0 {
-			prev = pageLink{URL: "/" + locale + "/" + siblings[index-1].Path + suffix, Title: siblings[index-1].Title}
+			prev = pageLink{URL: "/" + locale + "/" + sequence[index-1].Path + suffix, Title: sequence[index-1].Title}
 		}
-		if index+1 < len(siblings) {
-			next = pageLink{URL: "/" + locale + "/" + siblings[index+1].Path + suffix, Title: siblings[index+1].Title}
+		if index+1 < len(sequence) {
+			next = pageLink{URL: "/" + locale + "/" + sequence[index+1].Path + suffix, Title: sequence[index+1].Title}
 		}
 	}
 	return prev, next
+}
+
+// lessonSequence walks a course depth first, the order the course navigation uses: siblings at each level sort by
+// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page
+// (learning/overview, else the first page of learning, else the top-level overview) and is empty when none exists.
+func (s *Server) lessonSequence(locale, course string) []content.Page {
+	root := "learn/courses/" + course
+	var walk []content.Page
+	var visit func(parent string)
+	visit = func(parent string) {
+		children := s.deps.Content.Children(locale, parent)
+		sort.SliceStable(children, func(i, j int) bool {
+			if children[i].Weight != children[j].Weight {
+				return children[i].Weight < children[j].Weight
+			}
+			return children[i].Slug < children[j].Slug
+		})
+		for _, child := range children {
+			if child.IsSection {
+				visit(child.Path)
+				continue
+			}
+			walk = append(walk, child)
+		}
+	}
+	visit(root)
+
+	start := indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/learning/overview" })
+	if start == -1 {
+		start = indexOfPage(walk, func(page content.Page) bool { return strings.HasPrefix(page.Path, root+"/learning/") })
+	}
+	if start == -1 {
+		start = indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/overview" })
+	}
+	if start == -1 {
+		return nil
+	}
+	return walk[start:]
+}
+
+func indexOfPage(pages []content.Page, match func(content.Page) bool) int {
+	for index, page := range pages {
+		if match(page) {
+			return index
+		}
+	}
+	return -1
 }
 
 func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request) {

@@ -1,0 +1,3 @@
+after stop: curl to http://127.0.0.1:3102/en exit=7 (7 means connection refused)
+lsof LISTEN lines on 3102: 0 (0 means none)
+port 3102: CLOSED

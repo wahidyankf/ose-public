@@ -1,0 +1,9 @@
+curl exit: 0
+http status: 200
+Content-Type: application/xml; charset=utf-8
+url entries (<url>): 2725
+loc entries (<loc>): 2725
+bytes: 569267
+url limit (<= 50000): PASS
+byte limit (<= 52428800 bytes, 50 MiB): PASS
+byte limit (<= 50000000 bytes, 50 MB decimal): PASS

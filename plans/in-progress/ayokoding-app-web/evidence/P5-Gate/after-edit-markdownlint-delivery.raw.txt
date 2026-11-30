@@ -1,0 +1,4 @@
+markdownlint-cli2 v0.21.0 (markdownlint v0.40.0)
+Finding: plans/in-progress/ayokoding-app-web/delivery.md !node_modules/** !**/node_modules/** !libs/*/deps/** !libs/*/_build/** !apps/*/deps/** !apps/*/_build/** !dist/** !build/** !**/build/** !**/target/** !.next/** !**/.next/** !.nx/** !apps/*/public/** !generated-reports/** !**/.dart_tool/** !.fvm-cache/** !.vscode/** !.idea/** !apps/*/playwright-report/** !apps/*/test-results/** !apps/*/.venv/** !**/.venv/** !apps/*/tests/**/bin/** !apps/*/tests/**/obj/** !.claude/worktrees/** !worktrees/** !local-tmp/** !.memsearch/** !.commandcode/taste/** !docs/reference/security/frameworks/nist-sp-800-53-rev5.md !plans/done/** !archived/** !apps/ayokoding-cli/tests/testdata/courses/broken-sync/**
+Linting: 1 file(s)
+Summary: 0 error(s)

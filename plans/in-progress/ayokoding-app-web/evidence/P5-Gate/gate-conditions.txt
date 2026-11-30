@@ -1,0 +1,50 @@
+# Phase 5 Gate: the three gate conditions, against main at 2903d3b89 (origin/main, this worktree)
+# Worktree paths are written as <worktree>. The new app was built from this HEAD and run on 127.0.0.1:3102.
+
+## Jobs (HIPPO, run one at a time; exit codes are the job exit codes)
+
+1. Build, Nx cache on: `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:build`
+   exit 0 (build-exit.txt). Nx restored 2 of 2 tasks from its cache, so the binary was rebuilt in job 2.
+2. Build, Nx cache off: same job with `ayokoding-web:build --skip-nx-cache`
+   exit 0 (build-uncached-exit.txt, build-uncached.raw.txt). This is the binary the service job ran.
+3. Owned service, one job: `rtk ./hippo run --class service --resource-tier standard --disk-path . -- bash <script>`.
+   The script starts `apps/ayokoding-web/dist/ayokoding-web` with no flags (default configuration, real corpus),
+   polls `GET http://127.0.0.1:3102/en` for readiness (up to 60 seconds), runs the gap report and the sitemap probe,
+   stops the app, and checks port 3102. Job exit 0 (service-job-exit.txt, service-job.raw.txt).
+
+## (a) The gap report is empty
+
+Command (inside job 3): `go -C apps/ayokoding-web run ./cmd/parity gap-report --inventory apps/ayokoding-web-be-e2e/fixtures/www-url-inventory.json --base-url http://127.0.0.1:3102`
+Exit code: 0 (gap-report-exit.txt). Output: gap-report.txt; stderr: gap-report.stderr.txt (empty).
+Counts: pass 3290, redirect 1, fail 0. The 3291 table rows equal the 3291 inventory URLs.
+The one redirect row is `/` (308), which the inventory counts as a redirect and not a failure (P3-Inventory/inventory-decisions.md).
+Result: PASS (0 fail rows, no cause or unit group left open).
+
+## (b) The old app's code is untouched (amendment baseline 71c7ae840)
+
+Commands (exit codes in old-app-unchanged.txt):
+- `/usr/bin/git -C <worktree> diff --stat 71c7ae840 HEAD -- apps/ayokoding-www ':(exclude)apps/ayokoding-www/content'`: exit 0, output empty (no code change).
+- `/usr/bin/git -C <worktree> diff --stat 71c7ae840 HEAD -- apps/ayokoding-www/content`: exit 0, output empty (no content change either).
+- `/usr/bin/git -C <worktree> log --oneline 71c7ae840..HEAD -- apps/ayokoding-www`: exit 0, output empty (no commit since the baseline touched the old app).
+Result: PASS.
+
+## (c) The real-corpus sitemap is within protocol limits
+
+Command (inside job 3): `curl -sS -H 'Accept: application/xml' http://127.0.0.1:3102/sitemap.xml`, measured for `<url>`, `<loc>`, and bytes.
+Measurements (sitemap-limits.txt): HTTP 200, `application/xml; charset=utf-8`, 2725 `<url>` entries, 2725 `<loc>` entries, 569,267 bytes.
+Limits: at most 50,000 URLs (PASS); at most 52,428,800 bytes, 50 MiB (PASS); at most 50,000,000 bytes, 50 MB decimal (PASS).
+Result: PASS.
+
+## Owned-service stop
+
+After the app was stopped: `curl -sS http://127.0.0.1:3102/en` exit 7 (connection refused), and `lsof` shows 0 LISTEN lines on 3102.
+Result: port 3102 CLOSED (owned-port-state.txt).
+
+## Summary
+
+| Condition | Command | Exit code | Result |
+| --- | --- | --- | --- |
+| (a) gap report empty | gap-report | 0 | pass 3290, redirect 1, fail 0 |
+| (b) old app untouched | git diff/log vs 71c7ae840 | 0 each | empty |
+| (c) sitemap within limits | curl sitemap.xml | 0 | 2725 URLs, 569,267 bytes |
+| service stopped, port closed | curl after stop, lsof | 7; 0 lines | CLOSED |

@@ -10,7 +10,15 @@
         {{template "sidebar" .Sidebar}}
         <div class="content-column">
           <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
-            {{template "breadcrumb" .Crumbs}}
+            {{template "breadcrumb" .Crumbs}} {{if .Page.Course}}
+            <p data-progress-slot="storage-notice" class="h-5 text-sm text-muted-foreground">
+              <span data-progress-blocked hidden
+                >{{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab
+                ini ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this
+                tab.{{end}}</span
+              >
+            </p>
+            {{end}}
             <h1>{{.Page.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
             {{if .LastUpdated}}
@@ -30,10 +38,6 @@
                 {{.MarkLabel}}
               </button>
               <p data-progress-status role="status" aria-live="polite"></p>
-              <p data-progress-blocked hidden>
-                {{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab
-                ini ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this tab.{{end}}
-              </p>
             </div>
             {{end}} {{if or .Prev.URL .Next.URL .PathActive}}
             <nav aria-label="Page navigation" data-lesson-nav>

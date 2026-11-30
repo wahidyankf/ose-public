@@ -1,0 +1,36 @@
+
+> nx run ayokoding-web:"test:unit:browser"
+
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m<repository-path>/apps/ayokoding-web[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m78 passed[39m[22m[90m (78)[39m
+[2m   Start at [22m 05:04:10
+[2m   Duration [22m 511ms[2m (transform 64ms, setup 0ms, import 85ms, tests 85ms, environment 555ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+[32;1mAll files   [0m | [32;1m   99.5[0m | [32;1m   98.74[0m | [32;1m  99.06[0m | [32;1m    100[0m | [33;1m                 [0m 
+[32;1m copy.ts    [0m | [32;1m    100[0m | [32;1m     100[0m | [32;1m    100[0m | [32;1m    100[0m | [33;1m                 [0m 
+[32;1m progress.ts[0m | [32;1m  99.48[0m | [32;1m   98.72[0m | [32;1m  99.03[0m | [32;1m    100[0m | [33;1m728,759,816      [0m 
+-------------|---------|----------|---------|---------|-------------------
+ERROR: Coverage for branches (98.74%) does not meet global threshold (99%)
+Warning: command "vitest run --coverage" exited with non-zero status code
+
+
+ NX   Running target test:unit:browser for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:test:unit:browser
+
+Hint: run the command with --verbose for more details.
+
+EXIT=1

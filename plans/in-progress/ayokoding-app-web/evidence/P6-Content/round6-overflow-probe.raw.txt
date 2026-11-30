@@ -1,0 +1,60 @@
+PROBE /en/learn/courses/accounting-foundations/drilling/overview {
+ "limit": 375,
+ "scrollW": 385,
+ "out": [
+  "A lesson-nav-prev right=385 w=361 text=Previous:\n                Overview",
+  "A lesson-nav-primary right=383 w=359 text=Mark complete & continue →\n             "
+ ]
+}
+PROBE /id/learn/courses/accounting-foundations/drilling/overview {
+ "limit": 375,
+ "scrollW": 375,
+ "out": []
+}
+PROBE /id/belajar/perkenalan {
+ "limit": 375,
+ "scrollW": 375,
+ "out": []
+}
+  ✓  1 [specs-chromium] › tests/e2e/zz-overflow-probe.spec.ts:6:5 › zz overflow probe (2.6s)
+PROBE /en/learn/courses/accounting-foundations/drilling/overview {
+ "limit": 375,
+ "scrollW": 385,
+ "out": [
+  "A lesson-nav-prev right=385 w=361 text=Previous:\n                Overview",
+  "A lesson-nav-primary right=383 w=359 text=Mark complete & continue →\n             "
+ ]
+}
+PROBE /id/learn/courses/accounting-foundations/drilling/overview {
+ "limit": 375,
+ "scrollW": 375,
+ "out": []
+}
+PROBE /id/belajar/perkenalan {
+ "limit": 375,
+ "scrollW": 375,
+ "out": []
+}
+  ✓  2 [specs-firefox] › tests/e2e/zz-overflow-probe.spec.ts:6:5 › zz overflow probe (3.3s)
+PROBE /en/learn/courses/accounting-foundations/drilling/overview {
+ "limit": 375,
+ "scrollW": 385,
+ "out": [
+  "A lesson-nav-prev right=385 w=361 text=Previous:\n                Overview",
+  "A lesson-nav-primary right=383 w=359 text=Mark complete & continue →\n             "
+ ]
+}
+PROBE /id/learn/courses/accounting-foundations/drilling/overview {
+ "limit": 375,
+ "scrollW": 375,
+ "out": []
+}
+PROBE /id/belajar/perkenalan {
+ "limit": 375,
+ "scrollW": 375,
+ "out": []
+}
+  ✓  3 [specs-webkit] › tests/e2e/zz-overflow-probe.spec.ts:6:5 › zz overflow probe (2.9s)
+
+  3 passed (19.5s)
+EXIT=0

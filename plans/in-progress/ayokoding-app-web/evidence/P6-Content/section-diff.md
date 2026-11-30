@@ -4,36 +4,43 @@ Harness: `ayokoding-web-fe-e2e:test:e2e:design-parity`, `DESIGN_PARITY_MODE=base
 Class `section index`: `/en/learn/courses/accounting-foundations/drilling`, 6 rows (widths 375, 768, 1280 by light and
 dark).
 
-## Result: at or below RED at every width and theme; heights and structure still differ
+## Round 6 result (final head f56050b99, `final-design-parity-head/report.md`)
 
-| Stage (run file)                                    | Mean ratio | Regions |
-| --------------------------------------------------- | ---------: | ------: |
-| RED baseline (`red-baseline-report.md`)             |      0.367 |    2200 |
-| Section GREEN (`section-report.md`)                 |      0.240 |    2062 |
-| Final before this round (`final-report.md`)         |      0.243 |    2253 |
-| Head3, committed head 643a53bac (`head3-report.md`) |      0.236 |    1569 |
+| Width | Theme | RED ratio | Final ratio | RED regions | Final regions | Heights (old and new)   |
+| ----: | ----- | --------: | ----------: | ----------: | ------------: | ----------------------- |
+|   375 | light |     0.087 |       0.072 |         177 |           134 | same                    |
+|   375 | dark  |     0.077 |       0.062 |         185 |           139 | same                    |
+|   768 | light |     0.518 |       0.297 |         459 |           309 | 768x1530 and 768x1147   |
+|   768 | dark  |     0.518 |       0.295 |         460 |           303 | 768x1530 and 768x1147   |
+|  1280 | light |     0.502 |       0.339 |         457 |           304 | 1280x1530 and 1280x1055 |
+|  1280 | dark  |     0.503 |       0.338 |         462 |           302 | 1280x1530 and 1280x1055 |
 
-Head3 is the committed head after the lesson and breadcrumb fixes. Its section row ratios, RED to head3:
+Mean ratio: RED 0.367, final 0.234. Every row is at or below its RED value, which is the closure rule the exceptions file
+uses for P6C-05.
 
-| Width | Theme | RED ratio | Head3 ratio | RED regions | Head3 regions | Heights (head3)    |
-| ----: | ----- | --------: | ----------: | ----------: | ------------: | ------------------ |
-|   375 | light |     0.087 |       0.077 |         177 |           147 | same               |
-|   375 | dark  |     0.077 |       0.067 |         185 |           152 | same               |
-|   768 | light |     0.518 |       0.298 |         459 |           322 | 768x1530 and 1147  |
-|   768 | dark  |     0.518 |       0.296 |         460 |           316 | 768x1530 and 1147  |
-|  1280 | light |     0.502 |       0.339 |         457 |           317 | 1280x1530 and 1055 |
-|  1280 | dark  |     0.503 |       0.339 |         462 |           315 | 1280x1530 and 1055 |
+## What round 6 changed for this class
 
-All six rows are at or below RED. The 768 and 1280 rows fell by about 0.2 in ratio. Heights at 375 match the old app;
-heights at 768 and 1280 still differ (old sticky sidebar overflow, see `lesson-diff.md` cause 3).
+- The section body renders the generated child cards only when the authored body does not already link every child
+  (`sectionCards` in `section_cards.go`). The `/drilling` body links its children, so the generated `ul.cards` is no
+  longer rendered on this route, as in the old app.
+- The pixel ratio did not move because of that change: head3 at 768 and 1280 was 0.298 and 0.339, and the final head is
+  0.297 and 0.339. The card suppression is structural, and it is proved by the unit test
+  (`TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards`), the real-corpus integration scenario, and the e2e spec
+  `section-children.spec.ts` (each child linked once, 3 browsers). It is not a pixel result.
+- The last-updated line on a section page now uses the `.last-updated` rule (margin-top 2rem, the old `mt-8`). Its spacing is not measured separately; the geometry spec covers only the lesson page.
 
 ## Limits
 
 - Whole-page capture. The section change is not isolated from the sidebar and breadcrumb changes in this file.
-- The page is still above the noise floor (tolerance 1) in every row; "at or below RED" is the only claim made here.
+- The page is still above the noise floor (tolerance 1) at 768 and 1280. "At or below RED" is the only claim made here.
 
 ## Residual rows
 
 P6C-02 (heights at 768 and 1280, the old sidebar overflow) and P6C-03 (structure) in
-`evidence/P6-Harness/design-parity-exceptions.md`. P6C-05 (section ratio at 375 above RED) is closed by head3: 0.077
-light and 0.067 dark, against RED 0.087 and 0.077.
+`evidence/P6-Harness/design-parity-exceptions.md`. P6C-05 (section ratio above RED at 375 in earlier rounds) stays
+closed: round 6 is 0.072 light and 0.062 dark, against RED 0.087 and 0.077.
+
+## Earlier results
+
+Head3 (committed head 643a53bac, `head3-report.md`): 375 light 0.077, 768 light 0.298, 1280 light 0.339. The round-6 values
+above are the same to within 0.001 at 768 and 1280 and 0.005 at 375.

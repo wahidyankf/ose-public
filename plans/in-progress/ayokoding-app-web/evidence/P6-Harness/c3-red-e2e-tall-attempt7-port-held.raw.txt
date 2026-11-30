@@ -1,0 +1,28 @@
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web-fe-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts
+
+Error: http://localhost:3191/en is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
+
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

@@ -1,0 +1,52 @@
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+> nx run ayokoding-web-fe-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts
+
+<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/parity-tools.steps.ts:241
+And("the rows the two images share are identical", async ({
+^
+
+TypeError: And is not a function
+    at Object.<anonymous> [90m(<repo>/apps/ayokoding-web-fe-e2e/[39mtests/e2e/steps/parity-tools.steps.ts:226:1[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1854:14)[39m
+[90m    at Object.<anonymous> (node:internal/modules/cjs/loader:1985:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1577:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1379:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1600:12)[39m
+[90m    at require (node:internal/modules/helpers:153:16)[39m
+    at requireOrImport (<repo>/node_modules/[4mplaywright[24m/lib/common/index.js:1148:18)
+    at requireOrImport (<repo>/node_modules/[4mplaywright-bdd[24m/src/playwright/requireOrImport.ts:11:10)
+    at loadStepsFromFile (<repo>/node_modules/[4mplaywright-bdd[24m/src/steps/loader.ts:18:36)
+    at loadSteps (<repo>/node_modules/[4mplaywright-bdd[24m/src/steps/loader.ts:13:11)
+    at TestFilesGenerator.loadSteps (<repo>/node_modules/[4mplaywright-bdd[24m/src/generate/index.ts:73:5)
+    at async Promise.all (index 1)
+    at TestFilesGenerator.generate (<repo>/node_modules/[4mplaywright-bdd[24m/src/generate/index.ts:32:5)
+    at generateFilesForConfigs (<repo>/node_modules/[4mplaywright-bdd[24m/src/cli/commands/test.ts:67:3)
+    at Command.<anonymous> (<repo>/node_modules/[4mplaywright-bdd[24m/src/cli/commands/test.ts:38:5)
+
+Node.js v24.16.0
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

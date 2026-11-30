@@ -1,0 +1,9 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+(node:55432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.2s)
+
+  1 passed (12.7s)

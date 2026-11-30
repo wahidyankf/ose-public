@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:42639) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [bdd-fixture-firefox] › .features-gen/fe-fixture/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › A malformed path definition is left out and other paths still open @fixture (922ms)
+  ✓  2 [bdd-fixture-firefox] › .features-gen/fe-fixture/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An empty path category shows an intentional empty state @fixture (198ms)
+  ✓  3 [bdd-fixture-firefox] › .features-gen/fe-fixture/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:10:7 › Bilingual accessible shell › The locale switch preserves an available translated destination @fixture (1.0s)
+
+  3 passed (3.9s)

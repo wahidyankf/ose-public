@@ -1,0 +1,9 @@
+firefox goto1 200 etag "dn8g1vklimo8-7f4f9049bcfcb609" cc public, max-age=0, must-revalidate lm undefined inm1 undefined ims1 undefined
+firefox goto2 304 inm2 undefined ims2 undefined
+firefox new-context goto 200
+chromium goto1 200 etag "dn8g1vklimo8-7f4f9049bcfcb609" cc public, max-age=0, must-revalidate lm undefined inm1 undefined ims1 undefined
+chromium goto2 200 inm2 "dn8g1vklimo8-7f4f9049bcfcb609" ims2 undefined
+chromium new-context goto 200
+webkit goto1 200 etag "dn8g1vklimo8-7f4f9049bcfcb609" cc public, max-age=0, must-revalidate lm undefined inm1 undefined ims1 undefined
+webkit goto2 200 inm2 undefined ims2 undefined
+webkit new-context goto 200

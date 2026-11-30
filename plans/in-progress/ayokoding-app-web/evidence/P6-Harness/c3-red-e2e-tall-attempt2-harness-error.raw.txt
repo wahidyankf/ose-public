@@ -1,0 +1,50 @@
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web-fe-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts
+
+[2m[WebServer] [22mayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+Test has unknown parameter "testInfo".
+
+[90m   at [39m.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:21
+
+[0m [90m 19 |[39m   })[33m;[39m
+ [90m 20 |[39m
+[31m[1m>[22m[39m[90m 21 |[39m   test([32m'The pixel diff reports the region of a visible change and ignores noise under the tolerance'[39m[33m,[39m [36masync[39m ({ [33mGiven[39m[33m,[39m [33mWhen[39m[33m,[39m [33mThen[39m[33m,[39m [33mAnd[39m[33m,[39m page[33m,[39m testInfo }) [33m=>[39m { 
+ [90m    |[39m       [31m[1m^[22m[39m
+ [90m 22 |[39m     [36mawait[39m [33mGiven[39m([32m'a pair of screenshots in which one block differs'[39m[33m,[39m [36mnull[39m[33m,[39m { page[33m,[39m testInfo })[33m;[39m 
+ [90m 23 |[39m     [36mawait[39m [33mAnd[39m([32m'a second pair of screenshots in which the pixels differ by at most 3 per channel'[39m[33m,[39m [36mnull[39m[33m,[39m { page[33m,[39m testInfo })[33m;[39m 
+ [90m 24 |[39m     [36mawait[39m [33mWhen[39m([32m'the pixel diff command compares both pairs at a tolerance of 8'[39m)[33m;[39m [0m
+Test has unknown parameter "testInfo".
+
+[90m   at [39m.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:29
+
+[0m [90m 27 |[39m   })[33m;[39m
+ [90m 28 |[39m
+[31m[1m>[22m[39m[90m 29 |[39m   test([32m'A taller image is compared over the overlap and its extra height is reported as a region'[39m[33m,[39m [36masync[39m ({ [33mGiven[39m[33m,[39m [33mWhen[39m[33m,[39m [33mThen[39m[33m,[39m [33mAnd[39m[33m,[39m page[33m,[39m testInfo }) [33m=>[39m { 
+ [90m    |[39m       [31m[1m^[22m[39m
+ [90m 30 |[39m     [36mawait[39m [33mGiven[39m([32m'a pair of screenshots in which the second image is taller than the first by some rows'[39m[33m,[39m [36mnull[39m[33m,[39m { page[33m,[39m testInfo })[33m;[39m 
+ [90m 31 |[39m     [36mawait[39m [33mAnd[39m([32m'the rows the two images share are identical'[39m[33m,[39m [36mnull[39m[33m,[39m { page })[33m;[39m 
+ [90m 32 |[39m     [36mawait[39m [33mWhen[39m([32m'the pixel diff command compares the pair'[39m)[33m;[39m [0m
+
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

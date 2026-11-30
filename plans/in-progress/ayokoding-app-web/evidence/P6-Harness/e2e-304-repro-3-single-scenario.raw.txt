@@ -1,0 +1,48 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+(node:47246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.4s)
+
+
+  1) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order › Then page titles and links match their authored metadata 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:36
+
+      34 |
+      35 | Then("page titles and links match their authored metadata", async ({ page }) => {
+    > 36 |   expect(statusOf(page)).toBe(200);
+         |                          ^
+      37 |   for (const lesson of primaryCourse().pages) {
+      38 |     expect(bodyOf(page)).toContain(lesson.title);
+      39 |     expect(bodyOf(page)).toContain(lesson.route);
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:36:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:13:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order 

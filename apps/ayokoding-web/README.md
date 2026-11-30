@@ -59,12 +59,17 @@ owners; it runs no browser or server here.
   plan's P3-Inventory unit writes from the old www redirect modules.
 - `gap-report --inventory FILE --base-url URL` requests each inventory URL once, follows no redirect, and prints a
   markdown report. A 200 passes, a 308 is recorded and not followed, and any other status fails, grouped by cause.
+- `pixel-diff A.png B.png [--tolerance 0-255]` compares two PNG files of the same width and prints JSON with `ratio` (the
+  share of differing pixels), `extraHeight` (the rows the taller image adds below the shorter one, 0 for images of the
+  same height), and `regions` (the bounding box of each connected differing area). A pixel differs when a channel differs
+  by more than the tolerance (default 0). The rows both images share are compared; the extra rows count as differing and
+  appear as one full-width region. Images of different widths exit 2. The design-parity harness of the fe home calls it.
 
 ## Layout
 
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
-- `cmd/parity` — parity tools entry (`inventory`, `gap-report`); see above.
-- `internal/parity` — parity inventory and gap report logic; reads only through an injected host.
+- `cmd/parity` — parity tools entry (`inventory`, `gap-report`, `pixel-diff`); see above.
+- `internal/parity` — parity inventory, gap report, and pixel diff logic; reads only through an injected host.
 - `internal/web` — router, config, templates, fixture seed. `cache.go` is the one place that writes `Cache-Control` and
   `ETag`: pages and discovery documents revalidate with a strong validator and answer 304, fingerprinted assets (the
   `?v=` the layout links) are immutable for a year, permanent redirects are cached for an hour, and fragments, errors,

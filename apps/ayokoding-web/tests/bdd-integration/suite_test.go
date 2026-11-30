@@ -81,6 +81,7 @@ func TestContract(t *testing.T) {
 			registerToolsSteps(ctx, world)
 			registerLocaldevSteps(ctx, world)
 			registerParityToolsSteps(ctx, t)
+			registerPixelDiffSteps(ctx, t)
 		},
 		Options: &godog.Options{
 			Format: "pretty",

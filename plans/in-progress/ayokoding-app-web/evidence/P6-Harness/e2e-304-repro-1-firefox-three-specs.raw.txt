@@ -1,0 +1,601 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 36 tests using 1 worker
+
+(node:69824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.3s)
+(node:70338) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (987ms)
+  ✘   3 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.5s)
+(node:70944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (1.5s)
+(node:71484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   5 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (2.3s)
+(node:72216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   6 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (1.4s)
+(node:72720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (1.5s)
+  ✘   8 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (779ms)
+(node:73294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   9 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (2.3s)
+(node:74081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (1.9s)
+(node:74684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (2.0s)
+(node:75265) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (1.1s)
+  ✓  13 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (1.0s)
+  ✓  14 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.1s)
+  ✘  15 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (2.4s)
+(node:76803) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  16 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (2.3s)
+(node:77456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  17 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (2.1s)
+(node:78000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (1.3s)
+  ✓  19 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (278ms)
+  ✓  20 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (242ms)
+  ✓  21 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (210ms)
+  ✓  22 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (222ms)
+  ✓  23 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (199ms)
+  ✘  24 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (316ms)
+(node:78825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (1.3s)
+  ✓  26 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (515ms)
+  ✓  27 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (485ms)
+  ✓  28 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (254ms)
+  ✓  29 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (263ms)
+  ✓  30 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (311ms)
+  ✓  31 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (419ms)
+  ✓  32 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (247ms)
+  ✓  33 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (381ms)
+  ✓  34 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (924ms)
+  ✓  35 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (446ms)
+  ✘  36 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (278ms)
+
+
+  1) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order › Then page titles and links match their authored metadata 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:36
+
+      34 |
+      35 | Then("page titles and links match their authored metadata", async ({ page }) => {
+    > 36 |   expect(statusOf(page)).toBe(200);
+         |                          ^
+      37 |   for (const lesson of primaryCourse().pages) {
+      38 |     expect(bodyOf(page)).toContain(lesson.title);
+      39 |     expect(bodyOf(page)).toContain(lesson.route);
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:36:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:13:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-056d2-by-authored-title-and-order-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling › Then the authored table renders with the established article styling 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:85
+
+      83 |
+      84 | Then("the authored table renders with the established article styling", async ({ page }) => {
+    > 85 |   expect(statusOf(page)).toBe(200);
+         |                          ^
+      86 |   await expect(page.locator(".article-body table").first()).toBeVisible();
+      87 | });
+      88 |
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:85:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:27:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a249a-established-article-styling-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a249a-established-article-styling-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a249a-established-article-styling-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a249a-established-article-styling-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling › Then the authored "task list" renders with the established article styling 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:105
+
+      103 |
+      104 | Then("the authored {string} renders with the established article styling", async ({ page }, structure: string) => {
+    > 105 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      106 |   await expect(page.locator(".article-body").first()).toBeVisible();
+      107 |   if (structure === "task list") {
+      108 |     await expect(page.locator('.article-body input[type="checkbox"]').first()).toBeAttached();
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:105:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:35:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-e7365-established-article-styling-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-e7365-established-article-styling-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-e7365-established-article-styling-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-e7365-established-article-styling-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling › Then the authored "raw details" renders with the established article styling 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:105
+
+      103 |
+      104 | Then("the authored {string} renders with the established article styling", async ({ page }, structure: string) => {
+    > 105 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      106 |   await expect(page.locator(".article-body").first()).toBeVisible();
+      107 |   if (structure === "task list") {
+      108 |     await expect(page.locator('.article-body input[type="checkbox"]').first()).toBeAttached();
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:105:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:41:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0b071-established-article-styling-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-0b071-established-article-styling-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0b071-established-article-styling-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-0b071-established-article-styling-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline › Then the page has one title heading with a normalized body outline 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:128
+
+      126 |
+      127 | Then("the page has one title heading with a normalized body outline", async ({ page }) => {
+    > 128 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      129 |   // The title is the only h1: the lesson template emits it, and the body's headings are normalized below it.
+      130 |   await expect(page.locator(".article-body h1")).toHaveCount(1);
+      131 |   await expect(page.locator(".article-body h2").first()).toBeVisible();
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:128:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:49:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-af9fe-ding-and-an-ordered-outline-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-af9fe-ding-and-an-ordered-outline-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-af9fe-ding-and-an-ordered-outline-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-af9fe-ding-and-an-ordered-outline-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 › Then the "labeled admonition and authored body" is available to the reader 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:184
+
+      182 |
+      183 | Then("the {string} is available to the reader", async ({ page }, result: string) => {
+    > 184 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      185 |   const format = stateFor(page).shortcode;
+      186 |   if (format === "youtube") {
+      187 |     expect(bodyOf(page)).toContain(result);
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:184:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:63:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-76a8d-teractive-content-Example-1-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-76a8d-teractive-content-Example-1-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-76a8d-teractive-content-Example-1-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-76a8d-teractive-content-Example-1-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 › Then the "selected tab's authored panel" is available to the reader 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:184
+
+      182 |
+      183 | Then("the {string} is available to the reader", async ({ page }, result: string) => {
+    > 184 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      185 |   const format = stateFor(page).shortcode;
+      186 |   if (format === "youtube") {
+      187 |     expect(bodyOf(page)).toContain(result);
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:184:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:69:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0440a-teractive-content-Example-2-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-0440a-teractive-content-Example-2-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-0440a-teractive-content-Example-2-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-0440a-teractive-content-Example-2-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 › Then the "ordered numbered learning steps" is available to the reader 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:184
+
+      182 |
+      183 | Then("the {string} is available to the reader", async ({ page }, result: string) => {
+    > 184 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      185 |   const format = stateFor(page).shortcode;
+      186 |   if (format === "youtube") {
+      187 |     expect(bodyOf(page)).toContain(result);
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:184:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:75:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-800b2-teractive-content-Example-3-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-800b2-teractive-content-Example-3-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-800b2-teractive-content-Example-3-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-800b2-teractive-content-Example-3-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video › Then the "YouTube video" is available to the reader 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:184
+
+      182 |
+      183 | Then("the {string} is available to the reader", async ({ page }, result: string) => {
+    > 184 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      185 |   const format = stateFor(page).shortcode;
+      186 |   if (format === "youtube") {
+      187 |     expect(bodyOf(page)).toContain(result);
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:184:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:83:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-ebab0-ode-shows-an-embedded-video-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-ebab0-ode-shows-an-embedded-video-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-ebab0-ode-shows-an-embedded-video-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-ebab0-ode-shows-an-embedded-video-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 › Then the reader sees "inline mathematical notation" 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:324
+
+      322 |
+      323 | Then("the reader sees {string}", async ({ page }, result: string) => {
+    > 324 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      325 |   const selectors: Record<string, string> = {
+      326 |     "inline mathematical notation": ".math-inline .katex",
+      327 |     "display mathematical notation": ".math-display .katex",
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:324:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:110:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-c63c2--authored-meaning-Example-1-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-c63c2--authored-meaning-Example-1-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-c63c2--authored-meaning-Example-1-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-c63c2--authored-meaning-Example-1-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 › Then the reader sees "display mathematical notation" 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:324
+
+      322 |
+      323 | Then("the reader sees {string}", async ({ page }, result: string) => {
+    > 324 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      325 |   const selectors: Record<string, string> = {
+      326 |     "inline mathematical notation": ".math-inline .katex",
+      327 |     "display mathematical notation": ".math-display .katex",
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:324:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:117:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-29ae1--authored-meaning-Example-2-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-29ae1--authored-meaning-Example-2-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-29ae1--authored-meaning-Example-2-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-29ae1--authored-meaning-Example-2-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 › Then the reader sees "an accessible SVG diagram" 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/content.steps.ts:324
+
+      322 |
+      323 | Then("the reader sees {string}", async ({ page }, result: string) => {
+    > 324 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      325 |   const selectors: Record<string, string> = {
+      326 |     "inline mathematical notation": ".math-inline .katex",
+      327 |     "display mathematical notation": ".math-display .katex",
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:324:26)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:124:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-2f127--authored-meaning-Example-3-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-2f127--authored-meaning-Example-3-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-2f127--authored-meaning-Example-3-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-2f127--authored-meaning-Example-3-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course › Then the path does not place a required core prerequisite after its dependent course 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/courses.steps.ts:103
+
+      101 | Then("the path does not place a required core prerequisite after its dependent course", async ({ page }) => {
+      102 |   await gotoPage(page, `/en/learn/paths/${pathWhere().id}`);
+    > 103 |   expect(statusOf(page)).toBe(200);
+          |                          ^
+      104 | });
+      105 |
+      106 | Given("a course URL contains a path identifier that is missing or does not contain that course", async ({ page }) => {
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/courses.steps.ts:103:26)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:40:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-53ecd--after-its-dependent-course-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-53ecd--after-its-dependent-course-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-53ecd--after-its-dependent-course-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-53ecd--after-its-dependent-course-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported › When the reader opens the rewrite at port 3102 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+       at tests/e2e/steps/progress.steps.ts:59
+
+      57 | async function withOrigin(page: Page): Promise<void> {
+      58 |   await gotoPage(page, "/en");
+    > 59 |   expect(statusOf(page)).toBe(200);
+         |                          ^
+      60 | }
+      61 |
+      62 | Given("a reader has no saved progress", async ({ page }) => {
+        at withOrigin (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:59:26)
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:302:3)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:81:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b14fa-ite-address-is-not-imported-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-b14fa-ite-address-is-not-imported-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b14fa-ite-address-is-not-imported-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-b14fa-ite-address-is-not-imported-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14 failed
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported 
+  22 passed (1.0m)

@@ -1,0 +1,30 @@
+
+> nx run ayokoding-web-fe-e2e:typecheck
+
+> npx tsc --noEmit
+
+tests/e2e/steps/parity-tools.steps.ts(238,5): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(pageFunction: PageFunction<{ sources: string[]; rows: number; }, boolean>, arg: { sources: string[]; rows: number; }): Promise<boolean>', gave the following error.
+    Argument of type '({ sources: [firstSource, secondSource], rows }: { sources: [string, string]; rows: number; }) => Promise<boolean>' is not assignable to parameter of type 'PageFunction<{ sources: string[]; rows: number; }, boolean>'.
+      Type '({ sources: [firstSource, secondSource], rows }: { sources: [string, string]; rows: number; }) => Promise<boolean>' is not assignable to type '(arg: { sources: string[]; rows: number; }) => boolean | Promise<boolean>'.
+        Types of parameters '__0' and 'arg' are incompatible.
+          Type '{ sources: string[]; rows: number; }' is not assignable to type '{ sources: [string, string]; rows: number; }'.
+            Types of property 'sources' are incompatible.
+              Type 'string[]' is not assignable to type '[string, string]'.
+                Target requires 2 element(s) but source may have fewer.
+  Overload 2 of 2, '(pageFunction: PageFunction<void, boolean>, arg?: any): Promise<boolean>', gave the following error.
+    Argument of type '({ sources: [firstSource, secondSource], rows }: { sources: [string, string]; rows: number; }) => Promise<boolean>' is not assignable to parameter of type 'PageFunction<void, boolean>'.
+      Type '({ sources: [firstSource, secondSource], rows }: { sources: [string, string]; rows: number; }) => Promise<boolean>' is not assignable to type '(arg: void) => boolean | Promise<boolean>'.
+        Types of parameters '__0' and 'arg' are incompatible.
+          Type 'void' is not assignable to type '{ sources: [string, string]; rows: number; }'.
+Warning: command "npx tsc --noEmit" exited with non-zero status code
+
+
+ NX   Running target typecheck for project ayokoding-web-fe-e2e failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:typecheck
+
+Hint: run the command with --verbose for more details.
+

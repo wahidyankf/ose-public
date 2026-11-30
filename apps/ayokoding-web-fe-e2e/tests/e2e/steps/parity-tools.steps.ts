@@ -3,11 +3,11 @@
 // from the repository root, against checked-in fixtures and, for the gap
 // report, the real-corpus server that the Playwright webServer owns on 3191.
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createBdd } from "playwright-bdd";
-import { expect } from "@playwright/test";
+import { type Browser, expect, test } from "@playwright/test";
 
 const { Given, When, Then, After } = createBdd();
 
@@ -133,4 +133,175 @@ Then("the page that answers 404 is classified as failing and grouped under its c
 Then("no redirect is followed", async () => {
   const rows = (lastRun?.stdout ?? "").split("\n").filter((line) => line.startsWith("| /"));
   expect(rows).toHaveLength(2);
+});
+
+// Pixel-diff steps. The images are Playwright screenshots of tiny inline pages,
+// written into this test's output directory; the repository holds no image
+// files. The pixel-diff command reads them through the process boundary.
+type PixelPair = { before: string; after: string };
+type PixelBox = { x: number; y: number; width: number; height: number };
+type PixelReport = { ratio: number; extraHeight: number; regions: PixelBox[] };
+
+// The shorter image of the tall pair is this many rows; the taller adds the extra rows below.
+const sharedRows = 30;
+const extraRows = 6;
+const blockBox: PixelBox = { x: 8, y: 6, width: 12, height: 9 };
+
+let blockPair: PixelPair | undefined;
+let noisePair: PixelPair | undefined;
+let tallPair: PixelPair | undefined;
+let blockRun: CommandResult | undefined;
+let noiseRun: CommandResult | undefined;
+let tallRun: CommandResult | undefined;
+
+// screenshotPage renders the inline markup in a new context of exactly width by height CSS pixels at scale factor 1,
+// and saves a screenshot. The device presets differ in scale (WebKit's is 2), so the context sets it explicitly.
+async function screenshotPage(browser: Browser, file: string, width: number, height: number, markup: string) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  try {
+    const page = await context.newPage();
+    await page.setContent(
+      `<!doctype html><html><head><style>html,body{margin:0;padding:0;background:#fff}</style></head><body>${markup}</body></html>`,
+    );
+    await page.screenshot({ path: file, fullPage: false });
+  } finally {
+    await context.close();
+  }
+}
+
+// pixelOutputDir is this test's own output directory, created on first use.
+function pixelOutputDir(): string {
+  const dir = test.info().outputDir;
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+function pixelReportOf(run: CommandResult | undefined): PixelReport {
+  expect(run?.code, run?.stderr).toBe(0);
+  return JSON.parse(run?.stdout ?? "{}") as PixelReport;
+}
+
+Given("a pair of screenshots in which one block differs", async ({ browser }) => {
+  const dir = pixelOutputDir();
+  const before = path.join(dir, "block-a.png");
+  const after = path.join(dir, "block-b.png");
+  await screenshotPage(browser, before, 40, 30, "");
+  const { x, y, width, height } = blockBox;
+  await screenshotPage(
+    browser,
+    after,
+    40,
+    30,
+    `<div style="position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px;background:#000"></div>`,
+  );
+  blockPair = { before, after };
+});
+
+Given("a second pair of screenshots in which the pixels differ by at most 3 per channel", async ({ browser }) => {
+  const dir = pixelOutputDir();
+  const before = path.join(dir, "noise-a.png");
+  const after = path.join(dir, "noise-b.png");
+  await screenshotPage(browser, before, 40, 30, "");
+  // #fcfcfc is 252 in every channel: a difference of 3 from white, within the tolerance of 8.
+  await screenshotPage(
+    browser,
+    after,
+    40,
+    30,
+    `<div style="position:absolute;left:0;top:0;width:40px;height:30px;background:#fcfcfc"></div>`,
+  );
+  noisePair = { before, after };
+});
+
+When("the pixel diff command compares both pairs at a tolerance of 8", async () => {
+  expect(blockPair, "the block pair was written").toBeDefined();
+  expect(noisePair, "the noise pair was written").toBeDefined();
+  blockRun = await runParity([
+    "pixel-diff",
+    (blockPair as PixelPair).before,
+    (blockPair as PixelPair).after,
+    "--tolerance",
+    "8",
+  ]);
+  noiseRun = await runParity([
+    "pixel-diff",
+    (noisePair as PixelPair).before,
+    (noisePair as PixelPair).after,
+    "--tolerance",
+    "8",
+  ]);
+});
+
+Then("the first pair reports the bounding box of the differing block", async () => {
+  expect(pixelReportOf(blockRun).regions).toEqual([blockBox]);
+});
+
+Then("the second pair reports no differing region", async () => {
+  expect(pixelReportOf(noiseRun).regions).toEqual([]);
+});
+
+Given("a pair of screenshots in which the second image is taller than the first by some rows", async ({ browser }) => {
+  const dir = pixelOutputDir();
+  const before = path.join(dir, "tall-a.png");
+  const after = path.join(dir, "tall-b.png");
+  await screenshotPage(browser, before, 40, sharedRows, "");
+  await screenshotPage(
+    browser,
+    after,
+    40,
+    sharedRows + extraRows,
+    `<div style="position:absolute;left:0;top:${sharedRows}px;width:40px;height:${extraRows}px;background:#000"></div>`,
+  );
+  tallPair = { before, after };
+});
+
+// The browser decodes both PNG files on a canvas and compares the shared rows pixel by pixel.
+Given("the rows the two images share are identical", async ({ page }) => {
+  expect(tallPair, "the tall pair was written").toBeDefined();
+  const { before, after } = tallPair as PixelPair;
+  const source = (file: string) => `data:image/png;base64,${readFileSync(file).toString("base64")}`;
+  const sources: [string, string] = [source(before), source(after)];
+  const identical = await page.evaluate(
+    async ({ sources: [firstSource, secondSource], rows }: { sources: [string, string]; rows: number }) => {
+      const load = (src: string) =>
+        new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("an image did not decode"));
+          img.src = src;
+        });
+      const [first, second] = await Promise.all([load(firstSource), load(secondSource)]);
+      const pixels = (img: HTMLImageElement) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = rows;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("no 2d canvas context");
+        context.drawImage(img, 0, 0);
+        return context.getImageData(0, 0, img.width, rows).data;
+      };
+      const a = pixels(first);
+      const b = pixels(second);
+      return a.length === b.length && a.every((value, index) => value === b[index]);
+    },
+    { sources, rows: sharedRows },
+  );
+  expect(identical, "the shared rows of the two images are identical").toBe(true);
+});
+
+When("the pixel diff command compares the pair", async () => {
+  expect(tallPair, "the tall pair was written").toBeDefined();
+  const { before, after } = tallPair as PixelPair;
+  tallRun = await runParity(["pixel-diff", before, after, "--tolerance", "0"]);
+});
+
+Then("no differing region lies in the rows the two images share", async () => {
+  const report = pixelReportOf(tallRun);
+  expect(report.regions.filter((box) => box.y < sharedRows)).toEqual([]);
+});
+
+Then("the extra height of the taller image is reported as one full-width region", async () => {
+  const report = pixelReportOf(tallRun);
+  expect(report.extraHeight).toBe(extraRows);
+  expect(report.regions).toEqual([{ x: 0, y: sharedRows, width: 40, height: extraRows }]);
 });

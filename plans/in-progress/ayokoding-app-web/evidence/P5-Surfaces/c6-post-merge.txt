@@ -1,0 +1,33 @@
+# C6 post-merge verification: P5-Surfaces (PR #800)
+# read on 2026-11-30 with gh (read-only) and /usr/bin/git; no GitHub or git write was made
+
+$ gh pr view 800 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,baseRefName,mergedAt,mergeCommit
+number: 800
+state: MERGED
+title: feat(ayokoding-web): serve the locale landing, browse, and tools index
+branch: ayokoding-web-p5-surfaces -> main
+head (40-char): 560f44eba1123da9cb6796d49c3a67f2093a9055
+merged at: 2026-11-29T04:27:41Z
+merge commit: e94013ee17a9e70253f4de78478cd386daf1d1aa
+exit=0
+
+$ gh pr view 800 --json statusCheckRollup (conclusions)
+checks: 16; not SUCCESS: 0; Quality gate: SUCCESS
+exit=0
+
+$ gh pr view 800 --json body (section headings; cost/benefit, seam, proof, rollback wording)
+## Behaviour
+## Natural seam
+## Cost and benefit of new code
+## Proof
+## Decisions to review
+## Rollback
+seam=2 proof=2 rollback_or_revert=3 cost_and_benefit=1
+
+$ /usr/bin/git show --stat --format= e94013ee17a9e70253f4de78478cd386daf1d1aa (merge commit diff summary)
+e94013ee17a9e70253f4de78478cd386daf1d1aa feat(ayokoding-web): serve the locale landing, browse, and tools index (#800)
+ 62 files changed, 14776 insertions(+), 160 deletions(-)
+old-app paths changed by this merge (must be empty):
+exit=0
+
+Branch inventory: PR number and 40-character head SHA recorded in delivery.md Delivery Branch Inventory.

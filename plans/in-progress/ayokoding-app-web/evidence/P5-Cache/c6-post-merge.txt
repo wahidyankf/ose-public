@@ -1,0 +1,31 @@
+# C6 post-merge verification: P5-Cache (PR #802)
+# read on 2026-11-30 with gh (read-only) and /usr/bin/git; no GitHub or git write was made
+
+$ gh pr view 802 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,baseRefName,mergedAt,mergeCommit
+number: 802
+state: MERGED
+title: feat(ayokoding-web): cache pages, assets, and redirects by policy
+branch: ayokoding-web-p5-cache -> main
+head (40-char): 9183d5fd430c59de5813034c9a581a56e884af68
+merged at: 2026-11-29T10:30:25Z
+merge commit: a2d6d376b2b270a75e853b1ebe9793beac08f8fa
+exit=0
+
+$ gh pr view 802 --json statusCheckRollup (conclusions)
+checks: 16; not SUCCESS: 0; Quality gate: SUCCESS
+exit=0
+
+$ gh pr view 802 --json body (section headings; cost/benefit, seam, proof, rollback wording)
+## Summary
+## Cost and benefit
+## Verification
+## Process notes
+seam=0 proof=0 rollback_or_revert=0 cost_and_benefit=1
+
+$ /usr/bin/git show --stat --format= a2d6d376b2b270a75e853b1ebe9793beac08f8fa (merge commit diff summary)
+a2d6d376b2b270a75e853b1ebe9793beac08f8fa feat(ayokoding-web): cache pages, assets, and redirects by policy (#802)
+ 58 files changed, 9092 insertions(+), 115 deletions(-)
+old-app paths changed by this merge (must be empty):
+exit=0
+
+Branch inventory: PR number and 40-character head SHA recorded in delivery.md Delivery Branch Inventory.

@@ -67,3 +67,46 @@ new content further from the old content before the chrome existed. Round 6 reve
 P6C-01 (lesson ratio, now below RED at every width, residual at 768 and 1280), P6C-02 (heights; cause 3), P6C-03
 (structure), in `evidence/P6-Harness/design-parity-exceptions.md`. P6C-04 (article width) is closed: the article matches the
 old width at 375, 768, and 1280 (`fix-crumb-probe.raw.txt`).
+
+## Round 7 result (final head 219a477ea, `round7-head-final-design-parity/report.md`)
+
+Pixel ratio, light and dark. RED is `red-baseline-report.md`, round 6 is `final-design-parity-head/report.md`.
+
+| Width | Theme |   RED | Round 6 | Round 7 final |
+| ----: | ----- | ----: | ------: | ------------: |
+|   375 | light | 0.278 |   0.073 |         0.042 |
+|   768 | light | 0.317 |   0.296 |         0.295 |
+|  1280 | light | 0.361 |   0.344 |         0.343 |
+|   375 | dark  | 0.275 |   0.071 |         0.040 |
+|   768 | dark  | 0.315 |   0.295 |         0.293 |
+|  1280 | dark  | 0.360 |   0.343 |         0.343 |
+
+Every cell is at or below RED. The 375 ratio fell by 0.03 in each theme. The 375 document height now matches the old app
+(1356 against 1356; it was 1328 before round 7). The round-7 changes to the footer, the nested list margins, and the
+status margin were not isolated one by one, so their share of the 375 change is not measured.
+
+Heights, old against new (`round7-probe-height-2.raw.txt`, `round7-page-height-green-3.raw.txt`):
+
+| Width |  Old |  New | Note                                                                                 |
+| ----: | ---: | ---: | ------------------------------------------------------------------------------------ |
+|   375 | 1356 | 1356 | matches                                                                              |
+|   768 | 1530 | 1160 | old sidebar tree is not clipped; its tail runs 370px past the footer (see isolation) |
+|  1280 | 1530 | 1055 | same cause, 475px past the footer                                                    |
+
+Structure, before and after (landmark roles from the old and new DOM, `round7-probe-structure.raw.txt` and
+`round7-probe-structure-after.raw.txt`):
+
+- Before: the new page had two extra navigations before `main`: the locale switch (`nav[aria-label="locale"]`) and
+  the closed mobile panel (`nav` labelled Main menu). Labels were lowercase: `primary`, `table of contents`, `footer`.
+- After: the role sequence equals the old app's, `header, nav, main, aside, nav, nav, nav, nav, aside, nav, footer, nav`.
+  Labels are `Primary`, `Table of contents`, `Footer`. Heading levels were already identical and still are.
+- The harness Structure column for this class now reports focus-order differences only (21 old against 19 new at 375).
+  Focus is outside the landmark and heading scope of P6C-03.
+
+Isolation step for the 768 and 1280 residual (P6C-01), one step only: the largest measured mismatch is the height band
+below the footer, 370px at 768 and 475px at 1280. It is the old sidebar's unclipped tree (`nav` 1611px at 768, against a
+footer bottom of 1160). That band is the largest region the probes found. A pixel-level localisation of the diff was not
+run. Matching it would replicate the overflow, so it is recorded as a judgment for the coordinator, not fixed.
+
+Residual rows: P6C-01 (ratio, below RED everywhere), P6C-02 (sidebar sub-case, judgment), P6C-03 (focus order, outside
+scope). See `evidence/P6-Harness/design-parity-exceptions.md`.

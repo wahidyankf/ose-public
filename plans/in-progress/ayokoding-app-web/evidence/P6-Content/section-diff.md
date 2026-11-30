@@ -44,3 +44,23 @@ closed: round 6 is 0.072 light and 0.062 dark, against RED 0.087 and 0.077.
 
 Head3 (committed head 643a53bac, `head3-report.md`): 375 light 0.077, 768 light 0.298, 1280 light 0.339. The round-6 values
 above are the same to within 0.001 at 768 and 1280 and 0.005 at 375.
+
+## Round 7 result (final head 219a477ea, `round7-head-final-design-parity/report.md`)
+
+| Width | Theme |   RED | Round 6 | Round 7 final |
+| ----: | ----- | ----: | ------: | ------------: |
+|   375 | light | 0.087 |   0.072 |         0.043 |
+|   768 | light | 0.518 |   0.297 |         0.296 |
+|  1280 | light | 0.502 |   0.339 |         0.338 |
+|   375 | dark  | 0.077 |   0.062 |         0.034 |
+|   768 | dark  | 0.518 |   0.295 |         0.294 |
+|  1280 | dark  | 0.503 |   0.338 |         0.337 |
+
+Every cell is at or below RED. The 375 height matches the old app (800 against 800). At 768 and 1280 the old document is
+1530px and the new one is 1147 and 1055px. The cause is the same unclipped old sidebar tree as the lesson (see
+`lesson-diff.md`, round 7), so it is a judgment for the coordinator, not a fix.
+
+Structure, before and after: the section template had no table-of-contents column. The new page's landmark roles were
+`header, nav, nav, nav, main, aside, nav, nav, footer, nav`. Round 7 adds the empty `aside.toc-rail`, so the roles are
+now `header, nav, main, aside, nav, nav, aside, footer, nav`, equal to the old app's. The Structure column now shows
+focus-order differences only (16 old against 16 new at 375).

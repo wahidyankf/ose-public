@@ -365,6 +365,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
+		data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
 		s.render(writer, request, "section", data)
 		return
 	}
@@ -393,6 +394,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 		"Crumbs":      crumbs,
 	}
+	data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
 	s.render(writer, request, "lesson", data)
 }
 

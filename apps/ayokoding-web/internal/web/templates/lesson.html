@@ -13,7 +13,11 @@
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Page.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
-            {{if .Page.Course}}
+            {{if .LastUpdated}}
+            <p class="mt-8 text-sm text-muted-foreground">
+              {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}} {{.LastUpdated}}
+            </p>
+            {{end}} {{if .Page.Course}}
             <div data-progress-region data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
               <button
                 type="button"

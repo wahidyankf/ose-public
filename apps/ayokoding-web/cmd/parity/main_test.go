@@ -68,6 +68,11 @@ func TestMainReachesEachSubcommandThroughTheHost(t *testing.T) {
 			args:     []string{"gap-report", "--inventory", "inventory.json", "--base-url", "http://127.0.0.1:3102"},
 			wantRead: "/repo/inventory.json",
 		},
+		{
+			name:     "pixel-diff reads its first image through the host",
+			args:     []string{"pixel-diff", "before.png", "after.png", "--tolerance", "8"},
+			wantRead: "/repo/before.png",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -81,5 +86,14 @@ func TestMainReachesEachSubcommandThroughTheHost(t *testing.T) {
 				t.Fatalf("host reads = %q, want %q", read, tt.wantRead)
 			}
 		})
+	}
+}
+
+func TestMainExitsTwoForAPixelDiffWithOneImage(t *testing.T) {
+	var stderr bytes.Buffer
+	var read []string
+	code := runMain(t, []string{"pixel-diff", "before.png"}, repoHost(&stderr, &read))
+	if code != 2 {
+		t.Fatalf("exit %d for one image, want the usage code 2; stderr %q", code, stderr.String())
 	}
 }

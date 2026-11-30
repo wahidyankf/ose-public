@@ -137,6 +137,28 @@ describe("progress browser wiring", () => {
     expect(el("[data-course-count]").textContent).not.toBe("");
   });
 
+  it("fills the lesson context bar with the course-wide count and its meter", () => {
+    seedRecord(["accounting-foundations/learning", "other-course/overview"]);
+    render(
+      `<nav data-progress-slot="context-bar">` +
+        `<section data-course-progress data-course="accounting-foundations" data-total="2" ` +
+        `data-count-pattern="{done} of {total} pages done"><p data-course-count></p>` +
+        `<span><span data-course-fill style="width: 0%"></span></span></section></nav>`,
+    );
+    expect(el("[data-course-count]").textContent).toBe("1 of 2 pages done");
+    expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("50%");
+  });
+
+  it("marks the lesson complete from its primary action, as the old app does", () => {
+    render(
+      `<section data-progress-region>` +
+        `<a href="#" data-progress-control="lesson-primary" data-page="learn/hello-world">Mark complete</a>` +
+        `<p data-progress-status></p></section>`,
+    );
+    el<HTMLElement>("[data-progress-control='lesson-primary']").click();
+    expect(localStorage.getItem(PROGRESS_KEY)).toContain("learn/hello-world");
+  });
+
   it("gives tabbed content tab semantics with keyboard travel", () => {
     render(
       `<div data-tabs="Overview, Details"><div data-tab>A</div><div class="tab-panel">B</div></div>` +

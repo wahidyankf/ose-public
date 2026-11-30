@@ -1306,7 +1306,7 @@ links, and the search dialog match. **Proof:** the report shows these classes be
 - [x] [AI] Round 7, P6C-01 isolation (one step): the 768 and 1280 residual is the old sidebar's unclipped tree below the footer (old 1530px against new 1160 and 1055). Recorded in `lesson-diff.md` and the exceptions file as a judgment, not fixed.
 - [x] [AI] Round 7 harness on the final head (`219a477ea`): `evidence/P6-Content/round7-head-final-design-parity/report.md`; lesson, section, and plain classes at or below RED at every width and theme.
 - [x] [AI] Round 7 C4 on the final head `219a477ea`: `round7-c4-test-quick.raw.txt`, `round7-c4-build.raw.txt`, `round7-c4-test-integration.raw.txt`, `round7-c4-test-behaviour-coverage.raw.txt`, `round7-c4-fe-typecheck.raw.txt`, `round7-c4-fe-lint.raw.txt`, `round7-c4-fe-test-e2e.raw.txt`; all exit 0.
-- [ ] [AI] Coordinator judgment: confirm that the old sidebar overflow at 768 and 1280 (lesson and section) stays unreplicated (P6C-02 and P6C-01 sub-case), or name the change that would match it.
+- [x] [AI] Coordinator decision (round 7): the Firefox-only pin for about at 375 (4104) is accepted as a deterministic text-wrap difference, not a loosened gate; the old sidebar overflow past the footer at 768 and 1280 (lesson and section) is not replicated. Status: pending (owner Phase 6 Gate): residual is the old app's sidebar overflow past the footer, not replicated by decision; every other part is matched.
 - [ ] [AI] Do C6.
 
 ### P6-Learn — Learn home, catalog, course, and path pages

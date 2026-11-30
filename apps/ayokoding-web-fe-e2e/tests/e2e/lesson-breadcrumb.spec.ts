@@ -9,12 +9,12 @@ test("the lesson breadcrumb is one 20px row with no list margin", async ({ page 
   await gotoPage(page, primaryPage(0).route);
   const geometry = await page.locator("nav[data-breadcrumbs]").evaluate((nav) => {
     const list = nav.querySelector("ol");
-    const items = list ? Array.from(list.children) : [];
+    const first = list?.children[0];
     return {
       height: nav.getBoundingClientRect().height,
       listMarginTop: list ? getComputedStyle(list).marginTop : "missing",
       listMarginBottom: list ? getComputedStyle(list).marginBottom : "missing",
-      itemMarginTop: items.length > 0 ? getComputedStyle(items[0]).marginTop : "missing",
+      itemMarginTop: first ? getComputedStyle(first).marginTop : "missing",
     };
   });
   expect(geometry.listMarginTop).toBe("0px");

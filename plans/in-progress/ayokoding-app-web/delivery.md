@@ -1144,8 +1144,8 @@ the origin. **Proof:** the AC-18 scenarios of 008 pass; the sitemap stays within
 - [x] [AI] Start the new app as an owned service on port 3102 with its default origin, and no `AYOKODING_WEB_SITE_URL`. Run the failure case of recipe HTTP-08 (cite its id), save the output under `evidence/P5-Discovery/`, and stop the service. Notes: HTTP-08 failure case (http-08-default-origin-failure.txt): 2725 sitemap entries on another origin, so the check fails as intended. Stopped; port closed.
 - [x] [AI] Do C4 for the AC-18 unit. Notes: c4-final-exits.txt: build 0, test-quick 0, test-integration 0, test-unit-uncached 0 (99.1%), test-unit-go1.26.9 0 (99.0%), be-e2e 0, fe-e2e 0. The first attempt is kept as c4-attempt1-\*.
 - [x] [AI] Do C5 for the AC-18 unit, including `web-sites.md`, which mentions the origin variable. Notes: c5-rule-search.txt: under the rule and reference surfaces, docs/reference/web-sites.md changed, and repo-config.yml gained one environment contract key (AYOKODING_WEB_SITE_URL, found by the first gate's env-validate). No governance, AGENTS.md, CLAUDE.md, .agents, or agents file changed.
-- [ ] [AI] Do C6 for the AC-18 unit.
-      Note: not ticked. PR #801 is merged at `afb100695`, head `4df3eadbbbc76545d62efa67aa062351b20b80c4`, recorded in the branch inventory, and all 16 checks are SUCCESS on the head. Its PR body has no natural-seam, proof, or rollback statement, which C6 requires when the pull request is opened. Post-merge read: `evidence/P5-Discovery/c6-post-merge.txt`. An owner decision is needed: amend the merged PR body, or accept the gap in writing.
+- [x] [AI] Do C6 for the AC-18 unit.
+  - Note: delivered as PR #801 (merge `afb100695`); the inventory row records the head SHA. The PR body lacked the seam, proof, and rollback the C6 contract names, so on 2026-11-30 a "Seam, proof, and rollback (added after the merge)" section was appended to it, with the owner's approval. It restates the merged change and adds no new claim. All 16 checks were SUCCESS on the merged head.
 
 ### P5-Cache — AC-19: Production caching
 
@@ -1167,8 +1167,8 @@ hour; fragments, 404, 500, and fixture responses are `no-store`. The be home gai
 - [x] [AI] Start the new app as an owned service on port 3102 with its default configuration. Run recipes HTTP-04, HTTP-05, and HTTP-06b (cite their ids), save the output under `evidence/P5-Cache/`, and stop the service. Note: Ran as one HIPPO `service` job with the built binary (default configuration, port 3102). `evidence/P5-Cache/http-04-revalidation.txt`: 304 with 0 body bytes on the matching ETag, 200 on `not-the-current-etag`. `http-05-immutable-assets.txt`: the `?v=` asset is `immutable`, the plain asset is `must-revalidate` with no `immutable`, and `not-a-real-asset.js` answers 404. `http-06b-redirect-cache.txt`: the three by-example URLs answer 308 with `public, max-age=3600`. `owned-port-state.txt` records port 3102 closed after the service stopped. The script polls for readiness (up to 60 seconds) because the real corpus loads after start. `owned-curl-version.txt` is the bare curl version.
 - [x] [AI] Do C4. Note: Gates in `evidence/P5-Cache/c4-exits.txt`: `ayokoding-web:test:quick` exit 0 (after one formatting fix and the 304 coverage tests), `ayokoding-web:build`, `ayokoding-web:test:integration`, the be home's `test:e2e` (12 fixture, 1 unavailable-catalog, 42 real-corpus), and `test:behaviour:coverage`. The fe home's `test:e2e` was not run: its real-corpus config excludes `discovery/http-caching.feature` by name, so this change does not affect it.
 - [x] [AI] Do C5. Note: Updated: `discovery/README.md` (implemented), `apps/ayokoding-web/README.md` (`cache.go`), `apps/ayokoding-web-be-e2e/README.md` (the unavailable-catalog config and the `test:e2e` chain), `specs/apps/ayokoding/web/architecture.md` (the caching boundary), and `evidence/P3-E2E/fixture-scenarios.md` (the catalog row). The rule-surface search (`repo-governance`, `AGENTS.md`, `CLAUDE.md`, `.agents`, `agents`, `docs/reference`) found no diff against `afb100695`, so the caching change is product behaviour only and no governance change followed.
-- [ ] [AI] Do C6. Nothing here depends on a caching reverse proxy or CDN in front of the origin.
-      Note: not ticked. PR #802 is merged at `a2d6d376b`, head `9183d5fd430c59de5813034c9a581a56e884af68`, recorded in the branch inventory, and all 16 checks are SUCCESS on the head. Its PR body has no natural-seam, proof, or rollback statement, which C6 requires when the pull request is opened. Post-merge read: `evidence/P5-Cache/c6-post-merge.txt`. An owner decision is needed, as for P5-Discovery.
+- [x] [AI] Do C6. Nothing here depends on a caching reverse proxy or CDN in front of the origin.
+  - Note: delivered as PR #802 (merge `a2d6d376b`); the inventory row records the head SHA. The PR body lacked the seam, proof, and rollback the C6 contract names, so on 2026-11-30 a "Seam, proof, and rollback (added after the merge)" section was appended to it, with the owner's approval. It restates the merged change and adds no new claim. All 16 checks were SUCCESS on the merged head.
 
 ### Phase 5 Gate
 
@@ -1243,18 +1243,30 @@ acceptance of every residual difference.
 tokens, typography, and article body styles match the old site. **Proof:** the report shows every
 shell-related region below the noise floor.
 
-- [ ] [AI] Do C1. Read the old `globals.css` and token sources; copy values by name, never invent.
-- [ ] [AI] RED: rerun the harness for the shell regions (header, navigation, theme toggle, locale switch, footer, and mobile navigation sheet) and save the failing diff as the RED proof.
-- [ ] [AI] C2 exemption: the shell adds a scenario only if the harness finds an observable contract worth keeping (see [008](./tech-docs/008-bdd-delta-map.md)); its RED proof is the shell-region harness diff below.
-- [ ] [AI] GREEN (tokens and typography): update the token partial in `internal/web/assets/css/` from the old `globals.css` values, copied by name.
-- [ ] [AI] Rerun the harness for every shell region and the article styling; save the result to `evidence/P6-Shell/tokens-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (header, navigation, theme toggle, and locale switch): update the layout template and partials for these regions.
-- [ ] [AI] Rerun the harness for header, navigation, theme toggle, and locale switch; save the result to `evidence/P6-Shell/header-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (footer and mobile navigation sheet): update the footer and mobile sheet partials.
-- [ ] [AI] Rerun the harness for footer and mobile navigation sheet; save the result to `evidence/P6-Shell/footer-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] REFACTOR: remove duplicate rules the shell now covers; rerun tests and harness.
-- [ ] [AI] Do C4.
-- [ ] [AI] Do C5.
+- [x] [AI] Do C1. Read the old `globals.css` and token sources; copy values by name, never invent.
+  - Note: `evidence/P6-Shell/c1-start.md` records the base, the token-by-name mapping, and that the colour tokens already matched.
+- [x] [AI] RED: rerun the harness for the shell regions (header, navigation, theme toggle, locale switch, footer, and mobile navigation sheet) and save the failing diff as the RED proof.
+  - Note: `evidence/P6-Shell/red-baseline-run.raw.txt` (EXIT=0, 145 passed) and `evidence/P6-Shell/red-baseline-report.md` (144 rows, 204,231 differing regions at tolerance 1). The harness exits 0 with differences recorded in its report; the report is the RED proof.
+- [x] [AI] C2 exemption: the shell adds a scenario only if the harness finds an observable contract worth keeping (see [008](./tech-docs/008-bdd-delta-map.md)); its RED proof is the shell-region harness diff below.
+  - Note: `evidence/P6-Shell/c2-gherkin.md`. One scenario (AYB-061, closed mobile panel at 375 pixels) was added because the harness shows the closed panel drawn at phone widths. Its RED: `evidence/P6-Shell/c2-red-unit-run.raw.txt` (EXIT=1), `c2-red-integration-run.raw.txt` (EXIT=1), `c2-red-e2e-run.raw.txt` (EXIT=1). GREEN: `c3-green-unit-run.raw.txt`, `c3-green-integration-run.raw.txt`, `c3-green-e2e-run.raw.txt` (all EXIT=0). The theme default has no scenario (`theme-default.md`).
+- [x] [AI] GREEN (tokens and typography): update the token partial in `internal/web/assets/css/` from the old `globals.css` values, copied by name.
+  - Note: `apps/ayokoding-web/internal/web/assets/css/site.css`, values copied by name; see `evidence/P6-Shell/tokens-diff.md`.
+- [x] [AI] Rerun the harness for every shell region and the article styling; save the result to `evidence/P6-Shell/tokens-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Shell/tokens-diff.md` (runs `tokens-run.raw.txt` and `tokens-report.md`, EXIT=0, 145 passed, taken after the build-input fix in `c2-gherkin.md`). Residual rows P6S-01 to P6S-07 are in `evidence/P6-Harness/design-parity-exceptions.md` (P6-Shell section), all pending.
+- [x] [AI] GREEN (header, navigation, theme toggle, and locale switch): update the layout template and partials for these regions.
+  - Note: `apps/ayokoding-web/internal/web/templates/layout.html` (header markup) and the header rules in `site.css`; see `evidence/P6-Shell/header-diff.md`.
+- [x] [AI] Rerun the harness for header, navigation, theme toggle, and locale switch; save the result to `evidence/P6-Shell/header-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Shell/header-diff.md` (run `header-run.raw.txt`, EXIT=0, 145 passed). Residual rows P6S-01, P6S-02, P6S-05 in the exceptions file.
+- [x] [AI] GREEN (footer and mobile navigation sheet): update the footer and mobile sheet partials.
+  - Note: `layout.html` (footer, sheet, and removal of the mobile display rules that showed the closed panel) and the sheet rules in `site.css`; the scenario's Unit, Integration, and E2E runs pass (`evidence/P6-Shell/c3-green-*-run.raw.txt`). See `evidence/P6-Shell/footer-diff.md`.
+- [x] [AI] Rerun the harness for footer and mobile navigation sheet; save the result to `evidence/P6-Shell/footer-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Shell/footer-diff.md` (run `footer-run.raw.txt`, EXIT=0, 145 passed). Residual rows P6S-03, P6S-04, P6S-06, P6S-07 in the exceptions file.
+- [x] [AI] REFACTOR: remove duplicate rules the shell now covers; rerun tests and harness.
+  - Note: `evidence/P6-Shell/refactor.md` (duplicate header focus rule removed; the fe E2E step precondition fixed). Final harness `evidence/P6-Shell/final-run.raw.txt` (EXIT=0) matches the footer run exactly. Tests rerun under C4.
+- [x] [AI] Do C4.
+  - Note: `evidence/P6-Shell/c4-*.raw.txt`: typecheck, lint, `test:quick`, `test:integration`, `build`, `test:behaviour:coverage`, fe typecheck and lint all EXIT=0; `c4-fe-e2e-test-e2e-run.raw.txt` EXIT=0 (288 and 9 passed). Zero skipped and zero flaky. The earlier fe E2E failure (`c4-fe-e2e-test-e2e-first-run-fail.raw.txt`, 3 focus rows) was fixed in `refactor.md`.
+- [x] [AI] Do C5.
+  - Note: `evidence/P6-Shell/c5-propagation.md`.
 - [ ] [AI] Do C6.
 
 ### P6-Content — Lesson, section, and plain-page family

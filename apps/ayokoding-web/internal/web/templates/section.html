@@ -12,7 +12,7 @@
           <article class="article-body">
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Title}}</h1>
-            {{.BodyHTML}}
+            <div class="prose-body">{{.BodyHTML}}</div>
             <ul class="cards" data-content-tree>
               {{range .Cards}}
               <li>{{template "card" .}}</li>

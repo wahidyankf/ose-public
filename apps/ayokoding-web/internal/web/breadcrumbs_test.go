@@ -42,3 +42,25 @@ func TestBreadcrumbTrailIsLocalised(t *testing.T) {
 		t.Fatalf("trail = %+v, want %+v", got, want)
 	}
 }
+
+// TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage locks the path-context trail of a lesson opened with ?path=: the old
+// breadcrumb collapses to Home, Learn, the path title, and the current page (showCurrent, resolveEffectiveSegments).
+func TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage(t *testing.T) {
+	got := breadcrumbPathTrail("en", "backend-id", "Backend", "Hello World")
+	want := []crumb{
+		{Label: "Home", Href: "/en"},
+		{Label: "Learn", Href: "/en/browse", Middle: true},
+		{Label: "Backend", Href: "/en/learn/paths/backend-id", Middle: true},
+		{Label: "Hello World", Current: true},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("path trail = %+v, want %+v", got, want)
+	}
+}
+
+func TestBreadcrumbPathTrailIsLocalised(t *testing.T) {
+	got := breadcrumbPathTrail("id", "backend-id", "Backend", "Halo Dunia")
+	if got[0].Label != "Beranda" || got[1].Label != "Belajar" {
+		t.Fatalf("path trail labels = %q, %q, want Beranda, Belajar", got[0].Label, got[1].Label)
+	}
+}

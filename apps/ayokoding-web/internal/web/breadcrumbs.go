@@ -9,9 +9,30 @@ import (
 // crumb is one visible breadcrumb of a content page: its label, its href, and whether a phone collapses it (every
 // crumb between the first and the last is hidden below the sm breakpoint once the trail has more than three).
 type crumb struct {
-	Label  string
-	Href   string
-	Middle bool
+	Label   string
+	Href    string
+	Middle  bool
+	Current bool
+}
+
+// breadcrumbPathTrail is the trail of a lesson opened with a learning path in context (?path=). As the old app's
+// resolveEffectiveSegments does, it replaces Browse and the folders with Learn and the path title, and it keeps the
+// current page as the last crumb, rendered as a non-link (showCurrent). Learn is the locale's navLearn label.
+func breadcrumbPathTrail(locale, pathID, pathTitle, pageTitle string) []crumb {
+	home, learn := "Home", "Learn"
+	if locale == "id" {
+		home, learn = "Beranda", "Belajar"
+	}
+	trail := []crumb{
+		{Label: home, Href: "/" + locale},
+		{Label: learn, Href: "/" + locale + "/browse"},
+		{Label: pathTitle, Href: "/" + locale + "/learn/paths/" + pathID},
+		{Label: pageTitle, Current: true},
+	}
+	for index := 1; index < len(trail)-1; index++ {
+		trail[index].Middle = true
+	}
+	return trail
 }
 
 // breadcrumbTrail is the trail of a content page at slug, without the current page, which the title already shows.

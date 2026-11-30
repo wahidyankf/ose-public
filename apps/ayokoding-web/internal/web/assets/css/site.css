@@ -707,7 +707,22 @@ nav[data-breadcrumbs] svg {
   flex-shrink: 0;
 }
 
+/* The article's prose lists (article.article-body ol, li) carry margins, indents, and markers. The trail's own list and
+   items reset them with a higher specificity, so the trail stays one 20px row as the old breadcrumb is. */
+article.article-body nav[data-breadcrumbs] ol,
+article.article-body nav[data-breadcrumbs] li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 nav[data-breadcrumbs] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* The current page crumb of a path trail is a non-link: font-medium text-foreground, as the old crumb span. */
+nav[data-breadcrumbs] [aria-current="page"] {
+  font-weight: 500;
   color: var(--ayk-fg);
 }
 
@@ -785,17 +800,19 @@ article.article-body {
   box-sizing: border-box;
   /* px-6 py-8, and lg:px-8 from 64rem */
   padding: 2rem 1.5rem;
-  max-width: var(--ayk-reading);
+  /* The old article is flex-1 with no reading cap: its prose carries max-w-none (prose-neutral, max-w-none). */
+  max-width: none;
   font-size: 1rem;
   line-height: 1.75rem;
   color: var(--ayk-prose-body);
 }
 
-article.article-body > :first-child {
+/* The body is the prose wrapper (`div.prose-body`, the old `.prose` div): its first and last children drop the outer margin. */
+.prose-body > :first-child {
   margin-top: 0;
 }
 
-article.article-body > :last-child {
+.prose-body > :last-child {
   margin-bottom: 0;
 }
 
@@ -815,16 +832,20 @@ article.article-body h4 {
   scroll-margin-top: 5rem;
 }
 
+/* The page title is the old h1 class list: text-4xl font-extrabold tracking-tight mb-6. */
 article.article-body h1 {
   font-size: 2.25rem;
   line-height: 2.5rem;
-  margin: 0 0 0.8888889em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
 }
 
+/* prose h2: the typography plugin's default margin is 2em 0 1em. */
 article.article-body h2 {
   font-size: 1.5rem;
   line-height: 2rem;
-  margin: 3em 0 1em;
+  margin: 2em 0 1em;
 }
 
 article.article-body h3 {

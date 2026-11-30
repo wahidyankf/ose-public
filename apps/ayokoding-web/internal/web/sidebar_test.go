@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 )
 
 // sidebarStore is a locale with two top-level sections, a loose top-level page, and a nested course under learn.
@@ -13,6 +14,7 @@ func sidebarStore() *content.FakeStore {
 		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses/go-basics/setup", Title: "Setup", Course: "go-basics", Slug: "setup", Weight: 1},
+		{Locale: "en", Path: "learn/courses/accounting-basics", Title: "Accounting Basics", IsSection: true, Weight: 2},
 		{Locale: "en", Path: "learn/paths", Title: "Paths", IsSection: true, Weight: 2},
 		{Locale: "en", Path: "learn/paths/careers", Title: "Careers", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "tools", Title: "Tools", IsSection: true, Weight: 2},
@@ -20,8 +22,17 @@ func sidebarStore() *content.FakeStore {
 	})
 }
 
+// sidebarCourses assigns the courses of sidebarStore to their categories: go-basics to programming languages (the
+// second group of the old taxonomy) and accounting-basics to accounting (the thirteenth).
+func sidebarCourses() *coursepaths.FakeStore {
+	return coursepaths.NewFakeStore(nil, []coursepaths.Course{
+		{ID: "go-basics", Title: "Go Basics", Category: "programming-languages"},
+		{ID: "accounting-basics", Title: "Accounting Basics", Category: "accounting"},
+	}, nil)
+}
+
 func TestSidebarListsOnlyTheTopLevelSections(t *testing.T) {
-	items := sidebarTree(sidebarStore(), "en", "learn/courses/go-basics/setup")
+	items := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")
 	titles := []string{}
 	for _, item := range items {
 		titles = append(titles, item.Title)
@@ -32,7 +43,7 @@ func TestSidebarListsOnlyTheTopLevelSections(t *testing.T) {
 }
 
 func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
-	learn := sidebarTree(sidebarStore(), "en", "learn/courses/go-basics/setup")[0]
+	learn := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0]
 	if !learn.Open || learn.Current {
 		t.Fatalf("learn: open=%t current=%t, want an open ancestor that is not current", learn.Open, learn.Current)
 	}
@@ -40,10 +51,14 @@ func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
 		t.Fatal("learn is an ancestor, so its children must be listed")
 	}
 	courses := learn.Children[0]
-	if courses.Title != "Courses" || !courses.Open || len(courses.Children) != 1 {
-		t.Fatalf("courses = %+v, want an open ancestor with one listed child", courses)
+	if courses.Title != "Courses" || !courses.Open || len(courses.Children) != 2 {
+		t.Fatalf("courses = %+v, want an open ancestor listing its two category groups", courses)
 	}
-	goBasics := courses.Children[0]
+	programming := courses.Children[0]
+	if !programming.Group || !programming.Open || len(programming.Children) != 1 {
+		t.Fatalf("programming group = %+v, want an open group listing its one course", programming)
+	}
+	goBasics := programming.Children[0]
 	if !goBasics.Open || len(goBasics.Children) != 1 {
 		t.Fatalf("go basics = %+v, want an open ancestor listing its lesson", goBasics)
 	}
@@ -53,8 +68,36 @@ func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
 	}
 }
 
+// TestSidebarGroupsCoursesByCategory locks the old app's course groups (CourseCategoryGroups): one group per category in
+// the taxonomy's order, a group reports its course count, and only the group holding the current page lists its courses.
+func TestSidebarGroupsCoursesByCategory(t *testing.T) {
+	courses := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0].Children[0]
+	if len(courses.Children) != 2 {
+		t.Fatalf("courses groups = %d, want 2", len(courses.Children))
+	}
+	accounting := courses.Children[1]
+	if accounting.Title != "Accounting" || accounting.Count != 1 || accounting.Open || len(accounting.Children) != 0 {
+		t.Fatalf("accounting group = %+v, want a closed group of one course that lists nothing", accounting)
+	}
+	if programming := courses.Children[0]; programming.Title != "Programming languages" || programming.Count != 1 {
+		t.Fatalf("programming group = %+v, want the old label and its count", programming)
+	}
+}
+
+// TestSidebarCoursesWithoutACategoryFallIntoOtherCourses keeps a course with no known category visible, in the last group.
+func TestSidebarCoursesWithoutACategoryFallIntoOtherCourses(t *testing.T) {
+	uncategorised := coursepaths.NewFakeStore(nil, []coursepaths.Course{
+		{ID: "go-basics", Title: "Go Basics", Category: "fundamentals"},
+	}, nil)
+	courses := sidebarTree(sidebarStore(), uncategorised, "en", "learn/courses/go-basics/setup")[0].Children[0]
+	last := courses.Children[len(courses.Children)-1]
+	if last.Title != "Other courses" || last.Count != 2 {
+		t.Fatalf("last group = %+v, want Other courses holding the two courses with no known category", last)
+	}
+}
+
 func TestSidebarKeepsClosedBranchesFolded(t *testing.T) {
-	learn := sidebarTree(sidebarStore(), "en", "learn/courses/go-basics/setup")[0]
+	learn := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0]
 	var paths *sidebarItem
 	for index := range learn.Children {
 		if learn.Children[index].Title == "Paths" {
@@ -67,14 +110,14 @@ func TestSidebarKeepsClosedBranchesFolded(t *testing.T) {
 	if paths.Open || len(paths.Children) != 0 || !paths.HasChildren {
 		t.Fatalf("paths = %+v, want a closed branch that reports children without listing them", paths)
 	}
-	tools := sidebarTree(sidebarStore(), "en", "learn/courses/go-basics/setup")[1]
+	tools := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[1]
 	if tools.Open || tools.HasChildren {
 		t.Fatalf("tools = %+v, want a closed leaf section", tools)
 	}
 }
 
 func TestSidebarAnswersNoItemsForAnUnknownLocale(t *testing.T) {
-	if items := sidebarTree(sidebarStore(), "id", "learn"); len(items) != 0 {
+	if items := sidebarTree(sidebarStore(), sidebarCourses(), "id", "learn"); len(items) != 0 {
 		t.Fatalf("unknown locale items = %d, want none", len(items))
 	}
 }

@@ -362,7 +362,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 			"Title":    node.Title,
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
 			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
-			"Sidebar":  sidebarFor(s.deps.Content, locale, node, page.ResizeLabel),
+			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
 		s.render(writer, request, "section", data)
@@ -370,6 +370,10 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && node.Course != "" && s.deps.Paths.PathContains(pathID, node.Course)
+	crumbs := breadcrumbTrail(locale, node.Path)
+	if learningPath, ok := s.deps.Paths.Path(pathID); pathActive && ok {
+		crumbs = breadcrumbPathTrail(locale, pathID, learningPath.Title, node.Title)
+	}
 	prev, next := s.neighbors(locale, node, pathID, pathActive)
 	page := s.baseShell(locale, node.Title, node.Description, canonical)
 	data := map[string]any{
@@ -386,8 +390,8 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Next":        next,
 		"MarkLabel":   markLabel(locale, true),
 		"UnmarkLabel": markLabel(locale, false),
-		"Sidebar":     sidebarFor(s.deps.Content, locale, node, page.ResizeLabel),
-		"Crumbs":      breadcrumbTrail(locale, node.Path),
+		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":      crumbs,
 	}
 	s.render(writer, request, "lesson", data)
 }
@@ -638,6 +642,7 @@ func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request)
 		"Shell":   s.baseShell(locale, "Search", "Search", "/"+locale+"/search"),
 		"Results": results,
 		"Query":   query.Get("q"),
+		"Lang":    locale,
 	}
 	s.render(writer, request, "search-page", data)
 }

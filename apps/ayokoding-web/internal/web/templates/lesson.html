@@ -12,7 +12,8 @@
           <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Page.Title}}</h1>
-            {{.BodyHTML}} {{if .Page.Course}}
+            <div class="prose-body">{{.BodyHTML}}</div>
+            {{if .Page.Course}}
             <div data-progress-region data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
               <button
                 type="button"

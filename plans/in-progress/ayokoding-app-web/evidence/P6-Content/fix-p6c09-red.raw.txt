@@ -1,0 +1,11 @@
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale/english
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale/indonesian
+    search_fragment_test.go:180: empty state misses "Tidak ada hasil"
+--- FAIL: TestSearchFragmentEmptyStateFollowsLocale (0.00s)
+    --- PASS: TestSearchFragmentEmptyStateFollowsLocale/english (0.00s)
+    --- FAIL: TestSearchFragmentEmptyStateFollowsLocale/indonesian (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.444s
+FAIL
+EXIT=1

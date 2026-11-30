@@ -1,0 +1,9 @@
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale/english
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale/indonesian
+--- PASS: TestSearchFragmentEmptyStateFollowsLocale (0.01s)
+    --- PASS: TestSearchFragmentEmptyStateFollowsLocale/english (0.00s)
+    --- PASS: TestSearchFragmentEmptyStateFollowsLocale/indonesian (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.313s
+EXIT=0

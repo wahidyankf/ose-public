@@ -82,10 +82,10 @@
     </button>
     {{range .Rows}}
     <article class="calc-city-card">
-      <header class="calc-city-card-head">
+      <div class="calc-city-card-head">
         <a href="?tab=cost&city={{.CityID}}" class="calc-city-card-city">{{.CityName}}</a>
         {{if .HasCountry}}<span class="calc-city-card-country">{{.CountryName}}</span>{{end}}
-      </header>
+      </div>
       <dl class="calc-city-card-body">
         <div>
           <dt>{{$.T.colNet}}</dt>

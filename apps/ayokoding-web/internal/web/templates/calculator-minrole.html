@@ -88,12 +88,12 @@
     <p class="calc-divider" data-qualifying-divider-mobile>{{$.T.qualifyingDivider}}</p>
     {{end}}
     <article class="calc-city-card{{if .Dimmed}} calc-dimmed{{end}}">
-      <header class="calc-city-card-head">
+      <div class="calc-city-card-head">
         <span class="calc-city-card-city"
           >{{.RoleLabel}}{{if .Min}} <span class="calc-min-marker">{{$.T.minimumMarker}}</span>{{end}}</span
         >
         <span>{{.Track}}</span>
-      </header>
+      </div>
       <dl class="calc-city-card-body">
         <div>
           <dt>{{$.T.colCity}}</dt>

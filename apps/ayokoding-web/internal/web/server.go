@@ -844,8 +844,10 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusNotFound)
+	page := s.baseShell(locale, "Not found", "Missing page", "/"+locale)
 	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{
-		"Shell": s.baseShell(locale, "Not found", "Missing page", "/"+locale),
+		"Shell":   page,
+		"Sidebar": sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	})
 }
 

@@ -2518,3 +2518,58 @@ article.article-body .ayk-sr-only {
   line-height: 1.25rem;
   color: var(--ayk-muted-fg);
 }
+
+/* Not-found page (P6-Pages): the old (content) not-found page, app/[locale]/(content)/not-found.tsx, inside the content
+ * frame. Its column is flex-1 with px-4 py-16, its children are centred, the heading is text-2xl font-bold with mb-4,
+ * the sentence is mb-6 in the muted colour, and the action is a default Button (h-9, px-4, rounded-md, text-sm). The
+ * second link is the usable navigation the not-found contract keeps. */
+.not-found-body {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4rem 1rem;
+}
+
+.not-found-body h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.not-found-body > p {
+  margin: 0 0 1.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+.not-found-body nav[data-usable-nav] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.not-found-body nav[data-usable-nav] a:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.not-found-body nav[data-usable-nav] a:nth-child(2) {
+  font-size: 0.875rem;
+  color: var(--ayk-primary);
+  text-decoration: underline;
+}

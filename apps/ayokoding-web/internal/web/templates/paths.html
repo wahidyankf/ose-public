@@ -37,6 +37,7 @@
         <h1>{{.Title}}</h1>
         <p class="paths-intro">{{.Description}}</p>
         {{range .Sections}}{{template "paths-section" .}}{{end}}
+        <nav data-learning-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
         <a class="paths-browse" href="{{.BrowseHref}}">{{.BrowseLabel}} →</a>
       </div>
     </main>
@@ -54,6 +55,7 @@
       <div class="paths-page">
         <h1>{{.Title}}</h1>
         {{template "paths-section" .Section}}
+        <nav data-learning-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
       </div>
     </main>
     {{template "footer" .Shell}}

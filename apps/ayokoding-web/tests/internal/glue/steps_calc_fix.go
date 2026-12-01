@@ -244,9 +244,15 @@ func loadCalculatorSavingsFigures() (calculatorSavingsFigures, error) {
 
 // StepDisplayedCostsSavingsAnnualGrossTotalCompPercentMinimumRole is the edited Then of AYB-025: the existing cost, saving,
 // and minimum-role markers, then the savings-tab figures.
+// StepDisplayedCostsSavingsAnnualGrossTotalCompPercentMinimumRole checks the savings tab's figures, then reloads the
+// estimate page and checks its costs, savings, and minimum role. The estimate check reads the current body, so the
+// reload restores the page it was written for, and the reference-results step that follows reads that same page.
 func (w *World) StepDisplayedCostsSavingsAnnualGrossTotalCompPercentMinimumRole() error {
-	if err := w.StepDisplayedCostsSavingsMinimumQualifyingRoleMatchV(); err != nil {
+	if err := w.StepSavingsTabShowsAnnualGrossTotalCompPercent(); err != nil {
 		return err
 	}
-	return w.StepSavingsTabShowsAnnualGrossTotalCompPercent()
+	if err := w.get(calcVectorURL); err != nil {
+		return err
+	}
+	return w.StepDisplayedCostsSavingsMinimumQualifyingRoleMatchV()
 }

@@ -11,6 +11,10 @@ var formCopyKeys = []string{
 	"regionAsean", "regionJapan", "regionEurope", "regionNordics", "regionAmericas", "regionMena",
 	"regionAsia", "regionOceania", "regionAfrica", "labelAdults", "labelPreschoolKids", "labelSchoolKids",
 	"labelSchoolType", "optPublic", "optPrivate", "labelArea", "optCenter", "optRural",
+	"clearRegion", "regionAutoAdvisory", "labelBaselineSource", "optSavingsTarget", "optReferenceRole", "optMySalary",
+	"hintSavingsTarget", "hintReferenceRole", "hintMySalary", "labelMonthlySavingsTarget", "labelTargetCurrency",
+	"labelRefCity", "labelRefRole", "labelMyGrossMonthly", "labelSalaryInputCurrency", "labelMySalaryCity",
+	"labelDisplayCurrency", "sortBySavings",
 }
 
 // optionCopyKeys maps each closed option value that has copy to its copy key.

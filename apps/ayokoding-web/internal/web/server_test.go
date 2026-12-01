@@ -395,11 +395,18 @@ func TestToolFilterFormsUseSelectsWithReset(t *testing.T) {
 	}
 	for _, marker := range []string{
 		`<select name="tab"`, `<select name="region"`, `<select name="country"`, `<select name="city"`,
-		`<select name="adults"`, `<select name="baseline"`, `<option value="singapore"  selected`,
+		`<select name="adults"`, `<option value="singapore"  selected`,
 		`data-filter-reset`, `href="/en/tools/cost-of-living-calculator"`,
 	} {
 		if !strings.Contains(calculator.Body.String(), marker) {
 			t.Fatalf("calculator input form misses %q", marker)
+		}
+	}
+	// The minimum-role tab uses the segmented baseline control (radio buttons), not a select (P6P-11).
+	minRole := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&city=singapore")
+	for _, marker := range []string{`role="radiogroup"`, `name="baseline"`, `data-baseline-source-hint`} {
+		if !strings.Contains(minRole.Body.String(), marker) {
+			t.Fatalf("minimum-role baseline control misses %q", marker)
 		}
 	}
 }

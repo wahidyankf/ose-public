@@ -835,7 +835,8 @@ func (s *Server) handleCalculatorFragment(writer http.ResponseWriter, request *h
 	}
 	query := request.URL.Query()
 	query.Del("locale")
-	fragment := calculator.DecodeFragment(query, s.deps.Calculator, s.deps.Matrix, locale)
+	// htmx names the control that sent the request, so a country change and a region change decode differently.
+	fragment := calculator.DecodeFragmentFor(query, s.deps.Calculator, s.deps.Matrix, locale, request.Header.Get("HX-Trigger-Name"))
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/cost-of-living-calculator", fragment.Encoded, fragment.Invalid))

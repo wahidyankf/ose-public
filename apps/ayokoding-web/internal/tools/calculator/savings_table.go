@@ -3,8 +3,9 @@ package calculator
 // Savings tab: one row per scoped city for the entered monthly gross. Net, essentials,
 // and both savings figures come from SavingsRowFor, and the non-salary comp column comes
 // from RoleNonSalaryCompUSD for the reference role. Rows sort by essential savings, highest
-// first. The annual gross and total comp columns and the percent-of-net shares need
-// computation the Go package does not have, so the view leaves them out (see P6P rows).
+// first, or lowest first when the sort field is asc (ApplySavingsSort). The annual gross line,
+// the total comp column (AnnualGross plus the non-salary comp, TotalComp), and the percent of
+// net beside each savings figure (PercentOfNet) follow the old savings tab.
 
 // referenceRole is the role whose non-salary comp the savings tab shows.
 const referenceRole = "senior_swe"
@@ -22,6 +23,9 @@ type SavingsRowView struct {
 	EssentialSavings string
 	AfterLifestyle   string
 	NonSalary        string
+	TotalComp        string
+	EssentialPct     string
+	AfterPct         string
 	SavingsNegative  bool
 	AfterNegative    bool
 	NetRaw           string
@@ -29,29 +33,38 @@ type SavingsRowView struct {
 	SavingsRaw       string
 	AfterRaw         string
 	NonSalaryRaw     string
+	TotalCompRaw     string
 	Currency         string
 }
 
 // SavingsTable is the savings tab with its copy and rows. Empty is true until a salary is entered.
+// AnnualGross is the annual gross line's figure, Ascending the sort direction shown, and ToggleQuery the
+// encoded state that flips the sort (the savings header and the phone sort button request it).
 type SavingsTable struct {
-	Empty bool
-	Rows  []SavingsRowView
-	T     map[string]string
+	Empty       bool
+	Locale      string
+	Rows        []SavingsRowView
+	T           map[string]string
+	AnnualGross string
+	Ascending   bool
+	ToggleQuery string
 }
 
 // savingsCopyKeys are the savings tab's copy keys, copied into the view for the template.
 var savingsCopyKeys = []string{
 	"colCountry", "colCity", "colNet", "colEssentials", "colSavingsEssential", "colSavingsLifestyle",
-	"colNonSalaryComp", "subNationalIndicator", "savingsEmptyStateMessage", "nonSalaryCompNote",
+	"colNonSalaryComp", "colTotalComp", "subNationalIndicator", "savingsEmptyStateMessage", "nonSalaryCompNote",
+	"annualGrossLabel", "sortBySavings",
 }
 
 // BuildSavingsTable computes the savings rows for the scoped cities. A city whose currency
 // has no FX rate has no savings row, so it is left out rather than shown with a wrong figure.
 func BuildSavingsTable(dataset Dataset, cities []City, matrix RoleMatrix, gross float64, household Household, schoolType, area, locale string) SavingsTable {
-	table := SavingsTable{T: savingsCopy(locale), Empty: gross <= 0}
+	table := SavingsTable{T: savingsCopy(locale), Locale: locale, Empty: gross <= 0}
 	if table.Empty {
 		return table
 	}
+	table.AnnualGross = FmtCurrencyTrailing(AnnualGross(gross), "USD")
 	rows := make([]SavingsRow, 0, len(cities))
 	for index := range cities {
 		city := &cities[index]
@@ -96,6 +109,7 @@ func savingsRowView(dataset Dataset, city *City, row SavingsRow, matrix RoleMatr
 	}
 	rate := usdRate(dataset.Fx, city.Currency)
 	nonSalary := RoleNonSalaryCompUSD(dataset.Fx, matrix, city, referenceRole)
+	totalComp := TotalComp(AnnualGross(row.GrossMonthlyUSD), nonSalary)
 	view := SavingsRowView{
 		CityID:          city.ID,
 		CityName:        localizedName(city.Name, locale),
@@ -110,6 +124,9 @@ func savingsRowView(dataset Dataset, city *City, row SavingsRow, matrix RoleMatr
 		SavingsRaw:      formatRaw(row.EssentialSavings),
 		AfterRaw:        formatRaw(row.AfterLifestyleSavings),
 		NonSalaryRaw:    formatRaw(nonSalary),
+		TotalCompRaw:    formatRaw(totalComp),
+		EssentialPct:    "(" + PercentOfNet(row.EssentialSavings, row.NetUSD) + ")",
+		AfterPct:        "(" + PercentOfNet(row.AfterLifestyleSavings, row.NetUSD) + ")",
 	}
 	if hasCountry {
 		view.CountryName = localizedName(country.Name, locale)
@@ -120,7 +137,20 @@ func savingsRowView(dataset Dataset, city *City, row SavingsRow, matrix RoleMatr
 	view.EssentialSavings = money(row.EssentialSavings)
 	view.AfterLifestyle = money(row.AfterLifestyleSavings)
 	view.NonSalary = money(nonSalary)
+	view.TotalComp = money(totalComp)
 	return view
+}
+
+// ApplySavingsSort orders the savings rows for the sort direction. The rows arrive highest essential savings first; an
+// ascending table reverses them, and the table records the direction it shows.
+func ApplySavingsSort(table *SavingsTable, ascending bool) {
+	table.Ascending = ascending
+	if !ascending {
+		return
+	}
+	for left, right := 0, len(table.Rows)-1; left < right; left, right = left+1, right-1 {
+		table.Rows[left], table.Rows[right] = table.Rows[right], table.Rows[left]
+	}
 }
 
 // savingsCopy copies the savings tab's copy keys for the locale.

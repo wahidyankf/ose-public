@@ -303,6 +303,7 @@ func composeCourse(fsys fs.FS, locale, id string) (coursepaths.Course, bool) {
 	if !ok {
 		return coursepaths.Course{}, false
 	}
+	hours, _ := frontHours(meta["estimatedHours"])
 	return coursepaths.Course{
 		ID:            id,
 		Title:         strings.TrimSpace(title),
@@ -310,6 +311,7 @@ func composeCourse(fsys fs.FS, locale, id string) (coursepaths.Course, bool) {
 		Category:      strings.TrimSpace(firstString(meta["category"])),
 		Format:        strings.TrimSpace(firstString(meta["format"])),
 		Effort:        frontEffort(meta["estimatedHours"]),
+		Hours:         hours,
 		Prerequisites: prerequisites,
 		Outline:       strings.TrimSpace(firstString(meta["status"])) == "outline",
 	}, true
@@ -341,24 +343,33 @@ func firstString(value any) string {
 	return text
 }
 
+// frontHours reads the estimated-hours manifest field as a number. A number or
+// a numeric string reports its value and true; anything else reports false,
+// which means no estimate.
+func frontHours(value any) (float64, bool) {
+	switch number := value.(type) {
+	case int:
+		return float64(number), true
+	case float64:
+		return number, true
+	case string:
+		parsed, err := strconv.ParseFloat(strings.TrimSpace(number), 64)
+		if err != nil {
+			return 0, false
+		}
+		return parsed, true
+	default:
+		return 0, false
+	}
+}
+
 // frontEffort renders the estimated-hours manifest field. Whole hours keep
 // their integer label; fractional hours keep one compact decimal so a "4.5"
 // estimate never becomes a misleading finite "4 hours" or an empty label.
 // Non-numeric values yield no estimate.
 func frontEffort(value any) string {
-	var hours float64
-	switch number := value.(type) {
-	case int:
-		hours = float64(number)
-	case float64:
-		hours = number
-	case string:
-		parsed, err := strconv.ParseFloat(strings.TrimSpace(number), 64)
-		if err != nil {
-			return ""
-		}
-		hours = parsed
-	default:
+	hours, ok := frontHours(value)
+	if !ok {
 		return ""
 	}
 	return strconv.FormatFloat(hours, 'f', -1, 64) + " hours"

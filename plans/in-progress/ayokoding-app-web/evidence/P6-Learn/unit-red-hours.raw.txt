@@ -1,0 +1,8 @@
+=== RUN   TestComposeCoursesKeepsTheEstimateAsHours
+    seed_hours_test.go:18: go-basics hours = 0, want 19
+    seed_hours_test.go:21: minimal hours = 0, want 6 from the quoted estimate
+--- FAIL: TestComposeCoursesKeepsTheEstimateAsHours (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.308s
+FAIL
+EXIT=1

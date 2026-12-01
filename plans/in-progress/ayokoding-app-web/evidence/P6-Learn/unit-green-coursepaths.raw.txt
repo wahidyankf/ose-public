@@ -1,0 +1,7 @@
+=== RUN   TestLoadFSKeepsTheFieldsTheLearnPagesShow
+--- PASS: TestLoadFSKeepsTheFieldsTheLearnPagesShow (0.00s)
+=== RUN   TestLoadFSLeavesArcEmptyOutsideCareers
+--- PASS: TestLoadFSLeavesArcEmptyOutsideCareers (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	0.357s
+EXIT=0

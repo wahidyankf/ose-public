@@ -1,0 +1,15 @@
+# github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths_test [github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths.test]
+internal/coursepaths/learn_fields_test.go:34:10: path.Description undefined (type coursepaths.LearningPath has no field or method Description)
+internal/coursepaths/learn_fields_test.go:35:37: path.Description undefined (type coursepaths.LearningPath has no field or method Description)
+internal/coursepaths/learn_fields_test.go:37:10: path.Arc undefined (type coursepaths.LearningPath has no field or method Arc)
+internal/coursepaths/learn_fields_test.go:38:56: path.Arc undefined (type coursepaths.LearningPath has no field or method Arc)
+internal/coursepaths/learn_fields_test.go:40:70: path.Goals undefined (type coursepaths.LearningPath has no field or method Goals)
+internal/coursepaths/learn_fields_test.go:41:40: path.Goals undefined (type coursepaths.LearningPath has no field or method Goals)
+internal/coursepaths/learn_fields_test.go:43:45: path.Phases[0].Kind undefined (type coursepaths.Phase has no field or method Kind)
+internal/coursepaths/learn_fields_test.go:43:78: path.Phases[1].Kind undefined (type coursepaths.Phase has no field or method Kind)
+internal/coursepaths/learn_fields_test.go:65:10: path.Arc undefined (type coursepaths.LearningPath has no field or method Arc)
+internal/coursepaths/learn_fields_test.go:66:41: path.Arc undefined (type coursepaths.LearningPath has no field or method Arc)
+internal/coursepaths/learn_fields_test.go:66:41: too many errors
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths [build failed]
+FAIL
+EXIT=1

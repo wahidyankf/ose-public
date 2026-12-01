@@ -55,6 +55,9 @@ type FragmentData struct {
 	// ShowSavings marks the savings tab, whose table follows the estimate.
 	ShowSavings  bool
 	SavingsTable SavingsTable
+	// ShowMinRole marks the minimum-role tab, whose results follow the inputs.
+	ShowMinRole  bool
+	MinRoleTable MinRoleTable
 }
 
 // Option is one closed-vocabulary select choice: the codec value and its
@@ -202,6 +205,10 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 		} else {
 			fragment.Hidden++
 		}
+	}
+	fragment.ShowMinRole = state.Tab == "min-role"
+	if fragment.ShowMinRole {
+		fragment.MinRoleTable = BuildMinRoleTable(state, matrix, dataset.Fx, entries, ready, baseline, locale)
 	}
 	if ready {
 		minRank := MinimumQualifyingRank(entries)

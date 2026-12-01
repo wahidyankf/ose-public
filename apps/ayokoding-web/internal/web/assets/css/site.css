@@ -3338,3 +3338,38 @@ article.article-body .ayk-sr-only {
   margin-left: 0.25rem;
   font-size: 0.75rem;
 }
+
+/* Calculator: minimum-role tab. */
+.calc-minrole-empty {
+  margin: 1rem 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-divider {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-dimmed {
+  opacity: 0.5;
+}
+
+.calc-min-marker {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.calc-confidence {
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-money-local {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}

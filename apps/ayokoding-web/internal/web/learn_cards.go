@@ -144,7 +144,7 @@ func (s *Server) learnGoal(id bool, goals []string) string {
 // learnArcs groups the careers paths by arc, in path order, and titles each arc from its content page. A careers
 // path whose ID names no arc still lists, in a group with no heading, so no careers path disappears from the Learn home.
 func (s *Server) learnArcs(locale string) []learnArc {
-	var arcs []learnArc
+	arcs := []learnArc{}
 	position := map[string]int{}
 	for _, path := range s.deps.Paths.Paths() {
 		if path.Category != "careers" {

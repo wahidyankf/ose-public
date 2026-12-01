@@ -33,6 +33,14 @@ stops startup before the listener opens, and the server never falls back to the 
 The canned fixture is served only when one is selected, with `--fixture parity` (or `unavailable-catalog`) or with
 `AYOKODING_WEB_FIXTURE`. It is for owned tests and authoring. Drafts stay hidden unless `AYOKODING_WEB_SHOW_DRAFTS=true`.
 
+## Last-updated date
+
+The lesson and section last-updated line shows the calendar date of the reader's browser time zone, in the old app's
+long-date format (`en-US` for English, `id-ID` for Indonesian). The server writes the publication instant in RFC 3339 UTC
+as the `datetime` of a `<time>` element, and the UTC calendar date of that instant as its text. The small script
+`assets/js/last-updated.ts` rewrites that text to the reader's zone. A reader without JavaScript sees the UTC date. This
+is owner decision D25: a date near a UTC day boundary can show a neighbouring day to a reader in another time zone.
+
 ## Targets (from the worktree root)
 
 ```bash
@@ -84,7 +92,7 @@ owners; it runs no browser or server here.
   pages in each locale; `search.go` answers the queries.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.
 - `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.
-- `assets/js` — browser progress stubs (Vitest wiring lands in P2).
+- `assets/js` — browser progress, copy, and last-updated scripts, each unit-tested under Vitest (`test:unit:browser`).
 
 ## Corpus wording debt
 

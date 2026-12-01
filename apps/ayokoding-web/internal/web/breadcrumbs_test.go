@@ -64,3 +64,16 @@ func TestBreadcrumbPathTrailIsLocalised(t *testing.T) {
 		t.Fatalf("path trail labels = %q, %q, want Beranda, Belajar", got[0].Label, got[1].Label)
 	}
 }
+
+func TestBreadcrumbTrailSkipsEmptyFolders(t *testing.T) {
+	got := breadcrumbTrail("en", "learn//setup/page")
+	want := []crumb{
+		{Label: "Home", Href: "/en"},
+		{Label: "Browse", Href: "/en/browse", Middle: true},
+		{Label: "Learn", Href: "/en/learn", Middle: true},
+		{Label: "Setup", Href: "/en/learn//setup"},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("trail = %+v, want %+v", got, want)
+	}
+}

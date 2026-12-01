@@ -58,3 +58,15 @@ func TestRenderPageIndentedDelimiterIsCodeNotMath(t *testing.T) {
 		t.Fatalf("an indented delimiter must stay code, not math: %q", body)
 	}
 }
+
+func TestRenderPageMathNeedsAtLeastThreeCharactersOfLine(t *testing.T) {
+	if body := content.RenderPage("Tail $a", lessonContext).HTML; strings.Contains(body, "math-") {
+		t.Fatalf("a dollar with no closer on its line was read as math: %q", body)
+	}
+}
+
+func TestRenderPageMathCloserFollowedByADigitStaysText(t *testing.T) {
+	if body := content.RenderPage("Pay $a$5 now.\n", lessonContext).HTML; strings.Contains(body, "math-") {
+		t.Fatalf("a closing dollar before a digit was read as math: %q", body)
+	}
+}

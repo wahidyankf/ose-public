@@ -121,3 +121,18 @@ func TestSidebarAnswersNoItemsForAnUnknownLocale(t *testing.T) {
 		t.Fatalf("unknown locale items = %d, want none", len(items))
 	}
 }
+
+func TestLocalisedLabelFollowsTheLocale(t *testing.T) {
+	if got := localisedLabel("id", "Other courses", "Kursus lainnya"); got != "Kursus lainnya" {
+		t.Fatalf("id label = %q, want the Indonesian text", got)
+	}
+	if got := localisedLabel("en", "Other courses", "Kursus lainnya"); got != "Other courses" {
+		t.Fatalf("en label = %q, want the English text", got)
+	}
+}
+
+func TestCourseCategoryOfIsEmptyWithoutACourseStore(t *testing.T) {
+	if got := courseCategoryOf(nil, content.Node{Path: "learn/courses/go-basics"}); got != "" {
+		t.Fatalf("category without a course store = %q, want empty", got)
+	}
+}

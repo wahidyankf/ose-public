@@ -5,6 +5,8 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 )
 
 func lessonBody(t *testing.T, target string) string {
@@ -47,5 +49,16 @@ func TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Fatalf("the first lesson's nav row misses %q", want)
 		}
+	}
+}
+
+func TestLessonChromeFallsBackToEnglishForAnUnknownLocale(t *testing.T) {
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	chrome := server.lessonChromeFor("fr", content.Page{Course: "go-basics", Path: "learn/courses/go-basics/setup"}, "", false, pageLink{})
+	if chrome.ContextLabel != "Lesson location" || chrome.BackLabel != "Back to the course" {
+		t.Fatalf("chrome labels = %q, %q, want the English fallback", chrome.ContextLabel, chrome.BackLabel)
+	}
+	if chrome.CourseURL != "/fr/learn/courses/go-basics" {
+		t.Fatalf("course URL = %q, want the locale of the request", chrome.CourseURL)
 	}
 }

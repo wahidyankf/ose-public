@@ -1363,9 +1363,20 @@ links, and the search dialog match. **Proof:** the report shows these classes be
   - Note: one commit for both classes, because they share the handler dispatch in `server.go` and one harness run (`learn_arc.go`, `learn_arc_test.go`, `learn_path.go`, `learn_path_test.go`, the arc and path templates, the CSS). Unit RED and GREEN: `evidence/P6-Learn/unit-red-arc.raw.txt`, `unit-green-arc.raw.txt`, `unit-red-path.raw.txt`, `unit-green-path.raw.txt`.
 - [x] [AI] Rerun the harness for the arc landing and path landing classes; save the result to `evidence/P6-Learn/landing-diff.md` and the residual rows to the exceptions file.
   - Note: `evidence/P6-Learn/green-landing-run.raw.txt` (145 passed, EXIT=0) and `green-landing-report.md`. The arc landing is below RED in ten of twelve rows; the path landing is below RED in four and above RED in the dark rows at 375 and 768. Residual rows: `P6L-06` (arc) and `P6L-07` (path), owner decision pending.
-- [ ] [AI] REFACTOR: remove duplicate rules; rerun.
-- [ ] [AI] Do C4.
-- [ ] [AI] Do C5.
+- [x] [AI] REFACTOR: remove duplicate rules; rerun.
+  - Note: commit `2c5561e56` drops the unused roadmap types and merges the duplicate page rules in `site.css`. Its unit
+    run is `evidence/P6-Learn/unit-refactor.raw.txt`. The final gates below ran after it.
+- [x] [AI] Do C4.
+  - Note: `evidence/P6-Learn/c4-gates.md` lists the gates on the final tree. Web package tests ok. Typecheck exit 0.
+    Lint 0 issues. `ayokoding-web:test:unit` under `GOTOOLCHAIN=go1.26.9` at 99.3 percent (minimum 99). Behaviour
+    coverage: 1037 scenarios, no findings. Integration exit 0. E2E on chromium, firefox, and webkit with zero retries:
+    357 passed. Design parity: 145 passed. The first and second runs failed; each failure has its fix commit
+    (`7ed72da13`, `d2351f914`, `de819915c`, `8b86649da`, `21f03c913`, `8b9f4c5a6`). The final per-class numbers are in
+    `evidence/P6-Learn/final-design-report.md`. The residual rows are P6L-01 to P6L-07 in
+    `evidence/P6-Harness/design-parity-exceptions.md`. No row reaches the noise floor, so the class proof is not claimed.
+- [x] [AI] Do C5.
+  - Note: commit `99e0c8c79` adds the layout bullet for the Learn pages to `apps/ayokoding-web/README.md`. Evidence:
+    `evidence/P6-Learn/c5-readme.md`.
 - [ ] [AI] Do C6.
 
 ### P6-Pages — Tools, landing, browse, and not-found pages

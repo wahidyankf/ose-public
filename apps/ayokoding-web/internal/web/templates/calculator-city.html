@@ -1,0 +1,52 @@
+{{define "calculator-city"}}
+<article class="calc-detail" data-city-detail>
+  <header class="calc-detail-head">
+    <div class="calc-detail-title">
+      <h2>{{.CityName}}{{if .HasCountry}}, {{.CountryName}}{{end}}</h2>
+      <a href="{{.BackHref}}" data-back-link="true">{{.T.backToAllCities}}</a>
+    </div>
+    {{if .HasCountry}}<span class="calc-badge calc-hue-{{.HealthcareHue}}" data-healthcare-badge
+      >{{.HealthcareText}}</span
+    >{{end}}
+  </header>
+  <section class="calc-detail-section" aria-label="{{.T.sectionMonthlyExpenses}}">
+    <h3>{{.T.sectionMonthlyExpenses}}</h3>
+    <dl>
+      {{range .Lines}}
+      <div data-expense="{{.Key}}" data-raw="{{.Raw}}">
+        <dt>{{.Label}}</dt>
+        <dd>{{.Value}}</dd>
+      </div>
+      {{end}} {{if .SchoolFlag}}
+      <div>
+        <dt></dt>
+        <dd>
+          <span class="calc-badge calc-hue-terracotta" data-school-flag>{{.T.publicSchoolForeignerFlagBadge}}</span>
+        </dd>
+      </div>
+      {{end}}
+      <div class="calc-detail-subtotal" data-essentials-subtotal data-raw="{{.EssentialsRaw}}">
+        <dt>{{.T.labelEssentialsSubtotal}}</dt>
+        <dd>{{.Essentials}}</dd>
+      </div>
+      <div class="calc-detail-total" data-monthly-total>
+        <dt>{{.T.labelMonthlyTotal}}</dt>
+        <dd>{{.Total}}</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="calc-detail-section" aria-label="{{.T.sectionRelocationCosts}}">
+    <h3>{{.T.sectionRelocationCosts}}</h3>
+    <dl>
+      <div data-relocation-sunk>
+        <dt>{{.T.labelRelocationSunkCost}}</dt>
+        <dd>{{.Relocation}}</dd>
+      </div>
+      <div data-liquidity-reserve>
+        <dt>{{.T.labelLiquidityReserve}}</dt>
+        <dd>{{.Liquidity}}</dd>
+      </div>
+    </dl>
+  </section>
+</article>
+{{end}}

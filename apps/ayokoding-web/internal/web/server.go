@@ -94,6 +94,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/calculator.html",
 		"templates/calculator-fragment.html",
 		"templates/calculator-cost.html",
+		"templates/calculator-city.html",
 		"templates/calculator-savings.html",
 		"templates/calculator-minrole.html",
 		"templates/notfound.html",

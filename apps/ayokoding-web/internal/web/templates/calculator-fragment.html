@@ -170,7 +170,8 @@
     <dt>Minimum role</dt>
     <dd data-min-role>{{.MinRole}}</dd>
   </dl>
-  {{end}} {{if and .ShowCost (not .Invalid)}}{{template "calculator-cost" .CostTable}}{{end}} {{if and .ShowSavings (not
+  {{end}} {{if and .ShowCost (not .Invalid)}}{{if .ShowCityDetail}}{{template "calculator-city"
+  .CityDetail}}{{else}}{{template "calculator-cost" .CostTable}}{{end}}{{end}} {{if and .ShowSavings (not
   .Invalid)}}{{template "calculator-savings" .SavingsTable}}{{end}} {{if and .ShowMinRole (not .Invalid)}}{{template
   "calculator-minrole" .MinRoleTable}}{{end}}
   <p data-codec-note>Invalid values fall back to codec defaults.</p>

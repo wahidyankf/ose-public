@@ -52,6 +52,9 @@ type FragmentData struct {
 	// ShowCost marks the cost-of-living tab, whose table renders below the estimate.
 	ShowCost  bool
 	CostTable CostTable
+	// ShowCityDetail replaces the table with one selected city's detail on the cost tab.
+	ShowCityDetail bool
+	CityDetail     CityDetailView
 	// ShowSavings marks the savings tab, whose table follows the estimate.
 	ShowSavings  bool
 	SavingsTable SavingsTable
@@ -186,7 +189,12 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 	scope := ScopedCities(dataset, state.Region, state.CountryID, state.CityID)
 	fragment.ShowCost = state.Tab == "cost"
 	if fragment.ShowCost {
-		fragment.CostTable = BuildCostTable(dataset, scope, state.Household, state.SchoolType, state.Area, locale)
+		if city, ok := dataset.CityByID(state.CityID); ok {
+			fragment.ShowCityDetail = true
+			fragment.CityDetail = BuildCityDetail(dataset, &city, state, locale)
+		} else {
+			fragment.CostTable = BuildCostTable(dataset, scope, state.Household, state.SchoolType, state.Area, locale)
+		}
 	}
 	fragment.ShowSavings = state.Tab == "savings"
 	if fragment.ShowSavings {

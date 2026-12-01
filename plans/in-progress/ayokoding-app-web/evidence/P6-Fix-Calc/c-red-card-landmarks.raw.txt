@@ -1,0 +1,14 @@
+=== RUN   TestCalculatorLandmarks
+=== RUN   TestCalculatorLandmarks//en/tools/cost-of-living-calculator
+=== RUN   TestCalculatorLandmarks//en/tools/cost-of-living-calculator?tab=savings&gross=3000
+    calculator_landmarks_test.go:38: calculator landmarks = 37, want 6
+=== RUN   TestCalculatorLandmarks//en/tools/cost-of-living-calculator?tab=min-role&target=3000
+    calculator_landmarks_test.go:38: calculator landmarks = 355, want 6
+--- FAIL: TestCalculatorLandmarks (0.07s)
+    --- PASS: TestCalculatorLandmarks//en/tools/cost-of-living-calculator (0.02s)
+    --- FAIL: TestCalculatorLandmarks//en/tools/cost-of-living-calculator?tab=savings&gross=3000 (0.01s)
+    --- FAIL: TestCalculatorLandmarks//en/tools/cost-of-living-calculator?tab=min-role&target=3000 (0.04s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.316s
+FAIL
+EXIT=1

@@ -272,3 +272,40 @@ The calculator rows of this unit stay open. The GREEN harness run (unmasked, tol
 | P6P-11 | open   | Minimum-role tab, 12 cells: pixel ratio 0.219004 to 0.658100; heights 375: 55135 against 58965 and 55171 against 58919; 768: 19978 against 21263 and 20034 against 21239; 1280: 19870 against 21007 and 19890 against 21007. | Baseline inputs ported; the input scenario passes in Unit, Integration, and E2E. The very tall tab and the pixel difference are not isolated; no cause is claimed.                                                                                                                     |
 | P6P-12 | open   | Filters (region asean, country sg), 12 cells: pixel ratio 0.349489 to 0.680147; heights 375: 1554 against 2134 and 1626 against 2130; 768: 1040 against 1367; 1280: 949 against 1230.                                        | Region clear and advisory ported after the browser trigger fix (`82e9ad61a`). The region scenarios pass in Unit, Integration, and E2E (30 of 30). The pixel difference is not isolated.                                                                                                |
 | P6G-02 | open   | Default cost tab, 12 cells: pixel ratio 0.285125 to 0.506096; heights (old against new) 12460 against 13172 at 375 (en), 2206 against 2507 at 768, 2110 against 3148 at 1280. Landmarks 6 against 7.                         | Card headers changed from header to div (31 landmarks removed, 37 to 6). The remaining landmark gap is the old page's second main, which is an owner decision (`evidence/P6-Fix-Calc/p6g02-regions.md`). The new page is still taller; the block that adds the height is not isolated. |
+
+## P6-Fix-Calc closing run (final tree, rows stay open)
+
+Closing run on the final tree: 48 cells unmasked (`evidence/P6-Fix-Calc/final-report.md`, log `final-run.raw.txt`) and 48 cells masked with `DESIGN_PARITY_MASK=accepted` (`final-masked-report.md`, log `final-masked-run.raw.txt`). Both runs pass as tests (48 of 48, EXIT=0). The D32 height bar (within 1 percent) and the RED pixel-ratio check are not met on every class, so no row closes.
+
+| Tab          | Locale | Width | Old height | New height | Height difference | Pixel ratio range (new) | Cells above RED ratio |
+| ------------ | ------ | ----: | ---------: | ---------: | ----------------: | ----------------------- | --------------------- |
+| cost         | en     |   375 |      12460 |      13106 |            5.18 % | 0.397 to 0.484          | none                  |
+| cost         | en     |   768 |       2206 |       2379 |            7.84 % | 0.256 to 0.277          | none                  |
+| cost         | en     |  1280 |       2110 |       2269 |            7.54 % | 0.267 to 0.281          | none                  |
+| cost         | id     |   375 |      12378 |      12999 |            5.02 % | 0.401 to 0.486          | dark                  |
+| cost         | id     |   768 |       2150 |       2379 |           10.65 % | 0.291 to 0.312          | none                  |
+| cost         | id     |  1280 |       2110 |       2269 |            7.54 % | 0.271 to 0.284          | none                  |
+| filters      | en     |   375 |       1626 |       2036 |           25.22 % | 0.409 to 0.634          | light                 |
+| filters      | en     |   768 |       1040 |       1269 |           22.02 % | 0.352 to 0.389          | none                  |
+| filters      | en     |  1280 |        949 |       1099 |           15.81 % | 0.292 to 0.317          | none                  |
+| filters      | id     |   375 |       1554 |       2016 |           29.73 % | 0.446 to 0.681          | light                 |
+| filters      | id     |   768 |       1040 |       1269 |           22.02 % | 0.358 to 0.395          | none                  |
+| filters      | id     |  1280 |        949 |       1099 |           15.81 % | 0.296 to 0.321          | none                  |
+| minimum role | en     |   375 |      55171 |      58823 |            6.62 % | 0.553 to 0.658          | dark, light           |
+| minimum role | en     |   768 |      20034 |      20099 |            0.32 % | 0.181 to 0.185          | none                  |
+| minimum role | en     |  1280 |      19870 |      19867 |           -0.02 % | 0.173 to 0.175          | none                  |
+| minimum role | id     |   375 |      55135 |      58845 |            6.73 % | 0.551 to 0.647          | none                  |
+| minimum role | id     |   768 |      19978 |      20123 |            0.73 % | 0.190 to 0.193          | none                  |
+| minimum role | id     |  1280 |      19890 |      19867 |           -0.12 % | 0.175 to 0.177          | none                  |
+| savings      | en     |   375 |      10021 |      10985 |            9.62 % | 0.426 to 0.518          | dark                  |
+| savings      | en     |   768 |       2282 |       2395 |            4.95 % | 0.248 to 0.254          | none                  |
+| savings      | en     |  1280 |       2134 |       2228 |             4.4 % | 0.219 to 0.220          | none                  |
+| savings      | id     |   375 |      10569 |      11385 |            7.72 % | 0.415 to 0.502          | dark, light           |
+| savings      | id     |   768 |       2226 |       2395 |            7.59 % | 0.275 to 0.279          | none                  |
+| savings      | id     |  1280 |       2134 |       2228 |             4.4 % | 0.219 to 0.219          | none                  |
+
+Landmarks: old 7, new 6 on every calculator cell. The one difference is the old second main (D33), so the D32 landmark rule holds. Heading problems: none. Focus order differs on every cell (80 against 80 entries) and is not part of the D32 bar.
+
+Causes that keep the rows open. Cost, savings, and filters at 768 and 1280 are 4 to 22 percent taller than the old page. Block-level gaps: the missing breadcrumb (36 px), the guidance and codec-note paragraphs (24 px each, visible only on the new page), and the last-updated line (16 px plus its gap, outside the tab panel). The filter tab is taller at every width and its structure is not yet matched. Minimum role at 375 is 6.6 percent taller: each card head and body is about 1 px taller, and the list has 351 cards. Minimum role at 768 and 1280 is within 1 percent, but its rows still fail on the 375 cells. The masked run is not a height check. In 20 of 48 cells the old-side page height differs from the unmasked run (for example the old cost page at 375 px is 12953 masked and 12460 unmasked, and the old cost page at 1280 px is 2116 against 2110), while the new side is unchanged. The unmasked heights are used for the D32 height bar. The cause of the old-side change under `DESIGN_PARITY_MASK=accepted` is not diagnosed here and is recorded as an open harness question for the mask owner.
+
+Owner decisions still needed (not decided here): the breadcrumb (it adds a nav landmark that conflicts with D33 unless the calculator tab nav changes), the visible guidance and codec-note text, the placement of the last-updated line, and whether the card heads stay as divs (commit 9a219de21).

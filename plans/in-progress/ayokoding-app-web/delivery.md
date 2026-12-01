@@ -1343,10 +1343,14 @@ links, and the search dialog match. **Proof:** the report shows these classes be
 - [x] [AI] C2 exemption: AC-20 is plan-level acceptance, not durable product behaviour (see the AC-20 note in [008](./tech-docs/008-bdd-delta-map.md)); the harness diff is the RED proof.
   - Note: `evidence/P6-Learn/c2-gherkin.md`. No scenario is added. The changed templates keep the hooks the existing
     bindings and the progress script read, and any Go function added gets a Unit test first.
-- [ ] [AI] GREEN (learn home): update the learn-home template; keep the progress island markup hooks.
-- [ ] [AI] Rerun the harness for the learn home class; save the result to `evidence/P6-Learn/home-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (course catalog): update the catalog template.
-- [ ] [AI] Rerun the harness for the course catalog class; save the result to `evidence/P6-Learn/catalog-diff.md` and the residual rows to the exceptions file.
+- [x] [AI] GREEN (learn home): update the learn-home template; keep the progress island markup hooks.
+  - Note: commits `89c348f39` (course and path fields, with unit RED and GREEN for `coursepaths` and `hours`) and `6b5a2c778` (the Learn home template, CSS, and cards). The web package unit tests pass (`evidence/P6-Learn/unit-green-learn-home.raw.txt`). The progress hooks are kept: `continue-learning`, `continue-primary`, `reset-control`, `reset-footer`, `data-progress-blocked`, and the `role="status"` line.
+- [x] [AI] Rerun the harness for the learn home class; save the result to `evidence/P6-Learn/home-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Learn/green-home-run.raw.txt` (145 passed, EXIT=0) and `green-home-report.md`. Every Learn home row is below RED (light 0.215, 0.335, 0.167; dark 0.211, 0.334, 0.166). No row is at the noise floor, so the class proof is not claimed. Residual rows: `P6L-01` in the exceptions file, owner decision pending.
+- [x] [AI] GREEN (course catalog): update the catalog template.
+  - Note: commit `ba25c6c42` (`learn_catalog.go`, the catalog template, CSS, and the handler; unit RED and GREEN in `evidence/P6-Learn/unit-red-catalog.raw.txt` and `unit-green-catalog.raw.txt`). The existing `TestCatalogGroupsCourses` contract (course metadata with the stated effort) is kept by falling back to the stated effort when there is no hours estimate.
+- [x] [AI] Rerun the harness for the course catalog class; save the result to `evidence/P6-Learn/catalog-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Learn/green-catalog-run.raw.txt` (145 passed, EXIT=0) and `green-catalog-report.md`. Four of six rows are above RED (375 and 768, light and dark); the 1280 rows are below RED. The class does not meet the at-or-below-RED rule. Residual rows: `P6L-02`, owner decision pending. The catalog is not finished; the GREEN is a partial result that the owner must review.
 - [ ] [AI] GREEN (course landing): update the course landing template.
 - [ ] [AI] Rerun the harness for the course landing class; save the result to `evidence/P6-Learn/course-diff.md` and the residual rows to the exceptions file.
 - [ ] [AI] GREEN (paths hub and path category): update the path hub and category templates.

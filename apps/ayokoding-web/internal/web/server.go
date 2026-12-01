@@ -618,21 +618,7 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 	s.render(writer, request, "catalog", data)
 }
 
-// phaseView is one rendered roadmap phase with stable position numbers.
-type phaseView struct {
-	Number  int
-	Name    string
-	Courses []positionedCourse
-}
-
-// positionedCourse is one roadmap entry with titles resolved.
-type positionedCourse struct {
-	Position int
-	ID       string
-	Title    string
-}
-
-// handlePathsHub serves the paths hub grouped by category.
+// handlePathsHub serves the paths hub: the careers arcs and the skills paths, as cards.
 func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
 	if !IsSupportedLocale(locale) {

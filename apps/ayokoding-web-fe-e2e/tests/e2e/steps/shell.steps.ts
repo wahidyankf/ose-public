@@ -51,7 +51,9 @@ Given("a reader is on a page with a translation in the other supported locale", 
 
 When("the reader switches locale", async ({ page }) => {
   stateFor(page).locale = "id";
-  await page.locator("[data-locale-switch]").first().click();
+  // The switch lives in the language menu, so the reader opens the menu and chooses the Indonesian item.
+  await page.locator("[data-locale-trigger]").click();
+  await page.locator('[data-locale-menu] [data-locale-switch][hreflang="id"]').click();
 });
 
 Then("the translated page opens in the other locale", async ({ page }) => {

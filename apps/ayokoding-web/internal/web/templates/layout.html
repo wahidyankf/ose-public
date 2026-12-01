@@ -97,11 +97,61 @@
       <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
     </button>
     <div data-locale>
-      {{if eq .OtherLocale "en"}}<a href="/en" data-locale-switch hreflang="en">English</a>
-      <span aria-current="true" data-locale-active>Indonesia</span>{{else}}<span aria-current="true" data-locale-active
-        >English</span
+      <button
+        type="button"
+        class="locale-trigger"
+        data-locale-trigger
+        aria-label="Switch language"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="locale-menu"
       >
-      <a href="/id" data-locale-switch hreflang="id">Indonesia</a>{{end}}
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+          <path d="M2 12h20" />
+        </svg>
+        <span class="locale-label">{{if eq .Lang "id"}}Indonesia{{else}}English{{end}}</span>
+      </button>
+      <div id="locale-menu" class="locale-menu" role="menu" aria-label="Switch language" data-locale-menu hidden>
+        {{if eq .Lang "id"}}
+        <a role="menuitem" href="/en" hreflang="en" class="locale-item" data-locale-switch>English</a>
+        <a
+          role="menuitem"
+          href="/id"
+          hreflang="id"
+          class="locale-item is-current"
+          data-locale-switch
+          data-locale-active
+          data-locale-current
+          aria-current="true"
+          >Indonesia</a
+        >
+        {{else}}
+        <a
+          role="menuitem"
+          href="/en"
+          hreflang="en"
+          class="locale-item is-current"
+          data-locale-switch
+          data-locale-active
+          data-locale-current
+          aria-current="true"
+          >English</a
+        >
+        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Indonesia</a>
+        {{end}}
+      </div>
     </div>
     <button
       type="button"
@@ -281,14 +331,39 @@
       var years = document.querySelectorAll("[data-year]");
       for (var i = 0; i < years.length; i++) years[i].textContent = String(new Date().getFullYear());
     }
+    // The language menu opens from its trigger, closes on Escape or an outside press, and returns focus to the trigger.
+    function setupLocaleMenu() {
+      var trigger = document.querySelector("[data-locale-trigger]");
+      var menu = document.querySelector("[data-locale-menu]");
+      if (!trigger || !menu) return;
+      function setOpen(open) {
+        menu.hidden = !open;
+        trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      trigger.addEventListener("click", function () {
+        setOpen(menu.hidden);
+      });
+      document.addEventListener("click", function (event) {
+        if (menu.hidden) return;
+        if (!menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !menu.hidden) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+    }
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () {
         preserveLocaleSwitchHrefs();
+        setupLocaleMenu();
         enhanceContentHooks();
         setCopyrightYear();
       });
     } else {
       preserveLocaleSwitchHrefs();
+      setupLocaleMenu();
       enhanceContentHooks();
       setCopyrightYear();
     }

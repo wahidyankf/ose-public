@@ -11,7 +11,7 @@ import (
 )
 
 // catalogDeps is the fixture with three courses: one in a known category, one outline course in another known category,
-// and one whose category is not in the taxonomy, which falls into the other-courses group.
+// and one whose authored category is not in the taxonomy, which gets its own group.
 func catalogDeps() web.Deps {
 	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
 	deps.Paths = coursepaths.NewFakeStore(
@@ -33,7 +33,7 @@ func catalogDeps() web.Deps {
 }
 
 // TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy proves the catalog orders the categories as the taxonomy does,
-// with the other-courses group last, and that each card states its format, its estimate, and its path count.
+// with the unknown-category group last, and that each card states its format, its estimate, and its path count.
 func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, catalogDeps()).Handler()
 	recorder := httptest.NewRecorder()
@@ -55,8 +55,8 @@ func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 		`data-category="security"`,
 		`data-course="secure-web"`,
 		"Outline",
-		`data-category="other-courses"`,
-		"Other courses",
+		`data-category="unknown-group"`,
+		"Unknown Group",
 		`data-course="misc"`,
 	} {
 		if !strings.Contains(body, want) {
@@ -65,8 +65,8 @@ func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 	}
 	first := strings.Index(body, `data-category="programming-languages"`)
 	second := strings.Index(body, `data-category="security"`)
-	last := strings.Index(body, `data-category="other-courses"`)
-	if first == -1 || second == -1 || last == -1 || !(first < second && second < last) {
-		t.Errorf("category order = %d, %d, %d; want taxonomy order with other courses last", first, second, last)
+	last := strings.Index(body, `data-category="unknown-group"`)
+	if first == -1 || second == -1 || last == -1 || first >= second || second >= last {
+		t.Errorf("category order = %d, %d, %d; want taxonomy order with the unknown group last", first, second, last)
 	}
 }

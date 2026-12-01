@@ -67,15 +67,21 @@ type catalogCard struct {
 	OutlineText string
 }
 
-// catalogGroups groups every course by its taxonomy category in taxonomy order, sorts each group by title, and puts the
-// courses whose category is not in the taxonomy in a last group.
+// catalogGroups groups every course by its authored category. The taxonomy's categories come first, in taxonomy order.
+// An authored category outside the taxonomy gets its own group after them, in first-seen order, labelled from its slug.
+// A course with no category falls into the other-courses group, shown last. Each group sorts its cards by title.
 func (s *Server) catalogGroups(locale string) []catalogGroup {
 	id := locale == "id"
 	byCategory := map[string][]catalogCard{}
+	var unknown []string
 	for _, course := range s.deps.Paths.Courses() {
 		category := course.Category
-		if !knownCatalogCategory(category) {
+		if category == "" {
 			category = "other-courses"
+		} else if !knownCatalogCategory(category) {
+			if _, seen := byCategory[category]; !seen {
+				unknown = append(unknown, category)
+			}
 		}
 		byCategory[category] = append(byCategory[category], s.catalogCardFor(locale, course))
 	}
@@ -91,6 +97,9 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 			label, blurb = category.LabelID, category.BlurbID
 		}
 		groups = append(groups, catalogGroup{ID: category.ID, Label: label, Blurb: blurb, Courses: sortedCards(cards)})
+	}
+	for _, category := range unknown {
+		groups = append(groups, catalogGroup{ID: category, Label: humanizeSlug(category), Courses: sortedCards(byCategory[category])})
 	}
 	if cards := byCategory["other-courses"]; len(cards) > 0 {
 		label := "Other courses"

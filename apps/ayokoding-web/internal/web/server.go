@@ -690,6 +690,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 			"StartLabel":        syllabus.StartLabel,
 			"CoreHeading":       syllabus.CoreHeading,
 			"CoreProgress":      syllabus.CoreProgress,
+			"CorePattern":       syllabus.CorePattern,
 			"ExtensionsHeading": localisedLabel(locale, "Optional extensions", "Pendalaman opsional"),
 			"ExtensionsNote": localisedLabel(locale,
 				"Take these after the core, in any order, or when a topic interests you.",

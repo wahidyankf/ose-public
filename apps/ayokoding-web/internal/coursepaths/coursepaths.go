@@ -8,6 +8,10 @@ type Phase struct {
 	Name    string
 	Kind    string
 	Courses []string
+	// OutcomeCan and OutcomeCannotYet are the phase's two outcome sentences from its manifest. A core phase always
+	// has the first; the second is empty when the manifest states none (P6-Fix-Learn, P6L-07).
+	OutcomeCan       string
+	OutcomeCannotYet string
 }
 
 // LearningPath is one roadmap. Arc is the careers arc segment of the path ID, empty for a skills path. P2

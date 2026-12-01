@@ -1,0 +1,5 @@
+--- FAIL: TestLandingPathCardHeadingAndHueBar (0.02s)
+    landing_hue_test.go:33: path card "careers/backend" has no h3 heading "Backend"
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.434s
+FAIL

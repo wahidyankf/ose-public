@@ -1,13 +1,23 @@
 package benchmark
 
 // Benchmark fragment model for the htmx filter endpoint and its full-page
-// fallback. The handler decodes the query, builds this fragment, and
-// renders the coordinated "benchmark-fragment" template: a public rendered
-// fragment plus the canonical encoded URL. Unknown scalars recover to
-// defaults; nested or unexpected fields mark invalid-filters; an empty
+// fallback. The handler decodes the query, builds this fragment, and renders
+// the coordinated "benchmark-fragment" template: the filters, the substitute
+// finder, the capability tier map, the insufficient-data list, and the
+// all-models table, plus the canonical encoded URL. Unknown scalars recover
+// to defaults; nested or unexpected fields mark invalid-filters; an empty
 // filter match is the intentional empty state, never a crash.
+//
+// Tiers come from the composite-index model (score.go), so the tier map shows
+// composite scores where the old page shows consensus counts. See the
+// exceptions file for that difference.
 
-import "net/url"
+import (
+	"net/url"
+	"sort"
+	"strconv"
+	"strings"
+)
 
 // FragmentRow is one rendered comparison row with display strings.
 type FragmentRow struct {
@@ -35,6 +45,16 @@ type Fragment struct {
 	TierOptions       []Option
 	SubOptions        []Option
 	SubHarnessOptions []Option
+	// T is the page copy of the locale, keyed by the old app's keys.
+	T map[string]string
+	// ResultCount is the count line, and SpecHeads the benchmark column headers.
+	ResultCount string
+	SpecHeads   []string
+	Finder      FinderView
+	// Tiers, Insufficient, and Table are the old page's sections in order.
+	Tiers        []TierSection
+	Insufficient ListView
+	Table        []ModelRowView
 }
 
 // Option is one closed-vocabulary select choice: the codec value and its
@@ -44,11 +64,123 @@ type Option struct {
 	Label string
 }
 
-// BuildFragment scores the filtered roster in tier order and formats every
-// row for the fragment template. The locale selects display formatting.
+// TierSection is one rated tier of the tier map with its rows.
+type TierSection struct {
+	Tier  string
+	Label string
+	Use   string
+	Rows  []TierRow
+}
+
+// TierRow is one model in a tier section: its score bar and its price line.
+type TierRow struct {
+	ID        string
+	Name      string
+	Vendor    string
+	Limited   bool
+	Anchor    bool
+	BarWidth  string
+	ScoreText string
+	PriceText string
+}
+
+// ListItem is one model in the insufficient-data disclosure.
+type ListItem struct {
+	ID      string
+	Name    string
+	Vendor  string
+	Limited bool
+	Scores  string
+}
+
+// ListView is the insufficient-data disclosure: a heading, an intro, and its
+// models.
+type ListView struct {
+	Heading string
+	Intro   string
+	Items   []ListItem
+}
+
+// ScoreCell is one benchmark column of the table: the figure, its link, and
+// the operator that ran it. Dash marks a benchmark with no scored figure.
+type ScoreCell struct {
+	Dash      bool
+	Text      string
+	Href      string
+	Label     string
+	Operator  string
+	Benchmark string
+}
+
+// ModelRowView is one table row: the model, its tier, its scores, and prices.
+type ModelRowView struct {
+	ID        string
+	Name      string
+	Vendor    string
+	Limited   bool
+	Notes     []string
+	TierLabel string
+	Tier      string
+	Scores    []ScoreCell
+	Input     string
+	Output    string
+	Blended   string
+	Cost      string
+	Harnesses string
+}
+
+// FinderRow is one substitute candidate: its tier, index, price, and how its
+// price compares with the frontier target's.
+type FinderRow struct {
+	Name      string
+	Vendor    string
+	Tier      string
+	IndexText string
+	PriceText string
+	Compare   string
+}
+
+// FinderView is the substitute finder: its heading, the target sentence, and
+// the candidate list. Kind is the substitute outcome (matches, nearest, or
+// insufficient); it is empty when no target is chosen.
+type FinderView struct {
+	Heading     string
+	Intro       string
+	Kind        string
+	TargetText  string
+	ListText    string
+	NoneCheaper string
+	Rows        []FinderRow
+}
+
+// tierKeys maps each rated tier to its label and use copy keys.
+var tierKeys = map[string][2]string{
+	"ultra":     {"aiBenchTierUltra", "aiBenchTierUltraUse"},
+	"planning":  {"aiBenchTierPlanning", "aiBenchTierPlanningUse"},
+	"execution": {"aiBenchTierExecution", "aiBenchTierExecutionUse"},
+	"fast":      {"aiBenchTierFast", "aiBenchTierFastUse"},
+}
+
+// ratedTiers is the tier-map order, highest first.
+var ratedTiers = []string{"ultra", "planning", "execution", "fast"}
+
+// samePriceBand is the band around a price ratio of 1 that reads as about the same price.
+const samePriceBand = 0.05
+
+// tierLabel is the copy label of a tier, including the insufficient bucket.
+func tierLabel(locale, tier string) string {
+	if tier == "insufficient" {
+		return Copy(locale, "aiBenchTierInsufficient")
+	}
+	return Copy(locale, tierKeys[tier][0])
+}
+
+// BuildFragment scores the filtered roster and renders every section of the
+// page for one filter state. The locale selects copy and formatting.
 func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 	encoded := EncodeState(state, dataset.Config.DefaultSubstituteHarness)
-	groups := ComputeTierGroups(FilterModels(dataset.Models, state, dataset), dataset)
+	shown := FilterModels(dataset.Models, state, dataset)
+	groups := ComputeTierGroups(shown, dataset)
 	fragment := Fragment{
 		Locale:            locale,
 		State:             state,
@@ -57,6 +189,7 @@ func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 		TierOptions:       dataset.TierOptions(),
 		SubOptions:        dataset.SubstituteTargetOptions(),
 		SubHarnessOptions: dataset.SubstituteHarnessOptions(),
+		T:                 copyFor(locale),
 	}
 	for _, tier := range dataset.Config.Tiers {
 		for _, scored := range groups[tier] {
@@ -72,7 +205,351 @@ func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 	}
 	fragment.Count = len(fragment.Rows)
 	fragment.Empty = len(fragment.Rows) == 0
+	fragment.ResultCount = Copy(locale, "aiBenchFilterResultCount", "count", strconv.Itoa(fragment.Count), "total", strconv.Itoa(len(dataset.Models)))
+	for _, spec := range dataset.Config.Specs {
+		fragment.SpecHeads = append(fragment.SpecHeads, spec.Name+" "+spec.Version)
+	}
+	if fragment.Empty {
+		return fragment
+	}
+	fragment.Tiers = buildTierSections(dataset, groups, state, locale)
+	fragment.Insufficient = buildInsufficient(dataset, groups["insufficient"], locale)
+	fragment.Table = buildTable(dataset, groups, locale)
+	fragment.Finder = buildFinder(dataset, state, locale)
 	return fragment
+}
+
+// copyFor returns every page copy key of a locale, filled with no arguments.
+func copyFor(locale string) map[string]string {
+	out := make(map[string]string, len(copyKeys))
+	for _, key := range copyKeys {
+		out[key] = Copy(locale, key)
+	}
+	return out
+}
+
+// buildTierSections draws the rated tiers, highest first, honouring the tier
+// filter, with each model's composite index as its bar and score.
+func buildTierSections(dataset *Dataset, groups TierGroups, state UrlState, locale string) []TierSection {
+	anchors := anchorIDs(dataset)
+	var sections []TierSection
+	for _, tier := range ratedTiers {
+		if state.Tier != "" && state.Tier != tier {
+			continue
+		}
+		section := TierSection{
+			Tier:  tier,
+			Label: Copy(locale, tierKeys[tier][0]),
+			Use:   Copy(locale, tierKeys[tier][1]),
+		}
+		for _, scored := range groups[tier] {
+			section.Rows = append(section.Rows, TierRow{
+				ID:        scored.Model.ID,
+				Name:      scored.Model.Name,
+				Vendor:    scored.Model.Vendor,
+				Limited:   scored.Model.Access == "limited",
+				Anchor:    anchors[scored.Model.ID],
+				BarWidth:  barWidth(scored.Index, dataset.Config.CompositeIndexMax),
+				ScoreText: Copy(locale, "aiBenchScoreLabel") + " " + formatFragmentIndex(scored.Index, locale),
+				PriceText: priceText(&scored.Model, locale),
+			})
+		}
+		sections = append(sections, section)
+	}
+	return sections
+}
+
+// anchorIDs is the set of model ids that anchor a composite tier.
+func anchorIDs(dataset *Dataset) map[string]bool {
+	ids := make(map[string]bool, len(dataset.Config.TierAnchors))
+	for _, id := range dataset.Config.TierAnchors {
+		ids[id] = true
+	}
+	return ids
+}
+
+// barWidth is a composite index as a percentage of the index maximum.
+func barWidth(index *float64, maximum float64) string {
+	if index == nil || maximum <= 0 {
+		return "0%"
+	}
+	return strconv.FormatFloat(*index/maximum*100, 'f', 1, 64) + "%"
+}
+
+// buildInsufficient lists the models with too few results, sorted by name.
+func buildInsufficient(dataset *Dataset, models []ScoredModel, locale string) ListView {
+	view := ListView{
+		Heading: Copy(locale, "aiBenchInsufficientHeading", "count", strconv.Itoa(len(models))),
+		Intro:   Copy(locale, "aiBenchInsufficientIntro", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
+	}
+	sorted := append([]ScoredModel(nil), models...)
+	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Model.Name < sorted[j].Model.Name })
+	for _, scored := range sorted {
+		view.Items = append(view.Items, ListItem{
+			ID:      scored.Model.ID,
+			Name:    scored.Model.Name,
+			Vendor:  scored.Model.Vendor,
+			Limited: scored.Model.Access == "limited",
+			Scores:  scoreSummary(dataset, &scored.Model, locale),
+		})
+	}
+	return view
+}
+
+// scoreSummary is the figures a model has, in text: "Name version value (operator)".
+func scoreSummary(dataset *Dataset, model *Model, locale string) string {
+	var parts []string
+	for _, spec := range dataset.Config.Specs {
+		figure := dataset.ScoredFigure(model, spec.ID)
+		if figure == nil {
+			continue
+		}
+		parts = append(parts, spec.Name+" "+spec.Version+" "+FormatPercent(figure.Value, locale)+
+			" ("+dataset.operatorShortName(figure.Operator)+")")
+	}
+	if len(parts) == 0 {
+		return Copy(locale, "aiBenchInsufficientNone")
+	}
+	return strings.Join(parts, " · ")
+}
+
+// buildTable lists every shown model, highest tier first, each with its
+// benchmark cells and prices.
+func buildTable(dataset *Dataset, groups TierGroups, locale string) []ModelRowView {
+	var rows []ModelRowView
+	for _, tier := range append(append([]string(nil), ratedTiers...), "insufficient") {
+		for _, scored := range groups[tier] {
+			rows = append(rows, modelRow(dataset, &scored.Model, scored.Tier, locale))
+		}
+	}
+	return rows
+}
+
+// modelRow renders one table row for a model at its tier.
+func modelRow(dataset *Dataset, model *Model, tier, locale string) ModelRowView {
+	row := ModelRowView{
+		ID:        model.ID,
+		Name:      model.Name,
+		Vendor:    model.Vendor,
+		Limited:   model.Access == "limited",
+		TierLabel: tierLabel(locale, tier),
+		Tier:      tier,
+		Harnesses: harnessNames(dataset, model),
+	}
+	if rate := listedRate(model.Price, locale); rate != "" {
+		row.Notes = append(row.Notes, rate)
+	}
+	for _, note := range []string{model.Note, notePrice(model)} {
+		if note != "" {
+			row.Notes = append(row.Notes, note)
+		}
+	}
+	for _, spec := range dataset.Config.Specs {
+		row.Scores = append(row.Scores, scoreCell(dataset, model, spec, locale))
+	}
+	row.Input, row.Output, row.Blended = priceColumns(model, dataset, locale)
+	row.Cost = NoRating
+	if model.CostPerTask != nil {
+		row.Cost = FormatUSD(model.CostPerTask.USD, locale)
+	}
+	return row
+}
+
+// scoreCell renders one benchmark column: the figure with its operator, or a
+// dash when the model has no scored figure on that benchmark.
+func scoreCell(dataset *Dataset, model *Model, spec BenchSpec, locale string) ScoreCell {
+	figure := dataset.ScoredFigure(model, spec.ID)
+	if figure == nil {
+		return ScoreCell{Dash: true, Benchmark: spec.ID}
+	}
+	return ScoreCell{
+		Text:      FormatPercent(figure.Value, locale),
+		Href:      figure.Source,
+		Label:     Copy(locale, "aiBenchScoreRunBy", "operator", dataset.operatorName(figure.Operator), "config", figure.Config),
+		Operator:  dataset.operatorShortName(figure.Operator),
+		Benchmark: spec.ID,
+	}
+}
+
+// priceColumns renders input, output, and blended price, each a dash when
+// the model publishes no price.
+func priceColumns(model *Model, dataset *Dataset, locale string) (string, string, string) {
+	if model.Price == nil {
+		return NoRating, NoRating, NoRating
+	}
+	blended, ok := BlendedPrice(model.Price, dataset.Config.BlendInputShare, dataset.Config.BlendOutputShare)
+	blendedText := NoRating
+	if ok {
+		blendedText = FormatUSD(blended, locale)
+	}
+	return FormatUSD(model.Price.Input, locale), FormatUSD(model.Price.Output, locale), blendedText
+}
+
+// harnessNames lists a model's harnesses by display name, or a dash.
+func harnessNames(dataset *Dataset, model *Model) string {
+	if len(model.Harnesses) == 0 {
+		return NoRating
+	}
+	names := make([]string, 0, len(model.Harnesses))
+	for _, id := range model.Harnesses {
+		names = append(names, dataset.HarnessLabel(id))
+	}
+	return strings.Join(names, ", ")
+}
+
+// listedRate is the label for a price a harness lists in place of the vendor's
+// own, or empty for a vendor rate.
+func listedRate(price *ApiPrice, locale string) string {
+	if price == nil {
+		return ""
+	}
+	switch price.ListedBy {
+	case "opencode":
+		return Copy(locale, "aiBenchOpencodeRate")
+	case "commandcode":
+		return Copy(locale, "aiBenchCommandCodeRate")
+	}
+	return ""
+}
+
+// notePrice is the price note of a model, or empty.
+func notePrice(model *Model) string {
+	if model.Price == nil {
+		return ""
+	}
+	return model.Price.Note
+}
+
+// buildFinder renders the substitute finder for the chosen frontier target and
+// harness. Without a target it shows the heading and intro only.
+func buildFinder(dataset *Dataset, state UrlState, locale string) FinderView {
+	harness := state.SubHarness
+	if harness == "" {
+		harness = dataset.Config.DefaultSubstituteHarness
+	}
+	view := FinderView{
+		Heading: Copy(locale, "aiBenchFinderHeading", "harness", dataset.HarnessLabel(harness)),
+		Intro:   Copy(locale, "aiBenchFinderIntro", "harness", dataset.HarnessLabel(harness)),
+	}
+	target := findModel(dataset, state.Sub)
+	if target == nil {
+		return view
+	}
+	result := SubstitutesFor(target, dataset, harness)
+	view.Kind = result.Kind
+	view.TargetText = targetSentence(dataset, target, locale)
+	switch result.Kind {
+	case SubstituteMatches:
+		view.ListText = Copy(locale, "aiBenchFinderMatches", "harness", dataset.HarnessLabel(harness))
+	case SubstituteNearest:
+		view.ListText = Copy(locale, "aiBenchFinderNearest", "harness", dataset.HarnessLabel(harness),
+			"tier", tierLabel(locale, tierOf(dataset, target)))
+	case SubstituteInsufficient:
+		view.TargetText = Copy(locale, "aiBenchFinderInsufficient", "model", target.Name)
+		return view
+	}
+	anyCheaper := false
+	for _, entry := range result.Models {
+		compare, cheaper := priceCompare(dataset, &entry.Model, target, locale)
+		if cheaper {
+			anyCheaper = true
+		}
+		view.Rows = append(view.Rows, FinderRow{
+			Name:      entry.Model.Name,
+			Vendor:    entry.Model.Vendor,
+			Tier:      tierLabel(locale, entry.Tier),
+			IndexText: formatFragmentIndex(entry.Index, locale),
+			PriceText: priceText(&entry.Model, locale),
+			Compare:   compare,
+		})
+	}
+	if len(result.Models) > 0 && !anyCheaper && target.Price != nil {
+		view.NoneCheaper = Copy(locale, "aiBenchFinderNoneCheaper", "model", target.Name)
+	}
+	return view
+}
+
+// findModel is the roster model with the id, or nil for an unknown or empty id.
+func findModel(dataset *Dataset, id string) *Model {
+	if id == "" {
+		return nil
+	}
+	for index := range dataset.Models {
+		if dataset.Models[index].ID == id {
+			return &dataset.Models[index]
+		}
+	}
+	return nil
+}
+
+// tierOf is the composite tier of a roster model.
+func tierOf(dataset *Dataset, model *Model) string {
+	return dataset.AssignTier(model)
+}
+
+// targetSentence names the frontier target with its tier, index, and price.
+func targetSentence(dataset *Dataset, target *Model, locale string) string {
+	indexText := NoRating
+	if index, ok := dataset.CompositeIndex(target); ok {
+		indexText = FormatIndex(index, locale)
+	}
+	tier := tierLabel(locale, tierOf(dataset, target))
+	blended, ok := BlendedPrice(target.Price, dataset.Config.BlendInputShare, dataset.Config.BlendOutputShare)
+	if !ok {
+		return Copy(locale, "aiBenchFinderTargetNoPrice", "model", target.Name, "tier", tier, "index", indexText)
+	}
+	return Copy(locale, "aiBenchFinderTargetIndex", "model", target.Name, "tier", tier, "index", indexText,
+		"price", FormatUSD(blended, locale))
+}
+
+// priceCompare is how a candidate's blended price compares with the target's:
+// cheaper, pricier, about the same, or not comparable.
+func priceCompare(dataset *Dataset, candidate, target *Model, locale string) (string, bool) {
+	ratio, ok := PriceRatio(candidate, target, dataset.Config.BlendInputShare, dataset.Config.BlendOutputShare)
+	if !ok || ratio == 0 {
+		return Copy(locale, "aiBenchPriceUnknown"), false
+	}
+	if ratio >= 1-samePriceBand && ratio <= 1+samePriceBand {
+		return Copy(locale, "aiBenchPriceSame"), false
+	}
+	if ratio < 1 {
+		return Copy(locale, "aiBenchPriceCheaper", "ratio", FormatRatio(1/ratio, locale)), true
+	}
+	return Copy(locale, "aiBenchPricePricier", "ratio", FormatRatio(ratio, locale)), false
+}
+
+// priceText is "$in / $out per 1M tokens", with a listed-rate label, or the
+// no-price copy when the model has no API price.
+func priceText(model *Model, locale string) string {
+	if model.Price == nil {
+		return Copy(locale, "aiBenchNoPrice")
+	}
+	text := Copy(locale, "aiBenchPriceInOut", "input", FormatUSD(model.Price.Input, locale),
+		"output", FormatUSD(model.Price.Output, locale))
+	if rate := listedRate(model.Price, locale); rate != "" {
+		text += " (" + rate + ")"
+	}
+	return text
+}
+
+// operatorName and operatorShortName read an operator's display names by id,
+// falling back to the id.
+func (d *Dataset) operatorName(id string) string {
+	for _, operator := range d.Operators {
+		if operator.ID == id {
+			return operator.Name
+		}
+	}
+	return id
+}
+
+func (d *Dataset) operatorShortName(id string) string {
+	for _, operator := range d.Operators {
+		if operator.ID == id {
+			return operator.ShortName
+		}
+	}
+	return id
 }
 
 // formatFragmentIndex renders a composite index or the unrated placeholder.
@@ -99,7 +576,7 @@ func formatFragmentPrice(model *Model, dataset *Dataset, locale string) string {
 func DecodeFragment(query url.Values, dataset *Dataset, locale string) Fragment {
 	state, validity := DecodeState(query, dataset)
 	if validity != Valid {
-		return Fragment{Locale: locale, Invalid: true}
+		return Fragment{Locale: locale, Invalid: true, T: copyFor(locale)}
 	}
 	return BuildFragment(dataset, state, locale)
 }

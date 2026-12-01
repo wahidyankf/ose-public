@@ -757,10 +757,10 @@ func (s *Server) handleBenchmark(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	fragment := benchmark.DecodeFragment(request.URL.Query(), s.deps.Benchmark, locale)
+	page := benchmark.BuildPage(s.deps.Benchmark, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell":    s.baseShell(locale, "AI Benchmark", "Compare models", "/"+locale+"/tools/ai-benchmark"),
-		"Fragment": fragment,
+		"Shell": s.baseShell(locale, page.Title, page.Subtitle, "/"+locale+"/tools/ai-benchmark"),
+		"Page":  page,
 	}
 	s.render(writer, request, "benchmark", data)
 }

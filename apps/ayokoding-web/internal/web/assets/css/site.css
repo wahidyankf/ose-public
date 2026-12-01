@@ -2822,3 +2822,346 @@ article.article-body .ayk-sr-only {
   font-weight: 500;
   text-decoration: none;
 }
+
+/* AI benchmark (P6-Pages): the old page's header, finder, filters, tier map, lists, table, methodology, and sources.
+ * Tier colours follow the light chart-tier tokens of libs/web-ui-token/src/ayokoding.css. */
+.bench-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .bench-page {
+    padding-top: 1.5rem;
+  }
+}
+
+.bench-page h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.bench-page h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.bench-page h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.bench-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bench-subtitle,
+.bench-updated,
+.bench-independent {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-updated {
+  font-weight: 500;
+}
+
+.bench-muted {
+  color: var(--ayk-muted-fg);
+}
+
+.bench-jump {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#benchmark {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.bench-finder,
+.bench-filters,
+.bench-table-section,
+.bench-tiers,
+.bench-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bench-finder p,
+.bench-filters p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.bench-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.bench-controls select {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+}
+
+.bench-controls a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bench-finder-rows,
+.bench-tier-rows,
+.bench-method-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-finder-rows li,
+.bench-tier-rows li,
+.bench-disclosure-body li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ayk-border);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-name {
+  font-weight: 600;
+}
+
+.bench-vendor {
+  color: var(--ayk-muted-fg);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.bench-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bench-count {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-tier p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-tier-ultra {
+  border-left-color: oklch(50% 0.16 330);
+}
+.bench-tier-planning {
+  border-left-color: oklch(56% 0.1 200);
+}
+.bench-tier-execution {
+  border-left-color: oklch(60% 0.15 75);
+}
+.bench-tier-fast {
+  border-left-color: oklch(62% 0.02 60);
+}
+
+.bench-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.bench-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.bench-bar {
+  flex: 1;
+  min-width: 0;
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.bench-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.bench-fill-ultra {
+  background: oklch(50% 0.16 330);
+}
+.bench-fill-planning {
+  background: oklch(56% 0.1 200);
+}
+.bench-fill-execution {
+  background: oklch(60% 0.15 75);
+}
+.bench-fill-fast {
+  background: oklch(62% 0.02 60);
+}
+
+.bench-score,
+.bench-price {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-price {
+  margin: 0.125rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-empty,
+.bench-empty-tier {
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--ayk-border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.bench-disclosure {
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-disclosure > summary {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.bench-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--ayk-border);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.bench-disclosure-body p {
+  margin: 0;
+}
+
+.bench-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+}
+
+.bench-table-section table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.bench-table-section caption {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-table-section th,
+.bench-table-section td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+.bench-table-section thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.bench-note {
+  max-width: 16rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  white-space: normal;
+}
+
+.bench-sources ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.bench-sources a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

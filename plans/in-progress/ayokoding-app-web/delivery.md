@@ -1396,15 +1396,22 @@ browse, and the 404 and 500 pages match. **Proof:** the report shows these class
   - Note: `evidence/P6-Pages/c2-gherkin.md`. No scenario is added. The changed templates keep the hooks the existing entry-page, 404, and tool bindings read.
 - [ ] [AI] GREEN (tools index, AI benchmark, and calculator): update the tools index and tool templates.
 - [ ] [AI] Rerun the harness for the tools index, AI benchmark, and calculator classes; save the result to `evidence/P6-Pages/tools-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (landing): update the landing template.
-- [ ] [AI] Rerun the harness for the landing class; save the result to `evidence/P6-Pages/landing-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (browse): update the browse template.
-- [ ] [AI] Rerun the harness for the browse class; save the result to `evidence/P6-Pages/browse-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (404 page): update the not-found template.
-- [ ] [AI] Rerun the harness for the 404 class; save the result to `evidence/P6-Pages/not-found-diff.md` and the residual rows to the exceptions file.
+- [x] [AI] GREEN (landing): update the landing template.
+  - Note: `apps/ayokoding-web/internal/web/templates/home.html`, the landing CSS, and the path-card builder in `entrypages.go` (commit `41e7d99c3`). Unit GREEN: `evidence/P6-Pages/unit-green-landing.raw.txt`. Harness: all 12 cells at or below RED. Residuals in P6P-05.
+- [x] [AI] Rerun the harness for the landing class; save the result to `evidence/P6-Pages/landing-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Pages/landing-diff.md` and `green-landing-report.md`. Residual row P6P-05.
+- [x] [AI] GREEN (browse): update the browse template.
+  - Note: `apps/ayokoding-web/internal/web/templates/browse.html` and `breadcrumbs.go` (commit `5608598dd`). All 12 browse cells at or below RED in the GREEN run and the combined run. Residual P6P-02 (375 heights).
+- [x] [AI] Rerun the harness for the browse class; save the result to `evidence/P6-Pages/browse-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Pages/browse-diff.md`; the combined rerun `evidence/P6-Pages/green-combined-report.md` also shows 12 of 12 at or below RED.
+- [x] [AI] GREEN (404 page): update the not-found template.
+  - Note: `notfound.html`, `server.go`, and the not-found CSS (commit `83f9f7059`). Ten of twelve not-found cells are at or below RED. The two id 375 cells are above RED by about 0.0023, recorded as P6P-03 for the owner, who keeps the Indonesian copy.
+- [x] [AI] Rerun the harness for the 404 class; save the result to `evidence/P6-Pages/not-found-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Pages/not-found-diff.md`; the combined rerun shows the two id 375 cells above RED (P6P-03). The 500 page has no harness class (P6P-04).
 - [ ] [AI] REFACTOR: remove duplicate rules; rerun.
 - [ ] [AI] Do C4.
-- [ ] [AI] Do C5.
+- [x] [AI] Do C5.
+  - Note: `apps/ayokoding-web/README.md` is at 950 words, within the budget. `./rhino governance word-budget validate` exits 0 (`evidence/P6-Pages/c5-word-budget.raw.txt`). Commit `63639f369`.
 - [ ] [AI] Do C6.
 
 ### Phase 6 Gate

@@ -5,24 +5,46 @@
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
-      <h1>{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</h1>
-      {{range .Groups}}
-      <section data-category="{{.Category}}">
-        <h2>{{.Category}}</h2>
-        <ul>
-          {{range .Courses}}
-          <li data-course="{{.ID}}">
-            <a href="/{{$.Shell.Lang}}/learn/courses/{{.ID}}">{{.Title}}</a>
-            <p>{{.Description}}</p>
-            <p>{{.Format}} · {{.Effort}}</p>
-          </li>
+    <main id="main" tabindex="-1" class="catalog-main">
+      <article class="catalog">
+        <h1>{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</h1>
+        <p class="catalog-intro">{{.Summary}}</p>
+        <nav aria-label="{{.JumpLabel}}" class="catalog-jump">
+          <ul>
+            {{range .Groups}}
+            <li><a href="#{{.ID}}">{{.Label}} ({{len .Courses}})</a></li>
+            {{end}}
+          </ul>
+        </nav>
+        {{range .Groups}}
+        <section data-category="{{.ID}}" aria-labelledby="{{.ID}}" class="catalog-section">
+          <h2 id="{{.ID}}">{{.Label}} <span class="catalog-count">({{len .Courses}})</span></h2>
+          {{if .Blurb}}
+          <p class="catalog-blurb">{{.Blurb}}</p>
           {{end}}
-        </ul>
-      </section>
-      {{end}}
+          <ul class="card-grid">
+            {{range .Courses}}
+            <li data-course="{{.ID}}">{{template "catalog-card" .}}</li>
+            {{end}}
+          </ul>
+        </section>
+        {{end}}
+      </article>
     </main>
     {{template "footer" .Shell}}
   </body>
 </html>
+{{end}} {{define "catalog-card"}}
+<div class="course-card">
+  <a class="course-card-title" href="{{.Href}}">{{.Title}}</a>
+  {{if .Description}}
+  <p class="course-card-description">{{.Description}}</p>
+  {{end}}
+  <div class="course-meta">
+    {{if .Outline}}<span class="course-badge">{{.OutlineText}}</span>{{else if .Format}}<span class="course-badge"
+      >{{.Format}}</span
+    >{{end}} {{if .Estimate}}<span>{{.Estimate}}</span>{{end}}
+    <span>{{.Paths}}</span>
+  </div>
+</div>
 {{end}}

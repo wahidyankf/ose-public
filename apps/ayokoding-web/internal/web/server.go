@@ -586,28 +586,25 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 	if s.unavailable(writer) {
 		return
 	}
-	type group struct {
-		Category string
-		Courses  []coursepaths.Course
+	groups := s.catalogGroups(locale)
+	categories := len(groups)
+	courses := len(s.deps.Paths.Courses())
+	summary := strconv.Itoa(courses) + " " + plural(courses, "course", "courses") + " in " +
+		strconv.Itoa(categories) + " " + plural(categories, "category", "categories") +
+		". Times are estimates for reading each course and its code examples."
+	if locale == "id" {
+		summary = strconv.Itoa(courses) + " kursus dalam " + strconv.Itoa(categories) +
+			" kategori. Waktu adalah perkiraan untuk membaca setiap kursus beserta contoh kodenya."
 	}
-	members := map[string][]coursepaths.Course{}
-	var order []string
-	for _, course := range s.deps.Paths.Courses() {
-		if _, exists := members[course.Category]; !exists {
-			order = append(order, course.Category)
-		}
-		members[course.Category] = append(members[course.Category], course)
-	}
-	sort.Strings(order)
-	var groups []group
-	for _, category := range order {
-		entries := members[category]
-		sort.Slice(entries, func(i, j int) bool { return entries[i].Title < entries[j].Title })
-		groups = append(groups, group{Category: category, Courses: entries})
+	jumpLabel := "Course categories"
+	if locale == "id" {
+		jumpLabel = "Kategori kursus"
 	}
 	data := map[string]any{
-		"Shell":  s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses"),
-		"Groups": groups,
+		"Shell":     s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses"),
+		"Groups":    groups,
+		"Summary":   summary,
+		"JumpLabel": jumpLabel,
 	}
 	s.render(writer, request, "catalog", data)
 }

@@ -46,7 +46,16 @@ var detailCopyKeys = []string{
 // BuildCityDetail computes the detail view for one city, with the parent-scope back link.
 func BuildCityDetail(dataset Dataset, city *City, state CalculatorState, locale string) CityDetailView {
 	household, schoolType, area := state.Household, state.SchoolType, state.Area
-	country, hasCountry := dataset.CountryByID(city.CountryID)
+	var country Country
+	hasCountry := false
+	// The scan keeps each lookup a plain value for the nil checker, as the fragment does.
+	for _, candidate := range dataset.Countries {
+		if candidate.ID == city.CountryID {
+			country = candidate
+			hasCountry = true
+			break
+		}
+	}
 	view := CityDetailView{
 		CityName:   localizedName(city.Name, locale),
 		HasCountry: hasCountry,

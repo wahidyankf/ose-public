@@ -52,27 +52,48 @@ func BuildSavingsTable(dataset Dataset, cities []City, matrix RoleMatrix, gross 
 	if table.Empty {
 		return table
 	}
-	byID := make(map[string]*City, len(cities))
 	rows := make([]SavingsRow, 0, len(cities))
 	for index := range cities {
 		city := &cities[index]
-		country, _ := dataset.CountryByID(city.CountryID)
+		var country Country
+		// The scan keeps each lookup a plain value for the nil checker, as the fragment does.
+		for _, candidate := range dataset.Countries {
+			if candidate.ID == city.CountryID {
+				country = candidate
+				break
+			}
+		}
 		row, err := SavingsRowFor(gross, city, &country, dataset.Fx, household, schoolType, area)
 		if err != nil {
 			continue
 		}
-		byID[city.ID] = city
 		rows = append(rows, row)
 	}
 	for _, row := range SortByEssentialSavings(rows) {
-		table.Rows = append(table.Rows, savingsRowView(dataset, byID[row.CityID], row, matrix, locale))
+		// Every row came from one of these cities, so the scan always finds its match. The pointer
+		// targets the caller's slice element, which the nil checker sees as non-nil.
+		for index := range cities {
+			if cities[index].ID == row.CityID {
+				table.Rows = append(table.Rows, savingsRowView(dataset, &cities[index], row, matrix, locale))
+				break
+			}
+		}
 	}
 	return table
 }
 
 // savingsRowView formats one row. The local figure is the USD figure converted at the city's rate.
 func savingsRowView(dataset Dataset, city *City, row SavingsRow, matrix RoleMatrix, locale string) SavingsRowView {
-	country, hasCountry := dataset.CountryByID(city.CountryID)
+	var country Country
+	hasCountry := false
+	// The scan keeps each lookup a plain value for the nil checker, as the fragment does.
+	for _, candidate := range dataset.Countries {
+		if candidate.ID == city.CountryID {
+			country = candidate
+			hasCountry = true
+			break
+		}
+	}
 	rate := usdRate(dataset.Fx, city.Currency)
 	nonSalary := RoleNonSalaryCompUSD(dataset.Fx, matrix, city, referenceRole)
 	view := SavingsRowView{

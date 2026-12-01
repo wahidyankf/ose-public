@@ -96,7 +96,16 @@ func costCopy(locale string) map[string]string {
 // foreign residents.
 func costRow(dataset Dataset, city *City, household Household, schoolType, area, locale string) CostRow {
 	expenses := city.Expenses
-	country, hasCountry := dataset.CountryByID(city.CountryID)
+	var country Country
+	hasCountry := false
+	// The scan keeps each lookup a plain value for the nil checker, as the fragment does.
+	for _, candidate := range dataset.Countries {
+		if candidate.ID == city.CountryID {
+			country = candidate
+			hasCountry = true
+			break
+		}
+	}
 	fxRate := usdRate(dataset.Fx, city.Currency)
 	row := CostRow{
 		CityID:     city.ID,

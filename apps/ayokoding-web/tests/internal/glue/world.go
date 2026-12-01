@@ -42,8 +42,6 @@ type World struct {
 	courseID    string
 	history     []string
 	r6FirstBody string
-	// last-updated journey state: the kind of dated page the scenario opens, lesson or section.
-	lastUpdatedKind string
 	// search journey state.
 	searchOpen   bool
 	searchQuery  string

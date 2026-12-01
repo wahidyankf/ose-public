@@ -20,7 +20,7 @@ const datedSource = (text: string): boolean => /^date: .*\+07:00$/m.test(text);
 const readerZone = "Asia/Jakarta";
 
 type DatedPage = { kind: string; route: string };
-type Reader = { timeZone?: string; javaScriptEnabled: boolean };
+type Reader = { timeZone?: string };
 
 const datedPages = new WeakMap<Page, DatedPage>();
 const readers = new WeakMap<Page, Reader>();
@@ -29,7 +29,7 @@ const readerPages = new WeakMap<Page, Page>();
 function readerOf(page: Page): Reader {
   const existing = readers.get(page);
   if (existing !== undefined) return existing;
-  const created: Reader = { javaScriptEnabled: true };
+  const created: Reader = {};
   readers.set(page, created);
   return created;
 }
@@ -73,10 +73,6 @@ Given("the reader's browser time zone has a different calendar date from that in
   readerOf(page).timeZone = readerZone;
 });
 
-Given("the reader's browser runs no JavaScript", async ({ page }) => {
-  readerOf(page).javaScriptEnabled = false;
-});
-
 async function openDatedPage(page: Page, kind: string, javaScriptEnabled: boolean): Promise<void> {
   const dated = datedOf(page);
   if (dated.kind !== kind) throw new Error(`the scenario chose a ${dated.kind} but opens a ${kind}`);
@@ -94,7 +90,7 @@ async function openDatedPage(page: Page, kind: string, javaScriptEnabled: boolea
 }
 
 When("the reader opens the dated {word}", async ({ page }, kind: string) => {
-  await openDatedPage(page, kind, readerOf(page).javaScriptEnabled);
+  await openDatedPage(page, kind, true);
 });
 
 When("the reader opens the dated {word} with its browser scripts unavailable", async ({ page }, kind: string) => {

@@ -9,7 +9,6 @@ import (
 func registerLastUpdatedSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^a published (lesson|section) has a publication instant$`, world.StepPublishedPageHasPublicationInstant)
 	ctx.Given(`^the reader's browser time zone has a different calendar date from that instant's UTC date$`, world.StepReaderBrowserZoneDiffers)
-	ctx.Given(`^the reader's browser runs no JavaScript$`, world.StepReaderBrowserRunsNoJavaScript)
 	ctx.When(`^the reader opens the dated (lesson|section)$`, world.StepReaderOpensDatedPage)
 	ctx.When(`^the reader opens the dated (lesson|section) with its browser scripts unavailable$`, world.StepReaderOpensDatedPage)
 	ctx.Then(`^the last-updated time element carries that instant in RFC 3339 UTC$`, world.StepLastUpdatedCarriesUTCInstant)

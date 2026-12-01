@@ -5,27 +5,21 @@ import (
 	"time"
 )
 
-// lastUpdatedRoutes names one dated page per kind for each driver: the canned fixture witnesses for the unit driver
-// and the real-corpus witnesses for the integration driver.
-var lastUpdatedRoutes = map[string]map[string]string{
-	"unit": {
-		"lesson":  "/en/learn/courses/go-basics/learning/hello-world",
-		"section": "/en/learn/courses/go-basics/learning",
-	},
-	"integration": {
-		"lesson":  "/en/learn/courses/just-enough-python/learning/beginner",
-		"section": "/en/learn/courses/just-enough-python/learning",
-	},
+// lastUpdatedRoutes names one dated fixture page per kind. The unit driver and the integration driver both serve the
+// parity fixture (the integration driver starts the binary with AYOKODING_WEB_FIXTURE=parity), so one table serves
+// both. The real-corpus witness is proven by the Go integration test in tests/integration.
+var lastUpdatedRoutes = map[string]string{
+	"lesson":  "/en/learn/courses/go-basics/learning/hello-world",
+	"section": "/en/learn/courses/go-basics/learning",
 }
 
 // lastUpdatedTime matches the server's last-updated element: the RFC 3339 instant, the client-zone hook, and the
 // visible UTC date as text.
 var lastUpdatedTime = regexp.MustCompile(`<time datetime="([^"]+)" data-last-updated>([^<]*)</time>`)
 
-// StepPublishedPageHasPublicationInstant records the kind of dated page the scenario opens. The witness is chosen by
-// the driver's route table, so the Given only names the kind.
+// StepPublishedPageHasPublicationInstant is the fixture's dated page of the named kind. The When that opens the page
+// looks it up in the route table, so this Given records nothing.
 func (w *World) StepPublishedPageHasPublicationInstant(kind string) error {
-	w.lastUpdatedKind = kind
 	return nil
 }
 
@@ -35,20 +29,9 @@ func (w *World) StepReaderBrowserZoneDiffers() error {
 	return nil
 }
 
-// StepReaderBrowserRunsNoJavaScript is the browser precondition for the no-JavaScript scenario. The server answers the
-// same HTML either way, so the step records nothing and the browser scenario proves the fallback.
-func (w *World) StepReaderBrowserRunsNoJavaScript() error {
-	return nil
-}
-
-// StepReaderOpensDatedPage opens the dated page of the recorded kind.
+// StepReaderOpensDatedPage opens the dated fixture page of the named kind.
 func (w *World) StepReaderOpensDatedPage(kind string) error {
-	w.lastUpdatedKind = kind
-	routes, ok := lastUpdatedRoutes[w.adapter]
-	if !ok {
-		return fail("no last-updated witness for the %s adapter", w.adapter)
-	}
-	route, ok := routes[kind]
+	route, ok := lastUpdatedRoutes[kind]
 	if !ok {
 		return fail("no dated %s witness", kind)
 	}

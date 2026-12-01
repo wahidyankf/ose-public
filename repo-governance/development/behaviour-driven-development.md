@@ -75,7 +75,8 @@ symmetry.
   deterministically.
 - **E2E** observes a real public browser, HTTP, or process boundary. It may use OS resources,
   processes, and network communication, but only with synthetic isolated data and identities.
-  Production data and uncontrolled external services are forbidden without explicit authorization.
+  Agents never touch production data ([Production Data Access](../conventions/security/production-data-access.md));
+  uncontrolled external services need explicit authorization.
 
 Classify a test by the strongest real boundary touched by its setup, subject, or assertion. Network
 permission alone does not make a test E2E; it must observe the public boundary.

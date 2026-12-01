@@ -17,7 +17,7 @@ import (
 // is bound by name in the Playwright home (an integration-level file).
 //
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering.feature: *
-// @scenario specs/apps/ayokoding/web/behaviours/content/last-updated.feature: A dated <page> carries its UTC instant and shows the UTC date as text
+// @scenario specs/apps/ayokoding/web/behaviours/content/last-updated.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature: *

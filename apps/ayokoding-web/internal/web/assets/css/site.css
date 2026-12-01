@@ -3334,6 +3334,21 @@ article.article-body .ayk-sr-only {
   padding: 0 0.5rem;
   border: 1px solid currentColor;
   border-radius: 9999px;
+  /* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. */
+  .calc-table {
+    line-height: 1.25rem;
+  }
+
+  .calc-table thead th {
+    height: 2.5rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .calc-table .calc-badge {
+    white-space: nowrap;
+  }
+
   font-size: 0.75rem;
   white-space: normal;
 }
@@ -3380,6 +3395,7 @@ article.article-body .ayk-sr-only {
 
 .calc-city-card-body > div {
   display: flex;
+  line-height: 1.25rem;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.125rem 0;
@@ -3533,7 +3549,106 @@ article.article-body .ayk-sr-only {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.125rem 0;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Calculator page shell: the old page's max-w-6xl column with px-4 and py-6, a 16px gap between blocks, a text-2xl
+   heading, a text-sm subtitle, a segmented tab list 36px high with the description 4px below it, and a text-xs
+   disclaimer list. These are the old values by name and measured height (the old page is 1152px wide at 1280). */
+.calc-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.calc-page > h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.calc-subtitle {
+  margin: 0;
   font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calc-tabs ul {
+  display: flex;
+  box-sizing: border-box;
+  height: 2.25rem;
+  padding: 3px;
+  margin: 0;
+  list-style: none;
+  border-radius: 0.5rem;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.calc-tabs li {
+  flex: 1 1 0;
+}
+
+.calc-tab {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+.calc-tab.is-active {
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+}
+
+.calc-tab-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-updated {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-disclaimer summary {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  cursor: pointer;
+}
+
+.calc-disclaimer ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-size: 0.875rem;
+}
+
+.calc-disclaimer li + li {
+  margin-top: 0.25rem;
 }
 
 .calc-detail-section dd {

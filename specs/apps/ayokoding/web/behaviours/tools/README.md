@@ -10,7 +10,8 @@
 - [AI benchmark](./ai-benchmark.feature) — filters, result ordering, shared reference results,
   query strings, and preserved provenance.
 - [Cost-of-living calculator](./cost-of-living-calculator.feature) — inputs, costs, savings,
-  minimum-role results, query strings, and source dates.
+  savings sort order, minimum-role baseline inputs and results, region filter controls, query strings,
+  and source dates.
 
 Bindings are implemented. Shared expected-result vectors prove the TypeScript and Go calculations;
 Playwright proves the actual forms, links, and results in each supported locale.

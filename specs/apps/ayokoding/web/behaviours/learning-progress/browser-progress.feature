@@ -76,3 +76,12 @@ Feature: Browser learning progress
     When the reader opens the rewrite at port 3102
     Then the rewrite does not claim to have imported the other origin's progress
     And the existing site's saved progress remains unchanged
+
+  # Behaviour: AYB-064
+  @real-corpus
+  Scenario: A path landing shows the reader's stored progress
+    Given the reader has completed lessons of a core course in this browser
+    When the reader opens the landing page of a path that contains the course
+    Then the start card counts the core courses the reader has finished
+    And each phase counts the courses the reader has finished
+    And each course row reads "In progress" or "Done" from its completed lessons

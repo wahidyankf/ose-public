@@ -1,0 +1,33 @@
+=== RUN   TestPathsHubShowsCareerArcsAndSkillPathsAsCards
+    learn_paths_test.go:71: paths hub is missing "Choose your path."
+    learn_paths_test.go:71: paths hub is missing "Careers"
+    learn_paths_test.go:71: paths hub is missing "A focused core for your goal, then optional depth"
+    learn_paths_test.go:71: paths hub is missing "data-learn-arc=\"fundamentally-strong\""
+    learn_paths_test.go:71: paths hub is missing "Fundamentally Strong"
+    learn_paths_test.go:71: paths hub is missing "Skills"
+    learn_paths_test.go:71: paths hub is missing "Up and running fast, then deeper and deeper"
+    learn_paths_test.go:71: paths hub is missing "2 courses"
+    learn_paths_test.go:71: paths hub is missing "About 25 h"
+    learn_paths_test.go:71: paths hub is missing "Browse course library"
+--- FAIL: TestPathsHubShowsCareerArcsAndSkillPathsAsCards (0.01s)
+=== RUN   TestPathCategoryPagesListTheirArcsOrPaths
+    learn_paths_test.go:94: careers category is missing "<h1>Careers</h1>"
+    learn_paths_test.go:94: careers category is missing "data-learn-arc=\"fundamentally-strong\""
+    learn_paths_test.go:94: careers category is missing "href=\"/en/learn/paths/careers/fundamentally-strong\""
+    learn_paths_test.go:94: careers category is missing "Fundamentally Strong"
+    learn_paths_test.go:94: careers category is missing "href=\"/en/learn/paths/careers/fundamentally-strong/software-engineer\""
+    learn_paths_test.go:102: skills category is missing "<h1>Skills</h1>"
+    learn_paths_test.go:102: skills category is missing "href=\"/en/learn/paths/skills/ramp-go\""
+--- FAIL: TestPathCategoryPagesListTheirArcsOrPaths (0.01s)
+=== RUN   TestPathCategoryWithPaths
+--- PASS: TestPathCategoryWithPaths (0.00s)
+=== RUN   TestPathCategoryFallsBackToIdPrefix
+--- PASS: TestPathCategoryFallsBackToIdPrefix (0.00s)
+=== RUN   TestPathsHubGroupsByCategory
+--- PASS: TestPathsHubGroupsByCategory (0.00s)
+=== RUN   TestPathsHubUnknownLocaleNotFound
+--- PASS: TestPathsHubUnknownLocaleNotFound (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.396s
+FAIL
+EXIT=1

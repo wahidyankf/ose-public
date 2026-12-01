@@ -13,8 +13,7 @@
 
 > npx playwright test --config=playwright.design-parity.config.ts
 
-[2m[WebServer] [22m[33m[1m⚠[22m[39m Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
-[2m[WebServer] [22mReference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[next dev-server upgrade notice removed]
 [2m[WebServer] [22mayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
 
 [2mRunning [22m145[2m tests using [22m1[2m worker[22m

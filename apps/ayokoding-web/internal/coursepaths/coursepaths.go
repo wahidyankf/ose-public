@@ -2,22 +2,27 @@ package coursepaths
 
 import "sort"
 
-// Phase groups courses in manifest order. P2 fills variable-depth ID
-// handling and transitional allowances behind these fields.
+// Phase groups courses in manifest order. Kind is the manifest's phase kind, "core" or "extension".
+// P2 fills variable-depth ID handling and transitional allowances behind these fields.
 type Phase struct {
 	Name    string
+	Kind    string
 	Courses []string
 }
 
-// LearningPath is one roadmap. P2 fills manifest parsing behind it.
+// LearningPath is one roadmap. Arc is the careers arc segment of the path ID, empty for a skills path. P2
+// fills manifest parsing behind it.
 type LearningPath struct {
-	ID       string
-	Title    string
-	Category string
-	Phases   []Phase
+	ID          string
+	Title       string
+	Category    string
+	Arc         string
+	Description string
+	Goals       []string
+	Phases      []Phase
 }
 
-// Course is one catalog entry.
+// Course is one catalog entry. Hours is the authored estimate in hours, zero when the course names none.
 type Course struct {
 	ID            string
 	Title         string
@@ -26,6 +31,7 @@ type Course struct {
 	Effort        string
 	Category      string
 	Outline       bool
+	Hours         float64
 	Prerequisites []string
 }
 

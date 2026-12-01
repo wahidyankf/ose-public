@@ -1,0 +1,17 @@
+=== RUN   TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy
+    learn_catalog_test.go:63: catalog is missing "3 courses in 3 categories."
+    learn_catalog_test.go:63: catalog is missing "aria-label=\"Course categories\""
+    learn_catalog_test.go:63: catalog is missing "Programming languages"
+    learn_catalog_test.go:63: catalog is missing "Short primers that make you productive in one language."
+    learn_catalog_test.go:63: catalog is missing "Code by example"
+    learn_catalog_test.go:63: catalog is missing "About 19 h"
+    learn_catalog_test.go:63: catalog is missing "In 1 path"
+    learn_catalog_test.go:63: catalog is missing "Outline"
+    learn_catalog_test.go:63: catalog is missing "data-category=\"other-courses\""
+    learn_catalog_test.go:63: catalog is missing "Other courses"
+    learn_catalog_test.go:70: category order = 13198, 13545, -1; want taxonomy order with other courses last
+--- FAIL: TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.311s
+FAIL
+EXIT=1

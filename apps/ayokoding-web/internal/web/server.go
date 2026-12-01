@@ -88,6 +88,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/catalog.html",
 		"templates/course.html",
 		"templates/path.html",
+		"templates/paths.html",
 		"templates/benchmark.html",
 		"templates/benchmark-fragment.html",
 		"templates/calculator.html",
@@ -310,7 +311,30 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	s.render(writer, request, "learn", map[string]any{"Shell": s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")})
+	title, description := "Learn", ""
+	if locale == "id" {
+		title = "Belajar"
+	}
+	if node, ok := s.deps.Content.Lookup(locale, "learn"); ok {
+		if node.Title != "" {
+			title = node.Title
+		}
+		description = node.Description
+	}
+	courses := s.deps.Paths.Courses()
+	categories := map[string]bool{}
+	for _, course := range courses {
+		categories[course.Category] = true
+	}
+	s.render(writer, request, "learn", map[string]any{
+		"Shell":             s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn"),
+		"Title":             title,
+		"Description":       description,
+		"Arcs":              s.learnArcs(locale),
+		"Skills":            s.learnSkills(locale),
+		"CatalogCourses":    len(courses),
+		"CatalogCategories": len(categories),
+	})
 }
 
 // unsafeRequestPath reports whether a request path carries an encoded separator, an encoded backslash, an encoded NUL,
@@ -541,8 +565,13 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 	if locale == "id" {
 		countPattern = "{done} dari {total} halaman selesai"
 	}
+	shell := s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID)
+	node, ok := s.deps.Content.Lookup(locale, "learn/courses/"+courseID)
+	if !ok {
+		node = content.Node{Path: "learn/courses/" + courseID, Slug: courseID}
+	}
 	data := map[string]any{
-		"Shell":         s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID),
+		"Shell":         shell,
 		"Course":        course,
 		"Kind":          "learning",
 		"CountPattern":  countPattern,
@@ -550,6 +579,10 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Lessons":       lessons,
 		"PathID":        pathID,
 		"PathActive":    pathActive,
+		"Header":        s.courseHeaderFor(locale, course, lessons, pathID, pathActive),
+		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
+		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
+		"Body":          template.HTML(node.BodyHTML),
 	}
 	s.render(writer, request, "course", data)
 }
@@ -563,78 +596,61 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 	if s.unavailable(writer) {
 		return
 	}
-	type group struct {
-		Category string
-		Courses  []coursepaths.Course
+	groups := s.catalogGroups(locale)
+	categories := len(groups)
+	courses := len(s.deps.Paths.Courses())
+	summary := strconv.Itoa(courses) + " " + plural(courses, "course", "courses") + " in " +
+		strconv.Itoa(categories) + " " + plural(categories, "category", "categories") +
+		". Times are estimates for reading each course and its code examples."
+	if locale == "id" {
+		summary = strconv.Itoa(courses) + " kursus dalam " + strconv.Itoa(categories) +
+			" kategori. Waktu adalah perkiraan untuk membaca setiap kursus beserta contoh kodenya."
 	}
-	members := map[string][]coursepaths.Course{}
-	var order []string
-	for _, course := range s.deps.Paths.Courses() {
-		if _, exists := members[course.Category]; !exists {
-			order = append(order, course.Category)
-		}
-		members[course.Category] = append(members[course.Category], course)
+	jumpLabel := "Course categories"
+	if locale == "id" {
+		jumpLabel = "Kategori kursus"
 	}
-	sort.Strings(order)
-	var groups []group
-	for _, category := range order {
-		entries := members[category]
-		sort.Slice(entries, func(i, j int) bool { return entries[i].Title < entries[j].Title })
-		groups = append(groups, group{Category: category, Courses: entries})
+	node, ok := s.deps.Content.Lookup(locale, "learn/courses")
+	if !ok {
+		node = content.Page{Path: "learn/courses", Slug: "courses"}
 	}
+	page := s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses")
 	data := map[string]any{
-		"Shell":  s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses"),
-		"Groups": groups,
+		"Shell":     page,
+		"Groups":    groups,
+		"Summary":   summary,
+		"JumpLabel": jumpLabel,
+		"Sidebar":   sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":    breadcrumbTrail(locale, "learn/courses"),
 	}
 	s.render(writer, request, "catalog", data)
 }
 
-// phaseView is one rendered roadmap phase with stable position numbers.
-type phaseView struct {
-	Number  int
-	Name    string
-	Courses []positionedCourse
-}
-
-// positionedCourse is one roadmap entry with titles resolved.
-type positionedCourse struct {
-	Position int
-	ID       string
-	Title    string
-}
-
-// handlePathsHub serves the paths hub grouped by category.
+// handlePathsHub serves the paths hub: the careers arcs and the skills paths, as cards.
 func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
 	if !IsSupportedLocale(locale) {
 		s.notFound(writer, request, "en")
 		return
 	}
-	type hubPath struct {
-		ID    string
-		Title string
-	}
-	type hubGroup struct {
-		Category string
-		Paths    []hubPath
-	}
-	members := map[string][]hubPath{}
-	var order []string
-	for _, path := range s.deps.Paths.Paths() {
-		if _, exists := members[path.Category]; !exists {
-			order = append(order, path.Category)
+	title, description := "Paths", "Choose your path."
+	if node, ok := s.deps.Content.Lookup(locale, "learn/paths"); ok {
+		if node.Title != "" {
+			title = node.Title
 		}
-		members[path.Category] = append(members[path.Category], hubPath{ID: path.ID, Title: path.Title})
-	}
-	var groups []hubGroup
-	for _, category := range order {
-		groups = append(groups, hubGroup{Category: category, Paths: members[category]})
+		if node.Description != "" {
+			description = node.Description
+		}
 	}
 	data := map[string]any{
-		"Shell":  s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
-		"Groups": groups,
+		"Shell":       s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
+		"Title":       title,
+		"Description": description,
+		"Sections":    []pathSection{s.careersSection(locale, false), s.skillsSection(locale)},
+		"BrowseHref":  "/" + locale + "/browse",
+		"BrowseLabel": localisedLabel(locale, "Browse the full course library", "Jelajahi seluruh pustaka kursus"),
 	}
-	s.render(writer, request, "path", data)
+	s.render(writer, request, "paths-hub", data)
 }
 
 // handlePathOrCategory serves one variable-depth path landing, or the
@@ -654,26 +670,36 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		return
 	}
 	if path, ok := s.deps.Paths.Path(id); ok {
-		var phases []phaseView
-		position := 0
-		for index, phase := range path.Phases {
-			view := phaseView{Number: index + 1, Name: phase.Name}
-			for _, courseID := range phase.Courses {
-				position++
-				title := courseID
-				if course, found := s.deps.Paths.Course(courseID); found {
-					title = course.Title
-				}
-				view.Courses = append(view.Courses, positionedCourse{Position: position, ID: courseID, Title: title})
-			}
-			phases = append(phases, view)
+		syllabus := s.syllabusFor(locale, path)
+		body := template.HTML("") // sanitized by the page pipeline
+		if node, ok := s.deps.Content.Lookup(locale, "learn/paths/"+id); ok {
+			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
 		}
 		data := map[string]any{
-			"Shell":  s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
-			"Path":   path,
-			"Phases": phases,
+			"Shell":             s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
+			"Path":              path,
+			"Goal":              s.learnGoal(locale == "id", path.Goals),
+			"Body":              body,
+			"Core":              syllabus.Core,
+			"Extensions":        syllabus.Extensions,
+			"Start":             syllabus.Start,
+			"StartLabel":        syllabus.StartLabel,
+			"CoreHeading":       syllabus.CoreHeading,
+			"CoreProgress":      syllabus.CoreProgress,
+			"ExtensionsHeading": localisedLabel(locale, "Optional extensions", "Pendalaman opsional"),
+			"ExtensionsNote": localisedLabel(locale,
+				"Take these after the core, in any order, or when a topic interests you.",
+				"Ambil setelah bagian inti, dalam urutan apa pun, atau saat topiknya menarik bagi Anda."),
 		}
 		s.render(writer, request, "path", data)
+		return
+	}
+	if arc, ok := strings.CutPrefix(id, "careers/"); ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
+		s.renderArcLanding(writer, request, locale, arc)
+		return
+	}
+	if id == "careers" || id == "skills" {
+		s.renderPathCategory(writer, request, locale, id)
 		return
 	}
 	var names []string

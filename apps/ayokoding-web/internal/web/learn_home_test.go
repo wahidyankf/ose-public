@@ -1,0 +1,76 @@
+package web_test
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+)
+
+// learnHomeDeps is the fixture with one careers path in an arc, the arc's content title, and the course estimates
+// the Learn home totals. The path has two core phases and one optional phase; only the core courses count.
+func learnHomeDeps() web.Deps {
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps.Content = content.NewFakeStore([]content.Page{
+		{Locale: "en", Path: "learn", Title: "Learn", Description: "Learn by example.", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},
+	})
+	deps.Paths = coursepaths.NewFakeStore(
+		[]coursepaths.LearningPath{{
+			ID:          "careers/fundamentally-strong/software-engineer",
+			Title:       "Software Engineer",
+			Category:    "careers",
+			Arc:         "fundamentally-strong",
+			Description: "For engineers who want strong fundamentals.",
+			Goals:       []string{"go-web"},
+			Phases: []coursepaths.Phase{
+				{Name: "Foundations", Kind: "core", Courses: []string{"go-basics"}},
+				{Name: "Depth", Kind: "core", Courses: []string{"go-web"}},
+				{Name: "Extras", Kind: "extension", Courses: []string{"web"}},
+			},
+		}},
+		[]coursepaths.Course{
+			{ID: "go-basics", Title: "Go Basics", Description: "Learn Go", Format: "course", Effort: "19 hours", Category: "fundamentals", Hours: 19},
+			{ID: "go-web", Title: "Go Web", Description: "Serve HTTP", Format: "course", Effort: "6 hours", Category: "fundamentals", Hours: 6},
+			{ID: "web", Title: "Web", Description: "Build for the web", Format: "course", Effort: "2 hours", Category: "fundamentals", Hours: 2},
+		},
+		nil,
+	)
+	return deps
+}
+
+// TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard proves the Learn home groups careers paths under their arc
+// title and states each path's size, core hours, and goal, and that the start card keeps its progress hooks.
+func TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
+	recorder := httptest.NewRecorder()
+	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", recorder.Code)
+	}
+	body := recorder.Body.String()
+	for _, want := range []string{
+		"Learn by example.",
+		`data-learn-arc="fundamentally-strong"`,
+		"Fundamentally Strong",
+		`href="/en/learn/paths/careers/fundamentally-strong/software-engineer"`,
+		"For engineers who want strong fundamentals.",
+		"2 core phases",
+		"1 optional",
+		"About 25 h",
+		"Goal: Go Web",
+		`data-progress-slot="continue-learning"`,
+		`data-progress-control="continue-primary"`,
+		"Choose a path",
+		"Browse all courses",
+		`data-progress-control="reset-trigger"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("Learn home is missing %q", want)
+		}
+	}
+}

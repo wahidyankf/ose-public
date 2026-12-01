@@ -6,7 +6,11 @@
 > [#766](https://github.com/wahidyankf/ose-public/pull/766). The repository owner amended the plan on
 > 2026-11-28: the new app must reach full content and design parity with `apps/ayokoding-www`, and every
 > old sitemap URL must answer 200 or 308, so Phases 3 to 7 are new parity work and the earlier hardening and knowledge-capture
-> phases are now Phases 8 and 9 and keep the work already done. Nothing in Phases 3 to 7 has started.
+> phases are now Phases 8 and 9 and keep the work already done. Phases 3 to 5 and the first five Phase 6 units
+> are merged. On 2026-12-01 the owner reviewed the Phase 6 gate and decided to follow every recommendation: 14 rows are
+> accepted, and the 21 fix rows are four new Phase 6 units, `P6-Fix-Shell`, `P6-Fix-Learn`, `P6-Fix-Calc`, and
+> `P6-Fix-Misc`, all fixed before cutover (`evidence/P6-Gate/owner-decision.md`). Phase 7 starts after those units
+> and the Phase 6 Gate re-check.
 
 Depends-on: []
 
@@ -77,6 +81,10 @@ The audit that found the gaps, and the design that closes them, are in
 | 6     | `P6-Content`   | Lesson, section, and plain-page family, sidebar, TOC, and search dialog match                 |
 | 6     | `P6-Learn`     | Learn home, catalog, course, and path pages match                                             |
 | 6     | `P6-Pages`     | Tools, landing, browse, and 404 pages match                                                   |
+| 6     | `P6-Fix-Shell` | Locale menu, phone navigation sheet, landing hero, and landing height match (gate fix rows)   |
+| 6     | `P6-Fix-Learn` | Learn page heights, path progress, and path landing text match (gate fix rows)                |
+| 6     | `P6-Fix-Calc`  | Calculator savings figures, sort, minimum-role inputs, region controls, and cost tab match    |
+| 6     | `P6-Fix-Misc`  | 500 page, AI benchmark height, search dialog states, and 404 structure match (gate fix rows)  |
 | 7     | `P7-Crawl`     | The parity crawler gates every inventory URL, locally and against `BASE_URL`                  |
 | 7     | `P7-FE`        | The browser suite runs the real corpus; old scenarios are mapped or dropped with a reason     |
 | 8     | `P8-Hardening` | Final evidence, three testers, local gates, and archival preparation                          |
@@ -114,7 +122,7 @@ merge. The operator closes it; Phase 8 carries the `[HUMAN]` step.
 ## Execution order and related plans
 
 The Podman migration, now archived, was this plan's predecessor. Respect the [plan-order DAG](../../README.md#plan-order). Execution has resumed
-and Phases 0 to 2 are merged; before each delivery boundary the executor re-reads changes already
+and Phases 0 to 5 and the first five Phase 6 units are merged; before each delivery boundary the executor re-reads changes already
 merged into `main` and updates the new app to the resulting current corpus. It does not read another
 worktree's uncommitted output.
 

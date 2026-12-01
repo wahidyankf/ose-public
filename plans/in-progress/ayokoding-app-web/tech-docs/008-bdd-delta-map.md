@@ -66,6 +66,34 @@ drives focus rings), the unit that fixes it adds it to `shell/bilingual-shell.fe
 scenario with full bindings. AC-21 to AC-23 are repository-structure outcomes proved by inspection and
 by the suites running; they are not product behaviours.
 
+## Scenarios added by the Phase 6 fix units
+
+The owner decided on 2026-12-01 that every fix row of the Phase 6 gate is fixed ([owner-decision](../evidence/P6-Gate/owner-decision.md)). A row
+that is a behaviour gap gets an ordinary scenario with full bindings, as the AC-20 note above allows, and its RED test
+comes before its GREEN. A pixel row has no scenario: the harness diff is its RED proof, as in `P6-Pages`. Feature paths
+are relative to `behaviours/`. The scenario ids (`# Behaviour: AYB-nnn`) are the next free numbers after AYB-063, taken
+when the unit writes the scenario. A scenario whose markup replaces an existing hook (for example the locale links that
+AYB-040 reads) changes that binding in the same unit and records the change in the unit's `c2-gherkin.md` for review.
+
+| Row    | Action | Feature path                                    | Scenario title                                                                               | Tags                              | Unit                                                                       | Integration                                         | E2E home                                                | Unit of delivery |
+| ------ | ------ | ----------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------- | ---------------- |
+| P6S-02 | add    | `shell/bilingual-shell.feature`                 | The language menu lists both languages and opens the chosen one                              | none                              | Handler render: the control, both items, the current one marked            | `httptest` over the real corpus, query string kept  | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Shell`   |
+| P6S-03 | add    | `shell/bilingual-shell.feature`                 | The phone navigation sheet lists the primary links and the content tree                      | none                              | Handler render: sheet markup with the links and the locale's tree          | `httptest` over the real corpus                     | `ayokoding-web-fe-e2e` real-corpus config at 375 pixels | `P6-Fix-Shell`   |
+| P6S-03 | add    | `shell/bilingual-shell.feature`                 | The phone navigation sheet remembers the reader's width choice                               | none                              | Browser-helper Vitest over in-memory storage; handler render               | `httptest`: both presets, the default one pressed   | `ayokoding-web-fe-e2e` real-corpus config at 375 pixels | `P6-Fix-Shell`   |
+| P6L-08 | add    | `learning-progress/browser-progress.feature`    | A path landing shows the reader's stored progress                                            | `@real-corpus`                    | Browser-helper Vitest over in-memory storage                               | Real path landing markup carries the progress hooks | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Learn`   |
+| P6P-08 | edit   | `tools/cost-of-living-calculator.feature`       | Calculator costs, savings, and minimum qualifying role match the published reference results | none                              | Reference vectors add annual gross, total compensation, and percent of net | Same vectors through `httptest`                     | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Calc`    |
+| P6P-10 | add    | `tools/cost-of-living-calculator.feature`       | The savings table can be sorted in either direction                                          | none                              | Fragment state with `sort` set to each value                               | `httptest` request with each `sort` value           | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Calc`    |
+| P6P-11 | add    | `tools/cost-of-living-calculator.feature`       | The minimum-role tab shows the inputs of the chosen baseline                                 | none                              | Fragment render for each of the three baselines                            | `httptest` request for each baseline                | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Calc`    |
+| P6P-12 | add    | `tools/cost-of-living-calculator.feature`       | A reader can clear the region filter                                                         | none                              | Fragment render with a region set                                          | `httptest` request                                  | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Calc`    |
+| P6P-12 | add    | `tools/cost-of-living-calculator.feature`       | A country that moves the region says so                                                      | none                              | Fragment render after a country change                                     | `httptest` request                                  | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Calc`    |
+| P6P-04 | add    | `navigation/routes-and-navigation-http.feature` | A server error shows a retry page that is not stored                                         | `@fixture` `@fixture-unavailable` | Handler with a catalog double: heading, text, retry control, `no-store`    | `httptest` with the unavailable-catalog fixture     | `ayokoding-web-be-e2e` unavailable-catalog config       | `P6-Fix-Misc`    |
+| P6C-09 | add    | `search/search.feature`                         | A search with no match says so in the reader's language                                      | none                              | Search fragment render for a query with no match, both locales             | `httptest` request                                  | `ayokoding-web-fe-e2e` real-corpus config               | `P6-Fix-Misc`    |
+
+`P6G-02`, `P6G-03`, `P6L-01`, `P6L-03` to `P6L-07`, `P6P-05`, `P6P-07`, and `P6S-07` are pixel or structure rows with no
+scenario. Their proof is the harness cell, the page height, and the landmark and heading counts of D26, with the named
+Go tests that each unit lists. The `P6-Fix-Misc` unit adds its `@fixture-unavailable` scenario to
+`evidence/P3-E2E/fixture-scenarios.md` with its reason, as the `P5-Cache` unit did for its first one.
+
 ## HTTP-only feature files
 
 The be home binds exactly these nine feature files, listed relative to `behaviours/`. No file mixes the two homes:

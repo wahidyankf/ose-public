@@ -33,4 +33,22 @@ func registerShellSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the sidebar uses the saved width$`, world.StepSidebarUsesSavedWidth)
 	ctx.Step(`^the content remains reachable at the current viewport size$`, world.StepContentRemainsReachableCurrentViewportSize)
 	ctx.Then(`^the mobile navigation panel and its overlay are closed$`, world.StepMobileNavPanelAndOverlayClosed)
+	registerShellMenuSteps(ctx, world)
+}
+
+func registerShellMenuSteps(ctx *godog.ScenarioContext, world *glue.World) {
+	ctx.Given(`^a reader is on the English browse page with a query string$`, world.StepReaderOnEnglishBrowseWithQuery)
+	ctx.When(`^the reader opens the language menu$`, world.StepReaderOpensLanguageMenu)
+	ctx.Then(`^the language menu lists English and Indonesia$`, world.StepLanguageMenuListsBothLanguages)
+	ctx.Step(`^the current language is marked in the language menu$`, world.StepCurrentLanguageMarkedInLanguageMenu)
+	ctx.When(`^the reader chooses Indonesia$`, world.StepReaderChoosesIndonesia)
+	ctx.Then(`^the Indonesian browse page with the same query string opens$`, world.StepIndonesianBrowsePageOpens)
+	ctx.Given(`^a reader is on a course page at "(\d+)" pixels wide$`, world.StepReaderOnCoursePageAtWidth)
+	ctx.When(`^the reader opens the navigation sheet$`, world.StepReaderOpensNavigationSheet)
+	ctx.Then(`^the navigation sheet lists the primary links$`, world.StepNavigationSheetListsPrimaryLinks)
+	ctx.Step(`^the navigation sheet lists the content tree of the locale$`, world.StepNavigationSheetListsContentTree)
+	ctx.Given(`^a reader has chosen the wide navigation sheet$`, world.StepReaderChoosesWideSheet)
+	ctx.When(`^the reader opens the page again$`, world.StepReaderOpensPageAgain)
+	ctx.Then(`^the navigation sheet is wide$`, world.StepNavigationSheetIsWide)
+	ctx.Step(`^the navigation sheet offers the default and the wide widths$`, world.StepNavigationSheetOffersWidths)
 }

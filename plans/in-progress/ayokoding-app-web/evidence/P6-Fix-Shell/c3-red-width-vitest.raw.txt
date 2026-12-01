@@ -1,0 +1,50 @@
+
+> nx run ayokoding-web:"test:unit:browser"
+
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90mapps/ayokoding-web[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [31m❯[39m assets/js/mobile-nav-width.dom.test.ts [2m([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m assets/js/mobile-nav-width.dom.test.ts[2m [ assets/js/mobile-nav-width.dom.test.ts ][22m
+[31m[1mError[22m: Failed to resolve import "./mobile-nav-width" from "assets/js/mobile-nav-width.dom.test.ts". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mapps/ayokoding-web/assets/js/mobile-nav-width.dom.test.ts[39m:3:57
+[33m  1  |  // @vitest-environment jsdom
+  2  |  import { afterEach, describe, expect, it } from "vitest";
+  3  |  import { initMobileNavWidth, MOBILE_NAV_WIDTH_KEY } from "./mobile-nav-width";
+     |                                                            ^
+  4  |  // The phone navigation sheet offers two widths. The reader's choice is stored under one key in the browser's local
+  5  |  // storage, and only the two presets are accepted: any other stored value falls back to the default width.[39m
+[90m [2m❯[22m TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:[2m30486:39[22m[39m
+[90m [2m❯[22m TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:[2m30483:14[22m[39m
+[90m [2m❯[22m normalizeUrl ../../node_modules/vite/dist/node/chunks/node.js:[2m27725:18[22m[39m
+[90m [2m❯[22m ../../node_modules/vite/dist/node/chunks/node.js:[2m27788:30[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:[2m27756:4[22m[39m
+[90m [2m❯[22m EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:[2m30271:14[22m[39m
+[90m [2m❯[22m loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:[2m24532:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m94 passed[39m[22m[90m (94)[39m
+[2m   Start at [22m 02:15:06
+[2m   Duration [22m 971ms[2m (transform 115ms, setup 0ms, import 210ms, tests 140ms, environment 2.60s)[22m
+
+Warning: command "vitest run --coverage" exited with non-zero status code
+
+
+ NX   Running target test:unit:browser for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:test:unit:browser
+
+Hint: run the command with --verbose for more details.
+

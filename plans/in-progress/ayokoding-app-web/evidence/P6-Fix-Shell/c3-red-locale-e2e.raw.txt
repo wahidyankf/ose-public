@@ -1,0 +1,138 @@
+[WebServer] ayokoding-web: serving the real corpus: content apps/ayokoding-www/content, manifests apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:80:7 › Bilingual accessible shell › The language menu lists both languages and opens the chosen one (5.5s)
+  ✘  2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:89:7 › Bilingual accessible shell › The phone navigation sheet lists the primary links and the content tree (5.9s)
+  ✘  3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:96:7 › Bilingual accessible shell › The phone navigation sheet remembers the reader's width choice (15.1s)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:80:7 › Bilingual accessible shell › The language menu lists both languages and opens the chosen one › When the reader opens the language menu 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-locale-trigger]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for locator('[data-locale-trigger]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/shell-menu.steps.ts:19
+
+      17 | When("the reader opens the language menu", async ({ page }) => {
+      18 |   const trigger = page.locator("[data-locale-trigger]");
+    > 19 |   await expect(trigger).toHaveCount(1);
+         |                         ^
+      20 |   await trigger.click();
+      21 | });
+      22 |
+        at Object.<anonymous> (apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:19:25)
+        at node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:82:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-693a5-es-and-opens-the-chosen-one-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-693a5-es-and-opens-the-chosen-one-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-693a5-es-and-opens-the-chosen-one-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-693a5-es-and-opens-the-chosen-one-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:89:7 › Bilingual accessible shell › The phone navigation sheet lists the primary links and the content tree › And the navigation sheet lists the content tree of the locale 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#mobile-nav [data-nav-tree]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('#mobile-nav [data-nav-tree]')
+
+
+       at tests/e2e/steps/shell-menu.steps.ts:65
+
+      63 | Then("the navigation sheet lists the content tree of the locale", async ({ page }) => {
+      64 |   const tree = page.locator("#mobile-nav [data-nav-tree]");
+    > 65 |   await expect(tree).toBeVisible();
+         |                      ^
+      66 |   await expect(tree.locator("a").first()).toBeVisible();
+      67 | });
+      68 |
+        at Object.<anonymous> (apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:65:22)
+        at node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:93:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b807c--links-and-the-content-tree-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-b807c--links-and-the-content-tree-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b807c--links-and-the-content-tree-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-b807c--links-and-the-content-tree-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:96:7 › Bilingual accessible shell › The phone navigation sheet remembers the reader's width choice › Given a reader has chosen the wide navigation sheet 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('#mobile-nav [data-width-preset="360"]')
+
+
+       at tests/e2e/steps/shell-menu.steps.ts:73
+
+      71 |   await gotoPage(page, primaryPage(0).route);
+      72 |   await page.locator("[data-nav-opener]").click();
+    > 73 |   await page.locator('#mobile-nav [data-width-preset="360"]').click();
+         |                                                               ^
+      74 |   expect(await storedValue(page, "ayokoding-mobilenav-width")).toBe("360");
+      75 | });
+      76 |
+        at Object.<anonymous> (apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:73:63)
+        at apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:97:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-47b0e-s-the-reader-s-width-choice-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-47b0e-s-the-reader-s-width-choice-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-47b0e-s-the-reader-s-width-choice-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-47b0e-s-the-reader-s-width-choice-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:80:7 › Bilingual accessible shell › The language menu lists both languages and opens the chosen one 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:89:7 › Bilingual accessible shell › The phone navigation sheet lists the primary links and the content tree 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:96:7 › Bilingual accessible shell › The phone navigation sheet remembers the reader's width choice 

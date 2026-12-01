@@ -38,7 +38,7 @@ until then.
 | `ayokoding-web-p5-cache`           | `delivered`   | delivered       | `P5-Cache`: production caching (AC-19); merged as PR #802 at `a2d6d376b`; head `9183d5fd430c59de5813034c9a581a56e884af68`.                                                                                                                              |
 | `ayokoding-web-p6-harness`         | `delivered`   | delivered       | `P6-Harness`: pixel-diff command and design-parity harness; merged as PR #807 at `2241da449`; head `f732e3ac74a2cfa6af4602b5a802dc27cd10f506`.                                                                                                          |
 | `ayokoding-web-p6-shell`           | `delivered`   | delivered       | `P6-Shell`: the old site's shell styling and the AYB-061 closed-menu scenario; merged as PR #809 at `d259cad85`; head `5980c1b9bd5cae0f24f0ff85e15bffc2330092d6`.                                                                                       |
-| `ayokoding-web-p6-pages`           | `delivery`    | active          | `P6-Pages`: tools index, AI benchmark and calculator, landing, browse, and not-found pages. Local commits only; not pushed, and C6 (the PR) is the owner's step.                                                                                        |
+| `ayokoding-web-p6-pages`           | `delivered`   | delivered       | `P6-Pages`: tools index, AI benchmark and calculator, landing, browse, and not-found pages. Merged as PR #815 at `3f886cade`; head `106ec88ff52c58f7aba58f2c986b47ccbf4716cd`.                                                                          |
 | `ayokoding-web-p6-content`         | `delivery`    | delivered       | `P6-Content`: lesson, section, plain page, sidebar, outline, breadcrumbs, previous and next links, and the search dialog. Merged as PR #811 at `ff79c1eda`; reviewed head `4015bded0ae2274b9aa55d12caa95851c151fe6d`.                                   |
 | `ayokoding-web-p6-learn`           | `delivery`    | delivered       | `P6-Learn`: Learn home, catalog, course landing, paths hub and category, and arc and path landing. Merged as PR #814 at `ea3cecfb6`; reviewed head `a9dfcf7229cd378718587c5458cc4f8c354746bc`.                                                          |
 | `ayokoding-web-p7-crawl`, `-p7-fe` | `planned`     | planned         | Phase 7 units.                                                                                                                                                                                                                                          |
@@ -1383,7 +1383,8 @@ links, and the search dialog match. **Proof:** the report shows these classes be
 - [x] [AI] Do C5.
   - Note: commit `99e0c8c79` adds the layout bullet for the Learn pages to `apps/ayokoding-web/README.md`. Evidence:
     `evidence/P6-Learn/c5-readme.md`.
-- [ ] [AI] Do C6.
+- [x] [AI] Do C6.
+  - Note: PR [#814](https://github.com/wahidyankf/ose-public/pull/814) squash-merged as `ea3cecfb6` on 2026-12-01, from head `a9dfcf7229cd378718587c5458cc4f8c354746bc`.
 
 ### P6-Pages — Tools, landing, browse, and not-found pages
 
@@ -1416,7 +1417,8 @@ browse, and the 404 and 500 pages match. **Proof:** the report shows these class
   - Note: full pass at head `9b4611b28`; every step exited 0. Logs are `evidence/P6-Pages/c4-*.raw.txt`. `test:quick` (typecheck, lint, unit, unit browser, behaviour coverage), the coverage gate at 99.2% against a 99% minimum (`GATE_EXIT=0`), `test:integration`, `build`, `test:behaviour:coverage`, e2e on the ayokoding-web-fe-e2e project with no failures, web typecheck and lint (0 issues), and fe typecheck and lint with `--skip-nx-cache`. The first pass failed on nilaway in lint and on `test:quick`; the fix is `9b4611b28`.
 - [x] [AI] Do C5.
   - Note: `apps/ayokoding-web/README.md` is at 950 words, within the budget. `./rhino governance word-budget validate` exits 0 (`evidence/P6-Pages/c5-word-budget.raw.txt`). Commit `63639f369`.
-- [ ] [AI] Do C6.
+- [x] [AI] Do C6.
+  - Note: PR [#815](https://github.com/wahidyankf/ose-public/pull/815) squash-merged as `3f886cade` on 2026-12-01, from head `106ec88ff52c58f7aba58f2c986b47ccbf4716cd`.
 
 ### Phase 6 Gate
 

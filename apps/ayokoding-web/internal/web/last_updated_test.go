@@ -32,3 +32,41 @@ func TestLessonShowsItsLastUpdatedLine(t *testing.T) {
 		t.Fatal("a dated lesson must show its last-updated line below the body")
 	}
 }
+
+// getDocument serves one GET through the server's handler and returns the 200 body.
+func getDocument(t *testing.T, server *Server, path string) string {
+	t.Helper()
+	recorder := httptest.NewRecorder()
+	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("GET %s status = %d, want 200", path, recorder.Code)
+	}
+	return recorder.Body.String()
+}
+
+// The lesson's publication instant is 2025-03-16T00:20:00Z, so its UTC date is March 16.
+func TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	body := getDocument(t, server, "/en/learn/courses/go-basics/learning/hello-world")
+	if !strings.Contains(body, "data-last-updated") {
+		t.Fatal("the last-updated date has no client-zone hook: its <time> must carry data-last-updated so the browser script can format it in the reader's zone")
+	}
+	const want = `<time datetime="2025-03-16T00:20:00Z" data-last-updated>March 16, 2025</time>`
+	if !strings.Contains(body, want) {
+		t.Fatalf("a dated lesson must wrap its last-updated date in %s", want)
+	}
+}
+
+// The section's publication instant is 2025-03-17T00:20:00+07:00, which is 2025-03-16T17:20:00Z. The text is the
+// UTC date, March 16, not the March 17 of the authored offset, and the instant is the UTC one.
+func TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	body := getDocument(t, server, "/en/learn/courses/go-basics/learning")
+	if !strings.Contains(body, "data-last-updated") {
+		t.Fatal("the section last-updated date has no client-zone hook: its <time> must carry data-last-updated so the browser script can format it in the reader's zone")
+	}
+	const want = `<time datetime="2025-03-16T17:20:00Z" data-last-updated>March 16, 2025</time>`
+	if !strings.Contains(body, want) {
+		t.Fatalf("a dated section must wrap its last-updated date in %s", want)
+	}
+}

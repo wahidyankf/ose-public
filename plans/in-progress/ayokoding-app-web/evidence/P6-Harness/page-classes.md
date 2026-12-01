@@ -26,6 +26,8 @@ class whose rule matches an inventory URL owns it. A class with no URL in a loca
 | search page                 |              0 |
 | plain content page          |            141 |
 | not found                   |              0 |
+| locale menu open            |              0 |
+| mobile sheet open           |              0 |
 
 Unassigned inventory URLs (excluding non-page documents): 0
 
@@ -63,3 +65,7 @@ Unassigned inventory URLs (excluding non-page documents): 0
 | plain content page          | id     | /id/belajar                                                    |
 | not found                   | en     | /en/learn/courses/not-a-real-parity-page                       |
 | not found                   | id     | /id/learn/courses/not-a-real-parity-page                       |
+| locale menu open            | en     | /en                                                            |
+| locale menu open            | id     | /id                                                            |
+| mobile sheet open           | en     | /en                                                            |
+| mobile sheet open           | id     | /id                                                            |

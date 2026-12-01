@@ -9,7 +9,6 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 import {
   ACCEPTED_MASKS,
-  BREAKPOINTS,
   NON_PAGE_ROUTES,
   OLD_ORIGIN,
   PAGE_CLASSES,
@@ -271,7 +270,7 @@ test.describe("design parity", () => {
   });
 
   for (const sample of samples) {
-    for (const width of BREAKPOINTS) {
+    for (const width of sample.widths) {
       for (const theme of THEMES) {
         const title = `${sample.cls} ${sample.locale} ${width}px ${theme}`;
         test(title, async ({ browser }) => {
@@ -321,6 +320,7 @@ test.describe("design parity", () => {
             theme,
             { cls: sample.cls, locale: sample.locale },
             applyMask,
+            sample.open,
           );
           const structure = structureDifferences(oldSite.structure, newSite.structure);
           const newHeadingProblems = headingOrderProblems(newSite.structure.headings);

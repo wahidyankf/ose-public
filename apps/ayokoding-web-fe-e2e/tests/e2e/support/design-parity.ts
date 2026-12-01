@@ -34,7 +34,13 @@ export type PageClass = {
   name: string;
   match?: (segments: readonly string[]) => boolean;
   fixed?: (locale: Locale) => string;
+  // A state class opens a control before the capture: `trigger` is clicked on each site that has it, and the page waits
+  // until `ready` is visible and the open animation has ended. `widths` limits the class to some breakpoints.
+  open?: PageOpen;
+  widths?: readonly number[];
 };
+
+export type PageOpen = { trigger: string; ready: string };
 
 const PLAIN_ROOTS: ReadonlySet<string> = new Set([
   "about-ayokoding",
@@ -92,6 +98,24 @@ export const PAGE_CLASSES: readonly PageClass[] = [
   { name: "search page", match: (s) => joined(s) === "search" },
   { name: "plain content page", match: (s) => PLAIN_ROOTS.has(s[0] ?? "") },
   { name: "not found", fixed: (locale) => `/${locale}/learn/courses/not-a-real-parity-page` },
+  // The two open states (P6-Fix-Shell). Each is captured after the old control's open animation ends. The new site has
+  // no locale menu, so its capture stays closed and the cell differs. The sheet is a phone state only.
+  {
+    name: "locale menu open",
+    fixed: (locale) => `/${locale}`,
+    open: { trigger: 'button[aria-label="Switch language"]', ready: '[role="menu"]' },
+  },
+  {
+    name: "mobile sheet open",
+    fixed: (locale) => `/${locale}`,
+    widths: [375],
+    // The old sheet is a Radix dialog that is open (data-state="open"). A bare [role="dialog"] would match the hidden
+    // Next.js development error overlay, which comes first in the document.
+    open: {
+      trigger: 'button[aria-label="Open navigation menu"]',
+      ready: '[role="dialog"][data-state="open"], #mobile-nav:not([hidden])',
+    },
+  },
 ];
 
 // classify returns the locale and class of one inventory URL, or undefined for a non-page route.
@@ -104,7 +128,7 @@ export function classify(url: string): { locale: Locale; cls: string } | undefin
   return hit ? { locale, cls: hit.name } : undefined;
 }
 
-export type Sample = { cls: string; locale: Locale; route: string };
+export type Sample = { cls: string; locale: Locale; route: string; widths: readonly number[]; open?: PageOpen };
 
 // samplesFor picks, per class and locale, the first inventory URL in inventory order. A class that has no URL
 // in a locale does not exist there and gets no sample.
@@ -112,15 +136,16 @@ export function samplesFor(urls: readonly string[]): Sample[] {
   const samples: Sample[] = [];
   for (const cls of PAGE_CLASSES) {
     for (const locale of LOCALES) {
+      const widths = cls.widths ?? BREAKPOINTS;
       if (cls.fixed) {
-        samples.push({ cls: cls.name, locale, route: cls.fixed(locale) });
+        samples.push({ cls: cls.name, locale, route: cls.fixed(locale), widths, open: cls.open });
         continue;
       }
       const route = urls.find((url) => {
         const assigned = classify(url);
         return assigned?.cls === cls.name && assigned.locale === locale;
       });
-      if (route) samples.push({ cls: cls.name, locale, route });
+      if (route) samples.push({ cls: cls.name, locale, route, widths, open: cls.open });
     }
   }
   return samples;
@@ -295,6 +320,7 @@ async function openSite(
   route: string,
   width: number,
   theme: Theme,
+  open?: PageOpen,
 ): Promise<OpenedSite> {
   const context = await browser.newContext({
     viewport: { width, height: 800 },
@@ -311,6 +337,23 @@ async function openSite(
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
     await page.addStyleTag({ content: NO_MOTION_CSS });
+    // A site without the trigger is captured as it is: a missing control is itself a difference the cell must show.
+    if (open && (await page.locator(open.trigger).count()) > 0) {
+      // Bounded: Playwright's click has no default timeout, so an unclickable trigger would hang the cell for the test's
+      // whole 300 seconds. The bound turns that hang into an error that names the blocking element.
+      await page.locator(open.trigger).first().click({ timeout: 15000 });
+      await page.locator(open.ready).first().waitFor({ state: "visible", timeout: 15000 });
+      // The open animation has ended when no finite animation is still running. The check is bounded by waitForFunction's
+      // timeout, so a stuck animation fails the cell instead of hanging the run; an infinite loop is not waited for.
+      await page.waitForFunction(() =>
+        document
+          .getAnimations()
+          .every(
+            (animation) =>
+              animation.playState !== "running" || animation.effect?.getComputedTiming().iterations === Infinity,
+          ),
+      );
+    }
     const structure = await readStructure(page);
     return { context, page, status: response?.status() ?? 0, structure };
   } catch (error) {
@@ -347,10 +390,11 @@ export async function captureBoth(
   theme: Theme,
   target: MaskTarget,
   apply: boolean,
+  open?: PageOpen,
 ): Promise<Pair> {
-  const oldOpened = await openSite(browser, OLD_ORIGIN, route, width, theme);
+  const oldOpened = await openSite(browser, OLD_ORIGIN, route, width, theme, open);
   try {
-    const newOpened = await openSite(browser, NEW_ORIGIN, route, width, theme);
+    const newOpened = await openSite(browser, NEW_ORIGIN, route, width, theme, open);
     try {
       const oldMasks = await measureMasks(oldOpened.page, target);
       const newMasks = await measureMasks(newOpened.page, target);

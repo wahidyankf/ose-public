@@ -170,7 +170,7 @@
     <dt>Minimum role</dt>
     <dd data-min-role>{{.MinRole}}</dd>
   </dl>
-  {{end}}
+  {{end}} {{if and .ShowCost (not .Invalid)}}{{template "calculator-cost" .CostTable}}{{end}}
   <p data-codec-note>Invalid values fall back to codec defaults.</p>
 </div>
 {{end}}

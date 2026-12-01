@@ -93,6 +93,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/benchmark-fragment.html",
 		"templates/calculator.html",
 		"templates/calculator-fragment.html",
+		"templates/calculator-cost.html",
 		"templates/notfound.html",
 		"templates/search.html",
 	))

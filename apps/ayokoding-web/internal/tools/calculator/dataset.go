@@ -83,6 +83,7 @@ type Country struct {
 	} `json:"bandThresholdsUsd"`
 	EffectiveRate         map[string]Money   `json:"effectiveRate"`
 	ForeignerPublicSchool ForeignerSchooling `json:"foreignerPublicSchool"`
+	HealthcareModelType   string             `json:"healthcareModelType"`
 	SubNational           *SubNational       `json:"subNational"`
 }
 

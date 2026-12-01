@@ -810,10 +810,10 @@ func (s *Server) handleCalculator(writer http.ResponseWriter, request *http.Requ
 		s.notFound(writer, request, "en")
 		return
 	}
-	fragment := calculator.DecodeFragment(request.URL.Query(), s.deps.Calculator, s.deps.Matrix, locale)
+	page := calculator.BuildPage(s.deps.Calculator, s.deps.Matrix, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell":    s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
-		"Fragment": fragment,
+		"Shell": s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
+		"Page":  page,
 	}
 	s.render(writer, request, "calculator", data)
 }

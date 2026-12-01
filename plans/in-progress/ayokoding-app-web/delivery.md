@@ -38,9 +38,9 @@ until then.
 | `ayokoding-web-p5-cache`           | `delivered`   | delivered       | `P5-Cache`: production caching (AC-19); merged as PR #802 at `a2d6d376b`; head `9183d5fd430c59de5813034c9a581a56e884af68`.                                                                                                                              |
 | `ayokoding-web-p6-harness`         | `delivered`   | delivered       | `P6-Harness`: pixel-diff command and design-parity harness; merged as PR #807 at `2241da449`; head `f732e3ac74a2cfa6af4602b5a802dc27cd10f506`.                                                                                                          |
 | `ayokoding-web-p6-shell`           | `delivered`   | delivered       | `P6-Shell`: the old site's shell styling and the AYB-061 closed-menu scenario; merged as PR #809 at `d259cad85`; head `5980c1b9bd5cae0f24f0ff85e15bffc2330092d6`.                                                                                       |
-| `ayokoding-web-p6-pages`           | `planned`     | planned         | Phase 6 unit.                                                                                                                                                                                                                                           |
+| `ayokoding-web-p6-pages`           | `delivery`    | active          | `P6-Pages`: tools index, AI benchmark and calculator, landing, browse, and not-found pages. Local commits only; not pushed, and C6 (the PR) is the owner's step.                                                                                        |
 | `ayokoding-web-p6-content`         | `delivery`    | delivered       | `P6-Content`: lesson, section, plain page, sidebar, outline, breadcrumbs, previous and next links, and the search dialog. Merged as PR #811 at `ff79c1eda`; reviewed head `4015bded0ae2274b9aa55d12caa95851c151fe6d`.                                   |
-| `ayokoding-web-p6-learn`           | `delivery`    | active          | `P6-Learn`: Learn home, catalog, course landing, paths hub and category, and arc and path landing. Local commits only; not pushed, and C6 (the PR) is the owner's step.                                                                                 |
+| `ayokoding-web-p6-learn`           | `delivery`    | delivered       | `P6-Learn`: Learn home, catalog, course landing, paths hub and category, and arc and path landing. Merged as PR #814 at `ea3cecfb6`; reviewed head `a9dfcf7229cd378718587c5458cc4f8c354746bc`.                                                          |
 | `ayokoding-web-p7-crawl`, `-p7-fe` | `planned`     | planned         | Phase 7 units.                                                                                                                                                                                                                                          |
 | `ayokoding-web-p8-hardening`       | `planned`     | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                                             |
 
@@ -1390,19 +1390,32 @@ links, and the search dialog match. **Proof:** the report shows these classes be
 **Input:** the shell and the surfaces from P5. **Outcome:** both tool pages, tools index, landing,
 browse, and the 404 and 500 pages match. **Proof:** the report shows these classes below the noise floor.
 
-- [ ] [AI] Do C1. RED: save the failing harness diff for the classes.
-- [ ] [AI] C2 exemption: AC-20 is plan-level acceptance, not durable product behaviour (see the AC-20 note in [008](./tech-docs/008-bdd-delta-map.md)); the harness diff is the RED proof.
-- [ ] [AI] GREEN (tools index, AI benchmark, and calculator): update the tools index and tool templates.
-- [ ] [AI] Rerun the harness for the tools index, AI benchmark, and calculator classes; save the result to `evidence/P6-Pages/tools-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (landing): update the landing template.
-- [ ] [AI] Rerun the harness for the landing class; save the result to `evidence/P6-Pages/landing-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (browse): update the browse template.
-- [ ] [AI] Rerun the harness for the browse class; save the result to `evidence/P6-Pages/browse-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] GREEN (404 page): update the not-found template.
-- [ ] [AI] Rerun the harness for the 404 class; save the result to `evidence/P6-Pages/not-found-diff.md` and the residual rows to the exceptions file.
-- [ ] [AI] REFACTOR: remove duplicate rules; rerun.
-- [ ] [AI] Do C4.
-- [ ] [AI] Do C5.
+- [x] [AI] Do C1. RED: save the failing harness diff for the classes.
+  - Note: `evidence/P6-Pages/c1-start.md` records the start, the source reading, and the 500 gap. The RED is the design-parity baseline on `HEAD` at tolerance 1: `evidence/P6-Pages/red-baseline-run.raw.txt` (145 passed, EXIT=0) and `red-baseline-report.md`. The six P6-Pages classes (72 rows) are in `red-pages-rows.md`. Class means at RED: landing 0.599, browse 0.354, tools index 0.063, AI benchmark 0.743, calculator 0.763, not found 0.233.
+- [x] [AI] C2 exemption: AC-20 is plan-level acceptance, not durable product behaviour (see the AC-20 note in [008](./tech-docs/008-bdd-delta-map.md)); the harness diff is the RED proof.
+  - Note: `evidence/P6-Pages/c2-gherkin.md`. No scenario is added. The changed templates keep the hooks the existing entry-page, 404, and tool bindings read.
+- [x] [AI] GREEN (tools index, AI benchmark, and calculator): update the tools index and tool templates.
+  - Note: calculator slices committed as `48c85dd6e` (cost table), `06b89addc` (savings), `7f4ea8bbe` (minimum role), `6e0752790` (city detail), and `6b2291f26` (filter layout). Each slice was committed after its unit gate was at or above 99% and its harness run was at or below RED. Tools index and AI benchmark were GREEN earlier (`evidence/P6-Pages/tools-diff.md`, `benchmark-diff.md`). Residual rows: P6P-01 (tools index), P6P-06 and P6P-07 (AI benchmark), and P6P-08 to P6P-12 (calculator sections not ported).
+- [x] [AI] Rerun the harness for the tools index, AI benchmark, and calculator classes; save the result to `evidence/P6-Pages/tools-diff.md` and the residual rows to the exceptions file.
+  - Note: final head run at `9b4611b28`: `evidence/P6-Pages/green-final-head-report.md` and `green-final-head.raw.txt`. All 36 cells of the three classes are at or below RED. Calculator per-slice ratios are in `evidence/P6-Pages/calculator-diff.md`. Across all six P6-Pages classes 70 of 72 cells are at or below RED; the two above are the not-found id 375 cells (P6P-03).
+- [x] [AI] GREEN (landing): update the landing template.
+  - Note: `apps/ayokoding-web/internal/web/templates/home.html`, the landing CSS, and the path-card builder in `entrypages.go` (commit `41e7d99c3`). Unit GREEN: `evidence/P6-Pages/unit-green-landing.raw.txt`. Harness: all 12 cells at or below RED. Residuals in P6P-05.
+- [x] [AI] Rerun the harness for the landing class; save the result to `evidence/P6-Pages/landing-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Pages/landing-diff.md` and `green-landing-report.md`. Residual row P6P-05.
+- [x] [AI] GREEN (browse): update the browse template.
+  - Note: `apps/ayokoding-web/internal/web/templates/browse.html` and `breadcrumbs.go` (commit `5608598dd`). All 12 browse cells at or below RED in the GREEN run and the combined run. Residual P6P-02 (375 heights).
+- [x] [AI] Rerun the harness for the browse class; save the result to `evidence/P6-Pages/browse-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Pages/browse-diff.md`; the combined rerun `evidence/P6-Pages/green-combined-report.md` also shows 12 of 12 at or below RED.
+- [x] [AI] GREEN (404 page): update the not-found template.
+  - Note: `notfound.html`, `server.go`, and the not-found CSS (commit `83f9f7059`). Ten of twelve not-found cells are at or below RED. The two id 375 cells are above RED by about 0.0023, recorded as P6P-03 for the owner, who keeps the Indonesian copy.
+- [x] [AI] Rerun the harness for the 404 class; save the result to `evidence/P6-Pages/not-found-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Pages/not-found-diff.md`; the combined rerun shows the two id 375 cells above RED (P6P-03). The 500 page has no harness class (P6P-04).
+- [x] [AI] REFACTOR: remove duplicate rules; rerun.
+  - Note: commit `0f65ff09f` shares the table styles between the benchmark and the calculator. The rerun is the final head run above; no measured cell changed from the GREEN run.
+- [x] [AI] Do C4.
+  - Note: full pass at head `9b4611b28`; every step exited 0. Logs are `evidence/P6-Pages/c4-*.raw.txt`. `test:quick` (typecheck, lint, unit, unit browser, behaviour coverage), the coverage gate at 99.2% against a 99% minimum (`GATE_EXIT=0`), `test:integration`, `build`, `test:behaviour:coverage`, e2e on the ayokoding-web-fe-e2e project with no failures, web typecheck and lint (0 issues), and fe typecheck and lint with `--skip-nx-cache`. The first pass failed on nilaway in lint and on `test:quick`; the fix is `9b4611b28`.
+- [x] [AI] Do C5.
+  - Note: `apps/ayokoding-web/README.md` is at 950 words, within the budget. `./rhino governance word-budget validate` exits 0 (`evidence/P6-Pages/c5-word-budget.raw.txt`). Commit `63639f369`.
 - [ ] [AI] Do C6.
 
 ### Phase 6 Gate

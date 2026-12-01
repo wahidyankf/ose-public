@@ -35,6 +35,19 @@ func breadcrumbPathTrail(locale, pathID, pathTitle, pageTitle string) []crumb {
 	return trail
 }
 
+// browseTrail is the trail of the browse page: Home as a link, then Browse as the current page, which is not a link
+// (the old browse index's breadcrumb with showCurrent).
+func browseTrail(locale string) []crumb {
+	home, browse := "Home", "Browse"
+	if locale == "id" {
+		home, browse = "Beranda", "Jelajahi"
+	}
+	return []crumb{
+		{Label: home, Href: "/" + locale},
+		{Label: browse, Current: true},
+	}
+}
+
 // breadcrumbTrail is the trail of a content page at slug, without the current page, which the title already shows.
 // It is Home, Browse, and then each folder of the slug, labelled from the folder name as the old app labels it.
 func breadcrumbTrail(locale, slug string) []crumb {

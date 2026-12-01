@@ -1,0 +1,37 @@
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	3.227s	coverage: 11.5% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	1.671s	coverage: 6.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	2.023s	coverage: 8.7% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	1.423s	coverage: 2.1% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	5.220s	coverage: 14.5% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	5.532s	coverage: 21.1% of statements in ./internal/..., ./cmd/...
+	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata		coverage: 0.0% of statements
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	14.580s	coverage: 67.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	2.702s	coverage: 9.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	2.674s	coverage: 1.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	17.493s	coverage: 69.1% of statements in ./internal/..., ./cmd/...
+unit coverage total 99.2% (minimum 99%)
+GATE_EXIT=0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content/content.go:144:			RenderMarkdown			80.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content/math.go:111:			Close				0.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content/render_page.go:33:			RenderPage			85.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths/load.go:41:			LoadFS				98.2%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity/parity.go:46:			OSHost				75.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity/parity.go:155:			encodeInventory			75.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark/fragment.go:491:		targetSentence			87.5%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/numparse.go:21:		tsParseFloat			97.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/roles.go:223:		ResolveBaselineUSD		90.9%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/urlstate.go:570:		trimExponentPadding		90.9%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/learn_arc.go:59:			renderArcLanding		88.9%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/learn_path.go:97:			courseCountLabel		50.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/learn_path.go:109:			progressLabel			66.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/learn_path.go:117:			coreHeadingLabel		77.8%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/seed.go:151:				mustSharedBenchmark		55.6%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/seed.go:167:				mustSharedCalculator		60.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:158:				handleAsset			86.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:215:				handleFavicon			75.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:494:				lessonSequence			96.2%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:659:				handlePathOrCategory		97.1%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:781:				handleBenchmarkFragment		88.9%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:826:				handleCalculatorFragment	91.7%
+total:													(statements)			99.2%
+EXIT=0

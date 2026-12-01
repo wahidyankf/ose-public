@@ -1,0 +1,6 @@
+# github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark
+internal/tools/benchmark/page.go:87:3: unknown field LastUpdatedISO in struct literal of type PageView
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark [build failed]
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [build failed]
+FAIL
+EXIT=1

@@ -1,0 +1,86 @@
+{{define "calculator-savings"}}
+<section class="calc-savings" data-savings-table>
+  {{if .Empty}}
+  <div class="calc-savings-empty" data-savings-empty-state>{{.T.savingsEmptyStateMessage}}</div>
+  {{else}}
+  <p class="calc-savings-note" data-non-salary-note>{{.T.nonSalaryCompNote}}</p>
+  <div class="calc-cost-desktop">
+    <table class="calc-table">
+      <thead>
+        <tr>
+          <th scope="col">{{.T.colCountry}}</th>
+          <th scope="col">{{.T.colCity}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colNet}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colEssentials}}</th>
+          <th scope="col">{{.T.colSavingsEssential}}</th>
+          <th scope="col">{{.T.colSavingsLifestyle}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colNonSalaryComp}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Rows}}
+        <tr data-savings-row data-city-id="{{.CityID}}" data-currency="{{.Currency}}">
+          <td>
+            {{if .HasCountry}}<a href="?tab=cost&country={{.CountryID}}">{{.CountryName}}</a
+            >{{else}}{{.CountryID}}{{end}}
+          </td>
+          <td><a href="?tab=cost&city={{.CityID}}">{{.CityName}}</a></td>
+          <td class="calc-num calc-col-detail" data-col="net" data-usd="{{.NetRaw}}">
+            {{.Net}}{{if .SubNational}} <span class="calc-sub-national">{{$.T.subNationalIndicator}}</span>{{end}}
+          </td>
+          <td class="calc-num calc-col-detail" data-col="essentials" data-usd="{{.EssentialsRaw}}">{{.Essentials}}</td>
+          <td
+            class="calc-num{{if .SavingsNegative}} calc-negative{{end}}"
+            data-col="savings-essential"
+            data-usd="{{.SavingsRaw}}"
+          >
+            {{.EssentialSavings}}
+          </td>
+          <td
+            class="calc-num{{if .AfterNegative}} calc-negative{{end}}"
+            data-col="savings-lifestyle"
+            data-usd="{{.AfterRaw}}"
+          >
+            {{.AfterLifestyle}}
+          </td>
+          <td class="calc-num calc-col-detail" data-col="non-salary" data-usd="{{.NonSalaryRaw}}">{{.NonSalary}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <div class="calc-cost-cards" data-mobile-savings-cards>
+    {{range .Rows}}
+    <article class="calc-city-card">
+      <header class="calc-city-card-head">
+        <a href="?tab=cost&city={{.CityID}}" class="calc-city-card-city">{{.CityName}}</a>
+        {{if .HasCountry}}<span class="calc-city-card-country">{{.CountryName}}</span>{{end}}
+      </header>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>{{$.T.colNet}}</dt>
+          <dd>{{.Net}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colEssentials}}</dt>
+          <dd>{{.Essentials}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colSavingsEssential}}</dt>
+          <dd class="{{if .SavingsNegative}}calc-negative{{end}}">{{.EssentialSavings}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colSavingsLifestyle}}</dt>
+          <dd class="{{if .AfterNegative}}calc-negative{{end}}">{{.AfterLifestyle}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colNonSalaryComp}}</dt>
+          <dd>{{.NonSalary}}</dd>
+        </div>
+      </dl>
+    </article>
+    {{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}

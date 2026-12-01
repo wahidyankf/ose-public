@@ -4,8 +4,10 @@ import (
 	"math"
 	"net/http"
 	"sort"
+	"strconv"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 )
 
 // landingPathCardCap is the most career path cards the landing shows. The old landing's hero shows at most four.
@@ -29,6 +31,10 @@ type entryCopy struct {
 	TeaserTitle    string
 	TeaserDesc     string
 	TeaserCTA      string
+	PathsStart     string
+	PathsCompare   string
+	PathsSkills    string
+	PathsBrowse    string
 }
 
 // entryCopies holds the copy of each served locale.
@@ -50,6 +56,10 @@ var entryCopies = map[string]entryCopy{
 		TeaserTitle:    "Cost of Living Calculator",
 		TeaserDesc:     "Compare monthly living costs, savings, and the minimum role you need across cities.",
 		TeaserCTA:      "Open the calculator",
+		PathsStart:     "Start",
+		PathsCompare:   "Compare all paths",
+		PathsSkills:    "Explore skills paths",
+		PathsBrowse:    "Browse the full course library",
 	},
 	"id": {
 		HeroHeading:    "Belajar membangun perangkat lunak, dengan cara yang jelas.",
@@ -68,14 +78,21 @@ var entryCopies = map[string]entryCopy{
 		TeaserTitle:    "Kalkulator Biaya Hidup",
 		TeaserDesc:     "Bandingkan biaya hidup bulanan, tabungan, dan peran minimum yang Anda butuhkan di berbagai kota.",
 		TeaserCTA:      "Buka kalkulator",
+		PathsStart:     "Mulai",
+		PathsCompare:   "Bandingkan semua jalur",
+		PathsSkills:    "Jelajahi jalur keterampilan",
+		PathsBrowse:    "Jelajahi seluruh pustaka kursus",
 	},
 }
 
-// entryCard is one link card: where it leads, its title, and an optional description.
+// entryCard is one link card: where it leads, its title, and an optional description. A landing path card also has a
+// badge (its course count) and an action line (the start label).
 type entryCard struct {
 	Href        string
 	Title       string
 	Description string
+	Meta        string
+	Action      string
 }
 
 // landingOverride is the curated order and blurb of one top-level section (the old landing's
@@ -172,10 +189,25 @@ func (s *Server) landingPaths(locale string) []sectionEntry {
 		}
 		entries = append(entries, sectionEntry{
 			Slug: learningPath.ID,
-			Card: entryCard{Href: "/" + locale + "/learn/paths/" + learningPath.ID, Title: learningPath.Title},
+			Card: entryCard{
+				Href:        "/" + locale + "/learn/paths/" + learningPath.ID,
+				Title:       learningPath.Title,
+				Description: s.arcTitle(locale, learningPath.Arc),
+				Meta:        "~" + strconv.Itoa(pathCourseCount(learningPath)) + " courses",
+				Action:      entryCopies[locale].PathsStart,
+			},
 		})
 	}
 	return entries
+}
+
+// pathCourseCount counts the courses of a path across its phases, the figure the old hero card shows as its badge.
+func pathCourseCount(learningPath coursepaths.LearningPath) int {
+	count := 0
+	for _, phase := range learningPath.Phases {
+		count += len(phase.Courses)
+	}
+	return count
 }
 
 // childCards turns the children of a section into link cards, each with its own description.
@@ -218,10 +250,13 @@ func (s *Server) handleBrowse(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 	text := entryCopies[locale]
+	page := s.baseShell(locale, text.BrowseTitle, text.BrowseIntro, "/"+locale+"/browse")
 	s.render(writer, request, "browse", map[string]any{
-		"Shell":    s.baseShell(locale, text.BrowseTitle, text.BrowseIntro, "/"+locale+"/browse"),
+		"Shell":    page,
 		"Copy":     text,
 		"Sections": s.browseSections(locale),
+		"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
+		"Crumbs":   browseTrail(locale),
 	})
 }
 

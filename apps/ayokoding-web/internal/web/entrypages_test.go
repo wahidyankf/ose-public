@@ -235,3 +235,26 @@ func TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog(t *testing.T) 
 		t.Fatalf("unavailable catalog landing status = %d, want 500", recorder.Code)
 	}
 }
+
+// TestLandingPathCardsShowTheArcTitleCourseCountAndStart locks the hero's path cards in the old hero's shape: the
+// arc title as the description, the course count as a badge, and the start action after the title.
+func TestLandingPathCardsShowTheArcTitleCourseCountAndStart(t *testing.T) {
+	path := coursepaths.LearningPath{
+		ID:       "software-engineer",
+		Title:    "Software Engineer",
+		Category: "careers",
+		Arc:      "fundamentally-strong",
+		Phases: []coursepaths.Phase{
+			{Name: "Core", Kind: "core", Courses: []string{"a", "b"}},
+			{Name: "Extension", Kind: "extension", Courses: []string{"c"}},
+		},
+	}
+	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), []coursepaths.LearningPath{path})).Handler()
+
+	en := request(t, handler, http.MethodGet, "/en")
+	indexes(t, en.Body.String(),
+		`data-landing-path="software-engineer"`, "Software Engineer", "Fundamentally Strong", "~3 courses", "Start")
+
+	id := request(t, handler, http.MethodGet, "/id")
+	indexes(t, id.Body.String(), `data-landing-path="software-engineer"`, "Fundamentally Strong", "~3 courses", "Mulai")
+}

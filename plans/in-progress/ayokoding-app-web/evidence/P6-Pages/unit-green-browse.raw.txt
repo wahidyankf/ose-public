@@ -1,0 +1,67 @@
+=== RUN   TestBreadcrumbTrailLeavesOutTheCurrentPage
+--- PASS: TestBreadcrumbTrailLeavesOutTheCurrentPage (0.00s)
+=== RUN   TestBreadcrumbTrailOfAPlainPageIsHomeAndBrowse
+--- PASS: TestBreadcrumbTrailOfAPlainPageIsHomeAndBrowse (0.00s)
+=== RUN   TestBreadcrumbTrailIsLocalised
+--- PASS: TestBreadcrumbTrailIsLocalised (0.00s)
+=== RUN   TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage
+--- PASS: TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage (0.00s)
+=== RUN   TestBreadcrumbPathTrailIsLocalised
+--- PASS: TestBreadcrumbPathTrailIsLocalised (0.00s)
+=== RUN   TestBreadcrumbTrailSkipsEmptyFolders
+--- PASS: TestBreadcrumbTrailSkipsEmptyFolders (0.00s)
+=== RUN   TestBrowseTrailIsHomeAndTheCurrentBrowsePage
+--- PASS: TestBrowseTrailIsHomeAndTheCurrentBrowsePage (0.00s)
+=== RUN   TestBrowseTrailIsLocalised
+--- PASS: TestBrowseTrailIsLocalised (0.00s)
+=== RUN   TestLessonShowsItsLastUpdatedLine
+--- PASS: TestLessonShowsItsLastUpdatedLine (0.01s)
+=== RUN   TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook
+--- PASS: TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook (0.01s)
+=== RUN   TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook
+--- PASS: TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook (0.00s)
+=== RUN   TestLessonShowsTheContextBarWithItsCourseAndPlace
+--- PASS: TestLessonShowsTheContextBarWithItsCourseAndPlace (0.00s)
+=== RUN   TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson
+--- PASS: TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson (0.01s)
+=== RUN   TestLessonChromeFallsBackToEnglishForAnUnknownLocale
+--- PASS: TestLessonChromeFallsBackToEnglishForAnUnknownLocale (0.00s)
+=== RUN   TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards
+--- PASS: TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards (0.00s)
+=== RUN   TestLessonReservesTheStorageNoticeSlotAboveTheHeading
+--- PASS: TestLessonReservesTheStorageNoticeSlotAboveTheHeading (0.01s)
+=== RUN   TestSectionPageListsItsChildrenByWeightThenTitle
+--- PASS: TestSectionPageListsItsChildrenByWeightThenTitle (0.02s)
+=== RUN   TestBrowseListsEachLocalesTopLevelSections
+--- PASS: TestBrowseListsEachLocalesTopLevelSections (0.01s)
+=== RUN   TestBrowseRejectsAnUnsupportedLocale
+--- PASS: TestBrowseRejectsAnUnsupportedLocale (0.00s)
+=== RUN   TestBrowseUnavailableCatalogIsGeneric
+--- PASS: TestBrowseUnavailableCatalogIsGeneric (0.00s)
+=== RUN   TestToolsIndexListsBothToolsInTheLocale
+--- PASS: TestToolsIndexListsBothToolsInTheLocale (0.00s)
+=== RUN   TestToolsIndexRejectsAnUnsupportedLocale
+--- PASS: TestToolsIndexRejectsAnUnsupportedLocale (0.00s)
+=== RUN   TestLandingListsSectionsAndCareerPaths
+--- PASS: TestLandingListsSectionsAndCareerPaths (0.01s)
+=== RUN   TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb
+--- PASS: TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb (0.01s)
+=== RUN   TestLandingShowsAtMostFourCareerCards
+--- PASS: TestLandingShowsAtMostFourCareerCards (0.01s)
+=== RUN   TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog
+--- PASS: TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog (0.01s)
+=== RUN   TestLessonRendersTitleAndBody
+--- PASS: TestLessonRendersTitleAndBody (0.00s)
+=== RUN   TestLessonRejectsUnknownKind
+--- PASS: TestLessonRejectsUnknownKind (0.00s)
+=== RUN   TestLessonHasCompletionControl
+--- PASS: TestLessonHasCompletionControl (0.01s)
+=== RUN   TestLessonHasSidebarResize
+--- PASS: TestLessonHasSidebarResize (0.01s)
+=== RUN   TestLessonEmbedsPrivacyHardenedVideo
+--- PASS: TestLessonEmbedsPrivacyHardenedVideo (0.01s)
+=== RUN   TestLessonLoadsContentRenderers
+--- PASS: TestLessonLoadsContentRenderers (0.01s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.474s
+EXIT=0

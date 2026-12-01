@@ -1,0 +1,133 @@
+{{define "calculator-cost"}}
+<section class="calc-cost" data-cost-table aria-label="{{.Caption}}">
+  <p class="calc-cost-legend" data-oop-legend>{{.OOPLegend}}</p>
+  <div class="calc-cost-desktop">
+    <table class="calc-table">
+      <caption>
+        {{.Caption}}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{.T.colCountry}}</th>
+          <th scope="col">{{.T.colCity}}</th>
+          <th scope="col">{{.T.colTotal}}</th>
+          <th scope="col">{{.T.colEssentials}}</th>
+          <th scope="col" class="calc-col-detail">
+            <abbr title="{{.T.tooltipHealthcareScheme}}">{{.T.colHealthcareScheme}}</abbr>
+          </th>
+          <th scope="col" class="calc-col-detail">{{.T.colHousing}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colFood}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colTransport}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colUtilities}}</th>
+          <th scope="col" class="calc-col-detail">
+            {{.T.colHealthcareOOPPrefix}} (<abbr title="{{.T.healthcareOutOfPocket}}">OOP</abbr>)
+          </th>
+          <th scope="col" class="calc-col-detail">{{.T.colChildcare}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colSchool}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colLifestyle}}</th>
+          <th scope="col"><abbr title="{{.T.tooltipRelocationSunk}}">{{.T.colRelocationSunk}}</abbr></th>
+          <th scope="col"><abbr title="{{.T.tooltipLiquidityReserve}}">{{.T.colLiquidityReserve}}</abbr></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Rows}}
+        <tr data-city-row="{{.CityID}}">
+          <td>
+            {{if .HasCountry}}<a href="?tab=cost&country={{.CountryID}}">{{.CountryName}}</a
+            >{{else}}{{.CountryID}}{{end}}
+          </td>
+          <td><a href="?tab=cost&city={{.CityID}}">{{.CityName}}</a></td>
+          <td class="calc-num" data-col="total">{{.Total}}</td>
+          <td class="calc-num" data-col="essentials" data-raw="{{.Raw.Essentials}}">{{.Essentials}}</td>
+          <td class="calc-col-detail">
+            {{if .HasCountry}}<span class="calc-badge calc-hue-{{.HealthcareHue}}" data-healthcare-badge
+              >{{.HealthcareText}}</span
+            >{{else}}<span data-healthcare-badge>—</span>{{end}}
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="{{.Raw.Housing}}">{{.Housing}}</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="{{.Raw.Food}}">{{.Food}}</td>
+          <td class="calc-num calc-col-detail" data-col="transport">{{.Transport}}</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="{{.Raw.Utilities}}">{{.Utilities}}</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="{{.Raw.Healthcare}}">{{.Healthcare}}</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="{{.Raw.Childcare}}">{{.Childcare}}</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="{{.Raw.School}}">
+            {{.School}} {{if .ForeignerFlag}}<span class="block"
+              ><span class="calc-badge calc-hue-terracotta" data-school-flag
+                >{{$.T.publicSchoolForeignerFlagBadge}}</span
+              ></span
+            >{{end}}
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="{{.Raw.Lifestyle}}">{{.Lifestyle}}</td>
+          <td class="calc-num" data-col="relocation">{{.Relocation}}</td>
+          <td class="calc-num" data-col="liquidity">{{.Liquidity}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <div class="calc-cost-cards" data-mobile-city-cards>
+    {{range .Rows}}
+    <article class="calc-city-card">
+      <header class="calc-city-card-head">
+        <a href="?tab=cost&city={{.CityID}}" class="calc-city-card-city">{{.CityName}}</a>
+        {{if .HasCountry}}
+        <a href="?tab=cost&country={{.CountryID}}" class="calc-city-card-country">{{.CountryName}}</a>
+        <span class="calc-badge calc-hue-{{.HealthcareHue}}" data-healthcare-badge>{{.HealthcareText}}</span>
+        {{end}}
+      </header>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>{{$.T.colHousing}}</dt>
+          <dd>{{.Housing}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colFood}}</dt>
+          <dd>{{.Food}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colTransport}}</dt>
+          <dd>{{.Transport}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colUtilities}}</dt>
+          <dd>{{.Utilities}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colHealthcareOOPPrefix}} (OOP)</dt>
+          <dd>{{.Healthcare}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colChildcare}}</dt>
+          <dd>{{.Childcare}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colSchool}}</dt>
+          <dd>
+            {{.School}}{{if .ForeignerFlag}}
+            <span class="calc-badge calc-hue-terracotta" data-school-flag-mobile
+              >{{$.T.publicSchoolForeignerFlagBadge}}</span
+            >{{end}}
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>{{$.T.colEssentials}}</dt>
+          <dd>{{.Essentials}}</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>{{$.T.colTotal}}</dt>
+          <dd>{{.Total}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colRelocationSunk}}</dt>
+          <dd>{{.Relocation}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colLiquidityReserve}}</dt>
+          <dd>{{.Liquidity}}</dd>
+        </div>
+      </dl>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}

@@ -77,3 +77,28 @@ func TestBreadcrumbTrailSkipsEmptyFolders(t *testing.T) {
 		t.Fatalf("trail = %+v, want %+v", got, want)
 	}
 }
+
+// TestBrowseTrailIsHomeAndTheCurrentBrowsePage locks the browse page's trail: Home as a link, then Browse as the
+// current page, which is not a link (the old BrowseIndex breadcrumb with showCurrent).
+func TestBrowseTrailIsHomeAndTheCurrentBrowsePage(t *testing.T) {
+	got := browseTrail("en")
+	want := []crumb{
+		{Label: "Home", Href: "/en"},
+		{Label: "Browse", Current: true},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("trail = %+v, want %+v", got, want)
+	}
+}
+
+// TestBrowseTrailIsLocalised keeps the Indonesian labels of the browse trail.
+func TestBrowseTrailIsLocalised(t *testing.T) {
+	got := browseTrail("id")
+	want := []crumb{
+		{Label: "Beranda", Href: "/id"},
+		{Label: "Jelajahi", Current: true},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("trail = %+v, want %+v", got, want)
+	}
+}

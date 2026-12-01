@@ -1,0 +1,179 @@
+package benchmark
+
+// Page view of the AI benchmark: the static header, the methodology, and the
+// sources around the filter-driven fragment. The methodology and sources are
+// read from the shared dataset, so the explanation cannot drift from scoring.
+
+import (
+	"net/url"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// PageView is everything the full benchmark page renders.
+type PageView struct {
+	Locale           string
+	Title            string
+	Subtitle         string
+	LastUpdatedLabel string
+	LastUpdated      string
+	LastUpdatedISO   string
+	IndependentOnly  string
+	JumpLabel        string
+	Fragment         Fragment
+	Method           MethodologyView
+	Sources          SourcesView
+}
+
+// MethodologyView is the "How the score works" disclosure.
+type MethodologyView struct {
+	Heading     string
+	Intro       string
+	Benchmarks  []MethodBenchmark
+	Roster      string
+	NoAverage   string
+	Price       string
+	CostPerTask string
+	Caveat      string
+	Excluded    string
+}
+
+// MethodBenchmark is one benchmark of the methodology: its name, version,
+// what it measures, and the order of operators it is read from.
+type MethodBenchmark struct {
+	Name        string
+	Line        string
+	Description string
+	OrderIntro  string
+	OrderNames  string
+}
+
+// SourcesView is the sources section: benchmark operators and price pages,
+// each with the date it was checked.
+type SourcesView struct {
+	Heading           string
+	BenchmarksHeading string
+	PricesHeading     string
+	Citation          string
+	Operators         []SourceLink
+	Prices            []SourceLink
+}
+
+// SourceLink is one source: its name, its link, and its checked and updated text.
+type SourceLink struct {
+	Name    string
+	URL     string
+	Checked string
+	Updated string
+	Cited   string
+}
+
+// methodDescriptionKeys maps each benchmark id to its description copy key.
+var methodDescriptionKeys = map[string]string{
+	"deep-swe":        "aiBenchMethodBenchDeepSwe",
+	"terminal-bench":  "aiBenchMethodBenchTerminal",
+	"swe-atlas-qna":   "aiBenchMethodBenchQna",
+	"frontiercode-aa": "aiBenchMethodBenchFrontier",
+}
+
+// BuildPage renders the page view for one filter query, decoded as the fragment decodes it.
+func BuildPage(dataset *Dataset, query url.Values, locale string) PageView {
+	return PageView{
+		Locale:           locale,
+		Title:            Copy(locale, "aiBenchTitle"),
+		Subtitle:         Copy(locale, "aiBenchSubtitle"),
+		LastUpdatedLabel: Copy(locale, "aiBenchLastUpdatedLabel"),
+		LastUpdated:      FormatDate(dataset.LastUpdated, locale),
+		LastUpdatedISO:   dataset.LastUpdated,
+		IndependentOnly:  Copy(locale, "aiBenchIndependentOnly"),
+		JumpLabel:        Copy(locale, "aiBenchJumpToMethod"),
+		Fragment:         DecodeFragment(query, dataset, locale),
+		Method:           buildMethodology(dataset, locale),
+		Sources:          buildSources(dataset, locale),
+	}
+}
+
+// buildMethodology reads each rule, version, operator order, and roster scope
+// from the shared dataset.
+func buildMethodology(dataset *Dataset, locale string) MethodologyView {
+	frontier, catalogs, inHouse := RosterScope(dataset, locale)
+	view := MethodologyView{
+		Heading:     Copy(locale, "aiBenchMethodHeading"),
+		Intro:       Copy(locale, "aiBenchMethodBenchmarksIntro"),
+		Roster:      Copy(locale, "aiBenchMethodRoster", "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
+		NoAverage:   Copy(locale, "aiBenchMethodNoAverage"),
+		Price:       Copy(locale, "aiBenchMethodPrice"),
+		CostPerTask: Copy(locale, "aiBenchMethodCostPerTask"),
+		Caveat:      Copy(locale, "aiBenchMethodCaveat"),
+		Excluded:    Copy(locale, "aiBenchMethodExcluded"),
+	}
+	for _, spec := range dataset.Config.Specs {
+		names := make([]string, 0, len(spec.OperatorOrder))
+		for _, id := range spec.OperatorOrder {
+			names = append(names, dataset.operatorShortName(id))
+		}
+		view.Benchmarks = append(view.Benchmarks, MethodBenchmark{
+			Name:        spec.Name,
+			Line:        Copy(locale, "aiBenchMethodVersion", "version", spec.Version),
+			Description: Copy(locale, methodDescriptionKeys[spec.ID]),
+			OrderIntro:  Copy(locale, "aiBenchMethodSourceOrderIntro"),
+			OrderNames:  joinArrow(names),
+		})
+	}
+	return view
+}
+
+// joinArrow joins operator short names in source order with arrows.
+func joinArrow(names []string) string {
+	return strings.Join(names, " → ")
+}
+
+// buildSources lists the benchmark operators and price pages with their checked dates.
+func buildSources(dataset *Dataset, locale string) SourcesView {
+	view := SourcesView{
+		Heading:           Copy(locale, "aiBenchSourcesHeading"),
+		BenchmarksHeading: Copy(locale, "aiBenchSourcesBenchmarks"),
+		PricesHeading:     Copy(locale, "aiBenchSourcesPrices"),
+		Citation:          Copy(locale, "aiBenchSourcesCitation"),
+	}
+	for _, operator := range dataset.Operators {
+		link := SourceLink{
+			Name:    operator.Name,
+			URL:     operator.URL,
+			Checked: Copy(locale, "aiBenchSourcesChecked", "date", FormatDate(operator.CheckedOn, locale)),
+			Cited:   Copy(locale, "aiBenchSourcesCitedAs"),
+		}
+		if operator.SourceUpdated != "" {
+			link.Updated = Copy(locale, "aiBenchSourcesUpdated", "date", FormatDate(operator.SourceUpdated, locale))
+		}
+		view.Operators = append(view.Operators, link)
+	}
+	for _, price := range dataset.PriceSources {
+		view.Prices = append(view.Prices, SourceLink{
+			Name:    price.Name,
+			URL:     price.URL,
+			Checked: Copy(locale, "aiBenchSourcesChecked", "date", FormatDate(price.CheckedOn, locale)),
+		})
+	}
+	return view
+}
+
+// indonesianMonths are the Indonesian month names, January first.
+var indonesianMonths = []string{
+	"Januari", "Februari", "Maret", "April", "Mei", "Juni",
+	"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+}
+
+// FormatDate renders an ISO date as a long date in the locale, pinned to UTC
+// so the date does not shift with the server's zone.
+func FormatDate(iso, locale string) string {
+	parsed, err := time.Parse("2006-01-02", iso)
+	if err != nil {
+		return iso
+	}
+	if locale == "id" {
+		return strconv.Itoa(parsed.Day()) + " " + indonesianMonths[parsed.Month()-1] + " " + strconv.Itoa(parsed.Year())
+	}
+	return parsed.Format("January 2, 2006")
+}

@@ -93,6 +93,10 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/benchmark-fragment.html",
 		"templates/calculator.html",
 		"templates/calculator-fragment.html",
+		"templates/calculator-cost.html",
+		"templates/calculator-city.html",
+		"templates/calculator-savings.html",
+		"templates/calculator-minrole.html",
 		"templates/notfound.html",
 		"templates/search.html",
 	))
@@ -757,10 +761,10 @@ func (s *Server) handleBenchmark(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	fragment := benchmark.DecodeFragment(request.URL.Query(), s.deps.Benchmark, locale)
+	page := benchmark.BuildPage(s.deps.Benchmark, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell":    s.baseShell(locale, "AI Benchmark", "Compare models", "/"+locale+"/tools/ai-benchmark"),
-		"Fragment": fragment,
+		"Shell": s.baseShell(locale, page.Title, page.Subtitle, "/"+locale+"/tools/ai-benchmark"),
+		"Page":  page,
 	}
 	s.render(writer, request, "benchmark", data)
 }
@@ -810,10 +814,10 @@ func (s *Server) handleCalculator(writer http.ResponseWriter, request *http.Requ
 		s.notFound(writer, request, "en")
 		return
 	}
-	fragment := calculator.DecodeFragment(request.URL.Query(), s.deps.Calculator, s.deps.Matrix, locale)
+	page := calculator.BuildPage(s.deps.Calculator, s.deps.Matrix, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell":    s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
-		"Fragment": fragment,
+		"Shell": s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
+		"Page":  page,
 	}
 	s.render(writer, request, "calculator", data)
 }
@@ -844,8 +848,10 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusNotFound)
+	page := s.baseShell(locale, "Not found", "Missing page", "/"+locale)
 	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{
-		"Shell": s.baseShell(locale, "Not found", "Missing page", "/"+locale),
+		"Shell":   page,
+		"Sidebar": sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	})
 }
 

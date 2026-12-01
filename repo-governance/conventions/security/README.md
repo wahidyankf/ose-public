@@ -27,6 +27,9 @@ the safe path explicit.
   write, or edit exactly .env.prod or .env.stag; every other real .env\* file is agent-readable.
   Full policy in secrets-and-env-standards.md. Use when an AI agent needs to know whether it may
   directly open a specific .env\* file.
+- [Production Data Access](./production-data-access.md) — An agent never connects to, queries, or changes a
+  production data store, read-only queries included; it hands a human the query or command to run manually. Use before
+  any task that reads, queries, migrates, or changes data in a store that might be production.
 - [Public Outbound Safety](./public-outbound-safety.md) — Requires every outbound artifact from a public
   repository to pass a safety screen first, with no allowlist, suppression, or bypass, plus a full read
   of each change before commit, synthetic fixtures, and a disclosure response. Use before any commit,

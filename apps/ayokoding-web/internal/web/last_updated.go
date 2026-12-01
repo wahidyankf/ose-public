@@ -21,3 +21,15 @@ func lastUpdatedDate(locale string, date time.Time) string {
 	}
 	return date.Format("January 2, 2006")
 }
+
+// lastUpdated is the server's share of the last-updated line. The text is the UTC calendar date of the publication
+// instant, and instant is the same moment in RFC 3339 UTC, which the browser script rewrites into the reader's zone.
+// Both come from one UTC conversion, so the text and the instant name the same day. A page without a date has neither.
+func lastUpdated(locale string, date time.Time) (text, instant string) {
+	utc := date.UTC()
+	text = lastUpdatedDate(locale, utc)
+	if text == "" {
+		return "", ""
+	}
+	return text, utc.Format(time.RFC3339)
+}

@@ -38,11 +38,7 @@
             {{end}}
             <h1>{{.Page.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
-            {{if .LastUpdated}}
-            <p class="last-updated">
-              {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}} {{.LastUpdated}}
-            </p>
-            {{end}} {{if .Page.Course}}
+            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .Page.Course}}
             <nav
               aria-label="Page navigation"
               data-lesson-nav

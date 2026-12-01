@@ -62,6 +62,13 @@ describe("last-updated date in the reader's time zone", () => {
     expect(visibleDate()).toBe("July 13, 2026");
   });
 
+  it("leaves an element with no datetime attribute as the server wrote it", () => {
+    document.documentElement.lang = "en";
+    document.body.innerHTML = "<time data-last-updated>July 13, 2026</time>";
+    rewriteLastUpdated(document, "Asia/Jakarta");
+    expect(visibleDate()).toBe("July 13, 2026");
+  });
+
   it("does nothing on a page with no last-updated element", () => {
     document.body.innerHTML = "<p>No date here.</p>";
     expect(() => rewriteLastUpdated(document, "Asia/Jakarta")).not.toThrow();

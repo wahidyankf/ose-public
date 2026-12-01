@@ -28,8 +28,27 @@ func TestLessonShowsItsLastUpdatedLine(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("lesson status = %d, want 200", recorder.Code)
 	}
-	if !strings.Contains(recorder.Body.String(), "Last updated March 16, 2025") {
+	body := recorder.Body.String()
+	if !strings.Contains(body, `<p class="last-updated">`) || !strings.Contains(body, "Last updated") || !strings.Contains(body, "March 16, 2025</time>") {
 		t.Fatal("a dated lesson must show its last-updated line below the body")
+	}
+}
+
+// A publication instant with a +07:00 offset is converted to UTC before it is formatted: 2025-03-17T00:20:00+07:00 is
+// 2025-03-16T17:20:00Z, so the text is the UTC date, March 16, and the instant is the UTC one.
+func TestLastUpdatedUsesTheUTCInstantAndDate(t *testing.T) {
+	jakarta := time.FixedZone("UTC+7", 7*60*60)
+	text, instant := lastUpdated("en", time.Date(2025, 3, 17, 0, 20, 0, 0, jakarta))
+	if text != "March 16, 2025" || instant != "2025-03-16T17:20:00Z" {
+		t.Fatalf("en = (%q, %q), want (%q, %q)", text, instant, "March 16, 2025", "2025-03-16T17:20:00Z")
+	}
+	text, instant = lastUpdated("id", time.Date(2025, 3, 17, 0, 20, 0, 0, jakarta))
+	if text != "16 Maret 2025" || instant != "2025-03-16T17:20:00Z" {
+		t.Fatalf("id = (%q, %q), want (%q, %q)", text, instant, "16 Maret 2025", "2025-03-16T17:20:00Z")
+	}
+	text, instant = lastUpdated("en", time.Time{})
+	if text != "" || instant != "" {
+		t.Fatalf("a page without a date has neither text nor instant, got (%q, %q)", text, instant)
 	}
 }
 

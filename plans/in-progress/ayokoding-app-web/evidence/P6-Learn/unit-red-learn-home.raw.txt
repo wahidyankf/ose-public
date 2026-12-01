@@ -1,0 +1,19 @@
+=== RUN   TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard
+    learn_home_test.go:73: Learn home is missing "Learn by example."
+    learn_home_test.go:73: Learn home is missing "data-learn-arc=\"fundamentally-strong\""
+    learn_home_test.go:73: Learn home is missing "Fundamentally Strong"
+    learn_home_test.go:73: Learn home is missing "href=\"/en/learn/paths/careers/fundamentally-strong/software-engineer\""
+    learn_home_test.go:73: Learn home is missing "For engineers who want strong fundamentals."
+    learn_home_test.go:73: Learn home is missing "2 core phases"
+    learn_home_test.go:73: Learn home is missing "1 optional"
+    learn_home_test.go:73: Learn home is missing "About 25 h"
+    learn_home_test.go:73: Learn home is missing "Goal: Go Web"
+    learn_home_test.go:73: Learn home is missing "data-progress-slot=\"continue-learning\""
+    learn_home_test.go:73: Learn home is missing "data-progress-control=\"continue-primary\""
+    learn_home_test.go:73: Learn home is missing "Choose a path"
+    learn_home_test.go:73: Learn home is missing "Browse all courses"
+--- FAIL: TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.320s
+FAIL
+EXIT=1

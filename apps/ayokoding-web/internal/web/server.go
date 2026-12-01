@@ -310,7 +310,30 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	s.render(writer, request, "learn", map[string]any{"Shell": s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")})
+	title, description := "Learn", ""
+	if locale == "id" {
+		title = "Belajar"
+	}
+	if node, ok := s.deps.Content.Lookup(locale, "learn"); ok {
+		if node.Title != "" {
+			title = node.Title
+		}
+		description = node.Description
+	}
+	courses := s.deps.Paths.Courses()
+	categories := map[string]bool{}
+	for _, course := range courses {
+		categories[course.Category] = true
+	}
+	s.render(writer, request, "learn", map[string]any{
+		"Shell":             s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn"),
+		"Title":             title,
+		"Description":       description,
+		"Arcs":              s.learnArcs(locale),
+		"Skills":            s.learnSkills(locale),
+		"CatalogCourses":    len(courses),
+		"CatalogCategories": len(categories),
+	})
 }
 
 // unsafeRequestPath reports whether a request path carries an encoded separator, an encoded backslash, an encoded NUL,

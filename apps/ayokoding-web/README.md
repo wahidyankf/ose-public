@@ -87,6 +87,15 @@ owners; it runs no browser or server here.
   are `entrypages.go` with the shared `templates/card.html` partial; their specific routes sit ahead of the generic
   `/{locale}/{slug...}` route. The ordered redirect table is `redirects.go`; its drift test
   `redirects_drift_test.go` compares every rule with `testdata/www-redirects.json`; `redirect_chain.go` follows a chain.
+- The Learn pages render the old app's Learn home, course catalog, course landing, paths hub, category, arc, and path
+  landing. The Learn home handler is in `server.go`, with its cards in `learn_cards.go` and `templates/learn.html`. The
+  catalog is `learn_catalog.go` and `templates/catalog.html`. The course landing is `learn_course.go` and
+  `templates/course.html`. The paths hub and category are `learn_paths.go` and `templates/paths.html`. The arc landing
+  is `learn_arc.go`. The path landing is `learn_path.go` and `templates/path.html`. `coursepaths` keeps each path's
+  description, goals, arc, and phase kinds, and each course's hours estimate, for these pages. The progress island hooks
+  stay on these pages (`data-progress-slot`, `data-progress-control`, `data-course-progress`, `data-lesson-marker`, and
+  the `reset-control` id). Design parity with the old app is measured by the design-parity harness. The per-class results
+  and the open residuals are in `plans/in-progress/ayokoding-app-web/evidence/P6-Learn/`.
 - `internal/content`, `internal/coursepaths`, `internal/tools/benchmark`, `internal/tools/calculator` — domain doubles.
 - `internal/search` — the locale-scoped index. `build.go` `Build` indexes the content tree at startup, with the two tool
   pages in each locale; `search.go` answers the queries.

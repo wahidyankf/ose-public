@@ -3118,13 +3118,15 @@ article.article-body .ayk-sr-only {
   border-radius: 0.5rem;
 }
 
-.bench-table-section table {
+.bench-table-section table,
+.calc-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
 }
 
-.bench-table-section caption {
+.bench-table-section caption,
+.calc-table caption {
   padding: 0.5rem 0.75rem;
   text-align: left;
   font-size: 0.75rem;
@@ -3132,7 +3134,9 @@ article.article-body .ayk-sr-only {
 }
 
 .bench-table-section th,
-.bench-table-section td {
+.bench-table-section td,
+.calc-table th,
+.calc-table td {
   padding: 0.5rem 0.75rem;
   text-align: left;
   vertical-align: top;
@@ -3140,7 +3144,8 @@ article.article-body .ayk-sr-only {
   border-bottom: 1px solid var(--ayk-border);
 }
 
-.bench-table-section thead th {
+.bench-table-section thead th,
+.calc-table thead th {
   font-size: 0.75rem;
   font-weight: 600;
   background: var(--ayk-muted, oklch(94% 0 0));
@@ -3182,34 +3187,6 @@ article.article-body .ayk-sr-only {
 
 .calc-cost-cards {
   display: block;
-}
-
-.calc-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-
-.calc-table caption {
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-  font-size: 0.75rem;
-  color: var(--ayk-muted-fg);
-}
-
-.calc-table th,
-.calc-table td {
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-  vertical-align: top;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--ayk-border);
-}
-
-.calc-table thead th {
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--ayk-muted, oklch(94% 0 0));
 }
 
 .calc-num {
@@ -3284,15 +3261,17 @@ article.article-body .ayk-sr-only {
   font-variant-numeric: tabular-nums;
 }
 
-.calc-city-card-subtotal {
+.calc-city-card-subtotal,
+.calc-city-card-total {
   border-top: 1px solid var(--ayk-border);
   padding-top: 0.375rem;
+}
+
+.calc-city-card-subtotal {
   font-weight: 500;
 }
 
 .calc-city-card-total {
-  border-top: 1px solid var(--ayk-border);
-  padding-top: 0.375rem;
   font-weight: 600;
 }
 

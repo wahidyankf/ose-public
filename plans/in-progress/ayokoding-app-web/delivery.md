@@ -1424,9 +1424,11 @@ browse, and the 404 and 500 pages match. **Proof:** the report shows these class
 
 Gate inputs, in the DAG order: `P6-Harness`, `P6-Shell`, `P6-Content`, `P6-Learn`, `P6-Pages`.
 
-- [ ] [AI] Run the full harness on the current `main` and save `evidence/P6-Gate/design-report.md`:
+- [x] [AI] Run the full harness on the current `main` and save `evidence/P6-Gate/design-report.md`:
       every page class, locale, breakpoint, and theme is either below the noise floor or listed in
-      `design-parity-exceptions.md` with a reason.
+      `design-parity-exceptions.md` with a reason. - Note: run on `main` at `3f886cade`, 145 passed (`evidence/P6-Gate/design-run.raw.txt`). 0 of 144 cells are
+      below the noise floor. Before the gate, 28 cells had no reason row; rows P6G-01 to P6G-03 now list them.
+      The owner table is `evidence/P6-Gate/owner-review-table.md`.
 - [ ] [HUMAN] The owner reviews `design-parity-exceptions.md` and records, per row, "accepted" or "fix".
       Each "fix" row becomes a new unit appended to this phase; none is silently waived.
 - [ ] [AI] After owner review, confirm no unaccepted difference remains and the old app's code is untouched (content-only changes are allowed).

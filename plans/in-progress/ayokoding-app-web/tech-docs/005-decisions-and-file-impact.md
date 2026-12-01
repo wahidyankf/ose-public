@@ -39,6 +39,74 @@ residual is that a date near midnight UTC can show a different day to a reader i
 follow-up code unit, `P6C-13 follow-up` in the [delivery checklist](../delivery.md), not part of the P6-Content merge.
 Revisit only if the owner changes this decision.
 
+**D26 — Closing bar for a pixel fix row (agent decision, owner may veto at the Phase 6 Gate re-check).** The owner
+decided on 2026-12-01 that every "fix" row is fixed before cutover, and the Phase 6 outcome is "within the old site's
+own measured noise". So a cell closes only when, with the accepted differences masked (D27), its pixel ratio is
+`0.000000` at tolerance 1, its page height equals the old page's height, and its landmark count and heading outline
+equal the old page's. Focus-order counts are recorded but do not block, as the owner accepted for lesson, section, and
+plain pages (P6C-03) and the legacy page (P6G-01). A fix row closes when every cell it names meets this bar. A row whose
+own decision names another bar uses that bar: D29 for P6P-07. A cell that cannot meet the bar stays open: the unit isolates the cause from the region boxes, writes it into
+the row, and the Gate re-check returns it to the owner; a unit never accepts or waives a row. Rejected: (a) "at or below
+RED", the P6-Pages bar, because it left these rows open with no bound on the remaining difference; (b) a fixed ratio
+such as 0.05, because no measurement supports the number, while D18 ties the tolerance to the old site's noise. Revisit
+if several cells prove unreachable for causes that the owner finds acceptable.
+
+**D27 — Accepted differences are masked in closing runs (agent decision, owner may veto at the Phase 6 Gate
+re-check).** The accepted rows P6S-01 (primary navigation labels), P6S-05 (theme control), P6S-04 (footer About link),
+and P6P-03 (Indonesian not-found copy) differ on every page, so a ratio of `0.000000` is unreachable unless they are
+excluded. A closing run sets `DESIGN_PARITY_MASK=accepted`, and the harness passes the elements of those rows to
+Playwright's screenshot `mask` option in both captures. Baseline (RED) runs never mask, so a RED run stays comparable to
+the Gate report. `evidence/P6-Fix-Shell/accepted-masks.md` lists each mask with its row id; a mask may exist only for a
+row that `evidence/P6-Gate/owner-decision.md` records as accepted. Rejected: (a) subtracting the accepted regions from
+the report afterwards, because old and new boxes differ in size and position, so the subtraction needs pairing logic
+that the harness lacks; (b) leaving the differences in and accepting any non-zero ratio, which makes the bar vacuous.
+Revisit if a mask hides a region that also holds an unaccepted difference.
+
+**D28 — Capture and design of the 500 page, row P6P-04 (agent decision, owner may veto at the Phase 6 Gate re-check).**
+No real-corpus route returns a 500 on either site, so the harness gets an error mode, `DESIGN_PARITY_MODE=error`. It
+starts the old app with its own variable `AYOKODING_WEB_CONTENT_DIR` pointing at a missing directory (no change to the
+old app's code) and the new app with `--fixture unavailable-catalog`, and it samples the first content route for which a
+probe shows the old error boundary, recorded in `evidence/P6-Fix-Misc/error-probe.md`. The new 500 page copies the old
+boundary (`(content)/error.tsx`): the heading "Something went wrong", the text "An error occurred while rendering this
+content.", and a "Try again" control that reloads the same URL, drawn inside the page shell that the old boundary sits in (the
+probe records whether the old capture shows the header, footer, and sidebar), in English for both locales, as the old
+page does and as the current generic page already is. The page still names no source path, listener, environment
+value, or browser state, and it is still not stored (`no-store`). If the probe shows that the old boundary cannot be captured (the dev server draws
+an error overlay, or no route throws), the unit stops and returns the probe to the owner; it does not substitute a
+source-only comparison. Rejected: (a) adding a throwing test route to the old app, which the plan forbids; (b) a
+Playwright `page.route` stub of the old response, which would test the stub, not the app.
+
+**D29 — AI benchmark height, row P6P-07, under the accepted P6P-06 (agent decision, owner may veto at the Phase 6 Gate
+re-check).** P6P-06 stays accepted: the composite tiering and the composite score stay, so tier text and per-row scores
+differ from the old page and a pixel ratio of zero is unreachable. P6P-07 closes on structure and height instead: every
+old section that does not depend on the consensus rule is ported, and the sections that exist only because of the
+consensus rule (the consensus rule and order sentences, the no-consensus disclosure) are listed in
+`evidence/P6-Fix-Misc/benchmark-sections.md` with their old heading and their equivalent under the composite rule. The
+bar is the page height within 1 percent of the old page at the six width and locale pairs (the same bar the owner
+accepted for P6L-02), and the heading outline of the old page (19 entries) present in the new page except the listed
+consensus-only headings. Rejected: (a) adopting the consensus rule so the page matches pixel for pixel, which the
+owner declined in P6P-06; (b) padding the page to the old height, which would match a number and not the content.
+
+**D30 — Savings computations, rows P6P-08 and P6P-09 (agent decision, owner may veto at the Phase 6 Gate re-check).**
+The Go calculator package gets three pure functions that mirror the old ones by name: `AnnualGross(monthly)` equals
+`grossMonthlyToAnnual` (monthly times 12), `TotalComp` equals annual gross plus the non-salary compensation of the
+`senior_swe` reference role (`savings.tsx`, `REFERENCE_ROLE`), and `PercentOfNet(part, whole)` equals `pct`: the
+rounded part over the whole times 100, and an em dash when the whole is zero or negative. Rounding is
+`math.Floor(x+0.5)`, because JavaScript's `Math.round` rounds halves toward positive infinity and a savings figure can be
+negative, where Go's `math.Round` would differ. Expected values come from running the old functions on the recorded
+inputs (a recorded command, saved in `evidence/P6-Fix-Calc/old-savings-vectors.md`) into a Go test table, not from hand
+arithmetic. Rejected: (a) computing in the template, which has no Unit gate; (b) reusing `RoleTotalCompUSD`, which is the
+matrix total, not annual gross plus non-salary compensation.
+
+**D31 — Savings sort state, row P6P-10 (agent decision, owner may veto at the Phase 6 Gate re-check).** The sort is a
+`sort` query field of the calculator state, with the values `desc` (default, the old default) and `asc`. The savings
+header and the phone sort button become htmx controls that request the fragment with the flipped value, and the table
+carries `aria-sort` and the button `aria-pressed`, as the old table does. The old app keeps its sort in component state
+and never writes it to the URL; the new field is additive, and the old codec ignores an unknown field. Rejected: (a) a
+client script that reorders the rows, which repeats the ordering rule in a second language and needs its own browser
+tests; (b) a hidden form field, which loses the order on reload and breaks "A calculator URL restores all supported input
+state". Revisit if a reader reports that the sort belongs out of shared links.
+
 Repository prior art for D11 to D23 is listed in [006](./006-parity-program-design.md#alternatives-and-prior-art). Repository prior art for D1 to D10 is the existing site's core/shell boundary, its current URL codecs and tests,
 the typed ordered redirect modules, existing per-owner Gherkin coverage, and `ayokoding-cli`'s Go
 module: godog BDD, coverage-gate script, golangci-lint/nilaway/shfmt lint shape, and Nx
@@ -224,7 +292,7 @@ with the actual as-built boundary in that same unit.
 **Amendment 2026-11-28.** After the three units already merged, the parity program adds the natural
 units named in the [delivery checklist](../delivery.md#amendment-2026-11-28-parity-phases-3-to-7): corpus
 default, e2e homes, crawl inventory, content tree, redirects, search, site surfaces, discovery,
-caching, five design units, the parity crawl, and the real-corpus browser suite. Each is one branch and
+caching, nine design units (five before the Phase 6 gate and four fix units after the owner review of 2026-12-01), the parity crawl, and the real-corpus browser suite. Each is one branch and
 one pull request whose merged `main` is deployable: no unit connects the app to a production entry
 point, so no production feature flag is needed, and an unfinished design family keeps the previous
 styles until its unit merges. The old app is never edited by a unit, so reverting any unit leaves the

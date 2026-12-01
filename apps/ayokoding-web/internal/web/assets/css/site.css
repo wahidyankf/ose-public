@@ -2380,3 +2380,42 @@ article.article-body .ayk-sr-only {
   font-size: 0.875rem;
   color: var(--ayk-muted-fg);
 }
+
+/* Tools index (P6-Pages): the old tools page, apps/ayokoding-www/src/app/[locale]/tools/page.tsx. Its wrapper is
+ * mx-auto max-w-6xl space-y-4 px-4 py-6, its heading text-2xl font-bold tracking-tight, and each tool a link (text-primary
+ * underline) with a text-sm muted description beneath it, in a space-y-2 list. */
+.tools-index {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.tools-index h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.tools-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools-index li + li {
+  margin-top: 0.5rem;
+}
+
+.tools-index a {
+  color: var(--ayk-primary);
+  text-decoration: underline;
+}
+
+.tools-index p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}

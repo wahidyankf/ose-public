@@ -1,0 +1,493 @@
+=== RUN   TestBreadcrumbTrailLeavesOutTheCurrentPage
+--- PASS: TestBreadcrumbTrailLeavesOutTheCurrentPage (0.00s)
+=== RUN   TestBreadcrumbTrailOfAPlainPageIsHomeAndBrowse
+--- PASS: TestBreadcrumbTrailOfAPlainPageIsHomeAndBrowse (0.00s)
+=== RUN   TestBreadcrumbTrailIsLocalised
+--- PASS: TestBreadcrumbTrailIsLocalised (0.00s)
+=== RUN   TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage
+--- PASS: TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage (0.00s)
+=== RUN   TestBreadcrumbPathTrailIsLocalised
+--- PASS: TestBreadcrumbPathTrailIsLocalised (0.00s)
+=== RUN   TestBreadcrumbTrailSkipsEmptyFolders
+--- PASS: TestBreadcrumbTrailSkipsEmptyFolders (0.00s)
+=== RUN   TestBrowseTrailIsHomeAndTheCurrentBrowsePage
+--- PASS: TestBrowseTrailIsHomeAndTheCurrentBrowsePage (0.00s)
+=== RUN   TestBrowseTrailIsLocalised
+--- PASS: TestBrowseTrailIsLocalised (0.00s)
+=== RUN   TestDiscoveryDocumentsAnswerNotModifiedOnRevalidation
+--- PASS: TestDiscoveryDocumentsAnswerNotModifiedOnRevalidation (0.01s)
+=== RUN   TestUnfingerprintedVendorAndFaviconAnswerNotModifiedOnRevalidation
+--- PASS: TestUnfingerprintedVendorAndFaviconAnswerNotModifiedOnRevalidation (0.01s)
+=== RUN   TestFixtureModeAnswersNoStoreOnEveryResponse
+--- PASS: TestFixtureModeAnswersNoStoreOnEveryResponse (0.01s)
+=== RUN   TestDefaultModeRevalidatesPagesWithAStrongValidator
+--- PASS: TestDefaultModeRevalidatesPagesWithAStrongValidator (0.00s)
+=== RUN   TestDefaultModeFragmentAndMissingPageAreNoStore
+--- PASS: TestDefaultModeFragmentAndMissingPageAreNoStore (0.00s)
+=== RUN   TestRevalidationAnswersNotModifiedWithTheSameHeaders
+--- PASS: TestRevalidationAnswersNotModifiedWithTheSameHeaders (0.00s)
+=== RUN   TestValidatorsDifferPerRouteAndStayStable
+--- PASS: TestValidatorsDifferPerRouteAndStayStable (0.00s)
+=== RUN   TestCatalogFailureResponsesAreNoStoreInDefaultMode
+--- PASS: TestCatalogFailureResponsesAreNoStoreInDefaultMode (0.00s)
+=== RUN   TestUnavailableCatalogFixtureResponsesAreNoStore
+--- PASS: TestUnavailableCatalogFixtureResponsesAreNoStore (0.00s)
+=== RUN   TestFingerprintedAssetIsImmutableAndAPlainRequestRevalidates
+--- PASS: TestFingerprintedAssetIsImmutableAndAPlainRequestRevalidates (0.01s)
+=== RUN   TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored
+--- PASS: TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored (0.01s)
+=== RUN   TestRenderFailureAnswersNoStoreWithoutAValidator
+--- PASS: TestRenderFailureAnswersNoStoreWithoutAValidator (0.00s)
+=== RUN   TestIfNoneMatchReadsListsWeakValuesAndTheWildcard
+--- PASS: TestIfNoneMatchReadsListsWeakValuesAndTheWildcard (0.00s)
+=== RUN   TestAssetVersionFingerprintsEmbeddedFilesOnly
+--- PASS: TestAssetVersionFingerprintsEmbeddedFilesOnly (0.00s)
+=== RUN   TestAssetQueryVersionsKnownAssetsAndRefusesUnknownOnes
+--- PASS: TestAssetQueryVersionsKnownAssetsAndRefusesUnknownOnes (0.00s)
+=== RUN   TestEmbeddedForMapsEachServedNameToItsFile
+--- PASS: TestEmbeddedForMapsEachServedNameToItsFile (0.00s)
+=== RUN   TestLastUpdatedDateUsesTheOldAppLocaleFormats
+--- PASS: TestLastUpdatedDateUsesTheOldAppLocaleFormats (0.00s)
+=== RUN   TestLessonShowsItsLastUpdatedLine
+--- PASS: TestLessonShowsItsLastUpdatedLine (0.01s)
+=== RUN   TestLastUpdatedUsesTheUTCInstantAndDate
+--- PASS: TestLastUpdatedUsesTheUTCInstantAndDate (0.00s)
+=== RUN   TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook
+--- PASS: TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook (0.01s)
+=== RUN   TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook
+--- PASS: TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook (0.00s)
+=== RUN   TestLessonShowsTheContextBarWithItsCourseAndPlace
+--- PASS: TestLessonShowsTheContextBarWithItsCourseAndPlace (0.00s)
+=== RUN   TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson
+--- PASS: TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson (0.00s)
+=== RUN   TestLessonChromeFallsBackToEnglishForAnUnknownLocale
+--- PASS: TestLessonChromeFallsBackToEnglishForAnUnknownLocale (0.00s)
+=== RUN   TestNeighborsCarryTheTitleOfEachLessonTheyLink
+--- PASS: TestNeighborsCarryTheTitleOfEachLessonTheyLink (0.00s)
+=== RUN   TestNeighborsWalkTheCourseAcrossSectionsOfEveryKind
+--- PASS: TestNeighborsWalkTheCourseAcrossSectionsOfEveryKind (0.00s)
+=== RUN   TestNeighborsOrderSiblingsByWeightThenSlugLikeTheCatalogSequence
+--- PASS: TestNeighborsOrderSiblingsByWeightThenSlugLikeTheCatalogSequence (0.00s)
+=== RUN   TestRedirectStatusFollowsPermanence
+--- PASS: TestRedirectStatusFollowsPermanence (0.00s)
+=== RUN   TestRedirectTableMatchesWwwExportRuleByRule
+--- PASS: TestRedirectTableMatchesWwwExportRuleByRule (0.00s)
+=== RUN   TestCommittedRedirectExportMatchesTheWwwModules
+--- PASS: TestCommittedRedirectExportMatchesTheWwwModules (0.00s)
+=== RUN   TestRenderFailure
+--- PASS: TestRenderFailure (0.00s)
+=== RUN   TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards
+--- PASS: TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards (0.00s)
+=== RUN   TestSidebarListsOnlyTheTopLevelSections
+--- PASS: TestSidebarListsOnlyTheTopLevelSections (0.00s)
+=== RUN   TestSidebarOpensTheAncestorsOfTheCurrentPage
+--- PASS: TestSidebarOpensTheAncestorsOfTheCurrentPage (0.00s)
+=== RUN   TestSidebarGroupsCoursesByCategory
+--- PASS: TestSidebarGroupsCoursesByCategory (0.00s)
+=== RUN   TestSidebarCoursesWithoutACategoryFallIntoOtherCourses
+--- PASS: TestSidebarCoursesWithoutACategoryFallIntoOtherCourses (0.00s)
+=== RUN   TestSidebarKeepsClosedBranchesFolded
+--- PASS: TestSidebarKeepsClosedBranchesFolded (0.00s)
+=== RUN   TestSidebarAnswersNoItemsForAnUnknownLocale
+--- PASS: TestSidebarAnswersNoItemsForAnUnknownLocale (0.00s)
+=== RUN   TestLocalisedLabelFollowsTheLocale
+--- PASS: TestLocalisedLabelFollowsTheLocale (0.00s)
+=== RUN   TestCourseCategoryOfIsEmptyWithoutACourseStore
+--- PASS: TestCourseCategoryOfIsEmptyWithoutACourseStore (0.00s)
+=== RUN   TestLessonReservesTheStorageNoticeSlotAboveTheHeading
+--- PASS: TestLessonReservesTheStorageNoticeSlotAboveTheHeading (0.00s)
+=== RUN   TestResolveConfigSiteURLDefaultsToPublicOrigin
+--- PASS: TestResolveConfigSiteURLDefaultsToPublicOrigin (0.00s)
+=== RUN   TestResolveConfigSiteURLFromEnvironment
+--- PASS: TestResolveConfigSiteURLFromEnvironment (0.00s)
+=== RUN   TestResolveConfigSiteURLFlagWinsOverEnvironment
+--- PASS: TestResolveConfigSiteURLFlagWinsOverEnvironment (0.00s)
+=== RUN   TestResolveConfigSiteURLAcceptsRootPathOrigin
+--- PASS: TestResolveConfigSiteURLAcceptsRootPathOrigin (0.00s)
+=== RUN   TestResolveConfigRefusesInvalidSiteURL
+--- PASS: TestResolveConfigRefusesInvalidSiteURL (0.00s)
+=== RUN   TestResolveConfigSiteURLFlagIsValidatedAndNamed
+--- PASS: TestResolveConfigSiteURLFlagIsValidatedAndNamed (0.00s)
+=== RUN   TestResolveConfigSiteURLFlagNeedsAValue
+--- PASS: TestResolveConfigSiteURLFlagNeedsAValue (0.00s)
+=== RUN   TestResolveConfigDefaultsTo3102
+--- PASS: TestResolveConfigDefaultsTo3102 (0.00s)
+=== RUN   TestResolveConfigIgnoresBarePort
+--- PASS: TestResolveConfigIgnoresBarePort (0.00s)
+=== RUN   TestResolveConfigPrefixedEnvWins
+--- PASS: TestResolveConfigPrefixedEnvWins (0.00s)
+=== RUN   TestResolveConfigExplicitFlagWinsOverEnv
+--- PASS: TestResolveConfigExplicitFlagWinsOverEnv (0.00s)
+=== RUN   TestResolveConfigDefaultsToNoFixture
+--- PASS: TestResolveConfigDefaultsToNoFixture (0.00s)
+=== RUN   TestResolveConfigRejectsInvalidPort
+--- PASS: TestResolveConfigRejectsInvalidPort (0.00s)
+=== RUN   TestOSEnvironmentSnapshotsLauncher
+--- PASS: TestOSEnvironmentSnapshotsLauncher (0.00s)
+=== RUN   TestResolveConfigRejectsInvalidFlag
+--- PASS: TestResolveConfigRejectsInvalidFlag (0.00s)
+=== RUN   TestResolveErrorNamesSource
+--- PASS: TestResolveErrorNamesSource (0.00s)
+=== RUN   TestResolveRejectsUnknownAndMissingFlags
+--- PASS: TestResolveRejectsUnknownAndMissingFlags (0.00s)
+=== RUN   TestResolveEqualsFormFlag
+--- PASS: TestResolveEqualsFormFlag (0.00s)
+=== RUN   TestResolveFixtureMissingValue
+--- PASS: TestResolveFixtureMissingValue (0.00s)
+=== RUN   TestResolveFixtureModes
+--- PASS: TestResolveFixtureModes (0.00s)
+=== RUN   TestCanonicalRedirect
+--- PASS: TestCanonicalRedirect (0.00s)
+=== RUN   TestSupportedLocales
+--- PASS: TestSupportedLocales (0.00s)
+=== RUN   TestGenericRouteServesEveryKindAtItsCanonicalPath
+--- PASS: TestGenericRouteServesEveryKindAtItsCanonicalPath (0.02s)
+=== RUN   TestSectionPageListsItsChildrenByWeightThenTitle
+--- PASS: TestSectionPageListsItsChildrenByWeightThenTitle (0.01s)
+=== RUN   TestNestedLessonAnswersOnlyAtItsFullPath
+--- PASS: TestNestedLessonAnswersOnlyAtItsFullPath (0.01s)
+=== RUN   TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot
+--- PASS: TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot (0.01s)
+=== RUN   TestSpecificRouteWinsOverTheGenericRoute
+--- PASS: TestSpecificRouteWinsOverTheGenericRoute (0.01s)
+=== RUN   TestGenericPageRendersNoProgressControl
+--- PASS: TestGenericPageRendersNoProgressControl (0.01s)
+=== RUN   TestNestedLessonRendersItsCourseAndSlugInProgressKeys
+--- PASS: TestNestedLessonRendersItsCourseAndSlugInProgressKeys (0.01s)
+=== RUN   TestResolveCorpusRefusesAMissingManifestsRoot
+--- PASS: TestResolveCorpusRefusesAMissingManifestsRoot (0.00s)
+=== RUN   TestResolveCorpusNeedsAKnownWorkingDirectory
+--- PASS: TestResolveCorpusNeedsAKnownWorkingDirectory (0.00s)
+=== RUN   TestResolveCorpusDiscoversRealRootsFromTheWorkingDirectory
+--- PASS: TestResolveCorpusDiscoversRealRootsFromTheWorkingDirectory (0.00s)
+=== RUN   TestResolveCorpusPrefersTheMovedContentCandidate
+--- PASS: TestResolveCorpusPrefersTheMovedContentCandidate (0.00s)
+=== RUN   TestResolveCorpusRefusesAWorkingDirectoryOutsideARepository
+--- PASS: TestResolveCorpusRefusesAWorkingDirectoryOutsideARepository (0.00s)
+=== RUN   TestResolveCorpusRefusesAnUnreadableNamedRoot
+--- PASS: TestResolveCorpusRefusesAnUnreadableNamedRoot (0.00s)
+=== RUN   TestSeedDepsDefaultServesTheRealCorpus
+--- PASS: TestSeedDepsDefaultServesTheRealCorpus (0.00s)
+=== RUN   TestSeedDepsDefaultDoesNotServeTheFixtureRedirect
+--- PASS: TestSeedDepsDefaultDoesNotServeTheFixtureRedirect (0.01s)
+=== RUN   TestSeedDepsStopsStartupOnAnUnreadableDefaultRoot
+--- PASS: TestSeedDepsStopsStartupOnAnUnreadableDefaultRoot (0.00s)
+=== RUN   TestSeedDepsFixtureSelectionServesTheCannedCorpus
+--- PASS: TestSeedDepsFixtureSelectionServesTheCannedCorpus (0.00s)
+=== RUN   TestSitemapListsEveryRouteClassUnderConfiguredOrigin
+--- PASS: TestSitemapListsEveryRouteClassUnderConfiguredOrigin (0.00s)
+=== RUN   TestSitemapEntriesCarryDateAndSitemapPriority
+--- PASS: TestSitemapEntriesCarryDateAndSitemapPriority (0.00s)
+=== RUN   TestSitemapFailsLoudlyOverProtocolLimit
+--- PASS: TestSitemapFailsLoudlyOverProtocolLimit (0.04s)
+=== RUN   TestFeedLinksUseConfiguredOriginAndCarryDates
+--- PASS: TestFeedLinksUseConfiguredOriginAndCarryDates (0.00s)
+=== RUN   TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin
+--- PASS: TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin (0.00s)
+=== RUN   TestCanonicalAndAlternateLinksUseConfiguredOrigin
+--- PASS: TestCanonicalAndAlternateLinksUseConfiguredOrigin (0.00s)
+=== RUN   TestDefaultOriginWhenNoneConfigured
+--- PASS: TestDefaultOriginWhenNoneConfigured (0.00s)
+=== RUN   TestSitemapAndFeedReadTheContentTree
+--- PASS: TestSitemapAndFeedReadTheContentTree (0.00s)
+=== RUN   TestSitemapFailsLoudlyOverByteLimit
+--- PASS: TestSitemapFailsLoudlyOverByteLimit (0.17s)
+=== RUN   TestSitemapWithoutCourseCatalogStillListsContentTree
+--- PASS: TestSitemapWithoutCourseCatalogStillListsContentTree (0.00s)
+=== RUN   TestSitemapListsOnlyPublished
+--- PASS: TestSitemapListsOnlyPublished (0.00s)
+=== RUN   TestFeedExposesEligibleEntries
+--- PASS: TestFeedExposesEligibleEntries (0.00s)
+=== RUN   TestDiscoveryUnavailableCatalogIsGeneric
+--- PASS: TestDiscoveryUnavailableCatalogIsGeneric (0.00s)
+=== RUN   TestContentUnavailableCatalogIsGeneric
+--- PASS: TestContentUnavailableCatalogIsGeneric (0.00s)
+=== RUN   TestRobotsContractAndUnknownText
+--- PASS: TestRobotsContractAndUnknownText (0.00s)
+=== RUN   TestBrowseListsEachLocalesTopLevelSections
+--- PASS: TestBrowseListsEachLocalesTopLevelSections (0.00s)
+=== RUN   TestBrowseRejectsAnUnsupportedLocale
+--- PASS: TestBrowseRejectsAnUnsupportedLocale (0.00s)
+=== RUN   TestBrowseUnavailableCatalogIsGeneric
+--- PASS: TestBrowseUnavailableCatalogIsGeneric (0.00s)
+=== RUN   TestToolsIndexListsBothToolsInTheLocale
+--- PASS: TestToolsIndexListsBothToolsInTheLocale (0.00s)
+=== RUN   TestToolsIndexRejectsAnUnsupportedLocale
+--- PASS: TestToolsIndexRejectsAnUnsupportedLocale (0.00s)
+=== RUN   TestLandingListsSectionsAndCareerPaths
+--- PASS: TestLandingListsSectionsAndCareerPaths (0.00s)
+=== RUN   TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb
+--- PASS: TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb (0.00s)
+=== RUN   TestLandingShowsAtMostFourCareerCards
+--- PASS: TestLandingShowsAtMostFourCareerCards (0.00s)
+=== RUN   TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog
+--- PASS: TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog (0.01s)
+=== RUN   TestLandingPathCardsShowTheArcTitleCourseCountAndStart
+--- PASS: TestLandingPathCardsShowTheArcTitleCourseCountAndStart (0.00s)
+=== RUN   TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole
+--- PASS: TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole (0.00s)
+=== RUN   TestLearnHomeAndPathCardsStateTheirTotalsInBothLocales
+--- PASS: TestLearnHomeAndPathCardsStateTheirTotalsInBothLocales (0.01s)
+=== RUN   TestPathsHubAndCategoryUseTheContentTitleAndListTheirPaths
+--- PASS: TestPathsHubAndCategoryUseTheContentTitleAndListTheirPaths (0.01s)
+=== RUN   TestCourseLandingKeepsThePathAndLocalisesItsLabels
+--- PASS: TestCourseLandingKeepsThePathAndLocalisesItsLabels (0.01s)
+=== RUN   TestCourseCatalogLocalisesItsGroupsAndCollectsUncategorisedCourses
+--- PASS: TestCourseCatalogLocalisesItsGroupsAndCollectsUncategorisedCourses (0.01s)
+=== RUN   TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy
+--- PASS: TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy (0.01s)
+=== RUN   TestCourseLandingShowsItsHeaderAndContents
+--- PASS: TestCourseLandingShowsItsHeaderAndContents (0.01s)
+=== RUN   TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard
+--- PASS: TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard (0.00s)
+=== RUN   TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions
+--- PASS: TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions (0.00s)
+=== RUN   TestPathsHubShowsCareerArcsAndSkillPathsAsCards
+--- PASS: TestPathsHubShowsCareerArcsAndSkillPathsAsCards (0.00s)
+=== RUN   TestPathCategoryPagesListTheirArcsOrPaths
+--- PASS: TestPathCategoryPagesListTheirArcsOrPaths (0.01s)
+=== RUN   TestSafePathAcceptsRoutablePaths
+--- PASS: TestSafePathAcceptsRoutablePaths (0.00s)
+=== RUN   TestSafePathRejectsTraversal
+--- PASS: TestSafePathRejectsTraversal (0.00s)
+=== RUN   TestLegacyPageServesLikeLesson
+--- PASS: TestLegacyPageServesLikeLesson (0.00s)
+=== RUN   TestLegacyMissingPageIsLocalizedNotFound
+--- PASS: TestLegacyMissingPageIsLocalizedNotFound (0.00s)
+=== RUN   TestLegacyUnavailableCatalogIsServerError
+--- PASS: TestLegacyUnavailableCatalogIsServerError (0.00s)
+=== RUN   TestUnsafeLessonSlugIsNotFound
+--- PASS: TestUnsafeLessonSlugIsNotFound (0.00s)
+=== RUN   TestUnsafeLegacyRestIsNotFound
+--- PASS: TestUnsafeLegacyRestIsNotFound (0.00s)
+=== RUN   TestNotFoundPageKeepsTheContentSidebar
+--- PASS: TestNotFoundPageKeepsTheContentSidebar (0.00s)
+=== RUN   TestNotFoundPageIsLocalisedInIndonesian
+--- PASS: TestNotFoundPageIsLocalisedInIndonesian (0.00s)
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind/lesson_with_a_table_of_contents_in_a_course
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind/plain_page_with_a_sibling_and_a_table_of_contents
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind/section_with_no_table_of_contents_keeps_its_empty_column
+--- PASS: TestLandmarkOutlineMatchesTheOldAppForEachPageKind (0.01s)
+    --- PASS: TestLandmarkOutlineMatchesTheOldAppForEachPageKind/lesson_with_a_table_of_contents_in_a_course (0.00s)
+    --- PASS: TestLandmarkOutlineMatchesTheOldAppForEachPageKind/plain_page_with_a_sibling_and_a_table_of_contents (0.00s)
+    --- PASS: TestLandmarkOutlineMatchesTheOldAppForEachPageKind/section_with_no_table_of_contents_keeps_its_empty_column (0.00s)
+=== RUN   TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot
+--- PASS: TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot (0.01s)
+=== RUN   TestFooterListsTheAboutPageAndTheOpenSourceLine
+--- PASS: TestFooterListsTheAboutPageAndTheOpenSourceLine (0.00s)
+=== RUN   TestRedirectChainReportsLoopWithoutRequestingAfterIt
+--- PASS: TestRedirectChainReportsLoopWithoutRequestingAfterIt (0.00s)
+=== RUN   TestRedirectChainFailsSixthHopBeforeRequestingIt
+--- PASS: TestRedirectChainFailsSixthHopBeforeRequestingIt (0.00s)
+=== RUN   TestRedirectChainAcceptsFiveHopsEndingInPage
+--- PASS: TestRedirectChainAcceptsFiveHopsEndingInPage (0.00s)
+=== RUN   TestRedirectChainAnswersPageWithoutHops
+--- PASS: TestRedirectChainAnswersPageWithoutHops (0.00s)
+=== RUN   TestRedirectChainRejectsTemporaryRedirectWithoutRetry
+--- PASS: TestRedirectChainRejectsTemporaryRedirectWithoutRetry (0.00s)
+=== RUN   TestRedirectChainStopsOnFetchErrorWithoutRetry
+--- PASS: TestRedirectChainStopsOnFetchErrorWithoutRetry (0.00s)
+=== RUN   TestOrderedRedirectLocaleEntryFirst
+--- PASS: TestOrderedRedirectLocaleEntryFirst (0.00s)
+=== RUN   TestOrderedRedirectContentNamespaceStripsC
+--- PASS: TestOrderedRedirectContentNamespaceStripsC (0.00s)
+=== RUN   TestOrderedRedirectByExampleParentsAnswer308
+--- PASS: TestOrderedRedirectByExampleParentsAnswer308 (0.00s)
+=== RUN   TestOrderedRedirectCourseRehomeWinsOverLegacyBucket
+--- PASS: TestOrderedRedirectCourseRehomeWinsOverLegacyBucket (0.00s)
+=== RUN   TestOrderedRedirectLearnHomeExactOnly
+--- PASS: TestOrderedRedirectLearnHomeExactOnly (0.00s)
+=== RUN   TestOrderedRedirectThreeBucketLast
+--- PASS: TestOrderedRedirectThreeBucketLast (0.00s)
+=== RUN   TestOrderedRedirectPreservesQuery
+--- PASS: TestOrderedRedirectPreservesQuery (0.00s)
+=== RUN   TestOrderedRedirectRetiredRootsToCourses
+--- PASS: TestOrderedRedirectRetiredRootsToCourses (0.00s)
+=== RUN   TestUnsafeIdentitiesAreNotFound
+--- PASS: TestUnsafeIdentitiesAreNotFound (0.01s)
+=== RUN   TestFirstValueQueryWins
+--- PASS: TestFirstValueQueryWins (0.01s)
+=== RUN   TestRedirectOrderAndNoLoop
+--- PASS: TestRedirectOrderAndNoLoop (0.01s)
+=== RUN   TestSearchFragmentSuccess
+--- PASS: TestSearchFragmentSuccess (0.00s)
+=== RUN   TestSearchFragmentClearsOnWhitespace
+--- PASS: TestSearchFragmentClearsOnWhitespace (0.00s)
+=== RUN   TestSearchFragmentRejectsInvalid
+--- PASS: TestSearchFragmentRejectsInvalid (0.00s)
+=== RUN   TestSearchFragmentLocaleFromMountedPage
+--- PASS: TestSearchFragmentLocaleFromMountedPage (0.00s)
+=== RUN   TestSearchFragmentRejectsMalformedEncoding
+--- PASS: TestSearchFragmentRejectsMalformedEncoding (0.00s)
+=== RUN   TestSearchFragmentFirstValueWins
+--- PASS: TestSearchFragmentFirstValueWins (0.00s)
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale/english
+=== RUN   TestSearchFragmentEmptyStateFollowsLocale/indonesian
+--- PASS: TestSearchFragmentEmptyStateFollowsLocale (0.00s)
+    --- PASS: TestSearchFragmentEmptyStateFollowsLocale/english (0.00s)
+    --- PASS: TestSearchFragmentEmptyStateFollowsLocale/indonesian (0.00s)
+=== RUN   TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots
+--- PASS: TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots (0.00s)
+=== RUN   TestSeedFileDepsServesFileBackedSources
+--- PASS: TestSeedFileDepsServesFileBackedSources (0.01s)
+=== RUN   TestSeedFileDepsHonorsShowDrafts
+--- PASS: TestSeedFileDepsHonorsShowDrafts (0.01s)
+=== RUN   TestSeedFixtureDepsHonorsShowDraftsWithoutSourceRoot
+--- PASS: TestSeedFixtureDepsHonorsShowDraftsWithoutSourceRoot (0.00s)
+=== RUN   TestSeedFileDepsRefusesAnUnreadableNamedRoot
+--- PASS: TestSeedFileDepsRefusesAnUnreadableNamedRoot (0.00s)
+=== RUN   TestSeedFileDepsComposesCourseMetadataVariants
+--- PASS: TestSeedFileDepsComposesCourseMetadataVariants (0.01s)
+=== RUN   TestSeedFileDepsRefusesAnUnreadableManifestsRoot
+--- PASS: TestSeedFileDepsRefusesAnUnreadableManifestsRoot (0.01s)
+=== RUN   TestSeedFileDepsRecordsMalformedCourseDiagnostics
+--- PASS: TestSeedFileDepsRecordsMalformedCourseDiagnostics (0.01s)
+=== RUN   TestSeedFileDepsRefusesAnUnreadableContentRootFile
+--- PASS: TestSeedFileDepsRefusesAnUnreadableContentRootFile (0.00s)
+=== RUN   TestSeedUnavailableCatalogStaysEmpty
+--- PASS: TestSeedUnavailableCatalogStaysEmpty (0.00s)
+=== RUN   TestComposeCoursesKeepsTheEstimateAsHours
+--- PASS: TestComposeCoursesKeepsTheEstimateAsHours (0.00s)
+=== RUN   TestComposeCoursesScansIndexMetadata
+--- PASS: TestComposeCoursesScansIndexMetadata (0.00s)
+=== RUN   TestComposeCoursesMissingLocaleIsEmpty
+--- PASS: TestComposeCoursesMissingLocaleIsEmpty (0.00s)
+=== RUN   TestRootRedirectsToEnglish
+--- PASS: TestRootRedirectsToEnglish (0.00s)
+=== RUN   TestUppercaseLocaleResolvesLowercase
+--- PASS: TestUppercaseLocaleResolvesLowercase (0.00s)
+=== RUN   TestHomeUsesRouteLanguage
+--- PASS: TestHomeUsesRouteLanguage (0.01s)
+=== RUN   TestLessonRendersTitleAndBody
+--- PASS: TestLessonRendersTitleAndBody (0.01s)
+=== RUN   TestDraftRouteIsNotFound
+--- PASS: TestDraftRouteIsNotFound (0.00s)
+=== RUN   TestMissingPageIsLocalizedNotFound
+--- PASS: TestMissingPageIsLocalizedNotFound (0.00s)
+=== RUN   TestInventoryRedirectPreservesQuery
+--- PASS: TestInventoryRedirectPreservesQuery (0.00s)
+=== RUN   TestDiscoveryDocuments
+--- PASS: TestDiscoveryDocuments (0.00s)
+=== RUN   TestCatalogGroupsCourses
+--- PASS: TestCatalogGroupsCourses (0.00s)
+=== RUN   TestCourseLandingShowsPrereqsAndLessons
+--- PASS: TestCourseLandingShowsPrereqsAndLessons (0.01s)
+=== RUN   TestOutlineCourseHonesty
+--- PASS: TestOutlineCourseHonesty (0.01s)
+=== RUN   TestInvalidPathContextFallsBack
+--- PASS: TestInvalidPathContextFallsBack (0.01s)
+=== RUN   TestPathRoadmapPhaseOrder
+--- PASS: TestPathRoadmapPhaseOrder (0.00s)
+=== RUN   TestEmptyPathCategory
+--- PASS: TestEmptyPathCategory (0.00s)
+=== RUN   TestBenchmarkPage
+--- PASS: TestBenchmarkPage (0.01s)
+=== RUN   TestCalculatorPage
+--- PASS: TestCalculatorPage (0.01s)
+=== RUN   TestHtmxBenchmarkFragment
+--- PASS: TestHtmxBenchmarkFragment (0.01s)
+=== RUN   TestHtmxCalculatorFragment
+--- PASS: TestHtmxCalculatorFragment (0.01s)
+=== RUN   TestToolFilterFormsUseSelectsWithReset
+--- PASS: TestToolFilterFormsUseSelectsWithReset (0.01s)
+=== RUN   TestCalculatorShowsGuidanceWithoutCity
+--- PASS: TestCalculatorShowsGuidanceWithoutCity (0.01s)
+=== RUN   TestHtmxFragmentsPushCanonicalPageURL
+--- PASS: TestHtmxFragmentsPushCanonicalPageURL (0.01s)
+=== RUN   TestHtmxFragmentsPushLocaleAwareURL
+--- PASS: TestHtmxFragmentsPushLocaleAwareURL (0.00s)
+=== RUN   TestHtmxInvalidFragmentsSuppressPush
+--- PASS: TestHtmxInvalidFragmentsSuppressPush (0.01s)
+=== RUN   TestUnknownLocaleNotFound
+--- PASS: TestUnknownLocaleNotFound (0.00s)
+=== RUN   TestUppercaseRedirectPreservesQuery
+--- PASS: TestUppercaseRedirectPreservesQuery (0.00s)
+=== RUN   TestIndonesianLessonOutline
+--- PASS: TestIndonesianLessonOutline (0.00s)
+=== RUN   TestUnavailableCatalogFixture
+--- PASS: TestUnavailableCatalogFixture (0.00s)
+=== RUN   TestSetupLessonHasNextOnly
+--- PASS: TestSetupLessonHasNextOnly (0.01s)
+=== RUN   TestUnknownLocaleRoutes
+--- PASS: TestUnknownLocaleRoutes (0.01s)
+=== RUN   TestUnknownCourseAndInvalidLimit
+--- PASS: TestUnknownCourseAndInvalidLimit (0.01s)
+=== RUN   TestValidPathContextPreserved
+--- PASS: TestValidPathContextPreserved (0.00s)
+=== RUN   TestOrphanWebCourseResolves
+--- PASS: TestOrphanWebCourseResolves (0.01s)
+=== RUN   TestCatalogSkipsDanglingCourse
+--- PASS: TestCatalogSkipsDanglingCourse (0.00s)
+=== RUN   TestSearchPageRendersShellWrappedResults
+--- PASS: TestSearchPageRendersShellWrappedResults (0.00s)
+=== RUN   TestSearchPageEscapesHostileInput
+--- PASS: TestSearchPageEscapesHostileInput (0.01s)
+=== RUN   TestSearchLimitWindow
+--- PASS: TestSearchLimitWindow (0.00s)
+=== RUN   TestLocalePrefixedMissingPage
+--- PASS: TestLocalePrefixedMissingPage (0.00s)
+=== RUN   TestPathCategoryWithPaths
+--- PASS: TestPathCategoryWithPaths (0.00s)
+=== RUN   TestPathCategoryFallsBackToIdPrefix
+--- PASS: TestPathCategoryFallsBackToIdPrefix (0.00s)
+=== RUN   TestSearchFragment
+--- PASS: TestSearchFragment (0.01s)
+=== RUN   TestStaticAssetsServeVendoredScripts
+--- PASS: TestStaticAssetsServeVendoredScripts (0.00s)
+=== RUN   TestStaticAssetsRejectUnknownAndTraversal
+--- PASS: TestStaticAssetsRejectUnknownAndTraversal (0.00s)
+=== RUN   TestLearnHomeListsBuckets
+--- PASS: TestLearnHomeListsBuckets (0.01s)
+=== RUN   TestPathsHubGroupsByCategory
+--- PASS: TestPathsHubGroupsByCategory (0.01s)
+=== RUN   TestLessonRejectsUnknownKind
+--- PASS: TestLessonRejectsUnknownKind (0.00s)
+=== RUN   TestLegacyBucketIsLocalizedNotFound
+--- PASS: TestLegacyBucketIsLocalizedNotFound (0.01s)
+=== RUN   TestTrailingSlashNormalizesToCanonical
+--- PASS: TestTrailingSlashNormalizesToCanonical (0.00s)
+=== RUN   TestPathsHubUnknownLocaleNotFound
+--- PASS: TestPathsHubUnknownLocaleNotFound (0.00s)
+=== RUN   TestLegacyUnknownLocaleFallsBackToEnglish
+--- PASS: TestLegacyUnknownLocaleFallsBackToEnglish (0.00s)
+=== RUN   TestLessonHasCompletionControl
+--- PASS: TestLessonHasCompletionControl (0.01s)
+=== RUN   TestCourseShowsProgressState
+--- PASS: TestCourseShowsProgressState (0.00s)
+=== RUN   TestLearnHomeShowsBlockedNotice
+--- PASS: TestLearnHomeShowsBlockedNotice (0.01s)
+=== RUN   TestShellHasThemeToggle
+--- PASS: TestShellHasThemeToggle (0.01s)
+=== RUN   TestLessonHasSidebarResize
+--- PASS: TestLessonHasSidebarResize (0.01s)
+=== RUN   TestShellLinksStylesheet
+--- PASS: TestShellLinksStylesheet (0.01s)
+=== RUN   TestStylesheetServesTokenGrounding
+--- PASS: TestStylesheetServesTokenGrounding (0.00s)
+=== RUN   TestFaviconServesIcon
+--- PASS: TestFaviconServesIcon (0.00s)
+=== RUN   TestLessonEmbedsPrivacyHardenedVideo
+--- PASS: TestLessonEmbedsPrivacyHardenedVideo (0.00s)
+=== RUN   TestLessonLoadsContentRenderers
+--- PASS: TestLessonLoadsContentRenderers (0.01s)
+=== RUN   TestVendorServesRendererLibraries
+--- PASS: TestVendorServesRendererLibraries (0.01s)
+=== RUN   TestMainReceivesKeyboardFocus
+--- PASS: TestMainReceivesKeyboardFocus (0.01s)
+=== RUN   TestBareWildcardReorgRedirectsSingleHop
+--- PASS: TestBareWildcardReorgRedirectsSingleHop (0.00s)
+=== RUN   TestHTMLResponsesRevalidate
+--- PASS: TestHTMLResponsesRevalidate (0.01s)
+=== RUN   TestRedirectsCacheOneHour
+--- PASS: TestRedirectsCacheOneHour (0.00s)
+=== RUN   TestNotFoundHidesSourcePaths
+--- PASS: TestNotFoundHidesSourcePaths (0.01s)
+=== RUN   TestShellServesBothLocalesWithChrome
+--- PASS: TestShellServesBothLocalesWithChrome (0.01s)
+=== RUN   TestConfigRejectsInvalidFixtureEnv
+--- PASS: TestConfigRejectsInvalidFixtureEnv (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	1.475s
+EXIT=0

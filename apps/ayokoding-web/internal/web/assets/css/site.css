@@ -61,6 +61,9 @@
   --ayk-prose-td-border: oklch(92.2% 0 0);
   /* shadow-lg (ayokoding.css @theme) */
   --ayk-shadow-lg: 0 12px 24px -6px oklch(20% 0.02 75 / 0.12), 0 4px 8px -4px oklch(20% 0.02 75 / 0.08);
+  /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, light values) */
+  --hue-honey-ink: oklch(44% 0.12 75);
+  --hue-sky-ink: oklch(39% 0.1 230);
 }
 
 [data-theme="dark"] {
@@ -88,6 +91,9 @@
   --ayk-prose-pre-code: oklch(87% 0 0);
   --ayk-prose-th-border: oklch(43.9% 0 0);
   --ayk-prose-td-border: oklch(37.1% 0 0);
+  /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, dark values) */
+  --hue-honey-ink: oklch(90% 0.14 75);
+  --hue-sky-ink: oklch(86% 0.12 230);
 }
 
 /* Base: the preflight values of Tailwind (html line height, body font, smoothing) and the body rules of globals.css. */
@@ -2479,7 +2485,8 @@ article.article-body .ayk-sr-only {
   margin: 0;
 }
 
-.entry-cards .card {
+.entry-cards .card,
+.landing-path-grid .card {
   display: grid;
   gap: 0.5rem;
   height: 100%;
@@ -2494,16 +2501,19 @@ article.article-body .ayk-sr-only {
   transition: background-color 150ms ease;
 }
 
-.entry-cards .card:hover {
+.entry-cards .card:hover,
+.landing-path-grid .card:hover {
   background: var(--ayk-accent);
 }
 
-.entry-cards .card:focus-visible {
+.entry-cards .card:focus-visible,
+.landing-path-grid .card:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--ayk-ring);
 }
 
-.entry-cards .card-title {
+.entry-cards .card-title,
+.landing-path-grid .card-title {
   display: block;
   padding: 0 1.5rem;
   font-size: 1.125rem;
@@ -2511,7 +2521,8 @@ article.article-body .ayk-sr-only {
   font-weight: 600;
 }
 
-.entry-cards .card-description {
+.entry-cards .card-description,
+.landing-path-grid .card-description {
   display: block;
   padding: 0 1.5rem;
   font-size: 0.875rem;
@@ -2572,4 +2583,242 @@ article.article-body .ayk-sr-only {
   font-size: 0.875rem;
   color: var(--ayk-primary);
   text-decoration: underline;
+}
+
+/* Landing (P6-Pages): the old landing, features/app-shell/shell/landing.tsx, with its Hero (px-6 pt-12 pb-10, lg:px-8
+ * lg:pt-16; h1 text-4xl, sm:text-5xl, lg:text-6xl; intro text-lg), the hero's PathCard grid (one column, two from md),
+ * the Explore section cards (px-6 py-4, a text-2xl heading), and the ToolsTeaser (px-6 py-10, a bordered primary-wash
+ * card that sets its CTA beside the copy from sm). The inner column is mx-auto max-w-6xl. */
+.landing-inner {
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+.landing-hero {
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-hero {
+    padding-top: 4rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-hero h1 {
+  max-width: 48rem;
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 40rem) {
+  .landing-hero h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .landing-hero h1 {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.landing-intro {
+  max-width: 42rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-paths {
+  margin-top: 2rem;
+}
+
+.landing-paths h2 {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-path-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .landing-path-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.landing-path-grid > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.landing-path-grid .card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.landing-path-grid .card-badge {
+  justify-self: start;
+  margin-left: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-muted);
+  color: var(--ayk-fg);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.landing-path-grid .card-action {
+  justify-self: start;
+  margin: 0.5rem 0 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--ayk-primary);
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.landing-links a {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.landing-link-learn {
+  color: var(--hue-honey-ink);
+}
+
+.landing-link-skills {
+  color: var(--hue-sky-ink);
+}
+
+.landing-link-browse {
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-link-browse:hover {
+  color: var(--ayk-fg);
+}
+
+.landing-explore {
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-explore {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-explore h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.landing-teaser {
+  padding: 2.5rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-teaser {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-teaser-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--ayk-primary) 15%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--ayk-primary) 5%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .landing-teaser-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.landing-teaser-kicker {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-primary);
+}
+
+.landing-teaser h2 {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.landing-teaser-desc {
+  max-width: 36rem;
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-teaser-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  padding: 0 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
 }

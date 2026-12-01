@@ -55,6 +55,20 @@ export const PAGE_CLASSES: readonly PageClass[] = [
   { name: "tools index", match: (s) => joined(s) === "tools" },
   { name: "AI benchmark", match: (s) => joined(s) === "tools/ai-benchmark" },
   { name: "calculator", match: (s) => joined(s) === "tools/cost-of-living-calculator" },
+  // The calculator's other states, at the URL both apps read. The inventory has one URL for the calculator, so each
+  // state is a fixed route. Savings and minimum-role tabs use a salary or target; filters set a region and a country.
+  {
+    name: "calculator savings tab",
+    fixed: (locale) => `/${locale}/tools/cost-of-living-calculator?tab=savings&gross=3000`,
+  },
+  {
+    name: "calculator minimum-role tab",
+    fixed: (locale) => `/${locale}/tools/cost-of-living-calculator?tab=min-role&target=3000`,
+  },
+  {
+    name: "calculator filters",
+    fixed: (locale) => `/${locale}/tools/cost-of-living-calculator?region=asean&country=sg`,
+  },
   { name: "Learn home", match: (s) => joined(s) === "learn" },
   { name: "course catalog", match: (s) => joined(s) === "learn/courses" },
   { name: "course landing", match: (s) => s.length === 3 && s[0] === "learn" && s[1] === "courses" },

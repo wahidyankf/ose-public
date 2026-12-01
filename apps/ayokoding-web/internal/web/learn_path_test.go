@@ -14,6 +14,13 @@ func pathLandingDeps() web.Deps {
 	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},
+		{
+			Locale:   "en",
+			Path:     "learn/paths/careers/fundamentally-strong/software-engineer",
+			Title:    "Software Engineer",
+			BodyHTML: "<p>Choose this path when you want a strong base.</p>",
+			Weight:   1,
+		},
 	})
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{
@@ -57,5 +64,9 @@ func TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions(t *testing.T) {
 		`data-extension`,
 		"Extras",
 		"Optional",
+		"Core path · 2 phases · About 25 h",
+		"Start: Go Basics",
+		"Optional extensions",
+		"Choose this path when you want a strong base.",
 	})
 }

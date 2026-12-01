@@ -671,13 +671,25 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 	}
 	if path, ok := s.deps.Paths.Path(id); ok {
 		syllabus := s.syllabusFor(locale, path)
+		body := template.HTML("") // sanitized by the page pipeline
+		if node, ok := s.deps.Content.Lookup(locale, "learn/paths/"+id); ok {
+			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
+		}
 		data := map[string]any{
-			"Shell":         s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
-			"Path":          path,
-			"Goal":          s.learnGoal(locale == "id", path.Goals),
-			"Core":          syllabus.Core,
-			"Extensions":    syllabus.Extensions,
-			"OptionalLabel": localisedLabel(locale, "Optional", "Opsional"),
+			"Shell":             s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
+			"Path":              path,
+			"Goal":              s.learnGoal(locale == "id", path.Goals),
+			"Body":              body,
+			"Core":              syllabus.Core,
+			"Extensions":        syllabus.Extensions,
+			"Start":             syllabus.Start,
+			"StartLabel":        syllabus.StartLabel,
+			"CoreHeading":       syllabus.CoreHeading,
+			"CoreProgress":      syllabus.CoreProgress,
+			"ExtensionsHeading": localisedLabel(locale, "Optional extensions", "Pendalaman opsional"),
+			"ExtensionsNote": localisedLabel(locale,
+				"Take these after the core, in any order, or when a topic interests you.",
+				"Ambil setelah bagian inti, dalam urutan apa pun, atau saat topiknya menarik bagi Anda."),
 		}
 		s.render(writer, request, "path", data)
 		return

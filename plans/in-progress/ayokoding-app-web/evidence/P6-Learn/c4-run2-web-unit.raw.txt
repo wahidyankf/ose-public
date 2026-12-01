@@ -1,0 +1,6 @@
+--- FAIL: TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy (0.00s)
+    learn_catalog_test.go:63: catalog is missing "Unknown group"
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	1.122s
+FAIL
+EXIT=1

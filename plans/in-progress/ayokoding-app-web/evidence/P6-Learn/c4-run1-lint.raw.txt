@@ -1,0 +1,22 @@
+
+> nx run ayokoding-web:lint
+
+> go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+internal/web/learn_catalog_test.go:69:50: QF1001: could apply De Morgan's law (staticcheck)
+	if first == -1 || second == -1 || last == -1 || !(first < second && second < last) {
+	                                                ^
+1 issues:
+* staticcheck: 1
+Warning: command "go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js" exited with non-zero status code
+
+
+ NX   Running target lint for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:lint
+
+Hint: run the command with --verbose for more details.
+
+EXIT=1

@@ -1,0 +1,7 @@
+  ✓   9 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (230ms)
+  ✓  10 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (178ms)
+  ✓  19 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (375ms)
+  ✓  20 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (698ms)
+  ✓  29 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (357ms)
+  ✓  30 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (316ms)
+30 passed (E2E real-corpus, three browsers, grep calculator): see c3-green-calc-e2e.raw.txt

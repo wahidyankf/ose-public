@@ -1,0 +1,18 @@
+    calculator_landmarks_test.go:26: calculator landmarks = 6, want 7
+=== RUN   TestAnnualGross
+--- PASS: TestAnnualGross (0.00s)
+=== RUN   TestTotalComp
+--- PASS: TestTotalComp (0.00s)
+=== RUN   TestPercentOfNet
+=== RUN   TestPercentOfNet/half_value_rounds_up
+=== RUN   TestPercentOfNet/negative_half_value_rounds_toward_positive_infinity
+=== RUN   TestPercentOfNet/negative_part
+=== RUN   TestPercentOfNet/zero_whole_gives_the_em_dash
+=== RUN   TestPercentOfNet/negative_whole_gives_the_em_dash
+=== RUN   TestPercentOfNet/exact_quarter
+=== RUN   TestPercentOfNet/two_thirds_rounds_up
+=== RUN   TestPercentOfNet/full-precision_savings_share
+=== RUN   TestPercentOfNet/negative_essential_savings_share
+--- PASS: TestPercentOfNet (0.00s)
+=== RUN   TestSavingsSortField
+--- PASS: TestSavingsSortField (0.00s)

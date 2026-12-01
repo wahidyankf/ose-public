@@ -1,0 +1,5 @@
+1 scenarios (1 passed)
+6 steps (6 passed)
+  Scenario: The minimum-role tab shows the inputs of the chosen baseline    # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:52
+140 scenarios (140 passed)
+565 steps (565 passed)

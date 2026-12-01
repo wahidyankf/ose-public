@@ -1,0 +1,119 @@
+
+> nx run ayokoding-web:"test:quick"
+
+> npm exec -- nx run ayokoding-web:typecheck
+
+
+ NX   Running target typecheck for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js
+
+
+  internal/web/assets/dist/progress.js  10.4kb
+
+⚡ Done in 8ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:typecheck
+
+> go build ./... && go vet ./...
+
+
+
+
+ NX   Successfully ran target typecheck for project ayokoding-web and 1 task it depends on
+
+
+> npm exec -- nx run ayokoding-web:lint
+
+
+> nx run ayokoding-web:lint
+
+> go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+0 issues.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web
+
+
+> npm exec -- nx run ayokoding-web:test:unit
+
+
+ NX   Running target test:unit for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js
+
+
+  internal/web/assets/dist/progress.js  10.4kb
+
+⚡ Done in 2ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 2ms
+
+> nx run ayokoding-web:"test:unit"
+
+> if grep -rn --include='*_test.go' -E '\.(Skip|Skipf|SkipNow)\(' internal cmd tests; then echo 'test:unit forbids skipped tests' >&2; exit 1; fi; COVERAGE_MINIMUM=99 ./scripts/coverage-gate.sh
+
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	2.712s	coverage: 10.8% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	2.398s	coverage: 6.0% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	2.081s	coverage: 7.8% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	3.418s	coverage: 1.8% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	5.460s	coverage: 13.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	6.228s	coverage: 25.3% of statements in ./internal/..., ./cmd/...
+	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata		coverage: 0.0% of statements
+--- FAIL: TestCalculatorLandmarks (0.17s)
+    calculator_landmarks_test.go:26: calculator landmarks = 6, want 7
+FAIL
+coverage: 68.9% of statements in ./internal/..., ./cmd/...
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	12.600s
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	3.415s	coverage: 9.5% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	2.818s	coverage: 1.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	17.930s	coverage: 72.9% of statements in ./internal/..., ./cmd/...
+FAIL
+Warning: command "if grep -rn --include='*_test.go' -E '\.(Skip|Skipf|SkipNow)\(' internal cmd tests; then echo 'test:unit forbids skipped tests' >&2; exit 1; fi; COVERAGE_MINIMUM=99 ./scripts/coverage-gate.sh" exited with non-zero status code
+
+
+ NX   Running target test:unit for project ayokoding-web and 1 task it depends on failed
+
+Failed tasks:
+
+- ayokoding-web:test:unit
+
+Hint: run the command with --verbose for more details.
+
+Warning: command "npm exec -- nx run ayokoding-web:test:unit" exited with non-zero status code
+
+
+ NX   Running target test:quick for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:test:quick
+
+Hint: run the command with --verbose for more details.
+
+EXIT=1
+EXIT=0

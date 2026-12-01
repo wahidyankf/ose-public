@@ -1,0 +1,20 @@
+# P6-Fix-Calc: default cost tab (GREEN harness run, tolerance 1, unmasked)
+
+Source: `green-calc-report.md`, run `green-calc-run.raw.txt` (48 cells, 2.8 min).
+
+| Class      | Locale | Route                               | Width | Theme | Old status | New status | Pixel ratio | Regions | Heights                 | Structure                                                                      | New heading problems |
+| ---------- | ------ | ----------------------------------- | ----: | ----- | ---------: | ---------: | ----------: | ------: | ----------------------- | ------------------------------------------------------------------------------ | -------------------- |
+| calculator | en     | /en/tools/cost-of-living-calculator |   375 | light |        200 |        200 |    0.495638 |    5039 | 375x12460 and 375x13172 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |   375 | dark  |        200 |        200 |    0.405033 |    5780 | 375x12460 and 375x13172 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |   768 | light |        200 |        200 |    0.302597 |    2095 | 768x2206 and 768x2507   | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |   768 | dark  |        200 |        200 |    0.285125 |    2166 | 768x2206 and 768x2507   | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |  1280 | light |        200 |        200 |    0.466031 |    3162 | 1280x2110 and 1280x3148 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |  1280 | dark  |        200 |        200 |    0.457890 |    3248 | 1280x2110 and 1280x3148 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   375 | light |        200 |        200 |    0.506096 |    5354 | 375x12378 and 375x13099 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   375 | dark  |        200 |        200 |    0.413998 |    6058 | 375x12378 and 375x13099 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   768 | light |        200 |        200 |    0.334106 |    2037 | 768x2150 and 768x2507   | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   768 | dark  |        200 |        200 |    0.319509 |    2120 | 768x2150 and 768x2507   | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |  1280 | light |        200 |        200 |    0.466863 |    3252 | 1280x2110 and 1280x3148 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |  1280 | dark  |        200 |        200 |    0.459397 |    3326 | 1280x2110 and 1280x3148 | landmarks differ (old 7 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+
+Result: all 12 default-tab cells differ. The heights are 13172 px (English, 375) against the old 12460, 2507 against 2206 (768), and 3148 against 2110 (1280), so the default tab is still taller than the old page. The landmark count is 6 against 7. The masked run needs the D27 mask mode, which is not on this checkout yet.

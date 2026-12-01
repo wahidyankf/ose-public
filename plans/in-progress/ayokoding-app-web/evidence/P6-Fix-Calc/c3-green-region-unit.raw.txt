@@ -1,0 +1,4 @@
+  Scenario: A reader can clear the region filter                     # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:58
+  Scenario: A country that moves the region says so                   # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:65
+152 scenarios (152 passed)
+625 steps (625 passed)

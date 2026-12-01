@@ -1,0 +1,81 @@
+
+> nx run ayokoding-web:"test:unit:browser"
+
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m<repository-path>/apps/ayokoding-web[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [31m❯[39m assets/js/last-updated.dom.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 30[2mms[22m[39m
+[31m     [31m×[31m shows the calendar date of the reader's zone in the English long format[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m uses the Indonesian long format for an id page[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m formats in the browser's own zone when no zone is named[39m[32m 13[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m assets/js/last-updated.dom.test.ts[2m > [22mlast-updated date in the reader's time zone[2m > [22mshows the calendar date of the reader's zone in the English long format
+[31m[1mAssertionError[22m: expected 'July 13, 2026' to be 'July 14, 2026' // Object.is equality[39m
+
+Expected: [32m"July 1[7m4[27m, 2026"[39m
+Received: [31m"July 1[7m3[27m, 2026"[39m
+
+[36m [2m❯[22m assets/js/last-updated.dom.test.ts:[2m31:27[22m[39m
+    [90m 29|[39m     [34mrender[39m(instant[33m,[39m [32m"July 13, 2026"[39m)[33m;[39m
+    [90m 30|[39m     [34mrewriteLastUpdated[39m(document[33m,[39m [32m"Asia/Jakarta"[39m)[33m;[39m
+    [90m 31|[39m     [34mexpect[39m([34mvisibleDate[39m())[33m.[39m[34mtoBe[39m([32m"July 14, 2026"[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m 32|[39m   })[33m;[39m
+    [90m 33|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m assets/js/last-updated.dom.test.ts[2m > [22mlast-updated date in the reader's time zone[2m > [22muses the Indonesian long format for an id page
+[31m[1mAssertionError[22m: expected '13 Juli 2026' to be '14 Juli 2026' // Object.is equality[39m
+
+Expected: [32m"1[7m4[27m Juli 2026"[39m
+Received: [31m"1[7m3[27m Juli 2026"[39m
+
+[36m [2m❯[22m assets/js/last-updated.dom.test.ts:[2m45:27[22m[39m
+    [90m 43|[39m     [34mrender[39m(instant[33m,[39m [32m"13 Juli 2026"[39m)[33m;[39m
+    [90m 44|[39m     [34mrewriteLastUpdated[39m(document[33m,[39m [32m"Asia/Jakarta"[39m)[33m;[39m
+    [90m 45|[39m     [34mexpect[39m([34mvisibleDate[39m())[33m.[39m[34mtoBe[39m([32m"14 Juli 2026"[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m 46|[39m   })[33m;[39m
+    [90m 47|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m assets/js/last-updated.dom.test.ts[2m > [22mlast-updated date in the reader's time zone[2m > [22mformats in the browser's own zone when no zone is named
+[31m[1mAssertionError[22m: expected 'July 13, 2026' to be 'July 14, 2026' // Object.is equality[39m
+
+Expected: [32m"July 1[7m4[27m, 2026"[39m
+Received: [31m"July 1[7m3[27m, 2026"[39m
+
+[36m [2m❯[22m assets/js/last-updated.dom.test.ts:[2m55:27[22m[39m
+    [90m 53|[39m       [35mnew[39m [33mDate[39m(instant)[33m,[39m
+    [90m 54|[39m     )[33m;[39m
+    [90m 55|[39m     [34mexpect[39m([34mvisibleDate[39m())[33m.[39m[34mtoBe[39m(expected)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m 56|[39m   })[33m;[39m
+    [90m 57|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m81 passed[39m[22m[90m (84)[39m
+[2m   Start at [22m 09:22:36
+[2m   Duration [22m 888ms[2m (transform 87ms, setup 0ms, import 116ms, tests 122ms, environment 1.88s)[22m
+
+Warning: command "vitest run --coverage" exited with non-zero status code
+
+
+ NX   Running target test:unit:browser for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:test:unit:browser
+
+Hint: run the command with --verbose for more details.
+

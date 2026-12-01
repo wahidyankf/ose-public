@@ -394,7 +394,7 @@ func TestToolFilterFormsUseSelectsWithReset(t *testing.T) {
 		t.Fatalf("calculator status = %d, want 200", calculator.Code)
 	}
 	for _, marker := range []string{
-		`<select name="tab"`, `<select name="region"`, `<select name="country"`, `<select name="city"`,
+		`<select name="tab"`, `name="region"`, `name="country"`, `<select name="city"`,
 		`<select name="adults"`, `<option value="singapore"  selected`,
 		`data-filter-reset`, `href="/en/tools/cost-of-living-calculator"`,
 	} {

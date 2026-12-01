@@ -7,7 +7,7 @@
     hx-get="/htmx/calculator?locale={{.Locale}}"
     hx-target="closest div[data-fragment]"
     hx-swap="outerHTML"
-    hx-trigger="change, submit"
+    hx-trigger="change[target.name!='country'&&target.name!='region'], submit"
     hx-push-url="true"
   >
     {{$state := .State}}{{$locale := .Locale}}{{$copy := .Copy}}{{$adults := print $state.Household.Adults}}{{$preschool
@@ -25,7 +25,15 @@
     <div class="calc-filter-group" data-geo-filters>
       <label
         >{{index $copy "labelRegion"}}
-        <select name="region">
+        <select
+          name="region"
+          hx-get="/htmx/calculator?locale={{.Locale}}"
+          hx-include="closest form"
+          hx-trigger="change"
+          hx-target="closest div[data-fragment]"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+        >
           <option value="" {{if not $state.Region}} selected{{end}}>{{index $copy "optAllRegions"}}</option>
           {{range .RegionOptions}}
           <option value="{{.Value}}" {{if eq .Value $state.Region}} selected{{end}}>{{.Label}}</option>
@@ -49,7 +57,15 @@
       {{end}}
       <label
         >{{index $copy "labelCountry"}}
-        <select name="country">
+        <select
+          name="country"
+          hx-get="/htmx/calculator?locale={{.Locale}}"
+          hx-include="closest form"
+          hx-trigger="change"
+          hx-target="closest div[data-fragment]"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+        >
           <option value="" {{if not $state.CountryID}} selected{{end}}>{{index $copy "optAllCountries"}}</option>
           {{range .CountryOptions}}
           <option value="{{.Value}}" {{if eq .Value $state.CountryID}} selected{{end}}>{{.Label}}</option>

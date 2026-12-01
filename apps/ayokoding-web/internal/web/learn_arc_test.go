@@ -5,8 +5,8 @@ import (
 )
 
 // TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole proves the arc landing titles the page from the arc's
-// content, names its role list as the old landing does, lists each role as a card, and previews the first phase of an
-// arc that has one role.
+// content, names its role list as the old landing does, lists each role as a card, previews the first phase of an
+// arc that has one role, and keeps the learning sidebar beside the page as the old landing does.
 func TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole(t *testing.T) {
 	body := getPage(t, pathsDeps(), "/en/learn/paths/careers/fundamentally-strong")
 	requireAll(t, "arc landing", body, []string{
@@ -16,5 +16,7 @@ func TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole(t *testing.T) {
 		"Software Engineer",
 		"Foundations",
 		"Go Basics",
+		`data-sidebar-nav`,
+		`aria-label="Sidebar navigation"`,
 	})
 }

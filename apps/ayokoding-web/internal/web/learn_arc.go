@@ -3,6 +3,7 @@ package web
 import (
 	"net/http"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 )
 
@@ -58,15 +59,20 @@ func (s *Server) arcRoles(locale, arc string) []arcRole {
 func (s *Server) renderArcLanding(writer http.ResponseWriter, request *http.Request, locale, arc string) {
 	title := s.arcTitle(locale, arc)
 	description := ""
-	if node, ok := s.deps.Content.Lookup(locale, "learn/paths/careers/"+arc); ok {
+	node, ok := s.deps.Content.Lookup(locale, "learn/paths/careers/"+arc)
+	if ok {
 		description = node.Description
+	} else {
+		node = content.Page{Path: "learn/paths/careers/" + arc, Slug: arc}
 	}
+	page := s.baseShell(locale, title, description, "/"+locale+"/learn/paths/careers/"+arc)
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, title, description, "/"+locale+"/learn/paths/careers/"+arc),
+		"Shell":       page,
 		"Title":       title,
 		"Description": description,
 		"Arc":         arc,
 		"Roles":       s.arcRoles(locale, arc),
+		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 	}
 	s.render(writer, request, "paths-arc", data)
 }

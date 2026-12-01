@@ -62,35 +62,40 @@
   </body>
 </html>
 {{end}} {{define "paths-arc"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook>
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1" class="paths-main">
-      <div class="paths-page">
-        <h1>{{.Title}}</h1>
-        <p class="paths-intro">{{.Description}}</p>
-        <nav aria-label="{{.Arc}} paths" class="arc-roles">
-          <ul class="card-grid">
-            {{range .Roles}}
-            <li>
-              {{template "learn-card" .Card}} {{if .Single}}
-              <div class="syllabus-preview" data-syllabus>
-                <span class="syllabus-label">{{.StartsWith}} {{.PhaseLabel}} 1 · {{.Phase}}:</span>
-                <ol>
-                  {{range .Courses}}
-                  <li><span class="syllabus-position">{{.Position}}</span> {{.Title}}</li>
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <div class="paths-page">
+            <h1>{{.Title}}</h1>
+            <p class="paths-intro">{{.Description}}</p>
+            <nav aria-label="{{.Arc}} paths" class="arc-roles">
+              <ul class="card-grid">
+                {{range .Roles}}
+                <li>
+                  {{template "learn-card" .Card}} {{if .Single}}
+                  <div class="syllabus-preview" data-syllabus>
+                    <span class="syllabus-label">{{.StartsWith}} {{.PhaseLabel}} 1 · {{.Phase}}:</span>
+                    <ol>
+                      {{range .Courses}}
+                      <li><span class="syllabus-position">{{.Position}}</span> {{.Title}}</li>
+                      {{end}}
+                    </ol>
+                    <span aria-hidden="true">→</span>
+                  </div>
                   {{end}}
-                </ol>
-                <span aria-hidden="true">→</span>
-              </div>
-              {{end}}
-            </li>
-            {{end}}
-          </ul>
-        </nav>
+                </li>
+                {{end}}
+              </ul>
+            </nav>
+          </div>
+        </div>
       </div>
     </main>
     {{template "footer" .Shell}}

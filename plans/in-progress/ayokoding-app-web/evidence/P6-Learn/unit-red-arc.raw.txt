@@ -1,0 +1,11 @@
+=== RUN   TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole
+    learn_arc_test.go:12: arc landing is missing "<h1>Fundamentally Strong</h1>"
+    learn_arc_test.go:12: arc landing is missing "aria-label=\"fundamentally-strong paths\""
+    learn_arc_test.go:12: arc landing is missing "href=\"/en/learn/paths/careers/fundamentally-strong/software-engineer\""
+    learn_arc_test.go:12: arc landing is missing "Foundations"
+    learn_arc_test.go:12: arc landing is missing "Go Basics"
+--- FAIL: TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.321s
+FAIL
+EXIT=1

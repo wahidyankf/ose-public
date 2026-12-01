@@ -7,20 +7,35 @@
     {{template "header" .Shell}}
     <main id="main" tabindex="-1">
       {{if .Path}}
-      <h1>{{.Path.Title}}</h1>
-      {{range .Phases}}
-      <section data-phase="{{.Number}}">
-        <h2>Phase {{.Number}}: {{.Name}}</h2>
-        <ol>
-          {{range .Courses}}
-          <li data-position="{{.Position}}" data-course="{{.ID}}">
-            <a href="/{{$.Shell.Lang}}/learn/courses/{{.ID}}">{{.Title}}</a>
-            <span data-position-number>{{.Position}}</span>
-          </li>
+      <div class="path-page">
+        <h1>{{.Path.Title}}</h1>
+        {{if .Path.Description}}
+        <p class="path-lead">{{.Path.Description}}</p>
+        {{end}} {{if .Goal}}
+        <p class="path-goal">{{.Goal}}</p>
+        {{end}}
+        <nav aria-label="{{.Path.Title}} syllabus" class="path-syllabus">
+          {{range .Core}}
+          <section data-phase="{{.Number}}" class="path-phase">
+            <h2>Phase {{.Number}}: {{.Name}}</h2>
+            <ol>
+              {{range .Courses}} {{template "syllabus-row" .}} {{end}}
+            </ol>
+          </section>
+          {{end}} {{range .Extensions}}
+          <details data-extension class="path-extension">
+            <summary>
+              <span class="course-badge">{{$.OptionalLabel}}</span>
+              <span>{{.Name}}</span>
+            </summary>
+            <ol>
+              {{range .Courses}} {{template "syllabus-row" .}} {{end}}
+            </ol>
+          </details>
           {{end}}
-        </ol>
-      </section>
-      {{end}} {{else}}
+        </nav>
+      </div>
+      {{else}}
       <h1>{{if eq .Shell.Lang "id"}}Jalur{{else}}Paths{{end}}</h1>
       {{if .Names}}
       <ul>
@@ -37,4 +52,14 @@
     {{template "footer" .Shell}}
   </body>
 </html>
+{{end}} {{define "syllabus-row"}}
+<li data-position="{{.Position}}" data-course="{{.ID}}">
+  <a href="{{.Href}}">{{.Title}}</a>
+  <span data-position-number>{{.Position}}</span>
+  <span class="course-meta"
+    >{{if .Outline}}<span class="course-badge">{{.OutlineText}}</span>{{else if .Format}}<span class="course-badge"
+      >{{.Format}}</span
+    >{{end}}{{if .Estimate}}<span>{{.Estimate}}</span>{{end}}</span
+  >
+</li>
 {{end}}

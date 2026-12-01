@@ -1,0 +1,13 @@
+=== RUN   TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions
+    learn_path_test.go:47: path landing is missing "For engineers who want strong fundamentals."
+    learn_path_test.go:47: path landing is missing "aria-label=\"Software Engineer syllabus\""
+    learn_path_test.go:47: path landing is missing "Code by example"
+    learn_path_test.go:47: path landing is missing "About 19 h"
+    learn_path_test.go:47: path landing is missing "<details"
+    learn_path_test.go:47: path landing is missing "data-extension"
+    learn_path_test.go:47: path landing is missing "Optional"
+--- FAIL: TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.323s
+FAIL
+EXIT=1

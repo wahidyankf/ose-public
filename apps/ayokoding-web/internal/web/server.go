@@ -676,26 +676,20 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		return
 	}
 	if path, ok := s.deps.Paths.Path(id); ok {
-		var phases []phaseView
-		position := 0
-		for index, phase := range path.Phases {
-			view := phaseView{Number: index + 1, Name: phase.Name}
-			for _, courseID := range phase.Courses {
-				position++
-				title := courseID
-				if course, found := s.deps.Paths.Course(courseID); found {
-					title = course.Title
-				}
-				view.Courses = append(view.Courses, positionedCourse{Position: position, ID: courseID, Title: title})
-			}
-			phases = append(phases, view)
-		}
+		syllabus := s.syllabusFor(locale, path)
 		data := map[string]any{
-			"Shell":  s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
-			"Path":   path,
-			"Phases": phases,
+			"Shell":         s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
+			"Path":          path,
+			"Goal":          s.learnGoal(locale == "id", path.Goals),
+			"Core":          syllabus.Core,
+			"Extensions":    syllabus.Extensions,
+			"OptionalLabel": localisedLabel(locale, "Optional", "Opsional"),
 		}
 		s.render(writer, request, "path", data)
+		return
+	}
+	if arc, ok := strings.CutPrefix(id, "careers/"); ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
+		s.renderArcLanding(writer, request, locale, arc)
 		return
 	}
 	if id == "careers" || id == "skills" {

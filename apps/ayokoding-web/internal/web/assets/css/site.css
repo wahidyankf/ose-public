@@ -2129,3 +2129,115 @@ article.article-body .ayk-sr-only {
 .paths-browse:hover {
   color: inherit;
 }
+
+/* Arc landing: one card per role, and for a single-role arc the inline preview of its first phase (the old
+   syllabus-preview.tsx). */
+.arc-roles .card-grid {
+  margin-top: 2rem;
+}
+
+.syllabus-preview {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.syllabus-label {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+.syllabus-preview ol {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syllabus-preview ol li {
+  display: inline;
+}
+
+.syllabus-preview ol li + li::before {
+  content: " · ";
+}
+
+.syllabus-position {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Path landing: the old path-landing.tsx column (max-w-3xl) with its title, description, goal, and syllabus nav. Core
+   phases list their courses; optional extensions stay closed until opened. */
+.path-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.path-page > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.path-lead {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.path-goal {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-syllabus {
+  margin-top: 2rem;
+}
+
+.path-phase + .path-phase,
+.path-extension {
+  margin-top: 1.5rem;
+}
+
+.path-phase > h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.path-syllabus ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.path-syllabus li[data-course] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+.path-syllabus li[data-course] > a {
+  font-weight: 500;
+  color: inherit;
+}
+
+.path-syllabus [data-position-number] {
+  font-variant-numeric: tabular-nums;
+  color: var(--ayk-muted-fg);
+}
+
+.path-extension > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+}

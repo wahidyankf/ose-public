@@ -2054,3 +2054,78 @@ article.article-body .ayk-sr-only {
   color: inherit;
   text-decoration: none;
 }
+
+/* Paths hub and category pages: the old hub section at max-w-6xl, with category sections, arc groups, and the browse
+   link. The path cards reuse the Learn home card rules. */
+.paths-main {
+  padding: 0;
+}
+
+.paths-page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 64rem) {
+  .paths-page {
+    padding-inline: 2rem;
+  }
+}
+
+.paths-page > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.paths-intro {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-category {
+  margin-top: 2.5rem;
+}
+
+.paths-category > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.paths-strapline {
+  margin: 0.25rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-category .arc-group + .arc-group {
+  margin-top: 1.5rem;
+}
+
+.paths-category .arc-group > h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.paths-category .card-grid {
+  margin-top: 1rem;
+}
+
+.paths-browse {
+  display: inline-flex;
+  margin-top: 2.5rem;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+.paths-browse:hover {
+  color: inherit;
+}

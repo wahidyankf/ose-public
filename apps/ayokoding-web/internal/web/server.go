@@ -88,6 +88,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/catalog.html",
 		"templates/course.html",
 		"templates/path.html",
+		"templates/paths.html",
 		"templates/benchmark.html",
 		"templates/benchmark-fragment.html",
 		"templates/calculator.html",
@@ -638,31 +639,24 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 		s.notFound(writer, request, "en")
 		return
 	}
-	type hubPath struct {
-		ID    string
-		Title string
-	}
-	type hubGroup struct {
-		Category string
-		Paths    []hubPath
-	}
-	members := map[string][]hubPath{}
-	var order []string
-	for _, path := range s.deps.Paths.Paths() {
-		if _, exists := members[path.Category]; !exists {
-			order = append(order, path.Category)
+	title, description := "Paths", "Choose your path."
+	if node, ok := s.deps.Content.Lookup(locale, "learn/paths"); ok {
+		if node.Title != "" {
+			title = node.Title
 		}
-		members[path.Category] = append(members[path.Category], hubPath{ID: path.ID, Title: path.Title})
-	}
-	var groups []hubGroup
-	for _, category := range order {
-		groups = append(groups, hubGroup{Category: category, Paths: members[category]})
+		if node.Description != "" {
+			description = node.Description
+		}
 	}
 	data := map[string]any{
-		"Shell":  s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
-		"Groups": groups,
+		"Shell":       s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
+		"Title":       title,
+		"Description": description,
+		"Sections":    []pathSection{s.careersSection(locale, false), s.skillsSection(locale)},
+		"BrowseHref":  "/" + locale + "/browse",
+		"BrowseLabel": localisedLabel(locale, "Browse the full course library", "Jelajahi seluruh pustaka kursus"),
 	}
-	s.render(writer, request, "path", data)
+	s.render(writer, request, "paths-hub", data)
 }
 
 // handlePathOrCategory serves one variable-depth path landing, or the
@@ -702,6 +696,10 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 			"Phases": phases,
 		}
 		s.render(writer, request, "path", data)
+		return
+	}
+	if id == "careers" || id == "skills" {
+		s.renderPathCategory(writer, request, locale, id)
 		return
 	}
 	var names []string

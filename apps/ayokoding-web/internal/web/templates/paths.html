@@ -1,0 +1,62 @@
+{{define "paths-section"}}
+<section data-category="{{.ID}}" aria-labelledby="{{.ID}}-heading" class="paths-category">
+  <h2 id="{{.ID}}-heading">{{.Heading}}</h2>
+  <p class="paths-strapline">{{.Strapline}}</p>
+  {{range .Arcs}}
+  <div class="arc-group" data-learn-arc="{{.Arc}}">
+    {{if .Arc}}
+    <h3>
+      {{if $.LinkArcs}}<a href="/{{$.Locale}}/learn/paths/{{$.ID}}/{{.Arc}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}
+    </h3>
+    {{end}}
+    <ul class="card-grid">
+      {{range .Cards}}
+      <li>{{template "learn-card" .}}</li>
+      {{end}}
+    </ul>
+  </div>
+  {{end}} {{if .Cards}}
+  <ul class="card-grid">
+    {{range .Cards}}
+    <li>{{template "learn-card" .}}</li>
+    {{end}}
+  </ul>
+  {{end}} {{if not (or .Arcs .Cards)}}
+  <p data-empty-state>{{.Empty}}</p>
+  {{end}}
+</section>
+{{end}} {{define "paths-hub"}}<!doctype html>
+<html lang="{{.Shell.Lang}}" data-theme-hook>
+  <head>
+    {{template "head" .Shell}}
+  </head>
+  <body>
+    {{template "header" .Shell}}
+    <main id="main" tabindex="-1" class="paths-main">
+      <div class="paths-page">
+        <h1>{{.Title}}</h1>
+        <p class="paths-intro">{{.Description}}</p>
+        {{range .Sections}}{{template "paths-section" .}}{{end}}
+        <a class="paths-browse" href="{{.BrowseHref}}">{{.BrowseLabel}} →</a>
+      </div>
+    </main>
+    {{template "footer" .Shell}}
+  </body>
+</html>
+{{end}} {{define "paths-category"}}<!doctype html>
+<html lang="{{.Shell.Lang}}" data-theme-hook>
+  <head>
+    {{template "head" .Shell}}
+  </head>
+  <body>
+    {{template "header" .Shell}}
+    <main id="main" tabindex="-1" class="paths-main">
+      <div class="paths-page">
+        <h1>{{.Title}}</h1>
+        {{template "paths-section" .Section}}
+      </div>
+    </main>
+    {{template "footer" .Shell}}
+  </body>
+</html>
+{{end}}

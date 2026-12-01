@@ -1394,8 +1394,10 @@ browse, and the 404 and 500 pages match. **Proof:** the report shows these class
   - Note: `evidence/P6-Pages/c1-start.md` records the start, the source reading, and the 500 gap. The RED is the design-parity baseline on `HEAD` at tolerance 1: `evidence/P6-Pages/red-baseline-run.raw.txt` (145 passed, EXIT=0) and `red-baseline-report.md`. The six P6-Pages classes (72 rows) are in `red-pages-rows.md`. Class means at RED: landing 0.599, browse 0.354, tools index 0.063, AI benchmark 0.743, calculator 0.763, not found 0.233.
 - [x] [AI] C2 exemption: AC-20 is plan-level acceptance, not durable product behaviour (see the AC-20 note in [008](./tech-docs/008-bdd-delta-map.md)); the harness diff is the RED proof.
   - Note: `evidence/P6-Pages/c2-gherkin.md`. No scenario is added. The changed templates keep the hooks the existing entry-page, 404, and tool bindings read.
-- [ ] [AI] GREEN (tools index, AI benchmark, and calculator): update the tools index and tool templates.
-- [ ] [AI] Rerun the harness for the tools index, AI benchmark, and calculator classes; save the result to `evidence/P6-Pages/tools-diff.md` and the residual rows to the exceptions file.
+- [x] [AI] GREEN (tools index, AI benchmark, and calculator): update the tools index and tool templates.
+  - Note: calculator slices committed as `48c85dd6e` (cost table), `06b89addc` (savings), `7f4ea8bbe` (minimum role), `6e0752790` (city detail), and `6b2291f26` (filter layout). Each slice was committed after its unit gate was at or above 99% and its harness run was at or below RED. Tools index and AI benchmark were GREEN earlier (`evidence/P6-Pages/tools-diff.md`, `benchmark-diff.md`). Residual rows: P6P-01 (tools index), P6P-06 and P6P-07 (AI benchmark), and P6P-08 to P6P-12 (calculator sections not ported).
+- [x] [AI] Rerun the harness for the tools index, AI benchmark, and calculator classes; save the result to `evidence/P6-Pages/tools-diff.md` and the residual rows to the exceptions file.
+  - Note: final head run at `9b4611b28`: `evidence/P6-Pages/green-final-head-report.md` and `green-final-head.raw.txt`. All 36 cells of the three classes are at or below RED. Calculator per-slice ratios are in `evidence/P6-Pages/calculator-diff.md`. Across all six P6-Pages classes 70 of 72 cells are at or below RED; the two above are the not-found id 375 cells (P6P-03).
 - [x] [AI] GREEN (landing): update the landing template.
   - Note: `apps/ayokoding-web/internal/web/templates/home.html`, the landing CSS, and the path-card builder in `entrypages.go` (commit `41e7d99c3`). Unit GREEN: `evidence/P6-Pages/unit-green-landing.raw.txt`. Harness: all 12 cells at or below RED. Residuals in P6P-05.
 - [x] [AI] Rerun the harness for the landing class; save the result to `evidence/P6-Pages/landing-diff.md` and the residual rows to the exceptions file.
@@ -1408,8 +1410,10 @@ browse, and the 404 and 500 pages match. **Proof:** the report shows these class
   - Note: `notfound.html`, `server.go`, and the not-found CSS (commit `83f9f7059`). Ten of twelve not-found cells are at or below RED. The two id 375 cells are above RED by about 0.0023, recorded as P6P-03 for the owner, who keeps the Indonesian copy.
 - [x] [AI] Rerun the harness for the 404 class; save the result to `evidence/P6-Pages/not-found-diff.md` and the residual rows to the exceptions file.
   - Note: `evidence/P6-Pages/not-found-diff.md`; the combined rerun shows the two id 375 cells above RED (P6P-03). The 500 page has no harness class (P6P-04).
-- [ ] [AI] REFACTOR: remove duplicate rules; rerun.
-- [ ] [AI] Do C4.
+- [x] [AI] REFACTOR: remove duplicate rules; rerun.
+  - Note: commit `0f65ff09f` shares the table styles between the benchmark and the calculator. The rerun is the final head run above; no measured cell changed from the GREEN run.
+- [x] [AI] Do C4.
+  - Note: full pass at head `9b4611b28`; every step exited 0. Logs are `evidence/P6-Pages/c4-*.raw.txt`. `test:quick` (typecheck, lint, unit, unit browser, behaviour coverage), the coverage gate at 99.2% against a 99% minimum (`GATE_EXIT=0`), `test:integration`, `build`, `test:behaviour:coverage`, e2e on the ayokoding-web-fe-e2e project with no failures, web typecheck and lint (0 issues), and fe typecheck and lint with `--skip-nx-cache`. The first pass failed on nilaway in lint and on `test:quick`; the fix is `9b4611b28`.
 - [x] [AI] Do C5.
   - Note: `apps/ayokoding-web/README.md` is at 950 words, within the budget. `./rhino governance word-budget validate` exits 0 (`evidence/P6-Pages/c5-word-budget.raw.txt`). Commit `63639f369`.
 - [ ] [AI] Do C6.

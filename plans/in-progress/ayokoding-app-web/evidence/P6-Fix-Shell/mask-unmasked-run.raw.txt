@@ -1,0 +1,53 @@
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[WebServer] ```
+[next dev-server upgrade notice removed]
+[WebServer] ```
+[WebServer] 
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[next dev-server upgrade notice removed]
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 30 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing en 375px light (2.4s)
+  ✓   2 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing en 375px dark (1.8s)
+  ✓   3 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing en 768px light (1.9s)
+  ✓   4 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing en 768px dark (2.6s)
+  ✓   5 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing en 1280px light (1.9s)
+  ✓   6 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing en 1280px dark (1.9s)
+  ✓   7 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing id 375px light (1.8s)
+  ✓   8 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing id 375px dark (1.8s)
+  ✓   9 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing id 768px light (1.8s)
+  ✓  10 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing id 768px dark (1.8s)
+  ✓  11 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing id 1280px light (1.9s)
+  ✓  12 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › landing id 1280px dark (2.0s)
+  ✓  13 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › course landing en 375px light (4.2s)
+  ✓  14 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › course landing en 375px dark (1.8s)
+  ✓  15 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › course landing en 768px light (1.9s)
+  ✓  16 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › course landing en 768px dark (1.9s)
+  ✓  17 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › course landing en 1280px light (1.9s)
+  ✓  18 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › course landing en 1280px dark (1.9s)
+  ✓  19 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › arc landing en 375px light (1.7s)
+  ✓  20 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › arc landing en 375px dark (1.7s)
+  ✓  21 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › arc landing en 768px light (1.8s)
+  ✓  22 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › arc landing en 768px dark (1.8s)
+  ✓  23 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › arc landing en 1280px light (1.8s)
+  ✓  24 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › arc landing en 1280px dark (1.8s)
+  ✓  25 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › path landing en 375px light (2.6s)
+  ✓  26 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › path landing en 375px dark (2.6s)
+  ✓  27 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › path landing en 768px light (2.6s)
+  ✓  28 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › path landing en 768px dark (2.6s)
+  ✓  29 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › path landing en 1280px light (2.8s)
+  ✓  30 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › path landing en 1280px dark (2.7s)
+
+  30 passed (1.5m)

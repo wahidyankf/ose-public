@@ -6,7 +6,7 @@ import { execFile } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
-import type { Browser, Page } from "@playwright/test";
+import type { Browser, BrowserContext, Page } from "@playwright/test";
 
 const run = promisify(execFile);
 
@@ -184,17 +184,118 @@ export function structureDifferences(oldSite: Structure, newSite: Structure): st
   return differences;
 }
 
-export type Capture = { status: number; png: Buffer; structure: Structure };
+// Accepted differences (D27, P6-Fix-Shell). A closing run sets DESIGN_PARITY_MASK=accepted, and each capture of the
+// two sites passes the elements of the accepted rows to Playwright's screenshot `mask` option. A RED run never masks.
+// A row may be masked only when the owner decision records it as accepted (assertMaskRowsAccepted).
+export const MASK_NOT_FOUND_COPY =
+  '.not-found-body h1, .not-found-body nav a, main h2:has-text("Page Not Found"), ' +
+  'main p:has-text("does not exist or has been moved"), main a:has-text("Go Home")';
 
-// capture renders one route in a fresh context at one width and theme, full page, with motion and animation off
-// and web fonts loaded before the screenshot.
-export async function capture(
+export type MaskTarget = { cls: string; locale: Locale };
+export type AcceptedMask = { row: string; name: string; selector: (target: MaskTarget) => string | undefined };
+
+export const ACCEPTED_MASKS: readonly AcceptedMask[] = [
+  { row: "P6S-01", name: "primary navigation labels", selector: () => 'nav[aria-label="Primary"] a' },
+  {
+    row: "P6S-05",
+    name: "theme control",
+    selector: () => 'button[aria-label="Toggle theme"], button[data-theme-toggle]',
+  },
+  {
+    row: "P6S-04",
+    name: "footer About link",
+    selector: () => 'footer a[href*="about-ayokoding"], footer a[href*="tentang-ayokoding"]',
+  },
+  {
+    row: "P6P-03",
+    name: "Indonesian not-found copy",
+    selector: (target) => (target.cls === "not found" && target.locale === "id" ? MASK_NOT_FOUND_COPY : undefined),
+  },
+];
+
+// maskMode reads DESIGN_PARITY_MASK: unset or "off" for a RED or noise run, "accepted" for a closing run.
+export function maskMode(): "accepted" | "off" {
+  const raw = process.env.DESIGN_PARITY_MASK;
+  if (raw === undefined || raw === "" || raw === "off") return "off";
+  if (raw === "accepted") return "accepted";
+  throw new Error(`DESIGN_PARITY_MASK must be "accepted" or unset (got "${raw}")`);
+}
+
+// assertMaskRowsAccepted fails when a masked row is not recorded as accepted in the owner decision text.
+export function assertMaskRowsAccepted(ownerDecision: string): void {
+  for (const mask of ACCEPTED_MASKS) {
+    const recorded = new RegExp(`^\\|\\s*${mask.row}\\s*\\|\\s*accepted\\s*\\|`, "m").test(ownerDecision);
+    if (!recorded) throw new Error(`mask row ${mask.row} is not recorded as accepted in the owner decision`);
+  }
+}
+
+// MaskMeasure is what one accepted row matched on one capture: the element count and the visible boxes.
+export type MaskMeasure = { row: string; elements: number; boxes: Box[] };
+
+export type Capture = { status: number; png: Buffer; structure: Structure; masks: MaskMeasure[] };
+
+// measureMasks counts and boxes the elements of each accepted row on the page, whether or not the run masks them, so a
+// RED run and a closing run report the same elements.
+async function measureMasks(page: Page, target: MaskTarget): Promise<MaskMeasure[]> {
+  const measures: MaskMeasure[] = [];
+  for (const mask of ACCEPTED_MASKS) {
+    const selector = mask.selector(target);
+    if (selector === undefined) continue;
+    const locator = page.locator(selector);
+    const elements = await locator.count();
+    const boxes = await locator.evaluateAll((nodes) =>
+      nodes
+        .filter((node) => node.getClientRects().length > 0)
+        .map((node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            x: rect.left + window.scrollX,
+            y: rect.top + window.scrollY,
+            width: rect.width,
+            height: rect.height,
+          };
+        }),
+    );
+    measures.push({ row: mask.row, elements, boxes });
+  }
+  return measures;
+}
+
+// The attribute on each painted mask rectangle. Playwright's screenshot `mask` option takes the rectangles named by it.
+export const MASK_ATTRIBUTE = "data-parity-mask";
+
+// paintMasks adds one absolutely positioned rectangle per measured box to the document root, so the rectangles sit at
+// the document's own coordinates and do not move the page's layout. The rectangles of both sites are painted into both
+// captures: a mask on one site's box only would leave the other site's content visible at the same place, and that
+// pixel difference would survive the mask.
+async function paintMasks(page: Page, measures: readonly MaskMeasure[]): Promise<void> {
+  await page.evaluate(
+    ({ items, attribute }) => {
+      for (const item of items) {
+        for (const box of item.boxes) {
+          const rectangle = document.createElement("div");
+          rectangle.setAttribute(attribute, item.row);
+          rectangle.style.cssText =
+            `position:absolute;left:${box.x}px;top:${box.y}px;` + `width:${box.width}px;height:${box.height}px;`;
+          document.documentElement.appendChild(rectangle);
+        }
+      }
+    },
+    { items: measures, attribute: MASK_ATTRIBUTE },
+  );
+}
+
+type OpenedSite = { context: BrowserContext; page: Page; status: number; structure: Structure };
+
+// openSite loads one route in a fresh context at one width and theme, with motion and animation off and web fonts
+// loaded. The caller closes the context.
+async function openSite(
   browser: Browser,
   origin: string,
   route: string,
   width: number,
   theme: Theme,
-): Promise<Capture> {
+): Promise<OpenedSite> {
   const context = await browser.newContext({
     viewport: { width, height: 800 },
     reducedMotion: "reduce",
@@ -211,11 +312,82 @@ export async function capture(
     await page.evaluate(() => document.fonts.ready);
     await page.addStyleTag({ content: NO_MOTION_CSS });
     const structure = await readStructure(page);
-    const png = await page.screenshot({ fullPage: true, animations: "disabled", type: "png" });
-    return { status: response?.status() ?? 0, png, structure };
-  } finally {
+    return { context, page, status: response?.status() ?? 0, structure };
+  } catch (error) {
     await context.close();
+    throw error;
   }
+}
+
+// capture renders one route at one width and theme, full page, unmasked. The noise run uses it.
+export async function capture(
+  browser: Browser,
+  origin: string,
+  route: string,
+  width: number,
+  theme: Theme,
+): Promise<Capture> {
+  const site = await openSite(browser, origin, route, width, theme);
+  try {
+    const png = await site.page.screenshot({ fullPage: true, animations: "disabled", type: "png" });
+    return { status: site.status, png, structure: site.structure, masks: [] };
+  } finally {
+    await site.context.close();
+  }
+}
+
+export type Pair = { oldSite: Capture; newSite: Capture };
+
+// captureBoth renders the same route on the old and the new site. It measures the accepted-row elements on both. When
+// `apply` is set (DESIGN_PARITY_MASK=accepted), both captures get the same mask rectangles, and the screenshot masks them.
+export async function captureBoth(
+  browser: Browser,
+  route: string,
+  width: number,
+  theme: Theme,
+  target: MaskTarget,
+  apply: boolean,
+): Promise<Pair> {
+  const oldOpened = await openSite(browser, OLD_ORIGIN, route, width, theme);
+  try {
+    const newOpened = await openSite(browser, NEW_ORIGIN, route, width, theme);
+    try {
+      const oldMasks = await measureMasks(oldOpened.page, target);
+      const newMasks = await measureMasks(newOpened.page, target);
+      const shared = [...oldMasks, ...newMasks];
+      if (apply) {
+        await paintMasks(oldOpened.page, shared);
+        await paintMasks(newOpened.page, shared);
+      }
+      const shot = async (page: Page): Promise<Buffer> =>
+        page.screenshot({
+          fullPage: true,
+          animations: "disabled",
+          type: "png",
+          mask: apply ? [page.locator(`[${MASK_ATTRIBUTE}]`)] : [],
+        });
+      const oldPng = await shot(oldOpened.page);
+      const newPng = await shot(newOpened.page);
+      return {
+        oldSite: { status: oldOpened.status, png: oldPng, structure: oldOpened.structure, masks: oldMasks },
+        newSite: { status: newOpened.status, png: newPng, structure: newOpened.structure, masks: newMasks },
+      };
+    } finally {
+      await newOpened.context.close();
+    }
+  } finally {
+    await oldOpened.context.close();
+  }
+}
+
+// intersects reports whether a region and a box share any pixel.
+export function intersects(region: Box, box: Box): boolean {
+  return (
+    region.x < box.x + box.width &&
+    box.x < region.x + region.width &&
+    region.y < box.y + box.height &&
+    box.y < region.y + region.height
+  );
 }
 
 // pngSize reads the width and height from the IHDR chunk of a PNG capture.

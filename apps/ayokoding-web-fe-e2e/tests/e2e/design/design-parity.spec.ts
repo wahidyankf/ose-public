@@ -8,16 +8,20 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import {
+  ACCEPTED_MASKS,
   BREAKPOINTS,
-  NEW_ORIGIN,
   NON_PAGE_ROUTES,
   OLD_ORIGIN,
   PAGE_CLASSES,
   THEMES,
+  assertMaskRowsAccepted,
   capture,
+  captureBoth,
   classify,
   headingOrderProblems,
   inventoryFile,
+  intersects,
+  maskMode,
   maxChannelDelta,
   pixelDiff,
   repoRoot,
@@ -28,12 +32,18 @@ import {
   structureDifferences,
   type Box,
   type Locale,
+  type MaskMeasure,
   type Theme,
 } from "../support/design-parity";
 
 const mode = process.env.DESIGN_PARITY_MODE ?? "baseline";
 const outDir = process.env.DESIGN_PARITY_OUT ?? path.join(repoRoot, "local-tmp", "design-parity");
 const workDir = path.join(outDir, "captures");
+const ownerDecisionFile = path.join(repoRoot, "plans/in-progress/ayokoding-app-web/evidence/P6-Gate/owner-decision.md");
+
+// A closing run masks the accepted rows (D27). The mask applies only to a row the owner decision records as accepted.
+const applyMask = maskMode() === "accepted";
+if (applyMask) assertMaskRowsAccepted(readFileSync(ownerDecisionFile, "utf8"));
 
 // Baseline needs the measured floor; a run without one would judge every difference against an invented number.
 function requiredTolerance(): number {
@@ -63,6 +73,8 @@ type Row = {
   sizes: string | undefined;
   ratio: number | undefined;
   regions: Box[];
+  oldMasks: MaskMeasure[];
+  newMasks: MaskMeasure[];
 };
 
 type NoiseRow = {
@@ -165,6 +177,43 @@ function renderExceptions(): string {
   return lines.join("\n");
 }
 
+// regionsOver counts the differing regions that touch the measured elements of one accepted row, in either capture.
+function regionsOver(row: Row, id: string): number {
+  const boxes: Box[] = [...row.oldMasks, ...row.newMasks]
+    .filter((measure) => measure.row === id)
+    .flatMap((measure) => measure.boxes);
+  return row.regions.filter((region) => boxes.some((box) => intersects(region, box))).length;
+}
+
+function renderMaskReport(): string {
+  const state = applyMask
+    ? "accepted: the accepted rows are masked in both captures"
+    : "off: the accepted rows are measured, not masked";
+  const lines = [
+    "# Accepted-difference mask report",
+    "",
+    `Mask mode: ${state}.`,
+    "",
+    "Each cell is `old elements / new elements (regions over them)`. Elements are the matches of the row's selector on",
+    "each capture. Regions over them are the differing regions of the pixel report that touch one of those elements.",
+    "`n/a` means the row has no selector for that sample.",
+    "",
+    `| Class | Locale | Route | Width | Theme | ${ACCEPTED_MASKS.map((m) => `${m.row} ${m.name}`).join(" | ")} |`,
+    `| --- | --- | --- | ---: | --- | ${ACCEPTED_MASKS.map(() => "---").join(" | ")} |`,
+  ];
+  for (const row of rows) {
+    const cells = ACCEPTED_MASKS.map((mask) => {
+      const old = row.oldMasks.find((measure) => measure.row === mask.row);
+      const next = row.newMasks.find((measure) => measure.row === mask.row);
+      if (!old && !next) return "n/a";
+      return `${old?.elements ?? 0} / ${next?.elements ?? 0} (${regionsOver(row, mask.row)})`;
+    });
+    lines.push(`| ${row.cls} | ${row.locale} | ${row.route} | ${row.width} | ${row.theme} | ${cells.join(" | ")} |`);
+  }
+  lines.push("");
+  return lines.join("\n");
+}
+
 function renderNoise(): string {
   const measured = noiseRows.filter((row) => row.maxDelta !== undefined);
   const floor = measured.reduce((largest, row) => Math.max(largest, row.maxDelta ?? 0), 0);
@@ -201,6 +250,7 @@ test.describe("design parity", () => {
     if (mode === "baseline") {
       writeFileSync(path.join(outDir, "report.md"), renderReport());
       writeFileSync(path.join(outDir, "exceptions.md"), renderExceptions());
+      writeFileSync(path.join(outDir, "mask-report.md"), renderMaskReport());
     }
     rmSync(workDir, { recursive: true, force: true });
   });
@@ -264,8 +314,14 @@ test.describe("design parity", () => {
           }
           if (mode !== "baseline") return;
 
-          const oldSite = await capture(browser, OLD_ORIGIN, sample.route, width, theme);
-          const newSite = await capture(browser, NEW_ORIGIN, sample.route, width, theme);
+          const { oldSite, newSite } = await captureBoth(
+            browser,
+            sample.route,
+            width,
+            theme,
+            { cls: sample.cls, locale: sample.locale },
+            applyMask,
+          );
           const structure = structureDifferences(oldSite.structure, newSite.structure);
           const newHeadingProblems = headingOrderProblems(newSite.structure.headings);
           // The pixel tool compares the rows two captures share and reports a taller capture's extra rows as a region,
@@ -285,6 +341,8 @@ test.describe("design parity", () => {
             sizes: sameSize(oldSite.png, newSite.png) ? undefined : sizeText(oldSite.png, newSite.png),
             ratio: diff?.ratio,
             regions: diff?.regions ?? [],
+            oldMasks: oldSite.masks,
+            newMasks: newSite.masks,
           });
         });
       }

@@ -1,0 +1,15 @@
+=== RUN   TestCourseLandingShowsItsHeaderAndContents
+    learn_course_test.go:68: course landing is missing "class=\"content-layout\""
+    learn_course_test.go:68: course landing is missing "aria-label=\"Course summary\""
+    learn_course_test.go:68: course landing is missing "Code by example"
+    learn_course_test.go:68: course landing is missing "About 19 h"
+    learn_course_test.go:68: course landing is missing "Programming languages"
+    learn_course_test.go:68: course landing is missing "Start course"
+    learn_course_test.go:68: course landing is missing "href=\"/en/learn/paths/careers/fundamentally-strong/software-engineer\""
+    learn_course_test.go:68: course landing is missing "Software Engineer"
+    learn_course_test.go:68: course landing is missing "Course contents"
+--- FAIL: TestCourseLandingShowsItsHeaderAndContents (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.613s
+FAIL
+EXIT=1

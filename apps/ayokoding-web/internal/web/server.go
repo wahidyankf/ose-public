@@ -564,8 +564,13 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 	if locale == "id" {
 		countPattern = "{done} dari {total} halaman selesai"
 	}
+	shell := s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID)
+	node, ok := s.deps.Content.Lookup(locale, "learn/courses/"+courseID)
+	if !ok {
+		node = content.Node{Path: "learn/courses/" + courseID, Slug: courseID}
+	}
 	data := map[string]any{
-		"Shell":         s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID),
+		"Shell":         shell,
 		"Course":        course,
 		"Kind":          "learning",
 		"CountPattern":  countPattern,
@@ -573,6 +578,9 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Lessons":       lessons,
 		"PathID":        pathID,
 		"PathActive":    pathActive,
+		"Header":        s.courseHeaderFor(locale, course, lessons, pathID, pathActive),
+		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
+		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
 	}
 	s.render(writer, request, "course", data)
 }

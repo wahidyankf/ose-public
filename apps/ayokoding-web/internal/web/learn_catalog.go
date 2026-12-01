@@ -113,22 +113,9 @@ func (s *Server) catalogCardFor(locale string, course coursepaths.Course) catalo
 		Outline:     course.Outline,
 		Paths:       s.coursePathCountText(id, course.ID),
 	}
-	if label, ok := catalogFormats[course.Format]; ok {
-		card.Format = label[0]
-		if id {
-			card.Format = label[1]
-		}
-	}
-	switch {
-	case !course.Outline && course.Hours > 0:
-		card.Estimate = learnAbout(id, strconv.FormatFloat(course.Hours, 'f', -1, 64))
-	case course.Effort != "":
-		card.Estimate = course.Effort
-	}
-	card.OutlineText = "Outline"
-	if id {
-		card.OutlineText = "Kerangka"
-	}
+	card.Format = courseFormatLabel(id, course.Format)
+	card.Estimate = courseEstimate(id, course)
+	card.OutlineText = outlineBadge(id)
 	return card
 }
 

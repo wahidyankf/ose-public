@@ -1,58 +1,85 @@
 {{define "course"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook>
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
-      <nav aria-label="breadcrumb" data-breadcrumbs>
-        <a href="/{{.Shell.Lang}}/learn/courses">{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</a> /
-        <span aria-current="page">{{.Course.Title}}</span>
-      </nav>
-      <h1>{{.Course.Title}}</h1>
-      <p>{{.Course.Description}}</p>
-      <p>{{.Course.Format}} · {{.Course.Effort}}</p>
-      {{if .Course.Outline}}
-      <p data-outline-status>Outline: planned material, not a completed collection.</p>
-      {{end}} {{if .Prerequisites}}
-      <section data-prerequisites>
-        <h2>Prerequisites</h2>
-        <ul>
-          {{range .Prerequisites}}
-          <li><a href="/{{$.Shell.Lang}}/learn/courses/{{.ID}}">{{.Title}}</a></li>
-          {{end}}
-        </ul>
-      </section>
-      {{end}}
-      <section
-        data-course-progress
-        data-course="{{.Course.ID}}"
-        data-total="{{len .Lessons}}"
-        data-count-pattern="{{.CountPattern}}"
-      >
-        <p data-course-count role="status" aria-live="polite"></p>
-      </section>
-      <section data-course-lessons>
-        <h2>Lessons</h2>
-        <ol>
-          {{range .Lessons}}
-          <li>
-            <a href="/{{$.Shell.Lang}}/learn/courses/{{.Course}}/learning/{{.Slug}}">{{.Title}}</a>
-            <span data-lesson-marker data-course="{{.Course}}" data-lesson="{{.Slug}}" hidden
-              >{{if eq $.Shell.Lang "id"}}Sudah selesai{{else}}Completed{{end}}</span
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <article class="article-body">
+            {{template "breadcrumb" .Crumbs}}
+            <h1>{{.Course.Title}}</h1>
+            <header role="region" aria-label="{{.Header.Label}}" class="course-header">
+              {{if .Header.Description}}
+              <p class="course-lead">{{.Header.Description}}</p>
+              {{end}}
+              <div class="course-meta">
+                {{if .Header.Outline}}<span class="course-badge">{{.Header.OutlineText}}</span>{{else if
+                .Header.Format}}<span class="course-badge">{{.Header.Format}}</span>{{end}} {{if
+                .Header.Estimate}}<span>{{.Header.Estimate}}</span>{{end}} {{if
+                .Header.CategoryLabel}}<span>{{.Header.CategoryLabel}}</span>{{end}}
+              </div>
+              {{if .Course.Outline}}
+              <p data-outline-status>Outline: planned material, not a completed collection.</p>
+              {{end}} {{if .Header.StartHref}}
+              <div class="course-start">
+                <a class="course-start-link" href="{{.Header.StartHref}}">{{.Header.StartLabel}}</a>
+              </div>
+              {{end}} {{if .Prerequisites}}
+              <section data-prerequisites>
+                <h2>Prerequisites</h2>
+                <ul>
+                  {{range .Prerequisites}}
+                  <li><a href="/{{$.Shell.Lang}}/learn/courses/{{.ID}}">{{.Title}}</a></li>
+                  {{end}}
+                </ul>
+              </section>
+              {{end}} {{if .Header.Paths}}
+              <section class="course-paths">
+                <h2>{{.Header.PathsLabel}}</h2>
+                <ul>
+                  {{range .Header.Paths}}
+                  <li><a href="{{.Href}}">{{.Title}}</a></li>
+                  {{end}}
+                </ul>
+              </section>
+              {{end}}
+            </header>
+            <h2>{{if eq .Shell.Lang "id"}}Isi kursus{{else}}Course contents{{end}}</h2>
+            <section
+              data-course-progress
+              data-course="{{.Course.ID}}"
+              data-total="{{len .Lessons}}"
+              data-count-pattern="{{.CountPattern}}"
             >
-          </li>
-          {{end}}
-        </ol>
-      </section>
-      {{if .PathActive}}
-      <nav data-path-controls data-path-context="{{.PathID}}">
-        <a href="/{{.Shell.Lang}}/learn/paths/{{.PathID}}">Path</a>
-      </nav>
-      {{else}}
-      <nav data-canonical-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
-      {{end}}
+              <p data-course-count role="status" aria-live="polite"></p>
+            </section>
+            <section data-course-lessons>
+              <ol>
+                {{range .Lessons}}
+                <li>
+                  <a href="/{{$.Shell.Lang}}/learn/courses/{{.Course}}/learning/{{.Slug}}">{{.Title}}</a>
+                  <span data-lesson-marker data-course="{{.Course}}" data-lesson="{{.Slug}}" hidden
+                    >{{if eq $.Shell.Lang "id"}}Sudah selesai{{else}}Completed{{end}}</span
+                  >
+                </li>
+                {{end}}
+              </ol>
+            </section>
+            {{if .PathActive}}
+            <nav data-path-controls data-path-context="{{.PathID}}">
+              <a href="/{{.Shell.Lang}}/learn/paths/{{.PathID}}">Path</a>
+            </nav>
+            {{else}}
+            <nav data-canonical-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
+            {{end}}
+          </article>
+          <aside class="toc-rail"></aside>
+        </div>
+      </div>
     </main>
     {{template "footer" .Shell}}
   </body>

@@ -218,10 +218,13 @@ func (s *Server) handleBrowse(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 	text := entryCopies[locale]
+	page := s.baseShell(locale, text.BrowseTitle, text.BrowseIntro, "/"+locale+"/browse")
 	s.render(writer, request, "browse", map[string]any{
-		"Shell":    s.baseShell(locale, text.BrowseTitle, text.BrowseIntro, "/"+locale+"/browse"),
+		"Shell":    page,
 		"Copy":     text,
 		"Sections": s.browseSections(locale),
+		"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
+		"Crumbs":   browseTrail(locale),
 	})
 }
 

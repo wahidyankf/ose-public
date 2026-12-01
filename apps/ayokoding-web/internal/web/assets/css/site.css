@@ -2419,3 +2419,102 @@ article.article-body .ayk-sr-only {
   line-height: 1.25rem;
   color: var(--ayk-muted-fg);
 }
+
+/* Browse page (P6-Pages): the old browse index, features/content/shell/browse-index.tsx, in the content frame. Its
+ * column is px-6 py-8 (lg:px-8), its heading text-4xl font-extrabold tracking-tight with mb-2, and its description
+ * mb-8 in the muted colour. The cards are the old SectionCard: a Card (rounded-xl, border, bg-card, py-6, shadow-sm)
+ * with a CardHeader (px-6, gap-2) holding a text-lg semibold title and a text-sm muted description. */
+.browse-body {
+  min-width: 0;
+  flex: 1 1 0%;
+  box-sizing: border-box;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .browse-body {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.browse-body h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.browse-body > p {
+  margin: 0 0 2rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The entry-page card grid (browse, and the landing's section cards). Scoped so the section pages' card lists keep
+ * their own rules. */
+.entry-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .entry-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .entry-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.entry-cards > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.entry-cards .card {
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem 0;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.entry-cards .card:hover {
+  background: var(--ayk-accent);
+}
+
+.entry-cards .card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ayk-ring);
+}
+
+.entry-cards .card-title {
+  display: block;
+  padding: 0 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.entry-cards .card-description {
+  display: block;
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}

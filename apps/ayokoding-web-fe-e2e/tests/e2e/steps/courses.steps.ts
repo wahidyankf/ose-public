@@ -60,8 +60,8 @@ When("a learner opens that path", async ({ page }) => {
 
 Then("its roadmap and course controls follow the manifest's phase order", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
-  const first = bodyOf(page).indexOf("Phase 1:");
-  const second = bodyOf(page).indexOf("Phase 2:");
+  const first = bodyOf(page).indexOf("Phase 1 ·");
+  const second = bodyOf(page).indexOf("Phase 2 ·");
   expect(first).toBeGreaterThanOrEqual(0);
   expect(second).toBeGreaterThanOrEqual(0);
   expect(first).toBeLessThan(second);
@@ -71,7 +71,7 @@ Then("its roadmap and course controls follow the manifest's phase order", async 
 });
 
 Then("phase labels and course position numbers agree across the page", async ({ page }) => {
-  for (const marker of ["Phase 1:", "Phase 2:", 'data-position="1"', 'data-position="2"']) {
+  for (const marker of ["Phase 1 ·", "Phase 2 ·", 'data-position="1"', 'data-position="2"']) {
     expect(bodyOf(page)).toContain(marker);
   }
 });

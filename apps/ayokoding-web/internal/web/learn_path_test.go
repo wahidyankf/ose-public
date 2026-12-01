@@ -70,3 +70,61 @@ func TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions(t *testing.T) {
 		"Choose this path when you want a strong base.",
 	})
 }
+
+// TestPathLandingPhaseHeadingAndOutcomesMatchTheOldPage proves each core phase reads "Phase n · name" and carries its
+// two outcome sentences from the manifest, as the old roadmap does (P6-Fix-Learn, P6L-07). A phase with no
+// "cannot yet" statement shows only the first sentence.
+func TestPathLandingPhaseHeadingAndOutcomesMatchTheOldPage(t *testing.T) {
+	deps := pathLandingDeps()
+	deps.Paths = coursepaths.NewFakeStore(
+		[]coursepaths.LearningPath{{
+			ID:          "careers/fundamentally-strong/software-engineer",
+			Title:       "Software Engineer",
+			Description: "For engineers who want strong fundamentals.",
+			Category:    "careers",
+			Arc:         "fundamentally-strong",
+			Phases: []coursepaths.Phase{
+				{
+					Name:             "Foundations",
+					Kind:             "core",
+					Courses:          []string{"go-basics"},
+					OutcomeCan:       "write small Go programs",
+					OutcomeCannotYet: "build a web service",
+				},
+				{Name: "Depth", Kind: "core", Courses: []string{"go-web"}, OutcomeCan: "serve HTTP"},
+			},
+		}},
+		[]coursepaths.Course{
+			{ID: "go-basics", Title: "Go Basics", Description: "Learn Go", Format: "by-example", Category: "programming-languages", Hours: 19},
+			{ID: "go-web", Title: "Go Web", Description: "Serve HTTP", Format: "primer", Category: "programming-languages", Hours: 6},
+		},
+		nil,
+	)
+	body := getPage(t, deps, "/en/learn/paths/careers/fundamentally-strong/software-engineer")
+	requireAll(t, "path phase text", body, []string{
+		"Phase 1 · Foundations",
+		"After this phase you can write small Go programs",
+		"You cannot yet build a web service",
+		"Phase 2 · Depth",
+		"After this phase you can serve HTTP",
+	})
+}
+
+// TestPathLandingCarriesTheProgressHooks proves the path landing marks its start card, each core phase line, and each
+// syllabus row with the hooks the progress script fills from the reader's stored progress (AYB-064). The browser
+// does the filling; the server renders the not-started state every reader sees before the script runs.
+func TestPathLandingCarriesTheProgressHooks(t *testing.T) {
+	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
+	requireAll(t, "path progress hooks", body, []string{
+		`data-path-progress`,
+		`data-count-pattern="{done} of {total} core courses done"`,
+		`data-phase-progress`,
+		`data-count-pattern="{done} of {total} done"`,
+		`data-course="go-basics"`,
+		`data-lessons="`,
+		`data-course-status`,
+		`data-status-not-started="Not started"`,
+		`data-status-in-progress="In progress"`,
+		`data-status-done="Done"`,
+	})
+}

@@ -209,7 +209,7 @@ func TestPathRoadmapPhaseOrder(t *testing.T) {
 		t.Fatalf("path status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	for _, marker := range []string{"Phase 1:", "Fundamentals", "Phase 2:", "Practice", `data-position="1"`, `data-position="2"`} {
+	for _, marker := range []string{"Phase 1 ·", "Fundamentals", "Phase 2 ·", "Practice", `data-position="1"`, `data-position="2"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("roadmap misses %q", marker)
 		}

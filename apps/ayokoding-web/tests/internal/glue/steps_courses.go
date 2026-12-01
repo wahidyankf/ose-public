@@ -73,7 +73,7 @@ func (w *World) StepRoadmapCourseControlsFollowManifestSPhaseOrder() error {
 }
 
 func (w *World) StepPhaseLabelsCoursePositionNumbersAgreeAcrossPage() error {
-	for _, marker := range []string{`Phase 1:`, `Phase 2:`, `data-position="1"`, `data-position="2"`} {
+	for _, marker := range []string{`Phase 1 ·`, `Phase 2 ·`, `data-position="1"`, `data-position="2"`} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}

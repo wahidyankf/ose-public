@@ -39,7 +39,7 @@ until then.
 | `ayokoding-web-p6-harness`            | `delivered`   | delivered       | `P6-Harness`: pixel-diff command and design-parity harness; merged as PR #807 at `2241da449`; head `f732e3ac74a2cfa6af4602b5a802dc27cd10f506`.                                                                                                          |
 | `ayokoding-web-p6-shell`              | `delivered`   | delivered       | `P6-Shell`: the old site's shell styling and the AYB-061 closed-menu scenario; merged as PR #809 at `d259cad85`; head `5980c1b9bd5cae0f24f0ff85e15bffc2330092d6`.                                                                                       |
 | `ayokoding-web-p6-learn`, `-p6-pages` | `planned`     | planned         | Phase 6 units.                                                                                                                                                                                                                                          |
-| `ayokoding-web-p6-content`            | `delivery`    | active          | `P6-Content`: lesson, section, plain page, sidebar, outline, breadcrumbs, previous and next links, and the search dialog. Local commits on this branch; no push and no PR (C6 belongs to the coordinator). Head is recorded at C6.                      |
+| `ayokoding-web-p6-content`            | `delivery`    | delivered       | `P6-Content`: lesson, section, plain page, sidebar, outline, breadcrumbs, previous and next links, and the search dialog. Merged as PR #811 at `ff79c1eda`; reviewed head `4015bded0ae2274b9aa55d12caa95851c151fe6d`.                                   |
 | `ayokoding-web-p7-crawl`, `-p7-fe`    | `planned`     | planned         | Phase 7 units.                                                                                                                                                                                                                                          |
 | `ayokoding-web-p8-hardening`          | `planned`     | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                                             |
 
@@ -773,8 +773,8 @@ report with its zero-or-more gaps listed per unit that closes them.
 - [x] [AI] REFACTOR: delete the dead steps that the partition made unreachable, then rerun both targets.
 - [x] [AI] Do C5 for the retired-name search, `docs/reference/*`, the workflow comments, and the domain READMEs.
 - [x] [AI] Do C4.
-- [ ] [AI] Do C6.
-  - Note: merged as #791 at `96b37ce9c`; PR body lacks natural seam and rollback; open until the body is amended with the owner's approval.
+- [x] [AI] Do C6.
+  - Note: merged as #791 at `96b37ce9c`. On 2026-12-01, with the owner's approval, the PR body gained a post-merge section for the natural seam, proof, and rollback, which closes this C6 contract.
 
 ### P3-Corpus — AC-13: Serve the real corpus by default
 
@@ -912,8 +912,8 @@ report with its zero-or-more gaps listed per unit that closes them.
 - [x] [AI] Do C4: the app's gate for the new Go tools is `ayokoding-web:test:unit`, which runs every Go Unit test under its 99% line minimum and forbids skipped tests; run it and `ayokoding-web:test:quick`, run the fe home's typecheck and lint for the new steps file, and run `ayokoding-web-fe-e2e:test:e2e`, whose real-corpus config runs the parity-tools E2E bindings.
   - Note: `test:unit` ran through `test:quick` (unit coverage 99.0% under Go 1.27.1 and under Go 1.26.9). The fe typecheck and lint passed. Both fe `test:e2e` configs ran separately on chromium, firefox, and webkit: 252 real-corpus and 25 fixture tests passed. The be home `test:e2e` was not run, because no test reads the new fixture yet.
 - [x] [AI] Do C5: the `apps/ayokoding-web/README.md` names the `cmd/parity` subcommands, their inputs, and that the export is written by the recorded Node command; and `apps/ayokoding-web/internal/parity/` has a README that does the same.
-- [ ] [AI] Do C6. The inventory and the export are not generated again until `P7-Crawl`, which reruns the same two commands against the then-current old revision.
-  - Note: merged as #794 at `de721fcdc`; PR body lacks natural seam and rollback; open until the body is amended with the owner's approval.
+- [x] [AI] Do C6. The inventory and the export are not generated again until `P7-Crawl`, which reruns the same two commands against the then-current old revision.
+  - Note: merged as #794 at `de721fcdc`. On 2026-12-01, with the owner's approval, the PR body gained a post-merge section for the natural seam, proof, and rollback, which closes this C6 contract.
 
 ### Phase 3 Gate
 
@@ -973,8 +973,8 @@ tree groups close.
   - Note: Results are in `evidence/P4-Tree/gate-index.txt`. Unit coverage is 99.0% under the local toolchain and under `GOTOOLCHAIN=go1.26.9`. The front-end E2E passed 252 real-corpus and 25 fixture tests, after its overview witness moved to `learning/overview`.
 - [x] [AI] Do C5 (`content/README.md` indexing `content-tree-routes.feature` and naming the be home, architecture, 002's content-tree section as built).
   - Note: `content/README.md` indexes and names the be home. `002-architecture-and-content.md` describes the content tree as built, and the architecture page has no route list to change.
-- [ ] [AI] Do C6.
-  - Note: merged as #796 at `fcab1dc73`; PR body lacks natural seam and rollback; open until the body is amended with the owner's approval.
+- [x] [AI] Do C6.
+  - Note: merged as #796 at `fcab1dc73`. On 2026-12-01, with the owner's approval, the PR body gained a post-merge section for the natural seam, proof, and rollback, which closes this C6 contract.
 
 - [x] [AI] GREEN (locale-switch tree tag): replace `@fixture-until-p4-tree` on "The locale switch preserves an available translated destination" in `shell/bilingual-shell.feature` with the durable fixture-only tag `@fixture`.
   - Note: corpus has no translated pair, verified by a scan of the relative paths under `apps/ayokoding-www/content/en` and `content/id` (one shared path, the root `_index.md`) and of the frontmatter keys (no translation or alternate key). `@fixture` is the repo's fixture-only tag: the fe fixture config selects it and the real-corpus config excludes it. Commit `cb3f48893`. Recorded in `learnings.md`.
@@ -1017,8 +1017,8 @@ tree groups close.
   - Note: Each gate ran as `rtk ./hippo run ... -- npm exec nx -- run <target> --skip-nx-cache`. `ayokoding-web:test:quick` (ephemeral, standard): lint, unit coverage 99.0% against 99, 1016 behaviour scenarios, exit 0 (`c4-refactor-quick.raw.txt`). `ayokoding-web:test:integration` (exit 0, `c4-refactor-integration-target.raw.txt`). `ayokoding-web:build` (exit 0, `c4-refactor-build.raw.txt`). `ayokoding-web-be-e2e:test:e2e` (ephemeral, heavy): 5 fixture and 30 real-corpus tests pass, exit 0 (`c4-refactor-be-e2e-heavy.raw.txt`). Go coverage 99.0% under the local toolchain (`c4-refactor-coverage-local-unit.raw.txt`) and under `GOTOOLCHAIN=go1.26.9` (`c4-refactor-coverage-go1.26.9-unit.raw.txt`). The drift test and the chain-follower tests run in the `internal/web` package, which passes (`c4-refactor-web-package.raw.txt`). Godog Unit and Integration pass (`c4-refactor-godog-unit.raw.txt`, `c4-refactor-godog-integration.raw.txt`). No retries, sleeps, skips, or quarantine.
 - [x] [AI] Do C5 for the redirect rules, the drift test location, and `docs/` references to the by-example parents, if any.
   - Note: `apps/ayokoding-web/README.md` (the `internal/web` layout line) now names the ordered table in `redirects.go`, the drift test `redirects_drift_test.go`, and the chain follower `redirect_chain.go`. `specs/apps/ayokoding/web/architecture.md` needs no change: its boundary (the parity inputs and the routing) did not move. A search of `docs/`, `specs/`, and both READMEs for `by-example` lines that mention a redirect status, 307, 308, temporary, or permanent finds only the new 308 scenario in `url-compatibility.feature`, so no sentence names the parents' old status. No other rule changed.
-- [ ] [AI] Do C6. Record in `evidence/P4-Redirects/` the number of sources and the longest chain length.
-  - Note: `evidence/P4-Redirects/c6-chain-census-summary.txt` records 87 sources (20 literal, 67 with `:path*`) and the longest chain: 3 hops, ending 200 on the real corpus (`/en/c/learn/human` to `/en/learn/legacy/personal-development`). Per-source rows are in `c6-chain-census.tsv`; the raw run is `c6-chain-census-run.raw.txt`. Limit: 56 of the 67 wildcard sources have no tried child that reaches 200, so their hop counts are a lower bound. C6 delivery: merged as #798 at `28937407a`; PR body lacks natural seam; open until the body is amended with the owner's approval.
+- [x] [AI] Do C6. Record in `evidence/P4-Redirects/` the number of sources and the longest chain length.
+  - Note: `evidence/P4-Redirects/c6-chain-census-summary.txt` records 87 sources (20 literal, 67 with `:path*`) and the longest chain: 3 hops, ending 200 on the real corpus (`/en/c/learn/human` to `/en/learn/legacy/personal-development`). Per-source rows are in `c6-chain-census.tsv`; the raw run is `c6-chain-census-run.raw.txt`. Limit: 56 of the 67 wildcard sources have no tried child that reaches 200, so their hop counts are a lower bound. C6 delivery: merged as #798 at `28937407a`. On 2026-12-01, with the owner's approval, the PR body gained a post-merge section for the natural seam, and a status correction was added to it.
 
 ### P4-Search — AC-17: Search built from the tree
 
@@ -1056,7 +1056,7 @@ memory measurement is recorded.
 - [x] [AI] Do C5. Note: search README, app README (`internal/search` line), 002 architecture (tree store and the
       as-built index), and the learnings P4-Search entry. No rule changes; the search-proof is the unit and godog runs.
 - [x] [AI] Do C6.
-  - Note: delivered as PR #799 (merge `37503e568`, head `6c8dcb6908d13cd619bcde75041210bc4f3dc7dc`); the inventory row records both. The PR body has the behaviour, natural seam, cost and benefit, proof, and rollback sections, and reports the pull-request gate at 26 of 26 checks at the final head. `gh pr checks 799` shows all 16 checks passing. The leak-review verdicts are harness-held and are not readable from GitHub.
+  - Note: delivered as PR #799 (merge `37503e568`, head `6c8dcb6908d13cd619bcde75041210bc4f3dc7dc`); the inventory row records both. The PR body has the behaviour, natural seam, cost and benefit, proof, and rollback sections, and reports the pull-request gate at 26 of 26 checks at the final head. `gh pr checks 799` shows all 16 checks passing. The leak-review verdicts are harness-held and are not readable from GitHub. On 2026-12-01, with the owner's approval, a post-merge status correction was added to the PR body.
 
 - [x] [AI] GREEN (remove the search tags): remove `@fixture-until-p4-search` from "Results stay within the current locale" and "Choosing a result closes search and opens its destination" in `search/search.feature`. Those scenarios run on the real search index this unit builds from the tree. Gate: the fe real-corpus config runs both, and `grep -rn "@fixture-until-p4-search" specs/` is empty. Note: both ran in fe real-corpus (`c4-green-fe-e2e.raw.txt`); grep empty (`c4-tag-check.txt`).
 
@@ -1306,8 +1306,25 @@ links, and the search dialog match. **Proof:** the report shows these classes be
 - [x] [AI] Round 7, P6C-01 isolation (one step): the 768 and 1280 residual is the old sidebar's unclipped tree below the footer (old 1530px against new 1160 and 1055). Recorded in `lesson-diff.md` and the exceptions file as a judgment, not fixed.
 - [x] [AI] Round 7 harness on the final head (`219a477ea`): `evidence/P6-Content/round7-head-final-design-parity/report.md`; lesson, section, and plain classes at or below RED at every width and theme.
 - [x] [AI] Round 7 C4 on the final head `219a477ea`: `round7-c4-test-quick.raw.txt`, `round7-c4-build.raw.txt`, `round7-c4-test-integration.raw.txt`, `round7-c4-test-behaviour-coverage.raw.txt`, `round7-c4-fe-typecheck.raw.txt`, `round7-c4-fe-lint.raw.txt`, `round7-c4-fe-test-e2e.raw.txt`; all exit 0.
-- [x] [AI] Coordinator decision (round 7): the Firefox-only pin for about at 375 (4104) is accepted as a deterministic text-wrap difference, not a loosened gate; the old sidebar overflow past the footer at 768 and 1280 (lesson and section) is not replicated. Status: pending (owner Phase 6 Gate): residual is the old app's sidebar overflow past the footer, not replicated by decision; every other part is matched.
-- [ ] [AI] Do C6.
+- [x] [AI] Coordinator decision (round 7): the Firefox-only pin for about at 375 (4104) is accepted as a deterministic text-wrap difference, not a loosened gate; the old sidebar overflow past the footer at 768 and 1280 (lesson and section) is not replicated. Status: accepted by the owner on 2026-12-01 (P6C-01 and P6C-02 in the exceptions file): residual is the old app's sidebar overflow past the footer, not replicated by decision; every other part is matched.
+- [x] [AI] Do C6.
+  - Note: delivered as PR #811 (squash merge `ff79c1eda` on 2026-12-01; reviewed head `4015bded0`, the short form, with the 40-character head to be recorded from the PR); the branch inventory row records both. The PR body has the behaviour, natural seam, cost and benefit, proof, and rollback sections. CI passed 16 of 16 checks, and the PR leak review passed on head `4015bded0`. The first CI run failed the unit coverage floor (98.9% under CI's Go 1.26.9, against the 99% minimum; local Go 1.27.1 reads 99.0%). The fix was tests only (commit `4015bded0`), with no threshold change; the root cause is in `learnings.md`.
+
+### P6C-13 follow-up — Last-updated date in the reader's time zone
+
+**Input:** owner decision P6C-13 of 2026-12-01 (decision D25 in [005](./tech-docs/005-decisions-and-file-impact.md#decision-record); residual row in `evidence/P6-Harness/design-parity-exceptions.md`); the lesson and section last-updated line, which the old app formats in the reader's browser time zone. **Outcome:** the server emits the UTC instant in `<time datetime>`; a small client script formats it to the reader's zone; without JavaScript the UTC date is shown. **Proof:** the Gherkin, Unit, Integration, and E2E bindings below each have a saved RED and a passing GREEN under `evidence/P6C-13/`, and the lesson and section harness rows are rerun. This unit is a code change, so it is a separate branch and PR, not part of P6-Content.
+
+- [ ] [AI] Do C1 and C2 first (Gherkin before code): add a scenario for the last-updated line to the lesson and section behaviours under `specs/apps/ayokoding/web/behaviours/`, with its `# Behaviour:` comment and an index entry in the domain README. Its steps state that the reader's browser zone decides the displayed date, and that a reader without JavaScript sees the UTC date. Run `./rhino md readme-index validate` and save its output under `evidence/P6C-13/`.
+- [ ] [AI] RED (Unit): a Go unit test over the lesson and section templates asserts that `<time datetime>` carries the RFC 3339 UTC instant and that the UTC date is the text content. Run it, and save the failing assertion, which names the missing client-zone hook, to `evidence/P6C-13/red-unit.raw.txt`.
+- [ ] [AI] RED (Integration): an `httptest` scenario over the real corpus asserts the `datetime` attribute of one dated lesson and one dated section. Save the failure to `evidence/P6C-13/red-integration.raw.txt`.
+- [ ] [AI] RED (E2E, `ayokoding-web-fe-e2e`, real corpus, chromium, firefox, and webkit, zero retries): for a dated page whose instant is near midnight UTC, run one browser context with a time zone whose local date differs from the UTC date, and assert that the displayed date is the local one; run a context with `javaScriptEnabled: false` and assert the UTC date. Save the failures to `evidence/P6C-13/red-e2e.raw.txt`.
+- [ ] [AI] GREEN: dispatch the template and client-script change to the fitting `swe-*` agent. The server writes the UTC instant and the UTC date fallback; the small script rewrites the visible date to the reader's zone. The progress and layout hooks stay, and no dependency is added. Rerun the three RED targets; each must pass with positive counts.
+- [ ] [AI] REFACTOR: remove any duplicate date formatting between the Go and script paths, then rerun the same targets.
+- [ ] [AI] Do C4: run `ayokoding-web:test:quick` (unit coverage at its floor, and the behaviour gate), `ayokoding-web:test:integration`, and `ayokoding-web-fe-e2e:test:e2e` on all three browsers; run the fe home's typecheck and lint for changed steps. Save the outputs under `evidence/P6C-13/`.
+- [ ] [AI] Rerun the design-parity harness for the lesson and section classes, and save the report under `evidence/P6C-13/`.
+- [ ] [AI] Do C5: `apps/ayokoding-web/README.md` names the last-updated behaviour and its no-JavaScript fallback.
+- [ ] [AI] Close P6C-13 in `evidence/P6-Harness/design-parity-exceptions.md` with the proof paths, after the code is merged.
+- [ ] [AI] Do C6 for this unit's PR: one branch, one PR, merged at the end of the unit under `worktree-to-pr`. The PR body holds the behaviour, natural seam, cost and benefit, proof, and rollback (a revert of the PR).
 
 ### P6-Learn — Learn home, catalog, course, and path pages
 

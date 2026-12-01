@@ -1,0 +1,7 @@
+# github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web.test]
+internal/web/breadcrumbs_test.go:49:9: undefined: breadcrumbPathTrail
+internal/web/breadcrumbs_test.go:54:26: unknown field Current in struct literal of type crumb
+internal/web/breadcrumbs_test.go:62:9: undefined: breadcrumbPathTrail
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [build failed]
+FAIL
+EXIT=1

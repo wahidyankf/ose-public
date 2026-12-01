@@ -37,8 +37,8 @@ Then("the header, footer, and primary controls use that language", async ({ page
   const courses = locale === "id" ? "Kursus" : "Courses";
   await expect(page.locator('[data-shell="header"]')).toBeVisible();
   await expect(page.locator('[data-shell="footer"]')).toBeVisible();
-  await expect(page.locator('nav[aria-label="primary"]')).toContainText(home);
-  await expect(page.locator('nav[aria-label="primary"]')).toContainText(courses);
+  await expect(page.locator('nav[aria-label="Primary"]')).toContainText(home);
+  await expect(page.locator('nav[aria-label="Primary"]')).toContainText(courses);
 });
 
 Given("a reader is on a page with a translation in the other supported locale", async ({ page }) => {

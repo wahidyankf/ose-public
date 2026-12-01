@@ -356,62 +356,157 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	}
 	canonical := "/" + locale + "/" + target
 	if node.IsSection {
+		page := s.baseShell(locale, node.Title, node.Description, canonical)
 		data := map[string]any{
-			"Shell":    s.baseShell(locale, node.Title, node.Description, canonical),
+			"Shell":    page,
 			"Title":    node.Title,
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
-			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
+			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), node.BodyHTML),
+			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
+		data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
 		s.render(writer, request, "section", data)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && node.Course != "" && s.deps.Paths.PathContains(pathID, node.Course)
-	prevURL, nextURL := s.neighbors(locale, node, pathID, pathActive)
+	crumbs := breadcrumbTrail(locale, node.Path)
+	if learningPath, ok := s.deps.Paths.Path(pathID); pathActive && ok {
+		crumbs = breadcrumbPathTrail(locale, pathID, learningPath.Title, node.Title)
+	}
+	prev, next := s.neighbors(locale, node, pathID, pathActive)
+	page := s.baseShell(locale, node.Title, node.Description, canonical)
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, node.Title, node.Description, canonical),
+		"Shell":       page,
 		"Page":        node,
 		"Kind":        node.Kind,
 		"BodyHTML":    template.HTML(node.BodyHTML), // sanitized by the page pipeline
 		"PathID":      pathID,
 		"PathActive":  pathActive,
 		"TOC":         node.TOC,
-		"PrevURL":     prevURL,
-		"NextURL":     nextURL,
+		"PrevURL":     prev.URL,
+		"NextURL":     next.URL,
+		"Prev":        prev,
+		"Next":        next,
 		"MarkLabel":   markLabel(locale, true),
 		"UnmarkLabel": markLabel(locale, false),
+		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":      crumbs,
 	}
+	data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
+	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
 }
 
-// neighbors resolves the previous and next controls among the catalog pages of the same course and kind, preserving
-// valid path context in the destination URLs.
-func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next string) {
+// pageLink is a previous or next control: the destination URL and the title the control shows.
+type pageLink struct {
+	URL   string
+	Title string
+}
+
+// neighbors resolves the previous and next controls. A course lesson takes them from the course's lesson sequence,
+// which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
+// neighbours among the non-section pages of its own level, as the old app's computePrevNext does, and a section has none.
+func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
 	if page.Course == "" {
-		return "", ""
+		return s.levelNeighbors(locale, page)
 	}
-	var siblings []content.Page
-	for _, candidate := range s.deps.Content.Published(locale) {
-		if candidate.Course == page.Course && candidate.Kind == page.Kind {
-			siblings = append(siblings, candidate)
-		}
-	}
+	sequence := s.lessonSequence(locale, page.Course)
 	suffix := ""
 	if pathActive {
 		suffix = "?path=" + pathID
 	}
-	for index, sibling := range siblings {
+	for index, sibling := range sequence {
 		if sibling.Path != page.Path {
 			continue
 		}
 		if index > 0 {
-			prev = "/" + locale + "/" + siblings[index-1].Path + suffix
+			prev = pageLink{URL: "/" + locale + "/" + sequence[index-1].Path + suffix, Title: sequence[index-1].Title}
 		}
-		if index+1 < len(siblings) {
-			next = "/" + locale + "/" + siblings[index+1].Path + suffix
+		if index+1 < len(sequence) {
+			next = pageLink{URL: "/" + locale + "/" + sequence[index+1].Path + suffix, Title: sequence[index+1].Title}
 		}
 	}
 	return prev, next
+}
+
+// levelNeighbors returns the non-section pages before and after a page among the pages of its own level, in the order
+// the tree lists them. A section is never a neighbour. Sections do not reach this path: they render without a pager.
+func (s *Server) levelNeighbors(locale string, page content.Page) (prev, next pageLink) {
+	level := []content.Page{}
+	index := -1
+	for _, sibling := range s.deps.Content.Children(locale, levelParent(page.Path)) {
+		if sibling.IsSection {
+			continue
+		}
+		if sibling.Path == page.Path {
+			index = len(level)
+		}
+		level = append(level, sibling)
+	}
+	if index > 0 {
+		prev = pageLink{URL: "/" + locale + "/" + level[index-1].Path, Title: level[index-1].Title}
+	}
+	if index >= 0 && index+1 < len(level) {
+		next = pageLink{URL: "/" + locale + "/" + level[index+1].Path, Title: level[index+1].Title}
+	}
+	return prev, next
+}
+
+// levelParent is the route path one level up, or "" for a page at the root of its locale.
+func levelParent(path string) string {
+	if index := strings.LastIndex(path, "/"); index >= 0 {
+		return path[:index]
+	}
+	return ""
+}
+
+// lessonSequence walks a course depth first, the order the course navigation uses: siblings at each level sort by
+// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page
+// (learning/overview, else the first page of learning, else the top-level overview) and is empty when none exists.
+func (s *Server) lessonSequence(locale, course string) []content.Page {
+	root := "learn/courses/" + course
+	walk := []content.Page{}
+	var visit func(parent string)
+	visit = func(parent string) {
+		children := s.deps.Content.Children(locale, parent)
+		sort.SliceStable(children, func(i, j int) bool {
+			if children[i].Weight != children[j].Weight {
+				return children[i].Weight < children[j].Weight
+			}
+			return children[i].Slug < children[j].Slug
+		})
+		for _, child := range children {
+			if child.IsSection {
+				visit(child.Path)
+				continue
+			}
+			walk = append(walk, child)
+		}
+	}
+	visit(root)
+
+	start := indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/learning/overview" })
+	if start == -1 {
+		start = indexOfPage(walk, func(page content.Page) bool { return strings.HasPrefix(page.Path, root+"/learning/") })
+	}
+	if start == -1 {
+		start = indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/overview" })
+	}
+	if start == -1 {
+		return nil
+	}
+	return walk[start:]
+}
+
+func indexOfPage(pages []content.Page, match func(content.Page) bool) int {
+	for index, page := range pages {
+		if match(page) {
+			return index
+		}
+	}
+	return -1
 }
 
 func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request) {
@@ -624,6 +719,7 @@ func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request)
 		"Shell":   s.baseShell(locale, "Search", "Search", "/"+locale+"/search"),
 		"Results": results,
 		"Query":   query.Get("q"),
+		"Lang":    locale,
 	}
 	s.render(writer, request, "search-page", data)
 }

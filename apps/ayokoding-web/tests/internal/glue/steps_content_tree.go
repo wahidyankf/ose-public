@@ -63,6 +63,9 @@ var treeUnitFiles = map[string]string{
 	"en/learn/courses/go-basics/learning/alpha.md":            "---\ntitle: Alpha\nweight: 1\n---\n\nBody of Alpha.\n",
 	"en/learn/courses/go-basics/learning/setup.md":            "---\ntitle: Setup\nweight: 0\n---\n\nBody of Setup.\n",
 	"en/learn/courses/go-basics/learning/capstone/project.md": "---\ntitle: Capstone Project\n---\n\nBody of the capstone project.\n",
+	"en/learn/courses/go-basics/drilling/_index.md":           "---\ntitle: Drilling\n---\n\n- [Drill Alpha](/en/learn/courses/go-basics/drilling/drill-alpha)\n- [Drill Beta](/en/learn/courses/go-basics/drilling/drill-beta)\n",
+	"en/learn/courses/go-basics/drilling/drill-alpha.md":      "---\ntitle: Drill Alpha\nweight: 1\n---\n\nBody of Drill Alpha.\n",
+	"en/learn/courses/go-basics/drilling/drill-beta.md":       "---\ntitle: Drill Beta\nweight: 2\n---\n\nBody of Drill Beta.\n",
 	"en/learn/legacy/_index.md":                               "---\ntitle: Legacy\n---\n\nLegacy index.\n",
 	"en/learn/legacy/software-engineering/notes.md":           "---\ntitle: Notes\n---\n\nBody of Notes.\n",
 	"en/rants/2023/post.md":                                   "---\ntitle: A Post\n---\n\nBody of A Post.\n",
@@ -445,6 +448,95 @@ func (w *World) StepTreeThenSpecificPageAnswers() error {
 func (w *World) StepTreeThenContentPageDoesNotAnswer() error {
 	if strings.Contains(w.body, "data-content-tree") {
 		return fail("the generic content route answered at a specific route's address")
+	}
+	return nil
+}
+
+// directChildSources lists the visible direct children of a section directory in one locale: its pages, and the
+// section indexes one folder below it. The section's own index is left out.
+func directChildSources(sources []treeSource, locale, dir, self string) []treeSource {
+	var children []treeSource
+	for _, candidate := range sources {
+		if candidate.locale != locale || candidate.rel == self {
+			continue
+		}
+		if path.Dir(candidate.rel) == dir && !candidate.isIndex() {
+			children = append(children, candidate)
+		}
+		if candidate.isIndex() && path.Dir(path.Dir(candidate.rel)) == dir {
+			children = append(children, candidate)
+		}
+	}
+	return children
+}
+
+// StepTreeGivenLinkedSection finds a section, in any locale, whose authored body links every one of its direct child
+// pages, and records the section's path and its children's addresses.
+func (w *World) StepTreeGivenLinkedSection() error {
+	if err := w.treeLaunch(); err != nil {
+		return err
+	}
+	sources, err := w.treeSources()
+	if err != nil {
+		return err
+	}
+	fsys := w.treeFS()
+	for _, section := range sources {
+		if !section.isIndex() {
+			continue
+		}
+		children := directChildSources(sources, section.locale, path.Dir(section.rel), section.rel)
+		if len(children) < 2 {
+			continue
+		}
+		raw, err := fs.ReadFile(fsys, section.locale+"/"+section.rel)
+		if err != nil {
+			return err
+		}
+		linked := true
+		for _, child := range children {
+			if !strings.Contains(string(raw), "("+child.address()+")") {
+				linked = false
+				break
+			}
+		}
+		if !linked {
+			continue
+		}
+		// Only a section the section template serves counts: the locale and learn home pages answer other templates.
+		if err := w.get(section.address()); err != nil {
+			return err
+		}
+		if w.status != http.StatusOK || !strings.Contains(w.body, "<article") {
+			continue
+		}
+		w.tree.section = section.address()
+		w.tree.children = nil
+		for _, child := range children {
+			w.tree.children = append(w.tree.children, child.address())
+		}
+		return nil
+	}
+	return fail("the corpus holds no section whose body links every direct child")
+}
+
+// StepTreeThenChildrenLinkedOnce checks the article links each child of the section exactly once: the authored body
+// list is then the whole list, so no generated list repeats it. The sidebar sits outside the article and is not counted.
+func (w *World) StepTreeThenChildrenLinkedOnce() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	start := strings.Index(w.body, "<article")
+	end := strings.Index(w.body, "</article>")
+	if start < 0 || end < start {
+		return fail("the section page has no article")
+	}
+	article := w.body[start:end]
+	for _, child := range w.tree.children {
+		href := fmt.Sprintf(`href="%s"`, child)
+		if count := strings.Count(article, href); count != 1 {
+			return fail("the section content links child %s %d times, want once", child, count)
+		}
 	}
 	return nil
 }

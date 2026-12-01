@@ -1,0 +1,71 @@
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 81
+    Received: 89
+
+      30 |   expect(updated.height).toBe(20);
+      31 |   expect(row.y - (updated.y + updated.height)).toBe(48);
+    > 32 |   expect(row.height).toBe(81);
+         |                      ^
+      33 | });
+      34 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-chrome.spec.ts:32:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 81
+    Received: 89
+
+      30 |   expect(updated.height).toBe(20);
+      31 |   expect(row.y - (updated.y + updated.height)).toBe(48);
+    > 32 |   expect(row.height).toBe(81);
+         |                      ^
+      33 | });
+      34 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-chrome.spec.ts:32:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [specs-chromium] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+    [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+    [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+EXIT=0

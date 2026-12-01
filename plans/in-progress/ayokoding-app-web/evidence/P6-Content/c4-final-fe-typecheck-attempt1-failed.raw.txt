@@ -1,0 +1,19 @@
+
+> nx run ayokoding-web-fe-e2e:typecheck
+
+> npx tsc --noEmit
+
+tests/e2e/lesson-breadcrumb.spec.ts(17,58): error TS2345: Argument of type 'Element | undefined' is not assignable to parameter of type 'Element'.
+  Type 'undefined' is not assignable to type 'Element'.
+Warning: command "npx tsc --noEmit" exited with non-zero status code
+
+
+ NX   Running target typecheck for project ayokoding-web-fe-e2e failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:typecheck
+
+Hint: run the command with --verbose for more details.
+
+EXIT=1

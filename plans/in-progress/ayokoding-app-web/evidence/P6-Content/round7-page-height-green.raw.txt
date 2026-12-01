@@ -1,0 +1,58 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [specs-chromium] › tests/e2e/page-height.spec.ts:23:5 › a phone-width page has the old app's document height (2.1s)
+  ✓   2 [specs-chromium] › tests/e2e/page-height.spec.ts:30:5 › a plain page and a section index have the old app's document height at 768px and 1280px (2.1s)
+  ✓   3 [specs-chromium] › tests/e2e/page-height.spec.ts:42:9 › the lesson sidebar is clipped to the viewport and the document ends at the footer at 768px (619ms)
+  ✓   4 [specs-chromium] › tests/e2e/page-height.spec.ts:42:9 › the section sidebar is clipped to the viewport and the document ends at the footer at 768px (618ms)
+  ✓   5 [specs-chromium] › tests/e2e/page-height.spec.ts:42:9 › the lesson sidebar is clipped to the viewport and the document ends at the footer at 1280px (642ms)
+  ✓   6 [specs-chromium] › tests/e2e/page-height.spec.ts:42:9 › the section sidebar is clipped to the viewport and the document ends at the footer at 1280px (659ms)
+  ✘   7 [specs-firefox] › tests/e2e/page-height.spec.ts:23:5 › a phone-width page has the old app's document height (2.3s)
+  ✓   8 [specs-firefox] › tests/e2e/page-height.spec.ts:30:5 › a plain page and a section index have the old app's document height at 768px and 1280px (2.8s)
+  ✓   9 [specs-firefox] › tests/e2e/page-height.spec.ts:42:9 › the lesson sidebar is clipped to the viewport and the document ends at the footer at 768px (762ms)
+  ✓  10 [specs-firefox] › tests/e2e/page-height.spec.ts:42:9 › the section sidebar is clipped to the viewport and the document ends at the footer at 768px (745ms)
+  ✓  11 [specs-firefox] › tests/e2e/page-height.spec.ts:42:9 › the lesson sidebar is clipped to the viewport and the document ends at the footer at 1280px (756ms)
+  ✓  12 [specs-firefox] › tests/e2e/page-height.spec.ts:42:9 › the section sidebar is clipped to the viewport and the document ends at the footer at 1280px (765ms)
+  ✓  13 [specs-webkit] › tests/e2e/page-height.spec.ts:23:5 › a phone-width page has the old app's document height (2.5s)
+  ✓  14 [specs-webkit] › tests/e2e/page-height.spec.ts:30:5 › a plain page and a section index have the old app's document height at 768px and 1280px (2.4s)
+  ✓  15 [specs-webkit] › tests/e2e/page-height.spec.ts:42:9 › the lesson sidebar is clipped to the viewport and the document ends at the footer at 768px (778ms)
+  ✓  16 [specs-webkit] › tests/e2e/page-height.spec.ts:42:9 › the section sidebar is clipped to the viewport and the document ends at the footer at 768px (767ms)
+  ✓  17 [specs-webkit] › tests/e2e/page-height.spec.ts:42:9 › the lesson sidebar is clipped to the viewport and the document ends at the footer at 1280px (822ms)
+  ✓  18 [specs-webkit] › tests/e2e/page-height.spec.ts:42:9 › the section sidebar is clipped to the viewport and the document ends at the footer at 1280px (770ms)
+
+
+  1) [specs-firefox] › tests/e2e/page-height.spec.ts:23:5 › a phone-width page has the old app's document height 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4132
+    Received: 4104
+
+      24 |   expect(await documentHeight(page, lesson, 375)).toBe(1356);
+      25 |   expect(await documentHeight(page, section, 375)).toBe(800);
+    > 26 |   expect(await documentHeight(page, about, 375)).toBe(4132);
+         |                                                  ^
+      27 |   expect(await documentHeight(page, belajar, 375)).toBe(835);
+      28 | });
+      29 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/page-height.spec.ts:26:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-height-a-phone-width--2004d-e-old-app-s-document-height-specs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/page-height-a-phone-width--2004d-e-old-app-s-document-height-specs-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-height-a-phone-width--2004d-e-old-app-s-document-height-specs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-height-a-phone-width--2004d-e-old-app-s-document-height-specs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [specs-firefox] › tests/e2e/page-height.spec.ts:23:5 › a phone-width page has the old app's document height 
+  17 passed (34.8s)
+PH_EXIT=1
+EXIT=0

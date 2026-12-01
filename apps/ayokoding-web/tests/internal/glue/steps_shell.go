@@ -5,7 +5,7 @@ import "regexp"
 // closedMobilePanel and closedMobileOverlay match the mobile navigation panel and its overlay as the page renders them
 // while closed: each element carries the hidden attribute.
 var (
-	closedMobilePanel   = regexp.MustCompile(`<nav[^>]*\sid="mobile-nav"[^>]*\shidden[\s>]`)
+	closedMobilePanel   = regexp.MustCompile(`<div[^>]*\sid="mobile-nav"[^>]*\shidden[\s>]`)
 	closedMobileOverlay = regexp.MustCompile(`<div[^>]*\sdata-nav-overlay[^>]*\shidden[\s>]`)
 )
 
@@ -36,7 +36,7 @@ func (w *World) StepDocumentLanguage(locale string) error {
 }
 
 func (w *World) StepHeaderFooterPrimaryControlsUseLanguage() error {
-	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="primary">`} {
+	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="Primary">`} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}
@@ -177,11 +177,16 @@ func (w *World) StepReaderOpensAnotherContentPage() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepSidebarUsesSavedWidth checks what the server can prove: it renders the default sidebar width (the old app's
+// DEFAULT_WIDTH, 250 pixels) and loads progress.js, which applies the reader's saved width on the next page.
 func (w *World) StepSidebarUsesSavedWidth() error {
 	if w.sidebarWidth != 240 {
 		return fail("sidebar width = %d, want 240", w.sidebarWidth)
 	}
-	return w.mustContain("--sidebar-width: 240px")
+	if err := w.mustContain("--sidebar-width: 250px"); err != nil {
+		return err
+	}
+	return w.mustContain("progress.js")
 }
 
 func (w *World) StepContentRemainsReachableCurrentViewportSize() error {

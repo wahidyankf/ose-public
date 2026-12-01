@@ -1,18 +1,33 @@
 {{define "section"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook>
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
-      <h1>{{.Title}}</h1>
-      {{.BodyHTML}}
-      <ul class="cards" data-content-tree>
-        {{range .Cards}}
-        <li>{{template "card" .}}</li>
-        {{end}}
-      </ul>
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <article class="article-body">
+            {{template "breadcrumb" .Crumbs}}
+            <h1>{{.Title}}</h1>
+            <div class="prose-body">{{.BodyHTML}}</div>
+            {{if .LastUpdated}}
+            <p class="last-updated">
+              {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}} {{.LastUpdated}}
+            </p>
+            {{end}} {{if .Cards}}
+            <ul class="cards" data-content-tree>
+              {{range .Cards}}
+              <li>{{template "card" .}}</li>
+              {{end}}
+            </ul>
+            {{end}}
+          </article>
+          <aside class="toc-rail"></aside>
+        </div>
+      </div>
     </main>
     {{template "footer" .Shell}}
   </body>

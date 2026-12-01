@@ -73,7 +73,7 @@
       </svg>
     </button>
     <a href="/{{.Lang}}" data-brand>AyoKoding</a>
-    <nav aria-label="primary">
+    <nav aria-label="Primary">
       <a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a>
       <a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a>
     </nav>
@@ -95,13 +95,13 @@
       </svg>
       <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
     </button>
-    <nav aria-label="locale">
+    <div data-locale>
       {{if eq .OtherLocale "en"}}<a href="/en" data-locale-switch hreflang="en">English</a>
       <span aria-current="true" data-locale-active>Indonesia</span>{{else}}<span aria-current="true" data-locale-active
         >English</span
       >
       <a href="/id" data-locale-switch hreflang="id">Indonesia</a>{{end}}
-    </nav>
+    </div>
     <button
       type="button"
       data-theme-toggle
@@ -153,13 +153,7 @@
   </div>
 </header>
 <div data-nav-overlay hidden></div>
-<nav
-  id="mobile-nav"
-  data-nav="mobile"
-  aria-label="{{if eq .Lang `id`}}Menu utama{{else}}Main menu{{end}}"
-  data-close-on-escape
-  hidden
->
+<div id="mobile-nav" data-nav="mobile" data-close-on-escape hidden>
   <p data-nav-title>AyoKoding</p>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
@@ -181,20 +175,22 @@
     <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
     <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
   </ul>
-</nav>
+</div>
 <div data-search-dialog hidden>
-  <form
-    method="get"
-    action="/{{.Lang}}/search"
-    data-search-form
-    hx-get="/htmx/search"
-    hx-target="[data-search-results-live]"
-    hx-swap="innerHTML"
-    hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
-  >
-    <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
-  </form>
-  <div data-search-results-live></div>
+  <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>
+    <form
+      method="get"
+      action="/{{.Lang}}/search"
+      data-search-form
+      hx-get="/htmx/search"
+      hx-target="[data-search-results-live]"
+      hx-swap="innerHTML"
+      hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
+    >
+      <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
+    </form>
+    <div data-search-results-live></div>
+  </div>
 </div>
 <script>
   (function () {
@@ -417,10 +413,99 @@
     });
   })();
 </script>
+{{end}}{{define "sidebar"}}
+<aside data-sidebar-nav data-active-page="{{.Active}}">
+  <nav aria-label="Sidebar navigation">
+    <ul>
+      {{template "sidebar-items" .Items}}
+    </ul>
+  </nav>
+  <div
+    data-sidebar-resize
+    role="separator"
+    aria-orientation="vertical"
+    tabindex="0"
+    aria-label="{{.ResizeLabel}}"
+  ></div>
+</aside>
+{{end}}{{define "sidebar-items"}}{{range .}}{{if .Group}}{{if .Open}}
+<li>
+  <details open>
+    <summary>{{.Title}} <span>{{.Count}}</span></summary>
+    <ul>
+      {{template "sidebar-items" .Children}}
+    </ul>
+  </details>
+</li>
+{{else}}
+<li>
+  <details>
+    <summary>{{.Title}} <span>{{.Count}}</span></summary>
+  </details>
+</li>
+{{end}}{{else if .HasChildren}}{{if .Open}}
+<li>
+  <details open>
+    <summary>{{template "sidebar-link" .}}</summary>
+    <ul>
+      {{template "sidebar-items" .Children}}
+    </ul>
+  </details>
+</li>
+{{else}}
+<li>
+  <details>
+    <summary>{{template "sidebar-link" .}}</summary>
+  </details>
+</li>
+{{end}}{{else}}
+<li>{{template "sidebar-link" .}}</li>
+{{end}}{{end}}{{end}}{{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
+>{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
+<nav aria-label="Breadcrumb" data-breadcrumbs>
+  <ol>
+    {{range $index, $crumb := .}}{{if $crumb.Middle}}
+    <li data-crumb-middle>{{else}}</li>
+    <li>
+      {{end}}{{if $index}}<svg
+        aria-hidden="true"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" /></svg
+      >{{end}}{{if $crumb.Current}}<span aria-current="page">{{$crumb.Label}}</span>{{else}}<a href="{{$crumb.Href}}"
+        >{{$crumb.Label}}</a
+      >{{end}}
+    </li>
+    {{if and (eq $index 0) (gt (len $) 3)}}
+    <li data-crumb-ellipsis>
+      <svg
+        aria-hidden="true"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" /></svg
+      ><span aria-hidden="true">…</span><span class="ayk-sr-only">More breadcrumb items</span>
+    </li>
+    {{end}} {{end}}
+  </ol>
+</nav>
 {{end}}{{define "footer"}}
 <footer data-shell="footer">
   <div>
-    <nav aria-label="footer">
+    <nav aria-label="Footer">
       <div>
         <h2>{{if eq .Lang "id"}}Belajar{{else}}Learn{{end}}</h2>
         <a href="/{{.Lang}}/browse">{{if eq .Lang "id"}}Jelajahi semua{{else}}Browse all{{end}}</a>
@@ -436,6 +521,9 @@
       </div>
       <div>
         <h2>{{if eq .Lang "id"}}Tentang{{else}}About{{end}}</h2>
+        <a href="/{{.Lang}}/{{if eq .Lang `id`}}tentang-ayokoding{{else}}about-ayokoding{{end}}"
+          >{{if eq .Lang "id"}}Tentang AyoKoding{{else}}About AyoKoding{{end}}</a
+        >
         <a href="/{{.Lang}}/{{if eq .Lang `id`}}syarat-dan-ketentuan{{else}}terms-and-conditions{{end}}"
           >{{if eq .Lang "id"}}Syarat &amp; Ketentuan{{else}}Terms &amp; Conditions{{end}}</a
         >

@@ -1,0 +1,61 @@
+      14 |   await expect(previous.locator("[data-nav-title]")).toHaveText("Overview");
+      15 | });
+      16 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-sequence.spec.ts:13:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [specs-webkit] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('nav[data-lesson-nav] a[data-prev]')
+    Expected: "/en/learn/courses/accounting-foundations/learning/overview"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for locator('nav[data-lesson-nav] a[data-prev]')
+
+
+      11 |   await gotoPage(page, route);
+      12 |   const previous = page.locator("nav[data-lesson-nav] a[data-prev]");
+    > 13 |   await expect(previous).toHaveAttribute("href", "/en/learn/courses/accounting-foundations/learning/overview");
+         |                          ^
+      14 |   await expect(previous.locator("[data-nav-title]")).toHaveText("Overview");
+      15 | });
+      16 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-sequence.spec.ts:13:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-sequence-a-drilling-d1ca8-evious-lesson-of-the-course-specs-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [specs-chromium] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course 
+    [specs-firefox] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course 
+    [specs-webkit] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course 
+EXIT=0

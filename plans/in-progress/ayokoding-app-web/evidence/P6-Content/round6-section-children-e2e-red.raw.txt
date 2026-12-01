@@ -1,0 +1,71 @@
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      11 |   const article = page.locator("article.article-body");
+      12 |   for (const child of children) {
+    > 13 |     await expect(article.locator(`a[href="${child}"]`)).toHaveCount(1);
+         |                                                         ^
+      14 |   }
+      15 | });
+      16 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/section-children.spec.ts:13:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [specs-webkit] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('article.article-body').locator('a[href="/id/belajar/ikhtisar"]')
+    Expected: 1
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for locator('article.article-body').locator('a[href="/id/belajar/ikhtisar"]')
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      11 |   const article = page.locator("article.article-body");
+      12 |   for (const child of children) {
+    > 13 |     await expect(article.locator(`a[href="${child}"]`)).toHaveCount(1);
+         |                                                         ^
+      14 |   }
+      15 | });
+      16 |
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/section-children.spec.ts:13:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/section-children-a-section-7ce8a-ldren-shows-each-child-once-specs-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [specs-chromium] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once 
+    [specs-firefox] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once 
+    [specs-webkit] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once 
+EXIT=0

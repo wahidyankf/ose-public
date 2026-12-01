@@ -1,0 +1,10 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✓  1 [specs-chromium] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px (151ms)
+  ✓  2 [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px (942ms)
+  ✓  3 [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px (459ms)
+
+  3 passed (13.5s)
+EXIT=0

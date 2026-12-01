@@ -1,0 +1,7 @@
+=== RUN   TestLessonReservesTheStorageNoticeSlotAboveTheHeading
+    storage_notice_test.go:21: a lesson must reserve its storage-notice slot above the heading
+--- FAIL: TestLessonReservesTheStorageNoticeSlotAboveTheHeading (0.02s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.324s
+FAIL
+EXIT=0

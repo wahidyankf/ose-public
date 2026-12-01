@@ -1,0 +1,14 @@
+TEST_RC=0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:411:		neighbors			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:436:		levelNeighbors			86.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:462:		levelParent			100.0%
+total:											(statements)			98.0%
+--- uncovered blocks in server.go
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:163.3,165.1 2 0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:215.3,217.1 2 0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:438.3,439.1 1 0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:458.2,458.31 1 0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:499.60,499.98 1 0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:766.3,767.1 1 0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:815.3,816.1 1 0
+EXIT=0

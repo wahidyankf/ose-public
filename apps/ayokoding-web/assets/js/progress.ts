@@ -712,11 +712,28 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       const done = refreshCourseDisplay(markers, record);
       document.querySelectorAll<HTMLElement>(COURSE_COUNT_SELECTOR).forEach((section) => {
         const total = Number(section.dataset["total"] ?? "0");
+        const course = section.dataset["course"];
+        // A section that names its course counts that course across the whole record, as the lesson context bar does.
+        const count = course === undefined ? done : courseCompletedCount(record, course);
         const line = section.querySelector<HTMLElement>("[data-course-count]");
-        if (line !== null) line.textContent = formatProgressCount(done, total, section.dataset["countPattern"] ?? "");
+        if (line !== null) line.textContent = formatProgressCount(count, total, section.dataset["countPattern"] ?? "");
+        const fill = section.querySelector<HTMLElement>("[data-course-fill]");
+        if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
       });
     };
     renderCourseDisplay(loadRecord(reader));
+
+    // E1: the lesson's primary action completes the lesson when it is not yet complete, then follows its link.
+    document.querySelectorAll<HTMLElement>("[data-progress-control='lesson-primary']").forEach((link) => {
+      const pageID = link.dataset["page"] ?? "";
+      if (!isValidPageID(pageID)) return;
+      link.addEventListener("click", () => {
+        const record = markComplete(loadRecord(reader), pageID);
+        saveRecord(writer, record);
+        completionBindings.forEach((binding) => syncCompletionToggle(binding.toggle, record, binding.labels));
+        renderCourseDisplay(record);
+      });
+    });
 
     // E5: tabbed content gains tablist semantics with keyboard travel.
     // Panels stay usable stacked content when scripts are off; the tablist

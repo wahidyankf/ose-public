@@ -1,0 +1,104 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [specs-chromium] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin (503ms)
+  ✘  2 [specs-firefox] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin (1.1s)
+  ✘  3 [specs-webkit] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin (1.0s)
+
+
+  1) [specs-chromium] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0px"
+    Received: "17.5px"
+
+      18 |     };
+      19 |   });
+    > 20 |   expect(geometry.listMarginTop).toBe("0px");
+         |                                  ^
+      21 |   expect(geometry.listMarginBottom).toBe("0px");
+      22 |   expect(geometry.itemMarginTop).toBe("0px");
+      23 |   expect(geometry.height).toBe(20);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-breadcrumb.spec.ts:20:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [specs-firefox] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0px"
+    Received: "17.5px"
+
+      18 |     };
+      19 |   });
+    > 20 |   expect(geometry.listMarginTop).toBe("0px");
+         |                                  ^
+      21 |   expect(geometry.listMarginBottom).toBe("0px");
+      22 |   expect(geometry.itemMarginTop).toBe("0px");
+      23 |   expect(geometry.height).toBe(20);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-breadcrumb.spec.ts:20:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [specs-webkit] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0px"
+    Received: "17.5px"
+
+      18 |     };
+      19 |   });
+    > 20 |   expect(geometry.listMarginTop).toBe("0px");
+         |                                  ^
+      21 |   expect(geometry.listMarginBottom).toBe("0px");
+      22 |   expect(geometry.itemMarginTop).toBe("0px");
+      23 |   expect(geometry.height).toBe(20);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-breadcrumb.spec.ts:20:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-breadcrumb-the-less-0c4a9-0px-row-with-no-list-margin-specs-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [specs-chromium] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin 
+    [specs-firefox] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin 
+    [specs-webkit] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin 
+EXIT=1

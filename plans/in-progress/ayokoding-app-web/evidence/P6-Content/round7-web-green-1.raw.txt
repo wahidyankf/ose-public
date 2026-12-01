@@ -1,0 +1,11 @@
+--- FAIL: TestLandingListsSectionsAndCareerPaths (0.00s)
+    entrypages_test.go:180: en landing must not show "about-ayokoding"
+--- FAIL: TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot (0.00s)
+    page_outline_test.go:129: terms page must not link a section as its next page
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	1.038s
+FAIL
+WEB_EXIT=1
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	1.283s
+BDD_EXIT=0
+EXIT=0

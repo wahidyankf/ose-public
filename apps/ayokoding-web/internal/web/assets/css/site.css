@@ -164,25 +164,22 @@ a {
 }
 
 /* text-sm font-medium, gap-6: the primary navigation, shown from the md breakpoint. */
-[data-shell="header"] nav[aria-label="primary"] {
+[data-shell="header"] nav[aria-label="Primary"] {
   display: none;
   align-items: center;
   gap: 1.5rem;
 }
 
-[data-shell="header"] nav[aria-label="primary"] a {
+[data-shell="header"] nav[aria-label="Primary"] a {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
   color: color-mix(in oklab, var(--ayk-fg) 80%, transparent);
 }
 
-[data-shell="header"] nav[aria-label="primary"] a:hover,
-[data-shell="header"] nav[aria-label="primary"] a[aria-current="page"] {
+[data-shell="header"] nav[aria-label="Primary"] a:hover,
+[data-shell="header"] nav[aria-label="Primary"] a[aria-current="page"] {
   color: var(--ayk-fg);
-}
-
-[data-shell="header"] nav[aria-label="primary"] a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-color: var(--ayk-primary);
   text-underline-offset: 4px;
@@ -229,7 +226,7 @@ a {
     display: none;
   }
 
-  [data-shell="header"] nav[aria-label="primary"] {
+  [data-shell="header"] nav[aria-label="Primary"] {
     display: flex;
   }
 }
@@ -267,7 +264,7 @@ a {
 }
 
 /* Locale switch: two text links, the current language in full ink. */
-nav[aria-label="locale"] {
+[data-locale] {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -277,11 +274,11 @@ nav[aria-label="locale"] {
   white-space: nowrap;
 }
 
-nav[aria-label="locale"] a {
+[data-locale] a {
   color: var(--ayk-muted-fg);
 }
 
-nav[aria-label="locale"] [data-locale-active] {
+[data-locale] [data-locale-active] {
   color: var(--ayk-fg);
 }
 
@@ -523,24 +520,299 @@ li[data-position] {
   margin: 0.375rem 0;
 }
 
+/* Content layout: the sidebar rail beside the reading column, inside the 96rem header container (max-w-screen-2xl).
+   The rail is hidden below md (768px), as the old sidebar is (`hidden md:block`). */
+[data-sidebar-nav] {
+  display: none;
+}
+
+/* The section tree: lists without bullets, ancestors open, a rule down each nested list (border-l border-border pl-2
+   with ml-3), and links at the old rail's size and colours (text-sm, rounded-md px-2 py-1.5, bg-primary/5 when active). */
+[data-sidebar-nav] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-sidebar-nav] details > ul {
+  margin-left: 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--ayk-border);
+}
+
+[data-sidebar-nav] li {
+  margin: 0;
+}
+
+[data-sidebar-nav] a {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-sidebar-nav] a:hover {
+  background: var(--ayk-accent);
+  color: var(--ayk-fg);
+}
+
+[data-sidebar-nav] a[aria-current="page"] {
+  background: color-mix(in oklab, var(--ayk-primary) 5%, transparent);
+  font-weight: 500;
+  color: var(--ayk-primary);
+}
+
+[data-sidebar-nav] summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+[data-sidebar-nav] summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-sidebar-nav] summary a {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+main.content-main {
+  max-width: var(--ayk-header-maxw);
+  padding: 0;
+}
+
+.content-layout {
+  display: flex;
+  width: 100%;
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* The reading column and, from xl (80rem), the outline rail beside it (the old flex-1 article and w-[200px] aside). */
+.content-column {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.content-column > article.article-body {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.toc-rail {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .toc-rail {
+    display: block;
+    flex: 0 0 200px;
+    width: 200px;
+    position: sticky;
+    top: 5rem;
+    align-self: flex-start;
+    box-sizing: border-box;
+    padding: 1rem;
+  }
+}
+
+/* On this page: text-sm, a semibold label, and each level indented 12 pixels past the one above (level 2 flush). */
+[data-toc] {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+[data-toc] h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--ayk-fg);
+}
+
+[data-toc] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-toc] li {
+  margin-top: 0.25rem;
+}
+
+[data-toc] li[data-level="3"] {
+  padding-left: 12px;
+}
+
+[data-toc] li[data-level="4"] {
+  padding-left: 24px;
+}
+
+[data-toc] li[data-level="5"] {
+  padding-left: 36px;
+}
+
+[data-toc] li[data-level="6"] {
+  padding-left: 48px;
+}
+
+[data-toc] a {
+  display: block;
+  padding: 0.25rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-toc] a:hover {
+  color: var(--ayk-fg);
+}
+
 /* Lesson chrome: breadcrumbs, sidebar rail, outline, article. */
+/* mb-4 text-sm text-muted-foreground; one non-wrapping row (flex items-center gap-1 overflow-x-auto whitespace-nowrap). */
 nav[data-breadcrumbs] {
   color: var(--ayk-muted-fg);
   margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+nav[data-breadcrumbs] ol {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav[data-breadcrumbs] li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav[data-breadcrumbs] svg {
+  flex-shrink: 0;
+}
+
+/* The article's prose lists (article.article-body ol, li) carry margins, indents, and markers. The trail's own list and
+   items reset them with a higher specificity, so the trail stays one 20px row as the old breadcrumb is. */
+article.article-body nav[data-breadcrumbs] ol,
+article.article-body nav[data-breadcrumbs] li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav[data-breadcrumbs] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* The current page crumb of a path trail is a non-link: font-medium text-foreground, as the old crumb span. */
+nav[data-breadcrumbs] [aria-current="page"] {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+/* Phones (below sm, 40rem) show the first and last crumbs, and one ellipsis for the middle ones. */
+nav[data-breadcrumbs] li[data-crumb-middle] {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  nav[data-breadcrumbs] li[data-crumb-middle] {
+    display: flex;
+  }
+
+  nav[data-breadcrumbs] li[data-crumb-ellipsis] {
+    display: none;
+  }
+}
+
+/* Previous and next: a column on phones, a row from sm, each side with its label and the page title. */
+[data-lesson-nav] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ayk-border);
+}
+
+[data-lesson-nav] > span:empty {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  [data-lesson-nav] {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  [data-lesson-nav] a[data-next] {
+    text-align: right;
+    justify-content: flex-end;
+  }
+}
+
+[data-lesson-nav] a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+[data-lesson-nav] a:hover {
+  color: var(--ayk-fg);
+}
+
+[data-lesson-nav] a:hover [data-nav-title] {
+  color: var(--ayk-primary);
+}
+
+[data-lesson-nav] [data-nav-label] {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+[data-lesson-nav] [data-nav-title] {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
 }
 
 article.article-body {
-  max-width: var(--ayk-reading);
+  box-sizing: border-box;
+  /* px-6 py-8, and lg:px-8 from 64rem */
+  padding: 2rem 1.5rem;
+  /* The old article is flex-1 with no reading cap: its prose carries max-w-none (prose-neutral, max-w-none). */
+  max-width: none;
   font-size: 1rem;
   line-height: 1.75rem;
   color: var(--ayk-prose-body);
 }
 
-article.article-body > :first-child {
+/* The body is the prose wrapper (`div.prose-body`, the old `.prose` div): its first and last children drop the outer margin. */
+.prose-body > :first-child {
   margin-top: 0;
 }
 
-article.article-body > :last-child {
+.prose-body > :last-child {
   margin-bottom: 0;
 }
 
@@ -560,16 +832,20 @@ article.article-body h4 {
   scroll-margin-top: 5rem;
 }
 
+/* The page title is the old h1 class list: text-4xl font-extrabold tracking-tight mb-6. */
 article.article-body h1 {
   font-size: 2.25rem;
   line-height: 2.5rem;
-  margin: 0 0 0.8888889em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
 }
 
+/* prose h2: the typography plugin's default margin is 2em 0 1em. */
 article.article-body h2 {
   font-size: 1.5rem;
   line-height: 2rem;
-  margin: 3em 0 1em;
+  margin: 2em 0 1em;
 }
 
 article.article-body h3 {
@@ -938,33 +1214,131 @@ p[data-search-invalid] {
   background: var(--ayk-muted);
 }
 
-/* Search dialog and results. */
+/* Search dialog: the command palette as the old app draws it (CommandDialog over DialogOverlay): a full-viewport
+   overlay at bg-black/50 and z-50, and a centred card with border, rounded-lg, shadow-lg, and max-w-lg from sm. */
 div[data-search-dialog] {
-  background: var(--ayk-card);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+div[data-search-card] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  width: 100%;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
   border: 1px solid var(--ayk-border);
-  border-radius: var(--ayk-radius);
-  padding: 1rem;
-  max-width: var(--ayk-reading);
+  border-radius: 0.5rem;
+  background: var(--ayk-bg);
+  color: var(--ayk-fg);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+@media (min-width: 40rem) {
+  div[data-search-card] {
+    max-width: 32rem;
+  }
+}
+
+/* The input row: h-12, a bottom border, the search icon at half opacity, and text-sm placeholder in muted. */
+div[data-search-card] form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+div[data-search-card] input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0.75rem 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: inherit;
+}
+
+div[data-search-card] input[type="search"]::placeholder {
+  color: var(--ayk-muted-fg);
+}
+
+/* The result list: max-h-[300px] and scrolls; each group and item keeps the old list padding. */
+div[data-search-card] [data-search-results-live] {
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+div[data-search-card] [data-search-empty] {
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 ul[data-search-results] {
   list-style: none;
-  padding: 0;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
 }
 
 ul[data-search-results] li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--ayk-border);
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+ul[data-search-results] li:hover {
+  background: var(--ayk-accent);
+}
+
+ul[data-search-results] li a {
+  font-weight: 500;
+}
+
+ul[data-search-results] li p {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Responsive: one predictable column on phones, sidebar rail on desktop. */
 @media (min-width: 768px) {
+  /* sticky top-16 h-[calc(100vh-4rem)] shrink-0 md:block, with the handle on its right edge */
   [data-sidebar-nav] {
+    display: flex;
+    flex: 0 0 auto;
     position: sticky;
     top: var(--ayk-header-h);
-    max-height: calc(100vh - var(--ayk-header-h));
+    height: calc(100vh - var(--ayk-header-h));
+    width: var(--sidebar-width, 250px);
+  }
+
+  [data-sidebar-nav] nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1rem;
+    overflow-x: hidden;
     overflow-y: auto;
-    width: var(--sidebar-width, 240px);
   }
 
   [data-sidebar-resize] {
@@ -980,6 +1354,12 @@ ul[data-search-results] li {
   }
 }
 
+@media (min-width: 64rem) {
+  article.article-body {
+    padding-inline: 2rem;
+  }
+}
+
 @media (max-width: 767px) {
   h1 {
     font-size: 1.75rem;
@@ -988,4 +1368,255 @@ ul[data-search-results] li {
   main {
     padding: 1.25rem 1rem 3rem;
   }
+}
+
+/* Lesson chrome: the context bar above the heading, the reserved storage-notice line, the last-updated line, and the
+   action row below the body. Sizes follow the old app's learning-progress shell, so the lesson keeps its geometry. */
+article.article-body .lesson-context {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 4.75rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-context {
+    min-height: 4.5rem;
+  }
+}
+
+article.article-body .lesson-context-course {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+article.article-body .lesson-context-course:hover {
+  color: var(--ayk-primary);
+}
+
+article.article-body .lesson-context-count {
+  display: flex;
+  height: 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-context-count > span {
+  white-space: nowrap;
+}
+
+article.article-body .lesson-meter {
+  display: block;
+  width: 4rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-meter {
+    width: 6rem;
+  }
+}
+
+article.article-body .lesson-meter-track {
+  display: block;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+}
+
+article.article-body .lesson-meter-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: oklch(55.5% 0.163 48.998);
+}
+
+article.article-body .storage-notice {
+  height: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body p.last-updated {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle,
+article.article-body .lesson-nav-primary {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle {
+  border: 1px solid var(--ayk-border);
+  background: transparent;
+  color: inherit;
+}
+
+article.article-body .lesson-nav-prev {
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav-toggle {
+  cursor: pointer;
+}
+
+article.article-body .lesson-nav-primary {
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ayk-primary);
+  gap: 0;
+  padding: 0.5rem 1rem;
+  color: var(--ayk-primary-fg);
+}
+
+article.article-body .lesson-nav-primary-title {
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+article.article-body .lesson-nav-primary-sub {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav-prev,
+  article.article-body .lesson-nav-toggle,
+  article.article-body .lesson-nav-primary {
+    width: auto;
+  }
+
+  article.article-body .lesson-nav-primary {
+    align-items: flex-end;
+  }
+}
+
+/* Page navigation: the previous and next pages of a plain page, the old app's PrevNext (mt-12, border-t, pt-6, a column
+   of two links that becomes a row from 40rem with the links pushed apart). An empty slot keeps the row's place when one
+   neighbour is missing, as the old app's empty div does. The article's paragraph and link rules are scoped out here. */
+article.article-body .page-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  article.article-body .page-nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .page-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+article.article-body .page-nav a:hover {
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav .page-nav-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+article.article-body .page-nav-label {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+article.article-body .page-nav-title {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav a:hover .page-nav-title {
+  color: var(--ayk-primary);
+}
+
+article.article-body .page-nav svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+article.article-body .page-nav-empty {
+  display: block;
+}
+
+/* Nested lists take the prose's 0.75em margins, not the top-level 1.25em (the typography plugin's nested-list rule). */
+article.article-body ul ul,
+article.article-body ul ol,
+article.article-body ol ul,
+article.article-body ol ol {
+  margin: 0.75em 0;
+}
+
+/* The sr-only status line keeps its -1px margin inside the article, where the paragraph rule would give it 1rem. */
+article.article-body .ayk-sr-only {
+  margin: -1px;
 }

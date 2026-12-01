@@ -1374,6 +1374,12 @@ links, and the search dialog match. **Proof:** the report shows these classes be
     (`7ed72da13`, `d2351f914`, `de819915c`, `8b86649da`, `21f03c913`, `8b9f4c5a6`). The final per-class numbers are in
     `evidence/P6-Learn/final-design-report.md`. The residual rows are P6L-01 to P6L-07 in
     `evidence/P6-Harness/design-parity-exceptions.md`. No row reaches the noise floor, so the class proof is not claimed.
+  - Round two (coordinator review before C6): every design-parity cell is at or below RED. The full run is
+    `evidence/P6-Learn/r2-full-145-run.raw.txt` (145 passed), and the per-cell report is `evidence/P6-Learn/final-design-report.md`.
+    Commits `b0a29f7be` (catalog sidebar and breadcrumb), `f9fb0c37d` (arc sidebar), `ad91b0ef5` (path landing syllabus),
+    and `c6ecbef7c` (card, badge, and roadmap styling). The round-two gates are in `evidence/P6-Learn/c4-gates.md`. The
+    residual height differences stay in P6L-01 to P6L-07, owner decision pending. No row reaches the noise floor, so the
+    class proof is not claimed.
 - [x] [AI] Do C5.
   - Note: commit `99e0c8c79` adds the layout bullet for the Learn pages to `apps/ayokoding-web/README.md`. Evidence:
     `evidence/P6-Learn/c5-readme.md`.

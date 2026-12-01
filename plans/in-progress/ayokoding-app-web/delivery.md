@@ -1359,8 +1359,10 @@ links, and the search dialog match. **Proof:** the report shows these classes be
   - Note: commit `61bba48f2` (`learn_paths.go`, `paths.html` with the hub and category sections, the path template without the old hub branch, the CSS, and the handler dispatch; unit RED and GREEN in `evidence/P6-Learn/unit-red-paths.raw.txt` and `unit-green-paths.raw.txt`). The three existing hub and category tests still pass.
 - [x] [AI] Rerun the harness for the paths hub and path category classes; save the result to `evidence/P6-Learn/paths-diff.md` and the residual rows to the exceptions file.
   - Note: `evidence/P6-Learn/green-paths-run.raw.txt` (145 passed, EXIT=0) and `green-paths-report.md`. All twelve rows are below RED, but none is at the noise floor. Residual rows: `P6L-04` (hub) and `P6L-05` (careers category), owner decision pending.
-- [ ] [AI] GREEN (arc landing and path landing): update the arc and path landing templates.
-- [ ] [AI] Rerun the harness for the arc landing and path landing classes; save the result to `evidence/P6-Learn/landing-diff.md` and the residual rows to the exceptions file.
+- [x] [AI] GREEN (arc landing and path landing): update the arc and path landing templates.
+  - Note: one commit for both classes, because they share the handler dispatch in `server.go` and one harness run (`learn_arc.go`, `learn_arc_test.go`, `learn_path.go`, `learn_path_test.go`, the arc and path templates, the CSS). Unit RED and GREEN: `evidence/P6-Learn/unit-red-arc.raw.txt`, `unit-green-arc.raw.txt`, `unit-red-path.raw.txt`, `unit-green-path.raw.txt`.
+- [x] [AI] Rerun the harness for the arc landing and path landing classes; save the result to `evidence/P6-Learn/landing-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Learn/green-landing-run.raw.txt` (145 passed, EXIT=0) and `green-landing-report.md`. The arc landing is below RED in ten of twelve rows; the path landing is below RED in four and above RED in the dark rows at 375 and 768. Residual rows: `P6L-06` (arc) and `P6L-07` (path), owner decision pending.
 - [ ] [AI] REFACTOR: remove duplicate rules; rerun.
 - [ ] [AI] Do C4.
 - [ ] [AI] Do C5.

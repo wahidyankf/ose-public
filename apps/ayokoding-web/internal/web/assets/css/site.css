@@ -3311,3 +3311,30 @@ article.article-body .ayk-sr-only {
     display: none;
   }
 }
+
+/* Calculator: savings tab. */
+.calc-savings-note {
+  margin: 0.5rem 0;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-savings-empty {
+  margin: 1rem 0;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-muted, oklch(94% 0 0));
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-negative {
+  color: oklch(50% 0.18 25);
+}
+
+.calc-sub-national {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+}

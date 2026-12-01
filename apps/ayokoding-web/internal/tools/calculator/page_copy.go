@@ -5,6 +5,13 @@ package calculator
 
 var pageCopy = map[string]map[string]string{
 	"en": {
+		"colNet":                         "Net (monthly)",
+		"colSavingsEssential":            "Savings after essentials ↕",
+		"colSavingsLifestyle":            "Savings after lifestyle",
+		"colNonSalaryComp":               "Typical non-salary comp (info, annual)",
+		"subNationalIndicator":           "(fed+state)",
+		"savingsEmptyStateMessage":       "Enter your gross monthly salary to see how much you could save in each city.",
+		"nonSalaryCompNote":              "Non-salary comp (RSU/equity + bonus) is informational only — not in savings math.",
 		"colCountry":                     "Country",
 		"colCity":                        "City",
 		"colHealthcareScheme":            "Healthcare scheme",
@@ -52,6 +59,13 @@ var pageCopy = map[string]map[string]string{
 		"disclaimerNonSalary":            "Non-salary comp (RSU/equity + bonus) is informational total-comp context only, not part of the savings math.",
 	},
 	"id": {
+		"colNet":                         "Bersih (bulanan)",
+		"colSavingsEssential":            "Tabungan setelah kebutuhan pokok ↕",
+		"colSavingsLifestyle":            "Tabungan setelah gaya hidup",
+		"colNonSalaryComp":               "Kompensasi non-gaji tipikal (info, tahunan)",
+		"subNationalIndicator":           "(federal+negara bagian)",
+		"savingsEmptyStateMessage":       "Masukkan gaji kotor bulanan Anda untuk melihat berapa banyak yang bisa Anda hemat di setiap kota.",
+		"nonSalaryCompNote":              "Kompensasi non-gaji (RSU/ekuitas + bonus) hanya informasi — tidak termasuk dalam perhitungan tabungan.",
 		"colCountry":                     "Negara",
 		"colCity":                        "Kota",
 		"colHealthcareScheme":            "Skema kesehatan",

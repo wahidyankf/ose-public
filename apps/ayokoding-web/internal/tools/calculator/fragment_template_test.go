@@ -16,7 +16,8 @@ func fragmentTemplate(t *testing.T) *template.Template {
 	t.Helper()
 	path := filepath.Join("..", "..", "web", "templates", "calculator-fragment.html")
 	costPath := filepath.Join("..", "..", "web", "templates", "calculator-cost.html")
-	parsed, err := template.ParseFiles(path, costPath)
+	savingsPath := filepath.Join("..", "..", "web", "templates", "calculator-savings.html")
+	parsed, err := template.ParseFiles(path, costPath, savingsPath)
 	if err != nil {
 		t.Fatalf("ParseFiles: %v", err)
 	}

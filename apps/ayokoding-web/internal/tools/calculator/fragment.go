@@ -52,6 +52,9 @@ type FragmentData struct {
 	// ShowCost marks the cost-of-living tab, whose table renders below the estimate.
 	ShowCost  bool
 	CostTable CostTable
+	// ShowSavings marks the savings tab, whose table follows the estimate.
+	ShowSavings  bool
+	SavingsTable SavingsTable
 }
 
 // Option is one closed-vocabulary select choice: the codec value and its
@@ -181,6 +184,10 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 	fragment.ShowCost = state.Tab == "cost"
 	if fragment.ShowCost {
 		fragment.CostTable = BuildCostTable(dataset, scope, state.Household, state.SchoolType, state.Area, locale)
+	}
+	fragment.ShowSavings = state.Tab == "savings"
+	if fragment.ShowSavings {
+		fragment.SavingsTable = BuildSavingsTable(dataset, scope, matrix, state.Gross, state.Household, state.SchoolType, state.Area, locale)
 	}
 	baseline, ready := ResolveFragmentBaseline(state, dataset, matrix)
 	fragment.Ready = ready

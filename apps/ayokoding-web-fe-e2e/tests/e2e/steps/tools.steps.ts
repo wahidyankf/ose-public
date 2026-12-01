@@ -4,7 +4,7 @@
 // current codec from ai-benchmark/core/url-state.ts and
 // cost-of-living-calculator/core/url-state.ts.
 import { createBdd } from "playwright-bdd";
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { bodyOf, fetchText, gotoPage, statusOf } from "../support/http";
 import { stateFor } from "../support/state";
 
@@ -26,6 +26,15 @@ const calcRecoveryURL = "/en/tools/cost-of-living-calculator?city=jakarta&adults
 const calcLegacyURL = "/en/tools/cost-of-living-calculator?city=jakarta&role=mid&mode=standard&workers=1";
 const calcFallbackURL = "/en/tools/cost-of-living-calculator?tab=min-role&target=1000000&city=no-such-city";
 const calcSavingsURL = "/en/tools/cost-of-living-calculator?city=singapore&gross=5000";
+const calcSavingsFigureURL = "/en/tools/cost-of-living-calculator?tab=savings&gross=5000";
+const calcMinRoleURL = "/en/tools/cost-of-living-calculator?tab=min-role";
+const calcRegionURL = "/en/tools/cost-of-living-calculator?region=asean";
+const calcPlainURL = "/en/tools/cost-of-living-calculator";
+
+// refreshBody stores the page as it is after a control changed it, so the Then steps read the new state.
+async function refreshBody(page: Page): Promise<void> {
+  stateFor(page).body = await page.content();
+}
 
 const benchNames = ["Claude Sonnet 5.5", "GPT-6 Sol", "Gemini 4 Argon", "GPT-5.6 Terra", "GPT-5.6 Sol"];
 const benchIndices = ["60.4", "56.7", "54.0", "52.5", "52.0"];
@@ -169,12 +178,22 @@ When("a reader enters an established calculator vector's inputs", async ({ page 
   await fetchText(page, calcVectorURL);
 });
 
-Then("the displayed costs, savings, and minimum qualifying role match that vector", async ({ page }) => {
-  expect(statusOf(page)).toBe(200);
-  for (const marker of ["SGD 4,718", "846 USD", "SWE I"]) {
-    expect(bodyOf(page)).toContain(marker);
-  }
-});
+Then(
+  "the displayed costs, savings, annual gross, total compensation, percent of net, and minimum qualifying role match that vector",
+  async ({ page }) => {
+    expect(statusOf(page)).toBe(200);
+    for (const marker of ["SGD 4,718", "846 USD", "SWE I"]) {
+      expect(bodyOf(page)).toContain(marker);
+    }
+    // The savings-tab figures come from the same shared vector as the old app: the annual gross line, the Singapore
+    // total comp cell, and its essential-savings percent.
+    await fetchText(page, calcSavingsFigureURL);
+    expect(statusOf(page)).toBe(200);
+    for (const marker of ["60,000 USD", "SGD 122,479 / $94,848", "(19%)"]) {
+      expect(bodyOf(page)).toContain(marker);
+    }
+  },
+);
 
 Given("a calculator URL encodes supported geography, household, schooling, and income options", async ({ page }) => {
   stateFor(page).journey = "calculator";
@@ -255,4 +274,93 @@ Then("the independent FX snapshot date and per-currency provenance remain availa
   expect(statusOf(page)).toBe(200);
   expect(bodyOf(page)).toContain("data-encoded-state");
   expect(bodyOf(page)).toContain("846 USD");
+});
+
+// The calculator fix scenarios (AYB-064 to AYB-067) drive the real controls in a browser, as a reader would.
+Given("a reader has entered a monthly salary on the savings tab", async ({ page }) => {
+  await gotoPage(page, calcSavingsFigureURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader activates the savings sort control", async ({ page }) => {
+  await page.locator("[data-sort-toggle]").first().click();
+  await expect(page.locator('[aria-sort="ascending"]').first()).toBeVisible();
+  await refreshBody(page);
+});
+
+Then("the table lists the cities in the opposite order of essential savings", async ({ page }) => {
+  const values = await page
+    .locator('[data-col="savings-essential"]')
+    .evaluateAll((cells) => cells.map((cell) => Number(cell.getAttribute("data-usd"))));
+  expect(values.length).toBeGreaterThanOrEqual(2);
+  for (let index = 1; index < values.length; index++) {
+    const previous = values[index - 1] ?? Number.NEGATIVE_INFINITY;
+    expect(values[index] ?? Number.NEGATIVE_INFINITY).toBeGreaterThanOrEqual(previous);
+  }
+});
+
+Then("the sort control reports the direction that is showing", async ({ page }) => {
+  await expect(page.locator('[aria-sort="ascending"]').first()).toBeVisible();
+});
+
+Given("a reader opens the minimum-role tab", async ({ page }) => {
+  await gotoPage(page, calcMinRoleURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader chooses each baseline in turn", async ({ page }) => {
+  const baselines: ReadonlyArray<readonly [string, string, readonly string[]]> = [
+    ["Monthly savings target", '[name="target"]', ['[name="refcity"]', '[name="mygross"]']],
+    ["Match a role", '[name="refcity"]', ['[name="target"]', '[name="mygross"]']],
+    ["My salary", '[name="mygross"]', ['[name="target"]', '[name="refcity"]']],
+  ];
+  for (const [label, shown, hidden] of baselines) {
+    await page.getByRole("radio", { name: label }).click();
+    await expect(page.locator(shown).first()).toBeVisible();
+    for (const other of hidden) {
+      await expect(page.locator(other)).toHaveCount(0);
+    }
+  }
+  await refreshBody(page);
+});
+
+Then("the tab shows the inputs and the hint that belong to that baseline", async ({ page }) => {
+  await expect(page.locator("[data-baseline-source-hint]")).toBeVisible();
+});
+
+Given("a reader has selected a region", async ({ page }) => {
+  await gotoPage(page, calcRegionURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader clears the region filter", async ({ page }) => {
+  await page.locator("[data-clear-region]").click();
+  await expect(page.locator('select[name="region"]')).toHaveValue("");
+  await refreshBody(page);
+});
+
+Then("the region, country, and city filters return to all choices", async ({ page }) => {
+  await expect(page.locator('select[name="region"]')).toHaveValue("");
+  await expect(page.locator('select[name="country"]')).toHaveValue("");
+  await expect(page.locator('select[name="city"]')).toHaveValue("");
+});
+
+Then("the results match the unfiltered geography", async ({ page }) => {
+  await expect(page.locator('select[name="city"] option', { hasText: "Tokyo" })).toHaveCount(1);
+});
+
+Given("a reader has not chosen a region", async ({ page }) => {
+  await gotoPage(page, calcPlainURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader selects a country", async ({ page }) => {
+  await page.locator('select[name="country"]').selectOption("jp");
+  await refreshBody(page);
+});
+
+Then("the tool states that the region changed to match the country", async ({ page }) => {
+  await expect(page.locator("[data-region-advisory]")).toContainText(
+    "Region updated automatically to match the selected country.",
+  );
 });

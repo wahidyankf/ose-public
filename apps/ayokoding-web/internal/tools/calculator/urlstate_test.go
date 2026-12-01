@@ -1,6 +1,7 @@
 package calculator_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
@@ -154,5 +155,32 @@ func TestCalculatorScopedCitiesFollowNarrowerWins(t *testing.T) {
 	}
 	if len(japan) == 0 {
 		t.Fatal("japan scope must hold cities")
+	}
+}
+
+// TestSavingsSortField checks the sort query field: both values survive the URL round trip, the default
+// descending order is not encoded, and an unknown value falls back to desc.
+func TestSavingsSortField(t *testing.T) {
+	dataset, _ := loadData(t)
+	for _, sortValue := range []string{"asc", "desc"} {
+		state, validity := decodeCalculatorState(t, dataset, "tab=savings&gross=5000&sort="+sortValue)
+		if validity != calculator.Valid {
+			t.Fatalf("sort=%s must decode valid", sortValue)
+		}
+		if state.Sort != sortValue {
+			t.Fatalf("sort=%s decodes to %q", sortValue, state.Sort)
+		}
+		restored, _ := decodeCalculatorState(t, dataset, calculator.EncodeState(state))
+		if restored.Sort != sortValue {
+			t.Fatalf("sort=%s does not survive a round trip: got %q", sortValue, restored.Sort)
+		}
+	}
+	unknown, validity := decodeCalculatorState(t, dataset, "tab=savings&gross=5000&sort=sideways")
+	if validity != calculator.Valid || unknown.Sort != "desc" {
+		t.Fatalf("unknown sort decodes to %q (validity %v), want desc", unknown.Sort, validity)
+	}
+	defaultOrder, _ := decodeCalculatorState(t, dataset, "tab=savings&gross=5000&sort=desc")
+	if strings.Contains(calculator.EncodeState(defaultOrder), "sort=") {
+		t.Fatalf("the default desc order must not be encoded: %q", calculator.EncodeState(defaultOrder))
 	}
 }

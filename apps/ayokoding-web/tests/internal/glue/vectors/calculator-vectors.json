@@ -4,5 +4,10 @@
     "saving": "846 USD",
     "min_role": "SWE I",
     "empty": false
+  },
+  "tab=savings&gross=5000": {
+    "annual_gross": "60,000 USD",
+    "total_comp": "SGD 122,479 / $94,848",
+    "percent": "(19%)"
   }
 }

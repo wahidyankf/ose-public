@@ -3438,3 +3438,21 @@ article.article-body .ayk-sr-only {
   font-size: 1rem;
   font-weight: 600;
 }
+
+/* Calculator: shared filter layout. */
+.calc-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.calc-filter-group > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 10rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}

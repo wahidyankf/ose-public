@@ -19,6 +19,8 @@ import (
 
 // FragmentData is the rendered calculator result for one input state.
 type FragmentData struct {
+	// Copy holds the filter labels and option text for the locale.
+	Copy         map[string]string
 	Locale       string
 	State        CalculatorState
 	Encoded      string
@@ -146,17 +148,18 @@ func ResolveFragmentBaseline(state CalculatorState, dataset Dataset, matrix Role
 func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, locale string) FragmentData {
 	fragment := FragmentData{
 		Locale:            locale,
+		Copy:              formCopy(locale),
 		State:             state,
 		Encoded:           EncodeState(state),
 		NeedsCity:         strings.TrimSpace(state.CityID) == "",
 		TabOptions:        tabOptions(),
-		RegionOptions:     regionOptions(),
+		RegionOptions:     localiseOptions(regionOptions(), locale),
 		CountryOptions:    dataset.CountryOptions(state.Region, locale),
 		CityOptions:       cityOptions(ScopedCities(dataset, state.Region, state.CountryID, state.CityID), locale),
 		AdultOptions:      countOptions(1, 2),
 		KidOptions:        countOptions(0, 3),
-		SchoolTypeOptions: valueOptions([]string{"public", "private"}),
-		AreaOptions:       valueOptions([]string{"center", "rural"}),
+		SchoolTypeOptions: localiseOptions(valueOptions([]string{"public", "private"}), locale),
+		AreaOptions:       localiseOptions(valueOptions([]string{"center", "rural"}), locale),
 		BaselineOptions:   valueOptions([]string{BaselineSavingsTarget, BaselineReferenceRole, BaselineMySalary}),
 		RoleOptions:       matrix.RoleOptions(locale),
 		CurrencyOptions:   dataset.CurrencyOptions(),
@@ -244,7 +247,7 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 func DecodeFragment(query url.Values, dataset Dataset, matrix RoleMatrix, locale string) FragmentData {
 	state, validity := DecodeState(query, dataset)
 	if validity != Valid {
-		return FragmentData{Locale: locale, State: state, Invalid: true}
+		return FragmentData{Locale: locale, State: state, Invalid: true, Copy: formCopy(locale)}
 	}
 	fragment := BuildFragment(dataset, matrix, state, locale)
 	if raw, ok := firstParam(query, ParamCity); ok && strings.TrimSpace(raw) != "" {

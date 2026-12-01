@@ -1954,7 +1954,7 @@ FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	2
 FAIL
 integration bdd exit=1
 == e2e shell spec
-[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+[WebServer] ayokoding-web: serving the real corpus: content apps/ayokoding-www/content, manifests apps/ayokoding-www/src/features/course-paths/manifests
 
 Running 13 tests using 1 worker
 
@@ -1996,12 +1996,12 @@ Running 13 tests using 1 worker
       66 |   await expect(tree.locator("a").first()).toBeVisible();
       67 | });
       68 |
-        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:65:22)
-        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
-        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
-        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
-        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
-        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:93:5
+        at Object.<anonymous> (apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:65:22)
+        at node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:93:5
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/specs-apps-ayokoding-web-b-b807c--links-and-the-content-tree-bdd-chromium/test-failed-1.png
@@ -2035,8 +2035,8 @@ Running 13 tests using 1 worker
       74 |   expect(await storedValue(page, "ayokoding-mobilenav-width")).toBe("360");
       75 | });
       76 |
-        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:73:63)
-        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:97:5
+        at Object.<anonymous> (apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts:73:63)
+        at apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:97:5
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/specs-apps-ayokoding-web-b-47b0e-s-the-reader-s-width-choice-bdd-chromium/test-failed-1.png

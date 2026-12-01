@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { initMobileNavWidth, MOBILE_NAV_WIDTH_KEY } from "./mobile-nav-width";
+import { browserStorage, initMobileNavWidth, MOBILE_NAV_WIDTH_KEY } from "./mobile-nav-width";
 
 // The phone navigation sheet offers two widths. The reader's choice is stored under one key in the browser's local
 // storage, and only the two presets are accepted: any other stored value falls back to the default width.
@@ -90,5 +90,60 @@ describe("phone navigation sheet width choice", () => {
     renderSheet();
     initMobileNavWidth(document, memoryStorage({ [MOBILE_NAV_WIDTH_KEY]: "999" }));
     expect(sheet().dataset.width).toBe("280");
+  });
+
+  it("applies the choice to the page when storage is blocked", () => {
+    renderSheet();
+    initMobileNavWidth(document, null);
+    expect(sheet().dataset.width).toBe("280");
+    preset("360").click();
+    expect(sheet().dataset.width).toBe("360");
+    expect(preset("360").getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("uses the default width when reading storage throws", () => {
+    renderSheet();
+    const storage = memoryStorage();
+    storage.getItem = () => {
+      throw new Error("read blocked");
+    };
+    initMobileNavWidth(document, storage);
+    expect(sheet().dataset.width).toBe("280");
+  });
+
+  it("still applies the choice when writing storage throws", () => {
+    renderSheet();
+    const storage = memoryStorage();
+    storage.setItem = () => {
+      throw new Error("write blocked");
+    };
+    initMobileNavWidth(document, storage);
+    preset("360").click();
+    expect(sheet().dataset.width).toBe("360");
+  });
+
+  it("leaves a page without the sheet alone", () => {
+    document.body.innerHTML = "<p>No sheet here</p>";
+    expect(() => initMobileNavWidth(document, memoryStorage())).not.toThrow();
+  });
+});
+
+describe("browser storage access", () => {
+  afterEach(() => {
+    delete (window as { localStorage?: Storage }).localStorage;
+  });
+
+  it("returns the page's local storage when the browser allows it", () => {
+    expect(browserStorage()).toBe(window.localStorage);
+  });
+
+  it("returns no storage when the browser blocks it", () => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("storage blocked");
+      },
+    });
+    expect(browserStorage()).toBeNull();
   });
 });

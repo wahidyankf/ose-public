@@ -44,6 +44,7 @@
   data-progress-key="ayokoding-learn-progress-v1"
 ></script>
 <script src="/assets/js/copy.js{{assetQuery `/assets/js/copy.js`}}" defer></script>
+<script src="/assets/js/mobile-nav-width.js{{assetQuery `/assets/js/mobile-nav-width.js`}}" defer></script>
 <script src="/assets/js/last-updated.js{{assetQuery `/assets/js/last-updated.js`}}" defer></script>
 {{end}}{{define "header"}}<a class="skip-link" href="#main"
   >{{if eq .Lang "id"}}Lewati ke konten{{else}}Skip to content{{end}}</a
@@ -204,7 +205,7 @@
   </div>
 </header>
 <div data-nav-overlay hidden></div>
-<div id="mobile-nav" data-nav="mobile" data-close-on-escape hidden>
+<div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
   <p data-nav-title>AyoKoding</p>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
@@ -222,10 +223,26 @@
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <ul>
-    <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
-    <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
-  </ul>
+  <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
+    <p id="mobile-nav-width-label" class="mobile-nav-width-label">{{.NavWidthLabel}}</p>
+    <p class="mobile-nav-width-hint">{{.NavWidthHint}}</p>
+    <div class="mobile-nav-width-presets">
+      <button type="button" data-width-preset="280" aria-pressed="true">{{.NavWidthDefault}}</button>
+      <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
+    </div>
+  </div>
+  <p class="mobile-nav-eyebrow">{{.NavMenuLabel}}</p>
+  <div data-nav-primary>
+    <ul>
+      <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
+      <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
+    </ul>
+  </div>
+  <div data-nav-tree>
+    <ul>
+      {{template "sidebar-items" .NavTree}}
+    </ul>
+  </div>
 </div>
 <div data-search-dialog hidden>
   <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>

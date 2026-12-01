@@ -424,6 +424,79 @@ a {
   font-weight: 500;
 }
 
+/* The chosen width preset: the default 280 px, or the wide 360 px (the old drawer's two presets). */
+[data-nav="mobile"][data-width="360"] {
+  width: 360px;
+}
+
+/* Width control: the label, the hint, and the two preset buttons, the older drawer's fieldset. */
+.mobile-nav-width {
+  margin: 0 0 0.75rem;
+}
+
+.mobile-nav-width-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--ayk-muted-fg);
+}
+
+.mobile-nav-width-hint {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.mobile-nav-width-presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mobile-nav-width-presets button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-bg);
+  color: var(--ayk-fg);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.mobile-nav-width-presets button[aria-pressed="true"] {
+  background: var(--ayk-accent);
+  font-weight: 600;
+}
+
+.mobile-nav-eyebrow {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+[data-nav="mobile"] [data-nav-tree] {
+  margin-top: 0.5rem;
+}
+
+[data-nav="mobile"] [data-nav-tree] summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-nav="mobile"] [data-nav-tree] details ul {
+  padding-inline-start: 0.75rem;
+}
+
 [data-nav-closer] {
   position: absolute;
   top: 1rem;

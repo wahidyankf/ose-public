@@ -31,17 +31,18 @@ var templates embed.FS
 // serves them because go:embed paths must stay inside the source directory;
 // the plan's app-root assets tree keeps the TypeScript authoring sources.
 //
-//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/dist/last-updated.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
+//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/dist/last-updated.js assets/dist/mobile-nav-width.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
 var staticAssets embed.FS
 
 // staticFiles allowlists the servable scripts and styles by request name
 // and embedded path.
 var staticFiles = map[string]string{
-	"htmx.min.js":     "assets/vendor/htmx.min.js",
-	"progress.js":     "assets/dist/progress.js",
-	"copy.js":         "assets/dist/copy.js",
-	"last-updated.js": "assets/dist/last-updated.js",
-	"site.css":        "assets/css/site.css",
+	"htmx.min.js":         "assets/vendor/htmx.min.js",
+	"progress.js":         "assets/dist/progress.js",
+	"copy.js":             "assets/dist/copy.js",
+	"last-updated.js":     "assets/dist/last-updated.js",
+	"mobile-nav-width.js": "assets/dist/mobile-nav-width.js",
+	"site.css":            "assets/css/site.css",
 }
 
 // Deps wires the in-memory doubles behind the router. P2 swaps each double
@@ -247,6 +248,13 @@ type shell struct {
 	ThemeLightLabel  string
 	ThemeDarkLabel   string
 	ResizeLabel      string
+	// The phone navigation sheet: the locale's content tree, and the width control's copy.
+	NavTree         []sidebarItem
+	NavMenuLabel    string
+	NavWidthLabel   string
+	NavWidthHint    string
+	NavWidthDefault string
+	NavWidthWide    string
 }
 
 // markLabel resolves the lesson completion toggle label server-side so templates
@@ -283,12 +291,26 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 			"toggle": "Ganti tema", "light": "Terang", "dark": "Gelap", "resize": "Ubah ukuran panel",
 		}
 	}
+	// The copy of the phone navigation sheet: the old drawer's width control and its menu eyebrow.
+	nav := map[string]string{
+		"menu": "Menu", "width": "Drawer width", "default": "Default", "wide": "Wide",
+		"hint": "Widen the drawer to read long path or course titles in full",
+	}
+	if locale == "id" {
+		nav = map[string]string{
+			"menu": "Menu", "width": "Lebar drawer", "default": "Standar", "wide": "Lebar",
+			"hint": "Perlebar drawer untuk membaca judul jalur atau kursus yang panjang secara utuh",
+		}
+	}
 	return shell{
 		Lang: locale, Title: title, Description: description,
 		Canonical: s.cfg.SiteURL + canonical, Alternates: alternates,
 		OtherLocale: other, ThemeHook: true,
 		ThemeToggleLabel: labels["toggle"], ThemeLightLabel: labels["light"],
 		ThemeDarkLabel: labels["dark"], ResizeLabel: labels["resize"],
+		NavTree:      sidebarTree(s.deps.Content, s.deps.Paths, locale, ""),
+		NavMenuLabel: nav["menu"], NavWidthLabel: nav["width"], NavWidthHint: nav["hint"],
+		NavWidthDefault: nav["default"], NavWidthWide: nav["wide"],
 	}
 }
 

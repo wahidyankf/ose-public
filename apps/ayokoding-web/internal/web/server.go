@@ -31,16 +31,17 @@ var templates embed.FS
 // serves them because go:embed paths must stay inside the source directory;
 // the plan's app-root assets tree keeps the TypeScript authoring sources.
 //
-//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
+//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/dist/last-updated.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
 var staticAssets embed.FS
 
 // staticFiles allowlists the servable scripts and styles by request name
 // and embedded path.
 var staticFiles = map[string]string{
-	"htmx.min.js": "assets/vendor/htmx.min.js",
-	"progress.js": "assets/dist/progress.js",
-	"copy.js":     "assets/dist/copy.js",
-	"site.css":    "assets/css/site.css",
+	"htmx.min.js":     "assets/vendor/htmx.min.js",
+	"progress.js":     "assets/dist/progress.js",
+	"copy.js":         "assets/dist/copy.js",
+	"last-updated.js": "assets/dist/last-updated.js",
+	"site.css":        "assets/css/site.css",
 }
 
 // Deps wires the in-memory doubles behind the router. P2 swaps each double
@@ -365,7 +366,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
-		data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
+		data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
 		s.render(writer, request, "section", data)
 		return
 	}
@@ -394,7 +395,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 		"Crumbs":      crumbs,
 	}
-	data["LastUpdated"] = lastUpdatedDate(locale, node.Date)
+	data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
 	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
 }

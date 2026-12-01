@@ -44,6 +44,7 @@
   data-progress-key="ayokoding-learn-progress-v1"
 ></script>
 <script src="/assets/js/copy.js{{assetQuery `/assets/js/copy.js`}}" defer></script>
+<script src="/assets/js/last-updated.js{{assetQuery `/assets/js/last-updated.js`}}" defer></script>
 {{end}}{{define "header"}}<a class="skip-link" href="#main"
   >{{if eq .Lang "id"}}Lewati ke konten{{else}}Skip to content{{end}}</a
 >
@@ -544,4 +545,9 @@
     </p>
   </div>
 </footer>
+{{end}}{{define "last-updated"}}
+<p class="last-updated">
+  {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}}
+  <time datetime="{{.LastUpdatedInstant}}" data-last-updated>{{.LastUpdated}}</time>
+</p>
 {{end}}

@@ -13,11 +13,7 @@
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
-            {{if .LastUpdated}}
-            <p class="last-updated">
-              {{if eq .Shell.Lang "id"}}Terakhir diperbarui{{else}}Last updated{{end}} {{.LastUpdated}}
-            </p>
-            {{end}} {{if .Cards}}
+            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .Cards}}
             <ul class="cards" data-content-tree>
               {{range .Cards}}
               <li>{{template "card" .}}</li>

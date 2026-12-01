@@ -1,35 +1,41 @@
 {{define "catalog"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook>
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1" class="catalog-main">
-      <article class="catalog">
-        <h1>{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</h1>
-        <p class="catalog-intro">{{.Summary}}</p>
-        <nav aria-label="{{.JumpLabel}}" class="catalog-jump">
-          <ul>
+    <main id="main" tabindex="-1" class="content-main catalog-main">
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <article class="catalog">
+            {{template "breadcrumb" .Crumbs}}
+            <h1>{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</h1>
+            <p class="catalog-intro">{{.Summary}}</p>
+            <nav aria-label="{{.JumpLabel}}" class="catalog-jump">
+              <ul>
+                {{range .Groups}}
+                <li><a href="#{{.ID}}">{{.Label}} ({{len .Courses}})</a></li>
+                {{end}}
+              </ul>
+            </nav>
             {{range .Groups}}
-            <li><a href="#{{.ID}}">{{.Label}} ({{len .Courses}})</a></li>
+            <section data-category="{{.ID}}" aria-labelledby="{{.ID}}" class="catalog-section">
+              <h2 id="{{.ID}}">{{.Label}} <span class="catalog-count">({{len .Courses}})</span></h2>
+              {{if .Blurb}}
+              <p class="catalog-blurb">{{.Blurb}}</p>
+              {{end}}
+              <ul class="card-grid">
+                {{range .Courses}}
+                <li data-course="{{.ID}}">{{template "catalog-card" .}}</li>
+                {{end}}
+              </ul>
+            </section>
             {{end}}
-          </ul>
-        </nav>
-        {{range .Groups}}
-        <section data-category="{{.ID}}" aria-labelledby="{{.ID}}" class="catalog-section">
-          <h2 id="{{.ID}}">{{.Label}} <span class="catalog-count">({{len .Courses}})</span></h2>
-          {{if .Blurb}}
-          <p class="catalog-blurb">{{.Blurb}}</p>
-          {{end}}
-          <ul class="card-grid">
-            {{range .Courses}}
-            <li data-course="{{.ID}}">{{template "catalog-card" .}}</li>
-            {{end}}
-          </ul>
-        </section>
-        {{end}}
-      </article>
+          </article>
+        </div>
+      </div>
     </main>
     {{template "footer" .Shell}}
   </body>

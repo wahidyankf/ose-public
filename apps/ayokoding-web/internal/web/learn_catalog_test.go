@@ -45,6 +45,8 @@ func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 	for _, want := range []string{
 		"3 courses in 3 categories.",
 		`aria-label="Course categories"`,
+		`data-sidebar-nav`,
+		`aria-label="Breadcrumb"`,
 		`data-category="programming-languages"`,
 		"Programming languages",
 		"Short primers that make you productive in one language.",

@@ -610,11 +610,18 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 	if locale == "id" {
 		jumpLabel = "Kategori kursus"
 	}
+	node, ok := s.deps.Content.Lookup(locale, "learn/courses")
+	if !ok {
+		node = content.Page{Path: "learn/courses", Slug: "courses"}
+	}
+	page := s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses")
 	data := map[string]any{
-		"Shell":     s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses"),
+		"Shell":     page,
 		"Groups":    groups,
 		"Summary":   summary,
 		"JumpLabel": jumpLabel,
+		"Sidebar":   sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":    breadcrumbTrail(locale, "learn/courses"),
 	}
 	s.render(writer, request, "catalog", data)
 }

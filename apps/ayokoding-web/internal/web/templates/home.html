@@ -11,13 +11,14 @@
           <h1>{{.Copy.HeroHeading}}</h1>
           <p class="landing-intro">{{.Copy.HeroIntro}}</p>
           {{if .Paths}}
-          <section class="landing-paths" aria-labelledby="landing-paths-heading">
-            <h2 id="landing-paths-heading">{{.Copy.PathsHeading}}</h2>
+          <div class="landing-paths">
+            <p class="landing-paths-label">{{.Copy.PathsHeading}}</p>
             <ul class="landing-path-grid">
               {{range .Paths}}
               <li data-landing-path="{{.Slug}}">
                 <a class="card landing-path-card" href="{{.Card.Href}}">
-                  <span class="card-title">{{.Card.Title}}</span>
+                  <span class="landing-hue-bar" data-hue-bar="{{.Hue}}" aria-hidden="true"></span>
+                  <h3 class="card-title">{{.Card.Title}}</h3>
                   <span class="card-description">{{.Card.Description}}</span>
                   <span class="card-badge">{{.Card.Meta}}</span>
                   <span class="card-action">{{.Card.Action}} →</span>
@@ -25,7 +26,7 @@
               </li>
               {{end}}
             </ul>
-          </section>
+          </div>
           {{end}}
           <div class="landing-links">
             <a class="landing-link-learn" href="/{{.Shell.Lang}}/learn/paths">{{.Copy.PathsCompare}} →</a>
@@ -39,7 +40,12 @@
           <h2 id="landing-explore-heading">{{.Copy.ExploreHeading}}</h2>
           <ul class="cards entry-cards" data-landing-sections>
             {{range .Sections}}
-            <li data-landing-section="{{.Slug}}">{{template "card" .Card}}</li>
+            <li data-landing-section="{{.Slug}}">
+              <a class="card" href="{{.Card.Href}}"
+                ><h3 class="card-title">{{.Card.Title}}</h3>
+                {{if .Card.Description}}<span class="card-description">{{.Card.Description}}</span>{{end}}</a
+              >
+            </li>
             {{end}}
           </ul>
         </div>

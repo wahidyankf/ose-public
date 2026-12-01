@@ -61,6 +61,13 @@
   --ayk-prose-td-border: oklch(92.2% 0 0);
   /* shadow-lg (ayokoding.css @theme) */
   --ayk-shadow-lg: 0 12px 24px -6px oklch(20% 0.02 75 / 0.12), 0 4px 8px -4px oklch(20% 0.02 75 / 0.08);
+  /* The six accent hues (libs/web-ui-token/src/ayokoding.css, light values): the path cards' hue bars use them. */
+  --hue-terracotta: oklch(65% 0.16 30);
+  --hue-honey: oklch(76% 0.15 75);
+  --hue-sage: oklch(70% 0.1 150);
+  --hue-teal: oklch(66% 0.1 200);
+  --hue-sky: oklch(68% 0.11 230);
+  --hue-plum: oklch(60% 0.12 305);
   /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, light values) */
   --hue-honey-ink: oklch(44% 0.12 75);
   --hue-sky-ink: oklch(39% 0.1 230);
@@ -91,6 +98,13 @@
   --ayk-prose-pre-code: oklch(87% 0 0);
   --ayk-prose-th-border: oklch(43.9% 0 0);
   --ayk-prose-td-border: oklch(37.1% 0 0);
+  /* The six accent hues, dark values (libs/web-ui-token/src/ayokoding.css). */
+  --hue-terracotta: oklch(70% 0.18 30);
+  --hue-honey: oklch(82% 0.17 75);
+  --hue-sage: oklch(74% 0.12 150);
+  --hue-teal: oklch(70% 0.12 200);
+  --hue-sky: oklch(72% 0.13 230);
+  --hue-plum: oklch(66% 0.14 305);
   /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, dark values) */
   --hue-honey-ink: oklch(90% 0.14 75);
   --hue-sky-ink: oklch(86% 0.12 230);
@@ -2776,7 +2790,7 @@ article.article-body .ayk-sr-only {
   margin-top: 2rem;
 }
 
-.landing-paths h2 {
+.landing-paths-label {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -2804,6 +2818,40 @@ article.article-body .ayk-sr-only {
 .landing-path-grid > li {
   min-width: 0;
   margin: 0;
+}
+
+/* The path card's hue bar: the old card's accent stripe. It is decorative; the path name carries the meaning. */
+.landing-path-grid .landing-path-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-hue-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.25rem;
+  background: var(--ayk-muted);
+}
+
+.landing-hue-bar[data-hue-bar="honey"] {
+  background: var(--hue-honey);
+}
+
+.landing-hue-bar[data-hue-bar="teal"] {
+  background: var(--hue-teal);
+}
+
+.landing-hue-bar[data-hue-bar="sage"] {
+  background: var(--hue-sage);
+}
+
+.landing-hue-bar[data-hue-bar="terracotta"] {
+  background: var(--hue-terracotta);
+}
+
+.landing-hue-bar[data-hue-bar="plum"] {
+  background: var(--hue-plum);
 }
 
 .landing-path-grid .card-description {

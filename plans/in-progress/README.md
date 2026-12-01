@@ -16,8 +16,8 @@ execution checklist.
 - [AyoKoding Web](./ayokoding-app-web/README.md) — full feature, URL, and visual parity of `apps/ayokoding-web` (Go,
   server-rendered HTML, htmx) with `apps/ayokoding-www`, on the real content corpus, proved by a parity crawler and a
   design-parity harness. The existing Next.js app remains on port 3101; the Go app uses 3102, with one e2e port, 3191,
-  run serially. Phases 0 to 2 are merged; the 2026-11-28 amendment adds Phases 3 to 7. The Podman migration it followed
-  is archived. It consumes the Learn Revamp plans' content read-only.
+  run serially. Phases 0 to 5 and the first five Phase 6 units are merged; the 2026-11-28 amendment adds Phases 3 to 7, and
+  the 2026-12-01 Phase 6 gate review adds four fix units. The Podman migration it followed is archived. It consumes the Learn Revamp plans' content read-only.
 
 ### AyoKoding Learn Revamp series
 

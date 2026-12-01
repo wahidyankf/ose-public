@@ -49,6 +49,7 @@
               {{end}}
             </header>
             <h2>{{if eq .Shell.Lang "id"}}Isi kursus{{else}}Course contents{{end}}</h2>
+            <div class="prose-body">{{.Body}}</div>
             <section
               data-course-progress
               data-course="{{.Course.ID}}"

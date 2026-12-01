@@ -582,6 +582,7 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Header":        s.courseHeaderFor(locale, course, lessons, pathID, pathActive),
 		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
+		"Body":          template.HTML(node.BodyHTML),
 	}
 	s.render(writer, request, "course", data)
 }

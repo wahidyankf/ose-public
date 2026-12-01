@@ -400,6 +400,8 @@ func TestDecodeCalculatorURLVectors(t *testing.T) {
 			SchoolType: vector.State.SchoolType,
 			Area:       vector.State.Area,
 			Gross:      vector.State.Gross,
+			// No shared vector sets a sort, so every decoded state takes the default order.
+			Sort: "desc",
 			MinRole: calculator.MinRoleInputs{
 				BaselineSource:  vector.State.MinRole.BaselineSource,
 				TargetRaw:       vector.State.MinRole.TargetRaw,

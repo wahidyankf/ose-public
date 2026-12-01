@@ -1,0 +1,177 @@
+command: E2E path scenario on the pre-GREEN app files
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js
+
+
+  internal/web/assets/dist/progress.js  9.5kb
+
+⚡ Done in 8ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+
+
+ NX   Successfully ran target build:assets for project ayokoding-web
+
+Nx read the output from the cache instead of running the command for 1 out of 1 tasks.
+
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js
+
+
+  internal/web/assets/dist/progress.js  9.5kb
+
+⚡ Done in 8ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+Nx read the output from the cache instead of running the command for 1 out of 2 tasks.
+
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus (15.1s)
+  ✘  2 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus (15.2s)
+  ✘  3 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus (15.1s)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus › Then the start card counts the core courses the reader has finished 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.textContent: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-phase] li[data-course]').first().locator('[data-course-status]')
+
+
+       at tests/e2e/steps/progress.steps.ts:135
+
+      133 |   let done = 0;
+      134 |   for (let index = 0; index < total; index += 1) {
+    > 135 |     if ((await rows.nth(index).locator("[data-course-status]").textContent())?.trim() === "Done") done += 1;
+          |                                                                ^
+      136 |   }
+      137 |   await expect(page.locator("[data-path-progress]")).toHaveText(`${done} of ${total} core courses done`);
+      138 | });
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:135:64)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:89:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus › Then the start card counts the core courses the reader has finished 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.textContent: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-phase] li[data-course]').first().locator('[data-course-status]')
+
+
+       at tests/e2e/steps/progress.steps.ts:135
+
+      133 |   let done = 0;
+      134 |   for (let index = 0; index < total; index += 1) {
+    > 135 |     if ((await rows.nth(index).locator("[data-course-status]").textContent())?.trim() === "Done") done += 1;
+          |                                                                ^
+      136 |   }
+      137 |   await expect(page.locator("[data-path-progress]")).toHaveText(`${done} of ${total} core courses done`);
+      138 | });
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:135:64)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:89:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus › Then the start card counts the core courses the reader has finished 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.textContent: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-phase] li[data-course]').first().locator('[data-course-status]')
+
+
+       at tests/e2e/steps/progress.steps.ts:135
+
+      133 |   let done = 0;
+      134 |   for (let index = 0; index < total; index += 1) {
+    > 135 |     if ((await rows.nth(index).locator("[data-course-status]").textContent())?.trim() === "Done") done += 1;
+          |                                                                ^
+      136 |   }
+      137 |   await expect(page.locator("[data-path-progress]")).toHaveText(`${done} of ${total} core courses done`);
+      138 | });
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:135:64)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:89:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-41795-he-reader-s-stored-progress-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:86:7 › Browser learning progress › A path landing shows the reader's stored progress @real-corpus 
+exit=1

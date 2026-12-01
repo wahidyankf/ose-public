@@ -1,0 +1,32 @@
+command: npm exec nx -- run ayokoding-web:test:unit:browser
+
+> nx run ayokoding-web:"test:unit:browser"
+
+> vitest run --coverage
+
+
+ RUN  v4.1.0 <repository-path>/apps/ayokoding-web
+      Coverage enabled with v8
+
+
+ Test Files  4 passed (4)
+      Tests  94 passed (94)
+   Start at  23:23:40
+   Duration  593ms (transform 78ms, setup 0ms, import 116ms, tests 138ms, environment 956ms)
+
+ % Coverage report from v8
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   99.54 |    99.24 |   99.15 |     100 |                   
+ copy.ts         |     100 |      100 |     100 |     100 |                   
+ last-updated.ts |     100 |      100 |     100 |     100 |                   
+ progress.ts     |   99.52 |     99.2 |   99.12 |     100 | 811,868           
+-----------------|---------|----------|---------|---------|-------------------
+
+
+
+ NX   Successfully ran target test:unit:browser for project ayokoding-web
+
+
+exit=0

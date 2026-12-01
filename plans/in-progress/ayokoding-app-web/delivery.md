@@ -1355,8 +1355,10 @@ links, and the search dialog match. **Proof:** the report shows these classes be
   - Note: commit `503ecfc56` (`learn_course.go`, the course template in the section frame, the header CSS, and the handler; unit RED and GREEN in `evidence/P6-Learn/unit-red-course.raw.txt` and `unit-green-course.raw.txt`). The existing course landing tests (lesson hooks, prerequisites, legacy) still pass.
 - [x] [AI] Rerun the harness for the course landing class; save the result to `evidence/P6-Learn/course-diff.md` and the residual rows to the exceptions file.
   - Note: `evidence/P6-Learn/green-course-run.raw.txt` (145 passed, EXIT=0) and `green-course-report.md`. All six rows are below RED, but none is at the noise floor. Residual rows: `P6L-03`, owner decision pending.
-- [ ] [AI] GREEN (paths hub and path category): update the path hub and category templates.
-- [ ] [AI] Rerun the harness for the paths hub and path category classes; save the result to `evidence/P6-Learn/paths-diff.md` and the residual rows to the exceptions file.
+- [x] [AI] GREEN (paths hub and path category): update the path hub and category templates.
+  - Note: commit `61bba48f2` (`learn_paths.go`, `paths.html` with the hub and category sections, the path template without the old hub branch, the CSS, and the handler dispatch; unit RED and GREEN in `evidence/P6-Learn/unit-red-paths.raw.txt` and `unit-green-paths.raw.txt`). The three existing hub and category tests still pass.
+- [x] [AI] Rerun the harness for the paths hub and path category classes; save the result to `evidence/P6-Learn/paths-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Learn/green-paths-run.raw.txt` (145 passed, EXIT=0) and `green-paths-report.md`. All twelve rows are below RED, but none is at the noise floor. Residual rows: `P6L-04` (hub) and `P6L-05` (careers category), owner decision pending.
 - [ ] [AI] GREEN (arc landing and path landing): update the arc and path landing templates.
 - [ ] [AI] Rerun the harness for the arc landing and path landing classes; save the result to `evidence/P6-Learn/landing-diff.md` and the residual rows to the exceptions file.
 - [ ] [AI] REFACTOR: remove duplicate rules; rerun.

@@ -1351,8 +1351,10 @@ links, and the search dialog match. **Proof:** the report shows these classes be
   - Note: commit `ba25c6c42` (`learn_catalog.go`, the catalog template, CSS, and the handler; unit RED and GREEN in `evidence/P6-Learn/unit-red-catalog.raw.txt` and `unit-green-catalog.raw.txt`). The existing `TestCatalogGroupsCourses` contract (course metadata with the stated effort) is kept by falling back to the stated effort when there is no hours estimate.
 - [x] [AI] Rerun the harness for the course catalog class; save the result to `evidence/P6-Learn/catalog-diff.md` and the residual rows to the exceptions file.
   - Note: `evidence/P6-Learn/green-catalog-run.raw.txt` (145 passed, EXIT=0) and `green-catalog-report.md`. Four of six rows are above RED (375 and 768, light and dark); the 1280 rows are below RED. The class does not meet the at-or-below-RED rule. Residual rows: `P6L-02`, owner decision pending. The catalog is not finished; the GREEN is a partial result that the owner must review.
-- [ ] [AI] GREEN (course landing): update the course landing template.
-- [ ] [AI] Rerun the harness for the course landing class; save the result to `evidence/P6-Learn/course-diff.md` and the residual rows to the exceptions file.
+- [x] [AI] GREEN (course landing): update the course landing template.
+  - Note: commit `503ecfc56` (`learn_course.go`, the course template in the section frame, the header CSS, and the handler; unit RED and GREEN in `evidence/P6-Learn/unit-red-course.raw.txt` and `unit-green-course.raw.txt`). The existing course landing tests (lesson hooks, prerequisites, legacy) still pass.
+- [x] [AI] Rerun the harness for the course landing class; save the result to `evidence/P6-Learn/course-diff.md` and the residual rows to the exceptions file.
+  - Note: `evidence/P6-Learn/green-course-run.raw.txt` (145 passed, EXIT=0) and `green-course-report.md`. All six rows are below RED, but none is at the noise floor. Residual rows: `P6L-03`, owner decision pending.
 - [ ] [AI] GREEN (paths hub and path category): update the path hub and category templates.
 - [ ] [AI] Rerun the harness for the paths hub and path category classes; save the result to `evidence/P6-Learn/paths-diff.md` and the residual rows to the exceptions file.
 - [ ] [AI] GREEN (arc landing and path landing): update the arc and path landing templates.

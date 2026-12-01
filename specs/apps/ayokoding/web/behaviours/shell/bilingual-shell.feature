@@ -68,3 +68,26 @@ Feature: Bilingual accessible shell
   Scenario: The closed mobile navigation panel and its overlay stay hidden on phones
     When a reader opens a representative course page at "375" pixels wide
     Then the mobile navigation panel and its overlay are closed
+
+  # Behaviour: AYB-068
+  Scenario: The language menu lists both languages and opens the chosen one
+    Given a reader is on the English browse page with a query string
+    When the reader opens the language menu
+    Then the language menu lists English and Indonesia
+    And the current language is marked in the language menu
+    When the reader chooses Indonesia
+    Then the Indonesian browse page with the same query string opens
+
+  # Behaviour: AYB-069
+  Scenario: The phone navigation sheet lists the primary links and the content tree
+    Given a reader is on a course page at "375" pixels wide
+    When the reader opens the navigation sheet
+    Then the navigation sheet lists the primary links
+    And the navigation sheet lists the content tree of the locale
+
+  # Behaviour: AYB-070
+  Scenario: The phone navigation sheet remembers the reader's width choice
+    Given a reader has chosen the wide navigation sheet
+    When the reader opens the page again
+    Then the navigation sheet is wide
+    And the navigation sheet offers the default and the wide widths

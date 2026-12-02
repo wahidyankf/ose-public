@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
 import { type ClipBox, cropClip } from "./parity-crop.ts";
 import { oldSitePort } from "./parity-ports.ts";
-import { readStructure } from "./parity-structure.ts";
+import { readStructure, type Structure } from "./parity-structure.ts";
 
 const run = promisify(execFile);
 

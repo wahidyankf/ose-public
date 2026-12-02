@@ -1,0 +1,7 @@
+# C3 RED, figures, Integration godog (tests/bdd-integration, at 6a1de351d)
+
+Source: the full RED log of this unit, excerpted for this scenario group. Exit of the run: 1 (RED).
+
+  Scenario: Calculator costs, savings, and minimum qualifying role match the published reference results # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:11
+    Then the displayed costs, savings, annual gross, total compensation, percent of net, and minimum qualifying role match that vector # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:14
+      Error: step assertion failed: body misses "60,000 USD" (body "<!doctype html>\n<html lang=\"en\" data-theme-hook>\n  <head>\n    <meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<title>Cost Calculator</title>\n<meta name=\"description\" content=\"Living costs\" />\n<link rel=\"canonical\" href=\"https://www.ayokoding.com/en/too")

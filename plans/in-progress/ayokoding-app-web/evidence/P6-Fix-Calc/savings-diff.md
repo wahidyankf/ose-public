@@ -1,20 +1,19 @@
-# P6-Fix-Calc: savings tab (GREEN harness run, tolerance 1, unmasked)
+# P6-Fix-Calc: savings tab (closing run, refactor tree, unmasked)
 
-Source: `green-calc-report.md`, run `green-calc-run.raw.txt` (48 cells, 2.8 min).
+Source: `final-report.md`, run `final-run.raw.txt` (48 cells across the four calculator classes). Heights are
+the rendered page heights in CSS pixels; the difference is new against old.
 
-| Class                  | Locale | Route                                                      | Width | Theme | Old status | New status | Pixel ratio | Regions | Heights                 | Structure                                                                       | New heading problems |
-| ---------------------- | ------ | ---------------------------------------------------------- | ----: | ----- | ---------: | ---------: | ----------: | ------: | ----------------------- | ------------------------------------------------------------------------------- | -------------------- |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | light |        200 |        200 |    0.509861 |    5571 | 375x10021 and 375x11081 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | dark  |        200 |        200 |    0.420916 |    6359 | 375x10021 and 375x11081 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | light |        200 |        200 |    0.282759 |    1776 | 768x2282 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | dark  |        200 |        200 |    0.281538 |    1817 | 768x2282 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | light |        200 |        200 |    0.270404 |    3551 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | dark  |        200 |        200 |    0.273529 |    3616 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | light |        200 |        200 |    0.512904 |    5864 | 375x10569 and 375x11481 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | dark  |        200 |        200 |    0.422981 |    6770 | 375x10569 and 375x11481 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | light |        200 |        200 |    0.308712 |    2149 | 768x2226 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | dark  |        200 |        200 |    0.307394 |    2202 | 768x2226 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | light |        200 |        200 |    0.269139 |    3685 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | dark  |        200 |        200 |    0.272909 |    3734 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-
-Result: every row differs (pixel ratio above 0, heights differ, landmark count 6 against 7). The masked run needs the D27 mask mode, which is not on this checkout yet, so no masked row is measured here.
+| Locale | Route | Width | Theme | Old status | New status | Pixel ratio | Old height | New height | Height diff | Structure |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| en | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 | 375 | light | 200 | 200 | 0.396755 | 10021 | 10006 | -0.15% | landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) |
+| en | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 | 375 | dark | 200 | 200 | 0.343369 | 10021 | 10006 | -0.15% | landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) |
+| en | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 | 768 | light | 200 | 200 | 0.195241 | 2282 | 2280 | -0.09% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| en | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 | 768 | dark | 200 | 200 | 0.175978 | 2282 | 2280 | -0.09% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| en | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 | 1280 | light | 200 | 200 | 0.176651 | 2134 | 2137 | +0.14% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| en | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 | 1280 | dark | 200 | 200 | 0.165090 | 2134 | 2137 | +0.14% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| id | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 | 375 | light | 200 | 200 | 0.404987 | 10569 | 10554 | -0.14% | landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) |
+| id | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 | 375 | dark | 200 | 200 | 0.350395 | 10569 | 10554 | -0.14% | landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) |
+| id | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 | 768 | light | 200 | 200 | 0.200505 | 2226 | 2224 | -0.09% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| id | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 | 768 | dark | 200 | 200 | 0.183130 | 2226 | 2224 | -0.09% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| id | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 | 1280 | light | 200 | 200 | 0.173246 | 2134 | 2137 | +0.14% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |
+| id | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 | 1280 | dark | 200 | 200 | 0.162888 | 2134 | 2137 | +0.14% | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) |

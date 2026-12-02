@@ -1,0 +1,108 @@
+# C3 RED, sort, real-corpus E2E (chromium, firefox, webkit, at 6a1de351d)
+
+Source: the full RED log of this unit, excerpted for this scenario group. Exit of the run: 1 (RED).
+
+  2) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction › When the reader activates the savings sort control 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-sort-toggle]').first()
+
+
+       at tests/e2e/steps/tools.steps.ts:286
+
+      284 |
+      285 | When("the reader activates the savings sort control", async ({ page }) => {
+    > 286 |   await page.locator("[data-sort-toggle]").first().click();
+          |                                                    ^
+      287 |   await expect(page.locator('[aria-sort="ascending"]').first()).toBeVisible();
+      288 |   await refreshBody(page);
+      289 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:286:52)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:47:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction › When the reader activates the savings sort control 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-sort-toggle]').first()
+
+
+       at tests/e2e/steps/tools.steps.ts:286
+
+      284 |
+      285 | When("the reader activates the savings sort control", async ({ page }) => {
+    > 286 |   await page.locator("[data-sort-toggle]").first().click();
+          |                                                    ^
+      287 |   await expect(page.locator('[aria-sort="ascending"]').first()).toBeVisible();
+      288 |   await refreshBody(page);
+      289 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:286:52)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:47:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction › When the reader activates the savings sort control 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-sort-toggle]').first()
+
+
+       at tests/e2e/steps/tools.steps.ts:286
+
+      284 |
+      285 | When("the reader activates the savings sort control", async ({ page }) => {
+    > 286 |   await page.locator("[data-sort-toggle]").first().click();
+          |                                                    ^
+      287 |   await expect(page.locator('[aria-sort="ascending"]').first()).toBeVisible();
+      288 |   await refreshBody(page);
+      289 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:286:52)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:47:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a57ea--sorted-in-either-direction-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────

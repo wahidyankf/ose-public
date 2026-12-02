@@ -1,20 +1,19 @@
-# P6-Fix-Calc: filters (region and country) (GREEN harness run, tolerance 1, unmasked)
+# P6-Fix-Calc: filters (region asean, country sg) (closing run, refactor tree, unmasked)
 
-Source: `green-calc-report.md`, run `green-calc-run.raw.txt` (48 cells, 2.8 min).
+Source: `final-report.md`, run `final-run.raw.txt` (48 cells across the four calculator classes). Heights are
+the rendered page heights in CSS pixels; the difference is new against old.
 
-| Class              | Locale | Route                                                       | Width | Theme | Old status | New status | Pixel ratio | Regions | Heights                | Structure                                                                      | New heading problems |
-| ------------------ | ------ | ----------------------------------------------------------- | ----: | ----- | ---------: | ---------: | ----------: | ------: | ---------------------- | ------------------------------------------------------------------------------ | -------------------- |
-| calculator filters | en     | /en/tools/cost-of-living-calculator?region=asean&country=sg |   375 | light |        200 |        200 |    0.655399 |     333 | 375x1626 and 375x2130  | landmarks differ (old 7 entries, new 6); focus differ (old 33 entries, new 30) | none                 |
-| calculator filters | en     | /en/tools/cost-of-living-calculator?region=asean&country=sg |   375 | dark  |        200 |        200 |    0.429572 |     781 | 375x1626 and 375x2130  | landmarks differ (old 7 entries, new 6); focus differ (old 33 entries, new 30) | none                 |
-| calculator filters | en     | /en/tools/cost-of-living-calculator?region=asean&country=sg |   768 | light |        200 |        200 |    0.403037 |     879 | 768x1040 and 768x1367  | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | en     | /en/tools/cost-of-living-calculator?region=asean&country=sg |   768 | dark  |        200 |        200 |    0.376738 |     957 | 768x1040 and 768x1367  | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | en     | /en/tools/cost-of-living-calculator?region=asean&country=sg |  1280 | light |        200 |        200 |    0.368692 |     931 | 1280x949 and 1280x1230 | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | en     | /en/tools/cost-of-living-calculator?region=asean&country=sg |  1280 | dark  |        200 |        200 |    0.349489 |    1022 | 1280x949 and 1280x1230 | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | id     | /id/tools/cost-of-living-calculator?region=asean&country=sg |   375 | light |        200 |        200 |    0.680147 |     387 | 375x1554 and 375x2134  | landmarks differ (old 7 entries, new 6); focus differ (old 33 entries, new 30) | none                 |
-| calculator filters | id     | /id/tools/cost-of-living-calculator?region=asean&country=sg |   375 | dark  |        200 |        200 |    0.467565 |     846 | 375x1554 and 375x2134  | landmarks differ (old 7 entries, new 6); focus differ (old 33 entries, new 30) | none                 |
-| calculator filters | id     | /id/tools/cost-of-living-calculator?region=asean&country=sg |   768 | light |        200 |        200 |    0.408368 |     910 | 768x1040 and 768x1367  | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | id     | /id/tools/cost-of-living-calculator?region=asean&country=sg |   768 | dark  |        200 |        200 |    0.382304 |     984 | 768x1040 and 768x1367  | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | id     | /id/tools/cost-of-living-calculator?region=asean&country=sg |  1280 | light |        200 |        200 |    0.371968 |     973 | 1280x949 and 1280x1230 | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-| calculator filters | id     | /id/tools/cost-of-living-calculator?region=asean&country=sg |  1280 | dark  |        200 |        200 |    0.352506 |    1048 | 1280x949 and 1280x1230 | landmarks differ (old 7 entries, new 6); focus differ (old 34 entries, new 31) | none                 |
-
-Result: every row differs (pixel ratio above 0, heights differ, landmark count 6 against 7). The masked run needs the D27 mask mode, which is not on this checkout yet, so no masked row is measured here.
+| Locale | Route | Width | Theme | Old status | New status | Pixel ratio | Old height | New height | Height diff | Structure |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| en | /en/tools/cost-of-living-calculator?region=asean&country=sg | 375 | light | 200 | 200 | 0.217771 | 1626 | 1637 | +0.68% | landmarks differ (old 6 entries, new 6); focus differ (old 33 entries, new 32) |
+| en | /en/tools/cost-of-living-calculator?region=asean&country=sg | 375 | dark | 200 | 200 | 0.136852 | 1626 | 1637 | +0.68% | landmarks differ (old 6 entries, new 6); focus differ (old 33 entries, new 32) |
+| en | /en/tools/cost-of-living-calculator?region=asean&country=sg | 768 | light | 200 | 200 | 0.149414 | 1040 | 1043 | +0.29% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| en | /en/tools/cost-of-living-calculator?region=asean&country=sg | 768 | dark | 200 | 200 | 0.108350 | 1040 | 1043 | +0.29% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| en | /en/tools/cost-of-living-calculator?region=asean&country=sg | 1280 | light | 200 | 200 | 0.125321 | 949 | 953 | +0.42% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| en | /en/tools/cost-of-living-calculator?region=asean&country=sg | 1280 | dark | 200 | 200 | 0.098627 | 949 | 953 | +0.42% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| id | /id/tools/cost-of-living-calculator?region=asean&country=sg | 375 | light | 200 | 200 | 0.220664 | 1554 | 1565 | +0.71% | landmarks differ (old 6 entries, new 6); focus differ (old 33 entries, new 32) |
+| id | /id/tools/cost-of-living-calculator?region=asean&country=sg | 375 | dark | 200 | 200 | 0.140928 | 1554 | 1565 | +0.71% | landmarks differ (old 6 entries, new 6); focus differ (old 33 entries, new 32) |
+| id | /id/tools/cost-of-living-calculator?region=asean&country=sg | 768 | light | 200 | 200 | 0.150429 | 1040 | 1043 | +0.29% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| id | /id/tools/cost-of-living-calculator?region=asean&country=sg | 768 | dark | 200 | 200 | 0.110139 | 1040 | 1043 | +0.29% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| id | /id/tools/cost-of-living-calculator?region=asean&country=sg | 1280 | light | 200 | 200 | 0.125935 | 949 | 953 | +0.42% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |
+| id | /id/tools/cost-of-living-calculator?region=asean&country=sg | 1280 | dark | 200 | 200 | 0.099788 | 949 | 953 | +0.42% | landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) |

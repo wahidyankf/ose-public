@@ -273,42 +273,88 @@ The calculator rows of this unit stay open. The GREEN harness run (unmasked, tol
 | P6P-12 | open   | Filters (region asean, country sg), 12 cells: pixel ratio 0.349489 to 0.680147; heights 375: 1554 against 2134 and 1626 against 2130; 768: 1040 against 1367; 1280: 949 against 1230.                                        | Region clear and advisory ported after the browser trigger fix (`82e9ad61a`). The region scenarios pass in Unit, Integration, and E2E (30 of 30). The pixel difference is not isolated.                                                                                                |
 | P6G-02 | open   | Default cost tab, 12 cells: pixel ratio 0.285125 to 0.506096; heights (old against new) 12460 against 13172 at 375 (en), 2206 against 2507 at 768, 2110 against 3148 at 1280. Landmarks 6 against 7.                         | Card headers changed from header to div (31 landmarks removed, 37 to 6). The remaining landmark gap is the old page's second main, which is an owner decision (`evidence/P6-Fix-Calc/p6g02-regions.md`). The new page is still taller; the block that adds the height is not isolated. |
 
-## P6-Fix-Calc closing run (final tree, rows stay open)
+## P6-Fix-Calc closing run (refactor tree, rows stay open)
 
-Closing run on the final tree: 48 cells unmasked (`evidence/P6-Fix-Calc/final-report.md`, log `final-run.raw.txt`) and 48 cells masked with `DESIGN_PARITY_MASK=accepted` (`final-masked-report.md`, log `final-masked-run.raw.txt`). Both runs pass as tests (48 of 48, EXIT=0). The D32 height bar (within 1 percent) and the RED pixel-ratio check are not met on every class, so no row closes.
+Closing run on the refactor tree: 48 cells unmasked (`evidence/P6-Fix-Calc/final-report.md`, log `final-run.raw.txt`) and
+48 cells masked with `DESIGN_PARITY_MASK=accepted` (`final-masked-report.md`, log `final-masked-run.raw.txt`). The masked
+and unmasked pixel ratios agree within 0.001 on every cell. Every cell's pixel ratio is below its RED ratio. Landmark
+counts are equal on all 48 cells (the D33 amendment) and heading outlines are equal on all 48. Per-cell D32 verdicts are in
+`evidence/P6-Fix-Calc/closing-d32.md`; per-tab tables are `savings-diff.md`, `filters-diff.md`, `minrole-diff.md`, and
+`cost-diff.md`.
 
-| Tab          | Locale | Width | Old height | New height | Height difference | Pixel ratio range (new) | Cells above RED ratio |
-| ------------ | ------ | ----: | ---------: | ---------: | ----------------: | ----------------------- | --------------------- |
-| cost         | en     |   375 |      12460 |      13106 |            5.18 % | 0.397 to 0.484          | none                  |
-| cost         | en     |   768 |       2206 |       2379 |            7.84 % | 0.256 to 0.277          | none                  |
-| cost         | en     |  1280 |       2110 |       2269 |            7.54 % | 0.267 to 0.281          | none                  |
-| cost         | id     |   375 |      12378 |      12999 |            5.02 % | 0.401 to 0.486          | dark                  |
-| cost         | id     |   768 |       2150 |       2379 |           10.65 % | 0.291 to 0.312          | none                  |
-| cost         | id     |  1280 |       2110 |       2269 |            7.54 % | 0.271 to 0.284          | none                  |
-| filters      | en     |   375 |       1626 |       2036 |           25.22 % | 0.409 to 0.634          | light                 |
-| filters      | en     |   768 |       1040 |       1269 |           22.02 % | 0.352 to 0.389          | none                  |
-| filters      | en     |  1280 |        949 |       1099 |           15.81 % | 0.292 to 0.317          | none                  |
-| filters      | id     |   375 |       1554 |       2016 |           29.73 % | 0.446 to 0.681          | light                 |
-| filters      | id     |   768 |       1040 |       1269 |           22.02 % | 0.358 to 0.395          | none                  |
-| filters      | id     |  1280 |        949 |       1099 |           15.81 % | 0.296 to 0.321          | none                  |
-| minimum role | en     |   375 |      55171 |      58823 |            6.62 % | 0.553 to 0.658          | dark, light           |
-| minimum role | en     |   768 |      20034 |      20099 |            0.32 % | 0.181 to 0.185          | none                  |
-| minimum role | en     |  1280 |      19870 |      19867 |           -0.02 % | 0.173 to 0.175          | none                  |
-| minimum role | id     |   375 |      55135 |      58845 |            6.73 % | 0.551 to 0.647          | none                  |
-| minimum role | id     |   768 |      19978 |      20123 |            0.73 % | 0.190 to 0.193          | none                  |
-| minimum role | id     |  1280 |      19890 |      19867 |           -0.12 % | 0.175 to 0.177          | none                  |
-| savings      | en     |   375 |      10021 |      10985 |            9.62 % | 0.426 to 0.518          | dark                  |
-| savings      | en     |   768 |       2282 |       2395 |            4.95 % | 0.248 to 0.254          | none                  |
-| savings      | en     |  1280 |       2134 |       2228 |             4.4 % | 0.219 to 0.220          | none                  |
-| savings      | id     |   375 |      10569 |      11385 |            7.72 % | 0.415 to 0.502          | dark, light           |
-| savings      | id     |   768 |       2226 |       2395 |            7.59 % | 0.275 to 0.279          | none                  |
-| savings      | id     |  1280 |       2134 |       2228 |             4.4 % | 0.219 to 0.219          | none                  |
+Closing table (D32 bar: height within 1 percent of the old page, pixel ratio not above RED):
 
-Landmarks: old 7, new 6 on every calculator cell. The one difference is the old second main (D33), so the D32 landmark rule holds. Heading problems: none. Focus order differs on every cell (80 against 80 entries) and is not part of the D32 bar.
+| Tab | Locale | Width | Theme | Old height | New height | Height diff | Pixel ratio (new) | RED ratio | D32 cell |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| cost | en | 375 | light | 12460 | 12617 | +1.26% | 0.438655 | 0.525716 | fail |
+| cost | en | 375 | dark | 12460 | 12617 | +1.26% | 0.368437 | 0.426514 | fail |
+| cost | en | 768 | light | 2206 | 2209 | +0.14% | 0.166411 | 0.371536 | pass |
+| cost | en | 768 | dark | 2206 | 2209 | +0.14% | 0.144515 | 0.338949 | pass |
+| cost | en | 1280 | light | 2110 | 2123 | +0.62% | 0.191429 | 0.487576 | pass |
+| cost | en | 1280 | dark | 2110 | 2123 | +0.62% | 0.177993 | 0.472171 | pass |
+| cost | id | 375 | light | 12378 | 12415 | +0.30% | 0.286444 | 0.487397 | pass |
+| cost | id | 375 | dark | 12378 | 12415 | +0.30% | 0.255603 | 0.398741 | pass |
+| cost | id | 768 | light | 2150 | 2153 | +0.14% | 0.174777 | 0.395742 | pass |
+| cost | id | 768 | dark | 2150 | 2153 | +0.14% | 0.154780 | 0.365331 | pass |
+| cost | id | 1280 | light | 2110 | 2123 | +0.62% | 0.193271 | 0.489032 | pass |
+| cost | id | 1280 | dark | 2110 | 2123 | +0.62% | 0.181047 | 0.474070 | pass |
+| filters | en | 375 | light | 1626 | 1637 | +0.68% | 0.217771 | 0.622893 | pass |
+| filters | en | 375 | dark | 1626 | 1637 | +0.68% | 0.136852 | 0.508344 | pass |
+| filters | en | 768 | light | 1040 | 1043 | +0.29% | 0.149414 | 0.506064 | pass |
+| filters | en | 768 | dark | 1040 | 1043 | +0.29% | 0.108350 | 0.454130 | pass |
+| filters | en | 1280 | light | 949 | 953 | +0.42% | 0.125321 | 0.429674 | pass |
+| filters | en | 1280 | dark | 949 | 953 | +0.42% | 0.098627 | 0.395189 | pass |
+| filters | id | 375 | light | 1554 | 1565 | +0.71% | 0.220664 | 0.659028 | pass |
+| filters | id | 375 | dark | 1554 | 1565 | +0.71% | 0.140928 | 0.546744 | pass |
+| filters | id | 768 | light | 1040 | 1043 | +0.29% | 0.150429 | 0.511960 | pass |
+| filters | id | 768 | dark | 1040 | 1043 | +0.29% | 0.110139 | 0.459767 | pass |
+| filters | id | 1280 | light | 949 | 953 | +0.42% | 0.125935 | 0.433082 | pass |
+| filters | id | 1280 | dark | 949 | 953 | +0.42% | 0.099788 | 0.398867 | pass |
+| minimum role | en | 375 | light | 55171 | 55072 | -0.18% | 0.620197 | 0.644296 | pass |
+| minimum role | en | 375 | dark | 55171 | 55072 | -0.18% | 0.543036 | 0.543317 | pass |
+| minimum role | en | 768 | light | 20034 | 19877 | -0.78% | 0.181845 | 0.221290 | pass |
+| minimum role | en | 768 | dark | 20034 | 19877 | -0.78% | 0.178787 | 0.216467 | pass |
+| minimum role | en | 1280 | light | 19870 | 19671 | -1.00% | 0.190083 | 0.225277 | fail |
+| minimum role | en | 1280 | dark | 19870 | 19671 | -1.00% | 0.188652 | 0.222697 | fail |
+| minimum role | id | 375 | light | 55135 | 55018 | -0.21% | 0.547010 | 0.666947 | pass |
+| minimum role | id | 375 | dark | 55135 | 55018 | -0.21% | 0.468030 | 0.562148 | pass |
+| minimum role | id | 768 | light | 19978 | 19821 | -0.79% | 0.182351 | 0.223852 | pass |
+| minimum role | id | 768 | dark | 19978 | 19821 | -0.79% | 0.180393 | 0.220183 | pass |
+| minimum role | id | 1280 | light | 19890 | 19671 | -1.10% | 0.182311 | 0.220607 | fail |
+| minimum role | id | 1280 | dark | 19890 | 19671 | -1.10% | 0.181046 | 0.218138 | fail |
+| savings | en | 375 | light | 10021 | 10006 | -0.15% | 0.396755 | 0.551093 | pass |
+| savings | en | 375 | dark | 10021 | 10006 | -0.15% | 0.343369 | 0.422404 | pass |
+| savings | en | 768 | light | 2282 | 2280 | -0.09% | 0.195241 | 0.329670 | pass |
+| savings | en | 768 | dark | 2282 | 2280 | -0.09% | 0.175978 | 0.311489 | pass |
+| savings | en | 1280 | light | 2134 | 2137 | +0.14% | 0.176651 | 0.293269 | pass |
+| savings | en | 1280 | dark | 2134 | 2137 | +0.14% | 0.165090 | 0.285012 | pass |
+| savings | id | 375 | light | 10569 | 10554 | -0.14% | 0.404987 | 0.498471 | pass |
+| savings | id | 375 | dark | 10569 | 10554 | -0.14% | 0.350395 | 0.384973 | pass |
+| savings | id | 768 | light | 2226 | 2224 | -0.09% | 0.200505 | 0.357263 | pass |
+| savings | id | 768 | dark | 2226 | 2224 | -0.09% | 0.183130 | 0.337869 | pass |
+| savings | id | 1280 | light | 2134 | 2137 | +0.14% | 0.173246 | 0.290232 | pass |
+| savings | id | 1280 | dark | 2134 | 2137 | +0.14% | 0.162888 | 0.282580 | pass |
 
-Causes that keep the rows open. Cost, savings, and filters at 768 and 1280 are 4 to 22 percent taller than the old page. Block-level gaps: the missing breadcrumb (36 px), the guidance and codec-note paragraphs (24 px each, visible only on the new page), and the last-updated line (16 px plus its gap, outside the tab panel). The filter tab is taller at every width and its structure is not yet matched. Minimum role at 375 is 6.6 percent taller: each card head and body is about 1 px taller, and the list has 351 cards. Minimum role at 768 and 1280 is within 1 percent, but its rows still fail on the 375 cells. The masked run is not a height check. In 20 of 48 cells the old-side page height differs from the unmasked run (for example the old cost page at 375 px is 12953 masked and 12460 unmasked, and the old cost page at 1280 px is 2116 against 2110), while the new side is unchanged. The unmasked heights are used for the D32 height bar. The cause of the old-side change under `DESIGN_PARITY_MASK=accepted` is not diagnosed here and is recorded as an open harness question for the mask owner.
+Row status after this run:
 
-Owner decisions still needed (not decided here): the breadcrumb (it adds a nav landmark that conflicts with D33 unless the calculator tab nav changes), the visible guidance and codec-note text, the placement of the last-updated line, and whether the card heads stay as divs (commit 9a219de21).
+- P6P-08, P6P-09, P6P-10 (savings tab): 12 of 12 cells meet the D32 bar (heights within 0.15 percent; for example en 375
+  light ratio 0.396755 against RED 0.551093). The rows stay open until C4 is green; see the blockers below.
+- P6P-12 (filters, region asean and country sg): 12 of 12 cells meet the D32 bar (heights 375: 1626 to 1637, 768: 1040 to
+  1043, 1280: 949 to 953). The rows stay open for the same reason.
+- P6P-11 (minimum-role tab): open. 8 of 12 cells meet the bar. Failing: en 1280 light and dark (19870 to 19671, -1.00
+  percent) and id 1280 light and dark (19890 to 19671, -1.10 percent). The cause is not isolated.
+- P6G-02 (default cost tab): open. 10 of 12 cells meet the bar. Failing: en 375 light and dark (12460 to 12617, +1.26
+  percent; ratios 0.438655 and 0.368437 against RED 0.525716 and 0.426514). The cause is not isolated.
+
+C4 blockers (not caused by this unit, not fixed here):
+
+- `test:quick` and `test:unit` (coverage gate) fail on `internal/web` `TestLocaleMenuLabelsMatchTheOldSwitcher`. The
+  current English locale item renders `>English</a` and then a line break before `>`, and the test expects `>English</a>`.
+  `layout.html` and the test are unchanged against `origin/main`, so this is outside this unit. Logs:
+  `c4-test-quick.txt`, `c4-coverage-gate-retry.txt`.
+- The other C4 gates pass on the current tree: build, behaviour coverage, web typecheck and lint, `test:integration`
+  (both godog and the integration package), fe typecheck and lint, and `test:e2e` (393 plus 9 passed, 0 failed).
+
 
 ## Accepted landmark difference (P6-Fix-Calc, D33 amendment)
 

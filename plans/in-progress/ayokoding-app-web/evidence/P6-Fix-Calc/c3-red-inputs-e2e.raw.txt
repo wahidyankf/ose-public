@@ -1,0 +1,108 @@
+# C3 RED, inputs, real-corpus E2E (chromium, firefox, webkit, at 6a1de351d)
+
+Source: the full RED log of this unit, excerpted for this scenario group. Exit of the run: 1 (RED).
+
+  3) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline › When the reader chooses each baseline in turn 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('radio', { name: 'Monthly savings target' })
+
+
+       at tests/e2e/steps/tools.steps.ts:318
+
+      316 |   ];
+      317 |   for (const [label, shown, hidden] of baselines) {
+    > 318 |     await page.getByRole("radio", { name: label }).click();
+          |                                                    ^
+      319 |     await expect(page.locator(shown).first()).toBeVisible();
+      320 |     for (const other of hidden) {
+      321 |       await expect(page.locator(other)).toHaveCount(0);
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:318:52)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:54:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline › When the reader chooses each baseline in turn 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('radio', { name: 'Monthly savings target' })
+
+
+       at tests/e2e/steps/tools.steps.ts:318
+
+      316 |   ];
+      317 |   for (const [label, shown, hidden] of baselines) {
+    > 318 |     await page.getByRole("radio", { name: label }).click();
+          |                                                    ^
+      319 |     await expect(page.locator(shown).first()).toBeVisible();
+      320 |     for (const other of hidden) {
+      321 |       await expect(page.locator(other)).toHaveCount(0);
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:318:52)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:54:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline › When the reader chooses each baseline in turn 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('radio', { name: 'Monthly savings target' })
+
+
+       at tests/e2e/steps/tools.steps.ts:318
+
+      316 |   ];
+      317 |   for (const [label, shown, hidden] of baselines) {
+    > 318 |     await page.getByRole("radio", { name: label }).click();
+          |                                                    ^
+      319 |     await expect(page.locator(shown).first()).toBeVisible();
+      320 |     for (const other of hidden) {
+      321 |       await expect(page.locator(other)).toHaveCount(0);
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:318:52)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:54:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-37d8d-puts-of-the-chosen-baseline-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────

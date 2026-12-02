@@ -41,4 +41,4 @@ Every cell is below its RED value. The pixel ratio is recorded for each cell, as
 
 **Residual.** The ratio is not zero for any landing cell. D32 requires zero only for component-state rows, so this does not block the page-level rows. The landing body residual is 0.044 to 0.084, and it is the floor that the locale-menu and sheet state rows inherit (`locale-diff.md`, `sheet-diff.md`).
 
-**Build note.** The run used the shared working tree, which also holds the Calc agent's uncommitted calculator files. The landing cells do not render those files.
+**Build note.** The run used the shared working tree, which then also held the Calc agent's uncommitted calculator files; they were committed later (`63148e665`, `557f6318e`). The landing cells do not render those files.

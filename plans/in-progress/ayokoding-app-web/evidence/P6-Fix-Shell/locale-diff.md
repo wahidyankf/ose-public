@@ -60,4 +60,4 @@ Full design-parity target (`ayokoding-web-fe-e2e:test:e2e:design-parity`), toler
 
 **Structure.** The locale menu cells have no landmark or heading difference against the old page. The `focus differ` entries (old 25 to 27, new the same count) remain in the header and are not in the closing bar.
 
-**Build note.** The harness binary is built from the shared working tree, which also holds the Calc agent's uncommitted calculator files. Those are calculator routes only and do not change the landing or the menu cells.
+**Build note.** The harness binary is built from the shared working tree, which then also held the Calc agent's uncommitted calculator files; they were committed later (`63148e665`, `557f6318e`). Those are calculator routes only and do not change the landing or the menu cells.

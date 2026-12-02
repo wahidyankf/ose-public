@@ -7,8 +7,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
-import { type ClipBox, cropClip } from "./parity-crop";
-import { oldSitePort } from "./parity-ports";
+import { type ClipBox, cropClip } from "./parity-crop.ts";
+import { oldSitePort } from "./parity-ports.ts";
+import { readStructure } from "./parity-structure.ts";
 
 const run = promisify(execFile);
 
@@ -176,60 +177,7 @@ const NO_MOTION_CSS =
   "transition-duration:0s!important;transition-delay:0s!important;caret-color:transparent!important;" +
   "scroll-behavior:auto!important}";
 
-export type Structure = { landmarks: string[]; headings: string[]; focus: string[] };
-
-// readStructure reads the landmarks, heading levels, and the first focusable elements in tab order.
-export async function readStructure(page: Page): Promise<Structure> {
-  return page.evaluate((): Structure => {
-    const landmarkSelector =
-      "header, nav, main, aside, footer, [role='banner'], [role='navigation'], [role='main'], " +
-      "[role='complementary'], [role='contentinfo'], [role='search'], [role='region']";
-    // Only exposed elements count (D39 rule): a closed sheet or any hidden subtree renders no box and is not exposed,
-    // so its landmarks and headings are left out, as they are for a reader's assistive technology.
-    const exposed = (el: Element): boolean =>
-      el.getClientRects().length > 0 && el.closest('[aria-hidden="true"]') === null;
-    const landmarks = Array.from(document.querySelectorAll(landmarkSelector))
-      .filter(exposed)
-      .map((el) => el.getAttribute("role") ?? el.tagName.toLowerCase());
-    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6"))
-      .filter(exposed)
-      .map((el) => el.tagName.toLowerCase());
-    const focusable = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])",
-      ),
-    ).filter((el) => el.getClientRects().length > 0);
-    const focus = focusable.slice(0, 80).map((el) => {
-      const label = (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().replace(/\s+/g, " ");
-      return `${el.tagName.toLowerCase()}:${label.slice(0, 40)}`;
-    });
-    return { landmarks, headings, focus };
-  });
-}
-
-// headingOrderProblems names the heading rules one site breaks: a first heading that is not h1, or a level that
-// skips more than one step deeper than the one before it.
-export function headingOrderProblems(headings: readonly string[]): string[] {
-  const problems: string[] = [];
-  if (headings.length > 0 && headings[0] !== "h1") problems.push(`first heading is ${headings[0]}, not h1`);
-  for (let i = 1; i < headings.length; i++) {
-    const before = Number(headings[i - 1]?.slice(1));
-    const now = Number(headings[i]?.slice(1));
-    if (now > before + 1) problems.push(`heading ${headings[i]} follows ${headings[i - 1]}`);
-  }
-  return problems;
-}
-
-// structureDifferences names each structural list that differs between the two sites.
-export function structureDifferences(oldSite: Structure, newSite: Structure): string[] {
-  const differences: string[] = [];
-  for (const key of ["landmarks", "headings", "focus"] as const) {
-    if (JSON.stringify(oldSite[key]) !== JSON.stringify(newSite[key])) {
-      differences.push(`${key} differ (old ${oldSite[key].length} entries, new ${newSite[key].length})`);
-    }
-  }
-  return differences;
-}
+export { readStructure, headingOrderProblems, structureDifferences, type Structure } from "./parity-structure.ts";
 
 // Accepted differences (D27, P6-Fix-Shell). A closing run sets DESIGN_PARITY_MASK=accepted, and each capture of the
 // two sites passes the elements of the accepted rows to Playwright's screenshot `mask` option. A RED run never masks.
@@ -382,7 +330,9 @@ async function openSite(
           ),
       );
     }
-    const structure = await readStructure(page);
+    // A state row reads the structure of its component on each site (D39); a page row reads the whole page.
+    const scope = open?.crop ? (origin === OLD_ORIGIN ? open.crop.old : open.crop.new) : undefined;
+    const structure = await readStructure(page, scope);
     return { context, page, status: response?.status() ?? 0, structure };
   } catch (error) {
     await context.close();

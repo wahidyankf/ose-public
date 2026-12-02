@@ -3458,18 +3458,27 @@ main:has(> .landing-hero) {
   text-decoration: underline;
 }
 
+/* The old card head's track label is text-xs; at 16px it wrapped the head to two lines on minimum-role cards. */
+.calc-card-track {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
 .calc-city-card-body {
   margin: 0;
   padding: 0.75rem;
 }
 
+/* The old card rows are text-sm lines (1.25rem) with no gap, separated by 0.25rem (space-y-1). */
 .calc-city-card-body > div {
   display: flex;
-  line-height: 1.25rem;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.125rem 0;
   font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.calc-city-card-body > div + div {
+  margin-top: 0.25rem;
 }
 
 .calc-city-card-body dt {

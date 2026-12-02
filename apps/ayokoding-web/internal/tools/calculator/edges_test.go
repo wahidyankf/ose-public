@@ -609,8 +609,8 @@ func TestResolveFragmentBaselineErrorPaths(t *testing.T) {
 		t.Fatal("unknown reference city disengages")
 	}
 	unsetReference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
-	if _, ready := calculator.ResolveFragmentBaseline(unsetReference, dataset, matrix); ready {
-		t.Fatal("unset reference city disengages")
+	if _, ready := calculator.ResolveFragmentBaseline(unsetReference, dataset, matrix); !ready {
+		t.Fatal("unset reference city resolves to the first city, as the old page does")
 	}
 	display := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "savings_target", TargetRaw: "100", DisplayCurrency: "XXX"}}
 	if _, ready := calculator.ResolveFragmentBaseline(display, dataset, matrix); ready {

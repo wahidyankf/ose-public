@@ -89,3 +89,18 @@ Feature: Cost-of-living and savings calculation
     Then no gross salary input is shown
     When the reader opens the Savings tab
     Then a labelled gross monthly salary input shows the USD currency indicator
+
+  # P6-Fix-Calc (P6P-11): the minimum-role baseline inputs match the old page. The salary currency is a segmented
+  # toggle between the salary city's currency and USD, shown only for a non-USD city. An unset salary or reference city
+  # resolves to the first city, as the old page does. Public schooling shows the foreigner note.
+  Scenario: The salary currency toggle offers the salary city's currency and USD
+    Given a reader opens the minimum-role tab with my salary as the baseline in Singapore
+    Then a segmented salary currency control offers the SGD and USD options
+
+  Scenario: A salary baseline with no salary city uses the first city and shows the results
+    Given a reader opens the minimum-role tab with my salary as the baseline and a gross salary but no salary city
+    Then the minimum-role results table is shown without an empty state
+
+  Scenario: Public schooling shows the foreigner note
+    Given a reader opens the cost-of-living calculator with one school-age child and public schooling chosen
+    Then a note says public schooling is not open to foreign residents everywhere

@@ -433,3 +433,42 @@ Then("a labelled gross monthly salary input shows the USD currency indicator", a
   await expect(page.getByLabel("Gross monthly salary (before tax)")).toBeVisible();
   await expect(page.locator(".calc-salary-currency")).toHaveText("Currency: USD");
 });
+
+// P6-Fix-Calc (P6P-11): the minimum-role baseline inputs match the old page.
+const calcMinRoleSalaryURL =
+  "/en/tools/cost-of-living-calculator?tab=min-role&baseline=my_salary&mygross=5000&mysalarycity=singapore";
+const calcMinRoleNoCityURL = "/en/tools/cost-of-living-calculator?tab=min-role&baseline=my_salary&mygross=5000";
+const calcPublicSchoolURL = "/en/tools/cost-of-living-calculator?schoolkids=1&schooltype=public";
+
+Given("a reader opens the minimum-role tab with my salary as the baseline in Singapore", async ({ page }) => {
+  await gotoPage(page, calcMinRoleSalaryURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("a segmented salary currency control offers the SGD and USD options", async ({ page }) => {
+  const group = page.getByRole("radiogroup", { name: "Salary currency" });
+  await expect(group.getByRole("radio", { name: "SGD" })).toHaveCount(1);
+  await expect(group.getByRole("radio", { name: "USD" })).toHaveCount(1);
+});
+
+Given(
+  "a reader opens the minimum-role tab with my salary as the baseline and a gross salary but no salary city",
+  async ({ page }) => {
+    await gotoPage(page, calcMinRoleNoCityURL);
+    expect(statusOf(page)).toBe(200);
+  },
+);
+
+Then("the minimum-role results table is shown without an empty state", async ({ page }) => {
+  await expect(page.locator("[data-min-role-table]")).toBeVisible();
+  await expect(page.locator("[data-min-role-empty-state]")).toHaveCount(0);
+});
+
+Given("a reader opens the cost-of-living calculator with one school-age child and public schooling chosen", async ({ page }) => {
+  await gotoPage(page, calcPublicSchoolURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("a note says public schooling is not open to foreign residents everywhere", async ({ page }) => {
+  await expect(page.locator("[data-foreigner-public-school-note]")).toBeVisible();
+});

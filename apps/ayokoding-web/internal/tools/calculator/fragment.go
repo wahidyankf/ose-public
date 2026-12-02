@@ -55,6 +55,16 @@ type FragmentData struct {
 	RoleOptions       []Option
 	CurrencyOptions   []Option
 	GrossCurOptions   []Option
+	// MinRoleCityOptions lists every dataset city for the reference and salary city selects, as the old page does.
+	MinRoleCityOptions []Option
+	// RefCityValue and SalaryCityValue are the selected cities, with an unset city resolved to the first city.
+	RefCityValue    string
+	SalaryCityValue string
+	// ShowSalaryCurrency marks a salary city whose currency differs from USD, so the toggle offers both currencies.
+	ShowSalaryCurrency    bool
+	SalaryCurrencyOptions []Option
+	// ShowForeignerNote marks public schooling with school-age children, which the old page explains.
+	ShowForeignerNote bool
 	// ShowCost marks the cost-of-living tab, whose table renders below the estimate.
 	ShowCost  bool
 	CostTable CostTable
@@ -110,21 +120,23 @@ func ResolveFragmentBaseline(state CalculatorState, dataset Dataset, matrix Role
 		}
 		return resolved, true
 	case BaselineReferenceRole:
-		if minRole.RefCityID == "" {
+		refCityID := effectiveMinRoleCity(minRole.RefCityID, dataset)
+		if refCityID == "" {
 			return 0, false
 		}
 		resolved, err := ResolveBaselineUSD(BaselineReferenceRole, BaselineInput{
-			Role: minRole.RefRole, CityID: minRole.RefCityID,
+			Role: minRole.RefRole, CityID: refCityID,
 		}, household, state.SchoolType, state.Area, dataset, matrix)
 		if err != nil {
 			return 0, false
 		}
 		return resolved, true
 	case BaselineMySalary:
-		if minRole.MyGrossMonthly <= 0 || minRole.MySalaryCityID == "" {
+		salaryCityID := effectiveMinRoleCity(minRole.MySalaryCityID, dataset)
+		if minRole.MyGrossMonthly <= 0 || salaryCityID == "" {
 			return 0, false
 		}
-		salaryCity, ok := dataset.CityByID(minRole.MySalaryCityID)
+		salaryCity, ok := dataset.CityByID(salaryCityID)
 		if !ok {
 			return 0, false
 		}
@@ -137,7 +149,7 @@ func ResolveFragmentBaseline(state CalculatorState, dataset Dataset, matrix Role
 			grossUSD = minRole.MyGrossMonthly * rate
 		}
 		resolved, err := ResolveBaselineUSD(BaselineMySalary, BaselineInput{
-			GrossMonthlyUSD: grossUSD, CityID: minRole.MySalaryCityID,
+			GrossMonthlyUSD: grossUSD, CityID: salaryCityID,
 		}, household, state.SchoolType, state.Area, dataset, matrix)
 		if err != nil {
 			return 0, false
@@ -176,6 +188,14 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 		CurrencyOptions:   dataset.CurrencyOptions(),
 		GrossCurOptions:   valueOptions([]string{"local", "usd"}),
 	}
+	fragment.MinRoleCityOptions = cityOptions(dataset.Cities, locale)
+	fragment.RefCityValue = effectiveMinRoleCity(state.MinRole.RefCityID, dataset)
+	fragment.SalaryCityValue = effectiveMinRoleCity(state.MinRole.MySalaryCityID, dataset)
+	if salaryCity, ok := dataset.CityByID(fragment.SalaryCityValue); ok && salaryCity.Currency != "USD" {
+		fragment.ShowSalaryCurrency = true
+		fragment.SalaryCurrencyOptions = []Option{{Value: "local", Label: salaryCity.Currency}, {Value: "usd", Label: "USD"}}
+	}
+	fragment.ShowForeignerNote = state.Household.SchoolKids > 0 && state.SchoolType == "public"
 	if city, ok := dataset.CityByID(state.CityID); ok {
 		// The country's lookup succeeds here by construction: the loader
 		// rejects any city with an unknown country. The explicit scan
@@ -326,6 +346,18 @@ func sortToggled(state CalculatorState) CalculatorState {
 		state.Sort = "asc"
 	}
 	return state
+}
+
+// effectiveMinRoleCity resolves an unset reference or salary city to the first dataset city, as the old page's
+// minimum-role tab does; a city that is set stays as chosen.
+func effectiveMinRoleCity(cityID string, dataset Dataset) string {
+	if strings.TrimSpace(cityID) != "" {
+		return cityID
+	}
+	if len(dataset.Cities) == 0 {
+		return ""
+	}
+	return dataset.Cities[0].ID
 }
 
 // localiseBaselineOptions lists the three baseline sources in the old segmented control's order, labelled with the old

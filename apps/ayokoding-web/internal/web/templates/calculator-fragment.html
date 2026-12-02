@@ -148,6 +148,7 @@
             $state.SchoolType}}checked
             {{end}}{{if
             $schoolDisabled}}disabled
+            aria-disabled="true"
             {{end}}
           /><span>{{.Label}}</span></label
         >
@@ -156,6 +157,8 @@
       {{if $schoolDisabled}}
       <input type="hidden" name="schooltype" value="{{$state.SchoolType}}" />
       <span id="school-type-hint" class="calc-hint">{{index $copy "schoolTypeHint"}}</span>
+      {{end}} {{if .ShowForeignerNote}}
+      <p class="calc-hint" data-foreigner-public-school-note>{{index $copy "foreignerPublicSchoolNote"}}</p>
       {{end}}
     </div>
     {{$areaLabel := index $copy "labelArea"}}
@@ -212,11 +215,8 @@
       <label
         >{{index $copy "labelRefCity"}}
         <select name="refcity">
-          <option value="" {{if not $state.MinRole.RefCityID}} selected{{end}}>
-            {{if eq $locale "id"}}Tidak ada{{else}}None{{end}}
-          </option>
-          {{range .CityOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefCityID}} selected{{end}}>{{.Label}}</option>
+          {{range .MinRoleCityOptions}}
+          <option value="{{.Value}}" {{if eq .Value $.RefCityValue}} selected{{end}}>{{.Label}}</option>
           {{end}}
         </select>
       </label>
@@ -226,22 +226,33 @@
         >{{index $copy "labelMyGrossMonthly"}}
         <input name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
       </label>
-      <label
-        >{{index $copy "labelSalaryInputCurrency"}}
-        <select name="mygrosscur">
-          {{range .GrossCurOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.MinRole.MyGrossCurrency}} selected{{end}}>{{.Label}}</option>
+      {{$salaryCurLabel := index $copy "labelSalaryInputCurrency"}} {{if .ShowSalaryCurrency}}
+      <div class="calc-segment-row" data-salary-currency-row>
+        <span class="calc-segment-label">{{$salaryCurLabel}}</span>
+        <div class="calc-segment" role="radiogroup" aria-label="{{$salaryCurLabel}}">
+          {{range .SalaryCurrencyOptions}}
+          <label class="calc-segment-option"
+            ><input
+              type="radio"
+              name="mygrosscur"
+              value="{{.Value}}"
+              {{if
+              eq
+              .Value
+              $state.MinRole.MyGrossCurrency}}checked{{end}}
+            /><span>{{.Label}}</span></label
+          >
           {{end}}
-        </select>
-      </label>
+        </div>
+      </div>
+      {{else}}
+      <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
+      {{end}}
       <label
         >{{index $copy "labelMySalaryCity"}}
         <select name="mysalarycity">
-          <option value="" {{if not $state.MinRole.MySalaryCityID}} selected{{end}}>
-            {{if eq $locale "id"}}Tidak ada{{else}}None{{end}}
-          </option>
-          {{range .CityOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.MinRole.MySalaryCityID}} selected{{end}}>{{.Label}}</option>
+          {{range .MinRoleCityOptions}}
+          <option value="{{.Value}}" {{if eq .Value $.SalaryCityValue}} selected{{end}}>{{.Label}}</option>
           {{end}}
         </select>
       </label>

@@ -364,3 +364,72 @@ Then("the tool states that the region changed to match the country", async ({ pa
     "Region updated automatically to match the selected country.",
   );
 });
+
+// P6-Fix-Calc: the school-type and area segmented controls and the savings-only salary input.
+const calcCostPageURL = "/en/tools/cost-of-living-calculator";
+const calcOneSchoolChildURL = "/en/tools/cost-of-living-calculator?schoolkids=1";
+const schoolTypeGroup = '[data-school-type-row] [role="radiogroup"]';
+
+Given("a reader opens the cost-of-living calculator with no school-age children", async ({ page }) => {
+  await gotoPage(page, calcCostPageURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the school-type segmented control is disabled", async ({ page }) => {
+  await expect(page.locator(schoolTypeGroup)).toHaveAttribute("aria-disabled", "true");
+  await expect(page.locator(schoolTypeGroup).getByRole("radio", { name: "Public" })).toBeDisabled();
+  await expect(page.locator(schoolTypeGroup).getByRole("radio", { name: "Private" })).toBeDisabled();
+});
+
+Then("a hint explains that school-age children must be added to choose", async ({ page }) => {
+  await expect(page.locator("#school-type-hint")).toContainText("add school-age children to choose");
+});
+
+Given("a reader opens the cost-of-living calculator with one school-age child", async ({ page }) => {
+  await gotoPage(page, calcOneSchoolChildURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the school-type segmented control offers the Public and Private options", async ({ page }) => {
+  await expect(page.locator(schoolTypeGroup)).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.locator(schoolTypeGroup).getByRole("radio", { name: "Public" })).toBeEnabled();
+  await expect(page.locator(schoolTypeGroup).getByRole("radio", { name: "Private" })).toBeEnabled();
+});
+
+Then("the Public option is selected by default", async ({ page }) => {
+  await expect(page.locator(schoolTypeGroup).getByRole("radio", { name: "Public" })).toBeChecked();
+});
+
+Given("a reader opens the cost-of-living calculator", async ({ page }) => {
+  await gotoPage(page, calcCostPageURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader focuses the City center area option and presses the right arrow key", async ({ page }) => {
+  const area = page.locator('[data-area-row] [role="radiogroup"]');
+  await area.getByRole("radio", { name: "City center" }).focus();
+  await page.keyboard.press("ArrowRight");
+});
+
+Then("the Rural area option is selected", async ({ page }) => {
+  await expect(page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "Rural" })).toBeChecked();
+});
+
+Given("a reader opens the cost-of-living calculator on the Cost tab", async ({ page }) => {
+  await gotoPage(page, calcCostPageURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("no gross salary input is shown", async ({ page }) => {
+  await expect(page.locator('input[type="number"][name="gross"]')).toHaveCount(0);
+});
+
+When("the reader opens the Savings tab", async ({ page }) => {
+  await page.locator("nav.calc-tabs a", { hasText: "Savings" }).first().click();
+  await expect(page.locator('input[type="number"][name="gross"]')).toBeVisible();
+});
+
+Then("a labelled gross monthly salary input shows the USD currency indicator", async ({ page }) => {
+  await expect(page.getByLabel("Gross monthly salary (before tax)")).toBeVisible();
+  await expect(page.locator(".calc-salary-currency")).toHaveText("Currency: USD");
+});

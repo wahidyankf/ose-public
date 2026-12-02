@@ -66,3 +66,26 @@ Feature: Cost-of-living and savings calculation
     Given a reader has not chosen a region
     When the reader selects a country
     Then the tool states that the region changed to match the country
+
+  # P6-Fix-Calc: the school-type and area controls are radio segments as on the old page. The school type is disabled with
+  # a hint until the household has a school-age child. The gross salary input belongs to the Savings tab only.
+  Scenario: The school-type control is disabled with a hint when the household has no school-age children
+    Given a reader opens the cost-of-living calculator with no school-age children
+    Then the school-type segmented control is disabled
+    And a hint explains that school-age children must be added to choose
+
+  Scenario: The school-type control offers Public and Private once the household has a school-age child
+    Given a reader opens the cost-of-living calculator with one school-age child
+    Then the school-type segmented control offers the Public and Private options
+    And the Public option is selected by default
+
+  Scenario: A segmented control moves its selection with the arrow keys
+    Given a reader opens the cost-of-living calculator
+    When the reader focuses the City center area option and presses the right arrow key
+    Then the Rural area option is selected
+
+  Scenario: The gross salary input is shown on the Savings tab only
+    Given a reader opens the cost-of-living calculator on the Cost tab
+    Then no gross salary input is shown
+    When the reader opens the Savings tab
+    Then a labelled gross monthly salary input shows the USD currency indicator

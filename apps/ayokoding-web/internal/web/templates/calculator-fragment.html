@@ -14,14 +14,7 @@
     := print $state.Household.PreschoolKids}}{{$schoolkids := print $state.Household.SchoolKids}}{{$baseline :=
     $state.MinRole.BaselineSource}}
     <input type="hidden" name="sort" value="{{$state.Sort}}" />
-    <label
-      >Tab
-      <select name="tab">
-        {{range .TabOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.Tab}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
+    <input type="hidden" name="tab" value="{{$state.Tab}}" />
     <div class="calc-filter-group" data-geo-filters>
       <label
         >{{index $copy "labelRegion"}}

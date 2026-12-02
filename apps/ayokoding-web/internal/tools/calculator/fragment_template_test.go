@@ -44,7 +44,7 @@ func TestCalculatorFragmentTemplateRendersEstimate(t *testing.T) {
 		`data-fragment="calculator"`, `data-input-form`, `data-encoded-state="`,
 		`data-tool-estimate`, `data-cost`, `data-saving`, `data-min-role`,
 		`value="jakarta"`, `value="3000"`, "<dl", "</dl>",
-		`<select name="city"`, `<select name="tab"`, `data-filter-reset`,
+		`<select name="city"`, `<input type="hidden" name="tab"`, `data-filter-reset`,
 	} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("fragment misses %q", marker)

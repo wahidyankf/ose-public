@@ -309,3 +309,9 @@ Landmarks: old 7, new 6 on every calculator cell. The one difference is the old 
 Causes that keep the rows open. Cost, savings, and filters at 768 and 1280 are 4 to 22 percent taller than the old page. Block-level gaps: the missing breadcrumb (36 px), the guidance and codec-note paragraphs (24 px each, visible only on the new page), and the last-updated line (16 px plus its gap, outside the tab panel). The filter tab is taller at every width and its structure is not yet matched. Minimum role at 375 is 6.6 percent taller: each card head and body is about 1 px taller, and the list has 351 cards. Minimum role at 768 and 1280 is within 1 percent, but its rows still fail on the 375 cells. The masked run is not a height check. In 20 of 48 cells the old-side page height differs from the unmasked run (for example the old cost page at 375 px is 12953 masked and 12460 unmasked, and the old cost page at 1280 px is 2116 against 2110), while the new side is unchanged. The unmasked heights are used for the D32 height bar. The cause of the old-side change under `DESIGN_PARITY_MASK=accepted` is not diagnosed here and is recorded as an open harness question for the mask owner.
 
 Owner decisions still needed (not decided here): the breadcrumb (it adds a nav landmark that conflicts with D33 unless the calculator tab nav changes), the visible guidance and codec-note text, the placement of the last-updated line, and whether the card heads stay as divs (commit 9a219de21).
+
+## Accepted landmark difference (P6-Fix-Calc, D33 amendment)
+
+Every calculator cell has the same landmark count as the old page, seven. The new page has no second main (D33). In its
+place it has the Calculator tabs `nav`, which the old tab list is not. The owner accepted this one difference (D38
+option a). The landmark assertion is seven. Heading outline and all other structure assertions are unchanged.

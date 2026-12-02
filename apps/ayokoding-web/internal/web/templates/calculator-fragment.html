@@ -221,14 +221,10 @@
       >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
     >
   </form>
+  <p class="calc-updated" data-last-updated>{{.UpdatedLabel}}: {{.UpdatedDate}} · <span>{{.UpdatedEstimates}}</span></p>
   {{if .Invalid}}
   <p data-invalid-filters>invalid_filters: unsupported input field. Reset the inputs to continue.</p>
-  {{else if .NeedsCity}}
-  <p data-estimate-guidance>
-    {{if eq .Locale "id"}}Pilih kota untuk melihat estimasi biaya dan tabungan.{{else}}Select a city to see your
-    estimated cost and savings.{{end}}
-  </p>
-  {{else if .Empty}}
+  {{else if .NeedsCity}} {{else if .Empty}}
   <p data-fallback-state>Nothing clears this bar. Change or reset the inputs.</p>
   {{else}}
   <dl data-tool-estimate>
@@ -243,6 +239,5 @@
   .CityDetail}}{{else}}{{template "calculator-cost" .CostTable}}{{end}}{{end}} {{if and .ShowSavings (not
   .Invalid)}}{{template "calculator-savings" .SavingsTable}}{{end}} {{if and .ShowMinRole (not .Invalid)}}{{template
   "calculator-minrole" .MinRoleTable}}{{end}}
-  <p data-codec-note>Invalid values fall back to codec defaults.</p>
 </div>
 {{end}}

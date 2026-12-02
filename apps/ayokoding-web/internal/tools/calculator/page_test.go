@@ -51,7 +51,7 @@ func TestBuildPageCarriesTheLastUpdatedLineAndTheDisclaimers(t *testing.T) {
 	dataset, matrix := loadData(t)
 	for _, locale := range []string{"en", "id"} {
 		page := calculator.BuildPage(dataset, matrix, url.Values{}, locale)
-		if page.LastUpdated == "" || page.LastUpdatedLabel == "" || page.EstimatesOnly == "" {
+		if page.Fragment.UpdatedDate == "" || page.Fragment.UpdatedLabel == "" || page.Fragment.UpdatedEstimates == "" {
 			t.Fatalf("%s: the last-updated line is incomplete", locale)
 		}
 		if len(page.Disclaimers) != 9 {

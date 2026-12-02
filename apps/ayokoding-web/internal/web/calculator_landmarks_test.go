@@ -15,12 +15,13 @@ var landmarkPattern = regexp.MustCompile(`<(header|nav|main|aside|footer)[\s>]|r
 // TestCalculatorLandmarks checks that each calculator tab adds no landmark beyond the layout's own. Each city
 // card's header was a banner-like landmark to the harness, so the cards inflated the count by one per city (P6G-02).
 // The old page also nests a second main inside the layout's main, which is invalid HTML; the new page keeps one main,
-// so the old count of seven minus that second main gives six (decision D33 in tech-docs/005).
+// The new page has one main but adds the calculator tab list as a navigation landmark; the old tab list is not one.
+// The expected count is the old count of seven, with that tab nav as the one accepted difference (decision D33).
 //
 // The savings and minimum-role tabs render one card per city, so a card header written as a header tag would add one
 // landmark per card. The card head is a div, which carries no landmark role (P6-Fix-Calc).
 func TestCalculatorLandmarks(t *testing.T) {
-	const wantLandmarks = 6
+	const wantLandmarks = 7
 	tabs := []string{
 		"/en/tools/cost-of-living-calculator",
 		"/en/tools/cost-of-living-calculator?tab=savings&gross=3000",

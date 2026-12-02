@@ -3621,6 +3621,45 @@ article.article-body .ayk-sr-only {
   letter-spacing: -0.025em;
 }
 
+/* The old breadcrumb: a text-sm line of links with 12px chevrons, 20px high, with the current page in medium weight. */
+.calc-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  overflow-x: auto;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.calc-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calc-breadcrumb a:hover {
+  color: var(--ayk-fg);
+}
+
+.calc-breadcrumb [aria-current="page"] {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+.calc-crumb-sep {
+  flex-shrink: 0;
+}
+
 .calc-subtitle {
   margin: 0;
   font-size: 0.875rem;

@@ -125,6 +125,8 @@ the old page's landmark list except the old page's second `main`", so the count 
 the old count, because it would repeat an invalid-HTML defect for the sake of a harness count, and the repository puts
 accessibility first.
 
+**D33 amendment (owner decision, option (a) of D38; P6-Fix-Calc).** The expected landmark count is seven, the old page count. The one accepted difference is the Calculator tabs `nav`, which takes the place of the old second main that D33 removed. No other landmark or heading assertion changes.
+
 **D34 — Shared accepted-mask rectangles in closing runs (owner decision, 2026-12-02; amends D27).** D27's mask mode is
 accepted as shipped in commit `037876bf5`. Per-capture masks did not remove the accepted differences, so both captures
 of a pair get the same mask rectangles, painted into each page before the screenshot, taken from the element boxes of
@@ -145,7 +147,7 @@ shared filter area of the fragment, after the filters and before the results, as
 filters slot. The disclaimer block stays at the page end. Rejected: a page-level line after the tab panel. Card heads as
 `div` (commit `9a219de21`) are accepted under the same owner review.
 
-**D38 — Landmark count with the breadcrumb (OPEN, owner decision; P6-Fix-Calc).** The old page has seven landmarks: header,
+**D38 — Landmark count with the breadcrumb (resolved: option (a), coordinator decision with owner veto; P6-Fix-Calc).** The old page has seven landmarks: header,
 Primary `nav`, layout `main`, page `main` (the second main, D33), Breadcrumb `nav`, footer, Footer `nav`. With D35 the new
 page also has seven, but its set differs: it has a Calculator tabs `nav` (the old tab list is not a navigation landmark)
 and no second main. `TestCalculatorLandmarks` still expects six, the old count minus the second main, so it fails at

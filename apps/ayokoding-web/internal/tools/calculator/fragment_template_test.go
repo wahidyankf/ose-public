@@ -73,19 +73,22 @@ func TestCalculatorFragmentTemplateRendersFallbackState(t *testing.T) {
 	}
 }
 
-func TestCalculatorFragmentTemplateRendersGuidance(t *testing.T) {
+// TestCalculatorFragmentTemplateHidesGuidance checks that a missing city selection renders no estimate, no fallback,
+// and no guidance paragraph. The old page shows no such text, so the paragraph is not rendered (P6-Fix-Calc, D36).
+// The NeedsCity flag stays in the domain.
+func TestCalculatorFragmentTemplateHidesGuidance(t *testing.T) {
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "")
 	fragment := calculator.BuildFragment(dataset, matrix, state, "en")
 	if !fragment.NeedsCity {
-		t.Fatal("a missing city selection must request guidance")
+		t.Fatal("a missing city selection must still be reported as NeedsCity")
 	}
 	body := renderFragment(t, fragmentTemplate(t), fragment)
-	if !strings.Contains(body, "data-estimate-guidance") {
-		t.Fatal("guidance fragment must explain that a city selection is needed")
+	if strings.Contains(body, "data-estimate-guidance") {
+		t.Fatal("a missing city selection must not render the guidance paragraph")
 	}
 	if strings.Contains(body, "data-tool-estimate") || strings.Contains(body, "data-fallback-state") {
-		t.Fatal("guidance fragment must render neither the estimate nor the fallback state")
+		t.Fatal("a missing city selection must render neither the estimate nor the fallback state")
 	}
 }
 

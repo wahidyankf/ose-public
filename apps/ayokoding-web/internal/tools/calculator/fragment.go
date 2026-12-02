@@ -20,20 +20,24 @@ import (
 // FragmentData is the rendered calculator result for one input state.
 type FragmentData struct {
 	// Copy holds the filter labels and option text for the locale.
-	Copy         map[string]string
-	Locale       string
-	State        CalculatorState
-	Encoded      string
-	Invalid      bool
-	Ready        bool
-	Empty        bool
-	CostText     string
-	CostCurrency string
-	SavingsText  string
-	MinRole      string
-	MinRoleID    string
-	Qualifying   int
-	Hidden       int
+	Copy map[string]string
+	// The last-updated line sits in the shared filter area, as on the old page (D37).
+	UpdatedLabel     string
+	UpdatedDate      string
+	UpdatedEstimates string
+	Locale           string
+	State            CalculatorState
+	Encoded          string
+	Invalid          bool
+	Ready            bool
+	Empty            bool
+	CostText         string
+	CostCurrency     string
+	SavingsText      string
+	MinRole          string
+	MinRoleID        string
+	Qualifying       int
+	Hidden           int
 	// NeedsCity replaces the estimate block with selection guidance when no
 	// city is selected yet, so defaults never show blank money values.
 	NeedsCity bool
@@ -156,6 +160,9 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 		State:             state,
 		Encoded:           EncodeState(state),
 		NeedsCity:         strings.TrimSpace(state.CityID) == "",
+		UpdatedLabel:      calcCopy(locale, "dataLastUpdated"),
+		UpdatedDate:       FormatSnapshot(dataset.SnapshotDate, locale),
+		UpdatedEstimates:  calcCopy(locale, "estimatesOnly"),
 		TabOptions:        tabOptions(),
 		RegionOptions:     localiseOptions(regionOptions(), locale),
 		CountryOptions:    dataset.CountryOptions(state.Region, locale),
@@ -265,7 +272,15 @@ func DecodeFragment(query url.Values, dataset Dataset, matrix RoleMatrix, locale
 func DecodeFragmentFor(query url.Values, dataset Dataset, matrix RoleMatrix, locale, trigger string) FragmentData {
 	state, validity := DecodeState(query, dataset)
 	if validity != Valid {
-		return FragmentData{Locale: locale, State: state, Invalid: true, Copy: formCopy(locale)}
+		return FragmentData{
+			Locale:           locale,
+			State:            state,
+			Invalid:          true,
+			Copy:             formCopy(locale),
+			UpdatedLabel:     calcCopy(locale, "dataLastUpdated"),
+			UpdatedDate:      FormatSnapshot(dataset.SnapshotDate, locale),
+			UpdatedEstimates: calcCopy(locale, "estimatesOnly"),
+		}
 	}
 	rawRegion := validRegionOrEmpty(trimParam(firstParamValue(query, ParamRegion)))
 	raw := CalculatorState{Region: rawRegion, CountryID: trimParam(firstParamValue(query, ParamCountry)), CityID: trimParam(firstParamValue(query, ParamCity))}

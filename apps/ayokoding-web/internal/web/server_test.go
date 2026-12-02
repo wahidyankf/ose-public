@@ -411,21 +411,23 @@ func TestToolFilterFormsUseSelectsWithReset(t *testing.T) {
 	}
 }
 
-func TestCalculatorShowsGuidanceWithoutCity(t *testing.T) {
+// TestCalculatorWithoutCityShowsNoGuidance replaces the earlier guidance check: the paragraph is new-only text, so the
+// page and the fragment render no guidance and no estimate block without a city (P6-Fix-Calc, D36).
+func TestCalculatorWithoutCityShowsNoGuidance(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
-	if !strings.Contains(page.Body.String(), "data-estimate-guidance") {
-		t.Fatal("calculator without a city must show selection guidance")
+	if strings.Contains(page.Body.String(), "data-estimate-guidance") {
+		t.Fatal("calculator without a city must not render the guidance paragraph")
 	}
 	if strings.Contains(page.Body.String(), "data-tool-estimate") {
 		t.Fatal("calculator without a city must hide the empty estimate block")
 	}
 	fragment := request(t, handler, http.MethodGet, "/htmx/calculator?locale=en")
-	if !strings.Contains(fragment.Body.String(), "data-estimate-guidance") {
-		t.Fatal("calculator fragment without a city must show selection guidance")
+	if strings.Contains(fragment.Body.String(), "data-estimate-guidance") {
+		t.Fatal("calculator fragment without a city must not render the guidance paragraph")
 	}
 	withCity := request(t, handler, http.MethodGet, "/htmx/calculator?locale=en&city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore")
 	if !strings.Contains(withCity.Body.String(), "data-tool-estimate") {

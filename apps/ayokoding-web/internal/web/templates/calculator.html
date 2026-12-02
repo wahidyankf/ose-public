@@ -6,6 +6,30 @@
   <body>
     {{template "header" .Shell}}
     <main id="main" tabindex="-1" class="calc-page">
+      <nav class="calc-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          {{range $i, $crumb := .Page.Crumbs}}
+          <li>
+            {{if $i}}<svg
+              class="calc-crumb-sep"
+              aria-hidden="true"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m9 18 6-6-6-6" /></svg
+            >{{end}} {{if $crumb.Href}}<a href="{{$crumb.Href}}">{{$crumb.Label}}</a>{{else}}<span aria-current="page"
+              >{{$crumb.Label}}</span
+            >{{end}}
+          </li>
+          {{end}}
+        </ol>
+      </nav>
       <h1>{{.Page.Title}}</h1>
       <p class="calc-subtitle">{{.Page.Subtitle}}</p>
       <nav class="calc-tabs" aria-label="{{.Page.TabsLabel}}">
@@ -29,9 +53,6 @@
         {{end}}
       </nav>
       <div id="calculator" data-tool="calculator">{{template "calculator-fragment" .Page.Fragment}}</div>
-      <p class="calc-updated" data-last-updated>
-        {{.Page.LastUpdatedLabel}}: {{.Page.LastUpdated}} · <span>{{.Page.EstimatesOnly}}</span>
-      </p>
       <details class="calc-disclaimer" data-disclaimer-block>
         <summary>{{.Page.DisclaimerSummary}}</summary>
         <ul>

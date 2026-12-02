@@ -1,15 +1,15 @@
 ---
-description: An agent never connects to, queries, or changes a production data store; for production it hands a human the query or command to run manually.
-when_to_use: Use before any task that reads, queries, migrates, or changes data in a database or other data store that might be production.
+description: An agent never directly connects to, queries, inspects, or changes a production data store; for production it hands a human the query or command to run manually.
+when_to_use: Use before any task where an agent would directly read, query, inspect, or change data in a database or other data store that might be production.
 ---
 
 # Production Data Access Convention
 
 ## Rule
 
-An agent never connects to, queries, or changes a production database or other production data store. This holds for
-every route: a direct connection, a client CLI, an ORM, a migration tool, a script, a pipeline step, and an MCP or
-database tool. It holds for a read-only query too.
+An agent never directly connects to, queries, inspects, or changes a production database or other production data
+store. This holds whether the agent uses a direct connection, a client CLI, an ORM, a script, or an MCP or database
+tool. It holds for a read-only query too.
 
 For production, the only permitted agent output is:
 
@@ -28,12 +28,18 @@ an agent mistake, or a read that exposes or loads live data, from reaching it.
 - **Not production**: local databases, test databases, and ephemeral databases the agent created for the task.
 - **Unsure**: treat the store as production and hand over the text.
 
+## Not Covered
+
+This rule limits only an agent's direct access to a production database or data store. It does not cover release or
+deploy tooling the user has authorized (including its migration and convergence steps), health, readiness, and revision
+probes, or local data such as a vault, local files, and local, test, and agent-created ephemeral databases.
+
 ## Observations
 
 - **Followed**: the transcript shows query text and its one-line explanation handed to the human, and no command or tool
-  call that opens a connection to the store.
-- **Violated**: any agent-run command or tool call that opens a connection to a production store, including a read-only
-  query.
+  call that opens a direct connection to the store.
+- **Violated**: any agent-run command or tool call that opens a direct connection to a production store, including a
+  read-only query.
 
 ## Hand-off Example
 

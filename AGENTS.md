@@ -91,7 +91,7 @@ tests exempt.
 ### Reproducible Environments
 
 Never commit secrets; real values only in uncommitted `.env*` (except `.env.example`). Never touch
-`.env.prod`/`.env.stag`. Never connect to a production data store; hand a human the
+`.env.prod`/`.env.stag`. Never directly access a production data store; hand a human the
 [query](./repo-governance/conventions/security/production-data-access.md). No agent sets or modifies git identity.
 
 **See**: [Secrets and Env Standards](./repo-governance/conventions/security/secrets-and-env-standards.md)

@@ -57,5 +57,5 @@ HTTP home (`ayokoding-web-be-e2e`) in `P5-Surfaces`, as request-level tests.
   `Given`/`When`/`Then` calls live there.
 - `tests/e2e/*.spec.ts`: the three ordinary specs above.
 - `tests/e2e/design/design-parity.spec.ts` and `tests/e2e/support/design-parity.ts`: the design-parity capture, structural
-  checks, and the `parity pixel-diff` spawn, run only by `playwright.design-parity.config.ts`.
+  checks, and the `parity pixel-diff` spawn, run only by `playwright.design-parity.config.ts`. `DESIGN_PARITY_MASK=accepted` is the closing-run mode that masks the accepted shell rectangles (D27); unset is the RED and noise mode.
 - `tests/e2e/fixtures/`: suite-owned storage-record fixtures.

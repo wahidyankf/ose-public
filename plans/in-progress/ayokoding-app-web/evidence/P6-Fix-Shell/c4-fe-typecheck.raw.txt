@@ -1,0 +1,13 @@
+== c4-fe-typecheck
+
+> nx run ayokoding-web-fe-e2e:typecheck
+
+> npx tsc --noEmit
+
+
+
+
+ NX   Successfully ran target typecheck for project ayokoding-web-fe-e2e
+
+
+exit=0

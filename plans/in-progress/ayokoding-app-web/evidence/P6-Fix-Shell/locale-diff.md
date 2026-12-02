@@ -36,3 +36,28 @@ Pixel ratio of the `locale menu open` cells (the landing route, `/en` and `/id`)
 ## Finding on P6S-04 (accepted, masked)
 
 The new footer renders an About column in English (`footer[data-shell="footer"]` links to `/en/about-ayokoding`). The owner review row says the new site has no About link. This is recorded as a finding on P6S-04: accepted and masked under D27 (`accepted-masks.md`), not changed. The footer is not edited by this unit.
+
+## Final run: locale menu open, after the landing fixes
+
+Full design-parity target (`ayokoding-web-fe-e2e:test:e2e:design-parity`), tolerance 1, unmasked and then masked with D27: 197 passed in each run. Raw log: `final-run.raw.txt`; reports: `final-report.md` (unmasked) and `final-masked-report.md` (masked, with `final-masked-mask-report.md` for the element table). The landing changes are in `landing-diff.md`.
+
+| Locale | Width | Theme | RED      | Final unmasked | Final masked (D27) |
+| ------ | ----- | ----- | -------- | -------------- | ------------------ |
+| en     | 375   | light | 0.390666 | 0.091655       | 0.091483           |
+| en     | 375   | dark  | 0.262259 | 0.074569       | 0.074396           |
+| en     | 768   | light | 0.240307 | 0.091212       | 0.090577           |
+| en     | 768   | dark  | 0.167881 | 0.064504       | 0.063872           |
+| en     | 1280  | light | 0.233483 | 0.056513       | 0.056105           |
+| en     | 1280  | dark  | 0.167330 | 0.047492       | 0.047086           |
+| id     | 375   | light | 0.359472 | 0.085720       | 0.085561           |
+| id     | 375   | dark  | 0.241516 | 0.071668       | 0.071508           |
+| id     | 768   | light | 0.256839 | 0.086592       | 0.085983           |
+| id     | 768   | dark  | 0.183347 | 0.062930       | 0.062322           |
+| id     | 1280  | light | 0.249227 | 0.056678       | 0.056272           |
+| id     | 1280  | dark  | 0.178234 | 0.047204       | 0.046799           |
+
+**Reading.** All 12 cells are below their RED values, and the page heights and landmark count equal the old page (`landing-diff.md`). None is at 0.000000. The D32 bar requires 0.000000 for this component-state row, and the page under the open menu has its own residual of 0.044 to 0.084 with no menu open (the landing rows). The menu cannot reach zero while the body under it differs, so P6S-02 stays OPEN with these numbers. The owner must decide whether the component-state bar applies to the state difference alone or to the whole capture.
+
+**Structure.** The locale menu cells have no landmark or heading difference against the old page. The `focus differ` entries (old 25 to 27, new the same count) remain in the header and are not in the closing bar.
+
+**Build note.** The harness binary is built from the shared working tree, which also holds the Calc agent's uncommitted calculator files. Those are calculator routes only and do not change the landing or the menu cells.

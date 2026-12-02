@@ -131,6 +131,28 @@ of a pair get the same mask rectangles, painted into each page before the screen
 both sites. A RED or noise run never masks, and the spec refuses a masked row that `owner-decision.md` does not record
 as accepted.
 
+**D35 — Breadcrumb on the calculator page (agent decision, owner may veto; P6-Fix-Calc).** The calculator page renders the
+old page's breadcrumb: a `nav` labelled Breadcrumb with Home, Tools, and the current page as `aria-current`. The old page
+has it and accessibility comes first. Rejected: omit it, which drops a crumb and a navigation landmark the old page has.
+
+**D36 — No new-only guidance text (agent decision, owner may veto; P6-Fix-Calc).** The selection guidance (shown when no
+city is chosen) and the codec note are not rendered. No scenario in `specs` or `behaviours` requires that wording, and
+the old page shows neither. The domain flag `NeedsCity` stays. Rejected: keep the text as visible new-only content. The
+Go tests that asserted the paragraph now assert that it is absent.
+
+**D37 — Last-updated line placement (agent decision, owner may veto; P6-Fix-Calc).** The last-updated line sits in the
+shared filter area of the fragment, after the filters and before the results, as the old page places it in its shared
+filters slot. The disclaimer block stays at the page end. Rejected: a page-level line after the tab panel. Card heads as
+`div` (commit `9a219de21`) are accepted under the same owner review.
+
+**D38 — Landmark count with the breadcrumb (OPEN, owner decision; P6-Fix-Calc).** The old page has seven landmarks: header,
+Primary `nav`, layout `main`, page `main` (the second main, D33), Breadcrumb `nav`, footer, Footer `nav`. With D35 the new
+page also has seven, but its set differs: it has a Calculator tabs `nav` (the old tab list is not a navigation landmark)
+and no second main. `TestCalculatorLandmarks` still expects six, the old count minus the second main, so it fails at
+seven. Options for the owner: (a) amend D33 so the expected count is the old count, with the tab `nav` listed as the one
+accepted difference; or (b) make the tab list a non-navigation element. Rejected: changing the expectation without an
+owner decision. Until decided, the test stays at six and the calculator landmark row stays open.
+
 Repository prior art for D11 to D23 is listed in [006](./006-parity-program-design.md#alternatives-and-prior-art). Repository prior art for D1 to D10 is the existing site's core/shell boundary, its current URL codecs and tests,
 the typed ordered redirect modules, existing per-owner Gherkin coverage, and `ayokoding-cli`'s Go
 module: godog BDD, coverage-gate script, golangci-lint/nilaway/shfmt lint shape, and Nx

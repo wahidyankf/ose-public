@@ -39,7 +39,7 @@ type openElement struct {
 func exposedMarkup(body string) string {
 	body = commentToken.ReplaceAllString(body, "")
 	var out strings.Builder
-	var stack []openElement
+	stack := make([]openElement, 0, 16)
 	hiddenDepth := 0
 	last := 0
 	for _, loc := range tagToken.FindAllStringSubmatchIndex(body, -1) {

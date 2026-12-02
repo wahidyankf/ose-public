@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
+import { type ClipBox, cropClip } from "./parity-crop";
 
 const run = promisify(execFile);
 
@@ -40,7 +41,14 @@ export type PageClass = {
   widths?: readonly number[];
 };
 
-export type PageOpen = { trigger: string; ready: string };
+// A state class with `crop` (D39) is compared on its component only: each site's capture is the component's own box,
+// grown by `margin` pixels, with the selector given for that site. The page under the component is left to the
+// page-level row.
+export type PageOpen = {
+  trigger: string;
+  ready: string;
+  crop?: { old: string; new: string; margin: number };
+};
 
 const PLAIN_ROOTS: ReadonlySet<string> = new Set([
   "about-ayokoding",
@@ -98,12 +106,17 @@ export const PAGE_CLASSES: readonly PageClass[] = [
   { name: "search page", match: (s) => joined(s) === "search" },
   { name: "plain content page", match: (s) => PLAIN_ROOTS.has(s[0] ?? "") },
   { name: "not found", fixed: (locale) => `/${locale}/learn/courses/not-a-real-parity-page` },
-  // The two open states (P6-Fix-Shell). Each is captured after the old control's open animation ends. The new site has
-  // no locale menu, so its capture stays closed and the cell differs. The sheet is a phone state only.
+  // The two open states (P6-Fix-Shell). Each is captured after the old control's open animation ends, and each is
+  // compared on its component (D39): the menu panel and the sheet panel, each with an 8 px backdrop margin. The page
+  // under the component is compared by the page-level rows. The sheet is a phone state only.
   {
     name: "locale menu open",
     fixed: (locale) => `/${locale}`,
-    open: { trigger: 'button[aria-label="Switch language"]', ready: '[role="menu"]' },
+    open: {
+      trigger: 'button[aria-label="Switch language"]',
+      ready: '[role="menu"]',
+      crop: { old: '[role="menu"]', new: '[role="menu"]', margin: 8 },
+    },
   },
   {
     name: "mobile sheet open",
@@ -114,6 +127,7 @@ export const PAGE_CLASSES: readonly PageClass[] = [
     open: {
       trigger: 'button[aria-label="Open navigation menu"]',
       ready: '[role="dialog"][data-state="open"], #mobile-nav:not([hidden])',
+      crop: { old: '[role="dialog"][data-state="open"]', new: "#mobile-nav:not([hidden])", margin: 8 },
     },
   },
 ];
@@ -385,6 +399,18 @@ export async function capture(
   }
 }
 
+// componentClip is the clip of one state component on one page, or undefined when the page does not render it.
+async function componentClip(page: Page, selector: string, margin: number): Promise<ClipBox | undefined> {
+  if ((await page.locator(selector).count()) === 0) {
+    return undefined;
+  }
+  const box = await page.locator(selector).first().boundingBox();
+  if (!box) {
+    return undefined;
+  }
+  return cropClip(box, margin, page.viewportSize() ?? { width: 0, height: 0 });
+}
+
 export type Pair = { oldSite: Capture; newSite: Capture };
 
 // captureBoth renders the same route on the old and the new site. It measures the accepted-row elements on both. When
@@ -409,15 +435,19 @@ export async function captureBoth(
         await paintMasks(oldOpened.page, shared);
         await paintMasks(newOpened.page, shared);
       }
-      const shot = async (page: Page): Promise<Buffer> =>
-        page.screenshot({
-          fullPage: true,
+      // A cropped state is shot as its component's clip on each site. A site without the component is shot full page,
+      // so the missing component stays a difference the cell shows, not a silent pass.
+      const shot = async (page: Page, selector: string | undefined): Promise<Buffer> => {
+        const clip = open?.crop && selector ? await componentClip(page, selector, open.crop.margin) : undefined;
+        return page.screenshot({
+          ...(clip ? { clip, fullPage: false } : { fullPage: true }),
           animations: "disabled",
           type: "png",
           mask: apply ? [page.locator(`[${MASK_ATTRIBUTE}]`)] : [],
         });
-      const oldPng = await shot(oldOpened.page);
-      const newPng = await shot(newOpened.page);
+      };
+      const oldPng = await shot(oldOpened.page, open?.crop?.old);
+      const newPng = await shot(newOpened.page, open?.crop?.new);
       return {
         oldSite: { status: oldOpened.status, png: oldPng, structure: oldOpened.structure, masks: oldMasks },
         newSite: { status: newOpened.status, png: newPng, structure: newOpened.structure, masks: newMasks },

@@ -5,7 +5,8 @@
     "module": "CommonJS",
     "moduleResolution": "node",
     "lib": ["ES2022", "DOM"],
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["tests/**/*.ts", "playwright.real-corpus.config.ts"],
   "exclude": ["node_modules", "dist", "test-results", "playwright-report", ".features-gen"]

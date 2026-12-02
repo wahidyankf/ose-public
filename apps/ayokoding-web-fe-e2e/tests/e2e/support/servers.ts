@@ -156,10 +156,12 @@ export async function startExternalStub(port: number): Promise<StubServer> {
   };
 }
 
-// portAnswers reports whether a loopback listener answers on the port.
-export async function portAnswers(port: number): Promise<boolean> {
+// portAnswers reports whether a loopback listener answers on the port. The probe is bounded: a listener that accepts
+// the connection and never answers (a hung process) reads as not answering after the timeout, instead of holding the
+// scenario until the test's own timeout.
+export async function portAnswers(port: number, timeoutMs = 5000): Promise<boolean> {
   try {
-    const response = await fetch(`http://127.0.0.1:${port}/en`);
+    const response = await fetch(`http://127.0.0.1:${port}/en`, { signal: AbortSignal.timeout(timeoutMs) });
     await response.text().catch(() => undefined);
     return response.status < 500;
   } catch {

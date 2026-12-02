@@ -334,10 +334,17 @@ a {
   min-width: 8rem;
   margin-top: 0.25rem;
   padding: 0.25rem;
-  border: 1px solid var(--ayk-border);
-  border-radius: 0.375rem;
+  border: 1px solid lab(86.1348 0.424385 5.35419);
+  border-radius: 0.75rem;
   background: var(--ayk-card);
-  box-shadow: var(--ayk-shadow-lg);
+  box-shadow:
+    0 4px 8px -2px lab(7.23295 2.12745 6.00792 / 0.08),
+    0 2px 4px -2px lab(7.23295 2.12745 6.00792 / 0.06);
+}
+
+/* The dark menu keeps the site's dark border and text tokens, which equal the old switcher's dark values. */
+[data-theme="dark"] [data-locale] .locale-menu {
+  border-color: var(--ayk-border);
 }
 
 [data-locale] .locale-menu[hidden] {
@@ -347,9 +354,14 @@ a {
 [data-locale] .locale-menu .locale-item {
   padding: 0.375rem 0.5rem;
   border-radius: 0.25rem;
-  color: var(--ayk-fg);
+  color: lab(5.26078 1.68304 3.85763);
+  font-weight: 400;
   text-decoration: none;
   white-space: nowrap;
+}
+
+[data-theme="dark"] [data-locale] .locale-menu .locale-item {
+  color: var(--ayk-fg);
 }
 
 [data-locale] .locale-menu .locale-item:hover {

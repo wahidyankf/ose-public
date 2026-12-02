@@ -1,0 +1,131 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
+== build new
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/mobile-nav-width.js
+
+
+  internal/web/assets/dist/progress.js  10.4kb
+
+⚡ Done in 9ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/mobile-nav-width.js  653b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+Nx read the output from the cache instead of running the command for 1 out of 2 tasks.
+
+build exit=0
+old start attempt 1 ended before ready
+== probe
+old en 375 docH=2415
+  header {"tag":"header","cls":"sticky top-0 z-40 border-b bor","top":0,"h":65,"kids":[{"tag":"div","cls":"mx-auto flex h-16 max-w-screen","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"px-6 pt-12 pb-10 lg:px-8 lg:pt","top":65,"h":1270},{"tag":"section","cls":"px-6 py-4 lg:px-8","top":1335,"h":340},{"tag":"section","cls":"px-6 py-10 lg:px-8","top":1675,"h":346}]
+  heroKids [{"tag":"div","cls":"mx-auto max-w-6xl","top":113,"h":1182},{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":120},{"tag":"p","cls":"mt-5 max-w-2xl text-lg text-mu","top":253,"h":112},{"tag":"p","cls":"mt-8 text-sm font-semibold tra","top":397,"h":20},{"tag":"ul","cls":"mt-4 grid grid-cols-1 gap-4 md","top":433,"h":790},{"tag":"div","cls":"mt-6 flex flex-wrap items-cent","top":1247,"h":48}]
+  pathLinks [{"tag":"a","cls":"group block focus-visible:outl","top":433,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":642,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":822,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":1031,"h":193}]
+  headings [{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":120},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":458,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":667,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":847,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":1056,"h":56},{"tag":"h2","cls":"mb-6 text-2xl font-bold tracki","top":1351,"h":32},{"tag":"h3","cls":"font-semibold tracking-tight t","top":1432,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":1580,"h":28},{"tag":"h2","cls":"mt-1 text-2xl font-bold tracki","top":1772,"h":32}]
+  footer {"tag":"footer","cls":"border-t border-border py-10","top":2021,"h":394,"kids":[{"tag":"div","cls":"mx-auto max-w-screen-2xl px-4","top":2062,"h":313,"kids":[{"tag":"nav","cls":"grid grid-cols-2 gap-8 text-sm","top":2062,"h":228},{"tag":"p","cls":"mt-10 border-t border-border p","top":2330,"h":45}]}]}
+new en 375 docH=2415
+  header {"tag":"header","cls":"","top":0,"h":65,"kids":[{"tag":"div","cls":"","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"landing-hero","top":65,"h":1270},{"tag":"section","cls":"landing-explore","top":1335,"h":340},{"tag":"section","cls":"landing-teaser","top":1675,"h":346}]
+  heroKids [{"tag":"div","cls":"landing-inner","top":113,"h":1182},{"tag":"h1","cls":"","top":113,"h":120},{"tag":"p","cls":"landing-intro","top":253,"h":112},{"tag":"div","cls":"landing-paths","top":397,"h":826},{"tag":"div","cls":"landing-links","top":1247,"h":48}]
+  pathLinks [{"tag":"a","cls":"card landing-path-card","top":433,"h":193},{"tag":"a","cls":"card landing-path-card","top":642,"h":165},{"tag":"a","cls":"card landing-path-card","top":822,"h":193},{"tag":"a","cls":"card landing-path-card","top":1031,"h":193}]
+  headings [{"tag":"h1","cls":"","top":113,"h":120},{"tag":"h3","cls":"card-title","top":458,"h":56},{"tag":"h3","cls":"card-title","top":667,"h":28},{"tag":"h3","cls":"card-title","top":847,"h":56},{"tag":"h3","cls":"card-title","top":1056,"h":56},{"tag":"h2","cls":"","top":1351,"h":32},{"tag":"h3","cls":"card-title","top":1432,"h":18},{"tag":"h3","cls":"card-title","top":1580,"h":18},{"tag":"h2","cls":"","top":1772,"h":32}]
+  footer {"tag":"footer","cls":"","top":2021,"h":394,"kids":[{"tag":"div","cls":"","top":2062,"h":313,"kids":[{"tag":"nav","cls":"","top":2062,"h":228},{"tag":"p","cls":"ayk-copyright","top":2330,"h":45}]}]}
+old en 768 docH=1654
+  header {"tag":"header","cls":"sticky top-0 z-40 border-b bor","top":0,"h":65,"kids":[{"tag":"div","cls":"mx-auto flex h-16 max-w-screen","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"px-6 pt-12 pb-10 lg:px-8 lg:pt","top":65,"h":773},{"tag":"section","cls":"px-6 py-4 lg:px-8","top":838,"h":212},{"tag":"section","cls":"px-6 py-10 lg:px-8","top":1050,"h":258}]
+  heroKids [{"tag":"div","cls":"mx-auto max-w-6xl","top":113,"h":685},{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":96},{"tag":"p","cls":"mt-5 max-w-2xl text-lg text-mu","top":229,"h":56},{"tag":"p","cls":"mt-8 text-sm font-semibold tra","top":317,"h":20},{"tag":"ul","cls":"mt-4 grid grid-cols-1 gap-4 md","top":353,"h":401},{"tag":"div","cls":"mt-6 flex flex-wrap items-cent","top":778,"h":20}]
+  pathLinks [{"tag":"a","cls":"group block focus-visible:outl","top":353,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":353,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":562,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":562,"h":165}]
+  headings [{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":96},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":378,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":378,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":587,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":587,"h":28},{"tag":"h2","cls":"mb-6 text-2xl font-bold tracki","top":854,"h":32},{"tag":"h3","cls":"font-semibold tracking-tight t","top":935,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":935,"h":28},{"tag":"h2","cls":"mt-1 text-2xl font-bold tracki","top":1147,"h":32}]
+  footer {"tag":"footer","cls":"border-t border-border py-10","top":1308,"h":346,"kids":[{"tag":"div","cls":"mx-auto max-w-screen-2xl px-4","top":1349,"h":265,"kids":[{"tag":"nav","cls":"grid grid-cols-2 gap-8 text-sm","top":1349,"h":180},{"tag":"p","cls":"mt-10 border-t border-border p","top":1569,"h":45}]}]}
+new en 768 docH=1654
+  header {"tag":"header","cls":"","top":0,"h":65,"kids":[{"tag":"div","cls":"","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"landing-hero","top":65,"h":773},{"tag":"section","cls":"landing-explore","top":838,"h":212},{"tag":"section","cls":"landing-teaser","top":1050,"h":258}]
+  heroKids [{"tag":"div","cls":"landing-inner","top":113,"h":685},{"tag":"h1","cls":"","top":113,"h":96},{"tag":"p","cls":"landing-intro","top":229,"h":56},{"tag":"div","cls":"landing-paths","top":317,"h":437},{"tag":"div","cls":"landing-links","top":778,"h":20}]
+  pathLinks [{"tag":"a","cls":"card landing-path-card","top":353,"h":193},{"tag":"a","cls":"card landing-path-card","top":353,"h":193},{"tag":"a","cls":"card landing-path-card","top":562,"h":193},{"tag":"a","cls":"card landing-path-card","top":562,"h":193}]
+  headings [{"tag":"h1","cls":"","top":113,"h":96},{"tag":"h3","cls":"card-title","top":378,"h":56},{"tag":"h3","cls":"card-title","top":378,"h":35},{"tag":"h3","cls":"card-title","top":587,"h":56},{"tag":"h3","cls":"card-title","top":587,"h":35},{"tag":"h2","cls":"","top":854,"h":32},{"tag":"h3","cls":"card-title","top":935,"h":18},{"tag":"h3","cls":"card-title","top":935,"h":28},{"tag":"h2","cls":"","top":1147,"h":32}]
+  footer {"tag":"footer","cls":"","top":1308,"h":346,"kids":[{"tag":"div","cls":"","top":1349,"h":265,"kids":[{"tag":"nav","cls":"","top":1349,"h":180},{"tag":"p","cls":"ayk-copyright","top":1569,"h":45}]}]}
+old id 375 docH=2619
+  header {"tag":"header","cls":"sticky top-0 z-40 border-b bor","top":0,"h":65,"kids":[{"tag":"div","cls":"mx-auto flex h-16 max-w-screen","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"px-6 pt-12 pb-10 lg:px-8 lg:pt","top":65,"h":1366},{"tag":"section","cls":"px-6 py-4 lg:px-8","top":1431,"h":468},{"tag":"section","cls":"px-6 py-10 lg:px-8","top":1899,"h":346}]
+  heroKids [{"tag":"div","cls":"mx-auto max-w-6xl","top":113,"h":1278},{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":160},{"tag":"p","cls":"mt-5 max-w-2xl text-lg text-mu","top":293,"h":140},{"tag":"p","cls":"mt-8 text-sm font-semibold tra","top":465,"h":20},{"tag":"ul","cls":"mt-4 grid grid-cols-1 gap-4 md","top":501,"h":790},{"tag":"div","cls":"mt-6 flex flex-wrap items-cent","top":1315,"h":76}]
+  pathLinks [{"tag":"a","cls":"group block focus-visible:outl","top":501,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":710,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":890,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":1099,"h":193}]
+  headings [{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":160},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":526,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":735,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":915,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":1124,"h":56},{"tag":"h2","cls":"mb-6 text-2xl font-bold tracki","top":1447,"h":32},{"tag":"h3","cls":"font-semibold tracking-tight t","top":1528,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":1676,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":1804,"h":28},{"tag":"h2","cls":"mt-1 text-2xl font-bold tracki","top":1996,"h":32}]
+  footer {"tag":"footer","cls":"border-t border-border py-10","top":2245,"h":374,"kids":[{"tag":"div","cls":"mx-auto max-w-screen-2xl px-4","top":2286,"h":293,"kids":[{"tag":"nav","cls":"grid grid-cols-2 gap-8 text-sm","top":2286,"h":208},{"tag":"p","cls":"mt-10 border-t border-border p","top":2534,"h":45}]}]}
+new id 375 docH=2619
+  header {"tag":"header","cls":"","top":0,"h":65,"kids":[{"tag":"div","cls":"","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"landing-hero","top":65,"h":1366},{"tag":"section","cls":"landing-explore","top":1431,"h":468},{"tag":"section","cls":"landing-teaser","top":1899,"h":346}]
+  heroKids [{"tag":"div","cls":"landing-inner","top":113,"h":1278},{"tag":"h1","cls":"","top":113,"h":160},{"tag":"p","cls":"landing-intro","top":293,"h":140},{"tag":"div","cls":"landing-paths","top":465,"h":826},{"tag":"div","cls":"landing-links","top":1315,"h":76}]
+  pathLinks [{"tag":"a","cls":"card landing-path-card","top":501,"h":193},{"tag":"a","cls":"card landing-path-card","top":710,"h":165},{"tag":"a","cls":"card landing-path-card","top":890,"h":193},{"tag":"a","cls":"card landing-path-card","top":1099,"h":193}]
+  headings [{"tag":"h1","cls":"","top":113,"h":160},{"tag":"h3","cls":"card-title","top":526,"h":56},{"tag":"h3","cls":"card-title","top":735,"h":28},{"tag":"h3","cls":"card-title","top":915,"h":56},{"tag":"h3","cls":"card-title","top":1124,"h":56},{"tag":"h2","cls":"","top":1447,"h":32},{"tag":"h3","cls":"card-title","top":1528,"h":18},{"tag":"h3","cls":"card-title","top":1676,"h":18},{"tag":"h3","cls":"card-title","top":1804,"h":18},{"tag":"h2","cls":"","top":1996,"h":32}]
+  footer {"tag":"footer","cls":"","top":2245,"h":374,"kids":[{"tag":"div","cls":"","top":2286,"h":293,"kids":[{"tag":"nav","cls":"","top":2286,"h":208},{"tag":"p","cls":"ayk-copyright","top":2534,"h":45}]}]}
+old id 768 docH=1782
+  header {"tag":"header","cls":"sticky top-0 z-40 border-b bor","top":0,"h":65,"kids":[{"tag":"div","cls":"mx-auto flex h-16 max-w-screen","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"px-6 pt-12 pb-10 lg:px-8 lg:pt","top":65,"h":773},{"tag":"section","cls":"px-6 py-4 lg:px-8","top":838,"h":340},{"tag":"section","cls":"px-6 py-10 lg:px-8","top":1178,"h":258}]
+  heroKids [{"tag":"div","cls":"mx-auto max-w-6xl","top":113,"h":685},{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":96},{"tag":"p","cls":"mt-5 max-w-2xl text-lg text-mu","top":229,"h":56},{"tag":"p","cls":"mt-8 text-sm font-semibold tra","top":317,"h":20},{"tag":"ul","cls":"mt-4 grid grid-cols-1 gap-4 md","top":353,"h":401},{"tag":"div","cls":"mt-6 flex flex-wrap items-cent","top":778,"h":20}]
+  pathLinks [{"tag":"a","cls":"group block focus-visible:outl","top":353,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":353,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":562,"h":193},{"tag":"a","cls":"group block focus-visible:outl","top":562,"h":165}]
+  headings [{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":113,"h":96},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":378,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":378,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":587,"h":56},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":587,"h":28},{"tag":"h2","cls":"mb-6 text-2xl font-bold tracki","top":854,"h":32},{"tag":"h3","cls":"font-semibold tracking-tight t","top":935,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":935,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":1083,"h":28},{"tag":"h2","cls":"mt-1 text-2xl font-bold tracki","top":1275,"h":32}]
+  footer {"tag":"footer","cls":"border-t border-border py-10","top":1436,"h":346,"kids":[{"tag":"div","cls":"mx-auto max-w-screen-2xl px-4","top":1477,"h":265,"kids":[{"tag":"nav","cls":"grid grid-cols-2 gap-8 text-sm","top":1477,"h":180},{"tag":"p","cls":"mt-10 border-t border-border p","top":1697,"h":45}]}]}
+new id 768 docH=1782
+  header {"tag":"header","cls":"","top":0,"h":65,"kids":[{"tag":"div","cls":"","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"landing-hero","top":65,"h":773},{"tag":"section","cls":"landing-explore","top":838,"h":340},{"tag":"section","cls":"landing-teaser","top":1178,"h":258}]
+  heroKids [{"tag":"div","cls":"landing-inner","top":113,"h":685},{"tag":"h1","cls":"","top":113,"h":96},{"tag":"p","cls":"landing-intro","top":229,"h":56},{"tag":"div","cls":"landing-paths","top":317,"h":437},{"tag":"div","cls":"landing-links","top":778,"h":20}]
+  pathLinks [{"tag":"a","cls":"card landing-path-card","top":353,"h":193},{"tag":"a","cls":"card landing-path-card","top":353,"h":193},{"tag":"a","cls":"card landing-path-card","top":562,"h":193},{"tag":"a","cls":"card landing-path-card","top":562,"h":193}]
+  headings [{"tag":"h1","cls":"","top":113,"h":96},{"tag":"h3","cls":"card-title","top":378,"h":56},{"tag":"h3","cls":"card-title","top":378,"h":35},{"tag":"h3","cls":"card-title","top":587,"h":56},{"tag":"h3","cls":"card-title","top":587,"h":35},{"tag":"h2","cls":"","top":854,"h":32},{"tag":"h3","cls":"card-title","top":935,"h":18},{"tag":"h3","cls":"card-title","top":935,"h":28},{"tag":"h3","cls":"card-title","top":1083,"h":18},{"tag":"h2","cls":"","top":1275,"h":32}]
+  footer {"tag":"footer","cls":"","top":1436,"h":346,"kids":[{"tag":"div","cls":"","top":1477,"h":265,"kids":[{"tag":"nav","cls":"","top":1477,"h":180},{"tag":"p","cls":"ayk-copyright","top":1697,"h":45}]}]}
+old id 1280 docH=1606
+  header {"tag":"header","cls":"sticky top-0 z-40 border-b bor","top":0,"h":65,"kids":[{"tag":"div","cls":"mx-auto flex h-16 max-w-screen","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"px-6 pt-12 pb-10 lg:px-8 lg:pt","top":65,"h":817},{"tag":"section","cls":"px-6 py-4 lg:px-8","top":882,"h":212},{"tag":"section","cls":"px-6 py-10 lg:px-8","top":1094,"h":258}]
+  heroKids [{"tag":"div","cls":"mx-auto max-w-6xl","top":129,"h":713},{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":129,"h":180},{"tag":"p","cls":"mt-5 max-w-2xl text-lg text-mu","top":329,"h":56},{"tag":"p","cls":"mt-8 text-sm font-semibold tra","top":417,"h":20},{"tag":"ul","cls":"mt-4 grid grid-cols-1 gap-4 md","top":453,"h":345},{"tag":"div","cls":"mt-6 flex flex-wrap items-cent","top":822,"h":20}]
+  pathLinks [{"tag":"a","cls":"group block focus-visible:outl","top":453,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":453,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":634,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":634,"h":165}]
+  headings [{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":129,"h":180},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":478,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":478,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":659,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":659,"h":28},{"tag":"h2","cls":"mb-6 text-2xl font-bold tracki","top":898,"h":32},{"tag":"h3","cls":"font-semibold tracking-tight t","top":979,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":979,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":979,"h":28},{"tag":"h2","cls":"mt-1 text-2xl font-bold tracki","top":1191,"h":32}]
+  footer {"tag":"footer","cls":"border-t border-border py-10","top":1352,"h":254,"kids":[{"tag":"div","cls":"mx-auto max-w-screen-2xl px-4","top":1393,"h":173,"kids":[{"tag":"nav","cls":"grid grid-cols-2 gap-8 text-sm","top":1393,"h":88},{"tag":"p","cls":"mt-10 border-t border-border p","top":1521,"h":45}]}]}
+new id 1280 docH=1606
+  header {"tag":"header","cls":"","top":0,"h":65,"kids":[{"tag":"div","cls":"","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"landing-hero","top":65,"h":817},{"tag":"section","cls":"landing-explore","top":882,"h":212},{"tag":"section","cls":"landing-teaser","top":1094,"h":258}]
+  heroKids [{"tag":"div","cls":"landing-inner","top":129,"h":713},{"tag":"h1","cls":"","top":129,"h":180},{"tag":"p","cls":"landing-intro","top":329,"h":56},{"tag":"div","cls":"landing-paths","top":417,"h":381},{"tag":"div","cls":"landing-links","top":822,"h":20}]
+  pathLinks [{"tag":"a","cls":"card landing-path-card","top":453,"h":165},{"tag":"a","cls":"card landing-path-card","top":453,"h":165},{"tag":"a","cls":"card landing-path-card","top":634,"h":165},{"tag":"a","cls":"card landing-path-card","top":634,"h":165}]
+  headings [{"tag":"h1","cls":"","top":129,"h":180},{"tag":"h3","cls":"card-title","top":478,"h":28},{"tag":"h3","cls":"card-title","top":478,"h":28},{"tag":"h3","cls":"card-title","top":659,"h":28},{"tag":"h3","cls":"card-title","top":659,"h":28},{"tag":"h2","cls":"","top":898,"h":32},{"tag":"h3","cls":"card-title","top":979,"h":18},{"tag":"h3","cls":"card-title","top":979,"h":28},{"tag":"h3","cls":"card-title","top":979,"h":28},{"tag":"h2","cls":"","top":1191,"h":32}]
+  footer {"tag":"footer","cls":"","top":1352,"h":254,"kids":[{"tag":"div","cls":"","top":1393,"h":173,"kids":[{"tag":"nav","cls":"","top":1393,"h":88},{"tag":"p","cls":"ayk-copyright","top":1521,"h":45}]}]}
+old en 1280 docH=1546
+  header {"tag":"header","cls":"sticky top-0 z-40 border-b bor","top":0,"h":65,"kids":[{"tag":"div","cls":"mx-auto flex h-16 max-w-screen","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"px-6 pt-12 pb-10 lg:px-8 lg:pt","top":65,"h":757},{"tag":"section","cls":"px-6 py-4 lg:px-8","top":822,"h":212},{"tag":"section","cls":"px-6 py-10 lg:px-8","top":1034,"h":258}]
+  heroKids [{"tag":"div","cls":"mx-auto max-w-6xl","top":129,"h":653},{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":129,"h":120},{"tag":"p","cls":"mt-5 max-w-2xl text-lg text-mu","top":269,"h":56},{"tag":"p","cls":"mt-8 text-sm font-semibold tra","top":357,"h":20},{"tag":"ul","cls":"mt-4 grid grid-cols-1 gap-4 md","top":393,"h":345},{"tag":"div","cls":"mt-6 flex flex-wrap items-cent","top":762,"h":20}]
+  pathLinks [{"tag":"a","cls":"group block focus-visible:outl","top":393,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":393,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":574,"h":165},{"tag":"a","cls":"group block focus-visible:outl","top":574,"h":165}]
+  headings [{"tag":"h1","cls":"max-w-3xl text-4xl font-extrab","top":129,"h":120},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":418,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":418,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":599,"h":28},{"tag":"h3","cls":"tracking-tight text-lg font-se","top":599,"h":28},{"tag":"h2","cls":"mb-6 text-2xl font-bold tracki","top":838,"h":32},{"tag":"h3","cls":"font-semibold tracking-tight t","top":919,"h":28},{"tag":"h3","cls":"font-semibold tracking-tight t","top":919,"h":28},{"tag":"h2","cls":"mt-1 text-2xl font-bold tracki","top":1131,"h":32}]
+  footer {"tag":"footer","cls":"border-t border-border py-10","top":1292,"h":254,"kids":[{"tag":"div","cls":"mx-auto max-w-screen-2xl px-4","top":1333,"h":173,"kids":[{"tag":"nav","cls":"grid grid-cols-2 gap-8 text-sm","top":1333,"h":88},{"tag":"p","cls":"mt-10 border-t border-border p","top":1461,"h":45}]}]}
+new en 1280 docH=1546
+  header {"tag":"header","cls":"","top":0,"h":65,"kids":[{"tag":"div","cls":"","top":0,"h":64}]}
+  sections [{"tag":"section","cls":"landing-hero","top":65,"h":757},{"tag":"section","cls":"landing-explore","top":822,"h":212},{"tag":"section","cls":"landing-teaser","top":1034,"h":258}]
+  heroKids [{"tag":"div","cls":"landing-inner","top":129,"h":653},{"tag":"h1","cls":"","top":129,"h":120},{"tag":"p","cls":"landing-intro","top":269,"h":56},{"tag":"div","cls":"landing-paths","top":357,"h":381},{"tag":"div","cls":"landing-links","top":762,"h":20}]
+  pathLinks [{"tag":"a","cls":"card landing-path-card","top":393,"h":165},{"tag":"a","cls":"card landing-path-card","top":393,"h":165},{"tag":"a","cls":"card landing-path-card","top":574,"h":165},{"tag":"a","cls":"card landing-path-card","top":574,"h":165}]
+  headings [{"tag":"h1","cls":"","top":129,"h":120},{"tag":"h3","cls":"card-title","top":418,"h":28},{"tag":"h3","cls":"card-title","top":418,"h":28},{"tag":"h3","cls":"card-title","top":599,"h":28},{"tag":"h3","cls":"card-title","top":599,"h":28},{"tag":"h2","cls":"","top":838,"h":32},{"tag":"h3","cls":"card-title","top":919,"h":18},{"tag":"h3","cls":"card-title","top":919,"h":28},{"tag":"h2","cls":"","top":1131,"h":32}]
+  footer {"tag":"footer","cls":"","top":1292,"h":254,"kids":[{"tag":"div","cls":"","top":1333,"h":173,"kids":[{"tag":"nav","cls":"","top":1333,"h":88},{"tag":"p","cls":"ayk-copyright","top":1461,"h":45}]}]}
+probe exit=0
+<scratch>/probe6-inner.sh: line 40: 30931 Terminated: 15          AYOKODING_WWW_PORT=3101 node ../../scripts/next-with-port.mjs dev --env AYOKODING_WWW_PORT --default 3101 > "$SCRATCH/probe6-old.log" 2>&1  (wd: ~/ose-projects/ose-public/worktrees/ayokoding-app-web/apps/ayokoding-www)
+servers stopped
+HIPPO shedding selected ephemeral child after memory-warning.
+hippo: [hippo.limit.pressure-shed] host pressure shed this work after the payload ran; recover it before repeating anything

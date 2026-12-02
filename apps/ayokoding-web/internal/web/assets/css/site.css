@@ -2663,6 +2663,7 @@ article.article-body .ayk-sr-only {
 .entry-cards .card-title,
 .landing-path-grid .card-title {
   display: block;
+  margin: 0;
   padding: 0 1.5rem;
   font-size: 1.125rem;
   line-height: 1;
@@ -2737,6 +2738,11 @@ article.article-body .ayk-sr-only {
  * lg:pt-16; h1 text-4xl, sm:text-5xl, lg:text-6xl; intro text-lg), the hero's PathCard grid (one column, two from md),
  * the Explore section cards (px-6 py-4, a text-2xl heading), and the ToolsTeaser (px-6 py-10, a bordered primary-wash
  * card that sets its CTA beside the copy from sm). The inner column is mx-auto max-w-6xl. */
+/* The landing owns its whole main column: the old landing has no main padding, and its sections carry their own. */
+main:has(> .landing-hero) {
+  padding: 0;
+}
+
 .landing-inner {
   margin: 0 auto;
   max-width: 72rem;
@@ -2826,6 +2832,17 @@ article.article-body .ayk-sr-only {
   overflow: hidden;
 }
 
+/* The old path card stacks its title (text-lg, 28 px line), badge, and action with 6 px steps and no grid gap. */
+.landing-path-grid .card {
+  gap: 0;
+}
+
+.landing-path-grid .card-title {
+  margin: 0 0 0.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.025em;
+}
+
 .landing-hue-bar {
   position: absolute;
   inset-block: 0;
@@ -2859,20 +2876,20 @@ article.article-body .ayk-sr-only {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  margin-bottom: 0.375rem;
 }
 
 .landing-path-grid .card-badge {
   justify-self: start;
-  margin-left: 1.5rem;
+  margin: 0 0 0.375rem 1.5rem;
   padding: 0.125rem 0.5rem;
   border-radius: 0.375rem;
   background: var(--ayk-muted);
   color: var(--ayk-fg);
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 500;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  font-weight: 700;
 }
 
 .landing-path-grid .card-action {
@@ -2935,6 +2952,11 @@ article.article-body .ayk-sr-only {
   line-height: 2rem;
   font-weight: 700;
   letter-spacing: -0.025em;
+}
+
+/* The old section card keeps 8 px below its description (the shadcn CardHeader step); the landing card matches it. */
+.landing-explore .card-description {
+  margin-bottom: 0.5rem;
 }
 
 .landing-teaser {

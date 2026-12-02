@@ -1,0 +1,91 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
+== build new
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/mobile-nav-width.js
+
+
+  internal/web/assets/dist/progress.js  10.4kb
+
+⚡ Done in 9ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/mobile-nav-width.js  653b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+Nx read the output from the cache instead of running the command for 2 out of 2 tasks.
+
+build exit=0
+old start attempt 1 ended before ready
+== probe
+old en 375 explore {"t":"section","top":1335,"h":340,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"16px","pb":"16px","gap":"normal","txt":"ExploreLearnLa"}
+  d1 {"d":1,"t":"div","top":1351,"h":308,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"ExploreLearnLa"}
+  d2 {"d":2,"t":"h2","top":1351,"h":32,"fs":"24px","lh":"32px","mt":"0px","mb":"24px","pt":"0px","pb":"0px","gap":"normal","txt":"Explore"}
+  d2 {"d":2,"t":"div","top":1407,"h":252,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"24px","txt":"LearnLanguages"}
+  d3 {"d":3,"t":"a","top":1407,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"LearnLanguages"}
+  d4 {"d":4,"t":"div","top":1407,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"LearnLanguages"}
+  d5 {"d":5,"t":"div","top":1408,"h":122,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"normal","txt":"LearnLanguages"}
+  d3 {"d":3,"t":"a","top":1555,"h":104,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"RantsOpinionat"}
+  d4 {"d":4,"t":"div","top":1555,"h":104,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"RantsOpinionat"}
+  d5 {"d":5,"t":"div","top":1556,"h":102,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"normal","txt":"RantsOpinionat"}
+new en 375 explore {"t":"section","top":1335,"h":324,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"16px","pb":"16px","gap":"normal","txt":"Explore\n      "}
+  d1 {"d":1,"t":"div","top":1351,"h":292,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Explore\n      "}
+  d2 {"d":2,"t":"h2","top":1351,"h":32,"fs":"24px","lh":"32px","mt":"0px","mb":"24px","pt":"0px","pb":"0px","gap":"normal","txt":"Explore"}
+  d2 {"d":2,"t":"ul","top":1407,"h":236,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"24px","txt":"Learn\n        "}
+  d3 {"d":3,"t":"li","top":1407,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Learn\n        "}
+  d4 {"d":4,"t":"a","top":1407,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"8px","txt":"Learn\n        "}
+  d5 {"d":5,"t":"h3","top":1432,"h":18,"fs":"18px","lh":"18px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Learn"}
+  d5 {"d":5,"t":"span","top":1458,"h":40,"fs":"14px","lh":"20px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Languages, arc"}
+  d3 {"d":3,"t":"li","top":1547,"h":96,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Rants\n        "}
+  d4 {"d":4,"t":"a","top":1547,"h":96,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"8px","txt":"Rants\n        "}
+  d5 {"d":5,"t":"h3","top":1572,"h":18,"fs":"18px","lh":"18px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Rants"}
+  d5 {"d":5,"t":"span","top":1598,"h":20,"fs":"14px","lh":"20px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Opinionated ta"}
+old en 1280 explore {"t":"section","top":822,"h":212,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"16px","pb":"16px","gap":"normal","txt":"ExploreLearnLa"}
+  d1 {"d":1,"t":"div","top":838,"h":180,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"ExploreLearnLa"}
+  d2 {"d":2,"t":"h2","top":838,"h":32,"fs":"24px","lh":"32px","mt":"0px","mb":"24px","pt":"0px","pb":"0px","gap":"normal","txt":"Explore"}
+  d2 {"d":2,"t":"div","top":894,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"24px","txt":"LearnLanguages"}
+  d3 {"d":3,"t":"a","top":894,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"LearnLanguages"}
+  d4 {"d":4,"t":"div","top":894,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"LearnLanguages"}
+  d5 {"d":5,"t":"div","top":895,"h":122,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"normal","txt":"LearnLanguages"}
+  d3 {"d":3,"t":"a","top":894,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"RantsOpinionat"}
+  d4 {"d":4,"t":"div","top":894,"h":124,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"RantsOpinionat"}
+  d5 {"d":5,"t":"div","top":895,"h":102,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"normal","txt":"RantsOpinionat"}
+new en 1280 explore {"t":"section","top":822,"h":204,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"16px","pb":"16px","gap":"normal","txt":"Explore\n      "}
+  d1 {"d":1,"t":"div","top":838,"h":172,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Explore\n      "}
+  d2 {"d":2,"t":"h2","top":838,"h":32,"fs":"24px","lh":"32px","mt":"0px","mb":"24px","pt":"0px","pb":"0px","gap":"normal","txt":"Explore"}
+  d2 {"d":2,"t":"ul","top":894,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"24px","txt":"Learn\n        "}
+  d3 {"d":3,"t":"li","top":894,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Learn\n        "}
+  d4 {"d":4,"t":"a","top":894,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"8px","txt":"Learn\n        "}
+  d5 {"d":5,"t":"h3","top":919,"h":18,"fs":"18px","lh":"18px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Learn"}
+  d5 {"d":5,"t":"span","top":945,"h":40,"fs":"14px","lh":"20px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Languages, arc"}
+  d3 {"d":3,"t":"li","top":894,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Rants\n        "}
+  d4 {"d":4,"t":"a","top":894,"h":116,"fs":"16px","lh":"24px","mt":"0px","mb":"0px","pt":"24px","pb":"24px","gap":"8px","txt":"Rants\n        "}
+  d5 {"d":5,"t":"h3","top":919,"h":28,"fs":"18px","lh":"18px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Rants"}
+  d5 {"d":5,"t":"span","top":955,"h":30,"fs":"14px","lh":"20px","mt":"0px","mb":"0px","pt":"0px","pb":"0px","gap":"normal","txt":"Opinionated ta"}
+probe exit=0
+<scratch>/probe7-inner.sh: line 40: 92640 Terminated: 15          AYOKODING_WWW_PORT=3101 node ../../scripts/next-with-port.mjs dev --env AYOKODING_WWW_PORT --default 3101 > "$SCRATCH/probe7-old.log" 2>&1  (wd: ~/ose-projects/ose-public/worktrees/ayokoding-app-web/apps/ayokoding-www)
+servers stopped
+HIPPO shedding selected ephemeral child after swap-critical.
+hippo: [hippo.limit.pressure-shed] host pressure shed this work after the payload ran; recover it before repeating anything

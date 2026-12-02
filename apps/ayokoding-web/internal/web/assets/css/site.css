@@ -3364,6 +3364,21 @@ main:has(> .landing-hero) {
   background: var(--ayk-muted, oklch(94% 0 0));
 }
 
+/* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. */
+.calc-table {
+  line-height: 1.25rem;
+}
+
+.calc-table thead th {
+  height: 2.5rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.calc-table .calc-badge {
+  white-space: nowrap;
+}
+
 .bench-note {
   max-width: 16rem;
   font-size: 0.75rem;
@@ -3386,8 +3401,17 @@ main:has(> .landing-hero) {
 
 /* Calculator: cost-of-living table and mobile city cards. */
 .calc-cost-legend {
-  margin: 0.25rem 0;
+  margin: 0 0 0.25rem;
   font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The minimum-role notes are plain text-xs paragraphs on the old page: no margin, one 16 px line each. */
+.calc-rank-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--ayk-muted-fg);
 }
 
@@ -3410,24 +3434,10 @@ main:has(> .landing-hero) {
 .calc-badge {
   display: inline-block;
   max-width: 100%;
+  line-height: 1.25rem;
   padding: 0 0.5rem;
   border: 1px solid currentColor;
   border-radius: 9999px;
-  /* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. */
-  .calc-table {
-    line-height: 1.25rem;
-  }
-
-  .calc-table thead th {
-    height: 2.5rem;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .calc-table .calc-badge {
-    white-space: nowrap;
-  }
-
   font-size: 0.75rem;
   white-space: normal;
 }
@@ -3531,8 +3541,9 @@ main:has(> .landing-hero) {
 
 /* Calculator: savings tab. */
 .calc-savings-note {
-  margin: 0.5rem 0;
+  margin: 0;
   font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--ayk-muted-fg);
 }
 
@@ -3588,55 +3599,6 @@ main:has(> .landing-hero) {
 .calc-money-local {
   display: block;
   font-size: 0.75rem;
-  color: var(--ayk-muted-fg);
-}
-
-/* Calculator: city detail. */
-.calc-detail {
-  max-width: 36rem;
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--ayk-border);
-  border-radius: 0.5rem;
-  background: var(--ayk-card);
-}
-
-.calc-detail-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--ayk-accent);
-}
-
-.calc-detail-title h2 {
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.calc-detail-title a {
-  font-size: 0.875rem;
-  text-decoration: underline;
-}
-
-.calc-detail-section {
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--ayk-border);
-}
-
-.calc-detail-section h3 {
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.calc-detail-section dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.125rem 0;
   line-height: 1rem;
   color: var(--ayk-muted-fg);
 }
@@ -3713,6 +3675,13 @@ main:has(> .landing-hero) {
   gap: 0.5rem;
 }
 
+/* The tab strip, its description, and the panel share one column with an 8 px gap, as the old tabs group does (gap-2). */
+.calc-tabs-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .calc-tabs ul {
   display: flex;
   box-sizing: border-box;
@@ -3771,11 +3740,60 @@ main:has(> .landing-hero) {
   list-style: none;
   font-size: 0.75rem;
   line-height: 1rem;
-  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
 }
 
 .calc-disclaimer li + li {
   margin-top: 0.25rem;
+}
+
+/* Calculator: city detail. */
+.calc-detail {
+  max-width: 36rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.calc-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--ayk-accent);
+}
+
+.calc-detail-title h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.calc-detail-title a {
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.calc-detail-section {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--ayk-border);
+}
+
+.calc-detail-section h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.calc-detail-section dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.125rem 0;
+  font-size: 0.875rem;
 }
 
 .calc-detail-section dd {
@@ -3812,10 +3830,9 @@ main:has(> .landing-hero) {
   font-weight: 500;
 }
 
-/* With a region selected, the geo fields match the old row: each field is a full-width line with its label beside a
-   44 px select, and the field wraps to a shared row from the sm breakpoint. Scoped to data-region-set so the other
-   filter states keep the shared layout. */
-form[data-input-form] .calc-filter-group[data-region-set] > label {
+/* The geo row matches the old one at every width: each field is a label beside a 44 px select. Below the sm breakpoint
+   each field is a full-width line (the old basis-full); from sm the fields share a row. */
+form[data-input-form] .calc-filter-group[data-geo-filters] > label {
   flex-direction: row;
   flex-basis: 100%;
   align-items: center;
@@ -3824,30 +3841,170 @@ form[data-input-form] .calc-filter-group[data-region-set] > label {
   margin: 0;
 }
 
-form[data-input-form] .calc-filter-group[data-region-set] > label > select {
+form[data-input-form] .calc-filter-group[data-geo-filters] > label > select {
   flex: 1 1 auto;
   min-width: 0;
   height: 2.75rem;
 }
 
 @media (min-width: 640px) {
-  form[data-input-form] .calc-filter-group[data-region-set] > label {
+  form[data-input-form] .calc-filter-group[data-geo-filters] > label {
     flex-basis: auto;
   }
 }
 
-/* Below the sm breakpoint the household row matches the old one: each field is a label beside a 44 px select. Wider
-   widths keep the shared layout, which measures closer to the old page there. */
+/* Below the sm breakpoint the region field is one line with its clear button, as the old field is. */
 @media (max-width: 639px) {
-  form[data-input-form] [data-household-filters] > label {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.25rem;
-    min-width: 0;
-    margin: 0;
+  form[data-input-form] .calc-filter-group[data-region-set] > label:first-of-type {
+    flex: 1 1 0;
   }
+}
 
-  form[data-input-form] [data-household-filters] > label > select {
-    height: 2.75rem;
-  }
+/* The geo and household groups touch with no margin, as on the old page. The household row is the old flex-wrap row
+   at every width (gap-x-3 gap-y-2): each field is a label beside a 44 px select, 80 px wide (w-20). */
+form[data-input-form] .calc-filter-group {
+  margin: 0;
+}
+
+form[data-input-form] .calc-filter-group[data-household-filters] {
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+form[data-input-form] [data-household-filters] > label {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+}
+
+form[data-input-form] [data-household-filters] > label > select {
+  width: 5rem;
+  height: 2.75rem;
+}
+
+/* Segmented radio groups (school type, area) match the old SegmentedControl: a muted track with 3 px padding and a
+   44 px option, the selected option filled. The radio inputs stay in the tab order and take arrow keys natively. */
+.calc-segment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.calc-segment-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.calc-segment {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 3px;
+  min-height: 44px;
+  padding: 3px;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-muted);
+}
+
+.calc-segment[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+form[data-input-form] .calc-segment-option {
+  position: relative;
+  display: inline-flex;
+  margin: 0;
+  gap: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.calc-segment-option > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.calc-segment-option > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.calc-segment-option > input:checked + span {
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.calc-segment-option > input:focus-visible + span {
+  outline: 2px solid var(--ayk-primary);
+  outline-offset: 2px;
+}
+
+.calc-segment-option > input:disabled + span {
+  cursor: not-allowed;
+}
+
+.calc-hint {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The savings salary block: label, a number input with the fixed currency indicator, then the explanation. */
+.calc-salary {
+  margin: 0;
+}
+
+.calc-salary > .calc-savings-annual {
+  margin: 0.25rem 0 0;
+  line-height: 1.125rem;
+}
+
+form[data-input-form] .calc-salary-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.0625rem;
+}
+
+.calc-salary-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+form[data-input-form] .calc-salary-row > input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+}
+
+.calc-salary-currency {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-salary-explanation {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
 }

@@ -8,10 +8,12 @@ import path from "node:path";
 import { promisify } from "node:util";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
 import { type ClipBox, cropClip } from "./parity-crop";
+import { oldSitePort } from "./parity-ports";
 
 const run = promisify(execFile);
 
-export const OLD_ORIGIN = "http://localhost:3101";
+// The old app's port comes from DESIGN_PARITY_OLD_PORT (default 3101), the same value the config starts it on.
+export const OLD_ORIGIN = `http://localhost:${oldSitePort(process.env.DESIGN_PARITY_OLD_PORT)}`;
 export const NEW_ORIGIN = "http://localhost:3191";
 export const BREAKPOINTS: readonly number[] = [375, 768, 1280];
 export const THEMES = ["light", "dark"] as const;

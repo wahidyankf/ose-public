@@ -293,16 +293,22 @@ export const MASK_ATTRIBUTE = "data-parity-mask";
 // the document's own coordinates and do not move the page's layout. The rectangles of both sites are painted into both
 // captures: a mask on one site's box only would leave the other site's content visible at the same place, and that
 // pixel difference would survive the mask.
+// The rectangles sit inside a zero-size, clipped holder at the document origin. An absolutely positioned box inside an
+// overflow-hidden ancestor adds nothing to the page's scrollable height, so a box from the other site placed below this
+// page's end cannot make this page's full-page capture taller (P6-Fix-Calc: the old cost page grew to 12953 px).
 async function paintMasks(page: Page, measures: readonly MaskMeasure[]): Promise<void> {
   await page.evaluate(
     ({ items, attribute }) => {
+      const holder = document.createElement("div");
+      holder.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;";
+      document.documentElement.appendChild(holder);
       for (const item of items) {
         for (const box of item.boxes) {
           const rectangle = document.createElement("div");
           rectangle.setAttribute(attribute, item.row);
           rectangle.style.cssText =
             `position:absolute;left:${box.x}px;top:${box.y}px;` + `width:${box.width}px;height:${box.height}px;`;
-          document.documentElement.appendChild(rectangle);
+          holder.appendChild(rectangle);
         }
       }
     },

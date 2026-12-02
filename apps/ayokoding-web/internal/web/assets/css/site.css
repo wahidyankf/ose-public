@@ -285,6 +285,7 @@ a {
 
 /* Locale switch: two text links, the current language in full ink. */
 [data-locale] {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -321,10 +322,6 @@ a {
   .locale-trigger .locale-label {
     display: inline;
   }
-}
-
-[data-locale] {
-  position: relative;
 }
 
 [data-locale] .locale-menu {

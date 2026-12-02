@@ -122,7 +122,7 @@
           <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
           <path d="M2 12h20" />
         </svg>
-        <span class="locale-label">{{if eq .Lang "id"}}Indonesia{{else}}English{{end}}</span>
+        <span class="locale-label">{{if eq .Lang "id"}}Bahasa Indonesia{{else}}English{{end}}</span>
       </button>
       <div id="locale-menu" class="locale-menu" role="menu" aria-label="Switch language" data-locale-menu hidden>
         {{if eq .Lang "id"}}
@@ -136,7 +136,7 @@
           data-locale-active
           data-locale-current
           aria-current="true"
-          >Indonesia</a
+          >Bahasa Indonesia</a
         >
         {{else}}
         <a
@@ -150,7 +150,7 @@
           aria-current="true"
           >English</a
         >
-        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Indonesia</a>
+        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Bahasa Indonesia</a>
         {{end}}
       </div>
     </div>

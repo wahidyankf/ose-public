@@ -34,7 +34,7 @@ func TestCalculatorLandmarks(t *testing.T) {
 			if recorder.Code != http.StatusOK {
 				t.Fatalf("calculator status = %d, want 200", recorder.Code)
 			}
-			got := len(landmarkPattern.FindAllString(recorder.Body.String(), -1))
+			got := len(landmarkPattern.FindAllString(exposedMarkup(recorder.Body.String()), -1))
 			if got != wantLandmarks {
 				t.Fatalf("calculator landmarks = %d, want %d", got, wantLandmarks)
 			}

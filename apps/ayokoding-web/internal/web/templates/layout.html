@@ -206,7 +206,7 @@
 </header>
 <div data-nav-overlay hidden></div>
 <div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
-  <p data-nav-title>AyoKoding</p>
+  <h2 data-nav-title>AyoKoding</h2>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
       aria-hidden="true"
@@ -231,18 +231,20 @@
       <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
     </div>
   </div>
-  <p class="mobile-nav-eyebrow">{{.NavMenuLabel}}</p>
-  <div data-nav-primary>
-    <ul>
-      <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
-      <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
-    </ul>
-  </div>
-  <div data-nav-tree>
-    <ul>
-      {{template "sidebar-items" .NavTree}}
-    </ul>
-  </div>
+  <nav aria-label="Mobile navigation">
+    <p class="mobile-nav-eyebrow">{{.NavMenuLabel}}</p>
+    <div data-nav-primary>
+      <ul>
+        <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
+        <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
+      </ul>
+    </div>
+    <div data-nav-tree>
+      <ul>
+        {{template "sidebar-items" .NavTree}}
+      </ul>
+    </div>
+  </nav>
 </div>
 <div data-search-dialog hidden>
   <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>

@@ -67,9 +67,16 @@ func (w *World) StepReaderOpensNavigationSheet() error {
 	return w.mustStatus(200)
 }
 
-// StepNavigationSheetListsPrimaryLinks checks the sheet holds the primary links.
+// StepNavigationSheetListsPrimaryLinks checks the sheet holds the primary links inside a navigation landmark, and
+// that its title is a heading, as the old drawer's is (the old open drawer has one landmark and one heading more).
 func (w *World) StepNavigationSheetListsPrimaryLinks() error {
 	if err := w.mustContain(`data-nav="mobile"`); err != nil {
+		return err
+	}
+	if err := w.mustContain(`<nav aria-label="Mobile navigation"`); err != nil {
+		return err
+	}
+	if err := w.mustContain(`<h2 data-nav-title>AyoKoding</h2>`); err != nil {
 		return err
 	}
 	return w.mustContain(`href="/en/learn/courses"`)

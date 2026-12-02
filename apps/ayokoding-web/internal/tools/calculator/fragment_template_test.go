@@ -115,3 +115,63 @@ func TestCalculatorFragmentTemplateMarksRegionalFilters(t *testing.T) {
 		t.Fatal("an unset region must not mark the geo filter group")
 	}
 }
+
+// The old page renders school type and area as segmented radio groups (role radiogroup) beside the household
+// selects, not as selects. The option values and input names keep the codec's keys.
+func TestCalculatorFragmentTemplateUsesSegmentedControlsForSchoolTypeAndArea(t *testing.T) {
+	dataset, matrix := loadData(t)
+	fragment := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&region=asean&country=id&city=jakarta&schoolkids=2&schooltype=private&area=rural"), dataset, matrix, "en")
+	body := renderFragment(t, fragmentTemplate(t), fragment)
+	for _, marker := range []string{
+		`role="radiogroup" aria-label="School type"`, `role="radiogroup" aria-label="Area"`,
+		`type="radio" name="schooltype" value="private" checked`, `type="radio" name="area" value="rural" checked`,
+	} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("fragment misses %q", marker)
+		}
+	}
+	for _, gone := range []string{`<select name="schooltype"`, `<select name="area"`} {
+		if strings.Contains(body, gone) {
+			t.Fatalf("fragment must not render %q", gone)
+		}
+	}
+}
+
+// With no school-age children the old page disables the school-type control and shows its hint. A disabled control
+// is not submitted, so the current value stays in a hidden input and the URL keeps it.
+func TestCalculatorFragmentTemplateDisablesSchoolTypeWithoutSchoolKids(t *testing.T) {
+	dataset, matrix := loadData(t)
+	none := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=0&schooltype=private"), dataset, matrix, "en")
+	body := renderFragment(t, fragmentTemplate(t), none)
+	for _, marker := range []string{`aria-disabled="true"`, `id="school-type-hint"`, `add school-age children to choose`, `<input type="hidden" name="schooltype" value="private"`} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("a household without school-age children must show %q", marker)
+		}
+	}
+	if strings.Contains(body, `type="radio" name="schooltype"`) {
+		t.Fatal("a disabled school-type control must not submit radio inputs")
+	}
+	withKids := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=2"), dataset, matrix, "en")
+	body = renderFragment(t, fragmentTemplate(t), withKids)
+	if strings.Contains(body, `id="school-type-hint"`) || !strings.Contains(body, `type="radio" name="schooltype"`) {
+		t.Fatal("a household with school-age children must enable the school-type radios and hide the hint")
+	}
+}
+
+// The old salary input belongs to the savings tab only (labelled, currency indicator, explanation). Other tabs keep the
+// value as a hidden input so the URL state survives.
+func TestCalculatorFragmentTemplateSalaryInputOnlyOnSavings(t *testing.T) {
+	dataset, matrix := loadData(t)
+	cost := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&gross=3000"), dataset, matrix, "en")
+	body := renderFragment(t, fragmentTemplate(t), cost)
+	if strings.Contains(body, `type="number" name="gross"`) || !strings.Contains(body, `<input type="hidden" name="gross" value="3000"`) {
+		t.Fatal("the cost tab must keep gross as a hidden input and show no salary field")
+	}
+	savings := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=savings&gross=3000"), dataset, matrix, "en")
+	body = renderFragment(t, fragmentTemplate(t), savings)
+	for _, marker := range []string{`id="gross-salary-input"`, `type="number" min="0" name="gross" value="3000"`, `Gross monthly salary (before tax)`, `Currency: USD`} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("the savings tab must show %q", marker)
+		}
+	}
+}

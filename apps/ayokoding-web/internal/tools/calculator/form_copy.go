@@ -15,6 +15,7 @@ var formCopyKeys = []string{
 	"hintSavingsTarget", "hintReferenceRole", "hintMySalary", "labelMonthlySavingsTarget", "labelTargetCurrency",
 	"labelRefCity", "labelRefRole", "labelMyGrossMonthly", "labelSalaryInputCurrency", "labelMySalaryCity",
 	"labelDisplayCurrency", "sortBySavings",
+	"schoolTypeHint", "schoolTypeDisabledTitle", "grossMonthlySalaryLabel", "salaryCurrencyIndicator", "salaryCurrencyExplanation",
 }
 
 // optionCopyKeys maps each closed option value that has copy to its copy key.

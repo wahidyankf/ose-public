@@ -1,7 +1,7 @@
 {{define "calculator-minrole"}}
 <section class="calc-minrole" data-min-role-section>
-  <p class="calc-cost-legend" data-rank-basis-note>{{.T.rankBasisNote}}</p>
-  <p class="calc-cost-legend" data-non-salary-rank-note>{{.T.nonSalaryRankNote}}</p>
+  <p class="calc-rank-note" data-rank-basis-note>{{.T.rankBasisNote}}</p>
+  <p class="calc-rank-note" data-non-salary-rank-note>{{.T.nonSalaryRankNote}}</p>
   {{if .ShowEmpty}}
   <p class="calc-minrole-empty" data-min-role-empty-state>{{.T.minRoleEmptyStateMessage}}</p>
   {{else if .NoQualifiers}}

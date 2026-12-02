@@ -15,6 +15,21 @@
     $state.MinRole.BaselineSource}}
     <input type="hidden" name="sort" value="{{$state.Sort}}" />
     <input type="hidden" name="tab" value="{{$state.Tab}}" />
+    {{if eq $state.Tab "savings"}}
+    <div class="calc-salary" data-salary-block>
+      <label class="calc-salary-label" for="gross-salary-input">{{index $copy "grossMonthlySalaryLabel"}}</label>
+      <div class="calc-salary-row">
+        <input id="gross-salary-input" type="number" min="0" name="gross" value="{{$state.Gross}}" />
+        <span class="calc-salary-currency">{{index $copy "salaryCurrencyIndicator"}}</span>
+      </div>
+      <p class="calc-salary-explanation">{{index $copy "salaryCurrencyExplanation"}}</p>
+      {{with .SavingsTable}}
+      <p class="calc-savings-annual" data-annual-gross>{{.T.annualGrossLabel}}: <span>{{.AnnualGross}}</span></p>
+      {{end}}
+    </div>
+    {{else}}
+    <input type="hidden" name="gross" value="{{$state.Gross}}" />
+    {{end}}
     <div class="calc-filter-group" data-geo-filters{{if $state.Region}} data-region-set{{end}}>
       <label
         >{{index $copy "labelRegion"}}
@@ -100,24 +115,65 @@
           {{end}}
         </select>
       </label>
-      <label
-        >{{index $copy "labelSchoolType"}}
-        <select name="schooltype">
-          {{range .SchoolTypeOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.SchoolType}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
-      <label
-        >{{index $copy "labelArea"}}
-        <select name="area">
-          {{range .AreaOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.Area}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
     </div>
-    <label>Gross <input name="gross" value="{{$state.Gross}}" /></label>
+    {{$schoolDisabled := eq $schoolkids "0"}} {{$schoolLabel := index $copy "labelSchoolType"}}
+    <div class="calc-segment-row" data-school-type-row>
+      <span class="calc-segment-label">{{$schoolLabel}}</span>
+      <div
+        class="calc-segment"
+        role="radiogroup"
+        aria-label="{{$schoolLabel}}"
+        {{if
+        $schoolDisabled}}
+        aria-disabled="true"
+        aria-describedby="school-type-hint"
+        {{end}}
+      >
+        {{range .SchoolTypeOptions}}
+        <label
+          class="calc-segment-option"
+          {{if
+          $schoolDisabled}}
+          title='{{index $copy "schoolTypeDisabledTitle"}}'
+          {{end}}
+          ><input
+            type="radio"
+            {{if
+            not
+            $schoolDisabled}}name="schooltype"
+            {{end}}value="{{.Value}}"
+            {{if
+            eq
+            .Value
+            $state.SchoolType}}checked
+            {{end}}{{if
+            $schoolDisabled}}disabled
+            {{end}}
+          /><span>{{.Label}}</span></label
+        >
+        {{end}}
+      </div>
+      {{if $schoolDisabled}}
+      <input type="hidden" name="schooltype" value="{{$state.SchoolType}}" />
+      <span id="school-type-hint" class="calc-hint">{{index $copy "schoolTypeHint"}}</span>
+      {{end}}
+    </div>
+    {{$areaLabel := index $copy "labelArea"}}
+    <div class="calc-segment-row" data-area-row>
+      <span class="calc-segment-label">{{$areaLabel}}</span>
+      <div class="calc-segment" role="radiogroup" aria-label="{{$areaLabel}}">
+        {{range .AreaOptions}}
+        <label class="calc-segment-option"
+          ><input type="radio" name="area" value="{{.Value}}" {{if eq .Value $state.Area}}checked{{end}} /><span
+            >{{.Label}}</span
+          ></label
+        >
+        {{end}}
+      </div>
+      <a href="/{{$locale}}/tools/cost-of-living-calculator" data-filter-reset
+        >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
+      >
+    </div>
     {{if .ShowMinRole}}
     <section class="calc-baseline-section" data-baseline-section>
       <div role="radiogroup" aria-label='{{index $copy "labelBaselineSource"}}'>
@@ -210,9 +266,6 @@
     <input type="hidden" name="mysalarycity" value="{{$state.MinRole.MySalaryCityID}}" />
     <input type="hidden" name="displaycur" value="{{$state.MinRole.DisplayCurrency}}" />
     {{end}}
-    <a href="/{{$locale}}/tools/cost-of-living-calculator" data-filter-reset
-      >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
-    >
   </form>
   <p class="calc-updated" data-last-updated>{{.UpdatedLabel}}: {{.UpdatedDate}} · <span>{{.UpdatedEstimates}}</span></p>
   {{if .Invalid}}

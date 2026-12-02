@@ -3823,3 +3823,19 @@ form[data-input-form] .calc-filter-group[data-region-set] > label > select {
     flex-basis: auto;
   }
 }
+
+/* Below the sm breakpoint the household row matches the old one: each field is a label beside a 44 px select. Wider
+   widths keep the shared layout, which measures closer to the old page there. */
+@media (max-width: 639px) {
+  form[data-input-form] [data-household-filters] > label {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  form[data-input-form] [data-household-filters] > label > select {
+    height: 2.75rem;
+  }
+}

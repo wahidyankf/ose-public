@@ -3364,9 +3364,17 @@ main:has(> .landing-hero) {
   background: var(--ayk-muted, oklch(94% 0 0));
 }
 
-/* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. */
+/* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. It puts
+   its caption below the rows (caption-bottom), so the caption takes 32 px under the rows, not a 36 px block above them. */
 .calc-table {
   line-height: 1.25rem;
+  caption-side: bottom;
+}
+
+.calc-table caption {
+  margin-top: 1rem;
+  padding: 0;
+  line-height: 1rem;
 }
 
 .calc-table thead th {

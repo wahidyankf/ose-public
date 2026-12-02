@@ -100,3 +100,18 @@ func TestCalculatorFragmentTemplateRendersInvalidFilters(t *testing.T) {
 		t.Fatal("invalid fragment must name the invalid_filters state")
 	}
 }
+
+// The regional filter layout applies only when a region is selected, so the marker follows the region state.
+func TestCalculatorFragmentTemplateMarksRegionalFilters(t *testing.T) {
+	dataset, matrix := loadData(t)
+	regional := calculator.DecodeFragment(mustParseCalculatorQuery(t, "region=asean&country=sg&tab=cost"), dataset, matrix, "en")
+	body := renderFragment(t, fragmentTemplate(t), regional)
+	if !strings.Contains(body, `data-geo-filters data-region-set`) {
+		t.Fatal("a selected region must mark the geo filter group with data-region-set")
+	}
+	plain := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost"), dataset, matrix, "en")
+	body = renderFragment(t, fragmentTemplate(t), plain)
+	if strings.Contains(body, "data-region-set") {
+		t.Fatal("an unset region must not mark the geo filter group")
+	}
+}

@@ -15,7 +15,7 @@
     $state.MinRole.BaselineSource}}
     <input type="hidden" name="sort" value="{{$state.Sort}}" />
     <input type="hidden" name="tab" value="{{$state.Tab}}" />
-    <div class="calc-filter-group" data-geo-filters>
+    <div class="calc-filter-group" data-geo-filters{{if $state.Region}} data-region-set{{end}}>
       <label
         >{{index $copy "labelRegion"}}
         <select

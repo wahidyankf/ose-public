@@ -3802,3 +3802,27 @@ main:has(> .landing-hero) {
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+/* With a region selected, the geo fields match the old row: each field is a full-width line with its label beside a
+   44 px select, and the field wraps to a shared row from the sm breakpoint. Scoped to data-region-set so the other
+   filter states keep the shared layout. */
+form[data-input-form] .calc-filter-group[data-region-set] > label {
+  flex-direction: row;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+form[data-input-form] .calc-filter-group[data-region-set] > label > select {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  form[data-input-form] .calc-filter-group[data-region-set] > label {
+    flex-basis: auto;
+  }
+}

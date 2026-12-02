@@ -25,7 +25,7 @@
 
 ⚡ Done in 1ms
 
-> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+> nx run ayokoding-web:build
 
 > go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
 
@@ -34,6 +34,6 @@
 
  NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
 
-Nx read the output from the cache instead of running the command for 2 out of 2 tasks.
+Nx read the output from the cache instead of running the command for 1 out of 2 tasks.
 
 exit=0

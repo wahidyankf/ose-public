@@ -29,8 +29,8 @@
 
 > AYOKODING_BDD_ADAPTER=integration go test -count=1 ./tests/bdd-integration ./tests/integration/...
 
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	198.005s
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	125.258s
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	136.330s
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	88.195s
 
 
 

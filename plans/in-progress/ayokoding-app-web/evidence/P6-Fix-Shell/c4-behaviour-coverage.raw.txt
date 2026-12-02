@@ -64,6 +64,10 @@
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/hashes.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/http.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/network.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-crop.test.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-crop.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-ports.test.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-ports.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/servers.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/state.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/storage.ts

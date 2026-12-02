@@ -1,6 +1,6 @@
 == c4-fe-lint
 
-> nx run ayokoding-web-fe-e2e:lint
+> nx run ayokoding-web-fe-e2e:lint  [existing outputs match the cache, left as is]
 
 > npx oxlint .
 
@@ -10,5 +10,6 @@ playwright.fixture.config.ts:68:5: warning unicorn(no-useless-spread): Using a s
 
  NX   Successfully ran target lint for project ayokoding-web-fe-e2e
 
+Nx read the output from the cache instead of running the command for 1 out of 1 tasks.
 
 exit=0

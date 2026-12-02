@@ -30,7 +30,7 @@
 
 ⚡ Done in 1ms
 
-[2m> [22m[2mnx run[22m ayokoding-web:typecheck
+[2m> [22m[2mnx run[22m ayokoding-web:typecheck  [2m[existing outputs match the cache, left as is][22m
 
 [2m> [22mgo build ./... && go vet ./...
 
@@ -39,12 +39,12 @@
 
 [7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtypecheck[22m for project ayokoding-web and [1m1[22m task it depends on[39m
 
-[2mNx read the output from the cache instead of running the command for 1 out of 2 tasks.[22m
+[2mNx read the output from the cache instead of running the command for 2 out of 2 tasks.[22m
 
 > npm exec -- nx run ayokoding-web:lint
 
 
-[2m> [22m[2mnx run[22m ayokoding-web:lint
+[2m> [22m[2mnx run[22m ayokoding-web:lint  [2m[existing outputs match the cache, left as is][22m
 
 [2m> [22mgo tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
 
@@ -54,6 +54,7 @@
 
 [7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mlint[22m for project ayokoding-web[39m
 
+[2mNx read the output from the cache instead of running the command for 1 out of 1 tasks.[22m
 
 > npm exec -- nx run ayokoding-web:test:unit
 
@@ -87,17 +88,17 @@
 
 [2m> [22mif grep -rn --include='*_test.go' -E '\.(Skip|Skipf|SkipNow)\(' internal cmd tests; then echo 'test:unit forbids skipped tests' >&2; exit 1; fi; COVERAGE_MINIMUM=99 ./scripts/coverage-gate.sh
 
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	2.457s	coverage: 10.8% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	1.666s	coverage: 6.0% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	2.026s	coverage: 7.8% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	2.506s	coverage: 1.8% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	4.860s	coverage: 13.3% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	5.649s	coverage: 25.3% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	3.546s	coverage: 10.8% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	1.649s	coverage: 6.0% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	1.461s	coverage: 7.8% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	2.152s	coverage: 1.9% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	4.826s	coverage: 13.3% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	5.802s	coverage: 25.2% of statements in ./internal/..., ./cmd/...
 	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata		coverage: 0.0% of statements
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	14.682s	coverage: 70.9% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	2.857s	coverage: 9.5% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	1.746s	coverage: 1.4% of statements in ./internal/..., ./cmd/...
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	16.948s	coverage: 72.9% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	15.682s	coverage: 70.9% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	2.943s	coverage: 9.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	2.096s	coverage: 1.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	16.962s	coverage: 73.0% of statements in ./internal/..., ./cmd/...
 unit coverage total 99.2% (minimum 99%)
 
 [2m[32m[39m[22m
@@ -109,7 +110,7 @@ unit coverage total 99.2% (minimum 99%)
 > npm exec -- nx run ayokoding-web:test:unit:browser
 
 
-[2m> [22m[2mnx run[22m ayokoding-web:"test:unit:browser"
+[2m> [22m[2mnx run[22m ayokoding-web:"test:unit:browser"  [2m[existing outputs match the cache, left as is][22m
 
 [2m> [22mvitest run --coverage
 
@@ -138,6 +139,7 @@ File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 
 [7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest:unit:browser[22m for project ayokoding-web[39m
 
+[2mNx read the output from the cache instead of running the command for 1 out of 1 tasks.[22m
 
 > npm exec -- nx run ayokoding-web:test:behaviour:coverage
 
@@ -206,6 +208,10 @@ File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/hashes.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/http.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/network.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-crop.test.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-crop.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-ports.test.ts
+[behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/parity-ports.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/servers.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/state.ts
 [behaviour-coverage] scanned apps/ayokoding-web-fe-e2e/tests/e2e/support/storage.ts

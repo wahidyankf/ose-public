@@ -127,7 +127,9 @@ export const PAGE_CLASSES: readonly PageClass[] = [
     // The old sheet is a Radix dialog that is open (data-state="open"). A bare [role="dialog"] would match the hidden
     // Next.js development error overlay, which comes first in the document.
     open: {
-      trigger: 'button[aria-label="Open navigation menu"]',
+      // The new site labels its trigger in the page's locale ("Buka menu navigasi" in Indonesian); the old site's trigger
+      // carries the English label in both. The union finds whichever one the page renders.
+      trigger: 'button[aria-label="Open navigation menu"], button[aria-label="Buka menu navigasi"]',
       ready: '[role="dialog"][data-state="open"], #mobile-nav:not([hidden])',
       crop: { old: '[role="dialog"][data-state="open"]', new: "#mobile-nav:not([hidden])", margin: 8 },
     },
@@ -182,12 +184,16 @@ export async function readStructure(page: Page): Promise<Structure> {
     const landmarkSelector =
       "header, nav, main, aside, footer, [role='banner'], [role='navigation'], [role='main'], " +
       "[role='complementary'], [role='contentinfo'], [role='search'], [role='region']";
-    const landmarks = Array.from(document.querySelectorAll(landmarkSelector)).map(
-      (el) => el.getAttribute("role") ?? el.tagName.toLowerCase(),
-    );
-    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).map((el) =>
-      el.tagName.toLowerCase(),
-    );
+    // Only exposed elements count (D39 rule): a closed sheet or any hidden subtree renders no box and is not exposed,
+    // so its landmarks and headings are left out, as they are for a reader's assistive technology.
+    const exposed = (el: Element): boolean =>
+      el.getClientRects().length > 0 && el.closest('[aria-hidden="true"]') === null;
+    const landmarks = Array.from(document.querySelectorAll(landmarkSelector))
+      .filter(exposed)
+      .map((el) => el.getAttribute("role") ?? el.tagName.toLowerCase());
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6"))
+      .filter(exposed)
+      .map((el) => el.tagName.toLowerCase());
     const focusable = Array.from(
       document.querySelectorAll<HTMLElement>(
         "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])",

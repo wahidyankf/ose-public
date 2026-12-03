@@ -38,6 +38,9 @@ export type PageClass = {
   name: string;
   match?: (segments: readonly string[]) => boolean;
   fixed?: (locale: Locale) => string;
+  // A class with `mode` is sampled only in that DESIGN_PARITY_MODE, and no other class is sampled there: the error page
+  // (P6P-04, D28) needs both servers started in their error configuration.
+  mode?: "error";
   // A state class opens a control before the capture: `trigger` is clicked on each site that has it, and the page waits
   // until `ready` is visible and the open animation has ended. `widths` limits the class to some breakpoints.
   open?: PageOpen;
@@ -49,6 +52,8 @@ export type PageClass = {
 // page-level row.
 export type PageOpen = {
   trigger: string;
+  // fill types text into an input after the trigger opens the control (the search results and empty states).
+  fill?: { text: string; input: { old: string; new: string } };
   ready: string;
   crop?: { old: string; new: string; margin: number };
   // settled is a content selector per site that must be visible before the capture (D39): a drawer whose tree a client
@@ -140,7 +145,56 @@ export const PAGE_CLASSES: readonly PageClass[] = [
       settled: { old: '[role="dialog"][data-state="open"] ul.min-w-max > li', new: "[data-nav-tree] > ul > li" },
     },
   },
+  // The header search dialog (P6C-09). Each state opens the dialog from the visible trigger and is compared on the
+  // dialog card (D39). The old dialog is a cmdk command palette in a Radix dialog; the new one is the shell's dialog.
+  // The results state types "go" and the empty state types a term no page holds (AYB-071).
+  {
+    name: "search dialog open",
+    fixed: (locale) => `/${locale}`,
+    open: {
+      trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
+      ready: '[role="dialog"][data-state="open"], [data-search-dialog]:not([hidden])',
+      crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
+    },
+  },
+  {
+    name: "search dialog results",
+    fixed: (locale) => `/${locale}`,
+    open: {
+      trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
+      fill: { text: "go", input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" } },
+      ready: "[cmdk-item], [data-cmdk-item], [data-search-results] [data-result]",
+      crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
+    },
+  },
+  {
+    name: "search dialog empty",
+    fixed: (locale) => `/${locale}`,
+    open: {
+      trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
+      fill: {
+        text: "zqxvnomatchterm",
+        input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" },
+      },
+      ready: "[cmdk-empty], [data-cmdk-empty], [data-search-empty]",
+      crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
+    },
+  },
+  // The error page (P6P-04, D28). The error mode starts the old app with a missing content directory and the new app
+  // with the unavailable-catalog fixture; the first sampled route of each locale is the Learn home.
+  {
+    name: "error page",
+    mode: "error",
+    fixed: (locale) => `/${locale}/learn`,
+  },
 ];
+
+// sampledInMode reports whether a class is sampled in a DESIGN_PARITY_MODE: the error page only in the error mode, and
+// every other class only outside it.
+export function sampledInMode(name: string, mode: string): boolean {
+  const cls = PAGE_CLASSES.find((candidate) => candidate.name === name);
+  return (cls?.mode === "error") === (mode === "error");
+}
 
 // classify returns the locale and class of one inventory URL, or undefined for a non-page route.
 export function classify(url: string): { locale: Locale; cls: string } | undefined {
@@ -375,6 +429,12 @@ async function openSite(
       // Bounded: Playwright's click has no default timeout, so an unclickable trigger would hang the cell for the test's
       // whole 300 seconds. The bound turns that hang into an error that names the blocking element.
       await page.locator(open.trigger).first().click({ timeout: 15000 });
+      if (open.fill) {
+        // The query is typed like a reader's: the input takes focus and the text arrives one key at a time, so each
+        // site's own search (the old command input, the new htmx form) starts from the same keystrokes.
+        const input = origin === OLD_ORIGIN ? open.fill.input.old : open.fill.input.new;
+        await page.locator(input).first().pressSequentially(open.fill.text, { timeout: 15000 });
+      }
       await page.locator(open.ready).first().waitFor({ state: "visible", timeout: 15000 });
       // The old drawer loads its content tree with a request made on open; the old capture waits for that request, as
       // the new site's tree is rendered with the page (D39).

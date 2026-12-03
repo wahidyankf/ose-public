@@ -26,6 +26,7 @@ import {
   repoRoot,
   pngSize,
   sameSize,
+  sampledInMode,
   samplesFor,
   sizeText,
   structureDifferences,
@@ -55,7 +56,7 @@ function requiredTolerance(): number {
 const tolerance = mode === "baseline" ? requiredTolerance() : 0;
 
 const inventory = JSON.parse(readFileSync(inventoryFile, "utf8")) as { urls: string[] };
-const samples = samplesFor(inventory.urls);
+const samples = samplesFor(inventory.urls).filter((sample) => sampledInMode(sample.cls, mode));
 
 // A row whose two captures differ in height has no pixel ratio: the tool compares same-size images only, and the
 // height difference is itself the finding, so `sizes` names both heights and `ratio` stays undefined.
@@ -330,6 +331,14 @@ test.describe("design parity", () => {
           const diff = sameWidth ? await pixelDiff(workDir, oldSite.png, newSite.png, tolerance) : undefined;
           // DESIGN_PARITY_DUMP=1 keeps each differing cell's captures and region boxes for diagnosis (evidence only; the
           // bar and the masks are unchanged).
+          if (process.env.DESIGN_PARITY_DUMP === "1") {
+            // The structure of every cell (landmarks, headings, focus) is kept, so an outline can be read from evidence.
+            const stem = `${sample.cls.replace(/\s+/g, "-")}-${sample.locale}-${width}-${theme}`;
+            const dumpDir = path.join(outDir, "dump");
+            mkdirSync(dumpDir, { recursive: true });
+            writeFileSync(path.join(dumpDir, `${stem}-old-structure.json`), JSON.stringify(oldSite.structure, null, 1));
+            writeFileSync(path.join(dumpDir, `${stem}-new-structure.json`), JSON.stringify(newSite.structure, null, 1));
+          }
           if (process.env.DESIGN_PARITY_DUMP === "1" && diff && diff.regions.length > 0) {
             const stem = `${sample.cls.replace(/\s+/g, "-")}-${sample.locale}-${width}-${theme}`;
             const dumpDir = path.join(outDir, "dump");

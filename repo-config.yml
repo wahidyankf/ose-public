@@ -1408,7 +1408,8 @@ gates:
       command:
         executable: bash
         args:
-          - literal: scripts/check-remote-dispatch-refusal.sh
+          - literal: -c
+          - literal: "bash scripts/check-remote-dispatch-refusal.test.sh && exec bash scripts/check-remote-dispatch-refusal.sh"
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."

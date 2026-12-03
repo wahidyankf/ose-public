@@ -238,3 +238,29 @@ func (w *World) StepTableShowsModelNote(note string) error {
 func (w *World) StepTableDoesNotShowModelNote(note string) error {
 	return w.mustNotContain(note)
 }
+
+// StepMethodologyStatesRawScoresAndUnranked checks the raw-score and unranked paragraphs.
+func (w *World) StepMethodologyStatesRawScoresAndUnranked() error {
+	for _, sentence := range []string{
+		"A per-benchmark view shows raw operator figures with no normalization or weighting.",
+		"Models without a scored figure on the chosen benchmark are unranked.",
+	} {
+		if err := w.mustContain(sentence); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// StepMethodologyStatesBenchmarkTiers checks the per-benchmark tiers paragraph.
+func (w *World) StepMethodologyStatesBenchmarkTiers() error {
+	return w.mustContain("Per-benchmark tiers compare raw scores on that benchmark only")
+}
+
+// StepMethodologyListsTierAnchors checks the anchor list intro and one anchor line for each benchmark.
+func (w *World) StepMethodologyListsTierAnchors() error {
+	if err := w.mustContain("Tier anchors on each benchmark:"); err != nil {
+		return err
+	}
+	return w.mustContain("data-benchmark-anchor")
+}

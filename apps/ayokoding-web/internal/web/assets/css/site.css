@@ -3949,6 +3949,21 @@ main:has(> .landing-hero) {
   padding: 0.25rem 0;
 }
 
+/* The old methodology's benchmark anchor list: a disc list of text rows (mt-1, space-y-1, pl-5), with the benchmark name in bold. */
+ul.bench-anchors {
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+ul.bench-anchors > li + li {
+  margin-top: 0.25rem;
+}
+
+.bench-anchor-name {
+  font-weight: 600;
+}
+
 /* The old page is space-y-6 between its blocks, so the methodology and the sources keep 24 px from the block above. */
 .bench-page > .bench-disclosure,
 .bench-page > .bench-sources {

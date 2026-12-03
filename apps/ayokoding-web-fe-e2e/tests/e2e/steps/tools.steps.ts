@@ -208,6 +208,28 @@ Then("it states that the score basis is the consensus tiers or one benchmark at 
   expect(bodyOf(page).toLowerCase()).toContain("the consensus tiers, or one benchmark at a time");
 });
 
+Then(
+  "it states that a per-benchmark view shows raw operator figures with no normalization or weighting",
+  async ({ page }) => {
+    expect(bodyOf(page)).toContain(
+      "A per-benchmark view shows raw operator figures with no normalization or weighting.",
+    );
+  },
+);
+
+Then("it states that models without a scored figure on the chosen benchmark are unranked", async ({ page }) => {
+  expect(bodyOf(page)).toContain("Models without a scored figure on the chosen benchmark are unranked.");
+});
+
+Then("it states that per-benchmark tiers compare raw scores on that benchmark only", async ({ page }) => {
+  expect(bodyOf(page)).toContain("Per-benchmark tiers compare raw scores on that benchmark only");
+});
+
+Then("it lists the tier anchors of each benchmark with their scores", async ({ page }) => {
+  expect(bodyOf(page)).toContain("Tier anchors on each benchmark:");
+  expect(bodyOf(page)).toContain("data-benchmark-anchor");
+});
+
 Then("it names the consensus tiers and the four benchmarks as the score basis options", async ({ page }) => {
   for (const option of ["Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA", "FrontierCode-AA"]) {
     expect(bodyOf(page)).toContain(option);

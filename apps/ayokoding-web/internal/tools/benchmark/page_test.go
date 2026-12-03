@@ -227,3 +227,36 @@ func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
 		t.Fatalf("Indonesian table does not show %q", indonesian)
 	}
 }
+
+// TestMethodologyPortsRawUnrankedTiersAndAnchors checks the four methodology paragraphs the old page carries after the
+// no-average line (raw scores, unranked, benchmark tiers) and its benchmark anchor list, in both locales.
+func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
+	dataset := loadDataset(t)
+	page := benchmark.BuildPage(dataset, url.Values{}, "en")
+	if page.Method.RawScores != "A per-benchmark view shows raw operator figures with no normalization or weighting." {
+		t.Fatalf("raw scores paragraph = %q", page.Method.RawScores)
+	}
+	if page.Method.Unranked != "Models without a scored figure on the chosen benchmark are unranked." {
+		t.Fatalf("unranked paragraph = %q", page.Method.Unranked)
+	}
+	if !strings.HasPrefix(page.Method.BenchmarkTiers, "Per-benchmark tiers compare raw scores on that benchmark only") {
+		t.Fatalf("benchmark tiers paragraph = %q", page.Method.BenchmarkTiers)
+	}
+	if page.Method.AnchorsIntro != "Tier anchors on each benchmark:" {
+		t.Fatalf("anchor list intro = %q", page.Method.AnchorsIntro)
+	}
+	if len(page.Method.Anchors) != len(page.Method.Benchmarks) {
+		t.Fatalf("anchor list has %d benchmarks, want %d", len(page.Method.Anchors), len(page.Method.Benchmarks))
+	}
+	for _, anchor := range page.Method.Anchors {
+		if anchor.Name == "" || !strings.Contains(anchor.Text, "%") {
+			t.Fatalf("anchor line misses its score: %+v", anchor)
+		}
+	}
+	for _, locale := range []string{"en", "id"} {
+		localized := benchmark.BuildPage(dataset, url.Values{}, locale)
+		if localized.Method.RawScores == "" || localized.Method.Unranked == "" || localized.Method.BenchmarkTiers == "" || localized.Method.AnchorsIntro == "" {
+			t.Fatalf("%s: a methodology paragraph is missing", locale)
+		}
+	}
+}

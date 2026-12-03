@@ -55,6 +55,17 @@ Feature: AI model benchmark comparison
     And it names the consensus tiers and the four benchmarks as the score basis options
 
   # Behaviour: AYB-024
+  # The methodology carries the old paragraphs after the no-average line: raw scores, unranked models, the per-benchmark tiers,
+  # and the benchmark anchor list, as the old copy does.
+  Scenario: The methodology carries the raw-score, unranked, tier, and anchor paragraphs
+    Given the AI benchmark page is open
+    When the reader opens the methodology section
+    Then it states that a per-benchmark view shows raw operator figures with no normalization or weighting
+    And it states that models without a scored figure on the chosen benchmark are unranked
+    And it states that per-benchmark tiers compare raw scores on that benchmark only
+    And it lists the tier anchors of each benchmark with their scores
+
+  # Behaviour: AYB-024
   # Behaviour: AYB-051
   Scenario: A benchmark URL restores all supported filter state
     Given a benchmark URL encodes supported comparison options

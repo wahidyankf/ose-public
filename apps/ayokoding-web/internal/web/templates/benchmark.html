@@ -35,6 +35,17 @@
           <p>{{.Page.Method.Consensus}}</p>
           <p>{{.Page.Method.Order}}</p>
           <p>{{.Page.Method.NoAverage}}</p>
+          <p>{{.Page.Method.RawScores}}</p>
+          <p>{{.Page.Method.Unranked}}</p>
+          <p>{{.Page.Method.BenchmarkTiers}}</p>
+          <div>
+            <p>{{.Page.Method.AnchorsIntro}}</p>
+            <ul class="bench-anchors">
+              {{range .Page.Method.Anchors}}
+              <li data-benchmark-anchor><span class="bench-anchor-name">{{.Name}}</span>: {{.Text}}</li>
+              {{end}}
+            </ul>
+          </div>
           <p>{{.Page.Method.Price}}</p>
           <p>{{.Page.Method.CostPerTask}}</p>
           <p>{{.Page.Method.Caveat}}</p>

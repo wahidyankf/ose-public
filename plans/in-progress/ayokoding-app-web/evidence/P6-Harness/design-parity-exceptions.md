@@ -424,3 +424,22 @@ option a). The landmark assertion is the old page's count at each width (six at 
   mode's port-only readiness, which the first start's upgrade-reminder exit satisfied before the server served. Error
   mode now waits for the root redirect over HTTP (commit on this branch, `playwright.design-parity.config.ts`). Run 25
   passed all twelve cells with the first cell included.
+- P6L-03 (course landing heights, fix row, owner unit `P6-Fix-Learn`): returned to the owner at the Phase 6 Gate
+  re-check with its isolated cause, because two honest fix attempts did not reach the 1 percent bar at 375, 768 or 1280.
+  Committed state (run 28): old 1315, 1498 at 375 and 1280, new 1593 at 375 (+21.2 percent), 1449 at 768 (-3.3 percent),
+  1329 at 1280 (-11.3 percent); ratios en 375 light 0.338057, 768 light 0.172704, 1280 light 0.224266. Attempt 1
+  restored the header's start label, path pills, and paths label styles (commit a6964b19e; 375 1701 to 1593). Attempt 2
+  removed the lesson list's card frame: 375 1527, 768 1383, 1280 1263, which moved 768 and 1280 out of range, so it was
+  reverted. The structural cause is the outline state AYB-053 requires (an outline notice the old page does not show),
+  the new bottom progress card with "0 of 3 pages done" where the old page has a top progress block and "Last updated",
+  and a page count of 3 against the old 2. The old count starts at `learning/overview` (`resolveCourseStartSlug`); the
+  new landing lists every published page. Changing the list to the lesson sequence broke four existing course tests
+  that rely on the all-pages list, so it was reverted and needs a coordinator decision.
+- P6C-09 (search results, fix row, owner unit `P6-Fix-Misc`): returned to the owner, because the results state does not
+  reach the floor. Run 18 (en 375 light, query "go"): ratio 0.308492; the old and new lists both put "Governed Path" first,
+  but the old excerpt is a 60-character window around the match with ellipses, and the new excerpt is the page
+  description or body start. The second and third results differ (old: Governance and risk scenarios, Golden-path brief;
+  new: Governance, Capstone, Golden-path brief), which comes from the search ranking (flexsearch in the old app; title
+  matches first, then index order in the new). AYB-036 asks for a matching excerpt. A query-based excerpt was tried and
+  reverted: it changed the description contract that `TestBuildExcerptIsTheDescriptionOrTheLeadingText` and the search
+  fragment tests pin. `evidence/P6-Fix-Misc/search-query.md` does not exist yet.

@@ -1,11 +1,11 @@
 ---
 description: >-
-  Requires a session doing coding work, which includes every create, modify, update, or delete of code or declarative
-  configuration, to dispatch the fitting swe agent rather than doing the work in the main thread. Defines coding work
-  and names the two exceptions.
+  Requires a session doing coding work — every create, modify, update, or delete of code or declarative configuration —
+  to dispatch the fitting swe agent, and dispatched work to name a tier-matched agent. Defines coding work and names two
+  exceptions.
 when_to_use: >-
-  Use before creating, modifying, updating, or deleting code or declarative configuration in a session, or before
-  debugging, reviewing, or testing code.
+  Use before creating, modifying, updating, or deleting code or declarative configuration in a session, before
+  debugging, reviewing, or testing code, or before dispatching a plan unit or other work to an agent.
 ---
 
 # SWE Delegation
@@ -56,13 +56,32 @@ The main thread may do coding work itself only:
 A session that uses an exception says so in its report. The harness exception gives its reason. The repin exception
 needs no reason, because this convention names it.
 
+## Tier-Matched Dispatch
+
+Name an agent whose declared `tier` matches the workload when dispatching a plan unit or other work, never one that
+inherits the caller's model by default. A unit mixing execution with judgement runs under
+[`plan-leg-executor`](../../../agents/plan-leg-executor.md); each judgement step — review, leak review, quality gate —
+goes to a separate, fitting-tier agent.
+
+Reason: a general-purpose agent runs on the caller's model, so cost and quality follow the session, not the work. A
+named agent carries a repository tier that review compares with the work, per
+[AI Agent Model Selection Convention](model-selection.md).
+
+- **Conforming:** the dispatch names a canonical agent whose declared tier fits the workload; a mixed unit names
+  `plan-leg-executor`.
+- **Violating:** the dispatch names a general-purpose agent or none, a wrongly-tiered agent, or has
+  `plan-leg-executor` judge its own unit.
+
+Unenforced by decision: only the dispatcher's transcript records the named agent; no check reads it. Review compares
+each named `tier` with the workload.
+
 ## Why
 
 The swe agents carry the adopted standards and test-first discipline. Execution-tier agents run on the cheaper model the
 repository maps to that tier, and the files they read stay out of the main session's context, which keeps the reasoning
 that follows clear, as [Agent Workflow Orchestration](agent-workflow-orchestration.md) explains. The root
 [AGENTS.md](../../../AGENTS.md) repeats the rule in one line, because a contributor must see it before opening any file.
-This convention adapts the `ose-rules` rule at catalog head `95604a8b0742cabc2c8ba29bfea447b88acc9ec3`, which this
+This convention adapts the `ose-rules` rule at catalog head `003c3a1fe796f56b9fb080b8a0e5c4bbe2a04aff`, which this
 repository adopts by explicit copy.
 
 ## Enforcement

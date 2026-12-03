@@ -38,9 +38,10 @@ These standards define **HOW to develop AI agents**, covering agent file structu
 - [Skill Context Architecture](./skill-context-architecture.md) — Architectural guidance on skill context modes in `.agents/skills/`. Inline skills work universally; fork skills work from main conversation only. Use when authoring a Skill and deciding its context mode, or when a Skill needs to spawn or delegate work.
 - [Subagent Orchestration Convention](./subagent-orchestration.md) — Standards for concurrency caps and stuck-detection when a main agent spawns subagents via the Agent tool, capping concurrent delegated agents at N=3 (four total including the main agent/thread) to control token burn and avoid Claude API rate-limit hits. Use when spawning, polling, or capping background subagents, or diagnosing a stuck subagent.
 - [SWE Delegation](./swe-delegation.md) — Requires a session doing coding work, including every create, modify,
-  update, or delete of code or declarative configuration, to dispatch the fitting swe agent, and names the two
-  exceptions. Use before creating, modifying, updating, or deleting code or declarative configuration, or before
-  debugging, reviewing, or testing code.
+  update, or delete of code or declarative configuration, to dispatch the fitting swe agent, and dispatched work to name
+  a tier-matched agent; names the two exceptions. Use before creating, modifying, updating, or deleting code or
+  declarative configuration, before debugging, reviewing, or testing code, or before dispatching a plan unit or other
+  work to an agent.
 - [PR Review Agent Procedures](./pr-review-agent-procedures/README.md) — Procedure sections moved verbatim out of adopted pr-review agent definitions so each fits its word budget. Use when a pr-review definition links a section there.
 - [SWE Agent Procedures](./swe-agent-procedures/README.md) — Procedure sections moved verbatim out of four adopted `swe-*` agent definitions so each fits its word budget. Use when an `swe-*` definition links a section there.
 

@@ -27,9 +27,9 @@ repository's `prepare` script, which activates Husky's tracked hooks for Git ope
 worktree. A successful install in the primary checkout does not initialize a new worktree.
 
 `prepare` then generates the
-[machine-local agent adapters](../../../conventions/structure/multi-harness-binding/machine-local-adapters.md), which a
-new worktree does not hold; a linked worktree reads the primary checkout's local override. A failure there prints one
-warning and does not fail the install.
+[machine-local agent adapters](../../../conventions/structure/multi-harness-binding/machine-local-adapters.md), which no
+commit holds, so a new worktree may have none until this step; a linked worktree reads the primary checkout's local
+override. A failure there prints one warning and does not fail the install.
 
 **Order matters.** Run the guarded install first so the hooks and Node tooling exist before any
 Git mutation. Run `rtk npm run doctor` second: its package script already runs

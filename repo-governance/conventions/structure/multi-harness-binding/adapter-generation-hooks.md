@@ -32,7 +32,7 @@ nuisance, a blocked checkout is lost work.
 | after a branch change | the `post-checkout` Git hook, when Git passes `1` as its third argument       |
 | dependency install    | the npm `prepare` script                                                      |
 | session start         | each harness whose hook the repository already tracks or its vendor documents |
-| a new worktree        | its first `npm install`, which also installs the Git hooks there              |
+| a new worktree        | its first `npm install`, and `post-checkout` when `git worktree add` runs it  |
 
 A harness may require trust before it runs a project hook, and may read its agent list before the hook ends, so a new
 adapter first appears in the next session. No live harness session has proved a session-start binding;

@@ -139,3 +139,24 @@ func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
 		}
 	}
 }
+
+// TestServerErrorPageCopiesTheOldErrorBoundary proves the 500 page carries the old app's error boundary copy and a
+// Try again control that reloads the same URL (P6P-04, D28). The page still names no source path or catalog detail.
+func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
+	for _, marker := range []string{
+		"<h1>Something went wrong</h1>",
+		"An error occurred while rendering this content.",
+		`<a href="">Try again</a>`,
+	} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("500 page misses %q", marker)
+		}
+	}
+	for _, secret := range []string{"internal/", ".go", "/home/", "/tmp/", "content/", "catalog"} {
+		if strings.Contains(body, secret) {
+			t.Fatalf("500 page discloses %q", secret)
+		}
+	}
+}

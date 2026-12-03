@@ -884,11 +884,14 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	})
 }
 
-// serverUnavailableHTML is the generic catalog-failure page. It names no
-// source path, listener, environment value, or browser state.
+// serverUnavailableHTML is the generic failure page. It copies the old app's error boundary copy and its Try again
+// control, which reloads the same URL (P6P-04, D28). It names no source path, listener, environment value, or
+// browser state.
 const serverUnavailableHTML = `<!doctype html>` +
-	`<html lang="en"><head><title>Unavailable</title></head>` +
-	`<body><h1>Unavailable</h1><p>Try again later.</p></body></html>`
+	`<html lang="en"><head><title>Something went wrong</title></head>` +
+	`<body><h1>Something went wrong</h1>` +
+	`<p>An error occurred while rendering this content.</p>` +
+	`<p><a href="">Try again</a></p></body></html>`
 
 // unavailable answers the generic 500 when the source catalog is down and
 // reports whether it did, so handlers share one failure branch.

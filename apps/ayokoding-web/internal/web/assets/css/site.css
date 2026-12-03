@@ -2585,7 +2585,7 @@ article.article-body .course-paths h2 {
 }
 
 .paths-category {
-  margin-top: 2.5rem;
+  margin-top: 0;
 }
 
 /* The hub's category heading is the old CategorySection eyebrow: text-sm semibold, tracked, uppercase, muted. */
@@ -2621,6 +2621,14 @@ section.paths-category > h2 {
 
 .paths-category .card-grid {
   margin-top: 0.5rem;
+}
+
+/* The hub's category sections are <section> elements and lay out three cards per row from lg, as the old hub does. The
+   category page's flat branch is a <div> and keeps two: the old category at 1280 is two columns of 475 px. */
+@media (min-width: 64rem) {
+  section.paths-category .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .paths-browse {

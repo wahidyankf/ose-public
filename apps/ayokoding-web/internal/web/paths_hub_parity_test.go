@@ -38,8 +38,8 @@ func TestPathsHubStraplineIsScreenReaderOnly(t *testing.T) {
 }
 
 // TestPathsHubArcLabelAndGridsAreTheOldLayout proves the arc label and the arc card list take the old ArcGroup layout:
-// text-xs medium label with mt-6, and a mt-2 card list. The old three columns from lg are not restored: at 1280 they
-// made both the hub and the category taller (measured), so the grid stays at two columns.
+// text-xs medium label with mt-6, and a mt-2 card list. The three columns from lg are tested separately
+// (TestPathsHubArcGridIsThreeColumnsFromLg); the earlier two-column decision was measured with the category margin.
 func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
@@ -56,4 +56,31 @@ func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
 		t.Fatalf("arc card list must take the old mt-2; rule: %s", grid)
 	}
 
+}
+
+// TestPathsHubCategoryStartsUnderTheIntro proves the hub's category sections take no extra top margin: the old hub's
+// first category heading sits directly under the intro paragraph (box dump: intro ends at 128 px, heading at 128 px), and
+// the categories follow each other without a gap. A 2.5rem top margin added 40 px at 375 and 1280 alike.
+func TestPathsHubCategoryStartsUnderTheIntro(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+
+	block := cssBlock(t, css, ".paths-category")
+	if strings.Contains(block, "margin-top: 2.5rem;") || !strings.Contains(block, "margin-top: 0;") {
+		t.Fatalf("hub category must take no top margin, as the old hub's sections; rule: %s", block)
+	}
+}
+
+// TestPathsHubArcGridIsThreeColumnsFromLg proves the hub's arc card list takes the old CategorySection's three columns
+// from lg (64rem). The old 1280 page lays out three cards per row (311 px each, 338 px tall rows); a two-column list
+// made the new 1280 hub 7 percent shorter. The earlier three-column attempt was measured with the 2.5rem category margin
+// still present, so it is re-measured here without it (D42 hub attempt 2).
+func TestPathsHubArcGridIsThreeColumnsFromLg(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+
+	lg := cssBlock(t, css, "@media (min-width: 64rem) {\n  section.paths-category .card-grid")
+	if !strings.Contains(lg, "repeat(3, minmax(0, 1fr))") {
+		t.Fatalf("hub arc card list must take three columns from lg, as the old hub does; rule: %s", lg)
+	}
 }

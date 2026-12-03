@@ -183,6 +183,12 @@ reverses D25: before the script runs, the page text is UTC, where the old page s
 
 **D45 — The course paths block keeps the old label (coordinator decision, P6-Fix-Rest, reversible).** The old course page's paths block is a navigation landmark labelled, and headed, "This course is part of". That text is hard-coded English in the old component (`path-course-links.tsx`), so the old Indonesian page shows the same English. The port used "Paths that include this course" (English) and "Jalur yang memuat kursus ini" (Indonesian). The port now uses "This course is part of" in both locales, as the old page does. Gherkin: the course-catalog-and-paths scenario "A course that belongs to a path names its paths in a navigation landmark" has the label step. Reverting D45 means restoring the two labels in `learn_course.go`.
 
+**D46 — Owner decisions on the open P6-Fix-Rest rows (owner-approved, 2026-12-04).** The owner answered two questions through AskUserQuestion on 2026-12-04. The wording below is the coordinator's relay of those answers, not a verbatim copy.
+
+- (a) Page height, course landing, section index and lesson at 768 and 1280: "accept +5.7 percent page height for course landing, section index and lesson at 768 and 1280, as a measured exception (the tree and the behaviour match; the residual comes from how the old page measures its overflow container)." This keeps the D44 rule and accepts its residual (measured: course landing 1585 against 1498, section index and lesson 1617 against 1530). This supersedes, for the 768 and 1280 band, the 2026-12-01 owner acceptance that the old sidebar overflow is not copied (P6C-01 and P6C-02).
+- (b) Search results: "keep the 2000-character clip (same as the old production index), record that the old dev server uses full bodies (so the dev reference differs from production), and accept the 'go' ranking and the Indonesian result-count difference as the D43 exception." No code change. Measured: the old dev dialog returns 7 Indonesian rows for "go" against 4 in the port; the four old-only pages match only after character 2000.
+  Reversal: (a) follows D44's reversal steps (restore `overflow-y: auto` and `overflow-x: hidden` on `[data-sidebar-nav] nav`, then accept the old 1498 and 1530 heights or re-measure); (b) would mean removing `bodyClip` in `internal/search/build.go`.
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

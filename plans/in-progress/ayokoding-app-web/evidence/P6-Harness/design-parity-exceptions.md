@@ -395,3 +395,13 @@ C4 blockers (not caused by this unit, not fixed here):
 Every calculator cell has the same landmark count as the old page: six at 375 and seven at 768 and 1280, on both sites. The new page has no second main (D33). In its
 place it has the Calculator tabs `nav`, which the old tab list is not. The owner accepted this one difference (D38
 option a). The landmark assertion is the old page's count at each width (six at 375, seven at 768 and 1280). Heading outline and all other structure assertions are unchanged.
+
+## P6-Fix-Rest coordinator decisions and status
+
+- P6C-13 (last-updated time): accepted difference, pending owner reversal. The server keeps the UTC instant and UTC text
+  under PR #813, scenarios AYB-062 and AYB-063, and D25 (owner, 2026-12-01). Before the browser script runs, the page
+  shows UTC where the old page showed the reader's zone. Recorded in tech-docs/005 as D40. No code change in this unit.
+- P6S-02 (locale menu): manual crop comparison (not a harness run) reached 0 differing pixels at 375, 768 and 1280
+  (light, en). Numbers in `locale-menu-crop-manual.md`. The harness rerun for all twelve cells is pending.
+- Blocked: the harness and the old-site comparison cannot start while a `next-server` process (PID 7328) holds port
+  3101 and no longer answers HTTP. Stopping it needs the owner's or coordinator's approval.

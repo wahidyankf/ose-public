@@ -161,6 +161,18 @@ module: godog BDD, coverage-gate script, golangci-lint/nilaway/shfmt lint shape,
 `lang:go` quality lane. External prior art is the official Go, goldmark, bluemonday, yaml.v3,
 htmx, and Playwright documentation in the preceding companions.
 
+**D39 — Component-state rows (P6-Fix-Rest; the bar the P6-Fix-Shell closing run applies).** A state row (the locale menu,
+the mobile sheet, and the dialogs) is compared on its component only. Each site's capture is the component's own box,
+grown by an 8 px backdrop margin, with the selector given for that site. The ratio must be `0.000000` under the accepted
+mask. The page under the component is left to the page-level row, which D32 governs. The closing run and the coordinator
+cited D39, but this file did not record it; it is recorded here as the closing run defines it.
+
+**D40 — Last-updated time on the Learn pages (P6C-13; pending owner reversal).** The Go server writes the UTC instant and
+the UTC text, and the browser script rewrites the text to the reader's zone, as PR #813 and scenarios AYB-062 and AYB-063
+specify under D25 (owner, 2026-12-01). The coordinator asked to keep UTC on the server and to record the difference from
+the old browser-zone behaviour. This unit changes no code. The difference is an accepted difference until the owner
+reverses D25: before the script runs, the page text is UTC, where the old page showed the reader's zone at render.
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

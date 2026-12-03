@@ -473,3 +473,46 @@ option a). The landmark assertion is the old page's count at each width (six at 
   scores needs a FlexSearch-equivalent engine, which this unit does not build, so the ranking difference is recorded as
   an exception for the harness query "go", with both sides' order above. The empty-state class shows the no-results copy on
   both sides (run 18), so it has no ranking to compare. Evidence: `evidence/P6-Fix-Misc/search-query.md`.
+
+## P6-Fix-Rest measured state by class (runs 40 to 46)
+
+Heights are full-page PNG heights (old against new, en light unless stated). "Within" means within 1 percent of the old
+height. Masked ratios are the run's report values. Each RED comparison was not re-derived in this unit; the masked ratios
+are recorded so the owner can compare them with the RED references in the P6 baseline runs.
+
+- Browse (fixed and closed on height; run 42). 375 en 919 against 919; 375 id 1027 against 1027; 768 and 1280 equal
+  (1147, 1055). Fix: the browse cards take the old card stack (commit on this branch, "give the browse cards the old card
+  heights"). Ratios: en 375 light 0.013940, en 375 dark 0.006358, id 375 light 0.020580, en 768 light 0.008108, en 1280
+  light 0.005890.
+- Arc landing (run 46). 375 light 1120 against 1113 (+0.63 percent, within); 768 and 1280 equal (1147, 1055). Ratios: 375
+  light 0.099688, 768 light 0.042553, 1280 light 0.027804. The 375 residual is recorded with the arc row; no further
+  change in this unit.
+- Hub, paths hub (run 40, commit f502f5d3a). 375 3071 against 3056 (+0.49, within); 768 2678 against 2658 (+0.75, within);
+  1280 2199 against 2146 (+2.47 percent, outside). Ratios: 375 light 0.113642, 768 light 0.074052, 1280 light 0.081134.
+  Fixed here: the 2.5rem category margin (40 px at every width) and the three-column arc list from lg on the hub only (the
+  old hub has three cards per row at 1280). Remaining cause at 1280: the card rows; not attributed further. The path-card
+  line-height attempt (below) moved the hub 1280 to +1.30 but moved the category and Learn home 375 and 768 out of bar, so
+  it was reverted. Exception recorded for the owner.
+- Path category (run 40). 375 2062 against 2087 (-1.20, outside by 0.2); 768 2020 against 2041 (-1.03, outside); 1280 1490
+  against 1453 (+2.55, outside). Ratios: 375 light 0.162242, 768 light 0.092087, 1280 light 0.086710. Structural cause: the
+  category page is the flat branch (a div, not the hub's section) with two card columns at 1280, matching the old category
+  (475 px cards). The card's line height is a shared cause with Learn home: the path-card line-height change (20 px lines,
+  run 45) moved 375 to -2.16 and 768 to -2.35 percent, and 1280 to +1.65. It was reverted. The 1280 residual and the 375 and
+  768 residuals are not attributed to a single element in this unit. Exception recorded.
+- Learn home (run 44; state after the hub and browse commits). 375 3621 against 3657 (-0.98, within); 768 3099 against
+  3111 (-0.39, within); 1280 2376 against 2327 (+2.12 percent, outside). Ratios: 375 light 0.111330, 768 light 0.058222,
+  1280 light 0.082331. Structural cause at 1280: each path card row is 10 px taller (description, goal, and meta lines are
+  21 px against the old 20 px). The same line-height change at 375 and 768 moved those widths out of the bar (run 45:
+  3588 and 3063), so it was reverted. Exception recorded for the owner.
+- AI benchmark (run 43; en and id; not fixed in this unit). Heights en 375 17463 against 14506 (-16.9 percent), 768 15819
+  against 13991 (-11.6), 1280 15447 against 13734 (-11.1); id 375 17907 against 14580, 768 15999 against 13994, 1280 15607
+  against 13734. Structure: headings 19 against 18 (the old no-consensus disclosure's h2 has no new counterpart). Causes,
+  measured on the 375 en boxes: the old tier sections are 1087, 550, and 1399 px tall (the list is capped at 400 elements)
+  against the new 169, 1040, 1498, and 937 px, so tier membership differs; the old filter panel is 316 px against 148 px;
+  the old header is 236 px against 216 px. The no-consensus disclosure and the consensus-tier assignment exist only in the
+  old app (apps/ayokoding-www consensus tiers; specs/apps/ayokoding/www); the new web feature
+  (specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature) has no consensus scenario. Closing it needs an owner
+  decision on that scope, Gherkin first, then the tier logic. Ratios: en 375 light 0.374559, en 768 light 0.295631, en 1280
+  light 0.251664, id 375 light 0.385548, id 768 light 0.305537, id 1280 light 0.260598.
+- Course landing (P6L-03). Recorded above in the D42 entry (heights 375 +18.7, 768 -5.4, 1280 -13.4 percent, run 34).
+- Search results (P6C-09). Recorded above in the D43 entry (ranking exception for "go").

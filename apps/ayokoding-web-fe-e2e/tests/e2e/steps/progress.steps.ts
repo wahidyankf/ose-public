@@ -362,3 +362,36 @@ Then("the existing site's saved progress remains unchanged", async ({ page }) =>
   const raw = await page.evaluate((key: string) => window.localStorage.getItem(key), PROGRESS_KEY);
   expect(raw).toContain("legacy/page");
 });
+
+// An extension counts its own finished courses, and each core phase and extension line reads its status word from them
+// (AYB-064). The same rows the core phase step counts are used, so the expected word follows the reader's record.
+const countDone = async (rows: ReturnType<Page["locator"]>) => {
+  const total = await rows.count();
+  let done = 0;
+  for (let index = 0; index < total; index += 1) {
+    if ((await rows.nth(index).locator("[data-course-status]").textContent())?.trim() === "Done") done += 1;
+  }
+  return { done, total };
+};
+
+Then("each extension summary counts the courses the reader has finished", async ({ page }) => {
+  const extensions = page.locator("details[data-extension]");
+  const extensionCount = await extensions.count();
+  for (let index = 0; index < extensionCount; index += 1) {
+    const { done, total } = await countDone(extensions.nth(index).locator("li[data-course]"));
+    await expect(extensions.nth(index).locator("[data-phase-progress]")).toHaveText(`${done} of ${total} done`);
+  }
+});
+
+Then(
+  "each phase line reads {string}, {string}, or {string} from its completed courses",
+  async ({ page }, notStarted: string, inProgress: string, done: string) => {
+    const containers = page.locator("section[data-phase], details[data-extension]");
+    const containerCount = await containers.count();
+    for (let index = 0; index < containerCount; index += 1) {
+      const { done: finished, total } = await countDone(containers.nth(index).locator("li[data-course]"));
+      const expected = finished === 0 ? notStarted : finished === total ? done : inProgress;
+      await expect(containers.nth(index).locator("[data-phase-status]").first()).toHaveText(expected);
+    }
+  },
+);

@@ -4,7 +4,7 @@ Run: `DESIGN_PARITY_MODE=baseline DESIGN_PARITY_TOLERANCE=1`, grep `calculator`,
 
 Build note: the new app ran from `apps/ayokoding-web/dist/ayokoding-web`, built before any GREEN edit of this unit. The source files were also written back to HEAD during the run, but the running binary does not read them.
 
-# Design-parity baseline report
+## Design-parity baseline report
 
 Tolerance (per channel, the measured noise floor): 1
 Rows: 48. Rows with a differing region: 48. Rows whose page heights differ: 48. Rows with a structural difference: 48.

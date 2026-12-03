@@ -24,7 +24,7 @@ equals the old `totalCompAnnual` helper in every row.
 
 ## Output
 
-# Old savings vectors (raw output)
+## Old savings vectors (raw output)
 
 ## Percent of net (old pct)
 

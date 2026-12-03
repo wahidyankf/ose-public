@@ -53,7 +53,9 @@ export type PageClass = {
 export type PageOpen = {
   trigger: string;
   // fill types text into an input after the trigger opens the control (the search results and empty states).
-  fill?: { text: string; input: { old: string; new: string } };
+  // response is the URL fragment of each site's search request: the capture waits for that response, so a search whose
+  // loading state hides the copy is not captured mid-request (the old empty copy hides while its search is pending).
+  fill?: { text: string; input: { old: string; new: string }; response: { old: string; new: string } };
   ready: string;
   crop?: { old: string; new: string; margin: number };
   // settled is a content selector per site that must be visible before the capture (D39): a drawer whose tree a client
@@ -162,7 +164,11 @@ export const PAGE_CLASSES: readonly PageClass[] = [
     fixed: (locale) => `/${locale}`,
     open: {
       trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
-      fill: { text: "go", input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" } },
+      fill: {
+        text: "go",
+        input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" },
+        response: { old: "search.query", new: "/htmx/search" },
+      },
       ready: "[cmdk-item], [data-cmdk-item], [data-search-results] [data-result]",
       crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
     },
@@ -175,8 +181,12 @@ export const PAGE_CLASSES: readonly PageClass[] = [
       fill: {
         text: "zqxvnomatchterm",
         input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" },
+        response: { old: "search.query", new: "/htmx/search" },
       },
-      ready: "[cmdk-empty], [data-cmdk-empty], [data-search-empty]",
+      // Ready is the rendered copy, in either locale, not the empty container: the old empty element is in the DOM
+      // before its "No results found" text is painted, so a container match captured the dialog without its copy.
+      ready:
+        '[cmdk-empty]:text-matches("No results found|Tidak ada hasil"), [data-cmdk-empty]:text-matches("No results found|Tidak ada hasil"), [data-search-empty]:text-matches("No results found|Tidak ada hasil")',
       crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
     },
   },
@@ -434,7 +444,11 @@ async function openSite(
         // The query is typed like a reader's: the input takes focus and the text arrives one key at a time, so each
         // site's own search (the old command input, the new htmx form) starts from the same keystrokes.
         const input = origin === OLD_ORIGIN ? open.fill.input.old : open.fill.input.new;
+        const fragment = origin === OLD_ORIGIN ? open.fill.response.old : open.fill.response.new;
+        // The response listener is armed before the first key, so the search that the typing starts cannot finish unseen.
+        const searched = page.waitForResponse((response) => response.url().includes(fragment), { timeout: 15000 });
         await page.locator(input).first().pressSequentially(open.fill.text, { timeout: 15000 });
+        await searched;
       }
       await page.locator(open.ready).first().waitFor({ state: "visible", timeout: 15000 });
       // The old drawer loads its content tree with a request made on open; the old capture waits for that request, as

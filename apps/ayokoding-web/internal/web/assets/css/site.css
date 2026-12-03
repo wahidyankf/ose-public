@@ -1719,12 +1719,14 @@ ul[data-search-results] li p {
     width: var(--sidebar-width, 250px);
   }
 
+  /* The old sidebar tree is not clipped by a scroll container: a tree taller than the article extends the document (D44,
+     coordinator decision, reversible). Horizontal overflow stays clipped, as before. */
   [data-sidebar-nav] nav {
     flex: 1 1 auto;
     min-width: 0;
     padding: 1rem;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   [data-sidebar-resize] {

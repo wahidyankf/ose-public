@@ -204,3 +204,26 @@ Then("the content remains reachable at the current viewport size", async ({ page
   expect(statusOf(page)).toBe(200);
   await expect(page.locator("main")).toContainText(primaryPage(0).title);
 });
+
+// The course whose section tree is longer than its article on the real corpus (the course landing measured in D44).
+const longTreeCoursePath = "/en/learn/courses/accounting-foundations";
+
+Given("a course page whose sidebar section tree is taller than its article", async () => {
+  // The page is chosen by the When step; this step states the precondition.
+});
+
+When("a reader opens that page at a desktop width", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await gotoPage(page, longTreeCoursePath);
+});
+
+Then("the page is at least as tall as the sidebar tree reaches", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  const measured = await page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll("[data-sidebar-nav] nav li"));
+    const treeBottom = Math.max(...items.map((item) => item.getBoundingClientRect().bottom + window.scrollY));
+    return { treeBottom, documentHeight: document.documentElement.scrollHeight };
+  });
+  // The tree's last item sits above the nav's 1rem bottom padding, so the document reaches the tree less that padding.
+  expect(measured.documentHeight).toBeGreaterThanOrEqual(measured.treeBottom - 16);
+});

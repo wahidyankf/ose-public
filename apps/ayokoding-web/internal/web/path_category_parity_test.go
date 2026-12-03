@@ -136,3 +136,16 @@ func TestPathCardStatusKeepsTheOldIconWidth(t *testing.T) {
 		}
 	}
 }
+
+// TestDesktopSidebarTreeIsNotClipped proves the desktop sidebar's section tree is not clipped by its own scroll container, so
+// a tree taller than the article extends the document as the old sidebar does (D44, coordinator decision, reversible).
+// The height itself is measured in the browser (the sidebar scenario in bilingual-shell.feature).
+func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+
+	nav := cssBlock(t, css, "  [data-sidebar-nav] nav")
+	if !strings.Contains(nav, "overflow-y: visible;") {
+		t.Fatalf("the desktop sidebar tree must not clip its height, as the old sidebar tree does; rule: %s", nav)
+	}
+}

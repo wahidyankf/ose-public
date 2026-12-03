@@ -16,6 +16,7 @@ import (
 const (
 	ParamHarness    = "harness"
 	ParamTier       = "tier"
+	ParamBenchmark  = "benchmark"
 	ParamSub        = "sub"
 	ParamSubHarness = "sub-harness"
 )
@@ -35,6 +36,7 @@ const (
 type UrlState struct {
 	Harness    string
 	Tier       string
+	Benchmark  string
 	Sub        string
 	SubHarness string
 }
@@ -67,6 +69,9 @@ func DecodeState(query url.Values, dataset *Dataset) (UrlState, Validity) {
 	if raw, ok := firstValue(query, ParamTier); ok && dataset.IsKnownTier(raw) {
 		state.Tier = raw
 	}
+	if raw, ok := firstValue(query, ParamBenchmark); ok && dataset.IsKnownBenchmark(raw) {
+		state.Benchmark = raw
+	}
 	if raw, ok := firstValue(query, ParamSub); ok && knownSub(dataset, raw) {
 		state.Sub = raw
 	}
@@ -86,6 +91,9 @@ func EncodeState(state UrlState, defaultSubHarness string) string {
 	if state.Tier != "" {
 		parts = encodePair(parts, ParamTier, state.Tier)
 	}
+	if state.Benchmark != "" {
+		parts = encodePair(parts, ParamBenchmark, state.Benchmark)
+	}
 	if state.Sub != "" {
 		parts = encodePair(parts, ParamSub, state.Sub)
 	}
@@ -98,7 +106,7 @@ func EncodeState(state UrlState, defaultSubHarness string) string {
 // invalidKey reports whether a query key is outside the scalar codec.
 func invalidKey(key string) bool {
 	switch key {
-	case ParamHarness, ParamTier, ParamSub, ParamSubHarness:
+	case ParamHarness, ParamTier, ParamBenchmark, ParamSub, ParamSubHarness:
 		return false
 	default:
 		return true

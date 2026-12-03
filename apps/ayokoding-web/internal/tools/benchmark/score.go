@@ -370,7 +370,7 @@ func FilterModels(models []Model, state UrlState, full *Dataset) []Model {
 				continue
 			}
 		}
-		if state.Tier != "" && full.ConsensusOf(model).Tier != state.Tier {
+		if state.Tier != "" && tierForFilter(full, model, state) != state.Tier {
 			continue
 		}
 		out = append(out, *model)

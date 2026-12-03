@@ -50,7 +50,12 @@ type Fragment struct {
 	// ResultCount is the count line, and SpecHeads the benchmark column headers.
 	ResultCount string
 	SpecHeads   []string
-	Finder      FinderView
+	// BasisOptions is the score basis select; TierHeading titles the tier map.
+	BasisOptions []Option
+	TierHeading  string
+	// Unranked lists the models with no scored figure on the chosen score basis.
+	Unranked ListView
+	Finder   FinderView
 	// Tiers, NoConsensus, Insufficient, and Table are the old page's sections in order.
 	Tiers        []TierSection
 	NoConsensus  ListView
@@ -71,6 +76,8 @@ type TierSection struct {
 	Label string
 	Use   string
 	Rule  string
+	// Floor is the per-benchmark anchor line of a score basis view.
+	Floor string
 	Rows  []TierRow
 }
 
@@ -80,6 +87,7 @@ type TierRow struct {
 	Name      string
 	Vendor    string
 	Limited   bool
+	Anchor    bool
 	BarWidth  string
 	ScoreText string
 	PriceText string
@@ -170,6 +178,9 @@ const samePriceBand = 0.05
 
 // tierLabel is the copy label of a tier, including the insufficient bucket.
 func tierLabel(locale, tier string) string {
+	if tier == "unranked" {
+		return Copy(locale, "aiBenchTierUnranked")
+	}
 	if tier == "insufficient" {
 		return Copy(locale, "aiBenchTierInsufficient")
 	}
@@ -193,6 +204,7 @@ func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 		TierOptions:       dataset.TierOptions(),
 		SubOptions:        dataset.SubstituteTargetOptions(),
 		SubHarnessOptions: dataset.SubstituteHarnessOptions(),
+		BasisOptions:      basisOptions(dataset, locale),
 		T:                 copyFor(locale),
 	}
 	for _, tier := range consensusOrder {
@@ -216,6 +228,10 @@ func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 	if fragment.Empty {
 		return fragment
 	}
+	if state.Benchmark != "" {
+		return scoreBasisSections(dataset, shown, state, locale, fragment)
+	}
+	fragment.TierHeading = Copy(locale, "aiBenchTierMapHeading")
 	fragment.Tiers = buildTierSections(dataset, groups, state, locale)
 	fragment.NoConsensus = buildDisclosure(dataset, groups["no-consensus"], locale,
 		Copy(locale, "aiBenchNoConsensusHeading", "count", strconv.Itoa(len(groups["no-consensus"]))),

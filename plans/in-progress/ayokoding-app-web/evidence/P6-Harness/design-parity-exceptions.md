@@ -516,3 +516,112 @@ are recorded so the owner can compare them with the RED references in the P6 bas
   light 0.251664, id 375 light 0.385548, id 768 light 0.305537, id 1280 light 0.260598.
 - Course landing (P6L-03). Recorded above in the D42 entry (heights 375 +18.7, 768 -5.4, 1280 -13.4 percent, run 34).
 - Search results (P6C-09). Recorded above in the D43 entry (ranking exception for "go").
+
+## P6-Fix-Rest AI benchmark table, RED references, and returned rows
+
+Unit `P6-Fix-Rest`, branch `ayokoding-web-p6-fix`. Owner decision for every row below: returned to the owner. No row is
+accepted here.
+
+Measurement basis. The harness ran with `DESIGN_PARITY_MASK=accepted` (the accepted rows masked in both captures). The
+RED references are the unmasked values of `evidence/P6-Harness/baseline-report.md`, which has no mask column. A mask can
+only remove differing pixels, so a masked ratio compared with an unmasked RED is the lenient comparison. Ratios below
+are the run's pixel ratios. Heights are full-page PNG heights from the same runs.
+
+### AI benchmark: the two attempts on the structural gap (P6R-01)
+
+- Cause found by a harness-only box dump (run 47). The tier sections match. The table is the gap. The shared rule
+  `th, td { white-space: nowrap }` stretched the harness list to one line and widened the table, and the model,
+  harness and score cells lost the old wrapping and stacking.
+- Attempt 1, committed as `9503e9702` (`fix(web): wrap benchmark table cells like the old table`): the model and harness
+  cells wrap at the old widths, each score stacks over its operator, and the harness cell takes the old text-xs size.
+  Run 49 (`local-tmp/p6-fix-rest/run-49`): en 375 light 16461 against 17463 (-5.7 percent), en 768 15246 against 15819
+  (-3.6), en 1280 14989 against 15447 (-3.0); id 375 16535 against 17907 (-7.7), id 768 15249 against 15999 (-4.7), id
+  1280 14989 against 15607 (-4.0).
+- Attempt 2 (run 50): tighter line heights and the 44 px tap target on the score link, plus a vendor line class. en 375
+  light fell to 15874 (-9.1 percent), so it was reverted and is not committed. Two attempts are used; no third attempt.
+
+Section table, en 375 light (px; old and new from the run 49 box dump, top-level section boxes):
+
+| Section                                              |   Old |   New | Delta | Isolated cause                                                                                                                              |
+| ---------------------------------------------------- | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top offset to the finder                             |   276 |   256 |   -20 | Top offset of the first section box; not attributed further                                                                                 |
+| Finder                                               |   326 |   302 |   -24 | Not attributed further                                                                                                                      |
+| View select and filters                              |   316 |   148 |  -168 | Behaviour gap: the old per-benchmark view select (Consensus tiers, DeepSWE, Terminal-Bench, SWE-Atlas, FrontierCode) has no new counterpart |
+| Tier stack (4 tiers)                                 |  3895 |  3813 |   -82 | Same tier count and order; per tier: ultra 1087 against 1082, planning 550 against 539, execution 1399 against 1366, fast 767 against 750   |
+| Disclosures and table region (tier end to table end) | 10955 | 10316 |  -639 | The table element is 10639 against 10070 (-569); residual cell heights, not attributed further                                              |
+| Sources                                              |  1148 |  1004 |  -144 | Not attributed further                                                                                                                      |
+| Footer, gaps, remainder                              |   523 |   622 |   +99 | Derived; approximate, because the new disclosure body overlaps the sources box in the dump                                                  |
+| Page                                                 | 17463 | 16461 | -1002 | -5.7 percent                                                                                                                                |
+
+Measured state after attempt 1 (the committed code), against the RED references:
+
+| Locale | Width | Theme | Old height | New height | Height delta | Ratio (masked) | RED (unmasked) | Below RED |
+| ------ | ----: | ----- | ---------: | ---------: | -----------: | -------------: | -------------: | --------- |
+| en     |   375 | light |      17463 |      16461 | -5.7 percent |       0.271303 |       0.805746 | yes       |
+| en     |   375 | dark  |      17463 |      16461 | -5.7 percent |       0.230483 |       0.724896 | yes       |
+| en     |   768 | light |      15819 |      15246 | -3.6 percent |       0.223767 |       0.786909 | yes       |
+| en     |   768 | dark  |      15819 |      15246 | -3.6 percent |       0.182865 |       0.695945 | yes       |
+| en     |  1280 | light |      15447 |      14989 | -3.0 percent |       0.172363 |       0.794910 | yes       |
+| en     |  1280 | dark  |      15447 |      14989 | -3.0 percent |       0.146554 |       0.680378 | yes       |
+| id     |   375 | light |      17907 |      16535 | -7.7 percent |       0.288881 |       0.807326 | yes       |
+| id     |   375 | dark  |      17907 |      16535 | -7.7 percent |       0.250361 |       0.733594 | yes       |
+| id     |   768 | light |      15999 |      15249 | -4.7 percent |       0.233584 |       0.790233 | yes       |
+| id     |   768 | dark  |      15999 |      15249 | -4.7 percent |       0.193327 |       0.700650 | yes       |
+| id     |  1280 | light |      15607 |      14989 | -4.0 percent |       0.183339 |       0.797829 | yes       |
+| id     |  1280 | dark  |      15607 |      14989 | -4.0 percent |       0.157847 |       0.684388 | yes       |
+
+Structure, light, all six en and id pairs (run 49 structure files): landmarks equal (6 or 7 entries), and the 19-entry
+heading outline equal. The focus lists differ in content (80 entries each). The baseline's "headings differ (old 19,
+new 1)" was the pre-port state. The structure criterion is met for this class; the height criterion is not.
+
+### Returned to the owner
+
+- P6R-01, AI benchmark height (P6P-07). Not within 1 percent at any of the six en and id pairs. Closest: en 768 and 1280
+  (-3.6 and -3.0 percent); furthest: id 375 (-7.7 percent). The section table above gives the isolated causes. Ratios are
+  below RED in all twelve cells.
+- P6R-02, AI benchmark view select (behaviour). The old per-benchmark view select is missing from the new page. Closing it
+  needs a Gherkin scenario first, then the view, so it is a scope decision for the owner.
+- P6R-03, every other class (the RED table below). No class meets the three criteria for a delivery tick: none is within
+  1 percent at 375, 768 and 1280 with equal landmarks and headings. No code in this unit changed them, so their rows stay
+  as baseline and are returned to the owner under their existing row IDs.
+
+### RED references per class (from the P6-Harness baseline)
+
+The baseline has 144 rows in 24 class and locale groups. Each cell is the RED pixel ratio (unmasked, tolerance 1) for light
+and dark at 375, 768 and 1280, and the baseline page heights (old / new) at each width.
+
+| Class              | Locale | Route                                                            | RED light 375 / 768 / 1280     | RED dark 375 / 768 / 1280      | Baseline page heights (old / new) at 375, 768, 1280                     |
+| ------------------ | ------ | ---------------------------------------------------------------- | ------------------------------ | ------------------------------ | ----------------------------------------------------------------------- |
+| landing            | en     | `/en`                                                            | 0.822394 / 0.725686 / 0.684040 | 0.660637 / 0.563400 / 0.525217 | 375x2415 / 375x1075 ; 768x1654 / 768x876 ; 1280x1546 / 1280x850         |
+| landing            | id     | `/id`                                                            | 0.823177 / 0.736324 / 0.688697 | 0.673278 / 0.561144 / 0.539918 | 375x2619 / 375x1133 ; 768x1782 / 768x968 ; 1280x1606 / 1280x876         |
+| browse             | en     | `/en/browse`                                                     | 0.434461 / 0.397193 / 0.317350 | 0.225135 / 0.341846 / 0.268883 | 375x919 / 375x800 ; 768x1147 / 768x800 ; 1280x1055 / 1280x800           |
+| browse             | id     | `/id/browse`                                                     | 0.584348 / 0.428164 / 0.344379 | 0.319468 / 0.348493 / 0.273397 | 375x1027 / 375x800 ; 768x1147 / 768x800 ; 1280x1055 / 1280x800          |
+| tools index        | en     | `/en/tools`                                                      | 0.176963 / 0.083132 / 0.053330 | 0.147983 / 0.075563 / 0.049487 | same ; same ; same                                                      |
+| tools index        | id     | `/id/tools`                                                      | 0.187363 / 0.087479 / 0.056504 | 0.159763 / 0.079800 / 0.052395 | same ; same ; same                                                      |
+| AI benchmark       | en     | `/en/tools/ai-benchmark`                                         | 0.805746 / 0.786909 / 0.794910 | 0.724896 / 0.695945 / 0.680378 | 375x17463 / 375x6184 ; 768x15819 / 768x5882 ; 1280x15447 / 1280x5840    |
+| AI benchmark       | id     | `/id/tools/ai-benchmark`                                         | 0.807326 / 0.790233 / 0.797829 | 0.733594 / 0.700650 / 0.684388 | 375x17907 / 375x6184 ; 768x15999 / 768x5882 ; 1280x15607 / 1280x5840    |
+| calculator         | en     | `/en/tools/cost-of-living-calculator`                            | 0.961715 / 0.747072 / 0.704959 | 0.931966 / 0.708861 / 0.684021 | 375x12460 / 375x1153 ; 768x2206 / 768x800 ; 1280x2110 / 1280x800        |
+| calculator         | id     | `/id/tools/cost-of-living-calculator`                            | 0.956965 / 0.741799 / 0.705943 | 0.922949 / 0.707126 / 0.685472 | 375x12378 / 375x1332 ; 768x2150 / 768x800 ; 1280x2110 / 1280x800        |
+| Learn home         | en     | `/en/learn`                                                      | 0.858409 / 0.793332 / 0.721188 | 0.849263 / 0.789741 / 0.718533 | 375x3657 / 375x800 ; 768x3111 / 768x800 ; 1280x2327 / 1280x800          |
+| course catalog     | en     | `/en/learn/courses`                                              | 0.388144 / 0.599467 / 0.716485 | 0.224431 / 0.180041 / 0.487157 | 375x32817 / 375x33767 ; 768x23196 / 768x24286 ; 1280x14150 / 1280x24286 |
+| course landing     | en     | `/en/learn/courses/accounting-foundations`                       | 0.606027 / 0.658554 / 0.639858 | 0.473525 / 0.540455 / 0.514098 | 375x1315 / 375x870 ; 768x1498 / 768x800 ; 1280x1498 / 1280x800          |
+| paths hub          | en     | `/en/learn/paths`                                                | 0.880074 / 0.869529 / 0.834906 | 0.757745 / 0.732780 / 0.656280 | 375x3056 / 375x892 ; 768x2658 / 768x802 ; 1280x2146 / 1280x802          |
+| path category      | en     | `/en/learn/paths/careers`                                        | 0.691165 / 0.651735 / 0.496441 | 0.680424 / 0.648726 / 0.494193 | 375x2087 / 375x800 ; 768x2041 / 768x800 ; 1280x1453 / 1280x800          |
+| arc landing        | en     | `/en/learn/paths/careers/fundamentally-strong`                   | 0.406711 / 0.374809 / 0.289650 | 0.386049 / 0.369398 / 0.286677 | 375x1113 / 375x800 ; 768x1147 / 768x800 ; 1280x1055 / 1280x800          |
+| path landing       | en     | `/en/learn/paths/careers/fundamentally-strong/software-engineer` | 0.868779 / 0.912825 / 0.937531 | 0.287079 / 0.318602 / 0.455241 | 375x6316 / 375x6883 ; 768x4861 / 768x6036 ; 1280x3725 / 1280x6036       |
+| section index      | en     | `/en/learn/courses/accounting-foundations/drilling`              | 0.120420 / 0.520679 / 0.503668 | 0.091173 / 0.517012 / 0.501843 | same ; 768x1530 / 768x800 ; 1280x1530 / 1280x800                        |
+| lesson             | en     | `/en/learn/courses/accounting-foundations/drilling/overview`     | 0.489725 / 0.522969 / 0.503379 | 0.465990 / 0.514011 / 0.498389 | 375x1356 / 375x906 ; 768x1530 / 768x871 ; 1280x1530 / 1280x846          |
+| legacy page        | en     | `/en/learn/legacy`                                               | 0.343049 / 0.324345 / 0.261747 | 0.329561 / 0.320431 / 0.259594 | 375x1971 / 375x1522 ; 768x1923 / 768x1432 ; 1280x1831 / 1280x1432       |
+| plain content page | en     | `/en/about-ayokoding`                                            | 0.373960 / 0.435480 / 0.232296 | 0.367685 / 0.432596 / 0.230254 | 375x4132 / 375x3523 ; 768x3196 / 768x2255 ; 1280x2516 / 1280x2229       |
+| plain content page | id     | `/id/belajar`                                                    | 0.181445 / 0.356641 / 0.277756 | 0.155519 / 0.351365 / 0.274702 | 375x835 / 375x800 ; 768x1147 / 768x800 ; 1280x1055 / 1280x800           |
+| not found          | en     | `/en/learn/courses/not-a-real-parity-page`                       | 0.139200 / 0.359796 / 0.279659 | 0.108350 / 0.354287 / 0.276609 | same ; 768x1147 / 768x800 ; 1280x1055 / 1280x800                        |
+| not found          | id     | `/id/learn/courses/not-a-real-parity-page`                       | 0.143160 / 0.347906 / 0.272059 | 0.113640 / 0.342280 / 0.268776 | same ; 768x1147 / 768x800 ; 1280x1055 / 1280x800                        |
+
+### Delivery and gates for this unit
+
+- `plans/in-progress/ayokoding-app-web/delivery.md`: no checkbox ticked. The three criteria (within 1 percent at 375, 768
+  and 1280; equal landmarks and heading outline; masked ratio recorded and not above RED) are not met by any row. The
+  AI benchmark row meets the structure and ratio criteria but fails the height criterion.
+- Gates on this unit's head: vitest browser unit target 121 tests passed, branch coverage 100 percent (commit
+  `a261ec9e9`, which also restores the 99 percent branch gate). Firefox "Authored tables render with the established
+  article styling", run alone: passed. Full fe e2e (`ayokoding-web-fe-e2e:test:e2e`, HIPPO heavy tier, log `local-tmp/p6-fix-rest/gates/fe-e2e.raw.txt`): exit 0, 417 passed and 9 passed in the two Playwright runs, no failures.

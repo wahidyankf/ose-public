@@ -31,7 +31,10 @@ export default defineConfig({
       // Next.js exits with code 1 on some starts to show its upgrade reminder, and the plan's recipe retries the same
       // start. The retry repeats the start command up to three times; it is not a test retry.
       command: `for attempt in 1 2 3; do node ../../scripts/next-with-port.mjs dev --env AYOKODING_WWW_PORT --default ${oldPort} && exit 0; done; exit 1`,
-      ...(errorMode ? { port: oldPort } : { url: `http://localhost:${oldPort}/en` }),
+      // Error mode has no content, so /en answers 404, which Playwright never accepts as ready. The root path answers
+      // a redirect without reading content, and Playwright accepts it. A port check here was ready on the first start,
+      // which exits on the upgrade reminder before it serves, so the first error cell hit ERR_EMPTY_RESPONSE.
+      ...(errorMode ? { url: `http://localhost:${oldPort}/` } : { url: `http://localhost:${oldPort}/en` }),
       cwd: path.join(workspaceRoot, "apps/ayokoding-www"),
       reuseExistingServer: false,
       timeout: 300000,

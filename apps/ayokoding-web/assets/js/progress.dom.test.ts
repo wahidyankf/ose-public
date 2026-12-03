@@ -101,6 +101,54 @@ describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
     expect(el("[data-phase-progress]").textContent).toBe("");
   });
 
+  it("counts the finished courses in an extension's summary line", () => {
+    seedRecord(["web/intro"]);
+    render(
+      `<div>
+        <details data-extension class="path-extension">
+          <summary>
+            <h3>Extras</h3>
+            <p class="path-phase-progress" data-phase-progress data-count-pattern="{done} of {total} done">0 of 1 done</p>
+          </summary>
+          <ol>
+            <li data-course="web" data-lessons="1" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
+          </ol>
+        </details>
+      </div>`,
+    );
+    expect(el("[data-phase-progress]").textContent).toBe("1 of 1 done");
+  });
+
+  it("sets a phase line's status word, icon, and meter from its count", () => {
+    seedRecord(["go-basics/setup", "go-basics/hello-world"]);
+    render(
+      `<div>
+        <section data-phase="1">
+          <span class="path-phase-progress" data-phase-line data-phase-status-state="not-started">
+            <span class="path-phase-status">
+              <svg data-phase-icon="not-started"></svg>
+              <svg data-phase-icon="in-progress" hidden></svg>
+              <svg data-phase-icon="done" hidden></svg>
+              <span data-phase-status data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done">Not started</span>
+            </span>
+            <span data-phase-progress data-count-pattern="{done} of {total} done">0 of 2 done</span>
+            <span class="path-phase-meter"><span class="path-phase-track"><span data-phase-fill style="width: 0%"></span></span></span>
+          </span>
+          <ol>
+            <li data-course="go-basics" data-lessons="2" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
+            <li data-course="go-web" data-lessons="1" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
+          </ol>
+        </section>
+      </div>`,
+    );
+    const line = el<HTMLElement>("[data-phase-line]");
+    expect(line.dataset["phaseStatusState"]).toBe("in-progress");
+    expect(el("[data-phase-status]").textContent).toBe("In progress");
+    expect(el('[data-phase-icon="in-progress"]').hasAttribute("hidden")).toBe(false);
+    expect(el('[data-phase-icon="not-started"]').hasAttribute("hidden")).toBe(true);
+    expect(el<HTMLElement>("[data-phase-fill]").style.width).toBe("50%");
+  });
+
   it("keeps the zero line when no lesson is complete", () => {
     render(pathLanding);
     expect(el("[data-path-progress]").textContent).toBe("0 of 2 core courses done");

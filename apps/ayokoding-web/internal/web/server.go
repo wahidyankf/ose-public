@@ -698,11 +698,16 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 	if path, ok := s.deps.Paths.Path(id); ok {
 		syllabus := s.syllabusFor(locale, path)
 		body := template.HTML("") // sanitized by the page pipeline
-		if node, ok := s.deps.Content.Lookup(locale, "learn/paths/"+id); ok {
+		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+id)
+		if found {
 			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
+		} else {
+			node = content.Page{Path: "learn/paths/" + id, Slug: id[strings.LastIndex(id, "/")+1:]}
 		}
+		shell := s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id)
 		data := map[string]any{
-			"Shell":             s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
+			"Shell":             shell,
+			"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 			"Path":              path,
 			"Goal":              s.learnGoal(locale == "id", path.Goals),
 			"Body":              body,

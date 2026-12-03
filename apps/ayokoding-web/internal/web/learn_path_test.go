@@ -1,6 +1,7 @@
 package web_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
@@ -127,4 +128,38 @@ func TestPathLandingCarriesTheProgressHooks(t *testing.T) {
 		`data-status-in-progress="In progress"`,
 		`data-status-done="Done"`,
 	})
+}
+
+// TestPathLandingShowsTheLearnSidebarBesideItsColumn proves the path landing uses the content layout the old page uses
+// (P6-Fix-Learn, P6L-07): the Learn sidebar beside a column, so the phase rows and headings wrap as they do on the old
+// page at 768 and 1280. The sidebar is the same markup the arc landing renders.
+func TestPathLandingShowsTheLearnSidebarBesideItsColumn(t *testing.T) {
+	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
+	requireAll(t, "path landing layout", body, []string{
+		`class="content-main"`,
+		`class="content-layout"`,
+		`data-sidebar-nav`,
+		`aria-label="Sidebar navigation"`,
+		`class="content-column"`,
+	})
+}
+
+// TestPathLandingExtensionSummaryShowsItsProgressLine proves each optional extension's summary carries its progress line
+// with the script hook, as the old roadmap's extension summary does (P6-Fix-Rest, P6L-07 heights).
+func TestPathLandingExtensionSummaryShowsItsProgressLine(t *testing.T) {
+	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
+	start := strings.Index(body, "data-extension")
+	if start < 0 {
+		t.Fatal("path landing renders no extension")
+	}
+	end := strings.Index(body[start:], "</summary>")
+	if end < 0 {
+		t.Fatal("extension has no summary")
+	}
+	summary := body[start : start+end]
+	for _, want := range []string{"data-phase-progress", "0 of 1 done", "data-phase-status", "Not started", "data-phase-fill"} {
+		if !strings.Contains(summary, want) {
+			t.Errorf("extension summary is missing %q: %s", want, summary)
+		}
+	}
 }

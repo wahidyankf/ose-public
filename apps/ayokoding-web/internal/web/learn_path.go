@@ -44,6 +44,7 @@ type syllabusPhase struct {
 	Count     string
 	Progress  string
 	Pattern   string
+	Labels    statusLabels
 }
 
 // syllabusView is a path's syllabus: its core phases, then its optional extensions, plus the core heading and the
@@ -96,6 +97,7 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 		built.Count = courseCountLabel(id, len(built.Courses))
 		built.Progress = progressLabel(id, len(built.Courses), "done", "selesai")
 		built.Pattern = progressPattern(id, "done", "selesai")
+		built.Labels = progressStatusLabels(id)
 		if phase.Kind == "extension" {
 			view.Extensions = append(view.Extensions, built)
 			continue

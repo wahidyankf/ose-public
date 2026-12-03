@@ -214,6 +214,37 @@ function rowStatus(row: HTMLElement, record: ProgressRecord): CourseStatus {
   return courseStatusOf(record, String(row.dataset["course"]), Number(row.dataset["lessons"]));
 }
 
+/** phaseStatusOf is a phase's state: done when every course is, in progress when some are, else not started. */
+function phaseStatusOf(done: number, total: number): CourseStatus {
+  if (total > 0 && done === total) return "done";
+  return done > 0 ? "in-progress" : "not-started";
+}
+
+/**
+ * renderPhaseLine sets a phase line's state: its status word, its icon, its meter fill, and the state attribute the
+ * stylesheet colours by. Each part is optional, so a phase without the hooks is left as it is.
+ */
+function renderPhaseLine(phase: HTMLElement, status: CourseStatus, done: number, total: number): void {
+  const line = phase.querySelector<HTMLElement>("[data-phase-line]");
+  if (line !== null) line.dataset["phaseStatusState"] = status;
+  const word = phase.querySelector<HTMLElement>("[data-phase-status]");
+  if (word !== null) {
+    const labels: Record<CourseStatus, string | undefined> = {
+      "not-started": word.dataset["statusNotStarted"],
+      "in-progress": word.dataset["statusInProgress"],
+      done: word.dataset["statusDone"],
+    };
+    word.textContent = labels[status] ?? "";
+  }
+  // Icons are SVG elements, which have no `hidden` property, so the attribute is set and removed directly.
+  phase.querySelectorAll<SVGElement>("[data-phase-icon]").forEach((icon) => {
+    if (icon.dataset["phaseIcon"] === status) icon.removeAttribute("hidden");
+    else icon.setAttribute("hidden", "");
+  });
+  const fill = phase.querySelector<HTMLElement>("[data-phase-fill]");
+  if (fill !== null) fill.style.width = `${total > 0 ? (done / total) * 100 : 0}%`;
+}
+
 /** pathStatusLabel is the row's label for a state, in the locale the row's data hooks carry. */
 function pathStatusLabel(row: HTMLElement, status: CourseStatus): string {
   const labels: Record<CourseStatus, string | undefined> = {
@@ -722,8 +753,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     });
 
     // AYB-064: the path landing reads the same record. Each syllabus row shows its course state, each core phase line
-    // counts its finished courses, and the start card counts the finished core courses. Extension rows show their
-    // state too, but no count includes them.
+    // counts its finished courses, and the start card counts the finished core courses. An extension counts its own
+    // rows in its summary line, and no start-card count includes it.
     const renderPathDisplay = (record: ProgressRecord): void => {
       const rowsOf = (scope: ParentNode): HTMLElement[] =>
         Array.from(scope.querySelectorAll<HTMLElement>("li[data-course][data-lessons]"));
@@ -733,11 +764,13 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         const label = row.querySelector<HTMLElement>("[data-course-status]");
         if (label !== null) label.textContent = pathStatusLabel(row, rowStatus(row, record));
       });
-      document.querySelectorAll<HTMLElement>("section[data-phase]").forEach((phase) => {
-        const line = phase.querySelector<HTMLElement>("[data-phase-progress]");
-        if (line === null) return;
+      document.querySelectorAll<HTMLElement>("section[data-phase], details[data-extension]").forEach((phase) => {
+        const count = phase.querySelector<HTMLElement>("[data-phase-progress]");
+        if (count === null) return;
         const rows = rowsOf(phase);
-        line.textContent = formatProgressCount(finishedIn(rows), rows.length, line.dataset["countPattern"] ?? "");
+        const done = finishedIn(rows);
+        count.textContent = formatProgressCount(done, rows.length, count.dataset["countPattern"] ?? "");
+        renderPhaseLine(phase, phaseStatusOf(done, rows.length), done, rows.length);
       });
       const start = document.querySelector<HTMLElement>("[data-path-progress]");
       if (start !== null) {

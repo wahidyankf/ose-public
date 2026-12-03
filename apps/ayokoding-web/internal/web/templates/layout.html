@@ -96,6 +96,7 @@
         <circle cx="11" cy="11" r="8" />
       </svg>
       <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
+      <kbd data-search-hint aria-hidden="true">⌘K</kbd>
     </button>
     <div data-locale>
       <button
@@ -355,9 +356,20 @@
       var trigger = document.querySelector("[data-locale-trigger]");
       var menu = document.querySelector("[data-locale-menu]");
       if (!trigger || !menu) return;
+      // The old menu is a floating layer, and its left edge snaps to whole pixels; the menu's right edge is the
+      // trigger's, so the left edge is rounded from it and set relative to the wrapper it is positioned in.
+      function placeMenu() {
+        var wrapper = menu.offsetParent;
+        if (!wrapper) return;
+        menu.style.right = "auto";
+        menu.style.left = "0px";
+        var left = Math.round(trigger.getBoundingClientRect().right - menu.offsetWidth);
+        menu.style.left = left - wrapper.getBoundingClientRect().left + "px";
+      }
       function setOpen(open) {
         menu.hidden = !open;
         trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) placeMenu();
       }
       trigger.addEventListener("click", function () {
         setOpen(menu.hidden);

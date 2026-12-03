@@ -115,3 +115,15 @@ func TestConfigRejectsInvalidFixtureEnv(t *testing.T) {
 		t.Fatal("unknown AYOKODING_WEB_FIXTURE must fail")
 	}
 }
+
+// TestHeaderSearchShowsItsShortcutHintFromLargeScreens proves the header search control carries the shortcut hint the
+// old search button shows from the large breakpoint (P6-Fix-Rest, the locale menu crop of P6S-02 overlaps it).
+func TestHeaderSearchShowsItsShortcutHintFromLargeScreens(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	for _, marker := range []string{`data-search-opener`, `data-search-hint`, "⌘K"} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("header search misses %q", marker)
+		}
+	}
+}

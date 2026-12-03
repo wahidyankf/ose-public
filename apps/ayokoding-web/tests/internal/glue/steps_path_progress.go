@@ -35,3 +35,12 @@ func (w *World) StepEachPhaseCountsCoursesFinished() error {
 func (w *World) StepEachCourseRowReadsInProgressOrDone() error {
 	return requireMarkup(w, "course row", `data-course-status`, `data-status-in-progress="In progress"`, `data-status-done="Done"`)
 }
+
+func (w *World) StepEachExtensionSummaryCountsCoursesFinished() error {
+	return requireMarkup(w, "extension summary", `data-extension`, `data-phase-progress`, `data-count-pattern="{done} of {total} done"`)
+}
+
+func (w *World) StepEachPhaseLineReadsStatusIconMeter() error {
+	return requireMarkup(w, "phase line", `data-phase-line`, `data-phase-status`, `data-status-not-started="Not started"`,
+		`data-status-in-progress="In progress"`, `data-status-done="Done"`, `data-phase-icon="in-progress"`, `data-phase-fill`)
+}

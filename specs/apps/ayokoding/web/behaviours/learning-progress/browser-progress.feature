@@ -85,3 +85,17 @@ Feature: Browser learning progress
     Then the start card counts the core courses the reader has finished
     And each phase counts the courses the reader has finished
     And each course row reads "In progress" or "Done" from its completed lessons
+
+  # Behaviour: AYB-064
+  @real-corpus
+  Scenario: An extension summary counts the courses the reader has finished
+    Given the reader has completed lessons of a core course in this browser
+    When the reader opens the landing page of a path that contains the course
+    Then each extension summary counts the courses the reader has finished
+
+  # Behaviour: AYB-064
+  @real-corpus
+  Scenario: A phase line reads its status word, icon, and meter from its count
+    Given the reader has completed lessons of a core course in this browser
+    When the reader opens the landing page of a path that contains the course
+    Then each phase line reads "Not started", "In progress", or "Done" from its completed courses

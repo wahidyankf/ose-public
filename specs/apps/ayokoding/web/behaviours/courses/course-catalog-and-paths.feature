@@ -83,3 +83,4 @@ Feature: Course catalog and learning paths
     Given a valid path manifest contains ordered phases and course membership
     When a learner opens a course in that path
     Then the course page names its paths in a navigation landmark
+    And the landmark is labelled "This course is part of"

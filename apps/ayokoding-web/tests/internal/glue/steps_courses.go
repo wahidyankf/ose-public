@@ -220,5 +220,10 @@ func (w *World) StepCoursePageNamesItsPathsInNavigation() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	return w.mustContain(`<nav aria-label="Paths that include this course" class="course-paths">`)
+	return w.mustContain(`<nav aria-label="This course is part of" class="course-paths">`)
+}
+
+// StepCourseLandmarkLabelledAsOldPathsBlock checks the visible heading of the paths block carries the old label.
+func (w *World) StepCourseLandmarkLabelledAsOldPathsBlock() error {
+	return w.mustContain(`<h2>This course is part of</h2>`)
 }

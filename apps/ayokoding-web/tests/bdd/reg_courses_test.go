@@ -42,4 +42,5 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Step(`^the page shows the category's own description under its heading$`, world.StepPageShowsCategoryOwnDescription)
 	ctx.When(`^a learner opens a course in that path$`, world.StepLearnerOpensCourseInThatPath)
 	ctx.Then(`^the course page names its paths in a navigation landmark$`, world.StepCoursePageNamesItsPathsInNavigation)
+	ctx.Then(`^the landmark is labelled "This course is part of"$`, world.StepCourseLandmarkLabelledAsOldPathsBlock)
 }

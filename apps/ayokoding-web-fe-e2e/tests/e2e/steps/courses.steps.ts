@@ -192,3 +192,7 @@ Then("the course page names its paths in a navigation landmark", async ({ page }
   expect(statusOf(page)).toBe(200);
   expect(bodyOf(page)).toContain('class="course-paths"');
 });
+
+Then('the landmark is labelled "This course is part of"', async ({ page }) => {
+  expect(bodyOf(page)).toContain('<nav aria-label="This course is part of" class="course-paths">');
+});

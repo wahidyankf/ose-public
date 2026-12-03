@@ -62,7 +62,7 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 // one landmark less than the old one at 375 and at 768 and 1280. P6-Fix-Rest, course landing.
 func TestCoursePathsBlockIsANavigationLandmark(t *testing.T) {
 	body := getPage(t, pathsDeps(), "/en/learn/courses/go-basics")
-	if !strings.Contains(body, `<nav aria-label="Paths that include this course" class="course-paths">`) {
+	if !strings.Contains(body, `<nav aria-label="This course is part of" class="course-paths">`) {
 		t.Fatal("the course's paths block must be a named navigation landmark, as the old course page's block is")
 	}
 }

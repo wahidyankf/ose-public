@@ -59,7 +59,7 @@ func groupDigits(n int64, separator string) string {
 	return string(out)
 }
 
-// FormatIndex renders a composite index with one decimal.
+// FormatIndex renders a number with one decimal, in the page locale.
 func FormatIndex(value float64, locale string) string {
 	return formatGrouped(value, 1, locale)
 }

@@ -2,9 +2,8 @@ package benchmark
 
 // Page copy of the AI benchmark, keyed by the old app's aiBench* translation
 // keys (apps/ayokoding-www/src/features/i18n/core/translations.ts), so the
-// port reads the same words as the old page. Keys the composite-index model
-// cannot drive (the consensus-tier rule, the per-benchmark view) are not
-// carried over; see the exceptions file for the difference.
+// port reads the same words as the old page, including the consensus-tier rule,
+// the no-consensus and insufficient-data disclosures, and the methodology lines.
 
 import "strings"
 
@@ -20,8 +19,8 @@ var pageCopy = map[string]map[string]string{
 		"aiBenchFinderLabel":            "Frontier model",
 		"aiBenchFinderHarnessLabel":     "Substitute harness",
 		"aiBenchFinderPlaceholder":      "Choose a model…",
-		"aiBenchFinderTargetIndex":      "{model} is in the {tier} tier (index {index}), blended price {price}.",
-		"aiBenchFinderTargetNoPrice":    "{model} is in the {tier} tier (index {index}); no public API price.",
+		"aiBenchFinderTarget":           "{model} is in the {tier} tier ({agreeing} of {considered} benchmarks), blended price {price}.",
+		"aiBenchFinderTargetNoPrice":    "{model} is in the {tier} tier ({agreeing} of {considered} benchmarks); no public API price.",
 		"aiBenchFinderMatches":          "{harness} models in the same tier or higher:",
 		"aiBenchFinderNearest":          "No {harness} model reaches the {tier} tier yet. The closest options:",
 		"aiBenchFinderInsufficient":     "{model} has too few independent results to compare. Its available scores are in the table below.",
@@ -39,7 +38,6 @@ var pageCopy = map[string]map[string]string{
 		"aiBenchFilterResultCount":      "{count} of {total} models shown",
 		"aiBenchEmptyStateTitle":        "No model matches these filters",
 		"aiBenchEmptyStateMessage":      "Try a different harness or tier, or reset the filters.",
-		"aiBenchScoreLabel":             "Score",
 		"aiBenchTierMapHeading":         "Capability tiers",
 		"aiBenchTierUltra":              "Ultra",
 		"aiBenchTierPlanning":           "Planning & orchestration",
@@ -51,8 +49,15 @@ var pageCopy = map[string]map[string]string{
 		"aiBenchTierExecutionUse":       "For carrying out a well-defined plan.",
 		"aiBenchTierFastUse":            "For quick, well-scoped edits and lookups.",
 		"aiBenchTierUnranked":           "Unranked",
+		"aiBenchTierNoConsensus":        "No consensus",
+		"aiBenchTierConsensusRule":      "Models here hold the {tier} tier on the most benchmarks.",
+		"aiBenchTierConsensusCount":     "{agreeing} of {considered} benchmarks",
+		"aiBenchNoConsensusHeading":     "No consensus ({count} models)",
+		"aiBenchNoConsensusIntro":       "These models' benchmarks do not agree on one tier, so they have no consensus tier.",
+		"aiBenchMethodMinimum":          "Consensus tier: a model needs scores on at least {min} benchmarks; with fewer, it is listed as having insufficient data.",
+		"aiBenchMethodConsensus":        "A model's consensus tier is the tier it holds on the most benchmarks, when at least half of its tiered benchmarks agree on it; a tie goes to the highest tied tier, and a model below half has no consensus tier.",
+		"aiBenchMethodConsensusOrder":   "Inside a tier, models are ordered by how many benchmarks agree, then by how many benchmarks rated the model.",
 		"aiBenchTierEmpty":              "No model in this tier matches the current filters.",
-		"aiBenchAnchorBadge":            "anchor",
 		"aiBenchLimitedAccess":          "Limited access",
 		"aiBenchPriceInOut":             "{input} / {output} per 1M tokens",
 		"aiBenchNoPrice":                "No public API price",
@@ -105,8 +110,8 @@ var pageCopy = map[string]map[string]string{
 		"aiBenchFinderLabel":            "Model frontier",
 		"aiBenchFinderHarnessLabel":     "Harness pengganti",
 		"aiBenchFinderPlaceholder":      "Pilih model…",
-		"aiBenchFinderTargetIndex":      "{model} ada di tingkat {tier} (indeks {index}), harga gabungan {price}.",
-		"aiBenchFinderTargetNoPrice":    "{model} ada di tingkat {tier} (indeks {index}); belum ada harga API publik.",
+		"aiBenchFinderTarget":           "{model} ada di tingkat {tier} ({agreeing} dari {considered} benchmark), harga gabungan {price}.",
+		"aiBenchFinderTargetNoPrice":    "{model} ada di tingkat {tier} ({agreeing} dari {considered} benchmark); belum ada harga API publik.",
 		"aiBenchFinderMatches":          "Model {harness} di tingkat yang sama atau lebih tinggi:",
 		"aiBenchFinderNearest":          "Belum ada model {harness} yang mencapai tingkat {tier}. Pilihan terdekat:",
 		"aiBenchFinderInsufficient":     "{model} belum punya cukup hasil independen untuk dibandingkan. Skor yang ada tercantum di tabel di bawah.",
@@ -124,7 +129,6 @@ var pageCopy = map[string]map[string]string{
 		"aiBenchFilterResultCount":      "{count} dari {total} model ditampilkan",
 		"aiBenchEmptyStateTitle":        "Tidak ada model yang cocok dengan filter ini",
 		"aiBenchEmptyStateMessage":      "Coba harness atau tingkat lain, atau atur ulang filter.",
-		"aiBenchScoreLabel":             "Skor",
 		"aiBenchTierMapHeading":         "Tingkat kemampuan",
 		"aiBenchTierUltra":              "Ultra",
 		"aiBenchTierPlanning":           "Perencanaan & orkestrasi",
@@ -136,8 +140,15 @@ var pageCopy = map[string]map[string]string{
 		"aiBenchTierExecutionUse":       "Untuk menjalankan rencana yang sudah jelas.",
 		"aiBenchTierFastUse":            "Untuk perubahan kecil yang jelas dan pencarian cepat.",
 		"aiBenchTierUnranked":           "Tidak diperingkat",
+		"aiBenchTierNoConsensus":        "Tidak ada konsensus",
+		"aiBenchTierConsensusRule":      "Model di sini memegang tingkat {tier} pada benchmark terbanyak.",
+		"aiBenchTierConsensusCount":     "{agreeing} dari {considered} benchmark",
+		"aiBenchNoConsensusHeading":     "Tidak ada konsensus ({count} model)",
+		"aiBenchNoConsensusIntro":       "Benchmark-benchmark model ini tidak sepakat pada satu tingkat, sehingga model tersebut tidak memiliki tier konsensus.",
+		"aiBenchMethodMinimum":          "Tier konsensus: model butuh skor di setidaknya {min} benchmark; bila kurang, ia tercatat sebagai data belum cukup.",
+		"aiBenchMethodConsensus":        "Tier konsensus sebuah model adalah tingkat yang paling sering ia pegang, bila setidaknya separuh benchmark yang menilainya sepakat; bila seri, tingkat tertinggi yang seri dipakai, dan model di bawah separuh tidak memiliki tier konsensus.",
+		"aiBenchMethodConsensusOrder":   "Di dalam satu tingkat, model diurutkan berdasarkan jumlah benchmark yang sepakat, lalu berdasarkan jumlah benchmark yang menilai model tersebut.",
 		"aiBenchTierEmpty":              "Tidak ada model di tingkat ini yang cocok dengan filter saat ini.",
-		"aiBenchAnchorBadge":            "patokan",
 		"aiBenchLimitedAccess":          "Akses terbatas",
 		"aiBenchPriceInOut":             "{input} / {output} per 1 juta token",
 		"aiBenchNoPrice":                "Belum ada harga API publik",

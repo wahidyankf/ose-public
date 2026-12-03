@@ -237,26 +237,27 @@ func TestBenchmarkPage(t *testing.T) {
 	body := vector.Body.String()
 	// Current-codec vector from the shared dataset: filterCounts pins
 	// harness=command-code-pro&tier=planning to 5 models in
-	// libs/ayokoding-data/test-vectors/benchmark.json, rendered in
-	// descending index order with blended prices. The order assertion scopes
-	// to the results list because the select-based filter form above it
+	// libs/ayokoding-data/test-vectors/benchmark.json, rendered in consensus
+	// order (tier, then agreeing benchmarks, then benchmarks rated, then id)
+	// with each model's agreeing count and blended price. The order assertion
+	// scopes to the results list because the select-based filter form above it
 	// legitimately names the same models in display order.
 	results := body[strings.Index(body, "data-tool-results"):]
-	first := strings.Index(results, "Claude Sonnet 5.5")
-	second := strings.Index(results, "GPT-6 Sol")
-	third := strings.Index(results, "Gemini 4 Argon")
-	fourth := strings.Index(results, "GPT-5.6 Terra")
-	fifth := strings.Index(results, "GPT-5.6 Sol")
-	if first < 0 || second < 0 || third < 0 || fourth < 0 || fifth < 0 ||
-		first >= second || second >= third || third >= fourth || fourth >= fifth {
-		t.Fatal("benchmark must show vector figures in index order")
+	names := []string{"GPT-5.6 Sol", "GLM-5.3", "Grok 4.7", "Qwen3.8 Max", "GPT-6 Sol"}
+	previous := -1
+	for _, name := range names {
+		at := strings.Index(results, name)
+		if at < 0 || at <= previous {
+			t.Fatalf("benchmark must show planning models in consensus order; %q at %d after %d", name, at, previous)
+		}
+		previous = at
 	}
-	for _, marker := range []string{"60.4", "56.7", "54.0", "52.5", "52.0", "$4.00", "$4.00", "$4.00", "$4.50", "$8.00", `data-count="5"`} {
+	for _, marker := range []string{"3 of 3 benchmarks", "2 of 4 benchmarks", "2 of 3 benchmarks", "$8.00", "$2.15", "$3.00", "$4.00", `data-count="5"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("benchmark misses vector figure %q", marker)
 		}
 	}
-	empty := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark?harness=codex-cli&tier=ultra")
+	empty := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark?harness=codex-cli&tier=fast")
 	if empty.Code != http.StatusOK {
 		t.Fatalf("empty benchmark status = %d, want 200", empty.Code)
 	}
@@ -329,7 +330,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 	if !strings.Contains(invalid.Body.String(), "data-invalid-filters") {
 		t.Fatal("unexpected benchmark field must yield the invalid-filters state")
 	}
-	empty := request(t, handler, http.MethodGet, "/htmx/benchmark?harness=codex-cli&tier=ultra")
+	empty := request(t, handler, http.MethodGet, "/htmx/benchmark?harness=codex-cli&tier=fast")
 	if !strings.Contains(empty.Body.String(), "data-empty-state") {
 		t.Fatal("no-match benchmark fragment must show the empty state")
 	}

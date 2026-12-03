@@ -41,7 +41,7 @@
         {{range .Finder.Rows}}
         <li>
           <span class="bench-name">{{.Name}}</span> <span>{{.Vendor}}</span> <span>{{.Tier}}</span>
-          <span>{{.IndexText}}</span> <span>{{.PriceText}}</span> <span>{{.Compare}}</span>
+          <span>{{.CountText}}</span> <span>{{.PriceText}}</span> <span>{{.Compare}}</span>
         </li>
         {{end}}
       </ul>
@@ -94,6 +94,7 @@
       >
         <h3 id="ai-bench-tier-{{$tier.Tier}}-heading">{{$tier.Label}}</h3>
         <p>{{$tier.Use}}</p>
+        <p>{{$tier.Rule}}</p>
         {{if $tier.Rows}}
         <ol class="bench-tier-rows">
           {{range $tier.Rows}}
@@ -101,8 +102,7 @@
             <div class="bench-row-head">
               <span class="bench-name">{{.Name}}</span>
               <span class="bench-vendor">{{.Vendor}}</span>
-              {{if .Anchor}}<span class="bench-chip">{{index $.T "aiBenchAnchorBadge"}}</span>{{end}} {{if
-              .Limited}}<span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+              {{if .Limited}}<span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
             </div>
             <div class="bench-bar-row">
               <div class="bench-bar" aria-hidden="true">
@@ -120,7 +120,23 @@
       </section>
       {{end}}
     </section>
-    {{if .Insufficient.Items}}
+    {{if .NoConsensus.Items}}
+    <details class="bench-disclosure" data-no-consensus>
+      <summary><h2>{{.NoConsensus.Heading}}</h2></summary>
+      <div class="bench-disclosure-body">
+        <p>{{.NoConsensus.Intro}}</p>
+        <ul>
+          {{range .NoConsensus.Items}}
+          <li data-model="{{.ID}}">
+            <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
+            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-muted">{{.Scores}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+    </details>
+    {{end}} {{if .Insufficient.Items}}
     <details class="bench-disclosure" data-insufficient>
       <summary><h2>{{.Insufficient.Heading}}</h2></summary>
       <div class="bench-disclosure-body">

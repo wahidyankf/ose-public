@@ -32,6 +32,9 @@ type MethodologyView struct {
 	Intro       string
 	Benchmarks  []MethodBenchmark
 	Roster      string
+	Minimum     string
+	Consensus   string
+	Order       string
 	NoAverage   string
 	Price       string
 	CostPerTask string
@@ -102,6 +105,9 @@ func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 		Heading:     Copy(locale, "aiBenchMethodHeading"),
 		Intro:       Copy(locale, "aiBenchMethodBenchmarksIntro"),
 		Roster:      Copy(locale, "aiBenchMethodRoster", "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
+		Minimum:     Copy(locale, "aiBenchMethodMinimum", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
+		Consensus:   Copy(locale, "aiBenchMethodConsensus"),
+		Order:       Copy(locale, "aiBenchMethodConsensusOrder"),
 		NoAverage:   Copy(locale, "aiBenchMethodNoAverage"),
 		Price:       Copy(locale, "aiBenchMethodPrice"),
 		CostPerTask: Copy(locale, "aiBenchMethodCostPerTask"),

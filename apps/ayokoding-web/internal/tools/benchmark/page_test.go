@@ -116,10 +116,30 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 			}
 		}
 	}
-	for _, kind := range []string{benchmark.SubstituteMatches, benchmark.SubstituteNearest, benchmark.SubstituteInsufficient} {
+	// The shared roster reaches matches and insufficient; the nearest outcome,
+	// which needs a harness with no model at the target's tier, is covered on
+	// the synthetic roster in TestFinderNearestWhenNoHarnessModelReachesTheTier.
+	for _, kind := range []string{benchmark.SubstituteMatches, benchmark.SubstituteInsufficient} {
 		if !outcomes[kind] {
-			t.Fatalf("no target produced the %q outcome in the fixture roster", kind)
+			t.Fatalf("no target produced the %q outcome in the shared roster", kind)
 		}
+	}
+}
+
+// TestFinderNearestWhenNoHarnessModelReachesTheTier checks the nearest outcome
+// on the synthetic roster: the target is ultra, and the harness holds only
+// execution models, so the finder offers the best-rated options instead.
+func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
+	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
+	finder := benchmark.BuildFragment(dataset, benchmark.UrlState{Sub: "target", SubHarness: "h1"}, "en").Finder
+	if finder.Kind != benchmark.SubstituteNearest {
+		t.Fatalf("finder kind = %q, want nearest", finder.Kind)
+	}
+	if len(finder.Rows) != 2 {
+		t.Fatalf("nearest rows = %d, want the cap of 2", len(finder.Rows))
+	}
+	if finder.ListText == "" || finder.TargetText == "" {
+		t.Fatal("nearest must name its target and its option list")
 	}
 }
 

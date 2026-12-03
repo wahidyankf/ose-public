@@ -53,7 +53,7 @@ type Model struct {
 	Note        string       `json:"note"`
 }
 
-// BenchSpec pins one composite benchmark: id, version, weight, and the
+// BenchSpec pins one benchmark: id, version, weight, and the
 // operator order the extraction already applied to figure list order.
 type BenchSpec struct {
 	ID            string   `json:"id"`
@@ -91,20 +91,19 @@ type InHouseLine struct {
 // Config carries the methodology constants so page text and scoring cannot
 // drift apart. Every value is decoded from the shared JSON.
 type Config struct {
-	Specs                    []BenchSpec       `json:"specs"`
-	MinScoredBenchmarks      int               `json:"minScoredBenchmarks"`
-	CompositeIndexMax        float64           `json:"compositeIndexMax"`
-	TierAnchors              map[string]string `json:"tierAnchors"`
-	AnchoredTiers            []string          `json:"anchoredTiers"`
-	Tiers                    []string          `json:"tiers"`
-	FrontierVendors          []string          `json:"frontierVendors"`
-	HarnessInHouseLines      []InHouseLine     `json:"harnessInHouseLines"`
-	SubstituteHarnesses      []string          `json:"substituteHarnesses"`
-	DefaultSubstituteHarness string            `json:"defaultSubstituteHarness"`
-	RosterCatalogHarnesses   []string          `json:"rosterCatalogHarnesses"`
-	NearestOptionCount       int               `json:"nearestOptionCount"`
-	BlendInputShare          float64           `json:"blendInputShare"`
-	BlendOutputShare         float64           `json:"blendOutputShare"`
+	Specs                    []BenchSpec                  `json:"specs"`
+	MinScoredBenchmarks      int                          `json:"minScoredBenchmarks"`
+	BenchmarkTierAnchors     map[string]map[string]string `json:"benchmarkTierAnchors"`
+	AnchoredTiers            []string                     `json:"anchoredTiers"`
+	Tiers                    []string                     `json:"tiers"`
+	FrontierVendors          []string                     `json:"frontierVendors"`
+	HarnessInHouseLines      []InHouseLine                `json:"harnessInHouseLines"`
+	SubstituteHarnesses      []string                     `json:"substituteHarnesses"`
+	DefaultSubstituteHarness string                       `json:"defaultSubstituteHarness"`
+	RosterCatalogHarnesses   []string                     `json:"rosterCatalogHarnesses"`
+	NearestOptionCount       int                          `json:"nearestOptionCount"`
+	BlendInputShare          float64                      `json:"blendInputShare"`
+	BlendOutputShare         float64                      `json:"blendOutputShare"`
 }
 
 // HarnessDisplayNames maps harness ids to proper-noun display names.

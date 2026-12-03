@@ -10,7 +10,7 @@
         {{template "sidebar" .Sidebar}}
         <div class="content-column">
           <div class="not-found-body">
-            <h1>{{if eq .Shell.Lang "id"}}Tidak ditemukan{{else}}Page Not Found{{end}}</h1>
+            <h2>{{if eq .Shell.Lang "id"}}Tidak ditemukan{{else}}Page Not Found{{end}}</h2>
             {{if ne .Shell.Lang "id"}}
             <p>The page you are looking for does not exist or has been moved.</p>
             {{end}}

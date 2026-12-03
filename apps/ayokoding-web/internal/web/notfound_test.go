@@ -47,8 +47,27 @@ func TestNotFoundPageKeepsTheContentSidebar(t *testing.T) {
 		`href="/en"`,
 		`data-usable-nav`,
 		`href="/en/learn/courses"`)
-	if strings.Count(body, "<h1>") != 1 {
-		t.Fatalf("the not-found page must keep one h1 for its heading")
+}
+
+// notFoundHeadingPattern matches the opening tag of each heading.
+var notFoundHeadingPattern = regexp.MustCompile(`<(h[1-6])[\s>][^>]*`)
+
+// TestNotFoundHeadings proves the not-found page has the old page's heading outline (P6G-03): the page's own heading and
+// the four footer column headings, all at level two, as the old not-found page renders them (its h2 and the footer's
+// four h2s). The hidden phone drawer's title is not exposed, so it is not counted.
+func TestNotFoundHeadings(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
+	var outline []string
+	for _, tag := range notFoundHeadingPattern.FindAllString(body, -1) {
+		if strings.Contains(tag, "data-nav-title") {
+			continue
+		}
+		outline = append(outline, notFoundHeadingPattern.FindStringSubmatch(tag)[1])
+	}
+	want := []string{"h2", "h2", "h2", "h2", "h2"}
+	if strings.Join(outline, ",") != strings.Join(want, ",") {
+		t.Fatalf("not-found heading outline = %v, want %v", outline, want)
 	}
 }
 

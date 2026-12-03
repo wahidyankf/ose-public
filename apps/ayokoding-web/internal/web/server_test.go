@@ -172,7 +172,9 @@ func TestCourseLandingShowsPrereqsAndLessons(t *testing.T) {
 	if legacy.Code != http.StatusOK {
 		t.Fatalf("legacy course status = %d, want 200", legacy.Code)
 	}
-	for _, marker := range []string{"Legacy Software Engineering", "software-engineering"} {
+	// The legacy course has no learning directory, so it has no lesson sequence: its landing counts no pages, as the old
+	// app's does (resolveCourseStartSlug finds no start page).
+	for _, marker := range []string{"Legacy Software Engineering", `data-total="0"`} {
 		if !strings.Contains(legacy.Body.String(), marker) {
 			t.Fatalf("legacy course page misses %q", marker)
 		}
@@ -598,7 +600,9 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 		}
 	}
 	english := request(t, handler, http.MethodGet, "/en/learn/courses/web")
-	for _, marker := range []string{"Section Index", "Leaf", "data-course-progress", `data-course="web"`} {
+	// The course has no learning section, so its lesson sequence is empty and the landing counts no pages, as the old app
+	// does. Its pages still resolve by URL (checked above).
+	for _, marker := range []string{"data-course-progress", `data-course="web"`, `data-total="0"`} {
 		if !strings.Contains(english.Body.String(), marker) {
 			t.Fatalf("web course page misses %q", marker)
 		}

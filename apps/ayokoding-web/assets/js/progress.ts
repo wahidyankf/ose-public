@@ -208,6 +208,13 @@ export function courseStatusOf(record: ProgressRecord, courseID: string, lessons
   return done > 0 ? "in-progress" : "not-started";
 }
 
+/** courseStateLabel picks the status word a course landing shows, from the labels its block carries as data hooks. */
+export function courseStateLabel(state: CourseStatus, labels: Record<string, string | undefined>): string {
+  if (state === "done") return labels["statusDone"] ?? "Done";
+  if (state === "in-progress") return labels["statusInProgress"] ?? "In progress";
+  return labels["statusNotStarted"] ?? "Not started";
+}
+
 /** rowStatus reads a syllabus row's course state from its data hooks and the stored record. */
 function rowStatus(row: HTMLElement, record: ProgressRecord): CourseStatus {
   // The rows are selected by their course and lesson hooks, so both are present here.
@@ -828,6 +835,14 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (line !== null) line.textContent = formatProgressCount(count, total, section.dataset["countPattern"] ?? "");
         const fill = section.querySelector<HTMLElement>("[data-course-fill]");
         if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
+        // The old progress summary's status word: not started, in progress, or done, from the same stored pages.
+        const status = section.querySelector<HTMLElement>("[data-course-status]");
+        if (status !== null && course !== undefined) {
+          status.textContent = courseStateLabel(courseStatusOf(record, course, total), status.dataset);
+        }
+        // The storage line says the progress is saved in this browser, so it stays hidden while storage is blocked.
+        const saved = section.querySelector<HTMLElement>("[data-course-saved]");
+        if (saved !== null) saved.hidden = blocked;
       });
       renderPathDisplay(record);
       renderLearnCardDisplay(document, record);

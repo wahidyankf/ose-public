@@ -24,7 +24,28 @@
               </div>
               {{if .Course.Outline}}
               <p data-outline-status>Outline: planned material, not a completed collection.</p>
-              {{end}} {{if .Header.StartHref}}
+              {{end}}
+              <section
+                class="course-progress"
+                data-course-progress
+                data-course="{{.Course.ID}}"
+                data-total="{{len .Lessons}}"
+                data-count-pattern="{{.CountPattern}}"
+              >
+                <div class="course-progress-row">
+                  <span
+                    data-course-status
+                    data-status-not-started="{{.StatusLabels.NotStarted}}"
+                    data-status-in-progress="{{.StatusLabels.InProgress}}"
+                    data-status-done="{{.StatusLabels.Done}}"
+                    >{{.StatusLabels.NotStarted}}</span
+                  >
+                  <span data-course-count role="status" aria-live="polite">{{.CountLabel}}</span>
+                </div>
+                <div class="course-progress-track"><div data-course-fill></div></div>
+                <p class="course-progress-saved" data-course-saved hidden>{{.SavedLabel}}</p>
+              </section>
+              {{if .Header.StartHref}}
               <div class="course-start">
                 <a class="course-start-link" href="{{.Header.StartHref}}">{{.Header.StartLabel}}</a>
               </div>
@@ -50,14 +71,6 @@
             </header>
             <h2>{{if eq .Shell.Lang "id"}}Isi kursus{{else}}Course contents{{end}}</h2>
             <div class="prose-body">{{.Body}}</div>
-            <section
-              data-course-progress
-              data-course="{{.Course.ID}}"
-              data-total="{{len .Lessons}}"
-              data-count-pattern="{{.CountPattern}}"
-            >
-              <p data-course-count role="status" aria-live="polite"></p>
-            </section>
             <section data-course-lessons>
               <ol>
                 {{range .Lessons}}
@@ -70,7 +83,7 @@
                 {{end}}
               </ol>
             </section>
-            {{if .PathActive}}
+            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .PathActive}}
             <nav data-path-controls data-path-context="{{.PathID}}">
               <a href="/{{.Shell.Lang}}/learn/paths/{{.PathID}}">Path</a>
             </nav>

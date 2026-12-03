@@ -2510,6 +2510,56 @@ article.article-body .course-paths {
   font-size: 0.875rem;
 }
 
+/* The old CourseProgressSummary box: a bordered 4rem column with a status row, a 2px bar, and the storage line. */
+article.article-body section.course-progress {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 4rem;
+  margin-top: 1rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+}
+
+article.article-body section.course-progress .course-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body section.course-progress .course-progress-track {
+  height: 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+  overflow: hidden;
+}
+
+article.article-body section.course-progress [data-course-fill] {
+  height: 100%;
+  background: var(--ayk-primary);
+}
+
+article.article-body section.course-progress .course-progress-saved {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The course lesson list is plain, as the old landing's contents are: no card frame, padding, or margin. */
+article.article-body section[data-course-lessons] {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
 article.article-body .course-paths h2 {
   font-size: 0.875rem;
   line-height: 1.25rem;

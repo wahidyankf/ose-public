@@ -19,6 +19,8 @@ func learnBranchDeps() web.Deps {
 		{Locale: "en", Path: "learn/paths", Title: "Learning Paths", Description: "Pick a route through the material.", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 1},
 		{Locale: "id", Path: "learn/courses/go-basics", Title: "Go Basics", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 2},
+		{Locale: "id", Path: "learn/courses/go-basics/learning", Title: "Pembelajaran", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 2},
 		{Locale: "en", Course: "go-basics", Kind: "learning", Slug: "setup", Path: "learn/courses/go-basics/learning/setup", Title: "Setup", Weight: 2},
 		{Locale: "id", Course: "go-basics", Kind: "learning", Slug: "setup", Path: "learn/courses/go-basics/learning/setup", Title: "Setup", Weight: 2},
 	})

@@ -209,3 +209,16 @@ func (w *World) StepPageShowsCategoryOwnDescription() error {
 	}
 	return w.mustContain("Career-oriented learning paths")
 }
+
+// StepLearnerOpensCourseInThatPath opens a course of the path the manifest step named.
+func (w *World) StepLearnerOpensCourseInThatPath() error {
+	return w.get("/en/learn/courses/go-basics")
+}
+
+// StepCoursePageNamesItsPathsInNavigation checks that the course's paths block is a named navigation landmark.
+func (w *World) StepCoursePageNamesItsPathsInNavigation() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`<nav aria-label="Paths that include this course" class="course-paths">`)
+}

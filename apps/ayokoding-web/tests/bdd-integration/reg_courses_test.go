@@ -40,4 +40,6 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Step(`^the page lists the category's paths in arc groups$`, world.StepPageListsCategoryPathsInArcGroups)
 	ctx.Step(`^the page has no separate learning navigation block$`, world.StepPageHasNoSeparateLearningNavigation)
 	ctx.Step(`^the page shows the category's own description under its heading$`, world.StepPageShowsCategoryOwnDescription)
+	ctx.When(`^a learner opens a course in that path$`, world.StepLearnerOpensCourseInThatPath)
+	ctx.Then(`^the course page names its paths in a navigation landmark$`, world.StepCoursePageNamesItsPathsInNavigation)
 }

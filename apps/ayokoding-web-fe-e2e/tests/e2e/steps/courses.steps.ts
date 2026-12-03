@@ -182,3 +182,13 @@ Then("the page shows the category's own description under its heading", async ({
   expect(statusOf(page)).toBe(200);
   expect(bodyOf(page)).toContain("Career-oriented learning paths");
 });
+
+When("a learner opens a course in that path", async ({ page }) => {
+  const firstCourse = nth(nth(pathWhere().phases, 0, "a path phase"), 0, "a phase course");
+  await gotoPage(page, `/en/learn/courses/${firstCourse}`);
+});
+
+Then("the course page names its paths in a navigation landmark", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain('class="course-paths"');
+});

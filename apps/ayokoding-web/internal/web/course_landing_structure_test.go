@@ -56,3 +56,13 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 		t.Fatalf("a paths item must take the old text-sm 20 px line with no item margin; rule: %s", item)
 	}
 }
+
+// TestCoursePathsBlockIsANavigationLandmark proves the paths block of a course that belongs to a path is a named
+// navigation, as the old "This course is part of" block is. The new block was a plain section, so the course landing had
+// one landmark less than the old one at 375 and at 768 and 1280. P6-Fix-Rest, course landing.
+func TestCoursePathsBlockIsANavigationLandmark(t *testing.T) {
+	body := getPage(t, pathsDeps(), "/en/learn/courses/go-basics")
+	if !strings.Contains(body, `<nav aria-label="Paths that include this course" class="course-paths">`) {
+		t.Fatal("the course's paths block must be a named navigation landmark, as the old course page's block is")
+	}
+}

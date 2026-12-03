@@ -77,3 +77,9 @@ Feature: Course catalog and learning paths
     Given a path category currently contains published paths
     When a learner opens that category
     Then the page shows the category's own description under its heading
+
+  # The old course page names the paths that include the course in a navigation landmark ("This course is part of").
+  Scenario: A course that belongs to a path names its paths in a navigation landmark
+    Given a valid path manifest contains ordered phases and course membership
+    When a learner opens a course in that path
+    Then the course page names its paths in a navigation landmark

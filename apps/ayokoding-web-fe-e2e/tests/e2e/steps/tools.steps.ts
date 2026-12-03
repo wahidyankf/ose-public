@@ -590,3 +590,143 @@ Given(
 Then("a note says public schooling is not open to foreign residents everywhere", async ({ page }) => {
   await expect(page.locator("[data-foreigner-public-school-note]")).toBeVisible();
 });
+
+// Score-basis steps: the per-benchmark ranking, its tier sections with their anchors and floors, the closed
+// unranked disclosure, and the URL that carries the basis. A control change is the URL the form pushes.
+const scoreBasisIDs: Record<string, string> = {
+  DeepSWE: "deep-swe",
+  "Terminal-Bench": "terminal-bench",
+  "SWE-Atlas": "swe-atlas-qna",
+  "FrontierCode-AA": "frontiercode-aa",
+};
+const scoreBasisRowPattern = /<li data-model="([^"]+)" data-tier="([a-z]+)">/g;
+const scoreBasisValuePattern = /class="bench-score">([0-9.]+)%<\/span>/g;
+const scoreBasisTextPattern = /class="bench-score">[^<]*%<\/span>/g;
+const scoreBasisUnrankedOpen = '<details class="bench-disclosure" data-unranked>';
+
+function scoreBasisID(name: string): string {
+  const id = scoreBasisIDs[name];
+  expect(id, `${name} is not a benchmark in the score basis control`).toBeDefined();
+  return id as string;
+}
+
+// benchNavigate loads the page with the last query changed by mutate, as the htmx form pushes it.
+async function benchNavigate(page: Page, mutate: (params: URLSearchParams) => void): Promise<void> {
+  const url = new URL(stateFor(page).lastUrl ?? benchPagePath, "http://local.test");
+  const params = new URLSearchParams(url.search);
+  mutate(params);
+  const query = params.toString();
+  await gotoPage(page, query === "" ? benchPagePath : `${benchPagePath}?${query}`);
+}
+
+function benchSectionByTier(body: string, tier: string): string {
+  const start = body.indexOf(`data-tier-section="${tier}"`);
+  if (start < 0) return "";
+  const end = body.indexOf("</section>", start);
+  return end < 0 ? "" : body.slice(start, end);
+}
+
+When("the reader chooses {string} as the score basis", async ({ page }, name: string) => {
+  const id = scoreBasisID(name);
+  await benchNavigate(page, (params) => params.set("benchmark", id));
+});
+
+When("the reader chooses the {string} tier filter", async ({ page }, tier: string) => {
+  await benchNavigate(page, (params) => params.set("tier", tier));
+});
+
+When("the reader resets the filters", async ({ page }) => {
+  await gotoPage(page, benchPagePath);
+});
+
+Then("the score basis control shows {string}", async ({ page }, label: string) => {
+  const match = /<select name="benchmark">[\s\S]*?<option value="([^"]*)" selected>([^<]*)<\/option>/.exec(
+    bodyOf(page),
+  );
+  expect(match?.[2]).toBe(label);
+});
+
+Then("the score basis control offers the four benchmarks by name", async ({ page }) => {
+  for (const id of Object.values(scoreBasisIDs)) {
+    expect(bodyOf(page)).toContain(`<option value="${id}"`);
+  }
+});
+
+Then("the ranking names {string} in its heading", async ({ page }, name: string) => {
+  expect(bodyOf(page)).toContain(`Ranking by ${name}`);
+});
+
+Then("every ranked model shows its raw {string} score", async ({ page }, name: string) => {
+  scoreBasisID(name);
+  const rows = [...bodyOf(page).matchAll(scoreBasisRowPattern)];
+  const scores = [...bodyOf(page).matchAll(scoreBasisTextPattern)];
+  expect(rows.length).toBeGreaterThan(0);
+  expect(scores.length).toBe(rows.length);
+});
+
+Then("the ranked models run from the highest raw score to the lowest", async ({ page }) => {
+  const values = [...bodyOf(page).matchAll(scoreBasisValuePattern)].map((match) => Number(match[1]));
+  expect(values.length).toBeGreaterThan(0);
+  for (let index = 1; index < values.length; index++) {
+    expect(values[index]).toBeLessThanOrEqual(values[index - 1] as number);
+  }
+});
+
+Then("the ultra, planning, and execution sections each name their anchor model", async ({ page }) => {
+  for (const tier of ["ultra", "planning", "execution"]) {
+    const section = benchSectionByTier(bodyOf(page), tier);
+    expect(section, `${tier} section is not rendered`).not.toBe("");
+    expect(section).toContain("set by ");
+  }
+});
+
+Then("each of those sections states its floor as a raw {string} score", async ({ page }, name: string) => {
+  for (const tier of ["ultra", "planning", "execution"]) {
+    expect(benchSectionByTier(bodyOf(page), tier)).toContain(`Floor: raw ${name} score `);
+  }
+});
+
+Then(
+  "the fast section states that it holds models below the {string} execution floor",
+  async ({ page }, name: string) => {
+    expect(benchSectionByTier(bodyOf(page), "fast")).toContain(`Scored models below the ${name} Execution floor.`);
+  },
+);
+
+Then(
+  "the models with no scored {string} figure are listed inside the closed unranked disclosure",
+  async ({ page }, name: string) => {
+    scoreBasisID(name);
+    const section = sectionOf(bodyOf(page), scoreBasisUnrankedOpen);
+    expect(section, `unranked disclosure is not rendered for ${name}`).not.toBe("");
+    expect(section).toContain(`Not ranked on ${name}`);
+    expect(section).toMatch(/<li data-model="[^"]+">/);
+  },
+);
+
+Then("the ranked models are not listed inside that disclosure", async ({ page }) => {
+  const section = sectionOf(bodyOf(page), scoreBasisUnrankedOpen);
+  expect(section).not.toBe("");
+  for (const match of section.matchAll(/<li data-model="([^"]+)">/g)) {
+    expect(bodyOf(page)).not.toContain(`<li data-model="${match[1]}" data-tier=`);
+  }
+});
+
+Then("every listed model holds the {string} tier on {string}", async ({ page }, tier: string, name: string) => {
+  scoreBasisID(name);
+  const rows = [...bodyOf(page).matchAll(scoreBasisRowPattern)];
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) {
+    expect(row[2], `model ${row[1]} sits in another tier`).toBe(tier);
+  }
+});
+
+Then("the URL carries the {string} score basis", async ({ page }, name: string) => {
+  const url = new URL(stateFor(page).lastUrl ?? benchPagePath, "http://local.test");
+  expect(url.searchParams.get("benchmark")).toBe(scoreBasisID(name));
+});
+
+Then("reloading that URL shows the same per-benchmark ranking", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  expect(bodyOf(page)).toContain("Ranking by ");
+});

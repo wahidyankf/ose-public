@@ -74,3 +74,51 @@ Feature: AI model benchmark comparison
     When the reader applies that combination
     Then the tool shows an intentional no-results state
     And the reader can change or reset the filters
+
+  # Behaviour: AYB-024
+  # Ported from the old app's score-basis scenarios (AYW-055): the score basis defaults to the consensus tiers and
+  # offers the four benchmarks by name.
+  Scenario: The score basis defaults to the consensus tiers and offers the four benchmarks
+    Given the full benchmark roster is loaded
+    When the reader opens the AI benchmark page without filters
+    Then the score basis control shows "Consensus tiers"
+    And the score basis control offers the four benchmarks by name
+
+  # Behaviour: AYB-024
+  Scenario: Naming a benchmark ranks the models by their raw score on it
+    Given the full benchmark roster is loaded
+    When the reader chooses "Terminal-Bench" as the score basis
+    Then the ranking names "Terminal-Bench" in its heading
+    And every ranked model shows its raw "Terminal-Bench" score
+    And the ranked models run from the highest raw score to the lowest
+
+  # Behaviour: AYB-024
+  Scenario: Per-benchmark tier sections name their anchor and floor
+    Given the full benchmark roster is loaded
+    When the reader chooses "Terminal-Bench" as the score basis
+    Then the ultra, planning, and execution sections each name their anchor model
+    And each of those sections states its floor as a raw "Terminal-Bench" score
+    And the fast section states that it holds models below the "Terminal-Bench" execution floor
+
+  # Behaviour: AYB-024
+  Scenario: Models without a scored figure on the chosen benchmark are listed as unranked
+    Given the full benchmark roster is loaded
+    When the reader chooses "FrontierCode-AA" as the score basis
+    Then the models with no scored "FrontierCode-AA" figure are listed inside the closed unranked disclosure
+    And the ranked models are not listed inside that disclosure
+
+  # Behaviour: AYB-024
+  Scenario: The tier filter under a score basis uses that benchmark's own tier
+    Given the full benchmark roster is loaded
+    When the reader chooses "Terminal-Bench" as the score basis
+    And the reader chooses the "ultra" tier filter
+    Then every listed model holds the "ultra" tier on "Terminal-Bench"
+
+  # Behaviour: AYB-051
+  Scenario: The score basis is kept in the URL and resets with the other filters
+    Given the full benchmark roster is loaded
+    When the reader chooses "Terminal-Bench" as the score basis
+    Then the URL carries the "Terminal-Bench" score basis
+    And reloading that URL shows the same per-benchmark ranking
+    When the reader resets the filters
+    Then the score basis control shows "Consensus tiers"

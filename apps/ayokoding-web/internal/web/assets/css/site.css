@@ -1574,9 +1574,42 @@ div[data-search-card] {
   box-sizing: border-box;
   border: 1px solid var(--ayk-border);
   border-radius: 0.5rem;
-  background: var(--ayk-bg);
+  background: #ffffff;
   color: var(--ayk-fg);
   box-shadow: var(--ayk-shadow-lg);
+}
+
+/* The old command palette's Command root paints bg-popover: white in light, and rgb(2 8 23) in dark as sampled from the
+   old capture (search dialog open, 375px dark). */
+[data-theme="dark"] div[data-search-card] {
+  background: #020817;
+}
+
+/* The Close control sits at the card's top-right corner, 1rem from each edge, at 70% opacity (the old dialog close). */
+div[data-search-card] [data-search-close] {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+div[data-search-card] [data-search-close]:hover {
+  opacity: 1;
+}
+
+div[data-search-card] [data-search-close] svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 @media (min-width: 40rem) {
@@ -1628,6 +1661,7 @@ div[data-search-card] [data-search-results-live] {
 }
 
 div[data-search-card] [data-search-empty] {
+  margin: 0;
   padding: 1.5rem 0;
   text-align: center;
   font-size: 0.875rem;
@@ -1648,6 +1682,11 @@ ul[data-search-results] li {
 }
 
 ul[data-search-results] li:hover {
+  background: var(--ayk-accent);
+}
+
+/* The dialog's first result is the selected row, as the old cmdk list highlights it (bg-accent). */
+div[data-search-card] ul[data-search-results] li:first-child {
   background: var(--ayk-accent);
 }
 

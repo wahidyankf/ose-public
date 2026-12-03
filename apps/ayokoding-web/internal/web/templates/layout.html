@@ -251,6 +251,7 @@
 </div>
 <div data-search-dialog hidden>
   <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>
+    <h2 class="ayk-sr-only" data-search-title>Command Palette</h2>
     <form
       method="get"
       action="/{{.Lang}}/search"
@@ -260,9 +261,43 @@
       hx-swap="innerHTML"
       hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
     >
-      <svg data-search-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-      <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
+      <svg
+        data-search-icon
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        value=""
+        placeholder='{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}'
+        data-search-input
+        data-search-shortcut
+        aria-label="search"
+      />
     </form>
+    <button type="button" data-search-close aria-label="Close">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
     <div data-search-results-live></div>
   </div>
 </div>
@@ -317,6 +352,14 @@
         if (dialog) dialog.removeAttribute("hidden");
         var input = searchInput();
         if (input) input.focus();
+        return;
+      }
+      // The dialog's Close control hides the dialog and returns focus to the control that opened it (Escape does the same).
+      var searchClose = event.target && event.target.closest ? event.target.closest("[data-search-close]") : null;
+      if (searchClose) {
+        var closingDialog = searchDialog();
+        if (closingDialog) closingDialog.setAttribute("hidden", "");
+        if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
         return;
       }
       var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;

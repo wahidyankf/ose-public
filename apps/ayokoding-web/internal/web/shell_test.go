@@ -154,7 +154,7 @@ func TestSearchDialogShowsTheOldSearchIconBeforeItsInput(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en").Body.String()
 	icon := strings.Index(body, `data-search-icon`)
-	input := strings.Index(body, `<input type="search" name="q"`)
+	input := strings.Index(body, `data-search-shortcut`)
 	if icon < 0 || input < 0 || icon > input {
 		t.Fatalf("search dialog must show data-search-icon before its input; icon at %d, input at %d", icon, input)
 	}
@@ -163,6 +163,55 @@ func TestSearchDialogShowsTheOldSearchIconBeforeItsInput(t *testing.T) {
 		if !strings.Contains(css, marker) {
 			t.Fatalf("stylesheet misses the search icon marker %q", marker)
 		}
+	}
+}
+
+// TestSearchDialogMatchesTheOldCommandPalette proves the search dialog has the old command palette's parts (P6C-09,
+// search dialog open): the localised placeholder, the sr-only "Command Palette" heading, a Close control, and the
+// popover white card the old Command root paints (bg-popover, #ffffff), not the warm page background.
+func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	cases := map[string][]string{
+		"/en": {`placeholder='Search...'`, `>Command Palette</h2>`, `data-search-close`, `aria-label="Close"`},
+		"/id": {`placeholder='Cari...'`, `>Command Palette</h2>`, `data-search-close`, `aria-label="Close"`},
+	}
+	for path, markers := range cases {
+		body := request(t, handler, http.MethodGet, path).Body.String()
+		for _, marker := range markers {
+			if !strings.Contains(body, marker) {
+				t.Fatalf("%s search dialog misses %q", path, marker)
+			}
+		}
+	}
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	start := strings.Index(css, "\ndiv[data-search-card] {")
+	if start < 0 {
+		t.Fatalf("stylesheet has no base div[data-search-card] rule")
+	}
+	rule := css[start:]
+	rule = rule[:strings.Index(rule, "\n}")]
+	if !strings.Contains(rule, "background: #ffffff;") {
+		t.Fatalf("search card must paint the popover white #ffffff; rule: %s", rule)
+	}
+	// The dark card measures rgb(2 8 23) in the old capture (the shadcn dark background), so the dark override keeps it.
+	darkStart := strings.Index(css, "[data-theme=\"dark\"] div[data-search-card] {")
+	if darkStart < 0 {
+		t.Fatalf("stylesheet has no dark div[data-search-card] rule")
+	}
+	darkRule := css[darkStart:]
+	darkRule = darkRule[:strings.Index(darkRule, "\n}")]
+	if !strings.Contains(darkRule, "background: #020817;") {
+		t.Fatalf("dark search card must paint rgb(2 8 23) #020817; rule: %s", darkRule)
+	}
+	// The empty copy is the old CommandEmpty (py-6, one line): 24px above and below, with no paragraph margin.
+	emptyStart := strings.Index(css, "\ndiv[data-search-card] [data-search-empty] {")
+	if emptyStart < 0 {
+		t.Fatalf("stylesheet has no div[data-search-card] [data-search-empty] rule")
+	}
+	emptyRule := css[emptyStart:]
+	emptyRule = emptyRule[:strings.Index(emptyRule, "\n}")]
+	if !strings.Contains(emptyRule, "margin: 0;") {
+		t.Fatalf("empty search copy must drop the paragraph margin; rule: %s", emptyRule)
 	}
 }
 

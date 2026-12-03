@@ -646,7 +646,7 @@ When("the reader resets the filters", async ({ page }) => {
 });
 
 Then("the score basis control shows {string}", async ({ page }, label: string) => {
-  const match = /<select name="benchmark">[\s\S]*?<option value="([^"]*)" selected>([^<]*)<\/option>/.exec(
+  const match = /<select name="benchmark">[\s\S]*?<option value="([^"]*)"\s+selected>([^<]*)<\/option>/.exec(
     scoreBody(page),
   );
   expect(match?.[2]).toBe(label);

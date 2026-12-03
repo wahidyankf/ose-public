@@ -50,7 +50,7 @@
       {{end}} {{end}}
     </section>
     <section class="bench-filters" aria-labelledby="ai-bench-filter-heading">
-      <h2 id="ai-bench-filter-heading">{{index .T "aiBenchFilterHeading"}}</h2>
+      <h2 id="ai-bench-filter-heading" class="ayk-sr-only">{{index .T "aiBenchFilterHeading"}}</h2>
       <div class="bench-controls">
         <label
           >{{index .T "aiBenchFilterHarness"}}
@@ -78,8 +78,11 @@
             {{end}}
           </select></label
         >
-        <a href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset>{{index .T "aiBenchFilterReset"}}</a>
+        <a class="bench-reset" href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset
+          >{{index .T "aiBenchFilterReset"}}</a
+        >
       </div>
+      <p class="bench-count" role="status">{{.ResultCount}}</p>
     </section>
   </form>
   {{if .Invalid}}
@@ -91,7 +94,6 @@
   </div>
   {{else}}
   <div data-tool-results data-count="{{.Count}}">
-    <p class="bench-count">{{.ResultCount}}</p>
     <section class="bench-tiers" aria-labelledby="ai-bench-tier-map-heading" data-tier-map>
       <h2 id="ai-bench-tier-map-heading">{{.TierHeading}}</h2>
       {{range $tier := .Tiers}}

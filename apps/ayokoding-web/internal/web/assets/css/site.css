@@ -3649,6 +3649,55 @@ main:has(> .landing-hero) {
   color: var(--ayk-muted-fg);
 }
 
+/* The filter panel takes the old panel's grid: one column of 44 px controls below 40 rem, two columns from 40 rem,
+   and three selects with the reset from 64 rem. Each label stacks its text over its select, and the reset is a
+   44 px control, as the old h-11 button is. The result count takes the panel gap, as the old count does. */
+.bench-filters .bench-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+@media (min-width: 40rem) {
+  .bench-filters .bench-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .bench-filters .bench-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+
+.bench-filters .bench-controls label {
+  line-height: 1.25rem;
+}
+
+.bench-filters .bench-controls select {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.bench-filters .bench-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ayk-fg);
+}
+
+.bench-filters .bench-count {
+  margin: 0;
+}
+
 .bench-tier {
   display: flex;
   flex-direction: column;

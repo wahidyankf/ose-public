@@ -30,7 +30,7 @@ var scoreBasisIDs = map[string]string{
 }
 
 var (
-	selectedScoreBasisPattern = regexp.MustCompile(`<select name="benchmark">[\s\S]*?<option value="([^"]*)" selected>([^<]*)</option>`)
+	selectedScoreBasisPattern = regexp.MustCompile(`<select name="benchmark">[\s\S]*?<option value="([^"]*)"\s+selected>([^<]*)</option>`)
 	rankedScorePattern        = regexp.MustCompile(`class="bench-score">([0-9.]+)%</span>`)
 	rankedScoreTextPattern    = regexp.MustCompile(`class="bench-score">[^<]*%</span>`)
 	tierRowPattern            = regexp.MustCompile(`<li data-model="([^"]+)" data-tier="([a-z]+)">`)

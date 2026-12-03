@@ -746,3 +746,42 @@ Gates for this unit: web package, unit godog, `tests/bdd-integration`, `tests/in
 `ayokoding-web:test:unit:browser`: 6 files, 124 tests passed. Build `ayokoding-web:build` passed. Full
 `ayokoding-web-fe-e2e:test:e2e`: 456 and 9 passed. Firefox "Authored tables render with the established article
 styling": passed.
+
+## P6-Fix-Rest closure after D44 and D45 (coordinator decision "fix everything, no exceptions")
+
+Measured after the sidebar rule (D44), the methodology port, the label port (D45), and the catalog heading port. A cell
+closes only at height within 1 percent at 375, 768 and 1280, equal landmark count and heading outline, and a masked pixel
+ratio not above the RED baseline of the cell.
+
+| Class                                                    | Heights (old against new)                           | Max ratio         | Structure                                                                                 | Status                                                                                 |
+| -------------------------------------------------------- | --------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| AI benchmark (en, id)                                    | +0.06 to +0.41 percent, all six pairs               | 0.141 (RED 0.807) | landmarks and headings ok                                                                 | closed                                                                                 |
+| Course catalog (en)                                      | +0.46 to +0.78 percent                              | 0.291 (RED 0.716) | headings 201 against 201, ok                                                              | closed                                                                                 |
+| Calculator page, savings, minimum-role, filters (en, id) | -0.15 to +0.6 percent                               | 0.403             | landmark count 6 and 7 equal; one kind differs (old nested main, new nav); headings equal | closed on count and outline; the nested-main kind difference is recorded for the owner |
+| Course landing (en)                                      | 768 and 1280: +5.8 percent (1585 against 1498)      | see final table   | landmarks ok                                                                              | open: residual cause in D44                                                            |
+| Section index, lesson (en)                               | 768 and 1280: +5.7 percent (1617 against 1530)      | see final table   | landmarks ok                                                                              | open: same residual as D44                                                             |
+| Search results, id dialog                                | 375: 318 against 366; 768 and 1280: 298 against 366 | 0.480             | result set differs                                                                        | open: blocker (below)                                                                  |
+| Search results, en dialog                                | same at all widths                                  | 0.305             | focus only                                                                                | heights closed; ranking for "go" open (D43)                                            |
+
+Search results blocker. The old Indonesian dialog for "go" shows 7 result rows and the port shows 4 (structure dumps list
+the port's four result links). The port matches tokens by forward prefix within the locale (`apps/ayokoding-web/internal/search/search.go`),
+while the old FlexSearch index scores and matches differently. Closing this needs a FlexSearch-equivalent matching and
+ranking engine, which D43 scopes out. Owner decision needed.
+
+Course landing and section/lesson residual (D44). The new sidebar tree now extends the page, but the new page ends 87 px
+lower than the old page (1585 against 1498). The old document height equals the tree's height from its own top, while the
+new one adds the 65 px aside offset and 16 px nav padding. Injected CSS variants (nav padding-top 0: 1569; aside auto height:
+1947; no sticky: 1585) did not reach 1498. Owner decision needed on whether the 5.8 percent residual is accepted or a
+structural change is made.
+
+Final measurement (run 91, after D44 and D45): course landing 768 and 1280 1585 against 1498 (+5.8 percent); section
+index and lesson 768 and 1280 1617 against 1530 (+5.7 percent); 375 same for all three; search dialog results unchanged
+(en same at all widths, max ratio 0.305; id 366 against 318 at 375 and 366 against 298 at 768 and 1280, max ratio 0.480,
+no RED row in baseline-report.md for this class). Not closed: course landing, section index, lesson (D44 residual) and
+search results id (result-set blocker).
+
+C4 (P6-Fix-Rest): build passed; Go `tests/bdd`, `tests/integration`, `tests/bdd-integration`, and `internal/...` passed;
+vitest `ayokoding-web:test:unit:browser` (fresh run, no cache) 6 files, 124 tests passed; full fe e2e: 453 passed and 12
+failed, all in `page-height.spec.ts`, which pinned the clipped sidebar that D44 reverses. The spec now asserts the D44
+behaviour (document ends at the last sidebar item), and the page-height spec passes on chromium, firefox and webkit (36
+of 36). Firefox "Authored tables render with the established article styling": passed.

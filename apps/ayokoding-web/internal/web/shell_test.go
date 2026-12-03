@@ -306,3 +306,29 @@ func TestMobileNavKeepsItsDarkThemeColours(t *testing.T) {
 		}
 	}
 }
+
+// TestMobileNavWidthPresetOutlineHasTheOldShadow proves the unpressed width preset carries the old outline button's
+// shadow-xs, so its edge halo matches the old capture (P6S-03, the Wide preset; the pressed preset has no shadow).
+func TestMobileNavWidthPresetOutlineHasTheOldShadow(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	start := strings.Index(css, "\n.mobile-nav-width-presets button[aria-pressed=\"false\"] {")
+	if start < 0 {
+		t.Fatalf("stylesheet has no unpressed width preset rule")
+	}
+	rule := css[start:]
+	rule = rule[:strings.Index(rule, "\n}")]
+	if !strings.Contains(rule, "box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);") {
+		t.Fatalf("unpressed width preset must carry the old shadow-xs; rule: %s", rule)
+	}
+	// The dark outline button is bg-input/30 (rgb 30 41 59 at 30%) over the drawer: rgb(10 17 34) on the dark drawer.
+	darkStart := strings.Index(css, "\n[data-theme=\"dark\"] [data-nav=\"mobile\"] .mobile-nav-width-presets button[aria-pressed=\"false\"] {")
+	if darkStart < 0 {
+		t.Fatalf("stylesheet has no dark unpressed width preset rule")
+	}
+	darkRule := css[darkStart:]
+	darkRule = darkRule[:strings.Index(darkRule, "\n}")]
+	if !strings.Contains(darkRule, "background: rgb(30 41 59 / 0.3);") {
+		t.Fatalf("dark unpressed width preset must paint the old bg-input/30; rule: %s", darkRule)
+	}
+}

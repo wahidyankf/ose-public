@@ -565,8 +565,10 @@ a {
   cursor: pointer;
 }
 
+/* The unpressed preset is the old outline button, which carries shadow-xs; the pressed preset is the secondary button. */
 .mobile-nav-width-presets button[aria-pressed="false"] {
   border: 1px solid lab(86.1348 0.424385 5.35419);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .mobile-nav-width-presets button[aria-pressed="true"] {
@@ -712,6 +714,7 @@ a {
 
 [data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button[aria-pressed="false"] {
   border-color: rgb(30 41 59);
+  background: rgb(30 41 59 / 0.3);
 }
 
 @media (min-width: 48rem) {

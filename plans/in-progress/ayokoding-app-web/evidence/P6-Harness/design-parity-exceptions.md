@@ -649,26 +649,32 @@ AI benchmark measured state (run 52, final, en and id; run 49 in the table above
 All twelve cells are below RED. The AI benchmark page's structure matches the old one at every pair (landmarks and the
 19-entry heading outline). The height criterion still fails at every pair.
 
-### Returned to the owner
+### Returned to the owner (final, P6-Fix-Rest)
 
-- P6R-01, AI benchmark height (P6P-07). Not within 1 percent at any of the six en and id pairs. Closest: en 768 and 1280
-  (-3.2 and -3.1 percent); furthest: id 375 (-7.0 percent). The section table above gives the isolated causes; the filter
-  section residual is in the P6R-02 block. Ratios are below RED in all twelve cells.
-- P6R-02, AI benchmark per-benchmark view. Ported (see the block above). Returned for two items: the 32 px filter section
-  residual, and the methodology paragraph of the per-benchmark view (the old methodology names the five score-basis
-  options), which is not in the coordinator's scope and is not done.
-- P6L-03, course landing (D42). Returned: the outline paragraph (spec-required), the lesson list (test-pinned and read by
-  the progress island), the document height at 768 and 1280 (old 1498 set by the old sidebar), and the sidebar focus
-  structure (80 against 62 entries). Fixed in this window: the four spacing causes listed above.
-- P6R-03, every other class (the RED table below). No class meets the three criteria for a delivery tick: none is within
-  1 percent at 375, 768 and 1280 with equal landmarks and headings. No code in this unit changed them, so their rows stay
-  as baseline and are returned to the owner under their existing row IDs.
+Status after the owner decision "Lanjut perbaiki semuanya" and commits `c4684faf5`, `0147d2be5`, `8c233de94`. Measured in
+run 81 (full matrix) and runs 82 and 83 (course landing dumps). Ratios are the masked pixel ratios; RED is 0.606.
 
-Delivery and gates after this window: `delivery.md` has no new tick. The course landing row's height criterion is not
-met at 375, 768 or 1280, and the AI benchmark row's height criterion is not met at any pair. Gates: godog contract suite
-green, `tests/integration` and `tests/bdd-integration` green, web package tests green, Chromium browser scenarios for
-the benchmark (15) and the course and progress scenarios (25) passed. The TypeScript check of the steps file was not
-run in this window.
+- P6L-03, course landing. Landmarks and heading outlines now match at 375, 768 and 1280 (commit `8c233de94`). At 375
+  the height is the old height, masked ratio 0.037 light and dark. Open at 768 and 1280: the new document is 1199 px
+  against 1498 (-19.96 percent) and 1079 against 1498 (-27.97 percent). The old document is taller than its content
+  because the old sidebar lesson tree extends below the course body; the new document is not extended by its sidebar.
+  Matching it needs that overflow reproduced. This is a measured structural blocker, and the owner or coordinator must
+  decide between reproducing the overflow and recording an exception. Ratios 0.243 and 0.306 (below RED).
+- P6R-01, AI benchmark height. Closed by commit `c4684faf5` and run 81. All six en and id pairs are within 1 percent:
+  en 375 +0.23, en 768 +0.21, en 1280 +0.06, id 375 +0.41, id 768 +0.09, id 1280 +0.04 percent. Landmarks and headings
+  match. Masked ratios 0.080 to 0.141 light and 0.080 to 0.131 dark.
+  Still open within this class: the four old methodology paragraphs (raw scores, unranked, benchmark tiers, benchmark
+  anchor list) are not ported. The height criteria pass without them, so they are a copy gap, returned to the owner.
+- P6R-02, AI benchmark per-benchmark view. Closed by the same commit; the score-basis methodology paragraph is ported
+  under AYB-024, and the Indonesian model and price notes are translated (`note_text.go`, Gherkin in
+  `ai-benchmark.feature`).
+- P6-Path (path category, paths hub, Learn home), commit `0147d2be5`. Path category: exact height at 375, 768 and 1280,
+  ratios 0.021 to 0.026. Paths hub: exact height at all widths, ratios 0.014 to 0.022. Learn home: 375 -0.49 percent,
+  768 +0.03 percent, 1280 exact, ratios 0.046 to 0.104. Landmarks and headings match in all three.
+- P6R-03, every other class (calculator, calculator tabs and filters, course catalog, section index, lesson, search
+  results, and the rest of the RED table). Not in this unit's item list and not changed here. Their measured state is in
+  the final table below. Several are outside the height criteria: section index and lesson are 24 to 31 percent short at
+  768 and 1280; course catalog has 19 headings against 201; calculator classes differ in landmarks.
 
 ### RED references per class (from the P6-Harness baseline)
 
@@ -710,3 +716,33 @@ and dark at 375, 768 and 1280, and the baseline page heights (old / new) at each
 - Gates on this unit's head: vitest browser unit target 121 tests passed, branch coverage 100 percent (commit
   `a261ec9e9`, which also restores the 99 percent branch gate). Firefox "Authored tables render with the established
   article styling", run alone: passed. Full fe e2e (`ayokoding-web-fe-e2e:test:e2e`, HIPPO heavy tier, log `local-tmp/p6-fix-rest/gates/fe-e2e.raw.txt`): exit 0, 417 passed and 9 passed in the two Playwright runs, no failures.
+
+## P6-Fix-Rest final table (run 81 matrix, run 83 course landing, C4)
+
+Heights: old and new full-page heights from the run; "same" means identical. Ratio: the largest masked pixel ratio of
+the class across widths, locales and both themes. Structure: `ok` means landmarks and
+headings match; `focus only` means only the tab-order list differs, which the criteria do not measure.
+
+| Class                                                                           | Locales | Widths         | Heights (old against new)                                                    | Max ratio | Structure                                     |
+| ------------------------------------------------------------------------------- | ------- | -------------- | ---------------------------------------------------------------------------- | --------: | --------------------------------------------- |
+| Course landing                                                                  | en      | 375, 768, 1280 | same; 1498 against 1199 (-19.96 percent); 1498 against 1079 (-27.97 percent) |     0.306 | landmarks ok, headings ok (after `8c233de94`) |
+| AI benchmark                                                                    | en, id  | 375, 768, 1280 | +0.04 to +0.41 percent, all six pairs                                        |     0.141 | focus only (landmarks and headings ok)        |
+| Path category                                                                   | en      | 375, 768, 1280 | same                                                                         |     0.026 | focus only                                    |
+| Paths hub                                                                       | en      | 375, 768, 1280 | same                                                                         |     0.022 | focus only                                    |
+| Learn home                                                                      | en      | 375, 768, 1280 | -0.49 percent; +0.03 percent; same                                           |     0.104 | focus only                                    |
+| Landing                                                                         | en, id  | 375, 768, 1280 | +0.48 to +0.92 percent                                                       |     0.154 | focus only                                    |
+| Browse                                                                          | en, id  | 375, 768, 1280 | same                                                                         |     0.021 | focus only                                    |
+| Tools index                                                                     | en, id  | 375, 768, 1280 | same                                                                         |     0.069 | focus only                                    |
+| Calculator (page, savings, minimum-role, filters)                               | en, id  | 375, 768, 1280 | within +0.7 percent                                                          |     0.403 | landmarks differ (returned)                   |
+| Course catalog                                                                  | en      | 375, 768, 1280 | +0.46 to +0.78 percent                                                       |     0.291 | headings differ, 201 against 19 (returned)    |
+| Arc landing                                                                     | en      | 375, 768, 1280 | +0.72 percent at 375; same otherwise                                         |     0.100 | focus only                                    |
+| Path landing                                                                    | en      | 375, 768, 1280 | +0.35, +0.74, -0.43 percent                                                  |     0.231 | focus only                                    |
+| Section index                                                                   | en      | 375, 768, 1280 | same at 375; -25.03 and -31.05 percent                                       |     0.332 | focus only (returned)                         |
+| Lesson                                                                          | en      | 375, 768, 1280 | same at 375; -24.18 and -31.05 percent                                       |     0.337 | focus only (returned)                         |
+| Legacy page, plain content, not found, locale menu, mobile sheet, search dialog | en, id  | 375, 768, 1280 | same                                                                         | 0.054 max | focus only                                    |
+| Search results                                                                  | en, id  | 375, 768, 1280 | -13.11 percent at 375; -18.58 percent at 768 and 1280 (id)                   |     0.480 | focus only (returned)                         |
+
+Gates for this unit: web package, unit godog, `tests/bdd-integration`, `tests/integration`, and `tests/bdd` green. Vitest
+`ayokoding-web:test:unit:browser`: 6 files, 124 tests passed. Build `ayokoding-web:build` passed. Full
+`ayokoding-web-fe-e2e:test:e2e`: 456 and 9 passed. Firefox "Authored tables render with the established article
+styling": passed.

@@ -149,6 +149,38 @@ describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
     expect(el<HTMLElement>("[data-phase-fill]").style.width).toBe("50%");
   });
 
+  it("keeps an empty phase's meter at zero", () => {
+    seedRecord([]);
+    render(
+      `<div>
+        <section data-phase="1">
+          <span class="path-phase-progress" data-phase-line data-phase-status-state="not-started">
+            <span data-phase-status data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done">Not started</span>
+            <span data-phase-progress data-count-pattern="{done} of {total} done">0 of 0 done</span>
+            <span class="path-phase-meter"><span class="path-phase-track"><span data-phase-fill style="width: 50%"></span></span></span>
+          </span>
+        </section>
+      </div>`,
+    );
+    expect(el("[data-phase-status]").textContent).toBe("Not started");
+    expect(el<HTMLElement>("[data-phase-fill]").style.width).toBe("0%");
+  });
+
+  it("leaves a status word empty when its label attribute is missing", () => {
+    seedRecord([]);
+    render(
+      `<div>
+        <section data-phase="1">
+          <span class="path-phase-progress" data-phase-line data-phase-status-state="not-started">
+            <span data-phase-status>Not started</span>
+            <span data-phase-progress data-count-pattern="{done} of {total} done">0 of 0 done</span>
+          </span>
+        </section>
+      </div>`,
+    );
+    expect(el("[data-phase-status]").textContent).toBe("");
+  });
+
   it("keeps the zero line when no lesson is complete", () => {
     render(pathLanding);
     expect(el("[data-path-progress]").textContent).toBe("0 of 2 core courses done");

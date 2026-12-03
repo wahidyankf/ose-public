@@ -2538,12 +2538,15 @@ article.article-body .course-paths h2 {
   margin-top: 2.5rem;
 }
 
-.paths-category > h2 {
+/* The hub's category heading is the old CategorySection eyebrow: text-sm semibold, tracked, uppercase, muted. */
+section.paths-category > h2 {
   margin: 0;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
 }
 
 .paths-strapline {
@@ -2555,14 +2558,19 @@ article.article-body .course-paths h2 {
   margin-top: 1.5rem;
 }
 
+/* The arc label is the old ArcGroup h3: text-xs medium, tracked, uppercase, muted, with mt-6 above it. */
 .paths-category .arc-group > h3 {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 600;
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
 }
 
 .paths-category .card-grid {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 .paths-browse {

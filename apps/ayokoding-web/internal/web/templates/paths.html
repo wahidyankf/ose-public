@@ -27,7 +27,7 @@
 {{else}}
 <section data-category="{{.ID}}" aria-labelledby="{{.ID}}-heading" class="paths-category">
   <h2 id="{{.ID}}-heading">{{.Heading}}</h2>
-  <p class="paths-strapline">{{.Strapline}}</p>
+  <p class="paths-strapline ayk-sr-only">{{.Strapline}}</p>
   {{range .Arcs}}
   <div class="arc-group" data-learn-arc="{{.Arc}}">
     {{if .Arc}}

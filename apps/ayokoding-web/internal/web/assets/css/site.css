@@ -296,6 +296,19 @@ a {
   }
 }
 
+/* The old dark search control: a translucent fill with the dark-theme border and text, not the light-theme fill. */
+[data-theme="dark"] [data-shell="header"] [data-search-opener] {
+  background: oklab(0.279491 -0.00636676 -0.0362855 / 0.3);
+  border-color: rgb(30 41 59);
+  color: rgb(148 163 184);
+}
+
+[data-theme="dark"] [data-search-hint] {
+  border-color: rgb(30 41 59);
+  background: rgb(30 41 59);
+  color: rgb(148 163 184);
+}
+
 [data-shell="header"] [data-search-opener]:hover {
   background: var(--ayk-accent);
   color: var(--ayk-fg);
@@ -315,6 +328,12 @@ a {
     background: transparent;
     box-shadow: none;
     color: lab(5.26078 1.68304 3.85763);
+  }
+
+  /* The old dark icon button is transparent with a light icon, so the desktop dark fill does not apply below 40rem. */
+  [data-theme="dark"] [data-shell="header"] [data-search-opener] {
+    background: transparent;
+    color: rgb(248 250 252);
   }
 }
 

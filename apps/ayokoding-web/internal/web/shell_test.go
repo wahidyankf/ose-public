@@ -127,3 +127,15 @@ func TestHeaderSearchShowsItsShortcutHintFromLargeScreens(t *testing.T) {
 		}
 	}
 }
+
+// TestHeaderSearchKeepsItsDarkThemeColours proves the header search control takes the old dark colours, so its
+// light-theme fill does not show on a dark page (the locale menu crop reads the pill's bottom edge, P6S-02).
+func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	for _, marker := range []string{`[data-theme="dark"] [data-shell="header"] [data-search-opener]`, "rgb(30 41 59)", "rgb(148 163 184)", "rgb(248 250 252)"} {
+		if !strings.Contains(recorder.Body.String(), marker) {
+			t.Fatalf("stylesheet misses the dark search colours %q", marker)
+		}
+	}
+}

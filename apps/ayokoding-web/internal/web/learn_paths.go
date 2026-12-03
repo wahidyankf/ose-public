@@ -1,6 +1,10 @@
 package web
 
-import "net/http"
+import (
+	"net/http"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+)
 
 // pathSection is one category section of the paths hub or of a category page. Careers lists its arcs, each a group of
 // path cards; skills lists its paths as one flat grid of cards. LinkArcs makes each arc heading link to its arc page,
@@ -11,9 +15,12 @@ type pathSection struct {
 	Heading   string
 	Strapline string
 	LinkArcs  bool
-	Arcs      []learnArc
-	Cards     []learnCard
-	Empty     string
+	// FlatArcs is the category page's shape: no section heading, and each arc heading is a level-two heading, as the old
+	// category page renders them. The hub keeps the section heading and level-three arc headings.
+	FlatArcs bool
+	Arcs     []learnArc
+	Cards    []learnCard
+	Empty    string
 }
 
 // careersSection is the careers category as the hub and the careers category page show it.
@@ -47,10 +54,13 @@ func (s *Server) renderPathCategory(writer http.ResponseWriter, request *http.Re
 	if category == "careers" {
 		section = s.careersSection(locale, true)
 	}
+	section.FlatArcs = true
+	page := s.baseShell(locale, section.Heading, section.Heading, "/"+locale+"/learn/paths/"+category)
 	data := map[string]any{
-		"Shell":   s.baseShell(locale, section.Heading, section.Heading, "/"+locale+"/learn/paths/"+category),
+		"Shell":   page,
 		"Title":   section.Heading,
 		"Section": section,
+		"Sidebar": sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	}
 	s.render(writer, request, "paths-category", data)
 }

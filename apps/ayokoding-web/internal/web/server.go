@@ -673,13 +673,15 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 			description = node.Description
 		}
 	}
+	page := s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths")
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
+		"Shell":       page,
 		"Title":       title,
 		"Description": description,
 		"Sections":    []pathSection{s.careersSection(locale, false), s.skillsSection(locale)},
 		"BrowseHref":  "/" + locale + "/browse",
 		"BrowseLabel": localisedLabel(locale, "Browse the full course library", "Jelajahi seluruh pustaka kursus"),
+		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	}
 	s.render(writer, request, "paths-hub", data)
 }

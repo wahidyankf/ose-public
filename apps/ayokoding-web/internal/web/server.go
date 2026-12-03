@@ -99,6 +99,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/calculator-savings.html",
 		"templates/calculator-minrole.html",
 		"templates/notfound.html",
+		"templates/error.html",
 		"templates/search.html",
 	))
 	server.mux.HandleFunc("GET /sitemap.xml", server.handleSitemap)
@@ -909,5 +910,13 @@ func (s *Server) serverError(writer http.ResponseWriter) {
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusInternalServerError)
-	_, _ = writer.Write([]byte(serverUnavailableHTML))
+	// The page renders inside the shell (D28). If the shell itself cannot render, the bare copy still answers.
+	var page bytes.Buffer
+	if err := s.pages.ExecuteTemplate(&page, "error", map[string]any{
+		"Shell": s.baseShell("en", "Something went wrong", "An error occurred while rendering this content.", "/en"),
+	}); err != nil {
+		_, _ = writer.Write([]byte(serverUnavailableHTML))
+		return
+	}
+	_, _ = writer.Write(page.Bytes())
 }

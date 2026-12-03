@@ -60,6 +60,10 @@ func sidebarTree(store *content.FakeStore, courses *coursepaths.FakeStore, local
 // sidebar. The desktop sidebar keeps sidebarTree's section-only top level.
 func mobileNavTree(store *content.FakeStore, courses *coursepaths.FakeStore, locale string) []sidebarItem {
 	items := []sidebarItem{}
+	// Without a content store (the catalog is unavailable) the drawer has no tree, and the shell still renders.
+	if store == nil {
+		return items
+	}
 	for _, node := range store.Children(locale, "") {
 		items = append(items, sidebarItemFor(store, courses, locale, node, ""))
 	}

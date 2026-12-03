@@ -1,0 +1,22 @@
+{{define "error"}}<!doctype html>
+<html lang="{{.Shell.Lang}}" data-theme-hook>
+  <head>
+    {{template "head" .Shell}}
+  </head>
+  <body>
+    {{template "header" .Shell}}
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        <div class="content-column">
+          <div class="not-found-body">
+            <h1>Something went wrong</h1>
+            <p>An error occurred while rendering this content.</p>
+            <p><a href="">Try again</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+    {{template "footer" .Shell}}
+  </body>
+</html>
+{{end}}

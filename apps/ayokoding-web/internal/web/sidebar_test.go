@@ -138,6 +138,14 @@ func TestCourseCategoryOfIsEmptyWithoutACourseStore(t *testing.T) {
 	}
 }
 
+// TestMobileNavTreeIsEmptyWithoutAContentStore proves the drawer tree is empty when the catalog is unavailable, so the
+// generic 500 page can still render its shell (D28).
+func TestMobileNavTreeIsEmptyWithoutAContentStore(t *testing.T) {
+	if items := mobileNavTree(nil, nil, "en"); len(items) != 0 {
+		t.Fatalf("nav tree without a content store = %d items, want none", len(items))
+	}
+}
+
 // TestMobileNavTreeListsLoosePagesWithSections proves the drawer's tree lists every top-level page in weight order, as
 // the old drawer's tree does (P6S-03). The desktop sidebar keeps its section-only top level.
 func TestMobileNavTreeListsLoosePagesWithSections(t *testing.T) {

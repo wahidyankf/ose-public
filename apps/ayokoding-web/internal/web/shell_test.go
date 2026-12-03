@@ -161,6 +161,23 @@ func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 	}
 }
 
+// TestServerErrorPageSitsInsideTheShell proves the 500 page renders inside the page shell, with the header, the main
+// landmark, and the footer, as D28 requires, instead of as a bare document (P6P-04).
+func TestServerErrorPageSitsInsideTheShell(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
+	for _, marker := range []string{
+		`data-shell="header"`,
+		`<main id="main"`,
+		`data-shell="footer"`,
+		"<h1>Something went wrong</h1>",
+	} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("500 page is not inside the shell: misses %q", marker)
+		}
+	}
+}
+
 // TestMobileNavLinksAreTheOldDrawerEntries proves the drawer's menu holds the old drawer's two primary links, Learn and
 // Tools, in each locale (P6S-03).
 func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {

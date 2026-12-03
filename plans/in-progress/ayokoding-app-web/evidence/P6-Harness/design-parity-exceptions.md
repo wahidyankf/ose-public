@@ -405,3 +405,7 @@ option a). The landmark assertion is the old page's count at each width (six at 
   (light, en). Numbers in `locale-menu-crop-manual.md`. The harness rerun for all twelve cells is pending.
 - Blocked: the harness and the old-site comparison cannot start while a `next-server` process (PID 7328) holds port
   3101 and no longer answers HTTP. Stopping it needs the owner's or coordinator's approval.
+
+## P6-Fix-Rest status (P6S-02)
+
+- P6S-02 (locale menu open): closed on the harness rerun, 12 of 12 cells at 0.000000 under the mask, tolerance 1 (evidence `evidence/P6-Fix-Rest/locale-menu-harness.md`, raw `locale-menu-run.raw.txt`). The mask does not reach the state crop (`locale-menu-mask-report.md`). Owner decision stays pending for the row.

@@ -409,3 +409,18 @@ option a). The landmark assertion is the old page's count at each width (six at 
 ## P6-Fix-Rest status (P6S-02)
 
 - P6S-02 (locale menu open): closed on the harness rerun, 12 of 12 cells at 0.000000 under the mask, tolerance 1 (evidence `evidence/P6-Fix-Rest/locale-menu-harness.md`, raw `locale-menu-run.raw.txt`). The mask does not reach the state crop (`locale-menu-mask-report.md`). Owner decision stays pending for the row.
+
+- P6P-04 (server error page): exception, owner decision pending. The harness now measures the class (`error page` cells,
+  error mode, twelve cells: en and id, 375, 768 and 1280, light and dark), and every cell gives the old app 404 and the
+  new app 500 on `/{locale}/learn/courses`. Measured in run 25: ratios 0.036353 (en 375 light), 0.036257 (en 375 dark),
+  0.331288 and 0.331102 (en 768), 0.261388 and 0.261248 (en 1280), 0.064783 and 0.064490 (id 375), 0.334106 and 0.336507
+  (id 768), 0.263603 and 0.265104 (id 1280). The row stays an exception because the old app's 500 page is not reachable
+  by the harness. Its error boundary, `(content)/error.tsx`, renders only after a server render throws, and the old app
+  has no deterministic trigger for that: a missing content directory gives 404, and Playwright route fulfilment cannot
+  make the old server throw. The new 500 page ("Something went wrong" inside the shell) is verified by the unit tests
+  `TestServerErrorPageSitsInsideTheShell` and `TestServerErrorPageCopiesTheOldErrorBoundary`, and by the Gherkin
+  scenario AYB-072 (`specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature`).
+- The error class's first cell failed on two runs (runs 10 and 24) with `ERR_EMPTY_RESPONSE`. The cause was the error
+  mode's port-only readiness, which the first start's upgrade-reminder exit satisfied before the server served. Error
+  mode now waits for the root redirect over HTTP (commit on this branch, `playwright.design-parity.config.ts`). Run 25
+  passed all twelve cells with the first cell included.

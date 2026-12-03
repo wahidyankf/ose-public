@@ -574,16 +574,101 @@ Structure, light, all six en and id pairs (run 49 structure files): landmarks eq
 heading outline equal. The focus lists differ in content (80 entries each). The baseline's "headings differ (old 19,
 new 1)" was the pre-port state. The structure criterion is met for this class; the height criterion is not.
 
+### Per-benchmark view and course landing (P6R-02, P6L-03; runs 51 to 54)
+
+P6R-02, the per-benchmark view select, is ported to the old behaviour. The old app (`apps/ayokoding-www`) offers
+Consensus tiers and the four benchmarks; a named benchmark ranks models by raw score in anchored tiers with the anchor
+named and a floor line; models with no scored figure are unranked in a closed disclosure; the table's tier column
+follows the benchmark; the choice is kept in the URL as `benchmark` and resets with the other filters. Committed as
+`1a029bbdb` (Gherkin AYB-024 and AYB-051, glue), `9efc20efc` (codec, tiers, filter), `92e44449a` (fragment and browser
+steps), and `4c875ca41` (filter panel). Gates on these heads: godog contract suite green (177 scenarios),
+`tests/integration` and `tests/bdd-integration` green, web package tests green, Chromium AI benchmark browser scenarios
+15 passed, and the six score-basis scenarios among them.
+
+Filter section height (en 375, light; top-level section box). Old 316. Run 49 before the port: 148. Run 51 after the
+select: 202. Run 52 after the panel commit `4c875ca41`: 348, now 32 px over the old. Isolated causes of the residual 32
+px, from the run 52 child boxes: each label is 70 px against the old 68, the rows are 20 px apart against 12, the reset
+is a 46 px link against the old 44 px button with a 16 px gap against 12, and the count sits 12 px below. Not corrected
+in this window: the coordinator's one re-measure was spent on the panel fix.
+
+P6L-03, course landing (D42). Box dump at 375 and 1280 (run 53, before the fix, and run 54, after it):
+
+- Sidebar: present at 768 and 1280 (250 px column in both pages), hidden at 375 in both. Not a cause.
+- Two-column layout at 1280: sidebar 250, article 830, right rail 200, the same in both pages. Not a cause.
+- Progress card: old 304 at 375 (208 at 1280), new 380 (256). The difference is the outline paragraph
+  `<p data-outline-status>` (56 px at 375, 28 px at 1280, with its 16 px margins) and the card's 2 px border outside its
+  4 rem height. The border was fixed in `201133f76`. The outline paragraph is required by
+  `specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature` (outline status shown honestly) and is
+  not removed.
+- Lesson list card frame: neither page has a card frame; the new `section[data-course-lessons]` list is new-only (64 px
+  plus 20 px). It is pinned by `learn_course_test.go` and read by the progress island's lesson markers, so it is not
+  removed.
+- Last updated line: old 804 at 375 (708 at 1280), new 1022 (898). The shift is the lesson list and the course contents
+  spacing, which the fix reduced by 24.5 px.
+- Fixed in `201133f76` (test first, `course_landing_structure_test.go`): the lead paragraph margin (4 px), the progress
+  card border-box (2 px), the Course contents heading margin (mb-4 under mb-8, 24.5 px), and the paths list margin and
+  20 px line (paths block 80 px to about 48 px).
+
+Course landing measured state (run 54, final; run 53 before the fix in brackets). Page heights are the full-page PNG
+heights:
+
+| Locale | Width | Theme | Old height |  New height |           Delta |      Ratio (masked) | RED (unmasked) |
+| ------ | ----: | ----- | ---------: | ----------: | --------------: | ------------------: | -------------: |
+| en     |   375 | light |       1315 | 1505 (1561) | +14.4 (+18.7) % | 0.221546 (0.252308) |       0.606027 |
+| en     |   375 | dark  |       1315 | 1505 (1561) | +14.4 (+18.7) % | 0.221014 (0.251798) |       0.473525 |
+| en     |   768 | light |       1498 | 1361 (1417) |   -9.1 (-5.4) % | 0.174836 (0.139000) |       0.658554 |
+| en     |   768 | dark  |       1498 | 1361 (1417) |   -9.1 (-5.4) % | 0.174506 (0.138661) |       0.540455 |
+| en     |  1280 | light |       1498 | 1241 (1297) | -17.2 (-13.4) % | 0.226118 (0.189413) |       0.639858 |
+| en     |  1280 | dark  |       1498 | 1241 (1297) | -17.2 (-13.4) % | 0.225905 (0.189192) |       0.514098 |
+
+All six cells are below RED. The 768 and 1280 ratios rose after the fix (0.139 to 0.175, 0.189 to 0.226) although the
+spacing now matches the old values. The cause is the page height: the old document is 1498 px at both widths, set by
+the old sidebar column, and the new document follows the shorter article, so the unmatched band grows. The footer is
+outside the dumped components, so this was not attributed further; it is returned (P6L-03).
+
+Course landing structure: the focus lists differ at 768 and 1280 (old 80 entries, new 62). The old sidebar tree uses a
+button per expandable item; the new one uses `details` and `summary`. Not changed in this window.
+
+AI benchmark measured state (run 52, final, en and id; run 49 in the table above is the pre-port state):
+
+| Locale | Width | Theme | Old height | New height |  Delta | Ratio (masked) |
+| ------ | ----: | ----- | ---------: | ---------: | -----: | -------------: |
+| en     |   375 | light |      17463 |      16640 | -4.7 % |       0.249855 |
+| en     |   375 | dark  |      17463 |      16640 | -4.7 % |       0.220363 |
+| en     |   768 | light |      15819 |      15310 | -3.2 % |       0.213552 |
+| en     |   768 | dark  |      15819 |      15310 | -3.2 % |       0.177620 |
+| en     |  1280 | light |      15447 |      14963 | -3.1 % |       0.180347 |
+| en     |  1280 | dark  |      15447 |      14963 | -3.1 % |       0.151889 |
+| id     |   375 | light |      17907 |      16660 | -7.0 % |       0.275673 |
+| id     |   375 | dark  |      17907 |      16660 | -7.0 % |       0.243892 |
+| id     |   768 | light |      15999 |      15313 | -4.3 % |       0.224750 |
+| id     |   768 | dark  |      15999 |      15313 | -4.3 % |       0.189732 |
+| id     |  1280 | light |      15607 |      14963 | -4.1 % |       0.190680 |
+| id     |  1280 | dark  |      15607 |      14963 | -4.1 % |       0.162528 |
+
+All twelve cells are below RED. The AI benchmark page's structure matches the old one at every pair (landmarks and the
+19-entry heading outline). The height criterion still fails at every pair.
+
 ### Returned to the owner
 
 - P6R-01, AI benchmark height (P6P-07). Not within 1 percent at any of the six en and id pairs. Closest: en 768 and 1280
-  (-3.6 and -3.0 percent); furthest: id 375 (-7.7 percent). The section table above gives the isolated causes. Ratios are
-  below RED in all twelve cells.
-- P6R-02, AI benchmark view select (behaviour). The old per-benchmark view select is missing from the new page. Closing it
-  needs a Gherkin scenario first, then the view, so it is a scope decision for the owner.
+  (-3.2 and -3.1 percent); furthest: id 375 (-7.0 percent). The section table above gives the isolated causes; the filter
+  section residual is in the P6R-02 block. Ratios are below RED in all twelve cells.
+- P6R-02, AI benchmark per-benchmark view. Ported (see the block above). Returned for two items: the 32 px filter section
+  residual, and the methodology paragraph of the per-benchmark view (the old methodology names the five score-basis
+  options), which is not in the coordinator's scope and is not done.
+- P6L-03, course landing (D42). Returned: the outline paragraph (spec-required), the lesson list (test-pinned and read by
+  the progress island), the document height at 768 and 1280 (old 1498 set by the old sidebar), and the sidebar focus
+  structure (80 against 62 entries). Fixed in this window: the four spacing causes listed above.
 - P6R-03, every other class (the RED table below). No class meets the three criteria for a delivery tick: none is within
   1 percent at 375, 768 and 1280 with equal landmarks and headings. No code in this unit changed them, so their rows stay
   as baseline and are returned to the owner under their existing row IDs.
+
+Delivery and gates after this window: `delivery.md` has no new tick. The course landing row's height criterion is not
+met at 375, 768 or 1280, and the AI benchmark row's height criterion is not met at any pair. Gates: godog contract suite
+green, `tests/integration` and `tests/bdd-integration` green, web package tests green, Chromium browser scenarios for
+the benchmark (15) and the course and progress scenarios (25) passed. The TypeScript check of the steps file was not
+run in this window.
 
 ### RED references per class (from the P6-Harness baseline)
 

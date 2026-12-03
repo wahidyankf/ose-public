@@ -83,3 +83,30 @@ func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
 		t.Fatalf("the second baseline row must hold only the display currency, got %q", secondRow)
 	}
 }
+
+// TestCalculatorMinRoleSectionsFollowTheOldOrder checks the minimum-role tab's section order against the old page (P6-Fix-Calc,
+// P6P-11): the baseline source control, its inputs, and the rank notes come first, then the geo, household, school, and area
+// filters, then the last-updated line and the results. The baseline source is a segmented control, as on the old page.
+func TestCalculatorMinRoleSectionsFollowTheOldOrder(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
+	body := page.Body.String()
+	baseline := strings.Index(body, `data-baseline-section`)
+	notes := strings.Index(body, `data-rank-basis-note`)
+	geo := strings.Index(body, `data-geo-filters`)
+	updated := strings.Index(body, `data-last-updated`)
+	if baseline < 0 || notes < 0 || geo < 0 || updated < 0 {
+		t.Fatalf("the minimum-role tab must render the baseline, rank notes, filters, and last-updated line; got baseline=%d notes=%d geo=%d updated=%d", baseline, notes, geo, updated)
+	}
+	if baseline >= notes || notes >= geo {
+		t.Fatalf("the baseline and its rank notes must come before the filters, as on the old page; got baseline=%d notes=%d geo=%d", baseline, notes, geo)
+	}
+	if geo >= updated {
+		t.Fatalf("the filters must come before the last-updated line, as on the old page; got geo=%d updated=%d", geo, updated)
+	}
+	section := body[baseline:]
+	section = section[:strings.Index(section, "</section>")]
+	if strings.Count(section, `class="calc-segment-option"`) < 3 {
+		t.Fatalf("the baseline source must be a segmented control with three options, got %q", section)
+	}
+}

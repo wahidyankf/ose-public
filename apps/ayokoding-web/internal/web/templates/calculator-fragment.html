@@ -29,6 +29,120 @@
     </div>
     {{else}}
     <input type="hidden" name="gross" value="{{$state.Gross}}" />
+    {{end}} {{if .ShowMinRole}}
+    <section class="calc-baseline-section" data-baseline-section>
+      <div class="calc-baseline-source">
+        <p class="calc-baseline-label">{{index $copy "labelBaselineSource"}}</p>
+        <div class="calc-segment" role="radiogroup" aria-label='{{index $copy "labelBaselineSource"}}'>
+          {{range .BaselineOptions}}
+          <label class="calc-segment-option"
+            ><input type="radio" name="baseline" value="{{.Value}}" {{if eq .Value $baseline}}checked{{end}} /><span
+              >{{.Label}}</span
+            ></label
+          >
+          {{end}}
+        </div>
+      </div>
+      {{if eq $baseline "savings_target"}}
+      <p class="calc-hint calc-baseline-hint" data-baseline-source-hint>{{index $copy "hintSavingsTarget"}}</p>
+      <div class="calc-baseline-row">
+        <label
+          >{{index $copy "labelMonthlySavingsTarget"}}
+          <input name="target" value="{{$state.MinRole.TargetRaw}}" />
+        </label>
+        <label
+          >{{index $copy "labelTargetCurrency"}}
+          <select name="targetcur">
+            {{range .CurrencyOptions}}
+            <option value="{{.Value}}" {{if eq .Value $state.MinRole.TargetCurrency}} selected{{end}}>
+              {{.Label}}
+            </option>
+            {{end}}
+          </select>
+        </label>
+      </div>
+      {{else if eq $baseline "reference_role"}}
+      <p class="calc-hint calc-baseline-hint" data-baseline-source-hint>{{index $copy "hintReferenceRole"}}</p>
+      <label
+        >{{index $copy "labelRefRole"}}
+        <select name="refrole">
+          {{range .RoleOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefRole}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      <label
+        >{{index $copy "labelRefCity"}}
+        <select name="refcity">
+          {{range .MinRoleCityOptions}}
+          <option value="{{.Value}}" {{if eq .Value $.RefCityValue}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      {{else}}
+      <p class="calc-hint calc-baseline-hint" data-baseline-source-hint>{{index $copy "hintMySalary"}}</p>
+      <label
+        >{{index $copy "labelMyGrossMonthly"}}
+        <input name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
+      </label>
+      {{$salaryCurLabel := index $copy "labelSalaryInputCurrency"}} {{if .ShowSalaryCurrency}}
+      <div class="calc-segment-row" data-salary-currency-row>
+        <span class="calc-segment-label">{{$salaryCurLabel}}</span>
+        <div class="calc-segment" role="radiogroup" aria-label="{{$salaryCurLabel}}">
+          {{range .SalaryCurrencyOptions}}
+          <label class="calc-segment-option"
+            ><input
+              type="radio"
+              name="mygrosscur"
+              value="{{.Value}}"
+              {{if
+              eq
+              .Value
+              $state.MinRole.MyGrossCurrency}}checked{{end}}
+            /><span>{{.Label}}</span></label
+          >
+          {{end}}
+        </div>
+      </div>
+      {{else}}
+      <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
+      {{end}}
+      <label
+        >{{index $copy "labelMySalaryCity"}}
+        <select name="mysalarycity">
+          {{range .MinRoleCityOptions}}
+          <option value="{{.Value}}" {{if eq .Value $.SalaryCityValue}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      {{end}}
+      <div class="calc-baseline-row">
+        <label
+          >{{index $copy "labelDisplayCurrency"}}
+          <select name="displaycur">
+            {{range .CurrencyOptions}}
+            <option value="{{.Value}}" {{if eq .Value $state.MinRole.DisplayCurrency}} selected{{end}}>
+              {{.Label}}
+            </option>
+            {{end}}
+          </select>
+        </label>
+      </div>
+      {{if not .Invalid}}{{with .MinRoleTable}}
+      <p class="calc-rank-note" data-rank-basis-note>{{.T.rankBasisNote}}</p>
+      <p class="calc-rank-note" data-non-salary-rank-note>{{.T.nonSalaryRankNote}}</p>
+      {{end}}{{end}}
+    </section>
+    {{else}}
+    <input type="hidden" name="baseline" value="{{$state.MinRole.BaselineSource}}" />
+    <input type="hidden" name="target" value="{{$state.MinRole.TargetRaw}}" />
+    <input type="hidden" name="targetcur" value="{{$state.MinRole.TargetCurrency}}" />
+    <input type="hidden" name="refrole" value="{{$state.MinRole.RefRole}}" />
+    <input type="hidden" name="refcity" value="{{$state.MinRole.RefCityID}}" />
+    <input type="hidden" name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
+    <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
+    <input type="hidden" name="mysalarycity" value="{{$state.MinRole.MySalaryCityID}}" />
+    <input type="hidden" name="displaycur" value="{{$state.MinRole.DisplayCurrency}}" />
     {{end}}
     <div class="calc-filter-group" data-geo-filters{{if $state.Region}} data-region-set{{end}}>
       <label
@@ -177,114 +291,6 @@
         >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
       >
     </div>
-    {{if .ShowMinRole}}
-    <section class="calc-baseline-section" data-baseline-section>
-      <div role="radiogroup" aria-label='{{index $copy "labelBaselineSource"}}'>
-        <p>{{index $copy "labelBaselineSource"}}</p>
-        {{range .BaselineOptions}}
-        <label
-          ><input type="radio" name="baseline" value="{{.Value}}" {{if eq .Value $baseline}}checked{{end}} />
-          {{.Label}}</label
-        >
-        {{end}}
-      </div>
-      {{if eq $baseline "savings_target"}}
-      <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintSavingsTarget"}}</p>
-      <div class="calc-baseline-row">
-        <label
-          >{{index $copy "labelMonthlySavingsTarget"}}
-          <input name="target" value="{{$state.MinRole.TargetRaw}}" />
-        </label>
-        <label
-          >{{index $copy "labelTargetCurrency"}}
-          <select name="targetcur">
-            {{range .CurrencyOptions}}
-            <option value="{{.Value}}" {{if eq .Value $state.MinRole.TargetCurrency}} selected{{end}}>
-              {{.Label}}
-            </option>
-            {{end}}
-          </select>
-        </label>
-      </div>
-      {{else if eq $baseline "reference_role"}}
-      <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintReferenceRole"}}</p>
-      <label
-        >{{index $copy "labelRefRole"}}
-        <select name="refrole">
-          {{range .RoleOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefRole}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
-      <label
-        >{{index $copy "labelRefCity"}}
-        <select name="refcity">
-          {{range .MinRoleCityOptions}}
-          <option value="{{.Value}}" {{if eq .Value $.RefCityValue}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
-      {{else}}
-      <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintMySalary"}}</p>
-      <label
-        >{{index $copy "labelMyGrossMonthly"}}
-        <input name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
-      </label>
-      {{$salaryCurLabel := index $copy "labelSalaryInputCurrency"}} {{if .ShowSalaryCurrency}}
-      <div class="calc-segment-row" data-salary-currency-row>
-        <span class="calc-segment-label">{{$salaryCurLabel}}</span>
-        <div class="calc-segment" role="radiogroup" aria-label="{{$salaryCurLabel}}">
-          {{range .SalaryCurrencyOptions}}
-          <label class="calc-segment-option"
-            ><input
-              type="radio"
-              name="mygrosscur"
-              value="{{.Value}}"
-              {{if
-              eq
-              .Value
-              $state.MinRole.MyGrossCurrency}}checked{{end}}
-            /><span>{{.Label}}</span></label
-          >
-          {{end}}
-        </div>
-      </div>
-      {{else}}
-      <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
-      {{end}}
-      <label
-        >{{index $copy "labelMySalaryCity"}}
-        <select name="mysalarycity">
-          {{range .MinRoleCityOptions}}
-          <option value="{{.Value}}" {{if eq .Value $.SalaryCityValue}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
-      {{end}}
-      <div class="calc-baseline-row">
-        <label
-          >{{index $copy "labelDisplayCurrency"}}
-          <select name="displaycur">
-            {{range .CurrencyOptions}}
-            <option value="{{.Value}}" {{if eq .Value $state.MinRole.DisplayCurrency}} selected{{end}}>
-              {{.Label}}
-            </option>
-            {{end}}
-          </select>
-        </label>
-      </div>
-    </section>
-    {{else}}
-    <input type="hidden" name="baseline" value="{{$state.MinRole.BaselineSource}}" />
-    <input type="hidden" name="target" value="{{$state.MinRole.TargetRaw}}" />
-    <input type="hidden" name="targetcur" value="{{$state.MinRole.TargetCurrency}}" />
-    <input type="hidden" name="refrole" value="{{$state.MinRole.RefRole}}" />
-    <input type="hidden" name="refcity" value="{{$state.MinRole.RefCityID}}" />
-    <input type="hidden" name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
-    <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
-    <input type="hidden" name="mysalarycity" value="{{$state.MinRole.MySalaryCityID}}" />
-    <input type="hidden" name="displaycur" value="{{$state.MinRole.DisplayCurrency}}" />
-    {{end}}
   </form>
   <p class="calc-updated" data-last-updated>{{.UpdatedLabel}}: {{.UpdatedDate}} · <span>{{.UpdatedEstimates}}</span></p>
   {{if .Invalid}}

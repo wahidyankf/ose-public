@@ -3435,11 +3435,16 @@ main:has(> .landing-hero) {
 }
 
 /* The old baseline labels stack above 44 px controls at 14 px: the target input is 180 px wide and each currency select
-   112 px. The label keeps the global form label spacing (margin and gap), which the measured layout uses. */
-.calc-baseline-row > label {
+   112 px. The form's label rule (0,1,2) sets 12 px of right margin and a 6 px gap, so these labels use the form selector
+   to take the old 4 px gap and no side margin. */
+form[data-input-form] .calc-baseline-row > label {
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin: 0;
   font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.25rem;
 }
 
 .calc-baseline-row input,
@@ -3455,6 +3460,47 @@ main:has(> .landing-hero) {
 
 .calc-baseline-row select {
   width: 7rem;
+}
+
+/* The old baseline source is a label above a segmented control, with 4 px between them (space-y-1). The old control
+   insets its buttons by 4 px on every side (p-1) and wraps them with a 3 px row gap. */
+.calc-baseline-source {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calc-baseline-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.calc-baseline-source .calc-segment {
+  padding: 0.25rem;
+  border: 0;
+}
+
+/* The old page puts the filter groups 16 px below the notes (mb-4), and the household group 16 px below the geo group. */
+.calc-baseline-section + .calc-filter-group + .calc-filter-group {
+  margin-top: 1rem;
+}
+
+/* On the old page the last-updated line sits 20 px below the filters (the area row), and the results 40 px below the line. */
+form:has(> .calc-baseline-section) + .calc-updated {
+  margin-top: 1rem;
+}
+
+form:has(> .calc-baseline-section) ~ .calc-minrole {
+  margin-top: 1rem;
+}
+
+/* The old hint is text-sm, 4 px below the buttons, with a 16 px gap before the inputs (mb-4). */
+.calc-hint.calc-baseline-hint {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 .calc-cost-desktop {

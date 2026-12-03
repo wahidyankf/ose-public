@@ -3096,6 +3096,12 @@ section.paths-category > h2 {
   transition: background-color 150ms ease;
 }
 
+/* Browse cards take the old shadcn card's 6 px step between title and description (space-y-1.5). The landing path grid
+   keeps its own gap. */
+.entry-cards .card {
+  gap: 0.375rem;
+}
+
 .entry-cards .card:hover,
 .landing-path-grid .card:hover {
   background: var(--ayk-accent);
@@ -3115,6 +3121,11 @@ section.paths-category > h2 {
   font-size: 1.125rem;
   line-height: 1;
   font-weight: 600;
+}
+
+/* The old card title is text-lg with a 28 px line; the landing path grid's title is set by its own rules. */
+.entry-cards .card-title {
+  line-height: 1.75rem;
 }
 
 .entry-cards .card-description,

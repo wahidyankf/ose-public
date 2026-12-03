@@ -20,12 +20,12 @@ The filter row is the same height on both sites: its group is 44 px tall at y 28
 Walking the block stack below the row (`filters-stack-red-1280-light.raw.json`) puts the difference in the cost table,
 which sits under the household row and the savings and minimum-role segment rows:
 
-| Part                        | Old site                                  | New site, before the fix                 |
-| --------------------------- | ----------------------------------------- | ---------------------------------------- |
-| Table block (`table`)       | y 529, 110.2 px                           | y 529 (wrapper), 116 px                  |
-| Caption                     | below the rows: 16 px margin, 16 px text (`caption-bottom`, `mt-4 text-xs`) | above the rows: 8 px padding, 20 px line, 8 px padding = 36 px |
-| Header row (`thead`)        | 40 px                                     | 40.5 px                                  |
-| Body row (`tbody`)          | 38.2 px                                   | 39 px                                    |
+| Part                  | Old site                                                                    | New site, before the fix                                       |
+| --------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Table block (`table`) | y 529, 110.2 px                                                             | y 529 (wrapper), 116 px                                        |
+| Caption               | below the rows: 16 px margin, 16 px text (`caption-bottom`, `mt-4 text-xs`) | above the rows: 8 px padding, 20 px line, 8 px padding = 36 px |
+| Header row (`thead`)  | 40 px                                                                       | 40.5 px                                                        |
+| Body row (`tbody`)    | 38.2 px                                                                     | 39 px                                                          |
 
 The caption is the cause: the new `.calc-table` leaves the caption at the top, with padding and a 1.25rem line box inherited
 from `.calc-table`. The old page puts it below the rows with a 1rem margin and a 1rem line (32 px under the rows).

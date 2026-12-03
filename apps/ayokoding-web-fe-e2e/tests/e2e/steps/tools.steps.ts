@@ -464,10 +464,13 @@ Then("the minimum-role results table is shown without an empty state", async ({ 
   await expect(page.locator("[data-min-role-empty-state]")).toHaveCount(0);
 });
 
-Given("a reader opens the cost-of-living calculator with one school-age child and public schooling chosen", async ({ page }) => {
-  await gotoPage(page, calcPublicSchoolURL);
-  expect(statusOf(page)).toBe(200);
-});
+Given(
+  "a reader opens the cost-of-living calculator with one school-age child and public schooling chosen",
+  async ({ page }) => {
+    await gotoPage(page, calcPublicSchoolURL);
+    expect(statusOf(page)).toBe(200);
+  },
+);
 
 Then("a note says public schooling is not open to foreign residents everywhere", async ({ page }) => {
   await expect(page.locator("[data-foreigner-public-school-note]")).toBeVisible();

@@ -31,13 +31,13 @@ Integration runs above ran before the move. The scratch copy is removed after th
 
 Each RED is a real failure of the named scenario, with the message the scenario asserts:
 
-| Scenario                                                     | Unit | Integration | E2E |
-| ------------------------------------------------------------ | ---- | ----------- | --- |
-| The savings table can be sorted in either direction          | `no element carries data-sort-toggle` | same | fails in 3 browsers |
-| The minimum-role tab shows the inputs of the chosen baseline | `baseline savings_target shows another baseline's input` | same | fails in 3 browsers |
-| A reader can clear the region filter                         | `no element carries data-clear-region` | same | fails in 3 browsers |
-| A country that moves the region says so                      | `body misses "data-region-advisory"` | same | fails in 3 browsers |
-| Calculator costs, savings, and minimum qualifying role (edited reference results) | `body misses "60,000 USD"` | same | fails in 3 browsers |
+| Scenario                                                                          | Unit                                                     | Integration | E2E                 |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- | ------------------- |
+| The savings table can be sorted in either direction                               | `no element carries data-sort-toggle`                    | same        | fails in 3 browsers |
+| The minimum-role tab shows the inputs of the chosen baseline                      | `baseline savings_target shows another baseline's input` | same        | fails in 3 browsers |
+| A reader can clear the region filter                                              | `no element carries data-clear-region`                   | same        | fails in 3 browsers |
+| A country that moves the region says so                                           | `body misses "data-region-advisory"`                     | same        | fails in 3 browsers |
+| Calculator costs, savings, and minimum qualifying role (edited reference results) | `body misses "60,000 USD"`                               | same        | fails in 3 browsers |
 
 Excerpts per group: `c3-red-sort-{unit,integration,e2e}.raw.txt`, `c3-red-inputs-*.raw.txt`, `c3-red-region-*.raw.txt`, and
 `c3-red-figures-*.raw.txt`. The full logs are kept beside them. The earlier browser RED for the region control is

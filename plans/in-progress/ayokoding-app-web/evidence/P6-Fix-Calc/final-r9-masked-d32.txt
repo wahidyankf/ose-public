@@ -1,0 +1,49 @@
+calculator minimum-role tab  en    375 light   55171  55187   +0.03% 0.294502 0.644296 pass
+calculator minimum-role tab  en    375 dark    55171  55187   +0.03% 0.267117 0.543317 pass
+calculator minimum-role tab  en    768 light   20034  20025   -0.04% 0.169476 0.221290 pass
+calculator minimum-role tab  en    768 dark    20034  20025   -0.04% 0.165523 0.216467 pass
+calculator minimum-role tab  en   1280 light   19870  19861   -0.05% 0.172899 0.225277 pass
+calculator minimum-role tab  en   1280 dark    19870  19861   -0.05% 0.170736 0.222697 pass
+calculator minimum-role tab  id    375 light   55135  55153   +0.03% 0.304012 0.666947 pass
+calculator minimum-role tab  id    375 dark    55135  55153   +0.03% 0.276515 0.562148 pass
+calculator minimum-role tab  id    768 light   19978  19969   -0.05% 0.170568 0.223852 pass
+calculator minimum-role tab  id    768 dark    19978  19969   -0.05% 0.167343 0.220183 pass
+calculator minimum-role tab  id   1280 light   19890  19861   -0.15% 0.172895 0.220607 pass
+calculator minimum-role tab  id   1280 dark    19890  19861   -0.15% 0.170915 0.218138 pass
+calculator                   en    375 light   12460  12467   +0.06% 0.273724 0.525716 pass
+calculator                   en    375 dark    12460  12467   +0.06% 0.243208 0.426514 pass
+calculator                   en    768 light    2206   2209   +0.14% 0.165362 0.371536 pass
+calculator                   en    768 dark     2206   2209   +0.14% 0.143481 0.338949 pass
+calculator                   en   1280 light    2110   2123   +0.62% 0.190548 0.487576 pass
+calculator                   en   1280 dark     2110   2123   +0.62% 0.177126 0.472171 pass
+calculator                   id    375 light   12378  12385   +0.06% 0.278966 0.487397 pass
+calculator                   id    375 dark    12378  12385   +0.06% 0.249309 0.398741 pass
+calculator                   id    768 light    2150   2153   +0.14% 0.173656 0.395742 pass
+calculator                   id    768 dark     2150   2153   +0.14% 0.153667 0.365331 pass
+calculator                   id   1280 light    2110   2123   +0.62% 0.192331 0.489032 pass
+calculator                   id   1280 dark     2110   2123   +0.62% 0.180114 0.474070 pass
+calculator filters           en    375 light    1626   1637   +0.68% 0.215269 0.622893 pass
+calculator filters           en    375 dark     1626   1637   +0.68% 0.134404 0.508344 pass
+calculator filters           en    768 light    1040   1043   +0.29% 0.147192 0.506064 pass
+calculator filters           en    768 dark     1040   1043   +0.29% 0.106159 0.454130 pass
+calculator filters           en   1280 light     949    953   +0.42% 0.123799 0.429674 pass
+calculator filters           en   1280 dark      949    953   +0.42% 0.097125 0.395189 pass
+calculator filters           id    375 light    1554   1565   +0.71% 0.217796 0.659028 pass
+calculator filters           id    375 dark     1554   1565   +0.71% 0.138089 0.546744 pass
+calculator filters           id    768 light    1040   1043   +0.29% 0.148115 0.511960 pass
+calculator filters           id    768 dark     1040   1043   +0.29% 0.107842 0.459767 pass
+calculator filters           id   1280 light     949    953   +0.42% 0.124330 0.433082 pass
+calculator filters           id   1280 dark      949    953   +0.42% 0.098195 0.398867 pass
+calculator savings tab       en    375 light   10021  10006   -0.15% 0.396175 0.551093 pass
+calculator savings tab       en    375 dark    10021  10006   -0.15% 0.342682 0.422404 pass
+calculator savings tab       en    768 light    2282   2280   -0.09% 0.194287 0.329670 pass
+calculator savings tab       en    768 dark     2282   2280   -0.09% 0.175029 0.311489 pass
+calculator savings tab       en   1280 light    2134   2137   +0.14% 0.176000 0.293269 pass
+calculator savings tab       en   1280 dark     2134   2137   +0.14% 0.164445 0.285012 pass
+calculator savings tab       id    375 light   10569  10554   -0.14% 0.404483 0.498471 pass
+calculator savings tab       id    375 dark    10569  10554   -0.14% 0.349802 0.384973 pass
+calculator savings tab       id    768 light    2226   2224   -0.09% 0.199478 0.357263 pass
+calculator savings tab       id    768 dark     2226   2224   -0.09% 0.182105 0.337869 pass
+calculator savings tab       id   1280 light    2134   2137   +0.14% 0.172568 0.290232 pass
+calculator savings tab       id   1280 dark     2134   2137   +0.14% 0.162215 0.282580 pass
+cells 48 pass 48 fail 0

@@ -1,0 +1,19 @@
+anchor	old	new
+Cara menetapkan target	305/h20/x16	305/h20/x16
+Target tabungan bulanan	333/h44/x20	333/h44/x20
+Samakan jabatan	333/h44/x208	333/h44/x208
+Gaji saya	380/h44/x20	380/h44/x20
+Masukkan target tabungan bulanan	432/h60/x16	432/h60/x16
+Mata uang target	508/h20/x208	508/h68/x208
+Mata uang tampilan	592/h20/x16	592/h68/x16
+Kunci peringkat	676/h48/x16	676/h48/x16
+Kompensasi non-gaji	740/h32/x16	740/h32/x16
+Wilayah	800/h20/x16	788/h44/x16
+Negara	856/h20/x16	844/h44/x16
+Kota	912/h20/x16	900/h44/x16
+Dewasa	972/h20/x16	960/h44/x16
+Anak usia sekolah	1024/h20/x16	1012/h44/x16
+Jenis sekolah	1080/h20/x16	1080/h21/x16
+Data terakhir diperbarui	1216/h16/x16	1216/h16/x16
+Fellow / Technical Fellow	1257/h24/x29	1257/h24/x29
+__height	55135	55153

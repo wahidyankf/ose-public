@@ -1,0 +1,13 @@
+calculator minimum-role tab  en    375 light   55171  55187   +0.03% 0.294502 0.644296 pass
+calculator minimum-role tab  en    375 dark    55171  55187   +0.03% 0.267117 0.543317 pass
+calculator minimum-role tab  en    768 light   20034  20025   -0.04% 0.169476 0.221290 pass
+calculator minimum-role tab  en    768 dark    20034  20025   -0.04% 0.165523 0.216467 pass
+calculator minimum-role tab  en   1280 light   19870  19861   -0.05% 0.172899 0.225277 pass
+calculator minimum-role tab  en   1280 dark    19870  19861   -0.05% 0.170736 0.222697 pass
+calculator minimum-role tab  id    375 light   55135  55153   +0.03% 0.304012 0.666947 pass
+calculator minimum-role tab  id    375 dark    55135  55153   +0.03% 0.276515 0.562148 pass
+calculator minimum-role tab  id    768 light   19978  19969   -0.05% 0.170568 0.223852 pass
+calculator minimum-role tab  id    768 dark    19978  19969   -0.05% 0.167343 0.220183 pass
+calculator minimum-role tab  id   1280 light   19890  19861   -0.15% 0.172895 0.220607 pass
+calculator minimum-role tab  id   1280 dark    19890  19861   -0.15% 0.170915 0.218138 pass
+cells 12 pass 12 fail 0

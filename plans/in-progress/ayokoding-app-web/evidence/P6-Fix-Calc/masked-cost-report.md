@@ -1,0 +1,19 @@
+# Design-parity baseline report
+
+Tolerance (per channel, the measured noise floor): 1
+Rows: 12. Rows with a differing region: 12. Rows whose page heights differ: 12. Rows with a structural difference: 12.
+
+| Class      | Locale | Route                               | Width | Theme | Old status | New status | Pixel ratio | Regions | Heights                 | Structure                                                                      | New heading problems |
+| ---------- | ------ | ----------------------------------- | ----: | ----- | ---------: | ---------: | ----------: | ------: | ----------------------- | ------------------------------------------------------------------------------ | -------------------- |
+| calculator | en     | /en/tools/cost-of-living-calculator |   375 | light |        200 |        200 |    0.273724 |    9979 | 375x12460 and 375x12467 | landmarks differ (old 6 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |   375 | dark  |        200 |        200 |    0.243208 |   10104 | 375x12460 and 375x12467 | landmarks differ (old 6 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |   768 | light |        200 |        200 |    0.165362 |    1103 | 768x2206 and 768x2209   | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |   768 | dark  |        200 |        200 |    0.143481 |    1129 | 768x2206 and 768x2209   | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |  1280 | light |        200 |        200 |    0.190548 |    1863 | 1280x2110 and 1280x2123 | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | en     | /en/tools/cost-of-living-calculator |  1280 | dark  |        200 |        200 |    0.177126 |    1901 | 1280x2110 and 1280x2123 | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   375 | light |        200 |        200 |    0.278966 |   11183 | 375x12378 and 375x12385 | landmarks differ (old 6 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   375 | dark  |        200 |        200 |    0.249309 |   11320 | 375x12378 and 375x12385 | landmarks differ (old 6 entries, new 6); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   768 | light |        200 |        200 |    0.173656 |    1195 | 768x2150 and 768x2153   | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |   768 | dark  |        200 |        200 |    0.153667 |    1221 | 768x2150 and 768x2153   | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |  1280 | light |        200 |        200 |    0.192331 |    2116 | 1280x2110 and 1280x2123 | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |
+| calculator | id     | /id/tools/cost-of-living-calculator |  1280 | dark  |        200 |        200 |    0.180114 |    2150 | 1280x2110 and 1280x2123 | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none                 |

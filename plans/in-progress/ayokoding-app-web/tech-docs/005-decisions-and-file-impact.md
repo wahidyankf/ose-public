@@ -125,7 +125,7 @@ the old page's landmark list except the old page's second `main`", so the count 
 the old count, because it would repeat an invalid-HTML defect for the sake of a harness count, and the repository puts
 accessibility first.
 
-**D33 amendment (owner decision, option (a) of D38; P6-Fix-Calc).** The expected landmark count is seven, the old page count. The one accepted difference is the Calculator tabs `nav`, which takes the place of the old second main that D33 removed. No other landmark or heading assertion changes.
+**D33 amendment (owner decision, option (a) of D38; P6-Fix-Calc).** The expected landmark count is the old page's count at each width, on both sites: six at 375 and seven at 768 and 1280 (measured in the P6-Fix-Calc final runs, `evidence/P6-Fix-Calc/final-r7-cells.md`). The one accepted difference is the Calculator tabs `nav`, which takes the place of the old second main that D33 removed. No other landmark or heading assertion changes.
 
 **D34 — Shared accepted-mask rectangles in closing runs (owner decision, 2026-12-02; amends D27).** D27's mask mode is
 accepted as shipped in commit `037876bf5`. Per-capture masks did not remove the accepted differences, so both captures

@@ -74,3 +74,45 @@ func TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard(t *testing.T) {
 		}
 	}
 }
+
+// TestLearnHomeCardsShowTheirProgressLine proves each careers card carries the old card's progress line (P6L-01): the
+// reader's status word, the core course count, and a meter, with hooks that list only the core courses for the
+// browser script to fill from the stored progress (D9). The extension course is not counted.
+func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
+	recorder := httptest.NewRecorder()
+	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
+	body := recorder.Body.String()
+	for _, want := range []string{
+		`class="path-card-progress"`,
+		`data-path-status`,
+		"Not started",
+		`data-path-count`,
+		"0 of 2 core courses done",
+		`data-path-meter`,
+		`data-path-courses`,
+		`<li data-course="go-basics" data-lessons="0"></li>`,
+		`<li data-course="go-web" data-lessons="0"></li>`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("Learn home card is missing %q", want)
+		}
+	}
+	if strings.Contains(body, `data-course="web"`) {
+		t.Error("the optional extension course must not be counted on the card")
+	}
+}
+
+// TestLearnHomeKeepsTheContentSidebar proves the Learn home sits beside the content sidebar, as the old Learn home does
+// from the medium breakpoint up (P6L-01). The sidebar's landmarks are part of the page's structure.
+func TestLearnHomeKeepsTheContentSidebar(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
+	recorder := httptest.NewRecorder()
+	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
+	body := recorder.Body.String()
+	for _, want := range []string{`data-sidebar`, `class="content-layout"`, `data-sidebar-nav`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("Learn home is missing the sidebar marker %q", want)
+		}
+	}
+}

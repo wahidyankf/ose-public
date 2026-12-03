@@ -255,6 +255,31 @@ function pathStatusLabel(row: HTMLElement, status: CourseStatus): string {
   return labels[status] ?? "";
 }
 
+/**
+ * renderLearnCardDisplay fills each Learn home card's progress line from the record (P6L-01). A card lists its counted
+ * courses in a hidden list; its status word is Done when every counted course is finished, In progress when any lesson
+ * is complete, and Not started otherwise. The count line and the meter follow the finished courses. A card without
+ * its hooks is left as it is.
+ */
+export function renderLearnCardDisplay(root: ParentNode, record: ProgressRecord): void {
+  root.querySelectorAll<HTMLElement>("[data-path-courses]").forEach((list) => {
+    const card = list.closest<HTMLElement>(".path-card");
+    if (card === null) return;
+    const rows = Array.from(list.querySelectorAll<HTMLElement>("li[data-course][data-lessons]"));
+    const finished = rows.filter((row) => rowStatus(row, record) === "done").length;
+    const started = rows.some((row) => rowStatus(row, record) !== "not-started");
+    const status: CourseStatus =
+      rows.length > 0 && finished === rows.length ? "done" : started ? "in-progress" : "not-started";
+    const word = card.querySelector<HTMLElement>("[data-path-status]");
+    if (word !== null) word.textContent = pathStatusLabel(word, status);
+    const count = card.querySelector<HTMLElement>("[data-path-count]");
+    if (count !== null)
+      count.textContent = formatProgressCount(finished, rows.length, count.dataset["countPattern"] ?? "");
+    const fill = card.querySelector<HTMLElement>("[data-path-fill]");
+    if (fill !== null) fill.style.width = `${rows.length > 0 ? (finished / rows.length) * 100 : 0}%`;
+  });
+}
+
 /** confirmReset clears progress only when the reader confirms. */
 export function confirmReset(confirmed: boolean, remove: (key: string) => void): boolean {
   if (!confirmed) return false;
@@ -805,6 +830,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
       });
       renderPathDisplay(record);
+      renderLearnCardDisplay(document, record);
     };
     renderCourseDisplay(loadRecord(reader));
 

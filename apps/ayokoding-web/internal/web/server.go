@@ -353,8 +353,12 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 	for _, course := range courses {
 		categories[course.Category] = true
 	}
+	page := s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")
+	// The Learn section's node opens its branch in the content sidebar, as the old Learn home shows it (P6L-01).
+	learnNode, _ := s.deps.Content.Lookup(locale, "learn")
 	s.render(writer, request, "learn", map[string]any{
-		"Shell":             s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn"),
+		"Shell":             page,
+		"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, learnNode, page.ResizeLabel),
 		"Title":             title,
 		"Description":       description,
 		"Arcs":              s.learnArcs(locale),

@@ -1,0 +1,5 @@
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	1.043s
+WEB_EXIT=0
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	1.237s
+BDD_EXIT=0
+EXIT=0

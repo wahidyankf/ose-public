@@ -1,0 +1,10 @@
+=== RUN   TestNotFoundPageKeepsTheContentSidebar
+    notfound_test.go:21: body misses "data-sidebar-nav"
+--- FAIL: TestNotFoundPageKeepsTheContentSidebar (0.02s)
+=== RUN   TestNotFoundPageIsLocalisedInIndonesian
+    notfound_test.go:42: body misses "data-sidebar-nav"
+--- FAIL: TestNotFoundPageIsLocalisedInIndonesian (0.01s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.320s
+FAIL
+EXIT=1

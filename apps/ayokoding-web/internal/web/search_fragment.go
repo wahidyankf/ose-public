@@ -88,9 +88,9 @@ func (s *Server) handleSearchFragment(writer http.ResponseWriter, request *http.
 		return
 	}
 	if strings.TrimSpace(query) == "" {
-		_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": nil, "Query": query})
+		_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": nil, "Query": query, "Lang": fragmentLocale(request)})
 		return
 	}
 	results := s.deps.Index.Search(query, fragmentLocale(request), limit)
-	_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": results, "Query": query})
+	_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": results, "Query": query, "Lang": fragmentLocale(request)})
 }

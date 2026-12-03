@@ -6,33 +6,57 @@
   <body>
     {{template "header" .Shell}}
     <main id="main" tabindex="-1">
-      <section data-landing-hero>
-        <h1>{{.Copy.HeroHeading}}</h1>
-        <p>{{.Copy.HeroIntro}}</p>
-      </section>
-      {{if .Paths}}
-      <section aria-labelledby="landing-paths-heading">
-        <h2 id="landing-paths-heading">{{.Copy.PathsHeading}}</h2>
-        <ul class="cards">
-          {{range .Paths}}
-          <li data-landing-path="{{.Slug}}">{{template "card" .Card}}</li>
+      <section class="landing-hero" data-landing-hero>
+        <div class="landing-inner">
+          <h1>{{.Copy.HeroHeading}}</h1>
+          <p class="landing-intro">{{.Copy.HeroIntro}}</p>
+          {{if .Paths}}
+          <section class="landing-paths" aria-labelledby="landing-paths-heading">
+            <h2 id="landing-paths-heading">{{.Copy.PathsHeading}}</h2>
+            <ul class="landing-path-grid">
+              {{range .Paths}}
+              <li data-landing-path="{{.Slug}}">
+                <a class="card landing-path-card" href="{{.Card.Href}}">
+                  <span class="card-title">{{.Card.Title}}</span>
+                  <span class="card-description">{{.Card.Description}}</span>
+                  <span class="card-badge">{{.Card.Meta}}</span>
+                  <span class="card-action">{{.Card.Action}} →</span>
+                </a>
+              </li>
+              {{end}}
+            </ul>
+          </section>
           {{end}}
-        </ul>
+          <div class="landing-links">
+            <a class="landing-link-learn" href="/{{.Shell.Lang}}/learn/paths">{{.Copy.PathsCompare}} →</a>
+            <a class="landing-link-skills" href="/{{.Shell.Lang}}/learn/paths/skills">{{.Copy.PathsSkills}} →</a>
+            <a class="landing-link-browse" href="/{{.Shell.Lang}}/browse">{{.Copy.PathsBrowse}} →</a>
+          </div>
+        </div>
       </section>
-      {{end}}
-      <section aria-labelledby="landing-explore-heading">
-        <h2 id="landing-explore-heading">{{.Copy.ExploreHeading}}</h2>
-        <ul class="cards">
-          {{range .Sections}}
-          <li data-landing-section="{{.Slug}}">{{template "card" .Card}}</li>
-          {{end}}
-        </ul>
+      <section class="landing-explore" aria-labelledby="landing-explore-heading">
+        <div class="landing-inner">
+          <h2 id="landing-explore-heading">{{.Copy.ExploreHeading}}</h2>
+          <ul class="cards entry-cards" data-landing-sections>
+            {{range .Sections}}
+            <li data-landing-section="{{.Slug}}">{{template "card" .Card}}</li>
+            {{end}}
+          </ul>
+        </div>
       </section>
-      <section aria-labelledby="landing-tools-heading" data-tools-teaser>
-        <p>{{.Copy.TeaserKicker}}</p>
-        <h2 id="landing-tools-heading">{{.Copy.TeaserTitle}}</h2>
-        <p>{{.Copy.TeaserDesc}}</p>
-        <a href="/{{.Shell.Lang}}/tools/cost-of-living-calculator">{{.Copy.TeaserCTA}}</a>
+      <section class="landing-teaser" aria-labelledby="landing-tools-heading" data-tools-teaser>
+        <div class="landing-inner">
+          <div class="landing-teaser-card">
+            <div>
+              <p class="landing-teaser-kicker">{{.Copy.TeaserKicker}}</p>
+              <h2 id="landing-tools-heading">{{.Copy.TeaserTitle}}</h2>
+              <p class="landing-teaser-desc">{{.Copy.TeaserDesc}}</p>
+            </div>
+            <a class="landing-teaser-cta" href="/{{.Shell.Lang}}/tools/cost-of-living-calculator"
+              >{{.Copy.TeaserCTA}} →</a
+            >
+          </div>
+        </div>
       </section>
     </main>
     {{template "footer" .Shell}}

@@ -451,3 +451,20 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   bound route. The C4 text in the per-unit checklist names no `typecheck` or `lint` for the e2e homes, so each unit
   that edits a home's steps must add them to its own C4 line. The template is not edited here; it is a candidate for a
   later change.
+
+## P5-Gate (Phase 5 gate)
+
+- The C6 contract's PR-body content is checked on the merged PR. PR #800 has the seam, proof, and rollback sections.
+  PR #801 and PR #802 have none of them, so their C6 boxes stay open. The branch inventory also needs the 40-character
+  head SHA (`gh pr view <n> --json headRefOid`), not the squash merge SHA that earlier rows recorded.
+- The gate binary was built twice: once with the Nx cache and once with `--skip-nx-cache`. The cached run restored both
+  tasks from cache. The gate uses the uncached binary, so the gap report and sitemap test the current code.
+- One HIPPO `service` job held the whole owned-service recipe: start, readiness poll, gap report, sitemap probe, stop,
+  and port check. This keeps one HIPPO job at a time, and the stop and port check still run in that job.
+
+## 2026-12-01 — P6-Content delivery (C6)
+
+- The first #811 CI run failed the unit coverage floor. CI's Go 1.26.9 counts fewer statements than the local Go 1.27.1,
+  so the same tested code measured 98.9% in CI against 99.0% locally, below the 99% minimum. The fix added tests only
+  (commit `4015bded0`); the 99% threshold did not change. This is the same toolchain effect recorded for P3-Corpus: reproduce
+  a coverage gate under the toolchain `go.mod` pins before the push, not under the newest local toolchain.

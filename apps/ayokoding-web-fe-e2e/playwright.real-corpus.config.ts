@@ -36,12 +36,33 @@ const testDir = defineBddConfig({
 });
 
 // htmx-fragments.spec.ts moved to the HTTP home's fixture config: it asserts fixture content the real corpus lacks.
-const specFiles = ["browser-progress.spec.ts", "playwright-owned-server.spec.ts"];
+const specFiles = [
+  "browser-progress.spec.ts",
+  "lesson-breadcrumb.spec.ts",
+  "lesson-chrome.spec.ts",
+  "lesson-sequence.spec.ts",
+  "page-height.spec.ts",
+  "section-children.spec.ts",
+  "playwright-owned-server.spec.ts",
+];
+
+// The server answers every page with an ETag and `max-age=0, must-revalidate` (http-caching.feature). A second
+// navigation to the same URL in one page, such as a Given and a When that both open a route, therefore sends a
+// conditional request. Firefox reports that revalidation to Playwright as the server's 304, while Chromium and WebKit
+// report the cached 200, so every `statusOf(page)` assertion after a repeat navigation saw 304
+// (evidence/P6-Harness/e2e-304-diagnosis.md). This boundary asserts rendering, and the HTTP home pins caching, so
+// Firefox runs with no HTTP cache and every navigation is a plain 200.
+const firefoxNoCache = {
+  firefoxUserPrefs: {
+    "browser.cache.disk.enable": false,
+    "browser.cache.memory.enable": false,
+  },
+};
 
 const browsers = [
-  { name: "chromium", device: devices["Desktop Chrome"] },
-  { name: "firefox", device: devices["Desktop Firefox"] },
-  { name: "webkit", device: devices["Desktop Safari"] },
+  { name: "chromium", device: devices["Desktop Chrome"], launchOptions: {} },
+  { name: "firefox", device: devices["Desktop Firefox"], launchOptions: firefoxNoCache },
+  { name: "webkit", device: devices["Desktop Safari"], launchOptions: {} },
 ];
 
 export default defineConfig({
@@ -70,17 +91,17 @@ export default defineConfig({
       AYOKODING_WEB_PORT: "3191",
     },
   },
-  projects: browsers.flatMap(({ name, device }) => [
+  projects: browsers.flatMap(({ name, device, launchOptions }) => [
     {
       name: `bdd-${name}`,
       testDir,
-      use: { ...device },
+      use: { ...device, launchOptions },
     },
     {
       name: `specs-${name}`,
       testDir: "tests/e2e",
       testMatch: specFiles,
-      use: { ...device },
+      use: { ...device, launchOptions },
     },
   ]),
 });

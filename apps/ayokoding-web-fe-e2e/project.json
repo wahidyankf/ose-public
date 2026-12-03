@@ -64,6 +64,15 @@
       },
       "dependsOn": [{ "target": "build", "projects": "ayokoding-web" }]
     },
+    "test:e2e:design-parity": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx playwright test --config=playwright.design-parity.config.ts",
+        "cwd": "apps/ayokoding-web-fe-e2e"
+      },
+      "cache": false,
+      "dependsOn": [{ "target": "build", "projects": "ayokoding-web" }]
+    },
     "test:e2e:ui": {
       "executor": "nx:run-commands",
       "options": {

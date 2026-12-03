@@ -10,54 +10,187 @@
     hx-trigger="change, submit"
     hx-push-url="true"
   >
-    <label
-      >Harness
-      <select name="harness">
-        <option value="">{{if eq .Locale "id"}}Semua{{else}}All{{end}}</option>
-        {{range .HarnessOptions}}
-        <option value="{{.Value}}" {{if eq .Value $.State.Harness}} selected{{end}}>{{.Label}}</option>
+    <section class="bench-finder" aria-labelledby="ai-bench-finder-heading" data-finder>
+      <h2 id="ai-bench-finder-heading">{{.Finder.Heading}}</h2>
+      <p>{{.Finder.Intro}}</p>
+      <div class="bench-controls">
+        <label
+          >{{index .T "aiBenchFinderLabel"}}
+          <select name="sub">
+            <option value="">{{index .T "aiBenchFinderPlaceholder"}}</option>
+            {{range .SubOptions}}
+            <option value="{{.Value}}" {{if eq .Value $.State.Sub}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select></label
+        >
+        <label
+          >{{index .T "aiBenchFinderHarnessLabel"}}
+          <select name="sub-harness">
+            {{range .SubHarnessOptions}}
+            <option value="{{.Value}}" {{if eq .Value $.State.SubHarness}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select></label
+        >
+      </div>
+      {{if .Finder.Kind}}
+      <p data-finder-target>{{.Finder.TargetText}}</p>
+      {{if .Finder.ListText}}
+      <p data-finder-list>{{.Finder.ListText}}</p>
+      {{end}} {{if .Finder.Rows}}
+      <ul class="bench-finder-rows">
+        {{range .Finder.Rows}}
+        <li>
+          <span class="bench-name">{{.Name}}</span> <span>{{.Vendor}}</span> <span>{{.Tier}}</span>
+          <span>{{.IndexText}}</span> <span>{{.PriceText}}</span> <span>{{.Compare}}</span>
+        </li>
         {{end}}
-      </select></label
-    >
-    <label
-      >Tier
-      <select name="tier">
-        <option value="">{{if eq .Locale "id"}}Semua{{else}}All{{end}}</option>
-        {{range .TierOptions}}
-        <option value="{{.Value}}" {{if eq .Value $.State.Tier}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select></label
-    >
-    <label
-      >Substitute
-      <select name="sub">
-        <option value="">{{if eq .Locale "id"}}Tidak ada{{else}}None{{end}}</option>
-        {{range .SubOptions}}
-        <option value="{{.Value}}" {{if eq .Value $.State.Sub}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select></label
-    >
-    <label
-      >Substitute harness
-      <select name="sub-harness">
-        <option value="">{{if eq .Locale "id"}}Default{{else}}Default{{end}}</option>
-        {{range .SubHarnessOptions}}
-        <option value="{{.Value}}" {{if eq .Value $.State.SubHarness}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select></label
-    >
-    <a href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset>{{if eq .Locale "id"}}Atur ulang{{else}}Reset{{end}}</a>
+      </ul>
+      {{end}} {{if .Finder.NoneCheaper}}
+      <p>{{.Finder.NoneCheaper}}</p>
+      {{end}} {{end}}
+    </section>
+    <section class="bench-filters" aria-labelledby="ai-bench-filter-heading">
+      <h2 id="ai-bench-filter-heading">{{index .T "aiBenchFilterHeading"}}</h2>
+      <div class="bench-controls">
+        <label
+          >{{index .T "aiBenchFilterHarness"}}
+          <select name="harness">
+            <option value="">{{index .T "aiBenchFilterHarnessAll"}}</option>
+            {{range .HarnessOptions}}
+            <option value="{{.Value}}" {{if eq .Value $.State.Harness}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select></label
+        >
+        <label
+          >{{index .T "aiBenchFilterTier"}}
+          <select name="tier">
+            <option value="">{{index .T "aiBenchFilterTierAll"}}</option>
+            {{range .TierOptions}}
+            <option value="{{.Value}}" {{if eq .Value $.State.Tier}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select></label
+        >
+        <a href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset>{{index .T "aiBenchFilterReset"}}</a>
+      </div>
+    </section>
   </form>
   {{if .Invalid}}
   <p data-invalid-filters>invalid_filters: unsupported filter field. Reset the filters to continue.</p>
   {{else if .Empty}}
-  <p data-empty-state>No models match this combination. Change or reset the filters.</p>
+  <div class="bench-empty" role="status" data-empty-state>
+    <p><strong>{{index .T "aiBenchEmptyStateTitle"}}</strong></p>
+    <p>{{index .T "aiBenchEmptyStateMessage"}}</p>
+  </div>
   {{else}}
-  <ol data-tool-results data-count="{{.Count}}">
-    {{range .Rows}}
-    <li data-model="{{.ID}}" data-tier="{{.Tier}}">{{.Name}} · index {{.IndexText}} · {{.PriceText}}</li>
+  <div data-tool-results data-count="{{.Count}}">
+    <p class="bench-count">{{.ResultCount}}</p>
+    <section class="bench-tiers" aria-labelledby="ai-bench-tier-map-heading" data-tier-map>
+      <h2 id="ai-bench-tier-map-heading">{{index .T "aiBenchTierMapHeading"}}</h2>
+      {{range $tier := .Tiers}}
+      <section
+        class="bench-tier bench-tier-{{$tier.Tier}}"
+        aria-labelledby="ai-bench-tier-{{$tier.Tier}}-heading"
+        data-tier-section="{{$tier.Tier}}"
+      >
+        <h3 id="ai-bench-tier-{{$tier.Tier}}-heading">{{$tier.Label}}</h3>
+        <p>{{$tier.Use}}</p>
+        {{if $tier.Rows}}
+        <ol class="bench-tier-rows">
+          {{range $tier.Rows}}
+          <li data-model="{{.ID}}" data-tier="{{$tier.Tier}}">
+            <div class="bench-row-head">
+              <span class="bench-name">{{.Name}}</span>
+              <span class="bench-vendor">{{.Vendor}}</span>
+              {{if .Anchor}}<span class="bench-chip">{{index $.T "aiBenchAnchorBadge"}}</span>{{end}} {{if
+              .Limited}}<span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            </div>
+            <div class="bench-bar-row">
+              <div class="bench-bar" aria-hidden="true">
+                <div class="bench-bar-fill bench-fill-{{$tier.Tier}}" style="width: {{.BarWidth}}"></div>
+              </div>
+              <span class="bench-score">{{.ScoreText}}</span>
+            </div>
+            <p class="bench-price">{{.PriceText}}</p>
+          </li>
+          {{end}}
+        </ol>
+        {{else}}
+        <p class="bench-empty-tier">{{index $.T "aiBenchTierEmpty"}}</p>
+        {{end}}
+      </section>
+      {{end}}
+    </section>
+    {{if .Insufficient.Items}}
+    <details class="bench-disclosure" data-insufficient>
+      <summary><h2>{{.Insufficient.Heading}}</h2></summary>
+      <div class="bench-disclosure-body">
+        <p>{{.Insufficient.Intro}}</p>
+        <ul>
+          {{range .Insufficient.Items}}
+          <li data-model="{{.ID}}">
+            <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
+            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-muted">{{.Scores}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+    </details>
     {{end}}
-  </ol>
+    <section class="bench-table-section" aria-labelledby="ai-bench-table-heading">
+      <h2 id="ai-bench-table-heading">{{index .T "aiBenchTableHeading"}}</h2>
+      <p class="bench-muted">{{index .T "aiBenchTableScrollHint"}}</p>
+      <div class="bench-table-scroll" role="region" aria-labelledby="ai-bench-table-heading" tabindex="0">
+        <table data-tool-table>
+          <caption>
+            {{index .T "aiBenchTableCaption"}}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{index .T "aiBenchColModel"}}</th>
+              <th scope="col">{{index .T "aiBenchColTier"}}</th>
+              {{range .SpecHeads}}
+              <th scope="col">{{.}}</th>
+              {{end}}
+              <th scope="col">{{index $.T "aiBenchColInput"}}</th>
+              <th scope="col">{{index $.T "aiBenchColOutput"}}</th>
+              <th scope="col">{{index $.T "aiBenchColBlended"}}</th>
+              <th scope="col">{{index $.T "aiBenchColCostPerTask"}}</th>
+              <th scope="col">{{index $.T "aiBenchColHarnesses"}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Table}}
+            <tr data-model="{{.ID}}" data-tier="{{.Tier}}">
+              <th scope="row">
+                <span class="bench-name">{{.Name}}</span> {{if .Limited}}<span class="bench-chip"
+                  >{{index $.T "aiBenchLimitedAccess"}}</span
+                >{{end}}
+                <div class="bench-muted">{{.Vendor}}</div>
+                {{range .Notes}}
+                <div class="bench-note">{{.}}</div>
+                {{end}}
+              </th>
+              <td>{{.TierLabel}}</td>
+              {{range .Scores}}
+              <td>
+                {{if .Dash}}—{{else}}<a href="{{.Href}}" target="_blank" rel="noopener noreferrer" title="{{.Label}}"
+                  >{{.Text}} <span class="bench-muted">{{.Operator}}</span></a
+                >{{end}}
+              </td>
+              {{end}}
+              <td>{{.Input}}</td>
+              <td>{{.Output}}</td>
+              <td>{{.Blended}}</td>
+              <td>{{.Cost}}</td>
+              <td>{{.Harnesses}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
   {{end}}
   <p data-codec-note>Invalid values fall back to codec defaults.</p>
 </div>

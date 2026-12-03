@@ -1,69 +1,148 @@
 {{define "lesson"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 240px">
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
-      <nav aria-label="breadcrumb" data-breadcrumbs>
-        <a href="/{{.Shell.Lang}}">{{if eq .Shell.Lang "id"}}Beranda{{else}}Home{{end}}</a> /
-        <a href="/{{.Shell.Lang}}/learn/courses/{{.Page.Course}}">{{.Page.SectionTitle}}</a> /
-        <span aria-current="page">{{.Page.Title}}</span>
-      </nav>
-      <aside data-sidebar-nav data-active-page="{{.Page.Slug}}">
-        <div
-          data-sidebar-resize
-          role="separator"
-          aria-orientation="vertical"
-          tabindex="0"
-          aria-label="{{.Shell.ResizeLabel}}"
-        ></div>
-        <ul>
-          <li>
-            <a href="/{{.Shell.Lang}}/{{.Page.Path}}" aria-current="page">{{.Page.Title}}</a>
-          </li>
-        </ul>
-      </aside>
-      {{if .TOC}}
-      <nav aria-label="table of contents" data-toc>
-        <ul>
-          {{range .TOC}}
-          <li><a href="#{{.ID}}">{{.Text}}</a></li>
-          {{end}}
-        </ul>
-      </nav>
-      {{end}}
-      <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
-        <h1>{{.Page.Title}}</h1>
-        {{.BodyHTML}}
-      </article>
-      {{if .Page.Course}}
-      <div data-progress-region data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
-        <button
-          type="button"
-          data-progress-control="complete-trigger"
-          data-page="{{.Page.Course}}/{{.Page.Slug}}"
-          data-mark-label="{{.MarkLabel}}"
-          data-unmark-label="{{.UnmarkLabel}}"
-          aria-pressed="false"
-        >
-          {{.MarkLabel}}
-        </button>
-        <p data-progress-status role="status" aria-live="polite"></p>
-        <p data-progress-blocked hidden>
-          {{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab ini
-          ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this tab.{{end}}
-        </p>
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
+            {{template "breadcrumb" .Crumbs}} {{if .Page.Course}}
+            <nav aria-label="{{.Chrome.ContextLabel}}" data-progress-slot="context-bar" class="lesson-context">
+              <a class="lesson-context-course" href="{{.Chrome.CourseURL}}">{{.Chrome.CourseTitle}}</a>
+              <div
+                class="lesson-context-count"
+                data-course-progress
+                data-course="{{.Page.Course}}"
+                data-total="{{.Chrome.Total}}"
+                data-count-pattern="{{.Chrome.PagesDone}}"
+              >
+                <span>{{.Chrome.PageOf}}</span>
+                <span aria-hidden="true">·</span>
+                <span data-course-count></span>
+                <span class="lesson-meter" aria-hidden="true"
+                  ><span class="lesson-meter-track"><span data-course-fill></span></span
+                ></span>
+              </div>
+            </nav>
+            <p data-progress-slot="storage-notice" class="storage-notice">
+              <span data-progress-blocked hidden
+                >{{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab
+                ini ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this
+                tab.{{end}}</span
+              >
+            </p>
+            {{end}}
+            <h1>{{.Page.Title}}</h1>
+            <div class="prose-body">{{.BodyHTML}}</div>
+            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .Page.Course}}
+            <nav
+              aria-label="Page navigation"
+              data-lesson-nav
+              data-progress-region
+              data-course="{{.Page.Course}}"
+              data-lesson="{{.Page.Slug}}"
+              class="lesson-nav"
+            >
+              {{if .Prev.URL}}
+              <a href="{{.Prev.URL}}" data-prev class="lesson-nav-prev">
+                <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
+                <span data-nav-title>{{.Prev.Title}}</span>
+              </a>
+              {{else}}
+              <a href="{{.Chrome.CourseURL}}" data-back-course class="lesson-nav-prev">
+                <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
+                <span data-nav-title>{{.Chrome.CourseTitle}}</span>
+              </a>
+              {{end}}
+              <button
+                type="button"
+                class="lesson-nav-toggle"
+                data-progress-control="complete-trigger"
+                data-page="{{.Page.Course}}/{{.Page.Slug}}"
+                data-mark-label="{{.MarkLabel}}"
+                data-unmark-label="{{.UnmarkLabel}}"
+                aria-pressed="false"
+              >
+                {{.MarkLabel}}
+              </button>
+              <a
+                href="{{.Chrome.PrimaryURL}}"
+                class="lesson-nav-primary"
+                data-progress-control="lesson-primary"
+                data-page="{{.Page.Course}}/{{.Page.Slug}}"
+                {{if
+                .Next.URL}}data-next{{end}}
+              >
+                <span class="lesson-nav-primary-title">{{.Chrome.ContinueLabel}} →</span>
+                <span class="lesson-nav-primary-sub">{{.Chrome.PrimarySub}}</span>
+              </a>
+              <p data-progress-status role="status" aria-live="polite" class="ayk-sr-only"></p>
+              {{if .PathActive}}<span data-path-context="{{.PathID}}"></span>{{end}}
+            </nav>
+            {{else if or .Prev.URL .Next.URL}}
+            <nav aria-label="Page navigation" class="page-nav">
+              {{if .Prev.URL}}
+              <a class="page-nav-prev" href="{{.Prev.URL}}">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>
+                  <span class="page-nav-label">{{if eq .Shell.Lang "id"}}Sebelumnya{{else}}Previous{{end}}</span>
+                  <span class="page-nav-title">{{.Prev.Title}}</span>
+                </span>
+              </a>
+              {{else}}<span class="page-nav-empty"></span>{{end}} {{if .Next.URL}}
+              <a class="page-nav-next" href="{{.Next.URL}}">
+                <span>
+                  <span class="page-nav-label">{{if eq .Shell.Lang "id"}}Selanjutnya{{else}}Next{{end}}</span>
+                  <span class="page-nav-title">{{.Next.Title}}</span>
+                </span>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </a>
+              {{else}}<span class="page-nav-empty"></span>{{end}}
+            </nav>
+            {{end}}
+          </article>
+          <aside class="toc-rail">
+            {{if .TOC}}
+            <nav aria-label="Table of contents" data-toc>
+              <h3>{{if eq .Shell.Lang "id"}}Di halaman ini{{else}}On this page{{end}}</h3>
+              <ul>
+                {{range .TOC}}
+                <li data-level="{{.Level}}"><a href="#{{.ID}}">{{.Text}}</a></li>
+                {{end}}
+              </ul>
+            </nav>
+            {{end}}
+          </aside>
+        </div>
       </div>
-      {{end}}
-      <nav aria-label="lesson" data-lesson-nav>
-        {{if .PrevURL}}<a href="{{.PrevURL}}" data-prev>Previous</a>{{end}}{{if .NextURL}}<a
-          href="{{.NextURL}}"
-          data-next
-          >Next</a
-        >{{end}}{{if .PathActive}}<span data-path-context="{{.PathID}}"></span>{{end}}
-      </nav>
     </main>
     {{template "footer" .Shell}}
   </body>

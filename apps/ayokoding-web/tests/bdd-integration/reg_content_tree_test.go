@@ -23,4 +23,6 @@ func registerContentTreeSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader requests that address$`, world.StepTreeWhenAddressRequested)
 	ctx.Then(`^the specific route's page answers$`, world.StepTreeThenSpecificPageAnswers)
 	ctx.Then(`^the content page does not answer$`, world.StepTreeThenContentPageDoesNotAnswer)
+	ctx.Given(`^a section links each of its child pages in its authored body$`, world.StepTreeGivenLinkedSection)
+	ctx.Then(`^each child of the section is linked once in the page content$`, world.StepTreeThenChildrenLinkedOnce)
 }

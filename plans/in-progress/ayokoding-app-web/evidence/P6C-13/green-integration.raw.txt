@@ -1,0 +1,5 @@
+=== RUN   TestDefaultStartEmitsTheLastUpdatedUTCInstant
+--- PASS: TestDefaultStartEmitsTheLastUpdatedUTCInstant (17.58s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	17.905s
+exit=0

@@ -1,0 +1,187 @@
+
+ NX   Running target test:e2e:design-parity for project ayokoding-web-fe-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web-fe-e2e:"test:e2e:design-parity"
+
+> npx playwright test --config=playwright.design-parity.config.ts
+
+[next dev-server upgrade notice removed]
+[2m[WebServer] [22mayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+
+[2mRunning [22m145[2m tests using [22m1[2m worker[22m
+
+  [32m✓[39m  [2m  1 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:208:7 › design parity › the page-class matrix assigns every inventory URL to one class[2m (6ms)[22m
+  [32m✓[39m  [2m  2 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing en 375px light[2m (2.4s)[22m
+  [32m✓[39m  [2m  3 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m  4 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing en 768px light[2m (1.9s)[22m
+  [32m✓[39m  [2m  5 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m  6 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing en 1280px light[2m (1.8s)[22m
+  [32m✓[39m  [2m  7 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing en 1280px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m  8 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing id 375px light[2m (1.8s)[22m
+  [32m✓[39m  [2m  9 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing id 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 10 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing id 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 11 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing id 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 12 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing id 1280px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 13 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › landing id 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m 14 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse en 375px light[2m (2.2s)[22m
+  [32m✓[39m  [2m 15 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 16 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse en 768px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 17 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse en 768px dark[2m (1.7s)[22m
+  [32m✓[39m  [2m 18 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse en 1280px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 19 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse en 1280px dark[2m (1.7s)[22m
+  [32m✓[39m  [2m 20 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse id 375px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 21 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse id 375px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m 22 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse id 768px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 23 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse id 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 24 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse id 1280px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 25 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › browse id 1280px dark[2m (2.1s)[22m
+  [32m✓[39m  [2m 26 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index en 375px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 27 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index en 375px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m 28 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 29 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index en 768px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m 30 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index en 1280px light[2m (1.6s)[22m
+  [32m✓[39m  [2m 31 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index en 1280px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m 32 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index id 375px light[2m (1.6s)[22m
+  [32m✓[39m  [2m 33 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index id 375px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m 34 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index id 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 35 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index id 768px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m 36 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index id 1280px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 37 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › tools index id 1280px dark[2m (1.7s)[22m
+  [32m✓[39m  [2m 38 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark en 375px light[2m (2.5s)[22m
+  [32m✓[39m  [2m 39 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark en 375px dark[2m (2.4s)[22m
+  [32m✓[39m  [2m 40 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark en 768px light[2m (2.5s)[22m
+  [32m✓[39m  [2m 41 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark en 768px dark[2m (2.7s)[22m
+  [32m✓[39m  [2m 42 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark en 1280px light[2m (2.9s)[22m
+  [32m✓[39m  [2m 43 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark en 1280px dark[2m (3.1s)[22m
+  [32m✓[39m  [2m 44 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark id 375px light[2m (2.2s)[22m
+  [32m✓[39m  [2m 45 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark id 375px dark[2m (2.4s)[22m
+  [32m✓[39m  [2m 46 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark id 768px light[2m (2.6s)[22m
+  [32m✓[39m  [2m 47 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark id 768px dark[2m (2.7s)[22m
+  [32m✓[39m  [2m 48 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark id 1280px light[2m (3.0s)[22m
+  [32m✓[39m  [2m 49 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › AI benchmark id 1280px dark[2m (3.0s)[22m
+  [32m✓[39m  [2m 50 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator en 375px light[2m (2.2s)[22m
+  [32m✓[39m  [2m 51 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator en 375px dark[2m (2.2s)[22m
+  [32m✓[39m  [2m 52 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator en 768px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 53 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator en 768px dark[2m (2.0s)[22m
+  [32m✓[39m  [2m 54 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator en 1280px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 55 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator en 1280px dark[2m (2.2s)[22m
+  [32m✓[39m  [2m 56 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator id 375px light[2m (2.0s)[22m
+  [32m✓[39m  [2m 57 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator id 375px dark[2m (2.3s)[22m
+  [32m✓[39m  [2m 58 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator id 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 59 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator id 768px dark[2m (2.1s)[22m
+  [32m✓[39m  [2m 60 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator id 1280px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 61 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › calculator id 1280px dark[2m (2.2s)[22m
+  [32m✓[39m  [2m 62 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › Learn home en 375px light[2m (4.6s)[22m
+  [32m✓[39m  [2m 63 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › Learn home en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 64 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › Learn home en 768px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 65 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › Learn home en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 66 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › Learn home en 1280px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 67 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › Learn home en 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m 68 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course catalog en 375px light[2m (4.2s)[22m
+  [32m✓[39m  [2m 69 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course catalog en 375px dark[2m (4.2s)[22m
+  [32m✓[39m  [2m 70 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course catalog en 768px light[2m (4.6s)[22m
+  [32m✓[39m  [2m 71 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course catalog en 768px dark[2m (4.5s)[22m
+  [32m✓[39m  [2m 72 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course catalog en 1280px light[2m (4.8s)[22m
+  [32m✓[39m  [2m 73 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course catalog en 1280px dark[2m (4.8s)[22m
+  [32m✓[39m  [2m 74 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course landing en 375px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 75 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course landing en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 76 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course landing en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 77 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course landing en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 78 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course landing en 1280px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 79 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › course landing en 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m 80 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › paths hub en 375px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 81 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › paths hub en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 82 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › paths hub en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 83 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › paths hub en 768px dark[2m (2.1s)[22m
+  [32m✓[39m  [2m 84 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › paths hub en 1280px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 85 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › paths hub en 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m 86 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path category en 375px light[2m (2.4s)[22m
+  [32m✓[39m  [2m 87 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path category en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 88 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path category en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 89 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path category en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 90 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path category en 1280px light[2m (1.9s)[22m
+  [32m✓[39m  [2m 91 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path category en 1280px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 92 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › arc landing en 375px light[2m (1.7s)[22m
+  [32m✓[39m  [2m 93 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › arc landing en 375px dark[2m (1.7s)[22m
+  [32m✓[39m  [2m 94 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › arc landing en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 95 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › arc landing en 768px dark[2m (1.7s)[22m
+  [32m✓[39m  [2m 96 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › arc landing en 1280px light[2m (1.8s)[22m
+  [32m✓[39m  [2m 97 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › arc landing en 1280px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m 98 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path landing en 375px light[2m (2.5s)[22m
+  [32m✓[39m  [2m 99 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path landing en 375px dark[2m (2.7s)[22m
+  [32m✓[39m  [2m100 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path landing en 768px light[2m (2.6s)[22m
+  [32m✓[39m  [2m101 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path landing en 768px dark[2m (2.7s)[22m
+  [32m✓[39m  [2m102 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path landing en 1280px light[2m (2.8s)[22m
+  [32m✓[39m  [2m103 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › path landing en 1280px dark[2m (2.8s)[22m
+  [32m✓[39m  [2m104 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › section index en 375px light[2m (1.7s)[22m
+  [32m✓[39m  [2m105 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › section index en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m106 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › section index en 768px light[2m (1.7s)[22m
+  [32m✓[39m  [2m107 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › section index en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m108 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › section index en 1280px light[2m (1.8s)[22m
+  [32m✓[39m  [2m109 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › section index en 1280px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m110 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › lesson en 375px light[2m (1.9s)[22m
+  [32m✓[39m  [2m111 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › lesson en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m112 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › lesson en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m113 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › lesson en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m114 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › lesson en 1280px light[2m (1.8s)[22m
+  [32m✓[39m  [2m115 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › lesson en 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m116 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › legacy page en 375px light[2m (1.7s)[22m
+  [32m✓[39m  [2m117 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › legacy page en 375px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m118 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › legacy page en 768px light[2m (1.8s)[22m
+  [32m✓[39m  [2m119 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › legacy page en 768px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m120 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › legacy page en 1280px light[2m (2.0s)[22m
+  [32m✓[39m  [2m121 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › legacy page en 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m122 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page en 375px light[2m (1.8s)[22m
+  [32m✓[39m  [2m123 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page en 375px dark[2m (1.8s)[22m
+  [32m✓[39m  [2m124 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page en 768px light[2m (1.9s)[22m
+  [32m✓[39m  [2m125 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page en 768px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m126 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page en 1280px light[2m (2.1s)[22m
+  [32m✓[39m  [2m127 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page en 1280px dark[2m (1.9s)[22m
+  [32m✓[39m  [2m128 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page id 375px light[2m (1.7s)[22m
+  [32m✓[39m  [2m129 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page id 375px dark[2m (1.6s)[22m
+  [32m✓[39m  [2m130 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page id 768px light[2m (1.7s)[22m
+  [32m✓[39m  [2m131 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page id 768px dark[2m (1.7s)[22m
+  [32m✓[39m  [2m132 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page id 1280px light[2m (1.7s)[22m
+  [32m✓[39m  [2m133 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › plain content page id 1280px dark[2m (1.7s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m134 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found en 375px light[2m (1.9s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m135 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found en 375px dark[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m136 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found en 768px light[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m137 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found en 768px dark[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m138 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found en 1280px light[2m (1.9s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m139 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found en 1280px dark[2m (1.9s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m140 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found id 375px light[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m141 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found id 375px dark[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m142 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found id 768px light[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m143 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found id 768px dark[2m (1.8s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m144 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found id 1280px light[2m (2.0s)[22m
+[2m[WebServer] [22m[36m[browser][39m Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  [32m✓[39m  [2m145 [22m[chromium] › tests/e2e/design/design-parity.spec.ts:227:13 › design parity › not found id 1280px dark[2m (1.8s)[22m
+
+[32m  145 passed[39m[2m (5.5m)[22m
+
+
+
+ NX   Successfully ran target test:e2e:design-parity for project ayokoding-web-fe-e2e and 2 tasks it depends on
+
+Nx read the output from the cache instead of running the command for 2 out of 3 tasks.
+
+EXIT=0

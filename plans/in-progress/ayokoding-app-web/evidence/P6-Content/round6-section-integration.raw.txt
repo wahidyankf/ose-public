@@ -1,0 +1,31 @@
+639:  Scenario: The keyboard shortcut opens search with input focus # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:11
+644:  Scenario: Results stay within the current locale                    # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:17
+650:  Scenario: Empty search input does not display stale results # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:23
+656:  Scenario: Choosing a result closes search and opens its destination # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:29
+662:  Scenario: Search includes both interactive tools                        # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:35
+666:  Scenario: Escape returns focus to the search opener # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:40
+672:  Scenario: Search finds a page that exists only in the real corpus # ../../../../specs/apps/ayokoding/web/behaviours/search/search.feature:47
+696:  Scenario: The locale switch preserves an available translated destination      # ../../../../specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature:23
+702:  Scenario: Keyboard readers can skip the repeated navigation # ../../../../specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature:30
+719:  Scenario: Mobile navigation restores focus after dismissal # ../../../../specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature:47
+725:  Scenario: A selected theme survives a reload    # ../../../../specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature:54
+731:  Scenario: A resized sidebar retains its width within supported bounds        # ../../../../specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature:61
+737:  Scenario: The closed mobile navigation panel and its overlay stay hidden on phones # ../../../../specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature:68
+749:  Scenario: Benchmark figures and ordering match the published reference results  # ../../../../specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature:11
+754:  Scenario: A benchmark URL restores all supported filter state      # ../../../../specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature:18
+760:  Scenario: Invalid benchmark URL values fall back to the default filters   # ../../../../specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature:25
+766:  Scenario: Benchmark results show their sources, dates, notes, and methodology           # ../../../../specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature:32
+772:  Scenario: A benchmark filter with no matches shows an empty result # ../../../../specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature:39
+786:  Scenario: Calculator costs, savings, and minimum qualifying role match the published reference results # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:11
+792:  Scenario: A calculator URL restores all supported input state                                  # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:18
+798:  Scenario: Invalid calculator input shows a recovered value or a message, never a misleading estimate # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:25
+804:  Scenario: Changing geography clears a city that no longer applies          # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:32
+810:  Scenario: Currency-converted estimates show the FX snapshot date and each currency's source # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:38
+818:  Scenario: A section whose authored body already links its children lists each child once # ../../../../specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature:25
+820:      Error: step assertion failed: the section page has no article
+823:132 scenarios (131 passed, 1 failed)
+826:--- FAIL: TestContract (191.89s)
+828:FAIL
+829:FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	192.287s
+830:FAIL
+EXIT=0

@@ -1,0 +1,175 @@
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js
+
+
+  internal/web/assets/dist/progress.js  9.2kb
+
+⚡ Done in 2ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+Nx read the output from the cache instead of running the command for 2 out of 2 tasks.
+
+[WebServer] ayokoding-web: serving the real corpus: content <repo>/apps/ayokoding-www/content, manifests <repo>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (5.9s)
+  ✘  2 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (6.4s)
+  ✘  3 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (6.2s)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones › Then the mobile navigation panel and its overlay are closed 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#mobile-nav')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for locator('#mobile-nav')
+        14 × locator resolved to <nav hidden="" id="mobile-nav" data-nav="mobile" data-close-on-escape="">…</nav>
+           - unexpected value "visible"
+
+
+       at tests/e2e/steps/shell.steps.ts:115
+
+      113 | Then("the mobile navigation panel and its overlay are closed", async ({ page }) => {
+      114 |   await expect(page.locator('#mobile-nav[hidden]')).toHaveCount(1);
+    > 115 |   await expect(page.locator("#mobile-nav")).toBeHidden();
+          |                                             ^
+      116 |   await expect(page.locator('[data-nav-overlay][hidden]')).toHaveCount(1);
+      117 |   await expect(page.locator("[data-nav-overlay]")).toBeHidden();
+      118 | });
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:115:45)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones › Then the mobile navigation panel and its overlay are closed 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#mobile-nav')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for locator('#mobile-nav')
+        14 × locator resolved to <nav hidden="" id="mobile-nav" data-nav="mobile" data-close-on-escape="">…</nav>
+           - unexpected value "visible"
+
+
+       at tests/e2e/steps/shell.steps.ts:115
+
+      113 | Then("the mobile navigation panel and its overlay are closed", async ({ page }) => {
+      114 |   await expect(page.locator('#mobile-nav[hidden]')).toHaveCount(1);
+    > 115 |   await expect(page.locator("#mobile-nav")).toBeHidden();
+          |                                             ^
+      116 |   await expect(page.locator('[data-nav-overlay][hidden]')).toHaveCount(1);
+      117 |   await expect(page.locator("[data-nav-overlay]")).toBeHidden();
+      118 | });
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:115:45)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones › Then the mobile navigation panel and its overlay are closed 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#mobile-nav')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for locator('#mobile-nav')
+        14 × locator resolved to <nav hidden="" id="mobile-nav" data-nav="mobile" data-close-on-escape="">…</nav>
+           - unexpected value "visible"
+
+
+       at tests/e2e/steps/shell.steps.ts:115
+
+      113 | Then("the mobile navigation panel and its overlay are closed", async ({ page }) => {
+      114 |   await expect(page.locator('#mobile-nav[hidden]')).toHaveCount(1);
+    > 115 |   await expect(page.locator("#mobile-nav")).toBeHidden();
+          |                                             ^
+      116 |   await expect(page.locator('[data-nav-overlay][hidden]')).toHaveCount(1);
+      117 |   await expect(page.locator("[data-nav-overlay]")).toBeHidden();
+      118 | });
+        at Object.<anonymous> (<repo>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:115:45)
+        at BddStepInvoker.runWithAfterStepHooks (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repo>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repo>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-9b15e-erlay-stay-hidden-on-phones-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones 
+EXIT=1

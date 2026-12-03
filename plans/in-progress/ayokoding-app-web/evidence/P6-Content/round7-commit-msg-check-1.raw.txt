@@ -1,0 +1,2 @@
+rhino: gate `commit-message`: message file `<scratch-path>` cannot be read: the supplied path is not Git's canonical COMMIT_EDITMSG
+EXIT=2

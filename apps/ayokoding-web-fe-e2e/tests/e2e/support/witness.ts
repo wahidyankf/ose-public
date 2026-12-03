@@ -245,6 +245,30 @@ export function trackOverviewWhere(rule: (text: string) => boolean, reason: stri
   throw new Error(`no published track overview in the real corpus has ${reason}`);
 }
 
+// learningSectionWhere returns the first course's published learning section index whose source satisfies the rule.
+export function learningSectionWhere(rule: (text: string) => boolean, reason: string): LearningPage {
+  for (const entry of readdirSync(coursesRoot).sort()) {
+    const file = path.join(coursesRoot, entry, "learning", "_index.md");
+    let text: string;
+    try {
+      text = readFileSync(file, "utf8");
+    } catch {
+      continue;
+    }
+    if (!isPublished(text) || !rule(text)) continue;
+    return {
+      course: entry,
+      slug: "_index",
+      kind: "learning",
+      route: `/en/learn/courses/${entry}/learning`,
+      title: fieldOf(frontmatterOf(text), "title"),
+      weight: 0,
+      text,
+    };
+  }
+  throw new Error(`no published learning section in the real corpus has ${reason}`);
+}
+
 // primaryCourse is the first course with at least two published learning pages, with those pages in weight order.
 export function primaryCourse(): { course: CourseIndex; pages: LearningPage[] } {
   for (const course of courseIndexes()) {

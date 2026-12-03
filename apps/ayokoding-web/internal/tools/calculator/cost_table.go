@@ -1,0 +1,196 @@
+package calculator
+
+// Cost-of-living table: one row per scoped city with every figure the old table
+// shows, each computed by the existing calc functions and formatted as the old
+// page formats it (local amount and USD). The desktop table and the mobile cards
+// both read from these rows.
+
+import "strconv"
+
+// CostRow is one city's figures, formatted for display.
+type CostRow struct {
+	CityID         string
+	CityName       string
+	CountryID      string
+	CountryName    string
+	HasCountry     bool
+	HealthcareHue  string
+	HealthcareText string
+	Total          string
+	Essentials     string
+	Housing        string
+	Food           string
+	Transport      string
+	Utilities      string
+	Healthcare     string
+	Childcare      string
+	School         string
+	Lifestyle      string
+	Relocation     string
+	Liquidity      string
+	ForeignerFlag  bool
+	Raw            RawCosts
+}
+
+// RawCosts holds the unformatted figures, which the old table exposes as data-raw.
+type RawCosts struct {
+	Essentials string
+	Housing    string
+	Food       string
+	Utilities  string
+	Healthcare string
+	Childcare  string
+	School     string
+	Lifestyle  string
+}
+
+// CostTable is the cost-of-living table with its legend, caption, rows, and copy.
+type CostTable struct {
+	Caption   string
+	OOPLegend string
+	Rows      []CostRow
+	T         map[string]string
+}
+
+// costCopyKeys are the table's copy keys, copied into the view for the template.
+var costCopyKeys = []string{
+	"colCountry", "colCity", "colHealthcareScheme", "tooltipHealthcareScheme", "colHousing", "colFood",
+	"colTransport", "colUtilities", "colHealthcareOOPPrefix", "colChildcare", "colSchool", "colLifestyle",
+	"colEssentials", "colTotal", "colRelocationSunk", "colLiquidityReserve", "tooltipRelocationSunk",
+	"tooltipLiquidityReserve", "oopLegend", "healthcareTaxFunded", "healthcareMandatoryPayroll",
+	"healthcareOutOfPocket", "optCenter", "optRural", "publicSchoolForeignerFlagBadge",
+}
+
+// BuildCostTable computes every scoped city's figures for the household, school type, and area.
+func BuildCostTable(dataset Dataset, cities []City, household Household, schoolType, area, locale string) CostTable {
+	table := CostTable{
+		Caption:   calcCopy(locale, optionKey(area)),
+		OOPLegend: calcCopy(locale, "oopLegend"),
+		T:         costCopy(locale),
+	}
+	for index := range cities {
+		table.Rows = append(table.Rows, costRow(dataset, &cities[index], household, schoolType, area, locale))
+	}
+	return table
+}
+
+// optionKey is the copy key of the area caption.
+func optionKey(area string) string {
+	if area == "rural" {
+		return "optRural"
+	}
+	return "optCenter"
+}
+
+// costCopy copies the table's copy keys for the locale.
+func costCopy(locale string) map[string]string {
+	out := make(map[string]string, len(costCopyKeys))
+	for _, key := range costCopyKeys {
+		out[key] = calcCopy(locale, key)
+	}
+	return out
+}
+
+// costRow computes one city's row. The foreigner flag mirrors the old table: the
+// shown school figure is the private one when public schooling is not open to
+// foreign residents.
+func costRow(dataset Dataset, city *City, household Household, schoolType, area, locale string) CostRow {
+	expenses := city.Expenses
+	var country Country
+	hasCountry := false
+	// The scan keeps each lookup a plain value for the nil checker, as the fragment does.
+	for _, candidate := range dataset.Countries {
+		if candidate.ID == city.CountryID {
+			country = candidate
+			hasCountry = true
+			break
+		}
+	}
+	fxRate := usdRate(dataset.Fx, city.Currency)
+	row := CostRow{
+		CityID:     city.ID,
+		CityName:   localizedName(city.Name, locale),
+		CountryID:  city.CountryID,
+		HasCountry: hasCountry,
+	}
+	housing := ScaleAmount(expenses.Housing.Amount, "housing", household, area)
+	food := ScaleAmount(expenses.Food.Amount, "food", household, area)
+	transport := ScaleAmount(expenses.Transport.Amount, "transport", household, area)
+	utilities := ScaleAmount(expenses.Utilities.Amount, "utilities", household, area)
+	healthcare := ScaleAmount(expenses.Healthcare.Amount, CategoryHealthcare, household, area)
+	childcare := ChildcareLocal(city, household)
+	school := SchoolLocal(city, &country, household, schoolType)
+	lifestyle := expenses.Lifestyle.Amount
+	essentials := EssentialsLocal(city, &country, household, schoolType, area)
+	total := ExpensesLocal(city, &country, household, schoolType, area)
+	relocation := RelocationSunkLocal(city)
+	liquidity := LiquidityReserveLocal(city)
+	if hasCountry {
+		row.CountryName = localizedName(country.Name, locale)
+		row.HealthcareHue = healthcareHue(country.HealthcareModelType)
+		row.HealthcareText = healthcareLabel(country.HealthcareModelType, locale)
+		row.ForeignerFlag = schoolType == "public" && household.SchoolKids > 0 && country.ForeignerPublicSchool.Access != "open"
+	}
+	money := func(amount float64) string { return FmtDualCurrency(amount, city.Currency, amount*fxRate) }
+	row.Total = money(total)
+	row.Essentials = money(essentials)
+	row.Housing = money(housing)
+	row.Food = money(food)
+	row.Transport = money(transport)
+	row.Utilities = money(utilities)
+	row.Healthcare = money(healthcare)
+	row.Childcare = money(childcare)
+	row.School = money(school)
+	row.Lifestyle = money(lifestyle)
+	row.Relocation = money(relocation)
+	row.Liquidity = money(liquidity)
+	row.Raw = RawCosts{
+		Essentials: formatRaw(essentials),
+		Housing:    formatRaw(housing),
+		Food:       formatRaw(food),
+		Utilities:  formatRaw(utilities),
+		Healthcare: formatRaw(healthcare),
+		Childcare:  formatRaw(childcare),
+		School:     formatRaw(school),
+		Lifestyle:  formatRaw(lifestyle),
+	}
+	return row
+}
+
+// usdRate is the USD value of one unit of a currency, or zero for an unknown currency.
+func usdRate(fx FxTable, currency string) float64 {
+	rate, err := FxToUSD(fx, currency)
+	if err != nil {
+		return 0
+	}
+	return rate
+}
+
+// healthcareHue is the badge hue of a healthcare funding model: tax-funded is sage,
+// mixed is honey, and everything else is terracotta, as the old table draws it.
+func healthcareHue(model string) string {
+	switch model {
+	case "tax-funded":
+		return "sage"
+	case "mixed":
+		return "honey"
+	}
+	return "terracotta"
+}
+
+// healthcareLabel is the copy label of a healthcare funding model. Any model other
+// than out-of-pocket or tax-funded shows the mandatory-payroll label, as the old table does.
+func healthcareLabel(model, locale string) string {
+	switch model {
+	case "oop":
+		return calcCopy(locale, "healthcareOutOfPocket")
+	case "tax-funded":
+		return calcCopy(locale, "healthcareTaxFunded")
+	}
+	return calcCopy(locale, "healthcareMandatoryPayroll")
+}
+
+// formatRaw renders a figure as the old table's data-raw attribute: its shortest decimal form.
+func formatRaw(value float64) string {
+	return strconv.FormatFloat(value, 'f', -1, 64)
+}

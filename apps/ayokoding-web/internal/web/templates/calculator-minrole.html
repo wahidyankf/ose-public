@@ -1,0 +1,121 @@
+{{define "calculator-minrole"}}
+<section class="calc-minrole" data-min-role-section>
+  <p class="calc-cost-legend" data-rank-basis-note>{{.T.rankBasisNote}}</p>
+  <p class="calc-cost-legend" data-non-salary-rank-note>{{.T.nonSalaryRankNote}}</p>
+  {{if .ShowEmpty}}
+  <p class="calc-minrole-empty" data-min-role-empty-state>{{.T.minRoleEmptyStateMessage}}</p>
+  {{else if .NoQualifiers}}
+  <p class="calc-minrole-empty" data-no-qualifier-message>{{.T.noQualifierMessage}}</p>
+  {{end}} {{if .Ready}}
+  <div class="calc-cost-desktop" data-min-role-table data-baseline-usd="{{.BaselineRaw}}" data-min-rank="{{.MinRank}}">
+    <table class="calc-table">
+      <caption>
+        {{.T.seRolesCaption}}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{.T.colRole}}</th>
+          <th scope="col" class="calc-col-detail">{{.T.colTrack}}</th>
+          <th scope="col">{{.T.colCity}}</th>
+          <th scope="col" class="calc-col-detail"><abbr title="{{.T.tooltipP25}}">{{.T.colP25}}</abbr></th>
+          <th scope="col"><abbr title="{{.T.tooltipMedian}}">{{.T.colMedian}}</abbr></th>
+          <th scope="col" class="calc-col-detail"><abbr title="{{.T.tooltipP75}}">{{.T.colP75}}</abbr></th>
+          <th scope="col">{{.T.colEssentialSavings}}</th>
+          <th scope="col" class="calc-col-detail">
+            <abbr title="{{.T.tooltipNonSalaryComp}}">{{.T.colNonSalaryCompInfo}}</abbr>
+          </th>
+          <th scope="col" class="calc-col-detail">{{.T.colTotalComp}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range $index, $row := .Rows}} {{if and $.ShowDivider (eq $index $.DividerAt)}}
+        <tr data-qualifying-divider>
+          <td colspan="9" class="calc-divider">{{$.T.qualifyingDivider}}</td>
+        </tr>
+        {{end}}
+        <tr
+          class="{{if .Dimmed}}calc-dimmed{{end}}"
+          data-role="{{.RoleLabel}}"
+          data-city-id="{{.CityID}}"
+          data-rank="{{.Rank}}"
+          data-currency="{{.Currency}}"
+        >
+          <td>
+            {{.RoleLabel}}{{if .Min}}
+            <span class="calc-min-marker" data-minimum-marker>{{$.T.minimumMarker}}</span>{{end}}
+          </td>
+          <td class="calc-col-detail">{{.Track}}</td>
+          <td>{{.CityLabel}}{{if .ConfidenceFlag}} <span class="calc-confidence">{{.ConfidenceFlag}}</span>{{end}}</td>
+          <td class="calc-num calc-col-detail" data-money="p25" data-usd="{{.P25.Raw}}">
+            {{template "calc-money" .P25}}
+          </td>
+          <td class="calc-num" data-money="median" data-usd="{{.Median.Raw}}">{{template "calc-money" .Median}}</td>
+          <td class="calc-num calc-col-detail" data-money="p75" data-usd="{{.P75.Raw}}">
+            {{template "calc-money" .P75}}
+          </td>
+          <td
+            class="calc-num{{if .SavingsNegative}} calc-negative{{end}}"
+            data-money="savings"
+            data-usd="{{.Savings.Raw}}"
+          >
+            {{if .Savings.Missing}}—{{else}}{{if $.SavingsDisplay}}<span>{{.Savings.Display}}</span> {{end}}<span
+              class="calc-money-local"
+              >{{.Savings.Local}}</span
+            >
+            <span class="calc-money-local">{{.Savings.USDText}}</span>{{end}}
+          </td>
+          <td class="calc-num calc-col-detail" data-money="non-salary" data-usd="{{.NonSalary.Raw}}">
+            {{template "calc-money" .NonSalary}}
+          </td>
+          <td class="calc-num calc-col-detail" data-money="total-comp" data-usd="{{.Total.Raw}}">
+            {{template "calc-money" .Total}}
+          </td>
+        </tr>
+        {{end}} {{if and .ShowDivider (eq .DividerAt (len .Rows))}}
+        <tr data-qualifying-divider>
+          <td colspan="9" class="calc-divider">{{.T.qualifyingDivider}}</td>
+        </tr>
+        {{end}} {{if gt .NonQualifyingHidden 0}}
+        <tr data-non-qualifying-more>
+          <td colspan="9" class="calc-divider">+{{.NonQualifyingHidden}} {{.T.moreBelowBar}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <div class="calc-cost-cards" data-mobile-role-cards>
+    {{range $index, $row := .Rows}} {{if and $.ShowDivider (eq $index $.DividerAt)}}
+    <p class="calc-divider" data-qualifying-divider-mobile>{{$.T.qualifyingDivider}}</p>
+    {{end}}
+    <article class="calc-city-card{{if .Dimmed}} calc-dimmed{{end}}">
+      <header class="calc-city-card-head">
+        <span class="calc-city-card-city"
+          >{{.RoleLabel}}{{if .Min}} <span class="calc-min-marker">{{$.T.minimumMarker}}</span>{{end}}</span
+        >
+        <span>{{.Track}}</span>
+      </header>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>{{$.T.colCity}}</dt>
+          <dd>{{.CityLabel}}</dd>
+        </div>
+        <div>
+          <dt>{{$.T.colMedian}}</dt>
+          <dd>{{if .Median.Missing}}—{{else}}{{.Median.Display}}{{end}}</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>{{$.T.colEssentialSavings}}</dt>
+          <dd>{{if .Savings.Missing}}—{{else}}{{.Savings.Display}}{{end}}</dd>
+        </div>
+      </dl>
+    </article>
+    {{end}} {{if and .ShowDivider (eq .DividerAt (len .Rows))}}
+    <p class="calc-divider" data-qualifying-divider-mobile>{{.T.qualifyingDivider}}</p>
+    {{end}} {{if gt .NonQualifyingHidden 0}}
+    <p class="calc-divider" data-non-qualifying-more-mobile>+{{.NonQualifyingHidden}} {{.T.moreBelowBar}}</p>
+    {{end}}
+  </div>
+  {{end}}
+</section>
+{{end}} {{define "calc-money"}}{{if .Missing}}—{{else}}<span>{{.Display}}</span>
+<span class="calc-money-local">{{.Local}}</span>{{end}}{{end}}

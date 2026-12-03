@@ -1,0 +1,27 @@
+# github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web.test]
+internal/web/sidebar_test.go:35:63: too many arguments in call to sidebarTree
+	have (*content.FakeStore, *coursepaths.FakeStore, string, string)
+	want (*content.FakeStore, string, string)
+internal/web/sidebar_test.go:46:63: too many arguments in call to sidebarTree
+	have (*content.FakeStore, *coursepaths.FakeStore, string, string)
+	want (*content.FakeStore, string, string)
+internal/web/sidebar_test.go:58:18: programming.Group undefined (type sidebarItem has no field or method Group)
+internal/web/sidebar_test.go:74:65: too many arguments in call to sidebarTree
+	have (*content.FakeStore, *coursepaths.FakeStore, string, string)
+	want (*content.FakeStore, string, string)
+internal/web/sidebar_test.go:79:52: accounting.Count undefined (type sidebarItem has no field or method Count)
+internal/web/sidebar_test.go:82:101: programming.Count undefined (type sidebarItem has no field or method Count)
+internal/web/sidebar_test.go:92:62: too many arguments in call to sidebarTree
+	have (*content.FakeStore, *coursepaths.FakeStore, string, string)
+	want (*content.FakeStore, string, string)
+internal/web/sidebar_test.go:94:43: last.Count undefined (type sidebarItem has no field or method Count)
+internal/web/sidebar_test.go:100:63: too many arguments in call to sidebarTree
+	have (*content.FakeStore, *coursepaths.FakeStore, string, string)
+	want (*content.FakeStore, string, string)
+internal/web/sidebar_test.go:113:63: too many arguments in call to sidebarTree
+	have (*content.FakeStore, *coursepaths.FakeStore, string, string)
+	want (*content.FakeStore, string, string)
+internal/web/sidebar_test.go:113:63: too many errors
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [build failed]
+FAIL
+EXIT=1

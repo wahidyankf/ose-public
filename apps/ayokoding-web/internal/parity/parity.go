@@ -61,9 +61,10 @@ func OSHost() Host {
 	}
 }
 
-const usage = `usage: parity <inventory|gap-report> [flags]
+const usage = `usage: parity <inventory|gap-report|pixel-diff> [flags]
   inventory   --sitemap FILE --source-revision REV [--routes DIR] [--export FILE] [--out FILE]
-  gap-report  --inventory FILE --base-url URL`
+  gap-report  --inventory FILE --base-url URL
+  pixel-diff  A.png B.png [--tolerance 0-255]`
 
 // Run executes one subcommand and returns the process exit code. It is the
 // whole behaviour of cmd/parity, so the godog suites can drive it with doubles.
@@ -78,6 +79,8 @@ func Run(args []string, process Host) int {
 		return runInventory(args[1:], process)
 	case "gap-report":
 		return runGapReport(args[1:], process)
+	case "pixel-diff":
+		return runPixelDiff(args[1:], process)
 	default:
 		_, _ = fmt.Fprintf(process.Stderr, "parity: unknown subcommand %q\n%s\n", args[0], usage)
 		return 2
@@ -197,6 +200,56 @@ func runGapReport(args []string, process Host) int {
 		return reportError(process, err)
 	}
 	if _, err := io.WriteString(process.Stdout, RenderGapReport(results)); err != nil {
+		return reportError(process, err)
+	}
+	return 0
+}
+
+// runPixelDiff compares two PNG files from the repository and prints the JSON report.
+// The documented form names the two images first, so flags are parsed again after each image.
+func runPixelDiff(args []string, process Host) int {
+	flags := flag.NewFlagSet("pixel-diff", flag.ContinueOnError)
+	flags.SetOutput(process.Stderr)
+	tolerance := flags.Int("tolerance", 0, "the largest per-channel difference, 0 to 255, that still counts as the same pixel")
+	var images []string
+	for {
+		if err := flags.Parse(args); err != nil {
+			return usageExit(err)
+		}
+		if flags.NArg() == 0 {
+			break
+		}
+		images = append(images, flags.Arg(0))
+		args = flags.Args()[1:]
+	}
+	if len(images) != 2 || *tolerance < 0 || *tolerance > 255 {
+		_, _ = fmt.Fprintln(process.Stderr, "parity pixel-diff: two image paths and --tolerance 0 to 255 are required")
+		flags.Usage()
+		return 2
+	}
+	root, err := repoRoot(process)
+	if err != nil {
+		return reportError(process, err)
+	}
+	first, err := process.ReadFile(resolve(root, images[0]))
+	if err != nil {
+		return reportError(process, err)
+	}
+	second, err := process.ReadFile(resolve(root, images[1]))
+	if err != nil {
+		return reportError(process, err)
+	}
+	report, err := PixelDiff(first, second, *tolerance)
+	if errors.Is(err, ErrWidthMismatch) {
+		_, _ = fmt.Fprintf(process.Stderr, "parity pixel-diff: %v\n", err)
+		return 2
+	}
+	if err != nil {
+		return reportError(process, err)
+	}
+	encoder := json.NewEncoder(process.Stdout)
+	encoder.SetIndent("", "  ")
+	if err := encoder.Encode(report); err != nil {
 		return reportError(process, err)
 	}
 	return 0

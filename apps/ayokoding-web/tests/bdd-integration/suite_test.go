@@ -17,6 +17,7 @@ import (
 // is bound by name in the Playwright home (an integration-level file).
 //
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering.feature: *
+// @scenario specs/apps/ayokoding/web/behaviours/content/last-updated.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature: *
@@ -72,6 +73,7 @@ func TestContract(t *testing.T) {
 			registerRoutesSteps(ctx, world)
 			registerUrlCompatibilitySteps(ctx, world)
 			registerContentSteps(ctx, world)
+			registerLastUpdatedSteps(ctx, world)
 			registerContentTreeSteps(ctx, world)
 			registerEntryPagesSteps(ctx, world)
 			registerCoursesSteps(ctx, world)
@@ -81,6 +83,7 @@ func TestContract(t *testing.T) {
 			registerToolsSteps(ctx, world)
 			registerLocaldevSteps(ctx, world)
 			registerParityToolsSteps(ctx, t)
+			registerPixelDiffSteps(ctx, t)
 		},
 		Options: &godog.Options{
 			Format: "pretty",

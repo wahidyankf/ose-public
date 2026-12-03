@@ -1,0 +1,27 @@
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind/lesson_with_a_table_of_contents_in_a_course
+    page_outline_test.go:105: landmarks of /en/learn/courses/go-basics/learning/setup
+         got: ["header" "nav:primary" "nav:locale" "nav:Main menu" "main" "aside" "nav:Sidebar navigation" "nav:Breadcrumb" "nav:Lesson location" "nav:Page navigation" "aside" "nav:table of contents" "footer" "nav:footer"]
+        want: ["header" "nav:Primary" "main" "aside" "nav:Sidebar navigation" "nav:Breadcrumb" "nav:Lesson location" "nav:Page navigation" "aside" "nav:Table of contents" "footer" "nav:Footer"]
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind/plain_page_with_a_sibling_and_a_table_of_contents
+    page_outline_test.go:105: landmarks of /en/about-ayokoding
+         got: ["header" "nav:primary" "nav:locale" "nav:Main menu" "main" "aside" "nav:Sidebar navigation" "nav:Breadcrumb" "aside" "nav:table of contents" "footer" "nav:footer"]
+        want: ["header" "nav:Primary" "main" "aside" "nav:Sidebar navigation" "nav:Breadcrumb" "nav:Page navigation" "aside" "nav:Table of contents" "footer" "nav:Footer"]
+=== RUN   TestLandmarkOutlineMatchesTheOldAppForEachPageKind/section_with_no_table_of_contents_keeps_its_empty_column
+    page_outline_test.go:105: landmarks of /en/notes
+         got: ["header" "nav:primary" "nav:locale" "nav:Main menu" "main" "aside" "nav:Sidebar navigation" "nav:Breadcrumb" "footer" "nav:footer"]
+        want: ["header" "nav:Primary" "main" "aside" "nav:Sidebar navigation" "nav:Breadcrumb" "aside" "footer" "nav:Footer"]
+--- FAIL: TestLandmarkOutlineMatchesTheOldAppForEachPageKind (0.01s)
+    --- FAIL: TestLandmarkOutlineMatchesTheOldAppForEachPageKind/lesson_with_a_table_of_contents_in_a_course (0.01s)
+    --- FAIL: TestLandmarkOutlineMatchesTheOldAppForEachPageKind/plain_page_with_a_sibling_and_a_table_of_contents (0.00s)
+    --- FAIL: TestLandmarkOutlineMatchesTheOldAppForEachPageKind/section_with_no_table_of_contents_keeps_its_empty_column (0.00s)
+=== RUN   TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot
+    page_outline_test.go:118: about page must link its next sibling, terms and conditions, in its page navigation
+--- FAIL: TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot (0.00s)
+=== RUN   TestFooterListsTheAboutPageAndTheOpenSourceLine
+    page_outline_test.go:143: the footer About column must link About AyoKoding
+--- FAIL: TestFooterListsTheAboutPageAndTheOpenSourceLine (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.491s
+FAIL
+EXIT=0

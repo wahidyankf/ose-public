@@ -6,12 +6,17 @@
   <body>
     {{template "header" .Shell}}
     <main id="main" tabindex="-1">
-      <h1>{{.Copy.ToolsTitle}}</h1>
-      <ul class="cards" data-tools-list>
-        {{range .Tools}}
-        <li data-tool="{{.ID}}">{{template "card" .Card}}</li>
-        {{end}}
-      </ul>
+      <div class="tools-index">
+        <h1>{{.Copy.ToolsTitle}}</h1>
+        <ul data-tools-list>
+          {{range .Tools}}
+          <li data-tool="{{.ID}}">
+            <a href="{{.Card.Href}}">{{.Card.Title}}</a>
+            <p>{{.Card.Description}}</p>
+          </li>
+          {{end}}
+        </ul>
+      </div>
     </main>
     {{template "footer" .Shell}}
   </body>

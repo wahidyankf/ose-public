@@ -1,0 +1,9 @@
+[next dev-server upgrade notice removed]
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › local-tmp/swe-developer/p6-content/measure/chrome.spec.ts:11:5 › measure article children with text (20.8s)
+
+  1 passed (48.5s)
+EXIT=0

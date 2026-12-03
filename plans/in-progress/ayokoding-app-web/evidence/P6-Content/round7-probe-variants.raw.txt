@@ -1,0 +1,15 @@
+[next dev-server upgrade notice removed]
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+VARIANT as-is {"scrollH":1530,"asideSh":1465,"footerBottom":1160}
+VARIANT aside static {"scrollH":1530,"asideSh":1465,"footerBottom":1160}
+VARIANT aside overflow hidden {"scrollH":1160,"asideSh":1465,"footerBottom":1160}
+VARIANT relative flex overflow hidden {"scrollH":1160,"asideSh":736,"footerBottom":1160}
+VARIANT aside height auto {"scrollH":1973,"asideSh":1562,"footerBottom":1973}
+VARIANT tree wrapper display none {"scrollH":1160,"asideSh":736,"footerBottom":1160}
+  ✓  1 [chromium] › tests/e2e/design/zz-chain-probe.spec.ts:14:5 › zz variant probe (9.2s)
+
+  1 passed (35.3s)
+EXIT=0

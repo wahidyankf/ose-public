@@ -75,7 +75,8 @@ func (w *World) StepSidebarExpandsAncestorsIdentifiesActivePage() error {
 }
 
 func (w *World) StepBreadcrumbsLinkCurrentSectionCourseAncestors() error {
-	for _, marker := range []string{`data-breadcrumbs`, `/en/learn/courses/go-basics/learning/setup`, `Start`} {
+	// The section crumb reads its folder name, as the old app's breadcrumb does, not the fixture's section title.
+	for _, marker := range []string{`data-breadcrumbs`, `/en/learn/courses/go-basics/learning/setup`, `Learning`} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}

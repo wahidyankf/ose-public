@@ -1,113 +1,396 @@
 /*
- * AyoKoding Go shell stylesheet. Every color, radius, and spacing value is
- * grounded in the existing token sources — no new product design:
- * - structural tokens: libs/web-ui-token/src/tokens.css
- *   (--color-background/foreground/card/muted/border/primary/ring, radius)
- * - brand overrides: apps/ayokoding-www/src/app/globals.css @theme block
- *   (primary/ring blue hsl(221.2 83.2% 53.3%), sidebar tokens)
- * - warm neutrals + radius scale: libs/web-ui-token/src/ayokoding.css
- *   (--warm-0…900, --radius 0.75rem)
- * - dark values: apps/ayokoding-www/src/app/globals.css .dark block
- * Plain CSS (no Tailwind processing): the same values, served as-is.
+ * AyoKoding shell stylesheet. Plain CSS, served as-is. Every value is copied by name from the old app (the source of
+ * each value is named beside it):
+ * - colour tokens (--ayk-*): libs/web-ui-token/src/ayokoding.css and apps/ayokoding-www/src/app/globals.css
+ *   (the @theme and .dark blocks), mapped to their old names as listed below.
+ * - type, spacing, and the article body: Tailwind v4 defaults (node_modules/tailwindcss/theme.css and preflight.css)
+ *   and the @tailwindcss/typography DEFAULT and base modifiers and the prose-neutral palette
+ *   (node_modules/@tailwindcss/typography/src/styles.js), with the prose modifiers of
+ *   apps/ayokoding-www/src/features/content/shell/markdown-renderer.tsx.
+ * - header, footer, and mobile sheet: apps/ayokoding-www/src/features/app-shell/shell/{header,footer}.tsx and the
+ *   sheet primitive in libs/web-ui/src/primitives/sheet/sheet.tsx.
  */
 
 :root {
+  /* --color-background (ayokoding.css: var(--warm-0)) */
   --ayk-bg: oklch(99% 0.006 85);
+  /* --color-foreground (var(--warm-900)) */
   --ayk-fg: oklch(18% 0.016 70);
+  /* --color-card (#ffffff) */
   --ayk-card: #ffffff;
+  /* --color-muted (var(--warm-100)) */
   --ayk-muted: oklch(94% 0.012 85);
+  /* --color-muted-foreground (var(--warm-500)) */
   --ayk-muted-fg: oklch(48% 0.018 80);
+  /* --color-border (var(--warm-200)) */
   --ayk-border: oklch(88% 0.014 85);
+  /* --color-accent (var(--hue-terracotta-wash)) */
+  --ayk-accent: oklch(95% 0.04 30);
+  /* --color-primary (globals.css @theme) */
   --ayk-primary: hsl(221.2 83.2% 53.3%);
+  /* --color-primary-foreground (globals.css @theme) */
   --ayk-primary-fg: hsl(210 40% 98%);
+  /* --color-ring (globals.css @theme) */
   --ayk-ring: hsl(221.2 83.2% 53.3%);
+  /* --radius (ayokoding.css @theme, after tokens.css) */
   --ayk-radius: 0.75rem;
+  /* --font-sans (tailwindcss/theme.css): the body font stack */
+  --ayk-font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* --font-mono (tailwindcss/theme.css) */
+  --ayk-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* --breakpoint-2xl (96rem) is the header container width (max-w-screen-2xl) */
+  --ayk-header-maxw: 96rem;
+  /* the content column keeps the 80rem width the shell already used */
   --ayk-maxw: 80rem;
   --ayk-reading: 48rem;
+  /* h-16 on the header row */
   --ayk-header-h: 4rem;
+  /* prose-neutral palette (typography styles.js: neutral block), light values */
+  --ayk-prose-body: oklch(37.1% 0 0);
+  --ayk-prose-headings: var(--ayk-fg);
+  --ayk-prose-bold: oklch(20.5% 0 0);
+  --ayk-prose-counters: oklch(55.6% 0 0);
+  --ayk-prose-bullets: oklch(87% 0 0);
+  --ayk-prose-hr: oklch(92.2% 0 0);
+  --ayk-prose-quotes: oklch(20.5% 0 0);
+  --ayk-prose-quote-border: oklch(92.2% 0 0);
+  --ayk-prose-code: oklch(20.5% 0 0);
+  --ayk-prose-pre-code: oklch(92.2% 0 0);
+  --ayk-prose-th-border: oklch(87% 0 0);
+  --ayk-prose-td-border: oklch(92.2% 0 0);
+  /* shadow-lg (ayokoding.css @theme) */
+  --ayk-shadow-lg: 0 12px 24px -6px oklch(20% 0.02 75 / 0.12), 0 4px 8px -4px oklch(20% 0.02 75 / 0.08);
+  /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, light values) */
+  --hue-honey-ink: oklch(44% 0.12 75);
+  --hue-sky-ink: oklch(39% 0.1 230);
 }
 
 [data-theme="dark"] {
+  /* .dark block of globals.css */
   --ayk-bg: hsl(222.2 84% 4.9%);
   --ayk-fg: hsl(210 40% 98%);
   --ayk-card: hsl(222.2 84% 4.9%);
   --ayk-muted: hsl(217.2 32.6% 17.5%);
   --ayk-muted-fg: hsl(215 20.2% 65.1%);
   --ayk-border: hsl(217.2 32.6% 17.5%);
+  --ayk-accent: hsl(217.2 32.6% 17.5%);
   --ayk-primary: hsl(217.2 91.2% 59.8%);
   --ayk-primary-fg: hsl(222.2 47.4% 11.2%);
   --ayk-ring: hsl(224.3 76.3% 48%);
+  /* prose-invert palette (typography styles.js: neutral block, invert values) */
+  --ayk-prose-body: oklch(87% 0 0);
+  --ayk-prose-headings: var(--ayk-fg);
+  --ayk-prose-bold: #ffffff;
+  --ayk-prose-counters: oklch(70.8% 0 0);
+  --ayk-prose-bullets: oklch(43.9% 0 0);
+  --ayk-prose-hr: oklch(37.1% 0 0);
+  --ayk-prose-quotes: oklch(97% 0 0);
+  --ayk-prose-quote-border: oklch(37.1% 0 0);
+  --ayk-prose-code: #ffffff;
+  --ayk-prose-pre-code: oklch(87% 0 0);
+  --ayk-prose-th-border: oklch(43.9% 0 0);
+  --ayk-prose-td-border: oklch(37.1% 0 0);
+  /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, dark values) */
+  --hue-honey-ink: oklch(90% 0.14 75);
+  --hue-sky-ink: oklch(86% 0.12 230);
 }
 
+/* Base: the preflight values of Tailwind (html line height, body font, smoothing) and the body rules of globals.css. */
 html {
   background: var(--ayk-bg);
   color: var(--ayk-fg);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--ayk-bg);
   color: var(--ayk-fg);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: var(--ayk-font-sans);
   font-feature-settings:
     "rlig" 1,
     "calt" 1;
-  line-height: 1.6;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Shell chrome: sticky header, readable column, quiet footer. */
+/* Preflight: links inherit colour and decoration; the article body sets its own link colour below. */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Header: sticky, 4rem row, background at 60% with an 8px backdrop blur (bg-background/60, backdrop-blur). */
 [data-shell="header"] {
   position: sticky;
   top: 0;
   z-index: 40;
+  width: 100%;
+  box-sizing: border-box;
   border-bottom: 1px solid var(--ayk-border);
-  background: var(--ayk-bg);
-  box-sizing: border-box;
-  width: 100%;
+  background: color-mix(in oklab, var(--ayk-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+[data-shell-inner] {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  max-width: var(--ayk-maxw);
+  gap: 0.5rem;
+  height: var(--ayk-header-h);
+  max-width: var(--ayk-header-maxw);
   margin-inline: auto;
-  padding: 0.75rem 1rem;
-}
-
-[data-shell="header"] nav[aria-label="primary"] {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-  margin-inline-end: auto;
-}
-
-[data-shell="header"] a {
-  font-weight: 600;
-}
-
-[data-shell="header"] nav[aria-label="primary"] a:first-child {
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
-}
-
-[data-shell="footer"] {
-  border-top: 1px solid var(--ayk-border);
-  margin-top: auto;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  color: var(--ayk-muted-fg);
+  padding-inline: 1rem;
   box-sizing: border-box;
-  width: 100%;
 }
 
+/* sm:gap-4 */
+@media (min-width: 40rem) {
+  [data-shell-inner] {
+    gap: 1rem;
+  }
+}
+
+/* text-lg font-bold tracking-tight: the brand link. */
+[data-shell="header"] [data-brand] {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* text-sm font-medium, gap-6: the primary navigation, shown from the md breakpoint. */
+[data-shell="header"] nav[aria-label="Primary"] {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+[data-shell="header"] nav[aria-label="Primary"] a {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--ayk-fg) 80%, transparent);
+}
+
+[data-shell="header"] nav[aria-label="Primary"] a:hover,
+[data-shell="header"] nav[aria-label="Primary"] a[aria-current="page"] {
+  color: var(--ayk-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--ayk-primary);
+  text-underline-offset: 4px;
+}
+
+[data-shell="header"] .ayk-spacer {
+  flex: 1 1 auto;
+}
+
+/* Controls: the Button primitive's ghost (icon) and outline (small) variants. */
+[data-shell="header"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+[data-shell="header"] button:hover {
+  background: var(--ayk-accent);
+}
+
+[data-shell="header"] button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+/* Menu opens the sheet below the md breakpoint only (md:hidden). */
+[data-shell="header"] [data-nav-opener] {
+  display: inline-flex;
+}
+
+@media (min-width: 48rem) {
+  [data-shell="header"] [data-nav-opener] {
+    display: none;
+  }
+
+  [data-shell="header"] nav[aria-label="Primary"] {
+    display: flex;
+  }
+}
+
+/* Search: outline, small (h-8, px-3, text-sm font-medium, text-muted-foreground, shadow-xs), full label from sm up. */
+[data-shell="header"] [data-search-opener] {
+  width: auto;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ayk-border);
+  background: var(--ayk-bg);
+  color: var(--ayk-muted-fg);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+[data-shell="header"] [data-search-opener]:hover {
+  background: var(--ayk-accent);
+  color: var(--ayk-fg);
+}
+
+/* Below the sm breakpoint the search control shows its icon only (sm:hidden label, icon-only button). */
+@media (max-width: 39.99rem) {
+  [data-search-label] {
+    display: none;
+  }
+
+  [data-shell="header"] [data-search-opener] {
+    width: 2.25rem;
+    padding: 0;
+  }
+}
+
+/* Locale switch: two text links, the current language in full ink. */
+[data-locale] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+[data-locale] a {
+  color: var(--ayk-muted-fg);
+}
+
+[data-locale] [data-locale-active] {
+  color: var(--ayk-fg);
+}
+
+/* Theme toggle: sun in light, moon in dark (the lucide icons of the old toggle). */
+[data-theme-toggle] .ayk-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] [data-theme-toggle] .ayk-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] [data-theme-toggle] .ayk-icon-moon {
+  display: block;
+}
+
+[data-theme-toggle] {
+  position: relative;
+}
+
+/* The visible label is for the name only; the button's aria-label carries the accessible name. */
+.ayk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile sheet: a left panel over a dimmed overlay, 280px (the default width preset), below the md breakpoint. */
+[data-nav-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+[data-nav="mobile"] {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  width: 280px;
+  max-width: 100%;
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--ayk-bg);
+  border-inline-end: 1px solid var(--ayk-border);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+[data-nav="mobile"] [data-nav-title] {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+[data-nav="mobile"] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-nav="mobile"] li a {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+[data-nav-closer] {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ayk-fg);
+}
+
+[data-nav-closer]:hover {
+  background: var(--ayk-accent);
+}
+
+[data-nav-closer] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 48rem) {
+  [data-nav="mobile"],
+  [data-nav-overlay] {
+    display: none !important;
+  }
+}
+
+/* Main column: px-4, py-8 at the base size (the 2rem top pad is the shell's own). */
 main {
   width: 100%;
   max-width: var(--ayk-maxw);
@@ -130,38 +413,12 @@ h2 {
   margin: 2rem 0 0.75rem;
 }
 
-a {
-  color: var(--ayk-primary);
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
 /* Controls: buttons, inputs, selects share the token border and radius. */
 button,
 input,
 select {
   font: inherit;
   color: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: 1px solid var(--ayk-border);
-  background: var(--ayk-card);
-  border-radius: var(--ayk-radius);
-  padding: 0.375rem 0.75rem;
-}
-
-button:hover {
-  border-color: var(--ayk-primary);
-}
-
-button[aria-pressed="true"] {
-  background: var(--ayk-primary);
-  border-color: var(--ayk-primary);
-  color: var(--ayk-primary-fg);
 }
 
 input,
@@ -181,8 +438,72 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Catalog, paths, and course lists read as cards in the old product. */
-section[data-category],
+/* Footer: the old footer, py-10 with a four-column link grid (grid-cols-2, sm:3, lg:4) and a copyright line. */
+[data-shell="footer"] {
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+  border-top: 1px solid var(--ayk-border);
+  padding-block: 2.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+[data-shell="footer"] > div {
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+[data-shell="footer"] nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 40rem) {
+  [data-shell="footer"] nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-shell="footer"] nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+[data-shell="footer"] h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--ayk-fg);
+}
+
+[data-shell="footer"] nav a {
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+[data-shell="footer"] nav a:hover {
+  color: var(--ayk-fg);
+}
+
+[data-shell="footer"] .ayk-copyright {
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ayk-border);
+  color: var(--ayk-muted-fg);
+}
+
+[data-shell="footer"] .ayk-copyright a:hover {
+  color: var(--ayk-fg);
+}
+
+/* Phase, lesson, and prerequisite lists read as cards in the old product. The catalog and the paths hub lay out their own
+   category sections (see the catalog rules below). */
 section[data-phase],
 section[data-course-lessons],
 section[data-prerequisites] {
@@ -193,7 +514,6 @@ section[data-prerequisites] {
   margin: 1rem 0;
 }
 
-section[data-category] h2,
 section[data-phase] h2 {
   margin-top: 0;
   font-size: 1.125rem;
@@ -205,46 +525,536 @@ li[data-position] {
   margin: 0.375rem 0;
 }
 
+/* Content layout: the sidebar rail beside the reading column, inside the 96rem header container (max-w-screen-2xl).
+   The rail is hidden below md (768px), as the old sidebar is (`hidden md:block`). */
+[data-sidebar-nav] {
+  display: none;
+}
+
+/* The section tree: lists without bullets, ancestors open, a rule down each nested list (border-l border-border pl-2
+   with ml-3), and links at the old rail's size and colours (text-sm, rounded-md px-2 py-1.5, bg-primary/5 when active). */
+[data-sidebar-nav] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-sidebar-nav] details > ul {
+  margin-left: 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--ayk-border);
+}
+
+[data-sidebar-nav] li {
+  margin: 0;
+}
+
+[data-sidebar-nav] a {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-sidebar-nav] a:hover {
+  background: var(--ayk-accent);
+  color: var(--ayk-fg);
+}
+
+[data-sidebar-nav] a[aria-current="page"] {
+  background: color-mix(in oklab, var(--ayk-primary) 5%, transparent);
+  font-weight: 500;
+  color: var(--ayk-primary);
+}
+
+[data-sidebar-nav] summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+[data-sidebar-nav] summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-sidebar-nav] summary a {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+main.content-main {
+  max-width: var(--ayk-header-maxw);
+  padding: 0;
+}
+
+.content-layout {
+  display: flex;
+  width: 100%;
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* The reading column and, from xl (80rem), the outline rail beside it (the old flex-1 article and w-[200px] aside). */
+.content-column {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.content-column > article.article-body {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.toc-rail {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .toc-rail {
+    display: block;
+    flex: 0 0 200px;
+    width: 200px;
+    position: sticky;
+    top: 5rem;
+    align-self: flex-start;
+    box-sizing: border-box;
+    padding: 1rem;
+  }
+}
+
+/* On this page: text-sm, a semibold label, and each level indented 12 pixels past the one above (level 2 flush). */
+[data-toc] {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+[data-toc] h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--ayk-fg);
+}
+
+[data-toc] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-toc] li {
+  margin-top: 0.25rem;
+}
+
+[data-toc] li[data-level="3"] {
+  padding-left: 12px;
+}
+
+[data-toc] li[data-level="4"] {
+  padding-left: 24px;
+}
+
+[data-toc] li[data-level="5"] {
+  padding-left: 36px;
+}
+
+[data-toc] li[data-level="6"] {
+  padding-left: 48px;
+}
+
+[data-toc] a {
+  display: block;
+  padding: 0.25rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-toc] a:hover {
+  color: var(--ayk-fg);
+}
+
 /* Lesson chrome: breadcrumbs, sidebar rail, outline, article. */
+/* mb-4 text-sm text-muted-foreground; one non-wrapping row (flex items-center gap-1 overflow-x-auto whitespace-nowrap). */
 nav[data-breadcrumbs] {
   color: var(--ayk-muted-fg);
   margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+nav[data-breadcrumbs] ol {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav[data-breadcrumbs] li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav[data-breadcrumbs] svg {
+  flex-shrink: 0;
+}
+
+/* The article's prose lists (article.article-body ol, li) carry margins, indents, and markers. The trail's own list and
+   items reset them with a higher specificity, so the trail stays one 20px row as the old breadcrumb is. */
+article.article-body nav[data-breadcrumbs] ol,
+article.article-body nav[data-breadcrumbs] li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav[data-breadcrumbs] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* The current page crumb of a path trail is a non-link: font-medium text-foreground, as the old crumb span. */
+nav[data-breadcrumbs] [aria-current="page"] {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+/* Phones (below sm, 40rem) show the first and last crumbs, and one ellipsis for the middle ones. */
+nav[data-breadcrumbs] li[data-crumb-middle] {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  nav[data-breadcrumbs] li[data-crumb-middle] {
+    display: flex;
+  }
+
+  nav[data-breadcrumbs] li[data-crumb-ellipsis] {
+    display: none;
+  }
+}
+
+/* Previous and next: a column on phones, a row from sm, each side with its label and the page title. */
+[data-lesson-nav] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ayk-border);
+}
+
+[data-lesson-nav] > span:empty {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  [data-lesson-nav] {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  [data-lesson-nav] a[data-next] {
+    text-align: right;
+    justify-content: flex-end;
+  }
+}
+
+[data-lesson-nav] a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+[data-lesson-nav] a:hover {
+  color: var(--ayk-fg);
+}
+
+[data-lesson-nav] a:hover [data-nav-title] {
+  color: var(--ayk-primary);
+}
+
+[data-lesson-nav] [data-nav-label] {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+[data-lesson-nav] [data-nav-title] {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
 }
 
 article.article-body {
-  max-width: var(--ayk-reading);
+  box-sizing: border-box;
+  /* px-6 py-8, and lg:px-8 from 64rem */
+  padding: 2rem 1.5rem;
+  /* The old article is flex-1 with no reading cap: its prose carries max-w-none (prose-neutral, max-w-none). */
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  color: var(--ayk-prose-body);
 }
 
-article.article-body h1:first-child {
+/* The body is the prose wrapper (`div.prose-body`, the old `.prose` div): its first and last children drop the outer margin. */
+.prose-body > :first-child {
   margin-top: 0;
 }
 
+.prose-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* prose base: paragraphs are my-4 with leading-7 (prose-p:my-4, prose-p:leading-7). */
+article.article-body p {
+  margin: 1rem 0;
+  line-height: 1.75rem;
+}
+
+/* prose base headings: the DEFAULT modifier colours and weights, with font-semibold from the markdown renderer. */
+article.article-body h1,
+article.article-body h2,
+article.article-body h3,
+article.article-body h4 {
+  color: var(--ayk-prose-headings);
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+
+/* The page title is the old h1 class list: text-4xl font-extrabold tracking-tight mb-6. */
+article.article-body h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
+}
+
+/* prose h2: the typography plugin's default margin is 2em 0 1em. */
+article.article-body h2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin: 2em 0 1em;
+}
+
+article.article-body h3 {
+  font-size: 1.25rem;
+  line-height: 2rem;
+  margin: 1.6em 0 0.6em;
+}
+
+article.article-body h4 {
+  line-height: 1.5rem;
+  margin: 1.5em 0 0.5em;
+}
+
+article.article-body h2 + *,
+article.article-body h3 + *,
+article.article-body h4 + * {
+  margin-top: 0;
+}
+
+article.article-body strong {
+  color: var(--ayk-prose-bold);
+  font-weight: 600;
+}
+
+article.article-body a {
+  color: var(--ayk-primary);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+article.article-body ul,
+article.article-body ol {
+  margin: 1.25em 0;
+  padding-inline-start: 1.625em;
+}
+
+article.article-body ul {
+  list-style-type: disc;
+}
+
+article.article-body ol {
+  list-style-type: decimal;
+}
+
+article.article-body li {
+  margin: 0.5em 0;
+}
+
+article.article-body ul > li,
+article.article-body ol > li {
+  padding-inline-start: 0.375em;
+}
+
+article.article-body ul > li::marker {
+  color: var(--ayk-prose-bullets);
+}
+
+article.article-body ol > li::marker {
+  font-weight: 400;
+  color: var(--ayk-prose-counters);
+}
+
+article.article-body blockquote {
+  margin: 2em 0;
+  padding-inline-start: 1em;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ayk-prose-quotes);
+  border-inline-start: 0.25rem solid var(--ayk-prose-quote-border);
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+article.article-body blockquote p:first-of-type::before {
+  content: open-quote;
+}
+
+article.article-body blockquote p:last-of-type::after {
+  content: close-quote;
+}
+
+article.article-body hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--ayk-prose-hr);
+}
+
+article.article-body hr + * {
+  margin-top: 0;
+}
+
+/* Images and figures: prose margins, centred (globals.css base rules). */
 article.article-body img {
   display: block;
-  margin-inline: auto;
+  margin: 2em auto;
   max-width: 100%;
   height: auto;
 }
 
-article.article-body table {
-  border-collapse: collapse;
+article.article-body figure:not([data-rehype-pretty-code-figure]) {
+  display: block;
+  margin: 2em auto;
   max-width: 100%;
-  overflow-x: auto;
+  text-align: center;
 }
 
-article.article-body th,
-article.article-body td {
-  border: 1px solid var(--ayk-border);
-  padding: 0.375rem 0.625rem;
+article.article-body figcaption {
+  font-size: 0.875em;
+  line-height: 1.4286em;
+  margin-top: 0.857em;
 }
 
+/* Inline code: a chip without backticks (prose-code:before/after none, bg-muted, px-1.5, py-0.5, rounded). */
+article.article-body :not(pre) > code {
+  background-color: var(--ayk-muted);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+
+article.article-body code {
+  font-family: var(--ayk-font-mono);
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--ayk-prose-code);
+}
+
+article.article-body code::before,
+article.article-body code::after {
+  content: none;
+}
+
+article.article-body h1 code,
+article.article-body h2 code,
+article.article-body h3 code,
+article.article-body h4 code,
+article.article-body blockquote code,
+article.article-body a code {
+  color: inherit;
+}
+
+/* Code blocks: the globals.css .prose pre values, which pin the light and dark surfaces. */
 article.article-body pre {
-  background: var(--ayk-muted);
-  color: var(--ayk-fg);
+  background-color: #f6f8fa !important;
+  color: #24292e !important;
   padding: 1rem;
-  border-radius: var(--ayk-radius);
+  border-radius: 0.5rem;
   overflow-x: auto;
+  font-family: var(--ayk-font-mono);
   font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 1.7142857em 0;
+}
+
+[data-theme="dark"] article.article-body pre {
+  background-color: #24292e !important;
+  color: #e1e4e8 !important;
+}
+
+/* Tables: prose table, th, and td, with the border and padding values of the base modifier. */
+article.article-body table {
+  width: 100%;
+  table-layout: auto;
+  margin: 2em 0;
+  font-size: 0.875em;
+  line-height: 1.7142857;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+article.article-body thead {
+  border-bottom: 1px solid var(--ayk-prose-th-border);
+}
+
+article.article-body th {
+  color: var(--ayk-prose-headings);
+  font-weight: 600;
+  vertical-align: bottom;
+  text-align: start;
+  padding: 0 0.5714286em 0.5714286em 0.5714286em;
+}
+
+article.article-body tbody tr {
+  border-bottom: 1px solid var(--ayk-prose-td-border);
+}
+
+article.article-body tbody tr:last-child {
+  border-bottom: 0;
+}
+
+article.article-body td {
+  vertical-align: baseline;
+  text-align: start;
+  padding: 0.5714286em 0.5714286em 0.5714286em 0.5714286em;
+}
+
+article.article-body th:first-child,
+article.article-body td:first-child {
+  padding-inline-start: 0;
+}
+
+article.article-body th:last-child,
+article.article-body td:last-child {
+  padding-inline-end: 0;
 }
 
 /* A fenced block is wrapped so its copy control stays outside the scrolling pre. */
@@ -265,10 +1075,6 @@ article.article-body pre {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-}
-
-article.article-body code {
-  overflow-wrap: anywhere;
 }
 
 article.article-body details {
@@ -298,7 +1104,6 @@ article.article-body .callout {
   color: inherit;
 }
 
-/* Authored callouts show their type as a label; authored steps sit on a rule that marks the sequence. */
 /* An authored YouTube embed keeps a 16:9 frame, as the old site's aspect-video wrapper does. */
 article.article-body [data-youtube-embed] {
   position: relative;
@@ -317,6 +1122,7 @@ article.article-body [data-youtube-embed] iframe {
   border: 0;
 }
 
+/* Authored callouts show their type as a label; authored steps sit on a rule that marks the sequence. */
 article.article-body [data-callout] {
   border: 1px solid var(--ayk-border);
   border-inline-start: 4px solid var(--ayk-primary);
@@ -413,33 +1219,131 @@ p[data-search-invalid] {
   background: var(--ayk-muted);
 }
 
-/* Search dialog and results. */
+/* Search dialog: the command palette as the old app draws it (CommandDialog over DialogOverlay): a full-viewport
+   overlay at bg-black/50 and z-50, and a centred card with border, rounded-lg, shadow-lg, and max-w-lg from sm. */
 div[data-search-dialog] {
-  background: var(--ayk-card);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+div[data-search-card] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  width: 100%;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
   border: 1px solid var(--ayk-border);
-  border-radius: var(--ayk-radius);
-  padding: 1rem;
-  max-width: var(--ayk-reading);
+  border-radius: 0.5rem;
+  background: var(--ayk-bg);
+  color: var(--ayk-fg);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+@media (min-width: 40rem) {
+  div[data-search-card] {
+    max-width: 32rem;
+  }
+}
+
+/* The input row: h-12, a bottom border, the search icon at half opacity, and text-sm placeholder in muted. */
+div[data-search-card] form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+div[data-search-card] input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0.75rem 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: inherit;
+}
+
+div[data-search-card] input[type="search"]::placeholder {
+  color: var(--ayk-muted-fg);
+}
+
+/* The result list: max-h-[300px] and scrolls; each group and item keeps the old list padding. */
+div[data-search-card] [data-search-results-live] {
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+div[data-search-card] [data-search-empty] {
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 ul[data-search-results] {
   list-style: none;
-  padding: 0;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
 }
 
 ul[data-search-results] li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--ayk-border);
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+ul[data-search-results] li:hover {
+  background: var(--ayk-accent);
+}
+
+ul[data-search-results] li a {
+  font-weight: 500;
+}
+
+ul[data-search-results] li p {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Responsive: one predictable column on phones, sidebar rail on desktop. */
 @media (min-width: 768px) {
+  /* sticky top-16 h-[calc(100vh-4rem)] shrink-0 md:block, with the handle on its right edge */
   [data-sidebar-nav] {
+    display: flex;
+    flex: 0 0 auto;
     position: sticky;
     top: var(--ayk-header-h);
-    max-height: calc(100vh - var(--ayk-header-h));
+    height: calc(100vh - var(--ayk-header-h));
+    width: var(--sidebar-width, 250px);
+  }
+
+  [data-sidebar-nav] nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1rem;
+    overflow-x: hidden;
     overflow-y: auto;
-    width: var(--sidebar-width, 240px);
   }
 
   [data-sidebar-resize] {
@@ -455,6 +1359,12 @@ ul[data-search-results] li {
   }
 }
 
+@media (min-width: 64rem) {
+  article.article-body {
+    padding-inline: 2rem;
+  }
+}
+
 @media (max-width: 767px) {
   h1 {
     font-size: 1.75rem;
@@ -463,4 +1373,2065 @@ ul[data-search-results] li {
   main {
     padding: 1.25rem 1rem 3rem;
   }
+}
+
+/* Lesson chrome: the context bar above the heading, the reserved storage-notice line, the last-updated line, and the
+   action row below the body. Sizes follow the old app's learning-progress shell, so the lesson keeps its geometry. */
+article.article-body .lesson-context {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 4.75rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-context {
+    min-height: 4.5rem;
+  }
+}
+
+article.article-body .lesson-context-course {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+article.article-body .lesson-context-course:hover {
+  color: var(--ayk-primary);
+}
+
+article.article-body .lesson-context-count {
+  display: flex;
+  height: 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-context-count > span {
+  white-space: nowrap;
+}
+
+article.article-body .lesson-meter {
+  display: block;
+  width: 4rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-meter {
+    width: 6rem;
+  }
+}
+
+article.article-body .lesson-meter-track {
+  display: block;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+}
+
+article.article-body .lesson-meter-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: oklch(55.5% 0.163 48.998);
+}
+
+article.article-body .storage-notice {
+  height: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body p.last-updated {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle,
+article.article-body .lesson-nav-primary {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle {
+  border: 1px solid var(--ayk-border);
+  background: transparent;
+  color: inherit;
+}
+
+article.article-body .lesson-nav-prev {
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav-toggle {
+  cursor: pointer;
+}
+
+article.article-body .lesson-nav-primary {
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ayk-primary);
+  gap: 0;
+  padding: 0.5rem 1rem;
+  color: var(--ayk-primary-fg);
+}
+
+article.article-body .lesson-nav-primary-title {
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+article.article-body .lesson-nav-primary-sub {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav-prev,
+  article.article-body .lesson-nav-toggle,
+  article.article-body .lesson-nav-primary {
+    width: auto;
+  }
+
+  article.article-body .lesson-nav-primary {
+    align-items: flex-end;
+  }
+}
+
+/* Page navigation: the previous and next pages of a plain page, the old app's PrevNext (mt-12, border-t, pt-6, a column
+   of two links that becomes a row from 40rem with the links pushed apart). An empty slot keeps the row's place when one
+   neighbour is missing, as the old app's empty div does. The article's paragraph and link rules are scoped out here. */
+article.article-body .page-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  article.article-body .page-nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .page-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+article.article-body .page-nav a:hover {
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav .page-nav-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+article.article-body .page-nav-label {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+article.article-body .page-nav-title {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav a:hover .page-nav-title {
+  color: var(--ayk-primary);
+}
+
+article.article-body .page-nav svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+article.article-body .page-nav-empty {
+  display: block;
+}
+
+/* Nested lists take the prose's 0.75em margins, not the top-level 1.25em (the typography plugin's nested-list rule). */
+article.article-body ul ul,
+article.article-body ul ol,
+article.article-body ol ul,
+article.article-body ol ol {
+  margin: 0.75em 0;
+}
+
+/* The sr-only status line keeps its -1px margin inside the article, where the paragraph rule would give it 1rem. */
+article.article-body .ayk-sr-only {
+  margin: -1px;
+}
+
+/* Learn home: the old learn-home.tsx layout. max-w-6xl column, a 4xl heading, the Continue card (h-44, h-32 from sm),
+   career arcs and skill paths as card grids (two columns from md), the catalog link, and the reset footer. */
+.learn-main {
+  padding: 0;
+}
+
+.learn-home {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 64rem) {
+  .learn-home {
+    padding-inline: 2rem;
+  }
+}
+
+.learn-home h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.learn-intro {
+  margin: 0.5rem 0 0;
+  max-width: 48rem;
+  color: var(--ayk-muted-fg);
+}
+
+.continue-card {
+  margin-top: 1.5rem;
+  display: flex;
+  height: 11rem;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--ayk-muted) 40%, transparent);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 40rem) {
+  .continue-card {
+    height: 8rem;
+  }
+}
+
+.continue-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.continue-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.continue-action,
+.path-card-action {
+  display: inline-flex;
+  align-items: center;
+}
+
+.continue-action {
+  justify-content: center;
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+@media (min-width: 40rem) {
+  .continue-action {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+.learn-section {
+  margin-top: 2rem;
+}
+
+.learn-section > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.arc-group {
+  margin-top: 1rem;
+}
+
+.arc-group > h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.arc-group > h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-section > .card-grid {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.path-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.path-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.path-card-description,
+.path-card-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-card-goal {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+
+.path-card-meta {
+  margin-top: 0.5rem;
+}
+
+.path-card-action {
+  margin-top: 0.5rem;
+  min-height: 2.75rem;
+  gap: 0.25rem;
+  color: var(--ayk-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.path-card-action:hover {
+  text-decoration: underline;
+}
+
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2rem;
+  min-height: 2.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalog-summary {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+}
+
+.reset-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.reset-footer > p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.legacy-prompt {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.legacy-prompt a {
+  font-weight: 500;
+  color: var(--ayk-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Course catalog: the old course-catalog.tsx layout. A max-w-6xl column, a 4xl heading, jump links, one section per
+   category with its count and blurb, and a card grid of one, two, then three columns. */
+.catalog-main,
+.paths-main {
+  padding: 0;
+}
+
+.content-column > article.catalog {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.catalog,
+.paths-page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 64rem) {
+  .catalog,
+  .paths-page {
+    padding-inline: 2rem;
+  }
+}
+
+.catalog > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
+}
+
+.catalog-intro {
+  margin: 0;
+  color: var(--ayk-muted-fg);
+}
+
+.catalog-jump {
+  margin-top: 1rem;
+}
+
+.catalog-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-jump a {
+  display: inline;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalog-jump a:hover {
+  background: var(--ayk-muted);
+}
+
+.catalog-section {
+  margin-top: 2.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.catalog-section > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.catalog-count {
+  color: var(--ayk-muted-fg);
+  font-weight: 400;
+}
+
+.catalog-blurb {
+  margin: 0.25rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.catalog-section > .card-grid {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .catalog-section > .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.catalog-section li[data-course] {
+  margin: 0;
+}
+
+.course-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.375rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: var(--ayk-card);
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.course-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.course-card .course-meta {
+  margin-top: 0;
+}
+
+.course-card-title:hover {
+  text-decoration: underline;
+}
+
+.course-card-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-fg);
+}
+
+/* Course landing header: the old course-header.tsx block, above the course contents. */
+.course-header {
+  margin-bottom: 2rem;
+}
+
+.course-lead {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--ayk-muted-fg);
+}
+
+.course-header .course-meta {
+  margin-top: 0.75rem;
+}
+
+.course-start {
+  margin-top: 1rem;
+}
+
+.course-start-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  color: var(--ayk-primary-fg);
+  text-decoration: none;
+}
+
+.course-paths ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-paths a {
+  display: inline-flex;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Paths hub and category pages: the old hub section at max-w-6xl, with category sections, arc groups, and the browse
+   link. The path cards reuse the Learn home card rules. */
+
+.paths-page > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.paths-intro {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-category {
+  margin-top: 2.5rem;
+}
+
+.paths-category > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.paths-strapline {
+  margin: 0.25rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-category .arc-group + .arc-group {
+  margin-top: 1.5rem;
+}
+
+.paths-category .arc-group > h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.paths-category .card-grid {
+  margin-top: 1rem;
+}
+
+.paths-browse {
+  display: inline-flex;
+  margin-top: 2.5rem;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+.paths-browse:hover {
+  color: inherit;
+}
+
+/* Arc landing: one card per role, and for a single-role arc the inline preview of its first phase (the old
+   syllabus-preview.tsx). */
+.arc-roles .card-grid {
+  margin-top: 2rem;
+}
+
+.syllabus-preview {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.syllabus-label {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+.syllabus-preview ol {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syllabus-preview ol li {
+  display: inline;
+}
+
+.syllabus-preview ol li + li::before {
+  content: " · ";
+}
+
+.syllabus-position {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Path landing: the old path-landing.tsx column (max-w-3xl) with its title, description, goal, and syllabus nav. Core
+   phases list their courses; optional extensions stay closed until opened. */
+.path-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.path-page > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.path-lead {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.path-goal {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-body {
+  margin-top: 2rem;
+  color: var(--ayk-fg);
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+
+.path-body > :first-child {
+  margin-top: 0;
+}
+
+.path-body p {
+  margin: 1rem 0;
+}
+
+.path-start {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 10rem;
+  margin-top: 2rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.path-progress {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+}
+
+.path-start-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.path-core-heading,
+.path-extensions-heading {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.path-extensions-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-timeline {
+  position: relative;
+}
+
+.path-spine {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.75rem;
+  width: 1px;
+  background: var(--ayk-border);
+}
+
+.path-phase {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-left: 2rem;
+}
+
+.path-node {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  box-sizing: border-box;
+  border: 2px solid var(--ayk-primary);
+  border-radius: 9999px;
+  background: var(--ayk-bg);
+}
+
+.path-phase > h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.75rem;
+}
+
+.path-phase-progress {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-rows {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.path-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.path-position {
+  font-variant-numeric: tabular-nums;
+  color: var(--ayk-muted-fg);
+}
+
+.path-row-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.path-row-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.path-status {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-extension {
+  margin-top: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.path-extension > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  cursor: pointer;
+}
+
+.path-extension > summary h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.path-extension-count {
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Tools index (P6-Pages): the old tools page, apps/ayokoding-www/src/app/[locale]/tools/page.tsx. Its wrapper is
+ * mx-auto max-w-6xl space-y-4 px-4 py-6, its heading text-2xl font-bold tracking-tight, and each tool a link (text-primary
+ * underline) with a text-sm muted description beneath it, in a space-y-2 list. */
+.tools-index {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.tools-index h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.tools-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools-index li + li {
+  margin-top: 0.5rem;
+}
+
+.tools-index a {
+  color: var(--ayk-primary);
+  text-decoration: underline;
+}
+
+.tools-index p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Browse page (P6-Pages): the old browse index, features/content/shell/browse-index.tsx, in the content frame. Its
+ * column is px-6 py-8 (lg:px-8), its heading text-4xl font-extrabold tracking-tight with mb-2, and its description
+ * mb-8 in the muted colour. The cards are the old SectionCard: a Card (rounded-xl, border, bg-card, py-6, shadow-sm)
+ * with a CardHeader (px-6, gap-2) holding a text-lg semibold title and a text-sm muted description. */
+.browse-body {
+  min-width: 0;
+  flex: 1 1 0%;
+  box-sizing: border-box;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .browse-body {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.browse-body h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.browse-body > p {
+  margin: 0 0 2rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The entry-page card grid (browse, and the landing's section cards). Scoped so the section pages' card lists keep
+ * their own rules. */
+.entry-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .entry-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .entry-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.entry-cards > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.entry-cards .card,
+.landing-path-grid .card {
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem 0;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.entry-cards .card:hover,
+.landing-path-grid .card:hover {
+  background: var(--ayk-accent);
+}
+
+.entry-cards .card:focus-visible,
+.landing-path-grid .card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ayk-ring);
+}
+
+.entry-cards .card-title,
+.landing-path-grid .card-title {
+  display: block;
+  padding: 0 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.entry-cards .card-description,
+.landing-path-grid .card-description {
+  display: block;
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Not-found page (P6-Pages): the old (content) not-found page, app/[locale]/(content)/not-found.tsx, inside the content
+ * frame. Its column is flex-1 with px-4 py-16, its children are centred, the heading is text-2xl font-bold with mb-4,
+ * the sentence is mb-6 in the muted colour, and the action is a default Button (h-9, px-4, rounded-md, text-sm). The
+ * second link is the usable navigation the not-found contract keeps. */
+.not-found-body {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4rem 1rem;
+}
+
+.not-found-body h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.not-found-body > p {
+  margin: 0 0 1.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+.not-found-body nav[data-usable-nav] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.not-found-body nav[data-usable-nav] a:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.not-found-body nav[data-usable-nav] a:nth-child(2) {
+  font-size: 0.875rem;
+  color: var(--ayk-primary);
+  text-decoration: underline;
+}
+
+/* Landing (P6-Pages): the old landing, features/app-shell/shell/landing.tsx, with its Hero (px-6 pt-12 pb-10, lg:px-8
+ * lg:pt-16; h1 text-4xl, sm:text-5xl, lg:text-6xl; intro text-lg), the hero's PathCard grid (one column, two from md),
+ * the Explore section cards (px-6 py-4, a text-2xl heading), and the ToolsTeaser (px-6 py-10, a bordered primary-wash
+ * card that sets its CTA beside the copy from sm). The inner column is mx-auto max-w-6xl. */
+.landing-inner {
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+.landing-hero {
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-hero {
+    padding-top: 4rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-hero h1 {
+  max-width: 48rem;
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 40rem) {
+  .landing-hero h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .landing-hero h1 {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.landing-intro {
+  max-width: 42rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-paths {
+  margin-top: 2rem;
+}
+
+.landing-paths h2 {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-path-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .landing-path-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.landing-path-grid > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.landing-path-grid .card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.landing-path-grid .card-badge {
+  justify-self: start;
+  margin-left: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-muted);
+  color: var(--ayk-fg);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.landing-path-grid .card-action {
+  justify-self: start;
+  margin: 0.5rem 0 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--ayk-primary);
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.landing-links a {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.landing-link-learn {
+  color: var(--hue-honey-ink);
+}
+
+.landing-link-skills {
+  color: var(--hue-sky-ink);
+}
+
+.landing-link-browse {
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-link-browse:hover {
+  color: var(--ayk-fg);
+}
+
+.landing-explore {
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-explore {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-explore h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.landing-teaser {
+  padding: 2.5rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-teaser {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-teaser-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--ayk-primary) 15%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--ayk-primary) 5%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .landing-teaser-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.landing-teaser-kicker {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-primary);
+}
+
+.landing-teaser h2 {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.landing-teaser-desc {
+  max-width: 36rem;
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-teaser-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  padding: 0 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* AI benchmark (P6-Pages): the old page's header, finder, filters, tier map, lists, table, methodology, and sources.
+ * Tier colours follow the light chart-tier tokens of libs/web-ui-token/src/ayokoding.css. */
+.bench-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .bench-page {
+    padding-top: 1.5rem;
+  }
+}
+
+.bench-page h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.bench-page h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.bench-page h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.bench-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bench-subtitle,
+.bench-updated,
+.bench-independent {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-updated {
+  font-weight: 500;
+}
+
+.bench-muted {
+  color: var(--ayk-muted-fg);
+}
+
+.bench-jump {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#benchmark {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.bench-finder,
+.bench-filters,
+.bench-table-section,
+.bench-tiers,
+.bench-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bench-finder p,
+.bench-filters p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.bench-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.bench-controls select {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+}
+
+.bench-controls a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bench-finder-rows,
+.bench-tier-rows,
+.bench-method-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-finder-rows li,
+.bench-tier-rows li,
+.bench-disclosure-body li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ayk-border);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-name {
+  font-weight: 600;
+}
+
+.bench-vendor {
+  color: var(--ayk-muted-fg);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.bench-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bench-count {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-tier p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-tier-ultra {
+  border-left-color: oklch(50% 0.16 330);
+}
+.bench-tier-planning {
+  border-left-color: oklch(56% 0.1 200);
+}
+.bench-tier-execution {
+  border-left-color: oklch(60% 0.15 75);
+}
+.bench-tier-fast {
+  border-left-color: oklch(62% 0.02 60);
+}
+
+.bench-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.bench-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.bench-bar {
+  flex: 1;
+  min-width: 0;
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.bench-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.bench-fill-ultra {
+  background: oklch(50% 0.16 330);
+}
+.bench-fill-planning {
+  background: oklch(56% 0.1 200);
+}
+.bench-fill-execution {
+  background: oklch(60% 0.15 75);
+}
+.bench-fill-fast {
+  background: oklch(62% 0.02 60);
+}
+
+.bench-score,
+.bench-price {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-price {
+  margin: 0.125rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-empty,
+.bench-empty-tier {
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--ayk-border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.bench-disclosure {
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-disclosure > summary {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.bench-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--ayk-border);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.bench-disclosure-body p {
+  margin: 0;
+}
+
+.bench-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+}
+
+.bench-table-section table,
+.calc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.bench-table-section caption,
+.calc-table caption {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-table-section th,
+.bench-table-section td,
+.calc-table th,
+.calc-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+.bench-table-section thead th,
+.calc-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.bench-note {
+  max-width: 16rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  white-space: normal;
+}
+
+.bench-sources ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.bench-sources a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Calculator: cost-of-living table and mobile city cards. */
+.calc-cost-legend {
+  margin: 0.25rem 0;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-cost-desktop {
+  display: none;
+  overflow-x: auto;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+}
+
+.calc-cost-cards {
+  display: block;
+}
+
+.calc-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  white-space: normal;
+}
+
+.calc-hue-sage {
+  color: oklch(40% 0.08 150);
+}
+
+.calc-hue-honey {
+  color: var(--hue-honey-ink);
+}
+
+.calc-hue-terracotta {
+  color: oklch(45% 0.14 35);
+}
+
+.calc-city-card {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.calc-city-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ayk-accent);
+}
+
+.calc-city-card-city {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.calc-city-card-body {
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.calc-city-card-body > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.125rem 0;
+  font-size: 0.875rem;
+}
+
+.calc-city-card-body dt {
+  color: var(--ayk-muted-fg);
+}
+
+.calc-city-card-body dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-city-card-subtotal,
+.calc-city-card-total {
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 0.375rem;
+}
+
+.calc-city-card-subtotal {
+  font-weight: 500;
+}
+
+.calc-city-card-total {
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .calc-cost-desktop {
+    display: block;
+  }
+
+  .calc-cost-cards {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .calc-col-detail {
+    display: none;
+  }
+}
+
+/* Calculator: savings tab. */
+.calc-savings-note {
+  margin: 0.5rem 0;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-savings-empty {
+  margin: 1rem 0;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-muted, oklch(94% 0 0));
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-negative {
+  color: oklch(50% 0.18 25);
+}
+
+.calc-sub-national {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+}
+
+/* Calculator: minimum-role tab. */
+.calc-minrole-empty {
+  margin: 1rem 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-divider {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-dimmed {
+  opacity: 0.5;
+}
+
+.calc-min-marker {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.calc-confidence {
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-money-local {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Calculator: city detail. */
+.calc-detail {
+  max-width: 36rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.calc-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--ayk-accent);
+}
+
+.calc-detail-title h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.calc-detail-title a {
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.calc-detail-section {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--ayk-border);
+}
+
+.calc-detail-section h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.calc-detail-section dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.125rem 0;
+  font-size: 0.875rem;
+}
+
+.calc-detail-section dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-detail-subtotal {
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 0.375rem;
+  font-weight: 500;
+}
+
+.calc-detail-total {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Calculator: shared filter layout. */
+.calc-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.calc-filter-group > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 10rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 }

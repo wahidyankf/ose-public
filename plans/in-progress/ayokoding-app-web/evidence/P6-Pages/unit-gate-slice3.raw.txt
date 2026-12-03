@@ -1,0 +1,71 @@
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	2.929s	coverage: 11.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	2.208s	coverage: 6.5% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	2.551s	coverage: 8.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	1.383s	coverage: 2.1% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	4.309s	coverage: 14.3% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	5.699s	coverage: 21.8% of statements in ./internal/..., ./cmd/...
+	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata		coverage: 0.0% of statements
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	14.884s	coverage: 67.0% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	3.052s	coverage: 9.3% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	1.886s	coverage: 1.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	17.819s	coverage: 68.5% of statements in ./internal/..., ./cmd/...
+unit coverage total 99.2% (minimum 99%)
+GATE_EXIT=0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:65:		BuildCostTable			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:78:		optionKey			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:86:		costCopy			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:97:		costRow				100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:152:	usdRate				100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:162:	healthcareHue			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:174:	healthcareLabel			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/cost_table.go:185:	formatRaw			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:71:		ResolveFragmentBaseline		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:140:		BuildFragment			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:229:		DecodeFragment			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:242:		tabOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:247:		regionOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:257:		countOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:266:		valueOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:276:		localizedName			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:289:		CountryOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:314:		cityOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:324:		RoleOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:333:		orID				100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:341:		CurrencyOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/page_copy.go:118:		calcCopy			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/savings_table.go:50:	BuildSavingsTable		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/savings_table.go:74:	savingsRowView			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/savings_table.go:106:	savingsCopy			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:74:				NewServer			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:132:				Handler				100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:159:				handleAsset			86.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:193:				handleVendor			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:216:				handleFavicon			75.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:253:				markLabel			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:267:				baseShell			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:296:				render				100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:310:				handleLearnHome			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:346:				unsafeRequestPath		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:355:				requestLocale			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:365:				handleTree			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:438:				neighbors			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:463:				levelNeighbors			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:485:				levelParent			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:495:				lessonSequence			96.2%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:530:				indexOfPage			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:539:				handleCourse			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:592:				handleCatalog			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:632:				handlePathsHub			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:660:				handlePathOrCategory		97.1%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:728:				handleSearch			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:756:				handleBenchmark			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:772:				firstQueryValue			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:782:				handleBenchmarkFragment		88.9%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:799:				pagePushURL			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:809:				handleCalculator		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:827:				handleCalculatorFragment	91.7%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:844:				notFound			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:864:				unavailable			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web/server.go:874:				serverError			100.0%
+total:													(statements)			99.2%
+EXIT=0

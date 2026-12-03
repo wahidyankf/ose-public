@@ -1,0 +1,121 @@
+NAVPROBE {
+ "navH": 89,
+ "navPad": "24px",
+ "rows": [
+  {
+   "tag": "A",
+   "cls": "lesson-nav-prev",
+   "h": 44,
+   "w": 157.3125,
+   "lh": "20px",
+   "fs": "14px",
+   "pad": "0px/0px",
+   "bs": "border-box"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "lesson-nav-toggle",
+   "h": 44,
+   "w": 151.234375,
+   "lh": "28px",
+   "fs": "14px",
+   "pad": "0px/0px",
+   "bs": "border-box"
+  },
+  {
+   "tag": "A",
+   "cls": "lesson-nav-primary",
+   "h": 64,
+   "w": 225.125,
+   "lh": "20px",
+   "fs": "14px",
+   "pad": "8px/8px",
+   "bs": "border-box"
+  },
+  {
+   "tag": "P",
+   "cls": "ayk-sr-only",
+   "h": 1,
+   "w": 1,
+   "lh": "28px",
+   "fs": "16px",
+   "pad": "0px/0px",
+   "bs": "content-box"
+  }
+ ],
+ "subs": [
+  {
+   "cls": "",
+   "h": 16,
+   "lh": "16px"
+  },
+  {
+   "cls": "",
+   "h": 20,
+   "lh": "20px"
+  },
+  {
+   "cls": "lesson-nav-primary-title",
+   "h": 24,
+   "lh": "24px"
+  },
+  {
+   "cls": "lesson-nav-primary-sub",
+   "h": 16,
+   "lh": "16px"
+  }
+ ]
+}
+  ✓  1 [specs-chromium] › tests/e2e/zz-nav-probe.spec.ts:4:5 › zz nav probe (130ms)
+NAVPROBE {
+ "navH": 89,
+ "navPad": "24px",
+ "rows": [
+  {
+   "tag": "A",
+   "cls": "lesson-nav-prev",
+   "h": 44,
+   "w": 157.3000030517578,
+   "lh": "20px",
+   "fs": "14px",
+   "pad": "0px/0px",
+   "bs": "border-box"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "lesson-nav-toggle",
+   "h": 44,
+   "w": 151.23333740234375,
+   "lh": "28px",
+   "fs": "14px",
+   "pad": "0px/0px",
+   "bs": "border-box"
+  },
+  {
+   "tag": "A",
+   "cls": "lesson-nav-primary",
+   "h": 64,
+   "w": 225.13333129882812,
+   "lh": "20px",
+   "fs": "14px",
+   "pad": "8px/8px",
+   "bs": "border-box"
+  },
+  {
+   "tag": "P",
+   "cls": "ayk-sr-only",
+   "h": 1,
+   "w": 1,
+   "lh": "28px",
+   "fs": "16px",
+   "pad": "0px/0px",
+   "bs": "content-box"
+  }
+ ],
+ "subs": [
+  {
+   "cls": "",
+   "h": 16,
+   "lh": "16px"
+  },
+EXIT=0

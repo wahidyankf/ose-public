@@ -1,0 +1,15 @@
+# Gate condition (b): old app untouched since the amendment baseline 71c7ae840
+# base: 71c7ae840 (tech-docs/001 Amendment baseline); head: HEAD (2903d3b89)
+
+$ /usr/bin/git -C <worktree> cat-file -t 71c7ae840
+commit
+exit=0
+
+$ /usr/bin/git -C <worktree> diff --stat 71c7ae840 HEAD -- apps/ayokoding-www ':(exclude)apps/ayokoding-www/content'
+exit=0  (output above is empty: no code change)
+
+$ /usr/bin/git -C <worktree> diff --stat 71c7ae840 HEAD -- apps/ayokoding-www/content
+exit=0  (output above is empty: no content change either)
+
+$ /usr/bin/git -C <worktree> log --oneline 71c7ae840..HEAD -- apps/ayokoding-www
+exit=0  (output above is empty: no commit touched the old app)

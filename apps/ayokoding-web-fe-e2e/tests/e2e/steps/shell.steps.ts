@@ -37,8 +37,8 @@ Then("the header, footer, and primary controls use that language", async ({ page
   const courses = locale === "id" ? "Kursus" : "Courses";
   await expect(page.locator('[data-shell="header"]')).toBeVisible();
   await expect(page.locator('[data-shell="footer"]')).toBeVisible();
-  await expect(page.locator('nav[aria-label="primary"]')).toContainText(home);
-  await expect(page.locator('nav[aria-label="primary"]')).toContainText(courses);
+  await expect(page.locator('nav[aria-label="Primary"]')).toContainText(home);
+  await expect(page.locator('nav[aria-label="Primary"]')).toContainText(courses);
 });
 
 Given("a reader is on a page with a translation in the other supported locale", async ({ page }) => {
@@ -109,7 +109,18 @@ Then("the navigation uses the layout intended for that viewport", async ({ page 
   await expect(page.locator('[data-shell="header"]')).toBeVisible();
 });
 
+// The closed panel and its overlay are rendered with the hidden attribute, and at the phone width the page shows neither.
+Then("the mobile navigation panel and its overlay are closed", async ({ page }) => {
+  await expect(page.locator("#mobile-nav[hidden]")).toHaveCount(1);
+  await expect(page.locator("#mobile-nav")).toBeHidden();
+  await expect(page.locator("[data-nav-overlay][hidden]")).toHaveCount(1);
+  await expect(page.locator("[data-nav-overlay]")).toBeHidden();
+});
+
+// The mobile panel and its opener exist only at phone widths (the desktop layout hides both), so the reader's
+// precondition is a phone viewport. The scenario text does not change.
 Given("a reader has opened the mobile navigation panel", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
   await gotoPage(page, "/en");
   await page.evaluate(() => {
     document.querySelector("#mobile-nav")?.removeAttribute("hidden");

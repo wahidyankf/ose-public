@@ -7,5 +7,5 @@
 
 ## Contents
 
-- [Parity tools](./parity-tools.feature) — the URL inventory command and the gap report command.
-  Each scenario is bound at Unit, Integration, and E2E level.
+- [Parity tools](./parity-tools.feature) — the URL inventory command, the gap report command, and the pixel diff
+  command that compares two screenshots. Each scenario is bound at Unit, Integration, and E2E level.

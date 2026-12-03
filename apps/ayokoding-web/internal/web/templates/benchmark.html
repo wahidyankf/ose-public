@@ -5,9 +5,57 @@
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
-      <h1>{{if eq .Shell.Lang "id"}}Benchmark AI{{else}}AI Benchmark{{end}}</h1>
-      <div id="benchmark" data-tool="benchmark">{{template "benchmark-fragment" .Fragment}}</div>
+    <main id="main" tabindex="-1" class="bench-page">
+      <header class="bench-header">
+        <h1>{{.Page.Title}}</h1>
+        <p class="bench-subtitle">{{.Page.Subtitle}}</p>
+        <p class="bench-updated">
+          {{.Page.LastUpdatedLabel}}: <time datetime="{{.Page.LastUpdatedISO}}">{{.Page.LastUpdated}}</time>
+        </p>
+        <p class="bench-independent">
+          {{.Page.IndependentOnly}} <a href="#ai-bench-methodology" class="bench-jump">{{.Page.JumpLabel}}</a>
+        </p>
+      </header>
+      <div id="benchmark" data-tool="benchmark">{{template "benchmark-fragment" .Page.Fragment}}</div>
+      <details id="ai-bench-methodology" class="bench-disclosure" data-testid="ai-bench-methodology">
+        <summary><h2>{{.Page.Method.Heading}}</h2></summary>
+        <div class="bench-disclosure-body">
+          <p>{{.Page.Method.Intro}}</p>
+          <ul class="bench-method-list">
+            {{range .Page.Method.Benchmarks}}
+            <li>
+              <span class="bench-name">{{.Name}}</span> — {{.Line}}. {{.Description}}
+              <div class="bench-muted">{{.OrderIntro}} {{.OrderNames}}</div>
+            </li>
+            {{end}}
+          </ul>
+          <p>{{.Page.Method.Roster}}</p>
+          <p>{{.Page.Method.NoAverage}}</p>
+          <p>{{.Page.Method.Price}}</p>
+          <p>{{.Page.Method.CostPerTask}}</p>
+          <p>{{.Page.Method.Caveat}}</p>
+          <p>{{.Page.Method.Excluded}}</p>
+        </div>
+      </details>
+      <section class="bench-sources" aria-labelledby="ai-bench-sources-heading">
+        <h2 id="ai-bench-sources-heading">{{.Page.Sources.Heading}}</h2>
+        <h3>{{.Page.Sources.BenchmarksHeading}}</h3>
+        <ul>
+          {{range .Page.Sources.Operators}}
+          <li>
+            <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a> — {{.Checked}}{{if .Updated}};
+            {{.Updated}}{{end}}; {{.Cited}}
+          </li>
+          {{end}}
+        </ul>
+        <p class="bench-muted">{{.Page.Sources.Citation}}</p>
+        <h3>{{.Page.Sources.PricesHeading}}</h3>
+        <ul>
+          {{range .Page.Sources.Prices}}
+          <li><a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a> — {{.Checked}}</li>
+          {{end}}
+        </ul>
+      </section>
     </main>
     {{template "footer" .Shell}}
   </body>

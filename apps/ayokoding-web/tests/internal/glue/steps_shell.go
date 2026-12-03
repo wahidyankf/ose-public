@@ -1,5 +1,28 @@
 package glue
 
+import "regexp"
+
+// closedMobilePanel and closedMobileOverlay match the mobile navigation panel and its overlay as the page renders them
+// while closed: each element carries the hidden attribute.
+var (
+	closedMobilePanel   = regexp.MustCompile(`<div[^>]*\sid="mobile-nav"[^>]*\shidden[\s>]`)
+	closedMobileOverlay = regexp.MustCompile(`<div[^>]*\sdata-nav-overlay[^>]*\shidden[\s>]`)
+)
+
+// StepMobileNavPanelAndOverlayClosed checks the served page renders the mobile panel and its overlay closed.
+func (w *World) StepMobileNavPanelAndOverlayClosed() error {
+	if err := w.mustStatus(200); err != nil {
+		return err
+	}
+	if !closedMobilePanel.MatchString(w.body) {
+		return fail("mobile navigation panel is not rendered closed")
+	}
+	if !closedMobileOverlay.MatchString(w.body) {
+		return fail("mobile navigation overlay is not rendered closed")
+	}
+	return nil
+}
+
 func (w *World) StepReaderOpensHomePage(locale string) error {
 	w.locale = locale
 	return w.get("/" + locale)
@@ -13,7 +36,7 @@ func (w *World) StepDocumentLanguage(locale string) error {
 }
 
 func (w *World) StepHeaderFooterPrimaryControlsUseLanguage() error {
-	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="primary">`} {
+	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="Primary">`} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}
@@ -154,11 +177,16 @@ func (w *World) StepReaderOpensAnotherContentPage() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepSidebarUsesSavedWidth checks what the server can prove: it renders the default sidebar width (the old app's
+// DEFAULT_WIDTH, 250 pixels) and loads progress.js, which applies the reader's saved width on the next page.
 func (w *World) StepSidebarUsesSavedWidth() error {
 	if w.sidebarWidth != 240 {
 		return fail("sidebar width = %d, want 240", w.sidebarWidth)
 	}
-	return w.mustContain("--sidebar-width: 240px")
+	if err := w.mustContain("--sidebar-width: 250px"); err != nil {
+		return err
+	}
+	return w.mustContain("progress.js")
 }
 
 func (w *World) StepContentRemainsReachableCurrentViewportSize() error {

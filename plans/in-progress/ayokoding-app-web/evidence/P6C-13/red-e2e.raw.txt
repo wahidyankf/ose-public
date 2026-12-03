@@ -1,0 +1,998 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 18 tests using 1 worker
+
+  ✘   1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text (6.1s)
+  ✘   2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text (5.5s)
+  ✘   3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt (5.9s)
+  ✘   4 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt (5.5s)
+  ✘   5 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt (5.9s)
+  ✘   6 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt (5.5s)
+  ✘   7 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text (6.5s)
+  ✘   8 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text (6.1s)
+  ✘   9 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt (6.5s)
+  ✘  10 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt (6.1s)
+  ✘  11 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt (6.4s)
+  ✘  12 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt (6.1s)
+  ✘  13 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text (6.5s)
+  ✘  14 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text (5.9s)
+  ✘  15 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt (6.4s)
+  ✘  16 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt (5.9s)
+  ✘  17 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt (6.3s)
+  ✘  18 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt (5.9s)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text › Then the last-updated time element carries that instant in RFC 3339 UTC 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:105:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:15:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text › Then the last-updated time element carries that instant in RFC 3339 UTC 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:105:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:22:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt › Then the visible last-updated date is the calendar date in the reader's browser time zone 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:118:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:34:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt › Then the visible last-updated date is the calendar date in the reader's browser time zone 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:118:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:41:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt › Then the visible last-updated date is the UTC calendar date 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:112:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:52:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt › Then the visible last-updated date is the UTC calendar date 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:112:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:59:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text › Then the last-updated time element carries that instant in RFC 3339 UTC 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:105:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:15:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text › Then the last-updated time element carries that instant in RFC 3339 UTC 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:105:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:22:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt › Then the visible last-updated date is the calendar date in the reader's browser time zone 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:118:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:34:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt › Then the visible last-updated date is the calendar date in the reader's browser time zone 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:118:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:41:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt › Then the visible last-updated date is the UTC calendar date 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:112:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:52:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt › Then the visible last-updated date is the UTC calendar date 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:112:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:59:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text › Then the last-updated time element carries that instant in RFC 3339 UTC 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:105:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:15:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-webkit/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-f6d8b--shows-the-UTC-date-as-text-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text › Then the last-updated time element carries that instant in RFC 3339 UTC 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:105:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:22:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-webkit/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-6cfc8--shows-the-UTC-date-as-text-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt › Then the visible last-updated date is the calendar date in the reader's browser time zone 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:118:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:34:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-webkit/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-b7951--the-reader-s-own-time-zone-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt › Then the visible last-updated date is the calendar date in the reader's browser time zone 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:118:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:41:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-webkit/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-44f09--the-reader-s-own-time-zone-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt › Then the visible last-updated date is the UTC calendar date 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:112:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:52:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-webkit/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-f0279-a-reader-without-JavaScript-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt › Then the visible last-updated date is the UTC calendar date 
+
+    Error: the last-updated date has no client-zone hook (data-last-updated)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('time[data-last-updated]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the last-updated date has no client-zone hook (data-last-updated) with timeout 5000ms
+      - waiting for locator('time[data-last-updated]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at tests/e2e/steps/last-updated.steps.ts:60
+
+      58 | async function hookedTime(reader: Page) {
+      59 |   const time = reader.locator("time[data-last-updated]");
+    > 60 |   await expect(time, "the last-updated date has no client-zone hook (data-last-updated)").toHaveCount(1);
+         |                                                                                           ^
+      61 |   return time;
+      62 | }
+      63 |
+        at hookedTime (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:60:91)
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/last-updated.steps.ts:112:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:59:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-webkit/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a54ce-a-reader-without-JavaScript-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:12:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated lesson carries its UTC instant and shows the UTC date as text 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:19:9 › Last-updated date in the reader's time zone › A dated <page> carries its UTC instant and shows the UTC date as text › A dated section carries its UTC instant and shows the UTC date as text 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:30:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated lesson shows the calendar date of the reader's own time zone @integration-exempt 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:37:9 › Last-updated date in the reader's time zone › A dated <page> shows the calendar date of the reader's own time zone › A dated section shows the calendar date of the reader's own time zone @integration-exempt 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:48:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated lesson shows the UTC calendar date to a reader without JavaScript @integration-exempt 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/last-updated.feature.spec.js:55:9 › Last-updated date in the reader's time zone › A dated <page> shows the UTC calendar date to a reader without JavaScript › A dated section shows the UTC calendar date to a reader without JavaScript @integration-exempt 
+exit=1

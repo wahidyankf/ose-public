@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+FFPROBE {"ua":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36","scrollH":4132,"font":"ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se","header":{"top":0,"h":65,"w":375},"main":{"top":65,"h":3673,"w":375},"article":{"top":65,"h":3673,"w":375},"prose":{"top":197,"h":3332,"w":327},"pageNav":{"top":3629,"h":77,"w":327},"footer":{"top":3738,"h":394,"w":375},"footerNav":{"top":3779,"h":228,"w":343},"footerCols":[{"top":3779,"h":108,"w":156},{"top":3779,"h":108,"w":156},{"top":3919,"h":88,"w":156},{"top":3919,"h":88,"w":156}],"copy":{"top":4047,"h":45,"w":343}}
+  ✓  1 [specs-chromium] › tests/e2e/zz-firefox-probe.spec.ts:5:5 › zz firefox probe (593ms)
+FFPROBE {"ua":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20","scrollH":4104,"font":"ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se","header":{"top":0,"h":65,"w":375},"main":{"top":65,"h":3645,"w":375},"article":{"top":65,"h":3645,"w":375},"prose":{"top":197,"h":3304,"w":327},"pageNav":{"top":3601,"h":77,"w":327},"footer":{"top":3710,"h":394,"w":375},"footerNav":{"top":3751,"h":228,"w":343},"footerCols":[{"top":3751,"h":108,"w":156},{"top":3751,"h":108,"w":156},{"top":3891,"h":88,"w":156},{"top":3891,"h":88,"w":156}],"copy":{"top":4019,"h":45,"w":343}}
+  ✓  2 [specs-firefox] › tests/e2e/zz-firefox-probe.spec.ts:5:5 › zz firefox probe (1.2s)
+
+  2 passed (12.0s)
+FF_EXIT=0
+EXIT=0

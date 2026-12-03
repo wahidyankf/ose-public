@@ -1,0 +1,121 @@
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone › Then the fenced block scrolls internally without widening the document 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:363
+
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+      362 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 363 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      364 |   const scrolls = await page.evaluate(() =>
+      365 |     Array.from(document.querySelectorAll("[data-code-block] pre")).some((pre) => pre.scrollWidth > pre.clientWidth),
+      366 |   );
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:363:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:139:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 › Then the main content remains readable without horizontal document scrolling 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/shell.steps.ts:103
+
+      101 |   expect(bodyOf(page)).toContain('name="viewport"');
+      102 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 103 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      104 | });
+      105 |
+      106 | Then("the navigation uses the layout intended for that viewport", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:103:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:36:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 72
+    Received: 74
+
+      24 |
+      25 |   expect(bar.y - (breadcrumb.y + breadcrumb.height)).toBe(16);
+    > 26 |   expect(bar.height).toBe(72);
+         |                      ^
+      27 |   expect(storage.y - (bar.y + bar.height)).toBe(16);
+      28 |   expect(storage.height).toBe(20);
+      29 |   expect(updated.y - (prose.y + prose.height)).toBe(32);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-chrome.spec.ts:26:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 
+    [specs-chromium] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 
+    [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 
+    [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+  288 passed (4.0m)
+EXIT=0

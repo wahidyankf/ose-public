@@ -1,0 +1,3 @@
+[gate] commit-message failed
+[gate] commit-message reported a finding at commit-msg
+EXIT=1

@@ -137,6 +137,55 @@ describe("progress browser wiring", () => {
     expect(el("[data-course-count]").textContent).not.toBe("");
   });
 
+  it("fills the lesson context bar with the course-wide count and its meter", () => {
+    seedRecord(["accounting-foundations/learning", "other-course/overview"]);
+    render(
+      `<nav data-progress-slot="context-bar">` +
+        `<section data-course-progress data-course="accounting-foundations" data-total="2" ` +
+        `data-count-pattern="{done} of {total} pages done"><p data-course-count></p>` +
+        `<span><span data-course-fill style="width: 0%"></span></span></section></nav>`,
+    );
+    expect(el("[data-course-count]").textContent).toBe("1 of 2 pages done");
+    expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("50%");
+  });
+
+  it("marks the lesson complete from its primary action, as the old app does", () => {
+    render(
+      `<section data-progress-region>` +
+        `<a href="#" data-progress-control="lesson-primary" data-page="learn/hello-world">Mark complete</a>` +
+        `<p data-progress-status></p></section>`,
+    );
+    el<HTMLElement>("[data-progress-control='lesson-primary']").click();
+    expect(localStorage.getItem(PROGRESS_KEY)).toContain("learn/hello-world");
+  });
+
+  it("shows a course with no pages as an empty meter, and skips a count section without a meter", () => {
+    seedRecord([]);
+    render(
+      `<section data-course-progress data-course="accounting-foundations" data-total="0" ` +
+        `data-count-pattern="{done} of {total}"><p data-course-count></p>` +
+        `<span><span data-course-fill style="width: 50%"></span></span></section>` +
+        `<section data-course-progress data-total="2" data-count-pattern="{done} of {total}">` +
+        `<p data-course-count></p></section>`,
+    );
+    const [empty, plain] = Array.from(document.querySelectorAll<HTMLElement>("[data-course-progress]"));
+    expect(empty?.querySelector<HTMLElement>("[data-course-count]")?.textContent).toBe("0 of 0");
+    expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("0%");
+    expect(plain?.querySelector<HTMLElement>("[data-course-count]")?.textContent).toBe("0 of 2");
+  });
+
+  it("ignores a lesson primary action that names no valid page, with or without the attribute", () => {
+    render(
+      `<section data-progress-region>` +
+        `<a href="#" data-progress-control="lesson-primary" data-page="">Continue</a>` +
+        `<a href="#" data-progress-control="lesson-primary">Continue</a></section>`,
+    );
+    document.querySelectorAll<HTMLElement>("[data-progress-control='lesson-primary']").forEach((link) => {
+      expect(() => link.click()).not.toThrow();
+    });
+    expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
+  });
+
   it("gives tabbed content tab semantics with keyboard travel", () => {
     render(
       `<div data-tabs="Overview, Details"><div data-tab>A</div><div class="tab-panel">B</div></div>` +

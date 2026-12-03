@@ -1,0 +1,37 @@
+# C6 post-merge verification: P5-Discovery (PR #801)
+# read on 2026-11-30 with gh (read-only) and /usr/bin/git; no GitHub or git write was made
+
+$ gh pr view 801 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,baseRefName,mergedAt,mergeCommit
+number: 801
+state: MERGED
+title: feat(ayokoding-web): build the sitemap, robots, and feed from one site origin
+branch: ayokoding-web-p5-discovery -> main
+head (40-char): 4df3eadbbbc76545d62efa67aa062351b20b80c4
+merged at: 2026-11-29T06:54:31Z
+merge commit: afb10069579f04278a53a80324c39798ee57b4a0
+exit=0
+
+$ gh pr view 801 --json statusCheckRollup (conclusions)
+checks: 16; not SUCCESS: 0; Quality gate: SUCCESS
+exit=0
+
+$ gh pr view 801 --json body (section headings; cost/benefit, seam, proof, rollback wording)
+# P5-Discovery: site origin, sitemap, feed, robots, and canonical links (AC-18)
+## Summary
+## What changes
+## Decisions to review
+## Cost and benefit
+## Untitled sources
+## Evidence
+## Gates run, with exact commands
+## Commits
+## Process notes
+seam=0 proof=0 rollback_or_revert=0 cost_and_benefit=1
+
+$ /usr/bin/git show --stat --format= afb10069579f04278a53a80324c39798ee57b4a0 (merge commit diff summary)
+afb10069579f04278a53a80324c39798ee57b4a0 feat(ayokoding-web): build the sitemap, robots, and feed from one site origin (#801)
+ 81 files changed, 11004 insertions(+), 93 deletions(-)
+old-app paths changed by this merge (must be empty):
+exit=0
+
+Branch inventory: PR number and 40-character head SHA recorded in delivery.md Delivery Branch Inventory.

@@ -1,0 +1,726 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 300 tests using 1 worker
+
+  ✓    1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (771ms)
+  ✓    2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (120ms)
+  ✓    3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.3s)
+  ✓    4 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (231ms)
+  ✓    5 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (1.1s)
+  ✓    6 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (177ms)
+  ✓    7 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (243ms)
+  ✓    8 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (783ms)
+  ✓    9 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (1.1s)
+  ✓   10 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (723ms)
+  ✓   11 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (125ms)
+  ✓   12 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (240ms)
+  ✓   13 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (816ms)
+  ✓   14 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.3s)
+  ✓   15 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (1.5s)
+  ✓   16 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (1.1s)
+  ✓   17 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (896ms)
+  ✘   18 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (197ms)
+  ✘   19 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (846ms)
+  ✓   20 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (755ms)
+  ✓   21 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (100ms)
+  ✓   22 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (124ms)
+  ✓   23 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (101ms)
+  ✓   24 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (122ms)
+  ✓   25 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (93ms)
+  ✓   26 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (322ms)
+  ✓   27 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (268ms)
+  ✓   28 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (163ms)
+  ✓   29 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (137ms)
+  ✓   30 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (202ms)
+  ✓   31 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (245ms)
+  ✓   32 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (176ms)
+  ✓   33 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (142ms)
+  ✓   34 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (163ms)
+  ✓   35 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (177ms)
+  ✓   36 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (185ms)
+  ✓   37 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:6:7 › Independent local development › The web app serves its entry pages on port 3102 by default (8.4s)
+  ✓   38 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:11:7 › Independent local development › A prefixed port override changes only the rewrite listener (8.4s)
+  ✓   39 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:18:7 › Independent local development › An explicit port flag wins over the prefixed environment value (8.4s)
+  ✓   40 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:26:7 › Independent local development › A generic PORT variable does not retarget the rewrite (8.4s)
+  ✓   41 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:32:7 › Independent local development › An invalid port override fails before accepting requests (55ms)
+  ✓   42 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:39:7 › Independent local development › Browsing course pages leaves the content files unchanged (1.2s)
+  ✓   43 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:45:7 › Independent local development › AYOKODING_WEB_CONTENT_DIR and AYOKODING_WEB_MANIFESTS_DIR point the app at another corpus (291ms)
+  ✓   44 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:51:7 › Independent local development › An unreadable content directory stops startup before the listener opens (56ms)
+  ✓   45 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:60:9 › Independent local development › An invalid site origin stops startup with a message › Example #1 (56ms)
+  ✓   46 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:67:9 › Independent local development › An invalid site origin stops startup with a message › Example #2 (55ms)
+  ✓   47 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:74:9 › Independent local development › An invalid site origin stops startup with a message › Example #3 (56ms)
+  ✓   48 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:81:9 › Independent local development › An invalid site origin stops startup with a message › Example #4 (55ms)
+  ✓   49 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (56ms)
+  ✓   50 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:97:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #1 (54ms)
+  ✓   51 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:102:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #2 (56ms)
+  ✓   52 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:111:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #1 (261ms)
+  ✓   53 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:116:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #2 (262ms)
+  ✓   54 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus (90ms)
+  ✓   55 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:10:7 › Canonical routes and learning navigation › The sidebar marks the active page and opens its ancestors (131ms)
+  ✓   56 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:16:7 › Canonical routes and learning navigation › Breadcrumbs link to the section and course ancestors (151ms)
+  ✓   57 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:22:7 › Canonical routes and learning navigation › A lesson follows the selected path's sequence (180ms)
+  ✓   58 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:29:7 › Canonical routes and learning navigation › Browser back restores the previous content location (197ms)
+  ✓   59 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:38:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #1 (55ms)
+  ✓   60 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:43:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #2 (54ms)
+  ✓   61 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:6:7 › Parity tools for the old site's URL inventory › The URL inventory lists each page once, sorted, with no host (184ms)
+  ✓   62 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:13:7 › Parity tools for the old site's URL inventory › The gap report classifies each URL by its status and follows no redirect (184ms)
+  ✓   63 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:21:7 › Parity tools for the old site's URL inventory › The pixel diff reports the region of a visible change and ignores noise under the tolerance (611ms)
+  ✓   64 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:29:7 › Parity tools for the old site's URL inventory › A taller image is compared over the overlap and its extra height is reported as a region (320ms)
+  ✓   65 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:10:7 › Locale-scoped site search › The keyboard shortcut opens search with input focus (102ms)
+  ✓   66 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:16:7 › Locale-scoped site search › Results stay within the current locale (552ms)
+  ✓   67 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:23:7 › Locale-scoped site search › Empty search input does not display stale results (53ms)
+  ✓   68 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:30:7 › Locale-scoped site search › Choosing a result closes search and opens its destination (604ms)
+  ✓   69 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:37:7 › Locale-scoped site search › Search includes both interactive tools (53ms)
+  ✓   70 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:42:7 › Locale-scoped site search › Escape returns focus to the search opener (147ms)
+  ✓   71 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:49:7 › Locale-scoped site search › Search finds a page that exists only in the real corpus @real-corpus (54ms)
+  ✓   72 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (102ms)
+  ✓   73 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (113ms)
+  ✓   74 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (114ms)
+  ✘   75 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (141ms)
+  ✓   76 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (808ms)
+  ✓   77 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (182ms)
+  ✓   78 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (123ms)
+  ✓   79 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (209ms)
+  ✓   80 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (213ms)
+  ✓   81 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (142ms)
+  ✓   82 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:10:7 › AI model benchmark comparison › Benchmark figures and ordering match the published reference results (65ms)
+  ✓   83 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:16:7 › AI model benchmark comparison › A benchmark URL restores all supported filter state (98ms)
+  ✓   84 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:23:7 › AI model benchmark comparison › Invalid benchmark URL values fall back to the default filters (100ms)
+  ✓   85 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:30:7 › AI model benchmark comparison › Benchmark results show their sources, dates, notes, and methodology (88ms)
+  ✓   86 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:37:7 › AI model benchmark comparison › A benchmark filter with no matches shows an empty result (88ms)
+  ✓   87 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (64ms)
+  ✓   88 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (91ms)
+  ✓   89 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (52ms)
+  ✓   90 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (103ms)
+  ✓   91 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (115ms)
+  ✓   92 [specs-chromium] › tests/e2e/browser-progress.spec.ts:30:5 › completion survives a reload without uploading progress (455ms)
+  ✓   93 [specs-chromium] › tests/e2e/browser-progress.spec.ts:42:5 › the current v1 record remains readable (154ms)
+  ✓   94 [specs-chromium] › tests/e2e/browser-progress.spec.ts:56:5 › invalid saved progress recovers to an empty valid state (164ms)
+  ✓   95 [specs-chromium] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin (152ms)
+  ✘   96 [specs-chromium] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px (160ms)
+  ✓   97 [specs-chromium] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course (157ms)
+  ✓   98 [specs-chromium] › tests/e2e/playwright-owned-server.spec.ts:18:5 › Playwright starts its own Go server on port 3191 and never reuses a listener (1ms)
+  ✓   99 [specs-chromium] › tests/e2e/playwright-owned-server.spec.ts:24:5 › the owned server and the base URL name no development port (0ms)
+  ✓  100 [specs-chromium] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once (99ms)
+  ✓  101 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.2s)
+  ✓  102 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (230ms)
+  ✓  103 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.2s)
+  ✓  104 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (326ms)
+  ✓  105 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (919ms)
+  ✓  106 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (286ms)
+  ✓  107 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (367ms)
+  ✓  108 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (722ms)
+  ✓  109 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (945ms)
+  ✓  110 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (924ms)
+  ✓  111 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (846ms)
+  ✓  112 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (481ms)
+  ✓  113 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (680ms)
+  ✓  114 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.1s)
+  ✓  115 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (1.3s)
+  ✓  116 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (975ms)
+  ✓  117 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (754ms)
+  ✘  118 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (366ms)
+  ✘  119 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (1.3s)
+  ✓  120 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (1.2s)
+  ✓  121 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (190ms)
+  ✓  122 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (201ms)
+  ✓  123 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (197ms)
+  ✓  124 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (236ms)
+  ✓  125 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (192ms)
+  ✓  126 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (560ms)
+  ✓  127 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (531ms)
+  ✓  128 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (287ms)
+  ✓  129 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (685ms)
+  ✓  130 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (391ms)
+  ✓  131 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (487ms)
+  ✓  132 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (271ms)
+  ✓  133 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (308ms)
+  ✓  134 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (327ms)
+  ✓  135 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (422ms)
+  ✓  136 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (264ms)
+  ✓  137 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:6:7 › Independent local development › The web app serves its entry pages on port 3102 by default (8.4s)
+  ✓  138 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:11:7 › Independent local development › A prefixed port override changes only the rewrite listener (8.4s)
+  ✓  139 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:18:7 › Independent local development › An explicit port flag wins over the prefixed environment value (8.8s)
+  ✓  140 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:26:7 › Independent local development › A generic PORT variable does not retarget the rewrite (8.6s)
+  ✓  141 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:32:7 › Independent local development › An invalid port override fails before accepting requests (152ms)
+  ✓  142 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:39:7 › Independent local development › Browsing course pages leaves the content files unchanged (1.4s)
+  ✓  143 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:45:7 › Independent local development › AYOKODING_WEB_CONTENT_DIR and AYOKODING_WEB_MANIFESTS_DIR point the app at another corpus (349ms)
+  ✓  144 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:51:7 › Independent local development › An unreadable content directory stops startup before the listener opens (147ms)
+  ✓  145 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:60:9 › Independent local development › An invalid site origin stops startup with a message › Example #1 (147ms)
+  ✓  146 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:67:9 › Independent local development › An invalid site origin stops startup with a message › Example #2 (151ms)
+  ✓  147 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:74:9 › Independent local development › An invalid site origin stops startup with a message › Example #3 (145ms)
+  ✓  148 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:81:9 › Independent local development › An invalid site origin stops startup with a message › Example #4 (159ms)
+  ✓  149 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (530ms)
+  ✓  150 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:97:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #1 (159ms)
+  ✓  151 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:102:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #2 (151ms)
+  ✓  152 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:111:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #1 (354ms)
+  ✓  153 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:116:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #2 (344ms)
+  ✓  154 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus (185ms)
+  ✓  155 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:10:7 › Canonical routes and learning navigation › The sidebar marks the active page and opens its ancestors (228ms)
+  ✓  156 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:16:7 › Canonical routes and learning navigation › Breadcrumbs link to the section and course ancestors (237ms)
+  ✓  157 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:22:7 › Canonical routes and learning navigation › A lesson follows the selected path's sequence (287ms)
+  ✓  158 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:29:7 › Canonical routes and learning navigation › Browser back restores the previous content location (366ms)
+  ✓  159 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:38:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #1 (709ms)
+  ✓  160 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:43:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #2 (155ms)
+  ✓  161 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:6:7 › Parity tools for the old site's URL inventory › The URL inventory lists each page once, sorted, with no host (258ms)
+  ✓  162 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:13:7 › Parity tools for the old site's URL inventory › The gap report classifies each URL by its status and follows no redirect (263ms)
+  ✓  163 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:21:7 › Parity tools for the old site's URL inventory › The pixel diff reports the region of a visible change and ignores noise under the tolerance (978ms)
+  ✓  164 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:29:7 › Parity tools for the old site's URL inventory › A taller image is compared over the overlap and its extra height is reported as a region (1.1s)
+  ✓  165 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:10:7 › Locale-scoped site search › The keyboard shortcut opens search with input focus (219ms)
+  ✓  166 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:16:7 › Locale-scoped site search › Results stay within the current locale (476ms)
+  ✓  167 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:23:7 › Locale-scoped site search › Empty search input does not display stale results (150ms)
+  ✓  168 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:30:7 › Locale-scoped site search › Choosing a result closes search and opens its destination (596ms)
+  ✓  169 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:37:7 › Locale-scoped site search › Search includes both interactive tools (169ms)
+  ✓  170 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:42:7 › Locale-scoped site search › Escape returns focus to the search opener (227ms)
+  ✓  171 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:49:7 › Locale-scoped site search › Search finds a page that exists only in the real corpus @real-corpus (141ms)
+  ✓  172 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (190ms)
+  ✓  173 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (725ms)
+  ✓  174 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (249ms)
+  ✘  175 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (321ms)
+  ✓  176 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (1.3s)
+  ✓  177 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (293ms)
+  ✓  178 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (261ms)
+  ✓  179 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (430ms)
+  ✓  180 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (335ms)
+  ✓  181 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (260ms)
+  ✓  182 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:10:7 › AI model benchmark comparison › Benchmark figures and ordering match the published reference results (145ms)
+  ✓  183 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:16:7 › AI model benchmark comparison › A benchmark URL restores all supported filter state (176ms)
+  ✓  184 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:23:7 › AI model benchmark comparison › Invalid benchmark URL values fall back to the default filters (197ms)
+  ✓  185 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:30:7 › AI model benchmark comparison › Benchmark results show their sources, dates, notes, and methodology (677ms)
+  ✓  186 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:37:7 › AI model benchmark comparison › A benchmark filter with no matches shows an empty result (245ms)
+  ✓  187 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (166ms)
+  ✓  188 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (205ms)
+  ✓  189 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (148ms)
+  ✓  190 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (210ms)
+  ✓  191 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (218ms)
+  ✓  192 [specs-firefox] › tests/e2e/browser-progress.spec.ts:30:5 › completion survives a reload without uploading progress (1.2s)
+  ✓  193 [specs-firefox] › tests/e2e/browser-progress.spec.ts:42:5 › the current v1 record remains readable (291ms)
+  ✓  194 [specs-firefox] › tests/e2e/browser-progress.spec.ts:56:5 › invalid saved progress recovers to an empty valid state (292ms)
+  ✓  195 [specs-firefox] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin (275ms)
+  ✘  196 [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px (331ms)
+  ✓  197 [specs-firefox] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course (721ms)
+  ✓  198 [specs-firefox] › tests/e2e/playwright-owned-server.spec.ts:18:5 › Playwright starts its own Go server on port 3191 and never reuses a listener (0ms)
+  ✓  199 [specs-firefox] › tests/e2e/playwright-owned-server.spec.ts:24:5 › the owned server and the base URL name no development port (0ms)
+  ✓  200 [specs-firefox] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once (307ms)
+  ✓  201 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:10:7 › Shared learning content rendering › A section lists its pages by authored title and order (1.2s)
+  ✓  202 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:17:7 › Shared learning content rendering › A page with invalid metadata is not published (278ms)
+  ✓  203 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:24:7 › Shared learning content rendering › Authored tables render with the established article styling (1.3s)
+  ✓  204 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:32:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored task list renders with the established article styling (422ms)
+  ✓  205 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:38:9 › Shared learning content rendering › Authored <structure> renders with the established article styling › Authored raw details renders with the established article styling (1.4s)
+  ✓  206 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:46:7 › Shared learning content rendering › A page has one title heading and an ordered outline (355ms)
+  ✓  207 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:52:7 › Shared learning content rendering › The table of contents links to body headings (422ms)
+  ✓  208 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:60:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #1 (702ms)
+  ✓  209 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:66:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #2 (853ms)
+  ✓  210 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:72:9 › Shared learning content rendering › Supported shortcodes remain interactive content › Example #3 (678ms)
+  ✓  211 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:80:7 › Shared learning content rendering › A YouTube shortcode shows an embedded video (285ms)
+  ✓  212 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:86:7 › Shared learning content rendering › Relative Markdown links resolve from a section index (393ms)
+  ✓  213 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:93:7 › Shared learning content rendering › Copying a code block yields its exact source text (846ms)
+  ✓  214 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:99:7 › Shared learning content rendering › A code block shows its language label (1.4s)
+  ✓  215 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:107:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #1 (3.0s)
+  ✓  216 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:114:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #2 (1.3s)
+  ✓  217 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:121:9 › Shared learning content rendering › Math and diagrams render their authored meaning › Example #3 (781ms)
+  ✘  218 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone (360ms)
+  ✘  219 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone (1.0s)
+  ✓  220 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:10:7 › Course catalog and learning paths › The course catalog lists current courses by category (967ms)
+  ✓  221 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:17:7 › Course catalog and learning paths › An outline course is not presented as a completed lesson collection (233ms)
+  ✓  222 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:24:7 › Course catalog and learning paths › A path uses the current manifest's phase order (239ms)
+  ✓  223 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:31:7 › Course catalog and learning paths › A course page names each prerequisite with its title and link (237ms)
+  ✓  224 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:37:7 › Course catalog and learning paths › A path never places a prerequisite after its dependent course (282ms)
+  ✓  225 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:43:7 › Course catalog and learning paths › Invalid path context falls back to canonical course navigation (245ms)
+  ✓  226 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:10:7 › Browser learning progress › Completion survives a reload (458ms)
+  ✓  227 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:16:7 › Browser learning progress › Progress is never sent to the server (462ms)
+  ✓  228 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:22:7 › Browser learning progress › Progress saved on an earlier visit shows when the reader returns (328ms)
+  ✓  229 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:29:7 › Browser learning progress › Completion belongs to the course across its paths (288ms)
+  ✓  230 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:36:7 › Browser learning progress › A completion control can undo a completed page (393ms)
+  ✓  231 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:43:7 › Browser learning progress › Blocked storage keeps progress for the current visit (407ms)
+  ✓  232 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:51:7 › Browser learning progress › Corrupt saved progress is ignored and the reader can still read and complete pages (348ms)
+  ✓  233 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:58:7 › Browser learning progress › Confirming reset clears learning progress and keeps other site settings (336ms)
+  ✓  234 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:65:7 › Browser learning progress › Cancelling reset preserves progress and restores focus (306ms)
+  ✓  235 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:72:7 › Browser learning progress › Another tab receives completion changes (453ms)
+  ✓  236 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:78:7 › Browser learning progress › Progress saved at another site address is not imported (534ms)
+  ✓  237 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:6:7 › Independent local development › The web app serves its entry pages on port 3102 by default (8.5s)
+  ✓  238 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:11:7 › Independent local development › A prefixed port override changes only the rewrite listener (8.5s)
+  ✓  239 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:18:7 › Independent local development › An explicit port flag wins over the prefixed environment value (8.5s)
+  ✓  240 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:26:7 › Independent local development › A generic PORT variable does not retarget the rewrite (8.5s)
+  ✓  241 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:32:7 › Independent local development › An invalid port override fails before accepting requests (204ms)
+  ✓  242 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:39:7 › Independent local development › Browsing course pages leaves the content files unchanged (1.5s)
+  ✓  243 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:45:7 › Independent local development › AYOKODING_WEB_CONTENT_DIR and AYOKODING_WEB_MANIFESTS_DIR point the app at another corpus (402ms)
+  ✓  244 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:51:7 › Independent local development › An unreadable content directory stops startup before the listener opens (209ms)
+  ✓  245 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:60:9 › Independent local development › An invalid site origin stops startup with a message › Example #1 (215ms)
+  ✓  246 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:67:9 › Independent local development › An invalid site origin stops startup with a message › Example #2 (210ms)
+  ✓  247 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:74:9 › Independent local development › An invalid site origin stops startup with a message › Example #3 (202ms)
+  ✓  248 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:81:9 › Independent local development › An invalid site origin stops startup with a message › Example #4 (208ms)
+  ✓  249 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (212ms)
+  ✓  250 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:97:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #1 (206ms)
+  ✓  251 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:102:9 › Independent local development › An unknown flag or fixture value stops startup with a message › Example #2 (193ms)
+  ✓  252 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:111:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #1 (396ms)
+  ✓  253 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:116:9 › Independent local development › A fixture setting selects its canned corpus variant › Example #2 (394ms)
+  ✓  254 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature.spec.js:10:7 › Locale landing page › The locale landing page lists the sections and paths that exist @real-corpus (238ms)
+  ✓  255 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:10:7 › Canonical routes and learning navigation › The sidebar marks the active page and opens its ancestors (297ms)
+  ✓  256 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:16:7 › Canonical routes and learning navigation › Breadcrumbs link to the section and course ancestors (299ms)
+  ✓  257 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:22:7 › Canonical routes and learning navigation › A lesson follows the selected path's sequence (338ms)
+  ✓  258 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:29:7 › Canonical routes and learning navigation › Browser back restores the previous content location (376ms)
+  ✓  259 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:38:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #1 (180ms)
+  ✓  260 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature.spec.js:43:9 › Canonical routes and learning navigation › The learn home and learning paths hub pages list their entries in the selected locale › Example #2 (185ms)
+  ✓  261 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:6:7 › Parity tools for the old site's URL inventory › The URL inventory lists each page once, sorted, with no host (311ms)
+  ✓  262 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:13:7 › Parity tools for the old site's URL inventory › The gap report classifies each URL by its status and follows no redirect (316ms)
+  ✓  263 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:21:7 › Parity tools for the old site's URL inventory › The pixel diff reports the region of a visible change and ignores noise under the tolerance (1.1s)
+  ✓  264 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature.spec.js:29:7 › Parity tools for the old site's URL inventory › A taller image is compared over the overlap and its extra height is reported as a region (654ms)
+  ✓  265 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:10:7 › Locale-scoped site search › The keyboard shortcut opens search with input focus (297ms)
+  ✓  266 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:16:7 › Locale-scoped site search › Results stay within the current locale (563ms)
+  ✓  267 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:23:7 › Locale-scoped site search › Empty search input does not display stale results (201ms)
+  ✓  268 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:30:7 › Locale-scoped site search › Choosing a result closes search and opens its destination (593ms)
+  ✓  269 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:37:7 › Locale-scoped site search › Search includes both interactive tools (209ms)
+  ✓  270 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:42:7 › Locale-scoped site search › Escape returns focus to the search opener (265ms)
+  ✓  271 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/search/search.feature.spec.js:49:7 › Locale-scoped site search › Search finds a page that exists only in the real corpus @real-corpus (196ms)
+  ✓  272 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (246ms)
+  ✓  273 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (254ms)
+  ✓  274 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (262ms)
+  ✘  275 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (288ms)
+  ✓  276 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (1.1s)
+  ✓  277 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (313ms)
+  ✓  278 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (247ms)
+  ✓  279 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (326ms)
+  ✓  280 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (413ms)
+  ✓  281 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (284ms)
+  ✓  282 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:10:7 › AI model benchmark comparison › Benchmark figures and ordering match the published reference results (215ms)
+  ✓  283 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:16:7 › AI model benchmark comparison › A benchmark URL restores all supported filter state (237ms)
+  ✓  284 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:23:7 › AI model benchmark comparison › Invalid benchmark URL values fall back to the default filters (230ms)
+  ✓  285 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:30:7 › AI model benchmark comparison › Benchmark results show their sources, dates, notes, and methodology (226ms)
+  ✓  286 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature.spec.js:37:7 › AI model benchmark comparison › A benchmark filter with no matches shows an empty result (224ms)
+  ✓  287 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (209ms)
+  ✓  288 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (243ms)
+  ✓  289 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (205ms)
+  ✓  290 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (246ms)
+  ✓  291 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (264ms)
+  ✓  292 [specs-webkit] › tests/e2e/browser-progress.spec.ts:30:5 › completion survives a reload without uploading progress (731ms)
+  ✓  293 [specs-webkit] › tests/e2e/browser-progress.spec.ts:42:5 › the current v1 record remains readable (321ms)
+  ✓  294 [specs-webkit] › tests/e2e/browser-progress.spec.ts:56:5 › invalid saved progress recovers to an empty valid state (293ms)
+  ✓  295 [specs-webkit] › tests/e2e/lesson-breadcrumb.spec.ts:7:5 › the lesson breadcrumb is one 20px row with no list margin (321ms)
+  ✘  296 [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px (356ms)
+  ✓  297 [specs-webkit] › tests/e2e/lesson-sequence.spec.ts:9:5 › a drilling lesson links to the previous lesson of the course (429ms)
+  ✓  298 [specs-webkit] › tests/e2e/playwright-owned-server.spec.ts:18:5 › Playwright starts its own Go server on port 3191 and never reuses a listener (0ms)
+  ✓  299 [specs-webkit] › tests/e2e/playwright-owned-server.spec.ts:24:5 › the owned server and the base URL name no development port (0ms)
+  ✓  300 [specs-webkit] › tests/e2e/section-children.spec.ts:8:5 › a section whose body links its children shows each child once (243ms)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone › Then inline code wraps within the article 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:358
+
+      356 | Then("inline code wraps within the article", async ({ page }) => {
+      357 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 358 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      359 | });
+      360 |
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:358:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:133:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone › Then the fenced block scrolls internally without widening the document 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:363
+
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+      362 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 363 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      364 |   const scrolls = await page.evaluate(() =>
+      365 |     Array.from(document.querySelectorAll("[data-code-block] pre")).some((pre) => pre.scrollWidth > pre.clientWidth),
+      366 |   );
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:363:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:139:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 › Then the main content remains readable without horizontal document scrolling 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/shell.steps.ts:103
+
+      101 |   expect(bodyOf(page)).toContain('name="viewport"');
+      102 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 103 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      104 | });
+      105 |
+      106 | Then("the navigation uses the layout intended for that viewport", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:103:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:36:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [specs-chromium] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 72
+    Received: 74
+
+      24 |
+      25 |   expect(bar.y - (breadcrumb.y + breadcrumb.height)).toBe(16);
+    > 26 |   expect(bar.height).toBe(72);
+         |                      ^
+      27 |   expect(storage.y - (bar.y + bar.height)).toBe(16);
+      28 |   expect(storage.height).toBe(20);
+      29 |   expect(updated.y - (prose.y + prose.height)).toBe(32);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-chrome.spec.ts:26:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone › Then inline code wraps within the article 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:358
+
+      356 | Then("inline code wraps within the article", async ({ page }) => {
+      357 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 358 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      359 | });
+      360 |
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:358:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:133:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone › Then the fenced block scrolls internally without widening the document 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:363
+
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+      362 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 363 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      364 |   const scrolls = await page.evaluate(() =>
+      365 |     Array.from(document.querySelectorAll("[data-code-block] pre")).some((pre) => pre.scrollWidth > pre.clientWidth),
+      366 |   );
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:363:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:139:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 › Then the main content remains readable without horizontal document scrolling 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/shell.steps.ts:103
+
+      101 |   expect(bodyOf(page)).toContain('name="viewport"');
+      102 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 103 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      104 | });
+      105 |
+      106 | Then("the navigation uses the layout intended for that viewport", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:103:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:36:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 72
+    Received: 74
+
+      24 |
+      25 |   expect(bar.y - (breadcrumb.y + breadcrumb.height)).toBe(16);
+    > 26 |   expect(bar.height).toBe(72);
+         |                      ^
+      27 |   expect(storage.y - (bar.y + bar.height)).toBe(16);
+      28 |   expect(storage.height).toBe(20);
+      29 |   expect(updated.y - (prose.y + prose.height)).toBe(32);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-chrome.spec.ts:26:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone › Then inline code wraps within the article 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:358
+
+      356 | Then("inline code wraps within the article", async ({ page }) => {
+      357 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 358 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      359 | });
+      360 |
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:358:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:133:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-a2ed8-thin-the-article-on-a-phone-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone › Then the fenced block scrolls internally without widening the document 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/content.steps.ts:363
+
+      361 | Then("the fenced block scrolls internally without widening the document", async ({ page }) => {
+      362 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 363 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      364 |   const scrolls = await page.evaluate(() =>
+      365 |     Array.from(document.querySelectorAll("[data-code-block] pre")).some((pre) => pre.scrollWidth > pre.clientWidth),
+      366 |   );
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:363:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:139:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-1790b-side-the-article-on-a-phone-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 › Then the main content remains readable without horizontal document scrolling 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    10
+
+       at tests/e2e/steps/shell.steps.ts:103
+
+      101 |   expect(bodyOf(page)).toContain('name="viewport"');
+      102 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    > 103 |   expect(overflow).toBeLessThanOrEqual(0);
+          |                    ^
+      104 | });
+      105 |
+      106 | Then("the navigation uses the layout intended for that viewport", async ({ page }) => {
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts:103:20)
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:16)
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:36:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-d6b7d-document-overflow-Example-1-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 72
+    Received: 74
+
+      24 |
+      25 |   expect(bar.y - (breadcrumb.y + breadcrumb.height)).toBe(16);
+    > 26 |   expect(bar.height).toBe(72);
+         |                      ^
+      27 |   expect(storage.y - (bar.y + bar.height)).toBe(16);
+      28 |   expect(storage.height).toBe(20);
+      29 |   expect(updated.y - (prose.y + prose.height)).toBe(32);
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/lesson-chrome.spec.ts:26:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/lesson-chrome-the-lesson-c-08c28-sizes-and-spacing-at-1280px-specs-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 
+    [specs-chromium] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 
+    [specs-firefox] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:130:7 › Shared learning content rendering › Inline code wraps within the article on a phone 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:136:7 › Shared learning content rendering › A wide code block scrolls inside the article on a phone 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 
+    [specs-webkit] › tests/e2e/lesson-chrome.spec.ts:10:5 › the lesson chrome keeps the old app's element sizes and spacing at 1280px 
+  288 passed (4.0m)
+EXIT=0

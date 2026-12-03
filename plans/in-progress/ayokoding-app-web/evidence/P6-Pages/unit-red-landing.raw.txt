@@ -1,0 +1,7 @@
+=== RUN   TestLandingPathCardsShowTheArcTitleCourseCountAndStart
+    entrypages_test.go:255: body misses "Fundamentally strong"
+--- FAIL: TestLandingPathCardsShowTheArcTitleCourseCountAndStart (0.02s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.325s
+FAIL
+EXIT=1

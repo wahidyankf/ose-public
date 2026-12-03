@@ -1,0 +1,2 @@
+binary: apps/ayokoding-web/dist/ayokoding-web (default configuration, no flags)
+readiness GET http://127.0.0.1:3102/en: yes (last code 200)

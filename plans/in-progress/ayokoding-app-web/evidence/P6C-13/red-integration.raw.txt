@@ -1,0 +1,6 @@
+--- FAIL: TestDefaultStartEmitsTheLastUpdatedUTCInstant (8.87s)
+    last_updated_test.go:60: GET /en/learn/courses/just-enough-python/learning/beginner: the last-updated date has no client-zone hook; its <time> must carry data-last-updated
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	9.191s
+FAIL
+exit=1

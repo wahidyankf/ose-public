@@ -155,3 +155,33 @@ func TestSearchFragmentFirstValueWins(t *testing.T) {
 		t.Fatal("repeated limit must honor the first value")
 	}
 }
+
+// TestSearchFragmentEmptyStateFollowsLocale locks the empty copy of the dialog's no-hit state to the mounted locale:
+// the old app's translations give "No results found" for en and "Tidak ada hasil" for id (noResults).
+func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	cases := []struct {
+		name, mountedURL, want, notWant string
+	}{
+		{"english", "http://localhost:3102/en/learn", "No results found", "Tidak ada hasil"},
+		{"indonesian", "http://localhost:3102/id/learn", "Tidak ada hasil", "No results found"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, "/htmx/search?q=zzznomatchzzz", nil)
+			req.Header.Set("HX-Current-URL", tc.mountedURL)
+			recorder := httptest.NewRecorder()
+			handler.ServeHTTP(recorder, req)
+			body := recorder.Body.String()
+			if !strings.Contains(body, "data-search-empty") {
+				t.Fatal("no-hit query must render the empty state")
+			}
+			if !strings.Contains(body, tc.want) {
+				t.Fatalf("empty state misses %q", tc.want)
+			}
+			if strings.Contains(body, tc.notWant) {
+				t.Fatalf("empty state carries %q in the wrong locale", tc.notWant)
+			}
+		})
+	}
+}

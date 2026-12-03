@@ -31,16 +31,17 @@ var templates embed.FS
 // serves them because go:embed paths must stay inside the source directory;
 // the plan's app-root assets tree keeps the TypeScript authoring sources.
 //
-//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
+//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/dist/last-updated.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
 var staticAssets embed.FS
 
 // staticFiles allowlists the servable scripts and styles by request name
 // and embedded path.
 var staticFiles = map[string]string{
-	"htmx.min.js": "assets/vendor/htmx.min.js",
-	"progress.js": "assets/dist/progress.js",
-	"copy.js":     "assets/dist/copy.js",
-	"site.css":    "assets/css/site.css",
+	"htmx.min.js":     "assets/vendor/htmx.min.js",
+	"progress.js":     "assets/dist/progress.js",
+	"copy.js":         "assets/dist/copy.js",
+	"last-updated.js": "assets/dist/last-updated.js",
+	"site.css":        "assets/css/site.css",
 }
 
 // Deps wires the in-memory doubles behind the router. P2 swaps each double
@@ -87,10 +88,15 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/catalog.html",
 		"templates/course.html",
 		"templates/path.html",
+		"templates/paths.html",
 		"templates/benchmark.html",
 		"templates/benchmark-fragment.html",
 		"templates/calculator.html",
 		"templates/calculator-fragment.html",
+		"templates/calculator-cost.html",
+		"templates/calculator-city.html",
+		"templates/calculator-savings.html",
+		"templates/calculator-minrole.html",
 		"templates/notfound.html",
 		"templates/search.html",
 	))
@@ -309,7 +315,30 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	s.render(writer, request, "learn", map[string]any{"Shell": s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")})
+	title, description := "Learn", ""
+	if locale == "id" {
+		title = "Belajar"
+	}
+	if node, ok := s.deps.Content.Lookup(locale, "learn"); ok {
+		if node.Title != "" {
+			title = node.Title
+		}
+		description = node.Description
+	}
+	courses := s.deps.Paths.Courses()
+	categories := map[string]bool{}
+	for _, course := range courses {
+		categories[course.Category] = true
+	}
+	s.render(writer, request, "learn", map[string]any{
+		"Shell":             s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn"),
+		"Title":             title,
+		"Description":       description,
+		"Arcs":              s.learnArcs(locale),
+		"Skills":            s.learnSkills(locale),
+		"CatalogCourses":    len(courses),
+		"CatalogCategories": len(categories),
+	})
 }
 
 // unsafeRequestPath reports whether a request path carries an encoded separator, an encoded backslash, an encoded NUL,
@@ -356,62 +385,157 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	}
 	canonical := "/" + locale + "/" + target
 	if node.IsSection {
+		page := s.baseShell(locale, node.Title, node.Description, canonical)
 		data := map[string]any{
-			"Shell":    s.baseShell(locale, node.Title, node.Description, canonical),
+			"Shell":    page,
 			"Title":    node.Title,
 			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
-			"Cards":    childCards(locale, s.deps.Content.Children(locale, target)),
+			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), node.BodyHTML),
+			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
+		data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
 		s.render(writer, request, "section", data)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && node.Course != "" && s.deps.Paths.PathContains(pathID, node.Course)
-	prevURL, nextURL := s.neighbors(locale, node, pathID, pathActive)
+	crumbs := breadcrumbTrail(locale, node.Path)
+	if learningPath, ok := s.deps.Paths.Path(pathID); pathActive && ok {
+		crumbs = breadcrumbPathTrail(locale, pathID, learningPath.Title, node.Title)
+	}
+	prev, next := s.neighbors(locale, node, pathID, pathActive)
+	page := s.baseShell(locale, node.Title, node.Description, canonical)
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, node.Title, node.Description, canonical),
+		"Shell":       page,
 		"Page":        node,
 		"Kind":        node.Kind,
 		"BodyHTML":    template.HTML(node.BodyHTML), // sanitized by the page pipeline
 		"PathID":      pathID,
 		"PathActive":  pathActive,
 		"TOC":         node.TOC,
-		"PrevURL":     prevURL,
-		"NextURL":     nextURL,
+		"PrevURL":     prev.URL,
+		"NextURL":     next.URL,
+		"Prev":        prev,
+		"Next":        next,
 		"MarkLabel":   markLabel(locale, true),
 		"UnmarkLabel": markLabel(locale, false),
+		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":      crumbs,
 	}
+	data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
+	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
 }
 
-// neighbors resolves the previous and next controls among the catalog pages of the same course and kind, preserving
-// valid path context in the destination URLs.
-func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next string) {
+// pageLink is a previous or next control: the destination URL and the title the control shows.
+type pageLink struct {
+	URL   string
+	Title string
+}
+
+// neighbors resolves the previous and next controls. A course lesson takes them from the course's lesson sequence,
+// which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
+// neighbours among the non-section pages of its own level, as the old app's computePrevNext does, and a section has none.
+func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
 	if page.Course == "" {
-		return "", ""
+		return s.levelNeighbors(locale, page)
 	}
-	var siblings []content.Page
-	for _, candidate := range s.deps.Content.Published(locale) {
-		if candidate.Course == page.Course && candidate.Kind == page.Kind {
-			siblings = append(siblings, candidate)
-		}
-	}
+	sequence := s.lessonSequence(locale, page.Course)
 	suffix := ""
 	if pathActive {
 		suffix = "?path=" + pathID
 	}
-	for index, sibling := range siblings {
+	for index, sibling := range sequence {
 		if sibling.Path != page.Path {
 			continue
 		}
 		if index > 0 {
-			prev = "/" + locale + "/" + siblings[index-1].Path + suffix
+			prev = pageLink{URL: "/" + locale + "/" + sequence[index-1].Path + suffix, Title: sequence[index-1].Title}
 		}
-		if index+1 < len(siblings) {
-			next = "/" + locale + "/" + siblings[index+1].Path + suffix
+		if index+1 < len(sequence) {
+			next = pageLink{URL: "/" + locale + "/" + sequence[index+1].Path + suffix, Title: sequence[index+1].Title}
 		}
 	}
 	return prev, next
+}
+
+// levelNeighbors returns the non-section pages before and after a page among the pages of its own level, in the order
+// the tree lists them. A section is never a neighbour. Sections do not reach this path: they render without a pager.
+func (s *Server) levelNeighbors(locale string, page content.Page) (prev, next pageLink) {
+	level := []content.Page{}
+	index := -1
+	for _, sibling := range s.deps.Content.Children(locale, levelParent(page.Path)) {
+		if sibling.IsSection {
+			continue
+		}
+		if sibling.Path == page.Path {
+			index = len(level)
+		}
+		level = append(level, sibling)
+	}
+	if index > 0 {
+		prev = pageLink{URL: "/" + locale + "/" + level[index-1].Path, Title: level[index-1].Title}
+	}
+	if index >= 0 && index+1 < len(level) {
+		next = pageLink{URL: "/" + locale + "/" + level[index+1].Path, Title: level[index+1].Title}
+	}
+	return prev, next
+}
+
+// levelParent is the route path one level up, or "" for a page at the root of its locale.
+func levelParent(path string) string {
+	if index := strings.LastIndex(path, "/"); index >= 0 {
+		return path[:index]
+	}
+	return ""
+}
+
+// lessonSequence walks a course depth first, the order the course navigation uses: siblings at each level sort by
+// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page
+// (learning/overview, else the first page of learning, else the top-level overview) and is empty when none exists.
+func (s *Server) lessonSequence(locale, course string) []content.Page {
+	root := "learn/courses/" + course
+	walk := []content.Page{}
+	var visit func(parent string)
+	visit = func(parent string) {
+		children := s.deps.Content.Children(locale, parent)
+		sort.SliceStable(children, func(i, j int) bool {
+			if children[i].Weight != children[j].Weight {
+				return children[i].Weight < children[j].Weight
+			}
+			return children[i].Slug < children[j].Slug
+		})
+		for _, child := range children {
+			if child.IsSection {
+				visit(child.Path)
+				continue
+			}
+			walk = append(walk, child)
+		}
+	}
+	visit(root)
+
+	start := indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/learning/overview" })
+	if start == -1 {
+		start = indexOfPage(walk, func(page content.Page) bool { return strings.HasPrefix(page.Path, root+"/learning/") })
+	}
+	if start == -1 {
+		start = indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/overview" })
+	}
+	if start == -1 {
+		return nil
+	}
+	return walk[start:]
+}
+
+func indexOfPage(pages []content.Page, match func(content.Page) bool) int {
+	for index, page := range pages {
+		if match(page) {
+			return index
+		}
+	}
+	return -1
 }
 
 func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request) {
@@ -445,8 +569,13 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 	if locale == "id" {
 		countPattern = "{done} dari {total} halaman selesai"
 	}
+	shell := s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID)
+	node, ok := s.deps.Content.Lookup(locale, "learn/courses/"+courseID)
+	if !ok {
+		node = content.Node{Path: "learn/courses/" + courseID, Slug: courseID}
+	}
 	data := map[string]any{
-		"Shell":         s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID),
+		"Shell":         shell,
 		"Course":        course,
 		"Kind":          "learning",
 		"CountPattern":  countPattern,
@@ -454,6 +583,10 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Lessons":       lessons,
 		"PathID":        pathID,
 		"PathActive":    pathActive,
+		"Header":        s.courseHeaderFor(locale, course, lessons, pathID, pathActive),
+		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
+		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
+		"Body":          template.HTML(node.BodyHTML),
 	}
 	s.render(writer, request, "course", data)
 }
@@ -467,78 +600,61 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 	if s.unavailable(writer) {
 		return
 	}
-	type group struct {
-		Category string
-		Courses  []coursepaths.Course
+	groups := s.catalogGroups(locale)
+	categories := len(groups)
+	courses := len(s.deps.Paths.Courses())
+	summary := strconv.Itoa(courses) + " " + plural(courses, "course", "courses") + " in " +
+		strconv.Itoa(categories) + " " + plural(categories, "category", "categories") +
+		". Times are estimates for reading each course and its code examples."
+	if locale == "id" {
+		summary = strconv.Itoa(courses) + " kursus dalam " + strconv.Itoa(categories) +
+			" kategori. Waktu adalah perkiraan untuk membaca setiap kursus beserta contoh kodenya."
 	}
-	members := map[string][]coursepaths.Course{}
-	var order []string
-	for _, course := range s.deps.Paths.Courses() {
-		if _, exists := members[course.Category]; !exists {
-			order = append(order, course.Category)
-		}
-		members[course.Category] = append(members[course.Category], course)
+	jumpLabel := "Course categories"
+	if locale == "id" {
+		jumpLabel = "Kategori kursus"
 	}
-	sort.Strings(order)
-	var groups []group
-	for _, category := range order {
-		entries := members[category]
-		sort.Slice(entries, func(i, j int) bool { return entries[i].Title < entries[j].Title })
-		groups = append(groups, group{Category: category, Courses: entries})
+	node, ok := s.deps.Content.Lookup(locale, "learn/courses")
+	if !ok {
+		node = content.Page{Path: "learn/courses", Slug: "courses"}
 	}
+	page := s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses")
 	data := map[string]any{
-		"Shell":  s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses"),
-		"Groups": groups,
+		"Shell":     page,
+		"Groups":    groups,
+		"Summary":   summary,
+		"JumpLabel": jumpLabel,
+		"Sidebar":   sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":    breadcrumbTrail(locale, "learn/courses"),
 	}
 	s.render(writer, request, "catalog", data)
 }
 
-// phaseView is one rendered roadmap phase with stable position numbers.
-type phaseView struct {
-	Number  int
-	Name    string
-	Courses []positionedCourse
-}
-
-// positionedCourse is one roadmap entry with titles resolved.
-type positionedCourse struct {
-	Position int
-	ID       string
-	Title    string
-}
-
-// handlePathsHub serves the paths hub grouped by category.
+// handlePathsHub serves the paths hub: the careers arcs and the skills paths, as cards.
 func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
 	if !IsSupportedLocale(locale) {
 		s.notFound(writer, request, "en")
 		return
 	}
-	type hubPath struct {
-		ID    string
-		Title string
-	}
-	type hubGroup struct {
-		Category string
-		Paths    []hubPath
-	}
-	members := map[string][]hubPath{}
-	var order []string
-	for _, path := range s.deps.Paths.Paths() {
-		if _, exists := members[path.Category]; !exists {
-			order = append(order, path.Category)
+	title, description := "Paths", "Choose your path."
+	if node, ok := s.deps.Content.Lookup(locale, "learn/paths"); ok {
+		if node.Title != "" {
+			title = node.Title
 		}
-		members[path.Category] = append(members[path.Category], hubPath{ID: path.ID, Title: path.Title})
-	}
-	var groups []hubGroup
-	for _, category := range order {
-		groups = append(groups, hubGroup{Category: category, Paths: members[category]})
+		if node.Description != "" {
+			description = node.Description
+		}
 	}
 	data := map[string]any{
-		"Shell":  s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
-		"Groups": groups,
+		"Shell":       s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
+		"Title":       title,
+		"Description": description,
+		"Sections":    []pathSection{s.careersSection(locale, false), s.skillsSection(locale)},
+		"BrowseHref":  "/" + locale + "/browse",
+		"BrowseLabel": localisedLabel(locale, "Browse the full course library", "Jelajahi seluruh pustaka kursus"),
 	}
-	s.render(writer, request, "path", data)
+	s.render(writer, request, "paths-hub", data)
 }
 
 // handlePathOrCategory serves one variable-depth path landing, or the
@@ -558,26 +674,36 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		return
 	}
 	if path, ok := s.deps.Paths.Path(id); ok {
-		var phases []phaseView
-		position := 0
-		for index, phase := range path.Phases {
-			view := phaseView{Number: index + 1, Name: phase.Name}
-			for _, courseID := range phase.Courses {
-				position++
-				title := courseID
-				if course, found := s.deps.Paths.Course(courseID); found {
-					title = course.Title
-				}
-				view.Courses = append(view.Courses, positionedCourse{Position: position, ID: courseID, Title: title})
-			}
-			phases = append(phases, view)
+		syllabus := s.syllabusFor(locale, path)
+		body := template.HTML("") // sanitized by the page pipeline
+		if node, ok := s.deps.Content.Lookup(locale, "learn/paths/"+id); ok {
+			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
 		}
 		data := map[string]any{
-			"Shell":  s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
-			"Path":   path,
-			"Phases": phases,
+			"Shell":             s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
+			"Path":              path,
+			"Goal":              s.learnGoal(locale == "id", path.Goals),
+			"Body":              body,
+			"Core":              syllabus.Core,
+			"Extensions":        syllabus.Extensions,
+			"Start":             syllabus.Start,
+			"StartLabel":        syllabus.StartLabel,
+			"CoreHeading":       syllabus.CoreHeading,
+			"CoreProgress":      syllabus.CoreProgress,
+			"ExtensionsHeading": localisedLabel(locale, "Optional extensions", "Pendalaman opsional"),
+			"ExtensionsNote": localisedLabel(locale,
+				"Take these after the core, in any order, or when a topic interests you.",
+				"Ambil setelah bagian inti, dalam urutan apa pun, atau saat topiknya menarik bagi Anda."),
 		}
 		s.render(writer, request, "path", data)
+		return
+	}
+	if arc, ok := strings.CutPrefix(id, "careers/"); ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
+		s.renderArcLanding(writer, request, locale, arc)
+		return
+	}
+	if id == "careers" || id == "skills" {
+		s.renderPathCategory(writer, request, locale, id)
 		return
 	}
 	var names []string
@@ -624,6 +750,7 @@ func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request)
 		"Shell":   s.baseShell(locale, "Search", "Search", "/"+locale+"/search"),
 		"Results": results,
 		"Query":   query.Get("q"),
+		"Lang":    locale,
 	}
 	s.render(writer, request, "search-page", data)
 }
@@ -634,10 +761,10 @@ func (s *Server) handleBenchmark(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	fragment := benchmark.DecodeFragment(request.URL.Query(), s.deps.Benchmark, locale)
+	page := benchmark.BuildPage(s.deps.Benchmark, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell":    s.baseShell(locale, "AI Benchmark", "Compare models", "/"+locale+"/tools/ai-benchmark"),
-		"Fragment": fragment,
+		"Shell": s.baseShell(locale, page.Title, page.Subtitle, "/"+locale+"/tools/ai-benchmark"),
+		"Page":  page,
 	}
 	s.render(writer, request, "benchmark", data)
 }
@@ -687,10 +814,10 @@ func (s *Server) handleCalculator(writer http.ResponseWriter, request *http.Requ
 		s.notFound(writer, request, "en")
 		return
 	}
-	fragment := calculator.DecodeFragment(request.URL.Query(), s.deps.Calculator, s.deps.Matrix, locale)
+	page := calculator.BuildPage(s.deps.Calculator, s.deps.Matrix, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell":    s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
-		"Fragment": fragment,
+		"Shell": s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
+		"Page":  page,
 	}
 	s.render(writer, request, "calculator", data)
 }
@@ -721,8 +848,10 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusNotFound)
+	page := s.baseShell(locale, "Not found", "Missing page", "/"+locale)
 	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{
-		"Shell": s.baseShell(locale, "Not found", "Missing page", "/"+locale),
+		"Shell":   page,
+		"Sidebar": sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	})
 }
 

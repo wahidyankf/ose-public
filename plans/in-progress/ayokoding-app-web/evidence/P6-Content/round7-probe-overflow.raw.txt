@@ -1,0 +1,63 @@
+[next dev-server upgrade notice removed]
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+OVERFLOW OLD [
+ "nav[] top=16 h=1530 pos=static clippedBy=div[h-full overflow-x-hidden overflow-y-auto] auto depth=4",
+ "div[overflow-x-auto] top=16 h=1530 pos=static clippedBy=div[h-full overflow-x-hidden overflow-y-auto] auto depth=5",
+ "ul[min-w-max space-y-0.5] top=16 h=1530 pos=static clippedBy=div[overflow-x-auto] auto depth=6",
+ "li[] top=16 h=1496 pos=static clippedBy=div[overflow-x-auto] auto depth=7",
+ "ul[min-w-max space-y-0.5 ml-3 border-l border-border pl-2] top=48 h=1464 pos=static clippedBy=div[overflow-x-auto] auto depth=8",
+ "li[] top=82 h=1396 pos=static clippedBy=div[overflow-x-auto] auto depth=9",
+ "ul[min-w-max space-y-0.5] top=114 h=1364 pos=static clippedBy=div[overflow-x-auto] auto depth=10",
+ "li[] top=474 h=974 pos=static clippedBy=div[overflow-x-auto] auto depth=11",
+ "div[] top=502 h=946 pos=static clippedBy=div[overflow-x-auto] auto depth=12",
+ "ul[min-w-max space-y-0.5 ml-3 border-l border-border pl-2] top=502 h=946 pos=static clippedBy=div[overflow-x-auto] auto depth=13",
+ "li[] top=736 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=14",
+ "div[flex items-center] top=736 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=15",
+ "a[flex-1 rounded-md px-2 py-1.5 text-sm whitespace-nowrap transition-col] top=736 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=16",
+ "button[sticky right-0 shrink-0 bg-background p-1 text-muted-foreground hover:] top=740 h=24 pos=sticky clippedBy=div[overflow-x-auto] auto depth=16",
+ "svg[[object SVGAnimatedString]] top=744 h=16 pos=static clippedBy=div[overflow-x-auto] auto depth=17",
+ "path[[object SVGAnimatedString]] top=748 h=8 pos=static clippedBy=svg[[object SVGAnimatedString]] hidden depth=18",
+ "li[] top=770 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=14",
+ "div[flex items-center] top=770 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=15",
+ "a[flex-1 rounded-md px-2 py-1.5 text-sm whitespace-nowrap transition-col] top=770 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=16",
+ "button[sticky right-0 shrink-0 bg-background p-1 text-muted-foreground hover:] top=774 h=24 pos=sticky clippedBy=div[overflow-x-auto] auto depth=16",
+ "svg[[object SVGAnimatedString]] top=778 h=16 pos=static clippedBy=div[overflow-x-auto] auto depth=17",
+ "path[[object SVGAnimatedString]] top=782 h=8 pos=static clippedBy=svg[[object SVGAnimatedString]] hidden depth=18",
+ "li[] top=804 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=14",
+ "div[flex items-center] top=804 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=15",
+ "a[flex-1 rounded-md px-2 py-1.5 text-sm whitespace-nowrap transition-col] top=804 h=32 pos=static clippedBy=div[overflow-x-auto] auto depth=16"
+]
+OVERFLOW NEW [
+ "ul[] top=16 h=1536 pos=static clippedBy=nav[] auto depth=2",
+ "li[] top=16 h=1504 pos=static clippedBy=nav[] auto depth=3",
+ "details[] top=16 h=1504 pos=static clippedBy=nav[] auto depth=4",
+ "ul[] top=48 h=1472 pos=static clippedBy=nav[] auto depth=5",
+ "li[] top=80 h=1408 pos=static clippedBy=nav[] auto depth=6",
+ "details[] top=80 h=1408 pos=static clippedBy=nav[] auto depth=7",
+ "ul[] top=112 h=1376 pos=static clippedBy=nav[] auto depth=8",
+ "li[] top=544 h=920 pos=static clippedBy=nav[] auto depth=9",
+ "details[] top=544 h=920 pos=static clippedBy=nav[] auto depth=10",
+ "ul[] top=568 h=896 pos=static clippedBy=nav[] auto depth=11",
+ "li[] top=728 h=32 pos=static clippedBy=nav[] auto depth=12",
+ "details[] top=728 h=32 pos=static clippedBy=nav[] auto depth=13",
+ "summary[] top=728 h=32 pos=static clippedBy=nav[] auto depth=14",
+ "a[] top=728 h=32 pos=static clippedBy=nav[] auto depth=15",
+ "li[] top=760 h=32 pos=static clippedBy=nav[] auto depth=12",
+ "details[] top=760 h=32 pos=static clippedBy=nav[] auto depth=13",
+ "summary[] top=760 h=32 pos=static clippedBy=nav[] auto depth=14",
+ "a[] top=760 h=32 pos=static clippedBy=nav[] auto depth=15",
+ "li[] top=792 h=32 pos=static clippedBy=nav[] auto depth=12",
+ "details[] top=792 h=32 pos=static clippedBy=nav[] auto depth=13",
+ "summary[] top=792 h=32 pos=static clippedBy=nav[] auto depth=14",
+ "a[] top=792 h=32 pos=static clippedBy=nav[] auto depth=15",
+ "li[] top=824 h=32 pos=static clippedBy=nav[] auto depth=12",
+ "details[] top=824 h=32 pos=static clippedBy=nav[] auto depth=13",
+ "summary[] top=824 h=32 pos=static clippedBy=nav[] auto depth=14"
+]
+  ✓  1 [chromium] › tests/e2e/design/zz-chain-probe.spec.ts:5:5 › zz chain probe (3.9s)
+
+  1 passed (30.8s)
+EXIT=0

@@ -1,0 +1,6 @@
+# github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web.test]
+internal/web/breadcrumbs_test.go:84:9: undefined: browseTrail
+internal/web/breadcrumbs_test.go:96:9: undefined: browseTrail
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [build failed]
+FAIL
+EXIT=1

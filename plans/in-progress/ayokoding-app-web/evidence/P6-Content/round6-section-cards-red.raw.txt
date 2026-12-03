@@ -1,0 +1,7 @@
+# github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web.test]
+internal/web/section_cards_test.go:15:6: undefined: bodyLinksEveryChild
+internal/web/section_cards_test.go:19:5: undefined: bodyLinksEveryChild
+internal/web/section_cards_test.go:22:6: undefined: bodyLinksEveryChild
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web [build failed]
+FAIL
+EXIT=0

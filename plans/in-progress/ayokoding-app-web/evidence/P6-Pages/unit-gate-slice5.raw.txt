@@ -1,0 +1,39 @@
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content	2.330s	coverage: 11.2% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	2.106s	coverage: 6.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	2.466s	coverage: 8.4% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search	1.599s	coverage: 2.0% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark	4.550s	coverage: 14.0% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator	6.401s	coverage: 23.7% of statements in ./internal/..., ./cmd/...
+	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata		coverage: 0.0% of statements
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	14.948s	coverage: 67.7% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/ayokoding-web	2.590s	coverage: 9.1% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/cmd/parity	1.718s	coverage: 1.6% of statements in ./internal/..., ./cmd/...
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	18.211s	coverage: 69.1% of statements in ./internal/..., ./cmd/...
+unit coverage total 99.2% (minimum 99%)
+GATE_EXIT=0
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/city_detail.go:47:	BuildCityDetail			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/city_detail.go:94:	dualOrLocal			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/city_detail.go:104:	backHref			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/city_detail.go:116:	detailCopy			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:77:		ResolveFragmentBaseline		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:146:		BuildFragment			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:244:		DecodeFragment			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:257:		tabOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:262:		regionOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:272:		countOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:281:		valueOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:291:		localizedName			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:304:		CountryOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:329:		cityOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:339:		RoleOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:348:		orID				100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/fragment.go:356:		CurrencyOptions			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:73:	BuildMinRoleTable		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:105:	splitRoleEntries		100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:122:	roleRowView			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:152:	moneyCell			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:165:	roleLabel			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:175:	trackLabel			100.0%
+github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator/min_role_table.go:186:	minRoleCopy			100.0%
+total:													(statements)			99.2%
+EXIT=0

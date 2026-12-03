@@ -1,0 +1,23 @@
+
+> nx run ayokoding-web:lint
+
+> go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+0 issues.
+<repository-path>/apps/ayokoding-web/internal/web/learn_cards.go:159:3: Potential nil panic detected. Observed nil flow from source to dereference point: 
+	- web/learn_cards.go:159:3: unassigned variable `arcs` sliced into
+
+(Same nil source could also cause potential nil panic(s) at 1 other place(s): "web/learn_cards.go:159:30".)
+
+Warning: command "go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js" exited with non-zero status code
+
+
+ NX   Running target lint for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:lint
+
+Hint: run the command with --verbose for more details.
+
+EXIT=1

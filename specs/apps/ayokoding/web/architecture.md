@@ -24,7 +24,9 @@ reads those sources in place and does not claim ownership of them or stop existi
 `cmd/parity` is the entry and `internal/parity` holds the logic, both in `apps/ayokoding-web`. They
 build the inventory of old-site URLs from a saved sitemap, the committed redirect export, and the old
 route tree, and they request each inventory URL from the new app once to report its gaps. Only the
-owner's command line runs them; no other entry point calls them. Every file read, tree, write, and HTTP request goes through
+owner's command line runs them; the design-parity harness of the fe home is the only other caller, and it runs the pixel diff
+(`pixel-diff`) by a spawn. The pixel diff compares the rows two screenshots share and reports a taller image's extra rows as
+one full-width region; images of different widths are refused. Every file read, tree, write, and HTTP request goes through
 `parity.Host`, and `OSHost` is the only operating-system wiring. Their behaviour is bound at Unit,
 Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-tools/README.md).
 
@@ -33,7 +35,8 @@ Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-
 flowchart LR
     accTitle: Parity tools development boundary
     accDescr: The repository owner runs the parity tools. The tools read the saved sitemap, the redirect export, and the route tree, and write the URL inventory. They also send one request per inventory URL to the new app on a local port.
-    OWNER(["Repository owner"]) -->|runs both commands| PARITY[["Parity tools<br/>cmd/parity"]]
+    OWNER(["Repository owner"]) -->|runs the commands| PARITY[["Parity tools<br/>cmd/parity"]]
+    HARNESS(["Parity harness<br/>fe e2e home"]) -->|spawns pixel-diff| PARITY
     PARITY -->|reads saved inputs| SOURCES[("Saved sitemap,<br/>redirect export,<br/>route tree")]
     PARITY -->|writes inventory| INVENTORY[("URL inventory<br/>JSON file")]
     PARITY -->|one request per URL| APP["ayokoding-web<br/>local port"]

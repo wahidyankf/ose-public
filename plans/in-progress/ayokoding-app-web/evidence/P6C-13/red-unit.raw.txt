@@ -1,0 +1,8 @@
+--- FAIL: TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook (0.00s)
+    last_updated_test.go:52: the last-updated date has no client-zone hook: its <time> must carry data-last-updated so the browser script can format it in the reader's zone
+--- FAIL: TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook (0.00s)
+    last_updated_test.go:66: the section last-updated date has no client-zone hook: its <time> must carry data-last-updated so the browser script can format it in the reader's zone
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.325s
+FAIL
+exit=1

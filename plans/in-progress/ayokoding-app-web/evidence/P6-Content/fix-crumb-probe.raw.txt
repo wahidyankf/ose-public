@@ -1,0 +1,9 @@
+[next dev-server upgrade notice removed]
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › local-tmp/swe-developer/p6-content/measure/crumb.spec.ts:11:5 › measure breadcrumb and article children (6.0s)
+
+  1 passed (34.5s)
+EXIT=0

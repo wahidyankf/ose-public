@@ -175,10 +175,14 @@ func TestLandingListsSectionsAndCareerPaths(t *testing.T) {
 	if got := strings.Count(body, "data-landing-section="); got != 2 {
 		t.Fatalf("en landing lists %d sections, want 2", got)
 	}
-	for _, absent := range []string{"about-ayokoding", "SQL Skills", "Explore this section."} {
+	for _, absent := range []string{"SQL Skills", "Explore this section."} {
 		if strings.Contains(body, absent) {
 			t.Fatalf("en landing must not show %q", absent)
 		}
+	}
+	// The about page is listed only by the footer's About column, never as a landing entry.
+	if got := strings.Count(body, `href="/en/about-ayokoding"`); got != 1 {
+		t.Fatalf("en landing links the about page %d times, want 1 (the footer)", got)
 	}
 }
 
@@ -230,4 +234,27 @@ func TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog(t *testing.T) 
 	if recorder := request(t, unavailable, http.MethodGet, "/en"); recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable catalog landing status = %d, want 500", recorder.Code)
 	}
+}
+
+// TestLandingPathCardsShowTheArcTitleCourseCountAndStart locks the hero's path cards in the old hero's shape: the
+// arc title as the description, the course count as a badge, and the start action after the title.
+func TestLandingPathCardsShowTheArcTitleCourseCountAndStart(t *testing.T) {
+	path := coursepaths.LearningPath{
+		ID:       "software-engineer",
+		Title:    "Software Engineer",
+		Category: "careers",
+		Arc:      "fundamentally-strong",
+		Phases: []coursepaths.Phase{
+			{Name: "Core", Kind: "core", Courses: []string{"a", "b"}},
+			{Name: "Extension", Kind: "extension", Courses: []string{"c"}},
+		},
+	}
+	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), []coursepaths.LearningPath{path})).Handler()
+
+	en := request(t, handler, http.MethodGet, "/en")
+	indexes(t, en.Body.String(),
+		`data-landing-path="software-engineer"`, "Software Engineer", "Fundamentally Strong", "~3 courses", "Start")
+
+	id := request(t, handler, http.MethodGet, "/id")
+	indexes(t, id.Body.String(), `data-landing-path="software-engineer"`, "Fundamentally Strong", "~3 courses", "Mulai")
 }

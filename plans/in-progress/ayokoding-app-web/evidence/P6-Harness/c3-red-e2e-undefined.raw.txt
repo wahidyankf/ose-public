@@ -1,0 +1,54 @@
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web-fe-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts
+
+Missing step definitions: 5
+
+Given('a pair of screenshots in which one block differs', async ({}) => {
+  // Step: Given a pair of screenshots in which one block differs
+  // From: ../../specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature:21:5
+});
+
+Given('a second pair of screenshots in which the pixels differ by at most {int} per channel', async ({}, arg: number) => {
+  // Step: And a second pair of screenshots in which the pixels differ by at most 3 per channel
+  // From: ../../specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature:22:5
+});
+
+When('the pixel diff command compares both pairs at a tolerance of {int}', async ({}, arg: number) => {
+  // Step: When the pixel diff command compares both pairs at a tolerance of 8
+  // From: ../../specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature:23:5
+});
+
+Then('the first pair reports the bounding box of the differing block', async ({}) => {
+  // Step: Then the first pair reports the bounding box of the differing block
+  // From: ../../specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature:24:5
+});
+
+Then('the second pair reports no differing region', async ({}) => {
+  // Step: And the second pair reports no differing region
+  // From: ../../specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature:25:5
+});
+
+Use snippets above to create missing steps.
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-fe-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-fe-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

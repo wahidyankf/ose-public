@@ -1,0 +1,61 @@
+
+  [1;37mScenario:[0m A benchmark filter with no matches shows an empty result [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/tools/ai-benchmark.feature:39[0m
+    [32mGiven[0m [32ma supported filter combination matches no model[0m            [1;30m# reg_tools_test.go:25 -> *World[0m
+    [32mWhen[0m [32mthe reader applies that combination[0m                         [1;30m# reg_tools_test.go:26 -> *World[0m
+    [32mThen[0m [32mthe tool shows an intentional no-results state[0m              [1;30m# reg_tools_test.go:27 -> *World[0m
+    [32mAnd[0m [32mthe reader can change or reset the filters[0m                   [1;30m# reg_tools_test.go:28 -> *World[0m
+
+[1;37mFeature:[0m Cost-of-living and savings calculation
+  As a reader comparing places to live
+  I want the existing cost and income calculations with shareable inputs
+  So that I can compare consistent estimates across both implementations
+
+  [1;37mBackground:[0m
+    [32mGiven[0m [32mthe app is running[0m                                                                             [1;30m# reg_common_test.go:10 -> *World[0m
+
+  [1;37mScenario:[0m Calculator costs, savings, and minimum qualifying role match the published reference results [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:11[0m
+    [32mGiven[0m [32mthe current shared city, role, and foreign-exchange data[0m                                       [1;30m# reg_tools_test.go:29 -> *World[0m
+    [32mWhen[0m [32ma reader enters an established calculator vector's inputs[0m                                       [1;30m# reg_tools_test.go:30 -> *World[0m
+    [32mThen[0m [32mthe displayed costs, savings, and minimum qualifying role match that vector[0m                     [1;30m# reg_tools_test.go:31 -> *World[0m
+    [32mAnd[0m [32mTypeScript and Go produce the same accepted results[0m                                              [1;30m# reg_tools_test.go:13 -> *World[0m
+
+  [1;37mScenario:[0m A calculator URL restores all supported input state                                  [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:18[0m
+    [32mGiven[0m [32ma calculator URL encodes supported geography, household, schooling, and income options[0m [1;30m# reg_tools_test.go:32 -> *World[0m
+    [32mWhen[0m [32ma reader opens that URL[0m                                                                 [1;30m# reg_tools_test.go:15 -> *World[0m
+    [32mThen[0m [32mevery supported input reflects the encoded state[0m                                        [1;30m# reg_tools_test.go:33 -> *World[0m
+    [32mAnd[0m [32mcopying the current URL preserves the inputs for a new visit[0m                             [1;30m# reg_tools_test.go:34 -> *World[0m
+
+  [1;37mScenario:[0m Invalid calculator input shows a recovered value or a message, never a misleading estimate [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:25[0m
+    [32mGiven[0m [32ma reader provides an invalid or out-of-range calculator input[0m                                [1;30m# reg_tools_test.go:35 -> *World[0m
+    [32mWhen[0m [32mthe tool validates that input[0m                                                                 [1;30m# reg_tools_test.go:36 -> *World[0m
+    [32mThen[0m [32mit applies the existing input codec's accepted recovery or validation result[0m                  [1;30m# reg_tools_test.go:37 -> *World[0m
+    [32mAnd[0m [32mthe tool does not display a misleading finite estimate from invalid arithmetic[0m                 [1;30m# reg_tools_test.go:38 -> *World[0m
+
+  [1;37mScenario:[0m Changing geography clears a city that no longer applies          [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:32[0m
+    [32mGiven[0m [32ma reader has selected a city[0m                                       [1;30m# reg_tools_test.go:39 -> *World[0m
+    [32mWhen[0m [32mthe reader changes geography so that city is no longer eligible[0m     [1;30m# reg_tools_test.go:40 -> *World[0m
+    [32mThen[0m [32mthe selection follows the current tool's fallback behavior[0m          [1;30m# reg_tools_test.go:41 -> *World[0m
+    [32mAnd[0m [32mthe visible results match the resulting geography and city selection[0m [1;30m# reg_tools_test.go:42 -> *World[0m
+
+  [1;37mScenario:[0m Currency-converted estimates show the FX snapshot date and each currency's source [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:38[0m
+    [32mGiven[0m [32mthe city, salary, and currency datasets have their own source dates[0m                 [1;30m# reg_tools_test.go:43 -> *World[0m
+    [32mWhen[0m [32meither implementation calculates a currency-converted estimate[0m                       [1;30m# reg_tools_test.go:44 -> *World[0m
+    [32mThen[0m [32mit uses the shared USD-per-unit rates without refreshing them[0m                        [1;30m# reg_tools_test.go:45 -> *World[0m
+    [32mAnd[0m [32mthe independent FX snapshot date and per-currency provenance remain available[0m         [1;30m# reg_tools_test.go:46 -> *World[0m
+
+--- [31mFailed steps:[0m
+
+  [31mScenario: A section whose authored body already links its children lists each child once[0m [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature:25[0m
+    [31mThen each child of the section is linked once in the page content[0m [1;30m# ../../../../specs/apps/ayokoding/web/behaviours/content/content-tree-routes.feature:28[0m
+      [31mError: [0m[1;31mstep assertion failed: the section content links child /en/learn/courses/go-basics/drilling/drill-alpha 2 times, want once[0m
+
+
+143 scenarios ([32m142 passed[0m, [31m1 failed[0m)
+581 steps ([32m580 passed[0m, [31m1 failed[0m)
+968.61525ms
+--- FAIL: TestContract (0.98s)
+    suite_test.go:96: godog suite exited 1
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	1.312s
+FAIL
+EXIT=0

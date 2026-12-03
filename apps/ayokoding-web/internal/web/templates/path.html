@@ -7,32 +7,52 @@
     {{template "header" .Shell}}
     <main id="main" tabindex="-1">
       {{if .Path}}
-      <h1>{{.Path.Title}}</h1>
-      {{range .Phases}}
-      <section data-phase="{{.Number}}">
-        <h2>Phase {{.Number}}: {{.Name}}</h2>
-        <ol>
-          {{range .Courses}}
-          <li data-position="{{.Position}}" data-course="{{.ID}}">
-            <a href="/{{$.Shell.Lang}}/learn/courses/{{.ID}}">{{.Title}}</a>
-            <span data-position-number>{{.Position}}</span>
-          </li>
+      <div class="path-page">
+        <h1>{{.Path.Title}}</h1>
+        {{if .Path.Description}}
+        <p class="path-lead">{{.Path.Description}}</p>
+        {{end}} {{if .Goal}}
+        <p class="path-goal">{{.Goal}}</p>
+        {{end}} {{if .Body}}
+        <div class="path-body">{{.Body}}</div>
+        {{end}} {{if .Start}}
+        <div class="path-start">
+          <p class="path-progress">{{.CoreProgress}}</p>
+          <div class="path-track" aria-hidden="true"></div>
+          <a class="path-start-link" href="{{.Start.Href}}">{{.StartLabel}}</a>
+        </div>
+        {{end}}
+        <nav aria-label="{{.Path.Title}} syllabus" class="path-syllabus">
+          <h2 class="path-core-heading">{{.CoreHeading}}</h2>
+          <div data-timeline="roadmap-core" class="path-timeline">
+            <span aria-hidden="true" data-timeline-spine class="path-spine"></span>
+            {{range .Core}}
+            <section data-phase="{{.Number}}" class="path-phase">
+              <span aria-hidden="true" data-timeline-node class="path-node"></span>
+              <h3>Phase {{.Number}}: {{.Name}}</h3>
+              <p class="path-phase-progress">{{.Progress}}</p>
+              <ol class="path-rows">
+                {{range .Courses}} {{template "syllabus-row" .}} {{end}}
+              </ol>
+            </section>
+            {{end}}
+          </div>
+          {{if .Extensions}}
+          <h2 class="path-extensions-heading">{{.ExtensionsHeading}}</h2>
+          <p class="path-extensions-note">{{.ExtensionsNote}}</p>
+          {{end}} {{range .Extensions}}
+          <details data-extension class="path-extension">
+            <summary>
+              <h3>{{.Name}}</h3>
+              <span class="path-extension-count">({{.Count}})</span>
+            </summary>
+            <ol class="path-rows">
+              {{range .Courses}} {{template "syllabus-row" .}} {{end}}
+            </ol>
+          </details>
           {{end}}
-        </ol>
-      </section>
-      {{end}} {{else if .Groups}}
-      <h1>{{if eq .Shell.Lang "id"}}Jalur{{else}}Paths{{end}}</h1>
-      {{range .Groups}}
-      <section data-category="{{.Category}}">
-        <h2>{{.Category}}</h2>
-        <ul>
-          {{range .Paths}}
-          <li data-path="{{.ID}}"><a href="/{{$.Shell.Lang}}/learn/paths/{{.ID}}">{{.Title}}</a></li>
-          {{end}}
-        </ul>
-      </section>
-      {{end}}
-      <nav data-learning-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
+        </nav>
+      </div>
       {{else}}
       <h1>{{if eq .Shell.Lang "id"}}Jalur{{else}}Paths{{end}}</h1>
       {{if .Names}}
@@ -50,4 +70,15 @@
     {{template "footer" .Shell}}
   </body>
 </html>
+{{end}} {{define "syllabus-row"}}
+<li data-position="{{.Position}}" data-course="{{.ID}}" class="path-row">
+  <span data-position-number class="path-position">{{.Position}}</span>
+  <h4 class="path-row-title"><a href="{{.Href}}">{{.Title}}</a></h4>
+  <span class="course-meta"
+    >{{if .Outline}}<span class="course-badge">{{.OutlineText}}</span>{{else if .Format}}<span class="course-badge"
+      >{{.Format}}</span
+    >{{end}}{{if .Estimate}}<span>{{.Estimate}}</span>{{end}}</span
+  >
+  <span class="path-status">{{.Status}}</span>
+</li>
 {{end}}

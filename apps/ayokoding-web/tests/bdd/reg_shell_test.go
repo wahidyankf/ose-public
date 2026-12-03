@@ -32,4 +32,5 @@ func registerShellSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the reader opens another content page$`, world.StepReaderOpensAnotherContentPage)
 	ctx.Then(`^the sidebar uses the saved width$`, world.StepSidebarUsesSavedWidth)
 	ctx.Step(`^the content remains reachable at the current viewport size$`, world.StepContentRemainsReachableCurrentViewportSize)
+	ctx.Then(`^the mobile navigation panel and its overlay are closed$`, world.StepMobileNavPanelAndOverlayClosed)
 }

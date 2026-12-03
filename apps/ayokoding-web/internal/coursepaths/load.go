@@ -14,6 +14,7 @@ type manifestPhase struct {
 	ID      string   `json:"id"`
 	Title   string   `json:"title"`
 	Name    string   `json:"name"`
+	Kind    string   `json:"kind"`
 	Courses []string `json:"courses"`
 }
 
@@ -24,6 +25,7 @@ type manifestPath struct {
 	ID          string          `json:"id"`
 	Title       string          `json:"title"`
 	Description string          `json:"description"`
+	Goals       []string        `json:"goals"`
 	Phases      []manifestPhase `json:"phases"`
 }
 
@@ -89,12 +91,20 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 			malformed = append(malformed, "coursepaths: skipping "+rel+": missing phases")
 			continue
 		}
-		learningPath := LearningPath{ID: id, Title: manifest.Title}
+		learningPath := LearningPath{
+			ID:          id,
+			Title:       manifest.Title,
+			Description: manifest.Description,
+			Goals:       manifest.Goals,
+		}
 		if learningPath.Title == "" {
 			learningPath.Title = id
 		}
 		if slash := strings.Index(id, "/"); slash >= 0 {
 			learningPath.Category = id[:slash]
+		}
+		if parts := strings.Split(id, "/"); len(parts) == 3 && parts[0] == "careers" {
+			learningPath.Arc = parts[1]
 		}
 		for _, phase := range manifest.Phases {
 			name := phase.Title
@@ -104,7 +114,7 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 			if name == "" {
 				name = phase.ID
 			}
-			learningPath.Phases = append(learningPath.Phases, Phase{Name: name, Courses: phase.Courses})
+			learningPath.Phases = append(learningPath.Phases, Phase{Name: name, Kind: phase.Kind, Courses: phase.Courses})
 		}
 		store.paths[id] = learningPath
 		if !containsPath(store.order, id) {

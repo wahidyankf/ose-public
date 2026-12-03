@@ -5,9 +5,41 @@
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
-      <h1>{{if eq .Shell.Lang "id"}}Kalkulator Biaya Hidup{{else}}Cost of Living Calculator{{end}}</h1>
-      <div id="calculator" data-tool="calculator">{{template "calculator-fragment" .Fragment}}</div>
+    <main id="main" tabindex="-1" class="calc-page">
+      <h1>{{.Page.Title}}</h1>
+      <p class="calc-subtitle">{{.Page.Subtitle}}</p>
+      <nav class="calc-tabs" aria-label="{{.Page.TabsLabel}}">
+        <ul>
+          {{range .Page.Tabs}}
+          <li>
+            <a
+              href="?tab={{.Value}}"
+              class="calc-tab{{if .Active}} is-active{{end}}"
+              {{if
+              .Active}}aria-current="page"
+              {{end}}
+              aria-describedby="tab-desc-{{.Value}}"
+              >{{.Label}}</a
+            >
+          </li>
+          {{end}}
+        </ul>
+        {{range .Page.Tabs}}
+        <p id="tab-desc-{{.Value}}" class="calc-tab-desc" {{if not .Active}} hidden{{end}}>{{.Desc}}</p>
+        {{end}}
+      </nav>
+      <div id="calculator" data-tool="calculator">{{template "calculator-fragment" .Page.Fragment}}</div>
+      <p class="calc-updated" data-last-updated>
+        {{.Page.LastUpdatedLabel}}: {{.Page.LastUpdated}} · <span>{{.Page.EstimatesOnly}}</span>
+      </p>
+      <details class="calc-disclaimer" data-disclaimer-block>
+        <summary>{{.Page.DisclaimerSummary}}</summary>
+        <ul>
+          {{range .Page.Disclaimers}}
+          <li>{{.}}</li>
+          {{end}}
+        </ul>
+      </details>
     </main>
     {{template "footer" .Shell}}
   </body>

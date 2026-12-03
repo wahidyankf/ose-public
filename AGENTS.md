@@ -21,7 +21,6 @@ Trunk-Based Dev on `main`. Node.js 24 (Volta), npm.
   `CLAUDE.md`, `.agents/`, `.claude/` + mirrors, `repo-config.yml`, enforcement machinery, SE style guides.
 - **Content trees** — `docs/` explains, `repo-governance/` binds, `plans/` expires, `specs/` tests.
 - **Delivery unit** — one branch, one PR, one shippable slice; phases are smaller.
-- **Surface** — what a gate measures; **binding** — a harness mirror.
 
 **See**: [glossary.md](./repo-governance/glossary.md)
 
@@ -92,7 +91,8 @@ tests exempt.
 ### Reproducible Environments
 
 Never commit secrets; real values only in uncommitted `.env*` (except `.env.example`). Never touch
-`.env.prod`/`.env.stag`. No agent sets or modifies git identity.
+`.env.prod`/`.env.stag`. Never directly access a production data store; hand a human the
+[query](./repo-governance/conventions/security/production-data-access.md). No agent sets or modifies git identity.
 
 **See**: [Secrets and Env Standards](./repo-governance/conventions/security/secrets-and-env-standards.md)
 

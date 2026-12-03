@@ -16,7 +16,7 @@
     "build:assets": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js",
+        "command": "mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js",
         "cwd": "apps/ayokoding-web"
       },
       "cache": true,
@@ -75,7 +75,13 @@
       },
       "outputs": ["{projectRoot}/dist"],
       "cache": true,
-      "inputs": ["{projectRoot}/**/*.go", "{projectRoot}/go.mod", "{projectRoot}/go.sum"],
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/internal/web/templates/**/*",
+        "{projectRoot}/internal/web/assets/**/*"
+      ],
       "dependsOn": [
         {
           "target": "build:assets"
@@ -95,6 +101,8 @@
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
         "{projectRoot}/internal/**/testdata/**/*",
+        "{projectRoot}/internal/web/templates/**/*",
+        "{projectRoot}/internal/web/assets/**/*",
         "{workspaceRoot}/apps/ayokoding-www/src/redirects/**/*",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature"

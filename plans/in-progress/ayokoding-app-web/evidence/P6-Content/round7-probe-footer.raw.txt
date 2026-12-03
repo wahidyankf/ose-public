@@ -1,0 +1,37 @@
+[next dev-server upgrade notice removed]
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+FOOTER OLD [
+ "h2[mb-3 text-sm font-semibold text-foreground] top=3779 h=20 lh=20px fs=14px mt=0px mb=12px \"Learn\"",
+ "a[block py-1 text-sm text-muted-foreground tran] top=3811 h=28 lh=20px fs=14px mt=0px mb=0px \"Browse all\"",
+ "h2[mb-3 text-sm font-semibold text-foreground] top=3779 h=20 lh=20px fs=14px mt=0px mb=12px \"Tools\"",
+ "a[block py-1 text-sm text-muted-foreground tran] top=3811 h=48 lh=20px fs=14px mt=0px mb=0px \"Cost of Living Calculator\"",
+ "a[block py-1 text-sm text-muted-foreground tran] top=3859 h=28 lh=20px fs=14px mt=0px mb=0px \"AI Model Benchmark\"",
+ "h2[mb-3 text-sm font-semibold text-foreground] top=3919 h=20 lh=20px fs=14px mt=0px mb=12px \"About\"",
+ "a[block py-1 text-sm text-muted-foreground tran] top=3951 h=28 lh=20px fs=14px mt=0px mb=0px \"About AyoKoding\"",
+ "a[block py-1 text-sm text-muted-foreground tran] top=3979 h=28 lh=20px fs=14px mt=0px mb=0px \"Terms & Conditions\"",
+ "h2[mb-3 text-sm font-semibold text-foreground] top=3919 h=20 lh=20px fs=14px mt=0px mb=12px \"Project\"",
+ "a[block py-1 text-sm text-muted-foreground tran] top=3951 h=28 lh=20px fs=14px mt=0px mb=0px \"Open-Source Project\"",
+ "p[mt-10 border-t border-border pt-6 text-sm tex] top=4047 h=45 lh=20px fs=14px mt=40px mb=0px \"© 2026 AyoKoding · MIT · Open-\"",
+ "a[hover:text-foreground] top=4073 h=17 lh=20px fs=14px mt=0px mb=0px \"MIT\""
+]
+FOOTER NEW [
+ "h2[] top=3654 h=20 lh=20px fs=14px mt=0px mb=12px \"Learn\"",
+ "a[] top=3686 h=28 lh=20px fs=14px mt=0px mb=0px \"Browse all\"",
+ "h2[] top=3654 h=20 lh=20px fs=14px mt=0px mb=12px \"Tools\"",
+ "a[] top=3686 h=48 lh=20px fs=14px mt=0px mb=0px \"Cost of Living Calculator\"",
+ "a[] top=3734 h=28 lh=20px fs=14px mt=0px mb=0px \"AI Model Benchmark\"",
+ "h2[] top=3794 h=20 lh=20px fs=14px mt=0px mb=12px \"About\"",
+ "a[] top=3826 h=28 lh=20px fs=14px mt=0px mb=0px \"Terms & Conditions\"",
+ "h2[] top=3794 h=20 lh=20px fs=14px mt=0px mb=12px \"Project\"",
+ "a[] top=3826 h=28 lh=20px fs=14px mt=0px mb=0px \"Open-Source Project\"",
+ "p[ayk-copyright] top=3894 h=45 lh=20px fs=14px mt=40px mb=0px \"© 2026 AyoKoding ·\n      MIT\n \"",
+ "span[] top=3920 h=17 lh=20px fs=14px mt=0px mb=0px \"2026\"",
+ "a[] top=3920 h=17 lh=20px fs=14px mt=0px mb=0px \"MIT\""
+]
+  ✓  1 [chromium] › tests/e2e/design/zz-chain-probe.spec.ts:5:5 › zz footer probe (3.9s)
+
+  1 passed (30.1s)
+EXIT=0

@@ -604,6 +604,12 @@ const scoreBasisValuePattern = /class="bench-score">([0-9.]+)%<\/span>/g;
 const scoreBasisTextPattern = /class="bench-score">[^<]*%<\/span>/g;
 const scoreBasisUnrankedOpen = '<details class="bench-disclosure" data-unranked>';
 
+// scoreBody is the recorded body with the browser's empty boolean attributes written as the server writes them, so the
+// selected option and the disclosure markers match the same text in either capture.
+function scoreBody(page: Page): string {
+  return bodyOf(page).replace(/ (selected|data-unranked)=""/g, " $1");
+}
+
 function scoreBasisID(name: string): string {
   const id = scoreBasisIDs[name];
   expect(id, `${name} is not a benchmark in the score basis control`).toBeDefined();
@@ -641,31 +647,31 @@ When("the reader resets the filters", async ({ page }) => {
 
 Then("the score basis control shows {string}", async ({ page }, label: string) => {
   const match = /<select name="benchmark">[\s\S]*?<option value="([^"]*)" selected>([^<]*)<\/option>/.exec(
-    bodyOf(page),
+    scoreBody(page),
   );
   expect(match?.[2]).toBe(label);
 });
 
 Then("the score basis control offers the four benchmarks by name", async ({ page }) => {
   for (const id of Object.values(scoreBasisIDs)) {
-    expect(bodyOf(page)).toContain(`<option value="${id}"`);
+    expect(scoreBody(page)).toContain(`<option value="${id}"`);
   }
 });
 
 Then("the ranking names {string} in its heading", async ({ page }, name: string) => {
-  expect(bodyOf(page)).toContain(`Ranking by ${name}`);
+  expect(scoreBody(page)).toContain(`Ranking by ${name}`);
 });
 
 Then("every ranked model shows its raw {string} score", async ({ page }, name: string) => {
   scoreBasisID(name);
-  const rows = [...bodyOf(page).matchAll(scoreBasisRowPattern)];
-  const scores = [...bodyOf(page).matchAll(scoreBasisTextPattern)];
+  const rows = [...scoreBody(page).matchAll(scoreBasisRowPattern)];
+  const scores = [...scoreBody(page).matchAll(scoreBasisTextPattern)];
   expect(rows.length).toBeGreaterThan(0);
   expect(scores.length).toBe(rows.length);
 });
 
 Then("the ranked models run from the highest raw score to the lowest", async ({ page }) => {
-  const values = [...bodyOf(page).matchAll(scoreBasisValuePattern)].map((match) => Number(match[1]));
+  const values = [...scoreBody(page).matchAll(scoreBasisValuePattern)].map((match) => Number(match[1]));
   expect(values.length).toBeGreaterThan(0);
   for (let index = 1; index < values.length; index++) {
     expect(values[index]).toBeLessThanOrEqual(values[index - 1] as number);
@@ -674,7 +680,7 @@ Then("the ranked models run from the highest raw score to the lowest", async ({ 
 
 Then("the ultra, planning, and execution sections each name their anchor model", async ({ page }) => {
   for (const tier of ["ultra", "planning", "execution"]) {
-    const section = benchSectionByTier(bodyOf(page), tier);
+    const section = benchSectionByTier(scoreBody(page), tier);
     expect(section, `${tier} section is not rendered`).not.toBe("");
     expect(section).toContain("set by ");
   }
@@ -682,14 +688,14 @@ Then("the ultra, planning, and execution sections each name their anchor model",
 
 Then("each of those sections states its floor as a raw {string} score", async ({ page }, name: string) => {
   for (const tier of ["ultra", "planning", "execution"]) {
-    expect(benchSectionByTier(bodyOf(page), tier)).toContain(`Floor: raw ${name} score `);
+    expect(benchSectionByTier(scoreBody(page), tier)).toContain(`Floor: raw ${name} score `);
   }
 });
 
 Then(
   "the fast section states that it holds models below the {string} execution floor",
   async ({ page }, name: string) => {
-    expect(benchSectionByTier(bodyOf(page), "fast")).toContain(`Scored models below the ${name} Execution floor.`);
+    expect(benchSectionByTier(scoreBody(page), "fast")).toContain(`Scored models below the ${name} Execution floor.`);
   },
 );
 
@@ -697,7 +703,7 @@ Then(
   "the models with no scored {string} figure are listed inside the closed unranked disclosure",
   async ({ page }, name: string) => {
     scoreBasisID(name);
-    const section = sectionOf(bodyOf(page), scoreBasisUnrankedOpen);
+    const section = sectionOf(scoreBody(page), scoreBasisUnrankedOpen);
     expect(section, `unranked disclosure is not rendered for ${name}`).not.toBe("");
     expect(section).toContain(`Not ranked on ${name}`);
     expect(section).toMatch(/<li data-model="[^"]+">/);
@@ -705,16 +711,16 @@ Then(
 );
 
 Then("the ranked models are not listed inside that disclosure", async ({ page }) => {
-  const section = sectionOf(bodyOf(page), scoreBasisUnrankedOpen);
+  const section = sectionOf(scoreBody(page), scoreBasisUnrankedOpen);
   expect(section).not.toBe("");
   for (const match of section.matchAll(/<li data-model="([^"]+)">/g)) {
-    expect(bodyOf(page)).not.toContain(`<li data-model="${match[1]}" data-tier=`);
+    expect(scoreBody(page)).not.toContain(`<li data-model="${match[1]}" data-tier=`);
   }
 });
 
 Then("every listed model holds the {string} tier on {string}", async ({ page }, tier: string, name: string) => {
   scoreBasisID(name);
-  const rows = [...bodyOf(page).matchAll(scoreBasisRowPattern)];
+  const rows = [...scoreBody(page).matchAll(scoreBasisRowPattern)];
   expect(rows.length).toBeGreaterThan(0);
   for (const row of rows) {
     expect(row[2], `model ${row[1]} sits in another tier`).toBe(tier);
@@ -728,5 +734,5 @@ Then("the URL carries the {string} score basis", async ({ page }, name: string) 
 
 Then("reloading that URL shows the same per-benchmark ranking", async ({ page }) => {
   await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
-  expect(bodyOf(page)).toContain("Ranking by ");
+  expect(scoreBody(page)).toContain("Ranking by ");
 });

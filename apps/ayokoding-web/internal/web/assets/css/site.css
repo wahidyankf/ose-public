@@ -3416,11 +3416,45 @@ main:has(> .landing-hero) {
 }
 
 /* The minimum-role notes are plain text-xs paragraphs on the old page: no margin, one 16 px line each. */
+/* The old page sets each ranking note as a block with mb-4, so the notes keep a 16 px gap from the rows below them. */
 .calc-rank-note {
-  margin: 0;
+  margin: 0 0 1rem;
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--ayk-muted-fg);
+}
+
+/* The minimum-role baseline rows: the savings target with its currency, and the display currency. The old page lays
+   these out as flex-wrap rows (gap-3, items-end) with a 16 px gap between rows (mb-4). */
+.calc-baseline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* The old baseline labels stack above 44 px controls at 14 px: the target input is 180 px wide and each currency select
+   112 px. The label keeps the global form label spacing (margin and gap), which the measured layout uses. */
+.calc-baseline-row > label {
+  flex-direction: column;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.calc-baseline-row input,
+.calc-baseline-row select {
+  box-sizing: border-box;
+  height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+.calc-baseline-row input[name="target"] {
+  width: 11.25rem;
+}
+
+.calc-baseline-row select {
+  width: 7rem;
 }
 
 .calc-cost-desktop {
@@ -3483,6 +3517,21 @@ main:has(> .landing-hero) {
 .calc-city-card-city {
   font-weight: 600;
   text-decoration: underline;
+}
+
+/* The old card head's country link is text-xs. At 16px it widened the head enough to wrap five more cities' heads to
+   two lines at 375 px, which made the default cost tab 157 px taller than the old page. */
+.calc-city-card-country {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* The old card head's healthcare badge is the shared badge at size sm: 11px, bold, tracked. Its width decides which
+   heads wrap, so the card head matches it. */
+.calc-city-card-head .calc-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
 }
 
 /* The old card head's track label is text-xs; at 16px it wrapped the head to two lines on minimum-role cards. */

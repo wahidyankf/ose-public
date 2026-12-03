@@ -54,3 +54,32 @@ func TestCalculatorLastUpdatedSitsBeforeResults(t *testing.T) {
 		t.Fatalf("last-updated line at %d must precede the results at %d", updated, results)
 	}
 }
+
+// TestCalculatorMinRoleBaselineRowsMatchTheOldPage checks that the minimum-role baseline keeps the old page's rows: the
+// monthly savings target and its currency share one row, and the display currency has its own row below them
+// (P6-Fix-Calc, P6P-11). The old page separates these rows by one 16 px row gap.
+func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
+	body := page.Body.String()
+	const rowOpen = `<div class="calc-baseline-row">`
+	first := strings.Index(body, rowOpen)
+	if first < 0 {
+		t.Fatal("the minimum-role baseline must group its inputs into calc-baseline-row blocks")
+	}
+	firstRow := body[first:]
+	firstRow = firstRow[:strings.Index(firstRow, "</div>")]
+	if !strings.Contains(firstRow, `name="target"`) || !strings.Contains(firstRow, `name="targetcur"`) {
+		t.Fatalf("the first baseline row must hold the savings target and its currency, got %q", firstRow)
+	}
+	rest := body[first+len(firstRow):]
+	second := strings.Index(rest, rowOpen)
+	if second < 0 {
+		t.Fatal("the display currency must have its own calc-baseline-row, as on the old page")
+	}
+	secondRow := rest[second:]
+	secondRow = secondRow[:strings.Index(secondRow, "</div>")]
+	if !strings.Contains(secondRow, `name="displaycur"`) || strings.Contains(secondRow, `name="target"`) {
+		t.Fatalf("the second baseline row must hold only the display currency, got %q", secondRow)
+	}
+}

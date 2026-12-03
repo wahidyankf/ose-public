@@ -190,18 +190,22 @@
       </div>
       {{if eq $baseline "savings_target"}}
       <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintSavingsTarget"}}</p>
-      <label
-        >{{index $copy "labelMonthlySavingsTarget"}}
-        <input name="target" value="{{$state.MinRole.TargetRaw}}" />
-      </label>
-      <label
-        >{{index $copy "labelTargetCurrency"}}
-        <select name="targetcur">
-          {{range .CurrencyOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.MinRole.TargetCurrency}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
+      <div class="calc-baseline-row">
+        <label
+          >{{index $copy "labelMonthlySavingsTarget"}}
+          <input name="target" value="{{$state.MinRole.TargetRaw}}" />
+        </label>
+        <label
+          >{{index $copy "labelTargetCurrency"}}
+          <select name="targetcur">
+            {{range .CurrencyOptions}}
+            <option value="{{.Value}}" {{if eq .Value $state.MinRole.TargetCurrency}} selected{{end}}>
+              {{.Label}}
+            </option>
+            {{end}}
+          </select>
+        </label>
+      </div>
       {{else if eq $baseline "reference_role"}}
       <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintReferenceRole"}}</p>
       <label
@@ -257,14 +261,18 @@
         </select>
       </label>
       {{end}}
-      <label
-        >{{index $copy "labelDisplayCurrency"}}
-        <select name="displaycur">
-          {{range .CurrencyOptions}}
-          <option value="{{.Value}}" {{if eq .Value $state.MinRole.DisplayCurrency}} selected{{end}}>{{.Label}}</option>
-          {{end}}
-        </select>
-      </label>
+      <div class="calc-baseline-row">
+        <label
+          >{{index $copy "labelDisplayCurrency"}}
+          <select name="displaycur">
+            {{range .CurrencyOptions}}
+            <option value="{{.Value}}" {{if eq .Value $state.MinRole.DisplayCurrency}} selected{{end}}>
+              {{.Label}}
+            </option>
+            {{end}}
+          </select>
+        </label>
+      </div>
     </section>
     {{else}}
     <input type="hidden" name="baseline" value="{{$state.MinRole.BaselineSource}}" />

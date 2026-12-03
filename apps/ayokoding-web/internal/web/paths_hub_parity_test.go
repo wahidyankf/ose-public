@@ -79,8 +79,51 @@ func TestPathsHubArcGridIsThreeColumnsFromLg(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
-	lg := cssBlock(t, css, "@media (min-width: 64rem) {\n  section.paths-category .card-grid")
+	lg := cssBlock(t, css, "@media (min-width: 64rem) {\n  section.paths-category .arc-group .card-grid")
 	if !strings.Contains(lg, "repeat(3, minmax(0, 1fr))") {
 		t.Fatalf("hub arc card list must take three columns from lg, as the old hub does; rule: %s", lg)
+	}
+}
+
+// TestPathsHubSkillsListKeepsItsTwoColumns proves the hub's skills list, which sits directly in its section (not in an arc
+// group), keeps the old two columns at md and up. The old skills list is `md:grid-cols-2`; only the careers arcs take three
+// columns from lg. P6-Fix-Rest, paths hub 1280 (the three-column skills list was 56 px taller than the old one).
+func TestPathsHubSkillsListKeepsItsTwoColumns(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+
+	if strings.Contains(css, "section.paths-category .card-grid {\n    grid-template-columns: repeat(3") ||
+		strings.Contains(css, "section.paths-category .card-grid {\n  grid-template-columns: repeat(3") {
+		t.Fatal("the hub's section-level card list must not take three columns; only the careers arc groups do")
+	}
+}
+
+// TestPathsHubEndsWithItsBrowseLinkAndNoLearningNavigation proves the hub has no learning navigation block below its
+// categories, as the old hub has none; its browse link is the last element (P6-Fix-Rest, paths hub).
+func TestPathsHubEndsWithItsBrowseLinkAndNoLearningNavigation(t *testing.T) {
+	body := getPage(t, pathsDeps(), "/en/learn/paths")
+	if strings.Contains(body, "data-learning-nav") {
+		t.Fatal("the paths hub must not render a learning navigation block below its categories")
+	}
+	if !strings.Contains(body, `class="paths-browse"`) {
+		t.Fatal("the paths hub must keep its browse link at the end")
+	}
+}
+
+// TestPathsHubBrowseLinkAndSkillsListKeepTheOldSpacing proves the browse link is mt-6 with a 20 px line, and the skills
+// list sits mt-4 under its eyebrow, as the old hub does (P6-Fix-Rest, paths hub).
+func TestPathsHubBrowseLinkAndSkillsListKeepTheOldSpacing(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+
+	browse := cssBlock(t, css, ".paths-browse")
+	for _, want := range []string{"margin-top: 1.5rem;", "line-height: 1.25rem;"} {
+		if !strings.Contains(browse, want) {
+			t.Fatalf("the paths hub browse link must be mt-6 with a text-sm line, %q missing; rule: %s", want, browse)
+		}
+	}
+	skills := cssBlock(t, css, "section.paths-category > .card-grid")
+	if !strings.Contains(skills, "margin-top: 1rem;") {
+		t.Fatalf("the hub's skills list must sit mt-4 under its eyebrow; rule: %s", skills)
 	}
 }

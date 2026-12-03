@@ -164,3 +164,21 @@ Then("the page explains that no paths are available in that category", async ({ 
 Then("the rest of the learning navigation remains usable", async ({ page }) => {
   expect(bodyOf(page)).toContain("data-learning-nav");
 });
+
+Given("a path category currently contains published paths", async ({ page }) => {
+  stateFor(page).pathId = "careers";
+});
+
+Then("the page lists the category's paths in arc groups", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain('class="paths-arcs"');
+});
+
+Then("the page has no separate learning navigation block", async ({ page }) => {
+  expect(bodyOf(page)).not.toContain("data-learning-nav");
+});
+
+Then("the page shows the category's own description under its heading", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain("Career-oriented learning paths");
+});

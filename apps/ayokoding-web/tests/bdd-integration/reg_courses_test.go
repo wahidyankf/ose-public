@@ -36,4 +36,8 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a learner opens that category$`, world.StepLearnerOpensCategory)
 	ctx.Then(`^the page explains that no paths are available in that category$`, world.StepPageExplainsPathsAvailableCategory)
 	ctx.Step(`^the rest of the learning navigation remains usable$`, world.StepRestLearningNavigationRemainsUsable)
+	ctx.Given(`^a path category currently contains published paths$`, world.StepPathCategoryContainsPublishedPaths)
+	ctx.Step(`^the page lists the category's paths in arc groups$`, world.StepPageListsCategoryPathsInArcGroups)
+	ctx.Step(`^the page has no separate learning navigation block$`, world.StepPageHasNoSeparateLearningNavigation)
+	ctx.Step(`^the page shows the category's own description under its heading$`, world.StepPageShowsCategoryOwnDescription)
 }

@@ -182,3 +182,30 @@ func (w *World) StepPageExplainsPathsAvailableCategory() error {
 func (w *World) StepRestLearningNavigationRemainsUsable() error {
 	return w.mustContain("data-learning-nav")
 }
+
+// StepPathCategoryContainsPublishedPaths points the category steps at the careers category, which has published paths.
+func (w *World) StepPathCategoryContainsPublishedPaths() error {
+	w.pathID = "careers"
+	return nil
+}
+
+// StepPageListsCategoryPathsInArcGroups checks that the populated category renders its arc groups in the group wrapper.
+func (w *World) StepPageListsCategoryPathsInArcGroups() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`class="paths-arcs"`)
+}
+
+// StepPageHasNoSeparateLearningNavigation checks that the populated category has no learning navigation block below its paths.
+func (w *World) StepPageHasNoSeparateLearningNavigation() error {
+	return w.mustNotContain("data-learning-nav")
+}
+
+// StepPageShowsCategoryOwnDescription checks that the category page shows the category's own content description.
+func (w *World) StepPageShowsCategoryOwnDescription() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain("Career-oriented learning paths")
+}

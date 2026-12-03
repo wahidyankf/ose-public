@@ -106,10 +106,10 @@
       >{{.Progress.Status}}</span
     >
     · <span data-path-count data-count-pattern="{{.Progress.Pattern}}">{{.Progress.Count}}</span>
+    <span class="path-card-meter" data-path-meter aria-hidden="true"
+      ><span class="path-card-fill" data-path-fill></span
+    ></span>
   </p>
-  <span class="path-card-meter" data-path-meter aria-hidden="true"
-    ><span class="path-card-fill" data-path-fill></span
-  ></span>
   <ul hidden data-path-courses>
     {{range .Progress.Courses}}
     <li data-course="{{.ID}}" data-lessons="{{.Lessons}}"></li>

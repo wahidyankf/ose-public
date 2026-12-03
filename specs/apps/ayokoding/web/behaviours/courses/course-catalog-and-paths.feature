@@ -62,3 +62,18 @@ Feature: Course catalog and learning paths
     When a learner opens that category
     Then the page explains that no paths are available in that category
     And the rest of the learning navigation remains usable
+
+  # Behaviour: AYB-053
+  # A populated category ends with its path cards and no separate navigation block below them; the old category page has
+  # only the group wrapper in its main column. The empty state keeps the learning navigation (scenario above).
+  Scenario: A populated path category lists its paths with no separate learning navigation block
+    Given a path category currently contains published paths
+    When a learner opens that category
+    Then the page lists the category's paths in arc groups
+    And the page has no separate learning navigation block
+
+  # The old category page shows the category's own content description under its heading, not a shorter strapline.
+  Scenario: A populated path category opens with its own description under its heading
+    Given a path category currently contains published paths
+    When a learner opens that category
+    Then the page shows the category's own description under its heading

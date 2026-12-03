@@ -785,3 +785,29 @@ vitest `ayokoding-web:test:unit:browser` (fresh run, no cache) 6 files, 124 test
 failed, all in `page-height.spec.ts`, which pinned the clipped sidebar that D44 reverses. The spec now asserts the D44
 behaviour (document ends at the last sidebar item), and the page-height spec passes on chromium, firefox and webkit (36
 of 36). Firefox "Authored tables render with the established article styling": passed.
+
+## P6-Fix-Rest accepted differences and open blockers (coordinator request, slices 1 to 3)
+
+Accepted difference: calculator nested main. The old calculator page nests its own `main` (data-testid calc-page,
+`calculator-content.tsx`) inside the layout's `main`, so the landmark list is [header, main, main, nav, footer, nav] at 375. The port has one `main` and a `nav` in the same position, so the list is [header, main, nav, nav, footer, nav]. The
+landmark count (6 and 7) and the heading outline (5 headings) are equal, so the closing bar is met. The port keeps one
+`main` because the HTML standard allows one `main` element that is not hidden per document, and the old page has two. The
+owner may revert this: nesting a `main` inside the layout `main` restores the old landmark kinds.
+
+Open blocker, course landing, section index and lesson at 768 and 1280 (D44 residual). Measured in run 92 (chromium):
+the old section tree is inside an outer `h-full overflow-y-auto` container (736 px) and its document height equals the
+tree's height (1530), not the tree's bottom (1611). The port's document height is the tree's bottom (1617). The tree's
+top is 81 px in both. Variants injected on the new server did not reproduce the old height without moving the tree:
+removing nav padding moves the tree (1505/1473); a negative top margin moves it (1601/1569); the sidebar as a
+scroll container removes the extension (1147/1199); wrapping the tree in an old-style scroll container removes it
+(1147/1199). No layout change matched the old height within 1 percent, so the layout is unchanged.
+
+Open blocker, search results, Indonesian dialog for "go" (measured, run 92). Old dev reference (`next dev`, full-body
+file scan): 7 rows. Port: 4 rows. The four old-only pages (Migrasi AyoKoding ..., Tech Winter di Indonesia ..., Menyiapkan C
+TypeScript ..., Strategi Manajemen Waktu ...) each have "go" only after character 2000 of their stripped text (at 3340,
+3606, 11690 and 5694). The port indexes the first 2000 characters (`bodyClip` in `internal/search/build.go`), which matches the
+old production pre-built index (`generate-search-data.ts` slices to 2000). So the four missing rows are the clip. The port
+returns one row the old dev reference does not: "Syarat dan Ketentuan" ("Google" at 1464, inside the clip). This row is
+not explained by the clip and is not explained by stripMarkdown. Options: (a) remove the 2000 clip to match the dev
+reference (changes the production-equivalent behaviour; owner decision); (b) keep the production clip and treat the dev
+reference as the wrong baseline; the "go" ranking also needs FlexSearch scoring (not reproduced; D43).

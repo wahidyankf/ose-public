@@ -2505,6 +2505,7 @@ article.article-body .course-paths ul {
 /* The article list rule (1.25em 0 margin) and item rule (0.5em margin, prose line height) outrank the header rules, so
    the paths restate the old pill row: no margins and a text-sm 20 px line, so the block is the old 48 px. */
 article.article-body .course-paths li {
+  height: 1.25rem;
   margin: 0;
   line-height: 1.25rem;
 }

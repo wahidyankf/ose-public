@@ -203,8 +203,8 @@ func TestInvalidPathContextFallsBack(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("fallback status = %d, want 200", recorder.Code)
 	}
-	if !strings.Contains(recorder.Body.String(), "data-canonical-nav") {
-		t.Fatal("invalid path must render canonical navigation")
+	if !strings.Contains(recorder.Body.String(), "data-breadcrumbs") {
+		t.Fatal("invalid path must render the breadcrumb back to the course catalog")
 	}
 	if strings.Contains(recorder.Body.String(), "data-path-controls") {
 		t.Fatal("invalid path must not claim path controls")

@@ -130,7 +130,10 @@ func (w *World) StepCourseStillRendersCanonicalNavigation() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	return w.mustContain("data-canonical-nav")
+	if err := w.mustContain("data-breadcrumbs"); err != nil {
+		return err
+	}
+	return w.mustContain(`href="/en/learn/courses"`)
 }
 
 func (w *World) StepPathSpecificControlClaimsInvalidPathActive() error {

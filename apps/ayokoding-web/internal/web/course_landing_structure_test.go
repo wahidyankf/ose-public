@@ -47,8 +47,12 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 		t.Fatalf("the paths list must drop the article list margin like the old pill row; rule: %s", paths)
 	}
 
+	if strings.Contains(page, "data-canonical-nav") {
+		t.Fatalf("the course landing must not add a bottom navigation block below Last updated; the old landing has none, and the breadcrumb already links the catalog")
+	}
+
 	item := cssBlock(t, css, "article.article-body .course-paths li")
-	if !strings.Contains(item, "margin: 0;") || !strings.Contains(item, "line-height: 1.25rem;") {
+	if !strings.Contains(item, "height: 1.25rem;") || !strings.Contains(item, "margin: 0;") || !strings.Contains(item, "line-height: 1.25rem;") {
 		t.Fatalf("a paths item must take the old text-sm 20 px line with no item margin; rule: %s", item)
 	}
 }

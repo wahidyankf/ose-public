@@ -119,9 +119,9 @@ When("a learner opens that URL", async ({ page }) => {
   await gotoPage(page, `${course.route}?path=${stateFor(page).pathId ?? "no-such-path"}`);
 });
 
-Then("the course still renders with canonical navigation", async ({ page }) => {
+Then("the course still renders its breadcrumb back to the course catalog", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
-  expect(bodyOf(page)).toContain("data-canonical-nav");
+  expect(bodyOf(page)).toContain("data-breadcrumbs");
 });
 
 Then("no path-specific control claims the invalid path is active", async ({ page }) => {

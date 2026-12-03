@@ -43,7 +43,7 @@ Feature: Course catalog and learning paths
   Scenario: Invalid path context falls back to canonical course navigation
     Given a course URL contains a path identifier that is missing or does not contain that course
     When a learner opens that URL
-    Then the course still renders with canonical navigation
+    Then the course still renders its breadcrumb back to the course catalog
     And no path-specific control claims the invalid path is active
 
   # Behaviour: AYB-056

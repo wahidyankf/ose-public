@@ -207,7 +207,17 @@
 </header>
 <div data-nav-overlay hidden></div>
 <div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
-  <h2 data-nav-title>AyoKoding</h2>
+  <div class="mobile-nav-head">
+    <h2 data-nav-title>AyoKoding</h2>
+    <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
+      <p id="mobile-nav-width-label" class="mobile-nav-width-label">{{.NavWidthLabel}}</p>
+      <p class="mobile-nav-width-hint">{{.NavWidthHint}}</p>
+      <div class="mobile-nav-width-presets">
+        <button type="button" data-width-preset="280" aria-pressed="true">{{.NavWidthDefault}}</button>
+        <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
+      </div>
+    </div>
+  </div>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
       aria-hidden="true"
@@ -224,25 +234,17 @@
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
-    <p id="mobile-nav-width-label" class="mobile-nav-width-label">{{.NavWidthLabel}}</p>
-    <p class="mobile-nav-width-hint">{{.NavWidthHint}}</p>
-    <div class="mobile-nav-width-presets">
-      <button type="button" data-width-preset="280" aria-pressed="true">{{.NavWidthDefault}}</button>
-      <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
-    </div>
-  </div>
-  <nav aria-label="Mobile navigation">
+  <nav aria-label="Mobile navigation" class="mobile-nav-body">
     <p class="mobile-nav-eyebrow">{{.NavMenuLabel}}</p>
     <div data-nav-primary>
       <ul>
-        <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
-        <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
+        <li><a href="/{{.Lang}}/browse">{{if eq .Lang "id"}}Belajar{{else}}Learn{{end}}</a></li>
+        <li><a href="/{{.Lang}}/tools">{{if eq .Lang "id"}}Alat{{else}}Tools{{end}}</a></li>
       </ul>
     </div>
     <div data-nav-tree>
       <ul>
-        {{template "sidebar-items" .NavTree}}
+        {{template "mobile-nav-items" .NavTree}}
       </ul>
     </div>
   </nav>
@@ -567,7 +569,58 @@
 </li>
 {{end}}{{else}}
 <li>{{template "sidebar-link" .}}</li>
-{{end}}{{end}}{{end}}{{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
+{{end}}{{end}}{{end}}{{define "mobile-nav-items"}}{{range .}}{{if .HasChildren}}{{if .Open}}
+<li>
+  <details open>
+    <summary>
+      {{template "sidebar-link" .}}
+      <span class="mobile-nav-chevron" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </summary>
+    <ul>
+      {{template "mobile-nav-items" .Children}}
+    </ul>
+  </details>
+</li>
+{{else}}
+<li>
+  <details>
+    <summary>
+      {{template "sidebar-link" .}}
+      <span class="mobile-nav-chevron" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </summary>
+  </details>
+</li>
+{{end}}{{else}}
+<li>{{template "sidebar-link" .}}</li>
+{{end}}{{end}}{{end}} {{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
 >{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
 <nav aria-label="Breadcrumb" data-breadcrumbs>
   <ol>

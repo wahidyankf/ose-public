@@ -308,7 +308,7 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 		OtherLocale: other, ThemeHook: true,
 		ThemeToggleLabel: labels["toggle"], ThemeLightLabel: labels["light"],
 		ThemeDarkLabel: labels["dark"], ResizeLabel: labels["resize"],
-		NavTree:      sidebarTree(s.deps.Content, s.deps.Paths, locale, ""),
+		NavTree:      mobileNavTree(s.deps.Content, s.deps.Paths, locale),
 		NavMenuLabel: nav["menu"], NavWidthLabel: nav["width"], NavWidthHint: nav["hint"],
 		NavWidthDefault: nav["default"], NavWidthWide: nav["wide"],
 	}

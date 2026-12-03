@@ -1,6 +1,7 @@
 package web
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
@@ -134,5 +135,21 @@ func TestLocalisedLabelFollowsTheLocale(t *testing.T) {
 func TestCourseCategoryOfIsEmptyWithoutACourseStore(t *testing.T) {
 	if got := courseCategoryOf(nil, content.Node{Path: "learn/courses/go-basics"}); got != "" {
 		t.Fatalf("category without a course store = %q, want empty", got)
+	}
+}
+
+// TestMobileNavTreeListsLoosePagesWithSections proves the drawer's tree lists every top-level page in weight order, as
+// the old drawer's tree does (P6S-03). The desktop sidebar keeps its section-only top level.
+func TestMobileNavTreeListsLoosePagesWithSections(t *testing.T) {
+	items := mobileNavTree(sidebarStore(), sidebarCourses(), "en")
+	var titles []string
+	for _, item := range items {
+		titles = append(titles, item.Title)
+	}
+	if got, want := strings.Join(titles, "|"), "Learn|Tools|About"; got != want {
+		t.Fatalf("mobile nav tree titles = %q, want %q", got, want)
+	}
+	if last := items[len(items)-1]; last.HasChildren {
+		t.Fatal("the loose About page must be a leaf in the drawer tree")
 	}
 }

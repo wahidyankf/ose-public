@@ -160,3 +160,23 @@ func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 		}
 	}
 }
+
+// TestMobileNavLinksAreTheOldDrawerEntries proves the drawer's menu holds the old drawer's two primary links, Learn and
+// Tools, in each locale (P6S-03).
+func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	for _, tc := range []struct {
+		locale string
+		links  []string
+	}{
+		{"en", []string{`href="/en/browse">Learn</a>`, `href="/en/tools">Tools</a>`}},
+		{"id", []string{`href="/id/browse">Belajar</a>`, `href="/id/tools">Alat</a>`}},
+	} {
+		body := request(t, handler, http.MethodGet, "/"+tc.locale).Body.String()
+		for _, link := range tc.links {
+			if !strings.Contains(body, link) {
+				t.Fatalf("/%s mobile nav misses %q", tc.locale, link)
+			}
+		}
+	}
+}

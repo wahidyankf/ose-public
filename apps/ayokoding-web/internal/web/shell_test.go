@@ -213,6 +213,16 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 	if !strings.Contains(emptyRule, "margin: 0;") {
 		t.Fatalf("empty search copy must drop the paragraph margin; rule: %s", emptyRule)
 	}
+	// The input row is the old h-12 wrapper with its border inside the 48px height (border-box), so the card is 66px.
+	formStart := strings.Index(css, "\ndiv[data-search-card] form {")
+	if formStart < 0 {
+		t.Fatalf("stylesheet has no div[data-search-card] form rule")
+	}
+	formRule := css[formStart:]
+	formRule = formRule[:strings.Index(formRule, "\n}")]
+	if !strings.Contains(formRule, "box-sizing: border-box;") {
+		t.Fatalf("search input row must size its border inside 3rem; rule: %s", formRule)
+	}
 }
 
 // TestHeaderSearchKeepsItsDarkThemeColours proves the header search control takes the old dark colours, so its

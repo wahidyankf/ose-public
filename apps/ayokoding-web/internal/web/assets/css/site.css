@@ -1621,6 +1621,7 @@ div[data-search-card] [data-search-close] svg {
 /* The input row: h-12, a bottom border, the search icon at half opacity, and text-sm placeholder in muted. */
 div[data-search-card] form {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   gap: 0.5rem;
   height: 3rem;

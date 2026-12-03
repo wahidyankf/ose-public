@@ -8,9 +8,9 @@ when_to_use: >-
 
 # Canonical Agents
 
-Agent definitions in their canonical, harness-neutral form, one Markdown file per agent, flat in this directory. Each
+Agent definitions in their canonical, harness-neutral form, one flat Markdown file per agent. Each
 declares a `tier` and what it needs from a closed vocabulary in fixed order — `repository-read`, `repository-write`,
-`shell`, `network`, `subagent` — records what it must not do under `constraints`, and lists the skills it preloads.
+`shell`, `network`, `subagent` — records `constraints`, and lists the skills it preloads.
 
 Humans edit only the canonical file. `./rhino harness adapters generate` renders every agent's routes into
 `.claude/agents/`, `.codex/agents/`, and `.opencode/agents/`; never hand-edit one.
@@ -77,11 +77,12 @@ Convert PDF sources to verbatim Markdown and validate or fix the conversion.
 
 ## Plan
 
-Create, check, and validate the execution of project plans.
+Create, check, and validate project plans.
 
 - [plan-checker](plan-checker.md) — audits a plan draft against the plan specification
 - [plan-fixer](plan-fixer.md) — executes Plan Propagation
 - [plan-execution-checker](plan-execution-checker.md) — audits finished plan execution before archival
+- [plan-leg-executor](plan-leg-executor.md) — one plan delivery unit to READY
 - [plan-maker](plan-maker.md) — authors a formal plan through both decision gates
 
 ## PR Review

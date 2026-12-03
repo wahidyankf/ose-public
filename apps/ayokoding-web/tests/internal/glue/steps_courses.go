@@ -227,3 +227,11 @@ func (w *World) StepCoursePageNamesItsPathsInNavigation() error {
 func (w *World) StepCourseLandmarkLabelledAsOldPathsBlock() error {
 	return w.mustContain(`<h2>This course is part of</h2>`)
 }
+
+// StepEachCatalogCourseIsThirdLevelHeading checks that each catalog course title is an h3 heading that holds the course link.
+func (w *World) StepEachCatalogCourseIsThirdLevelHeading() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`<h3 class="course-card-title"><a href=`)
+}

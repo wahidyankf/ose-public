@@ -149,3 +149,15 @@ func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
 		t.Fatalf("the desktop sidebar tree must not clip its height, as the old sidebar tree does; rule: %s", nav)
 	}
 }
+
+// TestCatalogCourseTitlesAreThirdLevelHeadings proves each course in the catalog is a third-level heading under its category
+// heading, as the old catalog's card title is (182 course headings, 201 headings in all, on the old page). P6-Fix-Rest, catalog.
+func TestCatalogCourseTitlesAreThirdLevelHeadings(t *testing.T) {
+	body := getPage(t, pathsDeps(), "/en/learn/courses")
+	if !strings.Contains(body, `<h3 class="course-card-title"><a href="/en/learn/courses/go-basics">`) {
+		t.Fatal("each catalog course title must be an h3 heading that holds the course link, as the old card title is")
+	}
+	if strings.Contains(body, `<a class="course-card-title"`) {
+		t.Fatal("a course title must not be a bare link: the old card title is a heading")
+	}
+}

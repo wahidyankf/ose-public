@@ -14,6 +14,12 @@ Feature: Course catalog and learning paths
     And each course shows its title, description, format, and applicable effort estimate
     And no catalog count depends on a frozen copy of the shared corpus
 
+  # The old catalog's course card title is a heading (201 headings on the old page: the page title, 18 category headings, and
+  # one third-level heading for each of the 182 course cards).
+  Scenario: Each catalog course title is a third-level heading under its category heading
+    When a learner opens the course catalog
+    Then each course in the catalog is a third-level heading under its category heading
+
   # Behaviour: AYB-053
   Scenario: An outline course is not presented as a completed lesson collection
     Given a course is currently marked as outline-only

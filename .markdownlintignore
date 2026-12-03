@@ -1,6 +1,14 @@
 # Dependencies
 node_modules/
 
+# Machine-local agent adapters: generated on each machine and ignored by Git
+.claude/agents/
+.codex/agents/
+.opencode/agents/
+.commandcode/agents/
+.agents/agents/
+.pi/agents/
+
 # Elixir/Mix vendor dependencies (third-party markdown not subject to our rules)
 libs/*/deps/
 libs/*/_build/

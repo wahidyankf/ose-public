@@ -50,8 +50,12 @@ its reason. Stack IDs per project live in the inventory in `repo-config.yml`.
   gate checks them; they have no Nx project and no Unit target.
 - `agent-hooks` (`.claude/hooks`, `shell`) — The primary coding agent's hook scripts. Each tested hook has a sibling `*.test.sh` run
   with `bash`; the `shellcheck` gate checks every script.
-- `opencode-plugins` (`.opencode/plugins`, `typescript`) — The secondary coding agent's FERRET capture plugin. That agent's runtime
-  loads it, and `ferret-cli`'s fail-open scenarios exercise it; it has no Nx project of its own.
+- `opencode-plugins` (`.opencode/plugins`, `typescript`) — The secondary coding agent's FERRET capture, policy, and
+  adapter-generation plugins. That agent's runtime loads them, `ferret-cli`'s fail-open scenarios exercise the capture
+  plugin, and `scripts/generate-local-adapters.test.sh` the generation one; it has no Nx project of its own.
+- `pi-extensions` (`.pi/extensions`, `javascript`) — A further coding agent's policy and adapter-generation
+  extensions. Its runtime loads them, and `scripts/pi-agent-policy.test.sh` and
+  `scripts/generate-local-adapters.test.sh` exercise them; it has no Nx project of its own.
 
 ## Version Sources
 

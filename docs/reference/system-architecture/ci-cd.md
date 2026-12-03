@@ -43,23 +43,25 @@ graph LR
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
 ```
 
-**Pre-commit registry gate (the staged formatter only):**
+**Pre-commit registry gates (the staged-path guard, then the staged formatter):**
 
 ```mermaid
 graph LR
     accTitle: CI/CD Pipeline Overview 2
-    accDescr: Pre-commit Hook leads to Format Staged; Format Staged leads to Restaged Index.
+    accDescr: Pre-commit Hook leads to Tracked Paths; Tracked Paths leads to Format Staged; Format Staged leads to Restaged Index.
     PRE_COMMIT[Pre-commit Hook]
+    GUARD[Tracked Paths]
     FORMAT[Format Staged]
     INDEX[Restaged Index]
 
-    PRE_COMMIT --> FORMAT
+    PRE_COMMIT --> GUARD
+    GUARD --> FORMAT
     FORMAT --> INDEX
 
     classDef teal fill:#029E73,stroke:#000000,color:#000000
     classDef brown fill:#CA9161,stroke:#000000,color:#000000
     class PRE_COMMIT teal
-    class FORMAT,INDEX brown
+    class GUARD,FORMAT,INDEX brown
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
 ```
 
@@ -100,9 +102,11 @@ owns every gate's command and order; list them with `./rhino gate list`. See
 
 **Location**: `.husky/pre-commit` (`./rhino gate run --surface pre-commit`)
 
-**Execution Order:** the one declared `pre-commit` gate:
+**Execution Order:** the two declared `pre-commit` gates:
 
-1. **Formatting** (the `format-staged` mutation gate):
+1. **Staged-path guard** (the `tracked-paths` check): refuses a secret, machine-local file, or generated agent adapter
+   by its path
+2. **Formatting** (the `format-staged` mutation gate):
    - Formats staged files by extension (Prettier and each language's formatter)
    - Applies the formatted bytes to the index
 
@@ -335,6 +339,7 @@ runs are no-ops, avoiding both the Storybook build and the Vercel deployment.
    ```
 
    - Pre-commit hook runs:
+     - Refuses forbidden paths (`tracked-paths`)
      - Formats staged files (`format-staged`)
    - Commit-msg hook runs Commitlint on the message (`commit-message`)
    - Commit created
@@ -432,6 +437,7 @@ graph TB
 
 **Blocking Gates** (Must pass to proceed; the registry owns each surface, see `./rhino gate list`):
 
+- Staged-path guard (`tracked-paths`, pre-commit and PR)
 - Public-safety screens (pre-push range scan, PR tree scan)
 - Commit-message format lint (commit-msg, PR)
 - Markdown linting and validators (PR)

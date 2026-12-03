@@ -22,12 +22,9 @@ when_to_use: "Use to trace what runs on git commit."
    ./rhino gate list
    ```
 
-   The declaration order puts the public-safety tree screen first, then the `format-staged`
-   formatter mutation, then deterministic checks covering repository configuration, environment
-   policy, Markdown lint and validators, the emoji convention, and the shell, Dockerfile, and
-   workflow linters.
-   Gates with a `files` input receive only the staged paths; the rest check their whole declared
-   surface.
+   The declaration order puts the `tracked-paths` staged-path guard first, then the `format-staged`
+   formatter mutation. Every other check runs on the pull-request surface. A gate with a `files` input receives only
+   the staged paths.
 
 4. Commit proceeds if no gate fails
 

@@ -1,0 +1,16 @@
+# The tracked example of this machine's agent context. Copy it to agent-context.local.yml, which Git ignores, then
+# check it with `./rhino context list`. Every name, path, and host below is made up.
+projects_root: "~/example-projects"
+contexts:
+  - name: example-vault
+    when_to_use: When a task needs the example notes.
+    path: ~/vaults/example-vault
+    access: read_only
+    notes:
+      - Read only; never write here.
+machines:
+  - name: example-server
+    when_to_use: When a long check should run off this machine.
+    ssh: example-server
+    path: ~/example-projects
+    hostname: example-server

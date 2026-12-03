@@ -21,7 +21,7 @@
     "affected:lint": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx affected -t lint",
     "graph": "./hippo run --class service --resource-tier standard --disk-path . -- nx graph",
     "nx": "./hippo run --class transactional --resource-tier standard --disk-path . -- nx",
-    "prepare": "husky",
+    "prepare": "husky && (bash scripts/generate-local-adapters.sh || true)",
     "postinstall": "npm run doctor || true",
     "organiclever:dev": "./hippo run --class service --resource-tier standard --disk-path . -- scripts/container-compose --env-file infra/dev/organiclever-app/.env -f infra/dev/organiclever-app/docker-compose.yml up --build",
     "organiclever:dev:restart": "npm run organiclever:dev:reset && npm run organiclever:dev --",

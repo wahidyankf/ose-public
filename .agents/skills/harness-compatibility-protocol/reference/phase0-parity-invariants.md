@@ -25,7 +25,8 @@ Run the full standalone inventory before Phase 1. Quality-gate filtering is defi
 
 ## Invariant 3 — Binding sync no-op
 
-- **Tool**: `./rhino harness adapters generate && git diff --quiet .claude/ .opencode/ .codex/`
+- **Tool**: `./rhino harness adapters generate && git diff --quiet .claude/ .opencode/ .codex/`. The diff reads the
+  committed adapters only; agent adapters are machine-local and ignored.
 - **Pass**: sync exits 0 AND `git diff --quiet` exits 0 (no changes produced)
 - **Fail**: sync produced drift in `.opencode/` — report the changed files
 - **Default criticality**: MEDIUM (drift means canonical `.agents/` edits were not synced).
@@ -36,7 +37,8 @@ Run the full standalone inventory before Phase 1. Quality-gate filtering is defi
 
 ## Invariant 4 — Agent inventory parity
 
-- **Tool**: compare filename sets, not counts — equal counts with mismatched names must still fail.
+- **Tool**: run `./rhino harness adapters generate` first, since agent adapters are machine-local. Then compare
+  filename sets, not counts — equal counts with mismatched names must still fail.
   `comm -3 <(find agents -maxdepth 1 -name '*.md' ! -name README.md -exec basename {} \; | sort) <(find .claude/agents -maxdepth 1 -name '*.md' -exec basename {} \; | sort)`
 - **Pass**: empty output
 - **Fail**: any line — tab-indented names are `.claude/` orphans, the rest are missing routes

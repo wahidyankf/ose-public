@@ -35,10 +35,10 @@ code review only.
 
 ## Invariant B — Git Hook Lifecycle
 
-Three Husky hooks, each with a fixed shape:
+Three Husky gate hooks, each with a fixed shape (`post-merge` and `post-checkout` only generate agent adapters):
 
 | Hook         | Required steps (in order)                                                                                                                                                                                                                                                                                              |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `commit-msg` | `./rhino gate run --surface commit-msg --message-file "$1"` — the `commit-message` gate (Commitlint) only                                                                                                                                                                                                              |
-| `pre-commit` | `./rhino gate run --surface pre-commit` — every registry-declared `pre-commit`-surface gate, in declaration order (today `format-staged` only); discover the live set with `gate list`                                                                                                                                 |
+| `pre-commit` | `./rhino gate run --surface pre-commit` — every registry-declared `pre-commit`-surface gate, in declaration order (today `tracked-paths` and `format-staged`); discover the live set with `gate list`                                                                                                                  |
 | `pre-push`   | `./rhino gate run --surface pre-push --push-updates-stdin` — every registry-declared `pre-push`-surface gate, in declaration order (today the `public-safety-range` leak scan); see [Git Hook Lifecycle](../../workflow/git-hook-lifecycle.md) and discover the live set with `gate list` rather than a hardcoded list |

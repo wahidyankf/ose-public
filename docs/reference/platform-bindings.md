@@ -16,9 +16,9 @@ agent to this repository. Governance prose lives in `repo-governance/` (vendor-n
 bindings live in their own directories and are explicitly excluded from the
 [Governance Vendor-Independence Convention](../../repo-governance/conventions/structure/governance-vendor-independence.md).
 
-## Current stable v0.15 contract
+## Current stable v0.20 contract
 
-The checksum-pinned v0.15 Rhino configuration is authoritative. Canonical content is `AGENTS.md`,
+The checksum-pinned v0.20 Rhino configuration is authoritative. Canonical content is `AGENTS.md`,
 `agents/*.md`, and `.agents/skills/*/SKILL.md`. The current profiles generate only the
 declared routes: Claude receives `CLAUDE.md`, one route `.claude/agents/{name}.md` per canonical
 agent, and one pointer `.claude/skills/{name}/SKILL.md` per canonical skill; Codex receives
@@ -30,15 +30,45 @@ Command Code routes omit model and effort fields at every tier. Muse receives on
 `effort`; only Muse reads that tree. Each Claude agent route
 carries `tools` from the agent's `capabilities`, `constraints`, and `dispatches`, `model` and `effort`
 from its `tier` through the Tier Registry, and its `skills` list; no route carries a color. No other mirror of a canonical skill
-exists. Run `./rhino harness adapters generate` followed by
-`./rhino harness adapters validate`; do not hand-edit those generated routes.
+exists. Pi receives `.pi/agents/{name}.md` for every canonical agent that needs no web access. Run
+`./rhino harness adapters generate` followed by `./rhino harness adapters validate`; do not hand-edit those generated
+routes.
+
+### Machine-local agent adapters
+
+Every agent-adapter family above is **machine-local**: each machine generates it, Git ignores it, and a staged or
+committed copy is refused. The instruction adapter `CLAUDE.md` and the skill adapters under `.claude/skills/` stay
+committed. A person binds their own models in the ignored `repo-config.local.yml`; the tracked
+[`repo-config.local.example.yml`](../../repo-config.local.example.yml) shows its shape. See
+[Machine-Local Agent Adapters](../../repo-governance/conventions/structure/multi-harness-binding/machine-local-adapters.md)
+and [Local Configuration](../../repo-governance/conventions/structure/local-configuration.md).
+
+The first pull past the change that stopped tracking these files **deletes** them from an existing checkout; run
+`./rhino harness adapters generate --local` there afterwards.
+
+### Adapter generation at session start
+
+`scripts/generate-local-adapters.sh` also runs after a merge, a branch checkout, and `npm install`, per
+[Adapter Generation Hooks](../../repo-governance/conventions/structure/multi-harness-binding/adapter-generation-hooks.md).
+Each session-start binding below is declared and tested with stub programs; **none is proven by a live session**.
+
+| Harness      | Session-start binding                                   | What it needs before it runs                        |
+| ------------ | ------------------------------------------------------- | --------------------------------------------------- |
+| Claude Code  | `SessionStart` in `.claude/settings.json`               | an accepted workspace trust dialog                  |
+| Codex        | `SessionStart` in `.codex/hooks.json`                   | a trusted project and a reviewed hook hash          |
+| Command Code | `SessionStart` in `.commandcode/settings.json`          | the harness's own hook support                      |
+| Muse         | `SessionStart` in `.muse/hooks.json`                    | the harness's own support for that event            |
+| OpenCode     | `.opencode/plugins/generate-adapters.ts`                | the project plugin loader                           |
+| Pi           | `.pi/extensions/generate-adapters.js` (`session_start`) | a start in the repository root and a trusted folder |
+
+A harness may read its agent list before generation ends, so a new adapter first appears in the following session.
 
 The catalog and migration discussion below record the predecessor binding model. They are retained
 for provenance, not as instructions for the current adapter layout.
 
 ## Platform Binding Directories
 
-The table below catalogs the five supported coding-agent harnesses — exactly the entries declared
+The table below catalogs the six supported coding-agent harnesses — exactly the entries declared
 in `repo-config.yml` `harness:`, each with generated routes. Columns record every surface each harness exposes so contributors
 know which files to create or extend. Harnesses absent from the registry are not supported; adding
 one starts with a registry entry, not a row here.
@@ -55,6 +85,7 @@ adapter is added on 2026-10-12; its hook allow path is verified by the adapter t
 | OpenAI Codex CLI | Yes (since Apr 2025)                              | `AGENTS.md`, `AGENTS.override.md` (overrides), `.codex/config.toml`[^trust] | `.codex/config.toml` `[mcp_servers]`[^mcp]                | `.codex/agents/<name>.toml` standalone files **and** `[agents.<name>]` tables in `config.toml`[^agents] | `.agents/skills/`[^skills]                        | Partial (custom agents do not spawn by name from `codex exec`, 0.160.0, 2026-10-03)[^codex-spawn] |
 | Command Code     | Yes; actual binding discovery still needs a probe | `.commandcode/settings.json`                                                | `.commandcode/settings.json` `mcpServers` when configured | `.commandcode/agents/*.md` native leaves                                                                | Canonical `.agents/skills/` references            | Declared; runtime support remains `probe_required`                                                |
 | Muse             | Yes; no shim shipped                              | `.muse/hooks.json` (PreToolUse policy hook only)                            | None shipped                                              | `.agents/agents/*/AGENT.md`                                                                             | `.agents/skills/` (native)                        | Active; policy adapter verified, generated routes validated                                       |
+| Pi               | Yes                                               | `.pi/extensions/` (trusted project, repository root only)                   | None shipped                                              | `.pi/agents/*.md`, read by a user-installed extension                                                   | `.agents/skills/` (native)                        | Declared; extensions load in 1.4.0, no live session proof                                         |
 
 [^codex-spawn]:
     The project `.codex/config.toml`, root `AGENTS.md`, and `.agents/skills/` load. On 2026-10-03, with codex-cli
@@ -105,9 +136,8 @@ directory and fails naming any file it cannot classify.
 | `generated` | Emitted from canonical source; must reproduce byte-for-byte                 | `.opencode/agents/`, `.codex/agents/`, `.agents/skills/` (emitter-owned subdirectories)                                            |
 | `vendored`  | Third-party payload with no in-repo source; survives regeneration untouched | `.opencode/opencode.json`, `.codex/config.toml`, `.codex/ci-monitor-subagent.toml`, the eight `.agents/skills/` plugin directories |
 
-`.codex/config.toml` is wholly `vendored`: every table in it, including each `[agents.<name>]`
-registration, is maintained by hand, and each registration names only an agent file the emitter
-generates under `.codex/agents/`. Every `vendored`
+`.codex/config.toml` is wholly `vendored`: every table in it is maintained by hand, and none registers a generated
+agent file, because those are machine-local and absent from a fresh clone. Every `vendored`
 declaration carries a reason, because an exemption from regeneration with a blank justification is
 indistinguishable from an oversight someone silenced.
 
@@ -265,12 +295,9 @@ Every generated-tier harness in `repo-config.yml` receives its binding mechanica
 - **`.agents/agents/*/AGENT.md`** — one generated adapter directory per canonical agent, carrying the
   `muse` profile's tier-mapped `model` and `effort` and routing its body to the canonical agent.
   Only Muse reads this tree as project subagents; no other harness reads it.
-- **`.codex/config.toml`** — registers, by hand, one `[agents.<name>]` table for each agent file
-  the emitter generates under `.codex/agents/` (today the four plan agents; every other generated file
-  loads standalone), beside the
-  `ci-monitor-subagent` table and the `mcp_servers` and `features` settings. The pinned emitter
-  writes none of it; see
-  [Partial ownership](../../repo-governance/conventions/structure/multi-harness-binding/ownership-classes.md#partial-ownership).
+- **`.codex/config.toml`** — hand-maintained: the `ci-monitor-subagent` table and the `mcp_servers` and `features`
+  settings. It registers no generated agent file; Codex loads each standalone `.codex/agents/*.toml` file on its own,
+  and a registration would name a file a fresh clone does not hold. The pinned emitter writes none of it.
 - **`.agents/skills/`** — a real-file mirror of the whole `.agents/skills/` tree, never symlinks, because the
   mirror is committed and a symlink would not survive `git archive`, a Windows checkout, or a
   container `COPY`. Codex discovers skills only under `.agents/skills/`, whereas Claude Code and
@@ -279,8 +306,8 @@ Every generated-tier harness in `repo-config.yml` receives its binding mechanica
   ownership there is declared, never inferred from "this directory has no source counterpart".
 
 These files are deterministic and idempotent — never hand-edit them. The companion guard
-`./rhino harness adapters validate` enforces byte-for-byte parity against the generator and runs as
-the `harness-adapters` gate on the pull-request surface. The same guard asserts that every present binding directory under `.claude`,
+`./rhino harness adapters validate` enforces byte-for-byte parity of the committed adapters against the generator,
+refuses a tracked agent adapter or local file, and runs as the `harness-adapters` gate on the pull-request surface. The same guard asserts that every present binding directory under `.claude`,
 `.opencode`, `.codex`, `.agents`, and `.github` is referenced in this catalog.
 
 ### Accepted capability loss: `.opencode/skills/` and `.opencode/commands/`
@@ -441,4 +468,8 @@ To add a new generated binding:
 - `AGENTS.md` at repo root — canonical root instruction file read by most platforms
 - `CLAUDE.md` at repo root — Claude Code shim importing `AGENTS.md`
 
-Those regenerated mirrors are part of your change: they belong on your touched-file ledger and MUST land in the **same commit** as the `.claude/` source that produced them, never a follow-up sync commit. Verify with `./rhino harness adapters validate`, which covers every harness including `.codex/`. Every generated mirror MUST NOT be hand-edited — except a path an entry's `ownership:` list in `repo-config.yml` declares `vendored`, which is hand-maintained by design. See [File-Touch Discipline](../../repo-governance/development/practice/file-touch-discipline.md).
+Regenerated **committed** adapters are part of your change: they belong on your touched-file ledger and MUST land in the
+**same commit** as the canonical source that produced them, never a follow-up sync commit. Agent adapters are ignored and
+never committed. Verify with `./rhino harness adapters validate`. Every generated file MUST NOT be hand-edited — except a
+path an entry's `ownership:` list in `repo-config.yml` declares `vendored`, which is hand-maintained by design. See
+[File-Touch Discipline](../../repo-governance/development/practice/file-touch-discipline.md).

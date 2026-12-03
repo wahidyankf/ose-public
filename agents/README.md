@@ -12,8 +12,9 @@ Agent definitions in their canonical, harness-neutral form, one flat Markdown fi
 declares a `tier` and what it needs from a closed vocabulary in fixed order — `repository-read`, `repository-write`,
 `shell`, `network`, `subagent` — records `constraints`, and lists the skills it preloads.
 
-Humans edit only the canonical file. `./rhino harness adapters generate` renders every agent's routes into
-`.claude/agents/`, `.codex/agents/`, and `.opencode/agents/`; never hand-edit one.
+Humans edit only the canonical file. `./rhino harness adapters generate` renders every harness route, which is
+[machine-local](../repo-governance/conventions/structure/multi-harness-binding/machine-local-adapters.md) and ignored
+by Git; never hand-edit one.
 
 For a gate family the read-only `<family>-checker` writes a frozen ledger and the `<family>-fixer` executes
 `<family>-propagation`, the sole writer, per the

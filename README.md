@@ -104,7 +104,7 @@ cd ose-public
 ```
 
 `./hippo` verifies the pinned upstream release before `npm install` installs dependencies, Git
-hooks, and repository tooling. Follow the onboarding tutorial's focused check; install optional
+hooks, tooling, and [agent adapters](./docs/how-to/setup-development-environment.md#coding-agent-adapters-and-local-files). Follow the onboarding tutorial's focused check; install optional
 tools only when your chosen work needs them. `npm run doctor` is a read-only check of every
 declared toolchain and accepts no arguments. Only when it reports a missing or drifted toolchain,
 provision the declared toolchains under a transactional reservation, then check again:
@@ -115,7 +115,7 @@ npm run doctor
 ```
 
 When the focused check is green, run the public website. If Cargo, Volta, or another tool it names
-is still missing, return to the
+is still missing, see the
 [setup guide](./docs/how-to/setup-development-environment.md) rather than bypassing the check.
 
 ### Find and run the first project

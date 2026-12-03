@@ -245,6 +245,30 @@ does three things:
    its exit code, so a failed or skipped check never stops the install
 3. Sets up Husky git hooks (pre-commit, commit-msg, pre-push)
 
+### Coding-agent adapters and local files
+
+Agent adapters (the files each coding agent reads under its own `agents/` folder) are not committed. `npm install`
+generates them, and so do a merge, a branch checkout, and a session start in a harness that supports it. To run it by
+hand:
+
+```bash
+./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino harness adapters generate --local
+```
+
+The first pull past the change that stopped tracking them deletes the old copies from your checkout, so generate once
+afterwards. A `git pull --rebase` with local commits does not run the merge hook; run the command if a replayed commit
+changed an agent.
+
+Two optional files stay on your machine and out of Git:
+
+- `repo-config.local.yml` binds your own models and efforts. Copy
+  [`repo-config.local.example.yml`](../../repo-config.local.example.yml), edit it, and generate again.
+- `agent-context.local.yml` tells agents which other folders and machines you have. Copy
+  [`agent-context.local.example.yml`](../../agent-context.local.example.yml), edit it, and check it with
+  `./rhino context list`.
+
+Run `chmod go-w` on each. Never put a secret in either.
+
 ### HIPPO local policy and shared coordination
 
 The committed `hippo.local.json.example` is a safe schema-3 reservation example. **Copy it to the
@@ -336,10 +360,10 @@ and `unavailable` or `probe-failed`; install it from the step above or the
 
 ### Test git hooks
 
-**Pre-commit** (runs on every commit — the declared pre-commit gate, `format-staged`):
+**Pre-commit** (runs on every commit — the declared pre-commit gates, `tracked-paths` then `format-staged`):
 
 ```bash
-# Run the staged-file gate without creating a throwaway commit
+# Run the pre-commit gates without creating a throwaway commit
 ./rhino gate run --surface pre-commit
 ```
 

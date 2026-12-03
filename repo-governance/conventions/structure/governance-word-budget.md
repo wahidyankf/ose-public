@@ -43,8 +43,8 @@ classify). This is a declaration-order invariant, not a glob-specificity compari
 more-specific glob MUST be declared after any more-general surface it overlaps. Each tree's
 `**/README.md` glob overlaps that tree's `**/*.md` glob, which is why the README globs are declared
 after every directory glob. A reorder, or a new general glob inserted after them, silently
-reclassifies those READMEs with no error signal: an 800-word `repo-governance/` README passes under
-the README class and fails once the general glob comes last. No check guards the order; review of
+reclassifies those READMEs with no error signal. Both classes hold the same values today, a warning and
+failure above 1000 words, so the order changes a result only once they differ. No check guards the order; review of
 any `word-budget` change does.
 
 ## Enforcement Points

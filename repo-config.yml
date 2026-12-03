@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/wahidyankf/rhino/v0.19.0/schemas/repo-config/v2.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/wahidyankf/rhino/v0.20.0/schemas/repo-config/v2.schema.json
 # Repository-owned policy for the checksum-pinned Rhino candidate.
 #
 # The grouped document contains no legacy compatibility section. Each retained
@@ -45,6 +45,9 @@ scan:
 
 harness:
   agents-root: agents
+  # Every agent adapter family is generated on each machine and ignored by Git. The local file binds that person's
+  # models; the committed example shows its shape. Instruction and skill adapters stay tracked.
+  machine-local: { file: repo-config.local.yml, example: repo-config.local.example.yml }
   canonical:
     agents:
       name: name
@@ -62,8 +65,10 @@ harness:
       - repository-read
       - repository-write
       - shell
-      - network
       - subagent
+    # Web access is a grant an agent states, so a profile without it can declare it unsupported instead of claiming it.
+    grants:
+      - network
     constraints:
       - read-only
       - no-edit
@@ -83,6 +88,8 @@ harness:
           - shell
           - network
           - subagent
+        grants:
+          - network
         constraints:
           - read-only
           - no-edit
@@ -104,6 +111,7 @@ harness:
         identity: { name: name, description: description }
         lists: { skills: skills }
         tier-fields: { model: model, effort: effort }
+        effort-values: [low, medium, high, xhigh, max]
         dispatches: { field: tools, format: "Agent({names})" }
         empty-tier: { model: inherit }
         translations:
@@ -255,6 +263,8 @@ harness:
           - shell
           - network
           - subagent
+        grants:
+          - network
         constraints:
           - read-only
           - no-edit
@@ -272,6 +282,7 @@ harness:
         route: "Before acting, read the complete canonical agent definition at the repository-root path {path} and follow it as authoritative. If it cannot be read, stop and report the missing path."
         identity: { name: name, description: description }
         tier-fields: { model: model, effort: model_reasoning_effort }
+        effort-values: [low, medium, high, xhigh, max, ultra]
       tiers:
         ultra:
           model-resolve: { command: [codex, debug, models], pattern: gpt-*-sol, fallback: gpt-6-sol }
@@ -293,6 +304,8 @@ harness:
           - shell
           - network
           - subagent
+        grants:
+          - network
         constraints:
           - read-only
           - no-edit
@@ -310,6 +323,7 @@ harness:
         route: "Before acting, read the complete canonical agent definition at the repository-root path {path} and follow it as authoritative. If it cannot be read, stop and report the missing path."
         identity: { description: description }
         fixed: { mode: subagent }
+        tier-fields: { model: model }
         dispatches: { field: permission.task, format: allow-map }
         translations:
           - { when: always, field: permission, entries: { read: allow } }
@@ -325,6 +339,7 @@ harness:
     - id: commandcode
       supports:
         capabilities: [repository-read, repository-write, shell, network, subagent]
+        grants: [network]
         constraints: [read-only, no-edit, no-glob, no-read, no-write]
         routes: [canonical-import]
         identities: [description]
@@ -412,7 +427,10 @@ harness:
           - tutorial-primer-checker
           - tutorial-primer-fixer
           - web-researcher
+        # No tier binds a model here, so these stay absent unless a machine's local file binds them.
         absent: [model, featureModels, effort, reasoningEffort]
+        tier-fields: { model: model, effort: reasoningEffort }
+        effort-values: [low, medium, high, xhigh, max]
         translations:
           - { when: always, field: tools, members: [read_file] }
           - { when: always, field: disallowedTools, members: [agent, agent_output] }
@@ -570,6 +588,8 @@ harness:
           - shell
           - network
           - subagent
+        grants:
+          - network
         constraints:
           - read-only
           - no-edit
@@ -593,11 +613,37 @@ harness:
         tier-fields:
           model: model
           effort: effort
+        effort-values: [none, minimal, low, medium, high, xhigh, max, ultra]
       tiers:
         ultra: { model: muse-wonder-1.0, effort: high }
         plan: { model: muse-spark-1.3, effort: xhigh }
         execution: { model: muse-spark-1.3, effort: high }
         fast: { model: muse-spark-1.3, effort: medium }
+    # Pi pins no committed model. It has no native web tool, so `network` is unsupported and an agent that needs it is
+    # not rendered for Pi.
+    - id: pi
+      supports:
+        capabilities: [repository-read, repository-write, shell, subagent]
+        constraints: [read-only, no-edit, no-glob, no-read, no-write]
+        routes: [canonical-import]
+        identities: [description]
+      unsupported:
+        grants: [network]
+      agent-adapter:
+        path: ".pi/agents/{name}.md"
+        format: front-matter
+        route-field: body
+        route: |-
+          Before acting, read the complete canonical agent definition at the repository-root path
+          {path} and follow it as authoritative.
+          If it cannot be read, stop and report the missing path.
+        identity: { name: name, description: description }
+        tier-fields: { model: model, effort-suffix: ":" }
+        effort-values: ["off", minimal, low, medium, high, xhigh, max]
+# Where this machine's own agent context lives. The file is never committed; the example shows its shape.
+context:
+  file: agent-context.local.yml
+  example: agent-context.local.example.yml
 
 policies:
   markdown:
@@ -981,13 +1027,14 @@ policies:
     word-budget:
       count: whitespace-separated
       surfaces:
-        - { glob: "repo-governance/**/*.md", target: 650, warn: 750, fail: 750 }
-        - { glob: ".codex/**/*.md", target: 650, warn: 750, fail: 750 }
-        - { glob: ".opencode/**/*.md", target: 650, warn: 750, fail: 750 }
-        - { glob: ".agents/**/*.md", target: 650, warn: 750, fail: 750 }
-        - { glob: "agents/**/*.md", target: 650, warn: 750, fail: 750 }
-        - { glob: "AGENTS.md", target: 650, warn: 750, fail: 750 }
-        - { glob: "CLAUDE.md", target: 650, warn: 750, fail: 750 }
+        # One budget for every budgeted document: warn and fail at 1000 words.
+        - { glob: "repo-governance/**/*.md", target: 900, warn: 1000, fail: 1000 }
+        - { glob: ".codex/**/*.md", target: 900, warn: 1000, fail: 1000 }
+        - { glob: ".opencode/**/*.md", target: 900, warn: 1000, fail: 1000 }
+        - { glob: ".agents/**/*.md", target: 900, warn: 1000, fail: 1000 }
+        - { glob: "agents/**/*.md", target: 900, warn: 1000, fail: 1000 }
+        - { glob: "AGENTS.md", target: 900, warn: 1000, fail: 1000 }
+        - { glob: "CLAUDE.md", target: 900, warn: 1000, fail: 1000 }
         - { glob: "repo-governance/**/README.md", target: 900, warn: 1000, fail: 1000 }
         - { glob: ".codex/**/README.md", target: 900, warn: 1000, fail: 1000 }
         - { glob: ".opencode/**/README.md", target: 900, warn: 1000, fail: 1000 }
@@ -1145,7 +1192,23 @@ environment:
     - { source: apps/ose-be/.env.example, target: apps/ose-be/.env.local }
     - { source: apps/ose-www/.env.example, target: apps/ose-www/.env.local }
   staged:
-    forbidden: [".env*", "**/.env*"]
+    # What the pre-commit and pull-request guard refuses anywhere in the Git index; an ignore entry does not stop
+    # `git add --force`. `allowed` takes exact paths only, so scripts/check-tracked-paths.sh also allows the
+    # `.env.example` template beside each consumer.
+    forbidden:
+      - ".env*"
+      - "**/.env*"
+      - "**/*.local.yml"
+      - "secrets/**"
+      - "**/secrets/**"
+      - "credentials/**"
+      - "**/credentials/**"
+      - ".claude/agents/**"
+      - ".codex/agents/**"
+      - ".opencode/agents/**"
+      - ".commandcode/agents/**"
+      - ".agents/agents/**"
+      - ".pi/agents/**"
     allowed:
       - apps/ayokoding-web/.env.example
       - apps/ayokoding-www/.env.example
@@ -1237,7 +1300,7 @@ gates:
     # C6 placement: each local hook runs only the entries its list names. Every other entry runs at the
     # pull-request surface alone, so the hooks stay thin.
     local-surfaces:
-      pre-commit: [format-staged]
+      pre-commit: [format-staged, tracked-paths]
       commit-msg: [commit-message]
       pre-push: [public-safety-range]
   entries:
@@ -1346,6 +1409,29 @@ gates:
         executable: bash
         args:
           - literal: scripts/check-remote-dispatch-refusal.sh
+      run-on:
+        pull-request:
+          reason: "C6: no local surface lists this check, so it runs at pull-request only."
+    # The one check beside formatting at pre-commit: it judges path names only, so a forced add of a secret, a
+    # machine-local file, or a generated agent adapter is refused before it enters history.
+    - id: tracked-paths
+      type: check
+      command:
+        executable: bash
+        args:
+          - literal: scripts/check-tracked-paths.sh
+      run-on:
+        pre-commit:
+          reason: "A forced add of a secret or machine-local file is refused before it enters history."
+        pull-request:
+          reason: "C8: the pull-request surface replays every hook check."
+    - id: machine-local-tooling
+      type: check
+      command:
+        executable: bash
+        args:
+          - literal: -c
+          - literal: "bash scripts/check-tracked-paths.test.sh && bash scripts/generate-local-adapters.test.sh && exec bash scripts/pi-agent-policy.test.sh"
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
@@ -1757,6 +1843,10 @@ extensions:
         path: .opencode/plugins
         kind: tooling
         stacks: [typescript]
+      pi-extensions:
+        path: .pi/extensions
+        kind: tooling
+        stacks: [javascript]
       public-safety:
         path: scripts/public-safety
         kind: tooling

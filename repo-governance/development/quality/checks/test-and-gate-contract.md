@@ -25,7 +25,7 @@ belongs to `Automated Quality Gates`.
 
 | Surface            | Holds                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------- |
-| `pre-commit`       | staged-file formatting only                                                        |
+| `pre-commit`       | staged-file formatting and the declared staged-path guard                          |
 | `commit-msg`       | the commit-message format lint                                                     |
 | `pre-push`         | the deterministic leak scan over the pushed range, plus the leak review for agents |
 | `pull-request`     | one aggregate `quality-gate` check over parallel per-project and per-level jobs    |

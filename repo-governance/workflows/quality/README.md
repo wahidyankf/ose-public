@@ -44,7 +44,6 @@ and PDF conversion gates live in the
 - [PR Leak Review](pr-leak-review.md) — the leak review the delivery harness runs before each push and merge.
 - [PR Leak Review Modules](pr-leak-review/README.md) — its ordered modules.
 - [PR Review](pr-review.md) — one explicitly requested semantic review pass.
-- [PR Review Modules](pr-review/README.md) — its ordered modules.
 - [PR Review Propagation](pr-review-propagation.md) — answers a review ledger's rows on the change's own branch.
 - [PR Review Quality Gate](pr-review-quality-gate.md) — judges a pull request in bounded review passes.
 - [PR Review Quality Gate Modules](pr-review-quality-gate/README.md) — its ordered modules.

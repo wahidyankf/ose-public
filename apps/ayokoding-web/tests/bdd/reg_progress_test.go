@@ -48,4 +48,9 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the reader opens the rewrite at port 3102$`, world.StepReaderOpensRewritePort3102)
 	ctx.Then(`^the rewrite does not claim to have imported the other origin's progress$`, world.StepRewriteDoesClaimHaveImportedOtherOriginSProgress)
 	ctx.Step(`^the existing site's saved progress remains unchanged$`, world.StepExistingSiteSSavedProgressRemainsUnchanged)
+	ctx.Given(`^the reader has completed lessons of a core course in this browser$`, world.StepReaderCompletedLessonsOfCoreCourseInBrowser)
+	ctx.When(`^the reader opens the landing page of a path that contains the course$`, world.StepReaderOpensPathLandingContainingCourse)
+	ctx.Then(`^the start card counts the core courses the reader has finished$`, world.StepStartCardCountsCoreCoursesFinished)
+	ctx.Then(`^each phase counts the courses the reader has finished$`, world.StepEachPhaseCountsCoursesFinished)
+	ctx.Then(`^each course row reads "In progress" or "Done" from its completed lessons$`, world.StepEachCourseRowReadsInProgressOrDone)
 }

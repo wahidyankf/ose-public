@@ -7,6 +7,6 @@
 
 ## Contents
 
-- [Bilingual shell](./bilingual-shell.feature) — language, mobile navigation, keyboard access,
-  theme persistence, and sidebar width. Bindings are implemented; browser-only helpers use the
+- [Bilingual shell](./bilingual-shell.feature) — language and its menu, mobile navigation with its content tree
+  and width choice, keyboard access, theme persistence, and sidebar width. Bindings are implemented; browser-only helpers use the
   TypeScript Unit adapter.

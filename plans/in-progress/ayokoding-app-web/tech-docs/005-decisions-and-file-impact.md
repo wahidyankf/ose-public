@@ -44,7 +44,7 @@ decided on 2026-12-01 that every "fix" row is fixed before cutover, and the Phas
 own measured noise". So a cell closes only when, with the accepted differences masked (D27), its pixel ratio is
 `0.000000` at tolerance 1, its page height equals the old page's height, and its landmark count and heading outline
 equal the old page's. Focus-order counts are recorded but do not block, as the owner accepted for lesson, section, and
-plain pages (P6C-03) and the legacy page (P6G-01). A fix row closes when every cell it names meets this bar. A row whose
+plain pages (P6C-03) and the legacy page (P6G-01). A fix row closes when every cell it names meets this bar. Page-level layout rows use the bar of D32, which amends this decision. A row whose
 own decision names another bar uses that bar: D29 for P6P-07. A cell that cannot meet the bar stays open: the unit isolates the cause from the region boxes, writes it into
 the row, and the Gate re-check returns it to the owner; a unit never accepts or waives a row. Rejected: (a) "at or below
 RED", the P6-Pages bar, because it left these rows open with no bound on the remaining difference; (b) a fixed ratio
@@ -60,7 +60,8 @@ the Gate report. `evidence/P6-Fix-Shell/accepted-masks.md` lists each mask with 
 row that `evidence/P6-Gate/owner-decision.md` records as accepted. Rejected: (a) subtracting the accepted regions from
 the report afterwards, because old and new boxes differ in size and position, so the subtraction needs pairing logic
 that the harness lacks; (b) leaving the differences in and accepting any non-zero ratio, which makes the bar vacuous.
-Revisit if a mask hides a region that also holds an unaccepted difference.
+Revisit if a mask hides a region that also holds an unaccepted difference. D34 records the shared-rectangle form that
+the shipped mode uses.
 
 **D28 — Capture and design of the 500 page, row P6P-04 (agent decision, owner may veto at the Phase 6 Gate re-check).**
 No real-corpus route returns a 500 on either site, so the harness gets an error mode, `DESIGN_PARITY_MODE=error`. It
@@ -106,6 +107,53 @@ and never writes it to the URL; the new field is additive, and the old codec ign
 client script that reorders the rows, which repeats the ordering rule in a second language and needs its own browser
 tests; (b) a hidden form field, which loses the order on reload and breaks "A calculator URL restores all supported input
 state". Revisit if a reader reports that the sort belongs out of shared links.
+
+**D32 — Closing bar for a page-level layout row (owner decision, 2026-12-02; amends D26).** D26 stays as written for the
+pixel fix rows it names. For a page-level row, a row closes when, for every cell of the row: (a) the page height is
+within 1 percent of the old page's height at 375, 768, and 1280; (b) the landmark count and the heading outline equal
+the old page's (D33 names the one accepted landmark difference); and (c) the pixel ratio is recorded and is not above
+the cell's RED baseline ratio. The `0.000000` ratio of D26 applies only to component-state rows, such as an open menu,
+sheet, or dialog. Rejected: keeping `0.000000` for page-level rows, because the page's own noise and the accepted
+masks (D27, D34) leave no page-level cell at zero without a mask that hides real content. Revisit if the owner
+wants the 1 percent height tolerance tightened.
+
+**D33 — One `main` landmark on the calculator page (agent decision, owner may veto; recorded for P6G-02).** The new
+calculator page keeps one `main` landmark. The old page nests a second `main` inside the layout's `main`, which is
+invalid HTML (a document has one `main`) and an accessibility defect. The landmark bar of P6G-02 is therefore "equal to
+the old page's landmark list except the old page's second `main`", so the count is 6 against the old 7.
+`TestCalculatorLandmarks` expects 6, and its scenario text says so. Rejected: reproducing the second `main` to match
+the old count, because it would repeat an invalid-HTML defect for the sake of a harness count, and the repository puts
+accessibility first.
+
+**D33 amendment (owner decision, option (a) of D38; P6-Fix-Calc).** The expected landmark count is seven, the old page count. The one accepted difference is the Calculator tabs `nav`, which takes the place of the old second main that D33 removed. No other landmark or heading assertion changes.
+
+**D34 — Shared accepted-mask rectangles in closing runs (owner decision, 2026-12-02; amends D27).** D27's mask mode is
+accepted as shipped in commit `037876bf5`. Per-capture masks did not remove the accepted differences, so both captures
+of a pair get the same mask rectangles, painted into each page before the screenshot, taken from the element boxes of
+both sites. A RED or noise run never masks, and the spec refuses a masked row that `owner-decision.md` does not record
+as accepted.
+
+**D35 — Breadcrumb on the calculator page (agent decision, owner may veto; P6-Fix-Calc).** The calculator page renders the
+old page's breadcrumb: a `nav` labelled Breadcrumb with Home, Tools, and the current page as `aria-current`. The old page
+has it and accessibility comes first. Rejected: omit it, which drops a crumb and a navigation landmark the old page has.
+
+**D36 — No new-only guidance text (agent decision, owner may veto; P6-Fix-Calc).** The selection guidance (shown when no
+city is chosen) and the codec note are not rendered. No scenario in `specs` or `behaviours` requires that wording, and
+the old page shows neither. The domain flag `NeedsCity` stays. Rejected: keep the text as visible new-only content. The
+Go tests that asserted the paragraph now assert that it is absent.
+
+**D37 — Last-updated line placement (agent decision, owner may veto; P6-Fix-Calc).** The last-updated line sits in the
+shared filter area of the fragment, after the filters and before the results, as the old page places it in its shared
+filters slot. The disclaimer block stays at the page end. Rejected: a page-level line after the tab panel. Card heads as
+`div` (commit `9a219de21`) are accepted under the same owner review.
+
+**D38 — Landmark count with the breadcrumb (resolved: option (a), coordinator decision with owner veto; P6-Fix-Calc).** The old page has seven landmarks: header,
+Primary `nav`, layout `main`, page `main` (the second main, D33), Breadcrumb `nav`, footer, Footer `nav`. With D35 the new
+page also has seven, but its set differs: it has a Calculator tabs `nav` (the old tab list is not a navigation landmark)
+and no second main. `TestCalculatorLandmarks` still expects six, the old count minus the second main, so it fails at
+seven. Options for the owner: (a) amend D33 so the expected count is the old count, with the tab `nav` listed as the one
+accepted difference; or (b) make the tab list a non-navigation element. Rejected: changing the expectation without an
+owner decision. Until decided, the test stays at six and the calculator landmark row stays open.
 
 Repository prior art for D11 to D23 is listed in [006](./006-parity-program-design.md#alternatives-and-prior-art). Repository prior art for D1 to D10 is the existing site's core/shell boundary, its current URL codecs and tests,
 the typed ordered redirect modules, existing per-owner Gherkin coverage, and `ayokoding-cli`'s Go

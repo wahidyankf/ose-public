@@ -1,0 +1,132 @@
+command: npm exec nx -- run ayokoding-web:test:unit:browser
+
+> nx run ayokoding-web:"test:unit:browser"
+
+> vitest run --coverage
+
+
+ RUN  v4.1.0 <repository-path>/apps/ayokoding-web
+      Coverage enabled with v8
+
+ ❯ assets/js/progress.test.ts (50 tests | 5 failed) 10ms
+     × reads a course with some of its lessons complete as in-progress 3ms
+     × reads a course with every lesson complete as done 0ms
+     × reads a course with no completed lesson as not-started 0ms
+     × never reads a course with no lessons as done 0ms
+     × counts only the lessons of the course it names 0ms
+ ❯ assets/js/progress.dom.test.ts (30 tests | 2 failed) 72ms
+     × shows a course row In progress once one of its lessons is complete 22ms
+     × counts the finished courses in the start card and in each phase line 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  assets/js/progress.dom.test.ts > path landing progress wiring (P6-Fix-Learn, AYB-064) > shows a course row In progress once one of its lessons is complete
+AssertionError: expected 'Not started' to be 'In progress' // Object.is equality
+
+Expected: "In progress"
+Received: "Not started"
+
+ ❯ assets/js/progress.dom.test.ts:72:41
+     70|     seedRecord(["go-basics/setup"]);
+     71|     render(pathLanding);
+     72|     expect(statusOfCourse("go-basics")).toBe("In progress");
+       |                                         ^
+     73|     expect(statusOfCourse("go-web")).toBe("Not started");
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  assets/js/progress.dom.test.ts > path landing progress wiring (P6-Fix-Learn, AYB-064) > counts the finished courses in the start card and in each phase line
+AssertionError: expected '0 of 2 core courses done' to be '2 of 2 core courses done' // Object.is equality
+
+Expected: "2 of 2 core courses done"
+Received: "0 of 2 core courses done"
+
+ ❯ assets/js/progress.dom.test.ts:79:52
+     77|     seedRecord(["go-basics/setup", "go-basics/hello-world", "go-web/in…
+     78|     render(pathLanding);
+     79|     expect(el("[data-path-progress]").textContent).toBe("2 of 2 core c…
+       |                                                    ^
+     80|     expect(el("[data-phase-progress]").textContent).toBe("2 of 2 done"…
+     81|     expect(statusOfCourse("go-basics")).toBe("Done");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  assets/js/progress.test.ts > path landing course status (P6-Fix-Learn, AYB-064) > reads a course with some of its lessons complete as in-progress
+TypeError: courseStatusOf is not a function
+ ❯ assets/js/progress.test.ts:65:12
+     63|
+     64|   it("reads a course with some of its lessons complete as in-progress"…
+     65|     expect(courseStatusOf(withCompleted(["go-basics/setup"]), "go-basi…
+       |            ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  assets/js/progress.test.ts > path landing course status (P6-Fix-Learn, AYB-064) > reads a course with every lesson complete as done
+TypeError: courseStatusOf is not a function
+ ❯ assets/js/progress.test.ts:70:12
+     68|   it("reads a course with every lesson complete as done", () => {
+     69|     const record = withCompleted(["go-basics/setup", "go-basics/hello-…
+     70|     expect(courseStatusOf(record, "go-basics", 2)).toBe("done");
+       |            ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  assets/js/progress.test.ts > path landing course status (P6-Fix-Learn, AYB-064) > reads a course with no completed lesson as not-started
+TypeError: courseStatusOf is not a function
+ ❯ assets/js/progress.test.ts:74:12
+     72|
+     73|   it("reads a course with no completed lesson as not-started", () => {
+     74|     expect(courseStatusOf(withCompleted([]), "go-basics", 2)).toBe("no…
+       |            ^
+     75|   });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  assets/js/progress.test.ts > path landing course status (P6-Fix-Learn, AYB-064) > never reads a course with no lessons as done
+TypeError: courseStatusOf is not a function
+ ❯ assets/js/progress.test.ts:78:12
+     76|
+     77|   it("never reads a course with no lessons as done", () => {
+     78|     expect(courseStatusOf(withCompleted([]), "go-basics", 0)).toBe("no…
+       |            ^
+     79|   });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  assets/js/progress.test.ts > path landing course status (P6-Fix-Learn, AYB-064) > counts only the lessons of the course it names
+TypeError: courseStatusOf is not a function
+ ❯ assets/js/progress.test.ts:82:12
+     80|
+     81|   it("counts only the lessons of the course it names", () => {
+     82|     expect(courseStatusOf(withCompleted(["go-web/intro"]), "go-basics"…
+       |            ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  7 failed | 86 passed (93)
+   Start at  23:14:36
+   Duration  946ms (transform 96ms, setup 0ms, import 132ms, tests 130ms, environment 1.98s)
+
+Warning: command "vitest run --coverage" exited with non-zero status code
+
+
+ NX   Running target test:unit:browser for project ayokoding-web failed
+
+Failed tasks:
+
+- ayokoding-web:test:unit:browser
+
+Hint: run the command with --verbose for more details.
+
+exit=1

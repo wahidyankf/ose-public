@@ -61,6 +61,13 @@
   --ayk-prose-td-border: oklch(92.2% 0 0);
   /* shadow-lg (ayokoding.css @theme) */
   --ayk-shadow-lg: 0 12px 24px -6px oklch(20% 0.02 75 / 0.12), 0 4px 8px -4px oklch(20% 0.02 75 / 0.08);
+  /* The six accent hues (libs/web-ui-token/src/ayokoding.css, light values): the path cards' hue bars use them. */
+  --hue-terracotta: oklch(65% 0.16 30);
+  --hue-honey: oklch(76% 0.15 75);
+  --hue-sage: oklch(70% 0.1 150);
+  --hue-teal: oklch(66% 0.1 200);
+  --hue-sky: oklch(68% 0.11 230);
+  --hue-plum: oklch(60% 0.12 305);
   /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, light values) */
   --hue-honey-ink: oklch(44% 0.12 75);
   --hue-sky-ink: oklch(39% 0.1 230);
@@ -91,6 +98,13 @@
   --ayk-prose-pre-code: oklch(87% 0 0);
   --ayk-prose-th-border: oklch(43.9% 0 0);
   --ayk-prose-td-border: oklch(37.1% 0 0);
+  /* The six accent hues, dark values (libs/web-ui-token/src/ayokoding.css). */
+  --hue-terracotta: oklch(70% 0.18 30);
+  --hue-honey: oklch(82% 0.17 75);
+  --hue-sage: oklch(74% 0.12 150);
+  --hue-teal: oklch(70% 0.12 200);
+  --hue-sky: oklch(72% 0.13 230);
+  --hue-plum: oklch(66% 0.14 305);
   /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, dark values) */
   --hue-honey-ink: oklch(90% 0.14 75);
   --hue-sky-ink: oklch(86% 0.12 230);
@@ -271,6 +285,7 @@ a {
 
 /* Locale switch: two text links, the current language in full ink. */
 [data-locale] {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -286,6 +301,63 @@ a {
 
 [data-locale] [data-locale-active] {
   color: var(--ayk-fg);
+}
+
+/* Language menu: a ghost trigger with a globe icon and the locale label (hidden below 640 px), opening a menu of the
+   two locales with the current one in bold (the old switcher's DropdownMenu). */
+[data-shell="header"] button.locale-trigger {
+  width: auto;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.locale-trigger .locale-label {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .locale-trigger .locale-label {
+    display: inline;
+  }
+}
+
+[data-locale] .locale-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 8rem;
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-card);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+[data-locale] .locale-menu[hidden] {
+  display: none;
+}
+
+[data-locale] .locale-menu .locale-item {
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  color: var(--ayk-fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+[data-locale] .locale-menu .locale-item:hover {
+  background: var(--ayk-accent);
+}
+
+[data-locale] .locale-menu .locale-item.is-current {
+  font-weight: 700;
 }
 
 /* Theme toggle: sun in light, moon in dark (the lucide icons of the old toggle). */
@@ -361,6 +433,79 @@ a {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
+}
+
+/* The chosen width preset: the default 280 px, or the wide 360 px (the old drawer's two presets). */
+[data-nav="mobile"][data-width="360"] {
+  width: 360px;
+}
+
+/* Width control: the label, the hint, and the two preset buttons, the older drawer's fieldset. */
+.mobile-nav-width {
+  margin: 0 0 0.75rem;
+}
+
+.mobile-nav-width-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--ayk-muted-fg);
+}
+
+.mobile-nav-width-hint {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.mobile-nav-width-presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mobile-nav-width-presets button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-bg);
+  color: var(--ayk-fg);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.mobile-nav-width-presets button[aria-pressed="true"] {
+  background: var(--ayk-accent);
+  font-weight: 600;
+}
+
+.mobile-nav-eyebrow {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+[data-nav="mobile"] [data-nav-tree] {
+  margin-top: 0.5rem;
+}
+
+[data-nav="mobile"] [data-nav-tree] summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-nav="mobile"] [data-nav-tree] details ul {
+  padding-inline-start: 0.75rem;
 }
 
 [data-nav-closer] {
@@ -2515,6 +2660,7 @@ article.article-body .ayk-sr-only {
 .entry-cards .card-title,
 .landing-path-grid .card-title {
   display: block;
+  margin: 0;
   padding: 0 1.5rem;
   font-size: 1.125rem;
   line-height: 1;
@@ -2589,6 +2735,11 @@ article.article-body .ayk-sr-only {
  * lg:pt-16; h1 text-4xl, sm:text-5xl, lg:text-6xl; intro text-lg), the hero's PathCard grid (one column, two from md),
  * the Explore section cards (px-6 py-4, a text-2xl heading), and the ToolsTeaser (px-6 py-10, a bordered primary-wash
  * card that sets its CTA beside the copy from sm). The inner column is mx-auto max-w-6xl. */
+/* The landing owns its whole main column: the old landing has no main padding, and its sections carry their own. */
+main:has(> .landing-hero) {
+  padding: 0;
+}
+
 .landing-inner {
   margin: 0 auto;
   max-width: 72rem;
@@ -2642,7 +2793,7 @@ article.article-body .ayk-sr-only {
   margin-top: 2rem;
 }
 
-.landing-paths h2 {
+.landing-paths-label {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -2672,25 +2823,70 @@ article.article-body .ayk-sr-only {
   margin: 0;
 }
 
+/* The path card's hue bar: the old card's accent stripe. It is decorative; the path name carries the meaning. */
+.landing-path-grid .landing-path-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* The old path card stacks its title (text-lg, 28 px line), badge, and action with 6 px steps and no grid gap. */
+.landing-path-grid .card {
+  gap: 0;
+}
+
+.landing-path-grid .card-title {
+  margin: 0 0 0.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.025em;
+}
+
+.landing-hue-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.25rem;
+  background: var(--ayk-muted);
+}
+
+.landing-hue-bar[data-hue-bar="honey"] {
+  background: var(--hue-honey);
+}
+
+.landing-hue-bar[data-hue-bar="teal"] {
+  background: var(--hue-teal);
+}
+
+.landing-hue-bar[data-hue-bar="sage"] {
+  background: var(--hue-sage);
+}
+
+.landing-hue-bar[data-hue-bar="terracotta"] {
+  background: var(--hue-terracotta);
+}
+
+.landing-hue-bar[data-hue-bar="plum"] {
+  background: var(--hue-plum);
+}
+
 .landing-path-grid .card-description {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  margin-bottom: 0.375rem;
 }
 
 .landing-path-grid .card-badge {
   justify-self: start;
-  margin-left: 1.5rem;
+  margin: 0 0 0.375rem 1.5rem;
   padding: 0.125rem 0.5rem;
   border-radius: 0.375rem;
   background: var(--ayk-muted);
   color: var(--ayk-fg);
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 500;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  font-weight: 700;
 }
 
 .landing-path-grid .card-action {
@@ -2753,6 +2949,11 @@ article.article-body .ayk-sr-only {
   line-height: 2rem;
   font-weight: 700;
   letter-spacing: -0.025em;
+}
+
+/* The old section card keeps 8 px below its description (the shadcn CardHeader step); the landing card matches it. */
+.landing-explore .card-description {
+  margin-bottom: 0.5rem;
 }
 
 .landing-teaser {
@@ -3200,6 +3401,21 @@ article.article-body .ayk-sr-only {
   padding: 0 0.5rem;
   border: 1px solid currentColor;
   border-radius: 9999px;
+  /* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. */
+  .calc-table {
+    line-height: 1.25rem;
+  }
+
+  .calc-table thead th {
+    height: 2.5rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .calc-table .calc-badge {
+    white-space: nowrap;
+  }
+
   font-size: 0.75rem;
   white-space: normal;
 }
@@ -3239,17 +3455,27 @@ article.article-body .ayk-sr-only {
   text-decoration: underline;
 }
 
+/* The old card head's track label is text-xs; at 16px it wrapped the head to two lines on minimum-role cards. */
+.calc-card-track {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
 .calc-city-card-body {
   margin: 0;
   padding: 0.75rem;
 }
 
+/* The old card rows are text-sm lines (1.25rem) with no gap, separated by 0.25rem (space-y-1). */
 .calc-city-card-body > div {
   display: flex;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.125rem 0;
   font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.calc-city-card-body > div + div {
+  margin-top: 0.25rem;
 }
 
 .calc-city-card-body dt {
@@ -3399,7 +3625,145 @@ article.article-body .ayk-sr-only {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.125rem 0;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Calculator page shell: the old page's max-w-6xl column with px-4 and py-6, a 16px gap between blocks, a text-2xl
+   heading, a text-sm subtitle, a segmented tab list 36px high with the description 4px below it, and a text-xs
+   disclaimer list. These are the old values by name and measured height (the old page is 1152px wide at 1280). */
+.calc-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.calc-page > h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* The old breadcrumb: a text-sm line of links with 12px chevrons, 20px high, with the current page in medium weight. */
+.calc-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  overflow-x: auto;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.calc-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calc-breadcrumb a:hover {
+  color: var(--ayk-fg);
+}
+
+.calc-breadcrumb [aria-current="page"] {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+.calc-crumb-sep {
+  flex-shrink: 0;
+}
+
+.calc-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calc-tabs ul {
+  display: flex;
+  box-sizing: border-box;
+  height: 2.25rem;
+  padding: 3px;
+  margin: 0;
+  list-style: none;
+  border-radius: 0.5rem;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.calc-tabs li {
+  flex: 1 1 0;
+}
+
+.calc-tab {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+.calc-tab.is-active {
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+}
+
+.calc-tab-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-updated {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-disclaimer summary {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  cursor: pointer;
+}
+
+.calc-disclaimer ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-size: 0.875rem;
+}
+
+.calc-disclaimer li + li {
+  margin-top: 0.25rem;
 }
 
 .calc-detail-section dd {
@@ -3434,4 +3798,28 @@ article.article-body .ayk-sr-only {
   min-width: 10rem;
   font-size: 0.875rem;
   font-weight: 500;
+}
+
+/* With a region selected, the geo fields match the old row: each field is a full-width line with its label beside a
+   44 px select, and the field wraps to a shared row from the sm breakpoint. Scoped to data-region-set so the other
+   filter states keep the shared layout. */
+form[data-input-form] .calc-filter-group[data-region-set] > label {
+  flex-direction: row;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+form[data-input-form] .calc-filter-group[data-region-set] > label > select {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  form[data-input-form] .calc-filter-group[data-region-set] > label {
+    flex-basis: auto;
+  }
 }

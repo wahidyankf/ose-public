@@ -20,20 +20,24 @@ import (
 // FragmentData is the rendered calculator result for one input state.
 type FragmentData struct {
 	// Copy holds the filter labels and option text for the locale.
-	Copy         map[string]string
-	Locale       string
-	State        CalculatorState
-	Encoded      string
-	Invalid      bool
-	Ready        bool
-	Empty        bool
-	CostText     string
-	CostCurrency string
-	SavingsText  string
-	MinRole      string
-	MinRoleID    string
-	Qualifying   int
-	Hidden       int
+	Copy map[string]string
+	// The last-updated line sits in the shared filter area, as on the old page (D37).
+	UpdatedLabel     string
+	UpdatedDate      string
+	UpdatedEstimates string
+	Locale           string
+	State            CalculatorState
+	Encoded          string
+	Invalid          bool
+	Ready            bool
+	Empty            bool
+	CostText         string
+	CostCurrency     string
+	SavingsText      string
+	MinRole          string
+	MinRoleID        string
+	Qualifying       int
+	Hidden           int
 	// NeedsCity replaces the estimate block with selection guidance when no
 	// city is selected yet, so defaults never show blank money values.
 	NeedsCity bool
@@ -63,6 +67,10 @@ type FragmentData struct {
 	// ShowMinRole marks the minimum-role tab, whose results follow the inputs.
 	ShowMinRole  bool
 	MinRoleTable MinRoleTable
+	// RegionAdvisory is set when a country change moved the region, so the page says so once.
+	RegionAdvisory bool
+	// ClearRegionQuery is the encoded state with the geography cleared; the region clear control requests it.
+	ClearRegionQuery string
 }
 
 // Option is one closed-vocabulary select choice: the codec value and its
@@ -152,6 +160,9 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 		State:             state,
 		Encoded:           EncodeState(state),
 		NeedsCity:         strings.TrimSpace(state.CityID) == "",
+		UpdatedLabel:      calcCopy(locale, "dataLastUpdated"),
+		UpdatedDate:       FormatSnapshot(dataset.SnapshotDate, locale),
+		UpdatedEstimates:  calcCopy(locale, "estimatesOnly"),
 		TabOptions:        tabOptions(),
 		RegionOptions:     localiseOptions(regionOptions(), locale),
 		CountryOptions:    dataset.CountryOptions(state.Region, locale),
@@ -160,7 +171,7 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 		KidOptions:        countOptions(0, 3),
 		SchoolTypeOptions: localiseOptions(valueOptions([]string{"public", "private"}), locale),
 		AreaOptions:       localiseOptions(valueOptions([]string{"center", "rural"}), locale),
-		BaselineOptions:   valueOptions([]string{BaselineSavingsTarget, BaselineReferenceRole, BaselineMySalary}),
+		BaselineOptions:   localiseBaselineOptions(locale),
 		RoleOptions:       matrix.RoleOptions(locale),
 		CurrencyOptions:   dataset.CurrencyOptions(),
 		GrossCurOptions:   valueOptions([]string{"local", "usd"}),
@@ -189,6 +200,9 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 			}
 		}
 	}
+	cleared := state
+	cleared.Region, cleared.CountryID, cleared.CityID = "", "", ""
+	fragment.ClearRegionQuery = EncodeState(cleared)
 	scope := ScopedCities(dataset, state.Region, state.CountryID, state.CityID)
 	fragment.ShowCost = state.Tab == "cost"
 	if fragment.ShowCost {
@@ -202,6 +216,8 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 	fragment.ShowSavings = state.Tab == "savings"
 	if fragment.ShowSavings {
 		fragment.SavingsTable = BuildSavingsTable(dataset, scope, matrix, state.Gross, state.Household, state.SchoolType, state.Area, locale)
+		ApplySavingsSort(&fragment.SavingsTable, state.Sort == "asc")
+		fragment.SavingsTable.ToggleQuery = EncodeState(sortToggled(state))
 	}
 	baseline, ready := ResolveFragmentBaseline(state, dataset, matrix)
 	fragment.Ready = ready
@@ -245,15 +261,86 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 // was selected but reconciled away (unknown or out of scope) keeps the
 // fallback behavior; only a missing city selection requests guidance.
 func DecodeFragment(query url.Values, dataset Dataset, matrix RoleMatrix, locale string) FragmentData {
+	return DecodeFragmentFor(query, dataset, matrix, locale, "")
+}
+
+// DecodeFragmentFor decodes one fragment query for the control that sent it. The trigger is the name of the control
+// htmx reports as the request's trigger: "country" or "region" for the geography selects, and "" for any other request
+// (a full page load, the tab, the salary, or a clear). A country change keeps the country and backfills the region
+// from it, clears a city outside that country, and sets RegionAdvisory when the region moved. A region change clears the
+// country and city outside the new region, as the old app does.
+func DecodeFragmentFor(query url.Values, dataset Dataset, matrix RoleMatrix, locale, trigger string) FragmentData {
 	state, validity := DecodeState(query, dataset)
 	if validity != Valid {
-		return FragmentData{Locale: locale, State: state, Invalid: true, Copy: formCopy(locale)}
+		return FragmentData{
+			Locale:           locale,
+			State:            state,
+			Invalid:          true,
+			Copy:             formCopy(locale),
+			UpdatedLabel:     calcCopy(locale, "dataLastUpdated"),
+			UpdatedDate:      FormatSnapshot(dataset.SnapshotDate, locale),
+			UpdatedEstimates: calcCopy(locale, "estimatesOnly"),
+		}
+	}
+	rawRegion := validRegionOrEmpty(trimParam(firstParamValue(query, ParamRegion)))
+	raw := CalculatorState{Region: rawRegion, CountryID: trimParam(firstParamValue(query, ParamCountry)), CityID: trimParam(firstParamValue(query, ParamCity))}
+	advisory := false
+	switch trigger {
+	case "country":
+		if _, known := dataset.CountryByID(raw.CountryID); known {
+			moved := ApplyCountryChange(raw, raw.CountryID, dataset)
+			advisory = moved.Region != rawRegion
+			state.Region, state.CountryID, state.CityID = moved.Region, moved.CountryID, moved.CityID
+		}
+	case "region":
+		moved := ApplyRegionChange(raw, rawRegion, dataset)
+		state.Region, state.CountryID, state.CityID = moved.Region, moved.CountryID, moved.CityID
 	}
 	fragment := BuildFragment(dataset, matrix, state, locale)
-	if raw, ok := firstParam(query, ParamCity); ok && strings.TrimSpace(raw) != "" {
+	fragment.RegionAdvisory = advisory
+	if rawCity, ok := firstParam(query, ParamCity); ok && strings.TrimSpace(rawCity) != "" {
 		fragment.NeedsCity = false
 	}
 	return fragment
+}
+
+// firstParamValue returns the first value of a query key, or "" when the key is absent.
+func firstParamValue(query url.Values, key string) string {
+	value, _ := firstParam(query, key)
+	return value
+}
+
+// validRegionOrEmpty keeps a known region and treats any other value as unset.
+func validRegionOrEmpty(region string) string {
+	if validRegions[region] {
+		return region
+	}
+	return ""
+}
+
+// sortToggled returns the state with the savings sort direction flipped.
+func sortToggled(state CalculatorState) CalculatorState {
+	if state.Sort == "asc" {
+		state.Sort = "desc"
+	} else {
+		state.Sort = "asc"
+	}
+	return state
+}
+
+// localiseBaselineOptions lists the three baseline sources in the old segmented control's order, labelled with the old
+// copy.
+func localiseBaselineOptions(locale string) []Option {
+	keys := map[string]string{
+		BaselineSavingsTarget: "optSavingsTarget",
+		BaselineReferenceRole: "optReferenceRole",
+		BaselineMySalary:      "optMySalary",
+	}
+	options := valueOptions([]string{BaselineSavingsTarget, BaselineReferenceRole, BaselineMySalary})
+	for index := range options {
+		options[index].Label = calcCopy(locale, keys[options[index].Value])
+	}
+	return options
 }
 
 // tabOptions lists the calculator tabs in stable order.

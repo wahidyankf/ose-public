@@ -7,33 +7,59 @@
     hx-get="/htmx/calculator?locale={{.Locale}}"
     hx-target="closest div[data-fragment]"
     hx-swap="outerHTML"
-    hx-trigger="change, submit"
+    hx-trigger="change[target.name!='country'&&target.name!='region'], submit"
     hx-push-url="true"
   >
     {{$state := .State}}{{$locale := .Locale}}{{$copy := .Copy}}{{$adults := print $state.Household.Adults}}{{$preschool
-    := print $state.Household.PreschoolKids}}{{$schoolkids := print $state.Household.SchoolKids}}
-    <label
-      >Tab
-      <select name="tab">
-        {{range .TabOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.Tab}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
-    <div class="calc-filter-group" data-geo-filters>
+    := print $state.Household.PreschoolKids}}{{$schoolkids := print $state.Household.SchoolKids}}{{$baseline :=
+    $state.MinRole.BaselineSource}}
+    <input type="hidden" name="sort" value="{{$state.Sort}}" />
+    <input type="hidden" name="tab" value="{{$state.Tab}}" />
+    <div class="calc-filter-group" data-geo-filters{{if $state.Region}} data-region-set{{end}}>
       <label
         >{{index $copy "labelRegion"}}
-        <select name="region">
-          <option value="">{{index $copy "optAllRegions"}}</option>
+        <select
+          name="region"
+          hx-get="/htmx/calculator?locale={{.Locale}}"
+          hx-include="closest form"
+          hx-trigger="change"
+          hx-target="closest div[data-fragment]"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+        >
+          <option value="" {{if not $state.Region}} selected{{end}}>{{index $copy "optAllRegions"}}</option>
           {{range .RegionOptions}}
           <option value="{{.Value}}" {{if eq .Value $state.Region}} selected{{end}}>{{.Label}}</option>
           {{end}}
         </select>
       </label>
+      {{if $state.Region}}
+      <button
+        type="button"
+        data-clear-region
+        hx-get="/htmx/calculator?locale={{$locale}}&{{.ClearRegionQuery}}"
+        hx-params="none"
+        hx-target="closest div[data-fragment]"
+        hx-swap="outerHTML"
+        hx-push-url="/{{$locale}}/tools/cost-of-living-calculator?{{.ClearRegionQuery}}"
+      >
+        {{index $copy "clearRegion"}}
+      </button>
+      {{end}} {{if .RegionAdvisory}}
+      <output data-region-advisory>{{index $copy "regionAutoAdvisory"}}</output>
+      {{end}}
       <label
         >{{index $copy "labelCountry"}}
-        <select name="country">
-          <option value="">{{index $copy "optAllCountries"}}</option>
+        <select
+          name="country"
+          hx-get="/htmx/calculator?locale={{.Locale}}"
+          hx-include="closest form"
+          hx-trigger="change"
+          hx-target="closest div[data-fragment]"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+        >
+          <option value="" {{if not $state.CountryID}} selected{{end}}>{{index $copy "optAllCountries"}}</option>
           {{range .CountryOptions}}
           <option value="{{.Value}}" {{if eq .Value $state.CountryID}} selected{{end}}>{{.Label}}</option>
           {{end}}
@@ -42,7 +68,7 @@
       <label
         >{{index $copy "labelCity"}}
         <select name="city">
-          <option value="">{{index $copy "optAllCities"}}</option>
+          <option value="" {{if not $state.CityID}} selected{{end}}>{{index $copy "optAllCities"}}</option>
           {{range .CityOptions}}
           <option value="{{.Value}}" {{if eq .Value $state.CityID}} selected{{end}}>{{.Label}}</option>
           {{end}}
@@ -92,78 +118,106 @@
       </label>
     </div>
     <label>Gross <input name="gross" value="{{$state.Gross}}" /></label>
-    <label
-      >Baseline
-      <select name="baseline">
+    {{if .ShowMinRole}}
+    <section class="calc-baseline-section" data-baseline-section>
+      <div role="radiogroup" aria-label='{{index $copy "labelBaselineSource"}}'>
+        <p>{{index $copy "labelBaselineSource"}}</p>
         {{range .BaselineOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.BaselineSource}} selected{{end}}>{{.Label}}</option>
+        <label
+          ><input type="radio" name="baseline" value="{{.Value}}" {{if eq .Value $baseline}}checked{{end}} />
+          {{.Label}}</label
+        >
         {{end}}
-      </select>
-    </label>
-    <label>Target <input name="target" value="{{$state.MinRole.TargetRaw}}" /></label>
-    <label
-      >Target currency
-      <select name="targetcur">
-        {{range .CurrencyOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.TargetCurrency}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
-    <label
-      >Reference role
-      <select name="refrole">
-        {{range .RoleOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefRole}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
-    <label
-      >Reference city
-      <select name="refcity">
-        <option value="">{{if eq $locale "id"}}Tidak ada{{else}}None{{end}}</option>
-        {{range .CityOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefCityID}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
-    <label>My gross <input name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" /></label>
-    <label
-      >My gross currency
-      <select name="mygrosscur">
-        {{range .GrossCurOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.MyGrossCurrency}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
-    <label
-      >My salary city
-      <select name="mysalarycity">
-        <option value="">{{if eq $locale "id"}}Tidak ada{{else}}None{{end}}</option>
-        {{range .CityOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.MySalaryCityID}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
-    <label
-      >Display currency
-      <select name="displaycur">
-        {{range .CurrencyOptions}}
-        <option value="{{.Value}}" {{if eq .Value $state.MinRole.DisplayCurrency}} selected{{end}}>{{.Label}}</option>
-        {{end}}
-      </select>
-    </label>
+      </div>
+      {{if eq $baseline "savings_target"}}
+      <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintSavingsTarget"}}</p>
+      <label
+        >{{index $copy "labelMonthlySavingsTarget"}}
+        <input name="target" value="{{$state.MinRole.TargetRaw}}" />
+      </label>
+      <label
+        >{{index $copy "labelTargetCurrency"}}
+        <select name="targetcur">
+          {{range .CurrencyOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.TargetCurrency}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      {{else if eq $baseline "reference_role"}}
+      <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintReferenceRole"}}</p>
+      <label
+        >{{index $copy "labelRefRole"}}
+        <select name="refrole">
+          {{range .RoleOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefRole}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      <label
+        >{{index $copy "labelRefCity"}}
+        <select name="refcity">
+          <option value="" {{if not $state.MinRole.RefCityID}} selected{{end}}>
+            {{if eq $locale "id"}}Tidak ada{{else}}None{{end}}
+          </option>
+          {{range .CityOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.RefCityID}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      {{else}}
+      <p class="calc-hint" data-baseline-source-hint>{{index $copy "hintMySalary"}}</p>
+      <label
+        >{{index $copy "labelMyGrossMonthly"}}
+        <input name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
+      </label>
+      <label
+        >{{index $copy "labelSalaryInputCurrency"}}
+        <select name="mygrosscur">
+          {{range .GrossCurOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.MyGrossCurrency}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      <label
+        >{{index $copy "labelMySalaryCity"}}
+        <select name="mysalarycity">
+          <option value="" {{if not $state.MinRole.MySalaryCityID}} selected{{end}}>
+            {{if eq $locale "id"}}Tidak ada{{else}}None{{end}}
+          </option>
+          {{range .CityOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.MySalaryCityID}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      {{end}}
+      <label
+        >{{index $copy "labelDisplayCurrency"}}
+        <select name="displaycur">
+          {{range .CurrencyOptions}}
+          <option value="{{.Value}}" {{if eq .Value $state.MinRole.DisplayCurrency}} selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+    </section>
+    {{else}}
+    <input type="hidden" name="baseline" value="{{$state.MinRole.BaselineSource}}" />
+    <input type="hidden" name="target" value="{{$state.MinRole.TargetRaw}}" />
+    <input type="hidden" name="targetcur" value="{{$state.MinRole.TargetCurrency}}" />
+    <input type="hidden" name="refrole" value="{{$state.MinRole.RefRole}}" />
+    <input type="hidden" name="refcity" value="{{$state.MinRole.RefCityID}}" />
+    <input type="hidden" name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
+    <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
+    <input type="hidden" name="mysalarycity" value="{{$state.MinRole.MySalaryCityID}}" />
+    <input type="hidden" name="displaycur" value="{{$state.MinRole.DisplayCurrency}}" />
+    {{end}}
     <a href="/{{$locale}}/tools/cost-of-living-calculator" data-filter-reset
       >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
     >
   </form>
+  <p class="calc-updated" data-last-updated>{{.UpdatedLabel}}: {{.UpdatedDate}} · <span>{{.UpdatedEstimates}}</span></p>
   {{if .Invalid}}
   <p data-invalid-filters>invalid_filters: unsupported input field. Reset the inputs to continue.</p>
-  {{else if .NeedsCity}}
-  <p data-estimate-guidance>
-    {{if eq .Locale "id"}}Pilih kota untuk melihat estimasi biaya dan tabungan.{{else}}Select a city to see your
-    estimated cost and savings.{{end}}
-  </p>
-  {{else if .Empty}}
+  {{else if .NeedsCity}} {{else if .Empty}}
   <p data-fallback-state>Nothing clears this bar. Change or reset the inputs.</p>
   {{else}}
   <dl data-tool-estimate>
@@ -178,6 +232,5 @@
   .CityDetail}}{{else}}{{template "calculator-cost" .CostTable}}{{end}}{{end}} {{if and .ShowSavings (not
   .Invalid)}}{{template "calculator-savings" .SavingsTable}}{{end}} {{if and .ShowMinRole (not .Invalid)}}{{template
   "calculator-minrole" .MinRoleTable}}{{end}}
-  <p data-codec-note>Invalid values fall back to codec defaults.</p>
 </div>
 {{end}}

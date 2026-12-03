@@ -17,7 +17,7 @@
         <div class="path-body">{{.Body}}</div>
         {{end}} {{if .Start}}
         <div class="path-start">
-          <p class="path-progress">{{.CoreProgress}}</p>
+          <p class="path-progress" data-path-progress data-count-pattern="{{.CorePattern}}">{{.CoreProgress}}</p>
           <div class="path-track" aria-hidden="true"></div>
           <a class="path-start-link" href="{{.Start.Href}}">{{.StartLabel}}</a>
         </div>
@@ -29,8 +29,13 @@
             {{range .Core}}
             <section data-phase="{{.Number}}" class="path-phase">
               <span aria-hidden="true" data-timeline-node class="path-node"></span>
-              <h3>Phase {{.Number}}: {{.Name}}</h3>
-              <p class="path-phase-progress">{{.Progress}}</p>
+              <h3>{{.Title}}</h3>
+              {{if .Can}}
+              <p class="path-outcome">{{.Can}}</p>
+              {{end}} {{if .CannotYet}}
+              <p class="path-outcome">{{.CannotYet}}</p>
+              {{end}}
+              <p class="path-phase-progress" data-phase-progress data-count-pattern="{{.Pattern}}">{{.Progress}}</p>
               <ol class="path-rows">
                 {{range .Courses}} {{template "syllabus-row" .}} {{end}}
               </ol>
@@ -71,7 +76,15 @@
   </body>
 </html>
 {{end}} {{define "syllabus-row"}}
-<li data-position="{{.Position}}" data-course="{{.ID}}" class="path-row">
+<li
+  data-position="{{.Position}}"
+  data-course="{{.ID}}"
+  data-lessons="{{.Lessons}}"
+  data-status-not-started="{{.Labels.NotStarted}}"
+  data-status-in-progress="{{.Labels.InProgress}}"
+  data-status-done="{{.Labels.Done}}"
+  class="path-row"
+>
   <span data-position-number class="path-position">{{.Position}}</span>
   <h4 class="path-row-title"><a href="{{.Href}}">{{.Title}}</a></h4>
   <span class="course-meta"
@@ -79,6 +92,6 @@
       >{{.Format}}</span
     >{{end}}{{if .Estimate}}<span>{{.Estimate}}</span>{{end}}</span
   >
-  <span class="path-status">{{.Status}}</span>
+  <span class="path-status" data-course-status>{{.Status}}</span>
 </li>
 {{end}}

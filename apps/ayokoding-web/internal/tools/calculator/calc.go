@@ -1,5 +1,10 @@
 package calculator
 
+import (
+	"math"
+	"strconv"
+)
+
 // Pure cost-of-living calculations ported from the current TypeScript core.
 // Every USD conversion routes through FxToUSD; the OECD modified
 // equivalence scale drives per-category household scaling exactly as the
@@ -239,6 +244,28 @@ func SavingsRowFor(grossMonthlyUSD float64, city *City, country *Country, fx FxT
 		EssentialSavings:      essential,
 		AfterLifestyleSavings: afterLifestyle,
 	}, nil
+}
+
+// AnnualGross returns the annual gross for a monthly gross (monthly times 12), as the old grossMonthlyToAnnual.
+func AnnualGross(monthly float64) float64 {
+	return monthly * 12
+}
+
+// TotalComp returns annual gross plus the reference role's non-salary comp in USD, as the old totalCompAnnual.
+func TotalComp(annualGross, nonSalaryUSD float64) float64 {
+	return annualGross + nonSalaryUSD
+}
+
+// PercentOfNet returns the part over the whole as a whole-number percent string, as the old pct: the product rounds
+// half toward positive infinity (JavaScript's Math.round, floor of x plus one half), so a negative part rounds as the
+// old app rounds it. A whole that is zero or negative gives an em dash.
+func PercentOfNet(part, whole float64) string {
+	if whole <= 0 {
+		return "—"
+	}
+	// mulRounded keeps the product as its own rounded value, so the add below cannot be fused with the multiply.
+	percent := math.Floor(mulRounded(part/whole, 100) + 0.5)
+	return strconv.FormatFloat(percent, 'f', 0, 64) + "%"
 }
 
 // SortByEssentialSavings orders rows by essential savings descending.

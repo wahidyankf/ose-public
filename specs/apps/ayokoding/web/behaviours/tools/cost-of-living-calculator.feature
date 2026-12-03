@@ -11,7 +11,7 @@ Feature: Cost-of-living and savings calculation
   Scenario: Calculator costs, savings, and minimum qualifying role match the published reference results
     Given the current shared city, role, and foreign-exchange data
     When a reader enters an established calculator vector's inputs
-    Then the displayed costs, savings, and minimum qualifying role match that vector
+    Then the displayed costs, savings, annual gross, total compensation, percent of net, and minimum qualifying role match that vector
     And TypeScript and Go produce the same accepted results
 
   # Behaviour: AYB-052
@@ -40,3 +40,29 @@ Feature: Cost-of-living and savings calculation
     When either implementation calculates a currency-converted estimate
     Then it uses the shared USD-per-unit rates without refreshing them
     And the independent FX snapshot date and per-currency provenance remain available
+
+  # Behaviour: AYB-064
+  Scenario: The savings table can be sorted in either direction
+    Given a reader has entered a monthly salary on the savings tab
+    When the reader activates the savings sort control
+    Then the table lists the cities in the opposite order of essential savings
+    And the sort control reports the direction that is showing
+
+  # Behaviour: AYB-065
+  Scenario: The minimum-role tab shows the inputs of the chosen baseline
+    Given a reader opens the minimum-role tab
+    When the reader chooses each baseline in turn
+    Then the tab shows the inputs and the hint that belong to that baseline
+
+  # Behaviour: AYB-066
+  Scenario: A reader can clear the region filter
+    Given a reader has selected a region
+    When the reader clears the region filter
+    Then the region, country, and city filters return to all choices
+    And the results match the unfiltered geography
+
+  # Behaviour: AYB-067
+  Scenario: A country that moves the region says so
+    Given a reader has not chosen a region
+    When the reader selects a country
+    Then the tool states that the region changed to match the country

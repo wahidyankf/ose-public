@@ -47,6 +47,67 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
+// The path landing hooks: the start card, each core phase line, and each syllabus row carry the progress hooks the
+// course sections use. The fixture is the markup the path template renders with no progress (AYB-064).
+const pathLanding = `<div class="path-page">
+  <p class="path-progress" data-path-progress data-count-pattern="{done} of {total} core courses done">0 of 2 core courses done</p>
+  <div data-timeline="roadmap-core">
+    <section data-phase="1">
+      <p class="path-phase-progress" data-phase-progress data-count-pattern="{done} of {total} done">0 of 2 done</p>
+      <ol>
+        <li data-course="go-basics" data-lessons="2" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span class="path-status" data-course-status>Not started</span></li>
+        <li data-course="go-web" data-lessons="1" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span class="path-status" data-course-status>Not started</span></li>
+      </ol>
+    </section>
+  </div>
+</div>`;
+
+const statusOfCourse = (course: string): string | null =>
+  document.querySelector(`[data-course="${course}"] [data-course-status]`)?.textContent ?? null;
+
+describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
+  it("shows a course row In progress once one of its lessons is complete", () => {
+    seedRecord(["go-basics/setup"]);
+    render(pathLanding);
+    expect(statusOfCourse("go-basics")).toBe("In progress");
+    expect(statusOfCourse("go-web")).toBe("Not started");
+  });
+
+  it("counts the finished courses in the start card and in each phase line", () => {
+    seedRecord(["go-basics/setup", "go-basics/hello-world", "go-web/intro"]);
+    render(pathLanding);
+    expect(el("[data-path-progress]").textContent).toBe("2 of 2 core courses done");
+    expect(el("[data-phase-progress]").textContent).toBe("2 of 2 done");
+    expect(statusOfCourse("go-basics")).toBe("Done");
+  });
+
+  it("leaves rows and lines without their hooks alone and fills nothing from missing labels", () => {
+    seedRecord(["go-basics/setup"]);
+    render(
+      `<div>
+        <p data-path-progress>0</p>
+        <section data-phase="1">
+          <p data-phase-progress>0</p>
+          <ol>
+            <li data-course="go-basics" data-lessons="2"><span data-course-status>x</span></li>
+            <li data-course="go-web" data-lessons="1"></li>
+          </ol>
+        </section>
+        <section data-phase="2"><ol><li data-course="go-web" data-lessons="1" data-status-done="Done"></li></ol></section>
+      </div>`,
+    );
+    expect(statusOfCourse("go-basics")).toBe("");
+    expect(el("[data-path-progress]").textContent).toBe("");
+    expect(el("[data-phase-progress]").textContent).toBe("");
+  });
+
+  it("keeps the zero line when no lesson is complete", () => {
+    render(pathLanding);
+    expect(el("[data-path-progress]").textContent).toBe("0 of 2 core courses done");
+    expect(el("[data-phase-progress]").textContent).toBe("0 of 2 done");
+  });
+});
+
 describe("progress browser wiring", () => {
   it("renders an empty page without binding any control", () => {
     expect(() => render("<main></main>")).not.toThrow();

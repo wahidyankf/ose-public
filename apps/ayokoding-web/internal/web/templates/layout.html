@@ -44,6 +44,7 @@
   data-progress-key="ayokoding-learn-progress-v1"
 ></script>
 <script src="/assets/js/copy.js{{assetQuery `/assets/js/copy.js`}}" defer></script>
+<script src="/assets/js/mobile-nav-width.js{{assetQuery `/assets/js/mobile-nav-width.js`}}" defer></script>
 <script src="/assets/js/last-updated.js{{assetQuery `/assets/js/last-updated.js`}}" defer></script>
 {{end}}{{define "header"}}<a class="skip-link" href="#main"
   >{{if eq .Lang "id"}}Lewati ke konten{{else}}Skip to content{{end}}</a
@@ -97,11 +98,61 @@
       <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
     </button>
     <div data-locale>
-      {{if eq .OtherLocale "en"}}<a href="/en" data-locale-switch hreflang="en">English</a>
-      <span aria-current="true" data-locale-active>Indonesia</span>{{else}}<span aria-current="true" data-locale-active
-        >English</span
+      <button
+        type="button"
+        class="locale-trigger"
+        data-locale-trigger
+        aria-label="Switch language"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="locale-menu"
       >
-      <a href="/id" data-locale-switch hreflang="id">Indonesia</a>{{end}}
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+          <path d="M2 12h20" />
+        </svg>
+        <span class="locale-label">{{if eq .Lang "id"}}Indonesia{{else}}English{{end}}</span>
+      </button>
+      <div id="locale-menu" class="locale-menu" role="menu" aria-label="Switch language" data-locale-menu hidden>
+        {{if eq .Lang "id"}}
+        <a role="menuitem" href="/en" hreflang="en" class="locale-item" data-locale-switch>English</a>
+        <a
+          role="menuitem"
+          href="/id"
+          hreflang="id"
+          class="locale-item is-current"
+          data-locale-switch
+          data-locale-active
+          data-locale-current
+          aria-current="true"
+          >Indonesia</a
+        >
+        {{else}}
+        <a
+          role="menuitem"
+          href="/en"
+          hreflang="en"
+          class="locale-item is-current"
+          data-locale-switch
+          data-locale-active
+          data-locale-current
+          aria-current="true"
+          >English</a
+        >
+        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Indonesia</a>
+        {{end}}
+      </div>
     </div>
     <button
       type="button"
@@ -154,8 +205,8 @@
   </div>
 </header>
 <div data-nav-overlay hidden></div>
-<div id="mobile-nav" data-nav="mobile" data-close-on-escape hidden>
-  <p data-nav-title>AyoKoding</p>
+<div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
+  <h2 data-nav-title>AyoKoding</h2>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
       aria-hidden="true"
@@ -172,10 +223,28 @@
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <ul>
-    <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
-    <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
-  </ul>
+  <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
+    <p id="mobile-nav-width-label" class="mobile-nav-width-label">{{.NavWidthLabel}}</p>
+    <p class="mobile-nav-width-hint">{{.NavWidthHint}}</p>
+    <div class="mobile-nav-width-presets">
+      <button type="button" data-width-preset="280" aria-pressed="true">{{.NavWidthDefault}}</button>
+      <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
+    </div>
+  </div>
+  <nav aria-label="Mobile navigation">
+    <p class="mobile-nav-eyebrow">{{.NavMenuLabel}}</p>
+    <div data-nav-primary>
+      <ul>
+        <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
+        <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
+      </ul>
+    </div>
+    <div data-nav-tree>
+      <ul>
+        {{template "sidebar-items" .NavTree}}
+      </ul>
+    </div>
+  </nav>
 </div>
 <div data-search-dialog hidden>
   <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>
@@ -281,14 +350,39 @@
       var years = document.querySelectorAll("[data-year]");
       for (var i = 0; i < years.length; i++) years[i].textContent = String(new Date().getFullYear());
     }
+    // The language menu opens from its trigger, closes on Escape or an outside press, and returns focus to the trigger.
+    function setupLocaleMenu() {
+      var trigger = document.querySelector("[data-locale-trigger]");
+      var menu = document.querySelector("[data-locale-menu]");
+      if (!trigger || !menu) return;
+      function setOpen(open) {
+        menu.hidden = !open;
+        trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      trigger.addEventListener("click", function () {
+        setOpen(menu.hidden);
+      });
+      document.addEventListener("click", function (event) {
+        if (menu.hidden) return;
+        if (!menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !menu.hidden) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+    }
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () {
         preserveLocaleSwitchHrefs();
+        setupLocaleMenu();
         enhanceContentHooks();
         setCopyrightYear();
       });
     } else {
       preserveLocaleSwitchHrefs();
+      setupLocaleMenu();
       enhanceContentHooks();
       setCopyrightYear();
     }

@@ -40,10 +40,11 @@ func outlineDeps(t *testing.T) web.Deps {
 var landmarkTag = regexp.MustCompile(`<(header|nav|main|aside|footer)\b([^>]*)>`)
 var ariaLabel = regexp.MustCompile(`aria-label="([^"]*)"`)
 
-// landmarkOutline lists each landmark as its element name and, when it has one, its accessible label.
+// landmarkOutline lists each exposed landmark as its element name and, when it has one, its accessible label. A
+// landmark inside a hidden subtree, such as the closed phone sheet, is not exposed, so it is not listed.
 func landmarkOutline(body string) []string {
 	var outline []string
-	for _, match := range landmarkTag.FindAllStringSubmatch(body, -1) {
+	for _, match := range landmarkTag.FindAllStringSubmatch(exposedMarkup(body), -1) {
 		entry := match[1]
 		if label := ariaLabel.FindStringSubmatch(match[2]); label != nil && label[1] != "" {
 			entry += ":" + label[1]

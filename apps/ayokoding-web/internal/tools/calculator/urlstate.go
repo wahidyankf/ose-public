@@ -36,6 +36,7 @@ const (
 	ParamMySalaryCity = "mysalarycity"
 	ParamMyGrossCur   = "mygrosscur"
 	ParamDisplayCur   = "displaycur"
+	ParamSort         = "sort"
 )
 
 // Validity is the fragment validity of a decoded calculator state.
@@ -74,7 +75,9 @@ type CalculatorState struct {
 	SchoolType string
 	Area       string
 	Gross      float64
-	MinRole    MinRoleInputs
+	// Sort orders the savings table: "desc" (the default) or "asc".
+	Sort    string
+	MinRole MinRoleInputs
 }
 
 // DefaultState returns the calculator defaults from the current codec.
@@ -84,6 +87,7 @@ func DefaultState() CalculatorState {
 		Household:  Household{Adults: 1},
 		SchoolType: "public",
 		Area:       "center",
+		Sort:       "desc",
 		MinRole: MinRoleInputs{
 			BaselineSource:  "savings_target",
 			TargetCurrency:  "USD",
@@ -101,7 +105,7 @@ func invalidParam(key string) bool {
 		ParamPreschool, ParamSchoolKids, ParamSchoolType, ParamArea,
 		ParamGross, ParamBaseline, ParamTarget, ParamTargetCur,
 		ParamRefCity, ParamRefRole, ParamMyGross, ParamMySalaryCity,
-		ParamMyGrossCur, ParamDisplayCur:
+		ParamMyGrossCur, ParamDisplayCur, ParamSort:
 		return false
 	default:
 		return true
@@ -138,6 +142,7 @@ var (
 	validAreas           = map[string]bool{"center": true, "rural": true}
 	validBaselines       = map[string]bool{"savings_target": true, "reference_role": true, "my_salary": true}
 	validGrossCurrencies = map[string]bool{"local": true, "usd": true}
+	validSorts           = map[string]bool{"desc": true, "asc": true}
 )
 
 // DecodeState parses the query into calculator state with the codec's
@@ -176,6 +181,9 @@ func DecodeState(query url.Values, dataset Dataset) (CalculatorState, Validity) 
 		}
 	}
 	state.Gross = parseNonNegNumber(query, ParamGross)
+	if raw, ok := firstParam(query, ParamSort); ok && validSorts[raw] {
+		state.Sort = raw
+	}
 	state.MinRole = MinRoleInputs{
 		BaselineSource:  parseBaselineSource(query),
 		TargetRaw:       parseTargetRaw(query),
@@ -224,6 +232,9 @@ func EncodeState(state CalculatorState) string {
 	}
 	if state.Gross != defaults.Gross {
 		parts = encodeCalculatorPair(parts, ParamGross, formatNumber(state.Gross))
+	}
+	if state.Sort != defaults.Sort && state.Sort != "" {
+		parts = encodeCalculatorPair(parts, ParamSort, state.Sort)
 	}
 	minRole, fallback := state.MinRole, defaults.MinRole
 	if minRole.BaselineSource != fallback.BaselineSource {
@@ -282,6 +293,9 @@ func SanitizeState(state CalculatorState, dataset Dataset) CalculatorState {
 	state.CityID, state.CountryID, state.Region = reconcileRawGeo(state.CityID, state.CountryID, state.Region, dataset)
 	if math.IsNaN(state.Gross) || math.IsInf(state.Gross, 0) || state.Gross < 0 {
 		state.Gross = defaults.Gross
+	}
+	if !validSorts[state.Sort] {
+		state.Sort = defaults.Sort
 	}
 	minRole := state.MinRole
 	if !validBaselines[minRole.BaselineSource] {

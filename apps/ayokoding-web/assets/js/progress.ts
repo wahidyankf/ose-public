@@ -198,6 +198,32 @@ export function courseCompletedCount(record: ProgressRecord, courseID: string): 
   return completedInCourse(record, courseID).length;
 }
 
+/** CourseStatus is a course's state for a reader: none of its lessons, some of them, or all of them. */
+export type CourseStatus = "not-started" | "in-progress" | "done";
+
+/** courseStatusOf reads one course's state from the record. A course with no lessons is never done (AYB-064). */
+export function courseStatusOf(record: ProgressRecord, courseID: string, lessons: number): CourseStatus {
+  const done = courseCompletedCount(record, courseID);
+  if (lessons > 0 && done >= lessons) return "done";
+  return done > 0 ? "in-progress" : "not-started";
+}
+
+/** rowStatus reads a syllabus row's course state from its data hooks and the stored record. */
+function rowStatus(row: HTMLElement, record: ProgressRecord): CourseStatus {
+  // The rows are selected by their course and lesson hooks, so both are present here.
+  return courseStatusOf(record, String(row.dataset["course"]), Number(row.dataset["lessons"]));
+}
+
+/** pathStatusLabel is the row's label for a state, in the locale the row's data hooks carry. */
+function pathStatusLabel(row: HTMLElement, status: CourseStatus): string {
+  const labels: Record<CourseStatus, string | undefined> = {
+    "not-started": row.dataset["statusNotStarted"],
+    "in-progress": row.dataset["statusInProgress"],
+    done: row.dataset["statusDone"],
+  };
+  return labels[status] ?? "";
+}
+
 /** confirmReset clears progress only when the reader confirms. */
 export function confirmReset(confirmed: boolean, remove: (key: string) => void): boolean {
   if (!confirmed) return false;
@@ -695,6 +721,31 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       }
     });
 
+    // AYB-064: the path landing reads the same record. Each syllabus row shows its course state, each core phase line
+    // counts its finished courses, and the start card counts the finished core courses. Extension rows show their
+    // state too, but no count includes them.
+    const renderPathDisplay = (record: ProgressRecord): void => {
+      const rowsOf = (scope: ParentNode): HTMLElement[] =>
+        Array.from(scope.querySelectorAll<HTMLElement>("li[data-course][data-lessons]"));
+      const finishedIn = (rows: HTMLElement[]): number =>
+        rows.filter((row) => rowStatus(row, record) === "done").length;
+      rowsOf(document).forEach((row) => {
+        const label = row.querySelector<HTMLElement>("[data-course-status]");
+        if (label !== null) label.textContent = pathStatusLabel(row, rowStatus(row, record));
+      });
+      document.querySelectorAll<HTMLElement>("section[data-phase]").forEach((phase) => {
+        const line = phase.querySelector<HTMLElement>("[data-phase-progress]");
+        if (line === null) return;
+        const rows = rowsOf(phase);
+        line.textContent = formatProgressCount(finishedIn(rows), rows.length, line.dataset["countPattern"] ?? "");
+      });
+      const start = document.querySelector<HTMLElement>("[data-path-progress]");
+      if (start !== null) {
+        const core = rowsOf(document).filter((row) => row.closest("[data-phase]") !== null);
+        start.textContent = formatProgressCount(finishedIn(core), core.length, start.dataset["countPattern"] ?? "");
+      }
+    };
+
     // E1: course completed state (badges plus the completed-count line).
     const renderCourseDisplay = (record: ProgressRecord): void => {
       const markers: CourseMarker[] = [];
@@ -720,6 +771,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         const fill = section.querySelector<HTMLElement>("[data-course-fill]");
         if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
       });
+      renderPathDisplay(record);
     };
     renderCourseDisplay(loadRecord(reader));
 

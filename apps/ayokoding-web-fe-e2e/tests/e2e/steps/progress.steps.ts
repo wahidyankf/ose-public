@@ -52,6 +52,7 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Cancelling reset preserves progress and restores focus
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Another tab receives completion changes
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Progress saved at another site address is not imported
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A path landing shows the reader's stored progress
 
 // withOrigin navigates the suite origin so localStorage is available.
 async function withOrigin(page: Page): Promise<void> {
@@ -105,6 +106,54 @@ Then("the stored record keeps its version 1 schema", async ({ page }) => {
   const record = await readRecord(page);
   expect(isValidRecord(record)).toBe(true);
   expect(record.version).toBe(1);
+});
+
+// The path landing reads the stored progress from the same record the course pages read (AYB-064). The counts are
+// read from the page's own rows, so the steps hold for any real-corpus path that contains the reader's course.
+const pathRows = (page: Page, core: boolean) =>
+  page.locator(core ? "[data-phase] li[data-course]" : "details[data-extension] li[data-course]");
+
+Given("the reader has completed lessons of a core course in this browser", async ({ page }) => {
+  await withOrigin(page);
+  await writeRecord(page, {
+    version: 1,
+    completed: [keyOf(lessonOne())],
+    lastPath: pathId(),
+    lastCourse: lessonOne().course,
+  } as ProgressRecord);
+});
+
+When("the reader opens the landing page of a path that contains the course", async ({ page }) => {
+  await gotoPage(page, `/en/learn/paths/${pathId()}`);
+});
+
+Then("the start card counts the core courses the reader has finished", async ({ page }) => {
+  const rows = pathRows(page, true);
+  const total = await rows.count();
+  let done = 0;
+  for (let index = 0; index < total; index += 1) {
+    if ((await rows.nth(index).locator("[data-course-status]").textContent())?.trim() === "Done") done += 1;
+  }
+  await expect(page.locator("[data-path-progress]")).toHaveText(`${done} of ${total} core courses done`);
+});
+
+Then("each phase counts the courses the reader has finished", async ({ page }) => {
+  const phases = page.locator("[data-phase]");
+  const phaseCount = await phases.count();
+  for (let phase = 0; phase < phaseCount; phase += 1) {
+    const rows = phases.nth(phase).locator("li[data-course]");
+    const total = await rows.count();
+    let done = 0;
+    for (let index = 0; index < total; index += 1) {
+      if ((await rows.nth(index).locator("[data-course-status]").textContent())?.trim() === "Done") done += 1;
+    }
+    await expect(phases.nth(phase).locator("[data-phase-progress]")).toHaveText(`${done} of ${total} done`);
+  }
+});
+
+Then('each course row reads "In progress" or "Done" from its completed lessons', async ({ page }) => {
+  const row = page.locator(`li[data-course="${lessonOne().course}"] [data-course-status]`).first();
+  await expect(row).toHaveText(/^(In progress|Done)$/);
 });
 
 Given("a course appears in two paths", async ({ page }) => {

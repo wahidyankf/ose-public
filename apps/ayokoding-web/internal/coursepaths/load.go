@@ -16,6 +16,10 @@ type manifestPhase struct {
 	Name    string   `json:"name"`
 	Kind    string   `json:"kind"`
 	Courses []string `json:"courses"`
+	Outcome struct {
+		Can       string `json:"can"`
+		CannotYet string `json:"cannotYet"`
+	} `json:"outcome"`
 }
 
 // manifestPath is one learning-path manifest file. Unknown fields carry
@@ -114,7 +118,13 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 			if name == "" {
 				name = phase.ID
 			}
-			learningPath.Phases = append(learningPath.Phases, Phase{Name: name, Kind: phase.Kind, Courses: phase.Courses})
+			learningPath.Phases = append(learningPath.Phases, Phase{
+				Name:             name,
+				Kind:             phase.Kind,
+				Courses:          phase.Courses,
+				OutcomeCan:       phase.Outcome.Can,
+				OutcomeCannotYet: phase.Outcome.CannotYet,
+			})
 		}
 		store.paths[id] = learningPath
 		if !containsPath(store.order, id) {

@@ -1,0 +1,98 @@
+== build
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/mobile-nav-width.js
+
+
+  internal/web/assets/dist/progress.js  10.4kb
+
+⚡ Done in 9ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/mobile-nav-width.js  653b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+
+build exit=0
+== browser vitest
+
+> nx run ayokoding-web:"test:unit:browser"
+
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90mapps/ayokoding-web[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m105 passed[39m[22m[90m (105)[39m
+[2m   Start at [22m 02:53:18
+[2m   Duration [22m 886ms[2m (transform 106ms, setup 0ms, import 143ms, tests 141ms, environment 2.43s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+[32;1mAll files         [0m | [32;1m  99.57[0m | [32;1m   99.26[0m | [32;1m   99.2[0m | [32;1m    100[0m | [33;1m                 [0m 
+[32;1m copy.ts          [0m | [32;1m    100[0m | [32;1m     100[0m | [32;1m    100[0m | [32;1m    100[0m | [33;1m                 [0m 
+[32;1m last-updated.ts  [0m | [32;1m    100[0m | [32;1m     100[0m | [32;1m    100[0m | [32;1m    100[0m | [33;1m                 [0m 
+[32;1m ...e-nav-width.ts[0m | [32;1m    100[0m | [32;1m     100[0m | [32;1m    100[0m | [32;1m    100[0m | [33;1m                 [0m 
+[32;1m progress.ts      [0m | [32;1m  99.52[0m | [32;1m    99.2[0m | [32;1m  99.12[0m | [32;1m    100[0m | [33;1m811,868          [0m 
+-------------------|---------|----------|---------|---------|-------------------
+
+
+
+ NX   Successfully ran target test:unit:browser for project ayokoding-web
+
+
+vitest exit=0
+== unit bdd
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	2.152s
+unit bdd exit=0
+== integration bdd
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	204.526s
+integration bdd exit=0
+== e2e shell spec
+[WebServer] ayokoding-web: serving the real corpus: content apps/ayokoding-www/content, manifests apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 13 tests using 1 worker
+
+  ✓   1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:12:9 › Bilingual accessible shell › The page shell uses the route's language › Example #1 (483ms)
+  ✓   2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:18:9 › Bilingual accessible shell › The page shell uses the route's language › Example #2 (122ms)
+  ✓   3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:26:7 › Bilingual accessible shell › Keyboard readers can skip the repeated navigation (143ms)
+  ✓   4 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:34:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #1 (441ms)
+  ✓   5 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:40:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #2 (176ms)
+  ✓   6 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:46:9 › Bilingual accessible shell › The shell fits the viewport without document overflow › Example #3 (183ms)
+  ✓   7 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:54:7 › Bilingual accessible shell › Mobile navigation restores focus after dismissal (117ms)
+  ✓   8 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:61:7 › Bilingual accessible shell › A selected theme survives a reload (201ms)
+  ✓   9 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:68:7 › Bilingual accessible shell › A resized sidebar retains its width within supported bounds (231ms)
+  ✓  10 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:75:7 › Bilingual accessible shell › The closed mobile navigation panel and its overlay stay hidden on phones (143ms)
+  ✓  11 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:80:7 › Bilingual accessible shell › The language menu lists both languages and opens the chosen one (186ms)
+  ✓  12 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:89:7 › Bilingual accessible shell › The phone navigation sheet lists the primary links and the content tree (205ms)
+  ✓  13 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature.spec.js:96:7 › Bilingual accessible shell › The phone navigation sheet remembers the reader's width choice (288ms)
+
+  13 passed (13.7s)
+e2e exit=0

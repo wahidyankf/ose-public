@@ -1,0 +1,47 @@
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[WebServer] ```
+[next dev-server upgrade notice removed]
+[WebServer] ```
+[WebServer] 
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[next dev-server upgrade notice removed]
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 12 tests using 1 worker
+
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   1 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found en 375px light (3.9s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   2 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found en 375px dark (1.9s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   3 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found en 768px light (1.9s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   4 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found en 768px dark (1.8s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   5 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found en 1280px light (1.9s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   6 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found en 1280px dark (2.0s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   7 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found id 375px light (1.7s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   8 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found id 375px dark (1.8s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓   9 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found id 768px light (1.8s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓  10 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found id 768px dark (2.2s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓  11 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found id 1280px light (1.8s)
+[WebServer] [browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+  ✓  12 [chromium] › tests/e2e/design/design-parity.spec.ts:277:13 › design parity › not found id 1280px dark (1.8s)
+
+  12 passed (51.2s)

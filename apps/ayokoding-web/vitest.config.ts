@@ -12,10 +12,16 @@ export default defineConfig({
       "assets/js/progress.dom.test.ts",
       "assets/js/copy.dom.test.ts",
       "assets/js/last-updated.dom.test.ts",
+      "assets/js/mobile-nav-width.dom.test.ts",
     ],
     coverage: {
       provider: "v8",
-      include: ["assets/js/progress.ts", "assets/js/copy.ts", "assets/js/last-updated.ts"],
+      include: [
+        "assets/js/progress.ts",
+        "assets/js/copy.ts",
+        "assets/js/last-updated.ts",
+        "assets/js/mobile-nav-width.ts",
+      ],
       all: true,
       reportsDirectory: "coverage/browser",
       reporter: ["text", "json-summary"],

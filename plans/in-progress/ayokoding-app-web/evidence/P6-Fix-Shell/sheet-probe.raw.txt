@@ -1,0 +1,51 @@
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[WebServer] ```
+[next dev-server upgrade notice removed]
+[WebServer] ```
+[WebServer] 
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[next dev-server upgrade notice removed]
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open en 375px light (16.3s)
+
+
+  1) [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open en 375px light 
+
+    TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[role="dialog"], #mobile-nav:not([hidden])').first() to be visible
+        34 × locator resolved to hidden <div tabindex="-1" role="dialog" aria-modal="true" data-nextjs-dialog="true" class="error-overlay-dialog-scroll" data-nextjs-scrollable-content="true" aria-labelledby="nextjs__container_errors_label" aria-describedby="nextjs__container_errors_desc">…</div>
+
+
+       at ../support/design-parity.ts:340
+
+      338 |       // whole 300 seconds. The bound turns that hang into an error that names the blocking element.
+      339 |       await page.locator(open.trigger).first().click({ timeout: 15000 });
+    > 340 |       await page.locator(open.ready).first().waitFor({ state: "visible", timeout: 15000 });
+          |                                              ^
+      341 |       // The open animation has ended when no finite animation is still running. The check is bounded by waitForFunction's
+      342 |       // timeout, so a stuck animation fails the cell instead of hanging the run; an infinite loop is not waited for.
+      343 |       await page.waitForFunction(() =>
+        at openSite (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/support/design-parity.ts:340:46)
+        at captureBoth (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/support/design-parity.ts:390:21)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/design/design-parity.spec.ts:316:40
+
+    Error Context: test-results/design-parity-design-parity-mobile-sheet-open-en-375px-light-chromium/error-context.md
+
+    Error Context: test-results/design-parity-design-parity-mobile-sheet-open-en-375px-light-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open en 375px light 

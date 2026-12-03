@@ -8,6 +8,7 @@ import {
   completedInCourse,
   confirmReset,
   courseCompletedCount,
+  courseStatusOf,
   createBlockedStore,
   detectBlockedStorage,
   emptyRecord,
@@ -55,6 +56,32 @@ function memoryStorage(initial: Record<string, string> = {}) {
     snapshot: () => Object.fromEntries(store),
   };
 }
+
+describe("path landing course status (P6-Fix-Learn, AYB-064)", () => {
+  const withCompleted = (completed: string[]) =>
+    loadRecord(memoryStorage({ [PROGRESS_KEY]: JSON.stringify({ ...emptyRecord(), completed }) }).read);
+
+  it("reads a course with some of its lessons complete as in-progress", () => {
+    expect(courseStatusOf(withCompleted(["go-basics/setup"]), "go-basics", 2)).toBe("in-progress");
+  });
+
+  it("reads a course with every lesson complete as done", () => {
+    const record = withCompleted(["go-basics/setup", "go-basics/hello-world"]);
+    expect(courseStatusOf(record, "go-basics", 2)).toBe("done");
+  });
+
+  it("reads a course with no completed lesson as not-started", () => {
+    expect(courseStatusOf(withCompleted([]), "go-basics", 2)).toBe("not-started");
+  });
+
+  it("never reads a course with no lessons as done", () => {
+    expect(courseStatusOf(withCompleted([]), "go-basics", 0)).toBe("not-started");
+  });
+
+  it("counts only the lessons of the course it names", () => {
+    expect(courseStatusOf(withCompleted(["go-web/intro"]), "go-basics", 2)).toBe("not-started");
+  });
+});
 
 describe("browser progress record (P1H stub)", () => {
   it("starts empty without saved progress", () => {

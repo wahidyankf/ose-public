@@ -1,0 +1,15 @@
+== c4-web-lint
+
+> nx run ayokoding-web:lint  [existing outputs match the cache, left as is]
+
+[2m> [22mgo tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+0 issues.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web
+
+Nx read the output from the cache instead of running the command for 1 out of 1 tasks.
+
+exit=0

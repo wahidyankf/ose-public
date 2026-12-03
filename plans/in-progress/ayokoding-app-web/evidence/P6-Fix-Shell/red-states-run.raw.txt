@@ -1,0 +1,39 @@
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[next dev-server upgrade notice removed]
+[WebServer] 
+[WebServer] ```
+[next dev-server upgrade notice removed]
+[WebServer] ```
+[WebServer] 
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[next dev-server upgrade notice removed]
+[WebServer] Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 16 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open en 375px light (2.3s)
+  ✓   2 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open en 375px dark (1.9s)
+  ✓   3 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open en 768px light (2.0s)
+  ✓   4 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open en 768px dark (1.9s)
+  ✓   5 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open en 1280px light (1.9s)
+  ✓   6 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open en 1280px dark (1.9s)
+  ✓   7 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open id 375px light (1.9s)
+  ✓   8 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open id 375px dark (1.9s)
+  ✓   9 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open id 768px light (1.9s)
+  ✓  10 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open id 768px dark (1.9s)
+  ✓  11 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open id 1280px light (1.9s)
+  ✓  12 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › locale menu open id 1280px dark (1.9s)
+  ✓  13 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open en 375px light (1.9s)
+  ✓  14 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open en 375px dark (2.0s)
+  ✓  15 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open id 375px light (1.9s)
+  ✓  16 [chromium] › tests/e2e/design/design-parity.spec.ts:276:13 › design parity › mobile sheet open id 375px dark (1.9s)
+
+  16 passed (57.9s)

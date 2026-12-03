@@ -209,7 +209,7 @@ func TestPathRoadmapPhaseOrder(t *testing.T) {
 		t.Fatalf("path status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	for _, marker := range []string{"Phase 1:", "Fundamentals", "Phase 2:", "Practice", `data-position="1"`, `data-position="2"`} {
+	for _, marker := range []string{"Phase 1 ·", "Fundamentals", "Phase 2 ·", "Practice", `data-position="1"`, `data-position="2"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("roadmap misses %q", marker)
 		}
@@ -394,31 +394,40 @@ func TestToolFilterFormsUseSelectsWithReset(t *testing.T) {
 		t.Fatalf("calculator status = %d, want 200", calculator.Code)
 	}
 	for _, marker := range []string{
-		`<select name="tab"`, `<select name="region"`, `<select name="country"`, `<select name="city"`,
-		`<select name="adults"`, `<select name="baseline"`, `<option value="singapore"  selected`,
+		`<input type="hidden" name="tab"`, `name="region"`, `name="country"`, `<select name="city"`,
+		`<select name="adults"`, `<option value="singapore"  selected`,
 		`data-filter-reset`, `href="/en/tools/cost-of-living-calculator"`,
 	} {
 		if !strings.Contains(calculator.Body.String(), marker) {
 			t.Fatalf("calculator input form misses %q", marker)
 		}
 	}
+	// The minimum-role tab uses the segmented baseline control (radio buttons), not a select (P6P-11).
+	minRole := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&city=singapore")
+	for _, marker := range []string{`role="radiogroup"`, `name="baseline"`, `data-baseline-source-hint`} {
+		if !strings.Contains(minRole.Body.String(), marker) {
+			t.Fatalf("minimum-role baseline control misses %q", marker)
+		}
+	}
 }
 
-func TestCalculatorShowsGuidanceWithoutCity(t *testing.T) {
+// TestCalculatorWithoutCityShowsNoGuidance replaces the earlier guidance check: the paragraph is new-only text, so the
+// page and the fragment render no guidance and no estimate block without a city (P6-Fix-Calc, D36).
+func TestCalculatorWithoutCityShowsNoGuidance(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
-	if !strings.Contains(page.Body.String(), "data-estimate-guidance") {
-		t.Fatal("calculator without a city must show selection guidance")
+	if strings.Contains(page.Body.String(), "data-estimate-guidance") {
+		t.Fatal("calculator without a city must not render the guidance paragraph")
 	}
 	if strings.Contains(page.Body.String(), "data-tool-estimate") {
 		t.Fatal("calculator without a city must hide the empty estimate block")
 	}
 	fragment := request(t, handler, http.MethodGet, "/htmx/calculator?locale=en")
-	if !strings.Contains(fragment.Body.String(), "data-estimate-guidance") {
-		t.Fatal("calculator fragment without a city must show selection guidance")
+	if strings.Contains(fragment.Body.String(), "data-estimate-guidance") {
+		t.Fatal("calculator fragment without a city must not render the guidance paragraph")
 	}
 	withCity := request(t, handler, http.MethodGet, "/htmx/calculator?locale=en&city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore")
 	if !strings.Contains(withCity.Body.String(), "data-tool-estimate") {

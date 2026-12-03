@@ -1,0 +1,3 @@
+  ✓   8 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen ba
+  ✓  18 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen bas
+  ✓  28 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen base

@@ -1,0 +1,5 @@
+# RED for P6G-02 landmark count (Go, internal/web)
+# Source: local-tmp run of go test -run Landmark (calculator_landmarks_test.go), cost template before the card-header fix.
+=== RUN   TestCalculatorLandmarks
+    calculator_landmarks_test.go:26: calculator landmarks = 37, want 7
+--- FAIL: TestCalculatorLandmarks (0.01s)

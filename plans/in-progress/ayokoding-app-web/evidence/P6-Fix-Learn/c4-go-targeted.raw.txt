@@ -1,0 +1,5 @@
+command: sh <scratch-path>
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths	0.409s
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.762s
+go-targeted-exit=0
+exit=0

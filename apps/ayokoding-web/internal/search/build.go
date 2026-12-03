@@ -3,7 +3,9 @@ package search
 import (
 	"html"
 	"regexp"
+	"runtime"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
@@ -28,11 +30,21 @@ var (
 // Build indexes the searchable pages of the content tree and the static tool entries of every locale. A lesson's
 // section path is its course title, looked up in courseTitles, or else the page's section title. A page's body is its
 // plain text, clipped to its opening characters. The excerpt is the page description, or else its opening text.
+//
+// Each page's entry depends only on that page and the read-only course titles, so the entries are built by one worker
+// per CPU. Each worker writes the slots of its own pages, which keeps the entries in the tree's order.
 func Build(pages []content.Page, courseTitles map[string]string) *Index {
-	entries := make([]Entry, 0, len(pages)+2*len(toolLocales))
-	for _, page := range pages {
-		entries = append(entries, pageEntry(page, courseTitles))
+	entries := make([]Entry, len(pages), len(pages)+2*len(toolLocales))
+	workers := min(runtime.GOMAXPROCS(0), len(pages))
+	var wait sync.WaitGroup
+	for worker := range workers {
+		wait.Go(func() {
+			for i := worker; i < len(pages); i += workers {
+				entries[i] = pageEntry(pages[i], courseTitles)
+			}
+		})
 	}
+	wait.Wait()
 	return NewIndex(append(entries, toolEntries()...))
 }
 

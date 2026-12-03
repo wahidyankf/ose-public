@@ -1,0 +1,176 @@
+[WebServer] ayokoding-web: serving the real corpus: content <repository-path>/apps/ayokoding-www/content, manifests <repository-path>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 30 tests using 1 worker
+
+  ✓   1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (408ms)
+  ✓   2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (81ms)
+  ✓   3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (115ms)
+  ✓   4 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (66ms)
+  ✓   5 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (128ms)
+  ✓   6 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (115ms)
+  ✓   7 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction (260ms)
+  ✓   8 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline (283ms)
+  ✓   9 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (215ms)
+  ✘  10 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (5.2s)
+  ✓  11 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (865ms)
+  ✓  12 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (168ms)
+  ✓  13 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (227ms)
+  ✓  14 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (136ms)
+  ✓  15 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (212ms)
+  ✓  16 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (213ms)
+  ✓  17 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction (417ms)
+  ✓  18 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline (474ms)
+  ✓  19 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (373ms)
+  ✘  20 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (5.5s)
+  ✓  21 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (793ms)
+  ✓  22 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (235ms)
+  ✓  23 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (325ms)
+  ✓  24 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (210ms)
+  ✓  25 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (278ms)
+  ✓  26 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (264ms)
+  ✓  27 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction (401ms)
+  ✓  28 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline (396ms)
+  ✓  29 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (391ms)
+  ✘  30 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (5.4s)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so › Then the tool states that the region changed to match the country 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-region-advisory]')
+    Expected substring: "Region updated automatically to match the selected country."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-region-advisory]')
+
+
+       at tests/e2e/steps/tools.steps.ts:363
+
+      361 |
+      362 | Then("the tool states that the region changed to match the country", async ({ page }) => {
+    > 363 |   await expect(page.locator("[data-region-advisory]")).toContainText(
+          |                                                        ^
+      364 |     "Region updated automatically to match the selected country.",
+      365 |   );
+      366 | });
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:363:56)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:68:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so › Then the tool states that the region changed to match the country 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-region-advisory]')
+    Expected substring: "Region updated automatically to match the selected country."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-region-advisory]')
+
+
+       at tests/e2e/steps/tools.steps.ts:363
+
+      361 |
+      362 | Then("the tool states that the region changed to match the country", async ({ page }) => {
+    > 363 |   await expect(page.locator("[data-region-advisory]")).toContainText(
+          |                                                        ^
+      364 |     "Region updated automatically to match the selected country.",
+      365 |   );
+      366 | });
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:363:56)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:68:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so › Then the tool states that the region changed to match the country 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-region-advisory]')
+    Expected substring: "Region updated automatically to match the selected country."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-region-advisory]')
+
+
+       at tests/e2e/steps/tools.steps.ts:363
+
+      361 |
+      362 | Then("the tool states that the region changed to match the country", async ({ page }) => {
+    > 363 |   await expect(page.locator("[data-region-advisory]")).toContainText(
+          |                                                        ^
+      364 |     "Region updated automatically to match the selected country.",
+      365 |   );
+      366 | });
+        at Object.<anonymous> (<repository-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:363:56)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <repository-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:68:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so 
+  27 passed (35.4s)
+EXIT=1
+LEFTOVER_SERVERS:
+none

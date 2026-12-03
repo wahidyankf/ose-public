@@ -19,17 +19,21 @@ type Tab struct {
 	Active bool
 }
 
+// Crumb is one breadcrumb segment. The last crumb is the current page and has no Href.
+type Crumb struct {
+	Label string
+	Href  string
+}
+
 // PageView is everything the calculator page renders.
 type PageView struct {
 	Locale            string
+	Crumbs            []Crumb
 	Title             string
 	Subtitle          string
 	TabsLabel         string
 	Tabs              []Tab
 	Fragment          FragmentData
-	LastUpdatedLabel  string
-	LastUpdated       string
-	EstimatesOnly     string
 	DisclaimerSummary string
 	Disclaimers       []string
 }
@@ -38,15 +42,18 @@ type PageView struct {
 func BuildPage(dataset Dataset, matrix RoleMatrix, query url.Values, locale string) PageView {
 	fragment := DecodeFragment(query, dataset, matrix, locale)
 	active := fragment.State.Tab
+	title := calcCopy(locale, "calcTitle")
 	page := PageView{
-		Locale:            locale,
-		Title:             calcCopy(locale, "calcTitle"),
+		Locale: locale,
+		Crumbs: []Crumb{
+			{Label: calcCopy(locale, "breadcrumbHome"), Href: "/" + locale},
+			{Label: calcCopy(locale, "toolsPageTitle"), Href: "/" + locale + "/tools"},
+			{Label: title},
+		},
+		Title:             title,
 		Subtitle:          calcCopy(locale, "calcSubtitle"),
 		TabsLabel:         calcCopy(locale, "ariaTabsNav"),
 		Fragment:          fragment,
-		LastUpdatedLabel:  calcCopy(locale, "dataLastUpdated"),
-		LastUpdated:       FormatSnapshot(dataset.SnapshotDate, locale),
-		EstimatesOnly:     calcCopy(locale, "estimatesOnly"),
 		DisclaimerSummary: calcCopy(locale, "estimatesOnly") + " — disclaimer",
 	}
 	for _, tab := range []struct{ value, label, desc string }{

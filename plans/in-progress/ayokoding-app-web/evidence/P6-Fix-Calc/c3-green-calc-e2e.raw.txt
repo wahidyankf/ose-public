@@ -1,0 +1,39 @@
+[WebServer] ayokoding-web: serving the real corpus: content <home-path> manifests <home-path>
+
+Running 30 tests using 1 worker
+
+  ✓   1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (711ms)
+  ✓   2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (132ms)
+  ✓   3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (165ms)
+  ✓   4 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (72ms)
+  ✓   5 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (193ms)
+  ✓   6 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (122ms)
+  ✓   7 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction (244ms)
+  ✓   8 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline (251ms)
+  ✓   9 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (230ms)
+  ✓  10 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (178ms)
+  ✓  11 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (835ms)
+  ✓  12 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (168ms)
+  ✓  13 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (245ms)
+  ✓  14 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (142ms)
+  ✓  15 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (213ms)
+  ✓  16 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (201ms)
+  ✓  17 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction (437ms)
+  ✓  18 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline (450ms)
+  ✓  19 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (375ms)
+  ✓  20 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (698ms)
+  ✓  21 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/local-development/local-development.feature.spec.js:90:7 › Independent local development › Search, benchmark, and calculator fragments under /htmx update results without a full page load (835ms)
+  ✓  22 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results (218ms)
+  ✓  23 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:17:7 › Cost-of-living and savings calculation › A calculator URL restores all supported input state (321ms)
+  ✓  24 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:24:7 › Cost-of-living and savings calculation › Invalid calculator input shows a recovered value or a message, never a misleading estimate (194ms)
+  ✓  25 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:31:7 › Cost-of-living and savings calculation › Changing geography clears a city that no longer applies (261ms)
+  ✓  26 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:38:7 › Cost-of-living and savings calculation › Currency-converted estimates show the FX snapshot date and each currency's source (244ms)
+  ✓  27 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction (395ms)
+  ✓  28 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline (394ms)
+  ✓  29 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter (357ms)
+  ✓  30 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so (316ms)
+
+  30 passed (24.2s)
+EXIT=0
+LEFTOVER_SERVERS:
+none

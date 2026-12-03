@@ -53,7 +53,9 @@ function requiredTolerance(): number {
   }
   return Number(raw);
 }
-const tolerance = mode === "baseline" ? requiredTolerance() : 0;
+// The error mode compares the same way as the baseline (its classes are sampled only there), so it needs the same floor.
+const comparing = mode === "baseline" || mode === "error";
+const tolerance = comparing ? requiredTolerance() : 0;
 
 const inventory = JSON.parse(readFileSync(inventoryFile, "utf8")) as { urls: string[] };
 const samples = samplesFor(inventory.urls).filter((sample) => sampledInMode(sample.cls, mode));
@@ -247,7 +249,7 @@ test.describe("design parity", () => {
   test.afterAll(() => {
     mkdirSync(outDir, { recursive: true });
     if (mode === "noise") writeFileSync(path.join(outDir, "noise.md"), renderNoise());
-    if (mode === "baseline") {
+    if (comparing) {
       writeFileSync(path.join(outDir, "report.md"), renderReport());
       writeFileSync(path.join(outDir, "exceptions.md"), renderExceptions());
       writeFileSync(path.join(outDir, "mask-report.md"), renderMaskReport());
@@ -312,7 +314,7 @@ test.describe("design parity", () => {
             });
             return;
           }
-          if (mode !== "baseline") return;
+          if (!comparing) return;
 
           const { oldSite, newSite } = await captureBoth(
             browser,

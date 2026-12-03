@@ -181,11 +181,12 @@ export const PAGE_CLASSES: readonly PageClass[] = [
     },
   },
   // The error page (P6P-04, D28). The error mode starts the old app with a missing content directory and the new app
-  // with the unavailable-catalog fixture; the first sampled route of each locale is the Learn home.
+  // with the unavailable-catalog fixture. The sampled route is the course catalog: the Learn home answers 200 on the new
+  // side under that fixture, so only a catalog route reaches the 500 retry page (the route the BDD scenario checks).
   {
     name: "error page",
     mode: "error",
-    fixed: (locale) => `/${locale}/learn`,
+    fixed: (locale) => `/${locale}/learn/courses`,
   },
 ];
 

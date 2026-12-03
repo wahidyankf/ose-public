@@ -3548,8 +3548,17 @@ main:has(> .landing-hero) {
   line-height: 1.25rem;
 }
 
+.bench-subtitle {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
 .bench-updated {
   font-weight: 500;
+}
+
+.bench-filters {
+  margin-bottom: 1.5rem;
 }
 
 .bench-muted {
@@ -3557,6 +3566,11 @@ main:has(> .landing-hero) {
 }
 
 .bench-jump {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.5rem;
+  padding: 0.25rem 0;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -3590,7 +3604,7 @@ main:has(> .landing-hero) {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0.75rem 1rem;
+  gap: 0.75rem;
   font-size: 0.875rem;
 }
 
@@ -3602,12 +3616,42 @@ main:has(> .landing-hero) {
 }
 
 .bench-controls select {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.25rem 0.5rem;
   border: 1px solid var(--ayk-border);
   border-radius: 0.375rem;
   background: var(--ayk-card);
   color: var(--ayk-fg);
+}
+
+/* The finder is the old two-field grid: one column, two columns from 40 rem, at most 42 rem wide, full-width selects.
+   The form's filter rule gives labels a 6 px gap and 4 px vertical margins, which the old panel does not have. */
+.bench-finder .bench-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+}
+
+@media (min-width: 40rem) {
+  .bench-finder .bench-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bench-finder .bench-controls label {
+  display: flex;
+  margin: 0;
+  gap: 0.25rem;
+  line-height: 1.25rem;
+}
+
+/* The old finder ends its grid with a 12 px gap to an empty results block; the last control keeps that gap. */
+.bench-finder .bench-controls:last-child {
+  margin-bottom: 0.75rem;
+}
+
+.bench-finder .bench-controls select {
+  width: 100%;
 }
 
 .bench-controls a {
@@ -3676,15 +3720,26 @@ main:has(> .landing-hero) {
   .bench-filters .bench-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .bench-filters .bench-reset {
+    grid-column: span 2;
+  }
 }
 
 @media (min-width: 64rem) {
   .bench-filters .bench-controls {
     grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   }
+
+  .bench-filters .bench-reset {
+    grid-column: auto;
+  }
 }
 
 .bench-filters .bench-controls label {
+  display: flex;
+  margin: 0;
+  gap: 0.25rem;
   line-height: 1.25rem;
 }
 
@@ -3694,6 +3749,7 @@ main:has(> .landing-hero) {
 }
 
 .bench-filters .bench-reset {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3714,7 +3770,7 @@ main:has(> .landing-hero) {
 .bench-tier {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
   padding: 1rem;
   border: 1px solid var(--ayk-border);
   border-left-width: 4px;
@@ -3814,7 +3870,42 @@ main:has(> .landing-hero) {
   background: var(--ayk-card);
 }
 
+/* The disclosure headings: the methodology heading is text-xl and the two data disclosures are text-base, as on the old page. */
+.bench-disclosure > summary h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+[data-tool-results] .bench-disclosure > summary h2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* The price sources are tap-target links in a space-y-1 list, as on the old page. */
+.bench-price-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bench-price-sources a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.5rem;
+  padding: 0.25rem 0;
+}
+
+/* The old page is space-y-6 between its blocks, so the methodology and the sources keep 24 px from the block above. */
+.bench-page > .bench-disclosure,
+.bench-page > .bench-sources {
+  margin-top: 1.5rem;
+}
+
 .bench-disclosure > summary {
+  box-sizing: border-box;
   display: flex;
   min-height: 2.75rem;
   align-items: center;
@@ -3868,6 +3959,11 @@ main:has(> .landing-hero) {
   border-bottom: 1px solid var(--ayk-border);
 }
 
+.bench-table-section th,
+.bench-table-section td {
+  box-sizing: border-box;
+}
+
 .bench-table-section thead th,
 .calc-table thead th {
   font-size: 0.75rem;
@@ -3912,12 +4008,75 @@ main:has(> .landing-hero) {
   }
 }
 
+/* The old page spaces its blocks by 24 px (space-y-6), its tiers by 16 px, its table block by 8 px, and its tier rows with
+   mt-2 / mt-1 / mt-0.5 steps. The tier paragraph rule outranked the price size, so the price uses its own selector. */
+[data-tool-results] > * + * {
+  margin-top: 1.5rem;
+}
+
+.bench-finder {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-finder-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bench-tiers {
+  gap: 1rem;
+}
+
+.bench-table-section {
+  gap: 0.5rem;
+}
+
+.bench-tier h3 + p {
+  margin-top: 0.25rem;
+}
+
+.bench-tier p + p {
+  margin-top: 0.125rem;
+}
+
+.bench-tier .bench-tier-rows {
+  margin-top: 0.5rem;
+}
+
+.bench-tier-rows li:last-child {
+  border-bottom: 0;
+}
+
+.bench-tier p.bench-price {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  margin: 0.125rem 0 0;
+}
+
+.bench-bar-row .bench-score {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+/* The muted lines in the table use the old table text-xs size and line. The muted class has no size of its own. */
+.bench-table-section .bench-muted {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
 /* The old table lets the model cell wrap from min-w-36 (9 rem; 12 rem from sm) and the harness cell wrap from
    min-w-40 at text-xs (10 rem). The shared cell rule is nowrap, which stretched the harness list to one line
    and the table to 2132 px at 375. Each score stacks over its operator, as the old score cell does. */
 .bench-table-section th.bench-model {
   white-space: normal;
   min-width: 9rem;
+  font-weight: 400;
 }
 
 @media (min-width: 40rem) {

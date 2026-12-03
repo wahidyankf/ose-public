@@ -47,6 +47,14 @@ Feature: AI model benchmark comparison
     And it states that no average or composite score is computed
 
   # Behaviour: AYB-024
+  # The methodology names the five score basis options (the consensus tiers and the four benchmarks), as the old copy does.
+  Scenario: The methodology names the five score basis options
+    Given the AI benchmark page is open
+    When the reader opens the methodology section
+    Then it states that the score basis is the consensus tiers or one benchmark at a time
+    And it names the consensus tiers and the four benchmarks as the score basis options
+
+  # Behaviour: AYB-024
   # Behaviour: AYB-051
   Scenario: A benchmark URL restores all supported filter state
     Given a benchmark URL encodes supported comparison options
@@ -122,3 +130,11 @@ Feature: AI model benchmark comparison
     And reloading that URL shows the same per-benchmark ranking
     When the reader resets the filters
     Then the score basis control shows "Consensus tiers"
+
+  # Behaviour: AYB-024
+  # The Indonesian table reads each model note in Indonesian, as the old page does; English notes stay English on the English page.
+  Scenario: The Indonesian table reads the model notes in Indonesian
+    Given the full benchmark roster is loaded
+    When the reader opens the Indonesian AI benchmark page without filters
+    Then the table shows the model note "Dirilis terbatas di Codex; cek paket Anda."
+    And the table does not show the model note "Limited rollout in Codex; check your plan."

@@ -31,6 +31,7 @@
           </ul>
           <p>{{.Page.Method.Roster}}</p>
           <p>{{.Page.Method.Minimum}}</p>
+          <p>{{.Page.Method.ScoreBasis}}</p>
           <p>{{.Page.Method.Consensus}}</p>
           <p>{{.Page.Method.Order}}</p>
           <p>{{.Page.Method.NoAverage}}</p>
@@ -53,7 +54,7 @@
         </ul>
         <p class="bench-muted">{{.Page.Sources.Citation}}</p>
         <h3>{{.Page.Sources.PricesHeading}}</h3>
-        <ul>
+        <ul class="bench-price-sources">
           {{range .Page.Sources.Prices}}
           <li><a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a> — {{.Checked}}</li>
           {{end}}

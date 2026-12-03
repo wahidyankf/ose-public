@@ -11,8 +11,10 @@
     hx-push-url="true"
   >
     <section class="bench-finder" aria-labelledby="ai-bench-finder-heading" data-finder>
-      <h2 id="ai-bench-finder-heading">{{.Finder.Heading}}</h2>
-      <p>{{.Finder.Intro}}</p>
+      <div class="bench-finder-intro">
+        <h2 id="ai-bench-finder-heading">{{.Finder.Heading}}</h2>
+        <p>{{.Finder.Intro}}</p>
+      </div>
       <div class="bench-controls">
         <label
           >{{index .T "aiBenchFinderLabel"}}
@@ -243,6 +245,6 @@
     </section>
   </div>
   {{end}}
-  <p data-codec-note>Invalid values fall back to codec defaults.</p>
+  <p data-codec-note hidden>Invalid values fall back to codec defaults.</p>
 </div>
 {{end}}

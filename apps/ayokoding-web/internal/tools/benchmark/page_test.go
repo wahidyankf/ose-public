@@ -181,3 +181,49 @@ func TestTableRowsCarryPricesAndScores(t *testing.T) {
 		t.Fatalf("result count copy is wrong: %q", fragment.ResultCount)
 	}
 }
+
+// TestMethodologyNamesTheFiveScoreBasisOptions checks the methodology's score basis paragraph. The old paragraph names the
+// consensus tiers and each benchmark as the five score basis options, in both locales (P6-Fix-Rest, AI benchmark).
+func TestMethodologyNamesTheFiveScoreBasisOptions(t *testing.T) {
+	dataset := loadDataset(t)
+	names := make([]string, 0, len(dataset.Config.Specs))
+	for _, spec := range dataset.Config.Specs {
+		names = append(names, spec.Name)
+	}
+	if len(names) != 4 {
+		t.Fatalf("score basis lists %d benchmarks, want 4", len(names))
+	}
+	for _, locale := range []string{"en", "id"} {
+		page := benchmark.BuildPage(dataset, url.Values{}, locale)
+		options := "(" + benchmark.Copy(locale, "aiBenchScoreBasisConsensus") + ", " + strings.Join(names, ", ") + ")"
+		if !strings.Contains(page.Method.ScoreBasis, options) {
+			t.Fatalf("%s: score basis paragraph %q must name the five options %s", locale, page.Method.ScoreBasis, options)
+		}
+	}
+}
+
+// TestIndonesianPageTranslatesTheModelNotes checks that the Indonesian table reads its model notes in Indonesian, as the old
+// page does, and that English notes stay English (P6-Fix-Rest, AI benchmark).
+func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
+	dataset := loadDataset(t)
+	const english = "Limited rollout in Codex; check your plan."
+	const indonesian = "Dirilis terbatas di Codex; cek paket Anda."
+	if got := benchmark.NoteText(english, "en"); got != english {
+		t.Fatalf("English note changed: %q", got)
+	}
+	page := benchmark.BuildPage(dataset, url.Values{}, "id")
+	found := false
+	for _, row := range page.Fragment.Table {
+		for _, note := range row.Notes {
+			if note == english {
+				t.Fatalf("Indonesian table shows the English note %q", english)
+			}
+			if note == indonesian {
+				found = true
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("Indonesian table does not show %q", indonesian)
+	}
+}

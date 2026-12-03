@@ -365,7 +365,7 @@ func modelRow(dataset *Dataset, model *Model, tier, locale string) ModelRowView 
 	}
 	for _, note := range []string{model.Note, notePrice(model)} {
 		if note != "" {
-			row.Notes = append(row.Notes, note)
+			row.Notes = append(row.Notes, NoteText(note, locale))
 		}
 	}
 	for _, spec := range dataset.Config.Specs {

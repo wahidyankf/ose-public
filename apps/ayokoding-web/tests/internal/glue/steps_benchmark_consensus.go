@@ -208,3 +208,33 @@ func (w *World) StepMethodologyStatesHalfRule() error {
 func (w *World) StepMethodologyStatesNoComposite() error {
 	return w.mustContainFold("No average or composite score is computed")
 }
+
+// StepMethodologyStatesScoreBasisRule checks the score basis rule of the methodology paragraph.
+func (w *World) StepMethodologyStatesScoreBasisRule() error {
+	return w.mustContainFold("the consensus tiers, or one benchmark at a time")
+}
+
+// StepMethodologyNamesFiveScoreBasisOptions checks that the methodology names the consensus tiers and the four benchmarks.
+func (w *World) StepMethodologyNamesFiveScoreBasisOptions() error {
+	for _, option := range []string{"Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA", "FrontierCode-AA"} {
+		if err := w.mustContain(option); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// StepReaderOpensIndonesianAIBenchmarkPageWithoutFilters opens the Indonesian benchmark page with no filters.
+func (w *World) StepReaderOpensIndonesianAIBenchmarkPageWithoutFilters() error {
+	return w.get("/id/tools/ai-benchmark")
+}
+
+// StepTableShowsModelNote checks that the benchmark table carries the given model note text.
+func (w *World) StepTableShowsModelNote(note string) error {
+	return w.mustContain(note)
+}
+
+// StepTableDoesNotShowModelNote checks that the benchmark table does not carry the given English model note.
+func (w *World) StepTableDoesNotShowModelNote(note string) error {
+	return w.mustNotContain(note)
+}

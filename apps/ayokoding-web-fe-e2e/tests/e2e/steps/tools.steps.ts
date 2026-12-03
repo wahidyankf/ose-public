@@ -204,6 +204,29 @@ Then("it states that no average or composite score is computed", async ({ page }
   expect(bodyOf(page).toLowerCase()).toContain("no average or composite score is computed");
 });
 
+Then("it states that the score basis is the consensus tiers or one benchmark at a time", async ({ page }) => {
+  expect(bodyOf(page).toLowerCase()).toContain("the consensus tiers, or one benchmark at a time");
+});
+
+Then("it names the consensus tiers and the four benchmarks as the score basis options", async ({ page }) => {
+  for (const option of ["Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA", "FrontierCode-AA"]) {
+    expect(bodyOf(page)).toContain(option);
+  }
+});
+
+When("the reader opens the Indonesian AI benchmark page without filters", async ({ page }) => {
+  await fetchText(page, "/id/tools/ai-benchmark");
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the table shows the model note {string}", async ({ page }, note: string) => {
+  expect(bodyOf(page)).toContain(note);
+});
+
+Then("the table does not show the model note {string}", async ({ page }, note: string) => {
+  expect(bodyOf(page)).not.toContain(note);
+});
+
 Given("a benchmark URL encodes supported comparison options", async ({ page }) => {
   stateFor(page).journey = "benchmark-valid";
 });

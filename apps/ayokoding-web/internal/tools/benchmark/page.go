@@ -33,6 +33,7 @@ type MethodologyView struct {
 	Benchmarks  []MethodBenchmark
 	Roster      string
 	Minimum     string
+	ScoreBasis  string
 	Consensus   string
 	Order       string
 	NoAverage   string
@@ -106,6 +107,7 @@ func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 		Intro:       Copy(locale, "aiBenchMethodBenchmarksIntro"),
 		Roster:      Copy(locale, "aiBenchMethodRoster", "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
 		Minimum:     Copy(locale, "aiBenchMethodMinimum", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
+		ScoreBasis:  Copy(locale, "aiBenchMethodScoreBasis", "consensus", Copy(locale, "aiBenchScoreBasisConsensus"), "options", strings.Join(scoreBasisNames(dataset), ", ")),
 		Consensus:   Copy(locale, "aiBenchMethodConsensus"),
 		Order:       Copy(locale, "aiBenchMethodConsensusOrder"),
 		NoAverage:   Copy(locale, "aiBenchMethodNoAverage"),
@@ -128,6 +130,15 @@ func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 		})
 	}
 	return view
+}
+
+// scoreBasisNames lists the benchmark names the score basis control offers, in spec order.
+func scoreBasisNames(dataset *Dataset) []string {
+	names := make([]string, 0, len(dataset.Config.Specs))
+	for _, spec := range dataset.Config.Specs {
+		names = append(names, spec.Name)
+	}
+	return names
 }
 
 // joinArrow joins operator short names in source order with arrows.

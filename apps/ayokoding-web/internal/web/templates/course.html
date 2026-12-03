@@ -69,7 +69,7 @@
               </section>
               {{end}}
             </header>
-            <h2>{{if eq .Shell.Lang "id"}}Isi kursus{{else}}Course contents{{end}}</h2>
+            <h2 class="course-contents-heading">{{if eq .Shell.Lang "id"}}Isi kursus{{else}}Course contents{{end}}</h2>
             <div class="prose-body">{{.Body}}</div>
             <section data-course-lessons>
               <ol>

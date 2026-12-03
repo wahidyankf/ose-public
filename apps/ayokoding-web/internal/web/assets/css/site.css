@@ -2445,6 +2445,12 @@ article.article-body .ayk-sr-only {
   color: var(--ayk-muted-fg);
 }
 
+/* The article paragraph rule (1rem 0) outranks .course-lead, so the lead restates its zero margin to keep the meta row
+   12 px below it, as the old header does. */
+article.article-body p.course-lead {
+  margin: 0;
+}
+
 .course-header .course-meta {
   margin-top: 0.75rem;
 }
@@ -2493,7 +2499,15 @@ article.article-body a.course-start-link {
 
 article.article-body .course-paths ul {
   list-style: none;
+  margin: 0;
   padding: 0;
+}
+
+/* The article list rule (1.25em 0 margin) and item rule (0.5em margin, prose line height) outrank the header rules, so
+   the paths restate the old pill row: no margins and a text-sm 20 px line, so the block is the old 48 px. */
+article.article-body .course-paths li {
+  margin: 0;
+  line-height: 1.25rem;
 }
 
 article.article-body .course-paths a {
@@ -2512,6 +2526,7 @@ article.article-body .course-paths {
 
 /* The old CourseProgressSummary box: a bordered 4rem column with a status row, a 2px bar, and the storage line. */
 article.article-body section.course-progress {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2558,6 +2573,12 @@ article.article-body section[data-course-lessons] {
   border: 0;
   padding: 0;
   margin: 0;
+}
+
+/* The Course contents heading is the old mb-4 under the header's mb-8: the prose h2 margins (2em above, 1em below)
+   would add 16 px above and 8 px below. */
+article.article-body h2.course-contents-heading {
+  margin: 0 0 1rem;
 }
 
 article.article-body .course-paths h2 {

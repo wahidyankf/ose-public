@@ -173,6 +173,8 @@ specify under D25 (owner, 2026-12-01). The coordinator asked to keep UTC on the 
 the old browser-zone behaviour. This unit changes no code. The difference is an accepted difference until the owner
 reverses D25: before the script runs, the page text is UTC, where the old page showed the reader's zone at render.
 
+**D41 — Development-server chrome on the old capture (coordinator decision, P6-Fix-Rest).** The old app runs under `next dev`, which draws a development-only badge (the `nextjs-portal` element, "1 Insight") at the viewport's bottom-left corner. That badge is dev-server chrome, not the design of the old production site. The harness therefore hides `nextjs-portal` on the old capture only, before the screenshot. The new site is a production binary and draws no such element. No mask is added, and no bar is loosened. The same run also waits for the old drawer's tree rows before capturing the old site (a client effect fills the tree after the open), so the state row reads the content both sites show.
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

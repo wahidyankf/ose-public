@@ -677,6 +677,41 @@ a {
   height: 1rem;
 }
 
+/* Dark theme: the old dark tokens (background rgb(2 8 23), foreground rgb(248 250 252), muted foreground
+   rgb(148 163 184), and the secondary and border rgb(30 41 59)), so the drawer matches the old dark sheet (P6S-03, D41). */
+[data-theme="dark"] [data-nav="mobile"] {
+  background: rgb(2 8 23);
+  color: rgb(248 250 252);
+}
+
+[data-theme="dark"] [data-nav="mobile"] [data-nav-title],
+[data-theme="dark"] [data-nav="mobile"] [data-nav-primary] a,
+[data-theme="dark"] [data-nav-closer] {
+  color: rgb(248 250 252);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-label,
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-hint,
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-eyebrow,
+[data-theme="dark"] [data-nav="mobile"] [data-nav-tree] li > a,
+[data-theme="dark"] [data-nav="mobile"] [data-nav-tree] summary a,
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-chevron {
+  color: rgb(148 163 184);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button {
+  background: rgb(2 8 23);
+  color: rgb(248 250 252);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button[aria-pressed="true"] {
+  background: rgb(30 41 59);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button[aria-pressed="false"] {
+  border-color: rgb(30 41 59);
+}
+
 @media (min-width: 48rem) {
   [data-nav="mobile"],
   [data-nav-overlay] {

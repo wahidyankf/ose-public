@@ -180,3 +180,15 @@ func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
 		}
 	}
 }
+
+// TestMobileNavKeepsItsDarkThemeColours proves the drawer takes the old dark tokens (background, foreground, muted
+// foreground, and the secondary and border colour), so a dark page does not show a light drawer (P6S-03, D41).
+func TestMobileNavKeepsItsDarkThemeColours(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	for _, marker := range []string{`[data-theme="dark"] [data-nav="mobile"]`, "rgb(2 8 23)", "rgb(148 163 184)"} {
+		if !strings.Contains(recorder.Body.String(), marker) {
+			t.Fatalf("stylesheet misses the dark drawer colours %q", marker)
+		}
+	}
+}

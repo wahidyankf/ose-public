@@ -51,6 +51,9 @@ export type PageOpen = {
   trigger: string;
   ready: string;
   crop?: { old: string; new: string; margin: number };
+  // settled is a content selector per site that must be visible before the capture (D39): a drawer whose tree a client
+  // effect fills after the open must hold that content, not the empty container, when the old site is captured.
+  settled?: { old: string; new: string };
 };
 
 const PLAIN_ROOTS: ReadonlySet<string> = new Set([
@@ -133,6 +136,8 @@ export const PAGE_CLASSES: readonly PageClass[] = [
       trigger: 'button[aria-label="Open navigation menu"], button[aria-label="Buka menu navigasi"]',
       ready: '[role="dialog"][data-state="open"], #mobile-nav:not([hidden])',
       crop: { old: '[role="dialog"][data-state="open"]', new: "#mobile-nav:not([hidden])", margin: 8 },
+      // The old drawer's tree is filled after the open, so the old capture waits for its first tree row (D39).
+      settled: { old: '[role="dialog"][data-state="open"] ul.min-w-max > li', new: "[data-nav-tree] > ul > li" },
     },
   },
 ];
@@ -172,6 +177,8 @@ export function samplesFor(urls: readonly string[]): Sample[] {
 
 // The old app treats any stored value other than "light" as dark; the new app treats anything but "dark" as
 // light. The harness writes the value explicitly, so both sites start from the same theme.
+// DEV_CHROME_CSS hides the development-only overlay of `next dev` on the old capture (D41).
+const DEV_CHROME_CSS = "nextjs-portal{display:none!important}";
 const NO_MOTION_CSS =
   "*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;" +
   "transition-duration:0s!important;transition-delay:0s!important;caret-color:transparent!important;" +
@@ -227,7 +234,53 @@ export function assertMaskRowsAccepted(ownerDecision: string): void {
 // MaskMeasure is what one accepted row matched on one capture: the element count and the visible boxes.
 export type MaskMeasure = { row: string; elements: number; boxes: Box[] };
 
-export type Capture = { status: number; png: Buffer; structure: Structure; masks: MaskMeasure[] };
+export type Capture = {
+  status: number;
+  png: Buffer;
+  structure: Structure;
+  masks: MaskMeasure[];
+  // boxes is the dump of the state component's elements (DESIGN_PARITY_DUMP=1 only): each element's tag, class, box
+  // relative to the component, and the computed colour, size, and weight, for diagnosis of a state row.
+  boxes?: ComponentBox[];
+};
+
+export type ComponentBox = {
+  tag: string;
+  cls: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  color: string;
+  fontSize: string;
+  fontWeight: string;
+  background: string;
+};
+
+// componentBoxes reads each element under the state component as a diagnostic row (DESIGN_PARITY_DUMP=1 only).
+async function componentBoxes(page: Page, selector: string): Promise<ComponentBox[]> {
+  return page.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    if (!root) return [];
+    const origin = root.getBoundingClientRect();
+    return [root, ...Array.from(root.querySelectorAll("*"))].slice(0, 400).map((element) => {
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        tag: element.tagName.toLowerCase(),
+        cls: String(element.getAttribute("class") ?? "").slice(0, 80),
+        x: Math.round((box.x - origin.x) * 100) / 100,
+        y: Math.round((box.y - origin.y) * 100) / 100,
+        width: Math.round(box.width * 100) / 100,
+        height: Math.round(box.height * 100) / 100,
+        color: style.color,
+        fontSize: style.fontSize,
+        fontWeight: style.fontWeight,
+        background: style.backgroundColor,
+      };
+    });
+  }, selector);
+}
 
 // measureMasks counts and boxes the elements of each accepted row on the page, whether or not the run masks them, so a
 // RED run and a closing run report the same elements.
@@ -313,12 +366,23 @@ async function openSite(
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
     await page.addStyleTag({ content: NO_MOTION_CSS });
+    // The old site runs under `next dev`, which draws a development-only badge (the `nextjs-portal` element, "1 Insight")
+    // at the viewport's corner. That is dev-server chrome, not the design of the old production site, so it is hidden
+    // on the old capture only (D41). The new site is a production binary and draws no such element.
+    if (origin === OLD_ORIGIN) await page.addStyleTag({ content: DEV_CHROME_CSS });
     // A site without the trigger is captured as it is: a missing control is itself a difference the cell must show.
     if (open && (await page.locator(open.trigger).count()) > 0) {
       // Bounded: Playwright's click has no default timeout, so an unclickable trigger would hang the cell for the test's
       // whole 300 seconds. The bound turns that hang into an error that names the blocking element.
       await page.locator(open.trigger).first().click({ timeout: 15000 });
       await page.locator(open.ready).first().waitFor({ state: "visible", timeout: 15000 });
+      // The old drawer loads its content tree with a request made on open; the old capture waits for that request, as
+      // the new site's tree is rendered with the page (D39).
+      if (origin === OLD_ORIGIN) await page.waitForLoadState("networkidle");
+      if (open.settled) {
+        const settled = origin === OLD_ORIGIN ? open.settled.old : open.settled.new;
+        await page.locator(settled).first().waitFor({ state: "visible", timeout: 15000 });
+      }
       // The open animation has ended when no finite animation is still running. The check is bounded by waitForFunction's
       // timeout, so a stuck animation fails the cell instead of hanging the run; an infinite loop is not waited for.
       await page.waitForFunction(() =>
@@ -406,9 +470,25 @@ export async function captureBoth(
       };
       const oldPng = await shot(oldOpened.page, open?.crop?.old);
       const newPng = await shot(newOpened.page, open?.crop?.new);
+      const crop = open?.crop;
+      const dump = process.env.DESIGN_PARITY_DUMP === "1" && crop !== undefined;
+      const oldBoxes = dump && crop ? await componentBoxes(oldOpened.page, crop.old) : undefined;
+      const newBoxes = dump && crop ? await componentBoxes(newOpened.page, crop.new) : undefined;
       return {
-        oldSite: { status: oldOpened.status, png: oldPng, structure: oldOpened.structure, masks: oldMasks },
-        newSite: { status: newOpened.status, png: newPng, structure: newOpened.structure, masks: newMasks },
+        oldSite: {
+          status: oldOpened.status,
+          png: oldPng,
+          structure: oldOpened.structure,
+          masks: oldMasks,
+          boxes: oldBoxes,
+        },
+        newSite: {
+          status: newOpened.status,
+          png: newPng,
+          structure: newOpened.structure,
+          masks: newMasks,
+          boxes: newBoxes,
+        },
       };
     } finally {
       await newOpened.context.close();

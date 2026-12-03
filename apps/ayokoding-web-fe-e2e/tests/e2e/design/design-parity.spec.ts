@@ -328,6 +328,18 @@ test.describe("design parity", () => {
           // so only a width mismatch, which the tool refuses, is left uncompared.
           const sameWidth = pngSize(oldSite.png).width === pngSize(newSite.png).width;
           const diff = sameWidth ? await pixelDiff(workDir, oldSite.png, newSite.png, tolerance) : undefined;
+          // DESIGN_PARITY_DUMP=1 keeps each differing cell's captures and region boxes for diagnosis (evidence only; the
+          // bar and the masks are unchanged).
+          if (process.env.DESIGN_PARITY_DUMP === "1" && diff && diff.regions.length > 0) {
+            const stem = `${sample.cls.replace(/\s+/g, "-")}-${sample.locale}-${width}-${theme}`;
+            const dumpDir = path.join(outDir, "dump");
+            mkdirSync(dumpDir, { recursive: true });
+            writeFileSync(path.join(dumpDir, `${stem}.regions.json`), JSON.stringify(diff.regions, null, 1));
+            writeFileSync(path.join(dumpDir, `${stem}-old.png`), oldSite.png);
+            writeFileSync(path.join(dumpDir, `${stem}-new.png`), newSite.png);
+            writeFileSync(path.join(dumpDir, `${stem}-old-boxes.json`), JSON.stringify(oldSite.boxes ?? [], null, 1));
+            writeFileSync(path.join(dumpDir, `${stem}-new-boxes.json`), JSON.stringify(newSite.boxes ?? [], null, 1));
+          }
           rows.push({
             cls: sample.cls,
             locale: sample.locale,

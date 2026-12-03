@@ -2978,7 +2978,7 @@ article.article-body .ayk-sr-only {
   color: var(--ayk-muted-fg);
 }
 
-.not-found-body nav[data-usable-nav] {
+.not-found-body [data-usable-nav] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2986,7 +2986,7 @@ article.article-body .ayk-sr-only {
   gap: 0.75rem 1rem;
 }
 
-.not-found-body nav[data-usable-nav] a:first-child {
+.not-found-body [data-usable-nav] a:first-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3000,7 +3000,7 @@ article.article-body .ayk-sr-only {
   text-decoration: none;
 }
 
-.not-found-body nav[data-usable-nav] a:nth-child(2) {
+.not-found-body [data-usable-nav] a:nth-child(2) {
   font-size: 0.875rem;
   color: var(--ayk-primary);
   text-decoration: underline;

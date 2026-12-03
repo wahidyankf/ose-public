@@ -20,6 +20,9 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 	page := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics").Body.String()
 
+	if strings.Contains(page, `data-course-lessons`) {
+		t.Fatalf("the course landing must not render a separate lesson list; the old landing lists its contents only in the body")
+	}
 	if !strings.Contains(page, `<h2 class="course-contents-heading">Course contents</h2>`) {
 		t.Fatalf("the Course contents heading must carry course-contents-heading so its margins are the old mb-4")
 	}

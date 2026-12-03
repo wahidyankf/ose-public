@@ -839,7 +839,6 @@ a:focus-visible {
 /* Phase, lesson, and prerequisite lists read as cards in the old product. The catalog and the paths hub lay out their own
    category sections (see the catalog rules below). */
 section[data-phase]:not(.path-phase),
-section[data-course-lessons],
 section[data-prerequisites] {
   background: var(--ayk-card);
   border: 1px solid var(--ayk-border);
@@ -2565,14 +2564,6 @@ article.article-body section.course-progress .course-progress-saved {
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--ayk-muted-fg);
-}
-
-/* The course lesson list is plain, as the old landing's contents are: no card frame, padding, or margin. */
-article.article-body section[data-course-lessons] {
-  background: none;
-  border: 0;
-  padding: 0;
-  margin: 0;
 }
 
 /* The Course contents heading is the old mb-4 under the header's mb-8: the prose h2 margins (2em above, 1em below)

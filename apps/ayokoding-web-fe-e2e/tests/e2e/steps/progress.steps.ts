@@ -53,6 +53,7 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Another tab receives completion changes
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Progress saved at another site address is not imported
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A path landing shows the reader's stored progress
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A completed learning page is marked in the course contents
 
 // withOrigin navigates the suite origin so localStorage is available.
 async function withOrigin(page: Page): Promise<void> {
@@ -395,3 +396,39 @@ Then(
     }
   },
 );
+
+// The course contents mark: the course landing's body lists its learning pages, and the progress island adds a completed
+// mark after each listed link. The steps check the marks the island draws from the stored record.
+const landingPath = () => `/en/learn/courses/${primaryCourse().course.slug}`;
+const contentsLink = (lesson: { slug: string }) => `.prose-body a[href$="/learning/${lesson.slug}"]`;
+const contentsMark = (lesson: { slug: string }) => `${contentsLink(lesson)} + [data-lesson-marker]`;
+
+Given("a course landing lists its learning pages in its contents", async ({ page }) => {
+  await withOrigin(page);
+  await gotoPage(page, landingPath());
+  expect(statusOf(page)).toBe(200);
+  for (const lesson of [lessonOne(), lessonTwo()]) {
+    await expect(page.locator(contentsLink(lesson))).toHaveCount(1);
+  }
+});
+
+Given("the reader has completed one of those learning pages", async ({ page }) => {
+  await writeRecord(page, {
+    version: 1,
+    completed: [keyOf(lessonOne())],
+    lastPath: pathId(),
+    lastCourse: lessonOne().course,
+  } as ProgressRecord);
+});
+
+When("the reader opens the course landing page", async ({ page }) => {
+  await gotoPage(page, landingPath());
+});
+
+Then("the contents link of the completed page carries a completed mark", async ({ page }) => {
+  await expect(page.locator(contentsMark(lessonOne()))).toBeVisible();
+});
+
+Then("the contents link of a page not completed carries no mark", async ({ page }) => {
+  await expect(page.locator(contentsMark(lessonTwo()))).toBeHidden();
+});

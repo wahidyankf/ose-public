@@ -20,15 +20,19 @@
                 {{if .Header.Outline}}<span class="course-badge">{{.Header.OutlineText}}</span>{{else if
                 .Header.Format}}<span class="course-badge">{{.Header.Format}}</span>{{end}} {{if
                 .Header.Estimate}}<span>{{.Header.Estimate}}</span>{{end}} {{if
-                .Header.CategoryLabel}}<span>{{.Header.CategoryLabel}}</span>{{end}}
+                .Header.CategoryLabel}}<span>{{.Header.CategoryLabel}}</span>{{end}} {{$done := "Completed"}}{{if eq
+                .Shell.Lang "id"}}{{$done = "Sudah selesai"}}{{end}} {{if .Course.Outline}}<span
+                  class="ayk-sr-only"
+                  data-outline-status
+                  >Outline: planned material, not a completed collection.</span
+                >{{end}}
               </div>
-              {{if .Course.Outline}}
-              <p data-outline-status>Outline: planned material, not a completed collection.</p>
-              {{end}}
               <section
                 class="course-progress"
                 data-course-progress
                 data-course="{{.Course.ID}}"
+                data-lessons="{{range .Lessons}}{{.Slug}} {{end}}"
+                data-completed-label="{{$done}}"
                 data-total="{{len .Lessons}}"
                 data-count-pattern="{{.CountPattern}}"
               >
@@ -71,18 +75,6 @@
             </header>
             <h2 class="course-contents-heading">{{if eq .Shell.Lang "id"}}Isi kursus{{else}}Course contents{{end}}</h2>
             <div class="prose-body">{{.Body}}</div>
-            <section data-course-lessons>
-              <ol>
-                {{range .Lessons}}
-                <li>
-                  <a href="/{{$.Shell.Lang}}/learn/courses/{{.Course}}/learning/{{.Slug}}">{{.Title}}</a>
-                  <span data-lesson-marker data-course="{{.Course}}" data-lesson="{{.Slug}}" hidden
-                    >{{if eq $.Shell.Lang "id"}}Sudah selesai{{else}}Completed{{end}}</span
-                  >
-                </li>
-                {{end}}
-              </ol>
-            </section>
             {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .PathActive}}
             <nav data-path-controls data-path-context="{{.PathID}}">
               <a href="/{{.Shell.Lang}}/learn/paths/{{.PathID}}">Path</a>

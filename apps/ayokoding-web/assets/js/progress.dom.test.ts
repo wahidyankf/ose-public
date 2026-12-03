@@ -278,6 +278,47 @@ describe("progress browser wiring", () => {
     expect(el("[data-course-count]").textContent).not.toBe("");
   });
 
+  it("marks the contents links of the course's lessons with the completed mark", () => {
+    seedRecord(["learn/hello-world"]);
+    render(
+      `<section data-course-progress data-course="learn" data-total="2" data-lessons="hello-world other" ` +
+        `data-completed-label="Completed"><p data-course-count></p></section>` +
+        `<div class="prose-body"><ul>` +
+        `<li><a href="/en/learn/courses/learn/learning/hello-world">Hello</a></li>` +
+        `<li><a href="/en/learn/courses/learn/learning/other/">Other</a></li>` +
+        `<li><a href="/en/learn/courses/learn/learning/elsewhere">Elsewhere</a></li>` +
+        `</ul></div>`,
+    );
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+    const marks = Array.from(document.querySelectorAll<HTMLElement>("[data-lesson-marker]"));
+    expect(marks.map((mark) => mark.dataset["lesson"])).toEqual(["hello-world", "other"]);
+    expect(marks.every((mark) => mark.textContent === "Completed")).toBe(true);
+    expect(marks[0]?.hasAttribute("hidden")).toBe(false);
+    expect(marks[1]?.hasAttribute("hidden")).toBe(true);
+  });
+
+  it("adds no completed mark when the contents block names no course or label", () => {
+    seedRecord([]);
+    render(
+      `<section data-course-progress data-total="1" data-lessons="hello-world "><p data-course-count></p></section>` +
+        `<div class="prose-body"><a href="/en/learn/courses/learn/learning/hello-world">Hello</a></div>`,
+    );
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+    expect(document.querySelectorAll("[data-lesson-marker]")).toHaveLength(0);
+  });
+
+  it("does not add a second completed mark when the contents are decorated again", () => {
+    seedRecord([]);
+    render(
+      `<section data-course-progress data-course="learn" data-total="1" data-lessons="hello-world" ` +
+        `data-completed-label="Completed"><p data-course-count></p></section>` +
+        `<div class="prose-body"><a href="/en/learn/courses/learn/learning/hello-world">Hello</a></div>`,
+    );
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+    expect(document.querySelectorAll("[data-lesson-marker]")).toHaveLength(1);
+  });
+
   it("fills the lesson context bar with the course-wide count and its meter", () => {
     seedRecord(["accounting-foundations/learning", "other-course/overview"]);
     render(

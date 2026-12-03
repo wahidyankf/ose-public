@@ -61,8 +61,8 @@ func TestCourseLandingShowsItsHeaderAndContents(t *testing.T) {
 		"Software Engineer",
 		"Course contents",
 		`data-course-progress`,
-		`data-course-lessons`,
-		`data-lesson-marker`,
+		`data-lessons=`,
+		`data-completed-label="Completed"`,
 		`data-count-pattern=`,
 	} {
 		if !strings.Contains(body, want) {

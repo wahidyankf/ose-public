@@ -157,7 +157,9 @@ func TestCourseLandingShowsPrereqsAndLessons(t *testing.T) {
 	if landing.Code != http.StatusOK {
 		t.Fatalf("course status = %d, want 200", landing.Code)
 	}
-	for _, marker := range []string{"Go Basics", "Setup", "Hello World", "/en/learn/courses/go-basics/learning/hello-world", `data-count-pattern="{done} of {total} pages done"`} {
+	// The lesson titles are no longer a separate list: the old landing lists its contents in the body only, so the landing
+	// carries the lesson slugs for the completed marks and the count pattern, not the titles.
+	for _, marker := range []string{"Go Basics", `data-lessons="`, "hello-world", `data-count-pattern="{done} of {total} pages done"`} {
 		if !strings.Contains(landing.Body.String(), marker) {
 			t.Fatalf("course page misses %q", marker)
 		}
@@ -186,8 +188,12 @@ func TestOutlineCourseHonesty(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("outline status = %d, want 200", recorder.Code)
 	}
-	if !strings.Contains(recorder.Body.String(), "data-outline-status") {
-		t.Fatal("outline course must report outline status")
+	body := recorder.Body.String()
+	if !strings.Contains(body, `class="ayk-sr-only"`) || !strings.Contains(body, "data-outline-status") {
+		t.Fatal("outline course must carry its outline sentence for assistive technology")
+	}
+	if !strings.Contains(body, `class="course-badge">Outline`) {
+		t.Fatal("outline course must show its outline badge in the meta row")
 	}
 }
 
@@ -897,7 +903,7 @@ func TestCourseShowsProgressState(t *testing.T) {
 		t.Fatalf("course status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	for _, marker := range []string{`data-course-progress`, `data-course="go-basics"`, `data-lesson-marker`} {
+	for _, marker := range []string{`data-course-progress`, `data-course="go-basics"`, `data-lessons=`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("course page misses progress marker %q", marker)
 		}

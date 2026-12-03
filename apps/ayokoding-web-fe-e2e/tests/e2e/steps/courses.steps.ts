@@ -41,9 +41,16 @@ When("a learner opens its landing page", async ({ page }) => {
   await gotoPage(page, `/en/learn/courses/${stateFor(page).courseId ?? ""}`);
 });
 
-Then("the course shows its outline status and available material honestly", async ({ page }) => {
+Then("the course header shows its outline badge in the meta row, as the old landing does", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
-  expect(bodyOf(page)).toContain("data-outline-status");
+  expect(bodyOf(page)).toContain('class="course-badge">Outline');
+});
+
+Then("the outline status sentence is available to assistive technology without visible height", async ({ page }) => {
+  const sentence = page.locator("[data-outline-status]");
+  await expect(sentence).toHaveClass(/ayk-sr-only/);
+  const box = await sentence.boundingBox();
+  expect(box?.height ?? 0).toBeLessThanOrEqual(1);
 });
 
 Then("it is not presented as fully completed by having no learning pages", async ({ page }) => {

@@ -52,7 +52,7 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 		// The section indexes on the path to the go-basics lessons, so the sidebar tree has ancestors to open.
 		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},
-		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1, BodyHTML: "<ul><li><a href=\"/en/learn/courses/go-basics/learning/setup\">Setup</a></li><li><a href=\"/en/learn/courses/go-basics/learning/hello-world\">Hello World</a></li></ul>"},
 		// Dated 2025-03-17T00:20:00+07:00, so its UTC date (March 16) differs from its authored date.
 		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", IsSection: true, Weight: 1, Date: time.Date(2025, 3, 17, 0, 20, 0, 0, time.FixedZone("UTC+7", 7*60*60))},
 		{Locale: "en", Course: "go-basics", Slug: "hello-world", Title: "Hello World", Description: "First program", Date: time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC), Section: "start", SectionTitle: "Start", Weight: 1, BodyHTML: lessonBodyHTML, TOC: []content.Heading{{ID: "setup", Text: "Setup", Level: 2}}},

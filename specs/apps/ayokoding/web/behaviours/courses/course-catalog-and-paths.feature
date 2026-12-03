@@ -18,7 +18,8 @@ Feature: Course catalog and learning paths
   Scenario: An outline course is not presented as a completed lesson collection
     Given a course is currently marked as outline-only
     When a learner opens its landing page
-    Then the course shows its outline status and available material honestly
+    Then the course header shows its outline badge in the meta row, as the old landing does
+    And the outline status sentence is available to assistive technology without visible height
     And it is not presented as fully completed by having no learning pages
 
   # Behaviour: AYB-020

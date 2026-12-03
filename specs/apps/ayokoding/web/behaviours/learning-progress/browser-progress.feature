@@ -31,6 +31,14 @@ Feature: Browser learning progress
     Then the course shows the same completed state
 
   # Behaviour: AYB-043
+  Scenario: A completed learning page is marked in the course contents
+    Given a course landing lists its learning pages in its contents
+    And the reader has completed one of those learning pages
+    When the reader opens the course landing page
+    Then the contents link of the completed page carries a completed mark
+    And the contents link of a page not completed carries no mark
+
+  # Behaviour: AYB-043
   Scenario: A completion control can undo a completed page
     Given a learning page is marked complete
     When the reader activates its completion control again

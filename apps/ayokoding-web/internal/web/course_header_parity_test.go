@@ -100,17 +100,3 @@ func TestCourseProgressBlockIsTheOldSummaryBox(t *testing.T) {
 		}
 	}
 }
-
-// TestCourseLessonListHasNoCardFrame proves the course landing's lesson list takes no card frame, as the old landing's
-// contents take none (P6L-03, D42).
-func TestCourseLessonListHasNoCardFrame(t *testing.T) {
-	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
-
-	block := cssBlock(t, css, "article.article-body section[data-course-lessons]")
-	for _, want := range []string{"background: none;", "border: 0;", "padding: 0;", "margin: 0;"} {
-		if !strings.Contains(block, want) {
-			t.Fatalf("course lesson list must drop the card frame with %q; rule: %s", want, block)
-		}
-	}
-}

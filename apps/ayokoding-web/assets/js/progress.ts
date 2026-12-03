@@ -338,6 +338,32 @@ export const COURSE_COUNT_SELECTOR = "[data-course-progress]";
 /** LESSON_MARKER_SELECTOR finds the per-lesson completed markers the shell renders. */
 export const LESSON_MARKER_SELECTOR = "[data-lesson-marker]";
 
+/**
+ * decorateContentsLessons adds one hidden completed mark after each link in the course contents (the body's prose) that
+ * points at a lesson the course landing names by slug. The mark has the lesson marker attributes, so the course display
+ * shows it from the stored record. Each link gets at most one mark, so a second pass changes nothing.
+ */
+export function decorateContentsLessons(root: ParentNode): void {
+  root.querySelectorAll<HTMLElement>("[data-course-progress][data-lessons]").forEach((section) => {
+    const course = section.dataset["course"] ?? "";
+    const label = section.dataset["completedLabel"] ?? "";
+    const slugs = (section.dataset["lessons"] ?? "").split(" ").filter((slug) => slug !== "");
+    root.querySelectorAll<HTMLAnchorElement>(".prose-body a[href]").forEach((link) => {
+      const href = link.pathname.replace(/\/$/, "");
+      const slug = slugs.find((candidate) => href.endsWith(`/${course}/learning/${candidate}`));
+      if (slug === undefined) return;
+      if (link.nextElementSibling?.hasAttribute("data-lesson-marker") === true) return;
+      const mark = document.createElement("span");
+      mark.setAttribute("data-lesson-marker", "");
+      mark.dataset["course"] = course;
+      mark.dataset["lesson"] = slug;
+      mark.hidden = true;
+      mark.textContent = label;
+      link.insertAdjacentElement("afterend", mark);
+    });
+  });
+}
+
 /** CompletionLabels carries the localized completion toggle action labels. */
 export interface CompletionLabels {
   mark: string;
@@ -849,6 +875,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       renderPathDisplay(record);
       renderLearnCardDisplay(document, record);
     };
+    decorateContentsLessons(document);
     renderCourseDisplay(loadRecord(reader));
 
     // E1: the lesson's primary action completes the lesson when it is not yet complete, then follows its link.

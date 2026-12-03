@@ -40,8 +40,19 @@ func (w *World) StepLearnerOpensLandingPage() error {
 	return w.get("/en/learn/courses/" + w.courseID)
 }
 
-func (w *World) StepCourseShowsOutlineStatusAvailableMaterialHonestl() error {
+// StepCourseHeaderShowsOutlineBadge checks the outline badge in the meta row, the element the old landing uses for
+// outline status (the old header has no separate outline paragraph).
+func (w *World) StepCourseHeaderShowsOutlineBadge() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`class="course-badge">Outline`)
+}
+
+// StepOutlineSentenceAssistiveOnly checks that the outline sentence is present but visually hidden, so it adds no
+// height to the landing.
+func (w *World) StepOutlineSentenceAssistiveOnly() error {
+	if err := w.mustContain(`class="ayk-sr-only"`); err != nil {
 		return err
 	}
 	return w.mustContain("data-outline-status")

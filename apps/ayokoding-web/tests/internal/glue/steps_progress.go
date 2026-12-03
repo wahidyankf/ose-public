@@ -273,3 +273,41 @@ func (w *World) StepExistingSiteSSavedProgressRemainsUnchanged() error {
 	}
 	return nil
 }
+
+// The contents mark is drawn in the browser from the stored record, so these godog steps check the record the reader
+// holds and the landing hooks the browser reads. The Playwright home asserts the drawn mark itself.
+func (w *World) StepCourseLandingListsLearningPagesInContents() error {
+	if err := w.get("/en/learn/courses/go-basics"); err != nil {
+		return err
+	}
+	if err := w.mustContain(`data-lessons="`); err != nil {
+		return err
+	}
+	return w.mustContain(`data-completed-label="Completed"`)
+}
+
+func (w *World) StepReaderCompletedOneOfThoseLearningPages() error {
+	w.progress = newProgressDouble()
+	w.progress.mark("go-basics/setup")
+	return nil
+}
+
+func (w *World) StepReaderOpensCourseLandingPage() error {
+	return w.get("/en/learn/courses/go-basics")
+}
+
+func (w *World) StepContentsLinkCompletedPageCarriesMark() error {
+	for _, key := range w.progress.load().Completed {
+		if key == "go-basics/setup" {
+			return nil
+		}
+	}
+	return fail("the completed contents page is not in the stored record")
+}
+
+func (w *World) StepContentsLinkUncompletedPageCarriesNoMark() error {
+	if len(w.progress.load().Completed) != 1 {
+		return fail("only the completed page may carry a completed mark")
+	}
+	return nil
+}

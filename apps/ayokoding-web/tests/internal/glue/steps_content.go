@@ -43,6 +43,7 @@ func (w *World) StepPageTitlesLinksMatchTheirAuthoredMetadata() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
+	// The landing's contents are its authored body, which lists the pages in weight order.
 	for _, marker := range []string{"Setup", "Hello World", "/en/learn/courses/go-basics/learning/setup"} {
 		if err := w.mustContain(marker); err != nil {
 			return err

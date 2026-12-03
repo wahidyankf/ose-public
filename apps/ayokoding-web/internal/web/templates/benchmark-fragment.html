@@ -178,7 +178,7 @@
           <tbody>
             {{range .Table}}
             <tr data-model="{{.ID}}" data-tier="{{.Tier}}">
-              <th scope="row">
+              <th scope="row" class="bench-model">
                 <span class="bench-name">{{.Name}}</span> {{if .Limited}}<span class="bench-chip"
                   >{{index $.T "aiBenchLimitedAccess"}}</span
                 >{{end}}
@@ -190,8 +190,13 @@
               <td>{{.TierLabel}}</td>
               {{range .Scores}}
               <td>
-                {{if .Dash}}—{{else}}<a href="{{.Href}}" target="_blank" rel="noopener noreferrer" title="{{.Label}}"
-                  >{{.Text}} <span class="bench-muted">{{.Operator}}</span></a
+                {{if .Dash}}—{{else}}<a
+                  class="bench-score-link"
+                  href="{{.Href}}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="{{.Label}}"
+                  ><span>{{.Text}}</span> <span class="bench-muted">{{.Operator}}</span></a
                 >{{end}}
               </td>
               {{end}}
@@ -199,7 +204,7 @@
               <td>{{.Output}}</td>
               <td>{{.Blended}}</td>
               <td>{{.Cost}}</td>
-              <td>{{.Harnesses}}</td>
+              <td class="bench-harnesses">{{.Harnesses}}</td>
             </tr>
             {{end}}
           </tbody>

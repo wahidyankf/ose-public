@@ -3837,11 +3837,43 @@ main:has(> .landing-hero) {
 }
 
 .bench-note {
-  max-width: 16rem;
+  max-width: 12rem;
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--ayk-muted-fg);
   white-space: normal;
+}
+
+@media (min-width: 40rem) {
+  .bench-note {
+    max-width: 16rem;
+  }
+}
+
+/* The old table lets the model cell wrap from min-w-36 (9 rem; 12 rem from sm) and the harness cell wrap from
+   min-w-40 at text-xs (10 rem). The shared cell rule is nowrap, which stretched the harness list to one line
+   and the table to 2132 px at 375. Each score stacks over its operator, as the old score cell does. */
+.bench-table-section th.bench-model {
+  white-space: normal;
+  min-width: 9rem;
+}
+
+@media (min-width: 40rem) {
+  .bench-table-section th.bench-model {
+    min-width: 12rem;
+  }
+}
+
+.bench-table-section td.bench-harnesses {
+  white-space: normal;
+  min-width: 10rem;
+  font-size: 0.75rem;
+}
+
+.bench-table-section .bench-score-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .bench-sources ul {

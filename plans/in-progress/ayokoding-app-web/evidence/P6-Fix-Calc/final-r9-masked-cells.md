@@ -1,3 +1,5 @@
+# Calculator final run 9: masked cells
+
 | calculator minimum-role tab | en | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 | 375 | light | 200 | 200 | 0.294502 | 5985 | 375x55171 and 375x55187 | landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 35) | none |
 | calculator minimum-role tab | en | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 | 375 | dark | 200 | 200 | 0.267117 | 6849 | 375x55171 and 375x55187 | landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 35) | none |
 | calculator minimum-role tab | en | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 | 768 | light | 200 | 200 | 0.169476 | 13474 | 768x20034 and 768x20025 | landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) | none |

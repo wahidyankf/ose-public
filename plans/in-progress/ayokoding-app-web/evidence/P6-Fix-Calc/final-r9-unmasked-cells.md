@@ -1,3 +1,5 @@
+# Calculator final run 9: unmasked cells
+
 | calculator | en | /en/tools/cost-of-living-calculator | 375 | light | 200 | 200 | 0.274011 | 9989 | 375x12460 and 375x12467 | landmarks differ (old 6 entries, new 6); focus differ (old 80 entries, new 80) | none |
 | calculator | en | /en/tools/cost-of-living-calculator | 375 | dark | 200 | 200 | 0.243491 | 10114 | 375x12460 and 375x12467 | landmarks differ (old 6 entries, new 6); focus differ (old 80 entries, new 80) | none |
 | calculator | en | /en/tools/cost-of-living-calculator | 768 | light | 200 | 200 | 0.166411 | 1123 | 768x2206 and 768x2209 | landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) | none |

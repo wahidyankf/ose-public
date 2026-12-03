@@ -1,3 +1,5 @@
+# Calculator closing run: D32 audit cells
+
 | Class                       | Locale | Width | Theme | Old height | New height | Height diff | Ratio (unmasked) | Ratio (masked) | RED ratio | Landmarks old/new | Headings | D32 cell |
 | --------------------------- | ------ | ----: | ----- | ---------: | ---------: | ----------: | ---------------: | -------------: | --------: | ----------------- | -------- | -------- |
 | calculator                  | en     |   375 | light |      12460 |      12617 |      +1.26% |         0.438655 |       0.438337 |  0.525716 | 6/6               | equal    | fail     |

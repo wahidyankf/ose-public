@@ -434,7 +434,7 @@ export interface CopyLabels {
 /** CopyControl is one code copy button contract. */
 export interface CopyControl {
   source: string;
-  setState(state: "copy" | "copied" | "failed", label: string): void;
+  setState(state: "copied" | "failed", label: string): void;
   onActivate(handler: () => void): void;
 }
 
@@ -475,16 +475,18 @@ export interface TabGroup {
   onSelect(handler: (index: number) => void): void;
 }
 
-/** tabLabels resolves tab labels from a data-tabs value, falling back to Tab N. */
-export function tabLabels(items: string, count: number): string[] {
+/** tabLabel resolves one tab's label from a data-tabs value, falling back to Tab N. */
+export function tabLabel(items: string, index: number): string {
   const named = items
     .split(",")
     .map((part) => part.trim())
-    .filter((part) => part.length > 0)
-    .slice(0, count);
-  const labels = [...named];
-  for (let index = labels.length; index < count; index++) labels.push(`Tab ${index + 1}`);
-  return labels;
+    .filter((part) => part.length > 0);
+  return named[index] ?? `Tab ${index + 1}`;
+}
+
+/** tabLabels resolves every tab label for a group of count panels. */
+export function tabLabels(items: string, count: number): string[] {
+  return Array.from({ length: count }, (_, index) => tabLabel(items, index));
 }
 
 /** nextTabIndex moves tab selection with wraparound for arrow-key travel. */
@@ -867,7 +869,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     document.querySelectorAll<HTMLElement>(TABS_SELECTOR).forEach((region, regionIndex) => {
       const panelElements = Array.from(region.querySelectorAll<HTMLElement>(":scope [data-tab], :scope .tab-panel"));
       if (panelElements.length === 0) return;
-      const labels = tabLabels(region.dataset["tabs"] ?? "", panelElements.length);
+      const items = region.dataset["tabs"] ?? "";
+      const labels = tabLabels(items, panelElements.length);
       const list = document.createElement("div");
       list.setAttribute("role", "tablist");
       const tabButtons: HTMLButtonElement[] = [];
@@ -882,7 +885,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         tab.setAttribute("id", tabId);
         tab.setAttribute("aria-controls", panelId);
         tab.setAttribute("tabindex", index === 0 ? "0" : "-1");
-        tab.textContent = labels[index] ?? `Tab ${index + 1}`;
+        tab.textContent = tabLabel(items, index);
         tab.type = "button";
         tabButtons.push(tab);
         list.appendChild(tab);
@@ -939,8 +942,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         source,
         setState: (state, label) => {
           button.textContent = label;
-          if (state === "copy") button.removeAttribute("data-copied");
-          else button.setAttribute("data-copied", state);
+          button.setAttribute("data-copied", state);
         },
         onActivate: (handler) => {
           button.addEventListener("click", handler);

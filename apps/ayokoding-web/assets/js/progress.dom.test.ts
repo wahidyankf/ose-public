@@ -315,6 +315,33 @@ describe("progress browser wiring", () => {
     expect(plain?.querySelector<HTMLElement>("[data-course-count]")?.textContent).toBe("0 of 2");
   });
 
+  it("sets a named course's status word from its stored pages, with the fallback words when labels are missing", () => {
+    seedRecord(["learn/a", "learn/b"]);
+    const labels = `data-status-done="Finished" data-status-in-progress="Going" data-status-not-started="Waiting"`;
+    render(
+      `<section data-course-progress data-course="learn" data-total="2"><span data-course-status ${labels}></span>` +
+        `<span data-course-saved></span></section>` +
+        `<section data-course-progress data-course="learn" data-total="3"><span data-course-status ${labels}></span></section>` +
+        `<section data-course-progress data-course="other" data-total="2"><span data-course-status ${labels}></span></section>` +
+        `<section data-course-progress data-course="learn" data-total="2"><span data-course-status></span></section>` +
+        `<section data-course-progress data-course="learn" data-total="3"><span data-course-status></span></section>` +
+        `<section data-course-progress data-course="other" data-total="2"><span data-course-status></span></section>`,
+    );
+    const words = Array.from(document.querySelectorAll<HTMLElement>("[data-course-status]")).map((s) => s.textContent);
+    expect(words).toEqual(["Finished", "Going", "Waiting", "Done", "In progress", "Not started"]);
+    expect(el<HTMLElement>("[data-course-saved]").hidden).toBe(false);
+  });
+
+  it("leaves a status word alone in a count section that names no course", () => {
+    seedRecord([]);
+    render(
+      `<section data-course-progress data-total="2" data-count-pattern="{done} of {total}">` +
+        `<p data-course-count></p><p data-course-status>Keep this word</p></section>`,
+    );
+    expect(el("[data-course-count]").textContent).toBe("0 of 2");
+    expect(el("[data-course-status]").textContent).toBe("Keep this word");
+  });
+
   it("ignores a lesson primary action that names no valid page, with or without the attribute", () => {
     render(
       `<section data-progress-region>` +

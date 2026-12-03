@@ -2,6 +2,7 @@ package web_test
 
 import (
 	"net/http"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -124,6 +125,43 @@ func TestHeaderSearchShowsItsShortcutHintFromLargeScreens(t *testing.T) {
 	for _, marker := range []string{`data-search-opener`, `data-search-hint`, "⌘K"} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("header search misses %q", marker)
+		}
+	}
+}
+
+// searchHintRulePattern captures the body of the base search hint rule, the rule that sets the hint's box and font.
+var searchHintRulePattern = regexp.MustCompile(`(?s)\n\[data-search-hint\] \{(.*?)\n\}`)
+
+// TestHeaderSearchHintMatchesTheOldKeyboardHint proves the header ⌘K hint has the old kbd box: a 16px line with its
+// 1px border (18px outside), and the monospace face of the old font-mono class (P6C-09, header hint size).
+func TestHeaderSearchHintMatchesTheOldKeyboardHint(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	match := searchHintRulePattern.FindStringSubmatch(recorder.Body.String())
+	if match == nil {
+		t.Fatalf("stylesheet has no base [data-search-hint] rule")
+	}
+	for _, marker := range []string{"height: 1rem;", "font-family: ui-monospace"} {
+		if !strings.Contains(match[1], marker) {
+			t.Fatalf("[data-search-hint] rule misses %q; rule: %s", marker, match[1])
+		}
+	}
+}
+
+// TestSearchDialogShowsTheOldSearchIconBeforeItsInput proves the search dialog's input row starts with the search icon
+// the old command input renders: a 16px icon at half opacity, before the input (P6C-09, the dialog frame and input row).
+func TestSearchDialogShowsTheOldSearchIconBeforeItsInput(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	icon := strings.Index(body, `data-search-icon`)
+	input := strings.Index(body, `<input type="search" name="q"`)
+	if icon < 0 || input < 0 || icon > input {
+		t.Fatalf("search dialog must show data-search-icon before its input; icon at %d, input at %d", icon, input)
+	}
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	for _, marker := range []string{`div[data-search-card] [data-search-icon]`, "opacity: 0.5"} {
+		if !strings.Contains(css, marker) {
+			t.Fatalf("stylesheet misses the search icon marker %q", marker)
 		}
 	}
 }

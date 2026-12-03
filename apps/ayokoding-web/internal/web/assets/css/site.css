@@ -278,13 +278,13 @@ a {
 [data-search-hint] {
   display: none;
   align-items: center;
-  height: 1.125rem;
+  height: 1rem;
   margin-left: 0.5rem;
   padding: 0 0.375rem;
   border: 1px solid lab(86.1348 0.424385 5.35419);
   border-radius: 0.25rem;
   background: lab(93.0876 0.35277 4.58177);
-  font-family: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: 0.75rem;
   line-height: 1rem;
   pointer-events: none;
@@ -1593,6 +1593,14 @@ div[data-search-card] form {
   height: 3rem;
   padding: 0 0.75rem;
   border-bottom: 1px solid var(--ayk-border);
+}
+
+/* The old command input's search icon: 1rem, shrink-proof, at half opacity before the input. */
+div[data-search-card] [data-search-icon] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.5;
 }
 
 div[data-search-card] input[type="search"] {

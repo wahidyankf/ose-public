@@ -2,6 +2,7 @@ package glue
 
 import (
 	"net/http"
+	"strings"
 )
 
 func (w *World) StepReaderPressesPlatformSSearchShortcut() error {
@@ -62,11 +63,26 @@ func (w *World) StepResultsLinkOnlyLocaleSPublishedContent() error {
 	return w.mustNotContain("/id/")
 }
 
+// StepEachResultShowsTitleSectionPathMatchingExcerpt checks the result's title, section, and excerpt. The excerpt is the
+// text around the query's match (D43, AYB-036), so it must contain the query term, not the page's static description.
 func (w *World) StepEachResultShowsTitleSectionPathMatchingExcerpt() error {
-	for _, marker := range []string{"Hello World", "Go Basics", "First program"} {
+	for _, marker := range []string{"Hello World", "Go Basics", "data-search-excerpt"} {
 		if err := w.mustContain(marker); err != nil {
 			return err
 		}
+	}
+	const open = "data-search-excerpt>"
+	start := strings.Index(w.body, open)
+	if start < 0 {
+		return fail("result misses its excerpt paragraph")
+	}
+	rest := w.body[start+len(open):]
+	end := strings.Index(rest, "</p>")
+	if end < 0 {
+		return fail("result excerpt paragraph is not closed")
+	}
+	if !strings.Contains(strings.ToLower(rest[:end]), "hello") {
+		return fail("result excerpt %q does not contain the query term hello", rest[:end])
 	}
 	return nil
 }

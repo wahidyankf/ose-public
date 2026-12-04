@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"testing/fstest"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
@@ -70,6 +71,12 @@ type World struct {
 	chainStart  string
 	chainResult web.ChainResult
 	chainErr    error
+	// crawl journey state: the inventory a crawl walks, its outcome, and the
+	// outcome of the sitemap crawl.
+	inventory       parity.Inventory
+	crawl           parity.CrawlReport
+	sitemapCrawl    parity.CrawlReport
+	sitemapCrawlErr error
 	// realCorpus marks a default-corpus scenario that launches with no fixture.
 	realCorpus bool
 	// exitCode and exitStderr keep a refused launch for its Then step.

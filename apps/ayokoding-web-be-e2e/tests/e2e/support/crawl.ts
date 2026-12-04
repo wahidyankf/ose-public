@@ -1,0 +1,315 @@
+// URL compatibility crawler for the HTTP boundary adapter. It checks the previous site's addresses and the new site's
+// sitemap entries with one GET per address, never a retry, and at most maxCrawlConcurrency requests in flight. It shares
+// no code with the Go gate; only the inventory file format is shared.
+
+/** One answer to a single GET, with redirects not followed. `location` is "" when the answer names no Location. */
+export type Reply = { status: number; location: string };
+
+/** Performs exactly one GET of an address path, with redirects not followed. A rejection means no answer arrived. */
+export type FetchOnce = (path: string) => Promise<Reply>;
+
+/** One redirect row of the inventory: the old address, its status on the old site, and the first hop it names. */
+export type InventoryRedirect = { source: string; status: number; location: string };
+
+/** The committed inventory: the source revision, every URL of the previous site, and its redirect rows. */
+export type Inventory = { sourceRevision: string; urls: string[]; redirects: InventoryRedirect[] };
+
+/**
+ * One start address the crawl did not accept. `url` is the start. `hops` lists each Location followed, in order, and
+ * is empty for a start that failed on its first answer. `firstStatus` is the first answer's status, 0 when none
+ * arrived. `status` is the status that failed the check, 0 when no answer arrived. `reason` says why.
+ */
+export type CrawlFailure = { url: string; hops: string[]; firstStatus: number; status: number; reason: string };
+
+/** `checked` counts the distinct starts (or sitemap entries) crawled; `failures` lists each one that failed. */
+export type CrawlReport = { checked: number; failures: CrawlFailure[] };
+
+/**
+ * The result of following one address's chain. `hops` lists each Location followed, in order, so a direct 200 has
+ * none. `firstStatus` and `firstLocation` describe the first answer. `reason` is "" when the chain is compatible and
+ * names the failure otherwise.
+ */
+export type Chain = {
+  url: string;
+  hops: string[];
+  firstStatus: number;
+  firstLocation: string;
+  status: number;
+  reason: string;
+};
+
+/** The most requests in flight at once. A higher requested concurrency is clamped to this value. */
+export const maxCrawlConcurrency = 8;
+
+/** The most permanent redirects a compatible chain may take before its 200. A sixth hop is a failure. */
+export const maxRedirectHops = 5;
+
+/**
+ * The known old-site dead ends: each key is a redirect start the old site also never served, and its value is the exact
+ * address that start's chain ends on. A listed start passes only when its first hop is correct and its chain ends 404
+ * at that address. A listed start that ends 200 fails as a stale entry, and any other outcome still fails.
+ */
+export const knownOldSiteDeadEnds: Record<string, string> = {
+  // The old app answers the identical chain with 404 at the same final address
+  // (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
+  "/en/learn/software-engineering/infrastructure/concepts":
+    "/en/learn/legacy/software-engineering/infrastructure/by-concept",
+  // The old app answers the identical chain with 404 at the same final address
+  // (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
+  "/en/learn/software-engineering/infrastructure/concepts/how-to":
+    "/en/learn/legacy/software-engineering/infrastructure/by-example",
+};
+
+// patternSuffix marks a redirect source or destination that holds a catch-all segment.
+const patternSuffix = "/:path*";
+
+// sampleSubPaths is how many inventory URLs under a pattern's destination a crawl samples.
+const sampleSubPaths = 2;
+
+// deadEndFinals is knownOldSiteDeadEnds as a map, so a lookup never reads an inherited property.
+const deadEndFinals = new Map(Object.entries(knownOldSiteDeadEnds));
+
+/** Reads the committed inventory text and validates its three fields. A malformed file throws. */
+export function parseInventory(text: string): Inventory {
+  const data: unknown = JSON.parse(text);
+  if (!isRecord(data)) throw new Error("inventory: the top-level value must be an object");
+  const { sourceRevision, urls, redirects } = data;
+  if (typeof sourceRevision !== "string") throw new Error("inventory: sourceRevision must be a string");
+  if (!Array.isArray(urls) || !urls.every((url) => typeof url === "string")) {
+    throw new Error("inventory: urls must be an array of strings");
+  }
+  if (!Array.isArray(redirects) || !redirects.every(isInventoryRedirect)) {
+    throw new Error("inventory: redirects must be an array of {source, status, location} rows");
+  }
+  return { sourceRevision, urls, redirects };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isInventoryRedirect(value: unknown): value is InventoryRedirect {
+  return (
+    isRecord(value) &&
+    typeof value.source === "string" &&
+    typeof value.status === "number" &&
+    typeof value.location === "string"
+  );
+}
+
+/**
+ * Follows one address's chain with one GET per address. A 200 is compatible; a 308 with a Location is followed while
+ * hops stay within maxRedirectHops; a revisited address is a loop and fails without a request; any other status, a
+ * missing Location, or a thrown fetch fails with the hops so far.
+ */
+export async function followChain(fetchOnce: FetchOnce, start: string): Promise<Chain> {
+  const seen = new Set<string>([start]);
+  const hops: string[] = [];
+  let first: Reply | undefined;
+  let current = start;
+  for (;;) {
+    let reply: Reply;
+    try {
+      reply = await fetchOnce(current);
+    } catch (error) {
+      return chainResult(start, hops, first, 0, `${current} request failed: ${messageOf(error)}`);
+    }
+    first ??= reply;
+    if (reply.status === 200) return chainResult(start, hops, first, 200, "");
+    if (reply.status !== 308) {
+      return chainResult(start, hops, first, reply.status, `${current} answered ${reply.status}, want 200 or 308`);
+    }
+    if (reply.location === "") return chainResult(start, hops, first, 308, `${current} answered 308 with no Location`);
+    if (hops.length === maxRedirectHops) {
+      return chainResult(start, hops, first, 308, `more than ${maxRedirectHops} permanent redirects`);
+    }
+    if (seen.has(reply.location)) {
+      return chainResult(start, hops, first, 308, `redirect loop back to ${reply.location}`);
+    }
+    seen.add(reply.location);
+    hops.push(reply.location);
+    current = reply.location;
+  }
+}
+
+/**
+ * Crawls the inventory's targets: every `urls` entry, every redirect source without a colon, and for each source
+ * ending `/:path*` its bare root and up to two sample sub-paths. Starts are deduplicated, and `concurrency` is clamped
+ * to maxCrawlConcurrency. A listed start is judged by knownOldSiteDeadEnds.
+ */
+export async function crawlInventory(
+  inventory: Inventory,
+  fetchOnce: FetchOnce,
+  concurrency: number,
+): Promise<CrawlReport> {
+  return runCrawl(inventoryStarts(inventory), fetchOnce, concurrency, applyKnownDeadEnd);
+}
+
+/**
+ * Parses each `<loc>` of a sitemap, reduces it to its path, and GETs each distinct path once with no redirect follow;
+ * a path fails unless it answers 200. An empty or unparseable sitemap throws.
+ */
+export async function crawlSitemap(xml: string, fetchOnce: FetchOnce, concurrency: number): Promise<CrawlReport> {
+  const starts = sitemapPaths(xml).map((url): CrawlStart => ({ url, kind: "direct", expect: "" }));
+  return runCrawl(starts, fetchOnce, concurrency, (_start, chain) => chain);
+}
+
+// CrawlStart is one address a crawl requests. `chain` follows its redirects to a 200. `redirect` must answer 308 to
+// `expect` first, then reach 200 the same way. `direct` must answer 200 at once, with no redirect followed.
+type CrawlStart = { url: string; kind: "chain" | "redirect" | "direct"; expect: string };
+
+// inventoryStarts lists each address the inventory names, once. The redirect starts come first, so a URL that is also a
+// redirect source keeps its expectation.
+function inventoryStarts(inventory: Inventory): CrawlStart[] {
+  const starts: CrawlStart[] = inventory.redirects.flatMap((row) => redirectStarts(row, inventory.urls));
+  for (const url of inventory.urls) starts.push({ url, kind: "chain", expect: "" });
+  return uniqueStarts(starts);
+}
+
+// redirectStarts lists the starts one redirect row adds. A literal source is one start, expected to answer 308 to its
+// location. A pattern source adds its bare root, expected to answer 308 to the destination prefix, and its samples.
+function redirectStarts(row: InventoryRedirect, urls: string[]): CrawlStart[] {
+  if (!row.source.includes(":")) return [{ url: row.source, kind: "redirect", expect: row.location }];
+  if (!row.source.endsWith(patternSuffix)) return [];
+  const from = row.source.slice(0, -patternSuffix.length);
+  const to = row.location.endsWith(patternSuffix) ? row.location.slice(0, -patternSuffix.length) : row.location;
+  return [{ url: from, kind: "redirect", expect: to }, ...sampleStarts(from, to, urls)];
+}
+
+// sampleStarts takes up to sampleSubPaths inventory URLs under the destination prefix, in sorted order. Each is requested
+// at the source the pattern maps it from, and is expected to answer 308 to the URL itself.
+function sampleStarts(from: string, to: string, urls: string[]): CrawlStart[] {
+  return [...urls]
+    .sort(compareCodeUnits)
+    .filter((url) => url.startsWith(`${to}/`))
+    .slice(0, sampleSubPaths)
+    .map((url): CrawlStart => ({ url: `${from}${url.slice(to.length)}`, kind: "redirect", expect: url }));
+}
+
+// uniqueStarts keeps the first start of each address.
+function uniqueStarts(starts: CrawlStart[]): CrawlStart[] {
+  const seen = new Set<string>();
+  return starts.filter((start) => {
+    if (seen.has(start.url)) return false;
+    seen.add(start.url);
+    return true;
+  });
+}
+
+// sitemapPaths reduces each <loc> of a sitemap to its distinct path. It throws when the text is no urlset or lists no
+// absolute location.
+function sitemapPaths(xml: string): string[] {
+  if (!/<urlset[\s>]/.test(xml)) throw new Error("sitemap: no urlset element");
+  const paths = new Set<string>();
+  for (const match of xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)) {
+    const loc = match[1] ?? "";
+    try {
+      paths.add(new URL(loc).pathname);
+    } catch {
+      throw new Error(`sitemap: ${loc} is not an absolute URL`);
+    }
+  }
+  if (paths.size === 0) throw new Error("sitemap: lists no <loc> entries");
+  return [...paths];
+}
+
+// runCrawl checks each start on a pool of workers, at most the clamped concurrency in flight, and reports the failures
+// sorted by URL. The judge gives each chain its verdict before it counts as a failure.
+async function runCrawl(
+  starts: CrawlStart[],
+  fetchOnce: FetchOnce,
+  concurrency: number,
+  judge: (start: CrawlStart, chain: Chain) => Chain,
+): Promise<CrawlReport> {
+  const failures: CrawlFailure[] = [];
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    for (;;) {
+      const start = starts[next];
+      if (start === undefined) return;
+      next += 1;
+      const chain = judge(start, await checkStart(start, fetchOnce));
+      if (chain.reason !== "") {
+        failures.push({
+          url: chain.url,
+          hops: chain.hops,
+          firstStatus: chain.firstStatus,
+          status: chain.status,
+          reason: chain.reason,
+        });
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: clampConcurrency(concurrency) }, worker));
+  failures.sort((a, b) => compareCodeUnits(a.url, b.url));
+  return { checked: starts.length, failures };
+}
+
+// checkStart requests one start and returns its chain. A redirect start's first answer is checked before the chain
+// continues from it, so that address is requested once.
+async function checkStart(start: CrawlStart, fetchOnce: FetchOnce): Promise<Chain> {
+  if (start.kind === "chain") return followChain(fetchOnce, start.url);
+  let answer: Reply;
+  try {
+    answer = await fetchOnce(start.url);
+  } catch (error) {
+    return chainResult(start.url, [], undefined, 0, `${start.url} request failed: ${messageOf(error)}`);
+  }
+  if (start.kind === "direct") {
+    const reason = answer.status === 200 ? "" : `${start.url} answered ${answer.status}, want 200`;
+    return chainResult(start.url, [], answer, answer.status, reason);
+  }
+  if (answer.status !== 308) {
+    return chainResult(start.url, [], answer, answer.status, `${start.url} answered ${answer.status}, want 308`);
+  }
+  if (answer.location !== start.expect) {
+    return chainResult(start.url, [], answer, 308, `first hop is ${answer.location}, want ${start.expect}`);
+  }
+  return followChain(holdFirst(fetchOnce, answer), start.url);
+}
+
+// holdFirst returns fetchOnce with its first call answered by `answer`, so the start's first address is requested once.
+function holdFirst(fetchOnce: FetchOnce, answer: Reply): FetchOnce {
+  let held: Reply | undefined = answer;
+  return async (path) => {
+    if (held === undefined) return fetchOnce(path);
+    const reply = held;
+    held = undefined;
+    return reply;
+  };
+}
+
+// applyKnownDeadEnd gives a listed start its verdict. A listed start that reaches 200 is stale. A listed redirect start
+// whose chain ends 404 at its recorded address passes, which also requires a correct first hop, since a wrong first
+// hop leaves no second address. Any other outcome keeps its reason.
+function applyKnownDeadEnd(start: CrawlStart, chain: Chain): Chain {
+  const final = deadEndFinals.get(start.url);
+  if (final === undefined) return chain;
+  if (chain.reason === "") {
+    return {
+      ...chain,
+      reason: `stale allowlist entry: ${start.url} now answers 200; remove it from knownOldSiteDeadEnds`,
+    };
+  }
+  const last = chain.hops[chain.hops.length - 1];
+  if (start.kind === "redirect" && last === final && chain.status === 404) return { ...chain, reason: "" };
+  return chain;
+}
+
+// chainResult builds one result. `first` is the first answer, when one arrived.
+function chainResult(url: string, hops: string[], first: Reply | undefined, status: number, reason: string): Chain {
+  return { url, hops, firstStatus: first?.status ?? 0, firstLocation: first?.location ?? "", status, reason };
+}
+
+// clampConcurrency keeps the worker count between 1 and maxCrawlConcurrency. A value that is not a number counts as 1.
+function clampConcurrency(concurrency: number): number {
+  return Math.min(Math.max(Math.trunc(concurrency) || 1, 1), maxCrawlConcurrency);
+}
+
+function compareCodeUnits(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}

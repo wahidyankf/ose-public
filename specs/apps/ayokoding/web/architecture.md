@@ -30,6 +30,13 @@ one full-width region; images of different widths are refused. Every file read, 
 `parity.Host`, and `OSHost` is the only operating-system wiring. Their behaviour is bound at Unit,
 Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-tools/README.md).
 
+The same package holds the crawl gate, `CrawlInventory` and `CrawlSitemap`. Tests call it; no subcommand runs it. It requests every
+inventory URL, every redirect source, and, for each catch-all redirect, its bare root and two real sub-paths, and it requests every
+sitemap entry of the new site. It sends one attempt per address, no retry, and at most eight requests at once, and it follows
+permanent redirects through the chain follower of `internal/web` (five hops at most). The `ayokoding-web-be-e2e` home runs the same
+rules through its own TypeScript crawler, so the two share only the inventory file format; with `BASE_URL` set, that crawler sends GET
+requests only. Two redirect starts that the old site also ended in a 404 are listed by name in both crawlers and fail if they ever reach 200.
+
 ```mermaid
 %% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
 flowchart LR

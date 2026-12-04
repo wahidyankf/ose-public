@@ -41,6 +41,7 @@ rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exe
 
 - `inventory --sitemap FILE --source-revision REV [--routes DIR] [--export FILE] [--out FILE]` writes the old site's URL inventory as JSON from a sitemap saved from the old app's `/sitemap.xml`, with no network call. Its redirect export defaults to `internal/web/testdata/www-redirects.json`.
 - `gap-report --inventory FILE --base-url URL` requests each inventory URL once, follows no redirect, and prints a markdown report. A 200 passes; a 308 is recorded, not followed; any other status fails, grouped by cause.
+- The crawl gate (`parity.CrawlInventory`, `parity.CrawlSitemap`) has no subcommand. The Integration test `tests/integration/crawl_test.go` and the godog crawl scenarios run it over the committed inventory `apps/ayokoding-web-be-e2e/fixtures/www-url-inventory.json`, which the `inventory` subcommand regenerates from the old site's saved sitemap.
 - `pixel-diff A.png B.png [--tolerance 0-255]` compares two PNG files of the same width and prints JSON: `ratio` (share of differing pixels), `extraHeight` (rows the taller image adds below the shorter one; 0 for equal heights), and `regions` (bounding box of each connected differing area). A pixel differs when a channel differs by more than the tolerance (default 0). Shared rows are compared; extra rows count as differing and form one full-width region. Images of different widths exit 2.
 
 ## Layout

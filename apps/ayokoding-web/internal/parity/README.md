@@ -11,6 +11,12 @@ new app, and the pixel diff of two screenshots. It holds no process state. Every
   two PNG files from the repository and prints the report; its flags may come before or after the two images.
 - `inventory.go` — `BuildInventory` (sitemap paths, the redirect export, and route patterns, sorted and deduplicated, with
   no host) and `RoutePatterns` (locale roots expand to `en` and `id`; the tRPC transport and dynamic segments are left out).
+- `crawl.go` — `CrawlInventory` and `CrawlSitemap`, which request each start once, with no retries and at most eight in
+  flight (`MaxCrawlConcurrency`), and report each start that is not compatible. A plain URL must reach 200 within five
+  permanent redirects; a redirect row must answer 308 to its location; a pattern adds its bare root and up to two sampled
+  URLs. `KnownOldSiteDeadEnds` is the allowlist: a listed redirect start may end 404 at its recorded final address when its
+  first hop is correct, and a listed start that now reaches 200 fails as stale. `ParseInventory` is the one decoder of the
+  committed inventory.
 - `gapreport.go` — `GapReport` (one request per URL, classified by status only) and `RenderGapReport` (markdown with
   counts, one row per URL, and one row per cause group).
 - `host.go` — `newFetch`, the single-GET probe, and `noFollow`, which keeps a redirect as the reply.

@@ -24,8 +24,11 @@ Adopted by explicit copy from the shared catalog (commit `43d7a58`).
    supported.
 4. **Ignore entries** for every agent-adapter folder, the generator's transaction folders, and the local files. Never
    ignore a folder that also holds canonical sources. Formatter and linter ignore lists name the same folders.
-5. **A staged-path guard**, `scripts/check-tracked-paths.sh`, over the same paths, before a commit and in the
-   pull-request gate. It judges every path in the Git index, per
+5. **A staged-path guard**, `scripts/check-tracked-paths.sh`, before a commit and in the pull-request gate. Its list,
+   `environment.staged` in `repo-config.yml`, covers the adapter folders where generation writes them; and, at the root
+   and nested, the transaction folders, the local override and context files, `hippo.local.json`,
+   `.claude/settings.local.json`, `.commandcode/settings.local.json`, `.commandcode/taste/`, and `.serena/`.
+   `allowed` names each tracked file that a pattern would match. The guard judges every path in the Git index, per
    [Surface Placement](../../../development/quality/checks/test-and-gate-contract/002-surface-placement.md#c6-what-each-surface-holds):
    a pull-request checkout stages nothing.
 

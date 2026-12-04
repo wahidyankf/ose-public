@@ -47,7 +47,8 @@ every worktree. RHINO refuses a primary file that another user owns or that its 
 `chmod go-w` on it once. An unknown key, tier, profile, agent, or effort stops generation before any write, naming the
 key and never the value.
 
-HIPPO's own machine file, `hippo.local.json`, follows HIPPO's contract, not this one.
+HIPPO's own machine file, `hippo.local.json`, follows HIPPO's contract, not this one. The staged-path guard lists it
+too, with the other [tool-local files](multi-harness-binding/machine-local-adapters.md#what-the-repository-declares).
 
 ## Enforcement
 

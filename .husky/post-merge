@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-# Regenerate this machine's agent adapters. The script never fails its caller.
-bash scripts/generate-local-adapters.sh
+# Regenerate this machine's agent adapters. A revision may predate the script. The hook never fails the merge.
+if [ -f scripts/generate-local-adapters.sh ]; then
+	bash scripts/generate-local-adapters.sh
+fi

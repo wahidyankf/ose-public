@@ -1,8 +1,9 @@
 #!/usr/bin/env sh
 set -eu
 
-# Regenerate this machine's agent adapters after a branch checkout, not a file checkout. The script never fails its
-# caller.
-if [ "${3:-0}" = "1" ]; then
+# Regenerate this machine's agent adapters after a branch checkout, not a file checkout. Git passes 1 as the third
+# argument then. A new worktree runs this checkout's hook on its own revision, which may predate the script. The hook
+# never fails the checkout.
+if [ "${3:-0}" = "1" ] && [ -f scripts/generate-local-adapters.sh ]; then
 	bash scripts/generate-local-adapters.sh
 fi

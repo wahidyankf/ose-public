@@ -1,27 +1,33 @@
 ---
 description: >-
-  States when a contributor may dispatch compute to another machine, the lifecycle each dispatch follows, and the
-  confidentiality rules that already bind it.
+  States when a contributor may dispatch compute to another machine, where targets come from, the lifecycle each
+  dispatch follows, and the confidentiality rules that already bind it.
 when_to_use: >-
   Use when dispatching compute to another controlled machine, or when reviewing whether a dispatch was admitted.
 ---
 
 # Remote Dispatch
 
-Adopted by explicit copy from the shared catalog (`origin/main` commit `48f2085`), adapted to this repository's
-homes. A contributor dispatches remote compute only through a local binding found at `REMOTE_DISPATCH_HOME`. The
-binding stays with the contributor: this module names the variable only, never a value. A remote payload carries its
-single HIPPO boundary on the target host, never locally, under the
-[resource rule](../resource-aware-development.md): for a dispatched node, that one outer boundary sits on the target.
+Adopted by explicit copy from the shared catalog (commit `43d7a58`), adapted to this repository's homes. A contributor
+dispatches remote compute only to machines that the current machine's
+[local agent context](../../../conventions/structure/local-agent-context.md) lists, so targets have one validated,
+uncommitted source and this repository names none. A remote payload carries its single HIPPO boundary on the target
+host, never locally, under the [resource rule](../resource-aware-development.md): for a dispatched node, that one outer
+boundary sits on the target.
 
-## Binding
+## Targets
 
-- When `REMOTE_DISPATCH_HOME` is set and readable, the remote-dispatch rules found there govern the dispatch, and
-  targets come from that ruleset only, never guessed. (RD-A1, unenforced by decision: which ruleset governed a past
-  dispatch is judged from dispatch evidence kept on the machine, which no catalog check reads.)
-- When `REMOTE_DISPATCH_HOME` is unset or unreadable, dispatch must not happen: the attempt ends with a recorded
-  refusal, and no session, worktree, artifact, or compute starts on a target. (RD-A2, gated by
-  `remote-dispatch-refusal`: a fixture with no readable binding must meet the documented refusal.)
+- Targets come only from the `machines` that `./rhino context list` prints on this machine. Never guess a host or an
+  alias, and never read the local file directly. Choose by `when_to_use`, connect with the entry's `ssh` alias, and work
+  under its `path`. (RD-A1, unenforced by decision: which listing governed a past dispatch is judged from dispatch
+  evidence kept on the machine, which no check reads.)
+- Dispatch must not happen when the listing prints `context: none` or `machines: none`, or when `context list` exits
+  non-zero because the file is invalid or the command is unavailable. The attempt ends with a recorded refusal, and no
+  session, worktree, artifact, or compute starts on a target. (RD-A2, gated by `remote-dispatch-refusal`: this rule must
+  keep each refusal case.)
+- Never dispatch to this machine, which the listing reports as `self`. Where it reports no `self`, confirm the target's
+  hostname differs before the first remote step. (RD-A3, unenforced by decision: only a live listing and target say
+  which entry is this machine.)
 
 ## Lifecycle
 
@@ -57,9 +63,10 @@ list`, containers, and disk use before the first remote step and after teardown.
 [Public Outbound Safety](../../../conventions/security/public-outbound-safety.md),
 [No Secrets in Committed Files](../../../conventions/security/no-secrets-in-committed-files.md), and
 [No Machine-Specific Commits](../../quality/no-machine-specific-commits.md) already bind every committed or published
-artifact touching this rule, and this module adds nothing to them. An SSH alias is read by review, never by a shape:
-an alias is an ordinary token no shape tells from code.
+artifact touching this rule, and this module adds nothing to them: no listed name, path, host, or note enters one. An
+SSH alias is read by review, never by a shape: an alias is an ordinary token no shape tells from code.
 
 ## Enforcement
 
-RD-A2 is gated; every other statement above is unenforced by decision, with its reason beside it.
+RD-A2 is gated; every other statement above is unenforced by decision, with its reason beside it. The check reads this
+rule and runs no dispatch, so whether a given attempt refused is judged from its record.

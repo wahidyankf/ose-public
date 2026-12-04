@@ -9,7 +9,7 @@ After creating a git worktree, initialize dependencies, Git hooks, and the polyg
 toolchain from the **root directory of that worktree** with a mandatory two-step sequence:
 
 1. Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` at that worktree root.
-   Besides dependencies, `prepare` activates Husky hooks.
+   Besides dependencies, `prepare` activates Husky hooks and generates this machine's agent adapters.
 2. Run `rtk npm run doctor` at the same worktree root. It is a read-only
    `./rhino toolchain validate` that carries its own HIPPO guard; never wrap it or pass it arguments.
    Only when it reports a missing or drifted toolchain, run

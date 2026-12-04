@@ -25,3 +25,5 @@ Upkeep and delivery: what keeps the repository clean, lean, current, and integra
 - [Rules Grooming](rules-grooming.md) — sweeps the rules corpus for volume that carries no obligation and hands every
   reduction to Rules Propagation.
 - [Rules Grooming Modules](rules-grooming/README.md) — its ordered modules.
+- [Use Local Context](use-local-context.md) — reads this machine's agent context before a task touches another
+  repository, notes location, or machine.

@@ -32,7 +32,7 @@ resources/processes plus a review-accepted loopback socket it owns, never an ext
 public browser, HTTP, or process boundary with synthetic isolated data.
 
 Runtime `test:*` targets execute tests. The static `test:behaviour:coverage` target never executes or
-depends on runtime tests. Pre-commit runs only staged-file formatting. Pre-push runs only the leak scan over the
+depends on runtime tests. Pre-commit runs only staged-file formatting and the staged-path guard. Pre-push runs only the leak scan over the
 pushed range. The PR workflow's language jobs run affected quick targets with explicitly bounded
 parallelism. None of these runs
 Integration/E2E runtime. Development/review runs impacted higher-layer scenarios manually;

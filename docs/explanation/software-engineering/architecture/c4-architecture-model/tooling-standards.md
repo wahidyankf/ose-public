@@ -220,7 +220,7 @@ echo "Validating C4 diagrams..."
 ### Diagram Validation
 
 Diagrams are validated on the pull-request surface by the `md-mermaid` and `md-mermaid-repository` gates. The
-pre-commit hook holds only the staged formatter, so a diagram check is not added there.
+pre-commit hook holds only the staged formatter and the staged-path guard, so a diagram check is not added there.
 
 ## Migration from Other Tools
 

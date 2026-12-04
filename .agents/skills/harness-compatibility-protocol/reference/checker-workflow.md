@@ -40,7 +40,7 @@ criticality (D1/D2/D4 → HIGH; D3/D5 → MEDIUM by default; escalate to CRITICA
 determine confidence (HIGH if `web-researcher` returned `[Verified]`, MEDIUM if
 `[Needs Verification]`), write the finding progressively.
 
-**Step 5 — Binding File Conformance (D6)** (per harness with committed binding files): Glob to
+**Step 5 — Binding File Conformance (D6)** (per harness with binding files; generate the ignored agent adapters first): Glob to
 enumerate agent definition files, read a sample (up to 10) and check frontmatter against the
 current required schema, Grep config files for deprecated fields named in the research results,
 write D6 findings progressively.

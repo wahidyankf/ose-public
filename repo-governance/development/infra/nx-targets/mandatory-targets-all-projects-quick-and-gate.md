@@ -32,7 +32,7 @@ This is an intentional compatibility difference from the BeaverNest command-shap
 whose coverage targets execute tests and whose quick target is not cached: OSE adopts its
 command structure, but retains a static-only behaviour check and cache-correct quick inputs.
 
-Pre-commit runs staged formatting only, and pre-push runs only the leak scan; neither
+Pre-commit runs staged formatting and the staged-path guard only, and pre-push runs only the leak scan; neither
 runs quick. The PR workflow's language jobs run affected quick targets with explicitly bounded
 project parallelism while preserving each project's ordered quick composition. No hook or PR job
 may reach Integration or E2E runtime. Developers select

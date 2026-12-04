@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+# Regenerate this machine's agent adapters. The script never fails its caller.
+bash scripts/generate-local-adapters.sh

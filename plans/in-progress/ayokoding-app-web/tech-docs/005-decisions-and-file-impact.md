@@ -189,6 +189,17 @@ reverses D25: before the script runs, the page text is UTC, where the old page s
 - (b) Search results: "keep the 2000-character clip (same as the old production index), record that the old dev server uses full bodies (so the dev reference differs from production), and accept the 'go' ranking and the Indonesian result-count difference as the D43 exception." No code change. Measured: the old dev dialog returns 7 Indonesian rows for "go" against 4 in the port; the four old-only pages match only after character 2000.
   Reversal: (a) follows D44's reversal steps (restore `overflow-y: auto` and `overflow-x: hidden` on `[data-sidebar-nav] nav`, then accept the old 1498 and 1530 heights or re-measure); (b) would mean removing `bodyClip` in `internal/search/build.go`.
 
+**D47 — Phase 6 fix units delivered as three staged pull requests (owner request; recorded at the Phase 6 close-out, 2026-12-04).**
+The delivery checklist gave each fix unit its own branch and its own pull request (`ayokoding-web-p6-fix-shell`,
+`-learn`, `-calc`, and `-misc`, step C1 and step C6). The owner asked for staged delivery instead ("masukin bertahap aja
+ini"), and the four units ran together on the shared branch `ayokoding-web-p6-fix`; the work that remained after
+`P6-Fix-Shell` and `P6-Fix-Calc` is recorded under `evidence/P6-Fix-Rest/`. The work reached `main` as three squash
+pull requests: #820 (`3d3c06349`, stage 1), #822 (`e052f43dd`, stage 2), and #823 (`41c7c2c84`, stage 3). The per-unit
+branches were never cut and no per-unit pull request exists. Each stage kept the natural-seam, cost-benefit, proof, and
+rollback sections of C6 in its body, and each is reverted by reverting its squash commit. The C6 evidence of each unit
+is `evidence/P6-Fix-<unit>/c6-post-merge.txt`, which names the three pull requests. The bars, rows, and owner decisions
+(D26 to D46) are unchanged; only the delivery shape differs from the checklist.
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

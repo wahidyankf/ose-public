@@ -468,3 +468,19 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   so the same tested code measured 98.9% in CI against 99.0% locally, below the 99% minimum. The fix added tests only
   (commit `4015bded0`); the 99% threshold did not change. This is the same toolchain effect recorded for P3-Corpus: reproduce
   a coverage gate under the toolchain `go.mod` pins before the push, not under the newest local toolchain.
+
+## 2026-12-04 — Phase 6 close-out
+
+- The four fix units ran together on one shared branch and reached `main` as three staged pull requests (D47). The
+  per-step RED and GREEN logs of the Learn and Misc units were not saved as the checklist names them, so their RED and
+  REFACTOR boxes stay open. Save each red run's log under the path the box names, at the moment of the red run, even
+  when units are merged into one stream of work.
+- The Gate re-check is a rerun of the whole harness on the merged `main`, not a read of the unit logs. It matched the
+  numbers the units had recorded, with one addition: the course landing at 768, dark, reads 0.112 against 0.093 in the
+  Gate run (and below the baseline RED of 0.540) after the sidebar tree started to extend the page (D44). The cell sits
+  in the class the owner accepted as D46a.
+- A rerun that prepends another Node to `PATH` changes the runner. Prepending Homebrew's `bin` for the `gh` command put
+  Node 26 ahead of the repository's Node 24, and the browser Vitest DOM tests failed on the global `localStorage`. Run
+  the proofs with the repository's Node and give `gh` its own `PATH`.
+- HIPPO sheds a long job under host memory pressure (exit 124). A shed leaves the old development server and the built
+  binary listening on ports 3101 and 3191, so clear them before the retry.

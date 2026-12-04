@@ -1,0 +1,55 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
+node=v24.16.0
+
+ NX   Running target test:e2e for project ayokoding-web-be-e2e and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"  [existing outputs match the cache, left as is]
+
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+> nx run ayokoding-web-be-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && if [ -n "$BASE_URL" ]; then npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; else npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts && npx bddgen --config=playwright.unavailable-catalog.config.ts && npx playwright test --config=playwright.unavailable-catalog.config.ts && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; fi
+
+
+[2mRunning [22m12[2m tests using [22m1[2m worker[22m
+
+  [32m✓[39m  [2m 1 [22m[bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:10:7 › Shared learning content rendering over HTTP › A draft lesson's route returns not found @fixture[2m (370ms)[22m
+  [32m✓[39m  [2m 2 [22m[bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:17:7 › Shared learning content rendering over HTTP › A draft lesson is absent from search results @fixture[2m (14ms)[22m
+  [32m✓[39m  [2m 3 [22m[bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/content/content-rendering-http.feature.spec.js:24:7 › Shared learning content rendering over HTTP › With AYOKODING_WEB_SHOW_DRAFTS set to true a draft lesson is shown @fixture[2m (237ms)[22m
+  [32m✓[39m  [2m 4 [22m[bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/local-development/local-development-http.feature.spec.js:6:7 › Independent local development over HTTP › A fixture is served only when one is selected @fixture[2m (10ms)[22m
+  [32m✓[39m  [2m 5 [22m[bdd-http] › .features-gen/be-fixture/specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature.spec.js:10:7 › Canonical routes and learning navigation over HTTP › A fixture-only old URL redirects 308 to its current page @fixture[2m (15ms)[22m
+  [32m✓[39m  [2m 6 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:8:5 › search falls back to full-page results without scripts[2m (339ms)[22m
+  [32m✓[39m  [2m 7 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:15:5 › empty search input clears results without an error[2m (7ms)[22m
+  [32m✓[39m  [2m 8 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:22:5 › benchmark filters fall back to full-page rendering[2m (9ms)[22m
+  [32m✓[39m  [2m 9 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:32:5 › benchmark recovers unknown filter values with defaults[2m (9ms)[22m
+  [32m✓[39m  [2m10 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:39:5 › calculator inputs fall back to full-page rendering[2m (7ms)[22m
+  [32m✓[39m  [2m11 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:49:5 › calculator rejects invalid arithmetic with an inline state[2m (7ms)[22m
+  [32m✓[39m  [2m12 [22m[http-specs] › tests/e2e/htmx-fragments.spec.ts:56:5 › pages expose the htmx hooks the fragments will use[2m (5ms)[22m
+
+[32m  12 passed[39m[2m (2.9s)[22m
+Missing step definitions: 1
+
+Then('the response shows a retry page with its heading, text, and Try again control', async ({}) => {
+  // Step: Then the response shows a retry page with its heading, text, and Try again control
+  // From: ../../specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature:56:5
+});
+
+Use snippets above to create missing steps.
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\.skip\\([^,)]*\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && if [ -n "$BASE_URL" ]; then npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; else npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts && npx bddgen --config=playwright.unavailable-catalog.config.ts && npx playwright test --config=playwright.unavailable-catalog.config.ts && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts; fi" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-web-be-e2e and 2 tasks it depends on failed
+
+Failed tasks:
+
+- ayokoding-web-be-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+

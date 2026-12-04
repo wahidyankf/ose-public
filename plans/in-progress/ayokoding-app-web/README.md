@@ -6,11 +6,14 @@
 > [#766](https://github.com/wahidyankf/ose-public/pull/766). The repository owner amended the plan on
 > 2026-11-28: the new app must reach full content and design parity with `apps/ayokoding-www`, and every
 > old sitemap URL must answer 200 or 308, so Phases 3 to 7 are new parity work and the earlier hardening and knowledge-capture
-> phases are now Phases 8 and 9 and keep the work already done. Phases 3 to 5 and the first five Phase 6 units
-> are merged. On 2026-12-01 the owner reviewed the Phase 6 gate and decided to follow every recommendation: 14 rows are
-> accepted, and the 21 fix rows are four new Phase 6 units, `P6-Fix-Shell`, `P6-Fix-Learn`, `P6-Fix-Calc`, and
-> `P6-Fix-Misc`, all fixed before cutover (`evidence/P6-Gate/owner-decision.md`). Phase 7 starts after those units
-> and the Phase 6 Gate re-check.
+> phases are now Phases 8 and 9 and keep the work already done. Phases 3 to 6 are complete and merged. On 2026-12-01 the
+> owner reviewed the Phase 6 gate and decided to follow every recommendation: 14 rows were accepted, and the 21 fix rows
+> became four fix units, `P6-Fix-Shell`, `P6-Fix-Learn`, `P6-Fix-Calc`, and `P6-Fix-Misc` (`evidence/P6-Gate/owner-decision.md`).
+> At the owner's request they were delivered as three staged pull requests, #820, #822, and #823 (D47), and the Phase 6
+> Gate re-check on `main` at `41c7c2c84` closed or listed every fix row (`evidence/P6-Gate/recheck-owner-table.md`). On
+> 2026-12-04 the owner accepted the last residuals as D46: +5.7 percent page height for the course landing, section
+> index, and lesson at 768 and 1280, and the search page kept as the old production page. **Phase 7 is next.** A few
+> per-step RED and REFACTOR log boxes of the fix units stay open in `delivery.md` where the log was not saved.
 
 Depends-on: []
 
@@ -122,7 +125,7 @@ merge. The operator closes it; Phase 8 carries the `[HUMAN]` step.
 ## Execution order and related plans
 
 The Podman migration, now archived, was this plan's predecessor. Respect the [plan-order DAG](../../README.md#plan-order). Execution has resumed
-and Phases 0 to 5 and the first five Phase 6 units are merged; before each delivery boundary the executor re-reads changes already
+and Phases 0 to 6 are merged; before each delivery boundary the executor re-reads changes already
 merged into `main` and updates the new app to the resulting current corpus. It does not read another
 worktree's uncommitted output.
 

@@ -1,0 +1,66 @@
+=== RUN   TestCrawlInventoryChecksEveryURLAndReportsNoFailureOnACleanRun
+--- PASS: TestCrawlInventoryChecksEveryURLAndReportsNoFailureOnACleanRun (0.00s)
+=== RUN   TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop
+--- PASS: TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop (0.00s)
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_404_url
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_redirect_loop
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_sixth_hop
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_307_first_hop_on_a_temporary_row
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_request_error
+--- PASS: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus (0.00s)
+    --- PASS: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_404_url (0.00s)
+    --- PASS: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_redirect_loop (0.00s)
+    --- PASS: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_sixth_hop (0.00s)
+    --- PASS: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_307_first_hop_on_a_temporary_row (0.00s)
+    --- PASS: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_request_error (0.00s)
+=== RUN   TestCrawlInventoryFailsALiteralRedirectWhoseFirstHopDiffers
+--- PASS: TestCrawlInventoryFailsALiteralRedirectWhoseFirstHopDiffers (0.00s)
+=== RUN   TestCrawlInventoryRequestsThePatternRootAndTwoSampleSubPathsAndNoMore
+--- PASS: TestCrawlInventoryRequestsThePatternRootAndTwoSampleSubPathsAndNoMore (0.00s)
+=== RUN   TestCrawlInventoryFailsAPatternRootWhoseFirstHopDiffers
+--- PASS: TestCrawlInventoryFailsAPatternRootWhoseFirstHopDiffers (0.00s)
+=== RUN   TestCrawlInventoryRequestsOnlyTheBareRootForAPatternWithNoSampleURL
+--- PASS: TestCrawlInventoryRequestsOnlyTheBareRootForAPatternWithNoSampleURL (0.00s)
+=== RUN   TestCrawlInventoryFailsEachStartOnceAndSortsFailuresByURL
+--- PASS: TestCrawlInventoryFailsEachStartOnceAndSortsFailuresByURL (0.00s)
+=== RUN   TestCrawlInventoryRequestsADuplicateStartOnce
+--- PASS: TestCrawlInventoryRequestsADuplicateStartOnce (0.00s)
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_20
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_1
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_0
+--- PASS: TestCrawlInventoryKeepsConcurrencyWithinItsClamp (0.00s)
+    --- PASS: TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_20 (0.00s)
+    --- PASS: TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_1 (0.00s)
+    --- PASS: TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_0 (0.00s)
+=== RUN   TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddress
+--- PASS: TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddress (0.00s)
+=== RUN   TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress
+--- PASS: TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress (0.00s)
+=== RUN   TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale
+--- PASS: TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale (0.00s)
+=== RUN   TestCrawlInventoryFailsAnAllowlistedDeadEndThatEnds500
+--- PASS: TestCrawlInventoryFailsAnAllowlistedDeadEndThatEnds500 (0.00s)
+=== RUN   TestCrawlInventoryFailsANonAllowlistedRedirectStartThatEnds404
+--- PASS: TestCrawlInventoryFailsANonAllowlistedRedirectStartThatEnds404 (0.00s)
+=== RUN   TestCrawlInventoryFailsAnAllowlistedStartWhoseFirstHopIsWrong
+--- PASS: TestCrawlInventoryFailsAnAllowlistedStartWhoseFirstHopIsWrong (0.00s)
+=== RUN   TestKnownOldSiteDeadEndsListsTheTwoOldAppDeadEnds
+--- PASS: TestKnownOldSiteDeadEndsListsTheTwoOldAppDeadEnds (0.00s)
+=== RUN   TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach
+--- PASS: TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach (0.00s)
+=== RUN   TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt
+--- PASS: TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt (0.00s)
+=== RUN   TestCrawlSitemapFailsAnEntryThatAnswers404
+--- PASS: TestCrawlSitemapFailsAnEntryThatAnswers404 (0.00s)
+=== RUN   TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap
+=== RUN   TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/empty
+=== RUN   TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/malformed
+--- PASS: TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap (0.00s)
+    --- PASS: TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/empty (0.00s)
+    --- PASS: TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/malformed (0.00s)
+=== RUN   TestParseInventoryDecodesTheCommittedShapeAndRejectsBadJSON
+--- PASS: TestParseInventoryDecodesTheCommittedShapeAndRejectsBadJSON (0.00s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	0.299s

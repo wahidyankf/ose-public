@@ -1,0 +1,13 @@
+Old-app check of the two bare pattern roots that the real-corpus crawl found ending in 404 (P7-Crawl GREEN finding)
+Old app: Next dev server on port 3101 at the revision of c1-start.txt, queried with curl -sS -L --max-redirs 6.
+
+== /en/learn/software-engineering/infrastructure/concepts
+followed: 404 hops=2 final=/en/learn/legacy/software-engineering/infrastructure/by-concept
+first hop: 308 /en/learn/software-engineering/infrastructure/by-concept
+
+== /en/learn/software-engineering/infrastructure/concepts/how-to
+followed: 404 hops=2 final=/en/learn/legacy/software-engineering/infrastructure/by-example
+first hop: 308 /en/learn/software-engineering/infrastructure/by-example
+
+Result: the old app answers the same chain (308, then the catch-all 308 to /en/learn/legacy/software-engineering/infrastructure/..., then 404).
+The new app answers the same, so these two roots are not a parity gap; the old site never served a page there.

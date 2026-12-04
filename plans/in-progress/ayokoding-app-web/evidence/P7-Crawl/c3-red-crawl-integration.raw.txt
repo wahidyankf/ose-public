@@ -1,0 +1,9 @@
+=== RUN   TestCrawlCommittedInventoryOverEveryURL
+    crawl_test.go:87: Checked = 0, want at least the 3291 urls of the inventory
+--- FAIL: TestCrawlCommittedInventoryOverEveryURL (6.03s)
+=== RUN   TestSitemapEntriesAnswerDirectly
+    crawl_test.go:120: Checked = 0, want the 2725 <loc> entries of the sitemap
+--- FAIL: TestSitemapEntriesAnswerDirectly (5.65s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	12.031s
+FAIL

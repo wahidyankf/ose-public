@@ -1,0 +1,8 @@
+=== RUN   TestCrawlCommittedInventoryOverEveryURL
+    crawl_test.go:90: Checked = 3469 of 3291 inventory urls, with 87 redirect rows
+--- PASS: TestCrawlCommittedInventoryOverEveryURL (10.04s)
+=== RUN   TestSitemapEntriesAnswerDirectly
+    crawl_test.go:124: Checked = 2725 of 2725 sitemap entries
+--- PASS: TestSitemapEntriesAnswerDirectly (8.94s)
+PASS
+ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/integration	19.306s

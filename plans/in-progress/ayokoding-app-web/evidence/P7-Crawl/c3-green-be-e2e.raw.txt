@@ -1,0 +1,10 @@
+[WebServer] ayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 4 tests using 1 worker
+
+  ✓  1 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:15:7 › Old-site URL compatibility over HTTP › A redirect chain ends in a successful page within five hops (373ms)
+  ✓  2 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:22:7 › Old-site URL compatibility over HTTP › Every URL of the previous site still answers @real-corpus (5.4s)
+  ✓  3 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:29:7 › Old-site URL compatibility over HTTP › Every sitemap entry of this site answers directly @real-corpus (3.8s)
+  ✓  4 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:35:7 › Old-site URL compatibility over HTTP › The retired RPC interface is not served (7ms)
+
+  4 passed (16.4s)

@@ -1,0 +1,424 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
+
+Running 15 tests using 1 worker
+
+  ✓   1 [http-specs] › tests/e2e/crawl.spec.ts:105:5 › parseInventory reads the three fields and rejects a file without them (3ms)
+  ✘   2 [http-specs] › tests/e2e/crawl.spec.ts:114:5 › each address gets one attempt: a 500 and a dropped connection are requested once and reported (7ms)
+  ✘   3 [http-specs] › tests/e2e/crawl.spec.ts:137:5 › a 404 fails the address (10ms)
+  ✘   4 [http-specs] › tests/e2e/crawl.spec.ts:151:5 › a redirect loop fails and no request follows the loop (9ms)
+  ✘   5 [http-specs] › tests/e2e/crawl.spec.ts:170:5 › a chain of six permanent redirects fails and its sixth target is never requested (9ms)
+  ✘   6 [http-specs] › tests/e2e/crawl.spec.ts:184:5 › a temporary 307 first hop from a literal source fails (9ms)
+  ✘   7 [http-specs] › tests/e2e/crawl.spec.ts:202:5 › a literal source whose first hop names another Location fails (10ms)
+  ✘   8 [http-specs] › tests/e2e/crawl.spec.ts:220:5 › a pattern source requests its bare root and two sample sub-paths, and no more (9ms)
+  ✘   9 [http-specs] › tests/e2e/crawl.spec.ts:251:5 › a pattern source with no sample urls requests only its bare root (8ms)
+  ✘  10 [http-specs] › tests/e2e/crawl.spec.ts:275:5 › a clean run over a small inventory passes with the exact checked count (8ms)
+  ✘  11 [http-specs] › tests/e2e/crawl.spec.ts:299:5 › concurrency never exceeds 8 in flight, even when 20 is requested (9ms)
+  ✘  12 [http-specs] › tests/e2e/crawl.spec.ts:315:5 › the sitemap check passes 200 entries, each requested once (9ms)
+  ✘  13 [http-specs] › tests/e2e/crawl.spec.ts:333:5 › the sitemap check fails a 308 entry and a 404 entry, and does not follow the redirect (8ms)
+  ✘  14 [http-specs] › tests/e2e/crawl.spec.ts:357:5 › an empty sitemap is an error and makes no request (3ms)
+  ✘  15 [http-specs] › tests/e2e/crawl.spec.ts:367:5 › an unparseable sitemap is an error and makes no request (3ms)
+
+
+  1) [http-specs] › tests/e2e/crawl.spec.ts:114:5 › each address gets one attempt: a 500 and a dropped connection are requested once and reported 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      124 |       maxCrawlConcurrency,
+      125 |     );
+    > 126 |     expect(report.checked).toBe(3);
+          |                            ^
+      127 |     expect(report.failures.map((failure) => failure.url).sort()).toEqual(["/boom", "/drop"]);
+      128 |     expect(report.failures.find((failure) => failure.url === "/boom")?.status).toBe(500);
+      129 |     expect(hitsOf(stub, "/ok")).toBe(1);
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:126:28
+
+    Error Context: test-results/crawl-each-address-gets-on-fe5d2-requested-once-and-reported-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-each-address-gets-on-fe5d2-requested-once-and-reported-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-each-address-gets-on-fe5d2-requested-once-and-reported-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [http-specs] › tests/e2e/crawl.spec.ts:137:5 › a 404 fails the address ────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+    - Array [
+    -   Array [
+    -     "/missing",
+    -     404,
+    -   ],
+    - ]
+    + Array []
+
+      143 |       maxCrawlConcurrency,
+      144 |     );
+    > 145 |     expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([["/missing", 404]]);
+          |                                                                             ^
+      146 |   } finally {
+      147 |     await stub.close();
+      148 |   }
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:145:77
+
+    Error Context: test-results/crawl-a-404-fails-the-address-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-404-fails-the-address-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-404-fails-the-address-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [http-specs] › tests/e2e/crawl.spec.ts:151:5 › a redirect loop fails and no request follows the loop 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "/loop-a",
+    - ]
+    + Array []
+
+      160 |       maxCrawlConcurrency,
+      161 |     );
+    > 162 |     expect(report.failures.map((failure) => failure.url)).toEqual(["/loop-a"]);
+          |                                                           ^
+      163 |     expect(hitsOf(stub, "/loop-a")).toBe(1);
+      164 |     expect(hitsOf(stub, "/loop-b")).toBe(1);
+      165 |   } finally {
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:162:59
+
+    Error Context: test-results/crawl-a-redirect-loop-fails-and-no-request-follows-the-loop-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-redirect-loop-fails-and-no-request-follows-the-loop-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-redirect-loop-fails-and-no-request-follows-the-loop-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [http-specs] › tests/e2e/crawl.spec.ts:170:5 › a chain of six permanent redirects fails and its sixth target is never requested 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "/hop0",
+    - ]
+    + Array []
+
+      172 |   try {
+      173 |     const report = await crawlInventory(inventoryOf({ urls: ["/hop0"] }), fetchOnceAt(stub.port), maxCrawlConcurrency);
+    > 174 |     expect(report.failures.map((failure) => failure.url)).toEqual(["/hop0"]);
+          |                                                           ^
+      175 |     for (let hop = 0; hop <= maxRedirectHops; hop += 1) {
+      176 |       expect(hitsOf(stub, `/hop${hop}`)).toBe(1);
+      177 |     }
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:174:59
+
+    Error Context: test-results/crawl-a-chain-of-six-perma-5aa7d-h-target-is-never-requested-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-chain-of-six-perma-5aa7d-h-target-is-never-requested-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-chain-of-six-perma-5aa7d-h-target-is-never-requested-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [http-specs] › tests/e2e/crawl.spec.ts:184:5 › a temporary 307 first hop from a literal source fails 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 307
+    Received: undefined
+
+      194 |     );
+      195 |     const failure = report.failures.find((item) => item.url === "/old");
+    > 196 |     expect(failure?.firstStatus).toBe(307);
+          |                                  ^
+      197 |   } finally {
+      198 |     await stub.close();
+      199 |   }
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:196:34
+
+    Error Context: test-results/crawl-a-temporary-307-first-hop-from-a-literal-source-fails-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-temporary-307-first-hop-from-a-literal-source-fails-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-temporary-307-first-hop-from-a-literal-source-fails-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [http-specs] › tests/e2e/crawl.spec.ts:202:5 › a literal source whose first hop names another Location fails 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "/old",
+    - ]
+    + Array []
+
+      212 |       maxCrawlConcurrency,
+      213 |     );
+    > 214 |     expect(report.failures.map((failure) => failure.url)).toEqual(["/old"]);
+          |                                                           ^
+      215 |   } finally {
+      216 |     await stub.close();
+      217 |   }
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:214:59
+
+    Error Context: test-results/crawl-a-literal-source-who-02b76-ames-another-Location-fails-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-literal-source-who-02b76-ames-another-Location-fails-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-literal-source-who-02b76-ames-another-Location-fails-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [http-specs] › tests/e2e/crawl.spec.ts:220:5 › a pattern source requests its bare root and two sample sub-paths, and no more 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 0
+
+      240 |     );
+      241 |     // Four urls, the bare root, and the two sample sub-paths.
+    > 242 |     expect(report.checked).toBe(7);
+          |                            ^
+      243 |     expect(report.failures).toEqual([]);
+      244 |     const blogHits = [...stub.hits.keys()].filter((address) => address.startsWith("/blog")).sort();
+      245 |     expect(blogHits).toEqual(["/blog", "/blog/a", "/blog/b"]);
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:242:28
+
+    Error Context: test-results/crawl-a-pattern-source-req-3d552-ample-sub-paths-and-no-more-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-pattern-source-req-3d552-ample-sub-paths-and-no-more-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-pattern-source-req-3d552-ample-sub-paths-and-no-more-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [http-specs] › tests/e2e/crawl.spec.ts:251:5 › a pattern source with no sample urls requests only its bare root 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 0
+
+      264 |       maxCrawlConcurrency,
+      265 |     );
+    > 266 |     expect(report.checked).toBe(2);
+          |                            ^
+      267 |     expect(report.failures).toEqual([]);
+      268 |     const blogHits = [...stub.hits.keys()].filter((address) => address.startsWith("/blog")).sort();
+      269 |     expect(blogHits).toEqual(["/blog"]);
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:266:28
+
+    Error Context: test-results/crawl-a-pattern-source-wit-50c1b-requests-only-its-bare-root-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-pattern-source-wit-50c1b-requests-only-its-bare-root-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-pattern-source-wit-50c1b-requests-only-its-bare-root-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [http-specs] › tests/e2e/crawl.spec.ts:275:5 › a clean run over a small inventory passes with the exact checked count 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 0
+
+      290 |     );
+      291 |     // Starts: /en, /en/a, /c0 (a chain of exactly maxRedirectHops permanent redirects), and /old.
+    > 292 |     expect(report.checked).toBe(4);
+          |                            ^
+      293 |     expect(report.failures).toEqual([]);
+      294 |   } finally {
+      295 |     await stub.close();
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:292:28
+
+    Error Context: test-results/crawl-a-clean-run-over-a-s-b4e53-ith-the-exact-checked-count-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-a-clean-run-over-a-s-b4e53-ith-the-exact-checked-count-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-a-clean-run-over-a-s-b4e53-ith-the-exact-checked-count-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [http-specs] › tests/e2e/crawl.spec.ts:299:5 › concurrency never exceeds 8 in flight, even when 20 is requested 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 40
+    Received: 0
+
+      305 |     const report = await crawlInventory(inventoryOf({ urls }), fetchOnceAt(stub.port), 20);
+      306 |     expect(maxCrawlConcurrency).toBe(8);
+    > 307 |     expect(report.checked).toBe(40);
+          |                            ^
+      308 |     expect(report.failures).toEqual([]);
+      309 |     expect(stub.stats.maxInFlight).toBe(maxCrawlConcurrency);
+      310 |   } finally {
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:307:28
+
+    Error Context: test-results/crawl-concurrency-never-ex-3b077-t-even-when-20-is-requested-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-concurrency-never-ex-3b077-t-even-when-20-is-requested-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-concurrency-never-ex-3b077-t-even-when-20-is-requested-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [http-specs] › tests/e2e/crawl.spec.ts:315:5 › the sitemap check passes 200 entries, each requested once 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 0
+
+      323 |       .join("")}</urlset>`;
+      324 |     const report = await crawlSitemap(xml, fetchOnceAt(stub.port), maxCrawlConcurrency);
+    > 325 |     expect(report.checked).toBe(200);
+          |                            ^
+      326 |     expect(report.failures).toEqual([]);
+      327 |     expect([...stub.hits.values()].reduce((sum, count) => sum + count, 0)).toBe(200);
+      328 |   } finally {
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:325:28
+
+    Error Context: test-results/crawl-the-sitemap-check-pa-7dc3c-entries-each-requested-once-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-the-sitemap-check-pa-7dc3c-entries-each-requested-once-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-the-sitemap-check-pa-7dc3c-entries-each-requested-once-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [http-specs] › tests/e2e/crawl.spec.ts:333:5 › the sitemap check fails a 308 entry and a 404 entry, and does not follow the redirect 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      344 |     </urlset>`;
+      345 |     const report = await crawlSitemap(xml, fetchOnceAt(stub.port), maxCrawlConcurrency);
+    > 346 |     expect(report.checked).toBe(3);
+          |                            ^
+      347 |     expect(report.failures.map((failure) => [failure.url, failure.status]).sort()).toEqual([
+      348 |       ["/en/gone", 404],
+      349 |       ["/en/moved", 308],
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:346:28
+
+    Error Context: test-results/crawl-the-sitemap-check-fa-b03b6-oes-not-follow-the-redirect-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-the-sitemap-check-fa-b03b6-oes-not-follow-the-redirect-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-the-sitemap-check-fa-b03b6-oes-not-follow-the-redirect-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [http-specs] › tests/e2e/crawl.spec.ts:357:5 › an empty sitemap is an error and makes no request 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"checked": 0, "failures": []}
+
+      361 |     throw new Error("no request expected");
+      362 |   };
+    > 363 |   await expect(crawlSitemap("<urlset></urlset>", never, maxCrawlConcurrency)).rejects.toThrow();
+          |                                                                                       ^
+      364 |   expect(calls).toEqual([]);
+      365 | });
+      366 |
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:363:87
+
+    Error Context: test-results/crawl-an-empty-sitemap-is-an-error-and-makes-no-request-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-an-empty-sitemap-is-an-error-and-makes-no-request-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-an-empty-sitemap-is-an-error-and-makes-no-request-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [http-specs] › tests/e2e/crawl.spec.ts:367:5 › an unparseable sitemap is an error and makes no request 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"checked": 0, "failures": []}
+
+      371 |     throw new Error("no request expected");
+      372 |   };
+    > 373 |   await expect(crawlSitemap("<html><body>not a sitemap</body></html>", never, maxCrawlConcurrency)).rejects.toThrow();
+          |                                                                                                             ^
+      374 |   expect(calls).toEqual([]);
+      375 | });
+      376 |
+        at <worktree>/apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts:373:109
+
+    Error Context: test-results/crawl-an-unparseable-sitem-ff226--error-and-makes-no-request-http-specs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-an-unparseable-sitem-ff226--error-and-makes-no-request-http-specs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/crawl-an-unparseable-sitem-ff226--error-and-makes-no-request-http-specs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14 failed
+    [http-specs] › tests/e2e/crawl.spec.ts:114:5 › each address gets one attempt: a 500 and a dropped connection are requested once and reported 
+    [http-specs] › tests/e2e/crawl.spec.ts:137:5 › a 404 fails the address ─────────────────────────
+    [http-specs] › tests/e2e/crawl.spec.ts:151:5 › a redirect loop fails and no request follows the loop 
+    [http-specs] › tests/e2e/crawl.spec.ts:170:5 › a chain of six permanent redirects fails and its sixth target is never requested 
+    [http-specs] › tests/e2e/crawl.spec.ts:184:5 › a temporary 307 first hop from a literal source fails 
+    [http-specs] › tests/e2e/crawl.spec.ts:202:5 › a literal source whose first hop names another Location fails 
+    [http-specs] › tests/e2e/crawl.spec.ts:220:5 › a pattern source requests its bare root and two sample sub-paths, and no more 
+    [http-specs] › tests/e2e/crawl.spec.ts:251:5 › a pattern source with no sample urls requests only its bare root 
+    [http-specs] › tests/e2e/crawl.spec.ts:275:5 › a clean run over a small inventory passes with the exact checked count 
+    [http-specs] › tests/e2e/crawl.spec.ts:299:5 › concurrency never exceeds 8 in flight, even when 20 is requested 
+    [http-specs] › tests/e2e/crawl.spec.ts:315:5 › the sitemap check passes 200 entries, each requested once 
+    [http-specs] › tests/e2e/crawl.spec.ts:333:5 › the sitemap check fails a 308 entry and a 404 entry, and does not follow the redirect 
+    [http-specs] › tests/e2e/crawl.spec.ts:357:5 › an empty sitemap is an error and makes no request 
+    [http-specs] › tests/e2e/crawl.spec.ts:367:5 › an unparseable sitemap is an error and makes no request 
+  1 passed (4.7s)

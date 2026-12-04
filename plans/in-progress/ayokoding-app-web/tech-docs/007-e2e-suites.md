@@ -54,6 +54,13 @@ Rule C13 of the [test and gate contract](../../../../repo-governance/development
 reads only the exemption tags, so moving scenarios between files and adding `@real-corpus`, `@fixture`, or `@fixture-unavailable` is expected not to change coverage
 accounting; the RED step of `P3-E2E` proves it with `test:behaviour:coverage` before and after.
 
+**As built after `P7-FE`.** The fe home keeps `playwright.fixture.config.ts` for good, not only until `P5-Surfaces`: it selects
+`@fixture` in the browser files and runs the three browser scenarios that no real-corpus witness can supply (the locale
+switch with a translated destination, a malformed path definition, and an empty path category). The htmx request-level
+spec moved to the be home in `P5-Surfaces`, so the fe fixture config no longer runs it. The fe real-corpus config
+selects `not @fixture`, and no `@fixture-until-*` tag remains. The list of every `@fixture` scenario, with its reason and
+its config, is [fixture-scenarios.md](../evidence/P3-E2E/fixture-scenarios.md).
+
 ### Rules both homes follow
 
 1. `retries: 0`, `trace: "retain-on-failure"`, `reuseExistingServer: false` when Playwright starts the

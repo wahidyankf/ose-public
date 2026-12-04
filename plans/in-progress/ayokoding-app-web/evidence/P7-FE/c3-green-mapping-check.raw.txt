@@ -1,0 +1,6 @@
+$ python3 -I check-e2e-scenario-mapping.py --old evidence/P0/disposition-ledger.csv --mapping evidence/P7-FE/e2e-scenario-mapping.csv --behaviours specs/apps/ayokoding/web/behaviours
+OK: 509 rows
+ayokoding-web-be-e2e: 72
+ayokoding-web-fe-e2e: 412
+dropped: 25
+exit=0

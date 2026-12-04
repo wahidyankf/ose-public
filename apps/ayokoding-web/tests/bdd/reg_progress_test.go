@@ -60,4 +60,7 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^each course row reads "In progress" or "Done" from its completed lessons$`, world.StepEachCourseRowReadsInProgressOrDone)
 	ctx.Then(`^each extension summary counts the courses the reader has finished$`, world.StepEachExtensionSummaryCountsCoursesFinished)
 	ctx.Then(`^each phase line reads "Not started", "In progress", or "Done" from its completed courses$`, world.StepEachPhaseLineReadsStatusIconMeter)
+	ctx.Given(`^the real corpus has a published learning lesson$`, world.StepRealCorpusHasPublishedLearningLesson)
+	ctx.When(`^the reader marks that lesson complete and reloads it$`, world.StepReaderMarksThatLessonCompleteReloadsIt)
+	ctx.Then(`^that lesson remains marked complete$`, world.StepThatLessonRemainsMarkedComplete)
 }

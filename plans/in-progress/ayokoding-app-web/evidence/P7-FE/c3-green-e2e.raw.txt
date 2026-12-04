@@ -1,0 +1,54 @@
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/mobile-nav-width.js
+
+
+  internal/web/assets/dist/progress.js  12.6kb
+
+⚡ Done in 3ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 2ms
+
+  internal/web/assets/dist/mobile-nav-width.js  653b 
+
+⚡ Done in 2ms
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+
+BUILD_RC=0
+BDDGEN_RC=0
+[WebServer] ayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 9 tests using 1 worker
+
+  ✓  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus (815ms)
+  ✓  2 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus (377ms)
+  ✓  3 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus (621ms)
+  ✓  4 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus (1.6s)
+  ✓  5 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus (594ms)
+  ✓  6 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus (826ms)
+  ✓  7 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus (1.0s)
+  ✓  8 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus (578ms)
+  ✓  9 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus (784ms)
+
+  9 passed (15.6s)
+PW_RC=0

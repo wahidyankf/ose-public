@@ -23,7 +23,7 @@ import {
 import { portAnswers, startExternalStub } from "../support/servers";
 import { stateFor, trackOwned } from "../support/state";
 import fixtureRecords from "../fixtures/progress-records.json";
-import { pathContaining, primaryCourse, primaryPage } from "../support/witness";
+import { learningPageWhere, pathContaining, primaryCourse, primaryPage } from "../support/witness";
 
 const lessonOne = () => primaryPage(0);
 const lessonTwo = () => primaryPage(1);
@@ -54,6 +54,7 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Progress saved at another site address is not imported
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A path landing shows the reader's stored progress
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A completed learning page is marked in the course contents
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Completion on a real lesson survives a reload
 
 // withOrigin navigates the suite origin so localStorage is available.
 async function withOrigin(page: Page): Promise<void> {
@@ -431,4 +432,30 @@ Then("the contents link of the completed page carries a completed mark", async (
 
 Then("the contents link of a page not completed carries no mark", async ({ page }) => {
   await expect(page.locator(contentsMark(lessonTwo()))).toBeHidden();
+});
+
+// Real-corpus lesson completion across a reload (AC-22, P7-FE). The witness is the first published learning lesson of the
+// real corpus, in route order (support/witness.ts). Its completion must be stored and shown after the reload.
+const completeControl = "[data-progress-control='complete-trigger']";
+
+Given("the real corpus has a published learning lesson", async ({ page }) => {
+  const lesson = learningPageWhere(() => true, "a published learning lesson");
+  stateFor(page).progressLesson = { route: lesson.route, key: keyOf(lesson) };
+});
+
+When("the reader marks that lesson complete and reloads it", async ({ page }) => {
+  const lesson = stateFor(page).progressLesson;
+  if (lesson === undefined) throw new Error("the Given step recorded no learning lesson");
+  await gotoPage(page, lesson.route);
+  await page.locator(completeControl).click();
+  await expect(page.locator(completeControl)).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+});
+
+Then("that lesson remains marked complete", async ({ page }) => {
+  const lesson = stateFor(page).progressLesson;
+  if (lesson === undefined) throw new Error("the Given step recorded no learning lesson");
+  await expect(page.locator(completeControl)).toHaveAttribute("aria-pressed", "true");
+  const record = await readRecord(page);
+  expect(record.completed).toContain(lesson.key);
 });

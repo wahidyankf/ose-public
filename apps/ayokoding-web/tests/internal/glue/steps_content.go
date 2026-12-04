@@ -151,7 +151,12 @@ func (w *World) StepLessonWithHeadingsOpens() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderOpensLesson opens the lesson a real-corpus Given witnessed by rule, or the seeded lesson when the scenario
+// witnessed none.
 func (w *World) StepReaderOpensLesson() error {
+	if w.real.lesson.route != "" {
+		return w.get(w.real.lesson.route)
+	}
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 

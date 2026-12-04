@@ -8,4 +8,5 @@
 ## Contents
 
 - [Course catalog and paths](./course-catalog-and-paths.feature) — metadata, outline status,
-  prerequisites, ordered phases, invalid-path fallback, and malformed manifests. Bindings are implemented.
+  prerequisites, ordered phases, invalid-path fallback, malformed manifests, and opening a real course and a real
+  path from their cards (`@real-corpus`). Bindings are implemented.

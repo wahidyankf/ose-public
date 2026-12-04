@@ -2,10 +2,10 @@
 // rule (support/witness.ts). The two @fixture scenarios at the end keep the parity fixture's own literals: no real
 // course or path lacks a witness for them, so they run only in the fixture config.
 import { createBdd } from "playwright-bdd";
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { bodyOf, gotoPage, statusOf } from "../support/http";
 import { stateFor } from "../support/state";
-import { courseIndexes, courseWhere, nth, pathWhere, primaryCourse } from "../support/witness";
+import { courseIndexes, courseWhere, nth, pathWhere, pathWitnesses, primaryCourse } from "../support/witness";
 
 const { Given, When, Then } = createBdd();
 // Behaviour corpus binding (contract C13). The Playwright home runs the whole feature; no scenario is exempt.
@@ -200,4 +200,41 @@ Then("each course in the catalog is a third-level heading under its category hea
 
 Then('the landmark is labelled "This course is part of"', async ({ page }) => {
   expect(bodyOf(page)).toContain('<nav aria-label="This course is part of" class="course-paths">');
+});
+
+// Real-corpus catalog and paths hub links (AC-22, P7-FE). The witnesses are the first course card of the catalog and the
+// first path card of the paths hub, in page order, so no course or path title is named here.
+type CardVisit = { title: string; href: string; heading: string };
+
+// followFirstCard follows the first link matching the selector on the current page and reads the title heading of the page
+// the link opens.
+async function followFirstCard(page: Page, selector: string): Promise<CardVisit> {
+  const link = page.locator(selector).first();
+  const title = ((await link.textContent()) ?? "").trim();
+  const href = (await link.getAttribute("href")) ?? "";
+  await link.click();
+  await expect(page).toHaveURL(href);
+  const heading = ((await page.locator("main h1").first().textContent()) ?? "").trim();
+  return { title, href, heading };
+}
+
+Given("the real corpus has courses in the catalog and paths in the paths hub", async () => {
+  expect(courseIndexes().length).toBeGreaterThan(0);
+  expect(pathWitnesses().length).toBeGreaterThan(0);
+});
+
+When("a learner follows the link of a course card and the link of a path card", async ({ page }) => {
+  await gotoPage(page, "/en/learn/courses");
+  const course = await followFirstCard(page, ".course-card-title a");
+  await gotoPage(page, "/en/learn/paths");
+  const path = await followFirstCard(page, "a.path-card-title");
+  stateFor(page).cardVisits = [course, path];
+});
+
+Then("each link opens a page whose title heading is the title shown on its card", async ({ page }) => {
+  const visits = stateFor(page).cardVisits ?? [];
+  expect(visits.length).toBe(2);
+  for (const visit of visits) {
+    expect(visit.heading, `the page at ${visit.href}`).toBe(visit.title);
+  }
 });

@@ -107,3 +107,11 @@ Feature: Browser learning progress
     Given the reader has completed lessons of a core course in this browser
     When the reader opens the landing page of a path that contains the course
     Then each phase line reads "Not started", "In progress", or "Done" from its completed courses
+
+  # The lesson is found by rule in the real corpus: a published learning lesson of a real course. No title is named here.
+  @real-corpus
+  Scenario: Completion on a real lesson survives a reload
+    Given a reader has no saved progress
+    And the real corpus has a published learning lesson
+    When the reader marks that lesson complete and reloads it
+    Then that lesson remains marked complete

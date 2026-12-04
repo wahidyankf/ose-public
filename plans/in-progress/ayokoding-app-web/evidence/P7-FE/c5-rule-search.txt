@@ -1,0 +1,4 @@
+$ grep -rln -e "fixture-until" -e "e2e-scenario-mapping" -e "AC-22" -e "real-corpus" repo-governance docs
+docs/reference/monorepo-structure.md
+docs/reference/security/frameworks/nist-sp-800-53-rev5.md
+exit=0

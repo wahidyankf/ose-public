@@ -12,8 +12,10 @@
 > At the owner's request they were delivered as three staged pull requests, #820, #822, and #823 (D47), and the Phase 6
 > Gate re-check on `main` at `41c7c2c84` closed or listed every fix row (`evidence/P6-Gate/recheck-owner-table.md`). On
 > 2026-12-04 the owner accepted the last residuals as D46: +5.7 percent page height for the course landing, section
-> index, and lesson at 768 and 1280, and the search page kept as the old production page. **Phase 7 is next.** A few
-> per-step RED and REFACTOR log boxes of the fix units stay open in `delivery.md` where the log was not saved.
+> index, and lesson at 768 and 1280, and the search page kept as the old production page. Phase 7 is complete:
+> `P7-Crawl` (#825) and `P7-FE` (#826) are merged, and the Phase 7 Gate passed on `main` at `8dcd19f23` on 2026-12-05
+> (`evidence/P7-Gate/gate-run.md`). **Phase 8 is next.** A few per-step RED and REFACTOR log boxes of the fix units stay
+> open in `delivery.md` where the log was not saved.
 
 Depends-on: []
 

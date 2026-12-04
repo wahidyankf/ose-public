@@ -1,0 +1,6 @@
+apps/ayokoding-web-be-e2e/playwright.real-corpus.config.ts:42:  retries: 0,
+apps/ayokoding-web-be-e2e/playwright.fixture.config.ts:45:  retries: 0,
+apps/ayokoding-web-be-e2e/playwright.unavailable-catalog.config.ts:39:  retries: 0,
+apps/ayokoding-web-fe-e2e/playwright.design-parity.config.ts:24:  retries: 0,
+apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts:75:  retries: 0,
+apps/ayokoding-web-fe-e2e/playwright.fixture.config.ts:48:  retries: 0,

@@ -67,8 +67,8 @@ The public-safety tree screen (`public-safety-tree`) decides what is outbound fr
    error. Grouping it with formatters obscures the severity.
 2. **Defense-in-depth**: a future formatter change cannot silently weaken the public-safety gate.
 
-It no longer runs before the formatter at pre-commit; the local hooks hold only the staged formatter and the
-pre-push leak scan (C6).
+It no longer runs before the formatter at pre-commit; the local hooks hold only the staged formatter, the
+staged-path guard, and the pre-push leak scan (C6).
 
 This is the single deliberate carve-out from the membership rule.
 

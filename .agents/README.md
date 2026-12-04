@@ -8,7 +8,9 @@ when_to_use: Use when locating canonical definitions or the repository-owned too
 - [`agents/`](../agents/README.md) contains canonical agent definitions, each declaring only a portable `tier`.
 - [`skills/`](skills/README.md) contains canonical skill definitions, read directly by Muse, Codex, OpenCode, and
   Command Code. Claude Code reads only its generated `.claude/skills/` routes.
-- The generated `agents/<id>/AGENT.md` adapters under this directory are read as project subagents only by Muse. No
+- The generated `agents/<id>/AGENT.md` adapters under this directory are
+  [machine-local](../repo-governance/conventions/structure/multi-harness-binding/machine-local-adapters.md): Git ignores
+  them, and each machine generates its own. They are read as project subagents only by Muse. No
   other harness reads that tree: Claude Code reads `.claude/agents/`, Codex `.codex/agents/*.toml`, OpenCode
   `.opencode/agents/`, and Command Code `.commandcode/agents/`. The generated `model:` and `effort:` pins are the
   `muse` profile's tier mapping rendered from the canonical `tier`, never authored content.

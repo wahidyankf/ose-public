@@ -16,9 +16,9 @@ committed files (each must be re-validated individually).
 **Drift indicator**: harness changed how skills are discovered/loaded. **Default criticality**:
 MEDIUM. **Fix**: update the catalog's "Skills surface" column.
 
-## D6 — Committed binding file conformance
+## D6 — Binding file conformance
 
-**Check**: beyond catalog-vs-docs drift, inspect committed binding files for structural
+**Check**: beyond catalog-vs-docs drift, inspect binding files, after generating the machine-local ones, for structural
 violations — agent definitions must match the harness's current required frontmatter schema;
 config files must not use fields the harness has removed/deprecated. **Drift indicator**: a
 field present in committed files is no longer valid per current docs. **Default criticality**:
@@ -29,7 +29,7 @@ documented in a `[Verified]` source; MEDIUM otherwise (skip for safety).
 ## D7 — Codex agent-file extension conformance (Codex only)
 
 **Check**: every file under `.codex/agents/` must use the extension Codex actually parses
-(`.toml`), never `.md`. **Tool**: `git ls-files .codex/agents | grep -c '\.md$'`. **Pass**: no
+(`.toml`), never `.md`. **Tool**: `find .codex/agents -name '*.md' | wc -l`. **Pass**: no
 match. **Fail**: any `.md` file under that directory. **Default criticality**: HIGH (a `.md`
 agent file is silently ignored, so the agent simply does not exist for that harness).
 **Confidence**: HIGH (mechanical comparison).

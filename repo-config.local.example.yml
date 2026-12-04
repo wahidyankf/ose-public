@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/wahidyankf/rhino/v0.20.0/schemas/repo-config/repo-config.local.schema.json
+# The tracked example of this repository's machine-local harness override. Copy it to repo-config.local.yml, which Git
+# ignores, and write the models this machine uses. Profile identifiers, tiers, and agent names come from
+# repo-config.yml. Every model below is made up: replace it with your own, or delete the entry to keep the committed
+# value.
+agent_tiers:
+  fast:
+    claude: { model: example-small, effort: low }
+    codex: { model: example-small, effort: low }
+    muse: { model: example-small, effort: low }
+    opencode: { model: "example-provider/example-model#high" }
+    commandcode: { model: example-provider/example-model, effort: low }
+    pi: { model: example-provider/example-model, effort: "off" }
+agents:
+  swe-developer:
+    tier: plan
+    opencode: { model: example-provider/example-model }

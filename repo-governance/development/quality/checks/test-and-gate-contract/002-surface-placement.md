@@ -16,11 +16,20 @@ one kind of work.
 
 | Surface            | Holds                                                   | Never holds                       |
 | ------------------ | ------------------------------------------------------- | --------------------------------- |
-| `pre-commit`       | staged-file formatters that rewrite and restage         | any check, test, or scan          |
+| `pre-commit`       | staged-file formatters; a declared staged-path guard    | any other check, test, or scan    |
 | `commit-msg`       | the commit-message format lint                          | anything about file contents      |
 | `pre-push`         | the deterministic leak scanner over the pushed range    | tests, lint, document checks      |
 | `pull-request`     | everything else except `test:e2e`, hook checks replayed | a step whose failure is discarded |
 | `main`/`scheduled` | `test:e2e` and any recorded physically-bound layer      | a layer nothing else runs         |
+
+The one exception on `pre-commit` is a staged-path guard: it refuses a forbidden path by its name, such as an
+environment file or an ignored local file, because an ignore entry does not stop a forced add and a commit puts the file
+in history. It judges no content, and the same gate entry runs again in the pull-request gate. Here that entry is
+`tracked-paths`.
+
+The guard judges every path in the Git index, not only the staged change. A pull-request checkout stages nothing, so a
+replay that reads only the change can never fail there. Where a runner's own check reads only staged changes, as RHINO's
+`env validate` does, the entry shows it the whole index instead.
 
 ### Allowed Lists
 
@@ -34,6 +43,8 @@ declares no list, the default applies:
 | `pre-commit`  | staged-file formatting |
 | `commit-msg`  | commit-message lint    |
 | `pre-push`    | the deterministic scan |
+
+A repository with the staged-path guard declares a list that names it beside the formatter.
 
 An entry outside its surface's list fails, naming the entry and the surface: rule W07 of
 [Registry and Dispatch](001-registry-and-dispatch.md), or a runner-native check in a repository without a registry.
@@ -69,10 +80,11 @@ repository with no remote records it as not applicable.
 ## Why the Hooks Are Thin
 
 Work in the pull-request gate can be dispatched from any machine, spreads evenly across runners, and runs more in
-parallel. Work in a hook runs on one author machine, serially, before anyone can look at the change. Only three kinds of
+parallel. Work in a hook runs on one author machine, serially, before anyone can look at the change. Only four kinds of
 work have to run there:
 
 - work that rewrites files, which a hosted job cannot do;
+- the staged-path guard, because a file refused only after the commit is already in history;
 - the message lint, because a bad message found only at the pull request would force rewriting pushed history; and
 - the leak scan, which must happen before history leaves the machine.
 

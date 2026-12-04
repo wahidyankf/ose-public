@@ -29,8 +29,9 @@ supported harness.
 | `mode`       | enum    | `lax`, `normal`, `strict`, `all`         | `normal` |
 | `max-cycles` | integer | 1, 2, or 3                               | 3        |
 
-The frozen subject records the revision and, per harness, the committed files that bind it: adapters, harness
-configuration, and any reference record kept of that harness's conventions. Any other `max-cycles` value, or a missing
+The frozen subject records the revision and, per harness, the files that bind it: committed instruction and skill
+adapters, harness configuration, any reference record kept of that harness's conventions, and the machine-local agent
+adapters generated at that revision. Any other `max-cycles` value, or a missing
 subject, refuses to start.
 
 ## Deterministic Boundary
@@ -56,7 +57,7 @@ handed over as [Web Research Delegation](../../conventions/writing/web-research-
 returns file locations, metadata keys, model identifier format, permission schema, and breaking changes, citing each
 fact's authoritative source and retrieval date. Disagreeing sources come back as a conflict, not a choice.
 
-The checker compares the research with the reference record and the committed bindings. Each difference is a finding
+The checker compares the research with the reference record and those bindings. Each difference is a finding
 with its local path and upstream citation. Whoever acts on a checker report reads its body, never its summary alone: a
 2026-07-20 audit's summary rated a finding HIGH that its body recorded as a false positive.
 

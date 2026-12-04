@@ -45,7 +45,7 @@
     {
       "id": "skill/ci-standards",
       "path": ".agents/skills/ci-standards/SKILL.md",
-      "digest": "be928efa0843dff97f1ede6a6afcd6ad08dfb706f0f92acd2d7174bfde0f1f04"
+      "digest": "28b85a53a4c2f84dc0d4dfa8a2f05b55f2544fde3e6e90e3da32aa264cef78ae"
     },
     {
       "id": "skill/developing-applications",
@@ -360,7 +360,7 @@
     {
       "id": "instruction",
       "path": "AGENTS.md",
-      "digest": "1ec01f80996157f7ab3caf37abe6cd209d91ce05c46fd136fc095a723cab8677"
+      "digest": "a3933b31e595d681fe98aea218d8f24b89dbea813c6a9bd533f14f9af7a07de8"
     },
     {
       "id": "agent/agent-maker",

@@ -79,9 +79,9 @@ module.exports = {
 ```mermaid
 flowchart TD
     accTitle: Commit message checks
-    accDescr: Developer writes code leads to Stage changes; Stage changes leads to Pre-commit formatting; Pre-commit formatting leads to Write commit message; Write commit message leads to Commitlint; Commitlint blocks a bad format or lets the commit succeed; Review checks the thematic composition.
+    accDescr: Developer writes code leads to Stage changes; Stage changes leads to Pre-commit gates; Pre-commit gates leads to Write commit message; Write commit message leads to Commitlint; Commitlint blocks a bad format or lets the commit succeed; Review checks the thematic composition.
     W["Developer<br/>writes code"] --> S["Stage changes:<br/>git add"]
-    S --> P["Pre-commit<br/>staged formatter"]
+    S --> P["Pre-commit<br/>guard and format"]
     P --> M["Write commit<br/>message"]
     M --> H{"Commitlint<br/>format clean?"}
     H -->|Clean| OK["Commit succeeds"]
@@ -90,5 +90,5 @@ flowchart TD
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
 ```
 
-The pre-commit hook formats the staged files. The commit-msg hook runs Commitlint on the message, and the
+The pre-commit hook refuses forbidden paths and formats the staged files. The commit-msg hook runs Commitlint on the message, and the
 pull-request gate lints each commit in the range. Review checks the thematic composition of the commits.

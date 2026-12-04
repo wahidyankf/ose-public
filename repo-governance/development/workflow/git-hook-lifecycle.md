@@ -1,11 +1,11 @@
 ---
-description: Registry-backed lifecycle for the three Husky hook shims and their CI relationship
+description: Registry-backed lifecycle for the three Husky gate shims, the two adapter-generation hooks, and CI
 when_to_use: Use when a Husky hook is failing, when adding or changing a pre-commit/pre-push/commit-msg gate, or when you need to know how local hooks relate to CI checks.
 ---
 
 # Git Hook Lifecycle
 
-The three Husky files are thin shims. The gate registry in
+Three of the Husky files are thin gate shims. The gate registry in
 [`repo-config.yml`](../../../repo-config.yml) is the normative source for their commands, scope, order, and CI
 relationship. Do not copy a command list into a hook or this document.
 
@@ -30,9 +30,13 @@ block was retired on 2026-09-19.
 | Before push    | `.husky/pre-push`   | `./rhino gate run --surface pre-push --push-updates-stdin`  |
 
 Each shim runs its one command inside a `./hippo run` boundary. The shims hold no checks: every check is an ordinary
-registry entry. Each local surface holds only the entries its allowed list names (`pre-commit`: `format-staged`;
-`commit-msg`: `commit-message`; `pre-push`: `public-safety-range`), and every other entry runs at the `pull-request`
-surface.
+registry entry. Each local surface holds only the entries its allowed list names (`pre-commit`: `format-staged` and
+`tracked-paths`; `commit-msg`: `commit-message`; `pre-push`: `public-safety-range`), and every other entry runs at the
+`pull-request` surface.
+
+`.husky/post-merge` and `.husky/post-checkout` run no gate and never fail: they regenerate this machine's agent
+adapters, per
+[Adapter Generation Hooks](../../conventions/structure/multi-harness-binding/adapter-generation-hooks.md).
 
 The dispatcher runs each declared gate in registry order and stops at the first failure. A hook failure aborts its
 Git operation; fix the reported gate and retry.
@@ -72,7 +76,8 @@ would change. CI never commits formatter fixes.
 
 ## CI relationship
 
-Pre-commit runs only the staged formatter, and pre-push runs only the leak scan over the pushed range. The
+Pre-commit runs only the staged formatter and the staged-path guard, and pre-push runs only the leak scan over the
+pushed range. The
 `pr-quality-gate.yml` workflow, on every pull request, runs the `pull-request` surface in its `Repository policy`
 job through `./rhino gate run --surface pull-request --base <sha> --head <sha>`, and runs affected `typecheck`,
 `lint`, and `test:quick` in its language-detected jobs. Neither a hook nor the PR gate may invoke Integration or E2E

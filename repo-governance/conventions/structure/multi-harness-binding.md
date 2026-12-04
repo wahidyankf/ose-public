@@ -35,6 +35,10 @@ mirror edit into canonical source is **human-reviewed** — the tool emits a dif
   config, or a recorded reason for its absence
 - [Divergence Triage (Rule 9)](./multi-harness-binding/divergence-triage.md) — generation stays
   one-way, divergence is detected by content, and promotion is a reviewed patch
+- [Machine-Local Agent Adapters](./multi-harness-binding/machine-local-adapters.md) — which adapter families each
+  machine generates and ignores, and what must tolerate their absence
+- [Adapter Generation Hooks](./multi-harness-binding/adapter-generation-hooks.md) — when generation runs by itself and
+  why it never blocks
 - [Examples](./multi-harness-binding/examples.md) — worked PASS/FAIL scenarios for each rule
 - [Platform Binding Examples](./multi-harness-binding/platform-binding-examples.md) — the
   concrete per-harness file names and tier assignments (vendor-specific content)

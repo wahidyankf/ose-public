@@ -14,8 +14,8 @@ when_to_use: Use when an agent or Skill change needs to propagate across the mul
 
 - `./rhino harness adapters generate` - Full sync, every generated-tier harness, in one declared
   transaction
-- `./rhino harness adapters validate` - every generated-tier binding including `.codex/`; no
-  lifecycle gate runs it, so run it after any binding change
+- `./rhino harness adapters validate` - every generated-tier binding including `.codex/`; the `harness-adapters`
+  pull-request gate runs it
 
 Neither command has an npm script wrapper.
 
@@ -24,8 +24,8 @@ Neither command has an npm script wrapper.
 - **`.opencode/agents/`**: canonical Markdown/YAML → Markdown/YAML permission object plus model
   mapping
 - **`.codex/agents/`**: canonical metadata/body → TOML `name`, `description`, and
-  `developer_instructions`; tool/model frontmatter is omitted; the `[agents.<name>]` tables in
-  `.codex/config.toml` that register those files are hand-maintained
+  `developer_instructions`; tool/model frontmatter is omitted; Codex loads each file without a
+  `.codex/config.toml` entry
 - **Agent skills**: one harness reads `.agents/skills/` natively; the other gets non-vendored
   real-file byte-copy mirrors under `.agents/skills/`; vendored plugin subtrees are preserved
 - **Validation**: three generated sets now, not two — `.opencode/agents/`, `.codex/agents/`, and non-vendored mirrors under `.agents/skills/`.

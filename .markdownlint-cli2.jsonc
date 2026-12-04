@@ -32,6 +32,13 @@
     ".memsearch/**",
     // Command Code personal learning data
     ".commandcode/taste/**",
+    // Machine-local agent adapters: generated on each machine and ignored by Git
+    ".claude/agents/**",
+    ".codex/agents/**",
+    ".opencode/agents/**",
+    ".commandcode/agents/**",
+    ".agents/agents/**",
+    ".pi/agents/**",
     // PDF verbatim conversions — prose at 4-space indent (MD046) due to PDF layout faithfully reproduced
     "docs/reference/security/frameworks/nist-sp-800-53-rev5.md",
     // Archived content — internal links may be stale; do not validate

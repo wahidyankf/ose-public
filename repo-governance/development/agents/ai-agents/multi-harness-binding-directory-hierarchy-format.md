@@ -25,7 +25,7 @@ generator changes only paths or delimited regions declared as generated.
 │   └── opencode.json       # vendored configuration
 ├── .codex/                 # Mixed-ownership Codex root
 │   ├── agents/             # generated TOML agents
-│   └── config.toml         # vendored file; agent tables hand-maintained
+│   └── config.toml         # vendored file
 └── .agents/                # Canonical cross-harness root
     ├── agents/             # canonical agents, flat, one file per agent
     └── skills/             # canonical skills plus declared vendored plugin subtrees
@@ -41,7 +41,8 @@ overrides a generated parent. Vendored configuration and plugin paths are mainta
 
 1. Edit an agent in `agents/` or a skill in `.agents/skills/`.
 2. Run `./rhino harness adapters generate`, then `./rhino harness adapters validate`.
-3. Commit every changed generated mirror in the same commit as its source.
+3. Commit every changed tracked mirror in the same commit as its source. Agent routes are
+   [machine-local](../../../conventions/structure/multi-harness-binding/machine-local-adapters.md) and never committed.
 4. Edit a vendored path directly only when `repo-config.yml` classifies that exact path or a
    more-specific ancestor as vendored.
 

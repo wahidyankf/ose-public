@@ -7,8 +7,10 @@ Each Husky hook runs one surface of the `repo-config.yml` gate registry through
 
 **Pre-commit Hook**:
 
-1. **Format staged files**: The `format-staged` gate runs Prettier and each language's formatter on
-   staged files and stages the result. It runs no other check; linting and validation run on the
+1. **Guard staged paths**: The `tracked-paths` gate refuses a secret, machine-local file, or generated
+   agent adapter by its path.
+2. **Format staged files**: The `format-staged` gate runs Prettier and each language's formatter on
+   staged files and stages the result. The hook runs no other check; linting and validation run on the
    pull-request surface.
 
 **Commit-msg Hook**:

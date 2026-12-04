@@ -204,9 +204,10 @@ gate_inventory="$temporary_root/gates.json"
 node -e '
 const inventory = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 const surfaceGates = (name) => inventory.surfaces?.find((candidate) => candidate.surface === name)?.gates;
-// C6: each local hook holds exactly the entry its allowed list names, and every other check runs at pull-request.
+// C6: each local hook holds exactly the entries its allowed list names, in declaration order, and every other check
+// runs at pull-request.
 const localSurfaces = {
-  "pre-commit": ["format-staged"],
+  "pre-commit": ["tracked-paths", "format-staged"],
   "commit-msg": ["commit-message"],
   "pre-push": ["public-safety-range"]
 };

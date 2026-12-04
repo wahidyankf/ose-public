@@ -41,10 +41,10 @@ The `harness-adapters` gate runs this check on the pull-request surface.
 ## Partial ownership
 
 A file may be **vendored with a delimited region** an emitter owns; no path here has that shape
-today. `.codex/config.toml` is wholly vendored: its `mcp_servers`, `features`, and
-`[agents.<name>]` tables are maintained by hand, and each agent table names only an agent file the
-emitter generates under `.codex/agents/`, updated in the same change that alters that set.
-Half-ownership, where it exists, is stated explicitly, never left implicit.
+today. `.codex/config.toml` is wholly vendored: its `mcp_servers`, `features`, and `[agents.<name>]` tables are
+maintained by hand. No table registers a generated agent file, because those files are
+[machine-local](./machine-local-adapters.md) and absent from a fresh clone. Half-ownership, where it exists, is stated
+explicitly, never left implicit.
 
 ## Related
 

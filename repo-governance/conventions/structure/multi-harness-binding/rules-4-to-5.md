@@ -22,13 +22,13 @@ and is re-run whenever `AGENTS.md` changes.
 A deterministic, agent-free CLI check, `./rhino harness adapters validate`, runs as the
 `harness-adapters` gate on the pull-request surface. It performs two assertions:
 
-1. **Byte-equality**: for each generated binding file, re-derive it from `AGENTS.md` in memory and
-   assert it matches the committed file exactly (a sync no-op, analogous to the existing agent-sync
-   validator).
+1. **Byte-equality**: for each committed generated binding file, re-derive it in memory and assert it matches the
+   file exactly (a sync no-op). For the [machine-local](./machine-local-adapters.md) agent adapters it asserts instead
+   that none is tracked and that the local-file examples are valid.
 2. **Catalog completeness**: assert every binding directory present on disk has a row in
    `docs/reference/platform-bindings.md`.
 
-The check exits non-zero on any mismatch, blocking the commit and the pull request until the
+The check exits non-zero on any mismatch, blocking the pull request until the
 generator is re-run or the stale directory is removed.
 
 **Important distinction**: this guard catches _internal_ drift (a committed binding falling out of

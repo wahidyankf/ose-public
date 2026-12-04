@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+# Regenerate this machine's agent adapters after a branch checkout, not a file checkout. The script never fails its
+# caller.
+if [ "${3:-0}" = "1" ]; then
+	bash scripts/generate-local-adapters.sh
+fi

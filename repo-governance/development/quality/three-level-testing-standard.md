@@ -34,8 +34,8 @@ second testing contract. In particular:
 - `test:quick` runs typecheck, lint, Unit tests, BDD Unit bindings, and `test:behaviour:coverage`;
 - `test:integration` runs in the pull-request gate for affected projects, and `test:e2e` runs on a schedule or on
   `main`, never per pull request; and
-- no git hook runs a test, a lint, or a document check: pre-commit formats staged files, commit-msg lints the
-  message, and pre-push runs the leak scan.
+- no git hook runs a test, a lint, or a document check: pre-commit formats staged files and refuses forbidden paths,
+  commit-msg lints the message, and pre-push runs the leak scan.
 
 Use the [coverage, exemption, and execution contract](../behaviour-driven-development/coverage-exemptions-and-execution.md)
 for the canonical higher-layer exemption syntax and runtime-surface rules.

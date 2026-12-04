@@ -108,13 +108,14 @@ Locally, each hook runs its gates in registry order and stops at the first failu
 
 ### Stage 1: pre-commit
 
-`.husky/pre-commit` runs `./rhino gate run --surface pre-commit`: the one declared gate.
+`.husky/pre-commit` runs `./rhino gate run --surface pre-commit`: the two declared gates.
 
 | #   | Gate            | Scope              | What it does                                                                                        |
 | --- | --------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
-| 1   | `format-staged` | affected file-type | Formats staged files by extension and applies the formatted bytes to the index (a `mutation` gate). |
+| 1   | `tracked-paths` | Git index paths    | Refuses a secret, machine-local file, or generated agent adapter by its path; reads no content.     |
+| 2   | `format-staged` | affected file-type | Formats staged files by extension and applies the formatted bytes to the index (a `mutation` gate). |
 
-Pre-commit is the fast stage. It runs no check and no `test:quick`. The public-safety tree screen, the configuration,
+Pre-commit is the fast stage. Its only check is the staged-path guard, and it runs no `test:quick`. The public-safety tree screen, the configuration,
 harness, vendor, quality-gate, and environment checks, the Markdown and governance validators, the emoji convention,
 and the tool linters all run on the pull-request surface. Per-project `typecheck`, `lint`, and `test:quick` run in the
 PR workflow's language jobs, never in a hook.

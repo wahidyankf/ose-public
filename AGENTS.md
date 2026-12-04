@@ -121,7 +121,20 @@ regenerate and validate every generated route with the pinned Rhino adapter comm
 hand. Dispatch every create, modify, update, or delete of code or declarative configuration to the fitting
 `swe-*` agent (exceptions in [SWE Delegation](./repo-governance/development/agents/swe-delegation.md)).
 
+Agent routes are
+[machine-local](./repo-governance/conventions/structure/multi-harness-binding/machine-local-adapters.md): each machine
+generates its own and none is committed. A person's models go in the ignored override, per
+[Local Configuration](./repo-governance/conventions/structure/local-configuration.md).
+
 **See**: [ai-agents.md](./repo-governance/development/agents/ai-agents.md)
+
+## Local Agent Context
+
+Before a task touches another repository, folder, or machine, run `./rhino context list`; never guess a path or host,
+and never commit or quote what the local files hold.
+
+**See**: [local-agent-context.md](./repo-governance/conventions/structure/local-agent-context.md),
+[value-homes.md](./repo-governance/conventions/structure/value-homes.md)
 
 ## Plans & Temporary Files
 

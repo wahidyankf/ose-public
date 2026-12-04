@@ -58,7 +58,7 @@ and the runtime uncalled-scenario check fail against each other.
 
 ## Execution Surfaces
 
-Pre-commit runs staged formatting only, and pre-push runs only the leak scan. Affected `test:quick` and
+Pre-commit runs staged formatting and the staged-path guard only, and pre-push runs only the leak scan. Affected `test:quick` and
 `test:integration` targets run in the PR quality gate. The PR quality gate may use explicitly bounded
 project parallelism suitable for their shard, while each project's quick target preserves its ordered
 composition. Neither hook runs Integration or E2E runtime, and no pull request runs E2E runtime. During

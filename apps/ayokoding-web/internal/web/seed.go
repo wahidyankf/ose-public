@@ -91,10 +91,10 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 			},
 			[]string{"broken-manifest.json"},
 		),
-		Benchmark: mustSharedBenchmark(),
+		Benchmark: sharedBenchmark(shareddata.Benchmark),
 		Redirects: fixtureRedirects(fixture),
 	}
-	calculatorDataset, calculatorMatrix := mustSharedCalculator()
+	calculatorDataset, calculatorMatrix := sharedCalculator(shareddata.CostOfLiving, shareddata.Fx)
 	deps.Calculator = calculatorDataset
 	deps.Matrix = calculatorMatrix
 	deps.Index = search.Build(canned.Searchable(), courseTitles(deps.Paths))
@@ -145,13 +145,13 @@ func explicitRoot(sources Sources, variable string) string {
 	return strings.TrimSpace(value)
 }
 
-// mustSharedBenchmark loads the shared benchmark dataset from the embedded
-// copy the build:assets target vendors from libs/ayokoding-data. A load
-// failure falls back to an empty dataset (rendered as the intentional
-// empty state) with a sanitized stderr note; it never serves fixture
-// values as real results and never crashes the listener.
-func mustSharedBenchmark() *benchmark.Dataset {
-	raw, err := shareddata.Benchmark()
+// sharedBenchmark loads the shared benchmark dataset from the embedded copy
+// that read returns; the build:assets target vendors that copy from
+// libs/ayokoding-data. A load failure falls back to an empty dataset (rendered
+// as the intentional empty state) with a sanitized stderr note; it never serves
+// fixture values as real results and never crashes the listener.
+func sharedBenchmark(read func() ([]byte, error)) *benchmark.Dataset {
+	raw, err := read()
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: embedded benchmark data unreadable: %v\n", err)
 		return &benchmark.Dataset{}
@@ -164,11 +164,12 @@ func mustSharedBenchmark() *benchmark.Dataset {
 	return dataset
 }
 
-// mustSharedCalculator loads the shared cost-of-living dataset, FX snapshot,
-// and role matrix from the embedded copies with the same fail-open contract.
-func mustSharedCalculator() (calculator.Dataset, calculator.RoleMatrix) {
-	costRaw, costErr := shareddata.CostOfLiving()
-	fxRaw, fxErr := shareddata.Fx()
+// sharedCalculator loads the shared cost-of-living dataset, FX snapshot, and
+// role matrix from the embedded copies that readCost and readFx return, with
+// the same fail-open contract as sharedBenchmark.
+func sharedCalculator(readCost, readFx func() ([]byte, error)) (calculator.Dataset, calculator.RoleMatrix) {
+	costRaw, costErr := readCost()
+	fxRaw, fxErr := readFx()
 	if costErr != nil || fxErr != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: embedded calculator data unreadable: %v %v\n", costErr, fxErr)
 		return calculator.Dataset{}, calculator.RoleMatrix{}

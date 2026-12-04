@@ -214,11 +214,15 @@ func (s *Server) handleVendor(writer http.ResponseWriter, request *http.Request)
 	_, _ = writer.Write(body)
 }
 
+// faviconAsset is the embedded path of the site icon. It is a variable so a
+// test can point it at a missing file and prove the handler answers a 500.
+var faviconAsset = "assets/favicon.svg"
+
 // handleFavicon serves the site icon so clean page loads stay console-error
 // free. No locale or content negotiation applies; the icon is identical for
 // every page.
 func (s *Server) handleFavicon(writer http.ResponseWriter, request *http.Request) {
-	body, err := staticAssets.ReadFile("assets/favicon.svg")
+	body, err := staticAssets.ReadFile(faviconAsset)
 	if err != nil {
 		s.serverError(writer)
 		return

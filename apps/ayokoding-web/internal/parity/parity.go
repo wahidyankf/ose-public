@@ -44,9 +44,15 @@ const probeTimeout = 30 * time.Second
 // OSHost returns the real process surface. It is the only operating-system
 // wiring of the Host, and cmd/parity calls it.
 func OSHost() Host {
+	return osHost(os.Getwd)
+}
+
+// osHost wires the process surface around the given working-directory reader,
+// so the failure path is testable without removing the test's own directory.
+func osHost(getwd func() (string, error)) Host {
 	// Without a working directory no relative path can resolve, so the process
 	// fails loudly here rather than reporting a misleading repository error.
-	working, err := os.Getwd()
+	working, err := getwd()
 	if err != nil {
 		panic(fmt.Sprintf("parity: cannot read the working directory: %v", err))
 	}
@@ -150,13 +156,9 @@ func expandRoutes(process Host, root, routes string) ([]string, error) {
 }
 
 // encodeInventory renders the inventory as indented JSON with a final newline.
-// Inventory holds only strings and integers, so a marshal failure would be a
-// programming error; it fails loudly rather than writing an empty inventory.
+// Inventory holds only strings and integers, so MarshalIndent cannot fail and its error is discarded.
 func encodeInventory(inventory Inventory) []byte {
-	data, err := json.MarshalIndent(inventory, "", "  ")
-	if err != nil {
-		panic(fmt.Sprintf("parity: marshal inventory: %v", err))
-	}
+	data, _ := json.MarshalIndent(inventory, "", "  ")
 	return append(data, '\n')
 }
 

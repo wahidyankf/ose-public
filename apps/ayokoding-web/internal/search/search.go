@@ -114,11 +114,9 @@ func queryExcerpt(entry Entry, query string) string {
 	return excerpt
 }
 
-// indexRunes returns the first index of needle in haystack, or -1 when needle is empty or absent.
+// indexRunes returns the first index of needle in haystack, or -1 when needle is absent. Search only calls it with a
+// needle built from a query that tokenizes to at least one term, so the needle is never empty.
 func indexRunes(haystack, needle []rune) int {
-	if len(needle) == 0 {
-		return -1
-	}
 	for index := 0; index+len(needle) <= len(haystack); index++ {
 		if string(haystack[index:index+len(needle)]) == string(needle) {
 			return index

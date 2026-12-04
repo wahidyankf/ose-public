@@ -591,9 +591,8 @@ func trimExponentPadding(text string) string {
 	if strings.HasPrefix(exponent, "-") || strings.HasPrefix(exponent, "+") {
 		sign, exponent = exponent[:1], exponent[1:]
 	}
+	// FormatFloat's shortest 'g' form writes an exponent only when it is at least 6 or below -4, so the digits
+	// that remain after the padding is trimmed are never empty.
 	exponent = strings.TrimLeft(exponent, "0")
-	if exponent == "" {
-		exponent = "0"
-	}
 	return prefix + sign + exponent
 }

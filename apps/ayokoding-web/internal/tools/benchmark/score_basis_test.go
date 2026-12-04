@@ -131,3 +131,16 @@ func tierSectionNamed(t *testing.T, fragment benchmark.Fragment, tier string) be
 	t.Fatalf("tier section %q is missing from the fragment", tier)
 	return benchmark.TierSection{}
 }
+
+// TestScoreBasisTierSectionsHonourTheTierFilter proves a tier filter under a score basis keeps only the chosen tier's
+// section, so the filter means that tier on the chosen benchmark.
+func TestScoreBasisTierSectionsHonourTheTierFilter(t *testing.T) {
+	dataset := fixtureDataset(t,
+		fixtureModel("fast-b1", scoresFor("fast")),
+		fixtureModel("ultra-b1", scoresFor("ultra")),
+	)
+	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1", Tier: "fast"}, "en")
+	if len(fragment.Tiers) != 1 || fragment.Tiers[0].Tier != "fast" {
+		t.Fatalf("tier sections = %+v, want only the fast section", fragment.Tiers)
+	}
+}

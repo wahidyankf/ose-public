@@ -108,32 +108,37 @@ func activeRank(tier string) int {
 	return ConsensusRank(tier)
 }
 
-// buildBenchmarkTable lists every shown model with its tier on the chosen
-// benchmark: highest tier first, then agreeing and considered counts, then id.
-func buildBenchmarkTable(dataset *Dataset, shown []Model, benchmark, locale string) []ModelRowView {
-	type entry struct {
-		scored ScoredModel
-		tier   string
+// tableEntry is one model of the benchmark table with its tier on the chosen benchmark.
+type tableEntry struct {
+	scored ScoredModel
+	tier   string
+}
+
+// tableBefore orders the benchmark table's rows: highest tier first, then more agreeing and more considered
+// counts, then ascending model id.
+func tableBefore(a, b tableEntry) bool {
+	if ra, rb := activeRank(a.tier), activeRank(b.tier); ra != rb {
+		return ra > rb
 	}
+	if a.scored.Agreeing != b.scored.Agreeing {
+		return a.scored.Agreeing > b.scored.Agreeing
+	}
+	if a.scored.Considered != b.scored.Considered {
+		return a.scored.Considered > b.scored.Considered
+	}
+	return a.scored.Model.ID < b.scored.Model.ID
+}
+
+// buildBenchmarkTable lists every shown model with its tier on the chosen
+// benchmark, in the order tableBefore sets.
+func buildBenchmarkTable(dataset *Dataset, shown []Model, benchmark, locale string) []ModelRowView {
 	scored := ScoreModels(shown, dataset)
-	entries := make([]entry, 0, len(scored))
+	entries := make([]tableEntry, 0, len(scored))
 	for index := range scored {
 		model := scored[index].Model
-		entries = append(entries, entry{scored: scored[index], tier: dataset.BenchmarkTier(&model, benchmark)})
+		entries = append(entries, tableEntry{scored: scored[index], tier: dataset.BenchmarkTier(&model, benchmark)})
 	}
-	sort.SliceStable(entries, func(i, j int) bool {
-		a, b := entries[i], entries[j]
-		if ra, rb := activeRank(a.tier), activeRank(b.tier); ra != rb {
-			return ra > rb
-		}
-		if a.scored.Agreeing != b.scored.Agreeing {
-			return a.scored.Agreeing > b.scored.Agreeing
-		}
-		if a.scored.Considered != b.scored.Considered {
-			return a.scored.Considered > b.scored.Considered
-		}
-		return a.scored.Model.ID < b.scored.Model.ID
-	})
+	sort.SliceStable(entries, func(i, j int) bool { return tableBefore(entries[i], entries[j]) })
 	rows := make([]ModelRowView, 0, len(entries))
 	for index := range entries {
 		rows = append(rows, modelRow(dataset, &entries[index].scored.Model, entries[index].tier, locale))

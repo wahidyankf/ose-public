@@ -260,3 +260,19 @@ func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
 		}
 	}
 }
+
+// TestMethodologyLeavesOutABenchmarkWithNoAnchorScore proves a benchmark whose tiers have no anchor score is left out
+// of the methodology's anchor list, while the anchored benchmarks stay in it.
+func TestMethodologyLeavesOutABenchmarkWithNoAnchorScore(t *testing.T) {
+	dataset := loadDataset(t)
+	dataset.Config.Specs = append(dataset.Config.Specs, benchmark.BenchSpec{ID: "unanchored", Name: "Unanchored"})
+	page := benchmark.BuildPage(dataset, url.Values{}, "en")
+	if len(page.Method.Anchors) == 0 {
+		t.Fatal("the anchored benchmarks must stay in the methodology")
+	}
+	for _, anchor := range page.Method.Anchors {
+		if anchor.Name == "Unanchored" {
+			t.Fatalf("methodology lists a benchmark with no anchor score: %+v", anchor)
+		}
+	}
+}

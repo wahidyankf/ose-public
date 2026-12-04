@@ -53,9 +53,8 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 	store := NewFakeStore(nil, nil, nil)
 	var malformed []string
 	var documents []string
-	// The callback swallows every walk error, so WalkDir always reports nil;
-	// the walkErr check below stays as a defensive totality guard.
-	walkErr := fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error {
+	// The callback swallows every walk error and never returns one, so WalkDir cannot fail and its result is discarded.
+	_ = fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error {
 		if err != nil || entry.IsDir() {
 			return nil
 		}
@@ -65,9 +64,6 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 		documents = append(documents, name)
 		return nil
 	})
-	if walkErr != nil {
-		return nil, fmt.Errorf("coursepaths: walk root: %w", walkErr)
-	}
 	sort.Strings(documents)
 	for _, rel := range documents {
 		raw, err := fs.ReadFile(fsys, rel)

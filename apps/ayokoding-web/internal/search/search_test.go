@@ -115,3 +115,15 @@ func TestSearchPunctuationOnlyClears(t *testing.T) {
 		t.Fatalf("punctuation-only query must clear, got %+v", results)
 	}
 }
+
+// TestSearchKeepsTheStoredExcerptOfAnEntryWithoutBody proves an entry with no body text keeps its own excerpt, since
+// there is no body for the query's match window to read.
+func TestSearchKeepsTheStoredExcerptOfAnEntryWithoutBody(t *testing.T) {
+	index := search.NewIndex([]search.Entry{
+		{Title: "Hello World", Excerpt: "stored summary", URL: "/en/learn/hello", Locale: "en", Kind: "lesson"},
+	})
+	results := index.Search("hello", "en", 20)
+	if len(results) != 1 || results[0].Excerpt != "stored summary" {
+		t.Fatalf("results = %+v, want the stored excerpt", results)
+	}
+}

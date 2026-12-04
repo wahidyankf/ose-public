@@ -30,6 +30,11 @@ func TestEntryPathReadsLikeTheOldDialog(t *testing.T) {
 			entry: search.Entry{Locale: "en", URL: "/en"},
 			want:  "",
 		},
+		{
+			name:  "single-segment page has no section path",
+			entry: search.Entry{Locale: "en", URL: "/en/about"},
+			want:  "",
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

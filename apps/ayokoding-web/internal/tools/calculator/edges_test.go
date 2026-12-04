@@ -705,3 +705,42 @@ func TestCalculatorCodecRemainingBranches(t *testing.T) {
 		t.Fatalf("unknown currency savings = %v, want 0", got)
 	}
 }
+
+// TestResolveFragmentBaselineWithoutCitiesDisengages proves a reference-role baseline with no city to resolve, because
+// the dataset has none, disengages instead of pricing against an empty city.
+func TestResolveFragmentBaselineWithoutCitiesDisengages(t *testing.T) {
+	_, matrix := loadData(t)
+	reference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
+	if _, ready := calculator.ResolveFragmentBaseline(reference, calculator.Dataset{}, matrix); ready {
+		t.Fatal("a reference-role baseline with no city to resolve must disengage")
+	}
+}
+
+// TestSalaryBaselineNeedsAPositiveGross proves a salary baseline with no gross pay engages nothing.
+func TestSalaryBaselineNeedsAPositiveGross(t *testing.T) {
+	dataset, matrix := loadData(t)
+	unpaid := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{
+		BaselineSource: "my_salary", MyGrossMonthly: 0, MySalaryCityID: "jakarta",
+	}}
+	if _, ready := calculator.ResolveFragmentBaseline(unpaid, dataset, matrix); ready {
+		t.Fatal("a salary baseline with no positive gross must disengage")
+	}
+}
+
+// TestBaselineRejectsACityWhoseCountryIsUnknown proves the salary and reference-role baselines refuse a city whose
+// country is missing from the dataset rather than pricing it.
+func TestBaselineRejectsACityWhoseCountryIsUnknown(t *testing.T) {
+	dataset, matrix := loadData(t)
+	findCity(t, dataset, "jakarta").CountryID = "nowhere"
+	household := defaultHousehold()
+	if _, err := calculator.ResolveBaselineUSD(calculator.BaselineMySalary, calculator.BaselineInput{
+		CityID: "jakarta", GrossMonthlyUSD: 5000,
+	}, household, "public", "center", dataset, matrix); err == nil {
+		t.Fatal("a salary baseline in a city with no known country must fail")
+	}
+	if _, err := calculator.ResolveBaselineUSD(calculator.BaselineReferenceRole, calculator.BaselineInput{
+		CityID: "jakarta", Role: "software-engineer",
+	}, household, "public", "center", dataset, matrix); err == nil {
+		t.Fatal("a reference baseline in a city with no known country must fail")
+	}
+}

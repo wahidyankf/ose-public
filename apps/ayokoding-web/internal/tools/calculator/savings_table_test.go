@@ -122,3 +122,17 @@ func parseUSD(t *testing.T, raw string) float64 {
 	}
 	return value
 }
+
+// TestAscendingSavingsSortReversesTheRows proves the ascending order lists the savings rows in the reverse of the
+// descending order, and records the direction it shows.
+func TestAscendingSavingsSortReversesTheRows(t *testing.T) {
+	table := calculator.SavingsTable{Rows: []calculator.SavingsRowView{{CityID: "a"}, {CityID: "b"}, {CityID: "c"}}}
+	calculator.ApplySavingsSort(&table, true)
+	var got []string
+	for _, row := range table.Rows {
+		got = append(got, row.CityID)
+	}
+	if !table.Ascending || len(got) != 3 || got[0] != "c" || got[1] != "b" || got[2] != "a" {
+		t.Fatalf("ascending rows = %v (ascending %v), want c b a", got, table.Ascending)
+	}
+}

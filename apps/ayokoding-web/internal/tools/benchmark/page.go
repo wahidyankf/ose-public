@@ -28,15 +28,24 @@ type PageView struct {
 
 // MethodologyView is the "How the score works" disclosure.
 type MethodologyView struct {
-	Heading     string
-	Intro       string
-	Benchmarks  []MethodBenchmark
-	Roster      string
-	NoAverage   string
-	Price       string
-	CostPerTask string
-	Caveat      string
-	Excluded    string
+	Heading        string
+	Intro          string
+	Benchmarks     []MethodBenchmark
+	Roster         string
+	Minimum        string
+	ScoreBasis     string
+	Consensus      string
+	Order          string
+	NoAverage      string
+	RawScores      string
+	Unranked       string
+	BenchmarkTiers string
+	AnchorsIntro   string
+	Anchors        []MethodAnchor
+	Price          string
+	CostPerTask    string
+	Caveat         string
+	Excluded       string
 }
 
 // MethodBenchmark is one benchmark of the methodology: its name, version,
@@ -47,6 +56,12 @@ type MethodBenchmark struct {
 	Description string
 	OrderIntro  string
 	OrderNames  string
+}
+
+// MethodAnchor is one line of the benchmark anchor list: a benchmark and its tier anchors with their scores.
+type MethodAnchor struct {
+	Name string
+	Text string
 }
 
 // SourcesView is the sources section: benchmark operators and price pages,
@@ -99,14 +114,22 @@ func BuildPage(dataset *Dataset, query url.Values, locale string) PageView {
 func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 	frontier, catalogs, inHouse := RosterScope(dataset, locale)
 	view := MethodologyView{
-		Heading:     Copy(locale, "aiBenchMethodHeading"),
-		Intro:       Copy(locale, "aiBenchMethodBenchmarksIntro"),
-		Roster:      Copy(locale, "aiBenchMethodRoster", "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
-		NoAverage:   Copy(locale, "aiBenchMethodNoAverage"),
-		Price:       Copy(locale, "aiBenchMethodPrice"),
-		CostPerTask: Copy(locale, "aiBenchMethodCostPerTask"),
-		Caveat:      Copy(locale, "aiBenchMethodCaveat"),
-		Excluded:    Copy(locale, "aiBenchMethodExcluded"),
+		Heading:        Copy(locale, "aiBenchMethodHeading"),
+		Intro:          Copy(locale, "aiBenchMethodBenchmarksIntro"),
+		Roster:         Copy(locale, "aiBenchMethodRoster", "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
+		Minimum:        Copy(locale, "aiBenchMethodMinimum", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
+		ScoreBasis:     Copy(locale, "aiBenchMethodScoreBasis", "consensus", Copy(locale, "aiBenchScoreBasisConsensus"), "options", strings.Join(scoreBasisNames(dataset), ", ")),
+		Consensus:      Copy(locale, "aiBenchMethodConsensus"),
+		Order:          Copy(locale, "aiBenchMethodConsensusOrder"),
+		NoAverage:      Copy(locale, "aiBenchMethodNoAverage"),
+		RawScores:      Copy(locale, "aiBenchMethodRawScores"),
+		Unranked:       Copy(locale, "aiBenchMethodUnranked"),
+		BenchmarkTiers: Copy(locale, "aiBenchMethodBenchmarkTiers"),
+		AnchorsIntro:   Copy(locale, "aiBenchMethodBenchmarkAnchorsIntro"),
+		Price:          Copy(locale, "aiBenchMethodPrice"),
+		CostPerTask:    Copy(locale, "aiBenchMethodCostPerTask"),
+		Caveat:         Copy(locale, "aiBenchMethodCaveat"),
+		Excluded:       Copy(locale, "aiBenchMethodExcluded"),
 	}
 	for _, spec := range dataset.Config.Specs {
 		names := make([]string, 0, len(spec.OperatorOrder))
@@ -121,7 +144,38 @@ func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 			OrderNames:  joinArrow(names),
 		})
 	}
+	view.Anchors = methodAnchors(dataset, locale)
 	return view
+}
+
+// methodAnchors lists each benchmark's tier anchors with their scores, in spec order, as the old list does; a benchmark with no anchor score is left out.
+func methodAnchors(dataset *Dataset, locale string) []MethodAnchor {
+	var lines []MethodAnchor
+	for _, spec := range dataset.Config.Specs {
+		anchors := benchmarkAnchors(dataset, spec.ID)
+		var parts []string
+		for _, tier := range dataset.Config.AnchoredTiers {
+			anchor := anchors[tier]
+			if anchor == nil {
+				continue
+			}
+			parts = append(parts, tierLabel(locale, tier)+" "+anchor.Model.Name+" ("+FormatPercent(anchor.Score, locale)+")")
+		}
+		if len(parts) == 0 {
+			continue
+		}
+		lines = append(lines, MethodAnchor{Name: spec.Name, Text: strings.Join(parts, " · ")})
+	}
+	return lines
+}
+
+// scoreBasisNames lists the benchmark names the score basis control offers, in spec order.
+func scoreBasisNames(dataset *Dataset) []string {
+	names := make([]string, 0, len(dataset.Config.Specs))
+	for _, spec := range dataset.Config.Specs {
+		names = append(names, spec.Name)
+	}
+	return names
 }
 
 // joinArrow joins operator short names in source order with arrows.

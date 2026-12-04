@@ -94,12 +94,12 @@ func TestBenchmarkFragmentRendersRowsOrEmpty(t *testing.T) {
 	if fragment.Encoded != "harness=cursor" {
 		t.Fatalf("fragment encoded = %q", fragment.Encoded)
 	}
-	previous := len(dataset.Config.Tiers)
+	previous := benchmark.ConsensusRank("ultra")
 	for _, row := range fragment.Rows {
-		if row.ID == "" || row.Name == "" || row.IndexText == "" || row.PriceText == "" {
+		if row.ID == "" || row.Name == "" || row.CountText == "" || row.PriceText == "" {
 			t.Fatalf("row %+v misses display text", row)
 		}
-		rank := benchmark.TierRank(row.Tier, dataset.Config.Tiers)
+		rank := benchmark.ConsensusRank(row.Tier)
 		if rank > previous {
 			t.Fatalf("rows leave tier order at %+v", row)
 		}

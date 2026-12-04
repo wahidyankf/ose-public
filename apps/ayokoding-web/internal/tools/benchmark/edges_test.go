@@ -8,31 +8,31 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
-func TestComputeTierGroupsCoversRosterInTierOrder(t *testing.T) {
+func TestComputeTierGroupsCoversRosterInConsensusOrder(t *testing.T) {
 	dataset := loadDataset(t)
 	groups := benchmark.ComputeTierGroups(dataset.Models, dataset)
 	total := 0
-	for _, tier := range []string{"ultra", "planning", "execution", "fast", "insufficient"} {
+	for _, tier := range []string{"ultra", "planning", "execution", "fast", "no-consensus", "insufficient"} {
 		group, ok := groups[tier]
 		if !ok {
-			t.Fatalf("tier group %q is missing", tier)
+			t.Fatalf("consensus group %q is missing", tier)
 		}
 		total += len(group)
-		for index := 1; index < len(group); index++ {
-			previous, current := group[index-1].Index, group[index].Index
-			if previous == nil && current != nil {
-				t.Fatalf("tier %q orders an unrated model before a rated one", tier)
+		for index := range group {
+			if group[index].Tier != tier {
+				t.Fatalf("group %q holds a %q model", tier, group[index].Tier)
 			}
-			if previous != nil && current != nil && *previous < *current {
-				t.Fatalf("tier %q is not index-descending", tier)
+			if index == 0 {
+				continue
+			}
+			previous, current := group[index-1], group[index]
+			if previous.Agreeing < current.Agreeing {
+				t.Fatalf("group %q is not agreement-descending at %q", tier, current.Model.ID)
 			}
 		}
 	}
 	if total != len(dataset.Models) {
-		t.Fatalf("tier groups hold %d models, want %d", total, len(dataset.Models))
-	}
-	if len(groups["ultra"]) != 1 {
-		t.Fatalf("ultra group = %d, want the shared filter count 1", len(groups["ultra"]))
+		t.Fatalf("consensus groups hold %d models, want %d", total, len(dataset.Models))
 	}
 }
 
@@ -76,17 +76,11 @@ func TestScoreEdgesReturnUndefined(t *testing.T) {
 	if dataset.ScoredFigure(thin, "deep-swe") != nil {
 		t.Fatal("thin model must have no scored figure")
 	}
-	if _, ok := dataset.ScoreOver(thin, []string{"deep-swe"}); ok {
-		t.Fatal("thin model must have no score over deep-swe")
+	if got := dataset.BenchmarkTier(thin, "deep-swe"); got != "unranked" {
+		t.Fatalf("thin model tier on deep-swe = %q, want unranked", got)
 	}
-	if _, ok := dataset.ScoreOver(thin, nil); ok {
-		t.Fatal("empty benchmark list must not score")
-	}
-	if _, ok := dataset.CompositeIndex(thin); ok {
-		t.Fatal("thin model must have no composite index")
-	}
-	if got := dataset.AssignTier(thin); got != "insufficient" {
-		t.Fatalf("thin model tier = %q, want insufficient", got)
+	if got := dataset.ConsensusOf(thin); got.Tier != "insufficient" || got.Agreeing != 0 {
+		t.Fatalf("thin model consensus = %+v, want insufficient with no count", got)
 	}
 	if _, ok := benchmark.BlendedPrice(nil, 3, 1); ok {
 		t.Fatal("missing price must not blend")
@@ -255,8 +249,12 @@ func syntheticDataset(t *testing.T, anchors map[string]string, nearestCount int)
 				{"id": "terminal-bench", "name": "Terminal", "version": "1.1", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
 				{"id": "swe-atlas-qna", "name": "Atlas", "version": "QnA", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
 			},
-			"minScoredBenchmarks": 2, "compositeIndexMax": 100,
-			"tierAnchors":         anchors,
+			"minScoredBenchmarks": 2,
+			"benchmarkTierAnchors": map[string]map[string]string{
+				"deep-swe":       anchors,
+				"terminal-bench": anchors,
+				"swe-atlas-qna":  anchors,
+			},
 			"anchoredTiers":       []string{"ultra", "planning", "execution"},
 			"tiers":               []string{"ultra", "planning", "execution", "fast", "insufficient"},
 			"frontierVendors":     []string{"Anthropic"},
@@ -279,7 +277,7 @@ func syntheticDataset(t *testing.T, anchors map[string]string, nearestCount int)
 	return dataset
 }
 
-func TestSubstitutesNearestOrdersByIndexPriceAndID(t *testing.T) {
+func TestSubstitutesNearestOrdersByConsensusThenID(t *testing.T) {
 	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
 	var target benchmark.Model
 	for _, model := range dataset.Models {
@@ -295,7 +293,7 @@ func TestSubstitutesNearestOrdersByIndexPriceAndID(t *testing.T) {
 		t.Fatalf("nearest = %d models, want the cap of 2", len(result.Models))
 	}
 	if result.Models[0].Model.ID != "mid0" || result.Models[1].Model.ID != "mid1" {
-		t.Fatalf("nearest order = %q,%q, want the id tiebreak after equal prices",
+		t.Fatalf("nearest order = %q,%q, want the id tiebreak after equal consensus",
 			result.Models[0].Model.ID, result.Models[1].Model.ID)
 	}
 	uncapped := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 4)
@@ -319,8 +317,8 @@ func TestMissingAnchorKeyFallsThroughTiers(t *testing.T) {
 			target = model
 		}
 	}
-	if got := dataset.AssignTier(&target); got != "planning" {
-		t.Fatalf("tier with missing ultra anchor key = %q, want planning", got)
+	if got := dataset.ConsensusOf(&target); got.Tier != "planning" || got.Agreeing != 2 {
+		t.Fatalf("consensus with missing ultra anchor key = %+v, want planning 2 of 2", got)
 	}
 }
 
@@ -332,30 +330,8 @@ func TestMissingAnchorFallsThroughTiers(t *testing.T) {
 			target = model
 		}
 	}
-	if got := dataset.AssignTier(&target); got != "planning" {
-		t.Fatalf("tier with missing ultra anchor = %q, want planning", got)
-	}
-}
-
-func TestCompareDescCoversEveryOrdering(t *testing.T) {
-	one, another, two := 1.0, 1.0, 2.0
-	if got := benchmark.CompareDesc(nil, nil); got != 0 {
-		t.Fatalf("nil,nil = %d", got)
-	}
-	if got := benchmark.CompareDesc(nil, &one); got != 1 {
-		t.Fatalf("nil,rated = %d", got)
-	}
-	if got := benchmark.CompareDesc(&one, nil); got != -1 {
-		t.Fatalf("rated,nil = %d", got)
-	}
-	if got := benchmark.CompareDesc(&one, &another); got != 0 {
-		t.Fatalf("equal = %d", got)
-	}
-	if got := benchmark.CompareDesc(&two, &one); got != -1 {
-		t.Fatalf("higher first = %d", got)
-	}
-	if got := benchmark.CompareDesc(&one, &two); got != 1 {
-		t.Fatalf("lower first = %d", got)
+	if got := dataset.ConsensusOf(&target); got.Tier != "planning" || got.Agreeing != 2 {
+		t.Fatalf("consensus with missing ultra anchor = %+v, want planning 2 of 2", got)
 	}
 }
 
@@ -381,14 +357,14 @@ func TestFrontierModelsBreakDisplayTies(t *testing.T) {
 	}
 }
 
-func TestScoreOverRejectsUnknownBenchmark(t *testing.T) {
+func TestBenchmarkTierRejectsUnknownBenchmark(t *testing.T) {
 	dataset := loadDataset(t)
 	model := modelByID(t, dataset, "claude-opus-5")
-	if _, ok := dataset.ScoreOver(model, []string{"no-such-benchmark"}); ok {
-		t.Fatal("unknown benchmark must not score")
+	if got := dataset.BenchmarkTier(model, "no-such-benchmark"); got != "unranked" {
+		t.Fatalf("unknown benchmark tier = %q, want unranked", got)
 	}
-	if got := benchmark.TierRank("no-such-tier", dataset.Config.Tiers); got != -1 {
-		t.Fatalf("unknown tier rank = %d", got)
+	if got := benchmark.ConsensusRank("no-such-tier"); got != -1 {
+		t.Fatalf("unknown consensus rank = %d", got)
 	}
 	if got := benchmark.FormatIndex(-2.5, "en"); got != "-2.5" {
 		t.Fatalf("negative index = %q", got)
@@ -404,14 +380,14 @@ func TestSubstitutesSweepStaysConsistent(t *testing.T) {
 	for _, target := range frontier[:10] {
 		for _, harness := range dataset.Config.SubstituteHarnesses {
 			result := benchmark.SubstitutesFor(&target, dataset, harness)
-			targetTier := dataset.AssignTier(&target)
+			targetTier := dataset.ConsensusOf(&target).Tier
 			switch result.Kind {
 			case "matches":
 				if len(result.Models) == 0 {
 					t.Fatal("matches must list models")
 				}
 				for _, entry := range result.Models {
-					if benchmark.TierRank(entry.Tier, dataset.Config.Tiers) < benchmark.TierRank(targetTier, dataset.Config.Tiers) {
+					if benchmark.ConsensusRank(entry.Tier) < benchmark.ConsensusRank(targetTier) {
 						t.Fatalf("match %+v below target tier %q", entry, targetTier)
 					}
 				}

@@ -64,6 +64,13 @@ Feature: Bilingual accessible shell
     Then the sidebar uses the saved width
     And the content remains reachable at the current viewport size
 
+  # The old desktop sidebar does not clip its section tree, so a tree taller than the article extends the page's length
+  # (D44, coordinator decision, reversible).
+  Scenario: A section tree taller than its article extends the page at desktop widths
+    Given a course page whose sidebar section tree is taller than its article
+    When a reader opens that page at a desktop width
+    Then the page is at least as tall as the sidebar tree reaches
+
   # Behaviour: AYB-061
   Scenario: The closed mobile navigation panel and its overlay stay hidden on phones
     When a reader opens a representative course page at "375" pixels wide

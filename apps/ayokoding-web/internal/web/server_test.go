@@ -157,7 +157,9 @@ func TestCourseLandingShowsPrereqsAndLessons(t *testing.T) {
 	if landing.Code != http.StatusOK {
 		t.Fatalf("course status = %d, want 200", landing.Code)
 	}
-	for _, marker := range []string{"Go Basics", "Setup", "Hello World", "/en/learn/courses/go-basics/learning/hello-world", `data-count-pattern="{done} of {total} pages done"`} {
+	// The lesson titles are no longer a separate list: the old landing lists its contents in the body only, so the landing
+	// carries the lesson slugs for the completed marks and the count pattern, not the titles.
+	for _, marker := range []string{"Go Basics", `data-lessons="`, "hello-world", `data-count-pattern="{done} of {total} pages done"`} {
 		if !strings.Contains(landing.Body.String(), marker) {
 			t.Fatalf("course page misses %q", marker)
 		}
@@ -172,7 +174,9 @@ func TestCourseLandingShowsPrereqsAndLessons(t *testing.T) {
 	if legacy.Code != http.StatusOK {
 		t.Fatalf("legacy course status = %d, want 200", legacy.Code)
 	}
-	for _, marker := range []string{"Legacy Software Engineering", "software-engineering"} {
+	// The legacy course has no learning directory, so it has no lesson sequence: its landing counts no pages, as the old
+	// app's does (resolveCourseStartSlug finds no start page).
+	for _, marker := range []string{"Legacy Software Engineering", `data-total="0"`} {
 		if !strings.Contains(legacy.Body.String(), marker) {
 			t.Fatalf("legacy course page misses %q", marker)
 		}
@@ -184,8 +188,12 @@ func TestOutlineCourseHonesty(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("outline status = %d, want 200", recorder.Code)
 	}
-	if !strings.Contains(recorder.Body.String(), "data-outline-status") {
-		t.Fatal("outline course must report outline status")
+	body := recorder.Body.String()
+	if !strings.Contains(body, `class="ayk-sr-only"`) || !strings.Contains(body, "data-outline-status") {
+		t.Fatal("outline course must carry its outline sentence for assistive technology")
+	}
+	if !strings.Contains(body, `class="course-badge">Outline`) {
+		t.Fatal("outline course must show its outline badge in the meta row")
 	}
 }
 
@@ -195,8 +203,8 @@ func TestInvalidPathContextFallsBack(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("fallback status = %d, want 200", recorder.Code)
 	}
-	if !strings.Contains(recorder.Body.String(), "data-canonical-nav") {
-		t.Fatal("invalid path must render canonical navigation")
+	if !strings.Contains(recorder.Body.String(), "data-breadcrumbs") {
+		t.Fatal("invalid path must render the breadcrumb back to the course catalog")
 	}
 	if strings.Contains(recorder.Body.String(), "data-path-controls") {
 		t.Fatal("invalid path must not claim path controls")
@@ -235,26 +243,27 @@ func TestBenchmarkPage(t *testing.T) {
 	body := vector.Body.String()
 	// Current-codec vector from the shared dataset: filterCounts pins
 	// harness=command-code-pro&tier=planning to 5 models in
-	// libs/ayokoding-data/test-vectors/benchmark.json, rendered in
-	// descending index order with blended prices. The order assertion scopes
-	// to the results list because the select-based filter form above it
+	// libs/ayokoding-data/test-vectors/benchmark.json, rendered in consensus
+	// order (tier, then agreeing benchmarks, then benchmarks rated, then id)
+	// with each model's agreeing count and blended price. The order assertion
+	// scopes to the results list because the select-based filter form above it
 	// legitimately names the same models in display order.
 	results := body[strings.Index(body, "data-tool-results"):]
-	first := strings.Index(results, "Claude Sonnet 5.5")
-	second := strings.Index(results, "GPT-6 Sol")
-	third := strings.Index(results, "Gemini 4 Argon")
-	fourth := strings.Index(results, "GPT-5.6 Terra")
-	fifth := strings.Index(results, "GPT-5.6 Sol")
-	if first < 0 || second < 0 || third < 0 || fourth < 0 || fifth < 0 ||
-		first >= second || second >= third || third >= fourth || fourth >= fifth {
-		t.Fatal("benchmark must show vector figures in index order")
+	names := []string{"GPT-5.6 Sol", "GLM-5.3", "Grok 4.7", "Qwen3.8 Max", "GPT-6 Sol"}
+	previous := -1
+	for _, name := range names {
+		at := strings.Index(results, name)
+		if at < 0 || at <= previous {
+			t.Fatalf("benchmark must show planning models in consensus order; %q at %d after %d", name, at, previous)
+		}
+		previous = at
 	}
-	for _, marker := range []string{"60.4", "56.7", "54.0", "52.5", "52.0", "$4.00", "$4.00", "$4.00", "$4.50", "$8.00", `data-count="5"`} {
+	for _, marker := range []string{"3 of 3 benchmarks", "2 of 4 benchmarks", "2 of 3 benchmarks", "$8.00", "$2.15", "$3.00", "$4.00", `data-count="5"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("benchmark misses vector figure %q", marker)
 		}
 	}
-	empty := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark?harness=codex-cli&tier=ultra")
+	empty := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark?harness=codex-cli&tier=fast")
 	if empty.Code != http.StatusOK {
 		t.Fatalf("empty benchmark status = %d, want 200", empty.Code)
 	}
@@ -327,7 +336,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 	if !strings.Contains(invalid.Body.String(), "data-invalid-filters") {
 		t.Fatal("unexpected benchmark field must yield the invalid-filters state")
 	}
-	empty := request(t, handler, http.MethodGet, "/htmx/benchmark?harness=codex-cli&tier=ultra")
+	empty := request(t, handler, http.MethodGet, "/htmx/benchmark?harness=codex-cli&tier=fast")
 	if !strings.Contains(empty.Body.String(), "data-empty-state") {
 		t.Fatal("no-match benchmark fragment must show the empty state")
 	}
@@ -598,7 +607,9 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 		}
 	}
 	english := request(t, handler, http.MethodGet, "/en/learn/courses/web")
-	for _, marker := range []string{"Section Index", "Leaf", "data-course-progress", `data-course="web"`} {
+	// The course has no learning section, so its lesson sequence is empty and the landing counts no pages, as the old app
+	// does. Its pages still resolve by URL (checked above).
+	for _, marker := range []string{"data-course-progress", `data-course="web"`, `data-total="0"`} {
 		if !strings.Contains(english.Body.String(), marker) {
 			t.Fatalf("web course page misses %q", marker)
 		}
@@ -744,7 +755,7 @@ func TestSearchFragment(t *testing.T) {
 		t.Fatalf("search status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	if !strings.Contains(body, "Hello World") || !strings.Contains(body, "First program") {
+	if !strings.Contains(body, "Hello World") || !strings.Contains(body, "Hello.") {
 		t.Fatalf("search misses title or excerpt, got %q", body)
 	}
 	empty := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/search?q=%20%20")
@@ -892,7 +903,7 @@ func TestCourseShowsProgressState(t *testing.T) {
 		t.Fatalf("course status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	for _, marker := range []string{`data-course-progress`, `data-course="go-basics"`, `data-lesson-marker`} {
+	for _, marker := range []string{`data-course-progress`, `data-course="go-basics"`, `data-lessons=`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("course page misses progress marker %q", marker)
 		}

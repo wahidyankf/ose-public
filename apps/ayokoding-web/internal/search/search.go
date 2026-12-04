@@ -80,7 +80,49 @@ func (x *Index) Search(query, locale string, limit int) []Entry {
 	if len(merged) > limit {
 		merged = merged[:limit]
 	}
+	for index := range merged {
+		merged[index].Excerpt = queryExcerpt(merged[index], query)
+	}
 	return merged
+}
+
+// queryExcerpt is the text around the first match of the query in the entry's body, 60 characters either side, with an
+// ellipsis on each cut side, as the old app's excerpt does. An entry whose body lacks the query's text (a prefix-only
+// match) shows the body's first 150 characters. An entry without a body keeps its own excerpt.
+func queryExcerpt(entry Entry, query string) string {
+	if entry.Body == "" {
+		return entry.Excerpt
+	}
+	body := []rune(entry.Body)
+	needle := []rune(strings.ToLower(strings.TrimSpace(query)))
+	at := indexRunes([]rune(strings.ToLower(entry.Body)), needle)
+	if at == -1 {
+		if len(body) <= 150 {
+			return entry.Body
+		}
+		return string(body[:150]) + "..."
+	}
+	start := max(0, at-60)
+	end := min(len(body), at+len(needle)+60)
+	excerpt := string(body[start:end])
+	if start > 0 {
+		excerpt = "..." + excerpt
+	}
+	if end < len(body) {
+		excerpt += "..."
+	}
+	return excerpt
+}
+
+// indexRunes returns the first index of needle in haystack, or -1 when needle is absent. Search only calls it with a
+// needle built from a query that tokenizes to at least one term, so the needle is never empty.
+func indexRunes(haystack, needle []rune) int {
+	for index := 0; index+len(needle) <= len(haystack); index++ {
+		if string(haystack[index:index+len(needle)]) == string(needle) {
+			return index
+		}
+	}
+	return -1
 }
 
 type matchKind int

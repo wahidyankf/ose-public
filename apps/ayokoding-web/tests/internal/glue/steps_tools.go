@@ -15,7 +15,7 @@ const (
 	benchVectorURL  = "/en/tools/ai-benchmark?harness=command-code-pro&tier=planning"
 	benchRestoreURL = "/en/tools/ai-benchmark?harness=cursor&tier=planning&sub=gpt-5.6-terra&sub-harness=command-code"
 	benchUnknownURL = "/en/tools/ai-benchmark?harness=nope&tier=nope"
-	benchEmptyURL   = "/en/tools/ai-benchmark?harness=codex-cli&tier=ultra"
+	benchEmptyURL   = "/en/tools/ai-benchmark?harness=codex-cli&tier=fast"
 	benchLegacyURL  = "/en/tools/ai-benchmark?use-case=chat&price-band=mid"
 	calcVectorURL   = "/en/tools/cost-of-living-calculator?city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore"
 	calcRestoreURL  = "/en/tools/cost-of-living-calculator?region=asean&country=id&city=jakarta&adults=2&preschool=1&schoolkids=2&schooltype=private&area=rural"
@@ -60,7 +60,9 @@ func (w *World) StepDisplayedFiguresOrderingValueResultsMatchVector() error {
 	}
 	for _, marker := range []string{
 		figures.Models[0].Name, figures.Models[1].Name, figures.Models[2].Name,
-		figures.Models[0].Index, figures.Models[1].Index, figures.Models[2].Index,
+		consensusCountMarker(figures.Models[0].Agreeing, figures.Models[0].Considered),
+		consensusCountMarker(figures.Models[1].Agreeing, figures.Models[1].Considered),
+		consensusCountMarker(figures.Models[2].Agreeing, figures.Models[2].Considered),
 		figures.Models[0].Price, figures.Models[1].Price, figures.Models[2].Price,
 	} {
 		if err := w.mustContain(marker); err != nil {
@@ -97,7 +99,9 @@ func (w *World) StepTypescriptElixirProduceSameAcceptedResults() error {
 	}
 	for _, marker := range []string{
 		figures.Models[0].Name, figures.Models[1].Name, figures.Models[2].Name,
-		figures.Models[0].Index, figures.Models[1].Index, figures.Models[2].Index,
+		consensusCountMarker(figures.Models[0].Agreeing, figures.Models[0].Considered),
+		consensusCountMarker(figures.Models[1].Agreeing, figures.Models[1].Considered),
+		consensusCountMarker(figures.Models[2].Agreeing, figures.Models[2].Considered),
 	} {
 		if err := w.mustContain(marker); err != nil {
 			return err
@@ -107,16 +111,22 @@ func (w *World) StepTypescriptElixirProduceSameAcceptedResults() error {
 }
 
 // benchmarkVector mirrors the shared-dataset comparison for one current-codec
-// filter state: display names, formatted composite indices, and blended
-// prices in descending index order plus the model count.
+// filter state: display names, each model's agreeing and considered benchmark
+// counts, and blended prices in consensus order plus the model count.
 type benchmarkVector struct {
 	Models []struct {
-		Name  string `json:"name"`
-		Index string `json:"index"`
-		Price string `json:"price"`
+		Name       string `json:"name"`
+		Agreeing   string `json:"agreeing"`
+		Considered string `json:"considered"`
+		Price      string `json:"price"`
 	} `json:"models"`
 	Count int  `json:"count"`
 	Empty bool `json:"empty"`
+}
+
+// consensusCountMarker is the rendered agreeing count, "N of M benchmarks".
+func consensusCountMarker(agreeing, considered string) string {
+	return agreeing + " of " + considered + " benchmarks"
 }
 
 func loadBenchmarkVectorFigures() (benchmarkVector, error) {

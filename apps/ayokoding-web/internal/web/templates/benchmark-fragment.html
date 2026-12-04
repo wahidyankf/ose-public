@@ -11,8 +11,10 @@
     hx-push-url="true"
   >
     <section class="bench-finder" aria-labelledby="ai-bench-finder-heading" data-finder>
-      <h2 id="ai-bench-finder-heading">{{.Finder.Heading}}</h2>
-      <p>{{.Finder.Intro}}</p>
+      <div class="bench-finder-intro">
+        <h2 id="ai-bench-finder-heading">{{.Finder.Heading}}</h2>
+        <p>{{.Finder.Intro}}</p>
+      </div>
       <div class="bench-controls">
         <label
           >{{index .T "aiBenchFinderLabel"}}
@@ -41,7 +43,7 @@
         {{range .Finder.Rows}}
         <li>
           <span class="bench-name">{{.Name}}</span> <span>{{.Vendor}}</span> <span>{{.Tier}}</span>
-          <span>{{.IndexText}}</span> <span>{{.PriceText}}</span> <span>{{.Compare}}</span>
+          <span>{{.CountText}}</span> <span>{{.PriceText}}</span> <span>{{.Compare}}</span>
         </li>
         {{end}}
       </ul>
@@ -50,7 +52,7 @@
       {{end}} {{end}}
     </section>
     <section class="bench-filters" aria-labelledby="ai-bench-filter-heading">
-      <h2 id="ai-bench-filter-heading">{{index .T "aiBenchFilterHeading"}}</h2>
+      <h2 id="ai-bench-filter-heading" class="ayk-sr-only">{{index .T "aiBenchFilterHeading"}}</h2>
       <div class="bench-controls">
         <label
           >{{index .T "aiBenchFilterHarness"}}
@@ -70,8 +72,19 @@
             {{end}}
           </select></label
         >
-        <a href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset>{{index .T "aiBenchFilterReset"}}</a>
+        <label
+          >{{index .T "aiBenchScoreBasisLabel"}}
+          <select name="benchmark">
+            {{range .BasisOptions}}
+            <option value="{{.Value}}" {{if eq .Value $.State.Benchmark}} selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select></label
+        >
+        <a class="bench-reset" href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset
+          >{{index .T "aiBenchFilterReset"}}</a
+        >
       </div>
+      <p class="bench-count" role="status">{{.ResultCount}}</p>
     </section>
   </form>
   {{if .Invalid}}
@@ -83,9 +96,8 @@
   </div>
   {{else}}
   <div data-tool-results data-count="{{.Count}}">
-    <p class="bench-count">{{.ResultCount}}</p>
     <section class="bench-tiers" aria-labelledby="ai-bench-tier-map-heading" data-tier-map>
-      <h2 id="ai-bench-tier-map-heading">{{index .T "aiBenchTierMapHeading"}}</h2>
+      <h2 id="ai-bench-tier-map-heading">{{.TierHeading}}</h2>
       {{range $tier := .Tiers}}
       <section
         class="bench-tier bench-tier-{{$tier.Tier}}"
@@ -94,7 +106,11 @@
       >
         <h3 id="ai-bench-tier-{{$tier.Tier}}-heading">{{$tier.Label}}</h3>
         <p>{{$tier.Use}}</p>
-        {{if $tier.Rows}}
+        {{if $tier.Rule}}
+        <p>{{$tier.Rule}}</p>
+        {{end}} {{if $tier.Floor}}
+        <p>{{$tier.Floor}}</p>
+        {{end}} {{if $tier.Rows}}
         <ol class="bench-tier-rows">
           {{range $tier.Rows}}
           <li data-model="{{.ID}}" data-tier="{{$tier.Tier}}">
@@ -120,7 +136,39 @@
       </section>
       {{end}}
     </section>
-    {{if .Insufficient.Items}}
+    {{if .Unranked.Items}}
+    <details class="bench-disclosure" data-unranked>
+      <summary><h2>{{.Unranked.Heading}}</h2></summary>
+      <div class="bench-disclosure-body">
+        <p>{{.Unranked.Intro}}</p>
+        <ul>
+          {{range .Unranked.Items}}
+          <li data-model="{{.ID}}">
+            <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
+            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-muted">{{.Scores}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+    </details>
+    {{end}} {{if .NoConsensus.Items}}
+    <details class="bench-disclosure" data-no-consensus>
+      <summary><h2>{{.NoConsensus.Heading}}</h2></summary>
+      <div class="bench-disclosure-body">
+        <p>{{.NoConsensus.Intro}}</p>
+        <ul>
+          {{range .NoConsensus.Items}}
+          <li data-model="{{.ID}}">
+            <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
+            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-muted">{{.Scores}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+    </details>
+    {{end}} {{if .Insufficient.Items}}
     <details class="bench-disclosure" data-insufficient>
       <summary><h2>{{.Insufficient.Heading}}</h2></summary>
       <div class="bench-disclosure-body">
@@ -162,7 +210,7 @@
           <tbody>
             {{range .Table}}
             <tr data-model="{{.ID}}" data-tier="{{.Tier}}">
-              <th scope="row">
+              <th scope="row" class="bench-model">
                 <span class="bench-name">{{.Name}}</span> {{if .Limited}}<span class="bench-chip"
                   >{{index $.T "aiBenchLimitedAccess"}}</span
                 >{{end}}
@@ -174,8 +222,13 @@
               <td>{{.TierLabel}}</td>
               {{range .Scores}}
               <td>
-                {{if .Dash}}—{{else}}<a href="{{.Href}}" target="_blank" rel="noopener noreferrer" title="{{.Label}}"
-                  >{{.Text}} <span class="bench-muted">{{.Operator}}</span></a
+                {{if .Dash}}—{{else}}<a
+                  class="bench-score-link"
+                  href="{{.Href}}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="{{.Label}}"
+                  ><span>{{.Text}}</span> <span class="bench-muted">{{.Operator}}</span></a
                 >{{end}}
               </td>
               {{end}}
@@ -183,7 +236,7 @@
               <td>{{.Output}}</td>
               <td>{{.Blended}}</td>
               <td>{{.Cost}}</td>
-              <td>{{.Harnesses}}</td>
+              <td class="bench-harnesses">{{.Harnesses}}</td>
             </tr>
             {{end}}
           </tbody>
@@ -192,6 +245,6 @@
     </section>
   </div>
   {{end}}
-  <p data-codec-note>Invalid values fall back to codec defaults.</p>
+  <p data-codec-note hidden>Invalid values fall back to codec defaults.</p>
 </div>
 {{end}}

@@ -42,7 +42,8 @@ func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, lesso
 		OutlineText:   outlineBadge(id),
 		CategoryLabel: categoryLabel(id, course.Category),
 		StartLabel:    localisedLabel(locale, "Start course", "Mulai kursus"),
-		PathsLabel:    localisedLabel(locale, "Paths that include this course", "Jalur yang memuat kursus ini"),
+		// The old course page hard-codes "This course is part of" in both locales (path-course-links.tsx), so the port keeps that text.
+		PathsLabel: "This course is part of",
 	}
 	if len(lessons) > 0 {
 		view.StartHref = "/" + locale + "/learn/courses/" + course.ID + "/learning/" + lessons[0].Slug

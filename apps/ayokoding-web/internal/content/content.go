@@ -144,9 +144,8 @@ func ParseFrontmatter(front string) (map[string]any, error) {
 func RenderMarkdown(source string) string {
 	converter := newConverter()
 	var output strings.Builder
-	if err := converter.Convert([]byte(source), &output); err != nil {
-		return ""
-	}
+	// Every node renderer writes to the in-memory builder and returns no error, so Convert cannot fail here.
+	_ = converter.Convert([]byte(source), &output)
 	return output.String()
 }
 

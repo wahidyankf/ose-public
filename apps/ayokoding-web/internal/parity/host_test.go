@@ -73,3 +73,14 @@ func TestProbeReportsTheStatusAndNeverFollowsARedirect(t *testing.T) {
 		t.Fatal("malformed URL returned no error")
 	}
 }
+
+// TestOSHostFailsLoudlyWithoutAWorkingDirectory proves the host refuses to wire a root it cannot resolve, rather than
+// reporting a misleading repository error later.
+func TestOSHostFailsLoudlyWithoutAWorkingDirectory(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Fatal("osHost without a working directory must panic")
+		}
+	}()
+	osHost(func() (string, error) { return "", errors.New("working directory removed") })
+}

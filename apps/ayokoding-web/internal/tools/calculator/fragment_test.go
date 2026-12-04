@@ -152,3 +152,38 @@ func TestCalculatorFragmentInvalidFilters(t *testing.T) {
 		t.Fatal("invalid-filters fragment must carry no estimates")
 	}
 }
+
+// TestCalculatorFragmentSavingsToggleFlipsTheSortDirection proves the savings table's toggle link asks for the
+// opposite sort direction to the one the table shows.
+func TestCalculatorFragmentSavingsToggleFlipsTheSortDirection(t *testing.T) {
+	dataset, matrix := loadData(t)
+	ascending, _ := decodeCalculatorState(t, dataset, "tab=savings&gross=5000&sort=asc")
+	fragment := calculator.BuildFragment(dataset, matrix, ascending, "en")
+	toggled, _ := decodeCalculatorState(t, dataset, fragment.SavingsTable.ToggleQuery)
+	if toggled.Sort != "desc" {
+		t.Fatalf("toggle from ascending asks for %q, want desc", toggled.Sort)
+	}
+}
+
+// TestCountryTriggerMovesTheRegionAndSaysSo proves a country change from another region moves the region to the
+// country's own region and raises the advisory once.
+func TestCountryTriggerMovesTheRegionAndSaysSo(t *testing.T) {
+	dataset, matrix := loadData(t)
+	fragment := calculator.DecodeFragmentFor(mustParseCalculatorQuery(t, "region=europe&country=id"), dataset, matrix, "en", "country")
+	if !fragment.RegionAdvisory || fragment.State.Region != "asean" {
+		t.Fatalf("country change = region %q advisory %v, want asean with the advisory", fragment.State.Region, fragment.RegionAdvisory)
+	}
+	same := calculator.DecodeFragmentFor(mustParseCalculatorQuery(t, "region=asean&country=id"), dataset, matrix, "en", "country")
+	if same.RegionAdvisory {
+		t.Fatal("a country already in its region must not raise the advisory")
+	}
+}
+
+// TestRegionTriggerClearsACountryOutsideTheRegion proves a region change drops a country that is not in the new region.
+func TestRegionTriggerClearsACountryOutsideTheRegion(t *testing.T) {
+	dataset, matrix := loadData(t)
+	fragment := calculator.DecodeFragmentFor(mustParseCalculatorQuery(t, "region=europe&country=id&city=jakarta"), dataset, matrix, "en", "region")
+	if fragment.State.Region != "europe" || fragment.State.CountryID != "" {
+		t.Fatalf("region change state = region %q country %q, want europe with no country", fragment.State.Region, fragment.State.CountryID)
+	}
+}

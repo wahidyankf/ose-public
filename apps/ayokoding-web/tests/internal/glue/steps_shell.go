@@ -195,3 +195,23 @@ func (w *World) StepContentRemainsReachableCurrentViewportSize() error {
 	}
 	return w.mustContain("Hello World")
 }
+
+// StepCoursePageTreeTallerThanArticle opens a course page. The tree's height is measured in the browser; the server proves the
+// stylesheet rule that lets the tree extend the page (StepPageAtLeastAsTallAsSidebarTree).
+func (w *World) StepCoursePageTreeTallerThanArticle() error {
+	return w.get("/en/learn/courses/go-basics")
+}
+
+// StepReaderOpensPageAtDesktopWidth is the desktop step; the layout is measured by the browser scenario.
+func (w *World) StepReaderOpensPageAtDesktopWidth() error {
+	return nil
+}
+
+// StepPageAtLeastAsTallAsSidebarTree checks the desktop stylesheet rule: the section tree is not clipped by its own scroll
+// container, so a tree taller than the article extends the document as the old sidebar does (D44).
+func (w *World) StepPageAtLeastAsTallAsSidebarTree() error {
+	if err := w.get("/assets/css/site.css"); err != nil {
+		return err
+	}
+	return w.mustContain("overflow-y: visible;")
+}

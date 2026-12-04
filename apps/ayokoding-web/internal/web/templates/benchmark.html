@@ -30,7 +30,22 @@
             {{end}}
           </ul>
           <p>{{.Page.Method.Roster}}</p>
+          <p>{{.Page.Method.Minimum}}</p>
+          <p>{{.Page.Method.ScoreBasis}}</p>
+          <p>{{.Page.Method.Consensus}}</p>
+          <p>{{.Page.Method.Order}}</p>
           <p>{{.Page.Method.NoAverage}}</p>
+          <p>{{.Page.Method.RawScores}}</p>
+          <p>{{.Page.Method.Unranked}}</p>
+          <p>{{.Page.Method.BenchmarkTiers}}</p>
+          <div>
+            <p>{{.Page.Method.AnchorsIntro}}</p>
+            <ul class="bench-anchors">
+              {{range .Page.Method.Anchors}}
+              <li data-benchmark-anchor><span class="bench-anchor-name">{{.Name}}</span>: {{.Text}}</li>
+              {{end}}
+            </ul>
+          </div>
           <p>{{.Page.Method.Price}}</p>
           <p>{{.Page.Method.CostPerTask}}</p>
           <p>{{.Page.Method.Caveat}}</p>
@@ -50,7 +65,7 @@
         </ul>
         <p class="bench-muted">{{.Page.Sources.Citation}}</p>
         <h3>{{.Page.Sources.PricesHeading}}</h3>
-        <ul>
+        <ul class="bench-price-sources">
           {{range .Page.Sources.Prices}}
           <li><a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a> — {{.Checked}}</li>
           {{end}}

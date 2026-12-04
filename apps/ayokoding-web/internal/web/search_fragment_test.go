@@ -26,7 +26,7 @@ func TestSearchFragmentSuccess(t *testing.T) {
 		t.Fatalf("fragment Cache-Control = %q, want no-store", got)
 	}
 	body := recorder.Body.String()
-	for _, marker := range []string{"Hello World", "First program", "/en/learn/courses/go-basics/learning/hello-world", `data-query="hello"`} {
+	for _, marker := range []string{"Hello World", "Hello.", "/en/learn/courses/go-basics/learning/hello-world", `data-query="hello"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("fragment misses %q", marker)
 		}

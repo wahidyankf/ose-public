@@ -125,9 +125,10 @@ func TestFixtureVectorsDecode(t *testing.T) {
 	}
 	var benchVectors map[string]struct {
 		Models []struct {
-			Name  string `json:"name"`
-			Index string `json:"index"`
-			Price string `json:"price"`
+			Name       string `json:"name"`
+			Agreeing   string `json:"agreeing"`
+			Considered string `json:"considered"`
+			Price      string `json:"price"`
 		} `json:"models"`
 		Count int  `json:"count"`
 		Empty bool `json:"empty"`
@@ -139,8 +140,8 @@ func TestFixtureVectorsDecode(t *testing.T) {
 	if !ok || len(benchVector.Models) != 5 || benchVector.Count != 5 || benchVector.Empty {
 		t.Fatalf("fixture benchmark vector = %+v, want 5 ordered shared-dataset models", benchVector)
 	}
-	if benchVector.Models[0].Name != "Claude Sonnet 5.5" || benchVector.Models[1].Name != "GPT-6 Sol" {
-		t.Fatalf("fixture benchmark vector = %+v, want Claude Sonnet 5.5 first in index order", benchVector)
+	if benchVector.Models[0].Name != "GPT-5.6 Sol" || benchVector.Models[1].Name != "GLM-5.3" {
+		t.Fatalf("fixture benchmark vector = %+v, want GPT-5.6 Sol first in consensus order", benchVector)
 	}
 
 	calcRaw, err := glue.Vector("calculator-vectors.json")

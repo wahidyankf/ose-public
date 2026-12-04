@@ -208,6 +208,13 @@ export function courseStatusOf(record: ProgressRecord, courseID: string, lessons
   return done > 0 ? "in-progress" : "not-started";
 }
 
+/** courseStateLabel picks the status word a course landing shows, from the labels its block carries as data hooks. */
+export function courseStateLabel(state: CourseStatus, labels: Record<string, string | undefined>): string {
+  if (state === "done") return labels["statusDone"] ?? "Done";
+  if (state === "in-progress") return labels["statusInProgress"] ?? "In progress";
+  return labels["statusNotStarted"] ?? "Not started";
+}
+
 /** rowStatus reads a syllabus row's course state from its data hooks and the stored record. */
 function rowStatus(row: HTMLElement, record: ProgressRecord): CourseStatus {
   // The rows are selected by their course and lesson hooks, so both are present here.
@@ -331,6 +338,32 @@ export const COURSE_COUNT_SELECTOR = "[data-course-progress]";
 /** LESSON_MARKER_SELECTOR finds the per-lesson completed markers the shell renders. */
 export const LESSON_MARKER_SELECTOR = "[data-lesson-marker]";
 
+/**
+ * decorateContentsLessons adds one hidden completed mark after each link in the course contents (the body's prose) that
+ * points at a lesson the course landing names by slug. The mark has the lesson marker attributes, so the course display
+ * shows it from the stored record. Each link gets at most one mark, so a second pass changes nothing.
+ */
+export function decorateContentsLessons(root: ParentNode): void {
+  root.querySelectorAll<HTMLElement>("[data-course-progress][data-lessons]").forEach((section) => {
+    const course = section.dataset["course"] ?? "";
+    const label = section.dataset["completedLabel"] ?? "";
+    const slugs = (section.dataset["lessons"] ?? "").split(" ").filter((slug) => slug !== "");
+    root.querySelectorAll<HTMLAnchorElement>(".prose-body a[href]").forEach((link) => {
+      const href = link.pathname.replace(/\/$/, "");
+      const slug = slugs.find((candidate) => href.endsWith(`/${course}/learning/${candidate}`));
+      if (slug === undefined) return;
+      if (link.nextElementSibling?.hasAttribute("data-lesson-marker") === true) return;
+      const mark = document.createElement("span");
+      mark.setAttribute("data-lesson-marker", "");
+      mark.dataset["course"] = course;
+      mark.dataset["lesson"] = slug;
+      mark.hidden = true;
+      mark.textContent = label;
+      link.insertAdjacentElement("afterend", mark);
+    });
+  });
+}
+
 /** CompletionLabels carries the localized completion toggle action labels. */
 export interface CompletionLabels {
   mark: string;
@@ -427,7 +460,7 @@ export interface CopyLabels {
 /** CopyControl is one code copy button contract. */
 export interface CopyControl {
   source: string;
-  setState(state: "copy" | "copied" | "failed", label: string): void;
+  setState(state: "copied" | "failed", label: string): void;
   onActivate(handler: () => void): void;
 }
 
@@ -468,16 +501,18 @@ export interface TabGroup {
   onSelect(handler: (index: number) => void): void;
 }
 
-/** tabLabels resolves tab labels from a data-tabs value, falling back to Tab N. */
-export function tabLabels(items: string, count: number): string[] {
+/** tabLabel resolves one tab's label from a data-tabs value, falling back to Tab N. */
+export function tabLabel(items: string, index: number): string {
   const named = items
     .split(",")
     .map((part) => part.trim())
-    .filter((part) => part.length > 0)
-    .slice(0, count);
-  const labels = [...named];
-  for (let index = labels.length; index < count; index++) labels.push(`Tab ${index + 1}`);
-  return labels;
+    .filter((part) => part.length > 0);
+  return named[index] ?? `Tab ${index + 1}`;
+}
+
+/** tabLabels resolves every tab label for a group of count panels. */
+export function tabLabels(items: string, count: number): string[] {
+  return Array.from({ length: count }, (_, index) => tabLabel(items, index));
 }
 
 /** nextTabIndex moves tab selection with wraparound for arrow-key travel. */
@@ -828,10 +863,19 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (line !== null) line.textContent = formatProgressCount(count, total, section.dataset["countPattern"] ?? "");
         const fill = section.querySelector<HTMLElement>("[data-course-fill]");
         if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
+        // The old progress summary's status word: not started, in progress, or done, from the same stored pages.
+        const status = section.querySelector<HTMLElement>("[data-course-status]");
+        if (status !== null && course !== undefined) {
+          status.textContent = courseStateLabel(courseStatusOf(record, course, total), status.dataset);
+        }
+        // The storage line says the progress is saved in this browser, so it stays hidden while storage is blocked.
+        const saved = section.querySelector<HTMLElement>("[data-course-saved]");
+        if (saved !== null) saved.hidden = blocked;
       });
       renderPathDisplay(record);
       renderLearnCardDisplay(document, record);
     };
+    decorateContentsLessons(document);
     renderCourseDisplay(loadRecord(reader));
 
     // E1: the lesson's primary action completes the lesson when it is not yet complete, then follows its link.
@@ -852,7 +896,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     document.querySelectorAll<HTMLElement>(TABS_SELECTOR).forEach((region, regionIndex) => {
       const panelElements = Array.from(region.querySelectorAll<HTMLElement>(":scope [data-tab], :scope .tab-panel"));
       if (panelElements.length === 0) return;
-      const labels = tabLabels(region.dataset["tabs"] ?? "", panelElements.length);
+      const items = region.dataset["tabs"] ?? "";
+      const labels = tabLabels(items, panelElements.length);
       const list = document.createElement("div");
       list.setAttribute("role", "tablist");
       const tabButtons: HTMLButtonElement[] = [];
@@ -867,7 +912,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         tab.setAttribute("id", tabId);
         tab.setAttribute("aria-controls", panelId);
         tab.setAttribute("tabindex", index === 0 ? "0" : "-1");
-        tab.textContent = labels[index] ?? `Tab ${index + 1}`;
+        tab.textContent = tabLabel(items, index);
         tab.type = "button";
         tabButtons.push(tab);
         list.appendChild(tab);
@@ -924,8 +969,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         source,
         setState: (state, label) => {
           button.textContent = label;
-          if (state === "copy") button.removeAttribute("data-copied");
-          else button.setAttribute("data-copied", state);
+          button.setAttribute("data-copied", state);
         },
         onActivate: (handler) => {
           button.addEventListener("click", handler);

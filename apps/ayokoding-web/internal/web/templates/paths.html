@@ -1,26 +1,30 @@
 {{define "paths-section"}} {{if .FlatArcs}}
 <div data-category="{{.ID}}" class="paths-category">
   <p class="paths-strapline">{{.Strapline}}</p>
-  {{range .Arcs}}
-  <div class="arc-group" data-learn-arc="{{.Arc}}">
-    {{if .Arc}}
-    <h2>
-      {{if $.LinkArcs}}<a href="/{{$.Locale}}/learn/paths/{{$.ID}}/{{.Arc}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}
-    </h2>
-    {{end}}
+  {{if or .Arcs .Cards}}
+  <nav class="paths-arcs">
+    {{range .Arcs}}
+    <div class="arc-group" data-learn-arc="{{.Arc}}">
+      {{if .Arc}}
+      <h2>
+        {{if $.LinkArcs}}<a href="/{{$.Locale}}/learn/paths/{{$.ID}}/{{.Arc}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}
+      </h2>
+      {{end}}
+      <ul class="card-grid">
+        {{range .Cards}}
+        <li>{{template "learn-card" .}}</li>
+        {{end}}
+      </ul>
+    </div>
+    {{end}} {{if .Cards}}
     <ul class="card-grid">
       {{range .Cards}}
       <li>{{template "learn-card" .}}</li>
       {{end}}
     </ul>
-  </div>
-  {{end}} {{if .Cards}}
-  <ul class="card-grid">
-    {{range .Cards}}
-    <li>{{template "learn-card" .}}</li>
     {{end}}
-  </ul>
-  {{end}} {{if not (or .Arcs .Cards)}}
+  </nav>
+  {{else}}
   <p data-empty-state>{{.Empty}}</p>
   {{end}}
 </div>
@@ -66,7 +70,6 @@
             <h1>{{.Title}}</h1>
             <p class="paths-intro">{{.Description}}</p>
             {{range .Sections}}{{template "paths-section" .}}{{end}}
-            <div data-learning-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></div>
             <a class="paths-browse" href="{{.BrowseHref}}">{{.BrowseLabel}} →</a>
           </div>
         </div>
@@ -88,8 +91,9 @@
         <div class="content-column">
           <div class="paths-page">
             <h1>{{.Title}}</h1>
-            {{template "paths-section" .Section}}
+            {{template "paths-section" .Section}} {{if not (or .Section.Arcs .Section.Cards)}}
             <nav data-learning-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
+            {{end}}
           </div>
         </div>
       </div>

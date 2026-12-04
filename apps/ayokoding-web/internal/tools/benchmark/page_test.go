@@ -116,10 +116,30 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 			}
 		}
 	}
-	for _, kind := range []string{benchmark.SubstituteMatches, benchmark.SubstituteNearest, benchmark.SubstituteInsufficient} {
+	// The shared roster reaches matches and insufficient; the nearest outcome,
+	// which needs a harness with no model at the target's tier, is covered on
+	// the synthetic roster in TestFinderNearestWhenNoHarnessModelReachesTheTier.
+	for _, kind := range []string{benchmark.SubstituteMatches, benchmark.SubstituteInsufficient} {
 		if !outcomes[kind] {
-			t.Fatalf("no target produced the %q outcome in the fixture roster", kind)
+			t.Fatalf("no target produced the %q outcome in the shared roster", kind)
 		}
+	}
+}
+
+// TestFinderNearestWhenNoHarnessModelReachesTheTier checks the nearest outcome
+// on the synthetic roster: the target is ultra, and the harness holds only
+// execution models, so the finder offers the best-rated options instead.
+func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
+	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
+	finder := benchmark.BuildFragment(dataset, benchmark.UrlState{Sub: "target", SubHarness: "h1"}, "en").Finder
+	if finder.Kind != benchmark.SubstituteNearest {
+		t.Fatalf("finder kind = %q, want nearest", finder.Kind)
+	}
+	if len(finder.Rows) != 2 {
+		t.Fatalf("nearest rows = %d, want the cap of 2", len(finder.Rows))
+	}
+	if finder.ListText == "" || finder.TargetText == "" {
+		t.Fatal("nearest must name its target and its option list")
 	}
 }
 
@@ -159,5 +179,100 @@ func TestTableRowsCarryPricesAndScores(t *testing.T) {
 	}
 	if !strings.Contains(fragment.ResultCount, "of") {
 		t.Fatalf("result count copy is wrong: %q", fragment.ResultCount)
+	}
+}
+
+// TestMethodologyNamesTheFiveScoreBasisOptions checks the methodology's score basis paragraph. The old paragraph names the
+// consensus tiers and each benchmark as the five score basis options, in both locales (P6-Fix-Rest, AI benchmark).
+func TestMethodologyNamesTheFiveScoreBasisOptions(t *testing.T) {
+	dataset := loadDataset(t)
+	names := make([]string, 0, len(dataset.Config.Specs))
+	for _, spec := range dataset.Config.Specs {
+		names = append(names, spec.Name)
+	}
+	if len(names) != 4 {
+		t.Fatalf("score basis lists %d benchmarks, want 4", len(names))
+	}
+	for _, locale := range []string{"en", "id"} {
+		page := benchmark.BuildPage(dataset, url.Values{}, locale)
+		options := "(" + benchmark.Copy(locale, "aiBenchScoreBasisConsensus") + ", " + strings.Join(names, ", ") + ")"
+		if !strings.Contains(page.Method.ScoreBasis, options) {
+			t.Fatalf("%s: score basis paragraph %q must name the five options %s", locale, page.Method.ScoreBasis, options)
+		}
+	}
+}
+
+// TestIndonesianPageTranslatesTheModelNotes checks that the Indonesian table reads its model notes in Indonesian, as the old
+// page does, and that English notes stay English (P6-Fix-Rest, AI benchmark).
+func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
+	dataset := loadDataset(t)
+	const english = "Limited rollout in Codex; check your plan."
+	const indonesian = "Dirilis terbatas di Codex; cek paket Anda."
+	if got := benchmark.NoteText(english, "en"); got != english {
+		t.Fatalf("English note changed: %q", got)
+	}
+	page := benchmark.BuildPage(dataset, url.Values{}, "id")
+	found := false
+	for _, row := range page.Fragment.Table {
+		for _, note := range row.Notes {
+			if note == english {
+				t.Fatalf("Indonesian table shows the English note %q", english)
+			}
+			if note == indonesian {
+				found = true
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("Indonesian table does not show %q", indonesian)
+	}
+}
+
+// TestMethodologyPortsRawUnrankedTiersAndAnchors checks the four methodology paragraphs the old page carries after the
+// no-average line (raw scores, unranked, benchmark tiers) and its benchmark anchor list, in both locales.
+func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
+	dataset := loadDataset(t)
+	page := benchmark.BuildPage(dataset, url.Values{}, "en")
+	if page.Method.RawScores != "A per-benchmark view shows raw operator figures with no normalization or weighting." {
+		t.Fatalf("raw scores paragraph = %q", page.Method.RawScores)
+	}
+	if page.Method.Unranked != "Models without a scored figure on the chosen benchmark are unranked." {
+		t.Fatalf("unranked paragraph = %q", page.Method.Unranked)
+	}
+	if !strings.HasPrefix(page.Method.BenchmarkTiers, "Per-benchmark tiers compare raw scores on that benchmark only") {
+		t.Fatalf("benchmark tiers paragraph = %q", page.Method.BenchmarkTiers)
+	}
+	if page.Method.AnchorsIntro != "Tier anchors on each benchmark:" {
+		t.Fatalf("anchor list intro = %q", page.Method.AnchorsIntro)
+	}
+	if len(page.Method.Anchors) != len(page.Method.Benchmarks) {
+		t.Fatalf("anchor list has %d benchmarks, want %d", len(page.Method.Anchors), len(page.Method.Benchmarks))
+	}
+	for _, anchor := range page.Method.Anchors {
+		if anchor.Name == "" || !strings.Contains(anchor.Text, "%") {
+			t.Fatalf("anchor line misses its score: %+v", anchor)
+		}
+	}
+	for _, locale := range []string{"en", "id"} {
+		localized := benchmark.BuildPage(dataset, url.Values{}, locale)
+		if localized.Method.RawScores == "" || localized.Method.Unranked == "" || localized.Method.BenchmarkTiers == "" || localized.Method.AnchorsIntro == "" {
+			t.Fatalf("%s: a methodology paragraph is missing", locale)
+		}
+	}
+}
+
+// TestMethodologyLeavesOutABenchmarkWithNoAnchorScore proves a benchmark whose tiers have no anchor score is left out
+// of the methodology's anchor list, while the anchored benchmarks stay in it.
+func TestMethodologyLeavesOutABenchmarkWithNoAnchorScore(t *testing.T) {
+	dataset := loadDataset(t)
+	dataset.Config.Specs = append(dataset.Config.Specs, benchmark.BenchSpec{ID: "unanchored", Name: "Unanchored"})
+	page := benchmark.BuildPage(dataset, url.Values{}, "en")
+	if len(page.Method.Anchors) == 0 {
+		t.Fatal("the anchored benchmarks must stay in the methodology")
+	}
+	for _, anchor := range page.Method.Anchors {
+		if anchor.Name == "Unanchored" {
+			t.Fatalf("methodology lists a benchmark with no anchor score: %+v", anchor)
+		}
 	}
 }

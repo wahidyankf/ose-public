@@ -77,3 +77,15 @@ func TestComposeCoursesMissingLocaleIsEmpty(t *testing.T) {
 		t.Fatalf("missing locale = %v, %v; want empty", courses, malformed)
 	}
 }
+
+// TestSeedDepsUnavailableCatalogFixtureReportsTheOutage proves the unavailable-catalog fixture serves its outage
+// through the deps, so the handlers answer a generic 500 rather than an empty catalog.
+func TestSeedDepsUnavailableCatalogFixtureReportsTheOutage(t *testing.T) {
+	deps, err := web.SeedDeps(web.Config{Fixture: web.FixtureUnavailableCatalog}, web.CannedSources)
+	if err != nil {
+		t.Fatalf("SeedDeps(unavailable-catalog): %v", err)
+	}
+	if deps.CatalogErr == nil {
+		t.Fatal("the unavailable-catalog fixture must report its catalog outage")
+	}
+}

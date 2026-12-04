@@ -42,3 +42,9 @@ Feature: Canonical routes and learning navigation
       | page       | locale |
       | learn home | en     |
       | paths hub  | en     |
+
+  # Behaviour: AYB-019
+  # The old hub ends with its browse link; it has no learning navigation block of its own.
+  Scenario: The paths hub ends with its browse link and no separate learning navigation block
+    When a reader opens the "paths hub" page in the "en" locale
+    Then the page has no separate learning navigation block

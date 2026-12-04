@@ -56,8 +56,9 @@ When("the reader opens the navigation sheet", async ({ page }) => {
 
 Then("the navigation sheet lists the primary links", async ({ page }) => {
   const sheet = page.locator("#mobile-nav");
-  await expect(sheet.locator('a[href="/en"]')).toHaveCount(1);
-  await expect(sheet.locator('a[href="/en/learn/courses"]')).toHaveCount(1);
+  // The old sheet's primary links are Learn (/browse) and Tools (/tools), from PRIMARY_NAV_LINKS in the old app.
+  await expect(sheet.locator('a[href="/en/browse"]')).toHaveCount(1);
+  await expect(sheet.locator('a[href="/en/tools"]')).toHaveCount(1);
 });
 
 Then("the navigation sheet lists the content tree of the locale", async ({ page }) => {

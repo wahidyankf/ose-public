@@ -70,12 +70,13 @@ func TestBuildNamesAPageOutsideCoursesBySectionTitle(t *testing.T) {
 	}
 }
 
-// TestBuildExcerptIsTheDescriptionOrTheLeadingText proves an excerpt is the description when there is one, and the
-// opening words of the page otherwise.
-func TestBuildExcerptIsTheDescriptionOrTheLeadingText(t *testing.T) {
+// TestBuildExcerptIsTheTextAroundTheMatchOrTheLeadingText proves a result's excerpt is the body text around the query's
+// match, and the opening words of the page when the body lacks the query's text (D43, AYB-036). The static description
+// is no longer the excerpt of a search result.
+func TestBuildExcerptIsTheTextAroundTheMatchOrTheLeadingText(t *testing.T) {
 	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles)
-	if results := index.Search("hello", "en", 20); len(results) != 1 || results[0].Excerpt != "First program" {
-		t.Fatalf("description excerpt = %+v, want First program", results)
+	if results := index.Search("hello", "en", 20); len(results) != 1 || results[0].Excerpt != "Print hello & greet." {
+		t.Fatalf("match excerpt = %+v, want Print hello & greet.", results)
 	}
 	if results := index.Search("about", "en", 20); len(results) != 1 || results[0].Excerpt != "Plain text here." {
 		t.Fatalf("leading-text excerpt = %+v, want Plain text here.", results)

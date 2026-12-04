@@ -86,3 +86,17 @@ func TestCourseHeaderPathsLabelIsTheOldMutedLabel(t *testing.T) {
 		}
 	}
 }
+
+// TestCourseProgressBlockIsTheOldSummaryBox proves the course progress block takes the old CourseProgressSummary box: a
+// bordered 4rem column with a status row, a 2px bar, and the storage line (P6L-03, D42).
+func TestCourseProgressBlockIsTheOldSummaryBox(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+
+	block := cssBlock(t, css, "article.article-body section.course-progress")
+	for _, want := range []string{"margin-top: 1rem;", "display: flex;", "height: 4rem;", "border: 1px solid var(--ayk-border);"} {
+		if !strings.Contains(block, want) {
+			t.Fatalf("course progress block must take the old summary box with %q; rule: %s", want, block)
+		}
+	}
+}

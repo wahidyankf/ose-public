@@ -15,6 +15,7 @@ import (
 func pathsDeps() web.Deps {
 	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
 	deps.Content = content.NewFakeStore([]content.Page{
+		{Locale: "en", Path: "learn/paths/careers", Title: "Careers", Description: "Career-oriented learning paths — ordered routes through the course library toward a specific professional outcome.", IsSection: true, Weight: 10},
 		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},
 	})
 	deps.Paths = coursepaths.NewFakeStore(

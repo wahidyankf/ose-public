@@ -546,9 +546,11 @@ export async function captureBoth(
       const oldPng = await shot(oldOpened.page, open?.crop?.old);
       const newPng = await shot(newOpened.page, open?.crop?.new);
       const crop = open?.crop;
-      const dump = process.env.DESIGN_PARITY_DUMP === "1" && crop !== undefined;
-      const oldBoxes = dump && crop ? await componentBoxes(oldOpened.page, crop.old) : undefined;
-      const newBoxes = dump && crop ? await componentBoxes(newOpened.page, crop.new) : undefined;
+      // DESIGN_PARITY_DUMP=1 measures the state component, or the page's main element when the class has no crop, so a
+      // page-level height or spacing difference can be read element by element (diagnosis only; no comparison uses it).
+      const dump = process.env.DESIGN_PARITY_DUMP === "1";
+      const oldBoxes = dump ? await componentBoxes(oldOpened.page, crop?.old ?? "main") : undefined;
+      const newBoxes = dump ? await componentBoxes(newOpened.page, crop?.new ?? "main") : undefined;
       return {
         oldSite: {
           status: oldOpened.status,

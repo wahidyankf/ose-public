@@ -38,9 +38,8 @@ func RenderPage(source string, context RenderContext) RenderedBody {
 		util.Prioritized(outlineBuilder{toc: &toc}, 200),
 	)
 	var output strings.Builder
-	if err := converter.Convert([]byte(TransformShortcodes(source)), &output); err != nil {
-		return RenderedBody{}
-	}
+	// As in RenderMarkdown, every renderer writes to the in-memory builder and returns no error, so Convert cannot fail.
+	_ = converter.Convert([]byte(TransformShortcodes(source)), &output)
 	return RenderedBody{HTML: pagePolicy().Sanitize(output.String()), TOC: toc}
 }
 

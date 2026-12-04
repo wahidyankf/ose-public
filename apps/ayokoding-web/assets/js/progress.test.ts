@@ -8,6 +8,7 @@ import {
   completedInCourse,
   confirmReset,
   courseCompletedCount,
+  courseStateLabel,
   courseStatusOf,
   createBlockedStore,
   detectBlockedStorage,
@@ -722,5 +723,21 @@ describe("unit coverage edges", () => {
   it("rejects zero and unsafe persisted widths", () => {
     expect(parseSidebarWidth("0")).toBeNull();
     expect(parseSidebarWidth("9007199254740993")).toBeNull();
+  });
+});
+
+describe("courseStateLabel", () => {
+  // The course landing's status word: the old summary's not started, in progress, or done (P6L-03, D42).
+  const labels = { statusNotStarted: "Not started", statusInProgress: "In progress", statusDone: "Done" };
+
+  it("reads the status word for each course state from the labels the block carries", () => {
+    expect(courseStateLabel("not-started", labels)).toBe("Not started");
+    expect(courseStateLabel("in-progress", labels)).toBe("In progress");
+    expect(courseStateLabel("done", labels)).toBe("Done");
+  });
+
+  it("uses the Indonesian labels when the block carries them", () => {
+    const id = { statusNotStarted: "Belum dimulai", statusInProgress: "Sedang berjalan", statusDone: "Selesai" };
+    expect(courseStateLabel("in-progress", id)).toBe("Sedang berjalan");
   });
 });

@@ -164,3 +164,17 @@ Then("the search fragment lists that page", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
   expect(bodyOf(page)).toContain(realOnlyPageHref);
 });
+
+// The fragment's locale comes from the page the search was opened on (HX-Current-URL), so the no-match step names the
+// locale through that header. The term matches no published page in either locale.
+When("a reader searches for a term that matches no page in {string}", async ({ page }, locale: string) => {
+  await fetchText(page, "/htmx/search?q=zzqxnomatchterm", {
+    headers: { "HX-Request": "true", "HX-Current-URL": `/${locale}/` },
+  });
+});
+
+Then("the search page says {string}", async ({ page }, message: string) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain("data-search-empty");
+  expect(bodyOf(page)).toContain(message);
+});

@@ -14,11 +14,18 @@ Feature: Course catalog and learning paths
     And each course shows its title, description, format, and applicable effort estimate
     And no catalog count depends on a frozen copy of the shared corpus
 
+  # The old catalog's course card title is a heading (201 headings on the old page: the page title, 18 category headings, and
+  # one third-level heading for each of the 182 course cards).
+  Scenario: Each catalog course title is a third-level heading under its category heading
+    When a learner opens the course catalog
+    Then each course in the catalog is a third-level heading under its category heading
+
   # Behaviour: AYB-053
   Scenario: An outline course is not presented as a completed lesson collection
     Given a course is currently marked as outline-only
     When a learner opens its landing page
-    Then the course shows its outline status and available material honestly
+    Then the course header shows its outline badge in the meta row, as the old landing does
+    And the outline status sentence is available to assistive technology without visible height
     And it is not presented as fully completed by having no learning pages
 
   # Behaviour: AYB-020
@@ -42,7 +49,7 @@ Feature: Course catalog and learning paths
   Scenario: Invalid path context falls back to canonical course navigation
     Given a course URL contains a path identifier that is missing or does not contain that course
     When a learner opens that URL
-    Then the course still renders with canonical navigation
+    Then the course still renders its breadcrumb back to the course catalog
     And no path-specific control claims the invalid path is active
 
   # Behaviour: AYB-056
@@ -61,3 +68,25 @@ Feature: Course catalog and learning paths
     When a learner opens that category
     Then the page explains that no paths are available in that category
     And the rest of the learning navigation remains usable
+
+  # Behaviour: AYB-053
+  # A populated category ends with its path cards and no separate navigation block below them; the old category page has
+  # only the group wrapper in its main column. The empty state keeps the learning navigation (scenario above).
+  Scenario: A populated path category lists its paths with no separate learning navigation block
+    Given a path category currently contains published paths
+    When a learner opens that category
+    Then the page lists the category's paths in arc groups
+    And the page has no separate learning navigation block
+
+  # The old category page shows the category's own content description under its heading, not a shorter strapline.
+  Scenario: A populated path category opens with its own description under its heading
+    Given a path category currently contains published paths
+    When a learner opens that category
+    Then the page shows the category's own description under its heading
+
+  # The old course page names the paths that include the course in a navigation landmark ("This course is part of").
+  Scenario: A course that belongs to a path names its paths in a navigation landmark
+    Given a valid path manifest contains ordered phases and course membership
+    When a learner opens a course in that path
+    Then the course page names its paths in a navigation landmark
+    And the landmark is labelled "This course is part of"

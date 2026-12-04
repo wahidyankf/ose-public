@@ -8,9 +8,9 @@ package benchmark
 // to defaults; nested or unexpected fields mark invalid-filters; an empty
 // filter match is the intentional empty state, never a crash.
 //
-// Tiers come from the composite-index model (score.go), so the tier map shows
-// composite scores where the old page shows consensus counts. See the
-// exceptions file for that difference.
+// Tiers come from the consensus rule (score.go): each model sits in the tier it
+// holds on the most benchmarks, with its agreeing count shown in text. Models
+// whose benchmarks split below half sit in the no-consensus disclosure.
 
 import (
 	"net/url"
@@ -25,7 +25,7 @@ type FragmentRow struct {
 	Name      string
 	Vendor    string
 	Tier      string
-	IndexText string
+	CountText string
 	PriceText string
 }
 
@@ -50,9 +50,15 @@ type Fragment struct {
 	// ResultCount is the count line, and SpecHeads the benchmark column headers.
 	ResultCount string
 	SpecHeads   []string
-	Finder      FinderView
-	// Tiers, Insufficient, and Table are the old page's sections in order.
+	// BasisOptions is the score basis select; TierHeading titles the tier map.
+	BasisOptions []Option
+	TierHeading  string
+	// Unranked lists the models with no scored figure on the chosen score basis.
+	Unranked ListView
+	Finder   FinderView
+	// Tiers, NoConsensus, Insufficient, and Table are the old page's sections in order.
 	Tiers        []TierSection
+	NoConsensus  ListView
 	Insufficient ListView
 	Table        []ModelRowView
 }
@@ -69,6 +75,9 @@ type TierSection struct {
 	Tier  string
 	Label string
 	Use   string
+	Rule  string
+	// Floor is the per-benchmark anchor line of a score basis view.
+	Floor string
 	Rows  []TierRow
 }
 
@@ -93,8 +102,8 @@ type ListItem struct {
 	Scores  string
 }
 
-// ListView is the insufficient-data disclosure: a heading, an intro, and its
-// models.
+// ListView is a closed disclosure of models outside the rated tiers, the
+// no-consensus or insufficient-data list: a heading, an intro, and its models.
 type ListView struct {
 	Heading string
 	Intro   string
@@ -129,13 +138,13 @@ type ModelRowView struct {
 	Harnesses string
 }
 
-// FinderRow is one substitute candidate: its tier, index, price, and how its
-// price compares with the frontier target's.
+// FinderRow is one substitute candidate: its tier, consensus count, price, and
+// how its price compares with the frontier target's.
 type FinderRow struct {
 	Name      string
 	Vendor    string
 	Tier      string
-	IndexText string
+	CountText string
 	PriceText string
 	Compare   string
 }
@@ -169,8 +178,14 @@ const samePriceBand = 0.05
 
 // tierLabel is the copy label of a tier, including the insufficient bucket.
 func tierLabel(locale, tier string) string {
+	if tier == "unranked" {
+		return Copy(locale, "aiBenchTierUnranked")
+	}
 	if tier == "insufficient" {
 		return Copy(locale, "aiBenchTierInsufficient")
+	}
+	if tier == "no-consensus" {
+		return Copy(locale, "aiBenchTierNoConsensus")
 	}
 	return Copy(locale, tierKeys[tier][0])
 }
@@ -189,16 +204,17 @@ func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 		TierOptions:       dataset.TierOptions(),
 		SubOptions:        dataset.SubstituteTargetOptions(),
 		SubHarnessOptions: dataset.SubstituteHarnessOptions(),
+		BasisOptions:      basisOptions(dataset, locale),
 		T:                 copyFor(locale),
 	}
-	for _, tier := range dataset.Config.Tiers {
+	for _, tier := range consensusOrder {
 		for _, scored := range groups[tier] {
 			fragment.Rows = append(fragment.Rows, FragmentRow{
 				ID:        scored.Model.ID,
 				Name:      scored.Model.Name,
 				Vendor:    scored.Model.Vendor,
 				Tier:      scored.Tier,
-				IndexText: formatFragmentIndex(scored.Index, locale),
+				CountText: consensusCountText(scored, locale),
 				PriceText: formatFragmentPrice(&scored.Model, dataset, locale),
 			})
 		}
@@ -212,8 +228,17 @@ func BuildFragment(dataset *Dataset, state UrlState, locale string) Fragment {
 	if fragment.Empty {
 		return fragment
 	}
+	if state.Benchmark != "" {
+		return scoreBasisSections(dataset, shown, state, locale, fragment)
+	}
+	fragment.TierHeading = Copy(locale, "aiBenchTierMapHeading")
 	fragment.Tiers = buildTierSections(dataset, groups, state, locale)
-	fragment.Insufficient = buildInsufficient(dataset, groups["insufficient"], locale)
+	fragment.NoConsensus = buildDisclosure(dataset, groups["no-consensus"], locale,
+		Copy(locale, "aiBenchNoConsensusHeading", "count", strconv.Itoa(len(groups["no-consensus"]))),
+		Copy(locale, "aiBenchNoConsensusIntro"))
+	fragment.Insufficient = buildDisclosure(dataset, groups["insufficient"], locale,
+		Copy(locale, "aiBenchInsufficientHeading", "count", strconv.Itoa(len(groups["insufficient"]))),
+		Copy(locale, "aiBenchInsufficientIntro", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)))
 	fragment.Table = buildTable(dataset, groups, locale)
 	fragment.Finder = buildFinder(dataset, state, locale)
 	return fragment
@@ -229,18 +254,20 @@ func copyFor(locale string) map[string]string {
 }
 
 // buildTierSections draws the rated tiers, highest first, honouring the tier
-// filter, with each model's composite index as its bar and score.
+// filter. Each model's bar is its agreeing share of the benchmarks, and its
+// text is the agreeing count, as the old page shows.
 func buildTierSections(dataset *Dataset, groups TierGroups, state UrlState, locale string) []TierSection {
-	anchors := anchorIDs(dataset)
 	var sections []TierSection
 	for _, tier := range ratedTiers {
 		if state.Tier != "" && state.Tier != tier {
 			continue
 		}
+		label := Copy(locale, tierKeys[tier][0])
 		section := TierSection{
 			Tier:  tier,
-			Label: Copy(locale, tierKeys[tier][0]),
+			Label: label,
 			Use:   Copy(locale, tierKeys[tier][1]),
+			Rule:  Copy(locale, "aiBenchTierConsensusRule", "tier", label),
 		}
 		for _, scored := range groups[tier] {
 			section.Rows = append(section.Rows, TierRow{
@@ -248,9 +275,8 @@ func buildTierSections(dataset *Dataset, groups TierGroups, state UrlState, loca
 				Name:      scored.Model.Name,
 				Vendor:    scored.Model.Vendor,
 				Limited:   scored.Model.Access == "limited",
-				Anchor:    anchors[scored.Model.ID],
-				BarWidth:  barWidth(scored.Index, dataset.Config.CompositeIndexMax),
-				ScoreText: Copy(locale, "aiBenchScoreLabel") + " " + formatFragmentIndex(scored.Index, locale),
+				BarWidth:  barWidth(scored.Agreeing, len(dataset.Config.Specs)),
+				ScoreText: consensusCountText(scored, locale),
 				PriceText: priceText(&scored.Model, locale),
 			})
 		}
@@ -259,29 +285,27 @@ func buildTierSections(dataset *Dataset, groups TierGroups, state UrlState, loca
 	return sections
 }
 
-// anchorIDs is the set of model ids that anchor a composite tier.
-func anchorIDs(dataset *Dataset) map[string]bool {
-	ids := make(map[string]bool, len(dataset.Config.TierAnchors))
-	for _, id := range dataset.Config.TierAnchors {
-		ids[id] = true
-	}
-	return ids
-}
-
-// barWidth is a composite index as a percentage of the index maximum.
-func barWidth(index *float64, maximum float64) string {
-	if index == nil || maximum <= 0 {
+// barWidth is the agreeing benchmarks as a percentage of all benchmarks.
+func barWidth(agreeing, total int) string {
+	if total <= 0 || agreeing <= 0 {
 		return "0%"
 	}
-	return strconv.FormatFloat(*index/maximum*100, 'f', 1, 64) + "%"
+	return strconv.FormatFloat(float64(agreeing)/float64(total)*100, 'f', 1, 64) + "%"
 }
 
-// buildInsufficient lists the models with too few results, sorted by name.
-func buildInsufficient(dataset *Dataset, models []ScoredModel, locale string) ListView {
-	view := ListView{
-		Heading: Copy(locale, "aiBenchInsufficientHeading", "count", strconv.Itoa(len(models))),
-		Intro:   Copy(locale, "aiBenchInsufficientIntro", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
+// consensusCountText is a model's consensus count in text, "N of M benchmarks",
+// or the unrated placeholder for a model with no consensus tier.
+func consensusCountText(scored ScoredModel, locale string) string {
+	if scored.Tier == "insufficient" || scored.Tier == "no-consensus" {
+		return NoRating
 	}
+	return Copy(locale, "aiBenchTierConsensusCount",
+		"agreeing", strconv.Itoa(scored.Agreeing), "considered", strconv.Itoa(scored.Considered))
+}
+
+// buildDisclosure lists the models of one closed disclosure, sorted by name.
+func buildDisclosure(dataset *Dataset, models []ScoredModel, locale, heading, intro string) ListView {
+	view := ListView{Heading: heading, Intro: intro}
 	sorted := append([]ScoredModel(nil), models...)
 	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Model.Name < sorted[j].Model.Name })
 	for _, scored := range sorted {
@@ -313,11 +337,11 @@ func scoreSummary(dataset *Dataset, model *Model, locale string) string {
 	return strings.Join(parts, " · ")
 }
 
-// buildTable lists every shown model, highest tier first, each with its
-// benchmark cells and prices.
+// buildTable lists every shown model, highest consensus tier first, each with
+// its benchmark cells and prices.
 func buildTable(dataset *Dataset, groups TierGroups, locale string) []ModelRowView {
 	var rows []ModelRowView
-	for _, tier := range append(append([]string(nil), ratedTiers...), "insufficient") {
+	for _, tier := range consensusOrder {
 		for _, scored := range groups[tier] {
 			rows = append(rows, modelRow(dataset, &scored.Model, scored.Tier, locale))
 		}
@@ -341,7 +365,7 @@ func modelRow(dataset *Dataset, model *Model, tier, locale string) ModelRowView 
 	}
 	for _, note := range []string{model.Note, notePrice(model)} {
 		if note != "" {
-			row.Notes = append(row.Notes, note)
+			row.Notes = append(row.Notes, NoteText(note, locale))
 		}
 	}
 	for _, spec := range dataset.Config.Specs {
@@ -443,7 +467,7 @@ func buildFinder(dataset *Dataset, state UrlState, locale string) FinderView {
 		view.ListText = Copy(locale, "aiBenchFinderMatches", "harness", dataset.HarnessLabel(harness))
 	case SubstituteNearest:
 		view.ListText = Copy(locale, "aiBenchFinderNearest", "harness", dataset.HarnessLabel(harness),
-			"tier", tierLabel(locale, tierOf(dataset, target)))
+			"tier", tierLabel(locale, dataset.ConsensusOf(target).Tier))
 	case SubstituteInsufficient:
 		view.TargetText = Copy(locale, "aiBenchFinderInsufficient", "model", target.Name)
 		return view
@@ -458,7 +482,7 @@ func buildFinder(dataset *Dataset, state UrlState, locale string) FinderView {
 			Name:      entry.Model.Name,
 			Vendor:    entry.Model.Vendor,
 			Tier:      tierLabel(locale, entry.Tier),
-			IndexText: formatFragmentIndex(entry.Index, locale),
+			CountText: consensusCountText(entry, locale),
 			PriceText: priceText(&entry.Model, locale),
 			Compare:   compare,
 		})
@@ -482,24 +506,20 @@ func findModel(dataset *Dataset, id string) *Model {
 	return nil
 }
 
-// tierOf is the composite tier of a roster model.
-func tierOf(dataset *Dataset, model *Model) string {
-	return dataset.AssignTier(model)
-}
-
-// targetSentence names the frontier target with its tier, index, and price.
+// targetSentence names the frontier target with its consensus tier, its
+// agreeing count, and its price.
 func targetSentence(dataset *Dataset, target *Model, locale string) string {
-	indexText := NoRating
-	if index, ok := dataset.CompositeIndex(target); ok {
-		indexText = FormatIndex(index, locale)
-	}
-	tier := tierLabel(locale, tierOf(dataset, target))
+	consensus := dataset.ConsensusOf(target)
+	tier := tierLabel(locale, consensus.Tier)
+	count := strconv.Itoa(consensus.Agreeing)
+	considered := strconv.Itoa(consensus.Considered)
 	blended, ok := BlendedPrice(target.Price, dataset.Config.BlendInputShare, dataset.Config.BlendOutputShare)
 	if !ok {
-		return Copy(locale, "aiBenchFinderTargetNoPrice", "model", target.Name, "tier", tier, "index", indexText)
+		return Copy(locale, "aiBenchFinderTargetNoPrice", "model", target.Name, "tier", tier,
+			"agreeing", count, "considered", considered)
 	}
-	return Copy(locale, "aiBenchFinderTargetIndex", "model", target.Name, "tier", tier, "index", indexText,
-		"price", FormatUSD(blended, locale))
+	return Copy(locale, "aiBenchFinderTarget", "model", target.Name, "tier", tier,
+		"agreeing", count, "considered", considered, "price", FormatUSD(blended, locale))
 }
 
 // priceCompare is how a candidate's blended price compares with the target's:
@@ -550,14 +570,6 @@ func (d *Dataset) operatorShortName(id string) string {
 		}
 	}
 	return id
-}
-
-// formatFragmentIndex renders a composite index or the unrated placeholder.
-func formatFragmentIndex(index *float64, locale string) string {
-	if index == nil {
-		return NoRating
-	}
-	return FormatIndex(*index, locale)
 }
 
 // formatFragmentPrice renders the blended API price or the unrated

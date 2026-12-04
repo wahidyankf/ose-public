@@ -40,8 +40,19 @@ func (w *World) StepLearnerOpensLandingPage() error {
 	return w.get("/en/learn/courses/" + w.courseID)
 }
 
-func (w *World) StepCourseShowsOutlineStatusAvailableMaterialHonestl() error {
+// StepCourseHeaderShowsOutlineBadge checks the outline badge in the meta row, the element the old landing uses for
+// outline status (the old header has no separate outline paragraph).
+func (w *World) StepCourseHeaderShowsOutlineBadge() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`class="course-badge">Outline`)
+}
+
+// StepOutlineSentenceAssistiveOnly checks that the outline sentence is present but visually hidden, so it adds no
+// height to the landing.
+func (w *World) StepOutlineSentenceAssistiveOnly() error {
+	if err := w.mustContain(`class="ayk-sr-only"`); err != nil {
 		return err
 	}
 	return w.mustContain("data-outline-status")
@@ -119,7 +130,10 @@ func (w *World) StepCourseStillRendersCanonicalNavigation() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	return w.mustContain("data-canonical-nav")
+	if err := w.mustContain("data-breadcrumbs"); err != nil {
+		return err
+	}
+	return w.mustContain(`href="/en/learn/courses"`)
 }
 
 func (w *World) StepPathSpecificControlClaimsInvalidPathActive() error {
@@ -167,4 +181,57 @@ func (w *World) StepPageExplainsPathsAvailableCategory() error {
 
 func (w *World) StepRestLearningNavigationRemainsUsable() error {
 	return w.mustContain("data-learning-nav")
+}
+
+// StepPathCategoryContainsPublishedPaths points the category steps at the careers category, which has published paths.
+func (w *World) StepPathCategoryContainsPublishedPaths() error {
+	w.pathID = "careers"
+	return nil
+}
+
+// StepPageListsCategoryPathsInArcGroups checks that the populated category renders its arc groups in the group wrapper.
+func (w *World) StepPageListsCategoryPathsInArcGroups() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`class="paths-arcs"`)
+}
+
+// StepPageHasNoSeparateLearningNavigation checks that the populated category has no learning navigation block below its paths.
+func (w *World) StepPageHasNoSeparateLearningNavigation() error {
+	return w.mustNotContain("data-learning-nav")
+}
+
+// StepPageShowsCategoryOwnDescription checks that the category page shows the category's own content description.
+func (w *World) StepPageShowsCategoryOwnDescription() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain("Career-oriented learning paths")
+}
+
+// StepLearnerOpensCourseInThatPath opens a course of the path the manifest step named.
+func (w *World) StepLearnerOpensCourseInThatPath() error {
+	return w.get("/en/learn/courses/go-basics")
+}
+
+// StepCoursePageNamesItsPathsInNavigation checks that the course's paths block is a named navigation landmark.
+func (w *World) StepCoursePageNamesItsPathsInNavigation() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`<nav aria-label="This course is part of" class="course-paths">`)
+}
+
+// StepCourseLandmarkLabelledAsOldPathsBlock checks the visible heading of the paths block carries the old label.
+func (w *World) StepCourseLandmarkLabelledAsOldPathsBlock() error {
+	return w.mustContain(`<h2>This course is part of</h2>`)
+}
+
+// StepEachCatalogCourseIsThirdLevelHeading checks that each catalog course title is an h3 heading that holds the course link.
+func (w *World) StepEachCatalogCourseIsThirdLevelHeading() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	return w.mustContain(`<h3 class="course-card-title"><a href=`)
 }

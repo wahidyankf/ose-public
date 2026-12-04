@@ -49,15 +49,15 @@ func TestFormatDateInEachLocale(t *testing.T) {
 	}
 }
 
-// TestBarWidthHandlesAnAbsentOrEmptyIndex checks the bar width as a percent of
-// the index maximum, and a zero bar for an absent index or an empty maximum.
-func TestBarWidthHandlesAnAbsentOrEmptyIndex(t *testing.T) {
-	value := 50.0
-	if barWidth(nil, 100) != "0%" || barWidth(&value, 0) != "0%" {
-		t.Fatal("an absent index or an empty maximum must draw no bar")
+// TestBarWidthIsTheAgreeingShareOfBenchmarks checks the bar as the agreeing
+// benchmarks over all benchmarks, and a zero bar when nothing agrees or the
+// benchmark count is empty.
+func TestBarWidthIsTheAgreeingShareOfBenchmarks(t *testing.T) {
+	if barWidth(0, 4) != "0%" || barWidth(2, 0) != "0%" {
+		t.Fatal("no agreeing benchmark or no benchmarks must draw no bar")
 	}
-	if got := barWidth(&value, 100); got != "50.0%" {
-		t.Fatalf("bar width %q, want 50.0%%", got)
+	if got := barWidth(3, 4); got != "75.0%" {
+		t.Fatalf("bar width %q, want 75.0%%", got)
 	}
 }
 

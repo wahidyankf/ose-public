@@ -214,11 +214,15 @@ func (s *Server) handleVendor(writer http.ResponseWriter, request *http.Request)
 	_, _ = writer.Write(body)
 }
 
+// faviconAsset is the embedded path of the site icon. It is a variable so a
+// test can point it at a missing file and prove the handler answers a 500.
+var faviconAsset = "assets/favicon.svg"
+
 // handleFavicon serves the site icon so clean page loads stay console-error
 // free. No locale or content negotiation applies; the icon is identical for
 // every page.
 func (s *Server) handleFavicon(writer http.ResponseWriter, request *http.Request) {
-	body, err := staticAssets.ReadFile("assets/favicon.svg")
+	body, err := staticAssets.ReadFile(faviconAsset)
 	if err != nil {
 		s.serverError(writer)
 		return
@@ -586,12 +590,8 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && s.deps.Paths.PathContains(pathID, courseID)
-	var lessons []content.Page
-	for _, page := range s.deps.Content.Published(locale) {
-		if page.Course == courseID {
-			lessons = append(lessons, page)
-		}
-	}
+	// The landing counts and starts the lesson sequence the old app uses: the learning pages from its start page.
+	lessons := s.lessonSequence(locale, courseID)
 	countPattern := "{done} of {total} pages done"
 	if locale == "id" {
 		countPattern = "{done} dari {total} halaman selesai"
@@ -614,6 +614,12 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
 		"Body":          template.HTML(node.BodyHTML),
+	}
+	data["CountLabel"] = progressCountLabel(countPattern, len(lessons))
+	data["StatusLabels"] = courseStatusLabelsFor(locale)
+	data["SavedLabel"] = localisedLabel(locale, "Saved in this browser", "Tersimpan di browser ini")
+	if !node.Date.IsZero() {
+		data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
 	}
 	s.render(writer, request, "course", data)
 }

@@ -19,6 +19,8 @@ func learnBranchDeps() web.Deps {
 		{Locale: "en", Path: "learn/paths", Title: "Learning Paths", Description: "Pick a route through the material.", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 1},
 		{Locale: "id", Path: "learn/courses/go-basics", Title: "Go Basics", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 2},
+		{Locale: "id", Path: "learn/courses/go-basics/learning", Title: "Pembelajaran", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 2},
 		{Locale: "en", Course: "go-basics", Kind: "learning", Slug: "setup", Path: "learn/courses/go-basics/learning/setup", Title: "Setup", Weight: 2},
 		{Locale: "id", Course: "go-basics", Kind: "learning", Slug: "setup", Path: "learn/courses/go-basics/learning/setup", Title: "Setup", Weight: 2},
 	})
@@ -141,4 +143,45 @@ func TestCourseCatalogLocalisesItsGroupsAndCollectsUncategorisedCourses(t *testi
 
 	id := getPage(t, deps, "/id/learn/courses")
 	requireAll(t, "/id/learn/courses", id, []string{"Kursus lainnya", "Bahasa pemrograman"})
+}
+
+// TestCareerArcWithoutAContentPageStillListsItsRoles proves a career arc that has roles but no content page renders its
+// landing from its humanized slug and still lists its roles.
+func TestCareerArcWithoutAContentPageStillListsItsRoles(t *testing.T) {
+	body := getPage(t, learnBranchDeps(), "/en/learn/paths/careers/orphan-arc")
+	requireAll(t, "arc without a content page", body, []string{"Orphan", "Backend"})
+}
+
+// TestPathCategoryListsTheTitlesOfItsOwnPaths proves a path category other than careers and skills lists the titles of
+// the paths that declare it.
+func TestPathCategoryListsTheTitlesOfItsOwnPaths(t *testing.T) {
+	deps := learnBranchDeps()
+	deps.Paths = coursepaths.NewFakeStore(
+		[]coursepaths.LearningPath{{
+			ID:       "languages/ramp",
+			Title:    "Ramp Languages",
+			Category: "languages",
+			Phases:   []coursepaths.Phase{{Name: "Ramp", Kind: "core", Courses: []string{"go-basics"}}},
+		}},
+		[]coursepaths.Course{{ID: "go-basics", Title: "Go Basics", Description: "Learn Go", Format: "by-example", Hours: 19}},
+		nil,
+	)
+	body := getPage(t, deps, "/en/learn/paths/languages")
+	requireAll(t, "path category", body, []string{"Ramp Languages"})
+}
+
+// TestCourseWithOnlyAnOverviewStartsItsSequenceAtTheOverview proves a course whose only learning page is its top-level
+// overview starts its lesson sequence there, so the landing lists that page.
+func TestCourseWithOnlyAnOverviewStartsItsSequenceAtTheOverview(t *testing.T) {
+	deps := learnBranchDeps()
+	deps.Content = content.NewFakeStore([]content.Page{
+		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/demo", Title: "Demo", Course: "demo", Kind: "learning", IsSection: true, Weight: 1},
+		{Locale: "en", Course: "demo", Kind: "learning", Slug: "overview", Path: "learn/courses/demo/overview", Title: "Demo Overview", Weight: 1},
+	})
+	deps.Paths = coursepaths.NewFakeStore(nil,
+		[]coursepaths.Course{{ID: "demo", Title: "Demo", Description: "A demo course", Format: "course", Hours: 1}}, nil)
+	body := getPage(t, deps, "/en/learn/courses/demo")
+	requireAll(t, "course with only an overview", body, []string{"/en/learn/courses/demo/overview"})
 }

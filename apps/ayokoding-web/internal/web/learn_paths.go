@@ -54,6 +54,11 @@ func (s *Server) renderPathCategory(writer http.ResponseWriter, request *http.Re
 	if category == "careers" {
 		section = s.careersSection(locale, true)
 	}
+	// The category page shows the category's own content description under its heading, as the old page does; the
+	// strapline stays the fallback for a category with no description.
+	if node, ok := s.deps.Content.Lookup(locale, "learn/paths/"+category); ok && node.Description != "" {
+		section.Strapline = node.Description
+	}
 	section.FlatArcs = true
 	page := s.baseShell(locale, section.Heading, section.Heading, "/"+locale+"/learn/paths/"+category)
 	data := map[string]any{

@@ -67,3 +67,15 @@ func TestRosterScopeJoinsSharedDataset(t *testing.T) {
 		t.Fatalf("indonesian catalogs = %q, want the ' dan ' conjunction", idCatalogs)
 	}
 }
+
+// TestScoredBenchmarksListsTheBenchmarksAModelIsScoredOn proves the list names exactly the benchmarks that carry a
+// scored figure for the model, in spec order, and that a model scored on every benchmark lists all of them.
+func TestScoredBenchmarksListsTheBenchmarksAModelIsScoredOn(t *testing.T) {
+	dataset := fixtureDataset(t, fixtureModel("partial", map[string]float64{"b2": 70, "b4": 30}))
+	if got := strings.Join(dataset.ScoredBenchmarks(modelByID(t, dataset, "partial")), ","); got != "b2,b4" {
+		t.Fatalf("ScoredBenchmarks(partial) = %q, want b2,b4", got)
+	}
+	if got := dataset.ScoredBenchmarks(modelByID(t, dataset, "anchor-ultra")); len(got) != len(dataset.Config.Specs) {
+		t.Fatalf("ScoredBenchmarks(anchor-ultra) = %v, want every benchmark", got)
+	}
+}

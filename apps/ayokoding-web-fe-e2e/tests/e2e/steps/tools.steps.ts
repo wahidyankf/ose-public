@@ -17,7 +17,7 @@ const benchVectorURL = "/en/tools/ai-benchmark?harness=command-code-pro&tier=pla
 const benchRestoreURL =
   "/en/tools/ai-benchmark?harness=cursor&tier=planning&sub=gpt-5.6-terra&sub-harness=command-code";
 const benchUnknownURL = "/en/tools/ai-benchmark?harness=nope&tier=nope";
-const benchEmptyURL = "/en/tools/ai-benchmark?harness=codex-cli&tier=ultra";
+const benchEmptyURL = "/en/tools/ai-benchmark?harness=codex-cli&tier=fast";
 const calcVectorURL =
   "/en/tools/cost-of-living-calculator?city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore";
 const calcRestoreURL =
@@ -36,9 +36,33 @@ async function refreshBody(page: Page): Promise<void> {
   stateFor(page).body = await page.content();
 }
 
-const benchNames = ["Claude Sonnet 5.5", "GPT-6 Sol", "Gemini 4 Argon", "GPT-5.6 Terra", "GPT-5.6 Sol"];
-const benchIndices = ["60.4", "56.7", "54.0", "52.5", "52.0"];
-const benchPrices = ["$4.00", "$4.00", "$4.00", "$4.50", "$8.00"];
+// The planning vector in consensus order: tier, then agreeing benchmarks, then benchmarks rated, then id.
+const benchNames = ["GPT-5.6 Sol", "GLM-5.3", "Grok 4.7", "Qwen3.8 Max", "GPT-6 Sol"];
+const benchCounts = [
+  "3 of 3 benchmarks",
+  "2 of 4 benchmarks",
+  "2 of 4 benchmarks",
+  "2 of 4 benchmarks",
+  "2 of 3 benchmarks",
+];
+const benchPrices = ["$8.00", "$2.15", "$3.00", "$3.00", "$4.00"];
+const benchPagePath = "/en/tools/ai-benchmark";
+const noConsensusModelID = "gemini-3.8-flash";
+const insufficientModelID = "claude-haiku-4-5";
+const ratedTierLabels = ["Ultra", "Planning & orchestration", "Execution", "Fast"];
+
+// escapeHtml matches the HTML escaping of the rendered copy: ampersands and apostrophes.
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
+}
+
+// sectionOf returns the disclosure block that opens with the tag, or "" when it is not rendered.
+function sectionOf(body: string, openTag: string): string {
+  const start = body.indexOf(openTag);
+  if (start < 0) return "";
+  const end = body.indexOf("</details>", start);
+  return end < 0 ? "" : body.slice(start, end + "</details>".length);
+}
 
 function benchmarkResults(body: string): string {
   // The order assertion scopes to the results list because the
@@ -72,10 +96,10 @@ When("the reader applies that vector's filters and comparison options", async ({
   await fetchText(page, benchVectorURL);
 });
 
-Then("the displayed figures, ordering, and value results match the vector", async ({ page }) => {
+Then("the displayed figures, consensus ordering, and value results match the vector", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
   expectBenchmarkOrder(bodyOf(page));
-  for (const marker of [...benchNames, ...benchIndices, ...benchPrices]) {
+  for (const marker of [...benchNames, ...benchCounts, ...benchPrices]) {
     expect(bodyOf(page)).toContain(marker);
   }
 });
@@ -84,9 +108,145 @@ Then("TypeScript and Go produce the same accepted results", async ({ page }) => 
   await fetchText(page, benchVectorURL);
   expect(statusOf(page)).toBe(200);
   expectBenchmarkOrder(bodyOf(page));
-  for (const marker of [...benchNames, ...benchIndices]) {
+  for (const marker of [...benchNames, ...benchCounts]) {
     expect(bodyOf(page)).toContain(marker);
   }
+});
+
+Given("the full benchmark roster is loaded", async () => {
+  // The app serves the shared dataset; the page scenario below fetches it and checks the status.
+});
+
+When("the reader opens the AI benchmark page without filters", async ({ page }) => {
+  await fetchText(page, benchPagePath);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("every rated tier section states that its models hold that tier on the most benchmarks", async ({ page }) => {
+  for (const label of ratedTierLabels) {
+    expect(bodyOf(page)).toContain(escapeHtml(`Models here hold the ${label} tier on the most benchmarks.`));
+  }
+});
+
+Then(
+  "every rated model row shows its consensus count in text as agreeing benchmarks out of all benchmarks",
+  async ({ page }) => {
+    const rows = bodyOf(page).match(/<li data-model="[^"]+" data-tier="(ultra|planning|execution|fast)">/g) ?? [];
+    const counts = bodyOf(page).match(/class="bench-score">\d+ of \d+ benchmarks<\/span>/g) ?? [];
+    expect(rows.length).toBeGreaterThan(0);
+    expect(counts.length).toBe(rows.length);
+  },
+);
+
+Given("the roster holds a model whose benchmarks do not agree on one tier", async () => {
+  // The shared roster's gemini-3.8-flash splits below half on its benchmarks.
+});
+
+Then("that model is listed inside the closed {string} disclosure", async ({ page }, label: string) => {
+  expect(label).toBe("No consensus");
+  const section = sectionOf(bodyOf(page), '<details class="bench-disclosure" data-no-consensus>');
+  expect(section).not.toBe("");
+  expect(section).toContain(`data-model="${noConsensusModelID}"`);
+});
+
+Then("that model appears in no tier section", async ({ page }) => {
+  expect(bodyOf(page)).not.toContain(`<li data-model="${noConsensusModelID}" data-tier=`);
+});
+
+Then("the insufficient-data disclosure does not list it", async ({ page }) => {
+  const section = sectionOf(bodyOf(page), '<details class="bench-disclosure" data-insufficient>');
+  expect(section).not.toBe("");
+  expect(section).not.toContain(`data-model="${noConsensusModelID}"`);
+});
+
+Given("the roster holds a model scored on fewer than two benchmarks", async () => {
+  // The shared roster's claude-haiku-4-5 has too few tiered benchmarks.
+});
+
+Then("that model is listed inside the closed insufficient-data disclosure", async ({ page }) => {
+  const section = sectionOf(bodyOf(page), '<details class="bench-disclosure" data-insufficient>');
+  expect(section).not.toBe("");
+  expect(section).toContain(`data-model="${insufficientModelID}"`);
+});
+
+Then("that model shows no consensus count", async ({ page }) => {
+  const body = bodyOf(page);
+  expect(body).not.toContain(`<li data-model="${insufficientModelID}" data-tier=`);
+  const item = body.match(new RegExp(`<li data-model="${insufficientModelID}">[\\s\\S]*?</li>`))?.[0] ?? "";
+  expect(item).not.toBe("");
+  expect(item).not.toMatch(/\d+ of \d+ benchmarks/);
+});
+
+Given("the AI benchmark page is open", async ({ page }) => {
+  await fetchText(page, benchPagePath);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader opens the methodology section", async () => {
+  // The methodology is part of the rendered page.
+});
+
+Then("it states that a model's consensus tier is the tier it holds on the most benchmarks", async ({ page }) => {
+  expect(bodyOf(page).toLowerCase()).toContain(
+    escapeHtml("A model's consensus tier is the tier it holds on the most benchmarks").toLowerCase(),
+  );
+});
+
+Then("it states that a tie goes to the highest tied tier", async ({ page }) => {
+  expect(bodyOf(page).toLowerCase()).toContain("a tie goes to the highest tied tier");
+});
+
+Then("it states that a tier needs at least half of the model's tiered benchmarks to agree", async ({ page }) => {
+  expect(bodyOf(page).toLowerCase()).toContain("at least half of its tiered benchmarks agree on it");
+});
+
+Then("it states that no average or composite score is computed", async ({ page }) => {
+  expect(bodyOf(page).toLowerCase()).toContain("no average or composite score is computed");
+});
+
+Then("it states that the score basis is the consensus tiers or one benchmark at a time", async ({ page }) => {
+  expect(bodyOf(page).toLowerCase()).toContain("the consensus tiers, or one benchmark at a time");
+});
+
+Then(
+  "it states that a per-benchmark view shows raw operator figures with no normalization or weighting",
+  async ({ page }) => {
+    expect(bodyOf(page)).toContain(
+      "A per-benchmark view shows raw operator figures with no normalization or weighting.",
+    );
+  },
+);
+
+Then("it states that models without a scored figure on the chosen benchmark are unranked", async ({ page }) => {
+  expect(bodyOf(page)).toContain("Models without a scored figure on the chosen benchmark are unranked.");
+});
+
+Then("it states that per-benchmark tiers compare raw scores on that benchmark only", async ({ page }) => {
+  expect(bodyOf(page)).toContain("Per-benchmark tiers compare raw scores on that benchmark only");
+});
+
+Then("it lists the tier anchors of each benchmark with their scores", async ({ page }) => {
+  expect(bodyOf(page)).toContain("Tier anchors on each benchmark:");
+  expect(bodyOf(page)).toContain("data-benchmark-anchor");
+});
+
+Then("it names the consensus tiers and the four benchmarks as the score basis options", async ({ page }) => {
+  for (const option of ["Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA", "FrontierCode-AA"]) {
+    expect(bodyOf(page)).toContain(option);
+  }
+});
+
+When("the reader opens the Indonesian AI benchmark page without filters", async ({ page }) => {
+  await fetchText(page, "/id/tools/ai-benchmark");
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the table shows the model note {string}", async ({ page }, note: string) => {
+  expect(bodyOf(page)).toContain(note);
+});
+
+Then("the table does not show the model note {string}", async ({ page }, note: string) => {
+  expect(bodyOf(page)).not.toContain(note);
 });
 
 Given("a benchmark URL encodes supported comparison options", async ({ page }) => {
@@ -474,4 +634,150 @@ Given(
 
 Then("a note says public schooling is not open to foreign residents everywhere", async ({ page }) => {
   await expect(page.locator("[data-foreigner-public-school-note]")).toBeVisible();
+});
+
+// Score-basis steps: the per-benchmark ranking, its tier sections with their anchors and floors, the closed
+// unranked disclosure, and the URL that carries the basis. A control change is the URL the form pushes.
+const scoreBasisIDs: Record<string, string> = {
+  DeepSWE: "deep-swe",
+  "Terminal-Bench": "terminal-bench",
+  "SWE-Atlas": "swe-atlas-qna",
+  "FrontierCode-AA": "frontiercode-aa",
+};
+const scoreBasisRowPattern = /<li data-model="([^"]+)" data-tier="([a-z]+)">/g;
+const scoreBasisValuePattern = /class="bench-score">([0-9.]+)%<\/span>/g;
+const scoreBasisTextPattern = /class="bench-score">[^<]*%<\/span>/g;
+const scoreBasisUnrankedOpen = '<details class="bench-disclosure" data-unranked>';
+
+// scoreBody is the recorded body with the browser's empty boolean attributes written as the server writes them, so the
+// selected option and the disclosure markers match the same text in either capture.
+function scoreBody(page: Page): string {
+  return bodyOf(page).replace(/ (selected|data-unranked)=""/g, " $1");
+}
+
+function scoreBasisID(name: string): string {
+  const id = scoreBasisIDs[name];
+  expect(id, `${name} is not a benchmark in the score basis control`).toBeDefined();
+  return id as string;
+}
+
+// benchNavigate loads the page with the last query changed by mutate, as the htmx form pushes it.
+async function benchNavigate(page: Page, mutate: (params: URLSearchParams) => void): Promise<void> {
+  const url = new URL(stateFor(page).lastUrl ?? benchPagePath, "http://local.test");
+  const params = new URLSearchParams(url.search);
+  mutate(params);
+  const query = params.toString();
+  await gotoPage(page, query === "" ? benchPagePath : `${benchPagePath}?${query}`);
+}
+
+function benchSectionByTier(body: string, tier: string): string {
+  const start = body.indexOf(`data-tier-section="${tier}"`);
+  if (start < 0) return "";
+  const end = body.indexOf("</section>", start);
+  return end < 0 ? "" : body.slice(start, end);
+}
+
+When("the reader chooses {string} as the score basis", async ({ page }, name: string) => {
+  const id = scoreBasisID(name);
+  await benchNavigate(page, (params) => params.set("benchmark", id));
+});
+
+When("the reader chooses the {string} tier filter", async ({ page }, tier: string) => {
+  await benchNavigate(page, (params) => params.set("tier", tier));
+});
+
+When("the reader resets the filters", async ({ page }) => {
+  await gotoPage(page, benchPagePath);
+});
+
+Then("the score basis control shows {string}", async ({ page }, label: string) => {
+  const match = /<select name="benchmark">[\s\S]*?<option value="([^"]*)"\s+selected>([^<]*)<\/option>/.exec(
+    scoreBody(page),
+  );
+  expect(match?.[2]).toBe(label);
+});
+
+Then("the score basis control offers the four benchmarks by name", async ({ page }) => {
+  for (const id of Object.values(scoreBasisIDs)) {
+    expect(scoreBody(page)).toContain(`<option value="${id}"`);
+  }
+});
+
+Then("the ranking names {string} in its heading", async ({ page }, name: string) => {
+  expect(scoreBody(page)).toContain(`Ranking by ${name}`);
+});
+
+Then("every ranked model shows its raw {string} score", async ({ page }, name: string) => {
+  scoreBasisID(name);
+  const rows = [...scoreBody(page).matchAll(scoreBasisRowPattern)];
+  const scores = [...scoreBody(page).matchAll(scoreBasisTextPattern)];
+  expect(rows.length).toBeGreaterThan(0);
+  expect(scores.length).toBe(rows.length);
+});
+
+Then("the ranked models run from the highest raw score to the lowest", async ({ page }) => {
+  const values = [...scoreBody(page).matchAll(scoreBasisValuePattern)].map((match) => Number(match[1]));
+  expect(values.length).toBeGreaterThan(0);
+  for (let index = 1; index < values.length; index++) {
+    expect(values[index]).toBeLessThanOrEqual(values[index - 1] as number);
+  }
+});
+
+Then("the ultra, planning, and execution sections each name their anchor model", async ({ page }) => {
+  for (const tier of ["ultra", "planning", "execution"]) {
+    const section = benchSectionByTier(scoreBody(page), tier);
+    expect(section, `${tier} section is not rendered`).not.toBe("");
+    expect(section).toContain("set by ");
+  }
+});
+
+Then("each of those sections states its floor as a raw {string} score", async ({ page }, name: string) => {
+  for (const tier of ["ultra", "planning", "execution"]) {
+    expect(benchSectionByTier(scoreBody(page), tier)).toContain(`Floor: raw ${name} score `);
+  }
+});
+
+Then(
+  "the fast section states that it holds models below the {string} execution floor",
+  async ({ page }, name: string) => {
+    expect(benchSectionByTier(scoreBody(page), "fast")).toContain(`Scored models below the ${name} Execution floor.`);
+  },
+);
+
+Then(
+  "the models with no scored {string} figure are listed inside the closed unranked disclosure",
+  async ({ page }, name: string) => {
+    scoreBasisID(name);
+    const section = sectionOf(scoreBody(page), scoreBasisUnrankedOpen);
+    expect(section, `unranked disclosure is not rendered for ${name}`).not.toBe("");
+    expect(section).toContain(`Not ranked on ${name}`);
+    expect(section).toMatch(/<li data-model="[^"]+">/);
+  },
+);
+
+Then("the ranked models are not listed inside that disclosure", async ({ page }) => {
+  const section = sectionOf(scoreBody(page), scoreBasisUnrankedOpen);
+  expect(section).not.toBe("");
+  for (const match of section.matchAll(/<li data-model="([^"]+)">/g)) {
+    expect(scoreBody(page)).not.toContain(`<li data-model="${match[1]}" data-tier=`);
+  }
+});
+
+Then("every listed model holds the {string} tier on {string}", async ({ page }, tier: string, name: string) => {
+  scoreBasisID(name);
+  const rows = [...scoreBody(page).matchAll(scoreBasisRowPattern)];
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) {
+    expect(row[2], `model ${row[1]} sits in another tier`).toBe(tier);
+  }
+});
+
+Then("the URL carries the {string} score basis", async ({ page }, name: string) => {
+  const url = new URL(stateFor(page).lastUrl ?? benchPagePath, "http://local.test");
+  expect(url.searchParams.get("benchmark")).toBe(scoreBasisID(name));
+});
+
+Then("reloading that URL shows the same per-benchmark ranking", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  expect(scoreBody(page)).toContain("Ranking by ");
 });

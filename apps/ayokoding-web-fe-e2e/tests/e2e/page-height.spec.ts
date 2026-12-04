@@ -1,9 +1,8 @@
 // The document height of each page kind matches the old app's measured height at 375, 768, and 1280px. The values are
 // the old app's Chromium measurements in evidence/P6-Content/round7-probe-height-2.raw.txt, taken from the same corpus pages.
 //
-// A lesson and a section at 768px and 1280px are the exception. The old app's sidebar tree is not clipped, so the old
-// document runs past its footer (1530px). The new sidebar is clipped to the viewport, so its document ends at the footer.
-// That difference is recorded as a judgment in design-parity-exceptions.md and is not asserted to match.
+// A lesson and a section at 768px and 1280px follow the old app's sidebar tree, which is not clipped, so the document runs
+// to the bottom of the tree (D44, coordinator decision, reversible). The rail itself stays sticky at the old 736px height.
 import { expect, test, type Page } from "@playwright/test";
 import { gotoPage } from "./support/http";
 
@@ -47,9 +46,7 @@ for (const width of [768, 1280]) {
     ["lesson", lesson],
     ["section", section],
   ] as const) {
-    test(`the ${name} sidebar is clipped to the viewport and the document ends at the footer at ${width}px`, async ({
-      page,
-    }) => {
+    test(`the ${name} sidebar tree extends the document to its last item at ${width}px`, async ({ page }) => {
       await openAt(page, route, width);
       const rail = page.locator("main aside").first();
       const railStyle = await rail.evaluate((el) => {
@@ -60,12 +57,12 @@ for (const width of [768, 1280]) {
       expect(railStyle.position).toBe("sticky");
       expect(railStyle.height).toBe(736);
       expect(railStyle.top).toBe("64px");
-      const footerBottom = await page.evaluate(() => {
-        const footer = document.querySelector("footer");
-        return footer ? footer.getBoundingClientRect().bottom + window.scrollY : 0;
+      const treeBottom = await page.evaluate(() => {
+        const items = Array.from(document.querySelectorAll("[data-sidebar-nav] li"));
+        return Math.max(...items.map((item) => item.getBoundingClientRect().bottom + window.scrollY));
       });
       const scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-      expect(Math.abs(scrollHeight - footerBottom)).toBeLessThanOrEqual(1);
+      expect(Math.abs(scrollHeight - treeBottom)).toBeLessThanOrEqual(1);
     });
   }
 }

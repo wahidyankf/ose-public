@@ -52,7 +52,8 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 		// The section indexes on the path to the go-basics lessons, so the sidebar tree has ancestors to open.
 		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},
-		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/paths/careers", Title: "Careers", Description: "Career-oriented learning paths — ordered routes through the course library toward a specific professional outcome.", IsSection: true, Weight: 10},
+		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1, BodyHTML: "<ul><li><a href=\"/en/learn/courses/go-basics/learning/setup\">Setup</a></li><li><a href=\"/en/learn/courses/go-basics/learning/hello-world\">Hello World</a></li></ul>"},
 		// Dated 2025-03-17T00:20:00+07:00, so its UTC date (March 16) differs from its authored date.
 		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", IsSection: true, Weight: 1, Date: time.Date(2025, 3, 17, 0, 20, 0, 0, time.FixedZone("UTC+7", 7*60*60))},
 		{Locale: "en", Course: "go-basics", Slug: "hello-world", Title: "Hello World", Description: "First program", Date: time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC), Section: "start", SectionTitle: "Start", Weight: 1, BodyHTML: lessonBodyHTML, TOC: []content.Heading{{ID: "setup", Text: "Setup", Level: 2}}},
@@ -90,10 +91,10 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 			},
 			[]string{"broken-manifest.json"},
 		),
-		Benchmark: mustSharedBenchmark(),
+		Benchmark: sharedBenchmark(shareddata.Benchmark),
 		Redirects: fixtureRedirects(fixture),
 	}
-	calculatorDataset, calculatorMatrix := mustSharedCalculator()
+	calculatorDataset, calculatorMatrix := sharedCalculator(shareddata.CostOfLiving, shareddata.Fx)
 	deps.Calculator = calculatorDataset
 	deps.Matrix = calculatorMatrix
 	deps.Index = search.Build(canned.Searchable(), courseTitles(deps.Paths))
@@ -144,13 +145,13 @@ func explicitRoot(sources Sources, variable string) string {
 	return strings.TrimSpace(value)
 }
 
-// mustSharedBenchmark loads the shared benchmark dataset from the embedded
-// copy the build:assets target vendors from libs/ayokoding-data. A load
-// failure falls back to an empty dataset (rendered as the intentional
-// empty state) with a sanitized stderr note; it never serves fixture
-// values as real results and never crashes the listener.
-func mustSharedBenchmark() *benchmark.Dataset {
-	raw, err := shareddata.Benchmark()
+// sharedBenchmark loads the shared benchmark dataset from the embedded copy
+// that read returns; the build:assets target vendors that copy from
+// libs/ayokoding-data. A load failure falls back to an empty dataset (rendered
+// as the intentional empty state) with a sanitized stderr note; it never serves
+// fixture values as real results and never crashes the listener.
+func sharedBenchmark(read func() ([]byte, error)) *benchmark.Dataset {
+	raw, err := read()
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: embedded benchmark data unreadable: %v\n", err)
 		return &benchmark.Dataset{}
@@ -163,11 +164,12 @@ func mustSharedBenchmark() *benchmark.Dataset {
 	return dataset
 }
 
-// mustSharedCalculator loads the shared cost-of-living dataset, FX snapshot,
-// and role matrix from the embedded copies with the same fail-open contract.
-func mustSharedCalculator() (calculator.Dataset, calculator.RoleMatrix) {
-	costRaw, costErr := shareddata.CostOfLiving()
-	fxRaw, fxErr := shareddata.Fx()
+// sharedCalculator loads the shared cost-of-living dataset, FX snapshot, and
+// role matrix from the embedded copies that readCost and readFx return, with
+// the same fail-open contract as sharedBenchmark.
+func sharedCalculator(readCost, readFx func() ([]byte, error)) (calculator.Dataset, calculator.RoleMatrix) {
+	costRaw, costErr := readCost()
+	fxRaw, fxErr := readFx()
 	if costErr != nil || fxErr != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: embedded calculator data unreadable: %v %v\n", costErr, fxErr)
 		return calculator.Dataset{}, calculator.RoleMatrix{}

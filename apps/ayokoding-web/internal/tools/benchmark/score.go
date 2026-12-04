@@ -1,31 +1,53 @@
 package benchmark
 
-// Pure benchmark calculations ported from the current TypeScript core:
-// composite scoring over pinned versions, tier assignment against anchors,
-// roster filtering, API price arithmetic, the substitute finder, and the
-// methodology roster sentence. List order and operator priority are the
-// contract: figures stay in extraction order, so the first scored figure
-// for a benchmark wins exactly as in the old runtime.
+// Pure benchmark calculations ported from the current TypeScript core
+// (apps/ayokoding-www ai-benchmark/core): consensus tiers across independently
+// run benchmarks, per-benchmark tiers against raw operator anchors, roster
+// filtering, API price arithmetic, the substitute finder, and the methodology
+// roster sentence. No composite or average score is computed. List order and
+// operator priority are the contract: figures stay in extraction order, so the
+// first scored figure for a benchmark wins exactly as in the old runtime.
 
 import (
 	"sort"
 	"strings"
 )
 
-// ScoredModel pairs a model with its composite index and tier.
+// ScoredModel pairs a model with its consensus tier and the counts behind it.
+// Agreeing is the benchmarks holding the consensus tier and Considered is the
+// benchmarks that tier the model; both are zero-agreeing for an insufficient
+// model.
 type ScoredModel struct {
-	Model Model
-	Index *float64
-	Tier  string
+	Model      Model
+	Tier       string
+	Agreeing   int
+	Considered int
 }
 
-// TierGroups holds the shown models per tier, each ordered by index.
+// TierGroups holds the shown models per consensus outcome, each ordered by
+// SortConsensus.
 type TierGroups map[string][]ScoredModel
+
+// Consensus is one model's consensus outcome.
+type Consensus struct {
+	Tier       string
+	Agreeing   int
+	Considered int
+}
+
+// consensusOrder is every consensus outcome in display order: the rated tiers,
+// then the models whose benchmarks do not agree, then the insufficient models.
+var consensusOrder = []string{"ultra", "planning", "execution", "fast", "no-consensus", "insufficient"}
+
+// consensusRank orders the consensus outcomes; higher is more capable.
+var consensusRank = map[string]int{
+	"ultra": 5, "planning": 4, "execution": 3, "fast": 2, "no-consensus": 1, "insufficient": 0,
+}
 
 // SubstituteResult is the substitute finder outcome: models of the chosen
 // harness in the target's tier or higher (matches), the best-rated models
 // when none reaches the tier (nearest), or insufficient when the target
-// itself has too little data.
+// itself has no consensus tier to compare.
 type SubstituteResult struct {
 	Kind   string
 	Models []ScoredModel
@@ -74,144 +96,120 @@ func (d *Dataset) ScoredBenchmarks(model *Model) []string {
 	return out
 }
 
-// ScoreOver is the weighted mean of the model's scored figures over
-// exactly the given benchmarks, mirroring the old weighted loop order.
-func (d *Dataset) ScoreOver(model *Model, benchmarks []string) (float64, bool) {
-	if len(benchmarks) == 0 {
-		return 0, false
+// BenchmarkTier is the tier a model holds on one benchmark: the highest anchored
+// tier whose anchor's raw score on that benchmark the model matches or beats.
+// Below every anchor it is fast; with no scored figure on that benchmark it is
+// unranked. An anchor missing from the roster or unscored there never matches.
+func (d *Dataset) BenchmarkTier(model *Model, benchmark string) string {
+	figure := d.ScoredFigure(model, benchmark)
+	if figure == nil {
+		return "unranked"
 	}
-	var weighted, totalWeight float64
-	for _, id := range benchmarks {
-		figure := d.ScoredFigure(model, id)
-		if figure == nil {
-			return 0, false
-		}
-		// A scored figure is always on a pinned spec: IsScoredFigure
-		// admits only figures whose benchmark resolves in the spec index.
-		spec := d.specByID[id]
-		weighted += spec.Weight * figure.Value
-		totalWeight += spec.Weight
-	}
-	return weighted / totalWeight, true
-}
-
-// CompositeIndex is the model's composite index over its scored figures,
-// defined only with enough scored benchmarks.
-func (d *Dataset) CompositeIndex(model *Model) (float64, bool) {
-	present := d.ScoredBenchmarks(model)
-	if len(present) < d.Config.MinScoredBenchmarks {
-		return 0, false
-	}
-	return d.ScoreOver(model, present)
-}
-
-// meetsAnchor reports whether a model's index matches or beats an anchor's.
-// False when either side has no index.
-func (d *Dataset) meetsAnchor(model, anchor *Model) bool {
-	if anchor == nil {
-		return false
-	}
-	mine, okMine := d.CompositeIndex(model)
-	theirs, okTheirs := d.CompositeIndex(anchor)
-	return okMine && okTheirs && mine >= theirs
-}
-
-// anchorOf resolves one anchored tier's model from the full roster.
-func (d *Dataset) anchorOf(tier string) *Model {
-	id, ok := d.Config.TierAnchors[tier]
-	if !ok {
-		return nil
-	}
-	return d.byID[id]
-}
-
-// AssignTier places a model in the highest anchored tier whose anchor it
-// matches or beats, or fast below every anchor, or insufficient when rated
-// on too few benchmarks.
-func (d *Dataset) AssignTier(model *Model) string {
-	if len(d.ScoredBenchmarks(model)) < d.Config.MinScoredBenchmarks {
-		return "insufficient"
-	}
+	anchors := d.Config.BenchmarkTierAnchors[benchmark]
 	for _, tier := range d.Config.AnchoredTiers {
-		if d.meetsAnchor(model, d.anchorOf(tier)) {
+		anchor := d.byID[anchors[tier]]
+		if anchor == nil {
+			continue
+		}
+		anchorFigure := d.ScoredFigure(anchor, benchmark)
+		if anchorFigure != nil && figure.Value >= anchorFigure.Value {
 			return tier
 		}
 	}
 	return "fast"
 }
 
-// ScoreModels scores and tiers every shown model against full's anchors,
-// so narrowing the shown roster never moves a model between tiers.
+// ConsensusOf is a model's consensus outcome. Its tier is the mode of its
+// per-benchmark tiers: the tier it holds on the most benchmarks, ties going to
+// the highest tied tier, and shown only when the mode holds at least half of
+// the model's tiered benchmarks. A model below half has no consensus tier. A
+// model tiered on fewer than MinScoredBenchmarks benchmarks is insufficient.
+// Anchors come from the dataset this is called on, so narrowing the shown
+// roster never moves a model between tiers.
+func (d *Dataset) ConsensusOf(model *Model) Consensus {
+	var held []string
+	for _, spec := range d.Config.Specs {
+		if tier := d.BenchmarkTier(model, spec.ID); tier != "unranked" {
+			held = append(held, tier)
+		}
+	}
+	considered := len(held)
+	if considered < d.Config.MinScoredBenchmarks {
+		return Consensus{Tier: "insufficient", Considered: considered}
+	}
+	counts := map[string]int{}
+	for _, tier := range held {
+		counts[tier]++
+	}
+	best, bestCount := "", -1
+	for tier, count := range counts {
+		if count > bestCount || (count == bestCount && consensusRank[tier] > consensusRank[best]) {
+			best, bestCount = tier, count
+		}
+	}
+	if float64(bestCount)/float64(considered) < 0.5 {
+		return Consensus{Tier: "no-consensus", Agreeing: bestCount, Considered: considered}
+	}
+	return Consensus{Tier: best, Agreeing: bestCount, Considered: considered}
+}
+
+// ScoreModels gives every shown model its consensus outcome against full's
+// anchors, so narrowing the shown roster never moves a model between tiers.
 func ScoreModels(shown []Model, full *Dataset) []ScoredModel {
 	out := make([]ScoredModel, 0, len(shown))
 	for index := range shown {
-		model := &shown[index]
-		indexValue, ok := full.CompositeIndex(model)
-		var indexPtr *float64
-		if ok {
-			value := indexValue
-			indexPtr = &value
-		}
-		out = append(out, ScoredModel{Model: *model, Index: indexPtr, Tier: full.AssignTier(model)})
+		consensus := full.ConsensusOf(&shown[index])
+		out = append(out, ScoredModel{
+			Model:      shown[index],
+			Tier:       consensus.Tier,
+			Agreeing:   consensus.Agreeing,
+			Considered: consensus.Considered,
+		})
 	}
 	return out
 }
 
-// CompareDesc orders indexes descending with undefined last.
-func CompareDesc(a, b *float64) int {
-	if a == b {
-		return 0
+// ConsensusRank ranks a consensus outcome from highest to lowest; unknown
+// outcomes rank -1.
+func ConsensusRank(tier string) int {
+	if rank, ok := consensusRank[tier]; ok {
+		return rank
 	}
-	if a == nil {
-		return 1
-	}
-	if b == nil {
-		return -1
-	}
-	switch {
-	case *a == *b:
-		return 0
-	case *b-*a > 0:
-		return 1
-	default:
-		return -1
-	}
+	return -1
 }
 
-// SortScored orders models by descending index, then ascending id.
-func SortScored(models []ScoredModel) {
+// SortConsensus orders models by consensus tier rank, then by how many
+// benchmarks agree, then by how many benchmarks rated the model, then by id.
+func SortConsensus(models []ScoredModel) {
 	sort.SliceStable(models, func(i, j int) bool {
-		if diff := CompareDesc(models[i].Index, models[j].Index); diff != 0 {
-			return diff < 0
+		a, b := models[i], models[j]
+		if rankA, rankB := ConsensusRank(a.Tier), ConsensusRank(b.Tier); rankA != rankB {
+			return rankA > rankB
 		}
-		return models[i].Model.ID < models[j].Model.ID
+		if a.Agreeing != b.Agreeing {
+			return a.Agreeing > b.Agreeing
+		}
+		if a.Considered != b.Considered {
+			return a.Considered > b.Considered
+		}
+		return a.Model.ID < b.Model.ID
 	})
 }
 
-// ComputeTierGroups groups the shown models by tier in tier order with
-// each group ordered by descending index.
+// ComputeTierGroups groups the shown models by consensus outcome in display
+// order, each group ordered by SortConsensus.
 func ComputeTierGroups(shown []Model, full *Dataset) TierGroups {
-	groups := make(TierGroups, len(full.Config.Tiers))
-	for _, tier := range full.Config.Tiers {
+	groups := make(TierGroups, len(consensusOrder))
+	for _, tier := range consensusOrder {
 		groups[tier] = []ScoredModel{}
 	}
 	for _, scored := range ScoreModels(shown, full) {
 		groups[scored.Tier] = append(groups[scored.Tier], scored)
 	}
-	for _, tier := range full.Config.Tiers {
-		SortScored(groups[tier])
+	for _, tier := range consensusOrder {
+		SortConsensus(groups[tier])
 	}
 	return groups
-}
-
-// TierRank ranks tiers from highest to lowest following tier order.
-func TierRank(tier string, tiers []string) int {
-	for index, name := range tiers {
-		if name == tier {
-			return len(tiers) - 1 - index
-		}
-	}
-	return -1
 }
 
 // BlendedPrice is the USD price per 1M tokens for the configured
@@ -372,7 +370,7 @@ func FilterModels(models []Model, state UrlState, full *Dataset) []Model {
 				continue
 			}
 		}
-		if state.Tier != "" && full.AssignTier(model) != state.Tier {
+		if state.Tier != "" && tierForFilter(full, model, state) != state.Tier {
 			continue
 		}
 		out = append(out, *model)
@@ -380,9 +378,10 @@ func FilterModels(models []Model, state UrlState, full *Dataset) []Model {
 	return out
 }
 
-// SubstitutesFor finds stand-ins for a frontier target in one harness:
-// matches in the target's tier or higher, else the best-rated nearest
-// options capped at the configured count.
+// SubstitutesFor finds stand-ins for a frontier target in one harness: models
+// in the target's consensus tier or higher, else the best-rated nearest options
+// capped at the configured count. A target with no consensus tier cannot be
+// compared, like one with insufficient data.
 func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResult {
 	scored := ScoreModels(full.Models, full)
 	var targetTier string
@@ -392,68 +391,36 @@ func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResu
 			break
 		}
 	}
-	if targetTier == "" || targetTier == "insufficient" {
+	if targetTier == "" || targetTier == "insufficient" || targetTier == "no-consensus" {
 		return SubstituteResult{Kind: SubstituteInsufficient}
 	}
 	var rated []ScoredModel
 	for _, entry := range scored {
-		if entry.Model.ID == target.ID || entry.Tier == "insufficient" {
+		if entry.Model.ID == target.ID || entry.Tier == "insufficient" || entry.Tier == "no-consensus" {
 			continue
 		}
-		matched := false
 		for _, id := range entry.Model.Harnesses {
 			if id == harness {
-				matched = true
+				rated = append(rated, entry)
 				break
 			}
-		}
-		if matched {
-			rated = append(rated, entry)
 		}
 	}
 	var matches []ScoredModel
 	for _, entry := range rated {
-		if TierRank(entry.Tier, full.Config.Tiers) >= TierRank(targetTier, full.Config.Tiers) {
+		if ConsensusRank(entry.Tier) >= ConsensusRank(targetTier) {
 			matches = append(matches, entry)
 		}
 	}
 	if len(matches) > 0 {
-		sortSubstitute(matches, full)
+		SortConsensus(matches)
 		return SubstituteResult{Kind: SubstituteMatches, Models: matches}
 	}
-	sortSubstitute(rated, full)
+	SortConsensus(rated)
 	if len(rated) > full.Config.NearestOptionCount {
 		rated = rated[:full.Config.NearestOptionCount]
 	}
 	return SubstituteResult{Kind: SubstituteNearest, Models: rated}
-}
-
-// sortSubstitute orders by index, then cheaper price, then id.
-func sortSubstitute(models []ScoredModel, full *Dataset) {
-	inputShare := full.Config.BlendInputShare
-	outputShare := full.Config.BlendOutputShare
-	sort.SliceStable(models, func(i, j int) bool {
-		if diff := CompareDesc(models[i].Index, models[j].Index); diff != 0 {
-			return diff < 0
-		}
-		priceI, _ := BlendedPrice(models[i].Model.Price, inputShare, outputShare)
-		priceJ, _ := BlendedPrice(models[j].Model.Price, inputShare, outputShare)
-		var negI, negJ *float64
-		if models[i].Model.Price != nil {
-			value := -priceI
-			negI = &value
-		}
-		if models[j].Model.Price != nil {
-			value := -priceJ
-			negJ = &value
-		}
-		// Cheaper first is descending order on the negated price with
-		// unpriced models last.
-		if diff := CompareDesc(negI, negJ); diff != 0 {
-			return diff < 0
-		}
-		return models[i].Model.ID < models[j].Model.ID
-	})
 }
 
 // RosterScope renders the methodology roster sentence parameters from the

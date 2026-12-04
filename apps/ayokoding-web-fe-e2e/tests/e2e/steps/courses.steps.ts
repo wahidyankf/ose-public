@@ -41,9 +41,16 @@ When("a learner opens its landing page", async ({ page }) => {
   await gotoPage(page, `/en/learn/courses/${stateFor(page).courseId ?? ""}`);
 });
 
-Then("the course shows its outline status and available material honestly", async ({ page }) => {
+Then("the course header shows its outline badge in the meta row, as the old landing does", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
-  expect(bodyOf(page)).toContain("data-outline-status");
+  expect(bodyOf(page)).toContain('class="course-badge">Outline');
+});
+
+Then("the outline status sentence is available to assistive technology without visible height", async ({ page }) => {
+  const sentence = page.locator("[data-outline-status]");
+  await expect(sentence).toHaveClass(/ayk-sr-only/);
+  const box = await sentence.boundingBox();
+  expect(box?.height ?? 0).toBeLessThanOrEqual(1);
 });
 
 Then("it is not presented as fully completed by having no learning pages", async ({ page }) => {
@@ -112,9 +119,9 @@ When("a learner opens that URL", async ({ page }) => {
   await gotoPage(page, `${course.route}?path=${stateFor(page).pathId ?? "no-such-path"}`);
 });
 
-Then("the course still renders with canonical navigation", async ({ page }) => {
+Then("the course still renders its breadcrumb back to the course catalog", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
-  expect(bodyOf(page)).toContain("data-canonical-nav");
+  expect(bodyOf(page)).toContain("data-breadcrumbs");
 });
 
 Then("no path-specific control claims the invalid path is active", async ({ page }) => {
@@ -156,4 +163,41 @@ Then("the page explains that no paths are available in that category", async ({ 
 
 Then("the rest of the learning navigation remains usable", async ({ page }) => {
   expect(bodyOf(page)).toContain("data-learning-nav");
+});
+
+Given("a path category currently contains published paths", async ({ page }) => {
+  stateFor(page).pathId = "careers";
+});
+
+Then("the page lists the category's paths in arc groups", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain('class="paths-arcs"');
+});
+
+Then("the page has no separate learning navigation block", async ({ page }) => {
+  expect(bodyOf(page)).not.toContain("data-learning-nav");
+});
+
+Then("the page shows the category's own description under its heading", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain("Career-oriented learning paths");
+});
+
+When("a learner opens a course in that path", async ({ page }) => {
+  const firstCourse = nth(nth(pathWhere().phases, 0, "a path phase"), 0, "a phase course");
+  await gotoPage(page, `/en/learn/courses/${firstCourse}`);
+});
+
+Then("the course page names its paths in a navigation landmark", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain('class="course-paths"');
+});
+
+Then("each course in the catalog is a third-level heading under its category heading", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain('<h3 class="course-card-title"><a href=');
+});
+
+Then('the landmark is labelled "This course is part of"', async ({ page }) => {
+  expect(bodyOf(page)).toContain('<nav aria-label="This course is part of" class="course-paths">');
 });

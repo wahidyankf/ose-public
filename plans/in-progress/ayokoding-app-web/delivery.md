@@ -49,8 +49,9 @@ until then.
 | `ayokoding-web-p6-stage-1`      | `delivery`    | delivered       | Phase 6 fix stage 1 of 3 (Learn, Calc, early Shell); merged as PR #820 at `3d3c06349`; head `7f07c3317d567d38ed95e665347a04aa4be87d62`.                                                                                                                                                                |
 | `ayokoding-web-p6-stage-2`      | `delivery`    | delivered       | Phase 6 fix stage 2 of 3 (Calc, Shell, first Rest fixes); merged as PR #822 at `e052f43dd`; head `f9fab537bc84de8e97da7f8ad1b393ddda1a8288`.                                                                                                                                                           |
 | `ayokoding-web-p6-stage-3`      | `delivery`    | delivered       | Phase 6 fix stage 3 of 3 (course, search, AI benchmark, sidebar); merged as PR #823 at `41c7c2c84`; head `52dff656899aeb0f17d8214a7bef1b90660d6e80`.                                                                                                                                                   |
-| `ayokoding-web-p7-crawl`        | `delivery`    | active          | `P7-Crawl`: the parity crawler (inventory-wide gate, sitemap self-check, TypeScript crawler adapter). Cut from `origin/main` at `460b670ce`.                                                                                                                                                           |
-| `ayokoding-web-p7-fe`           | `delivery`    | active          | `P7-FE`: one browser owner on the real corpus. Cut from `origin/main` at `92094e522`.                                                                                                                                                                                                                  |
+| `ayokoding-web-p7-crawl`        | `delivery`    | delivered       | `P7-Crawl`: the parity crawler (inventory-wide gate, sitemap self-check, TypeScript crawler adapter); merged as PR #825 at `92094e522`; head `8f6545bb82764247a79c226fb18101ed5c2b31b1`.                                                                                                               |
+| `ayokoding-web-p7-fe`           | `delivery`    | delivered       | `P7-FE`: one browser owner on the real corpus; merged as PR #826 at `8dcd19f23`; head `dd1ddc5456ef232fd29abebc2dbb5be81e0080e1`.                                                                                                                                                                      |
+| `ayokoding-web-p7-gate`         | `delivery`    | active          | `Phase 7 Gate`: the gate run, the old-home check, and the plan records (documents and evidence only). Cut from `origin/main` at `8dcd19f23`.                                                                                                                                                           |
 | `ayokoding-web-p8-hardening`    | `planned`     | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                                                                                            |
 
 Append every delivery branch before use and record the merged PR plus reviewed 40-character head
@@ -105,14 +106,15 @@ The coordinator integrates every unit into the one worktree in this fixed order:
 20. Phase 6 Gate re-check
 21. P7-Crawl
 22. P7-FE
-23. P8-Hardening
-24. P9-Knowledge
-25. Archive and cleanup
+23. Phase 7 Gate
+24. P8-Hardening
+25. P9-Knowledge
+26. Archive and cleanup
 
 ```mermaid
 flowchart LR
   accTitle: Rewrite and parity delivery DAG
-  accDescr: Merged baseline, harness, and shared data lead to the e2e homes, then one serialized chain of corpus, inventory, tree, redirects, search, surfaces, discovery, cache, harness, shell, content, learn, and pages units, followed by the four gate fix units for shell, learn, calculator, and miscellaneous rows and the Phase 6 gate re-check; the crawl and the browser suite follow, then hardening, knowledge capture, and archival.
+  accDescr: Merged baseline, harness, and shared data lead to the e2e homes, then one serialized chain of corpus, inventory, tree, redirects, search, surfaces, discovery, cache, harness, shell, content, learn, and pages units, followed by the four gate fix units for shell, learn, calculator, and miscellaneous rows and the Phase 6 gate re-check; the crawl and the browser suite follow, then the Phase 7 gate, then hardening, knowledge capture, and archival.
   P2["P0 to P2 merged"] --> E2E["P3-E2E homes"]
   E2E --> COR["P3-Corpus"]
   COR --> REN["P3-Render"]
@@ -139,7 +141,8 @@ flowchart LR
   G6 --> CRA
   SRC --> FE["P7-FE"]
   CRA --> FE
-  FE --> H["P8 Hardening"]
+  FE --> G7["P7 Gate"]
+  G7 --> H["P8 Hardening"]
   H --> K["P9 Knowledge"]
   K --> X["Archive / cleanup"]
   classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF,stroke-width:2px
@@ -1729,8 +1732,8 @@ inventory URL.
   - Note: All with `--skip-nx-cache`. `ayokoding-web:test:quick` (ephemeral, standard) exit 0: lint 0 issues, unit coverage 100.0% against the 99 floor, 1,079 behaviour scenarios, no findings (`c4-test-quick.raw.txt`). `ayokoding-web:build` exit 0 (`c4-build.raw.txt`). `ayokoding-web:test:integration` exit 0 (`c4-integration.raw.txt`). `ayokoding-web-be-e2e:test:e2e` (ephemeral, heavy) exit 0: 34 fixture, 2 unavailable-catalog, and 46 real-corpus tests pass (`c4-be-e2e.raw.txt`). `ayokoding-web-be-e2e:test:quick` exit 0 (`c4-be-e2e-quick.raw.txt`). No retries, sleeps, skips, or quarantine.
 - [x] [AI] Do C5.
   - Note: `internal/parity/README.md`, `apps/ayokoding-web/README.md`, `apps/ayokoding-web-be-e2e/README.md`, `specs/apps/ayokoding/web/architecture.md`, `navigation/README.md`, `tech-docs/006`, and `learnings.md` describe the crawl. `docs/reference/web-sites.md`, `docs/reference/gate-inventory.md`, and `docs/reference/monorepo-structure.md` name the be home but not its crawl, so they need no change. No rule changes: a search of `repo-governance/` and `docs/` for `url-compatibility`, `www-url-inventory`, and `parity crawl` finds nothing.
-- [ ] [AI] Do C6. This unit proves the mode with a local `BASE_URL`.
-  - Note (box left open): the read-only mode is proved with a local `BASE_URL`: the app ran on 3102 with its origin set to itself, and `BASE_URL=http://localhost:3102 ... ayokoding-web-be-e2e:test:e2e` ran only the real-corpus config, 46 tests passing with no server started (`evidence/P7-Crawl/c6-base-url-local.raw.txt`, `c6-base-url-note.txt`). The push, leak review, pull request, merge, and inventory row update belong to the caller.
+- [x] [AI] Do C6. This unit proves the mode with a local `BASE_URL`.
+  - Note (delivered by the caller): merged as PR #825 at `92094e522`, head `8f6545bb82764247a79c226fb18101ed5c2b31b1`; the inventory row is updated. The read-only mode is proved with a local `BASE_URL`: the app ran on 3102 with its origin set to itself, and `BASE_URL=http://localhost:3102 ... ayokoding-web-be-e2e:test:e2e` ran only the real-corpus config, 46 tests passing with no server started (`evidence/P7-Crawl/c6-base-url-local.raw.txt`, `c6-base-url-note.txt`).
 
 ### P7-FE — AC-22: One browser owner on the real corpus
 
@@ -1766,17 +1769,28 @@ ledger's 509 rows.
   - Note: All with `--skip-nx-cache`; each exit 0. `ayokoding-web:test:quick` (ephemeral, standard): unit coverage 100.0 percent against the 99 floor, 1,082 behaviour scenarios, no findings (`evidence/P7-FE/c4-test-quick.raw.txt`). `ayokoding-web:build` (`evidence/P7-FE/c4-build.raw.txt`). `ayokoding-web:test:integration` (`evidence/P7-FE/c4-integration.raw.txt`). `ayokoding-web-be-e2e:test:e2e` (ephemeral, heavy) (`evidence/P7-FE/c4-be-e2e.raw.txt`) and `ayokoding-web-be-e2e:test:quick` (`evidence/P7-FE/c4-be-e2e-quick.raw.txt`). `ayokoding-web-fe-e2e:test:e2e` (ephemeral, heavy): 474 real-corpus tests on chromium, firefox, and webkit, then 9 fixture tests (`evidence/P7-FE/c4-fe-e2e.raw.txt`), and `ayokoding-web-fe-e2e:test:quick` (`evidence/P7-FE/c4-fe-e2e-quick.raw.txt`). No retries, sleeps, skips, or quarantine.
 - [x] [AI] Do C5.
   - Note: Updated: `apps/ayokoding-web-fe-e2e/README.md`, the three behaviour READMEs, `tech-docs/007-e2e-suites.md` (the as-built fe fixture config), `docs/reference/monorepo-structure.md`, `evidence/P3-E2E/fixture-scenarios.md`, and `learnings.md`. `specs/apps/ayokoding/web/architecture.md` needs no change (the boundary did not change). No rule changes: `evidence/P7-FE/c5-rule-search.txt` shows that a search of `repo-governance/` and `docs/` for `fixture-until`, `e2e-scenario-mapping`, `AC-22`, and `real-corpus` finds two `docs/` files: `monorepo-structure.md` (updated) and the NIST control catalogue, whose `AC-22` is an unrelated control id.
-- [ ] [AI] Do C6.
-  - Note (box left open): the local steps are done and the branch `ayokoding-web-p7-fe` holds the commits; the local pull-request gate, `./rhino behaviour coverage validate`, and the unit coverage floor are recorded in `evidence/P7-FE/c6-local-gates.md`. The push, leak review, pull request, merge, the PR number and head sha in the inventory row, and the `delivered` state belong to the caller.
+- [x] [AI] Do C6.
+  - Note (delivered by the caller): merged as PR #826 at `8dcd19f23`, head `dd1ddc5456ef232fd29abebc2dbb5be81e0080e1`; the inventory row is updated. The local steps were done and the branch `ayokoding-web-p7-fe` held the commits; the local pull-request gate, `./rhino behaviour coverage validate`, and the unit coverage floor are recorded in `evidence/P7-FE/c6-local-gates.md`. The push, leak review, pull request, and merge were the caller's.
 
 ### Phase 7 Gate
 
 Gate inputs, in the DAG order: `P7-Crawl`, `P7-FE`.
 
-- [ ] [AI] Run `ayokoding-web-be-e2e:test:e2e` (fixture, unavailable-catalog, and real-corpus configs), `ayokoding-web-fe-e2e:test:e2e`
+- [x] [AI] Run `ayokoding-web-be-e2e:test:e2e` (fixture, unavailable-catalog, and real-corpus configs), `ayokoding-web-fe-e2e:test:e2e`
       (its real-corpus config, on the real corpus), and the design-parity target; all pass; retries zero.
-- [ ] [AI] Verify the old `ayokoding-www-*-e2e` homes are still byte-identical to
+  - Evidence: `evidence/P7-Gate/gate-run.md`, `be-e2e.raw.txt`, `fe-e2e.raw.txt`, `design-parity-run.raw.txt`,
+    `design-parity-masked-run.raw.txt`, `design-parity-report.md`, `design-parity-masked-report.md`, `retries-zero.txt`.
+  - Note: run on `main` at `8dcd19f23` (Node 24, HIPPO `ephemeral`/`heavy`, one job at a time, `--skip-nx-cache`), each exit 0. Be home: 34 fixture,
+    2 unavailable-catalog, and 46 real-corpus tests. Fe home: 474 real-corpus tests on chromium, firefox, and webkit, then 9
+    fixture tests. Design-parity target at tolerance 1: 233 passed unmasked and 233 passed masked
+    (`DESIGN_PARITY_MASK=accepted`); both reports equal the Phase 6 Gate re-check apart from the old dev server's focus-entry
+    count in two calculator cells. Every Playwright config sets `retries: 0`; skips, sleeps, and quarantine stay at zero.
+    Ports 3101, 3102, and 3191 are free afterwards.
+- [x] [AI] Verify the old `ayokoding-www-*-e2e` homes are still byte-identical to
       `evidence/P3-E2E/old-homes.txt`.
+  - Evidence: `evidence/P7-Gate/old-homes-check.txt`.
+  - Note: both homes have the recorded last commit `71c7ae840` and the recorded tree ids (`905cf5e89` for be, `05bf5d074` for fe)
+    at `8dcd19f23`; no commit touches either path after the recorded base `5d61ca0bc`, and the working tree is clean there.
 
 > **Pause Safety:** Parity is machine-proven on `main`. Resume by rerunning the Phase 7 gate commands.
 

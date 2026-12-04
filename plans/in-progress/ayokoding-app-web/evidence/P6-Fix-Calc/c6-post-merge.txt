@@ -1,0 +1,31 @@
+# C6 post-merge verification: P6-Fix-Calc (delivered through three staged PRs)
+# read on 2026-12-04 with gh (read-only) and /usr/bin/git; no GitHub or git write was made
+# Deviation: the unit was not delivered as one branch and one pull request. The owner asked for staged
+# delivery ("masukin bertahap aja ini"), so the work of the four fix units landed as the three squash PRs below
+# (decision D47 in tech-docs/005-decisions-and-file-impact.md). The stage titles name the units each one carried.
+
+$ gh pr view 820 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,mergedAt,mergeCommit
+number: 820, state: MERGED, branch: ayokoding-web-p6-stage-1 -> main
+title: fix(ayokoding-web): design-parity fixes, stage 1 of 3 (Learn, Calc, early Shell)
+head (40-char): 7f07c3317d567d38ed95e665347a04aa4be87d62
+merged at: 2026-12-03T23:27:01Z
+merge commit: 3d3c06349beb89166f00a4788f9d4cd1914e4895
+
+$ gh pr view 822 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,mergedAt,mergeCommit
+number: 822, state: MERGED, branch: ayokoding-web-p6-stage-2 -> main
+title: fix(ayokoding-web): design-parity fixes, stage 2 of 3 (Calc, Shell, first Rest fixes)
+head (40-char): f9fab537bc84de8e97da7f8ad1b393ddda1a8288
+merged at: 2026-12-04T05:59:50Z
+merge commit: e052f43ddee4d75e63b8538835fee369242a54c4
+
+$ gh pr view 823 --repo wahidyankf/ose-public --json number,state,title,headRefName,headRefOid,mergedAt,mergeCommit
+number: 823, state: MERGED, branch: ayokoding-web-p6-stage-3 -> main
+title: fix(ayokoding-web): design-parity fixes, stage 3 of 3 (course, search, AI benchmark, sidebar)
+head (40-char): 52dff656899aeb0f17d8214a7bef1b90660d6e80
+merged at: 2026-12-04T08:51:11Z
+merge commit: 41c7c2c84e6320aa0846d59e3ebc45247878a503
+
+$ pull-request checks at the merged heads (gh pr view N --json statusCheckRollup)
+#820: Repository policy SUCCESS, Quality gate SUCCESS
+#822: Repository policy SUCCESS, Quality gate SUCCESS
+#823: Repository policy SUCCESS, Quality gate SUCCESS (all 16 listed checks SUCCESS)

@@ -1,0 +1,12 @@
+# C5 propagation check for the three staged Phase 6 fix PRs (#820, #822, #823)
+# read on 2026-12-04 with gh (read-only); the file lists come from `gh pr diff N --name-only`
+
+$ gh pr diff 820 --repo wahidyankf/ose-public --name-only   (205 files)
+$ gh pr diff 822 --repo wahidyankf/ose-public --name-only   (198 files)
+$ gh pr diff 823 --repo wahidyankf/ose-public --name-only   (100 files)
+
+$ the same lists filtered to the normative surfaces
+  grep -E '^(repo-governance/|AGENTS.md|CLAUDE.md|\.agents/|repo-config.yml|agents/|docs/reference/)'
+(no output for any of the three pull requests)
+
+Result: none of the three pull requests changes a normative surface, so the fix units made no rule changes.

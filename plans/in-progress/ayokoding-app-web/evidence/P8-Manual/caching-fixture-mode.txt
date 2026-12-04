@@ -1,0 +1,11 @@
+# fixture-mode (parity fixture) cache policy, owned service on 3191
+/en 200 cache-control=no-store
+/id 200 cache-control=no-store
+/en/learn/courses 200 cache-control=no-store
+/en/tools 200 cache-control=no-store
+/en/tools/ai-benchmark?tier=ultra 200 cache-control=no-store
+/en/learn/courses/not-a-real-parity-page 404 cache-control=no-store
+/sitemap.xml 200 cache-control=no-store
+/feed.xml 200 cache-control=no-store
+/robots.txt 200 cache-control=no-store
+fragment 200 cache-control=no-store

@@ -1,0 +1,6 @@
+en 375: input="golang" early-results-query="golang" final-results-query="golang" PASS later input wins
+en 768: input="golang" early-results-query="golang" final-results-query="golang" PASS later input wins
+en 1280: input="golang" early-results-query="golang" final-results-query="golang" PASS later input wins
+id 375: input="layoff" early-results-query="layoff" final-results-query="layoff" PASS later input wins
+id 768: input="layoff" early-results-query="layoff" final-results-query="layoff" PASS later input wins
+id 1280: input="layoff" early-results-query="layoff" final-results-query="layoff" PASS later input wins

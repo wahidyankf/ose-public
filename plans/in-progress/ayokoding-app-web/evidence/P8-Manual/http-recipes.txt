@@ -1,0 +1,45 @@
+# Manual HTTP recipe registry run, new app on 3102, default configuration
+# curl: curl 8.7.1 (x86_64-apple-darwin24.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.64.0
+PASS HTTP-01 success course page -> 200
+PASS HTTP-01 success lesson page -> 200
+PASS HTTP-01 failure not-a-real lesson -> 404
+PASS HTTP-02 success id tree status -> 200
+PASS HTTP-02 success id tree lang -> <html lang="id"
+PASS HTTP-02 failure -> 404
+PASS HTTP-03 success /en/browse -> 200
+PASS HTTP-03 success /id/browse -> 200
+PASS HTTP-03 success /en/tools -> 200
+PASS HTTP-03 success /id/tools -> 200
+PASS HTTP-03 failure /en/tools/not-a-real-parity-page -> 404
+PASS HTTP-04 success If-None-Match current etag -> 304
+PASS HTTP-04 304 body empty -> 0 bytes (curl -o writes no file for an empty 304 body; re-measured through a pipe)
+PASS HTTP-04 failure stale etag -> 200
+PASS HTTP-04 pages Cache-Control -> Cache-Control: public, max-age=0, must-revalidate
+PASS HTTP-05 success hashed asset -> Cache-Control: public, max-age=31536000, immutable
+PASS HTTP-05 failure plain asset -> Cache-Control: public, max-age=0, must-revalidate
+PASS HTTP-05 plain asset immutable count -> 0
+PASS HTTP-05 failure unknown asset -> 404
+PASS HTTP-06a success /en/learn/information-security/by-example -> 308 /en/learn/information-security/by-example/foundations
+PASS HTTP-06b cache /en/learn/information-security/by-example -> 308 public, max-age=3600
+PASS HTTP-06a success /en/learn/software-engineering/software-architecture/by-example -> 308 /en/learn/software-engineering/software-architecture/by-example/overview
+PASS HTTP-06b cache /en/learn/software-engineering/software-architecture/by-example -> 308 public, max-age=3600
+PASS HTTP-06a success /en/learn/software-engineering/system-design/by-example -> 308 /en/learn/software-engineering/system-design/by-example/overview
+PASS HTTP-06b cache /en/learn/software-engineering/system-design/by-example -> 308 public, max-age=3600
+PASS HTTP-06a failure first hop -> 308 /en/learn/legacy/information-security/by-example/not-a-real-parity-page
+PASS HTTP-06a failure followed -> 404 1
+PASS HTTP-07 success status -> 404
+PASS HTTP-07 disclosure count -> 0
+PASS HTTP-10 /en -> 200
+PASS HTTP-10 /id -> 200
+PASS HTTP-10 /en lang -> <html lang="en"
+PASS HTTP-10 /id lang -> <html lang="id"
+PASS HTTP-10 failure /xx -> 404
+PASS HTTP-11 success status -> 200
+PASS HTTP-11 success item count (feed-count.txt) -> 2227
+PASS HTTP-11 failure /feed.xml/not-a-real-parity-page -> 404
+PASS HTTP-12 success (term absinthe, page-link count) -> 1
+PASS HTTP-12 failure (limit=abc inline invalid_search count) -> 1
+PASS HTTP-08 failure: default-origin start has sitemap entries off localhost (count above 0) -> yes
+PASS HTTP-09 failure: default-origin start prints no exact localhost Sitemap line -> 0
+PASS HTTP-09 failure: robots POST -> 405
+# FAIL lines: 0; PASS lines: 42

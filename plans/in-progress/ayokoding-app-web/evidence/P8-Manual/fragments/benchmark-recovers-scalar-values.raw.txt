@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [http-specs] › tests/e2e/htmx-fragments.spec.ts:136:5 › benchmark recovers scalar values (361ms)
+
+  1 passed (1.3s)

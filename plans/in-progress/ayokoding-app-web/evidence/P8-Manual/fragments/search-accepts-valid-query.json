@@ -1,0 +1,18 @@
+{
+  "case": "search accepts valid query",
+  "requestUri": "/htmx/search?q=hello&limit=20",
+  "response": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store",
+    "bodyBytes": 387,
+    "bodySha256": "b9719a0f9ab369aff80a211fc8002bb5d021a4afe7f89967f60379951068acd1"
+  },
+  "assertedOutcomes": [
+    "status 200, text/html, cache-control no-store",
+    "ordered current-locale result links, all under /en/",
+    "full page route /en/search?q=hello lists the same result links in the same order",
+    "whitespace-only query renders data-search-empty with no data-result",
+    "no source path, stack, goroutine, or panic text"
+  ]
+}

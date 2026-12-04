@@ -1,0 +1,7 @@
+HTTP/1.1 308 Permanent Redirect
+Cache-Control: public, max-age=3600
+Content-Type: text/html; charset=utf-8
+Location: /en?from=local
+Date: Fri, 04 Dec 2026 19:19:55 GMT
+Content-Length: 50
+

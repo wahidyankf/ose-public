@@ -1,0 +1,10 @@
+# HTTP-08 and HTTP-09 with AYOKODING_WEB_SITE_URL=http://localhost:3102 (owned service restart, port 3102)
+HTTP-08 status: 200  (expected 200)
+HTTP-08 entries off the configured origin: 0  (expected 0)
+HTTP-08 sitemap entries: 2725
+HTTP-09 status: 200  (expected 200)
+HTTP-09 exact line: Sitemap: http://localhost:3102/sitemap.xml  (expected: Sitemap: http://localhost:3102/sitemap.xml)
+HTTP-09 failure POST: 405  (expected 405)
+feed channel link origin: <link>http://localhost:3102/en</link>
+canonical link on landing: <link rel="canonical" href="http://localhost:3102/en" />
+feed items not on configured origin: 0

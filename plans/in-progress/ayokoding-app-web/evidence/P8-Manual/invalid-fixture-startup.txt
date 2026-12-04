@@ -1,0 +1,16 @@
+# Invalid fixture-mode startup must fail before opening a listener (2026-12-05)
+## go run ./cmd/ayokoding-web --port 3192 --fixture=bogus
+ayokoding-web: unknown --fixture "bogus": want parity or unavailable-catalog
+exit status 1
+exit=1
+listener on 3192 afterwards: 0 lines
+## go run ./cmd/ayokoding-web --port 3192 --fixture bogus
+ayokoding-web: unknown flag "--fixture bogus"
+exit status 1
+exit=1
+listener on 3192 afterwards: 0 lines
+## AYOKODING_WEB_FIXTURE=bogus
+ayokoding-web: unknown --fixture "bogus": want parity or unavailable-catalog
+exit status 1
+exit=1
+listener on 3192 afterwards: 0 lines

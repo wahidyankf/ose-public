@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en" data-theme-hook data-sidebar style="--sidebar-width: 250px">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Not found</title>
+<meta name="description" content="Missing page" />
+<link rel="canonical" href="https://www.ayokoding.com/en" />
+<link rel="stylesheet" href="/assets/css/site.css?v=8fb38e3f774e" />
+<link rel="alternate" hreflang="id" href="https://www.ayokoding.com/id" />
+
+<style>
+  main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  img,
+  table,
+  iframe {
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip-link:focus {
+    left: 0;
+  }
+  @media (max-width: 767px) {
+    [data-sidebar] {
+      --sidebar-width: 100%;
+    }
+  }
+</style>
+<script src="/assets/js/htmx.min.js?v=e9f26af92e82" defer></script>
+<script
+  src="/assets/js/progress.js?v=043ff46aa0f2"
+  defer
+  data-progress-key="ayokoding-learn-progress-v1"
+></script>
+<script src="/assets/js/copy.js?v=15153d01c299" defer></script>
+<script src="/assets/js/mobile-nav-width.js?v=e2646bcc871a" defer></script>
+<script src="/assets/js/last-updated.js?v=fc4787aa9fe3" defer></script>
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main"
+  >Skip to content</a
+>
+<header data-shell="header">
+  <div data-shell-inner>
+    <button
+      type="button"
+      data-nav-opener
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open navigation menu"
+    >
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </svg>
+    </button>
+    <a href="/en" data-brand>AyoKoding</a>
+    <nav aria-label="Primary">
+      <a href="/en">Home</a>
+      <a href="/en/learn/courses">Courses</a>
+    </nav>
+    <span class="ayk-spacer"></span>
+    <button type="button" data-search-opener aria-haspopup="dialog">
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </svg>
+      <span data-search-label>Search...</span>
+      <kbd data-search-hint aria-hidden="true">⌘K</kbd>
+    </button>
+    <div data-locale>
+      <button
+        type="button"
+        class="locale-trigger"
+        data-locale-trigger
+        aria-label="Switch language"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="locale-menu"
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+          <path d="M2 12h20" />
+        </svg>
+        <span class="locale-label">English</span>
+      </button>
+      <div id="locale-menu" class="locale-menu" role="menu" aria-label="Switch language" data-locale-menu hidden>
+        
+        <a
+          role="menuitem"
+          href="/en"
+          hreflang="en"
+          class="locale-item is-current"
+          data-locale-switch
+          data-locale-active
+          data-locale-current
+          aria-current="true"
+          >English</a
+        >
+        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Bahasa Indonesia</a>
+        
+      </div>
+    </div>
+    <button
+      type="button"
+      data-theme-toggle
+      aria-pressed="false"
+      aria-label="Toggle theme"
+      data-light-label="Light"
+      data-dark-label="Dark"
+    >
+      <svg
+        class="ayk-icon-sun"
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </svg>
+      <svg
+        class="ayk-icon-moon"
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+        />
+      </svg>
+      <span data-theme-name class="ayk-sr-only">Light</span>
+    </button>
+  </div>
+</header>
+<div data-nav-overlay hidden></div>
+<div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
+  <div class="mobile-nav-head">
+    <h2 data-nav-title>AyoKoding</h2>
+    <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
+      <p id="mobile-nav-width-label" class="mobile-nav-width-label">Drawer width</p>
+      <p class="mobile-nav-width-hint">Widen the drawer to read long path or course titles in full</p>
+      <div class="mobile-nav-width-presets">
+        <button type="button" data-width-preset="280" aria-pressed="true">Default</button>
+        <button type="button" data-width-preset="360" aria-pressed="false">Wide</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" data-nav-closer aria-label="Close">
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  </button>
+  <nav aria-label="Mobile navigation" class="mobile-nav-body">
+    <p class="mobile-nav-eyebrow">Menu</p>
+    <div data-nav-primary>
+      <ul>
+        <li><a href="/en/browse">Learn</a></li>
+        <li><a href="/en/tools">Tools</a></li>
+      </ul>
+    </div>
+    <div data-nav-tree>
+      <ul>
+        
+<li><a href="/en/about-ayokoding">About AyoKoding</a></li>
+
+<li>
+  <details>
+    <summary>
+      <a href="/en/learn">Learn</a>
+      <span class="mobile-nav-chevron" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </summary>
+  </details>
+</li>
+
+<li><a href="/en/terms-and-conditions">Terms and Conditions</a></li>
+
+<li>
+  <details>
+    <summary>
+      <a href="/en/rants">Rants</a>
+      <span class="mobile-nav-chevron" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </summary>
+  </details>
+</li>
+
+      </ul>
+    </div>
+  </nav>
+</div>
+<div data-search-dialog hidden>
+  <div data-search-card role="dialog" aria-modal="true" aria-label='Search'>
+    <h2 class="ayk-sr-only" data-search-title>Command Palette</h2>
+    <form
+      method="get"
+      action="/en/search"
+      data-search-form
+      hx-get="/htmx/search"
+      hx-target="[data-search-results-live]"
+      hx-swap="innerHTML"
+      hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
+    >
+      <svg
+        data-search-icon
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        value=""
+        placeholder='Search...'
+        data-search-input
+        data-search-shortcut
+        aria-label="search"
+      />
+    </form>
+    <button type="button" data-search-close aria-label="Close">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+    <div data-search-results-live></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var lastSearchOpener = null;
+    function searchDialog() {
+      return document.querySelector("[data-search-dialog]");
+    }
+    function searchInput() {
+      return document.querySelector("[data-search-input]");
+    }
+    function searchOpener() {
+      return document.querySelector("[data-search-opener]");
+    }
+    
+    function setMobileNav(open) {
+      var panel = document.querySelector("#mobile-nav");
+      var dim = document.querySelector("[data-nav-overlay]");
+      var opener = document.querySelector("[data-nav-opener]");
+      if (panel) {
+        if (open) panel.removeAttribute("hidden");
+        else panel.setAttribute("hidden", "");
+      }
+      if (dim) {
+        if (open) dim.removeAttribute("hidden");
+        else dim.setAttribute("hidden", "");
+      }
+      if (opener) opener.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    document.addEventListener("click", function (event) {
+      var skip = event.target && event.target.closest ? event.target.closest(".skip-link") : null;
+      if (skip) {
+        
+        
+        
+        
+        var main = document.getElementById("main");
+        if (main) {
+          event.preventDefault();
+          main.focus();
+          try {
+            history.replaceState(null, "", "#main");
+          } catch (e) {}
+        }
+        return;
+      }
+      var opener = event.target && event.target.closest ? event.target.closest("[data-search-opener]") : null;
+      if (opener) {
+        lastSearchOpener = opener;
+        var dialog = searchDialog();
+        if (dialog) dialog.removeAttribute("hidden");
+        var input = searchInput();
+        if (input) input.focus();
+        return;
+      }
+      
+      var searchClose = event.target && event.target.closest ? event.target.closest("[data-search-close]") : null;
+      if (searchClose) {
+        var closingDialog = searchDialog();
+        if (closingDialog) closingDialog.setAttribute("hidden", "");
+        if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+        return;
+      }
+      var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;
+      if (navOpener) {
+        setMobileNav(true);
+        return;
+      }
+      var closer = event.target && event.target.closest ? event.target.closest("[data-nav-closer]") : null;
+      var overlay = event.target && event.target.closest ? event.target.closest("[data-nav-overlay]") : null;
+      if (closer || overlay) {
+        setMobileNav(false);
+        var openerBtn = document.querySelector("[data-nav-opener]");
+        if (openerBtn) openerBtn.focus();
+      }
+    });
+    
+    
+    function preserveLocaleSwitchHrefs() {
+      try {
+        var path = window.location.pathname || "/";
+        var segments = path.split("/").filter(Boolean);
+        var links = document.querySelectorAll("[data-locale-switch]");
+        for (var i = 0; i < links.length; i++) {
+          var link = links[i];
+          var target = link.getAttribute("hreflang") || "";
+          if (!target) continue;
+          var rest = segments.slice(1).join("/");
+          var href = "/" + target + (rest ? "/" + rest : "") + window.location.search;
+          link.setAttribute("href", href);
+        }
+      } catch (e) {}
+    }
+    
+    function setCopyrightYear() {
+      var years = document.querySelectorAll("[data-year]");
+      for (var i = 0; i < years.length; i++) years[i].textContent = String(new Date().getFullYear());
+    }
+    
+    function setupLocaleMenu() {
+      var trigger = document.querySelector("[data-locale-trigger]");
+      var menu = document.querySelector("[data-locale-menu]");
+      if (!trigger || !menu) return;
+      
+      
+      function placeMenu() {
+        var wrapper = menu.offsetParent;
+        if (!wrapper) return;
+        menu.style.right = "auto";
+        menu.style.left = "0px";
+        var left = Math.round(trigger.getBoundingClientRect().right - menu.offsetWidth);
+        menu.style.left = left - wrapper.getBoundingClientRect().left + "px";
+      }
+      function setOpen(open) {
+        menu.hidden = !open;
+        trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) placeMenu();
+      }
+      trigger.addEventListener("click", function () {
+        setOpen(menu.hidden);
+      });
+      document.addEventListener("click", function (event) {
+        if (menu.hidden) return;
+        if (!menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !menu.hidden) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        preserveLocaleSwitchHrefs();
+        setupLocaleMenu();
+        enhanceContentHooks();
+        setCopyrightYear();
+      });
+    } else {
+      preserveLocaleSwitchHrefs();
+      setupLocaleMenu();
+      enhanceContentHooks();
+      setCopyrightYear();
+    }
+    
+    
+    
+    
+    function loadVendorScript(src) {
+      return new Promise(function (resolve, reject) {
+        if (document.querySelector('script[data-vendor-src="' + src + '"]')) {
+          resolve();
+          return;
+        }
+        var script = document.createElement("script");
+        script.src = src;
+        script.setAttribute("data-vendor-src", src);
+        script.onload = function () {
+          resolve();
+        };
+        script.onerror = function () {
+          reject(new Error("vendor script failed: " + src));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    function ensureVendorStylesheet(href) {
+      if (document.querySelector('link[data-vendor-href="' + href + '"]')) return;
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.setAttribute("data-vendor-href", href);
+      document.head.appendChild(link);
+    }
+    function renderDiagrams(nodes) {
+      if (!window.mermaid) return;
+      try {
+        window.mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+      } catch (e) {}
+      nodes.forEach(function (node, index) {
+        var chart = node.getAttribute("data-chart") || node.textContent || "";
+        if (!chart.trim()) return;
+        var id = "mermaid-" + index + "-" + Math.random().toString(36).slice(2, 9);
+        try {
+          window.mermaid
+            .render(id, chart)
+            .then(function (result) {
+              node.innerHTML = result.svg;
+            })
+            .catch(function (err) {
+              console.warn("[mermaid] Failed to render diagram:", err);
+            });
+        } catch (err) {
+          console.warn("[mermaid] Failed to render diagram:", err);
+        }
+      });
+    }
+    function renderMath(nodes) {
+      if (!window.katex) return;
+      nodes.forEach(function (node) {
+        var tex = node.getAttribute("data-tex") || node.textContent || "";
+        if (!tex.trim()) return;
+        try {
+          window.katex.render(tex, node, {
+            displayMode: node.classList.contains("math-display"),
+            throwOnError: false,
+          });
+        } catch (err) {
+          console.warn("[katex] Failed to render math:", err);
+        }
+      });
+    }
+    function enhanceContentHooks() {
+      var diagrams = Array.from(document.querySelectorAll(".mermaid, [data-mermaid]"));
+      var maths = Array.from(document.querySelectorAll(".math-inline, .math-display, [data-math]"));
+      if (diagrams.length > 0) {
+        loadVendorScript("/assets/vendor/mermaid/mermaid.min.js?v=4e86b9b51a6e")
+          .then(function () {
+            renderDiagrams(diagrams);
+          })
+          .catch(function (err) {
+            console.warn("[mermaid] Renderer unavailable:", err);
+          });
+      }
+      if (maths.length > 0) {
+        ensureVendorStylesheet("/assets/vendor/katex/katex.min.css?v=a5df70f82643");
+        loadVendorScript("/assets/vendor/katex/katex.min.js?v=35a4eb97a6ea")
+          .then(function () {
+            renderMath(maths);
+          })
+          .catch(function (err) {
+            console.warn("[katex] Renderer unavailable:", err);
+          });
+      }
+    }
+    document.addEventListener("keydown", function (event) {
+      var isShortcut = (event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === "k";
+      if (isShortcut) {
+        event.preventDefault();
+        lastSearchOpener = document.activeElement;
+        var dialog = searchDialog();
+        if (dialog) dialog.removeAttribute("hidden");
+        var input = searchInput();
+        if (input) input.focus();
+        return;
+      }
+      if (event.key === "Escape") {
+        var openDialog = searchDialog();
+        if (openDialog && !openDialog.hasAttribute("hidden")) {
+          openDialog.setAttribute("hidden", "");
+          if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+          else {
+            var fallback = searchOpener();
+            if (fallback) fallback.focus();
+          }
+        }
+        var nav = document.querySelector("#mobile-nav");
+        if (nav && !nav.hasAttribute("hidden")) {
+          setMobileNav(false);
+          var navOpener = document.querySelector("[data-nav-opener]");
+          if (navOpener) navOpener.focus();
+        }
+      }
+    });
+  })();
+</script>
+
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        
+<aside data-sidebar-nav data-active-page="">
+  <nav aria-label="Sidebar navigation">
+    <ul>
+      
+<li>
+  <details>
+    <summary><a href="/en/learn">Learn</a></summary>
+  </details>
+</li>
+
+<li>
+  <details>
+    <summary><a href="/en/rants">Rants</a></summary>
+  </details>
+</li>
+
+    </ul>
+  </nav>
+  <div
+    data-sidebar-resize
+    role="separator"
+    aria-orientation="vertical"
+    tabindex="0"
+    aria-label="Resize panel"
+  ></div>
+</aside>
+
+        <div class="content-column">
+          <div class="not-found-body">
+            <h2>Page Not Found</h2>
+            
+            <p>The page you are looking for does not exist or has been moved.</p>
+            
+            <div data-usable-nav>
+              <a href="/en">Go Home</a>
+              <a href="/en/learn/courses">Courses</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+<footer data-shell="footer">
+  <div>
+    <nav aria-label="Footer">
+      <div>
+        <h2>Learn</h2>
+        <a href="/en/browse">Browse all</a>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <a href="/en/tools/cost-of-living-calculator"
+          >Cost of Living Calculator</a
+        >
+        <a href="/en/tools/ai-benchmark"
+          >AI Model Benchmark</a
+        >
+      </div>
+      <div>
+        <h2>About</h2>
+        <a href="/en/about-ayokoding"
+          >About AyoKoding</a
+        >
+        <a href="/en/terms-and-conditions"
+          >Terms &amp; Conditions</a
+        >
+      </div>
+      <div>
+        <h2>Project</h2>
+        <a href="https://github.com/wahidyankf/ose-public" target="_blank" rel="noopener noreferrer"
+          >Open-Source Project</a
+        >
+      </div>
+    </nav>
+    <p class="ayk-copyright">
+      &copy; <span data-year></span> AyoKoding &middot;
+      <a href="https://github.com/wahidyankf/ose-public/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"
+        >MIT</a
+      >
+      &middot; Open-Source Project
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,18 @@
+# P8-F1: unknown path categories and arcs answer 200 (empty state); the old app answers 404
+New app (port 3102, default configuration), re-run 2026-12-05:
+GET /en/learn/paths/not-a-category -> 200
+GET /en/learn/paths/careers/not-a-real -> 200
+GET /en/learn/paths/skills/not-a-real-parity-page -> 200
+GET /en/learn/paths/skills/e2e-fixture-alpha -> 200   (draft: true source; old app 404)
+GET /en/learn/paths/skills/e2e-fixture-beta -> 200    (draft: true source; old app 404)
+GET /id/learn/paths/not-a-category -> 200
+GET /id/learn/paths/careers/not-a-real -> 200
+Body of each (en): <h1>Paths</h1> and "No paths are available in the <slug> category."
+Old app (port 3101), first manual pass 2026-12-05, same paths:
+new /en/learn/paths/skills/not-a-real-parity-page 200  old 404
+new /en/learn/paths/not-a-category 200  old 404
+new /en/learn/paths/careers/not-a-real 200  old 404
+new /en/learn/paths/skills/e2e-fixture-alpha 200  old 404
+Spec: courses/course-catalog-and-paths.feature "An empty path category shows an intentional empty state" covers a KNOWN category
+with no published paths; no scenario covers an unknown category or arc. Draft bodies are not disclosed (no draft title appears).
+Sitemap and feed do not list any of these URLs.

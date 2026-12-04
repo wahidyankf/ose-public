@@ -1,0 +1,7 @@
+feature | locale | bp | status | lang | h1 | main | overflowX | unnamed | contrast(failed/checked) | pageerrors | try-again link | body text
+error500 | en | 375 | 500 | en | 1 | 1 | false | 0 | 0/19 | 0 | "" | Something went wrong An error occurred while rendering this content. Try again
+error500 | en | 768 | 500 | en | 1 | 1 | false | 0 | 0/23 | 0 | "" | Something went wrong An error occurred while rendering this content. Try again
+error500 | en | 1280 | 500 | en | 1 | 1 | false | 0 | 0/24 | 0 | "" | Something went wrong An error occurred while rendering this content. Try again
+error500 | id | 375 | 500 | en | 1 | 1 | false | 0 | 0/19 | 0 | "" | Something went wrong An error occurred while rendering this content. Try again
+error500 | id | 768 | 500 | en | 1 | 1 | false | 0 | 0/23 | 0 | "" | Something went wrong An error occurred while rendering this content. Try again
+error500 | id | 1280 | 500 | en | 1 | 1 | false | 0 | 0/24 | 0 | "" | Something went wrong An error occurred while rendering this content. Try again

@@ -1,0 +1,2993 @@
+
+<div data-fragment="calculator" data-tool-filters data-encoded-state="" lang="en">
+  <form
+    method="get"
+    action="/en/tools/cost-of-living-calculator"
+    data-input-form
+    hx-get="/htmx/calculator?locale=en"
+    hx-target="closest div[data-fragment]"
+    hx-swap="outerHTML"
+    hx-trigger="change[target.name!='country'&&target.name!='region'], submit"
+    hx-push-url="true"
+  >
+    
+    <input type="hidden" name="sort" value="desc" />
+    <input type="hidden" name="tab" value="cost" />
+    
+    <input type="hidden" name="gross" value="0" />
+     
+    <input type="hidden" name="baseline" value="savings_target" />
+    <input type="hidden" name="target" value="" />
+    <input type="hidden" name="targetcur" value="USD" />
+    <input type="hidden" name="refrole" value="senior_swe" />
+    <input type="hidden" name="refcity" value="" />
+    <input type="hidden" name="mygross" value="0" />
+    <input type="hidden" name="mygrosscur" value="local" />
+    <input type="hidden" name="mysalarycity" value="" />
+    <input type="hidden" name="displaycur" value="USD" />
+    
+    <div class="calc-filter-group" data-geo-filters>
+      <label
+        >Region
+        <select
+          name="region"
+          hx-get="/htmx/calculator?locale=en"
+          hx-include="closest form"
+          hx-trigger="change"
+          hx-target="closest div[data-fragment]"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+        >
+          <option value=""  selected>All regions</option>
+          
+          <option value="africa" >Africa</option>
+          
+          <option value="americas" >Americas</option>
+          
+          <option value="asean" >ASEAN</option>
+          
+          <option value="asia" >Asia</option>
+          
+          <option value="europe" >Europe</option>
+          
+          <option value="japan" >Japan</option>
+          
+          <option value="mena" >MENA (Middle East &amp; North Africa)</option>
+          
+          <option value="nordics" >Nordics (Northern Europe)</option>
+          
+          <option value="oceania" >Oceania</option>
+          
+        </select>
+      </label>
+       
+      <label
+        >Country
+        <select
+          name="country"
+          hx-get="/htmx/calculator?locale=en"
+          hx-include="closest form"
+          hx-trigger="change"
+          hx-target="closest div[data-fragment]"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+        >
+          <option value=""  selected>All countries</option>
+          
+          <option value="sg" >Singapore</option>
+          
+          <option value="th" >Thailand</option>
+          
+          <option value="id" >Indonesia</option>
+          
+          <option value="my" >Malaysia</option>
+          
+          <option value="vn" >Vietnam</option>
+          
+          <option value="ph" >Philippines</option>
+          
+          <option value="jp" >Japan</option>
+          
+          <option value="gb" >United Kingdom</option>
+          
+          <option value="de" >Germany</option>
+          
+          <option value="nl" >Netherlands</option>
+          
+          <option value="pt" >Portugal</option>
+          
+          <option value="ch" >Switzerland</option>
+          
+          <option value="pl" >Poland</option>
+          
+          <option value="cz" >Czech Republic</option>
+          
+          <option value="fr" >France</option>
+          
+          <option value="se" >Sweden</option>
+          
+          <option value="dk" >Denmark</option>
+          
+          <option value="no" >Norway</option>
+          
+          <option value="fi" >Finland</option>
+          
+          <option value="us" >United States</option>
+          
+          <option value="ca" >Canada</option>
+          
+          <option value="br" >Brazil</option>
+          
+          <option value="mx" >Mexico</option>
+          
+          <option value="ae" >United Arab Emirates</option>
+          
+          <option value="in" >India</option>
+          
+          <option value="kr" >South Korea</option>
+          
+          <option value="au" >Australia</option>
+          
+          <option value="ke" >Kenya</option>
+          
+        </select>
+      </label>
+      <label
+        >City
+        <select name="city">
+          <option value=""  selected>All cities</option>
+          
+          <option value="singapore" >Singapore</option>
+          
+          <option value="bangkok" >Bangkok</option>
+          
+          <option value="jakarta" >Jakarta</option>
+          
+          <option value="kuala-lumpur" >Kuala Lumpur</option>
+          
+          <option value="ho-chi-minh-city" >Ho Chi Minh City</option>
+          
+          <option value="manila" >Manila</option>
+          
+          <option value="tokyo" >Tokyo</option>
+          
+          <option value="osaka" >Osaka</option>
+          
+          <option value="london" >London</option>
+          
+          <option value="berlin" >Berlin</option>
+          
+          <option value="amsterdam" >Amsterdam</option>
+          
+          <option value="lisbon" >Lisbon</option>
+          
+          <option value="zurich" >Zurich</option>
+          
+          <option value="warsaw" >Warsaw</option>
+          
+          <option value="prague" >Prague</option>
+          
+          <option value="paris" >Paris</option>
+          
+          <option value="stockholm" >Stockholm</option>
+          
+          <option value="copenhagen" >Copenhagen</option>
+          
+          <option value="oslo" >Oslo</option>
+          
+          <option value="helsinki" >Helsinki</option>
+          
+          <option value="san-francisco" >San Francisco</option>
+          
+          <option value="new-york" >New York</option>
+          
+          <option value="austin" >Austin</option>
+          
+          <option value="toronto" >Toronto</option>
+          
+          <option value="sao-paulo" >São Paulo</option>
+          
+          <option value="mexico-city" >Mexico City</option>
+          
+          <option value="dubai" >Dubai</option>
+          
+          <option value="bengaluru" >Bengaluru</option>
+          
+          <option value="seoul" >Seoul</option>
+          
+          <option value="sydney" >Sydney</option>
+          
+          <option value="nairobi" >Nairobi</option>
+          
+        </select>
+      </label>
+    </div>
+    <div class="calc-filter-group" data-household-filters>
+      <label
+        >Adults
+        <select name="adults">
+          
+          <option value="1"  selected>1</option>
+          
+          <option value="2" >2</option>
+          
+        </select>
+      </label>
+      <label
+        >Preschool children
+        <select name="preschool">
+          
+          <option value="0"  selected>0</option>
+          
+          <option value="1" >1</option>
+          
+          <option value="2" >2</option>
+          
+          <option value="3" >3</option>
+          
+        </select>
+      </label>
+      <label
+        >School-age children
+        <select name="schoolkids">
+          
+          <option value="0"  selected>0</option>
+          
+          <option value="1" >1</option>
+          
+          <option value="2" >2</option>
+          
+          <option value="3" >3</option>
+          
+        </select>
+      </label>
+    </div>
+     
+    <div class="calc-segment-row" data-school-type-row>
+      <span class="calc-segment-label">School type</span>
+      <div
+        class="calc-segment"
+        role="radiogroup"
+        aria-label="School type"
+        
+        aria-disabled="true"
+        aria-describedby="school-type-hint"
+        
+      >
+        
+        <label
+          class="calc-segment-option"
+          
+          title='Add a school-age child to enable this option'
+          
+          ><input
+            type="radio"
+            value="public"
+            checked
+            disabled
+            aria-disabled="true"
+            
+          /><span>Public</span></label
+        >
+        
+        <label
+          class="calc-segment-option"
+          
+          title='Add a school-age child to enable this option'
+          
+          ><input
+            type="radio"
+            value="private"
+            disabled
+            aria-disabled="true"
+            
+          /><span>Private</span></label
+        >
+        
+      </div>
+      
+      <input type="hidden" name="schooltype" value="public" />
+      <span id="school-type-hint" class="calc-hint">add school-age children to choose</span>
+       
+    </div>
+    
+    <div class="calc-segment-row" data-area-row>
+      <span class="calc-segment-label">Area</span>
+      <div class="calc-segment" role="radiogroup" aria-label="Area">
+        
+        <label class="calc-segment-option"
+          ><input type="radio" name="area" value="center" checked /><span
+            >City center</span
+          ></label
+        >
+        
+        <label class="calc-segment-option"
+          ><input type="radio" name="area" value="rural"  /><span
+            >Rural</span
+          ></label
+        >
+        
+      </div>
+      <a href="/en/tools/cost-of-living-calculator" data-filter-reset
+        >Reset</a
+      >
+    </div>
+  </form>
+  <p class="calc-updated" data-last-updated>Data last updated: July 30, 2026 · <span>Estimates only</span></p>
+    
+<section class="calc-cost" data-cost-table aria-label="City center">
+  <p class="calc-cost-legend" data-oop-legend>OOP = out-of-pocket — healthcare you pay yourself, on top of any tax-funded or insurance coverage.</p>
+  <div class="calc-cost-desktop">
+    <table class="calc-table">
+      <caption>
+        City center
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Country</th>
+          <th scope="col">City</th>
+          <th scope="col">Total</th>
+          <th scope="col">Essentials</th>
+          <th scope="col" class="calc-col-detail">
+            <abbr title="How healthcare costs are funded in this country: tax-funded, mandatory payroll insurance, or out-of-pocket.">Healthcare scheme</abbr>
+          </th>
+          <th scope="col" class="calc-col-detail">Housing</th>
+          <th scope="col" class="calc-col-detail">Food</th>
+          <th scope="col" class="calc-col-detail">Transport</th>
+          <th scope="col" class="calc-col-detail">Utilities</th>
+          <th scope="col" class="calc-col-detail">
+            Healthcare (<abbr title="out-of-pocket">OOP</abbr>)
+          </th>
+          <th scope="col" class="calc-col-detail">Childcare</th>
+          <th scope="col" class="calc-col-detail">School</th>
+          <th scope="col" class="calc-col-detail">Lifestyle</th>
+          <th scope="col"><abbr title="One-time sunk costs: rental deposit, key money, moving, and visa fees. Not a monthly expense.">Relocation (sunk)</abbr></th>
+          <th scope="col"><abbr title="Cash cushion you keep on hand — not a sunk cost. Covers first months before salary starts.">Liquidity reserve</abbr></th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr data-city-row="singapore">
+          <td>
+            <a href="?tab=cost&country=sg">Singapore</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=singapore">Singapore</a></td>
+          <td class="calc-num" data-col="total">SGD 4,978 / $3,855</td>
+          <td class="calc-num" data-col="essentials" data-raw="4718">SGD 4,718 / $3,654</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="3830">SGD 3,830 / $2,966</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="420">SGD 420 / $325</td>
+          <td class="calc-num calc-col-detail" data-col="transport">SGD 128 / $99</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="210">SGD 210 / $163</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="130">SGD 130 / $101</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">SGD 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            SGD 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="260">SGD 260 / $201</td>
+          <td class="calc-num" data-col="relocation">SGD 11,960 / $9,262</td>
+          <td class="calc-num" data-col="liquidity">SGD 15,500 / $12,003</td>
+        </tr>
+        
+        <tr data-city-row="bangkok">
+          <td>
+            <a href="?tab=cost&country=th">Thailand</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=bangkok">Bangkok</a></td>
+          <td class="calc-num" data-col="total">THB 42,000 / $1,252</td>
+          <td class="calc-num" data-col="essentials" data-raw="37800">THB 37,800 / $1,127</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="23000">THB 23,000 / $685</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="8200">THB 8,200 / $244</td>
+          <td class="calc-num calc-col-detail" data-col="transport">THB 1,200 / $36</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="3300">THB 3,300 / $98</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="2100">THB 2,100 / $63</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">THB 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            THB 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="4200">THB 4,200 / $125</td>
+          <td class="calc-num" data-col="relocation">THB 85,000 / $2,533</td>
+          <td class="calc-num" data-col="liquidity">THB 105,000 / $3,129</td>
+        </tr>
+        
+        <tr data-city-row="jakarta">
+          <td>
+            <a href="?tab=cost&country=id">Indonesia</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=jakarta">Jakarta</a></td>
+          <td class="calc-num" data-col="total">IDR 14,400,000 / $797</td>
+          <td class="calc-num" data-col="essentials" data-raw="12200000">IDR 12,200,000 / $675</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="6300000">IDR 6,300,000 / $349</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="3100000">IDR 3,100,000 / $172</td>
+          <td class="calc-num calc-col-detail" data-col="transport">IDR 500,000 / $28</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="1750000">IDR 1,750,000 / $97</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="550000">IDR 550,000 / $30</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">IDR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            IDR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="2200000">IDR 2,200,000 / $122</td>
+          <td class="calc-num" data-col="relocation">IDR 28,300,000 / $1,566</td>
+          <td class="calc-num" data-col="liquidity">IDR 33,000,000 / $1,826</td>
+        </tr>
+        
+        <tr data-city-row="kuala-lumpur">
+          <td>
+            <a href="?tab=cost&country=my">Malaysia</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=kuala-lumpur">Kuala Lumpur</a></td>
+          <td class="calc-num" data-col="total">MYR 4,400 / $1,076</td>
+          <td class="calc-num" data-col="essentials" data-raw="3980">MYR 3,980 / $973</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="2590">MYR 2,590 / $633</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="820">MYR 820 / $200</td>
+          <td class="calc-num calc-col-detail" data-col="transport">MYR 100 / $24</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="260">MYR 260 / $64</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="210">MYR 210 / $51</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">MYR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            MYR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="420">MYR 420 / $103</td>
+          <td class="calc-num" data-col="relocation">MYR 10,780 / $2,636</td>
+          <td class="calc-num" data-col="liquidity">MYR 11,000 / $2,689</td>
+        </tr>
+        
+        <tr data-city-row="ho-chi-minh-city">
+          <td>
+            <a href="?tab=cost&country=vn">Vietnam</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=ho-chi-minh-city">Ho Chi Minh City</a></td>
+          <td class="calc-num" data-col="total">VND 25,720,000 / $977</td>
+          <td class="calc-num" data-col="essentials" data-raw="23520000">VND 23,520,000 / $893</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="15000000">VND 15,000,000 / $570</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="5100000">VND 5,100,000 / $194</td>
+          <td class="calc-num calc-col-detail" data-col="transport">VND 400,000 / $15</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="2500000">VND 2,500,000 / $95</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="520000">VND 520,000 / $20</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">VND 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            VND 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="2200000">VND 2,200,000 / $84</td>
+          <td class="calc-num" data-col="relocation">VND 50,700,000 / $1,925</td>
+          <td class="calc-num" data-col="liquidity">VND 68,000,000 / $2,582</td>
+        </tr>
+        
+        <tr data-city-row="manila">
+          <td>
+            <a href="?tab=cost&country=ph">Philippines</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=manila">Manila</a></td>
+          <td class="calc-num" data-col="total">PHP 63,750 / $1,038</td>
+          <td class="calc-num" data-col="essentials" data-raw="57250">PHP 57,250 / $932</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="33250">PHP 33,250 / $541</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="12300">PHP 12,300 / $200</td>
+          <td class="calc-num calc-col-detail" data-col="transport">PHP 1,000 / $16</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="7500">PHP 7,500 / $122</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="3200">PHP 3,200 / $52</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">PHP 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            PHP 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="6500">PHP 6,500 / $106</td>
+          <td class="calc-num" data-col="relocation">PHP 118,000 / $1,921</td>
+          <td class="calc-num" data-col="liquidity">PHP 155,000 / $2,524</td>
+        </tr>
+        
+        <tr data-city-row="tokyo">
+          <td>
+            <a href="?tab=cost&country=jp">Japan</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=tokyo">Tokyo</a></td>
+          <td class="calc-num" data-col="total">JPY 329,000 / $2,009</td>
+          <td class="calc-num" data-col="essentials" data-raw="299000">JPY 299,000 / $1,826</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="197000">JPY 197,000 / $1,203</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="55000">JPY 55,000 / $336</td>
+          <td class="calc-num calc-col-detail" data-col="transport">JPY 12,000 / $73</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="25000">JPY 25,000 / $153</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="10000">JPY 10,000 / $61</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">JPY 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            JPY 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="30000">JPY 30,000 / $183</td>
+          <td class="calc-num" data-col="relocation">JPY 741,000 / $4,524</td>
+          <td class="calc-num" data-col="liquidity">JPY 690,000 / $4,213</td>
+        </tr>
+        
+        <tr data-city-row="osaka">
+          <td>
+            <a href="?tab=cost&country=jp">Japan</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=osaka">Osaka</a></td>
+          <td class="calc-num" data-col="total">JPY 218,700 / $1,335</td>
+          <td class="calc-num" data-col="essentials" data-raw="193700">JPY 193,700 / $1,183</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="112000">JPY 112,000 / $684</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="45000">JPY 45,000 / $275</td>
+          <td class="calc-num calc-col-detail" data-col="transport">JPY 8,000 / $49</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="20700">JPY 20,700 / $126</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="8000">JPY 8,000 / $49</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">JPY 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            JPY 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="25000">JPY 25,000 / $153</td>
+          <td class="calc-num" data-col="relocation">JPY 466,000 / $2,845</td>
+          <td class="calc-num" data-col="liquidity">JPY 510,000 / $3,114</td>
+        </tr>
+        
+        <tr data-city-row="london">
+          <td>
+            <a href="?tab=cost&country=gb">United Kingdom</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=london">London</a></td>
+          <td class="calc-num" data-col="total">GBP 3,666 / $4,870</td>
+          <td class="calc-num" data-col="essentials" data-raw="3356">GBP 3,356 / $4,458</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="2290">GBP 2,290 / $3,042</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="520">GBP 520 / $691</td>
+          <td class="calc-num calc-col-detail" data-col="transport">GBP 200 / $266</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="291">GBP 291 / $387</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="55">GBP 55 / $73</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">GBP 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            GBP 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="310">GBP 310 / $412</td>
+          <td class="calc-num" data-col="relocation">GBP 7,280 / $9,671</td>
+          <td class="calc-num" data-col="liquidity">GBP 9,700 / $12,886</td>
+        </tr>
+        
+        <tr data-city-row="berlin">
+          <td>
+            <a href="?tab=cost&country=de">Germany</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=berlin">Berlin</a></td>
+          <td class="calc-num" data-col="total">EUR 2,403 / $2,734</td>
+          <td class="calc-num" data-col="essentials" data-raw="2153">EUR 2,153 / $2,450</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="1315">EUR 1,315 / $1,496</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="390">EUR 390 / $444</td>
+          <td class="calc-num calc-col-detail" data-col="transport">EUR 63 / $72</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="355">EUR 355 / $404</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="30">EUR 30 / $34</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">EUR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            EUR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="250">EUR 250 / $284</td>
+          <td class="calc-num" data-col="relocation">EUR 5,945 / $6,765</td>
+          <td class="calc-num" data-col="liquidity">EUR 5,700 / $6,486</td>
+        </tr>
+        
+        <tr data-city-row="amsterdam">
+          <td>
+            <a href="?tab=cost&country=nl">Netherlands</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=amsterdam">Amsterdam</a></td>
+          <td class="calc-num" data-col="total">EUR 3,512 / $3,996</td>
+          <td class="calc-num" data-col="essentials" data-raw="3212">EUR 3,212 / $3,655</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="2280">EUR 2,280 / $2,594</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="460">EUR 460 / $523</td>
+          <td class="calc-num calc-col-detail" data-col="transport">EUR 100 / $114</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="272">EUR 272 / $310</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="100">EUR 100 / $114</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">EUR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            EUR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="300">EUR 300 / $341</td>
+          <td class="calc-num" data-col="relocation">EUR 6,560 / $7,465</td>
+          <td class="calc-num" data-col="liquidity">EUR 9,000 / $10,241</td>
+        </tr>
+        
+        <tr data-city-row="lisbon">
+          <td>
+            <a href="?tab=cost&country=pt">Portugal</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=lisbon">Lisbon</a></td>
+          <td class="calc-num" data-col="total">EUR 2,240 / $2,549</td>
+          <td class="calc-num" data-col="essentials" data-raw="2040">EUR 2,040 / $2,321</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="1440">EUR 1,440 / $1,639</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="360">EUR 360 / $410</td>
+          <td class="calc-num calc-col-detail" data-col="transport">EUR 40 / $46</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="150">EUR 150 / $171</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="50">EUR 50 / $57</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">EUR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            EUR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="200">EUR 200 / $228</td>
+          <td class="calc-num" data-col="relocation">EUR 4,380 / $4,984</td>
+          <td class="calc-num" data-col="liquidity">EUR 5,600 / $6,372</td>
+        </tr>
+        
+        <tr data-city-row="zurich">
+          <td>
+            <a href="?tab=cost&country=ch">Switzerland</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=zurich">Zurich</a></td>
+          <td class="calc-num" data-col="total">CHF 3,983 / $4,857</td>
+          <td class="calc-num" data-col="essentials" data-raw="3583">CHF 3,583 / $4,369</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="2400">CHF 2,400 / $2,927</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="720">CHF 720 / $878</td>
+          <td class="calc-num calc-col-detail" data-col="transport">CHF 88 / $107</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="225">CHF 225 / $274</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="150">CHF 150 / $183</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">CHF 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            CHF 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="400">CHF 400 / $488</td>
+          <td class="calc-num" data-col="relocation">CHF 11,200 / $13,657</td>
+          <td class="calc-num" data-col="liquidity">CHF 13,500 / $16,462</td>
+        </tr>
+        
+        <tr data-city-row="warsaw">
+          <td>
+            <a href="?tab=cost&country=pl">Poland</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=warsaw">Warsaw</a></td>
+          <td class="calc-num" data-col="total">PLN 8,220 / $2,163</td>
+          <td class="calc-num" data-col="essentials" data-raw="7620">PLN 7,620 / $2,005</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="4630">PLN 4,630 / $1,218</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="1350">PLN 1,350 / $355</td>
+          <td class="calc-num calc-col-detail" data-col="transport">PLN 110 / $29</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="1310">PLN 1,310 / $345</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="220">PLN 220 / $58</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">PLN 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            PLN 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="600">PLN 600 / $158</td>
+          <td class="calc-num" data-col="relocation">PLN 14,760 / $3,883</td>
+          <td class="calc-num" data-col="liquidity">PLN 19,500 / $5,130</td>
+        </tr>
+        
+        <tr data-city-row="prague">
+          <td>
+            <a href="?tab=cost&country=cz">Czech Republic</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=prague">Prague</a></td>
+          <td class="calc-num" data-col="total">CZK 44,391 / $2,089</td>
+          <td class="calc-num" data-col="essentials" data-raw="40191">CZK 40,191 / $1,892</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="25200">CZK 25,200 / $1,186</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="7300">CZK 7,300 / $344</td>
+          <td class="calc-num calc-col-detail" data-col="transport">CZK 541 / $25</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="6600">CZK 6,600 / $311</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="550">CZK 550 / $26</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">CZK 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            CZK 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="4200">CZK 4,200 / $198</td>
+          <td class="calc-num" data-col="relocation">CZK 73,400 / $3,454</td>
+          <td class="calc-num" data-col="liquidity">CZK 110,000 / $5,177</td>
+        </tr>
+        
+        <tr data-city-row="paris">
+          <td>
+            <a href="?tab=cost&country=fr">France</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=paris">Paris</a></td>
+          <td class="calc-num" data-col="total">EUR 2,472 / $2,813</td>
+          <td class="calc-num" data-col="essentials" data-raw="2162">EUR 2,162 / $2,460</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="1415">EUR 1,415 / $1,610</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="400">EUR 400 / $455</td>
+          <td class="calc-num calc-col-detail" data-col="transport">EUR 88 / $100</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="229">EUR 229 / $261</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="30">EUR 30 / $34</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">EUR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            EUR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="310">EUR 310 / $353</td>
+          <td class="calc-num" data-col="relocation">EUR 4,730 / $5,382</td>
+          <td class="calc-num" data-col="liquidity">EUR 7,700 / $8,762</td>
+        </tr>
+        
+        <tr data-city-row="stockholm">
+          <td>
+            <a href="?tab=cost&country=se">Sweden</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=stockholm">Stockholm</a></td>
+          <td class="calc-num" data-col="total">SEK 27,910 / $2,872</td>
+          <td class="calc-num" data-col="essentials" data-raw="25410">SEK 25,410 / $2,615</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="17000">SEK 17,000 / $1,749</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="4000">SEK 4,000 / $412</td>
+          <td class="calc-num calc-col-detail" data-col="transport">SEK 1,060 / $109</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="3100">SEK 3,100 / $319</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="250">SEK 250 / $26</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">SEK 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            SEK 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="2500">SEK 2,500 / $257</td>
+          <td class="calc-num" data-col="relocation">SEK 49,500 / $5,094</td>
+          <td class="calc-num" data-col="liquidity">SEK 70,000 / $7,204</td>
+        </tr>
+        
+        <tr data-city-row="copenhagen">
+          <td>
+            <a href="?tab=cost&country=dk">Denmark</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=copenhagen">Copenhagen</a></td>
+          <td class="calc-num" data-col="total">DKK 22,400 / $3,410</td>
+          <td class="calc-num" data-col="essentials" data-raw="19400">DKK 19,400 / $2,953</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="12700">DKK 12,700 / $1,933</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="4300">DKK 4,300 / $655</td>
+          <td class="calc-num calc-col-detail" data-col="transport">DKK 750 / $114</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="1450">DKK 1,450 / $221</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="200">DKK 200 / $30</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">DKK 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            DKK 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="3000">DKK 3,000 / $457</td>
+          <td class="calc-num" data-col="relocation">DKK 39,400 / $5,998</td>
+          <td class="calc-num" data-col="liquidity">DKK 63,000 / $9,590</td>
+        </tr>
+        
+        <tr data-city-row="oslo">
+          <td>
+            <a href="?tab=cost&country=no">Norway</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=oslo">Oslo</a></td>
+          <td class="calc-num" data-col="total">NOK 34,760 / $3,598</td>
+          <td class="calc-num" data-col="essentials" data-raw="30760">NOK 30,760 / $3,184</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="18900">NOK 18,900 / $1,956</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="6500">NOK 6,500 / $673</td>
+          <td class="calc-num calc-col-detail" data-col="transport">NOK 790 / $82</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="4270">NOK 4,270 / $442</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="300">NOK 300 / $31</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">NOK 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            NOK 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="4000">NOK 4,000 / $414</td>
+          <td class="calc-num" data-col="relocation">NOK 56,300 / $5,827</td>
+          <td class="calc-num" data-col="liquidity">NOK 85,000 / $8,798</td>
+        </tr>
+        
+        <tr data-city-row="helsinki">
+          <td>
+            <a href="?tab=cost&country=fi">Finland</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=helsinki">Helsinki</a></td>
+          <td class="calc-num" data-col="total">EUR 2,017 / $2,295</td>
+          <td class="calc-num" data-col="essentials" data-raw="1767">EUR 1,767 / $2,011</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="1090">EUR 1,090 / $1,240</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="420">EUR 420 / $478</td>
+          <td class="calc-num calc-col-detail" data-col="transport">EUR 72 / $82</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="135">EUR 135 / $154</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="50">EUR 50 / $57</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">EUR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            EUR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="250">EUR 250 / $284</td>
+          <td class="calc-num" data-col="relocation">EUR 4,180 / $4,756</td>
+          <td class="calc-num" data-col="liquidity">EUR 5,800 / $6,600</td>
+        </tr>
+        
+        <tr data-city-row="san-francisco">
+          <td>
+            <a href="?tab=cost&country=us">United States</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=san-francisco">San Francisco</a></td>
+          <td class="calc-num" data-col="total">USD 5,845 / $5,845</td>
+          <td class="calc-num" data-col="essentials" data-raw="5335">USD 5,335 / $5,335</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="3800">USD 3,800 / $3,800</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="750">USD 750 / $750</td>
+          <td class="calc-num calc-col-detail" data-col="transport">USD 90 / $90</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="245">USD 245 / $245</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="450">USD 450 / $450</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">USD 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            USD 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="510">USD 510 / $510</td>
+          <td class="calc-num" data-col="relocation">USD 14,600 / $14,600</td>
+          <td class="calc-num" data-col="liquidity">USD 19,000 / $19,000</td>
+        </tr>
+        
+        <tr data-city-row="new-york">
+          <td>
+            <a href="?tab=cost&country=us">United States</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=new-york">New York</a></td>
+          <td class="calc-num" data-col="total">USD 6,390 / $6,390</td>
+          <td class="calc-num" data-col="essentials" data-raw="5890">USD 5,890 / $5,890</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="4300">USD 4,300 / $4,300</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="750">USD 750 / $750</td>
+          <td class="calc-num calc-col-detail" data-col="transport">USD 140 / $140</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="250">USD 250 / $250</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="450">USD 450 / $450</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">USD 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            USD 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="500">USD 500 / $500</td>
+          <td class="calc-num" data-col="relocation">USD 15,600 / $15,600</td>
+          <td class="calc-num" data-col="liquidity">USD 21,000 / $21,000</td>
+        </tr>
+        
+        <tr data-city-row="austin">
+          <td>
+            <a href="?tab=cost&country=us">United States</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=austin">Austin</a></td>
+          <td class="calc-num" data-col="total">USD 3,394 / $3,394</td>
+          <td class="calc-num" data-col="essentials" data-raw="3054">USD 3,054 / $3,054</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="1900">USD 1,900 / $1,900</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="490">USD 490 / $490</td>
+          <td class="calc-num calc-col-detail" data-col="transport">USD 41 / $41</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="223">USD 223 / $223</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="400">USD 400 / $400</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">USD 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            USD 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="340">USD 340 / $340</td>
+          <td class="calc-num" data-col="relocation">USD 10,300 / $10,300</td>
+          <td class="calc-num" data-col="liquidity">USD 11,500 / $11,500</td>
+        </tr>
+        
+        <tr data-city-row="toronto">
+          <td>
+            <a href="?tab=cost&country=ca">Canada</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=toronto">Toronto</a></td>
+          <td class="calc-num" data-col="total">CAD 3,820 / $2,709</td>
+          <td class="calc-num" data-col="essentials" data-raw="3420">CAD 3,420 / $2,425</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="2270">CAD 2,270 / $1,610</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="700">CAD 700 / $496</td>
+          <td class="calc-num calc-col-detail" data-col="transport">CAD 156 / $111</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="194">CAD 194 / $138</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="100">CAD 100 / $71</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">CAD 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            CAD 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="400">CAD 400 / $284</td>
+          <td class="calc-num" data-col="relocation">CAD 9,040 / $6,410</td>
+          <td class="calc-num" data-col="liquidity">CAD 12,500 / $8,864</td>
+        </tr>
+        
+        <tr data-city-row="sao-paulo">
+          <td>
+            <a href="?tab=cost&country=br">Brazil</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=sao-paulo">São Paulo</a></td>
+          <td class="calc-num" data-col="total">BRL 7,638 / $1,490</td>
+          <td class="calc-num" data-col="essentials" data-raw="6588">BRL 6,588 / $1,285</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="3540">BRL 3,540 / $691</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="1500">BRL 1,500 / $293</td>
+          <td class="calc-num calc-col-detail" data-col="transport">BRL 243 / $47</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="505">BRL 505 / $99</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="800">BRL 800 / $156</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">BRL 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            BRL 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="1050">BRL 1,050 / $205</td>
+          <td class="calc-num" data-col="relocation">BRL 18,100 / $3,531</td>
+          <td class="calc-num" data-col="liquidity">BRL 19,500 / $3,804</td>
+        </tr>
+        
+        <tr data-city-row="mexico-city">
+          <td>
+            <a href="?tab=cost&country=mx">Mexico</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=mexico-city">Mexico City</a></td>
+          <td class="calc-num" data-col="total">MXN 32,120 / $1,836</td>
+          <td class="calc-num" data-col="essentials" data-raw="28720">MXN 28,720 / $1,641</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="19500">MXN 19,500 / $1,114</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="5000">MXN 5,000 / $286</td>
+          <td class="calc-num calc-col-detail" data-col="transport">MXN 500 / $29</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="1720">MXN 1,720 / $98</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="2000">MXN 2,000 / $114</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">MXN 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            MXN 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="3400">MXN 3,400 / $194</td>
+          <td class="calc-num" data-col="relocation">MXN 59,000 / $3,372</td>
+          <td class="calc-num" data-col="liquidity">MXN 90,000 / $5,144</td>
+        </tr>
+        
+        <tr data-city-row="dubai">
+          <td>
+            <a href="?tab=cost&country=ae">United Arab Emirates</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=dubai">Dubai</a></td>
+          <td class="calc-num" data-col="total">AED 13,120 / $3,572</td>
+          <td class="calc-num" data-col="essentials" data-raw="11620">AED 11,620 / $3,164</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="8400">AED 8,400 / $2,287</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="1500">AED 1,500 / $408</td>
+          <td class="calc-num calc-col-detail" data-col="transport">AED 250 / $68</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="870">AED 870 / $237</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="600">AED 600 / $163</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">AED 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            AED 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="1500">AED 1,500 / $408</td>
+          <td class="calc-num" data-col="relocation">AED 25,300 / $6,889</td>
+          <td class="calc-num" data-col="liquidity">AED 33,000 / $8,986</td>
+        </tr>
+        
+        <tr data-city-row="bengaluru">
+          <td>
+            <a href="?tab=cost&country=in">India</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=bengaluru">Bengaluru</a></td>
+          <td class="calc-num" data-col="total">INR 54,900 / $574</td>
+          <td class="calc-num" data-col="essentials" data-raw="47900">INR 47,900 / $500</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="30600">INR 30,600 / $320</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="10000">INR 10,000 / $104</td>
+          <td class="calc-num calc-col-detail" data-col="transport">INR 1,500 / $16</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="2800">INR 2,800 / $29</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="3000">INR 3,000 / $31</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">INR 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            INR 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="7000">INR 7,000 / $73</td>
+          <td class="calc-num" data-col="relocation">INR 147,000 / $1,536</td>
+          <td class="calc-num" data-col="liquidity">INR 135,000 / $1,410</td>
+        </tr>
+        
+        <tr data-city-row="seoul">
+          <td>
+            <a href="?tab=cost&country=kr">South Korea</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=seoul">Seoul</a></td>
+          <td class="calc-num" data-col="total">KRW 2,505,000 / $1,728</td>
+          <td class="calc-num" data-col="essentials" data-raw="2105000">KRW 2,105,000 / $1,452</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="1190000">KRW 1,190,000 / $821</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="500000">KRW 500,000 / $345</td>
+          <td class="calc-num calc-col-detail" data-col="transport">KRW 65,000 / $45</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="250000">KRW 250,000 / $172</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="100000">KRW 100,000 / $69</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">KRW 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            KRW 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="400000">KRW 400,000 / $276</td>
+          <td class="calc-num" data-col="relocation">KRW 4,380,000 / $3,021</td>
+          <td class="calc-num" data-col="liquidity">KRW 6,000,000 / $4,139</td>
+        </tr>
+        
+        <tr data-city-row="sydney">
+          <td>
+            <a href="?tab=cost&country=au">Australia</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=sydney">Sydney</a></td>
+          <td class="calc-num" data-col="total">AUD 5,268 / $3,657</td>
+          <td class="calc-num" data-col="essentials" data-raw="4868">AUD 4,868 / $3,379</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-sage" data-healthcare-badge
+              >tax-funded</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="3536">AUD 3,536 / $2,455</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="700">AUD 700 / $486</td>
+          <td class="calc-num calc-col-detail" data-col="transport">AUD 217 / $151</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="315">AUD 315 / $219</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="100">AUD 100 / $69</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">AUD 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            AUD 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="400">AUD 400 / $278</td>
+          <td class="calc-num" data-col="relocation">AUD 12,100 / $8,400</td>
+          <td class="calc-num" data-col="liquidity">AUD 14,300 / $9,927</td>
+        </tr>
+        
+        <tr data-city-row="nairobi">
+          <td>
+            <a href="?tab=cost&country=ke">Kenya</a
+            >
+          </td>
+          <td><a href="?tab=cost&city=nairobi">Nairobi</a></td>
+          <td class="calc-num" data-col="total">KES 107,300 / $829</td>
+          <td class="calc-num" data-col="essentials" data-raw="92300">KES 92,300 / $713</td>
+          <td class="calc-col-detail">
+            <span class="calc-badge calc-hue-honey" data-healthcare-badge
+              >mandatory payroll insurance</span
+            >
+          </td>
+          <td class="calc-num calc-col-detail" data-col="housing" data-raw="54000">KES 54,000 / $417</td>
+          <td class="calc-num calc-col-detail" data-col="food" data-raw="15000">KES 15,000 / $116</td>
+          <td class="calc-num calc-col-detail" data-col="transport">KES 6,000 / $46</td>
+          <td class="calc-num calc-col-detail" data-col="utilities" data-raw="7300">KES 7,300 / $56</td>
+          <td class="calc-num calc-col-detail" data-col="healthcare" data-raw="10000">KES 10,000 / $77</td>
+          <td class="calc-num calc-col-detail" data-col="childcare" data-raw="0">KES 0 / $0</td>
+          <td class="calc-num calc-col-detail" data-col="school" data-raw="0">
+            KES 0 / $0 
+          </td>
+          <td class="calc-num calc-col-detail" data-col="lifestyle" data-raw="15000">KES 15,000 / $116</td>
+          <td class="calc-num" data-col="relocation">KES 188,000 / $1,453</td>
+          <td class="calc-num" data-col="liquidity">KES 247,000 / $1,909</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  <div class="calc-cost-cards" data-mobile-city-cards>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=singapore" class="calc-city-card-city">Singapore</a>
+        
+        <a href="?tab=cost&country=sg" class="calc-city-card-country">Singapore</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>SGD 3,830 / $2,966</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>SGD 420 / $325</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>SGD 128 / $99</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>SGD 210 / $163</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>SGD 130 / $101</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>SGD 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            SGD 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>SGD 4,718 / $3,654</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>SGD 4,978 / $3,855</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>SGD 11,960 / $9,262</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>SGD 15,500 / $12,003</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=bangkok" class="calc-city-card-city">Bangkok</a>
+        
+        <a href="?tab=cost&country=th" class="calc-city-card-country">Thailand</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>THB 23,000 / $685</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>THB 8,200 / $244</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>THB 1,200 / $36</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>THB 3,300 / $98</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>THB 2,100 / $63</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>THB 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            THB 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>THB 37,800 / $1,127</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>THB 42,000 / $1,252</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>THB 85,000 / $2,533</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>THB 105,000 / $3,129</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=jakarta" class="calc-city-card-city">Jakarta</a>
+        
+        <a href="?tab=cost&country=id" class="calc-city-card-country">Indonesia</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>IDR 6,300,000 / $349</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>IDR 3,100,000 / $172</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>IDR 500,000 / $28</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>IDR 1,750,000 / $97</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>IDR 550,000 / $30</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>IDR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            IDR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>IDR 12,200,000 / $675</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>IDR 14,400,000 / $797</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>IDR 28,300,000 / $1,566</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>IDR 33,000,000 / $1,826</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=kuala-lumpur" class="calc-city-card-city">Kuala Lumpur</a>
+        
+        <a href="?tab=cost&country=my" class="calc-city-card-country">Malaysia</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>MYR 2,590 / $633</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>MYR 820 / $200</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>MYR 100 / $24</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>MYR 260 / $64</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>MYR 210 / $51</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>MYR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            MYR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>MYR 3,980 / $973</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>MYR 4,400 / $1,076</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>MYR 10,780 / $2,636</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>MYR 11,000 / $2,689</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=ho-chi-minh-city" class="calc-city-card-city">Ho Chi Minh City</a>
+        
+        <a href="?tab=cost&country=vn" class="calc-city-card-country">Vietnam</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>VND 15,000,000 / $570</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>VND 5,100,000 / $194</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>VND 400,000 / $15</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>VND 2,500,000 / $95</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>VND 520,000 / $20</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>VND 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            VND 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>VND 23,520,000 / $893</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>VND 25,720,000 / $977</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>VND 50,700,000 / $1,925</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>VND 68,000,000 / $2,582</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=manila" class="calc-city-card-city">Manila</a>
+        
+        <a href="?tab=cost&country=ph" class="calc-city-card-country">Philippines</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>PHP 33,250 / $541</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>PHP 12,300 / $200</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>PHP 1,000 / $16</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>PHP 7,500 / $122</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>PHP 3,200 / $52</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>PHP 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            PHP 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>PHP 57,250 / $932</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>PHP 63,750 / $1,038</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>PHP 118,000 / $1,921</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>PHP 155,000 / $2,524</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=tokyo" class="calc-city-card-city">Tokyo</a>
+        
+        <a href="?tab=cost&country=jp" class="calc-city-card-country">Japan</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>JPY 197,000 / $1,203</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>JPY 55,000 / $336</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>JPY 12,000 / $73</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>JPY 25,000 / $153</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>JPY 10,000 / $61</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>JPY 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            JPY 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>JPY 299,000 / $1,826</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>JPY 329,000 / $2,009</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>JPY 741,000 / $4,524</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>JPY 690,000 / $4,213</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=osaka" class="calc-city-card-city">Osaka</a>
+        
+        <a href="?tab=cost&country=jp" class="calc-city-card-country">Japan</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>JPY 112,000 / $684</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>JPY 45,000 / $275</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>JPY 8,000 / $49</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>JPY 20,700 / $126</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>JPY 8,000 / $49</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>JPY 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            JPY 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>JPY 193,700 / $1,183</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>JPY 218,700 / $1,335</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>JPY 466,000 / $2,845</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>JPY 510,000 / $3,114</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=london" class="calc-city-card-city">London</a>
+        
+        <a href="?tab=cost&country=gb" class="calc-city-card-country">United Kingdom</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>GBP 2,290 / $3,042</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>GBP 520 / $691</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>GBP 200 / $266</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>GBP 291 / $387</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>GBP 55 / $73</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>GBP 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            GBP 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>GBP 3,356 / $4,458</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>GBP 3,666 / $4,870</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>GBP 7,280 / $9,671</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>GBP 9,700 / $12,886</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=berlin" class="calc-city-card-city">Berlin</a>
+        
+        <a href="?tab=cost&country=de" class="calc-city-card-country">Germany</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>EUR 1,315 / $1,496</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>EUR 390 / $444</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>EUR 63 / $72</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>EUR 355 / $404</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>EUR 30 / $34</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>EUR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            EUR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>EUR 2,153 / $2,450</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>EUR 2,403 / $2,734</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>EUR 5,945 / $6,765</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>EUR 5,700 / $6,486</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=amsterdam" class="calc-city-card-city">Amsterdam</a>
+        
+        <a href="?tab=cost&country=nl" class="calc-city-card-country">Netherlands</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>EUR 2,280 / $2,594</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>EUR 460 / $523</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>EUR 100 / $114</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>EUR 272 / $310</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>EUR 100 / $114</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>EUR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            EUR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>EUR 3,212 / $3,655</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>EUR 3,512 / $3,996</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>EUR 6,560 / $7,465</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>EUR 9,000 / $10,241</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=lisbon" class="calc-city-card-city">Lisbon</a>
+        
+        <a href="?tab=cost&country=pt" class="calc-city-card-country">Portugal</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>EUR 1,440 / $1,639</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>EUR 360 / $410</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>EUR 40 / $46</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>EUR 150 / $171</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>EUR 50 / $57</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>EUR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            EUR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>EUR 2,040 / $2,321</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>EUR 2,240 / $2,549</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>EUR 4,380 / $4,984</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>EUR 5,600 / $6,372</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=zurich" class="calc-city-card-city">Zurich</a>
+        
+        <a href="?tab=cost&country=ch" class="calc-city-card-country">Switzerland</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>CHF 2,400 / $2,927</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>CHF 720 / $878</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>CHF 88 / $107</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>CHF 225 / $274</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>CHF 150 / $183</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>CHF 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            CHF 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>CHF 3,583 / $4,369</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>CHF 3,983 / $4,857</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>CHF 11,200 / $13,657</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>CHF 13,500 / $16,462</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=warsaw" class="calc-city-card-city">Warsaw</a>
+        
+        <a href="?tab=cost&country=pl" class="calc-city-card-country">Poland</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>PLN 4,630 / $1,218</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>PLN 1,350 / $355</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>PLN 110 / $29</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>PLN 1,310 / $345</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>PLN 220 / $58</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>PLN 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            PLN 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>PLN 7,620 / $2,005</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>PLN 8,220 / $2,163</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>PLN 14,760 / $3,883</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>PLN 19,500 / $5,130</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=prague" class="calc-city-card-city">Prague</a>
+        
+        <a href="?tab=cost&country=cz" class="calc-city-card-country">Czech Republic</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>CZK 25,200 / $1,186</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>CZK 7,300 / $344</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>CZK 541 / $25</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>CZK 6,600 / $311</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>CZK 550 / $26</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>CZK 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            CZK 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>CZK 40,191 / $1,892</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>CZK 44,391 / $2,089</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>CZK 73,400 / $3,454</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>CZK 110,000 / $5,177</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=paris" class="calc-city-card-city">Paris</a>
+        
+        <a href="?tab=cost&country=fr" class="calc-city-card-country">France</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>EUR 1,415 / $1,610</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>EUR 400 / $455</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>EUR 88 / $100</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>EUR 229 / $261</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>EUR 30 / $34</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>EUR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            EUR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>EUR 2,162 / $2,460</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>EUR 2,472 / $2,813</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>EUR 4,730 / $5,382</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>EUR 7,700 / $8,762</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=stockholm" class="calc-city-card-city">Stockholm</a>
+        
+        <a href="?tab=cost&country=se" class="calc-city-card-country">Sweden</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>SEK 17,000 / $1,749</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>SEK 4,000 / $412</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>SEK 1,060 / $109</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>SEK 3,100 / $319</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>SEK 250 / $26</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>SEK 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            SEK 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>SEK 25,410 / $2,615</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>SEK 27,910 / $2,872</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>SEK 49,500 / $5,094</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>SEK 70,000 / $7,204</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=copenhagen" class="calc-city-card-city">Copenhagen</a>
+        
+        <a href="?tab=cost&country=dk" class="calc-city-card-country">Denmark</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>DKK 12,700 / $1,933</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>DKK 4,300 / $655</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>DKK 750 / $114</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>DKK 1,450 / $221</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>DKK 200 / $30</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>DKK 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            DKK 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>DKK 19,400 / $2,953</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>DKK 22,400 / $3,410</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>DKK 39,400 / $5,998</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>DKK 63,000 / $9,590</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=oslo" class="calc-city-card-city">Oslo</a>
+        
+        <a href="?tab=cost&country=no" class="calc-city-card-country">Norway</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>NOK 18,900 / $1,956</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>NOK 6,500 / $673</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>NOK 790 / $82</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>NOK 4,270 / $442</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>NOK 300 / $31</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>NOK 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            NOK 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>NOK 30,760 / $3,184</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>NOK 34,760 / $3,598</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>NOK 56,300 / $5,827</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>NOK 85,000 / $8,798</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=helsinki" class="calc-city-card-city">Helsinki</a>
+        
+        <a href="?tab=cost&country=fi" class="calc-city-card-country">Finland</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>EUR 1,090 / $1,240</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>EUR 420 / $478</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>EUR 72 / $82</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>EUR 135 / $154</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>EUR 50 / $57</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>EUR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            EUR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>EUR 1,767 / $2,011</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>EUR 2,017 / $2,295</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>EUR 4,180 / $4,756</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>EUR 5,800 / $6,600</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=san-francisco" class="calc-city-card-city">San Francisco</a>
+        
+        <a href="?tab=cost&country=us" class="calc-city-card-country">United States</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>USD 3,800 / $3,800</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>USD 750 / $750</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>USD 90 / $90</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>USD 245 / $245</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>USD 450 / $450</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>USD 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            USD 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>USD 5,335 / $5,335</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>USD 5,845 / $5,845</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>USD 14,600 / $14,600</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>USD 19,000 / $19,000</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=new-york" class="calc-city-card-city">New York</a>
+        
+        <a href="?tab=cost&country=us" class="calc-city-card-country">United States</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>USD 4,300 / $4,300</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>USD 750 / $750</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>USD 140 / $140</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>USD 250 / $250</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>USD 450 / $450</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>USD 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            USD 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>USD 5,890 / $5,890</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>USD 6,390 / $6,390</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>USD 15,600 / $15,600</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>USD 21,000 / $21,000</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=austin" class="calc-city-card-city">Austin</a>
+        
+        <a href="?tab=cost&country=us" class="calc-city-card-country">United States</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>USD 1,900 / $1,900</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>USD 490 / $490</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>USD 41 / $41</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>USD 223 / $223</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>USD 400 / $400</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>USD 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            USD 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>USD 3,054 / $3,054</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>USD 3,394 / $3,394</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>USD 10,300 / $10,300</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>USD 11,500 / $11,500</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=toronto" class="calc-city-card-city">Toronto</a>
+        
+        <a href="?tab=cost&country=ca" class="calc-city-card-country">Canada</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>CAD 2,270 / $1,610</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>CAD 700 / $496</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>CAD 156 / $111</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>CAD 194 / $138</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>CAD 100 / $71</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>CAD 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            CAD 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>CAD 3,420 / $2,425</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>CAD 3,820 / $2,709</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>CAD 9,040 / $6,410</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>CAD 12,500 / $8,864</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=sao-paulo" class="calc-city-card-city">São Paulo</a>
+        
+        <a href="?tab=cost&country=br" class="calc-city-card-country">Brazil</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>BRL 3,540 / $691</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>BRL 1,500 / $293</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>BRL 243 / $47</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>BRL 505 / $99</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>BRL 800 / $156</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>BRL 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            BRL 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>BRL 6,588 / $1,285</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>BRL 7,638 / $1,490</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>BRL 18,100 / $3,531</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>BRL 19,500 / $3,804</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=mexico-city" class="calc-city-card-city">Mexico City</a>
+        
+        <a href="?tab=cost&country=mx" class="calc-city-card-country">Mexico</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>MXN 19,500 / $1,114</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>MXN 5,000 / $286</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>MXN 500 / $29</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>MXN 1,720 / $98</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>MXN 2,000 / $114</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>MXN 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            MXN 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>MXN 28,720 / $1,641</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>MXN 32,120 / $1,836</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>MXN 59,000 / $3,372</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>MXN 90,000 / $5,144</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=dubai" class="calc-city-card-city">Dubai</a>
+        
+        <a href="?tab=cost&country=ae" class="calc-city-card-country">United Arab Emirates</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>AED 8,400 / $2,287</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>AED 1,500 / $408</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>AED 250 / $68</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>AED 870 / $237</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>AED 600 / $163</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>AED 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            AED 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>AED 11,620 / $3,164</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>AED 13,120 / $3,572</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>AED 25,300 / $6,889</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>AED 33,000 / $8,986</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=bengaluru" class="calc-city-card-city">Bengaluru</a>
+        
+        <a href="?tab=cost&country=in" class="calc-city-card-country">India</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>INR 30,600 / $320</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>INR 10,000 / $104</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>INR 1,500 / $16</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>INR 2,800 / $29</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>INR 3,000 / $31</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>INR 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            INR 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>INR 47,900 / $500</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>INR 54,900 / $574</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>INR 147,000 / $1,536</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>INR 135,000 / $1,410</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=seoul" class="calc-city-card-city">Seoul</a>
+        
+        <a href="?tab=cost&country=kr" class="calc-city-card-country">South Korea</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>KRW 1,190,000 / $821</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>KRW 500,000 / $345</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>KRW 65,000 / $45</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>KRW 250,000 / $172</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>KRW 100,000 / $69</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>KRW 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            KRW 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>KRW 2,105,000 / $1,452</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>KRW 2,505,000 / $1,728</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>KRW 4,380,000 / $3,021</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>KRW 6,000,000 / $4,139</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=sydney" class="calc-city-card-city">Sydney</a>
+        
+        <a href="?tab=cost&country=au" class="calc-city-card-country">Australia</a>
+        <span class="calc-badge calc-hue-sage" data-healthcare-badge>tax-funded</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>AUD 3,536 / $2,455</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>AUD 700 / $486</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>AUD 217 / $151</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>AUD 315 / $219</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>AUD 100 / $69</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>AUD 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            AUD 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>AUD 4,868 / $3,379</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>AUD 5,268 / $3,657</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>AUD 12,100 / $8,400</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>AUD 14,300 / $9,927</dd>
+        </div>
+      </dl>
+    </article>
+    
+    <article class="calc-city-card">
+      <div class="calc-city-card-head">
+        <a href="?tab=cost&city=nairobi" class="calc-city-card-city">Nairobi</a>
+        
+        <a href="?tab=cost&country=ke" class="calc-city-card-country">Kenya</a>
+        <span class="calc-badge calc-hue-honey" data-healthcare-badge>mandatory payroll insurance</span>
+        
+      </div>
+      <dl class="calc-city-card-body">
+        <div>
+          <dt>Housing</dt>
+          <dd>KES 54,000 / $417</dd>
+        </div>
+        <div>
+          <dt>Food</dt>
+          <dd>KES 15,000 / $116</dd>
+        </div>
+        <div>
+          <dt>Transport</dt>
+          <dd>KES 6,000 / $46</dd>
+        </div>
+        <div>
+          <dt>Utilities</dt>
+          <dd>KES 7,300 / $56</dd>
+        </div>
+        <div>
+          <dt>Healthcare (OOP)</dt>
+          <dd>KES 10,000 / $77</dd>
+        </div>
+        <div>
+          <dt>Childcare</dt>
+          <dd>KES 0 / $0</dd>
+        </div>
+        <div>
+          <dt>School</dt>
+          <dd>
+            KES 0 / $0
+          </dd>
+        </div>
+        <div class="calc-city-card-subtotal">
+          <dt>Essentials</dt>
+          <dd>KES 92,300 / $713</dd>
+        </div>
+        <div class="calc-city-card-total">
+          <dt>Total</dt>
+          <dd>KES 107,300 / $829</dd>
+        </div>
+        <div>
+          <dt>Relocation (sunk)</dt>
+          <dd>KES 188,000 / $1,453</dd>
+        </div>
+        <div>
+          <dt>Liquidity reserve</dt>
+          <dd>KES 247,000 / $1,909</dd>
+        </div>
+      </dl>
+    </article>
+    
+  </div>
+</section>
+  
+</div>

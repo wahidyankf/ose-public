@@ -1,0 +1,18 @@
+{
+  "case": "benchmark recovers scalar values",
+  "requestUri": "/htmx/benchmark?harness=unknown-harness&tier=unknown-tier",
+  "response": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store",
+    "bodyBytes": 220278,
+    "bodySha256": "e7642343c5ea7aed9377f1ef5311649f0f4641153c46b386ceae8bd522dbcee3",
+    "hxPushUrl": "/en/tools/ai-benchmark"
+  },
+  "assertedOutcomes": [
+    "status 200, text/html, cache-control no-store",
+    "defaults roster renders data-count=\"109\"",
+    "HX-Push-Url is the canonical /en/tools/ai-benchmark",
+    "no source path, stack, goroutine, or panic text"
+  ]
+}

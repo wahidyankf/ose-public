@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=0, must-revalidate
+Content-Type: text/plain; charset=utf-8
+Etag: "dnc7n7mp9m9s-adada1317532a28b"
+Date: Fri, 04 Dec 2026 19:54:45 GMT
+Content-Length: 66
+

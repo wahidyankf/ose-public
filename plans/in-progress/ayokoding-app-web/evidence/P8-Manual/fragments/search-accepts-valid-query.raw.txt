@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [http-specs] › tests/e2e/htmx-fragments.spec.ts:83:5 › search accepts valid query (351ms)
+
+  1 passed (1.8s)

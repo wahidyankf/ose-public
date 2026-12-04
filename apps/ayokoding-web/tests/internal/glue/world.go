@@ -79,6 +79,8 @@ type World struct {
 	sitemapCrawlErr error
 	// realCorpus marks a default-corpus scenario that launches with no fixture.
 	realCorpus bool
+	// real holds the witnesses the P7-FE real-corpus scenarios found by rule.
+	real realCorpusState
 	// exitCode and exitStderr keep a refused launch for its Then step.
 	exitCode   int
 	exitStderr string

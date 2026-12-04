@@ -32,7 +32,13 @@ rewrites `apps/ayokoding-www/next-env.d.ts` and creates `apps/ayokoding-www/AGEN
 ## Corpus and config
 
 The home consumes `specs/apps/ayokoding/web/behaviours/` and owns no corpus. `playwright.real-corpus.config.ts` binds every
-feature file except the nine HTTP-only files, which `ayokoding-web-be-e2e` binds. Its tags select no data mode.
+feature file except the nine HTTP-only files, which `ayokoding-web-be-e2e` binds. Its tag expression is `not @fixture`: every
+other scenario runs on the real corpus, and no tag that waits for a later unit remains in the corpus.
+
+Steps find their witnesses in the real corpus by rule (`tests/e2e/support/witness.ts`), never by a copied title or slug. The
+three AC-22 scenarios (`A real lesson shows its outline, copyable code, and previous and next links`, `The catalog opens a
+real course and a real path from their cards`, and `Completion on a real lesson survives a reload`) use the finders for a
+lesson with headings, code, and a lesson on each side, for the first course and path cards, and for a published lesson.
 
 The config has one `bdd-<browser>` project and one `specs-<browser>` project per browser. The `specs-<browser>` projects run
 `tests/e2e/browser-progress.spec.ts` and `tests/e2e/playwright-owned-server.spec.ts`. The htmx fragment spec moved to the

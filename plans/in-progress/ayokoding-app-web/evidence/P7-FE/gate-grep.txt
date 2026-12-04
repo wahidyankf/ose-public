@@ -1,0 +1,7 @@
+$ grep -rn "@fixture-until-" specs/apps/ayokoding/web/
+exit=1 (1 = no match)
+
+$ grep -rn "fixture-until" apps/ayokoding-web-fe-e2e apps/ayokoding-web-be-e2e (excluding generated and dependency dirs)
+apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts:31:  // moves it: @fixture (no real witness) and @fixture-until-p4-search (behaviour delivered by a later unit). P3-Render's
+apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts:33:  tags: "not @fixture and not @fixture-until-p4-search",
+exit=0

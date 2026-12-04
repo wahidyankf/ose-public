@@ -508,3 +508,23 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
 - Each crawler is its own code: the Go gate (`internal/parity/crawl.go`) and the TypeScript adapter (`support/crawl.ts`)
   share only the inventory file format, as 006 requires. Two small, recorded differences: the TypeScript adapter fails a 308
   with an empty Location, and it applies the allowlist only to inventory starts, not to sitemap entries.
+
+## 2026-12-04 — P7-FE (AC-22)
+
+- The fe real-corpus config still excluded `@fixture-until-p4-search`, a tag that no scenario carries since `P4-Search`.
+  The clause is gone (`tags: "not @fixture"`), so a scenario that someone tags `@fixture-until-*` again would now run on
+  the real corpus and fail loudly, not hide.
+- `evidence/P3-E2E/fixture-scenarios.md` had gone stale: it listed 5 `@fixture` scenarios, and the corpus carries 10 (7 in
+  the HTTP-only files, 3 in browser files that the fe fixture config runs). The file is reconciled, and 007 records that the
+  fe fixture config is permanent, not a stop-gap until `P5-Surfaces`.
+- The old ledger names only a destination feature, and the durable corpus has 163 scenarios (166 after this unit) for 509
+  old rows. The mapping therefore points many old rows at one durable scenario. Only the 25 `implementation-only` rows
+  (2 tRPC health checks, 23 build-tools) are `dropped`; the `adapt` rows of `backend/*` and `static-delivery` map to their
+  HTTP counterparts, because each has one. `mapping-notes.md` records the basis.
+- The shared Go step "When a reader opens that lesson" hard-coded the fixture lesson in its Unit and Integration bodies. It
+  now uses the scenario's witness when the Given step set one, and keeps the fixture lesson for the older scenarios.
+- The copy control of a real lesson is an attribute (`data-code-block`) that the HTML sanitizer emits after the tag name, so
+  a tag-exact match missed it; the step matches the attribute.
+- Witnesses are chosen by rule and sorted, so a Given and its When resolve the same page on every run: a lesson with a
+  heading, a fenced code block, and a neighbour on each side in the app's own order; the first course card and first path
+  card in page order; and a published learning lesson for the progress scenario.

@@ -90,3 +90,11 @@ Feature: Course catalog and learning paths
     When a learner opens a course in that path
     Then the course page names its paths in a navigation landmark
     And the landmark is labelled "This course is part of"
+
+  # Both witnesses are found by rule in the real corpus: the first course card of the catalog and the first path card of
+  # the paths hub, in page order. No course or path title is named here.
+  @real-corpus
+  Scenario: The catalog opens a real course and a real path from their cards
+    Given the real corpus has courses in the catalog and paths in the paths hub
+    When a learner follows the link of a course card and the link of a path card
+    Then each link opens a page whose title heading is the title shown on its card

@@ -1,0 +1,389 @@
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/mobile-nav-width.js
+
+
+  internal/web/assets/dist/progress.js  12.6kb
+
+⚡ Done in 11ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 2ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/mobile-nav-width.js  653b 
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+
+BUILD_RC=0
+BDDGEN_RC=0
+=== TITLE: A real lesson shows its outline, copyable code, and previous and next links
+[WebServer] ayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus (864ms)
+  ✘  2 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus (868ms)
+  ✘  3 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus (834ms)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus › Given the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it 
+
+    Error: P7-FE: step not implemented: real-corpus lesson with headings, code block, and neighbours
+
+       at tests/e2e/steps/content.steps.ts:373
+
+      371 | // finds the witness by rule in the real corpus and asserts its markup.
+      372 | Given("the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it", async () => {
+    > 373 |   throw new Error("P7-FE: step not implemented: real-corpus lesson with headings, code block, and neighbours");
+          |         ^
+      374 | });
+      375 |
+      376 | Then("the lesson shows a table of contents that links to its body headings", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:373:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:143:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus › Given the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it 
+
+    Error: P7-FE: step not implemented: real-corpus lesson with headings, code block, and neighbours
+
+       at tests/e2e/steps/content.steps.ts:373
+
+      371 | // finds the witness by rule in the real corpus and asserts its markup.
+      372 | Given("the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it", async () => {
+    > 373 |   throw new Error("P7-FE: step not implemented: real-corpus lesson with headings, code block, and neighbours");
+          |         ^
+      374 | });
+      375 |
+      376 | Then("the lesson shows a table of contents that links to its body headings", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:373:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:143:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus › Given the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it 
+
+    Error: P7-FE: step not implemented: real-corpus lesson with headings, code block, and neighbours
+
+       at tests/e2e/steps/content.steps.ts:373
+
+      371 | // finds the witness by rule in the real corpus and asserts its markup.
+      372 | Given("the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it", async () => {
+    > 373 |   throw new Error("P7-FE: step not implemented: real-corpus lesson with headings, code block, and neighbours");
+          |         ^
+      374 | });
+      375 |
+      376 | Then("the lesson shows a table of contents that links to its body headings", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts:373:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:143:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-85958-and-previous-and-next-links-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/content/content-rendering.feature.spec.js:142:7 › Shared learning content rendering › A real lesson shows its outline, copyable code, and previous and next links @real-corpus 
+PW_RC=1
+=== TITLE: The catalog opens a real course and a real path from their cards
+[WebServer] ayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus (445ms)
+  ✘  2 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus (807ms)
+  ✘  3 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus (614ms)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus › Given the real corpus has courses in the catalog and paths in the paths hub 
+
+    Error: P7-FE: step not implemented: real courses in the catalog and paths in the paths hub
+
+       at tests/e2e/steps/courses.steps.ts:208
+
+      206 | // course card and the first path card by rule and follows them.
+      207 | Given("the real corpus has courses in the catalog and paths in the paths hub", async () => {
+    > 208 |   throw new Error("P7-FE: step not implemented: real courses in the catalog and paths in the paths hub");
+          |         ^
+      209 | });
+      210 |
+      211 | When("a learner follows the link of a course card and the link of a path card", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/courses.steps.ts:208:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus › Given the real corpus has courses in the catalog and paths in the paths hub 
+
+    Error: P7-FE: step not implemented: real courses in the catalog and paths in the paths hub
+
+       at tests/e2e/steps/courses.steps.ts:208
+
+      206 | // course card and the first path card by rule and follows them.
+      207 | Given("the real corpus has courses in the catalog and paths in the paths hub", async () => {
+    > 208 |   throw new Error("P7-FE: step not implemented: real courses in the catalog and paths in the paths hub");
+          |         ^
+      209 | });
+      210 |
+      211 | When("a learner follows the link of a course card and the link of a path card", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/courses.steps.ts:208:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus › Given the real corpus has courses in the catalog and paths in the paths hub 
+
+    Error: P7-FE: step not implemented: real courses in the catalog and paths in the paths hub
+
+       at tests/e2e/steps/courses.steps.ts:208
+
+      206 | // course card and the first path card by rule and follows them.
+      207 | Given("the real corpus has courses in the catalog and paths in the paths hub", async () => {
+    > 208 |   throw new Error("P7-FE: step not implemented: real courses in the catalog and paths in the paths hub");
+          |         ^
+      209 | });
+      210 |
+      211 | When("a learner follows the link of a course card and the link of a path card", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/courses.steps.ts:208:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-85f98--real-path-from-their-cards-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/courses/course-catalog-and-paths.feature.spec.js:76:7 › Course catalog and learning paths › The catalog opens a real course and a real path from their cards @real-corpus 
+PW_RC=1
+=== TITLE: Completion on a real lesson survives a reload
+[WebServer] ayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus (522ms)
+  ✘  2 [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus (1.0s)
+  ✘  3 [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus (752ms)
+
+
+  1) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus › And the real corpus has a published learning lesson 
+
+    Error: P7-FE: step not implemented: real corpus published learning lesson
+
+       at tests/e2e/steps/progress.steps.ts:440
+
+      438 | // published learning lesson by rule and proves the completion survives a reload.
+      439 | Given("the real corpus has a published learning lesson", async () => {
+    > 440 |   throw new Error("P7-FE: step not implemented: real corpus published learning lesson");
+          |         ^
+      441 | });
+      442 |
+      443 | When("the reader marks that lesson complete and reloads it", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:440:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:116:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus › And the real corpus has a published learning lesson 
+
+    Error: P7-FE: step not implemented: real corpus published learning lesson
+
+       at tests/e2e/steps/progress.steps.ts:440
+
+      438 | // published learning lesson by rule and proves the completion survives a reload.
+      439 | Given("the real corpus has a published learning lesson", async () => {
+    > 440 |   throw new Error("P7-FE: step not implemented: real corpus published learning lesson");
+          |         ^
+      441 | });
+      442 |
+      443 | When("the reader marks that lesson complete and reloads it", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:440:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:116:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus › And the real corpus has a published learning lesson 
+
+    Error: P7-FE: step not implemented: real corpus published learning lesson
+
+       at tests/e2e/steps/progress.steps.ts:440
+
+      438 | // published learning lesson by rule and proves the completion survives a reload.
+      439 | Given("the real corpus has a published learning lesson", async () => {
+    > 440 |   throw new Error("P7-FE: step not implemented: real corpus published learning lesson");
+          |         ^
+      441 | });
+      442 |
+      443 | When("the reader marks that lesson complete and reloads it", async () => {
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts:440:9)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:116:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-66b1d-al-lesson-survives-a-reload-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature.spec.js:114:7 › Browser learning progress › Completion on a real lesson survives a reload @real-corpus 
+PW_RC=1

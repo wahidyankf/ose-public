@@ -1,0 +1,23 @@
+test_findings_are_capped_at_25_lines_and_total_is_printed (test_check_e2e_scenario_mapping.FindingCapTest.test_findings_are_capped_at_25_lines_and_total_is_printed) ... ok
+test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording (test_check_e2e_scenario_mapping.PassingMappingTest.test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording) ... ok
+test_passing_mapping_exits_zero_and_prints_summary (test_check_e2e_scenario_mapping.PassingMappingTest.test_passing_mapping_exits_zero_and_prints_summary) ... ok
+test_scenario_outline_title_is_matched (test_check_e2e_scenario_mapping.PassingMappingTest.test_scenario_outline_title_is_matched) ... ok
+test_dropped_row_that_gives_a_final_title_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_dropped_row_that_gives_a_final_title_is_a_finding) ... ok
+test_dropped_row_with_empty_drop_reason_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_dropped_row_with_empty_drop_reason_is_a_finding) ... ok
+test_mutated_old_column_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_mutated_old_column_is_a_finding) ... ok
+test_non_dropped_row_with_drop_reason_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_non_dropped_row_with_drop_reason_is_a_finding) ... ok
+test_non_dropped_row_without_final_title_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_non_dropped_row_without_final_title_is_a_finding) ... ok
+test_unfilled_row_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_unfilled_row_is_a_finding) ... ok
+test_unknown_final_home_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_unknown_final_home_is_a_finding) ... ok
+test_user_facing_row_dropped_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_user_facing_row_dropped_is_a_finding) ... ok
+test_expected_rows_defaults_to_509 (test_check_e2e_scenario_mapping.RowCountTest.test_expected_rows_defaults_to_509) ... ok
+test_mapping_header_must_extend_the_old_header (test_check_e2e_scenario_mapping.RowCountTest.test_mapping_header_must_extend_the_old_header) ... ok
+test_wrong_expected_rows_is_a_finding (test_check_e2e_scenario_mapping.RowCountTest.test_wrong_expected_rows_is_a_finding) ... ok
+test_wrong_row_count_is_a_finding (test_check_e2e_scenario_mapping.RowCountTest.test_wrong_row_count_is_a_finding) ... ok
+test_title_bound_only_by_the_other_home_is_a_finding (test_check_e2e_scenario_mapping.TitleBindingTest.test_title_bound_only_by_the_other_home_is_a_finding) ... ok
+test_title_missing_from_every_feature_is_a_finding (test_check_e2e_scenario_mapping.TitleBindingTest.test_title_missing_from_every_feature_is_a_finding) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.463s
+
+OK

@@ -1,0 +1,254 @@
+test_findings_are_capped_at_25_lines_and_total_is_printed (test_check_e2e_scenario_mapping.FindingCapTest.test_findings_are_capped_at_25_lines_and_total_is_printed) ... FAIL
+test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording (test_check_e2e_scenario_mapping.PassingMappingTest.test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording) ... FAIL
+test_passing_mapping_exits_zero_and_prints_summary (test_check_e2e_scenario_mapping.PassingMappingTest.test_passing_mapping_exits_zero_and_prints_summary) ... FAIL
+test_scenario_outline_title_is_matched (test_check_e2e_scenario_mapping.PassingMappingTest.test_scenario_outline_title_is_matched) ... FAIL
+test_dropped_row_that_gives_a_final_title_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_dropped_row_that_gives_a_final_title_is_a_finding) ... FAIL
+test_dropped_row_with_empty_drop_reason_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_dropped_row_with_empty_drop_reason_is_a_finding) ... FAIL
+test_mutated_old_column_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_mutated_old_column_is_a_finding) ... FAIL
+test_non_dropped_row_with_drop_reason_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_non_dropped_row_with_drop_reason_is_a_finding) ... FAIL
+test_non_dropped_row_without_final_title_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_non_dropped_row_without_final_title_is_a_finding) ... FAIL
+test_unfilled_row_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_unfilled_row_is_a_finding) ... FAIL
+test_unknown_final_home_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_unknown_final_home_is_a_finding) ... FAIL
+test_user_facing_row_dropped_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_user_facing_row_dropped_is_a_finding) ... FAIL
+test_expected_rows_defaults_to_509 (test_check_e2e_scenario_mapping.RowCountTest.test_expected_rows_defaults_to_509) ... FAIL
+test_mapping_header_must_extend_the_old_header (test_check_e2e_scenario_mapping.RowCountTest.test_mapping_header_must_extend_the_old_header) ... FAIL
+test_wrong_expected_rows_is_a_finding (test_check_e2e_scenario_mapping.RowCountTest.test_wrong_expected_rows_is_a_finding) ... FAIL
+test_wrong_row_count_is_a_finding (test_check_e2e_scenario_mapping.RowCountTest.test_wrong_row_count_is_a_finding) ... FAIL
+test_title_bound_only_by_the_other_home_is_a_finding (test_check_e2e_scenario_mapping.TitleBindingTest.test_title_bound_only_by_the_other_home_is_a_finding) ... FAIL
+test_title_missing_from_every_feature_is_a_finding (test_check_e2e_scenario_mapping.TitleBindingTest.test_title_missing_from_every_feature_is_a_finding) ... FAIL
+
+======================================================================
+FAIL: test_findings_are_capped_at_25_lines_and_total_is_printed (test_check_e2e_scenario_mapping.FindingCapTest.test_findings_are_capped_at_25_lines_and_total_is_printed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 288, in test_findings_are_capped_at_25_lines_and_total_is_printed
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording (test_check_e2e_scenario_mapping.PassingMappingTest.test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 147, in test_dropped_rows_from_allowed_sources_pass_with_either_reason_wording
+    self.assertPasses(self.run_checker(old, mapping))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 106, in assertPasses
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_passing_mapping_exits_zero_and_prints_summary (test_check_e2e_scenario_mapping.PassingMappingTest.test_passing_mapping_exits_zero_and_prints_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 130, in test_passing_mapping_exits_zero_and_prints_summary
+    self.assertPasses(result)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 106, in assertPasses
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_scenario_outline_title_is_matched (test_check_e2e_scenario_mapping.PassingMappingTest.test_scenario_outline_title_is_matched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 152, in test_scenario_outline_title_is_matched
+    self.assertPasses(self.run_checker(old, mapping, expected=1))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 106, in assertPasses
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dropped_row_that_gives_a_final_title_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_dropped_row_that_gives_a_final_title_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 241, in test_dropped_row_that_gives_a_final_title_is_a_finding
+    self.assertFinding(result, r"^row 1: check d: .*final_scenario_title")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_dropped_row_with_empty_drop_reason_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_dropped_row_with_empty_drop_reason_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 233, in test_dropped_row_with_empty_drop_reason_is_a_finding
+    self.assertFinding(result, r"^row 1: check d: .*drop_reason")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_mutated_old_column_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_mutated_old_column_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 215, in test_mutated_old_column_is_a_finding
+    self.assertFinding(result, r"^row 1: check b")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_non_dropped_row_with_drop_reason_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_non_dropped_row_with_drop_reason_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 247, in test_non_dropped_row_with_drop_reason_is_a_finding
+    self.assertFinding(result, r"^row 1: check e: .*drop_reason")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_non_dropped_row_without_final_title_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_non_dropped_row_without_final_title_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 253, in test_non_dropped_row_without_final_title_is_a_finding
+    self.assertFinding(result, r"^row 1: check e: .*final_scenario_title")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_unfilled_row_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_unfilled_row_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 200, in test_unfilled_row_is_a_finding
+    self.assertFinding(result, r"^row 2: check c: unfilled row")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_unknown_final_home_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_unknown_final_home_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 221, in test_unknown_final_home_is_a_finding
+    self.assertFinding(result, r"^row 1: check c: unknown final_home")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_user_facing_row_dropped_is_a_finding (test_check_e2e_scenario_mapping.RowChecksTest.test_user_facing_row_dropped_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 227, in test_user_facing_row_dropped_is_a_finding
+    self.assertFinding(result, r"^row 1: check d: user-facing row dropped")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_expected_rows_defaults_to_509 (test_check_e2e_scenario_mapping.RowCountTest.test_expected_rows_defaults_to_509)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 179, in test_expected_rows_defaults_to_509
+    self.assertFinding(result, r"check a.*509")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_mapping_header_must_extend_the_old_header (test_check_e2e_scenario_mapping.RowCountTest.test_mapping_header_must_extend_the_old_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 186, in test_mapping_header_must_extend_the_old_header
+    self.assertFinding(result, r"^check a")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_wrong_expected_rows_is_a_finding (test_check_e2e_scenario_mapping.RowCountTest.test_wrong_expected_rows_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 173, in test_wrong_expected_rows_is_a_finding
+    self.assertFinding(result, r"check a.*509")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_wrong_row_count_is_a_finding (test_check_e2e_scenario_mapping.RowCountTest.test_wrong_row_count_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 167, in test_wrong_row_count_is_a_finding
+    self.assertFinding(result, r"^.*check a")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_title_bound_only_by_the_other_home_is_a_finding (test_check_e2e_scenario_mapping.TitleBindingTest.test_title_bound_only_by_the_other_home_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 273, in test_title_bound_only_by_the_other_home_is_a_finding
+    self.assertFinding(result, r"^row 1: check f: .*bound by the other home")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_title_missing_from_every_feature_is_a_finding (test_check_e2e_scenario_mapping.TitleBindingTest.test_title_missing_from_every_feature_is_a_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 261, in test_title_missing_from_every_feature_is_a_finding
+    self.assertFinding(result, r"^row 1: check f: .*missing from every feature")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/test_check_e2e_scenario_mapping.py", line 109, in assertFinding
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : <home> can't open file '<worktree>/plans/in-progress/ayokoding-app-web/evidence/P7-FE/check-e2e-scenario-mapping.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.254s
+
+FAILED (failures=18)

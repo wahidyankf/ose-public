@@ -58,4 +58,8 @@ func registerContentSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader requests a nonexistent content route in a supported locale$`, world.StepReaderRequestsNonexistentContentRouteSupportedLo)
 	ctx.Then(`^the response status is 404$`, world.StepResponseStatus404)
 	ctx.Step(`^the reader sees a localized not-found page with usable navigation$`, world.StepReaderSeesLocalizedFoundPageUsableNavigation)
+	ctx.Given(`^the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it$`, world.StepRealCorpusHasLessonBodyHeadingsFencedCodeBlockNeighbours)
+	ctx.Then(`^the lesson shows a table of contents that links to its body headings$`, world.StepLessonShowsTableOfContentsLinkingBodyHeadings)
+	ctx.Step(`^its code block offers a control that copies its source text$`, world.StepCodeBlockOffersControlCopiesSourceText)
+	ctx.Step(`^the lesson links to its previous lesson and its next lesson$`, world.StepLessonLinksPreviousAndNextLesson)
 }

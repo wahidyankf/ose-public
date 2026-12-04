@@ -3,12 +3,13 @@
 // use the real clipboard API with the exact source text from the DOM. Every
 // route is a real-corpus witness found by rule (support/witness.ts).
 import { createBdd } from "playwright-bdd";
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { bodyOf, gotoPage, statusOf } from "../support/http";
 import { stateFor } from "../support/state";
 import {
   fenceLanguages,
   learningPageWhere,
+  lessonWitnessWhere,
   longestFenceLine,
   outsideFences,
   primaryCourse,
@@ -16,6 +17,7 @@ import {
   servedLearnPageWhere,
   servedPageInLocaleWhere,
   trackOverviewWhere,
+  type LessonWitness,
 } from "../support/witness";
 
 const { Given, When, Then } = createBdd();
@@ -365,4 +367,71 @@ Then("the fenced block scrolls internally without widening the document", async 
     Array.from(document.querySelectorAll("[data-code-block] pre")).some((pre) => pre.scrollWidth > pre.clientWidth),
   );
   expect(scrolls).toBe(true);
+});
+
+// Real-corpus outline, copyable code, and neighbour links (AC-22, P7-FE). The witness is the first lesson, in the app's own
+// course order, with a body heading, a fenced code block, and a lesson on each side of it (support/witness.ts). Its When
+// is the "a reader opens that lesson" step above, which opens the route this Given recorded.
+function lessonWitnessOf(page: Page): LessonWitness {
+  const witness = stateFor(page).lessonWitness;
+  if (witness === undefined) throw new Error("the Given step recorded no lesson witness");
+  return witness;
+}
+
+function bodyHeadingCount(text: string): number {
+  return (outsideFences(text).match(/^## /gm) ?? []).length;
+}
+
+Given(
+  "the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it",
+  async ({ page }) => {
+    const witness = lessonWitnessWhere(
+      (text) => bodyHeadingCount(text) > 0 && /^```/m.test(text),
+      "body headings, a fenced code block, and a lesson on each side",
+    );
+    stateFor(page).lessonWitness = witness;
+    stateFor(page).lessonRoute = witness.route;
+  },
+);
+
+Then("the lesson shows a table of contents that links to its body headings", async ({ page }) => {
+  const links = page.locator('[data-toc] a[href^="#"]');
+  await expect(links.first()).toBeAttached();
+  expect(await links.count()).toBeGreaterThanOrEqual(bodyHeadingCount(lessonWitnessOf(page).text));
+  const targets = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href") ?? ""));
+  for (const target of targets) {
+    await expect(
+      page.locator(`[id="${target.slice(1)}"]`),
+      `table of contents link ${target} has no body anchor`,
+    ).toHaveCount(1);
+  }
+});
+
+Then("its code block offers a control that copies its source text", async ({ page }) => {
+  const blocks = page.locator("[data-code-block]");
+  await expect(blocks.first()).toBeAttached();
+  const count = await blocks.count();
+  for (let index = 0; index < count; index += 1) {
+    await expect(blocks.nth(index).locator("[data-copy]")).toHaveCount(1);
+  }
+  // Only Chromium accepts both clipboard grants; elsewhere the control's confirmation is the observable result.
+  const granted = await page
+    .context()
+    .grantPermissions(["clipboard-read", "clipboard-write"])
+    .then(() => true)
+    .catch(() => false);
+  const control = blocks.first().locator("[data-copy]");
+  await control.click();
+  await expect(control).toContainText("Copied");
+  if (granted) {
+    const source = await blocks.first().locator("pre").textContent();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toBe(source);
+  }
+});
+
+Then("the lesson links to its previous lesson and its next lesson", async ({ page }) => {
+  const witness = lessonWitnessOf(page);
+  await expect(page.locator("[data-lesson-nav] [data-prev]")).toHaveAttribute("href", witness.prev);
+  await expect(page.locator("[data-lesson-nav] [data-next]")).toHaveAttribute("href", witness.next);
 });

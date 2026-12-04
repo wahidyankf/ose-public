@@ -103,3 +103,13 @@ Feature: Shared learning content rendering
     Given a lesson contains a long inline token and a wide fenced code block
     When a reader opens it at 375 pixels wide
     Then the fenced block scrolls internally without widening the document
+
+  # The witness is found by rule in the real corpus: a published lesson of a course whose body has a fenced code block
+  # and body headings, with a lesson before and a lesson after it in its course. No lesson title is named here.
+  @real-corpus
+  Scenario: A real lesson shows its outline, copyable code, and previous and next links
+    Given the real corpus has a lesson with body headings, a fenced code block, and a lesson on each side of it
+    When a reader opens that lesson
+    Then the lesson shows a table of contents that links to its body headings
+    And its code block offers a control that copies its source text
+    And the lesson links to its previous lesson and its next lesson

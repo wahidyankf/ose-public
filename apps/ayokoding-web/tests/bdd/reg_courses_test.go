@@ -44,4 +44,7 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the course page names its paths in a navigation landmark$`, world.StepCoursePageNamesItsPathsInNavigation)
 	ctx.Then(`^the landmark is labelled "This course is part of"$`, world.StepCourseLandmarkLabelledAsOldPathsBlock)
 	ctx.Then(`^each course in the catalog is a third-level heading under its category heading$`, world.StepEachCatalogCourseIsThirdLevelHeading)
+	ctx.Given(`^the real corpus has courses in the catalog and paths in the paths hub$`, world.StepRealCorpusHasCoursesCatalogPathsHub)
+	ctx.When(`^a learner follows the link of a course card and the link of a path card$`, world.StepLearnerFollowsCourseCardLinkPathCardLink)
+	ctx.Then(`^each link opens a page whose title heading is the title shown on its card$`, world.StepEachLinkOpensPageTitleHeadingCardTitle)
 }

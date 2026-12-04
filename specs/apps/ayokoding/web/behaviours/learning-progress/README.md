@@ -8,7 +8,8 @@
 ## Contents
 
 - [Browser progress](./browser-progress.feature) — completion, shared course status, v1 storage,
-  blocked and corrupt storage, reset, cross-tab changes, origin separation, and the path landing's stored progress.
+  blocked and corrupt storage, reset, cross-tab changes, origin separation, the path landing's stored progress, and
+  completion on a real lesson (`@real-corpus`).
   Bindings are implemented.
 
 ## Layer disposition

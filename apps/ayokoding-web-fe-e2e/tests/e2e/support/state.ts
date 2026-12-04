@@ -28,6 +28,9 @@ export type ScenarioState = {
   clipboard?: string;
   clipboardGrant?: boolean;
   lessonRoute?: string;
+  lessonWitness?: { route: string; prev: string; next: string; text: string };
+  cardVisits?: { title: string; href: string; heading: string }[];
+  progressLesson?: { route: string; key: string };
   searchResultTitle?: string;
   otherUrl?: string;
   pathId?: string;

@@ -90,7 +90,7 @@ Flat structure - all apps at the same level, no subdirectories.
 - `ayokoding-www-fe-e2e` - Playwright FE E2E tests for ayokoding-www UI
 - `ayokoding-web` - AyoKoding learning website rewrite (Go standard library + htmx, port 3102; in progress)
 - `ayokoding-web-be-e2e` - Playwright HTTP-boundary E2E tests for ayokoding-web (fixture and real-corpus configs; request-only)
-- `ayokoding-web-fe-e2e` - Playwright browser-boundary E2E tests for ayokoding-web (real-corpus config; three browsers)
+- `ayokoding-web-fe-e2e` - Playwright browser-boundary E2E tests for ayokoding-web (real-corpus config, plus a fixture config for the `@fixture` scenarios; three browsers)
 - `ayokoding-cli` - AyoKoding course code-example harness (Go + Cobra CLI; validates, syncs,
   runs, and covers course examples in pinned containers)
 - `crane-cli` - PDF-to-Markdown pipeline CLI (F# application)

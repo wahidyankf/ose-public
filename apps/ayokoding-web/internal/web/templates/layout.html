@@ -96,6 +96,7 @@
         <circle cx="11" cy="11" r="8" />
       </svg>
       <span data-search-label>{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}</span>
+      <kbd data-search-hint aria-hidden="true">⌘K</kbd>
     </button>
     <div data-locale>
       <button
@@ -122,7 +123,7 @@
           <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
           <path d="M2 12h20" />
         </svg>
-        <span class="locale-label">{{if eq .Lang "id"}}Indonesia{{else}}English{{end}}</span>
+        <span class="locale-label">{{if eq .Lang "id"}}Bahasa Indonesia{{else}}English{{end}}</span>
       </button>
       <div id="locale-menu" class="locale-menu" role="menu" aria-label="Switch language" data-locale-menu hidden>
         {{if eq .Lang "id"}}
@@ -136,7 +137,7 @@
           data-locale-active
           data-locale-current
           aria-current="true"
-          >Indonesia</a
+          >Bahasa Indonesia</a
         >
         {{else}}
         <a
@@ -150,7 +151,7 @@
           aria-current="true"
           >English</a
         >
-        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Indonesia</a>
+        <a role="menuitem" href="/id" hreflang="id" class="locale-item" data-locale-switch>Bahasa Indonesia</a>
         {{end}}
       </div>
     </div>
@@ -206,7 +207,17 @@
 </header>
 <div data-nav-overlay hidden></div>
 <div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
-  <h2 data-nav-title>AyoKoding</h2>
+  <div class="mobile-nav-head">
+    <h2 data-nav-title>AyoKoding</h2>
+    <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
+      <p id="mobile-nav-width-label" class="mobile-nav-width-label">{{.NavWidthLabel}}</p>
+      <p class="mobile-nav-width-hint">{{.NavWidthHint}}</p>
+      <div class="mobile-nav-width-presets">
+        <button type="button" data-width-preset="280" aria-pressed="true">{{.NavWidthDefault}}</button>
+        <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
+      </div>
+    </div>
+  </div>
   <button type="button" data-nav-closer aria-label="{{if eq .Lang `id`}}Tutup{{else}}Close{{end}}">
     <svg
       aria-hidden="true"
@@ -223,31 +234,24 @@
       <path d="m6 6 12 12" />
     </svg>
   </button>
-  <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
-    <p id="mobile-nav-width-label" class="mobile-nav-width-label">{{.NavWidthLabel}}</p>
-    <p class="mobile-nav-width-hint">{{.NavWidthHint}}</p>
-    <div class="mobile-nav-width-presets">
-      <button type="button" data-width-preset="280" aria-pressed="true">{{.NavWidthDefault}}</button>
-      <button type="button" data-width-preset="360" aria-pressed="false">{{.NavWidthWide}}</button>
-    </div>
-  </div>
-  <nav aria-label="Mobile navigation">
+  <nav aria-label="Mobile navigation" class="mobile-nav-body">
     <p class="mobile-nav-eyebrow">{{.NavMenuLabel}}</p>
     <div data-nav-primary>
       <ul>
-        <li><a href="/{{.Lang}}">{{if eq .Lang "id"}}Beranda{{else}}Home{{end}}</a></li>
-        <li><a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a></li>
+        <li><a href="/{{.Lang}}/browse">{{if eq .Lang "id"}}Belajar{{else}}Learn{{end}}</a></li>
+        <li><a href="/{{.Lang}}/tools">{{if eq .Lang "id"}}Alat{{else}}Tools{{end}}</a></li>
       </ul>
     </div>
     <div data-nav-tree>
       <ul>
-        {{template "sidebar-items" .NavTree}}
+        {{template "mobile-nav-items" .NavTree}}
       </ul>
     </div>
   </nav>
 </div>
 <div data-search-dialog hidden>
   <div data-search-card role="dialog" aria-modal="true" aria-label='{{if eq .Lang "id"}}Cari{{else}}Search{{end}}'>
+    <h2 class="ayk-sr-only" data-search-title>Command Palette</h2>
     <form
       method="get"
       action="/{{.Lang}}/search"
@@ -257,8 +261,43 @@
       hx-swap="innerHTML"
       hx-trigger="submit, input changed delay:300ms from:[data-search-input]"
     >
-      <input type="search" name="q" value="" data-search-input data-search-shortcut aria-label="search" />
+      <svg
+        data-search-icon
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        value=""
+        placeholder='{{if eq .Lang "id"}}Cari...{{else}}Search...{{end}}'
+        data-search-input
+        data-search-shortcut
+        aria-label="search"
+      />
     </form>
+    <button type="button" data-search-close aria-label="Close">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
     <div data-search-results-live></div>
   </div>
 </div>
@@ -315,6 +354,14 @@
         if (input) input.focus();
         return;
       }
+      // The dialog's Close control hides the dialog and returns focus to the control that opened it (Escape does the same).
+      var searchClose = event.target && event.target.closest ? event.target.closest("[data-search-close]") : null;
+      if (searchClose) {
+        var closingDialog = searchDialog();
+        if (closingDialog) closingDialog.setAttribute("hidden", "");
+        if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
+        return;
+      }
       var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;
       if (navOpener) {
         setMobileNav(true);
@@ -355,9 +402,20 @@
       var trigger = document.querySelector("[data-locale-trigger]");
       var menu = document.querySelector("[data-locale-menu]");
       if (!trigger || !menu) return;
+      // The old menu is a floating layer, and its left edge snaps to whole pixels; the menu's right edge is the
+      // trigger's, so the left edge is rounded from it and set relative to the wrapper it is positioned in.
+      function placeMenu() {
+        var wrapper = menu.offsetParent;
+        if (!wrapper) return;
+        menu.style.right = "auto";
+        menu.style.left = "0px";
+        var left = Math.round(trigger.getBoundingClientRect().right - menu.offsetWidth);
+        menu.style.left = left - wrapper.getBoundingClientRect().left + "px";
+      }
       function setOpen(open) {
         menu.hidden = !open;
         trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) placeMenu();
       }
       trigger.addEventListener("click", function () {
         setOpen(menu.hidden);
@@ -555,7 +613,58 @@
 </li>
 {{end}}{{else}}
 <li>{{template "sidebar-link" .}}</li>
-{{end}}{{end}}{{end}}{{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
+{{end}}{{end}}{{end}}{{define "mobile-nav-items"}}{{range .}}{{if .HasChildren}}{{if .Open}}
+<li>
+  <details open>
+    <summary>
+      {{template "sidebar-link" .}}
+      <span class="mobile-nav-chevron" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </summary>
+    <ul>
+      {{template "mobile-nav-items" .Children}}
+    </ul>
+  </details>
+</li>
+{{else}}
+<li>
+  <details>
+    <summary>
+      {{template "sidebar-link" .}}
+      <span class="mobile-nav-chevron" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </summary>
+  </details>
+</li>
+{{end}}{{else}}
+<li>{{template "sidebar-link" .}}</li>
+{{end}}{{end}}{{end}} {{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
 >{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
 <nav aria-label="Breadcrumb" data-breadcrumbs>
   <ol>

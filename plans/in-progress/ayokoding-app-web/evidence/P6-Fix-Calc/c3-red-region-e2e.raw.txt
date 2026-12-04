@@ -1,0 +1,258 @@
+# C3 RED, region, real-corpus E2E (chromium, firefox, webkit, at 6a1de351d)
+
+Source: the full RED log of this unit, excerpted for this scenario group. Exit of the run: 1 (RED).
+
+  4) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter › When the reader clears the region filter 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-clear-region]')
+
+
+       at tests/e2e/steps/tools.steps.ts:337
+
+      335 |
+      336 | When("the reader clears the region filter", async ({ page }) => {
+    > 337 |   await page.locator("[data-clear-region]").click();
+          |                                             ^
+      338 |   await expect(page.locator('select[name="region"]')).toHaveValue("");
+      339 |   await refreshBody(page);
+      340 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:337:45)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:60:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so › Then the tool states that the region changed to match the country 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-region-advisory]')
+    Expected substring: "Region updated automatically to match the selected country."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-region-advisory]')
+
+
+       at tests/e2e/steps/tools.steps.ts:363
+
+      361 |
+      362 | Then("the tool states that the region changed to match the country", async ({ page }) => {
+    > 363 |   await expect(page.locator("[data-region-advisory]")).toContainText(
+          |                                                        ^
+      364 |     "Region updated automatically to match the selected country.",
+      365 |   );
+      366 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:363:56)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:68:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter › When the reader clears the region filter 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-clear-region]')
+
+
+       at tests/e2e/steps/tools.steps.ts:337
+
+      335 |
+      336 | When("the reader clears the region filter", async ({ page }) => {
+    > 337 |   await page.locator("[data-clear-region]").click();
+          |                                             ^
+      338 |   await expect(page.locator('select[name="region"]')).toHaveValue("");
+      339 |   await refreshBody(page);
+      340 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:337:45)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:60:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so › Then the tool states that the region changed to match the country 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-region-advisory]')
+    Expected substring: "Region updated automatically to match the selected country."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-region-advisory]')
+
+
+       at tests/e2e/steps/tools.steps.ts:363
+
+      361 |
+      362 | Then("the tool states that the region changed to match the country", async ({ page }) => {
+    > 363 |   await expect(page.locator("[data-region-advisory]")).toContainText(
+          |                                                        ^
+      364 |     "Region updated automatically to match the selected country.",
+      365 |   );
+      366 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:363:56)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:68:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter › When the reader clears the region filter 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-clear-region]')
+
+
+       at tests/e2e/steps/tools.steps.ts:337
+
+      335 |
+      336 | When("the reader clears the region filter", async ({ page }) => {
+    > 337 |   await page.locator("[data-clear-region]").click();
+          |                                             ^
+      338 |   await expect(page.locator('select[name="region"]')).toHaveValue("");
+      339 |   await refreshBody(page);
+      340 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:337:45)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:60:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-70c9a-can-clear-the-region-filter-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so › Then the tool states that the region changed to match the country 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-region-advisory]')
+    Expected substring: "Region updated automatically to match the selected country."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('[data-region-advisory]')
+
+
+       at tests/e2e/steps/tools.steps.ts:363
+
+      361 |
+      362 | Then("the tool states that the region changed to match the country", async ({ page }) => {
+    > 363 |   await expect(page.locator("[data-region-advisory]")).toContainText(
+          |                                                        ^
+      364 |     "Region updated automatically to match the selected country.",
+      365 |   );
+      366 | });
+        at Object.<anonymous> (<snapshot-path>/apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts:363:56)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<repository-path>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <snapshot-path>/apps/ayokoding-web-fe-e2e/.features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:68:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-cb990-at-moves-the-region-says-so-bdd-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15 failed
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter 
+    [bdd-chromium] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter 
+    [bdd-firefox] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:10:7 › Cost-of-living and savings calculation › Calculator costs, savings, and minimum qualifying role match the published reference results 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:45:7 › Cost-of-living and savings calculation › The savings table can be sorted in either direction 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:52:7 › Cost-of-living and savings calculation › The minimum-role tab shows the inputs of the chosen baseline 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:58:7 › Cost-of-living and savings calculation › A reader can clear the region filter 
+    [bdd-webkit] › .features-gen/fe-real-corpus/specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature.spec.js:65:7 › Cost-of-living and savings calculation › A country that moves the region says so 
+  3 passed (3.0m)

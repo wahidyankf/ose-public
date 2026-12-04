@@ -1,0 +1,18 @@
+gate=test-quick attempt=1 hippo-exit=0
+gate=test-behaviour-coverage attempt=1 hippo-exit=0
+gate=test-integration attempt=1 hippo-exit=124
+gate=test-integration attempt=2 hippo-exit=124
+gate=test-integration attempt=3 hippo-exit=0
+gate=web-typecheck attempt=1 hippo-exit=0
+gate=web-lint attempt=1 hippo-exit=0
+gate=fe-e2e-test-e2e attempt=1 hippo-exit=124
+gate=fe-e2e-test-e2e attempt=2 hippo-exit=1
+gate=fe-e2e-typecheck attempt=1 hippo-exit=0
+gate=fe-e2e-lint attempt=1 hippo-exit=0
+ALL_DONE
+gate=fe-e2e-test-e2e-final attempt=1 hippo-exit=124
+gate=fe-e2e-test-e2e-final attempt=2 hippo-exit=1
+E2E_DONE
+gate=fe-e2e-test-e2e-final attempt=1 hippo-exit=124
+gate=fe-e2e-test-e2e-final attempt=2 hippo-exit=0
+E2E2_DONE

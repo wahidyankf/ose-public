@@ -53,4 +53,6 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the start card counts the core courses the reader has finished$`, world.StepStartCardCountsCoreCoursesFinished)
 	ctx.Then(`^each phase counts the courses the reader has finished$`, world.StepEachPhaseCountsCoursesFinished)
 	ctx.Then(`^each course row reads "In progress" or "Done" from its completed lessons$`, world.StepEachCourseRowReadsInProgressOrDone)
+	ctx.Then(`^each extension summary counts the courses the reader has finished$`, world.StepEachExtensionSummaryCountsCoursesFinished)
+	ctx.Then(`^each phase line reads "Not started", "In progress", or "Done" from its completed courses$`, world.StepEachPhaseLineReadsStatusIconMeter)
 }

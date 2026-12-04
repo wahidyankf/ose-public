@@ -214,6 +214,37 @@ function rowStatus(row: HTMLElement, record: ProgressRecord): CourseStatus {
   return courseStatusOf(record, String(row.dataset["course"]), Number(row.dataset["lessons"]));
 }
 
+/** phaseStatusOf is a phase's state: done when every course is, in progress when some are, else not started. */
+function phaseStatusOf(done: number, total: number): CourseStatus {
+  if (total > 0 && done === total) return "done";
+  return done > 0 ? "in-progress" : "not-started";
+}
+
+/**
+ * renderPhaseLine sets a phase line's state: its status word, its icon, its meter fill, and the state attribute the
+ * stylesheet colours by. Each part is optional, so a phase without the hooks is left as it is.
+ */
+function renderPhaseLine(phase: HTMLElement, status: CourseStatus, done: number, total: number): void {
+  const line = phase.querySelector<HTMLElement>("[data-phase-line]");
+  if (line !== null) line.dataset["phaseStatusState"] = status;
+  const word = phase.querySelector<HTMLElement>("[data-phase-status]");
+  if (word !== null) {
+    const labels: Record<CourseStatus, string | undefined> = {
+      "not-started": word.dataset["statusNotStarted"],
+      "in-progress": word.dataset["statusInProgress"],
+      done: word.dataset["statusDone"],
+    };
+    word.textContent = labels[status] ?? "";
+  }
+  // Icons are SVG elements, which have no `hidden` property, so the attribute is set and removed directly.
+  phase.querySelectorAll<SVGElement>("[data-phase-icon]").forEach((icon) => {
+    if (icon.dataset["phaseIcon"] === status) icon.removeAttribute("hidden");
+    else icon.setAttribute("hidden", "");
+  });
+  const fill = phase.querySelector<HTMLElement>("[data-phase-fill]");
+  if (fill !== null) fill.style.width = `${total > 0 ? (done / total) * 100 : 0}%`;
+}
+
 /** pathStatusLabel is the row's label for a state, in the locale the row's data hooks carry. */
 function pathStatusLabel(row: HTMLElement, status: CourseStatus): string {
   const labels: Record<CourseStatus, string | undefined> = {
@@ -222,6 +253,31 @@ function pathStatusLabel(row: HTMLElement, status: CourseStatus): string {
     done: row.dataset["statusDone"],
   };
   return labels[status] ?? "";
+}
+
+/**
+ * renderLearnCardDisplay fills each Learn home card's progress line from the record (P6L-01). A card lists its counted
+ * courses in a hidden list; its status word is Done when every counted course is finished, In progress when any lesson
+ * is complete, and Not started otherwise. The count line and the meter follow the finished courses. A card without
+ * its hooks is left as it is.
+ */
+export function renderLearnCardDisplay(root: ParentNode, record: ProgressRecord): void {
+  root.querySelectorAll<HTMLElement>("[data-path-courses]").forEach((list) => {
+    const card = list.closest<HTMLElement>(".path-card");
+    if (card === null) return;
+    const rows = Array.from(list.querySelectorAll<HTMLElement>("li[data-course][data-lessons]"));
+    const finished = rows.filter((row) => rowStatus(row, record) === "done").length;
+    const started = rows.some((row) => rowStatus(row, record) !== "not-started");
+    const status: CourseStatus =
+      rows.length > 0 && finished === rows.length ? "done" : started ? "in-progress" : "not-started";
+    const word = card.querySelector<HTMLElement>("[data-path-status]");
+    if (word !== null) word.textContent = pathStatusLabel(word, status);
+    const count = card.querySelector<HTMLElement>("[data-path-count]");
+    if (count !== null)
+      count.textContent = formatProgressCount(finished, rows.length, count.dataset["countPattern"] ?? "");
+    const fill = card.querySelector<HTMLElement>("[data-path-fill]");
+    if (fill !== null) fill.style.width = `${rows.length > 0 ? (finished / rows.length) * 100 : 0}%`;
+  });
 }
 
 /** confirmReset clears progress only when the reader confirms. */
@@ -722,8 +778,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     });
 
     // AYB-064: the path landing reads the same record. Each syllabus row shows its course state, each core phase line
-    // counts its finished courses, and the start card counts the finished core courses. Extension rows show their
-    // state too, but no count includes them.
+    // counts its finished courses, and the start card counts the finished core courses. An extension counts its own
+    // rows in its summary line, and no start-card count includes it.
     const renderPathDisplay = (record: ProgressRecord): void => {
       const rowsOf = (scope: ParentNode): HTMLElement[] =>
         Array.from(scope.querySelectorAll<HTMLElement>("li[data-course][data-lessons]"));
@@ -733,11 +789,13 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         const label = row.querySelector<HTMLElement>("[data-course-status]");
         if (label !== null) label.textContent = pathStatusLabel(row, rowStatus(row, record));
       });
-      document.querySelectorAll<HTMLElement>("section[data-phase]").forEach((phase) => {
-        const line = phase.querySelector<HTMLElement>("[data-phase-progress]");
-        if (line === null) return;
+      document.querySelectorAll<HTMLElement>("section[data-phase], details[data-extension]").forEach((phase) => {
+        const count = phase.querySelector<HTMLElement>("[data-phase-progress]");
+        if (count === null) return;
         const rows = rowsOf(phase);
-        line.textContent = formatProgressCount(finishedIn(rows), rows.length, line.dataset["countPattern"] ?? "");
+        const done = finishedIn(rows);
+        count.textContent = formatProgressCount(done, rows.length, count.dataset["countPattern"] ?? "");
+        renderPhaseLine(phase, phaseStatusOf(done, rows.length), done, rows.length);
       });
       const start = document.querySelector<HTMLElement>("[data-path-progress]");
       if (start !== null) {
@@ -772,6 +830,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
       });
       renderPathDisplay(record);
+      renderLearnCardDisplay(document, record);
     };
     renderCourseDisplay(loadRecord(reader));
 

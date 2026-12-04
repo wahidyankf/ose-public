@@ -2,11 +2,32 @@ package web_test
 
 import (
 	"net/http"
+	"regexp"
 	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
+
+// notFoundLandmarkPattern matches the opening tag of each element with a landmark role: banner, navigation, main,
+// complementary, and contentinfo.
+var notFoundLandmarkPattern = regexp.MustCompile(`<(header|nav|main|aside|footer)[\s>][^>]*`)
+
+// TestNotFoundLandmarks proves the not-found page has the old page's seven exposed landmarks (P6G-03). The phone
+// drawer is hidden, so its navigation is not exposed and is not counted. The failure lists every landmark it renders.
+func TestNotFoundLandmarks(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
+	var exposed []string
+	for _, tag := range notFoundLandmarkPattern.FindAllString(body, -1) {
+		if !strings.Contains(tag, `aria-label="Mobile navigation"`) {
+			exposed = append(exposed, tag)
+		}
+	}
+	if len(exposed) != 7 {
+		t.Fatalf("not-found landmarks = %d, want 7; rendered: %q", len(exposed), exposed)
+	}
+}
 
 // TestNotFoundPageKeepsTheContentSidebar locks the 404 page of a content route in the old app's shape: the content
 // frame with its sidebar, the English heading and sentence, and the usable navigation the not-found contract names.
@@ -26,8 +47,28 @@ func TestNotFoundPageKeepsTheContentSidebar(t *testing.T) {
 		`href="/en"`,
 		`data-usable-nav`,
 		`href="/en/learn/courses"`)
-	if strings.Count(body, "<h1>") != 1 {
-		t.Fatalf("the not-found page must keep one h1 for its heading")
+}
+
+// notFoundHeadingPattern matches the opening tag of each heading.
+var notFoundHeadingPattern = regexp.MustCompile(`<(h[1-6])[\s>][^>]*`)
+
+// TestNotFoundHeadings proves the not-found page has the old page's heading outline (P6G-03): the page's own heading and
+// the four footer column headings, all at level two, as the old not-found page renders them (its h2 and the footer's
+// four h2s). The hidden phone drawer's title and the hidden search dialog's title are not exposed, so they are not
+// counted; the old app mounts its dialog title only when the dialog opens.
+func TestNotFoundHeadings(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
+	var outline []string
+	for _, tag := range notFoundHeadingPattern.FindAllString(body, -1) {
+		if strings.Contains(tag, "data-nav-title") || strings.Contains(tag, "data-search-title") {
+			continue
+		}
+		outline = append(outline, notFoundHeadingPattern.FindStringSubmatch(tag)[1])
+	}
+	want := []string{"h2", "h2", "h2", "h2", "h2"}
+	if strings.Join(outline, ",") != strings.Join(want, ",") {
+		t.Fatalf("not-found heading outline = %v, want %v", outline, want)
 	}
 }
 

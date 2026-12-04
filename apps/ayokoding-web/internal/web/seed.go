@@ -78,6 +78,7 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 				{ID: "backend-id", Title: "Backend", Category: "careers", Phases: []coursepaths.Phase{
 					{Name: "Fundamentals", Courses: []string{"go-basics"}},
 					{Name: "Practice", Courses: []string{"go-web"}},
+					{Name: "Extras", Kind: "extension", Courses: []string{"web"}},
 				}},
 			},
 			[]coursepaths.Course{

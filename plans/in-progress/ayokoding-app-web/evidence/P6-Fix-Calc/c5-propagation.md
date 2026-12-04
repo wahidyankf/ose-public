@@ -14,8 +14,8 @@ and the plan evidence of this unit and of `P6-Fix-Learn`; none is a rule file.
 ## App README
 
 `apps/ayokoding-web/README.md` gets one calculator bullet, which names the figures, the savings sort (`sort` field), and
-the form. The two old bullets about the Learn and parity pages are not touched. The file is 941 words against the 950
-budget (`wc -w`). The "Parity tools" paragraph and the calculator bullet are the only edits by this unit.
+the form. The two old bullets about the Learn and parity pages are not touched. The file is 950 words against the 950
+budget (`wc -w`), at the limit. The "Parity tools" paragraph and the calculator bullet are the only edits by this unit.
 
 ## Architecture spec
 

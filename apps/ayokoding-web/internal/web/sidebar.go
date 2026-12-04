@@ -55,6 +55,21 @@ func sidebarTree(store *content.FakeStore, courses *coursepaths.FakeStore, local
 	return items
 }
 
+// mobileNavTree builds the drawer's tree of one locale: every top-level page, sections and loose pages alike, in the
+// store's order, as the old drawer's tree lists them (P6S-03). Only the open branches show their children, as in the
+// sidebar. The desktop sidebar keeps sidebarTree's section-only top level.
+func mobileNavTree(store *content.FakeStore, courses *coursepaths.FakeStore, locale string) []sidebarItem {
+	items := []sidebarItem{}
+	// Without a content store (the catalog is unavailable) the drawer has no tree, and the shell still renders.
+	if store == nil {
+		return items
+	}
+	for _, node := range store.Children(locale, "") {
+		items = append(items, sidebarItemFor(store, courses, locale, node, ""))
+	}
+	return items
+}
+
 func sidebarLevel(store *content.FakeStore, courses *coursepaths.FakeStore, locale, parent, current string) []sidebarItem {
 	items := []sidebarItem{}
 	for _, node := range store.Children(locale, parent) {

@@ -47,3 +47,11 @@ Feature: Canonical routes and learning navigation over HTTP
   Scenario: A legacy archived page URL shows the archived page
     When a reader opens a legacy archived page
     Then the archived page shows its title and canonical body
+
+  # Behaviour: AYB-072
+  @fixture @fixture-unavailable
+  Scenario: A server error shows a retry page that is not stored
+    Given the catalog is unavailable
+    When a reader requests a page
+    Then the response shows a retry page with its heading, text, and Try again control
+    And the response carries Cache-Control no-store

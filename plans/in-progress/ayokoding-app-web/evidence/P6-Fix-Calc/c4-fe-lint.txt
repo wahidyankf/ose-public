@@ -1,0 +1,13 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
+
+> nx run ayokoding-web-fe-e2e:lint
+
+> npx oxlint .
+
+playwright.fixture.config.ts:68:5: warning unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily. help: `browsers.map` returns a new array. Spreading it into an array expression to create a new array is redundant.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web-fe-e2e
+
+

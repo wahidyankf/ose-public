@@ -21,7 +21,8 @@
   {{range .Results}}
   <li data-result="{{.URL}}">
     <a href="{{.URL}}">{{.Title}}</a>
-    <p>{{.Section}} — {{.Excerpt}}</p>
+    <p data-search-path>{{.Path}}</p>
+    <p data-search-excerpt>{{.Excerpt}}</p>
   </li>
   {{end}}
 </ul>

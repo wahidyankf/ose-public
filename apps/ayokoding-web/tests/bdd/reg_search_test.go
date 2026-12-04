@@ -36,4 +36,6 @@ func registerSearchSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the result contains no source path or progress record$`, world.StepSearchThenNoSourcePathOrProgress)
 	ctx.When(`^a reader opens the search page for the matching term in one locale$`, world.StepReaderOpensSearchPageMatchingTerm)
 	ctx.Then(`^the search page lists the matching results for that locale only$`, world.StepSearchPageListsMatchingResultsForLocale)
+	ctx.When(`^a reader searches for a term that matches no page in "([^"]*)"$`, world.StepSearchWhenNoMatchInLocale)
+	ctx.Then(`^the search page says "([^"]*)"$`, world.StepSearchThenSaysNoResults)
 }

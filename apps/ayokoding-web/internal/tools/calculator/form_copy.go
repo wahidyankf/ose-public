@@ -13,8 +13,9 @@ var formCopyKeys = []string{
 	"labelSchoolType", "optPublic", "optPrivate", "labelArea", "optCenter", "optRural",
 	"clearRegion", "regionAutoAdvisory", "labelBaselineSource", "optSavingsTarget", "optReferenceRole", "optMySalary",
 	"hintSavingsTarget", "hintReferenceRole", "hintMySalary", "labelMonthlySavingsTarget", "labelTargetCurrency",
-	"labelRefCity", "labelRefRole", "labelMyGrossMonthly", "labelSalaryInputCurrency", "labelMySalaryCity",
+	"labelRefCity", "labelRefRole", "labelMyGrossMonthly", "labelSalaryInputCurrency", "labelMySalaryCity", "foreignerPublicSchoolNote",
 	"labelDisplayCurrency", "sortBySavings",
+	"schoolTypeHint", "schoolTypeDisabledTitle", "grossMonthlySalaryLabel", "salaryCurrencyIndicator", "salaryCurrencyExplanation",
 }
 
 // optionCopyKeys maps each closed option value that has copy to its copy key.

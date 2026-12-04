@@ -1,3 +1,4 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
 [readme-index] checked 16 directories, no findings
 [readme-index] scanned .agents/skills/README.md
 [readme-index] scanned agents/README.md

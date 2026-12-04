@@ -1,20 +1,20 @@
-# P6-Fix-Calc: savings tab (GREEN harness run, tolerance 1, unmasked)
+# Savings tab (P6P-08, P6P-09, P6P-10): final-run diff (P6-Fix-Calc)
 
-Source: `green-calc-report.md`, run `green-calc-run.raw.txt` (48 cells, 2.8 min).
+Source: the final harness run on the current build, 12 cells, tolerance 1, both modes. Unmasked reports are `evidence/P6-Fix-Calc/green-savings-report.md` and `green-savings-run.raw.txt`; masked reports are `masked-savings-report.md` and `masked-savings-run.raw.txt` (`DESIGN_PARITY_MASK=accepted`). The D32 verdict in each row uses the pixel ratio of its mode against the RED ratio of the pre-fix refactor tree (`evidence/P6-Fix-Calc/closing-d32.md`).
 
-| Class                  | Locale | Route                                                      | Width | Theme | Old status | New status | Pixel ratio | Regions | Heights                 | Structure                                                                       | New heading problems |
-| ---------------------- | ------ | ---------------------------------------------------------- | ----: | ----- | ---------: | ---------: | ----------: | ------: | ----------------------- | ------------------------------------------------------------------------------- | -------------------- |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | light |        200 |        200 |    0.509861 |    5571 | 375x10021 and 375x11081 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | dark  |        200 |        200 |    0.420916 |    6359 | 375x10021 and 375x11081 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | light |        200 |        200 |    0.282759 |    1776 | 768x2282 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | dark  |        200 |        200 |    0.281538 |    1817 | 768x2282 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | light |        200 |        200 |    0.270404 |    3551 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | en     | /en/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | dark  |        200 |        200 |    0.273529 |    3616 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | light |        200 |        200 |    0.512904 |    5864 | 375x10569 and 375x11481 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   375 | dark  |        200 |        200 |    0.422981 |    6770 | 375x10569 and 375x11481 | landmarks differ (old 7 entries, new 37); focus differ (old 63 entries, new 59) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | light |        200 |        200 |    0.308712 |    2149 | 768x2226 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |   768 | dark  |        200 |        200 |    0.307394 |    2202 | 768x2226 and 768x2531   | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | light |        200 |        200 |    0.269139 |    3685 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
-| calculator savings tab | id     | /id/tools/cost-of-living-calculator?tab=savings&gross=3000 |  1280 | dark  |        200 |        200 |    0.272909 |    3734 | 1280x2134 and 1280x2359 | landmarks differ (old 7 entries, new 37); focus differ (old 80 entries, new 80) | none                 |
+| Locale | Width | Theme | Old height | New height | Height diff | Ratio (unmasked) | Ratio (masked) | RED ratio | D32 (unmasked) | D32 (masked) |
+| ------ | ----: | ----- | ---------: | ---------: | ----------: | ---------------: | -------------: | --------: | -------------- | ------------ |
+| en     |   375 | light |      10021 |      10006 |      -0.15% |         0.396755 |       0.396175 |  0.551093 | pass           | pass         |
+| en     |   375 | dark  |      10021 |      10006 |      -0.15% |         0.343254 |       0.342682 |  0.422404 | pass           | pass         |
+| en     |   768 | light |       2282 |       2280 |      -0.09% |         0.195241 |       0.194287 |  0.329670 | pass           | pass         |
+| en     |   768 | dark  |       2282 |       2280 |      -0.09% |         0.175978 |       0.175029 |  0.311489 | pass           | pass         |
+| en     |  1280 | light |       2134 |       2137 |      +0.14% |         0.176651 |       0.176000 |  0.293269 | pass           | pass         |
+| en     |  1280 | dark  |       2134 |       2137 |      +0.14% |         0.165090 |       0.164445 |  0.285012 | pass           | pass         |
+| id     |   375 | light |      10569 |      10554 |      -0.14% |         0.404987 |       0.404483 |  0.498471 | pass           | pass         |
+| id     |   375 | dark  |      10569 |      10554 |      -0.14% |         0.350302 |       0.349802 |  0.384973 | pass           | pass         |
+| id     |   768 | light |       2226 |       2224 |      -0.09% |         0.200505 |       0.199478 |  0.357263 | pass           | pass         |
+| id     |   768 | dark  |       2226 |       2224 |      -0.09% |         0.183130 |       0.182105 |  0.337869 | pass           | pass         |
+| id     |  1280 | light |       2134 |       2137 |      +0.14% |         0.173246 |       0.172568 |  0.290232 | pass           | pass         |
+| id     |  1280 | dark  |       2134 |       2137 |      +0.14% |         0.162888 |       0.162215 |  0.282580 | pass           | pass         |
 
-Result: every row differs (pixel ratio above 0, heights differ, landmark count 6 against 7). The masked run needs the D27 mask mode, which is not on this checkout yet, so no masked row is measured here.
+Cells meeting D32 in both modes: 12 of 12.

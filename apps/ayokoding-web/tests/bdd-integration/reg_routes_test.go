@@ -30,4 +30,5 @@ func registerRoutesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the archived page shows its title and canonical body$`, world.StepLegacyPageServesCanonicalContent)
 	ctx.When(`^a reader opens the "([^"]*)" page in the "([^"]*)" locale$`, world.StepReaderOpensPageInLocale)
 	ctx.Then(`^the page lists its entries in the "([^"]*)" locale$`, world.StepPageListsEntriesInLocale)
+	ctx.Then(`^the response shows a retry page with its heading, text, and Try again control$`, world.StepResponseIsRetryPage)
 }

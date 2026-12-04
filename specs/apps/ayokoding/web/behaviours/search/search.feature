@@ -48,3 +48,13 @@ Feature: Locale-scoped site search
     Given a page exists in the real corpus and in no fixture
     When a reader searches for a term from that page
     Then the search fragment lists that page
+
+  # Behaviour: AYB-071
+  Scenario Outline: A search with no match says so in the reader's language
+    When a reader searches for a term that matches no page in "<locale>"
+    Then the search page says "<message>"
+
+    Examples:
+      | locale | message          |
+      | en     | No results found |
+      | id     | Tidak ada hasil  |

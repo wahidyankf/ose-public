@@ -7,8 +7,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
-import { type ClipBox, cropClip } from "./parity-crop";
-import { oldSitePort } from "./parity-ports";
+import { type ClipBox, cropClip } from "./parity-crop.ts";
+import { oldSitePort } from "./parity-ports.ts";
+import { readStructure, type Structure } from "./parity-structure.ts";
 
 const run = promisify(execFile);
 
@@ -37,6 +38,9 @@ export type PageClass = {
   name: string;
   match?: (segments: readonly string[]) => boolean;
   fixed?: (locale: Locale) => string;
+  // A class with `mode` is sampled only in that DESIGN_PARITY_MODE, and no other class is sampled there: the error page
+  // (P6P-04, D28) needs both servers started in their error configuration.
+  mode?: "error";
   // A state class opens a control before the capture: `trigger` is clicked on each site that has it, and the page waits
   // until `ready` is visible and the open animation has ended. `widths` limits the class to some breakpoints.
   open?: PageOpen;
@@ -48,8 +52,15 @@ export type PageClass = {
 // page-level row.
 export type PageOpen = {
   trigger: string;
+  // fill types text into an input after the trigger opens the control (the search results and empty states).
+  // response is the URL fragment of each site's search request: the capture waits for that response, so a search whose
+  // loading state hides the copy is not captured mid-request (the old empty copy hides while its search is pending).
+  fill?: { text: string; input: { old: string; new: string }; response: { old: string; new: string } };
   ready: string;
   crop?: { old: string; new: string; margin: number };
+  // settled is a content selector per site that must be visible before the capture (D39): a drawer whose tree a client
+  // effect fills after the open must hold that content, not the empty container, when the old site is captured.
+  settled?: { old: string; new: string };
 };
 
 const PLAIN_ROOTS: ReadonlySet<string> = new Set([
@@ -132,9 +143,69 @@ export const PAGE_CLASSES: readonly PageClass[] = [
       trigger: 'button[aria-label="Open navigation menu"], button[aria-label="Buka menu navigasi"]',
       ready: '[role="dialog"][data-state="open"], #mobile-nav:not([hidden])',
       crop: { old: '[role="dialog"][data-state="open"]', new: "#mobile-nav:not([hidden])", margin: 8 },
+      // The old drawer's tree is filled after the open, so the old capture waits for its first tree row (D39).
+      settled: { old: '[role="dialog"][data-state="open"] ul.min-w-max > li', new: "[data-nav-tree] > ul > li" },
     },
   },
+  // The header search dialog (P6C-09). Each state opens the dialog from the visible trigger and is compared on the
+  // dialog card (D39). The old dialog is a cmdk command palette in a Radix dialog; the new one is the shell's dialog.
+  // The results state types "go" and the empty state types a term no page holds (AYB-071).
+  {
+    name: "search dialog open",
+    fixed: (locale) => `/${locale}`,
+    open: {
+      trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
+      ready: '[role="dialog"][data-state="open"], [data-search-dialog]:not([hidden])',
+      crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
+    },
+  },
+  {
+    name: "search dialog results",
+    fixed: (locale) => `/${locale}`,
+    open: {
+      trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
+      fill: {
+        text: "go",
+        input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" },
+        response: { old: "search.query", new: "/htmx/search" },
+      },
+      ready: "[cmdk-item], [data-cmdk-item], [data-search-results] [data-result]",
+      crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
+    },
+  },
+  {
+    name: "search dialog empty",
+    fixed: (locale) => `/${locale}`,
+    open: {
+      trigger: 'button[aria-label="Search"]:visible, [data-search-opener]:visible',
+      fill: {
+        text: "zqxvnomatchterm",
+        input: { old: "[cmdk-input], [data-cmdk-input]", new: "[data-search-input]" },
+        response: { old: "search.query", new: "/htmx/search" },
+      },
+      // Ready is the rendered copy, in either locale, not the empty container: the old empty element is in the DOM
+      // before its "No results found" text is painted, so a container match captured the dialog without its copy.
+      ready:
+        '[cmdk-empty]:text-matches("No results found|Tidak ada hasil"), [data-cmdk-empty]:text-matches("No results found|Tidak ada hasil"), [data-search-empty]:text-matches("No results found|Tidak ada hasil")',
+      crop: { old: '[role="dialog"][data-state="open"]', new: "[data-search-card]", margin: 8 },
+    },
+  },
+  // The error page (P6P-04, D28). The error mode starts the old app with a missing content directory and the new app
+  // with the unavailable-catalog fixture. The sampled route is the course catalog: the Learn home answers 200 on the new
+  // side under that fixture, so only a catalog route reaches the 500 retry page (the route the BDD scenario checks).
+  {
+    name: "error page",
+    mode: "error",
+    fixed: (locale) => `/${locale}/learn/courses`,
+  },
 ];
+
+// sampledInMode reports whether a class is sampled in a DESIGN_PARITY_MODE: the error page only in the error mode, and
+// every other class only outside it.
+export function sampledInMode(name: string, mode: string): boolean {
+  const cls = PAGE_CLASSES.find((candidate) => candidate.name === name);
+  return (cls?.mode === "error") === (mode === "error");
+}
 
 // classify returns the locale and class of one inventory URL, or undefined for a non-page route.
 export function classify(url: string): { locale: Locale; cls: string } | undefined {
@@ -171,65 +242,14 @@ export function samplesFor(urls: readonly string[]): Sample[] {
 
 // The old app treats any stored value other than "light" as dark; the new app treats anything but "dark" as
 // light. The harness writes the value explicitly, so both sites start from the same theme.
+// DEV_CHROME_CSS hides the development-only overlay of `next dev` on the old capture (D41).
+const DEV_CHROME_CSS = "nextjs-portal{display:none!important}";
 const NO_MOTION_CSS =
   "*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;" +
   "transition-duration:0s!important;transition-delay:0s!important;caret-color:transparent!important;" +
   "scroll-behavior:auto!important}";
 
-export type Structure = { landmarks: string[]; headings: string[]; focus: string[] };
-
-// readStructure reads the landmarks, heading levels, and the first focusable elements in tab order.
-export async function readStructure(page: Page): Promise<Structure> {
-  return page.evaluate((): Structure => {
-    const landmarkSelector =
-      "header, nav, main, aside, footer, [role='banner'], [role='navigation'], [role='main'], " +
-      "[role='complementary'], [role='contentinfo'], [role='search'], [role='region']";
-    // Only exposed elements count (D39 rule): a closed sheet or any hidden subtree renders no box and is not exposed,
-    // so its landmarks and headings are left out, as they are for a reader's assistive technology.
-    const exposed = (el: Element): boolean =>
-      el.getClientRects().length > 0 && el.closest('[aria-hidden="true"]') === null;
-    const landmarks = Array.from(document.querySelectorAll(landmarkSelector))
-      .filter(exposed)
-      .map((el) => el.getAttribute("role") ?? el.tagName.toLowerCase());
-    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6"))
-      .filter(exposed)
-      .map((el) => el.tagName.toLowerCase());
-    const focusable = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])",
-      ),
-    ).filter((el) => el.getClientRects().length > 0);
-    const focus = focusable.slice(0, 80).map((el) => {
-      const label = (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().replace(/\s+/g, " ");
-      return `${el.tagName.toLowerCase()}:${label.slice(0, 40)}`;
-    });
-    return { landmarks, headings, focus };
-  });
-}
-
-// headingOrderProblems names the heading rules one site breaks: a first heading that is not h1, or a level that
-// skips more than one step deeper than the one before it.
-export function headingOrderProblems(headings: readonly string[]): string[] {
-  const problems: string[] = [];
-  if (headings.length > 0 && headings[0] !== "h1") problems.push(`first heading is ${headings[0]}, not h1`);
-  for (let i = 1; i < headings.length; i++) {
-    const before = Number(headings[i - 1]?.slice(1));
-    const now = Number(headings[i]?.slice(1));
-    if (now > before + 1) problems.push(`heading ${headings[i]} follows ${headings[i - 1]}`);
-  }
-  return problems;
-}
-
-// structureDifferences names each structural list that differs between the two sites.
-export function structureDifferences(oldSite: Structure, newSite: Structure): string[] {
-  const differences: string[] = [];
-  for (const key of ["landmarks", "headings", "focus"] as const) {
-    if (JSON.stringify(oldSite[key]) !== JSON.stringify(newSite[key])) {
-      differences.push(`${key} differ (old ${oldSite[key].length} entries, new ${newSite[key].length})`);
-    }
-  }
-  return differences;
-}
+export { readStructure, headingOrderProblems, structureDifferences, type Structure } from "./parity-structure.ts";
 
 // Accepted differences (D27, P6-Fix-Shell). A closing run sets DESIGN_PARITY_MASK=accepted, and each capture of the
 // two sites passes the elements of the accepted rows to Playwright's screenshot `mask` option. A RED run never masks.
@@ -279,7 +299,53 @@ export function assertMaskRowsAccepted(ownerDecision: string): void {
 // MaskMeasure is what one accepted row matched on one capture: the element count and the visible boxes.
 export type MaskMeasure = { row: string; elements: number; boxes: Box[] };
 
-export type Capture = { status: number; png: Buffer; structure: Structure; masks: MaskMeasure[] };
+export type Capture = {
+  status: number;
+  png: Buffer;
+  structure: Structure;
+  masks: MaskMeasure[];
+  // boxes is the dump of the state component's elements (DESIGN_PARITY_DUMP=1 only): each element's tag, class, box
+  // relative to the component, and the computed colour, size, and weight, for diagnosis of a state row.
+  boxes?: ComponentBox[];
+};
+
+export type ComponentBox = {
+  tag: string;
+  cls: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  color: string;
+  fontSize: string;
+  fontWeight: string;
+  background: string;
+};
+
+// componentBoxes reads each element under the state component as a diagnostic row (DESIGN_PARITY_DUMP=1 only).
+async function componentBoxes(page: Page, selector: string): Promise<ComponentBox[]> {
+  return page.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    if (!root) return [];
+    const origin = root.getBoundingClientRect();
+    return [root, ...Array.from(root.querySelectorAll("*"))].slice(0, 400).map((element) => {
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        tag: element.tagName.toLowerCase(),
+        cls: String(element.getAttribute("class") ?? "").slice(0, 80),
+        x: Math.round((box.x - origin.x) * 100) / 100,
+        y: Math.round((box.y - origin.y) * 100) / 100,
+        width: Math.round(box.width * 100) / 100,
+        height: Math.round(box.height * 100) / 100,
+        color: style.color,
+        fontSize: style.fontSize,
+        fontWeight: style.fontWeight,
+        background: style.backgroundColor,
+      };
+    });
+  }, selector);
+}
 
 // measureMasks counts and boxes the elements of each accepted row on the page, whether or not the run masks them, so a
 // RED run and a closing run report the same elements.
@@ -365,12 +431,33 @@ async function openSite(
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
     await page.addStyleTag({ content: NO_MOTION_CSS });
+    // The old site runs under `next dev`, which draws a development-only badge (the `nextjs-portal` element, "1 Insight")
+    // at the viewport's corner. That is dev-server chrome, not the design of the old production site, so it is hidden
+    // on the old capture only (D41). The new site is a production binary and draws no such element.
+    if (origin === OLD_ORIGIN) await page.addStyleTag({ content: DEV_CHROME_CSS });
     // A site without the trigger is captured as it is: a missing control is itself a difference the cell must show.
     if (open && (await page.locator(open.trigger).count()) > 0) {
       // Bounded: Playwright's click has no default timeout, so an unclickable trigger would hang the cell for the test's
       // whole 300 seconds. The bound turns that hang into an error that names the blocking element.
       await page.locator(open.trigger).first().click({ timeout: 15000 });
+      if (open.fill) {
+        // The query is typed like a reader's: the input takes focus and the text arrives one key at a time, so each
+        // site's own search (the old command input, the new htmx form) starts from the same keystrokes.
+        const input = origin === OLD_ORIGIN ? open.fill.input.old : open.fill.input.new;
+        const fragment = origin === OLD_ORIGIN ? open.fill.response.old : open.fill.response.new;
+        // The response listener is armed before the first key, so the search that the typing starts cannot finish unseen.
+        const searched = page.waitForResponse((response) => response.url().includes(fragment), { timeout: 15000 });
+        await page.locator(input).first().pressSequentially(open.fill.text, { timeout: 15000 });
+        await searched;
+      }
       await page.locator(open.ready).first().waitFor({ state: "visible", timeout: 15000 });
+      // The old drawer loads its content tree with a request made on open; the old capture waits for that request, as
+      // the new site's tree is rendered with the page (D39).
+      if (origin === OLD_ORIGIN) await page.waitForLoadState("networkidle");
+      if (open.settled) {
+        const settled = origin === OLD_ORIGIN ? open.settled.old : open.settled.new;
+        await page.locator(settled).first().waitFor({ state: "visible", timeout: 15000 });
+      }
       // The open animation has ended when no finite animation is still running. The check is bounded by waitForFunction's
       // timeout, so a stuck animation fails the cell instead of hanging the run; an infinite loop is not waited for.
       await page.waitForFunction(() =>
@@ -382,7 +469,9 @@ async function openSite(
           ),
       );
     }
-    const structure = await readStructure(page);
+    // A state row reads the structure of its component on each site (D39); a page row reads the whole page.
+    const scope = open?.crop ? (origin === OLD_ORIGIN ? open.crop.old : open.crop.new) : undefined;
+    const structure = await readStructure(page, scope);
     return { context, page, status: response?.status() ?? 0, structure };
   } catch (error) {
     await context.close();
@@ -456,9 +545,25 @@ export async function captureBoth(
       };
       const oldPng = await shot(oldOpened.page, open?.crop?.old);
       const newPng = await shot(newOpened.page, open?.crop?.new);
+      const crop = open?.crop;
+      const dump = process.env.DESIGN_PARITY_DUMP === "1" && crop !== undefined;
+      const oldBoxes = dump && crop ? await componentBoxes(oldOpened.page, crop.old) : undefined;
+      const newBoxes = dump && crop ? await componentBoxes(newOpened.page, crop.new) : undefined;
       return {
-        oldSite: { status: oldOpened.status, png: oldPng, structure: oldOpened.structure, masks: oldMasks },
-        newSite: { status: newOpened.status, png: newPng, structure: newOpened.structure, masks: newMasks },
+        oldSite: {
+          status: oldOpened.status,
+          png: oldPng,
+          structure: oldOpened.structure,
+          masks: oldMasks,
+          boxes: oldBoxes,
+        },
+        newSite: {
+          status: newOpened.status,
+          png: newPng,
+          structure: newOpened.structure,
+          masks: newMasks,
+          boxes: newBoxes,
+        },
       };
     } finally {
       await newOpened.context.close();

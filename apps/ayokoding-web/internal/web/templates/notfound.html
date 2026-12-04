@@ -10,14 +10,14 @@
         {{template "sidebar" .Sidebar}}
         <div class="content-column">
           <div class="not-found-body">
-            <h1>{{if eq .Shell.Lang "id"}}Tidak ditemukan{{else}}Page Not Found{{end}}</h1>
+            <h2>{{if eq .Shell.Lang "id"}}Tidak ditemukan{{else}}Page Not Found{{end}}</h2>
             {{if ne .Shell.Lang "id"}}
             <p>The page you are looking for does not exist or has been moved.</p>
             {{end}}
-            <nav data-usable-nav>
+            <div data-usable-nav>
               <a href="/{{.Shell.Lang}}">{{if eq .Shell.Lang "id"}}Beranda{{else}}Go Home{{end}}</a>
               <a href="/{{.Shell.Lang}}/learn/courses">{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</a>
-            </nav>
+            </div>
           </div>
         </div>
       </div>

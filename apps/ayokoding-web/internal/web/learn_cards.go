@@ -17,6 +17,25 @@ type learnCard struct {
 	Size        string
 	Hours       string
 	Action      string
+	// Progress is the card's progress line: the initial status word, the count of counted courses done, the count pattern
+	// the script fills, the status labels, and the hooks for each counted course (P6L-01).
+	Progress learnProgress
+}
+
+// learnProgress is a card's progress line before the browser script fills it from the reader's stored progress. The
+// courses are the counted ones; the script compares each one's completed lessons with its lesson count.
+type learnProgress struct {
+	Status  string
+	Count   string
+	Pattern string
+	Labels  statusLabels
+	Courses []learnCourseHook
+}
+
+// learnCourseHook is one counted course of a card: its ID and its lesson count.
+type learnCourseHook struct {
+	ID      string
+	Lessons int
 }
 
 // learnArc is one careers arc on the Learn home: its title and the cards of its roles, in path order.
@@ -72,6 +91,15 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 	if id {
 		action = "Lihat jalur"
 	}
+	lessons := s.lessonCounts(locale)
+	hooks := make([]learnCourseHook, 0, len(counted))
+	for _, courseID := range counted {
+		hooks = append(hooks, learnCourseHook{ID: courseID, Lessons: lessons[courseID]})
+	}
+	english, indonesian := "core courses done", "kursus inti selesai"
+	if flat {
+		english, indonesian = "courses done", "kursus selesai"
+	}
 	return learnCard{
 		Href:        "/" + locale + "/learn/paths/" + path.ID,
 		Title:       path.Title,
@@ -80,6 +108,13 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 		Size:        size,
 		Hours:       hoursText,
 		Action:      action,
+		Progress: learnProgress{
+			Status:  progressStatusLabels(id).NotStarted,
+			Count:   progressLabel(id, len(counted), english, indonesian),
+			Pattern: progressPattern(id, english, indonesian),
+			Labels:  progressStatusLabels(id),
+			Courses: hooks,
+		},
 	}
 }
 

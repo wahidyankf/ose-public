@@ -1,6 +1,7 @@
 // Package bddintegration runs the web-contract corpus through the
 // integration driver against a real binary. browser-progress is not in this
-// driver's corpus: the Playwright home runs it and binds it by name.
+// driver's corpus: reg_progress_test.go runs its @real-corpus scenarios, and the
+// Playwright home binds it by name.
 package bddintegration
 
 import (
@@ -14,7 +15,8 @@ import (
 
 // Behaviour corpus bindings (contract C13). Every feature this driver runs
 // has no exemption at this level, so it is referenced whole. browser-progress
-// is bound by name in the Playwright home (an integration-level file).
+// is bound by name in reg_progress_test.go and the Playwright home (both
+// integration-level files).
 //
 // @scenario specs/apps/ayokoding/web/behaviours/content/content-rendering.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/content/last-updated.feature: *

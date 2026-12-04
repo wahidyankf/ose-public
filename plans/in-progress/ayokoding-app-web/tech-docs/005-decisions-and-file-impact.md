@@ -125,7 +125,7 @@ the old page's landmark list except the old page's second `main`", so the count 
 the old count, because it would repeat an invalid-HTML defect for the sake of a harness count, and the repository puts
 accessibility first.
 
-**D33 amendment (owner decision, option (a) of D38; P6-Fix-Calc).** The expected landmark count is seven, the old page count. The one accepted difference is the Calculator tabs `nav`, which takes the place of the old second main that D33 removed. No other landmark or heading assertion changes.
+**D33 amendment (owner decision, option (a) of D38; P6-Fix-Calc).** The expected landmark count is the old page's count at each width, on both sites: six at 375 and seven at 768 and 1280 (measured in the P6-Fix-Calc final runs, `evidence/P6-Fix-Calc/final-r7-cells.md`). The one accepted difference is the Calculator tabs `nav`, which takes the place of the old second main that D33 removed. No other landmark or heading assertion changes.
 
 **D34 — Shared accepted-mask rectangles in closing runs (owner decision, 2026-12-02; amends D27).** D27's mask mode is
 accepted as shipped in commit `037876bf5`. Per-capture masks did not remove the accepted differences, so both captures
@@ -160,6 +160,20 @@ the typed ordered redirect modules, existing per-owner Gherkin coverage, and `ay
 module: godog BDD, coverage-gate script, golangci-lint/nilaway/shfmt lint shape, and Nx
 `lang:go` quality lane. External prior art is the official Go, goldmark, bluemonday, yaml.v3,
 htmx, and Playwright documentation in the preceding companions.
+
+**D39 — Component-state rows (P6-Fix-Rest; the bar the P6-Fix-Shell closing run applies).** A state row (the locale menu,
+the mobile sheet, and the dialogs) is compared on its component only. Each site's capture is the component's own box,
+grown by an 8 px backdrop margin, with the selector given for that site. The ratio must be `0.000000` under the accepted
+mask. The page under the component is left to the page-level row, which D32 governs. The closing run and the coordinator
+cited D39, but this file did not record it; it is recorded here as the closing run defines it.
+
+**D40 — Last-updated time on the Learn pages (P6C-13; pending owner reversal).** The Go server writes the UTC instant and
+the UTC text, and the browser script rewrites the text to the reader's zone, as PR #813 and scenarios AYB-062 and AYB-063
+specify under D25 (owner, 2026-12-01). The coordinator asked to keep UTC on the server and to record the difference from
+the old browser-zone behaviour. This unit changes no code. The difference is an accepted difference until the owner
+reverses D25: before the script runs, the page text is UTC, where the old page showed the reader's zone at render.
+
+**D41 — Development-server chrome on the old capture (coordinator decision, P6-Fix-Rest).** The old app runs under `next dev`, which draws a development-only badge (the `nextjs-portal` element, "1 Insight") at the viewport's bottom-left corner. That badge is dev-server chrome, not the design of the old production site. The harness therefore hides `nextjs-portal` on the old capture only, before the screenshot. The new site is a production binary and draws no such element. No mask is added, and no bar is loosened. The same run also waits for the old drawer's tree rows before capturing the old site (a client effect fills the tree after the open), so the state row reads the content both sites show.
 
 ## File-Impact Analysis
 

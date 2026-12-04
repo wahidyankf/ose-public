@@ -32,27 +32,29 @@
       </nav>
       <h1>{{.Page.Title}}</h1>
       <p class="calc-subtitle">{{.Page.Subtitle}}</p>
-      <nav class="calc-tabs" aria-label="{{.Page.TabsLabel}}">
-        <ul>
+      <div class="calc-tabs-group">
+        <nav class="calc-tabs" aria-label="{{.Page.TabsLabel}}">
+          <ul>
+            {{range .Page.Tabs}}
+            <li>
+              <a
+                href="?tab={{.Value}}"
+                class="calc-tab{{if .Active}} is-active{{end}}"
+                {{if
+                .Active}}aria-current="page"
+                {{end}}
+                aria-describedby="tab-desc-{{.Value}}"
+                >{{.Label}}</a
+              >
+            </li>
+            {{end}}
+          </ul>
           {{range .Page.Tabs}}
-          <li>
-            <a
-              href="?tab={{.Value}}"
-              class="calc-tab{{if .Active}} is-active{{end}}"
-              {{if
-              .Active}}aria-current="page"
-              {{end}}
-              aria-describedby="tab-desc-{{.Value}}"
-              >{{.Label}}</a
-            >
-          </li>
+          <p id="tab-desc-{{.Value}}" class="calc-tab-desc" {{if not .Active}} hidden{{end}}>{{.Desc}}</p>
           {{end}}
-        </ul>
-        {{range .Page.Tabs}}
-        <p id="tab-desc-{{.Value}}" class="calc-tab-desc" {{if not .Active}} hidden{{end}}>{{.Desc}}</p>
-        {{end}}
-      </nav>
-      <div id="calculator" data-tool="calculator">{{template "calculator-fragment" .Page.Fragment}}</div>
+        </nav>
+        <div id="calculator" data-tool="calculator">{{template "calculator-fragment" .Page.Fragment}}</div>
+      </div>
       <details class="calc-disclaimer" data-disclaimer-block>
         <summary>{{.Page.DisclaimerSummary}}</summary>
         <ul>

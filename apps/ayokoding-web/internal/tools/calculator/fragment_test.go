@@ -131,8 +131,8 @@ func TestCalculatorFragmentBaselineEngagement(t *testing.T) {
 		t.Fatal("reference baseline must engage")
 	}
 	dangling, _ := decodeCalculatorState(t, dataset, "tab=min-role&baseline=my_salary&mygross=5000")
-	if fragment := calculator.BuildFragment(dataset, matrix, dangling, "en"); fragment.Ready {
-		t.Fatal("salary baseline without its city stays disengaged")
+	if fragment := calculator.BuildFragment(dataset, matrix, dangling, "en"); !fragment.Ready {
+		t.Fatal("salary baseline without its city resolves to the first city, as the old page does")
 	}
 	// An infinite target engages with a bar nothing clears.
 	infinite, _ := decodeCalculatorState(t, dataset, "tab=min-role&target=Infinity")

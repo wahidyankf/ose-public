@@ -180,9 +180,10 @@ func TestLandingListsSectionsAndCareerPaths(t *testing.T) {
 			t.Fatalf("en landing must not show %q", absent)
 		}
 	}
-	// The about page is listed only by the footer's About column, never as a landing entry.
-	if got := strings.Count(body, `href="/en/about-ayokoding"`); got != 1 {
-		t.Fatalf("en landing links the about page %d times, want 1 (the footer)", got)
+	// The about page is listed only by site chrome, the footer's About column and the drawer's tree (P6S-03), never as
+	// a landing entry.
+	if got := strings.Count(body, `href="/en/about-ayokoding"`); got != 2 {
+		t.Fatalf("en landing links the about page %d times, want 2 (the footer and the drawer)", got)
 	}
 }
 

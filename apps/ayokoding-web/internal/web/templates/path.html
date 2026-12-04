@@ -1,62 +1,67 @@
 {{define "path"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook>
+<html lang="{{.Shell.Lang}}" data-theme-hook{{if .Path}} data-sidebar style="--sidebar-width: 250px" {{end}}>
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" {{if .Path}} class="content-main" {{end}}>
       {{if .Path}}
-      <div class="path-page">
-        <h1>{{.Path.Title}}</h1>
-        {{if .Path.Description}}
-        <p class="path-lead">{{.Path.Description}}</p>
-        {{end}} {{if .Goal}}
-        <p class="path-goal">{{.Goal}}</p>
-        {{end}} {{if .Body}}
-        <div class="path-body">{{.Body}}</div>
-        {{end}} {{if .Start}}
-        <div class="path-start">
-          <p class="path-progress" data-path-progress data-count-pattern="{{.CorePattern}}">{{.CoreProgress}}</p>
-          <div class="path-track" aria-hidden="true"></div>
-          <a class="path-start-link" href="{{.Start.Href}}">{{.StartLabel}}</a>
-        </div>
-        {{end}}
-        <nav aria-label="{{.Path.Title}} syllabus" class="path-syllabus">
-          <h2 class="path-core-heading">{{.CoreHeading}}</h2>
-          <div data-timeline="roadmap-core" class="path-timeline">
-            <span aria-hidden="true" data-timeline-spine class="path-spine"></span>
-            {{range .Core}}
-            <section data-phase="{{.Number}}" class="path-phase">
-              <span aria-hidden="true" data-timeline-node class="path-node"></span>
-              <h3>{{.Title}}</h3>
-              {{if .Can}}
-              <p class="path-outcome">{{.Can}}</p>
-              {{end}} {{if .CannotYet}}
-              <p class="path-outcome">{{.CannotYet}}</p>
-              {{end}}
-              <p class="path-phase-progress" data-phase-progress data-count-pattern="{{.Pattern}}">{{.Progress}}</p>
-              <ol class="path-rows">
-                {{range .Courses}} {{template "syllabus-row" .}} {{end}}
-              </ol>
-            </section>
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <div class="path-page">
+            <h1>{{.Path.Title}}</h1>
+            {{if .Path.Description}}
+            <p class="path-lead">{{.Path.Description}}</p>
+            {{end}} {{if .Goal}}
+            <p class="path-goal">{{.Goal}}</p>
+            {{end}} {{if .Body}}
+            <div class="path-body">{{.Body}}</div>
+            {{end}} {{if .Start}}
+            <div class="path-start">
+              <p class="path-progress" data-path-progress data-count-pattern="{{.CorePattern}}">{{.CoreProgress}}</p>
+              <div class="path-track" aria-hidden="true"></div>
+              <a class="path-start-link" href="{{.Start.Href}}">{{.StartLabel}}</a>
+            </div>
             {{end}}
+            <nav aria-label="{{.Path.Title}} syllabus" class="path-syllabus">
+              <h2 class="path-core-heading">{{.CoreHeading}}</h2>
+              <div data-timeline="roadmap-core" class="path-timeline">
+                <span aria-hidden="true" data-timeline-spine class="path-spine"></span>
+                {{range .Core}}
+                <section data-phase="{{.Number}}" class="path-phase">
+                  <span aria-hidden="true" data-timeline-node class="path-node"></span>
+                  <h3>{{.Title}}</h3>
+                  {{if .Can}}
+                  <p class="path-outcome">{{.Can}}</p>
+                  {{end}} {{if .CannotYet}}
+                  <p class="path-outcome">{{.CannotYet}}</p>
+                  {{end}} {{template "phase-line" .}}
+                  <ol class="path-rows">
+                    {{range .Courses}} {{template "syllabus-row" .}} {{end}}
+                  </ol>
+                </section>
+                {{end}}
+              </div>
+              {{if .Extensions}}
+              <h2 class="path-extensions-heading">{{.ExtensionsHeading}}</h2>
+              <p class="path-extensions-note">{{.ExtensionsNote}}</p>
+              {{end}} {{range .Extensions}}
+              <details data-extension class="path-extension">
+                <summary>
+                  <h3>{{.Name}}</h3>
+                  <span class="path-extension-count">({{.Count}})</span>
+                  {{template "phase-line" .}}
+                </summary>
+                <ol class="path-rows">
+                  {{range .Courses}} {{template "syllabus-row" .}} {{end}}
+                </ol>
+              </details>
+              {{end}}
+            </nav>
           </div>
-          {{if .Extensions}}
-          <h2 class="path-extensions-heading">{{.ExtensionsHeading}}</h2>
-          <p class="path-extensions-note">{{.ExtensionsNote}}</p>
-          {{end}} {{range .Extensions}}
-          <details data-extension class="path-extension">
-            <summary>
-              <h3>{{.Name}}</h3>
-              <span class="path-extension-count">({{.Count}})</span>
-            </summary>
-            <ol class="path-rows">
-              {{range .Courses}} {{template "syllabus-row" .}} {{end}}
-            </ol>
-          </details>
-          {{end}}
-        </nav>
+        </div>
       </div>
       {{else}}
       <h1>{{if eq .Shell.Lang "id"}}Jalur{{else}}Paths{{end}}</h1>
@@ -94,4 +99,43 @@
   >
   <span class="path-status" data-course-status>{{.Status}}</span>
 </li>
-{{end}}
+{{end}} {{define "phase-line"}}<span class="path-phase-progress" data-phase-line data-phase-status-state="not-started">
+  <span class="path-phase-status">
+    <svg data-phase-icon="not-started" class="path-phase-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+    <svg
+      data-phase-icon="in-progress"
+      class="path-phase-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      hidden
+    >
+      <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
+      <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
+      <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
+      <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
+      <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
+      <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
+      <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
+      <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+    </svg>
+    <svg data-phase-icon="done" class="path-phase-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+    <span
+      data-phase-status
+      data-status-not-started="{{.Labels.NotStarted}}"
+      data-status-in-progress="{{.Labels.InProgress}}"
+      data-status-done="{{.Labels.Done}}"
+      >{{.Labels.NotStarted}}</span
+    >
+  </span>
+  <span aria-hidden="true">·</span>
+  <span data-phase-progress data-count-pattern="{{.Pattern}}">{{.Progress}}</span>
+  <span class="path-phase-meter" aria-hidden="true"
+    ><span class="path-phase-track"><span data-phase-fill class="path-phase-fill" style="width: 0%"></span></span
+  ></span> </span
+>{{end}}

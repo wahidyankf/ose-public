@@ -26,6 +26,7 @@ import {
   repoRoot,
   pngSize,
   sameSize,
+  sampledInMode,
   samplesFor,
   sizeText,
   structureDifferences,
@@ -52,10 +53,12 @@ function requiredTolerance(): number {
   }
   return Number(raw);
 }
-const tolerance = mode === "baseline" ? requiredTolerance() : 0;
+// The error mode compares the same way as the baseline (its classes are sampled only there), so it needs the same floor.
+const comparing = mode === "baseline" || mode === "error";
+const tolerance = comparing ? requiredTolerance() : 0;
 
 const inventory = JSON.parse(readFileSync(inventoryFile, "utf8")) as { urls: string[] };
-const samples = samplesFor(inventory.urls);
+const samples = samplesFor(inventory.urls).filter((sample) => sampledInMode(sample.cls, mode));
 
 // A row whose two captures differ in height has no pixel ratio: the tool compares same-size images only, and the
 // height difference is itself the finding, so `sizes` names both heights and `ratio` stays undefined.
@@ -246,7 +249,7 @@ test.describe("design parity", () => {
   test.afterAll(() => {
     mkdirSync(outDir, { recursive: true });
     if (mode === "noise") writeFileSync(path.join(outDir, "noise.md"), renderNoise());
-    if (mode === "baseline") {
+    if (comparing) {
       writeFileSync(path.join(outDir, "report.md"), renderReport());
       writeFileSync(path.join(outDir, "exceptions.md"), renderExceptions());
       writeFileSync(path.join(outDir, "mask-report.md"), renderMaskReport());
@@ -311,7 +314,7 @@ test.describe("design parity", () => {
             });
             return;
           }
-          if (mode !== "baseline") return;
+          if (!comparing) return;
 
           const { oldSite, newSite } = await captureBoth(
             browser,
@@ -328,6 +331,26 @@ test.describe("design parity", () => {
           // so only a width mismatch, which the tool refuses, is left uncompared.
           const sameWidth = pngSize(oldSite.png).width === pngSize(newSite.png).width;
           const diff = sameWidth ? await pixelDiff(workDir, oldSite.png, newSite.png, tolerance) : undefined;
+          // DESIGN_PARITY_DUMP=1 keeps each differing cell's captures and region boxes for diagnosis (evidence only; the
+          // bar and the masks are unchanged).
+          if (process.env.DESIGN_PARITY_DUMP === "1") {
+            // The structure of every cell (landmarks, headings, focus) is kept, so an outline can be read from evidence.
+            const stem = `${sample.cls.replace(/\s+/g, "-")}-${sample.locale}-${width}-${theme}`;
+            const dumpDir = path.join(outDir, "dump");
+            mkdirSync(dumpDir, { recursive: true });
+            writeFileSync(path.join(dumpDir, `${stem}-old-structure.json`), JSON.stringify(oldSite.structure, null, 1));
+            writeFileSync(path.join(dumpDir, `${stem}-new-structure.json`), JSON.stringify(newSite.structure, null, 1));
+          }
+          if (process.env.DESIGN_PARITY_DUMP === "1" && diff && diff.regions.length > 0) {
+            const stem = `${sample.cls.replace(/\s+/g, "-")}-${sample.locale}-${width}-${theme}`;
+            const dumpDir = path.join(outDir, "dump");
+            mkdirSync(dumpDir, { recursive: true });
+            writeFileSync(path.join(dumpDir, `${stem}.regions.json`), JSON.stringify(diff.regions, null, 1));
+            writeFileSync(path.join(dumpDir, `${stem}-old.png`), oldSite.png);
+            writeFileSync(path.join(dumpDir, `${stem}-new.png`), newSite.png);
+            writeFileSync(path.join(dumpDir, `${stem}-old-boxes.json`), JSON.stringify(oldSite.boxes ?? [], null, 1));
+            writeFileSync(path.join(dumpDir, `${stem}-new-boxes.json`), JSON.stringify(newSite.boxes ?? [], null, 1));
+          }
           rows.push({
             cls: sample.cls,
             locale: sample.locale,

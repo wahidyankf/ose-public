@@ -1,20 +1,20 @@
-# P6-Fix-Calc: minimum-role tab (GREEN harness run, tolerance 1, unmasked)
+# Minimum-role tab (P6P-11): final-run diff (P6-Fix-Calc)
 
-Source: `green-calc-report.md`, run `green-calc-run.raw.txt` (48 cells, 2.8 min).
+Source: the final harness run on the current build, 12 cells, tolerance 1, both modes. Unmasked reports are `evidence/P6-Fix-Calc/green-minrole-report.md` and `green-minrole-run.raw.txt`; masked reports are `masked-minrole-report.md` and `masked-minrole-run.raw.txt` (`DESIGN_PARITY_MASK=accepted`). The D32 verdict in each row uses the pixel ratio of its mode against the RED ratio of the pre-fix refactor tree (`evidence/P6-Fix-Calc/closing-d32.md`).
 
-| Class                       | Locale | Route                                                        | Width | Theme | Old status | New status | Pixel ratio | Regions | Heights                   | Structure                                                                        | New heading problems |
-| --------------------------- | ------ | ------------------------------------------------------------ | ----: | ----- | ---------: | ---------: | ----------: | ------: | ------------------------- | -------------------------------------------------------------------------------- | -------------------- |
-| calculator minimum-role tab | en     | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 |   375 | light |        200 |        200 |    0.646212 |    9942 | 375x55171 and 375x58919   | landmarks differ (old 7 entries, new 355); focus differ (old 36 entries, new 33) | none                 |
-| calculator minimum-role tab | en     | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 |   375 | dark  |        200 |        200 |    0.543771 |   12263 | 375x55171 and 375x58919   | landmarks differ (old 7 entries, new 355); focus differ (old 36 entries, new 33) | none                 |
-| calculator minimum-role tab | en     | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 |   768 | light |        200 |        200 |    0.222260 |   21770 | 768x20034 and 768x21239   | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
-| calculator minimum-role tab | en     | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 |   768 | dark  |        200 |        200 |    0.219004 |   22167 | 768x20034 and 768x21239   | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
-| calculator minimum-role tab | en     | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 |  1280 | light |        200 |        200 |    0.228422 |   41698 | 1280x19870 and 1280x21007 | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
-| calculator minimum-role tab | en     | /en/tools/cost-of-living-calculator?tab=min-role&target=3000 |  1280 | dark  |        200 |        200 |    0.226796 |   41840 | 1280x19870 and 1280x21007 | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
-| calculator minimum-role tab | id     | /id/tools/cost-of-living-calculator?tab=min-role&target=3000 |   375 | light |        200 |        200 |    0.658100 |   10325 | 375x55135 and 375x58965   | landmarks differ (old 7 entries, new 355); focus differ (old 36 entries, new 33) | none                 |
-| calculator minimum-role tab | id     | /id/tools/cost-of-living-calculator?tab=min-role&target=3000 |   375 | dark  |        200 |        200 |    0.558796 |   12058 | 375x55135 and 375x58965   | landmarks differ (old 7 entries, new 355); focus differ (old 36 entries, new 33) | none                 |
-| calculator minimum-role tab | id     | /id/tools/cost-of-living-calculator?tab=min-role&target=3000 |   768 | light |        200 |        200 |    0.225757 |   23434 | 768x19978 and 768x21263   | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
-| calculator minimum-role tab | id     | /id/tools/cost-of-living-calculator?tab=min-role&target=3000 |   768 | dark  |        200 |        200 |    0.223457 |   23528 | 768x19978 and 768x21263   | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
-| calculator minimum-role tab | id     | /id/tools/cost-of-living-calculator?tab=min-role&target=3000 |  1280 | light |        200 |        200 |    0.224139 |   40830 | 1280x19890 and 1280x21007 | landmarks differ (old 7 entries, new 355); focus differ (old 36 entries, new 34) | none                 |
-| calculator minimum-role tab | id     | /id/tools/cost-of-living-calculator?tab=min-role&target=3000 |  1280 | dark  |        200 |        200 |    0.222668 |   40962 | 1280x19890 and 1280x21007 | landmarks differ (old 7 entries, new 355); focus differ (old 37 entries, new 34) | none                 |
+| Locale | Width | Theme | Old height | New height | Height diff | Ratio (unmasked) | Ratio (masked) | RED ratio | D32 (unmasked) | D32 (masked) |
+| ------ | ----: | ----- | ---------: | ---------: | ----------: | ---------------: | -------------: | --------: | -------------- | ------------ |
+| en     |   375 | light |      55171 |      55187 |      +0.03% |         0.294594 |       0.294502 |  0.644296 | pass           | pass         |
+| en     |   375 | dark  |      55171 |      55187 |      +0.03% |         0.267207 |       0.267117 |  0.543317 | pass           | pass         |
+| en     |   768 | light |      20034 |      20025 |      -0.04% |         0.169614 |       0.169476 |  0.221290 | pass           | pass         |
+| en     |   768 | dark  |      20034 |      20025 |      -0.04% |         0.165659 |       0.165523 |  0.216467 | pass           | pass         |
+| en     |  1280 | light |      19870 |      19861 |      -0.05% |         0.172983 |       0.172899 |  0.225277 | pass           | pass         |
+| en     |  1280 | dark  |      19870 |      19861 |      -0.05% |         0.170819 |       0.170736 |  0.222697 | pass           | pass         |
+| id     |   375 | light |      55135 |      55153 |      +0.03% |         0.304122 |       0.304012 |  0.666947 | pass           | pass         |
+| id     |   375 | dark  |      55135 |      55153 |      +0.03% |         0.276623 |       0.276515 |  0.562148 | pass           | pass         |
+| id     |   768 | light |      19978 |      19969 |      -0.05% |         0.170717 |       0.170568 |  0.223852 | pass           | pass         |
+| id     |   768 | dark  |      19978 |      19969 |      -0.05% |         0.167491 |       0.167343 |  0.220183 | pass           | pass         |
+| id     |  1280 | light |      19890 |      19861 |      -0.15% |         0.173009 |       0.172895 |  0.220607 | pass           | pass         |
+| id     |  1280 | dark  |      19890 |      19861 |      -0.15% |         0.171029 |       0.170915 |  0.218138 | pass           | pass         |
 
-Result: every row differs (pixel ratio above 0, heights differ, landmark count 6 against 7). The masked run needs the D27 mask mode, which is not on this checkout yet, so no masked row is measured here.
+Cells meeting D32 in both modes: 12 of 12.

@@ -1,0 +1,5 @@
+harness=unmasked attempt=1 hippo-exit=0
+harness=masked attempt=1 hippo-exit=0
+gate=fe-e2e-test-e2e attempt=1 hippo-exit=124
+gate=fe-e2e-test-e2e attempt=2 hippo-exit=1
+ALL_DONE

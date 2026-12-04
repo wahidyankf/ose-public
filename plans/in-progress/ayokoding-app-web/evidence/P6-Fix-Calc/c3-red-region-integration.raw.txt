@@ -1,0 +1,21 @@
+# C3 RED, region, Integration godog (tests/bdd-integration, at 6a1de351d)
+
+Source: the full RED log of this unit, excerpted for this scenario group. Exit of the run: 1 (RED).
+
+  Scenario: A reader can clear the region filter # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:58
+    When the reader clears the region filter # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:60
+      Error: step assertion failed: no element carries data-clear-region (body "<!doctype html>\n<html lang=\"en\" data-theme-hook>\n  <head>\n    <meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<title>Cost Calculator</title>\n<meta name=\"description\" content=\"Living costs\" />\n<link rel=\"canonical\" href=\"https://www.ayokoding.com/en/too")
+
+  Scenario: A country that moves the region says so # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:65
+    Then the tool states that the region changed to match the country # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:68
+      Error: step assertion failed: body misses "data-region-advisory" (body "\n<div data-fragment=\"calculator\" data-tool-filters data-encoded-state=\"region=japan&amp;country=jp\" lang=\"en\">\n  <form\n    method=\"get\"\n    action=\"/en/tools/cost-of-living-calculator\"\n    data-input-form\n    hx-get=\"/htmx/calculator?locale=en\"\n    hx-target=\"closest div[data-fragment]\"\n    hx-swap=")
+
+
+140 scenarios (135 passed, 5 failed)
+565 steps (554 passed, 5 failed, 6 skipped)
+3m13.853023917s
+    suite_test.go:95: godog suite exited 1
+--- FAIL: TestContract (194.91s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd-integration	195.281s
+FAIL

@@ -1,81 +1,89 @@
 {{define "learn"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook>
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1" class="learn-main">
-      <section class="learn-home">
-        <h1>{{.Title}}</h1>
-        {{if .Description}}
-        <p class="learn-intro">{{.Description}}</p>
-        {{end}}
-        <div data-progress-slot="continue-learning" class="continue-card">
-          <div>
-            <p class="continue-title">{{if eq .Shell.Lang "id"}}Mulai belajar{{else}}Start learning{{end}}</p>
-            <p class="continue-hint">
-              {{if eq .Shell.Lang "id"}}Pilih jalur di bawah, atau jelajahi semua kursus.{{else}}Pick a path below, or
-              browse all courses.{{end}}
-            </p>
-          </div>
-          <a href="/{{.Shell.Lang}}/learn#career-paths" data-progress-control="continue-primary" class="continue-action"
-            >{{if eq .Shell.Lang "id"}}Pilih jalur{{else}}Choose a path{{end}}</a
-          >
-        </div>
-        <section id="career-paths" aria-labelledby="career-paths-heading" class="learn-section">
-          <h2 id="career-paths-heading">{{if eq .Shell.Lang "id"}}Jalur karier{{else}}Career paths{{end}}</h2>
-          {{range .Arcs}}
-          <div class="arc-group" data-learn-arc="{{.Arc}}">
-            {{if .Arc}}
-            <h3><a href="/{{$.Shell.Lang}}/learn/paths/careers/{{.Arc}}">{{.Title}}</a></h3>
+    <main id="main" tabindex="-1" class="content-main">
+      <div class="content-layout">
+        {{template "sidebar" .Sidebar}}
+        <div class="content-column">
+          <section class="learn-home">
+            <h1>{{.Title}}</h1>
+            {{if .Description}}
+            <p class="learn-intro">{{.Description}}</p>
             {{end}}
-            <ul class="card-grid">
-              {{range .Cards}}
-              <li>{{template "learn-card" .}}</li>
+            <div data-progress-slot="continue-learning" class="continue-card">
+              <div>
+                <p class="continue-title">{{if eq .Shell.Lang "id"}}Mulai belajar{{else}}Start learning{{end}}</p>
+                <p class="continue-hint">
+                  {{if eq .Shell.Lang "id"}}Pilih jalur di bawah, atau jelajahi semua kursus.{{else}}Pick a path below,
+                  or browse all courses.{{end}}
+                </p>
+              </div>
+              <a
+                href="/{{.Shell.Lang}}/learn#career-paths"
+                data-progress-control="continue-primary"
+                class="continue-action"
+                >{{if eq .Shell.Lang "id"}}Pilih jalur{{else}}Choose a path{{end}}</a
+              >
+            </div>
+            <section id="career-paths" aria-labelledby="career-paths-heading" class="learn-section">
+              <h2 id="career-paths-heading">{{if eq .Shell.Lang "id"}}Jalur karier{{else}}Career paths{{end}}</h2>
+              {{range .Arcs}}
+              <div class="arc-group" data-learn-arc="{{.Arc}}">
+                {{if .Arc}}
+                <h3><a href="/{{$.Shell.Lang}}/learn/paths/careers/{{.Arc}}">{{.Title}}</a></h3>
+                {{end}}
+                <ul class="card-grid">
+                  {{range .Cards}}
+                  <li>{{template "learn-card" .}}</li>
+                  {{end}}
+                </ul>
+              </div>
               {{end}}
-            </ul>
-          </div>
-          {{end}}
-        </section>
-        <section aria-labelledby="skill-paths-heading" class="learn-section">
-          <h2 id="skill-paths-heading">{{if eq .Shell.Lang "id"}}Jalur keterampilan{{else}}Skill paths{{end}}</h2>
-          <ul class="card-grid">
-            {{range .Skills}}
-            <li>{{template "learn-card" .}}</li>
-            {{end}}
-          </ul>
-        </section>
-        <a class="catalog-link" href="/{{.Shell.Lang}}/learn/courses">
-          <span>{{if eq .Shell.Lang "id"}}Jelajahi semua kursus{{else}}Browse all courses{{end}}</span>
-          <span aria-hidden="true">·</span>
-          <span class="catalog-summary"
-            >{{.CatalogCourses}} {{if eq .Shell.Lang "id"}}kursus dalam {{.CatalogCategories}} kategori{{else}}courses
-            in {{.CatalogCategories}} categories{{end}}</span
-          >
-          <span aria-hidden="true">→</span>
-        </a>
-        <div data-progress-slot="reset-footer" class="reset-footer">
-          <p>
-            {{if eq .Shell.Lang "id"}}Progres Anda hanya tersimpan di browser ini dan tidak pernah dikirim ke mana
-            pun.{{else}}Your progress is saved in this browser only. It is never sent anywhere.{{end}}
-          </p>
-          <button type="button" id="reset-control" data-progress-control="reset-trigger">
-            {{if eq .Shell.Lang "id"}}Atur ulang progres{{else}}Reset progress{{end}}
-          </button>
+            </section>
+            <section aria-labelledby="skill-paths-heading" class="learn-section">
+              <h2 id="skill-paths-heading">{{if eq .Shell.Lang "id"}}Jalur keterampilan{{else}}Skill paths{{end}}</h2>
+              <ul class="card-grid">
+                {{range .Skills}}
+                <li>{{template "learn-card" .}}</li>
+                {{end}}
+              </ul>
+            </section>
+            <a class="catalog-link" href="/{{.Shell.Lang}}/learn/courses">
+              <span>{{if eq .Shell.Lang "id"}}Jelajahi semua kursus{{else}}Browse all courses{{end}}</span>
+              <span aria-hidden="true">·</span>
+              <span class="catalog-summary"
+                >{{.CatalogCourses}} {{if eq .Shell.Lang "id"}}kursus dalam {{.CatalogCategories}}
+                kategori{{else}}courses in {{.CatalogCategories}} categories{{end}}</span
+              >
+              <span aria-hidden="true">→</span>
+            </a>
+            <div data-progress-slot="reset-footer" class="reset-footer">
+              <p>
+                {{if eq .Shell.Lang "id"}}Progres Anda hanya tersimpan di browser ini dan tidak pernah dikirim ke mana
+                pun.{{else}}Your progress is saved in this browser only. It is never sent anywhere.{{end}}
+              </p>
+              <button type="button" id="reset-control" data-progress-control="reset-trigger">
+                {{if eq .Shell.Lang "id"}}Atur ulang progres{{else}}Reset progress{{end}}
+              </button>
 
-          <p role="status" aria-live="polite"></p>
+              <p role="status" aria-live="polite"></p>
+            </div>
+
+            <p data-progress-blocked hidden>
+              {{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab
+              ini ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this tab.{{end}}
+            </p>
+            <p class="legacy-prompt">
+              {{if eq .Shell.Lang "id"}}Mencari materi lama?{{else}}Looking for older material?{{end}}
+              <a href="/{{.Shell.Lang}}/learn/legacy">Legacy</a>
+            </p>
+          </section>
         </div>
-
-        <p data-progress-blocked hidden>
-          {{if eq .Shell.Lang "id"}}Progres tidak bisa disimpan di browser ini. Progres hanya bertahan sampai tab ini
-          ditutup.{{else}}Progress can't be saved in this browser. It lasts until you close this tab.{{end}}
-        </p>
-        <p class="legacy-prompt">
-          {{if eq .Shell.Lang "id"}}Mencari materi lama?{{else}}Looking for older material?{{end}}
-          <a href="/{{.Shell.Lang}}/learn/legacy">Legacy</a>
-        </p>
-      </section>
+      </div>
     </main>
     {{template "footer" .Shell}}
   </body>
@@ -89,6 +97,24 @@
   <p class="path-card-goal">{{.Goal}}</p>
   {{end}}
   <p class="path-card-meta">{{.Size}}{{if .Hours}} · {{.Hours}}{{end}}</p>
+  <p class="path-card-progress">
+    <span
+      data-path-status
+      data-status-not-started="{{.Progress.Labels.NotStarted}}"
+      data-status-in-progress="{{.Progress.Labels.InProgress}}"
+      data-status-done="{{.Progress.Labels.Done}}"
+      >{{.Progress.Status}}</span
+    >
+    · <span data-path-count data-count-pattern="{{.Progress.Pattern}}">{{.Progress.Count}}</span>
+  </p>
+  <span class="path-card-meter" data-path-meter aria-hidden="true"
+    ><span class="path-card-fill" data-path-fill></span
+  ></span>
+  <ul hidden data-path-courses>
+    {{range .Progress.Courses}}
+    <li data-course="{{.ID}}" data-lessons="{{.Lessons}}"></li>
+    {{end}}
+  </ul>
   <a class="path-card-action" href="{{.Href}}">{{.Action}} →</a>
 </div>
 {{end}}

@@ -1,0 +1,7 @@
+# C3 RED, sort, Unit godog (tests/bdd, at 6a1de351d)
+
+Source: the full RED log of this unit, excerpted for this scenario group. Exit of the run: 1 (RED).
+
+  Scenario: The savings table can be sorted in either direction # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:45
+    When the reader activates the savings sort control # ../../../../specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature:47
+      Error: step assertion failed: no element carries data-sort-toggle (body "<!doctype html>\n<html lang=\"en\" data-theme-hook>\n  <head>\n    <meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<title>Cost Calculator</title>\n<meta name=\"description\" content=\"Living costs\" />\n<link rel=\"canonical\" href=\"https://www.ayokoding.com/en/too")

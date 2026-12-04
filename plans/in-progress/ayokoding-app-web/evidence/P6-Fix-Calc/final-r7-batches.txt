@@ -1,0 +1,9 @@
+batch=cost attempt=1 hippo-exit=0
+batch=savings attempt=1 hippo-exit=124
+batch=savings attempt=2 hippo-exit=0
+batch=filters attempt=1 hippo-exit=124
+batch=filters attempt=2 hippo-exit=124
+batch=filters attempt=3 hippo-exit=124
+batch=filters attempt=4 hippo-exit=0
+batch=minrole attempt=1 hippo-exit=0
+ALL_DONE

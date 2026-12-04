@@ -15,7 +15,12 @@
             <p>{{.Copy.BrowseIntro}}</p>
             <ul class="cards entry-cards" data-browse-list>
               {{range .Sections}}
-              <li data-browse-section="{{.Slug}}">{{template "card" .Card}}</li>
+              <li data-browse-section="{{.Slug}}">
+                <a class="card" href="{{.Card.Href}}"
+                  ><h3 class="card-title">{{.Card.Title}}</h3>
+                  {{if .Card.Description}} <span class="card-description">{{.Card.Description}}</span>{{end}}</a
+                >
+              </li>
               {{end}}
             </ul>
           </div>

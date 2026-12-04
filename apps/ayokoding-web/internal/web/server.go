@@ -99,6 +99,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 		"templates/calculator-savings.html",
 		"templates/calculator-minrole.html",
 		"templates/notfound.html",
+		"templates/error.html",
 		"templates/search.html",
 	))
 	server.mux.HandleFunc("GET /sitemap.xml", server.handleSitemap)
@@ -308,7 +309,7 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 		OtherLocale: other, ThemeHook: true,
 		ThemeToggleLabel: labels["toggle"], ThemeLightLabel: labels["light"],
 		ThemeDarkLabel: labels["dark"], ResizeLabel: labels["resize"],
-		NavTree:      sidebarTree(s.deps.Content, s.deps.Paths, locale, ""),
+		NavTree:      mobileNavTree(s.deps.Content, s.deps.Paths, locale),
 		NavMenuLabel: nav["menu"], NavWidthLabel: nav["width"], NavWidthHint: nav["hint"],
 		NavWidthDefault: nav["default"], NavWidthWide: nav["wide"],
 	}
@@ -352,8 +353,12 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 	for _, course := range courses {
 		categories[course.Category] = true
 	}
+	page := s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")
+	// The Learn section's node opens its branch in the content sidebar, as the old Learn home shows it (P6L-01).
+	learnNode, _ := s.deps.Content.Lookup(locale, "learn")
 	s.render(writer, request, "learn", map[string]any{
-		"Shell":             s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn"),
+		"Shell":             page,
+		"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, learnNode, page.ResizeLabel),
 		"Title":             title,
 		"Description":       description,
 		"Arcs":              s.learnArcs(locale),
@@ -668,13 +673,15 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 			description = node.Description
 		}
 	}
+	page := s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths")
 	data := map[string]any{
-		"Shell":       s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths"),
+		"Shell":       page,
 		"Title":       title,
 		"Description": description,
 		"Sections":    []pathSection{s.careersSection(locale, false), s.skillsSection(locale)},
 		"BrowseHref":  "/" + locale + "/browse",
 		"BrowseLabel": localisedLabel(locale, "Browse the full course library", "Jelajahi seluruh pustaka kursus"),
+		"Sidebar":     sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	}
 	s.render(writer, request, "paths-hub", data)
 }
@@ -698,11 +705,16 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 	if path, ok := s.deps.Paths.Path(id); ok {
 		syllabus := s.syllabusFor(locale, path)
 		body := template.HTML("") // sanitized by the page pipeline
-		if node, ok := s.deps.Content.Lookup(locale, "learn/paths/"+id); ok {
+		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+id)
+		if found {
 			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
+		} else {
+			node = content.Page{Path: "learn/paths/" + id, Slug: id[strings.LastIndex(id, "/")+1:]}
 		}
+		shell := s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id)
 		data := map[string]any{
-			"Shell":             s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id),
+			"Shell":             shell,
+			"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 			"Path":              path,
 			"Goal":              s.learnGoal(locale == "id", path.Goals),
 			"Body":              body,
@@ -879,11 +891,14 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	})
 }
 
-// serverUnavailableHTML is the generic catalog-failure page. It names no
-// source path, listener, environment value, or browser state.
+// serverUnavailableHTML is the generic failure page. It copies the old app's error boundary copy and its Try again
+// control, which reloads the same URL (P6P-04, D28). It names no source path, listener, environment value, or
+// browser state.
 const serverUnavailableHTML = `<!doctype html>` +
-	`<html lang="en"><head><title>Unavailable</title></head>` +
-	`<body><h1>Unavailable</h1><p>Try again later.</p></body></html>`
+	`<html lang="en"><head><title>Something went wrong</title></head>` +
+	`<body><h1>Something went wrong</h1>` +
+	`<p>An error occurred while rendering this content.</p>` +
+	`<p><a href="">Try again</a></p></body></html>`
 
 // unavailable answers the generic 500 when the source catalog is down and
 // reports whether it did, so handlers share one failure branch.
@@ -901,5 +916,13 @@ func (s *Server) serverError(writer http.ResponseWriter) {
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusInternalServerError)
-	_, _ = writer.Write([]byte(serverUnavailableHTML))
+	// The page renders inside the shell (D28). If the shell itself cannot render, the bare copy still answers.
+	var page bytes.Buffer
+	if err := s.pages.ExecuteTemplate(&page, "error", map[string]any{
+		"Shell": s.baseShell("en", "Something went wrong", "An error occurred while rendering this content.", "/en"),
+	}); err != nil {
+		_, _ = writer.Write([]byte(serverUnavailableHTML))
+		return
+	}
+	_, _ = writer.Write(page.Bytes())
 }

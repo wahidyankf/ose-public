@@ -10,6 +10,7 @@ export default defineConfig({
     include: [
       "assets/js/progress.test.ts",
       "assets/js/progress.dom.test.ts",
+      "assets/js/learn-card-progress.dom.test.ts",
       "assets/js/copy.dom.test.ts",
       "assets/js/last-updated.dom.test.ts",
       "assets/js/mobile-nav-width.dom.test.ts",

@@ -3,7 +3,14 @@
 import { createBdd } from "playwright-bdd";
 import { expect } from "@playwright/test";
 import { bodyOf, fetchText, statusOf } from "../support/http";
-import { corpusRoot, firstPageOfEachKind, nestedLesson, sectionChildren, type TreePage } from "../support/tree";
+import {
+  corpusRoot,
+  firstPageOfEachKind,
+  linkedSections,
+  nestedLesson,
+  sectionChildren,
+  type TreePage,
+} from "../support/tree";
 
 const { Given, When, Then } = createBdd();
 
@@ -105,6 +112,36 @@ Then("the section lists each child in weight order, then by title", async ({ req
     expect(position, `section misses the child link ${child}`).toBeGreaterThanOrEqual(0);
     expect(position, `child ${child} is out of order`).toBeGreaterThan(last);
     last = position;
+  }
+});
+
+// The first linked section the section template serves: its body links every direct child, and its article renders.
+Given("a section links each of its child pages in its authored body", async ({ request }) => {
+  for (const candidate of linkedSections()) {
+    await fetchText(request, candidate.section);
+    if (statusOf(request) === 200 && bodyOf(request).includes("<article")) {
+      const scenario = scenarioOf(request);
+      scenario.section = candidate.section;
+      scenario.children = candidate.children;
+      return;
+    }
+  }
+  throw new Error("the real corpus holds no section whose body links every direct child");
+});
+
+// The article must link each child exactly once, so no generated list repeats the authored body's list. The sidebar
+// sits outside the article and is not counted.
+Then("each child of the section is linked once in the page content", async ({ request }) => {
+  expect(statusOf(request)).toBe(200);
+  const body = bodyOf(request);
+  const start = body.indexOf("<article");
+  const end = body.indexOf("</article>");
+  expect(start, "the section page has no article").toBeGreaterThanOrEqual(0);
+  expect(end, "the section page has no article end").toBeGreaterThanOrEqual(start);
+  const article = body.slice(start, end);
+  for (const child of scenarioOf(request).children) {
+    const count = article.split(`href="${child}"`).length - 1;
+    expect(count, `section content links ${child} ${count} times, want once`).toBe(1);
   }
 });
 

@@ -64,3 +64,14 @@ Then("the archived page shows its title and canonical body", async ({ request })
   expect(body).toContain(firstHeadingHTML(legacyFile));
   expect(body).toContain('lang="en"');
 });
+
+// The 500 retry page copies the old error boundary: its heading, its text, and a Try again control, drawn inside the
+// page shell (P6P-04, D28). The status is the server error the scenario names.
+Then("the response shows a retry page with its heading, text, and Try again control", async ({ request }) => {
+  expect(statusOf(request)).toBe(500);
+  const body = bodyOf(request);
+  expect(body).toContain("<h1>Something went wrong</h1>");
+  expect(body).toContain("An error occurred while rendering this content.");
+  expect(body).toContain('<a href="">Try again</a>');
+  expect(body).toContain('data-shell="header"');
+});

@@ -121,6 +121,17 @@ export function nestedLesson(): { canonical: string; collapsed: string } {
   throw new Error("the real corpus holds no nested lesson whose collapsed address is free");
 }
 
+// directChildren lists the visible direct children of a section in its locale: its pages, and the section indexes one
+// folder below it. The section's own index is left out. It mirrors the Go glue's directChildSources.
+function directChildren(sources: TreeSource[], section: TreeSource): TreeSource[] {
+  const dir = path.posix.dirname(section.rel);
+  return sources.filter((candidate) => {
+    if (candidate.locale !== section.locale || candidate.rel === section.rel) return false;
+    if (path.posix.dirname(candidate.rel) === dir && !isIndex(candidate)) return true;
+    return isIndex(candidate) && path.posix.dirname(path.posix.dirname(candidate.rel)) === dir;
+  });
+}
+
 // sectionChildren returns a section with at least two direct children and its child addresses in expected order: by
 // weight, then by title. The order comes from the frontmatter, not from the served page.
 export function sectionChildren(): { section: string; children: string[] } {
@@ -128,17 +139,29 @@ export function sectionChildren(): { section: string; children: string[] } {
   for (const section of sources) {
     const parts = coursePart(section);
     if (section.locale !== "en" || parts?.length !== 3 || parts[1] !== "learning" || !isIndex(section)) continue;
-    const dir = path.posix.dirname(section.rel);
-    const children = sources.filter((candidate) => {
-      if (candidate.locale !== "en" || candidate.rel === section.rel) return false;
-      if (path.posix.dirname(candidate.rel) === dir && !isIndex(candidate)) return true;
-      return isIndex(candidate) && path.posix.dirname(path.posix.dirname(candidate.rel)) === dir;
-    });
+    const children = directChildren(sources, section);
     if (children.length < 2) continue;
     children.sort((a, b) => (a.weight !== b.weight ? a.weight - b.weight : byteOrder(a.title, b.title)));
-    return { section: `/en/${dir}`, children: children.map(address) };
+    return { section: address(section), children: children.map(address) };
   }
   throw new Error("the real corpus holds no section with two direct children");
+}
+
+// linkedSections lists, in source order, every section in any locale whose authored body links each of its direct
+// children, with the children's addresses. The authored body is read raw, as the Go glue reads it. A section is
+// usable only once the section template serves it, which the step checks over HTTP.
+export function linkedSections(): { section: string; children: string[] }[] {
+  const sources = publishedSources();
+  const found: { section: string; children: string[] }[] = [];
+  for (const section of sources) {
+    if (!isIndex(section)) continue;
+    const children = directChildren(sources, section);
+    if (children.length < 2) continue;
+    const raw = readFileSync(path.join(contentRoot, section.locale, section.rel), "utf8");
+    if (!children.every((child) => raw.includes(`(${address(child)})`))) continue;
+    found.push({ section: address(section), children: children.map(address) });
+  }
+  return found;
 }
 
 // corpusRoot is the absolute content root, for the check that no response names it.

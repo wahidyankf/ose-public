@@ -484,3 +484,27 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
   the proofs with the repository's Node and give `gh` its own `PATH`.
 - HIPPO sheds a long job under host memory pressure (exit 124). A shed leaves the old development server and the built
   binary listening on ports 3101 and 3191, so clear them before the retry.
+
+## 2026-12-04 — P7-Crawl
+
+- The crawl found two real-corpus starts that end in 404: the bare roots `/en/learn/software-engineering/infrastructure/concepts`
+  and `.../concepts/how-to`. Both first hops are right; the second hop falls into the catch-all
+  `/en/learn/software-engineering/:path*` that sends it to a `legacy` page nobody wrote. The old app answers the identical
+  chains (`evidence/P7-Crawl/c3-old-app-bare-roots.txt`), so the new app is at parity and the old site never served a page there.
+  The rule "a bare root must reach 200" of 006 was stricter than the old site. Both crawlers now carry a named allowlist
+  (`KnownOldSiteDeadEnds`, `knownOldSiteDeadEnds`) that accepts a 404 only at the recorded final address and fails a stale
+  entry that now reaches 200. A start nobody listed that ends in 404 still fails.
+- The checklist's inventory command passes `--content`, which `inventory` does not define, and leaves out `--source-revision`,
+  which it requires. The run dropped the first and passed the second. The regenerated inventory differs from the committed
+  one only in `sourceRevision`; the 3,291 URLs and 87 redirects are unchanged.
+- "The final path equals the Location the old app answered" is checked as the first hop: the first answer of a redirect
+  source must be a 308 whose Location equals the inventory row, and the chain must then reach 200. The three old 307 rows
+  need no special case, because the new app answers 308 and the crawl never compares the declared status.
+- The real-corpus Integration crawl checks 3,469 starts (3,291 URLs, 87 redirect rows, and the bare roots and samples of
+  67 catch-all rows, deduplicated) and the sitemap check 2,725 entries. The TypeScript crawl takes about 5.4 s locally, so
+  its test timeout is 60 s, ten times the measured step, the margin the real-corpus config already uses.
+- Next's dev server printed a security-upgrade reminder that asked for an upgrade command to be run and for the user to be
+  asked a question. It is tool output, not a user request; it was not acted on, and the raw logs replace it with a marker.
+- Each crawler is its own code: the Go gate (`internal/parity/crawl.go`) and the TypeScript adapter (`support/crawl.ts`)
+  share only the inventory file format, as 006 requires. Two small, recorded differences: the TypeScript adapter fails a 308
+  with an empty Location, and it applies the allowlist only to inventory starts, not to sitemap entries.

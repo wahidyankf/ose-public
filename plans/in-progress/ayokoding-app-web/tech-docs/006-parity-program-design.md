@@ -128,6 +128,12 @@ software architecture, system design, and information security. The owner's rule
 answer, so the new app answers `308` for them. The change is recorded as decision D14 and as a
 scenario; no other rule changes status.
 
+The crawl requests these starts from the committed inventory: every URL, every literal redirect source, and for each
+`:path*` source its bare root plus up to two real sub-paths (inventory URLs under its destination prefix, requested at the
+source). The first answer of a redirect start must be a 308 to the expected Location, and the chain must then reach 200. Two
+bare roots, under `/en/learn/software-engineering/infrastructure/`, end in a 404 in the old app as well; both crawlers name
+them in an allowlist that accepts the 404 only at the recorded final address and fails when the start reaches 200.
+
 `/api/trpc/*` is outside the contract. It answers the ordinary 404, and a scenario pins that so the
 absence is a decision, not an accident.
 

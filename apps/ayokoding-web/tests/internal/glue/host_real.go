@@ -21,6 +21,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
 // RequestedAdapter reports the BDD adapter and e2e binary the environment
@@ -328,4 +330,32 @@ func realContentFS() fs.FS {
 // realRepoFS is the real repository root the entry-page scenarios read the manifests and the content tree from.
 func realRepoFS() fs.FS {
 	return os.DirFS(filepath.Join(realContentDir(), "..", "..", ".."))
+}
+
+// realPreviousSiteInventory reads the committed inventory of the previous site, the file the crawl scenarios walk.
+// The path is resolved from this file the way realSharedFiles resolves the corpus.
+func realPreviousSiteInventory() ([]byte, error) {
+	_, file, _, _ := runtime.Caller(0)
+	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	return os.ReadFile(filepath.Join(appRoot, "..", "ayokoding-web-be-e2e", "fixtures", "www-url-inventory.json"))
+}
+
+// realCrawlFetch answers one GET per address against the running server. It follows no redirect and keeps no state,
+// so the crawl's concurrent workers share nothing but the client.
+func realCrawlFetch(base string) web.ChainFetch {
+	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}}
+	return func(path string) (int, string, error) {
+		request, err := http.NewRequest(http.MethodGet, base+path, nil)
+		if err != nil {
+			return 0, "", fmt.Errorf("bdd: build request %s: %w", path, err)
+		}
+		response, err := client.Do(request)
+		if err != nil {
+			return 0, "", fmt.Errorf("bdd: GET %s: %w", path, err)
+		}
+		_ = response.Body.Close()
+		return response.StatusCode, response.Header.Get("Location"), nil
+	}
 }

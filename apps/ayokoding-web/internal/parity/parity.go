@@ -193,9 +193,9 @@ func runGapReport(args []string, process Host) int {
 	if err != nil {
 		return reportError(process, err)
 	}
-	var inventory Inventory
-	if err := json.Unmarshal(data, &inventory); err != nil {
-		return reportError(process, fmt.Errorf("inventory %s: %w", *inventoryFile, err))
+	inventory, err := ParseInventory(data)
+	if err != nil {
+		return reportError(process, fmt.Errorf("%s: %w", *inventoryFile, err))
 	}
 	results, err := GapReport(inventory, strings.TrimSuffix(*baseURL, "/"), process.Fetch)
 	if err != nil {

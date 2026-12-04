@@ -1,0 +1,7 @@
+P7-Crawl C6: read-only BASE_URL mode proved against a local server
+Server: the built binary started as an owned service on port 3102 with AYOKODING_WEB_SITE_URL=http://localhost:3102 (the origin its sitemap names); stopped afterwards, ports 3101, 3102, and 3191 confirmed free.
+Run: BASE_URL=http://localhost:3102 AYOKODING_WEB_SITE_URL=http://localhost:3102 npm exec nx -- run ayokoding-web-be-e2e:test:e2e (c6-base-url-local.raw.txt).
+Result: only the real-corpus config ran (46 tests passed, including the three crawl scenarios), no [WebServer] line appears, so no server started, and no fixture or unavailable-catalog config ran.
+
+GET-only check of the crawler adapter (source search for any method other than GET):
+apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts:40:    const response = await request.fetch(address, { method: "GET", maxRedirects: 0 });

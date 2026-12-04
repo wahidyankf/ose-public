@@ -1,0 +1,14 @@
+Recipe HTTP-07 Retired RPC interface (P7-Crawl). App: default configuration, real corpus, port 3102, binary built from this branch.
+rtk curl --version: curl 8.7.1 (x86_64-apple-darwin24.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.64.0
+
+$ rtk curl -sS -o /dev/null -w '%{http_code}
+' http://localhost:3102/api/trpc/meta.health
+Expected: 404
+404
+
+$ rtk curl -sS http://localhost:3102/api/trpc/meta.health | grep -ci 'panic\|\.go:\|stack trace'
+Expected: 0
+0
+(grep exit status 1 means no match)
+
+Failure line of the recipe: any other status, or a count above 0, fails the check; both printed values equal the expected values.

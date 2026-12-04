@@ -29,7 +29,8 @@ The home consumes `specs/apps/ayokoding/web/behaviours/`. It owns no corpus.
 
 - `playwright.real-corpus.config.ts` binds the nine HTTP-only files, `not @fixture`.
 - `playwright.fixture.config.ts` binds the same nine files, `@fixture and not @fixture-unavailable`. It runs the parity
-  fixture. Its `http-specs` project runs the request-level `htmx-fragments.spec.ts` over the same fixture, with no browser.
+  fixture. Its `http-specs` project runs the request-level `htmx-fragments.spec.ts` over the same fixture, with no browser,
+  and `crawl.spec.ts`, which runs the crawler against its own local stub server.
 - `playwright.unavailable-catalog.config.ts` binds the same nine files, `@fixture-unavailable`. It starts the launcher with
   `--fixture unavailable-catalog`, so the catalog is down. Its readiness is the listening port, not a 200, because that
   catalog answers 500 by design.
@@ -53,10 +54,13 @@ until it exists.
 ## Read-only `BASE_URL` mode
 
 With `BASE_URL` set, `test:e2e` runs only the real-corpus config, against that address. It starts no server and runs the
-fixture config not at all. The steps issue GET requests only.
+fixture config not at all. The steps issue GET requests only. The crawl steps issue GET requests only, so this read-only
+mode runs them.
 
 ## Layout
 
 - `tests/e2e/steps/*.steps.ts`: one step file per destination feature, plus `common` and `lifecycle`.
 - `tests/e2e/support/`: scenario state keyed by the request context, the HTTP helpers, and the owned-server helper.
   No `Given`/`When`/`Then` calls live there.
+- `tests/e2e/support/crawl.ts`: the crawler adapter (`followChain`, `crawlInventory`, `crawlSitemap`, `parseInventory`).
+  It has no `Given`/`When`/`Then` calls; the url-compatibility steps call it.

@@ -10,7 +10,8 @@ const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/web/behaviours");
 
 // The request-level htmx spec reads the parity fixture's pages over HTTP, so it runs in this config and in no browser.
-const httpSpecFiles = ["htmx-fragments.spec.ts"];
+// The crawler spec runs against its own local stub server, so it runs here once and never in the real-corpus config.
+const httpSpecFiles = ["htmx-fragments.spec.ts", "crawl.spec.ts"];
 
 // The nine HTTP-only feature files (008). A file a later unit creates matches nothing until it exists.
 const httpOnlyFeatures = [

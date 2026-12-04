@@ -1,0 +1,74 @@
+=== RUN   TestCrawlInventoryChecksEveryURLAndReportsNoFailureOnACleanRun
+    crawl_test.go:102: Checked = 0, want 3 (one start per url)
+--- FAIL: TestCrawlInventoryChecksEveryURLAndReportsNoFailureOnACleanRun (0.00s)
+=== RUN   TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop
+    crawl_test.go:129: Checked = 0, want 3 (one url and two literal sources)
+--- FAIL: TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop (0.00s)
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_404_url
+    crawl_test.go:213: Checked = 0, want 1
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_redirect_loop
+    crawl_test.go:213: Checked = 0, want 1
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_sixth_hop
+    crawl_test.go:213: Checked = 0, want 1
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_307_first_hop_on_a_temporary_row
+    crawl_test.go:213: Checked = 0, want 1
+=== RUN   TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_request_error
+    crawl_test.go:213: Checked = 0, want 1
+--- FAIL: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus (0.00s)
+    --- FAIL: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_404_url (0.00s)
+    --- FAIL: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_redirect_loop (0.00s)
+    --- FAIL: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_sixth_hop (0.00s)
+    --- FAIL: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_307_first_hop_on_a_temporary_row (0.00s)
+    --- FAIL: TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus/a_request_error (0.00s)
+=== RUN   TestCrawlInventoryFailsALiteralRedirectWhoseFirstHopDiffers
+    crawl_test.go:248: Failures = [], want exactly one for the differing first hop
+--- FAIL: TestCrawlInventoryFailsALiteralRedirectWhoseFirstHopDiffers (0.00s)
+=== RUN   TestCrawlInventoryRequestsThePatternRootAndTwoSampleSubPathsAndNoMore
+    crawl_test.go:274: Checked = 0, want 7 (four urls, the root, and two samples)
+--- FAIL: TestCrawlInventoryRequestsThePatternRootAndTwoSampleSubPathsAndNoMore (0.00s)
+=== RUN   TestCrawlInventoryFailsAPatternRootWhoseFirstHopDiffers
+    crawl_test.go:297: Failures = [], want exactly the bare root /old to fail
+--- FAIL: TestCrawlInventoryFailsAPatternRootWhoseFirstHopDiffers (0.00s)
+=== RUN   TestCrawlInventoryRequestsOnlyTheBareRootForAPatternWithNoSampleURL
+    crawl_test.go:312: Checked = 0, want 2 (the url and the bare root)
+--- FAIL: TestCrawlInventoryRequestsOnlyTheBareRootForAPatternWithNoSampleURL (0.00s)
+=== RUN   TestCrawlInventoryFailsEachStartOnceAndSortsFailuresByURL
+    crawl_test.go:329: Checked = 0, want 3
+--- FAIL: TestCrawlInventoryFailsEachStartOnceAndSortsFailuresByURL (0.00s)
+=== RUN   TestCrawlInventoryRequestsADuplicateStartOnce
+    crawl_test.go:352: Checked = 0, want 1 for a duplicated start
+--- FAIL: TestCrawlInventoryRequestsADuplicateStartOnce (0.00s)
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_20
+    crawl_test.go:381: Checked = 0, want 24
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_1
+    crawl_test.go:381: Checked = 0, want 24
+=== RUN   TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_0
+    crawl_test.go:381: Checked = 0, want 24
+--- FAIL: TestCrawlInventoryKeepsConcurrencyWithinItsClamp (0.00s)
+    --- FAIL: TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_20 (0.00s)
+    --- FAIL: TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_1 (0.00s)
+    --- FAIL: TestCrawlInventoryKeepsConcurrencyWithinItsClamp/concurrency_0 (0.00s)
+=== RUN   TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach
+    crawl_test.go:417: report = {Checked:0 Failures:[]}, want three checked entries and no failures
+--- FAIL: TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach (0.00s)
+=== RUN   TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt
+    crawl_test.go:437: Failures = [], want exactly the 308 entry
+--- FAIL: TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt (0.00s)
+=== RUN   TestCrawlSitemapFailsAnEntryThatAnswers404
+    crawl_test.go:460: Failures = [], want exactly /en/gone
+--- FAIL: TestCrawlSitemapFailsAnEntryThatAnswers404 (0.00s)
+=== RUN   TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap
+=== RUN   TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/empty
+    crawl_test.go:476: CrawlSitemap on the empty sitemap returned no error
+=== RUN   TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/malformed
+    crawl_test.go:476: CrawlSitemap on the malformed sitemap returned no error
+--- FAIL: TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap (0.00s)
+    --- FAIL: TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/empty (0.00s)
+    --- FAIL: TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap/malformed (0.00s)
+=== RUN   TestParseInventoryDecodesTheCommittedShapeAndRejectsBadJSON
+--- PASS: TestParseInventoryDecodesTheCommittedShapeAndRejectsBadJSON (0.00s)
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity	0.446s
+FAIL

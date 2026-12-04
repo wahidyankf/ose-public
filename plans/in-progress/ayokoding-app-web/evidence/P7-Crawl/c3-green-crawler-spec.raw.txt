@@ -1,0 +1,27 @@
+
+Running 22 tests using 1 worker
+
+  ✓   1 [http-specs] › tests/e2e/crawl.spec.ts:106:5 › parseInventory reads the three fields and rejects a file without them (4ms)
+  ✓   2 [http-specs] › tests/e2e/crawl.spec.ts:115:5 › each address gets one attempt: a 500 and a dropped connection are requested once and reported (13ms)
+  ✓   3 [http-specs] › tests/e2e/crawl.spec.ts:138:5 › a 404 fails the address (1ms)
+  ✓   4 [http-specs] › tests/e2e/crawl.spec.ts:152:5 › a redirect loop fails and no request follows the loop (2ms)
+  ✓   5 [http-specs] › tests/e2e/crawl.spec.ts:171:5 › a chain of six permanent redirects fails and its sixth target is never requested (5ms)
+  ✓   6 [http-specs] › tests/e2e/crawl.spec.ts:185:5 › a temporary 307 first hop from a literal source fails (1ms)
+  ✓   7 [http-specs] › tests/e2e/crawl.spec.ts:203:5 › a literal source whose first hop names another Location fails (1ms)
+  ✓   8 [http-specs] › tests/e2e/crawl.spec.ts:221:5 › a pattern source requests its bare root and two sample sub-paths, and no more (3ms)
+  ✓   9 [http-specs] › tests/e2e/crawl.spec.ts:252:5 › a pattern source with no sample urls requests only its bare root (2ms)
+  ✓  10 [http-specs] › tests/e2e/crawl.spec.ts:276:5 › a clean run over a small inventory passes with the exact checked count (3ms)
+  ✓  11 [http-specs] › tests/e2e/crawl.spec.ts:300:5 › concurrency never exceeds 8 in flight, even when 20 is requested (7ms)
+  ✓  12 [http-specs] › tests/e2e/crawl.spec.ts:316:5 › the sitemap check passes 200 entries, each requested once (31ms)
+  ✓  13 [http-specs] › tests/e2e/crawl.spec.ts:334:5 › the sitemap check fails a 308 entry and a 404 entry, and does not follow the redirect (1ms)
+  ✓  14 [http-specs] › tests/e2e/crawl.spec.ts:365:5 › a known dead end passes when its first hop is correct and its chain ends 404 at the recorded address (1ms)
+  ✓  15 [http-specs] › tests/e2e/crawl.spec.ts:384:5 › a known dead end that ends 404 at another address fails (7ms)
+  ✓  16 [http-specs] › tests/e2e/crawl.spec.ts:403:5 › a known dead end whose first hop is wrong fails even when it ends 404 (1ms)
+  ✓  17 [http-specs] › tests/e2e/crawl.spec.ts:421:5 › a known dead end that now answers 200 fails as a stale entry (1ms)
+  ✓  18 [http-specs] › tests/e2e/crawl.spec.ts:439:5 › a known dead end that ends in a 500 fails (1ms)
+  ✓  19 [http-specs] › tests/e2e/crawl.spec.ts:457:5 › a 404 that is not on the allowlist fails (1ms)
+  ✓  20 [http-specs] › tests/e2e/crawl.spec.ts:476:5 › the allowlist holds the two real known dead ends, each with its recorded final address (0ms)
+  ✓  21 [http-specs] › tests/e2e/crawl.spec.ts:484:5 › an empty sitemap is an error and makes no request (0ms)
+  ✓  22 [http-specs] › tests/e2e/crawl.spec.ts:494:5 › an unparseable sitemap is an error and makes no request (0ms)
+
+  22 passed (1.1s)

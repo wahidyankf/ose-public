@@ -1,0 +1,86 @@
+HIPPO admitting ephemeral child under stable macOS warning pressure with concurrency 1.
+[WebServer] ayokoding-web: serving the real corpus: content <worktree>/apps/ayokoding-www/content, manifests <worktree>/apps/ayokoding-www/src/features/course-paths/manifests
+
+Running 3 tests using 1 worker
+
+  ✘  1 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:22:7 › Old-site URL compatibility over HTTP › Every URL of the previous site still answers @real-corpus (42ms)
+  ✘  2 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:29:7 › Old-site URL compatibility over HTTP › Every sitemap entry of this site answers directly @real-corpus (400ms)
+  ✓  3 [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:35:7 › Old-site URL compatibility over HTTP › The retired RPC interface is not served (348ms)
+
+
+  1) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:22:7 › Old-site URL compatibility over HTTP › Every URL of the previous site still answers @real-corpus › Then each answers 200, or a chain of at most five permanent 308 responses that ends in 200 
+
+    Error: previous-site URLs: no address was checked
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+       at ../../tests/e2e/steps/url-compatibility.steps.ts:53
+
+      51 | // first twenty failures.
+      52 | function expectClean(report: CrawlReport, what: string): void {
+    > 53 |   expect(report.checked, `${what}: no address was checked`).toBeGreaterThan(0);
+         |                                                             ^
+      54 |   const first = report.failures.slice(0, 20).map(describeFailure);
+      55 |   const message = `${what}: ${report.failures.length} failed, first ${first.length}:\n${first.join("\n")}`;
+      56 |   expect(report.failures.length, message).toBe(0);
+        at expectClean (<worktree>/apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts:53:61)
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts:133:3)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:25:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-deaa8-previous-site-still-answers-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-deaa8-previous-site-still-answers-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-deaa8-previous-site-still-answers-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:29:7 › Old-site URL compatibility over HTTP › Every sitemap entry of this site answers directly @real-corpus › Then each answers 200 without a redirect 
+
+    Error: sitemap entries: no address was checked
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+       at ../../tests/e2e/steps/url-compatibility.steps.ts:53
+
+      51 | // first twenty failures.
+      52 | function expectClean(report: CrawlReport, what: string): void {
+    > 53 |   expect(report.checked, `${what}: no address was checked`).toBeGreaterThan(0);
+         |                                                             ^
+      54 |   const first = report.failures.slice(0, 20).map(describeFailure);
+      55 |   const message = `${what}: ${report.failures.length} failed, first ${first.length}:\n${first.join("\n")}`;
+      56 |   expect(report.failures.length, message).toBe(0);
+        at expectClean (<worktree>/apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts:53:61)
+        at Object.<anonymous> (<worktree>/apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts:154:3)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:58:48
+        at BddStepInvoker.runWithAfterStepHooks (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:82:22)
+        at <worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:57:19
+        at BddStepInvoker.invoke (<worktree>/node_modules/playwright-bdd/src/runtime/bddStepInvoker.ts:55:5)
+        at <worktree>/apps/ayokoding-web-be-e2e/.features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:32:5
+
+    Error Context: test-results/specs-apps-ayokoding-web-b-4e3d1--this-site-answers-directly-bdd-http/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/specs-apps-ayokoding-web-b-4e3d1--this-site-answers-directly-bdd-http/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/specs-apps-ayokoding-web-b-4e3d1--this-site-answers-directly-bdd-http/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:22:7 › Old-site URL compatibility over HTTP › Every URL of the previous site still answers @real-corpus 
+    [bdd-http] › .features-gen/be-real-corpus/specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature.spec.js:29:7 › Old-site URL compatibility over HTTP › Every sitemap entry of this site answers directly @real-corpus 
+  1 passed (8.1s)

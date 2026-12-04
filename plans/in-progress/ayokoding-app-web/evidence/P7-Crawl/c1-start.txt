@@ -1,0 +1,25 @@
+P7-Crawl C1 inventory regeneration and diff summary
+
+Old revision: 460b670cec87d42ceac9897f9e13e01eb857f934 (origin/main, the then-current revision of apps/ayokoding-www; no commit landed on main after the last unit).
+Old app: Next dev server started as an owned service on port 3101 (c1-old-app-server.raw.txt), its /sitemap.xml saved to
+old-sitemap.xml (3,279 <loc> entries, the same count as P3-Inventory), then stopped; port 3101 confirmed free.
+The plan's command line passes --content, which the inventory subcommand does not define (flag provided but not defined:
+-content), and omits --source-revision, which it requires. The run dropped --content and passed --source-revision.
+Command (from the repository root):
+  go -C apps/ayokoding-web run ./cmd/parity inventory --sitemap evidence/P7-Crawl/old-sitemap.xml --routes apps/ayokoding-www/src/app \
+    --export apps/ayokoding-web/internal/web/testdata/www-redirects.json --source-revision 460b670cec87d42ceac9897f9e13e01eb857f934 --out evidence/P7-Crawl/www-url-inventory.json
+
+Export: the recorded Node command was rerun into apps/ayokoding-web/internal/web/testdata/www-redirects.json; git reports no
+difference (87 rules). Drift test: ayokoding-web:test:unit passed (c1-drift-unit.raw.txt, unit coverage 100.0 percent of the gated set).
+
+Inventory diff against the committed apps/ayokoding-web-be-e2e/fixtures/www-url-inventory.json (diff output follows):
+2c2
+<   "sourceRevision": "460b670cec87d42ceac9897f9e13e01eb857f934",
+---
+>   "sourceRevision": "a7effa515d429560e64ece0cef9992b80e29fdac",
+
+urls: new 3291 committed 3291 same list: True
+redirects: new 87 committed 87 same list: True
+Sitemap difference against evidence/P3-Inventory/old-sitemap.xml: 3 <lastmod> values only (diff of 12 lines).
+Generator determinism: two runs byte-identical (cmp).
+Result: only sourceRevision differs (a7effa515... to 460b670cec87d42ceac9897f9e13e01eb857f934); the new file is committed to the fixture path.

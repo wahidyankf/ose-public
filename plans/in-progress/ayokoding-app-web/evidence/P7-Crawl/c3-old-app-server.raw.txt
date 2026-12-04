@@ -1,0 +1,30 @@
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3101
+- Network:       http://<lan-address>:3101
+✓ Ready in 321ms
+✓ Running next.config.ts took 187ms
+- Experiments (use with caution):
+  ✓ caseSensitiveRoutes
+  · cpus: 2
+
+[next dev-server upgrade notice removed]
+
+attempt=1
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3101
+- Network:       http://<lan-address>:3101
+✓ Ready in 201ms
+✓ Running next.config.ts took 88ms
+- Experiments (use with caution):
+  ✓ caseSensitiveRoutes
+  · cpus: 2
+
+[next dev-server upgrade notice removed]
+ GET /en/learn/legacy/software-engineering/infrastructure/by-concept 404 in 41s (next.js: 172ms, generate-params: 2.1s, application-code: 38.9s)
+ GET /en/learn/legacy/software-engineering/infrastructure/by-example 404 in 87ms (next.js: 1.9ms, generate-params: 3ms, application-code: 83ms)
+ GET /en/learn/legacy/software-engineering/infrastructure/by-concept 404 in 55ms (next.js: 0.5ms, generate-params: 0.0ms, application-code: 54ms)
+ GET /en/learn/legacy/software-engineering/infrastructure/by-concept 404 in 68ms (next.js: 0.5ms, generate-params: 0.0ms, application-code: 67ms)
+ GET /en/learn/legacy/software-engineering/infrastructure/by-concept 404 in 49ms (next.js: 0.8ms, generate-params: 0.0ms, application-code: 48ms)
+ GET /en/learn/legacy/software-engineering/infrastructure/by-concept 404 in 71ms (next.js: 0.7ms, generate-params: 1.4ms, application-code: 68ms)
+ GET /en/learn/legacy/software-engineering/infrastructure/by-example 404 in 55ms (next.js: 0.4ms, generate-params: 0.0ms, application-code: 55ms)
+

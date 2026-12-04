@@ -9,9 +9,9 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/internal/glue"
 )
 
-// browserProgressFeature is the one browser-progress scenario the integration driver runs: the path landing's progress
-// hooks on the real binary (AYB-064). The rest of the feature is bound by name in the Playwright home, and the feature
-// is excluded from the whole-corpus run by IntegrationCorpus.
+// browserProgressFeature is the browser-progress feature the integration driver runs against a real binary, limited to
+// its @real-corpus scenarios by the Tags option below (AYB-064). The whole-corpus run leaves the feature out
+// (IntegrationCorpus), and the Playwright home binds its scenarios by name too.
 const browserProgressFeature = "../../../../specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature"
 
 // registerPathProgressSteps binds the path landing progress steps to the integration world.
@@ -25,7 +25,11 @@ func registerPathProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^each phase line reads "Not started", "In progress", or "Done" from its completed courses$`, world.StepEachPhaseLineReadsStatusIconMeter)
 }
 
-// TestBrowserProgressPathLanding runs the @real-corpus scenario of the browser progress feature against a real binary.
+// TestBrowserProgressPathLanding runs the @real-corpus scenarios of the browser progress feature against a real binary.
+// The path landing scenario's by-name reference sits in the Playwright home.
+//
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: An extension summary counts the courses the reader has finished
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A phase line reads its status word, icon, and meter from its count
 func TestBrowserProgressPathLanding(t *testing.T) {
 	binary, err := glue.BuildBinary(t)
 	if err != nil {

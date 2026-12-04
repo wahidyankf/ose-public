@@ -38,6 +38,12 @@ A harness may require trust before it runs a project hook, and may read its agen
 adapter first appears in the next session. No live harness session has proved a session-start binding;
 [Platform Bindings](../../../../docs/reference/platform-bindings.md#adapter-generation-at-session-start) lists them.
 
+## Revisions Without the Script
+
+A Git hook can run on a revision made before the script existed, as when a worktree is added for an older revision. Each
+Git hook runs the script only when the file exists, and otherwise succeeds with no output. Adopted by explicit copy from
+the shared catalog (commit `1dbfd44`).
+
 ## Rebasing Pulls
 
 A `git pull --rebase` with no local commit fast-forwards and runs `post-merge`. With diverged commits it checks out the
@@ -47,5 +53,5 @@ afterwards when a replayed commit changes an agent or its profile.
 ## Enforcement
 
 `scripts/generate-local-adapters.test.sh` drives the script with stub programs through each refusal and every declared
-binding, in the `machine-local-tooling` gate. Whether an installed harness runs its hook is unenforced by decision: only
-a live session shows it.
+binding, and adds a real worktree of a revision without the script, in the `machine-local-tooling` gate. Whether an
+installed harness runs its hook is unenforced by decision: only a live session shows it.

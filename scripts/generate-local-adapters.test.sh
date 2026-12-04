@@ -293,6 +293,50 @@ if (JSON.stringify(filter) !== JSON.stringify({ types: ["session.created"] })) t
 		fail "OpenCode load and session creation do not generate: $(grep -m1 Error "$work/opencode.log")"
 fi
 
+# core.hooksPath is relative, so a checkout with active hooks runs its own post-checkout hook inside a new worktree.
+# These cases use a real `git worktree add` with the repository's own hooks and generator, over stub tools.
+primary="$work/primary"
+mkdir -p "$primary/.husky/_" "$primary/scripts"
+git init -q "$primary"
+git -C "$primary" config core.hooksPath .husky/_
+for name in post-checkout post-merge; do
+	# Husky's wrapper runs the hook file beside its own directory. The stand-in expands its own variables.
+	# shellcheck disable=SC2016
+	printf '#!/usr/bin/env sh\nexec sh -e "$(dirname "$(dirname "$0")")/%s" "$@"\n' "$name" >"$primary/.husky/_/$name"
+	chmod +x "$primary/.husky/_/$name"
+	cp "$repo/.husky/$name" "$primary/.husky/$name"
+done
+commit_fixture() {
+	git -C "$primary" -c user.name=fixture -c user.email=fixture@example.invalid -c core.hooksPath=/dev/null \
+		commit -q -m "$1"
+}
+# The first commit stands for a revision made before this repository had the generator.
+printf 'synthetic\n' >"$primary/note"
+git -C "$primary" add note
+commit_fixture older
+older=$(git -C "$primary" rev-parse HEAD)
+cp "$real_script" "$primary/scripts/"
+cp "$root/rhino" "$root/hippo" "$primary/"
+git -C "$primary" add scripts rhino hippo .husky/post-checkout .husky/post-merge
+commit_fixture current
+current=$(git -C "$primary" rev-parse HEAD)
+
+: >"$STUB_LOG"
+git -C "$primary" worktree add -q --detach "$work/plain" "$current" >/dev/null 2>&1 || fail 'worktree add failed'
+grep -Fxq -- "cwd $work/plain" "$STUB_LOG" || fail 'a new worktree does not generate: the fixture runs no hook'
+grep -Fxq -- "$boundary" "$STUB_LOG" || fail 'a new worktree generates outside a HIPPO boundary'
+
+# A revision without the generator must still check out, silently.
+: >"$STUB_LOG"
+status=0
+git -C "$primary" worktree add -q --detach "$work/older" "$older" >"$work/older.log" 2>&1 || status=$?
+[[ $status == 0 ]] || fail "worktree add of an older revision: exit $status, want 0"
+[[ ! -s "$work/older.log" ]] || fail 'worktree add of an older revision: the hook is not silent'
+status=0
+(cd "$work/older" && sh -e "$primary/.husky/_/post-merge" 0) >"$work/older.log" 2>&1 || status=$?
+[[ $status == 0 ]] || fail "post-merge without the generator: exit $status, want 0"
+[[ ! -s "$work/older.log" ]] || fail 'post-merge without the generator: the hook is not silent'
+
 if ((failures > 0)); then
 	printf 'generate-local-adapters: %s failure(s)\n' "$failures" >&2
 	exit 1

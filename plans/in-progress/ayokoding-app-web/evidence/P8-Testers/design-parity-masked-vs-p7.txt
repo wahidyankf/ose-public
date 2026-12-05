@@ -1,0 +1,91 @@
+rows 232 232
+AI benchmark en /en/tools/ai-benchmark 375 light | ratio -0.012 (0.138->0.126)
+AI benchmark en /en/tools/ai-benchmark 768 dark | ratio -0.010 (0.099->0.089)
+AI benchmark en /en/tools/ai-benchmark 768 light | ratio -0.011 (0.101->0.091)
+AI benchmark id /id/tools/ai-benchmark 375 light | ratio -0.012 (0.141->0.129)
+AI benchmark id /id/tools/ai-benchmark 768 dark | ratio -0.010 (0.100->0.090)
+AI benchmark id /id/tools/ai-benchmark 768 light | ratio -0.010 (0.103->0.092)
+Learn home en /en/learn 1280 dark | height same -> 1280x2327 and 1280x2329 (+0.09%)
+Learn home en /en/learn 1280 light | height same -> 1280x2327 and 1280x2329 (+0.09%)
+Learn home en /en/learn 375 dark | height 375x3657 and 375x3639 -> 375x3657 and 375x3641 (-0.44%)
+Learn home en /en/learn 375 light | height 375x3657 and 375x3639 -> 375x3657 and 375x3641 (-0.44%)
+Learn home en /en/learn 768 dark | height 768x3111 and 768x3112 -> 768x3111 and 768x3114 (+0.10%)
+Learn home en /en/learn 768 light | height 768x3111 and 768x3112 -> 768x3111 and 768x3114 (+0.10%)
+calculator en /en/tools/cost-of-living-calculator 1280 dark | ratio -0.022 (0.173->0.152); height 1280x2110 and 1280x2123 -> 1280x2110 and 1280x2121 (+0.52%)
+calculator en /en/tools/cost-of-living-calculator 1280 light | ratio -0.034 (0.186->0.153); height 1280x2110 and 1280x2123 -> 1280x2110 and 1280x2121 (+0.52%)
+calculator en /en/tools/cost-of-living-calculator 375 dark | ratio -0.083 (0.242->0.158)
+calculator en /en/tools/cost-of-living-calculator 375 light | ratio -0.095 (0.272->0.177)
+calculator en /en/tools/cost-of-living-calculator 768 dark | ratio -0.053 (0.138->0.085); height 768x2206 and 768x2209 -> 768x2206 and 768x2207 (+0.05%)
+calculator en /en/tools/cost-of-living-calculator 768 light | ratio -0.073 (0.159->0.086); height 768x2206 and 768x2209 -> 768x2206 and 768x2207 (+0.05%)
+calculator id /id/tools/cost-of-living-calculator 1280 dark | ratio -0.021 (0.176->0.156); height 1280x2110 and 1280x2123 -> 1280x2110 and 1280x2121 (+0.52%)
+calculator id /id/tools/cost-of-living-calculator 1280 light | ratio -0.031 (0.188->0.157); height 1280x2110 and 1280x2123 -> 1280x2110 and 1280x2121 (+0.52%)
+calculator id /id/tools/cost-of-living-calculator 375 dark | ratio -0.084 (0.249->0.165)
+calculator id /id/tools/cost-of-living-calculator 375 light | ratio -0.095 (0.278->0.183)
+calculator id /id/tools/cost-of-living-calculator 768 dark | ratio -0.055 (0.148->0.094); height 768x2150 and 768x2153 -> 768x2150 and 768x2151 (+0.05%)
+calculator id /id/tools/cost-of-living-calculator 768 light | ratio -0.072 (0.167->0.095); height 768x2150 and 768x2153 -> 768x2150 and 768x2151 (+0.05%)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 1280 dark | ratio -0.049 (0.089->0.040); height 1280x949 and 1280x953 -> 1280x949 and 1280x951 (+0.21%)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 1280 light | ratio -0.073 (0.114->0.041); height 1280x949 and 1280x953 -> 1280x949 and 1280x951 (+0.21%)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 375 dark | ratio -0.044 (0.123->0.079)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 375 light | ratio -0.113 (0.200->0.087)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 768 dark | ratio -0.049 (0.095->0.046); height 768x1040 and 768x1043 -> 768x1040 and 768x1041 (+0.10%)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 768 light | ratio -0.085 (0.133->0.048); height 768x1040 and 768x1043 -> 768x1040 and 768x1041 (+0.10%)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 1280 dark | ratio -0.048 (0.090->0.042); height 1280x949 and 1280x953 -> 1280x949 and 1280x951 (+0.21%)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 1280 light | ratio -0.071 (0.115->0.044); height 1280x949 and 1280x953 -> 1280x949 and 1280x951 (+0.21%)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 375 dark | ratio -0.047 (0.135->0.088)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 375 light | ratio -0.116 (0.214->0.097)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 768 dark | ratio -0.048 (0.097->0.048); height 768x1040 and 768x1043 -> 768x1040 and 768x1041 (+0.10%)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 768 light | ratio -0.083 (0.134->0.051); height 768x1040 and 768x1043 -> 768x1040 and 768x1041 (+0.10%)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 dark | ratio -0.032 (0.170->0.138); height 1280x19870 and 1280x19861 -> 1280x19870 and 1280x19859 (-0.06%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 light | ratio -0.034 (0.172->0.139); height 1280x19870 and 1280x19861 -> 1280x19870 and 1280x19859 (-0.06%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 375 dark | ratio -0.211 (0.267->0.056); struct landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 35) -> landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 34)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 375 light | ratio -0.213 (0.294->0.081); struct landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 35) -> landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 34)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 768 dark | ratio -0.035 (0.165->0.130); height 768x20034 and 768x20025 -> 768x20034 and 768x20023 (-0.05%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 768 light | ratio -0.038 (0.169->0.131); height 768x20034 and 768x20025 -> 768x20034 and 768x20023 (-0.05%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 dark | height 1280x19890 and 1280x19861 -> 1280x19890 and 1280x19859 (-0.16%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 light | height 1280x19890 and 1280x19861 -> 1280x19890 and 1280x19859 (-0.16%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 375 dark | ratio -0.212 (0.276->0.065); struct landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 35) -> landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 34)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 375 light | ratio -0.214 (0.304->0.090); struct landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 35) -> landmarks differ (old 6 entries, new 6); focus differ (old 35 entries, new 34)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 768 dark | ratio -0.035 (0.167->0.132); height 768x19978 and 768x19969 -> 768x19978 and 768x19967 (-0.06%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 768 light | ratio -0.038 (0.170->0.132); height 768x19978 and 768x19969 -> 768x19978 and 768x19967 (-0.06%); struct landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 36) -> landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 dark | ratio -0.020 (0.161->0.141); height 1280x2134 and 1280x2137 -> 1280x2134 and 1280x2135 (+0.05%)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 light | ratio -0.031 (0.172->0.141); height 1280x2134 and 1280x2137 -> 1280x2134 and 1280x2135 (+0.05%)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 375 dark | ratio -0.047 (0.342->0.295); height 375x10021 and 375x10006 -> 375x10021 and 375x10008 (-0.13%); struct landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) -> landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 61)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 375 light | ratio -0.061 (0.394->0.333); height 375x10021 and 375x10006 -> 375x10021 and 375x10008 (-0.13%); struct landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) -> landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 61)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 768 dark | ratio -0.018 (0.170->0.152); height 768x2282 and 768x2280 -> 768x2282 and 768x2278 (-0.18%)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 768 light | ratio -0.035 (0.188->0.153); height 768x2282 and 768x2280 -> 768x2282 and 768x2278 (-0.18%)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 dark | ratio -0.019 (0.158->0.139); height 1280x2134 and 1280x2137 -> 1280x2134 and 1280x2135 (+0.05%)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 light | ratio -0.029 (0.168->0.139); height 1280x2134 and 1280x2137 -> 1280x2134 and 1280x2135 (+0.05%)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 375 dark | ratio -0.046 (0.348->0.302); height 375x10569 and 375x10554 -> 375x10569 and 375x10556 (-0.12%); struct landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) -> landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 61)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 375 light | ratio -0.059 (0.403->0.343); height 375x10569 and 375x10554 -> 375x10569 and 375x10556 (-0.12%); struct landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 62) -> landmarks differ (old 6 entries, new 6); focus differ (old 63 entries, new 61)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 768 dark | ratio -0.018 (0.177->0.159); height 768x2226 and 768x2224 -> 768x2226 and 768x2222 (-0.18%)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 768 light | ratio -0.033 (0.193->0.160); height 768x2226 and 768x2224 -> 768x2226 and 768x2222 (-0.18%)
+course landing en /en/learn/courses/accounting-foundations 1280 dark | ratio +0.127 (0.089->0.216); height 1280x1498 and 1280x1585 -> 1280x1498 and 1280x1849 (+23.43%); OVER1%
+course landing en /en/learn/courses/accounting-foundations 1280 light | ratio +0.127 (0.089->0.216); height 1280x1498 and 1280x1585 -> 1280x1498 and 1280x1849 (+23.43%); OVER1%
+course landing en /en/learn/courses/accounting-foundations 768 dark | ratio +0.158 (0.112->0.270); height 768x1498 and 768x1585 -> 768x1498 and 768x1941 (+29.57%); OVER1%
+course landing en /en/learn/courses/accounting-foundations 768 light | ratio +0.158 (0.112->0.270); height 768x1498 and 768x1585 -> 768x1498 and 768x1941 (+29.57%); OVER1%
+landing en /en 1280 dark | ratio -0.019 (0.068->0.050)
+landing en /en 1280 light | ratio -0.019 (0.077->0.058)
+landing en /en 375 dark | ratio -0.019 (0.115->0.096)
+landing en /en 375 light | ratio -0.019 (0.135->0.116)
+landing id /id 1280 dark | ratio -0.018 (0.068->0.050)
+landing id /id 1280 light | ratio -0.018 (0.078->0.060)
+landing id /id 375 dark | ratio -0.018 (0.122->0.105)
+landing id /id 375 light | ratio -0.018 (0.154->0.137)
+lesson en /en/learn/courses/accounting-foundations/drilling/overview 1280 dark | ratio +0.124 (0.090->0.214); height 1280x1530 and 1280x1617 -> 1280x1530 and 1280x1881 (+22.94%); OVER1%
+lesson en /en/learn/courses/accounting-foundations/drilling/overview 1280 light | ratio +0.124 (0.090->0.214); height 1280x1530 and 1280x1617 -> 1280x1530 and 1280x1881 (+22.94%); OVER1%
+lesson en /en/learn/courses/accounting-foundations/drilling/overview 768 dark | ratio +0.154 (0.113->0.267); height 768x1530 and 768x1617 -> 768x1530 and 768x1973 (+28.95%); OVER1%
+lesson en /en/learn/courses/accounting-foundations/drilling/overview 768 light | ratio +0.154 (0.113->0.267); height 768x1530 and 768x1617 -> 768x1530 and 768x1973 (+28.95%); OVER1%
+search dialog empty en /en 768 dark | ratio +0.012 (0.025->0.037)
+search dialog empty en /en 768 light | ratio +0.012 (0.026->0.038)
+search dialog empty id /id 768 dark | ratio +0.012 (0.025->0.037)
+search dialog empty id /id 768 light | ratio +0.012 (0.026->0.038)
+search dialog results id /id 1280 dark | OVER1%
+search dialog results id /id 1280 light | OVER1%
+search dialog results id /id 375 dark | OVER1%
+search dialog results id /id 375 light | OVER1%
+search dialog results id /id 768 dark | OVER1%
+search dialog results id /id 768 light | OVER1%
+section index en /en/learn/courses/accounting-foundations/drilling 1280 dark | ratio +0.125 (0.085->0.210); height 1280x1530 and 1280x1617 -> 1280x1530 and 1280x1881 (+22.94%); OVER1%
+section index en /en/learn/courses/accounting-foundations/drilling 1280 light | ratio +0.125 (0.085->0.210); height 1280x1530 and 1280x1617 -> 1280x1530 and 1280x1881 (+22.94%); OVER1%
+section index en /en/learn/courses/accounting-foundations/drilling 768 dark | ratio +0.156 (0.105->0.261); height 768x1530 and 768x1617 -> 768x1530 and 768x1973 (+28.95%); OVER1%
+section index en /en/learn/courses/accounting-foundations/drilling 768 light | ratio +0.156 (0.105->0.261); height 768x1530 and 768x1617 -> 768x1530 and 768x1973 (+28.95%); OVER1%

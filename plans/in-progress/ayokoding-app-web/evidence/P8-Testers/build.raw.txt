@@ -1,0 +1,48 @@
+
+ NX   Running target build for project ayokoding-web and 1 task it depends on:
+
+
+
+> nx run ayokoding-web:"build:assets"
+
+> mkdir -p internal/tools/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/tools/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/mobile-nav-width.js && ../../node_modules/.bin/esbuild assets/js/search-dialog.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/search-dialog.js && ../../node_modules/.bin/esbuild assets/js/swap-focus.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/swap-focus.js && ../../node_modules/.bin/esbuild assets/js/shell.ts --bundle --minify --format=iife --outfile=internal/web/assets/dist/shell.js
+
+
+  internal/web/assets/dist/progress.js  16.4kb
+
+⚡ Done in 3ms
+
+  internal/web/assets/dist/copy.js  498b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/last-updated.js  356b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/mobile-nav-width.js  653b 
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/search-dialog.js  2.2kb
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/swap-focus.js  1.7kb
+
+⚡ Done in 1ms
+
+  internal/web/assets/dist/shell.js  3.9kb
+
+⚡ Done in 1ms
+
+> nx run ayokoding-web:build
+
+> go build -trimpath -o dist/ayokoding-web ./cmd/ayokoding-web
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-web and 1 task it depends on
+
+

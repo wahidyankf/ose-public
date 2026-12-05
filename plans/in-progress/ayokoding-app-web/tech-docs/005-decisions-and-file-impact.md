@@ -200,6 +200,23 @@ rollback sections of C6 in its body, and each is reverted by reverting its squas
 is `evidence/P6-Fix-<unit>/c6-post-merge.txt`, which names the three pull requests. The bars, rows, and owner decisions
 (D26 to D46) are unchanged; only the delivery shape differs from the checklist.
 
+**D48 — An Indonesian course with no Indonesian page answers 404 (coordinator decision, 2026-12-05; reversible).** The old app
+answers `404` for `/id/learn/courses/<course>`, `/id/learn`, and `/id/learn/courses`, and `prd.md` does not promise Indonesian
+counterparts for English-only courses. The new app answers the localized `404` for an Indonesian course landing whose course has
+no published page in the locale, and the Indonesian sitemap omits it. The Indonesian Learn home, catalog, and paths stay `200`
+(the shell's Courses link, AYB-044, and the old spec AYW-156 rely on them); suggestion S-01 asks the owner whether they should
+also answer `404`. Reversal: remove the locale check in the course handler and the sitemap filter.
+
+**D49 — Code blocks use goldmark syntax highlighting (coordinator decision, 2026-12-05).** The plan's own text (`002`) specifies
+goldmark's highlighting extension with a bundled language set and the accessible light and dark palette, and the old pages
+colour tokens. The extension is wired with class-based output and a stylesheet palette; an unknown language still renders
+escaped, readable code with working copy.
+
+**D50 — The sidebar never overlaps the footer (coordinator decision, 2026-12-05; refines D44 and D46a).** The tree keeps
+extending the document as D44 requires, but the footer always sits below it; the old overflow past the footer is not copied
+(owner, 2026-12-01, P6C-01 and P6C-02). A pixel row that changes is recorded in `design-parity-exceptions.md` with this
+decision cited.
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

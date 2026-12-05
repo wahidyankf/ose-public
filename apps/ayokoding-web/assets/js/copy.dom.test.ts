@@ -42,6 +42,21 @@ describe("copy control for fenced code", () => {
     expect(writeText).toHaveBeenCalledWith("package main // source\n\nfunc main() {}\n");
   });
 
+  // AYB-088: a highlighted block holds token spans; the copy payload is the plain source text, never the span markup.
+  it("copies the plain source text of a highlighted block, not its token spans", async () => {
+    document.body.innerHTML = `<div data-code-block>
+<div data-code-language-label>go</div>
+<pre data-language="go"><code class="language-go"><span class="tok-kn">package</span><span class="tok-w"> </span><span class="tok-nx">main</span>
+<span class="tok-w">
+</span><span class="tok-kd">func</span><span class="tok-w"> </span><span class="tok-nf">main</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-p">{}</span>
+</code></pre>
+<button type="button" data-copy="true" data-copy-label="Copy" data-copied-label="Copied" data-failed-label="Copy failed">Copy</button>
+</div>`;
+    button().click();
+    await vi.runAllTicks();
+    expect(writeText).toHaveBeenCalledWith("package main\n\nfunc main() {}\n");
+  });
+
   it("shows the copied label after a successful copy", async () => {
     button().click();
     await vi.runAllTicks();

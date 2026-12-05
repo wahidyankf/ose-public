@@ -3,6 +3,7 @@ package content
 import (
 	"regexp"
 	"strings"
+	"sync"
 
 	"github.com/microcosm-cc/bluemonday"
 	"github.com/yuin/goldmark"
@@ -28,12 +29,20 @@ type RenderedBody struct {
 	TOC  []Heading
 }
 
-// RenderPage runs the real page pipeline over one Markdown body: the Hugo shortcodes become component markup
-// first, then the GFM Markdown is converted and sanitized. The loader and the served lesson both use it.
+// RenderPage runs the real page pipeline over one Markdown body, with the bundled languages highlighted: the Hugo
+// shortcodes become component markup first, then the GFM Markdown is converted and sanitized.
 func RenderPage(source string, context RenderContext) RenderedBody {
+	return renderBody(source, context, true)
+}
+
+// renderBody runs the page pipeline over one body. highlight selects token spans for the bundled languages; without
+// it every code block is escaped plain text. The text is the same either way, so the loader renders plain bodies and
+// the reader's highlighted body is rendered from the same source on first use.
+func renderBody(source string, context RenderContext, highlight bool) RenderedBody {
 	links := &LinkContext{Locale: context.Locale, Slug: context.Slug, IsSection: context.IsSection}
 	var toc []Heading
 	converter := newConverter(
+		highlight,
 		util.Prioritized(linkRewriter{context: links}, 100),
 		util.Prioritized(outlineBuilder{toc: &toc}, 200),
 	)
@@ -95,9 +104,10 @@ func headingText(heading *ast.Heading, source []byte) string {
 }
 
 // newConverter builds the GFM converter with the fenced-code and raw-block renderers, plus any AST transformers.
-func newConverter(transformers ...util.PrioritizedValue) goldmark.Markdown {
+// highlight selects whether fenced code gets token spans.
+func newConverter(highlight bool, transformers ...util.PrioritizedValue) goldmark.Markdown {
 	return goldmark.New(
-		goldmark.WithExtensions(extension.GFM, codeBlockExtension{}, rawHTMLExtension{}, mathExtension{}),
+		goldmark.WithExtensions(extension.GFM, codeBlockExtension{highlight: highlight}, rawHTMLExtension{}, mathExtension{}),
 		goldmark.WithParserOptions(parser.WithASTTransformers(transformers...)),
 	)
 }
@@ -117,10 +127,18 @@ func (rewriter linkRewriter) Transform(document *ast.Document, _ text.Reader, _ 
 	})
 }
 
-// pagePolicy is the fenced-code policy plus the shortcode component markers that TransformShortcodes emits.
-// Each value is constrained so authored Markdown cannot inject markup.
+// sharedPagePolicy is the page policy, built once for the same reason as sharedCodeBlockPolicy.
+var sharedPagePolicy = sync.OnceValue(newPagePolicy)
+
+// pagePolicy returns the shared page policy. A built policy is only read by Sanitize, so readers share it.
 func pagePolicy() *bluemonday.Policy {
-	policy := codeBlockPolicy()
+	return sharedPagePolicy()
+}
+
+// newPagePolicy is the fenced-code policy plus the shortcode component markers that TransformShortcodes emits.
+// Each value is constrained so authored Markdown cannot inject markup.
+func newPagePolicy() *bluemonday.Policy {
+	policy := newCodeBlockPolicy()
 	empty := regexp.MustCompile(`^$`)
 	policy.AllowAttrs("data-callout").Matching(regexp.MustCompile(`^(warning|info|tip)$`)).OnElements("div")
 	policy.AllowAttrs("data-tabs").Matching(regexp.MustCompile(`^[^<>"']{1,200}$`)).OnElements("div")

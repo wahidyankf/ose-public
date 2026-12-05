@@ -296,6 +296,48 @@ Then("the code block shows its language label and readable highlighting", async 
   expect(bodyOf(page)).toContain("data-copy");
 });
 
+// AYB-088: the Go block's keywords and strings are token spans of the highlighter's class family.
+Then("the code block's keywords and strings are wrapped in token spans", async ({ page }) => {
+  const classes = await page
+    .locator('pre[data-language="go"] span')
+    .evaluateAll((spans) => spans.map((span) => span.className));
+  expect(
+    classes.some((name) => name.startsWith("tok-k")),
+    "no keyword token span",
+  ).toBe(true);
+  expect(
+    classes.some((name) => name.startsWith("tok-s")),
+    "no string token span",
+  ).toBe(true);
+});
+
+Then("the code block keeps its line structure and its copy control", async ({ page }) => {
+  const block = page.locator('[data-code-block]:has(pre[data-language="go"])').first();
+  const lines = await block.locator("pre").evaluate((pre) => (pre.textContent ?? "").split("\n").length);
+  expect(lines).toBeGreaterThan(1);
+  await expect(block.locator("button[data-copy]")).toHaveText("Copy");
+});
+
+// AYB-089: a real lesson whose fence is Cypher, a language outside the bundled set.
+Given("a lesson contains a fenced block in a language outside the bundled set", async ({ page }) => {
+  const route = learningPageWhere((text) => fenceLanguages(text).includes("cypher"), "a Cypher fence").route;
+  stateFor(page).lessonRoute = route;
+  await gotoPage(page, route);
+});
+
+Then("the code block shows its source as escaped plain text without token spans", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  const block = page.locator('[data-code-block]:has(pre[data-language="cypher"])').first();
+  await expect(block).toBeVisible();
+  expect(await block.locator("pre span").count()).toBe(0);
+});
+
+Then("the code block keeps its language label and its copy control", async ({ page }) => {
+  const block = page.locator('[data-code-block]:has(pre[data-language="cypher"])').first();
+  await expect(block.locator("[data-code-language-label]")).toHaveText("cypher");
+  await expect(block.locator("button[data-copy]")).toHaveText("Copy");
+});
+
 // Math and diagram witnesses: a served learn page whose prose holds the notation outside code, or a Mermaid fence.
 const notationWitnesses: Record<string, (text: string) => boolean> = {
   // A TeX span holds a named math macro (\frac, \beta) between its dollar signs. The allowlist keeps shell escapes such as

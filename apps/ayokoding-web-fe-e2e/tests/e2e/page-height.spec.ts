@@ -46,23 +46,29 @@ for (const width of [768, 1280]) {
     ["lesson", lesson],
     ["section", section],
   ] as const) {
-    test(`the ${name} sidebar tree extends the document to its last item at ${width}px`, async ({ page }) => {
+    test(`the ${name} sidebar tree extends the document and sits above the footer at ${width}px`, async ({ page }) => {
       await openAt(page, route, width);
       const rail = page.locator("main aside").first();
       const railStyle = await rail.evaluate((el) => {
         const style = window.getComputedStyle(el);
         return { position: style.position, height: el.getBoundingClientRect().height, top: style.top };
       });
-      // The old rail's rule is h-[calc(100vh-4rem)] and sticky top-16: the viewport less the 4rem header, pinned below it.
+      // The rail is sticky at top-16 and at least the old h-[calc(100vh-4rem)] height (736 px at 800 px). A tree taller
+      // than that grows the rail, so the tree is in flow and never paints over the footer (D50, refining D44).
       expect(railStyle.position).toBe("sticky");
-      expect(railStyle.height).toBe(736);
+      expect(railStyle.height).toBeGreaterThanOrEqual(736);
       expect(railStyle.top).toBe("64px");
-      const treeBottom = await page.evaluate(() => {
+      const geometry = await page.evaluate(() => {
         const items = Array.from(document.querySelectorAll("[data-sidebar-nav] li"));
-        return Math.max(...items.map((item) => item.getBoundingClientRect().bottom + window.scrollY));
+        const footer = document.querySelector<HTMLElement>('[data-shell="footer"]');
+        return {
+          treeBottom: Math.max(...items.map((item) => item.getBoundingClientRect().bottom + window.scrollY)),
+          footerTop: (footer?.getBoundingClientRect().top ?? 0) + window.scrollY,
+          scrollHeight: document.documentElement.scrollHeight,
+        };
       });
-      const scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-      expect(Math.abs(scrollHeight - treeBottom)).toBeLessThanOrEqual(1);
+      expect(geometry.scrollHeight).toBeGreaterThanOrEqual(geometry.treeBottom);
+      expect(geometry.footerTop).toBeGreaterThanOrEqual(geometry.treeBottom);
     });
   }
 }

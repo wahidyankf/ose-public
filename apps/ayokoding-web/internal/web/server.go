@@ -420,11 +420,12 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	canonical := "/" + locale + "/" + target
 	if node.IsSection {
 		page := s.baseShell(locale, node.Title, node.Description, canonical)
+		bodyHTML := s.deps.Content.DisplayHTML(node)
 		data := map[string]any{
 			"Shell":    page,
 			"Title":    node.Title,
-			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
-			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), node.BodyHTML),
+			"BodyHTML": template.HTML(bodyHTML), // sanitized by the page pipeline
+			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), bodyHTML),
 			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
@@ -444,7 +445,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Shell":       page,
 		"Page":        node,
 		"Kind":        node.Kind,
-		"BodyHTML":    template.HTML(node.BodyHTML), // sanitized by the page pipeline
+		"BodyHTML":    template.HTML(s.deps.Content.DisplayHTML(node)), // sanitized by the page pipeline
 		"PathID":      pathID,
 		"PathActive":  pathActive,
 		"TOC":         node.TOC,
@@ -635,7 +636,7 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Header":        s.courseHeaderFor(locale, course, s.courseStartPath(locale, courseID), pathID, pathActive),
 		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
-		"Body":          template.HTML(node.BodyHTML),
+		"Body":          template.HTML(s.deps.Content.DisplayHTML(node)),
 	}
 	data["CountLabel"] = progressCountLabel(countPattern, len(lessons))
 	data["Keys"] = pageKeysOf(lessons)
@@ -738,7 +739,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		body := template.HTML("") // sanitized by the page pipeline
 		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+id)
 		if found {
-			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
+			body = template.HTML(s.deps.Content.DisplayHTML(node)) // sanitized by the page pipeline
 		} else {
 			node = content.Page{Path: "learn/paths/" + id, Slug: id[strings.LastIndex(id, "/")+1:]}
 		}

@@ -2,6 +2,7 @@ package content
 
 import (
 	"fmt"
+	"io/fs"
 	"sort"
 	"strings"
 	"time"
@@ -36,6 +37,9 @@ type Page struct {
 	SectionTitle string
 	// IsSection marks a section (_index.md) source; sections list their children instead of rendering a lesson.
 	IsSection bool
+	// source names the markdown source a loaded page renders from, which DisplayHTML highlights on first read; a seeded
+	// page has none.
+	source sourceRef
 }
 
 // FakeStore is the content double and the tree of every authored source. The loader tracks consumed sources so
@@ -45,6 +49,13 @@ type FakeStore struct {
 	diagnostic []string
 	showDrafts bool
 	consumed   map[string]bool
+	// rendered holds the plain bodies the concurrent pre-pass rendered, by source path; the loader releases it once
+	// every locale is loaded.
+	rendered map[string]RenderedBody
+	// source reads the corpus again when a reader opens a page, so its code blocks can be highlighted then.
+	source fs.FS
+	// highlights keeps the highlighted bodies readers recently opened, within highlightLimit.
+	highlights *highlightCache
 }
 
 // NewFakeStore seeds the in-memory double. A seeded page without a Path takes the path its course, kind, and slug imply.
@@ -54,7 +65,12 @@ func NewFakeStore(pages []Page) *FakeStore {
 			pages[index].Path = routePath(pages[index])
 		}
 	}
-	return &FakeStore{pages: pages, consumed: map[string]bool{}}
+	return &FakeStore{
+		pages:      pages,
+		consumed:   map[string]bool{},
+		rendered:   map[string]RenderedBody{},
+		highlights: newHighlightCache(),
+	}
 }
 
 // routePath derives the canonical path of a seeded page from its course, kind, and slug.
@@ -142,7 +158,7 @@ func ParseFrontmatter(front string) (map[string]any, error) {
 // RenderMarkdown converts GFM Markdown to HTML. P2 fills shortcodes, TOC,
 // and link rules; the base pipeline is real.
 func RenderMarkdown(source string) string {
-	converter := newConverter()
+	converter := newConverter(true)
 	var output strings.Builder
 	// Every node renderer writes to the in-memory builder and returns no error, so Convert cannot fail here.
 	_ = converter.Convert([]byte(source), &output)
@@ -156,11 +172,13 @@ func SanitizeHTML(html string) string {
 }
 
 // codeBlockExtension installs codeBlockRenderer on the Markdown converter.
-type codeBlockExtension struct{}
+type codeBlockExtension struct {
+	highlight bool
+}
 
 // Extend registers the fenced-code renderer in place of goldmark's default one.
 // goldmark registers node renderers from the highest priority down and keeps
 // the last registration, so the lowest value wins: 1 beats the HTML renderer's 1000.
-func (codeBlockExtension) Extend(m goldmark.Markdown) {
-	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(codeBlockRenderer{}, 1)))
+func (extension codeBlockExtension) Extend(m goldmark.Markdown) {
+	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(codeBlockRenderer(extension), 1)))
 }

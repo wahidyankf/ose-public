@@ -80,6 +80,20 @@ Feature: Shared learning content rendering
     When a reader opens that lesson
     Then the code block shows its language label and readable highlighting
 
+  # Behaviour: AYB-088
+  Scenario: A fenced block in a known language shows highlighted tokens
+    Given a lesson contains annotated fenced code
+    When a reader opens that lesson
+    Then the code block's keywords and strings are wrapped in token spans
+    And the code block keeps its line structure and its copy control
+
+  # Behaviour: AYB-089
+  Scenario: A fenced block in an unknown language shows escaped plain code with a copy control
+    Given a lesson contains a fenced block in a language outside the bundled set
+    When a reader opens that lesson
+    Then the code block shows its source as escaped plain text without token spans
+    And the code block keeps its language label and its copy control
+
   # Behaviour: AYB-049
   Scenario Outline: Math and diagrams render their authored meaning
     Given a lesson contains a "<format>" fixture

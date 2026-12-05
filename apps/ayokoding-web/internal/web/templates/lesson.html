@@ -50,11 +50,13 @@
             >
               {{if .Prev.URL}}
               <a href="{{.Prev.URL}}" data-prev class="lesson-nav-prev">
+                <span aria-hidden="true">←</span>
                 <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
                 <span data-nav-title>{{.Prev.Title}}</span>
               </a>
               {{else}}
               <a href="{{.Chrome.CourseURL}}" data-back-course class="lesson-nav-prev">
+                <span aria-hidden="true">←</span>
                 <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
                 <span data-nav-title>{{.Chrome.CourseTitle}}</span>
               </a>

@@ -2,6 +2,9 @@ package glue
 
 import (
 	"net/http"
+	"strings"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 )
 
 func (w *World) StepPublishedMarkdownLessonExistsSharedCorpus() error {
@@ -374,4 +377,91 @@ func count(body, fragment string) int {
 // contains reports whether body holds fragment.
 func contains(body, fragment string) bool {
 	return indexOf(body, fragment) >= 0
+}
+
+// codeBlockOf returns the rendered pre of the first block in the language, so a step judges that block alone and not
+// another block on the page.
+func codeBlockOf(body, language string) (string, error) {
+	open := `<pre data-language="` + language + `">`
+	start := strings.Index(body, open)
+	if start < 0 {
+		return "", fail("body has no %s code block", language)
+	}
+	end := strings.Index(body[start:], "</pre>")
+	if end < 0 {
+		return "", fail("the %s code block does not close", language)
+	}
+	return body[start : start+end], nil
+}
+
+// renderedFence renders one fenced block through the content pipeline, the renderer and the sanitiser the page uses. The
+// unit adapter serves seeded lesson HTML, so the fence's markup is judged on the renderer's own output.
+func renderedFence(source string) string {
+	return content.SanitizeHTML(content.RenderMarkdown(source))
+}
+
+// StepCodeBlockKeywordsStringsWrappedInTokenSpans checks a bundled-language fence renders keyword and string token spans
+// (AYB-088).
+func (w *World) StepCodeBlockKeywordsStringsWrappedInTokenSpans() error {
+	block, err := codeBlockOf(renderedFence("```go\npackage main\n\nvar s = \"x\"\n```\n"), "go")
+	if err != nil {
+		return err
+	}
+	for _, marker := range []string{`<span class="tok-k`, `<span class="tok-s`} {
+		if !strings.Contains(block, marker) {
+			return fail("the go code block misses token spans %q", marker)
+		}
+	}
+	return nil
+}
+
+// StepCodeBlockKeepsLineStructureAndCopyControl checks the highlighted block keeps its lines and its copy control (AYB-088).
+func (w *World) StepCodeBlockKeepsLineStructureAndCopyControl() error {
+	rendered := renderedFence("```go\npackage main\n\nvar s = \"x\"\n```\n")
+	block, err := codeBlockOf(rendered, "go")
+	if err != nil {
+		return err
+	}
+	if strings.Count(block, "\n") < 2 {
+		return fail("the go code block lost its line structure")
+	}
+	if !strings.Contains(rendered, `data-copy="true"`) {
+		return fail("the go code block has no copy control")
+	}
+	return nil
+}
+
+// StepLessonContainsFencedBlockOutsideBundledSet is the precondition of AYB-089: a fence in a language the bundled set
+// leaves out. The Then renders that fence through the content pipeline.
+func (w *World) StepLessonContainsFencedBlockOutsideBundledSet() error {
+	return nil
+}
+
+// StepCodeBlockShowsEscapedPlainTextWithoutTokenSpans checks a fence outside the bundled set keeps its source escaped and
+// carries no token spans (AYB-089).
+func (w *World) StepCodeBlockShowsEscapedPlainTextWithoutTokenSpans() error {
+	block, err := codeBlockOf(renderedFence("```cypher\nMATCH (n) RETURN \"<b>\"\n```\n"), "cypher")
+	if err != nil {
+		return err
+	}
+	if strings.Contains(block, "<span") {
+		return fail("the cypher code block carries token spans")
+	}
+	if !strings.Contains(block, "&lt;b&gt;") {
+		return fail("the cypher code block does not keep its source escaped")
+	}
+	return nil
+}
+
+// StepCodeBlockKeepsLanguageLabelAndCopyControl checks the fence outside the bundled set keeps its label and copy control
+// (AYB-089).
+func (w *World) StepCodeBlockKeepsLanguageLabelAndCopyControl() error {
+	rendered := renderedFence("```cypher\nMATCH (n) RETURN n\n```\n")
+	if !strings.Contains(rendered, `data-code-language-label="">cypher</div>`) {
+		return fail("the cypher code block lost its language label")
+	}
+	if !strings.Contains(rendered, `data-copy="true"`) {
+		return fail("the cypher code block has no copy control")
+	}
+	return nil
 }

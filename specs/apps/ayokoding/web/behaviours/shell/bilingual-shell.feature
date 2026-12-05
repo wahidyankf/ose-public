@@ -58,6 +58,7 @@ Feature: Bilingual accessible shell
     Then the page uses the dark theme
     And the page uses the dark theme before the deferred scripts have run
     And theme text and controls remain accessible
+    And the text of the page meets 4.5 to 1 and each control boundary meets 3 to 1 in the dark theme
 
   # Behaviour: AYB-042
   Scenario: A resized sidebar retains its width within supported bounds
@@ -72,6 +73,7 @@ Feature: Bilingual accessible shell
     Given a course page whose sidebar section tree is taller than its article
     When a reader opens that page at a desktop width
     Then the page is at least as tall as the sidebar tree reaches
+    And the footer is not covered by the tree
 
   # Behaviour: AYB-061
   Scenario: The closed mobile navigation panel and its overlay stay hidden on phones
@@ -154,3 +156,11 @@ Feature: Bilingual accessible shell
       | locale | name     |
       | en     | Search... |
       | id     | Cari...   |
+
+  # Behaviour: AYB-090
+  Scenario: Chrome links inside the lesson article keep their own style
+    Given a reader is on a course lesson that has a previous lesson
+    Then the breadcrumb links use the muted text colour without underline
+    And the course title above the lesson has no underline
+    And the previous lesson control has the arrow, the 12 pixel radius, and no underline
+

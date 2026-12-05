@@ -464,7 +464,7 @@
 </aside>
 {{end}}{{define "sidebar-items"}}{{range .}}{{if .Group}}{{if .Open}}
 <li>
-  <details open>
+  <details open data-sidebar-group>
     <summary>{{.Title}} <span>{{.Count}}</span></summary>
     <ul>
       {{template "sidebar-items" .Children}}
@@ -473,7 +473,7 @@
 </li>
 {{else}}
 <li>
-  <details>
+  <details data-sidebar-group>
     <summary>{{.Title}} <span>{{.Count}}</span></summary>
   </details>
 </li>

@@ -185,6 +185,8 @@ export function servedLearnPageWhere(rule: (text: string) => boolean, reason: st
 
 // servedPageInLocaleWhere returns the first published page under one locale's content tree, in relative-path order,
 // whose source satisfies the rule. It reaches pages outside en/learn, such as the Indonesian konten-video tree.
+// A section's _index.md is served at the section route, never at its own file name (/id/_index answers 404), so it is
+// not a page here.
 export function servedPageInLocaleWhere(
   locale: string,
   rule: (text: string) => boolean,
@@ -192,6 +194,7 @@ export function servedPageInLocaleWhere(
 ): { route: string; text: string } {
   const root = path.join(contentRoot, locale);
   for (const file of markdownFiles(root).sort()) {
+    if (path.basename(file) === "_index.md") continue;
     const text = readFileSync(file, "utf8");
     if (!isPublished(text) || !rule(text)) continue;
     const trail = path

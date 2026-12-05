@@ -3,11 +3,12 @@
 // bundle (dialog open/close mediation, panel toggling) drive the same DOM
 // contract the templates define, with real focus and navigation outcomes.
 import { createBdd } from "playwright-bdd";
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { bodyOf, gotoPage, statusOf } from "../support/http";
 import { storedValue, THEME_KEY } from "../support/storage";
 import { stateFor } from "../support/state";
 import { primaryPage } from "../support/witness";
+import { auditContrast, contrastFailures } from "../support/contrast";
 
 const { Given, When, Then } = createBdd();
 
@@ -181,6 +182,76 @@ Then("theme text and controls remain accessible", async ({ page }) => {
   await expect(page.locator("[data-theme-toggle]")).toBeVisible();
 });
 
+// AYB-041 (P8T-05): the computed contrast of the page's text and controls in the dark theme (WCAG 1.4.3 and 1.4.11).
+Then(
+  "the text of the page meets 4.5 to 1 and each control boundary meets 3 to 1 in the dark theme",
+  async ({ page }) => {
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const audit = await auditContrast(page, [
+      "button",
+      "a",
+      "p",
+      "h1",
+      "h2",
+      "h3",
+      "li",
+      "label",
+      "span",
+      "td",
+      "th",
+      "dd",
+      "dt",
+      "input",
+      "select",
+      "textarea",
+    ]);
+    test
+      .info()
+      .annotations.push({ type: "contrast-skipped", description: `${audit.skipped} under a background image` });
+    expect(contrastFailures(audit.findings), "contrast failures on the dark theme").toEqual([]);
+  },
+);
+
+// AYB-090 (P8T-11): chrome links inside the lesson article keep their own style, not the prose link rule.
+Given("a reader is on a course lesson that has a previous lesson", async ({ page }) => {
+  const route = primaryPage(1).route;
+  stateFor(page).lessonRoute = route;
+  await gotoPage(page, route);
+});
+
+Then("the breadcrumb links use the muted text colour without underline", async ({ page }) => {
+  const crumbs = page.locator("nav[data-breadcrumbs] a");
+  expect(await crumbs.count(), "breadcrumb links").toBeGreaterThan(0);
+  const muted = await page.locator("nav[data-breadcrumbs]").evaluate((nav) => getComputedStyle(nav).color);
+  for (const link of await crumbs.all()) {
+    const style = await link.evaluate((anchor) => {
+      const computed = getComputedStyle(anchor);
+      return { color: computed.color, decoration: computed.textDecorationLine, weight: computed.fontWeight };
+    });
+    expect(style.color).toBe(muted);
+    expect(style.decoration).toBe("none");
+    expect(style.weight).toBe("400");
+  }
+});
+
+Then("the course title above the lesson has no underline", async ({ page }) => {
+  const decoration = await page
+    .locator(".lesson-context-course")
+    .evaluate((anchor) => getComputedStyle(anchor).textDecorationLine);
+  expect(decoration).toBe("none");
+});
+
+Then("the previous lesson control has the arrow, the 12 pixel radius, and no underline", async ({ page }) => {
+  const control = page.locator(".lesson-nav-prev").first();
+  await expect(control.locator('span[aria-hidden="true"]')).toHaveText("←");
+  const style = await control.evaluate((anchor) => {
+    const computed = getComputedStyle(anchor);
+    return { decoration: computed.textDecorationLine, radius: computed.borderTopLeftRadius };
+  });
+  expect(style.decoration).toBe("none");
+  expect(style.radius).toBe("12px");
+});
+
 Given("a reader has resized the desktop sidebar within the supported bounds", async ({ page }) => {
   await gotoPage(page, primaryPage(1).route);
   await page.locator("[data-sidebar-resize]").focus();
@@ -227,4 +298,19 @@ Then("the page is at least as tall as the sidebar tree reaches", async ({ page }
   });
   // The tree's last item sits above the nav's 1rem bottom padding, so the document reaches the tree less that padding.
   expect(measured.documentHeight).toBeGreaterThanOrEqual(measured.treeBottom - 16);
+});
+
+// D50 (P8T-10): the footer sits at or below the tree's bottom on the long course page, at 768 and at 1280 pixels.
+Then("the footer is not covered by the tree", async ({ page }) => {
+  for (const width of [768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const measured = await page.evaluate(() => {
+      const items = Array.from(document.querySelectorAll("[data-sidebar-nav] nav li"));
+      const treeBottom = Math.max(...items.map((item) => item.getBoundingClientRect().bottom + window.scrollY));
+      const footer = document.querySelector<HTMLElement>('[data-shell="footer"]');
+      if (footer === null) throw new Error("no footer on the course page");
+      return { treeBottom, footerTop: footer.getBoundingClientRect().top + window.scrollY };
+    });
+    expect(measured.footerTop, `footer top at ${width}px`).toBeGreaterThanOrEqual(measured.treeBottom);
+  }
 });

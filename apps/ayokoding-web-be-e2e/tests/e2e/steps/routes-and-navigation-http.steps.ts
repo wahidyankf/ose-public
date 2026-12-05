@@ -65,6 +65,13 @@ Then("the archived page shows its title and canonical body", async ({ request })
   expect(body).toContain('lang="en"');
 });
 
+// A legacy page is not a course lesson: it renders no course progress card and no course context bar (AYB-073).
+Then("the archived page shows no course progress card", async ({ request }) => {
+  const body = bodyOf(request);
+  expect(body).not.toContain("data-course-progress");
+  expect(body).not.toContain('class="lesson-context"');
+});
+
 // The 500 retry page copies the old error boundary: its heading, its text, and a Try again control, drawn inside the
 // page shell (P6P-04, D28). The status is the server error the scenario names.
 Then("the response shows a retry page with its heading, text, and Try again control", async ({ request }) => {

@@ -38,6 +38,7 @@ export type ScenarioState = {
   dialogMessage?: string;
   pathId?: string;
   courseId?: string;
+  startTarget?: string;
   journey?: string;
   mode?: string;
   envPort?: string;

@@ -17,6 +17,8 @@ func pathsDeps() web.Deps {
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn/paths/careers", Title: "Careers", Description: "Career-oriented learning paths — ordered routes through the course library toward a specific professional outcome.", IsSection: true, Weight: 10},
 		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},
+		// The course landing answers only when the course has a published page, so the path's course has one here.
+		{Locale: "en", Course: "go-basics", Kind: "learning", Slug: "hello-world", Path: "learn/courses/go-basics/learning/hello-world", Title: "Hello World", Weight: 1},
 	})
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{

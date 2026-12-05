@@ -456,6 +456,8 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Crumbs":      crumbs,
 	}
 	data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
+	// Only a course lesson shows the course progress card, the context bar, and the mark-complete controls.
+	data["CourseLesson"] = isCourseLesson(node)
 	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
 }
@@ -470,7 +472,7 @@ type pageLink struct {
 // which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
 // neighbours among the non-section pages of its own level, as the old app's computePrevNext does, and a section has none.
 func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
-	if page.Course == "" {
+	if !isCourseLesson(page) {
 		return s.levelNeighbors(locale, page)
 	}
 	sequence := s.lessonSequence(locale, page.Course)
@@ -524,8 +526,8 @@ func levelParent(path string) string {
 }
 
 // lessonSequence walks a course depth first, the order the course navigation uses: siblings at each level sort by
-// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page
-// (learning/overview, else the first page of learning, else the top-level overview) and is empty when none exists.
+// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page, the
+// page the Start course link opens (courseStartPath), and is empty when none exists.
 func (s *Server) lessonSequence(locale, course string) []content.Page {
 	root := "learn/courses/" + course
 	walk := []content.Page{}
@@ -548,13 +550,8 @@ func (s *Server) lessonSequence(locale, course string) []content.Page {
 	}
 	visit(root)
 
-	start := indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/learning/overview" })
-	if start == -1 {
-		start = indexOfPage(walk, func(page content.Page) bool { return strings.HasPrefix(page.Path, root+"/learning/") })
-	}
-	if start == -1 {
-		start = indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/overview" })
-	}
+	startPath := s.courseStartPath(locale, course)
+	start := indexOfPage(walk, func(page content.Page) bool { return startPath != "" && page.Path == startPath })
 	if start == -1 {
 		return nil
 	}
@@ -585,13 +582,14 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 	course, ok := s.deps.Paths.Course(courseID)
-	if !ok {
+	// A course with no published page in the locale has no landing there: the locale answers its localized not-found page.
+	if !ok || !s.publishedCourses(locale)[courseID] {
 		s.notFound(writer, request, locale)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && s.deps.Paths.PathContains(pathID, courseID)
-	// The landing counts and starts the lesson sequence the old app uses: the learning pages from its start page.
+	// The landing counts the lesson sequence the old app uses, from the start page the Start course link opens.
 	lessons := s.lessonSequence(locale, courseID)
 	countPattern := "{done} of {total} pages done"
 	if locale == "id" {
@@ -611,7 +609,7 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Lessons":       lessons,
 		"PathID":        pathID,
 		"PathActive":    pathActive,
-		"Header":        s.courseHeaderFor(locale, course, lessons, pathID, pathActive),
+		"Header":        s.courseHeaderFor(locale, course, s.courseStartPath(locale, courseID), pathID, pathActive),
 		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
 		"Body":          template.HTML(node.BodyHTML),

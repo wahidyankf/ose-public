@@ -62,6 +62,10 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 		{Locale: "en", Course: "go-basics", Slug: "draft-note", Title: "Draft", Description: "Unpublished", Weight: 2, Draft: true, BodyHTML: "<p>Draft.</p>"},
 		{Locale: "en", Course: "web", Slug: "section-index", Title: "Section Index", Description: "Index", Section: "web", SectionTitle: "Web", Weight: 0, BodyHTML: "<a href=\"leaf#part\">relative link</a>"},
 		{Locale: "en", Course: "web", Slug: "leaf", Title: "Leaf", Description: "Leaf page", Section: "web", SectionTitle: "Web", Weight: 1, BodyHTML: "<h2 id=\"part\">Part</h2>"},
+		// The courses without learning pages keep their overview, as a real course does; without it they have no English landing.
+		// The outline course has no learning pages yet.
+		{Locale: "en", Course: "outline-only", Kind: content.KindCourse, Slug: "overview", Title: "Coming Soon", Description: "Planned", Weight: 1, BodyHTML: "<p>Planned.</p>"},
+		{Locale: "en", Course: "go-web", Kind: content.KindCourse, Slug: "overview", Title: "Go Web", Description: "Serve HTTP", Weight: 1, BodyHTML: "<p>Serve HTTP.</p>"},
 		{Locale: "id", Course: "go-basics", Slug: "hello-world", Title: "Halo Dunia", Description: "Program pertama", Section: "start", SectionTitle: "Mulai", Weight: 1, BodyHTML: "<h2 id=\"persiapan\">Persiapan</h2><p>Halo.</p>" + idLessonHooksHTML, TOC: []content.Heading{{ID: "persiapan", Text: "Persiapan", Level: 2}}},
 		{Locale: "id", Course: "go-basics", Slug: "setup", Title: "Persiapan", Description: "Siapkan alat", Section: "start", SectionTitle: "Mulai", Weight: 0, BodyHTML: "<p>Persiapan.</p>"},
 	}

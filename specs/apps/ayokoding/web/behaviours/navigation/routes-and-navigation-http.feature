@@ -48,6 +48,13 @@ Feature: Canonical routes and learning navigation over HTTP
     When a reader opens a legacy archived page
     Then the archived page shows its title and canonical body
 
+  # A legacy page is not a course lesson, so it has no course sequence and shows no course progress card or context bar.
+  # Behaviour: AYB-073
+  Scenario: A legacy archived page shows no course progress card
+    When a reader opens a legacy archived page
+    Then the archived page shows its title and canonical body
+    And the archived page shows no course progress card
+
   # Behaviour: AYB-072
   @fixture @fixture-unavailable
   Scenario: A server error shows a retry page that is not stored

@@ -10,7 +10,7 @@
         {{template "sidebar" .Sidebar}}
         <div class="content-column">
           <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
-            {{template "breadcrumb" .Crumbs}} {{if .Page.Course}}
+            {{template "breadcrumb" .Crumbs}} {{if .CourseLesson}}
             <nav aria-label="{{.Chrome.ContextLabel}}" data-progress-slot="context-bar" class="lesson-context">
               <a class="lesson-context-course" href="{{.Chrome.CourseURL}}">{{.Chrome.CourseTitle}}</a>
               <div
@@ -38,7 +38,7 @@
             {{end}}
             <h1>{{.Page.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
-            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .Page.Course}}
+            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .CourseLesson}}
             <nav
               aria-label="Page navigation"
               data-lesson-nav

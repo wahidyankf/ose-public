@@ -369,11 +369,10 @@ When(/^a learner opens the course catalog at "(\d+)" pixels wide$/, async ({ pag
 });
 
 Then("each catalog course title sets in the old size, weight, leading, and tight tracking", async ({ page }) => {
-  const titles = page.locator(".course-card-title");
-  const count = await titles.count();
-  expect(count, "catalog course titles").toBeGreaterThan(0);
-  for (let index = 0; index < count; index++) {
-    const style = await titles.nth(index).evaluate((element) => {
+  // One round trip reads every title's computed style. A round trip per title hit the step timeout on WebKit at title 94
+  // of 182, so the step's cost must not grow with one page round trip per catalog entry.
+  const styles = await page.locator(".course-card-title").evaluateAll((elements) =>
+    elements.map((element) => {
       const computed = getComputedStyle(element);
       return {
         size: computed.fontSize,
@@ -381,14 +380,17 @@ Then("each catalog course title sets in the old size, weight, leading, and tight
         leading: computed.lineHeight,
         tracking: computed.letterSpacing,
       };
-    });
+    }),
+  );
+  expect(styles.length, "catalog course titles").toBeGreaterThan(0);
+  styles.forEach((style, index) => {
     expect(style, `catalog title ${index}`).toEqual({
       size: "16px",
       weight: "600",
       leading: "16px",
       tracking: "-0.4px",
     });
-  }
+  });
 });
 
 Then(/^"Build Automation and Task Runners" wraps to (one line|two lines)$/, async ({ page }, wrap: string) => {

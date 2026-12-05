@@ -8,7 +8,7 @@ import { bodyOf, gotoPage, statusOf } from "../support/http";
 import { storedValue, THEME_KEY } from "../support/storage";
 import { stateFor } from "../support/state";
 import { primaryPage } from "../support/witness";
-import { auditContrast, contrastFailures } from "../support/contrast";
+import { auditContrast, contrastFailures, settleStyles } from "../support/contrast";
 
 const { Given, When, Then } = createBdd();
 
@@ -217,6 +217,9 @@ Then(
   "the text of the page meets 4.5 to 1 and each control boundary meets 3 to 1 in the dark theme",
   async ({ page }) => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    // The held-script step reloads only to commit and releases its script afterwards, so the stylesheet may still be
+    // arriving. Measure only once the page is at rest (the header links would otherwise fade in from the default colour).
+    await settleStyles(page);
     const audit = await auditContrast(page, [
       "button",
       "a",

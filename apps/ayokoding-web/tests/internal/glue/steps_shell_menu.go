@@ -34,14 +34,15 @@ func (w *World) StepCurrentLanguageMarkedInLanguageMenu() error {
 	return w.mustContain(`data-locale-current`)
 }
 
-// StepReaderChoosesIndonesia checks the menu holds the Indonesian switch and the page script that keeps the reader's
+// StepReaderChoosesIndonesia checks the menu holds the Indonesian switch and the shell script that keeps the reader's
 // path and query string on it. The browser applies the path and the query string; the E2E layer proves the result, so
 // this server-side step does not check a rendered href.
 func (w *World) StepReaderChoosesIndonesia() error {
 	if err := w.mustContain(`hreflang="id"`); err != nil {
 		return err
 	}
-	if err := w.mustContain(`window.location.search`); err != nil {
+	// The minified script keeps the switch selector and the query-string property, which carry the rewrite.
+	if err := w.mustShipShellScript(`data-locale-switch`, `.search`); err != nil {
 		return err
 	}
 	w.locale = "id"

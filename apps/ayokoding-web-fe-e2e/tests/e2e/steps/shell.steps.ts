@@ -69,7 +69,8 @@ Then("the active locale control matches the destination", async ({ page }) => {
 });
 
 When("a keyboard reader activates the skip-to-content link", async ({ page, browserName }) => {
-  await gotoPage(page, "/en");
+  // A lesson page carries the sidebar tree, so the skip link's target is checked where the tree would be in the way.
+  await gotoPage(page, primaryPage(0).route);
   await page.keyboard.press(focusNextLinkKey(browserName));
   const active = await page.evaluate(() => document.activeElement?.className ?? "");
   expect(active).toContain("skip-link");
@@ -82,8 +83,8 @@ Then("focus moves to the main content", async ({ page }) => {
   await expect(page.locator("#main")).toBeVisible();
   expect(bodyOf(page)).toContain('href="#main"');
   expect(bodyOf(page)).toContain('id="main"');
-  const active = await page.evaluate(() => document.activeElement?.id ?? "");
-  expect(active).toBe("main");
+  const inMain = await page.evaluate(() => document.activeElement?.closest("#main") !== null);
+  expect(inMain).toBe(true);
 });
 
 Then("the page retains a visible focus indicator", async ({ page }) => {

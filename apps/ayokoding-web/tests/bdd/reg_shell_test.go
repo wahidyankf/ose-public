@@ -37,6 +37,7 @@ func registerShellSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Step(`^the content remains reachable at the current viewport size$`, world.StepContentRemainsReachableCurrentViewportSize)
 	ctx.Then(`^the mobile navigation panel and its overlay are closed$`, world.StepMobileNavPanelAndOverlayClosed)
 	registerShellMenuSteps(ctx, world)
+	registerShellKeyboardSteps(ctx, world)
 }
 
 func registerShellMenuSteps(ctx *godog.ScenarioContext, world *glue.World) {
@@ -54,4 +55,29 @@ func registerShellMenuSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the reader opens the page again$`, world.StepReaderOpensPageAgain)
 	ctx.Then(`^the navigation sheet is wide$`, world.StepNavigationSheetIsWide)
 	ctx.Step(`^the navigation sheet offers the default and the wide widths$`, world.StepNavigationSheetOffersWidths)
+}
+
+func registerShellKeyboardSteps(ctx *godog.ScenarioContext, world *glue.World) {
+	ctx.Then(`^the next Tab press moves focus to the first control of the content, not the sidebar tree$`, world.StepNextTabPressFirstControlOfContent)
+	ctx.Then(`^the page uses the dark theme before the deferred scripts have run$`, world.StepPageSetsThemeBeforeDeferredScripts)
+	ctx.Given(`^a reader is on the "([^"]*)" course page at "(\d+)" pixels wide$`, world.StepReaderOnLocaleCoursePageAtWidth)
+	ctx.Then(`^the navigation sheet is a modal dialog named "([^"]*)"$`, world.StepNavigationSheetIsModalDialog)
+	ctx.Then(`^the page behind the navigation sheet is inert$`, world.StepPageBehindSheetInert)
+	ctx.Then(`^focus moves to the first control in the navigation sheet$`, world.StepFocusMovesIntoSheet)
+	ctx.When(`^the reader presses Tab on the last control in the navigation sheet$`, world.StepReaderPressesTabOnSheetLast)
+	ctx.Then(`^focus wraps to the first control in the navigation sheet$`, world.StepFocusWrapsInsideSheet)
+	ctx.When(`^the reader presses Shift\+Tab on the first control in the navigation sheet$`, world.StepReaderPressesShiftTabOnSheetFirst)
+	ctx.Then(`^focus wraps to the last control in the navigation sheet$`, world.StepFocusWrapsInsideSheet)
+	ctx.When(`^the reader opens the language menu with the keyboard$`, world.StepReaderOpensLanguageMenuWithKeyboard)
+	ctx.Then(`^focus moves to the current language in the language menu$`, world.StepFocusMovesToCurrentLanguage)
+	ctx.When(`^the reader presses ArrowDown in the language menu$`, world.StepReaderPressesArrowDownInLanguageMenu)
+	ctx.Then(`^focus moves to the Indonesian entry of the language menu$`, world.StepFocusMovesToCurrentLanguage)
+	ctx.Then(`^focus wraps to the English entry of the language menu$`, world.StepFocusMovesToCurrentLanguage)
+	ctx.When(`^the reader presses End in the language menu$`, world.StepReaderPressesEndInLanguageMenu)
+	ctx.When(`^the reader presses Enter in the language menu$`, world.StepReaderPressesEnterInLanguageMenu)
+	ctx.When(`^the reader presses Tab in the language menu$`, world.StepReaderPressesTabInLanguageMenu)
+	ctx.Then(`^the language menu closes$`, world.StepLanguageMenuCloses)
+	ctx.Then(`^focus moves to the theme toggle, the next control in the page order$`, world.StepFocusMovesToThemeToggle)
+	ctx.When(`^a reader opens the "([^"]*)" home page at "(\d+)" pixels wide$`, world.StepReaderOpensLocaleHomeAtWidth)
+	ctx.Then(`^the search button's accessible name is "([^"]*)"$`, world.StepSearchButtonAccessibleName)
 }

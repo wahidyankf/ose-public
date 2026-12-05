@@ -217,6 +217,51 @@ extending the document as D44 requires, but the footer always sits below it; the
 (owner, 2026-12-01, P6C-01 and P6C-02). A pixel row that changes is recorded in `design-parity-exceptions.md` with this
 decision cited.
 
+**D51 — Page titles use the old `%s | AyoKoding` template (coordinator decision, 2026-12-06).** The old root layout sets the title
+template `%s | AyoKoding` with the default `AyoKoding`, so every old page title reads `<page title> | AyoKoding` except the home
+page. The new app does the same in one place, in the locale of the page (AYB-014): the calculator and benchmark titles are the old
+`calcTitle` and `aiBenchTitle` values, and the Indonesian not-found title is "Tidak ditemukan". One deliberate improvement: the old
+tools index has no title and prints the bare default, so the new tools index prints "Tools | AyoKoding" ("Alat | AyoKoding"),
+because a bare site name identifies no page (WCAG 2.4.2). Reversal: drop the suffix helper.
+
+**D52 — The Indonesian Learn home and catalog keep answering 200 (coordinator decision, 2026-12-06; closes S-01; reversible).**
+The old app answers `404` for `/id/learn` and `/id/learn/courses`, but the old header links "Learn" to `/browse`, while the new
+shell's accepted primary navigation (P6S-01, AYB-014) links "Kursus" to `/id/learn/courses`. A `404` there would turn a primary
+navigation link into a dead end, and AYB-044 and the old spec AYW-156 rely on the Indonesian Learn pages. D48 already answers the
+real gap (an Indonesian course landing with no Indonesian page). Reversal: add the locale check D48 uses to the two handlers and
+repoint the Indonesian Courses link.
+
+**D53 — Sidebar labels keep `overflow-x: clip` and gain the old `title` tooltip (coordinator decision, 2026-12-06; closes S-02).**
+The old tree sets `title={node.title}` on each link so a clipped label stays recoverable; D44 keeps the clip. The new tree sets the
+same attribute. No layout change.
+
+**D54 — No print styles (coordinator decision, 2026-12-06; closes S-03, not implemented).** The old app has no print rules, so
+nothing is lost against the preserved appearance. A print layout is a new feature, not a defect; the scenario proposal stays in
+`evidence/P8-Testers/findings/ewt-findings.md` for the owner to authorize.
+
+**D55 — The language menu keeps swapping only the locale segment (coordinator decision, 2026-12-06; closes S-04, not
+implemented).** The old `buildLocaleSwitchHref` does the same, and AYB-040 asks only that an available translation is kept. A
+closest-page fallback is a new behaviour; the scenario proposal stays in the EWT report.
+
+**D56 — Search does not index course and path landings (coordinator decision, 2026-12-06; closes S-05, not implemented).** The old
+search data holds only non-section, non-draft content pages (`generate-search-data.ts` filters `!c.isSection`), so a course landing
+is not searchable by name there either, and `search.feature` protects only lessons and tools.
+
+**D57 — Search result titles stay the page title (coordinator decision, 2026-12-06; closes S-06, not implemented).** The old result
+row shows the page title with a separate section-path line, as the new row does; the old dialog caps at 10 results with no "more"
+cue, and D43 and D46b already accept the new ranking and cap.
+
+**D58 — No glosses for the benchmark and calculator terms (coordinator decision, 2026-12-06; closes S-07, not implemented).** The
+old tools carry no glosses beyond the "OOP" one the new page keeps. New explanatory copy in two locales is a content decision for the
+owner, not a defect against the preserved appearance.
+
+**D59 — No level filter or "start here" cue on the catalog (coordinator decision, 2026-12-06; closes S-08, not implemented).** The
+old catalog (`course-catalog.tsx`) has neither; the P6 catalog fix matched it. A beginner cue is a product feature for the owner.
+
+**D60 — The consistent 2 px focus ring stays (coordinator decision, 2026-12-06; closes S-09, not implemented).** The old mixed
+indicators (browser outline on links, a shadcn ring on controls) are not copied: the single 2 px ring is consistent and more
+visible, and DWT-009 itself calls it consistent and arguably better, "a fidelity note, not an accessibility fail".
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

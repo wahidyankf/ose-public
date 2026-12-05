@@ -1,0 +1,11 @@
+Rows of this run (batch 2) against the batch 1 report of the same mode, listed when the pixel ratio moved by 0.01 or more, the height or structure text changed, or a status changed. No row rose by more than 0.0005.
+The calculator minimum-role rows listed below change only in the OLD page's focus-entry count (35 and 36 alternate between runs of the unchanged old app); the new page's count is the same in both runs.
+rows 232 232
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 375 light | structure landmarks differ (old 6 entries, new 6); focus differ (old 35 entries, new 34) -> landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 34)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 375 light | structure landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 34) -> landmarks differ (old 6 entries, new 6); focus differ (old 35 entries, new 34)
+course catalog en /en/learn/courses 1280 dark | ratio -0.037 (0.063->0.026) ; height 1280x14150 and 1280x14215 -> 1280x14150 and 1280x14151
+course catalog en /en/learn/courses 1280 light | ratio -0.067 (0.110->0.043) ; height 1280x14150 and 1280x14215 -> 1280x14150 and 1280x14151
+course catalog en /en/learn/courses 375 dark | ratio -0.109 (0.169->0.060) ; height 375x32817 and 375x33011 -> 375x32817 and 375x32819
+course catalog en /en/learn/courses 375 light | ratio -0.209 (0.291->0.082) ; height 375x32817 and 375x33011 -> 375x32817 and 375x32819
+course catalog en /en/learn/courses 768 dark | ratio -0.024 (0.150->0.126) ; height 768x23196 and 768x23377 -> 768x23196 and 768x23217
+course catalog en /en/learn/courses 768 light | ratio -0.069 (0.255->0.186) ; height 768x23196 and 768x23377 -> 768x23196 and 768x23217

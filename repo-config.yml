@@ -1491,7 +1491,7 @@ gates:
         executable: bash
         args:
           - literal: -c
-          - literal: "./rhino harness adapters validate && bash .commandcode/hooks/policy-hooks.test.sh && exec bash .muse/hooks/run-policy-hook.test.sh"
+          - literal: "./rhino harness adapters validate && bash scripts/opencode-agent-policy.test.sh && bash .commandcode/hooks/policy-hooks.test.sh && exec bash .muse/hooks/run-policy-hook.test.sh"
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."

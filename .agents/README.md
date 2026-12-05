@@ -15,4 +15,6 @@ when_to_use: Use when locating canonical definitions or the repository-owned too
   `.opencode/agents/`, and Command Code `.commandcode/agents/`. The generated `model:` and `effort:` pins are the
   `muse` profile's tier mapping rendered from the canonical `tier`, never authored content.
 - [`agent-policy.json`](agent-policy.json) declares protected and permitted paths for the repository-owned
-  [`agent-policy-hook.sh`](../scripts/agent-policy-hook.sh). Security and resource obligations remain in governance.
+  [`agent-policy-hook.sh`](../scripts/agent-policy-hook.sh), which OpenCode also calls through
+  [`.opencode/plugins/agent-policy.ts`](../.opencode/plugins/agent-policy.ts). Security and resource obligations
+  remain in governance.

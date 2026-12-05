@@ -269,11 +269,15 @@ Given("a reader has saved progress and unrelated site settings", async ({ page }
   await setStoredValue(page, "theme", "dark");
 });
 
+// The reset control's own live status: the role="status" line directly after the reset trigger in its container. The
+// search dialog carries a second role="status" on the same page, so a bare role locator matches both and fails strict mode.
+const resetStatus = (page: Page) => page.locator("[data-progress-control='reset-trigger'] + [role='status']");
+
 When("the reader confirms resetting learning progress", async ({ page }) => {
   await gotoPage(page, "/en/learn");
   page.once("dialog", (dialog) => void dialog.accept());
   await page.locator("[data-progress-control='reset-trigger']").click();
-  await expect(page.locator("[role='status']")).toContainText("Progress reset.");
+  await expect(resetStatus(page)).toContainText("Progress reset.");
 });
 
 Then("the learning progress key is cleared", async ({ page }) => {
@@ -320,7 +324,7 @@ Then("the reset confirmation asks {string}", async ({ page }, expected: string) 
 });
 
 Then("the reset status says {string}", async ({ page }, expected: string) => {
-  await expect(page.locator("[data-progress-slot='reset-footer'] [role='status']")).toHaveText(expected);
+  await expect(resetStatus(page)).toHaveText(expected);
 });
 
 Given("the same course is open in two tabs of this origin", async ({ page }) => {

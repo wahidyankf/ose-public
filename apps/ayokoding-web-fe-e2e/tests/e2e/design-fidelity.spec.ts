@@ -234,7 +234,9 @@ test.describe("AI benchmark controls (DWT-007)", () => {
     const label = visible(page, ".bench-filters .bench-controls label");
     const offset = await label.evaluate((element) => {
       const select = element.querySelector("select");
-      const text = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+      const text = Array.from(element.childNodes).find(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+      );
       if (!select || !text) throw new Error("label has no text or no select");
       const range = document.createRange();
       range.selectNodeContents(text);

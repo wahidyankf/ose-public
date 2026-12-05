@@ -19,7 +19,7 @@ the commit-discipline rule for their output.
   It does not check catalog completeness or machine-local agent adapters. Exits non-zero on any mismatch.
   - `generate` removes a machine-local agent adapter that the family's previous `catalog.json` lists and
     the run no longer renders, so a renamed agent's old adapter does not persist.
-  - A file the entry's own `ownership:` list declares `vendored` is exempt: a hand-maintained
+  - A `vendored` file (classed under Rule 8) is exempt: a hand-maintained
     tooling agent living inside a generated directory has no source by design. The exemption is a
     declaration, never an inference — an undeclared file with no source is still an orphan.
 - `generate --local` writes only the machine-local agent adapters; the

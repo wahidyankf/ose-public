@@ -17,10 +17,9 @@ itself into every new substantive plan by default.
 # Learnings: <plan-identifier>
 ```
 
-The `# Learnings: <plan-identifier>` H1 is **mandatory**, not decorative: markdownlint MD041 requires
-the first line of content to be a top-level heading, so a scaffold of bare HTML comments fails the
-pre-commit markdown gate the moment the plan folder is first committed. Substitute the plan's own
-folder slug for `<plan-identifier>`.
+The `# Learnings: <plan-identifier>` H1 is **mandatory**, not decorative: markdownlint MD041 requires the first line of
+content to be a top-level heading, so a scaffold of bare HTML comments fails markdownlint on the pull request that first
+carries the plan folder. Substitute the plan's own folder slug for `<plan-identifier>`.
 
 **Entry shape** (append during execution, the moment something generalizable is noticed — not
 reconstructed from memory at the end):

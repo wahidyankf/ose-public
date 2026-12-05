@@ -34,8 +34,7 @@ The following file name is known to be ranked above `AGENTS.md` by a supported h
   `.agents/skills/` natively, so no skill mirror is generated. Registry-declared plugin
   subtrees under the same skills root are vendored and preserved in place.
 
-There is no `native` tier and no `source-config` tier: a harness is either the single source tier or
-a generated tier. That harness-level tier does not replace path-level ownership; generated-tier
-roots may contain vendored paths. The authoritative list of supported harnesses, tiers, and path
-ownership is the `harness:` registry in `repo-config.yml` — this document describes the model, the
-registry decides the membership.
+There is no `native` tier and no `source-config` tier: a harness is either the single source tier or a generated tier.
+That harness-level tier does not replace path-level ownership; generated-tier roots may contain vendored paths. The
+authoritative list of supported harnesses and tiers is the `harness:` registry in `repo-config.yml` — this document
+describes the model, the registry decides the membership.

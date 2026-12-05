@@ -40,7 +40,7 @@ commit narrowly and reconcile later.
 
 **Fix**: Standard 9 — `agents/` and `.agents/skills/` are the hand-authored _canonical
 source_ surfaces for generated mirrors. Edit the source, regenerate, and let `class: generated` mirrors follow. A `class: vendored`
-path (declared in the `harness:` registry's `ownership:` list) is the one exception, and it covers
+path (classed under Rule 8) is the one exception, and it covers
 two structurally different subclasses — see [the two vendored
 subclasses](../../../glossary/vendored-exception-subclasses.md)
 for which one applies before hand-editing.

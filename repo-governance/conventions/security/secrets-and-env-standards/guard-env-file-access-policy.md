@@ -38,9 +38,8 @@ is accepted deliberately; it is why the operator-facing documentation
 guard as best-effort rather than promising agents cannot touch these files.
 
 **Other harness layers.** The secondary binding's permission layer in `.opencode/opencode.json` also denies
-`.env.prod` and `.env.stag`. Codex has no enforcement inside this repository: its deny rules live
-only in untracked per-user configuration, so for Codex this policy is recorded here but not enforced
-by any tracked file.
+`.env.prod` and `.env.stag`. The Codex binding also runs the `PreToolUse` guard: the tracked `.codex/hooks.json`
+registers `.claude/hooks/block-env-file-access.sh` for Bash calls.
 
 ## Secret-access handoff
 

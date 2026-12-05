@@ -464,10 +464,9 @@ without-fixed-cadence drift risk noted above.
 
 **Rate limit**: 880 req/5h — tied for the tightest in the 13-model roster at the 2026-07-05 refresh (the 2026-07-28 snapshot's 15-model roster is in the generated table below; req/5h figures for the two newly-added models, `grok-4.5` and `kimi-k3`, were not re-confirmed this pass), confirming `glm-5.2` is priced and throttled as the flagship, not a light/fast option.
 
-**Role in this repo**: strongest model in the roster on every published benchmark checked — used as
-both the thinking-tier (`opus`) and execution-tier (`sonnet`/omitted) target in `convert_model()`,
-collapsed onto one literal per Decision 1 in the `upgrade-opencode-go-models` plan (does not clear
-Claude Opus 4.8's tier; at/slightly above Claude Sonnet 5's tier).
+**Role in this repo**: strongest model in the roster on every published benchmark checked. The repository routes no
+OpenCode or Pi agent to it. The `upgrade-opencode-go-models` plan collapsed the thinking and execution tiers onto it
+(Decision 1), although it does not clear Claude Opus 4.8's tier and sits at or slightly above Claude Sonnet 5's tier.
 
 ---
 
@@ -647,11 +646,9 @@ flagged rather than silently normalized.
 **Pricing**: $0.30 (≤512K context) / $0.60 (>512K) input, $1.20 (≤512K) / $2.40 (>512K) output per
 1M tokens — [MiniMax Pay-as-you-go](https://platform.minimax.io/docs/guides/pricing-paygo), retrieved 2026-07-05.
 
-**Role in this repo**: fast-tier (`haiku`) target in `convert_model()` — the closest roster model to
-Claude Sonnet 5's tier without exceeding it, chosen over collapsing every tier onto `glm-5.2` so the
-fast tier stays genuinely lighter and cheaper (input $0.30 vs. glm-5.2's $1.40). Supersedes
-`opencode-go/minimax-m2.7` as the fast-tier target as of the `upgrade-opencode-go-models` plan
-(2026-07-05).
+**Role in this repo**: none now. The repository routes no OpenCode or Pi agent to this model. The
+`upgrade-opencode-go-models` plan chose it as the fast-tier target over collapsing every tier onto `glm-5.2`, because it
+stays lighter and cheaper (input $0.30 vs. glm-5.2's $1.40), and it superseded `opencode-go/minimax-m2.7` (2026-07-05).
 
 ---
 
@@ -723,22 +720,20 @@ produced; the current generator (`./rhino harness adapters generate`, configured
 | `sonnet`/omit (execution) | `claude-sonnet-5`           | $2→$3 / $10→$15       | 85.2% `[Verified]` | `opencode-go/glm-5.2`    |
 | `haiku` (fast)            | `claude-haiku-4-5-20251001` | $1 / $5               | 73.3% `[Verified]` | `opencode-go/minimax-m3` |
 
-**Note on OpenCode Go mapping**: The opencode-go roster has 15 models as of the 2026-07-28 generated snapshot (13 at the prior 2026-07-05 refresh — see the roster table above for the authoritative current count). The
-thinking and execution tiers both map to `glm-5.2` — an explicit, intentional collapse (Decision 1,
-`upgrade-opencode-go-models` plan `tech-docs.md`): no roster model separately clears Claude Opus
-4.8's tier. The fast tier maps to `minimax-m3`, superseding the retired `glm-5` (unsuffixed) mapping.
-This reflects the 3-branch structure encoded in the retired in-tree Rhino's `converter.rs` at time
-of last sync. As the OpenCode Go roster evolves, the converter may be updated to point to
-higher-capability models. See `model-selection.md` for the authoritative mapping rationale.
+**Note on OpenCode Go mapping**: The opencode-go roster has 15 models as of the 2026-07-28 generated snapshot (13 at the
+prior 2026-07-05 refresh — see the roster table above for the authoritative current count). The thinking and execution
+tiers both map to `glm-5.2` — an explicit, intentional collapse (Decision 1, `upgrade-opencode-go-models` plan
+`tech-docs.md`): no roster model separately clears Claude Opus 4.8's tier. The fast tier maps to `minimax-m3`,
+superseding the retired `glm-5` (unsuffixed) mapping. This reflects the 3-branch structure encoded in the retired
+in-tree Rhino's `converter.rs` at time of last sync. The retired converter is not updated, so this section records only
+the last sync. See `model-selection.md` for the authoritative mapping rationale.
 
-**`opus` anchor vs. `opus` alias — a deliberate distinction**: the dataset's `opus` anchor for the
-benchmark bands in this doc is `claude-opus-5` (the current Opus generation, shipped 2026-07-24 — see
-the tier-design prose and the generated frontier/capability-summary tables), but the repo's
-`convert_model()` alias shown in the table above still resolves `opus` to `claude-opus-4-8` (the
-prior Opus generation). The two are intentionally decoupled: the benchmark bands track the latest
-shipped Opus, while the alias mapping is a separate governance decision not changed by a data
-refresh. Do not read the `claude-opus-5` rows in the generated tables as a statement that the alias
-has been repointed.
+**`opus` anchor vs. `opus` alias — a deliberate distinction**: the dataset's `opus` anchor for the benchmark bands in
+this doc is `claude-opus-5` (the current Opus generation, shipped 2026-07-24 — see the tier-design prose and the
+generated frontier/capability-summary tables), but the `opus` row in the table above still names `claude-opus-4-8` (the
+prior Opus generation). The two are intentionally decoupled: the benchmark bands track the latest shipped Opus, while
+that row records the last sync and a data refresh does not change it. Do not read the `claude-opus-5` rows in the
+generated tables as a statement that the row has changed.
 
 ---
 

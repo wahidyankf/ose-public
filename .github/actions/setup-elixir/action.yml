@@ -16,7 +16,7 @@ runs:
     # developer toolchain (`elixir --version`), so the toolchain CI installs and
     # the `mix.exs` elixir requirement cannot drift apart.
     - name: Setup Elixir and Erlang
-      uses: erlef/setup-beam@e2e0d8878b71a24843e0df7c2e538c9fdaa21feed7f # v1
+      uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
       with:
         elixir-version: ${{ inputs.elixir-version }}
         otp-version: ${{ inputs.otp-version }}

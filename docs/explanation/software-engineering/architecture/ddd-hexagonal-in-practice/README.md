@@ -18,7 +18,7 @@ created: 2026-05-17
 
 # DDD + Hexagonal in Practice
 
-This is the bridge between a product's domain model and the code structure that protects it. Use it when a business boundary needs to become a bounded context, port, adapter, or integration contract in `organiclever-be` and future OSE Platform services.
+This is the bridge between a product's domain model and the code structure that protects it. Use it when a business boundary needs to become a bounded context, port, adapter, or integration contract in the illustrative Procure-to-Pay backend (`procurement-platform-be`, not a live Nx app) and future OSE Platform services.
 
 ## Before You Start
 
@@ -49,15 +49,15 @@ This directory uses an **OrganicLever** Sharia-compliant Procure-to-Pay model as
 architecture example. The example is independent of OSE portfolio priorities and does not describe
 the implemented OrganicLever productivity product.
 
-| Bounded Context | Nx App            | Primary Stack | Aggregate Roots                        |
-| --------------- | ----------------- | ------------- | -------------------------------------- |
-| Purchasing      | `organiclever-be` | F#/Giraffe    | `PurchaseRequisition`, `PurchaseOrder` |
-| Supplier        | `organiclever-be` | F#/Giraffe    | `Supplier`                             |
-| Receiving       | `organiclever-be` | F#/Giraffe    | `GoodsReceiptNote`                     |
-| Invoicing       | `organiclever-be` | F#/Giraffe    | `Invoice`                              |
-| Payments        | `organiclever-be` | F#/Giraffe    | `Payment`                              |
+| Bounded Context | Illustrative Host         | Primary Stack | Aggregate Roots                        |
+| --------------- | ------------------------- | ------------- | -------------------------------------- |
+| Purchasing      | `procurement-platform-be` | F#/Giraffe    | `PurchaseRequisition`, `PurchaseOrder` |
+| Supplier        | `procurement-platform-be` | F#/Giraffe    | `Supplier`                             |
+| Receiving       | `procurement-platform-be` | F#/Giraffe    | `GoodsReceiptNote`                     |
+| Invoicing       | `procurement-platform-be` | F#/Giraffe    | `Invoice`                              |
+| Payments        | `procurement-platform-be` | F#/Giraffe    | `Payment`                              |
 
-The F#/Giraffe backend (`organiclever-be`) hosts the composition root and HTTP adapter while domain and port definitions remain language-agnostic by design. These same bounded contexts appear in the ayokoding-www cases using the name `procurement-platform-be`.
+The illustrative F#/Giraffe backend (`procurement-platform-be`, not a live Nx app) hosts the composition root and HTTP adapter while domain and port definitions remain language-agnostic by design. These same bounded contexts appear in the ayokoding-www cases under the same `procurement-platform-be` name.
 
 ## Convention Standards
 

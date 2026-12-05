@@ -1,17 +1,15 @@
-# OrganicLever Marketing Gherkin Specs
+# OrganicLever Coming-Soon Gherkin Specs
 
-Gherkin feature files for the OrganicLever public marketing site
-(`apps/organiclever-www`), served at the domain root. These cover the
-greenfield-simple marketing surface carried over from the former
-`organiclever-app-web` landing context (decision #20: `-www` = public website).
+Gherkin feature files for the OrganicLever coming-soon placeholder page
+(`apps/organiclever-www`), served at the domain root while the product is paused.
 
 ## Structure
 
 ```
 specs/apps/organiclever/www/behaviours/frontend/
-├── home/                  # Marketing landing page (hero, features, principles)
+├── home/                  # Coming-soon placeholder (headline, paused note, no forms)
 │   └── home.feature
-└── accessibility/         # WCAG AA compliance for the marketing surface
+└── accessibility/         # WCAG AA compliance for the static page
     └── accessibility.feature
 ```
 
@@ -22,7 +20,7 @@ specs/apps/organiclever/www/behaviours/frontend/
   status codes)
 - **User story block**: Feature blocks open with a short description or
   `As a … / I want … / So that …`
-- **Term discipline**: Step text uses plain marketing-content terms
+- **Term discipline**: Step text uses plain coming-soon content terms
 
 ## Consumed by
 
@@ -31,9 +29,8 @@ specs/apps/organiclever/www/behaviours/frontend/
 
 ## Related
 
-- **Marketing component specs**: [web component specs](../../architecture.md)
-- **App-client counterpart**: [organiclever-app-web behaviour specs](../../../app-web/behaviours/README.md)
+- **Component specs**: [web component specs](../../architecture.md)
 - **Parent**: [behaviour specs](../../README.md)
 
-- [accessibility — organiclever-www Gherkin Domain](./accessibility/README.md) — WCAG accessibility compliance scenarios for the marketing site
-- [home — organiclever-www Gherkin Domain](./home/README.md) — Marketing landing page scenarios (hero, features, principles)
+- [accessibility — organiclever-www Gherkin Domain](./accessibility/README.md) — WCAG accessibility compliance scenarios for the static page
+- [home — organiclever-www Gherkin Domain](./home/README.md) — Coming-soon placeholder scenarios

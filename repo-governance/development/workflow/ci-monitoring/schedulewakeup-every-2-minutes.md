@@ -13,7 +13,7 @@ Trigger the run, record the run ID, schedule a wakeup for 2 minutes (2-5 minutes
 
 ```bash
 # Step 1: trigger and capture run ID
-gh workflow run organiclever-app-test-local-deploy-stag.yml
+gh workflow run ose-www-test-local-deploy-prod.yml
 # URL output contains run ID, e.g. https://github.com/.../runs/12345678
 
 # Step 2: ScheduleWakeup(delaySeconds=120)  ← check in 2 min (default)

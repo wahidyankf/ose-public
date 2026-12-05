@@ -32,7 +32,7 @@ UI development conventions for the open-sharia-enterprise monorepo's frontend ap
 ## 📋 Contents
 
 - [Design Tokens Convention](./design-tokens.md) — Conventions for CSS design tokens across frontend apps, covering structural shared tokens, per-app brand overrides, dark mode requirements, and Tailwind v4 integration. Use when adding, naming, or overriding a CSS design token.
-- [Component Patterns Convention](./component-patterns.md) — Standards for building UI components with CVA variants, Radix primitives, and React patterns. Use when creating or reviewing any UI component in ayokoding-www or organiclever-app-web.
+- [Component Patterns Convention](./component-patterns.md) — Standards for building UI components with CVA variants, Radix primitives, and React patterns. Use when creating or reviewing any UI component in ayokoding-www or ose-www.
 - [Accessibility Convention](./accessibility.md) — WCAG AA requirements for UI components — focus management, ARIA attributes, reduced motion, form controls, and keyboard navigation. Use when building or reviewing any frontend UI component.
 - [Styling Convention](./styling.md) — CSS and Tailwind v4 styling patterns for frontend applications. Use when writing or reviewing CSS/Tailwind styling in any frontend app.
 

@@ -4,36 +4,29 @@
 
 ## Product map
 
-| If you are working on                        | Start here                                                                                                  | Purpose                                                                  |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| OSE's public presence                        | [ose-www](./ose-www/README.md)                                                                              | Public website for Open Sharia Enterprise and its updates.               |
-| OSE governance, risk, and compliance product | [ose-app-web](./ose-app-web/README.md) and [ose-be](./ose-be/README.md)                                     | The product web client and its REST API backend.                         |
-| AyoKoding                                    | [ayokoding-www](./ayokoding-www/README.md)                                                                  | Educational content platform.                                            |
-| AyoKoding (Go rewrite, in progress)          | [ayokoding-web](./ayokoding-web/README.md)                                                                  | Server-rendered Go + htmx sibling of the content platform.               |
-| OrganicLever's public presence               | [organiclever-www](./organiclever-www/README.md)                                                            | Marketing website for the OrganicLever productivity platform.            |
-| OrganicLever's life journal                  | [organiclever-app-web](./organiclever-app-web/README.md) and [organiclever-be](./organiclever-be/README.md) | Local-first journal and productivity tracker, with its REST API backend. |
+| If you are working on               | Start here                                       | Purpose                                                                  |
+| ----------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
+| OSE's public presence               | [ose-www](./ose-www/README.md)                   | Public website for Open Sharia Enterprise and its updates.               |
+| AyoKoding                           | [ayokoding-www](./ayokoding-www/README.md)       | Educational content platform.                                            |
+| AyoKoding (Go rewrite, in progress) | [ayokoding-web](./ayokoding-web/README.md)       | Server-rendered Go + htmx sibling of the content platform.               |
+| OrganicLever's public presence      | [organiclever-www](./organiclever-www/README.md) | Static coming-soon placeholder while the OrganicLever product is paused. |
 
 ## Tools
 
 | Tool                                       | Purpose                                                    |
 | ------------------------------------------ | ---------------------------------------------------------- |
 | [ayokoding-cli](./ayokoding-cli/README.md) | Check AyoKoding course code examples in pinned containers. |
-| [crane-cli](./crane-cli/README.md)         | Deterministic PDF-to-Markdown processing.                  |
-| [ferret-cli](./ferret-cli/README.md)       | Local, metadata-only telemetry for coding-agent harnesses. |
 
 ## End-to-end tests
 
 End-to-end projects keep browser and API behaviour separate from the application they exercise. Use the app README for prerequisites, then run the matching project's `test:e2e` target.
 
-| Product or service          | Browser tests                                                    | API tests                                                        |
-| --------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| OSE public website          | [ose-www-fe-e2e](./ose-www-fe-e2e/)                              | [ose-www-be-e2e](./ose-www-be-e2e/)                              |
-| OSE product                 | [ose-app-web-e2e](./ose-app-web-e2e/README.md)                   | [ose-be-e2e](./ose-be-e2e/README.md)                             |
-| AyoKoding                   | [ayokoding-www-fe-e2e](./ayokoding-www-fe-e2e/)                  | [ayokoding-www-be-e2e](./ayokoding-www-be-e2e/)                  |
-| AyoKoding (Go rewrite)      | [ayokoding-web-fe-e2e](./ayokoding-web-fe-e2e/README.md)         | [ayokoding-web-be-e2e](./ayokoding-web-be-e2e/README.md)         |
-| OrganicLever public website | [organiclever-www-fe-e2e](./organiclever-www-fe-e2e/README.md)   | Not applicable; the site has no backend public boundary          |
-| OrganicLever product        | [organiclever-app-web-e2e](./organiclever-app-web-e2e/README.md) | [organiclever-be-e2e](./organiclever-be-e2e/README.md)           |
-| Ferret                      | Not applicable; the tool has no browser surface                  | [ferret-cli-e2e](./ferret-cli-e2e/README.md) (CLI process tests) |
+| Product or service          | Browser tests                                                  | API tests                                                |
+| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------- |
+| OSE public website          | [ose-www-fe-e2e](./ose-www-fe-e2e/)                            | [ose-www-be-e2e](./ose-www-be-e2e/)                      |
+| AyoKoding                   | [ayokoding-www-fe-e2e](./ayokoding-www-fe-e2e/)                | [ayokoding-www-be-e2e](./ayokoding-www-be-e2e/)          |
+| AyoKoding (Go rewrite)      | [ayokoding-web-fe-e2e](./ayokoding-web-fe-e2e/README.md)       | [ayokoding-web-be-e2e](./ayokoding-web-be-e2e/README.md) |
+| OrganicLever public website | [organiclever-www-fe-e2e](./organiclever-www-fe-e2e/README.md) | Not applicable; the site has no backend public boundary  |
 
 ## Work with an app
 

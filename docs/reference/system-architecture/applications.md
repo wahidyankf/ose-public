@@ -55,54 +55,6 @@ The platform consists of the following applications across its technology stacks
 - **Dev Port**: 3200
 - **Location**: `apps/organiclever-www/`
 
-### OrganicLever Applications
-
-#### organiclever-www
-
-- **Purpose**: Landing site for OrganicLever — local-first mode; BE integration deferred
-- **URL**: <https://www.organiclever.com>
-- **Technology**: Next.js 16 (App Router) + React 19 + TailwindCSS
-- **Deployment**: Vercel — staging via `stag-organiclever-app-web` branch (CI-automated by
-  `organiclever-app-test-local-deploy-stag.yml`, which deploys by force-pushing the stag
-  branch). Production continuous delivery is **deferred** to a separate plan — no
-  production-CD workflow exists yet; the gated `organiclever-app-test-stag.yml`
-  runs the FE E2E gate against staging and stops on pass without promoting.
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www`
-- **Location**: `apps/organiclever-www/`
-- **Features**:
-  - Static landing page at `/` (no network dependency)
-  - `/system/status/be` diagnostic page (probes `ORGANICLEVER_BE_URL` at request time)
-  - Dormant Effect TS service layer preserved for future BE rewire
-  - Radix UI / shadcn-ui component library
-  - Production Dockerfile with standalone output
-
-### Backend Services
-
-#### organiclever-be
-
-- **Purpose**: REST API backend for OrganicLever (F#/Giraffe/ASP.NET 10 implementation)
-- **Technology**: F# + Giraffe + ASP.NET 10 + EF Core + DbUp
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-be`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-be`
-- **Location**: `apps/organiclever-be/`
-- **Features**:
-  - Coverlet Unit line coverage enforcement (>=99%)
-  - Production Dockerfile with multi-stage build
-  - OpenAPI 3.1 contract-first development
-
-#### ose-be
-
-- **Purpose**: REST API backend for OSE Application platform (api.oseplatform.com)
-- **Technology**: F# + Giraffe + ASP.NET 10 + EF Core + DbUp
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-be`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-be`
-- **Location**: `apps/ose-be/`
-- **Features**:
-  - Coverlet Unit line coverage enforcement (>=99%)
-  - Hexagonal DDD architecture with 5 bounded contexts
-  - OpenAPI 3.1 contract-first development (planned)
-
 ### CLI Tools
 
 #### ayokoding-cli
@@ -150,13 +102,6 @@ The platform consists of the following applications across its technology stacks
 - **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www-fe-e2e:test:e2e`
 - **Location**: `apps/organiclever-www-fe-e2e/`
 
-#### organiclever-be-e2e
-
-- **Purpose**: End-to-end tests for organiclever-be REST API
-- **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-be-e2e:test:e2e`
-- **Location**: `apps/organiclever-be-e2e/`
-
 ## C4 Level 2: Container Diagram
 
 Shows the high-level technical building blocks (containers) of the system. In C4 terminology, a "container" is a deployable/executable unit (web app, database, file system, etc.), not a Docker container.
@@ -196,31 +141,26 @@ graph LR
 ```mermaid
 graph LR
     accTitle: C4 Level 2: Container Diagram 2
-    accDescr: organiclever-www-fe-e2e Playwright FE E2E leads to organiclever-www Next.js App via Tests; organiclever-be-e2e Playwright E2E leads to organiclever-be F/Giraffe API via Tests; Nx Workspace Build Orchestration leads to organiclever-www Next.js App via Manages; and 1 more links.
+    accDescr: organiclever-www-fe-e2e Playwright FE E2E leads to organiclever-www Next.js App via Tests; Nx Workspace Build Orchestration leads to organiclever-www Next.js App via Manages.
     subgraph "OrganicLever Platform"
         OL_FE[organiclever-www<br/>Next.js App]
-        OL_BE[organiclever-be<br/>F#/Giraffe API]
     end
 
     subgraph "E2E Test Suites"
         OL_WWW_FE_E2E[organiclever-<br/>www-fe-e2e<br/>Playwright FE E2E]
-        OL_BE_E2E[organiclever-be-e2e<br/>Playwright E2E]
     end
 
     NX[Nx Workspace<br/>Build Orchestration]
 
     OL_WWW_FE_E2E -->|Tests| OL_FE
-    OL_BE_E2E -->|Tests| OL_BE
     NX -.->|Manages| OL_FE
-    NX -.->|Manages| OL_BE
 
     classDef blue fill:#0173B2,stroke:#000000,color:#FFFFFF
     classDef orange fill:#DE8F05,stroke:#000000,color:#000000
     classDef brown fill:#CA9161,stroke:#000000,color:#000000
     classDef purple fill:#CC78BC,stroke:#000000,color:#000000
     class OL_FE blue
-    class OL_BE orange
-    class OL_WWW_FE_E2E,OL_BE_E2E brown
+    class OL_WWW_FE_E2E brown
     class NX purple
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
 ```

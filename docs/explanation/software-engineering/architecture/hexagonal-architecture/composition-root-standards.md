@@ -24,7 +24,7 @@ created: 2026-05-17
 
 ## Purpose
 
-OSE Platform standards for the composition root: the single location in each bounded context where port interfaces are bound to concrete adapter implementations. These conventions apply to the F#/Giraffe stack in `organiclever-be`.
+OSE Platform standards for the composition root: the single location in each bounded context where port interfaces are bound to concrete adapter implementations. These conventions are illustrated on the F#/Giraffe and Java/Spring Boot stacks in the Procure-to-Pay example (no F# backend remains in this repo).
 
 ## Standard 1: Single Composition Root Per Bounded Context
 

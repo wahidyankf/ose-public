@@ -83,8 +83,6 @@ Flat structure - all apps at the same level, no subdirectories.
 - `ose-www` - OSE Platform public website (Next.js 16 content platform, port 3100)
 - `ose-www-be-e2e` - Playwright BE E2E tests for ose-www tRPC API
 - `ose-www-fe-e2e` - Playwright FE E2E tests for ose-www UI
-- `ose-be` - OSE Application F#/Giraffe/ASP.NET REST API backend (port 8302)
-- `ose-be-e2e` - Playwright BE E2E tests for ose-be
 - `ayokoding-www` - AyoKoding educational platform (Next.js 16 fullstack content platform, port 3101)
 - `ayokoding-www-be-e2e` - Playwright BE E2E tests for ayokoding-www tRPC API
 - `ayokoding-www-fe-e2e` - Playwright FE E2E tests for ayokoding-www UI
@@ -93,16 +91,8 @@ Flat structure - all apps at the same level, no subdirectories.
 - `ayokoding-web-fe-e2e` - Playwright browser-boundary E2E tests for ayokoding-web (real-corpus config, plus a fixture config for the `@fixture` scenarios; three browsers)
 - `ayokoding-cli` - AyoKoding course code-example harness (Go + Cobra CLI; validates, syncs,
   runs, and covers course examples in pinned containers)
-- `crane-cli` - PDF-to-Markdown pipeline CLI (F# application)
-- `ferret-cli` - Local metadata-only telemetry CLI for coding-agent harnesses (Python 3.14 zipapp with `typekit`
-  bundled inside; no separate library installation)
-- `ferret-cli-e2e` - Process-level E2E tests for the built `ferret-cli` artifact (Python, pytest)
 - `organiclever-www` - OrganicLever marketing website (Next.js 16, port 3200)
 - `organiclever-www-fe-e2e` - Playwright FE E2E tests for organiclever-www
-- `organiclever-app-web` - OrganicLever app frontend (Next.js 16 application, port 3202)
-- `organiclever-app-web-e2e` - Playwright FE E2E tests for organiclever-app-web
-- `organiclever-be` - OrganicLever F#/Giraffe/ASP.NET REST API backend (port 8202)
-- `organiclever-be-e2e` - Playwright BE E2E tests for organiclever-be
 
 ### App Structure (Next.js Application — ose-www)
 
@@ -113,32 +103,6 @@ apps/ose-www/
 ├── next.config.mjs            # Next.js configuration
 ├── project.json               # Nx project configuration
 ├── vercel.json                # Deployment configuration
-└── README.md                  # App documentation
-```
-
-### App Structure (Next.js Application)
-
-```
-apps/organiclever-app-web/
-├── src/                       # Source code
-├── public/                    # Static assets
-├── .storybook/                # Storybook configuration
-├── Dockerfile                 # Production multi-stage build (repo-root context)
-├── next.config.mjs            # Next.js configuration
-├── project.json               # Nx project configuration
-└── README.md                  # App documentation
-```
-
-### App Structure (F#/Giraffe Application)
-
-```
-apps/organiclever-be/
-├── src/                       # Source code (F# modules)
-├── tests/                     # Test suites (unit/, integration/)
-├── Dockerfile                 # Production multi-stage build
-├── .dockerignore              # Container build context exclusions
-├── *.fsproj                   # F# project file
-├── project.json               # Nx project configuration
 └── README.md                  # App documentation
 ```
 
@@ -172,7 +136,7 @@ Contains reusable library packages.
 
 - `ts-` - TypeScript (future)
 - `rust-` - Rust (future)
-- `fsharp-` - F# (e.g., `fsharp-crane-core`)
+- `fsharp-` - F# (e.g., `fsharp-env-loader`)
 - `kt-` - Kotlin (future)
 - `py-` - Python (future)
 
@@ -183,7 +147,6 @@ repository adapter's adopter decisions.
 **Current Libraries**:
 
 - `ayokoding-data` - Language-neutral AyoKoding tool datasets (JSON) with provenance and shared expectation vectors (named naming exception, see above)
-- `fsharp-crane-core` - Shared F# PDF-to-Markdown core (PdfPig + Tesseract)
 - `web-ui` - Shared React component library (shadcn/ui patterns, Radix UI primitives, Tailwind CSS)
 
 **Examples** (planned):
@@ -225,7 +188,7 @@ libs/ts-utils/
 
 ### Current Scope
 
-F# (`fsharp-crane-core`, `fsharp-env-loader`) and TypeScript (`web-ui`, `web-ui-token`,
+F# (`fsharp-env-loader`) and TypeScript (`web-ui`, `web-ui-token`,
 `ts-env-loader`, `ayokoding-data`) libraries. No Rust library exists today.
 
 ## Nx Monorepo Projects (`apps/` and `libs/`)
@@ -469,7 +432,7 @@ All projects use a standard four-dimension tag scheme:
 **Apps importing libs** (TypeScript apps):
 
 ```typescript
-// In apps/organiclever-app-web/app/page.tsx
+// In apps/ose-www/app/page.tsx
 import { formatDate } from "@open-sharia-enterprise/ts-utils";
 ```
 

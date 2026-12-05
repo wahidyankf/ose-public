@@ -14,7 +14,7 @@ built here, and they meet the full bar; everything that merely runs from a shell
 
 | Surface                                       | Tier     | Why                                                  |
 | --------------------------------------------- | -------- | ---------------------------------------------------- |
-| `ferret-cli`, `crane-cli`, `ayokoding-cli`    | Full bar | Product surfaces a person and a script call directly |
+| `ayokoding-cli`                               | Full bar | Product surfaces a person and a script call directly |
 | `./hippo` and `./rhino`                       | Floor    | Wrappers; each `exec`s the tool it installs          |
 | `.husky/commit-msg`, `pre-commit`, `pre-push` | Floor    | Git invokes them and branches on what they return    |
 | `scripts/*.sh` and `.github/scripts/*.sh`     | Floor    | Shipped scripts a gate, a hook, or a workflow calls  |

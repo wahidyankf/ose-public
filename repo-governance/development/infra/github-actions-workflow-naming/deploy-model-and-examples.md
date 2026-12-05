@@ -63,12 +63,12 @@ Derivation: `PR - Quality Gate` → lowercase → `pr - quality gate` → spaces
 ---
 
 ```yaml
-# File: .github/workflows/organiclever-app-test-local-deploy-stag.yml
-name: OrganicLever App - Test Local Deploy Stag
+# File: .github/workflows/ose-www-test-local-deploy-prod.yml
+name: ose-www-test-local-deploy-prod
 ```
 
-Derivation: lowercase + spaces-to-hyphens + collapse → `organiclever-app-test-local-deploy-stag` →
-append `.yml` → `organiclever-app-test-local-deploy-stag.yml`. Matches filename.
+Derivation: already lowercase and hyphenated → append `.yml` →
+`ose-www-test-local-deploy-prod.yml`. Matches filename.
 
 ### FAIL: Wrong prefix order (action before domain)
 
@@ -83,7 +83,7 @@ The domain (`organiclever-www`) must come first. Correct filename:
 ### FAIL: Using `_reusable-` on a caller workflow
 
 ```yaml
-# File: .github/workflows/_reusable-organiclever-app-test-local-deploy-stag.yml  ← wrong
+# File: .github/workflows/_reusable-ose-www-test-local-deploy-prod.yml  ← wrong
 ```
 
 The `_reusable-` prefix is reserved for `workflow_call` reusables only. Caller workflows must

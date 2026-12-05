@@ -36,13 +36,13 @@ WORKDIR /app
 
 # Copy root workspace manifests first for layer caching
 COPY package.json package-lock.json ./
-COPY apps/organiclever-app-web/package.json ./apps/organiclever-app-web/
+COPY apps/ose-www/package.json ./apps/ose-www/
 
 # Install dependencies (workspace-aware, but symlinks will be replaced below)
-RUN npm ci --workspace=apps/organiclever-app-web --include-workspace-root
+RUN npm ci --workspace=apps/ose-www --include-workspace-root
 
 # Copy app source
-COPY apps/organiclever-app-web/ ./apps/organiclever-app-web/
+COPY apps/ose-www/ ./apps/ose-www/
 
 # Inject shared library source directly into node_modules — bypasses symlinks
 COPY libs/web-ui/src/ ./node_modules/@open-sharia-enterprise/web-ui/src/
@@ -50,7 +50,7 @@ COPY libs/web-ui/package.json ./node_modules/@open-sharia-enterprise/web-ui/
 COPY libs/web-ui-token/src/ ./node_modules/@open-sharia-enterprise/web-ui-token/src/
 COPY libs/web-ui-token/package.json ./node_modules/@open-sharia-enterprise/web-ui-token/
 
-RUN npm run build --workspace=apps/organiclever-app-web
+RUN npm run build --workspace=apps/ose-www
 ```
 
 The key insight: Node.js module resolution searches `node_modules/@scope/package/` directly. Once

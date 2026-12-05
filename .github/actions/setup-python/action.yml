@@ -1,10 +1,9 @@
 name: "Setup Python"
-description: "Install the exact Python and the checksum-pinned uv used by the FERRET projects, with the uv cache keyed on their lockfiles"
+description: "Install the exact Python and the checksum-pinned uv used by the repository's Python quality gates"
 runs:
   using: "composite"
   steps:
-    # The patch version is a literal so CI runs the interpreter the projects pin. It must equal
-    # apps/ferret-cli/.python-version and apps/ferret-cli-e2e/.python-version.
+    # The patch version is a literal so every CI runner uses the same interpreter.
     - name: Setup Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
       with:
@@ -13,7 +12,8 @@ runs:
     # setup-uv is pinned by commit (tag v10.1.0) and installs one uv release whose archive digest is
     # verified. The checksum is the official uv 0.12.16 Linux x86-64 GNU archive digest, which is the
     # only hosted platform in use; a runner of another OS or architecture needs its own release digest.
-    # The cache is restored everywhere but saved only on main, and the FERRET lockfiles key it.
+    # The cache is restored everywhere but saved only on main. No in-repo Python project remains,
+    # so no lockfile glob keys it; the runner-OS suffix is the whole key.
     - name: Setup uv
       uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
       with:
@@ -22,7 +22,4 @@ runs:
         enable-cache: true
         restore-cache: true
         save-cache: ${{ github.ref == 'refs/heads/main' }}
-        cache-dependency-glob: |
-          apps/ferret-cli/uv.lock
-          apps/ferret-cli-e2e/uv.lock
         cache-suffix: ${{ runner.os }}

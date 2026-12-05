@@ -13,16 +13,13 @@ truth.
 
 Each row links to the specification index first, then to the implementation it describes.
 
-| Product or library   | Specification                                                                                          | Implementation                                                                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AyoKoding            | [Application specs](./apps/ayokoding/README.md), [planned Phoenix web](./apps/ayokoding/web/README.md) | [website](../apps/ayokoding-www/README.md); Phoenix implementation is planned                                                                             |
-| Crane                | [CLI specs](./apps/crane/README.md)                                                                    | [crane-cli](../apps/crane-cli/README.md)                                                                                                                  |
-| Ferret               | [CLI specs](./apps/ferret/README.md)                                                                   | [ferret-cli](../apps/ferret-cli/README.md) and [ferret-cli-e2e](../apps/ferret-cli-e2e/README.md)                                                         |
-| OrganicLever         | [Application specs](./apps/organiclever/README.md)                                                     | [public website](../apps/organiclever-www/README.md), [web app](../apps/organiclever-app-web/README.md), and [backend](../apps/organiclever-be/README.md) |
-| OSE                  | [Product-family specs](./apps/ose/README.md)                                                           | [public website](../apps/ose-www/README.md), [web app](../apps/ose-app-web/README.md), and [backend](../apps/ose-be/README.md)                            |
-| Shared web UI        | [Library specs](./libs/web-ui/README.md)                                                               | [web-ui](../libs/web-ui/README.md)                                                                                                                        |
-| Shared design tokens | [Library specs](./libs/web-ui-token/README.md)                                                         | [web-ui-token](../libs/web-ui-token/README.md)                                                                                                            |
-| Shared F# Crane core | [Library specs](./libs/fsharp-crane-core/README.md)                                                    | [fsharp-crane-core source](../libs/fsharp-crane-core/)                                                                                                    |
+| Product or library   | Specification                                                                                          | Implementation                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| AyoKoding            | [Application specs](./apps/ayokoding/README.md), [planned Phoenix web](./apps/ayokoding/web/README.md) | [website](../apps/ayokoding-www/README.md); Phoenix implementation is planned |
+| OrganicLever         | [Application specs](./apps/organiclever/README.md)                                                     | [public website](../apps/organiclever-www/README.md)                          |
+| OSE                  | [Product-family specs](./apps/ose/README.md)                                                           | [public website](../apps/ose-www/README.md)                                   |
+| Shared web UI        | [Library specs](./libs/web-ui/README.md)                                                               | [web-ui](../libs/web-ui/README.md)                                            |
+| Shared design tokens | [Library specs](./libs/web-ui-token/README.md)                                                         | [web-ui-token](../libs/web-ui-token/README.md)                                |
 
 ## Read a specification from the outside in
 
@@ -66,6 +63,6 @@ When exploring or preparing a change:
 
 For the detailed rules, see the [BDD standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/README.md), [Gherkin standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/gherkin-standards.md), [scenario standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/scenario-standards.md), and [spec-to-test mapping](../repo-governance/development/infra/bdd-spec-test-mapping.md).
 
-- [Apps](./apps/README.md) — Product-family specification indexes for AyoKoding, Crane, OrganicLever, OSE, and Rhino.
-- [Libs](./libs/README.md) — Specification indexes for the shared libraries: Crane core, env loaders, and web UI.
+- [Apps](./apps/README.md) — Product-family specification indexes for AyoKoding, OrganicLever, OSE, and Rhino.
+- [Libs](./libs/README.md) — Specification indexes for the shared libraries: env loaders and web UI.
 - [Fixtures](./fixtures/README.md) — Shared corpora this repository verifies against rather than authors.

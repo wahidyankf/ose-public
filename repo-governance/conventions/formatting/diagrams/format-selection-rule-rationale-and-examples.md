@@ -22,7 +22,7 @@ apps/
 ├── organiclever-www/
 │   ├── src/
 │   └── tests/
-└── organiclever-be/
+└── ose-www/
     ├── src/
     └── tests/
 ```

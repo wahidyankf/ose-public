@@ -11,7 +11,6 @@ coverage
 **/obj
 **/bin
 **/target
-apps/organiclever-be/target
 archived
 docs
 plans

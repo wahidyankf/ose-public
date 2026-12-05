@@ -1,8 +1,11 @@
-# OrganicLever public website
+# OrganicLever coming-soon placeholder
 
-The pre-alpha marketing site for [OrganicLever](../../specs/apps/organiclever/overview.md), a local-first life journal for recording and reviewing everyday activity. It serves the public landing experience at the domain root; the product client is a separate application, [`organiclever-app-web`](../organiclever-app-web/README.md).
+The static coming-soon page for OrganicLever at the domain root. The OrganicLever product
+is paused, so this site renders one headline and one line of explanation. It has no forms
+and makes no backend calls.
 
-This project is intentionally simple: it renders static Next.js marketing content, has no dedicated backend API, and does not persist application data. That makes it a good place for an early engineer to work on the public story, visual system, and accessible landing-page behaviour without coupling to product runtime concerns.
+This project is intentionally minimal: it renders static Next.js content, has no dedicated
+backend API, and does not persist application data.
 
 ## Run locally
 
@@ -19,16 +22,15 @@ No project-specific environment variables are required. The checked-in [`.env.ex
 ## Where to look first
 
 - [`src/app/`](./src/app/) — Next.js App Router entry point, metadata, and global styles.
-- [`src/features/home/`](./src/features/home/) — landing-page composition: hero, feature cards, weekly-rhythm preview, and principles.
-- [`src/features/app-shell/`](./src/features/app-shell/) — shared landing navigation and footer.
-- [`tests/unit/steps/`](./tests/unit/steps/) — Vitest Cucumber step definitions for the marketing and accessibility scenarios.
+- [`src/features/home/`](./src/features/home/) — coming-soon placeholder: headline and paused-product note.
+- [`tests/unit/steps/`](./tests/unit/steps/) — Vitest Cucumber step definitions for the coming-soon and accessibility scenarios.
 - [`specs/apps/organiclever/www/behaviours/frontend/`](../../specs/apps/organiclever/www/behaviours/frontend/README.md) — executable acceptance criteria shared by unit and E2E tests.
 
 ## Engineering shape
 
 - Next.js 16 App Router with React 19 and TypeScript.
-- Tailwind CSS v4 plus the shared `@open-sharia-enterprise/web-ui` design system.
-- The landing content is built from feature components rather than a product-state or database layer.
+- Tailwind CSS v4 plus the shared `@open-sharia-enterprise/web-ui-token` colour tokens.
+- Static content only: no forms, no product state, no database layer.
 - Vercel builds this app with `next build`; the deployment configuration considers the `prod-organiclever-www` branch.
 
 ## Validate a change
@@ -50,9 +52,8 @@ when a change needs browser-level verification.
 
 ## Related context
 
-- [OrganicLever product overview](../../specs/apps/organiclever/overview.md) — the product direction and current capabilities.
-- [Marketing site architecture](../../specs/apps/organiclever/www/architecture.md) — the as-built site and the tRPC surface behind it.
-- [Marketing behaviour specs](../../specs/apps/organiclever/www/behaviours/frontend/README.md) — the landing page’s acceptance criteria.
+- [Coming-soon behaviour specs](../../specs/apps/organiclever/www/behaviours/frontend/README.md) — the page's acceptance criteria.
+- [Coming-soon architecture](../../specs/apps/organiclever/www/architecture.md) — the as-built static site.
 - [System architecture application reference](../../docs/reference/system-architecture/applications.md) — monorepo-level application context.
 
 ## BDD and Testing

@@ -6,20 +6,18 @@ responsibility, or the load boundary updates this document in the same delivery 
 ## Scope
 
 `ts-env-loader` holds the repository's `.env.<APP_ENV>` tier convention as one pure package, plus
-the runtime port contract that resolves a listener port. It was extracted from six near-identical
-per-app copies to close an architecture-review finding about duplication; five of those apps remain
-here.
+the runtime port contract that resolves a listener port. It was extracted from near-identical
+per-app copies to close an architecture-review finding about duplication; the remaining apps
+consume it from here.
 
 ## Consuming Boundary
 
 ```mermaid
 flowchart LR
     accTitle: Consuming Boundary
-    accDescr: ayokoding-www leads to ts-env-loader; organiclever-app-web leads to ts-env-loader; organiclever-www leads to ts-env-loader; ose-app-web leads to ts-env-loader; ose-www leads to ts-env-loader; ts-env-loader leads to .env.APP_ENV tier file; ts-env-loader leads to process environment.
+    accDescr: ayokoding-www leads to ts-env-loader; organiclever-www leads to ts-env-loader; ose-www leads to ts-env-loader; ts-env-loader leads to .env.APP_ENV tier file; ts-env-loader leads to process environment.
     AYO[ayokoding-www] --> LIB[ts-env-loader]
-    OLA[organiclever-app-web] --> LIB
     OLW[organiclever-www] --> LIB
-    OSA[ose-app-web] --> LIB
     OSW[ose-www] --> LIB
     LIB --> FILE[(.env.APP_ENV tier<br/>file)]
     LIB --> PROC[(process<br/>environment)]

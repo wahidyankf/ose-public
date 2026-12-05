@@ -1,19 +1,9 @@
 ---
-description: "Worked spec-organization patterns for organiclever, ayokoding-www, and CLI apps."
+description: "Worked spec-organization patterns for ayokoding-www and CLI apps."
 when_to_use: "Use when structuring specs/ for a new app and want an existing pattern to follow."
 ---
 
 # Existing Patterns to Follow
-
-## organiclever specs
-
-`specs/apps/organiclever/` carries one [logical owner corpus](../../../conventions/structure/specs-directory-structure/logical-owner-corpus.md) per surface OrganicLever deploys:
-
-- `specs/apps/organiclever/be/` — the F# backend: `architecture.md`, `behaviours/`, and `contracts/`, the OpenAPI 3.1 spec the backend serves and the app frontend consumes
-- `specs/apps/organiclever/app-web/` — the authenticated application frontend
-- `specs/apps/organiclever/www/` — the marketing site, whose `behaviours/` splits into `frontend/` and `backend/` because one deployed site owns both
-
-The contract sits inside `be/` rather than in a shared folder because the backend is what serves it. When a new endpoint is added to the OpenAPI spec in `organiclever-contracts`, the backend corpus gains both the scenarios and the `architecture.md` component in the same delivery unit.
 
 ## ayokoding-www specs
 
@@ -27,7 +17,7 @@ When a new tRPC router is added to `apps/ayokoding-www/`, `architecture.md` gain
 
 ## CLI apps
 
-Executable tools (`Rhino`, `crane-cli`) use the same project-local enforcement path:
+Executable tools (`Rhino`, `ayokoding-cli`) use the same project-local enforcement path:
 
 - Each active scenario has exactly one mandatory Unit binding.
 - Applicable local-resource and public-process concerns have exactly one Integration or E2E

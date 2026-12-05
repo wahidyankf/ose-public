@@ -36,7 +36,7 @@ A repo-wide grep on 2026-07-30 recorded the setting hardcoded `true` uncondition
 `apps/wahidyankf-www-fe-e2e/playwright.config.ts`
 now carries no `webServer` block at all, so the setting is simply absent there. Exactly one config
 gates it correctly:
-[`apps/organiclever-app-web-e2e/playwright.config.ts:53`](../../../apps/organiclever-app-web-e2e/playwright.config.ts)
+`apps/organiclever-app-web-e2e/playwright.config.ts:53`
 uses `reuseExistingServer: !process.env.CI`. The setting is a Playwright-documented local-dev
 convenience: it reuses **any** process already bound to the target port, including one from an
 unrelated earlier session, and emits no warning that the configured command and env were skipped.
@@ -53,7 +53,7 @@ waits.
 
 ## Prior art / precedents
 
-- [`apps/organiclever-app-web-e2e/playwright.config.ts`](../../../apps/organiclever-app-web-e2e/playwright.config.ts)
+- `apps/organiclever-app-web-e2e/playwright.config.ts`
   — the in-repo correct pattern (`reuseExistingServer: !process.env.CI`); the remedy for the other
   configs is most likely to copy it verbatim.
 - [Playwright e2e development skill](../../../.agents/skills/writing-browser-e2e-tests/SKILL.md)

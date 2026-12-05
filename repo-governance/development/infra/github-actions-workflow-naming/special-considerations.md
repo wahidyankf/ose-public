@@ -36,10 +36,10 @@ passes on `main` but manually dispatched tests fail (or vice versa).
 
 **Workflows that must stay aligned**:
 
-| Language | `pr-quality-gate.yml` step | Scheduled workflows to update                                                       |
-| -------- | -------------------------- | ----------------------------------------------------------------------------------- |
-| Node.js  | `node-version`             | All workflows installing Node.js                                                    |
-| .NET     | `dotnet-version`           | `organiclever-app-test-local-deploy-stag.yml`, `ose-app-test-local-deploy-stag.yml` |
+| Language | `pr-quality-gate.yml` step | Scheduled workflows to update                                        |
+| -------- | -------------------------- | -------------------------------------------------------------------- |
+| Node.js  | `node-version`             | All workflows installing Node.js                                     |
+| .NET     | `dotnet-version`           | `non-product-full-quality.yml`, `dependency-vulnerability-audit.yml` |
 
 ## Adding new workflows
 

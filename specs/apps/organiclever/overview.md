@@ -108,8 +108,7 @@ graph TD
 
 ## Related
 
-- [App client architecture](./app-web/architecture.md) — how OrganicLever fits into the
-  broader technical landscape
-- [Backend architecture](./be/architecture.md) — web app + backend health diagnostic
-- [Behaviour specs](./app-web/behaviours/README.md) — Gherkin acceptance criteria per
+- [Web architecture](./www/architecture.md) — the public site (a coming-soon placeholder):
+  its context and constraints
+- [Behaviour specs](./www/behaviours/README.md) — Gherkin acceptance criteria per
   feature context

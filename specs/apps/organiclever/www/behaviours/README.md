@@ -5,7 +5,7 @@ definitions in `apps/organiclever-www/` and its E2E project implement it.
 
 ## Contents
 
-- [Frontend](./frontend/README.md) — what a visitor sees: the landing experience, accessibility, and
+- [Frontend](./frontend/README.md) — what a visitor sees: the coming-soon placeholder, accessibility, and
   environment-driven configuration.
 - [Backend](./backend/README.md) — the route-level behaviour of the Next.js server tier.
 

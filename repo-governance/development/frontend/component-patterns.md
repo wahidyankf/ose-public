@@ -1,11 +1,11 @@
 ---
 description: Standards for building UI components with CVA variants, Radix primitives, and React patterns
-when_to_use: Use when creating or reviewing any UI component in ayokoding-www or organiclever-app-web.
+when_to_use: Use when creating or reviewing any UI component in ayokoding-www or ose-www.
 ---
 
 # Component Patterns Convention
 
-Standards for building UI components in the open-sharia-enterprise monorepo. These rules govern how components are structured, composed, and styled across `ayokoding-www` and `organiclever-app-web`.
+Standards for building UI components in the open-sharia-enterprise monorepo. These rules govern how components are structured, composed, and styled across `ayokoding-www` and `ose-www`.
 
 ## File Structure
 

@@ -16,6 +16,7 @@ storybook-static/
 
 # Nx cache
 .nx/
+graph.html
 
 # HIPPO machine policy
 /hippo.local.json

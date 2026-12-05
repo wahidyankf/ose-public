@@ -25,14 +25,14 @@ let main args =
     // ...
 ```
 
-Each consuming app keeps a thin app-local wrapper (e.g. `OseBe.Contexts.Config.Infrastructure.
-loadEnvTier`) that calls `FsharpEnvLoader.EnvTier.loadEnvTierFrom` with its own composition-root
-search directories — see `tech-docs.md`'s "The APP_ENV loader contract" in the
-`restrict-env-access-to-prod-and-stag` plan for the full rationale.
+Each consuming app keeps a thin app-local wrapper that calls
+`FsharpEnvLoader.EnvTier.loadEnvTierFrom` with its own composition-root search directories — see
+`tech-docs.md`'s "The APP_ENV loader contract" in the `restrict-env-access-to-prod-and-stag` plan
+for the full rationale.
 
 ## Consumers
 
-`ose-be`, `organiclever-be`.
+No in-repo consumers remain; the library is consumed by `ose-private`.
 
 ## BDD and Testing
 

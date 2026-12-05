@@ -225,38 +225,6 @@ when no product deployment workflow owns them.
 
 **Purpose**: Automated scheduled deployments for oseplatform.com with change detection to avoid unnecessary builds
 
-### OrganicLever App Test + Local-Deploy Staging Workflow
-
-**File**: `.github/workflows/organiclever-app-test-local-deploy-stag.yml`
-
-**Trigger**: Scheduled (3 AM and 3 PM WIB daily) or manual `workflow_dispatch`
-
-**Steps:**
-
-1. Run each project's static `test:behaviour:coverage` validator across the OrganicLever app projects (`organiclever-be`, `organiclever-app-web`, `organiclever-be-e2e`, and the app-web E2E projects)
-2. Run `fe-lint` for `organiclever-app-web`
-3. Run backend and frontend Integration suites only for their isolated non-network local-resource boundaries
-4. Start the full Podman Compose stack, including PostgreSQL, for E2E proof through public boundaries
-5. Run the `organiclever-be-e2e` (`BASE_URL: http://localhost:8202`) and `organiclever-app-web` FE E2E (`WEB_BASE_URL: http://localhost:3202`) Playwright tests with isolated synthetic data
-6. `detect-changes`: check the app paths vs previous commit
-7. `deploy` (gated on all test jobs + `detect-changes == true`): "deploy" by force-pushing `HEAD` to BOTH `stag-organiclever-app-web` (Vercel auto-builds the staging app) and `stag-organiclever-be` (the be-build-deploy workflow fires for the backend image)
-
-**Purpose**: Automated scheduled staging deploys for the OrganicLever app group, gated on the full FE+BE test suite, with change detection to avoid unnecessary builds. Production continuous delivery is **deferred** to a separate plan — no production-CD workflow exists yet.
-
-### OrganicLever App Test-Staging Gate Workflow
-
-**File**: `.github/workflows/organiclever-app-test-stag.yml`
-
-**Trigger**: Scheduled (+2.5h after the local-deploy-stag run) or manual `workflow_dispatch`
-
-**Steps:**
-
-1. Single job `e2e-staging` under the `organiclever-app-staging` env
-2. Runs the `organiclever-app-web` FE E2E suite against the deployed staging URL using `WEB_BASE_URL: ${{ vars.WEB_BASE_URL }}` (Vercel bypass secret)
-3. Uploads the Playwright report as an artifact
-
-**Purpose**: Continuous gated health check of the staging deployment. Despite the `-deploy-prod` name slot reserved for the future promote step, this workflow currently **stops on pass without promoting** — production CD is deferred. It never deploys today.
-
 ### Web UI Storybook Deploy Workflow
 
 **File**: `.github/workflows/web-ui-build-deploy-prod.yml`

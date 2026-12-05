@@ -1,11 +1,11 @@
 ---
 description: OrganicLever's warm OKLCH palette - why OKLCH over HSL, and the hue/ink/wash and warm-neutral token structure including dark mode
-when_to_use: Use when working on organiclever-app-web's token layer and need the OKLCH rationale or token structure.
+when_to_use: Use when working on organiclever-www's token layer and need the OKLCH rationale or token structure.
 ---
 
 # OKLCH Brand Tokens (OrganicLever)
 
-`organiclever-app-web` uses a warm OKLCH palette rather than HSL. OKLCH is the CSS Colors Level 4
+`organiclever-www` uses a warm OKLCH palette rather than HSL. OKLCH is the CSS Colors Level 4
 perceptual color space — it provides **perceptually uniform chroma** so that hues at the same
 `L%` and `C` level look equally vivid, unlike HSL where `50% saturation` produces wildly
 different perceived intensity across hues.

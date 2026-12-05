@@ -87,9 +87,9 @@ import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
 const testDir = defineBddConfig({
-  featuresRoot: "../../specs/apps/organiclever/be/behaviours",
-  features: "../../specs/apps/organiclever/be/behaviours/**/*.feature",
-  steps: "./tests/steps/**/*.ts",
+  featuresRoot: "../../specs/apps/ose/www/behaviours/backend",
+  features: "../../specs/apps/ose/www/behaviours/backend/**/*.feature",
+  steps: "./src/steps/**/*.steps.ts",
 });
 
 export default defineConfig({
@@ -109,7 +109,7 @@ export default defineConfig({
 ```
 
 **See**: [Configuration Standards](configuration.md) for the full BDD config
-section and the canonical file at `apps/organiclever-be-e2e/playwright.config.ts`.
+section and the canonical file at `apps/ose-www-be-e2e/playwright.config.ts`.
 
 ## Step Definition Patterns
 
@@ -245,7 +245,7 @@ Then(/^the response body should be \{"message":"world!"\}$/, async () => {
 });
 ```
 
-**See**: `apps/organiclever-be-e2e/tests/utils/response-store.ts` for the canonical implementation.
+**See**: `apps/ose-www-be-e2e/src/steps/helpers.ts` for the canonical implementation (the shared `state` record).
 
 ## Nx Integration
 
@@ -258,21 +258,21 @@ The `test:e2e` target in `project.json` must run `bddgen` before `playwright tes
       "executor": "nx:run-commands",
       "options": {
         "command": "npx bddgen && npx playwright test",
-        "cwd": "apps/organiclever-be-e2e"
+        "cwd": "apps/ose-www-be-e2e"
       }
     },
     "test:e2e:ui": {
       "executor": "nx:run-commands",
       "options": {
         "command": "npx bddgen && npx playwright test --ui",
-        "cwd": "apps/organiclever-be-e2e"
+        "cwd": "apps/ose-www-be-e2e"
       }
     }
   }
 }
 ```
 
-**See**: `apps/organiclever-be-e2e/project.json` for the canonical example.
+**See**: `apps/ose-www-be-e2e/project.json` for the canonical example.
 
 ## Generated Files
 
@@ -280,7 +280,7 @@ The `test:e2e` target in `project.json` must run `bddgen` before `playwright tes
 **must not be edited manually** — changes will be overwritten on the next `bddgen` run.
 
 ```
-apps/organiclever-be-e2e/
+apps/ose-www-be-e2e/
 └── .features-gen/     # gitignored — regenerated on every bddgen run
     └── **/*.spec.ts   # do not edit
 ```
@@ -295,10 +295,10 @@ npx bddgen && npx playwright test
 
 - **[BDD Standards](../../../development/behaviour-driven-development-bdd/README.md)** — Framework
   requirements, Three Amigos process, coverage rules
-- **[specs/apps/organiclever/be/behaviours/](../../../../../../specs/apps/organiclever/be/behaviours/README.md)** — Feature files
+- **[specs/apps/ose/www/behaviours/backend/](../../../../../../specs/apps/ose/www/behaviours/backend/README.md)** — Feature files
   and their organization
 - **[Configuration Standards](configuration.md)** — playwright.config.ts
   patterns including the BDD configuration section
 - **[Playwright Framework Index](README.md)** — Playwright standards overview
-- **[apps/organiclever-be-e2e/README.md](../../../../../../apps/organiclever-be-e2e/README.md)** —
+- **[apps/ose-www-be-e2e/README.md](../../../../../../apps/ose-www-be-e2e/README.md)** —
   E2E test project README

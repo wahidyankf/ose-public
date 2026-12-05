@@ -13,7 +13,7 @@ Plan files sit three directory levels deep from the repository root: `plans/` â†
 | ------------------------------------------------ | -------------- |
 | `repo-governance/conventions/structure/plans.md` | `../../../`    |
 | `docs/how-to/organize-work.md`                   | `../../../`    |
-| `apps/organiclever-be/README.md`                 | `../../../`    |
+| `apps/ose-www/README.md`                         | `../../../`    |
 | Sibling file in the same plan folder             | `./`           |
 
 **Two-pagers are one level shallower.** A two-pager lives directly at `plans/ideas/<slug>.md`

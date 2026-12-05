@@ -25,18 +25,13 @@ for the freshly-provisioned-worktree case, and
 
 ## Scope
 
-Contract-first development covers these backend↔client pairs:
+Contract-first development covers backend↔client pairs with a committed OpenAPI spec. No pair
+currently participates: a backend with no client still participates once it has one, since
+`codegen` generates its server interface, so an operation added to the spec fails compilation
+until it is served.
 
-| Backend           | Client                 | Spec                                                |
-| ----------------- | ---------------------- | --------------------------------------------------- |
-| `organiclever-be` | `organiclever-app-web` | `specs/apps/organiclever/be/contracts/openapi.yaml` |
-| `ose-be`          | `ose-app-web`          | `specs/apps/ose/be/contracts/openapi.yaml`          |
-
-A backend with no client still participates: `codegen` generates its server interface, so an
-operation added to the spec fails compilation until it is served.
-
-Apps outside this table — CLI tools and content-only web apps such as `ayokoding-www` and
-`ose-www` — do not participate in contract-first codegen.
+CLI tools and content-only web apps such as `ayokoding-www` and `ose-www` do not participate
+in contract-first codegen.
 
 ## Related
 

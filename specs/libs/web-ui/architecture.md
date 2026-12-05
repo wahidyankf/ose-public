@@ -14,11 +14,9 @@ data fetching, or application state.
 ```mermaid
 flowchart LR
     accTitle: Consuming Boundary
-    accDescr: ayokoding-www leads to web-ui; organiclever-app-web leads to web-ui; organiclever-www leads to web-ui; ose-app-web leads to web-ui; ose-www leads to web-ui; web-ui leads to web-ui-token structural + brand tokens; web-ui leads to Radix UI primitives.
+    accDescr: ayokoding-www leads to web-ui; organiclever-www leads to web-ui; ose-www leads to web-ui; web-ui leads to web-ui-token structural + brand tokens; web-ui leads to Radix UI primitives.
     AYO[ayokoding-www] --> UI[web-ui]
-    OLA[organiclever-app-web] --> UI
     OLW[organiclever-www] --> UI
-    OSA[ose-app-web] --> UI
     OSW[ose-www] --> UI
     UI --> TOK[web-ui-token<br/>structural + brand<br/>tokens]
     UI --> RADIX[Radix UI primitives]
@@ -27,7 +25,7 @@ flowchart LR
 
 A consuming application imports components and one brand token sheet. It never restyles a
 component by overriding its class names; a visual difference between two applications comes from
-the token layer, which is what keeps a single component implementation serving all five.
+the token layer, which is what keeps a single component implementation serving every consumer.
 
 ## Components
 
@@ -51,7 +49,7 @@ contract change.
 
 **Brand differences live in tokens.** The OrganicLever surface is the same components with the warm
 OKLCH palette activated by importing `web-ui-token/src/organiclever.css`. A component that hardcodes
-a brand color defeats that and cannot serve the other four applications.
+a brand color defeats that and cannot serve the other applications.
 
 **Touch targets are explicit.** The OrganicLever inputs carry a 44-pixel touch target; that number
 is a decision, not an accident of styling, and belongs in the scenario that asserts it.

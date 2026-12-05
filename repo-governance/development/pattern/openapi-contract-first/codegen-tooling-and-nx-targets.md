@@ -7,12 +7,8 @@ when_to_use: "Use when running codegen for an app or looking up which tool gener
 
 ## Codegen Tooling
 
-| Consumer                                          | Tool                    | Output Path                | Notes                                   |
-| ------------------------------------------------- | ----------------------- | -------------------------- | --------------------------------------- |
-| TS client (`organiclever-app-web`, `ose-app-web`) | `@hey-api/openapi-ts`   | `src/generated-contracts/` | Emits typed fetch client + schema types |
-| F# server (`organiclever-be`, `ose-be`)           | `openapi-generator-cli` | `generated-contracts/`     | Emits Giraffe handler types + models    |
-
-Generated directories are **not** committed. The root `.gitignore` ignores `**/generated-contracts/`
+No app currently participates in contract-first codegen. When one does, its tooling is recorded
+here. Generated directories are **not** committed. The root `.gitignore` ignores `**/generated-contracts/`
 and `**/generated_contracts/`, so every fresh clone and worktree starts without them and
 materializes them by running the app's `codegen` target. The `dependsOn: ["codegen"]` chain means
 no Nx target ever consumes stale generated code, which is why there is no committed-output drift
@@ -24,12 +20,12 @@ for the one-time step a new worktree needs.
 
 Each app that participates in contract-first development exposes these Nx targets in its `project.json`:
 
-| Target    | Project                  | Command                                                            |
-| --------- | ------------------------ | ------------------------------------------------------------------ |
-| `codegen` | each consumer above      | Runs that row's tool against the bundled spec                      |
-| `bundle`  | `<owner>-contracts`      | Bundles `openapi.yaml`; every `codegen` declares `dependsOn` on it |
-| `lint`    | `<owner>-contracts`      | Validates and bundles the OpenAPI spec (Redocly or Spectral)       |
-| `docs`    | `organiclever-contracts` | Generates browsable API documentation                              |
+| Target    | Project             | Command                                                            |
+| --------- | ------------------- | ------------------------------------------------------------------ |
+| `codegen` | each consumer above | Runs that row's tool against the bundled spec                      |
+| `bundle`  | `<owner>-contracts` | Bundles `openapi.yaml`; every `codegen` declares `dependsOn` on it |
+| `lint`    | `<owner>-contracts` | Validates and bundles the OpenAPI spec (Redocly or Spectral)       |
+| `docs`    | `<owner>-contracts` | Generates browsable API documentation                              |
 
 Run codegen for a specific app:
 
@@ -40,5 +36,5 @@ Run codegen for a specific app:
 Validate the spec itself:
 
 ```bash
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-contracts:lint
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run <owner>-contracts:lint
 ```

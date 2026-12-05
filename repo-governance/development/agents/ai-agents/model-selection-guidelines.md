@@ -34,8 +34,8 @@ Concrete model identifiers per platform:
   Fast:             model: haiku    (.claude/agents/ route)
 ```
 
-The grade-to-identifier mapping for every harness lives in the `harness:` registry's `model-map:`
-in `repo-config.yml`, not in code. A harness that declares no `model-map:` pins no model at all.
+The grade-to-model mapping for every harness lives in the `harness:` registry's `tiers:`
+in `repo-config.yml`, not in code. A harness that declares no `tiers:` pins no model at all.
 
 ## Model Selection Decision Tree
 

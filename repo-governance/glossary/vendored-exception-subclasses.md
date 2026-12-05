@@ -1,14 +1,14 @@
 ---
 description: The two structurally different shapes a registry-declared class vendored path can take, and why confusing one for the other misfires in opposite directions.
-when_to_use: Use before hand-editing a path the harness registry declares class vendored, or before writing a sentence that states the class vendored rule.
+when_to_use: Use before hand-editing a vendored path, or before writing a sentence that states the vendored class rule.
 ---
 
 # The `class: vendored` Exception Has Two Subclasses
 
-A path the `harness:` registry's `ownership:` list declares `class: vendored` is exempt from
-[Governance Surfaces](./governance-surfaces.md)'s "never hand-edited" rule for generated mirrors,
-but the exemption is not uniform — it covers two structurally different shapes, both real, and
-confusing one for the other misfires in opposite directions.
+A path classed `vendored` under [Rule 8](../conventions/structure/multi-harness-binding/ownership-classes.md) is exempt
+from [Governance Surfaces](./governance-surfaces.md)'s "never hand-edited" rule for generated mirrors, but the exemption
+is not uniform — it covers two structurally different shapes, both real, and confusing one for the other misfires in
+opposite directions.
 
 | Subclass             | Registry signal                                                                                                                       | What is actually true                                                                                                                                                                                                                 |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

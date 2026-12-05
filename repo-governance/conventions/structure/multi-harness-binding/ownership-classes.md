@@ -22,19 +22,17 @@ from a file someone meant to keep, so its silence read as approval.
 
 ## How it is declared
 
-Classes live in the `harness[].ownership` list in `repo-config.yml`, one line per path with the
-reason inline. Classification is **declared, never inferred**: inferring that "a file with no source
-counterpart must be stale" would delete a committed third-party payload rather than report it.
+The class of each path is recorded in the [Platform Bindings Catalog](../../../../docs/reference/platform-bindings.md).
+Classification is **declared, never inferred**: inferring that "a file with no source counterpart must be stale" would
+delete a committed third-party payload rather than report it.
 
 A `vendored` declaration must carry a non-empty `reason`, because an exemption whose justification is
-blank is indistinguishable from an oversight someone silenced. `repo-config validate` rejects it.
+blank is indistinguishable from an oversight someone silenced.
 
 ## How it is enforced
 
-`./rhino harness adapters validate` enumerates every tracked file under every declared binding
-directory **from the git index** — so a local scratch file is not a failure — and fails naming any it
-cannot classify. The longest matching declaration wins, so a broad tree declaration cannot mask a
-narrower one beneath it.
+`./rhino harness adapters validate` compares every committed generated adapter with the generator's output. Other
+tracked files carry their class by convention, as the catalog records.
 
 The `harness-adapters` gate runs this check on the pull-request surface.
 
@@ -42,7 +40,7 @@ The `harness-adapters` gate runs this check on the pull-request surface.
 
 A file may be **vendored with a delimited region** an emitter owns; no path here has that shape
 today. `.codex/config.toml` is wholly vendored: its `mcp_servers`, `features`, and `[agents.<name>]` tables are
-maintained by hand. No table registers a generated agent file, because those files are
+maintained by hand. A generated agent file is never registered, because those files are
 [machine-local](./machine-local-adapters.md) and absent from a fresh clone. Half-ownership, where it exists, is stated
 explicitly, never left implicit.
 

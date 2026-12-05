@@ -1,9 +1,9 @@
 # Command Code Repository Binding
 
 This directory holds repository settings and native agent routes for Command Code. `repo-config.yml` declares the
-canonical leaf set and the RHINO emitter owns `.commandcode/agents/`; edit canonical `.agents/` sources and regenerate.
-Those routes are machine-local: Git ignores them, and each machine generates its own.
-Roles that dispatch nested agents remain canonical main-session instructions, rather than native leaves.
+canonical leaf set and the RHINO emitter owns `.commandcode/agents/`; edit the canonical `agents/` and `.agents/skills/`
+sources and regenerate. Those routes are machine-local: Git ignores them, and each machine generates its own. Roles that
+dispatch nested agents remain canonical main-session instructions, rather than native leaves.
 
 ## Contents
 

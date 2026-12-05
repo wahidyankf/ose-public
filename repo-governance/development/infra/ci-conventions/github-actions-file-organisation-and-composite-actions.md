@@ -15,13 +15,12 @@ when_to_use: Use when creating or locating a workflow file or action.
 | Cross-cutting quality gate   | `.github/workflows/pr-quality-gate.yml`                     | `pr-quality-gate.yml` (replaces `pr-quality-gate.yml`)                                                                                            |
 | Cross-cutting env validation | `.github/workflows/validate-env.yml`                        | `validate-env.yml` (replaces `commons-env-validate.yml`)                                                                                          |
 
-The 16-workflow after-state consists of 4 reusables, 4 www workflows, 2 app local-deploy-stag, 2
-app test-stag-deploy-prod, 2 be-build-deploy-stag, and 2 cross-cutting workflows. The stale files
-`pr-quality-gate.yml`, `commons-env-validate.yml`, `validate-markdown.yml`,
-`test-and-deploy-*.yml`, `test-*-web-staging.yml`, `deploy-*-to-production.yml`,
-`publish-images.yml`, and `test-crane-cli-integration.yml` are removed by this plan. Markdown
-validation runs as `pre-commit` and `pull-request` registry gates, the latter in
-`pr-quality-gate.yml`'s `Repository policy` job — no standalone `markdown-validate.yml` workflow.
+The 16-workflow after-state consists of 4 reusables, 4 www workflows, 2 app local-deploy-stag, 2 app
+test-stag-deploy-prod, 2 be-build-deploy-stag, and 2 cross-cutting workflows. The stale files `pr-quality-gate.yml`,
+`commons-env-validate.yml`, `validate-markdown.yml`, `test-and-deploy-*.yml`, `test-*-web-staging.yml`,
+`deploy-*-to-production.yml`, `publish-images.yml`, and `test-crane-cli-integration.yml` are removed by this plan.
+Markdown validation runs as a `pull-request` registry gate, in `pr-quality-gate.yml`'s `Repository policy` job — no
+standalone `markdown-validate.yml` workflow.
 
 The underscore prefix on reusable workflows (`_reusable-*.yml`) visually separates shared
 infrastructure from top-level entry-point workflows in the GitHub Actions UI.

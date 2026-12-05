@@ -11,7 +11,7 @@ when_to_use: "Use when you need the rationale behind a specific markdown quality
 - [Linking Convention](../../../conventions/formatting/linking.md) — anchor (`#fragment`)
   rules and link-path validation via `./rhino md internal-link validate`
 - [Diagram and Schema Convention](../../../conventions/formatting/diagrams.md) — Mermaid
-  validation gate location (pre-commit + CI; not pre-push)
+  validation gate location (pull-request; not pre-commit or pre-push)
 - [Repository Validation Methodology Convention](.././repository-validation.md) — canonical
   reference for all three Markdown Quality Gates (`./rhino md mermaid validate`,
   `./rhino md internal-link validate`, `./rhino md heading-hierarchy validate`), their commands,

@@ -58,6 +58,17 @@ export function statusText(results: ParentNode, messages: StatusMessages): strin
   return results.querySelector("[data-search-empty]") ? messages.none : "";
 }
 
+// enterTarget returns the first result link that Enter opens, or null when the results are not for the query now typed
+// (a stale list, an empty one, or none yet). The results container names the query it answers in data-query, so a list for
+// an earlier query is never opened. The typed query compares without its surrounding spaces, as the server searches it.
+export function enterTarget(results: ParentNode, typed: string): HTMLAnchorElement | null {
+  const answered = results.querySelector<HTMLElement>("[data-query]")?.dataset.query;
+  if (answered === undefined || typed.trim() === "" || answered !== typed.trim()) {
+    return null;
+  }
+  return results.querySelector<HTMLAnchorElement>("[data-result] a[href]");
+}
+
 // focusItem moves focus to an index the caller has already checked against the list's length.
 function focusItem(items: HTMLElement[], index: number): void {
   (items[index] as HTMLElement).focus();
@@ -129,6 +140,14 @@ export function initSearchDialog(doc: Document): () => void {
       return;
     }
     if (!isOpen()) {
+      return;
+    }
+    if (event.key === "Enter" && !event.isComposing && activeElement() === input) {
+      const first = enterTarget(results, input.value);
+      if (first) {
+        event.preventDefault();
+        first.click();
+      }
       return;
     }
     if (event.key === "Tab") {

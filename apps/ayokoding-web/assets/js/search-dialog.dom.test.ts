@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { arrowTarget, initSearchDialog, statusText, trapTarget, type StatusMessages } from "./search-dialog";
+import {
+  arrowTarget,
+  enterTarget,
+  initSearchDialog,
+  statusText,
+  trapTarget,
+  type StatusMessages,
+} from "./search-dialog";
 
 // The search dialog markup layout.html renders: a header opener, the hidden dialog with its input, Close control, results
 // container, and the polite status region carrying its localised messages as data attributes.
@@ -454,5 +461,142 @@ describe("a page without the search dialog", () => {
     const dispose = initSearchDialog(document);
     expect(() => document.dispatchEvent(key("k", { ctrlKey: true }))).not.toThrow();
     dispose();
+  });
+});
+
+describe("enterTarget: the first result Enter opens", () => {
+  const results = (markup: string): HTMLElement => {
+    const container = document.createElement("div");
+    container.innerHTML = markup;
+    return container;
+  };
+
+  it("is the first result link when the results are for the typed query", () => {
+    expect(enterTarget(results(twoResults), "hello")?.getAttribute("href")).toBe("/en/a");
+  });
+
+  it("compares the typed query without its surrounding spaces", () => {
+    expect(enterTarget(results(twoResults), "  hello  ")?.getAttribute("href")).toBe("/en/a");
+  });
+
+  it("is null when the results are for an earlier query", () => {
+    expect(enterTarget(results(twoResults), "hellp")).toBeNull();
+  });
+
+  it("is null when the typed query is blank", () => {
+    expect(enterTarget(results(twoResults), "   ")).toBeNull();
+  });
+
+  it("is null when the query matched nothing", () => {
+    expect(enterTarget(results(`<p data-search-empty data-query="zzz">No results found</p>`), "zzz")).toBeNull();
+  });
+
+  it("is null when the results container holds no query yet", () => {
+    expect(enterTarget(results(""), "hello")).toBeNull();
+  });
+});
+
+describe("Enter in the search input", () => {
+  let dispose: () => void = () => undefined;
+
+  beforeEach(() => {
+    document.body.innerHTML = dialogMarkup("");
+    dispose = initSearchDialog(document);
+    element("#opener").click();
+    // The first result link navigates on click; the test cancels the jsdom navigation and records the click.
+    document.addEventListener("click", recordClick, true);
+  });
+
+  afterEach(() => {
+    document.removeEventListener("click", recordClick, true);
+    clicked = [];
+    dispose();
+    document.body.innerHTML = "";
+  });
+
+  let clicked: string[] = [];
+  function recordClick(event: Event): void {
+    const link = event.target as HTMLAnchorElement;
+    if (link.tagName === "A") {
+      clicked.push(link.getAttribute("href") ?? "");
+      event.preventDefault();
+    }
+  }
+
+  function typeQuery(value: string): void {
+    (element("[data-search-input]") as HTMLInputElement).value = value;
+  }
+
+  function enter(options: KeyboardEventInit = {}): KeyboardEvent {
+    const event = key("Enter", options);
+    element("[data-search-input]").dispatchEvent(event);
+    return event;
+  }
+
+  it("opens the first result without arrowing to it when its results are for the typed query", () => {
+    typeQuery("hello");
+    element("#results").innerHTML = twoResults;
+    swap(element("#results"));
+    const event = enter();
+    expect(event.defaultPrevented).toBe(true);
+    expect(clicked).toEqual(["/en/a"]);
+  });
+
+  it("searches again, leaving the default submit, when the results are for an earlier query", () => {
+    typeQuery("hellp");
+    element("#results").innerHTML = twoResults;
+    swap(element("#results"));
+    const event = enter();
+    expect(event.defaultPrevented).toBe(false);
+    expect(clicked).toEqual([]);
+  });
+
+  it("searches again when the results are empty", () => {
+    typeQuery("zzz");
+    element("#results").innerHTML = `<p data-search-empty data-query="zzz">No results found</p>`;
+    swap(element("#results"));
+    const event = enter();
+    expect(event.defaultPrevented).toBe(false);
+    expect(clicked).toEqual([]);
+  });
+
+  it("does nothing when the dialog is closed", () => {
+    element("[data-search-close]").click();
+    element("#results").innerHTML = twoResults;
+    typeQuery("hello");
+    const event = key("Enter");
+    element("#page-link").dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(clicked).toEqual([]);
+  });
+
+  it("leaves Enter on a result link to the browser", () => {
+    typeQuery("hello");
+    element("#results").innerHTML = twoResults;
+    swap(element("#results"));
+    element<HTMLElement>('a[href="/en/b"]').focus();
+    const event = key("Enter");
+    element('a[href="/en/b"]').dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(clicked).toEqual([]);
+  });
+
+  it("does not act on Enter while an input method is composing text", () => {
+    typeQuery("hello");
+    element("#results").innerHTML = twoResults;
+    swap(element("#results"));
+    const event = enter({ isComposing: true });
+    expect(event.defaultPrevented).toBe(false);
+    expect(clicked).toEqual([]);
+  });
+
+  it("keeps the arrow keys working after the results change", () => {
+    typeQuery("hello");
+    element("#results").innerHTML = twoResults;
+    swap(element("#results"));
+    const event = key("ArrowDown");
+    element("[data-search-input]").dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(element('a[href="/en/a"]'));
   });
 });

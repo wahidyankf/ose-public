@@ -1,0 +1,120 @@
+defmodule OseWeb.Content.Adapters.FileStore do
+  @moduledoc """
+  The file-backed content store: markdown files under a content directory.
+  `about.md` (and any top-level `*.md`) is a page; every
+  `updates/*.md` file is an update post whose slug is its filename without the
+  extension. The directory comes from the `OSE_WEB_CONTENT_DIR` environment
+  variable, falling back to the application's `:content_dir` (the shipped
+  `priv/content` in all environments).
+
+  File access goes through the `:io` handle entry (`read`, `list`,
+  `regular?`), defaulting to `File`. Tests inject in-memory doubles, so no
+  test reads a real directory unless it means to.
+  """
+
+  @behaviour OseWeb.Content.Ports.Store
+
+  alias OseWeb.Content.Domain.FrontMatter
+  alias OseWeb.Content.Domain.Page
+
+  @type io :: %{
+          read: (Path.t() -> {:ok, String.t()} | {:error, term()}),
+          list: (Path.t() -> {:ok, [String.t()]} | {:error, term()}),
+          regular?: (Path.t() -> boolean())
+        }
+
+  @impl true
+  def list_updates(store) do
+    store
+    |> updates_dir()
+    |> markdown_files(io(store))
+    |> Enum.map(&read_update(store, &1))
+    |> Enum.reject(&is_nil/1)
+  end
+
+  @impl true
+  def get_page(store, slug) do
+    dir = content_dir(store)
+    top_level = Path.join(dir, slug <> ".md")
+
+    cond do
+      io(store).regular?.(top_level) -> read_page(store, top_level, slug, false)
+      true -> find_update(store, slug)
+    end
+  end
+
+  @doc "A handle over the content directory the application serves."
+  @spec new(String.t() | nil, io()) :: OseWeb.Content.Ports.Store.handle()
+  def new(dir \\ nil, io \\ %{read: &File.read/1, list: &File.ls/1, regular?: &File.regular?/1}) do
+    %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
+  end
+
+  defp find_update(store, slug) do
+    store
+    |> updates_dir()
+    |> markdown_files(io(store))
+    |> Enum.find_value(fn path ->
+      if Path.basename(path, ".md") == slug, do: read_page(store, path, slug, true)
+    end)
+  end
+
+  defp io(%{io: io}), do: io
+
+  defp content_dir(%{dir: dir}) when is_binary(dir), do: dir
+
+  defp content_dir(_store) do
+    System.get_env("OSE_WEB_CONTENT_DIR") ||
+      Application.get_env(:ose_web, :content_dir, default_content_dir())
+  end
+
+  defp default_content_dir do
+    :ose_web |> :code.priv_dir() |> Path.join("content")
+  end
+
+  defp updates_dir(store), do: Path.join(content_dir(store), "updates")
+
+  defp markdown_files(dir, io) do
+    case io.list.(dir) do
+      {:ok, names} ->
+        names
+        |> Enum.filter(&String.ends_with?(&1, ".md"))
+        |> Enum.map(&Path.join(dir, &1))
+        |> Enum.sort()
+
+      {:error, _} ->
+        []
+    end
+  end
+
+  defp read_update(store, path) do
+    read_page(store, path, Path.basename(path, ".md"), true)
+  end
+
+  defp read_page(store, path, slug, update?) do
+    with {:ok, text} <- io(store).read.(path),
+         {:ok, meta, body} <- FrontMatter.parse(text) do
+      %Page{
+        slug: slug,
+        title: meta["title"] || slug,
+        date: parse_date(meta["date"]),
+        summary: meta["summary"],
+        tags: List.wrap(meta["tags"]),
+        draft: meta["draft"] == true,
+        html: FrontMatter.render_html(body),
+        headings: FrontMatter.headings(body),
+        update: update?
+      }
+    else
+      _ -> nil
+    end
+  end
+
+  defp parse_date(binary) when is_binary(binary) do
+    case DateTime.from_iso8601(binary) do
+      {:ok, date, _} -> date
+      _ -> nil
+    end
+  end
+
+  defp parse_date(_), do: nil
+end

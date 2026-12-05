@@ -1,0 +1,142 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "ose-web",
+  "sourceRoot": "apps/ose-web",
+  "projectType": "application",
+  "targets": {
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix deps.get",
+        "cwd": "apps/ose-web"
+      },
+      "cache": false
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix phx.server",
+        "cwd": "apps/ose-web"
+      },
+      "cache": false
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix compile --warnings-as-errors",
+        "cwd": "apps/ose-web"
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/lib/**/*.ex", "{projectRoot}/mix.exs", "{projectRoot}/mix.lock"]
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix format --check-formatted && mix credo --strict",
+        "cwd": "apps/ose-web"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/config/**/*.exs",
+        "{projectRoot}/test/**/*.exs",
+        "{projectRoot}/.formatter.exs",
+        "{projectRoot}/.credo.exs"
+      ]
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=prod mix compile",
+        "cwd": "apps/ose-web"
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/lib/**/*.ex", "{projectRoot}/mix.exs", "{projectRoot}/mix.lock"],
+      "outputs": ["{projectRoot}/_build"]
+    },
+    "test:unit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "if grep -rn -E --include='*.exs' --exclude-dir=_build --exclude-dir=deps --exclude-dir=cover '\\\\b(ExUnit\\\\.configure|@tag :skip|@tag skip)' test; then echo 'ERROR: skipped tests found in test files above - remove before merging'; exit 1; fi && MIX_ENV=test mix test --warnings-as-errors --cover test/unit",
+        "cwd": "apps/ose-web"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/test/unit/**/*.exs",
+        "{projectRoot}/test/support/**/*.ex",
+        "{projectRoot}/test/test_helper.exs",
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/mix.lock",
+        "{workspaceRoot}/specs/apps/ose/web/behaviours/backend/**/*.feature",
+        "{workspaceRoot}/specs/apps/ose/web/behaviours/frontend/**/*.feature"
+      ],
+      "outputs": ["{projectRoot}/cover"]
+    },
+    "test:integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=test mix test --warnings-as-errors test/integration",
+        "cwd": "apps/ose-web"
+      },
+      "cache": false,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/test/integration/**/*.exs",
+        "{projectRoot}/test/support/**/*.ex",
+        "{projectRoot}/mix.exs",
+        "{workspaceRoot}/specs/apps/ose/web/behaviours/backend/**/*.feature",
+        "{workspaceRoot}/specs/apps/ose/web/behaviours/frontend/**/*.feature"
+      ]
+    },
+    "test:behaviour:coverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "./rhino behaviour coverage validate",
+        "cwd": "{workspaceRoot}"
+      },
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ose-web/test/**/*.exs"
+      ]
+    },
+    "test:quick": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "npm exec -- nx run ose-web:typecheck",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "npm exec -- nx run ose-web:lint",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "npm exec -- nx run ose-web:test:unit",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "npm exec -- nx run ose-web:test:behaviour:coverage",
+            "forwardAllArgs": false
+          }
+        ],
+        "parallel": false,
+        "forwardAllArgs": false
+      },
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ose-web/test/**/*.exs"
+      ]
+    }
+  },
+  "tags": ["type:app", "platform:phoenix", "lang:elixir", "domain:ose"]
+}

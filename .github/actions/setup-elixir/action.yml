@@ -1,0 +1,35 @@
+name: "Setup Elixir"
+description: "Install the pinned Elixir/OTP toolchain via setup-beam, with Hex and the Mix dependency cache"
+inputs:
+  elixir-version:
+    description: "Elixir version; stays equal to the local toolchain that built apps/ose-web"
+    required: false
+    default: "1.20.4"
+  otp-version:
+    description: "OTP version; stays equal to the local toolchain that built apps/ose-web"
+    required: false
+    default: "29"
+runs:
+  using: "composite"
+  steps:
+    # The toolchain versions are literal input defaults. Keep them equal to the
+    # developer toolchain (`elixir --version`), so the toolchain CI installs and
+    # the `mix.exs` elixir requirement cannot drift apart.
+    - name: Setup Elixir and Erlang
+      uses: erlef/setup-beam@e2e0d8878b71a24843e0df7c2e538c9fdaa21feed7f # v1
+      with:
+        elixir-version: ${{ inputs.elixir-version }}
+        otp-version: ${{ inputs.otp-version }}
+        version-type: strict
+
+    # setup-elixir owns the Mix dependency and build caches; no second cache
+    # action touches them. The cache is keyed on the OSE Web lockfile.
+    - name: Cache Mix dependencies
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      with:
+        path: |
+          apps/ose-web/deps
+          apps/ose-web/_build
+        key: mix-${{ runner.os }}-${{ hashFiles('apps/ose-web/mix.lock') }}
+        restore-keys: |
+          mix-${{ runner.os }}-

@@ -1,0 +1,84 @@
+defmodule OseWeb.Test.ContentDir do
+  @moduledoc """
+  Builds isolated markdown content directories for integration proof: real
+  files under a temporary root, cleaned deterministically. Only integration
+  tests may use this module.
+  """
+
+  @about """
+  ---
+  title: "About OSE Platform"
+  summary: "What the OSE Platform is."
+  ---
+  # About OSE Platform
+  ## Mission
+  Build open enterprise software.
+  ## Principles
+  Open source first.
+  """
+
+  @phase0 """
+  ---
+  title: "Phase 0 End"
+  date: 2026-02-08T00:00:00Z
+  summary: "Phase zero closes the compliance bootcamp."
+  tags: ["phase", "compliance"]
+  ---
+  # Phase 0 End
+  The compliance bootcamp ends.
+  """
+
+  @phase2 """
+  ---
+  title: "Phase 2 End"
+  date: 2026-02-06T00:00:00Z
+  summary: "Phase two closes with the enterprise search milestone."
+  tags: ["phase", "enterprise"]
+  ---
+  # Phase 2 End
+  Enterprise search ships.
+  """
+
+  @phase1 """
+  ---
+  title: "Phase 1 End"
+  date: 2026-02-04T00:00:00Z
+  summary: "Phase one closes with the content pipeline."
+  tags: ["phase", "content"]
+  ---
+  # Phase 1 End
+  The content pipeline ships.
+  """
+
+  @draft """
+  ---
+  title: "Draft Post"
+  date: 2026-02-09T00:00:00Z
+  summary: "An unpublished draft."
+  tags: ["draft"]
+  draft: true
+  ---
+  # Draft Post
+  Unpublished.
+  """
+
+  @doc "Writes the standard fixture tree under a fresh tmp dir; returns the dir."
+  @spec write() :: Path.t()
+  def write do
+    dir = Path.join(System.tmp_dir!(), "ose-web-content-#{:erlang.unique_integer([:positive])}")
+    File.mkdir_p!(Path.join(dir, "updates"))
+    File.write!(Path.join(dir, "about.md"), @about)
+    File.write!(Path.join(dir, "updates/2026-02-08-phase-0.md"), @phase0)
+    File.write!(Path.join(dir, "updates/2026-02-06-phase-2.md"), @phase2)
+    File.write!(Path.join(dir, "updates/2026-02-04-phase-1.md"), @phase1)
+    File.write!(Path.join(dir, "updates/2026-02-09-draft.md"), @draft)
+    dir
+  end
+
+  @doc "Removes a directory this module created."
+  @spec remove(Path.t()) :: :ok
+  def remove(dir) do
+    File.rm_rf!(dir)
+    :ok
+  end
+end

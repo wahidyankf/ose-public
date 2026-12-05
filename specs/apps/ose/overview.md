@@ -10,6 +10,16 @@ vision, publishes development updates, and provides a searchable content library
 - **Visitors** — potential contributors, adopters, and community members
 - **Content authors** — the platform maintainer publishing markdown update posts
 
+### OSE Platform Web rewrite (`ose-web`)
+
+Elixir Phoenix LiveView + GraphQL (Absinthe) rewrite of `ose-www`, keeping
+behaviour parity scenario for scenario. One OTP application serves
+server-rendered LiveView pages and the GraphQL API at `/api/graphql` from a
+single Phoenix endpoint; hexagonal bounded contexts (`content`, `search`,
+`site_meta`) with file-backed stores. Corpus: `specs/apps/ose/web/`;
+E2E homes: `ose-web-be-e2e` (GraphQL HTTP), `ose-web-fe-e2e` (LiveView
+browser). No deployment; `ose-www` stays the reference implementation.
+
 ### What ships today (ose-www)
 
 - Landing page with hero block and social links

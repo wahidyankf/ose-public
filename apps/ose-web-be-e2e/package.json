@@ -1,0 +1,19 @@
+{
+  "name": "ose-web-be-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.0",
+    "playwright-bdd": "9.2.1"
+  },
+  "volta": {
+    "extends": "../../package.json"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.4"
+  }
+}

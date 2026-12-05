@@ -827,6 +827,12 @@ policies:
           require-direct-children: true
         - path: specs/apps/ose/www/behaviours/backend
           require-direct-children: true
+        - path: specs/apps/ose/web/behaviours/backend
+          require-direct-children: true
+        - path: specs/apps/ose/web/behaviours/frontend/landing
+          require-direct-children: true
+        - path: specs/apps/ose/web/behaviours/frontend/search
+          require-direct-children: true
         - path: specs/apps/ose/www/behaviours/frontend/app-shell
           require-direct-children: true
         - path: specs/apps/ose/www/behaviours/frontend/landing
@@ -1113,6 +1119,7 @@ policies:
       unit:
         - apps/ayokoding-cli/tests/bdd/**/*_test.go
         - apps/ayokoding-web/tests/bdd/**/*_test.go
+        - apps/*/test/unit/**/*_test.exs
         - apps/*/tests/unit/**/*.ts
         - apps/*/tests/unit/**/*.tsx
         - apps/*/tests/unit/**/*.fs
@@ -1128,6 +1135,7 @@ policies:
         - apps/*-e2e/src/**/*.ts
         - apps/ayokoding-cli/tests/bdd/**/*_test.go
         - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
+        - apps/*/test/integration/**/*_test.exs
         - apps/*/tests/integration/**/*.ts
         - apps/*/tests/integration/**/*.fs
         - libs/*/tests/integration/**/*.ts
@@ -1165,6 +1173,7 @@ environment:
     - { source: apps/ayokoding-www/.env.example, target: apps/ayokoding-www/.env.local }
     - { source: apps/organiclever-www/.env.example, target: apps/organiclever-www/.env.local }
     - { source: apps/ose-www/.env.example, target: apps/ose-www/.env.local }
+    - { source: apps/ose-web/.env.example, target: apps/ose-web/.env.local }
   staged:
     # What the pre-commit and pull-request guard refuses anywhere in the Git index; an ignore entry does not stop
     # `git add --force`. `allowed` takes exact paths only, so scripts/check-tracked-paths.sh also allows the

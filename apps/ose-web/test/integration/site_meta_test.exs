@@ -1,0 +1,119 @@
+defmodule OseWeb.SiteMetaIntegrationTest do
+  @moduledoc """
+  Integration proof for the feed and SEO scenarios: the artifacts served
+  over HTTP through the router from a real temporary content directory.
+  Isolated local files and environment state only.
+  """
+
+  use ExUnit.Case, async: false
+
+  import Phoenix.ConnTest
+
+  alias OseWeb.Content.Adapters.FileStore
+  alias OseWeb.Test.ContentDir
+
+  @endpoint OseWebWeb.Endpoint
+
+  setup do
+    dir = ContentDir.write()
+    System.delete_env("OSE_WEB_CONTENT_DIR")
+    System.delete_env("OSE_WEB_SHOW_DRAFTS")
+    System.delete_env("OSE_WEB_SITE_URL")
+    previous_content = Application.get_env(:ose_web, OseWeb.Content)
+    previous_meta = Application.get_env(:ose_web, OseWeb.SiteMeta)
+    previous_dir = Application.get_env(:ose_web, :content_dir)
+    Application.put_env(:ose_web, OseWeb.Content, store: FileStore)
+
+    Application.put_env(:ose_web, OseWeb.SiteMeta,
+      page_source: OseWeb.SiteMeta.Adapters.ContentSource
+    )
+
+    Application.put_env(:ose_web, :content_dir, dir)
+
+    on_exit(fn ->
+      ContentDir.remove(dir)
+      System.delete_env("OSE_WEB_CONTENT_DIR")
+      System.delete_env("OSE_WEB_SHOW_DRAFTS")
+      System.delete_env("OSE_WEB_SITE_URL")
+
+      if previous_content == nil,
+        do: Application.delete_env(:ose_web, OseWeb.Content),
+        else: Application.put_env(:ose_web, OseWeb.Content, previous_content)
+
+      if previous_meta == nil,
+        do: Application.delete_env(:ose_web, OseWeb.SiteMeta),
+        else: Application.put_env(:ose_web, OseWeb.SiteMeta, previous_meta)
+
+      if previous_dir == nil,
+        do: Application.delete_env(:ose_web, :content_dir),
+        else: Application.put_env(:ose_web, :content_dir, previous_dir)
+    end)
+
+    :ok
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed channel is titled OSE Platform Updates and links to the site
+  test "feed channel carries the title and site link over http" do
+    conn = get(build_conn(), "/feed.xml")
+
+    assert conn.status == 200
+    assert conn.resp_body =~ "<title>OSE Platform Updates</title>"
+    assert conn.resp_body =~ "<link>https://www.oseplatform.com</link>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed lists an item for every update
+  test "feed lists one item per disk update" do
+    conn = get(build_conn(), "/feed.xml")
+    count = conn.resp_body |> String.split("<item>") |> length() |> Kernel.-(1)
+
+    assert count == 3
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Every feed link is on the canonical host
+  test "every feed link is on the canonical host over http" do
+    conn = get(build_conn(), "/feed.xml")
+
+    links =
+      Regex.scan(~r/<link>(.*?)<\/link>/, conn.resp_body, capture: :all_but_first)
+      |> List.flatten()
+
+    assert [_ | _] = links
+
+    for link <- links do
+      assert link =~ "www.oseplatform.com"
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: RSS feed entries contain required fields
+  test "phase 0 entry carries title, date, link, and description" do
+    conn = get(build_conn(), "/feed.xml")
+    [_, entry] = String.split(conn.resp_body, "<title>Phase 0 End</title>", parts: 2)
+
+    assert entry =~ ~r/<pubDate>.+<\/pubDate>/
+    assert entry =~ "<link>https://www.oseplatform.com/updates/2026-02-08-phase-0</link>"
+    assert entry =~ ~r/<description>.+<\/description>/
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap contains all public pages
+  test "sitemap covers landing, about, and disk updates" do
+    conn = get(build_conn(), "/sitemap.xml")
+
+    assert conn.status == 200
+    assert conn.resp_body =~ "<loc>https://www.oseplatform.com</loc>"
+    assert conn.resp_body =~ "<loc>https://www.oseplatform.com/about</loc>"
+    assert conn.resp_body =~ "<loc>https://www.oseplatform.com/updates/2026-02-08-phase-0</loc>"
+
+    for [_, url] <- Regex.scan(~r/<loc>(.*?)<\/loc>/, conn.resp_body) do
+      assert url =~ "www.oseplatform.com"
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Robots.txt allows all crawlers
+  test "robots allows all agents and references the sitemap" do
+    conn = get(build_conn(), "/robots.txt")
+
+    assert conn.status == 200
+    assert conn.resp_body =~ "User-agent: *"
+    assert conn.resp_body =~ "Sitemap: https://www.oseplatform.com/sitemap.xml"
+  end
+end

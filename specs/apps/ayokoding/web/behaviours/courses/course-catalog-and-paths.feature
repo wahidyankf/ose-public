@@ -69,6 +69,34 @@ Feature: Course catalog and learning paths
     Then the page explains that no paths are available in that category
     And the rest of the learning navigation remains usable
 
+  # An unknown category, an unknown arc, and a path identifier with an extra segment are not paths, so they answer the
+  # localized not-found page. The empty state above stays for a known category that has no published paths.
+  # Behaviour: AYB-020
+  # Behaviour: AYB-053
+  Scenario Outline: An unknown path category or arc answers not found
+    When a learner opens "<route>"
+    Then the response status is 404
+    And the page is the localized not-found page
+    And the page does not say that no paths are available
+
+    Examples:
+      | route                                         |
+      | /en/learn/paths/not-a-category                |
+      | /en/learn/paths/careers/not-a-real-arc        |
+      | /en/learn/paths/skills/not-a-real-parity-page |
+      | /id/learn/paths/not-a-category                |
+      | /id/learn/paths/careers/not-a-real            |
+
+  # The two draft index pages are unpublished source in the real corpus. Their routes answer not found, and the sitemap
+  # and the feed never list them.
+  # Behaviour: AYB-020
+  @real-corpus
+  Scenario: A draft path index page answers not found and is not listed
+    Given the real corpus holds the draft index pages of the e2e fixture paths
+    When a learner opens each of them
+    Then each answers 404
+    And neither appears in the sitemap or the feed
+
   # Behaviour: AYB-053
   # A populated category ends with its path cards and no separate navigation block below them; the old category page has
   # only the group wrapper in its main column. The empty state keeps the learning navigation (scenario above).

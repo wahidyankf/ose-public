@@ -64,6 +64,17 @@ function markdownFiles(dir: string): string[] {
   return found.sort();
 }
 
+// draftPathIndexRoutes finds the English path index pages whose source is marked draft, in route order. A draft is not
+// served, so the rule reads the source files rather than the served routes.
+export function draftPathIndexRoutes(): string[] {
+  const pathsRoot = path.join(contentRoot, "en/learn/paths");
+  const routes = markdownFiles(pathsRoot)
+    .filter((file) => path.basename(file) === "_index.md" && /^draft:\s*true\s*$/m.test(readFileSync(file, "utf8")))
+    .map((file) => `/en/${path.relative(path.join(contentRoot, "en"), path.dirname(file)).split(path.sep).join("/")}`);
+  if (routes.length === 0) throw new Error("no draft path index page in the real corpus");
+  return routes;
+}
+
 function slugList(value: string): string[] {
   return value
     .replace(/^\[|\]$/g, "")

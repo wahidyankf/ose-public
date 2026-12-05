@@ -106,3 +106,81 @@ func TestPathCategoryPagesListTheirArcsOrPaths(t *testing.T) {
 		"Ramp Go",
 	})
 }
+
+// draftPathDeps is the paths fixture plus the draft index pages of the e2e fixture paths in both locales, as the real
+// corpus holds them. A draft is not published, so no route serves it.
+func draftPathDeps() web.Deps {
+	deps := pathsDeps()
+	deps.Content = content.NewFakeStore([]content.Page{
+		{Locale: "en", Path: "learn/paths/skills/e2e-fixture-alpha", Title: "E2E Fixture Alpha", IsSection: true, Weight: 1, Draft: true},
+		{Locale: "en", Path: "learn/paths/skills/e2e-fixture-beta", Title: "E2E Fixture Beta", IsSection: true, Weight: 2, Draft: true},
+		{Locale: "id", Path: "learn/paths/skills/e2e-fixture-alpha", Title: "E2E Fixture Alpha", IsSection: true, Weight: 1, Draft: true},
+		{Locale: "id", Path: "learn/paths/skills/e2e-fixture-beta", Title: "E2E Fixture Beta", IsSection: true, Weight: 2, Draft: true},
+	})
+	return deps
+}
+
+// requireNotFound fails the test unless the target answers 404 with the localized not-found page of its locale and no
+// empty-state sentence for a path category.
+func requireNotFound(t *testing.T, deps web.Deps, target string) {
+	t.Helper()
+	handler := web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler()
+	recorder := httptest.NewRecorder()
+	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, target, nil))
+	if recorder.Code != http.StatusNotFound {
+		t.Errorf("%s status = %d, want 404", target, recorder.Code)
+	}
+	heading := "<h2>Page Not Found</h2>"
+	if strings.HasPrefix(target, "/id/") {
+		heading = "<h2>Tidak ditemukan</h2>"
+	}
+	body := recorder.Body.String()
+	if !strings.Contains(body, heading) || !strings.Contains(body, "data-usable-nav") {
+		t.Errorf("%s is not the localized not-found page (want %q and data-usable-nav)", target, heading)
+	}
+	if strings.Contains(body, "No paths are available") {
+		t.Errorf("%s shows the empty state for a path that does not exist", target)
+	}
+}
+
+// TestUnknownPathShapesAnswerNotFound proves a path identifier that is neither a published path, nor a careers arc with
+// roles, nor a known category (careers or skills) answers the localized not-found page in both locales. The empty state
+// is reserved for a known category.
+func TestUnknownPathShapesAnswerNotFound(t *testing.T) {
+	for _, target := range []string{
+		"/en/learn/paths/not-a-category",
+		"/en/learn/paths/careers/not-a-real",
+		"/en/learn/paths/careers/fundamentally-strong/not-a-role",
+		"/en/learn/paths/careers/fundamentally-strong/software-engineer/not-a-step",
+		"/en/learn/paths/skills/not-a-real-parity-page",
+		"/id/learn/paths/not-a-category",
+		"/id/learn/paths/careers/not-a-real",
+		"/id/learn/paths/careers/fundamentally-strong/not-a-role",
+		"/id/learn/paths/skills/not-a-real-parity-page",
+	} {
+		requireNotFound(t, pathsDeps(), target)
+	}
+}
+
+// TestDraftPathIndexAnswersNotFound proves the draft index pages of the e2e fixture paths answer the localized not-found
+// page in both locales, because drafts are not published.
+func TestDraftPathIndexAnswersNotFound(t *testing.T) {
+	for _, target := range []string{
+		"/en/learn/paths/skills/e2e-fixture-alpha",
+		"/en/learn/paths/skills/e2e-fixture-beta",
+		"/id/learn/paths/skills/e2e-fixture-alpha",
+		"/id/learn/paths/skills/e2e-fixture-beta",
+	} {
+		requireNotFound(t, draftPathDeps(), target)
+	}
+}
+
+// TestKnownCategoryWithoutPublishedPathsKeepsItsEmptyState proves a known category with no published paths still answers
+// 200 with the intentional empty state, in both locales.
+func TestKnownCategoryWithoutPublishedPathsKeepsItsEmptyState(t *testing.T) {
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps.Paths = coursepaths.NewFakeStore(nil, nil, nil)
+	for _, target := range []string{"/en/learn/paths/careers", "/en/learn/paths/skills", "/id/learn/paths/careers", "/id/learn/paths/skills"} {
+		requireAll(t, target, getPage(t, deps, target), []string{"data-empty-state"})
+	}
+}

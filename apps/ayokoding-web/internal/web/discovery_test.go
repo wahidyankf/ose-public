@@ -56,6 +56,24 @@ func TestFeedExposesEligibleEntries(t *testing.T) {
 	}
 }
 
+// TestDraftPathIndexPagesAreNotListed proves the sitemap and the feed leave out the draft index pages of the e2e fixture
+// paths. The published path stays in the sitemap, so the absence is not an empty document.
+func TestDraftPathIndexPagesAreNotListed(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, draftPathDeps()).Handler()
+	sitemap := request(t, handler, http.MethodGet, "/sitemap.xml")
+	if sitemap.Code != http.StatusOK || !strings.Contains(sitemap.Body.String(), "/en/learn/paths/skills/ramp-go") {
+		t.Fatalf("sitemap must answer 200 and list the published skills path (status %d)", sitemap.Code)
+	}
+	for _, document := range []string{"/sitemap.xml", "/feed.xml"} {
+		body := request(t, handler, http.MethodGet, document).Body.String()
+		for _, draft := range []string{"e2e-fixture-alpha", "e2e-fixture-beta"} {
+			if strings.Contains(body, draft) {
+				t.Fatalf("%s lists the draft %s", document, draft)
+			}
+		}
+	}
+}
+
 // TestDiscoveryUnavailableCatalogIsGeneric locks the failure half of the
 // discovery contract: when the owned fixture cannot build the catalog, the
 // sitemap and feed return a generic server error that names no filesystem

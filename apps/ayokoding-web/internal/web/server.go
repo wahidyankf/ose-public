@@ -692,8 +692,9 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 	s.render(writer, request, "paths-hub", data)
 }
 
-// handlePathOrCategory serves one variable-depth path landing, or the
-// intentional empty state when a path category holds no published paths.
+// handlePathOrCategory serves one variable-depth path landing, a careers arc, or a known path category (careers or
+// skills). Any other identifier, a draft path index page included, answers the localized not-found page: only a known
+// category with no published paths shows the empty state, from renderPathCategory.
 func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
 	id := request.PathValue("rest")
@@ -747,25 +748,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		s.renderPathCategory(writer, request, locale, id)
 		return
 	}
-	var names []string
-	for _, path := range s.deps.Paths.Paths() {
-		if path.Category == id {
-			names = append(names, path.Title)
-		}
-	}
-	if len(names) == 0 {
-		for _, path := range s.deps.Paths.Paths() {
-			if strings.HasPrefix(path.ID, id+"/") {
-				names = append(names, path.Title)
-			}
-		}
-	}
-	data := map[string]any{
-		"Shell":    s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths/"+id),
-		"Category": id,
-		"Names":    names,
-	}
-	s.render(writer, request, "path", data)
+	s.notFound(writer, request, locale)
 }
 
 func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request) {

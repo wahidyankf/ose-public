@@ -30,6 +30,8 @@ export type ScenarioState = {
   lessonRoute?: string;
   lessonWitness?: { route: string; prev: string; next: string; text: string };
   cardVisits?: { title: string; href: string; heading: string }[];
+  draftRoutes?: string[];
+  draftVisits?: { route: string; status: number }[];
   progressLesson?: { route: string; key: string };
   searchResultTitle?: string;
   otherUrl?: string;

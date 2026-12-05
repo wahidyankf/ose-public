@@ -63,9 +63,11 @@ type cardVisit struct {
 
 // realCorpusState carries what the P7-FE scenarios found and followed in one scenario.
 type realCorpusState struct {
-	lesson   lessonWitness
-	learning learningWitness
-	cards    []cardVisit
+	lesson      lessonWitness
+	learning    learningWitness
+	cards       []cardVisit
+	draftRoutes []string
+	draftVisits []cardVisit
 }
 
 // stageRealLessonDouble places the unit adapter's in-memory course under its fake repository.
@@ -364,4 +366,117 @@ func (w *World) StepThatLessonRemainsMarkedComplete() error {
 		}
 	}
 	return fail("completed pages do not hold %q after the reload", w.real.learning.key)
+}
+
+// draftPathDoubleFiles is the unit adapter's in-memory pair of draft path index pages, the two the real corpus holds.
+var draftPathDoubleFiles = map[string]string{
+	"en/learn/paths/skills/e2e-fixture-alpha/_index.md": "---\ntitle: E2E Fixture Alpha\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+	"en/learn/paths/skills/e2e-fixture-beta/_index.md":  "---\ntitle: E2E Fixture Beta\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+}
+
+// draftFrontmatter matches the draft flag set on a source's own line.
+var draftFrontmatter = regexp.MustCompile(`(?m)^draft:\s*true\s*$`)
+
+// realDraftPathRoutes applies the draft rule: each English path index page whose source is marked draft, in route order.
+// A draft is unpublished, so the rule reads the source files rather than the served tree.
+func realDraftPathRoutes(fsys fs.FS) ([]string, error) {
+	var routes []string
+	err := fs.WalkDir(fsys, "en/learn/paths", func(name string, entry fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if entry.IsDir() || entry.Name() != "_index.md" {
+			return nil
+		}
+		source, readErr := fs.ReadFile(fsys, name)
+		if readErr != nil {
+			return readErr
+		}
+		if draftFrontmatter.Match(source) {
+			routes = append(routes, "/"+path.Dir(name))
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("bdd: walk path index pages: %w", err)
+	}
+	if len(routes) == 0 {
+		return nil, fail("no draft path index page in the real corpus")
+	}
+	sort.Strings(routes)
+	return routes, nil
+}
+
+// stageRealDraftDouble places the unit adapter's draft path index pages under its fake repository.
+func (w *World) stageRealDraftDouble() {
+	repo := strings.TrimPrefix(unitRepoRoot, "/")
+	for rel, body := range draftPathDoubleFiles {
+		w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
+	}
+}
+
+// StepRealCorpusHoldsDraftPathIndexPages starts the default corpus and finds its draft path index pages by rule. The unit
+// adapter stages its in-memory drafts first; the other adapters read the checked-in corpus.
+func (w *World) StepRealCorpusHoldsDraftPathIndexPages() error {
+	if err := w.StepNoFixtureIsSelected(); err != nil {
+		return err
+	}
+	if w.adapter == "unit" {
+		w.stageRealDraftDouble()
+	}
+	if err := w.launch(); err != nil {
+		return err
+	}
+	routes, err := realDraftPathRoutes(w.treeFS())
+	if err != nil {
+		return err
+	}
+	w.real.draftRoutes = routes
+	return nil
+}
+
+// StepLearnerOpensEachDraftPathIndex opens each draft route the Given found and keeps the status each one answers.
+func (w *World) StepLearnerOpensEachDraftPathIndex() error {
+	if len(w.real.draftRoutes) == 0 {
+		return fail("the scenario found no draft path index page")
+	}
+	w.real.draftVisits = nil
+	for _, route := range w.real.draftRoutes {
+		if err := w.get(route); err != nil {
+			return err
+		}
+		w.real.draftVisits = append(w.real.draftVisits, cardVisit{target: route, status: w.status})
+	}
+	return nil
+}
+
+// StepEachDraftPathIndexAnswers404 checks every draft route the When step opened answers not found.
+func (w *World) StepEachDraftPathIndexAnswers404() error {
+	if len(w.real.draftVisits) != len(w.real.draftRoutes) {
+		return fail("the scenario opened %d draft routes, want %d", len(w.real.draftVisits), len(w.real.draftRoutes))
+	}
+	for _, visit := range w.real.draftVisits {
+		if visit.status != http.StatusNotFound {
+			return fail("draft route %s answered %d, want 404", visit.target, visit.status)
+		}
+	}
+	return nil
+}
+
+// StepDraftPathIndexesNotInSitemapOrFeed checks the sitemap and the feed each answer 200 and name no draft route.
+func (w *World) StepDraftPathIndexesNotInSitemapOrFeed() error {
+	for _, document := range []string{"/sitemap.xml", "/feed.xml"} {
+		if err := w.get(document); err != nil {
+			return err
+		}
+		if err := w.mustStatus(http.StatusOK); err != nil {
+			return err
+		}
+		for _, route := range w.real.draftRoutes {
+			if err := w.mustNotContain(route); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }

@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"strings"
 	"testing"
 )
 
@@ -11,7 +10,7 @@ import (
 // (P8T-23, DWT-011). Behaviour: AYB-113.
 func TestEntryCardsTopAlignTheirContent(t *testing.T) {
 	declarations := declarationsFor(siteStylesheet(t), ".entry-cards .card")
-	if !strings.Contains(declarations, "align-content: start") {
+	if !hasDeclaration(declarations, "align-content: start") {
 		t.Fatalf("the Explore cards stretch their rows, which moves a one-line description down (rule %q)", declarations)
 	}
 }

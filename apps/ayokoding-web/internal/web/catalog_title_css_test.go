@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"strings"
 	"testing"
 )
 
@@ -14,7 +13,7 @@ func TestCatalogCourseTitleSetsInTheOldTypography(t *testing.T) {
 		t.Fatal("the catalog course card title has no rule of its own")
 	}
 	for _, want := range []string{"font-size: 1rem", "font-weight: 600", "line-height: 1", "letter-spacing: -0.025em"} {
-		if !strings.Contains(declarations, want) {
+		if !hasDeclaration(declarations, want) {
 			t.Fatalf("the catalog course card title misses %q (rule %q); the old CardTitle sets it", want, declarations)
 		}
 	}

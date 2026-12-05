@@ -2,6 +2,7 @@ package glue
 
 import (
 	"net/http"
+	"regexp"
 	"strings"
 )
 
@@ -30,15 +31,37 @@ func (w *World) p8t23Stylesheet() (string, error) {
 	return css, nil
 }
 
-// p8t23Declarations joins the declarations of every rule whose selector list is exactly the given selector.
+// p8t23Whitespace and p8t23Separator normalise a stylesheet fragment before it is compared: every run of whitespace becomes
+// one space, and each comma and colon is followed by exactly one space. Prettier wraps a comma list such as box-shadow over
+// several lines, so a match on the raw text would fail on formatting alone.
+var (
+	p8t23Whitespace = regexp.MustCompile(`\s+`)
+	p8t23Separator  = regexp.MustCompile(`\s*([,:])\s*`)
+)
+
+// p8t23Canonical returns a stylesheet fragment in the normalised form p8t23Whitespace and p8t23Separator define.
+func p8t23Canonical(s string) string {
+	s = p8t23Whitespace.ReplaceAllString(s, " ")
+	return strings.TrimSpace(p8t23Separator.ReplaceAllString(s, "$1 "))
+}
+
+// hasDeclaration reports whether the declarations contain the wanted declaration, with both read in canonical form.
+func hasDeclaration(declarations, want string) bool {
+	return strings.Contains(p8t23Canonical(declarations), p8t23Canonical(want))
+}
+
+// p8t23Declarations joins, in canonical form, the declarations of every rule whose selector list is exactly the given
+// selector (compared in canonical form too).
 func p8t23Declarations(css, selector string) string {
 	var out strings.Builder
+	want := p8t23Canonical(selector)
 	for _, rule := range calcStyleRule.FindAllStringSubmatch(css, -1) {
-		if strings.TrimSpace(rule[1]) == selector {
-			out.WriteString(rule[2])
+		if p8t23Canonical(rule[1]) == want {
+			out.WriteString(p8t23Canonical(rule[2]))
+			out.WriteString(" ")
 		}
 	}
-	return out.String()
+	return p8t23Canonical(out.String())
 }
 
 // p8t23Rule returns the declarations of one selector, or fails when the stylesheet has no rule of its own for it.
@@ -67,10 +90,10 @@ func (w *World) StepPrimaryNavLinkHoverChangesColourOnly() error {
 	if err != nil {
 		return err
 	}
-	if strings.Contains(hover, "underline") {
+	if hasDeclaration(hover, "underline") {
 		return fail("the primary navigation hover rule underlines the link: %q", hover)
 	}
-	if !strings.Contains(hover, "color:") {
+	if !hasDeclaration(hover, "color:") {
 		return fail("the primary navigation hover rule does not change the text colour: %q", hover)
 	}
 	return nil
@@ -83,10 +106,10 @@ func (w *World) StepLandingPathCardsHoverAccentAndShadow() error {
 	if err != nil {
 		return err
 	}
-	if !strings.Contains(hover, "background: var(--ayk-accent)") {
+	if !hasDeclaration(hover, "background: var(--ayk-accent)") {
 		return fail("a landing path card does not take the accent fill on hover: %q", hover)
 	}
-	if !strings.Contains(hover, "box-shadow: 0 4px 8px -2px oklch(20% 0.02 75 / 0.08)") {
+	if !hasDeclaration(hover, "box-shadow: 0 4px 8px -2px oklch(20% 0.02 75 / 0.08)") {
 		return fail("a landing path card does not take the medium shadow on hover: %q", hover)
 	}
 	return nil
@@ -98,10 +121,10 @@ func (w *World) StepExploreCardsHoverAccentNoShadow() error {
 	if err != nil {
 		return err
 	}
-	if !strings.Contains(hover, "background: var(--ayk-accent)") {
+	if !hasDeclaration(hover, "background: var(--ayk-accent)") {
 		return fail("an Explore card does not take the accent fill on hover: %q", hover)
 	}
-	if strings.Contains(hover, "box-shadow") {
+	if hasDeclaration(hover, "box-shadow") {
 		return fail("an Explore card adds a shadow on hover: %q", hover)
 	}
 	return nil
@@ -114,7 +137,7 @@ func (w *World) StepExploreCardsDescriptionUnderTitle() error {
 	if err != nil {
 		return err
 	}
-	if !strings.Contains(declarations, "align-content: start") {
+	if !hasDeclaration(declarations, "align-content: start") {
 		return fail("the Explore cards stretch their rows, which moves a one-line description down: %q", declarations)
 	}
 	return nil
@@ -138,7 +161,7 @@ func (w *World) StepCatalogTitlesSetOldTypography() error {
 		return err
 	}
 	for _, want := range []string{"font-size: 1rem", "font-weight: 600", "line-height: 1", "letter-spacing: -0.025em"} {
-		if !strings.Contains(declarations, want) {
+		if !hasDeclaration(declarations, want) {
 			return fail("the catalog course title misses %q: %q", want, declarations)
 		}
 	}
@@ -192,11 +215,11 @@ func (w *World) StepDiagramDrawnInsideSourceBox() error {
 	if err != nil {
 		return err
 	}
-	if !strings.Contains(p8t23Declarations(css, ".mermaid[data-rendered] > pre"), "visibility: hidden") {
+	if !hasDeclaration(p8t23Declarations(css, ".mermaid[data-rendered] > pre"), "visibility: hidden") {
 		return fail("the source of a drawn diagram stays visible")
 	}
 	fit := p8t23Declarations(css, ".mermaid > .mermaid-fit")
-	if !strings.Contains(fit, "position: absolute") || !strings.Contains(fit, "inset: 1rem") {
+	if !hasDeclaration(fit, "position: absolute") || !hasDeclaration(fit, "inset: 1rem") {
 		return fail("the drawn diagram is not inside the source box at inset 1rem: %q", fit)
 	}
 	return nil
@@ -209,7 +232,7 @@ func (w *World) StepDiagramNoWiderThanNatural() error {
 		return err
 	}
 	for _, want := range []string{"height: 100%", "width: auto", "max-width: 100%"} {
-		if !strings.Contains(svg, want) {
+		if !hasDeclaration(svg, want) {
 			return fail("the drawn diagram misses %q: %q", want, svg)
 		}
 	}
@@ -223,10 +246,10 @@ func (w *World) StepDiagramDoesNotChangePageHeight() error {
 	if err != nil {
 		return err
 	}
-	if !strings.Contains(p8t23Declarations(css, ".mermaid"), "position: relative") {
+	if !hasDeclaration(p8t23Declarations(css, ".mermaid"), "position: relative") {
 		return fail("the Mermaid block is not the positioning box of its diagram")
 	}
-	if !strings.Contains(p8t23Declarations(css, "article.article-body .mermaid pre"), "margin: 1rem 0") {
+	if !hasDeclaration(p8t23Declarations(css, "article.article-body .mermaid pre"), "margin: 1rem 0") {
 		return fail("the Mermaid source does not keep the old pre's 1 rem margin")
 	}
 	return nil

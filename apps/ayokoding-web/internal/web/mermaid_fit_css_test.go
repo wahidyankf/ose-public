@@ -26,12 +26,12 @@ func TestMermaidDiagramIsFittedIntoTheBoxItsSourceReserves(t *testing.T) {
 			t.Fatalf("the stylesheet has no %s rule", check.selector)
 		}
 		for _, want := range check.want {
-			if !strings.Contains(declarations, want) {
+			if !hasDeclaration(declarations, want) {
 				t.Fatalf("%s misses %q (rule %q)", check.selector, want, declarations)
 			}
 		}
 	}
-	if old := declarationsFor(css, ".mermaid svg"); strings.Contains(old, "height: auto") {
+	if old := declarationsFor(css, ".mermaid svg"); hasDeclaration(old, "height: auto") {
 		t.Fatalf("the old .mermaid svg rule still stretches the diagram to the column (%q)", old)
 	}
 }

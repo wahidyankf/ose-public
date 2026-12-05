@@ -28,8 +28,10 @@ func TestCourseStatusCarriesTheIconOfEachState(t *testing.T) {
 			t.Fatalf("the %q icon sits outside the course status row", state)
 		}
 	}
+	// The tag is read with its runs of whitespace collapsed, so a line break inside it never hides its hidden attribute.
 	tag := func(state string) string {
-		return regexp.MustCompile(`<svg[^>]*data-course-icon="` + state + `"[^>]*>`).FindString(body)
+		found := regexp.MustCompile(`<svg[^>]*data-course-icon="` + state + `"[^>]*>`).FindString(body)
+		return strings.Join(strings.Fields(found), " ")
 	}
 	if notStarted := tag("not-started"); notStarted == "" || strings.Contains(notStarted, " hidden") {
 		t.Fatalf("the not-started icon must show at first render, got %q", notStarted)

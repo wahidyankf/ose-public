@@ -668,10 +668,9 @@
 >{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
 <nav aria-label="Breadcrumb" data-breadcrumbs>
   <ol>
-    {{range $index, $crumb := .}}{{if $crumb.Middle}}
-    <li data-crumb-middle>{{else}}</li>
-    <li>
-      {{end}}{{if $index}}<svg
+    {{range $index, $crumb := .}}
+    <li {{- if $crumb.Middle}} data-crumb-middle{{end}}>
+      {{if $index}}<svg
         aria-hidden="true"
         width="12"
         height="12"

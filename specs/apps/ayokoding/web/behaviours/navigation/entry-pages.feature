@@ -13,3 +13,12 @@ Feature: Locale landing page
     When a reader requests a locale landing page
     Then the page shows a card for each top-level section and for each landing path
     And no card names an item that the corpus or manifests do not contain
+
+  # Each path card's course count is a badge tinted in the path's tier colour and set in uppercase, as the old card's badge
+  # is (P8T-18, DWT-005).
+  # Behaviour: AYB-094
+  @real-corpus
+  Scenario: Each landing path card shows its course count as a tinted uppercase badge
+    Given the corpus has sections and the manifests define paths
+    When a reader requests a locale landing page
+    Then each landing path card shows its course count as a tinted uppercase badge

@@ -71,3 +71,21 @@ Then("no card names an item that the corpus or manifests do not contain", async 
   const paths = [...body.matchAll(/data-landing-path="([^"]*)"/g)].map((match) => match[1]);
   expect(paths.sort()).toEqual(careerPathIds().sort());
 });
+
+// P8T-18 (DWT-005): each landing path card's course-count badge names its tier hue and is set in uppercase on a tint.
+// Behaviour: AYB-094.
+Then("each landing path card shows its course count as a tinted uppercase badge", async ({ page }) => {
+  const badges = page.locator("[data-landing-path] .card-badge");
+  const count = await badges.count();
+  expect(count, "landing path badges").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const badge = badges.nth(index);
+    await expect(badge).toHaveAttribute("data-hue-badge", /^(honey|teal|sage|terracotta|plum|sky)$/);
+    const style = await badge.evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return { transform: computed.textTransform, background: computed.backgroundColor };
+    });
+    expect(style.transform).toBe("uppercase");
+    expect(style.background).not.toBe("rgba(0, 0, 0, 0)");
+  }
+});

@@ -117,3 +117,11 @@ Feature: Cost-of-living and savings calculation
     When the reader selects the Savings tab
     Then the region, country, household, school type, and area stay chosen
     And the city is cleared
+
+  # The default calculator shows no reset beside the area choice, because the old page shows none there. While the
+  # school type is disabled no option shows as selected; its value still travels with the form (P8T-18, DWT-006 3 and 4).
+  # Behaviour: AYB-093
+  Scenario: The default calculator shows no reset control, and a disabled school type shows no selection
+    Given a reader opens the cost-of-living calculator with no school-age children
+    Then no reset control is shown beside the area choice
+    And no school-type option is shown as selected

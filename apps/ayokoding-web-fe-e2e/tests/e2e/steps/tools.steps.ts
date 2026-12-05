@@ -855,3 +855,51 @@ Then("reloading that URL shows the same per-benchmark ranking", async ({ page })
   await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
   expect(scoreBody(page)).toContain("Ranking by ");
 });
+
+// P8T-18 (DWT-006, DWT-007): the reset control is a disabled span until a filter is set, each tier heading starts with
+// its colour dot, each limited-access chip is dashed, the default calculator shows no reset beside Area, and a disabled
+// school type shows no selected option. Behaviour: AYB-091, AYB-092, AYB-093.
+// The When step fetches the page body for the text steps, so the DOM steps render the last recorded URL first.
+Then("the reset filters control is shown disabled", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  const reset = page.locator("[data-filter-reset]");
+  await expect(reset).toHaveCount(1);
+  await expect(reset).toHaveAttribute("aria-disabled", "true");
+});
+
+Then("the reset filters control is enabled", async ({ page }) => {
+  const reset = page.locator("a[data-filter-reset]");
+  await expect(reset).toHaveCount(1);
+  await expect(reset).not.toHaveAttribute("aria-disabled", "true");
+});
+
+Then("each tier heading shows a colour dot before its tier name", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  const sections = await page.locator("[data-tier-section]").count();
+  expect(sections, "tier sections").toBeGreaterThan(0);
+  await expect(page.locator("[data-tier-section] h3 > span.bench-swatch")).toHaveCount(sections);
+  const leading = await page
+    .locator("[data-tier-section] h3")
+    .first()
+    .evaluate((heading) => heading.firstElementChild?.className ?? "");
+  expect(leading).toContain("bench-swatch");
+});
+
+Then("each limited-access chip has a dashed border", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  const chips = page.locator(".bench-chip", { hasText: "Limited access" });
+  const count = await chips.count();
+  expect(count, "limited-access chips").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    await expect(chips.nth(index)).toHaveClass(/bench-chip-limited/);
+    expect(await chips.nth(index).evaluate((chip) => getComputedStyle(chip).borderTopStyle)).toBe("dashed");
+  }
+});
+
+Then("no reset control is shown beside the area choice", async ({ page }) => {
+  await expect(page.locator("[data-filter-reset]")).toHaveCount(0);
+});
+
+Then("no school-type option is shown as selected", async ({ page }) => {
+  await expect(page.locator(schoolTypeGroup).locator("input:checked")).toHaveCount(0);
+});

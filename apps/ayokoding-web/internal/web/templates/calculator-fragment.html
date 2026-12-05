@@ -259,9 +259,12 @@
             $schoolDisabled}}name="schooltype"
             {{end}}value="{{.Value}}"
             {{if
-            eq
+            and
+            (not
+            $schoolDisabled)
+            (eq
             .Value
-            $state.SchoolType}}checked
+            $state.SchoolType)}}checked
             {{end}}{{if
             $schoolDisabled}}disabled
             aria-disabled="true"
@@ -289,9 +292,12 @@
         >
         {{end}}
       </div>
-      <a href="/{{$locale}}/tools/cost-of-living-calculator" data-filter-reset
+      {{if or $state.Region $state.CountryID $state.CityID (ne $state.Area "center") (ne $state.SchoolType "public") (ne
+      $state.Household.Adults 1) (ne $state.Household.PreschoolKids 0) (ne $state.Household.SchoolKids 0)}}<a
+        href="/{{$locale}}/tools/cost-of-living-calculator"
+        data-filter-reset
         >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
-      >
+      >{{end}}
     </div>
   </form>
   <p class="calc-updated" data-last-updated>{{.UpdatedLabel}}: {{.UpdatedDate}} · <span>{{.UpdatedEstimates}}</span></p>

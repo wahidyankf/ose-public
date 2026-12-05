@@ -11,6 +11,7 @@ func registerEntryPagesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader requests a locale landing page$`, world.StepEntryWhenLandingRequested)
 	ctx.Then(`^the page shows a card for each top-level section and for each landing path$`, world.StepEntryThenCardForEachSectionAndPath)
 	ctx.Then(`^no card names an item that the corpus or manifests do not contain$`, world.StepEntryThenNoCardForMissingItem)
+	ctx.Then(`^each landing path card shows its course count as a tinted uppercase badge$`, world.StepEachLandingBadgeIsHued)
 	ctx.Given(`^the English tree has two top-level sections and the Indonesian tree has three$`, world.StepEntryGivenTwoAndThreeSections)
 	ctx.When(`^a reader requests the browse page of each locale$`, world.StepEntryWhenBrowseRequested)
 	ctx.Then(`^each page lists exactly its locale's sections with links in that locale$`, world.StepEntryThenBrowseListsSections)

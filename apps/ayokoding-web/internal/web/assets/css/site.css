@@ -71,6 +71,24 @@
   /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, light values) */
   --hue-honey-ink: oklch(44% 0.12 75);
   --hue-sky-ink: oklch(39% 0.1 230);
+  /* Hue wash and the rest of the ink tokens (libs/web-ui-token/src/ayokoding.css, light values): the course-count badges
+     and the calculator's healthcare and flag badges take a wash, a hue border, and an ink. */
+  --hue-honey-wash: oklch(96% 0.05 75);
+  --hue-terracotta-wash: oklch(95% 0.04 30);
+  --hue-sage-wash: oklch(95% 0.03 150);
+  --hue-teal-wash: oklch(95% 0.03 200);
+  --hue-sky-wash: oklch(95% 0.03 230);
+  --hue-plum-wash: oklch(95% 0.03 305);
+  --hue-terracotta-ink: oklch(40% 0.13 30);
+  --hue-sage-ink: oklch(37% 0.09 150);
+  --hue-teal-ink: oklch(37% 0.09 200);
+  --hue-plum-ink: oklch(37% 0.1 305);
+  /* The AI benchmark tier colours: the old chart tokens (ultra is the plum hue, planning the teal, execution the honey, and
+     fast the muted text colour), light values. */
+  --ayk-tier-ultra: oklch(60% 0.12 305);
+  --ayk-tier-planning: oklch(56% 0.1 200);
+  --ayk-tier-execution: oklch(60% 0.15 75);
+  --ayk-tier-fast: oklch(48% 0.018 80);
   /* Syntax tokens on the light code surface (#f6f8fa): each holds at least 4.5:1 (computed-contrast spec). */
   --ayk-code-keyword: #cf222e;
   --ayk-code-string: #0a3069;
@@ -130,6 +148,22 @@
   /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, dark values) */
   --hue-honey-ink: oklch(90% 0.14 75);
   --hue-sky-ink: oklch(86% 0.12 230);
+  /* Hue wash, dark values, and the remaining ink tokens (libs/web-ui-token/src/ayokoding.css, dark values). */
+  --hue-honey-wash: oklch(36% 0.08 75);
+  --hue-terracotta-wash: oklch(36% 0.08 30);
+  --hue-sage-wash: oklch(34% 0.06 150);
+  --hue-teal-wash: oklch(34% 0.06 200);
+  --hue-sky-wash: oklch(34% 0.06 230);
+  --hue-plum-wash: oklch(36% 0.07 305);
+  --hue-terracotta-ink: oklch(88% 0.14 30);
+  --hue-sage-ink: oklch(86% 0.11 150);
+  --hue-teal-ink: oklch(86% 0.11 200);
+  --hue-plum-ink: oklch(84% 0.12 305);
+  /* The AI benchmark tier colours, dark values (the dark block of the chart tokens). */
+  --ayk-tier-ultra: oklch(66% 0.14 305);
+  --ayk-tier-planning: oklch(70% 0.12 200);
+  --ayk-tier-execution: oklch(82% 0.17 75);
+  --ayk-tier-fast: oklch(48% 0.018 80);
 }
 
 /* Base: the preflight values of Tailwind (html line height, body font, smoothing) and the body rules of globals.css. */
@@ -3591,17 +3625,50 @@ main:has(> .landing-hero) {
   margin-bottom: 0.375rem;
 }
 
+/* The course-count badge is the old Badge: a full-width pill in the path's hue wash, bold, 11 px, tracked, and uppercase (the
+   old badge stretches to the card's content width). A path with no mapped hue keeps the neutral tint (DWT-005). */
 .landing-path-grid .card-badge {
-  justify-self: start;
+  justify-self: stretch;
   margin: 0 0 0.375rem 1.5rem;
   padding: 0.125rem 0.5rem;
-  border-radius: 0.375rem;
+  border-radius: 9999px;
   background: var(--ayk-muted);
   color: var(--ayk-fg);
   font-size: 0.6875rem;
   line-height: 1.5;
   letter-spacing: 0.025em;
   font-weight: 700;
+  text-transform: uppercase;
+}
+
+.landing-path-grid .card-badge[data-hue-badge="honey"] {
+  background: var(--hue-honey-wash);
+  color: var(--hue-honey-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="teal"] {
+  background: var(--hue-teal-wash);
+  color: var(--hue-teal-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="sage"] {
+  background: var(--hue-sage-wash);
+  color: var(--hue-sage-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="terracotta"] {
+  background: var(--hue-terracotta-wash);
+  color: var(--hue-terracotta-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="plum"] {
+  background: var(--hue-plum-wash);
+  color: var(--hue-plum-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="sky"] {
+  background: var(--hue-sky-wash);
+  color: var(--hue-sky-ink);
 }
 
 .landing-path-grid .card-action {
@@ -3881,6 +3948,7 @@ main:has(> .landing-hero) {
 
 .bench-finder .bench-controls label {
   display: flex;
+  align-items: stretch;
   margin: 0;
   gap: 0.25rem;
   line-height: 1.25rem;
@@ -3941,6 +4009,12 @@ main:has(> .landing-hero) {
   white-space: nowrap;
 }
 
+/* The limited-access chip is dashed and muted, as the old chip is (DWT-007 f). */
+.bench-chip-limited {
+  border-style: dashed;
+  color: var(--ayk-muted-fg);
+}
+
 .bench-count {
   margin: 0;
   font-size: 0.875rem;
@@ -3977,8 +4051,10 @@ main:has(> .landing-hero) {
   }
 }
 
+/* The old label stacks its text left-aligned over its select: the shared form label centres its items, so this stretches them. */
 .bench-filters .bench-controls label {
   display: flex;
+  align-items: stretch;
   margin: 0;
   gap: 0.25rem;
   line-height: 1.25rem;
@@ -3997,11 +4073,17 @@ main:has(> .landing-hero) {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--ayk-border);
-  border-radius: 0.375rem;
+  border-radius: 0.75rem;
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--ayk-fg);
+}
+
+/* With no filter set the reset is the old disabled button: dimmed to half, and it takes no action (DWT-007 c). */
+.bench-filters .bench-reset[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .bench-filters .bench-count {
@@ -4026,17 +4108,51 @@ main:has(> .landing-hero) {
   color: var(--ayk-muted-fg);
 }
 
+/* The tier heading carries the tier's colour dot before its name, as the old heading does (DWT-007 d). */
+.bench-tier h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bench-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+}
+
+/* The tier accents and bars take the old chart tokens: ultra the plum, planning the teal, execution the honey, fast the
+   muted text colour (DWT-007 d). The card's left accent is the same colour as its bar. */
 .bench-tier-ultra {
-  border-left-color: oklch(50% 0.16 330);
+  border-left-color: var(--ayk-tier-ultra);
 }
 .bench-tier-planning {
-  border-left-color: oklch(56% 0.1 200);
+  border-left-color: var(--ayk-tier-planning);
 }
 .bench-tier-execution {
-  border-left-color: oklch(60% 0.15 75);
+  border-left-color: var(--ayk-tier-execution);
 }
 .bench-tier-fast {
-  border-left-color: oklch(62% 0.02 60);
+  border-left-color: var(--ayk-tier-fast);
+}
+
+.bench-swatch-ultra,
+.bench-fill-ultra {
+  background: var(--ayk-tier-ultra);
+}
+.bench-swatch-planning,
+.bench-fill-planning {
+  background: var(--ayk-tier-planning);
+}
+.bench-swatch-execution,
+.bench-fill-execution {
+  background: var(--ayk-tier-execution);
+}
+.bench-swatch-fast,
+.bench-fill-fast {
+  background: var(--ayk-tier-fast);
 }
 
 .bench-row-head {
@@ -4065,19 +4181,6 @@ main:has(> .landing-hero) {
 .bench-bar-fill {
   height: 100%;
   border-radius: 9999px;
-}
-
-.bench-fill-ultra {
-  background: oklch(50% 0.16 330);
-}
-.bench-fill-planning {
-  background: oklch(56% 0.1 200);
-}
-.bench-fill-execution {
-  background: oklch(60% 0.15 75);
-}
-.bench-fill-fast {
-  background: oklch(62% 0.02 60);
 }
 
 .bench-score,
@@ -4244,6 +4347,25 @@ ul.bench-anchors > li + li {
   height: 2.5rem;
   padding-top: 0;
   padding-bottom: 0;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--ayk-muted-fg);
+}
+
+/* The savings sort is the old inline control in the header: its label and arrow sit in the header text, with no box. */
+.calc-table thead [data-sort-toggle] {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
 }
 
 .calc-table .calc-badge {
@@ -4461,11 +4583,10 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
   line-height: 1.25rem;
 }
 
+/* The old table has no outer frame: its rows carry the rules, and its header sits on the page background (DWT-006 item 6). */
 .calc-cost-desktop {
   display: none;
   overflow-x: auto;
-  border: 1px solid var(--ayk-border);
-  border-radius: 0.5rem;
 }
 
 .calc-cost-cards {
@@ -4477,27 +4598,39 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
   font-variant-numeric: tabular-nums;
 }
 
+/* The old healthcare badge is the outline Badge on its hue: the hue wash fills it, the hue sets its border, and the hue ink
+   sets its text, at 11 px bold with tracked letters (DWT-006 item 5). A badge with no hue keeps the current text colour. */
 .calc-badge {
   display: inline-block;
   max-width: 100%;
   line-height: 1.25rem;
   padding: 0 0.5rem;
-  border: 1px solid currentColor;
+  border: 1px solid var(--calc-hue-line, currentColor);
   border-radius: 9999px;
-  font-size: 0.75rem;
+  background: var(--calc-hue-wash, transparent);
+  color: var(--calc-hue-ink, inherit);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
   white-space: normal;
 }
 
 .calc-hue-sage {
-  color: oklch(40% 0.08 150);
+  --calc-hue-line: var(--hue-sage);
+  --calc-hue-wash: var(--hue-sage-wash);
+  --calc-hue-ink: var(--hue-sage-ink);
 }
 
 .calc-hue-honey {
-  color: var(--hue-honey-ink);
+  --calc-hue-line: var(--hue-honey);
+  --calc-hue-wash: var(--hue-honey-wash);
+  --calc-hue-ink: var(--hue-honey-ink);
 }
 
 .calc-hue-terracotta {
-  color: oklch(45% 0.14 35);
+  --calc-hue-line: var(--hue-terracotta);
+  --calc-hue-wash: var(--hue-terracotta-wash);
+  --calc-hue-ink: var(--hue-terracotta-ink);
 }
 
 .calc-city-card {
@@ -4508,6 +4641,7 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
   background: var(--ayk-card);
 }
 
+/* The old card head is a solid primary band with primary-text links and a white badge (DWT-006 item 7). */
 .calc-city-card-head {
   display: flex;
   flex-wrap: wrap;
@@ -4515,7 +4649,12 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: var(--ayk-accent);
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+}
+
+.calc-city-card-head a {
+  color: inherit;
 }
 
 .calc-city-card-city {
@@ -4536,6 +4675,9 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.025em;
+  background: rgb(255 255 255 / 0.15);
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
 }
 
 /* The old card head's track label is text-xs; at 16px it wrapped the head to two lines on minimum-role cards. */
@@ -4630,7 +4772,7 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
 }
 
 [data-theme="dark"] .calc-hue-sage {
-  color: #4ade80;
+  --calc-hue-ink: #4ade80;
 }
 
 .calc-sub-national {
@@ -4768,20 +4910,22 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
   flex: 1 1 0;
 }
 
+/* The old tab: 14 px medium text at 60 % of the foreground; the selected tab is the primary fill with the primary text (DWT-006). */
 .calc-tab {
   display: flex;
   height: 100%;
   align-items: center;
   justify-content: center;
-  border-radius: 0.375rem;
+  border-radius: 0.75rem;
   font-size: 0.875rem;
-  color: var(--ayk-muted-fg);
+  font-weight: 500;
+  color: color-mix(in oklab, var(--ayk-fg) 60%, transparent);
   text-decoration: none;
 }
 
 .calc-tab.is-active {
-  background: var(--ayk-card);
-  color: var(--ayk-fg);
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
 }
 
 .calc-tab-desc {
@@ -5059,12 +5203,16 @@ form[data-input-form] .calc-salary-label {
   gap: 0.5rem;
 }
 
+/* The old salary field is 14 px regular text with 12 px of left padding in a 44 px box (DWT-006 item 8). */
 form[data-input-form] .calc-salary-row > input {
   flex: 1 1 auto;
   box-sizing: border-box;
   min-width: 0;
   height: 2.75rem;
   margin: 0;
+  padding-left: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 .calc-salary-currency {
@@ -5078,4 +5226,24 @@ form[data-input-form] .calc-salary-row > input {
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--ayk-muted-fg);
+}
+
+/* One select chrome for the calculator and the AI benchmark filters (DWT-006 item 2, DWT-007 b): the native arrow is
+   replaced by the old custom chevron (an inline SVG in the muted text colour), the text is 14 px regular, and the box is
+   44 px tall. The border stays the control-boundary token (WCAG 1.4.11). Declared last so it wins over the filter rules. */
+[data-tool-filters] select {
+  appearance: none;
+  height: 2.75rem;
+  padding: 0.25rem 2rem 0.25rem 0.75rem;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23635d52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+[data-theme="dark"] [data-tool-filters] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }

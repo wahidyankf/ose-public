@@ -81,8 +81,8 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 		Paths: coursepaths.NewFakeStore(
 			[]coursepaths.LearningPath{
 				{ID: "backend-id", Title: "Backend", Category: "careers", Phases: []coursepaths.Phase{
-					{Name: "Fundamentals", Courses: []string{"go-basics"}},
-					{Name: "Practice", Courses: []string{"go-web"}},
+					{Name: "Fundamentals", Kind: "core", Courses: []string{"go-basics"}},
+					{Name: "Practice", Kind: "core", Courses: []string{"go-web"}},
 					{Name: "Extras", Kind: "extension", Courses: []string{"web"}},
 				}},
 			},

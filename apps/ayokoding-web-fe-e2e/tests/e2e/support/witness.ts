@@ -35,6 +35,8 @@ export type PathWitness = {
   title: string;
   phases: string[][];
   courses: string[];
+  // The courses of the core phases, in manifest order: the courses a path's core is finished by.
+  core: string[];
 };
 
 function frontmatterOf(text: string): string {
@@ -339,15 +341,19 @@ export function pathWitnesses(): PathWitness[] {
     const manifest = JSON.parse(readFileSync(file, "utf8")) as {
       pathId: string;
       title: string;
-      phases?: { courses?: string[] }[];
+      phases?: { kind?: string; courses?: string[] }[];
     };
     const phases = (manifest.phases ?? []).map((phase) => phase.courses ?? []);
+    const core = (manifest.phases ?? [])
+      .filter((phase) => phase.kind === "core")
+      .flatMap((phase) => phase.courses ?? []);
     paths.push({
       id: manifest.pathId,
       route: `/en/learn/paths/${manifest.pathId}`,
       title: manifest.title,
       phases,
       courses: phases.flat(),
+      core,
     });
   }
   return paths.sort((a, b) => a.id.localeCompare(b.id));

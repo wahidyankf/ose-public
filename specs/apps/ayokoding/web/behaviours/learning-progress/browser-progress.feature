@@ -162,3 +162,73 @@ Feature: Browser learning progress
     And the real corpus has a published lesson inside a sub-folder of a learning track
     When the reader marks that lesson complete and reloads it
     Then that lesson remains marked complete
+
+  # The Learn home's Continue card resumes where the reader was, in the three modes the old card has: course, path, and
+  # start. The card's box keeps its size in every mode.
+  # Behaviour: AYB-096
+  @real-corpus
+  Scenario: The Continue card names the course the reader was last in
+    Given a reader has completed the first page of a course in this browser
+    When the reader opens the Learn home
+    Then the Continue card names that course
+    And the card's primary control links to the course's next unfinished page
+
+  # Behaviour: AYB-097
+  @real-corpus
+  Scenario: The Continue card resumes the path the reader was following
+    Given a reader has completed the first page of a course opened with its path in this browser
+    When the reader opens the Learn home
+    Then the Continue card reads "Continue learning" and names that path
+    And the card's primary control links to the course's next unfinished page with the path kept in the link
+
+  # Behaviour: AYB-097
+  @real-corpus
+  Scenario: The Continue card says the core of a finished path is complete and links to the path
+    Given a reader has completed every core course of a path opened in this browser
+    When the reader opens the Learn home
+    Then the Continue card says the reader finished the core of that path
+    And the card's primary control links to the path page
+
+  # Behaviour: AYB-098
+  Scenario: The Continue card shows the start card when nothing is remembered
+    Given a reader has no saved progress
+    When the reader opens the Learn home
+    Then the Continue card reads "Start learning"
+    And the card's primary control links to the career paths
+
+  # Behaviour: AYB-098
+  Scenario: The Continue card shows the start card when storage is blocked
+    Given the browser refuses storage reads and writes
+    When the reader opens the Learn home
+    Then the Continue card reads "Start learning"
+
+  # A visit records its course, and the path too when the course is opened with one, so the Continue card can resume it.
+  # Behaviour: AYB-099
+  @real-corpus
+  Scenario: Opening a course landing page with its path records the course and the path
+    Given a reader has no saved progress
+    When the reader opens the course landing page with its path
+    Then the stored record names that course as the last course and that path as the last path
+
+  # Behaviour: AYB-099
+  @real-corpus
+  Scenario: Opening a lesson of a course records the course without a path
+    Given a reader has no saved progress
+    When the reader opens a lesson of a course without its path
+    Then the stored record names that course as the last course and no path
+
+  # The course landing's start control continues the reader's course as the old course header does. Behaviour: AYB-100
+  @real-corpus
+  Scenario: The course landing start control continues at the next unfinished page
+    Given a reader has completed the first page of a course in this browser
+    When the reader opens the course landing page
+    Then the start control reads "Continue course" and names the next unfinished page
+    And the start control links to that page
+
+  # Behaviour: AYB-100
+  @real-corpus
+  Scenario: The course landing start control reviews a finished course
+    Given a reader has completed every page of a course in this browser
+    When the reader opens the course landing page
+    Then the start control reads "Review course"
+    And the start control links to the first page of the course

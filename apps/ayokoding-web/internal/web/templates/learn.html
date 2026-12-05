@@ -14,13 +14,30 @@
             {{if .Description}}
             <p class="learn-intro">{{.Description}}</p>
             {{end}}
-            <div data-progress-slot="continue-learning" class="continue-card">
-              <div>
+            <div
+              data-progress-slot="continue-learning"
+              class="continue-card"
+              data-continue-card
+              data-continue-choose-label="{{if eq .Shell.Lang `id`}}Pilih jalur{{else}}Choose a path{{end}}"
+              data-continue-start-href="/{{.Shell.Lang}}/learn#career-paths"
+              data-continue-start-label="{{if eq .Shell.Lang `id`}}Mulai: {title}{{else}}Start: {title}{{end}}"
+              data-continue-next-label="{{if eq .Shell.Lang `id`}}Lanjutkan: {title}{{else}}Continue: {title}{{end}}"
+              data-continue-finished-label="{{if eq .Shell.Lang `id`}}Anda telah menyelesaikan inti {title}.{{else}}You finished the core of {title}.{{end}}"
+              data-continue-view-label="{{if eq .Shell.Lang `id`}}Lihat jalur{{else}}View path{{end}}"
+            >
+              <div data-continue-view="start">
                 <p class="continue-title">{{if eq .Shell.Lang "id"}}Mulai belajar{{else}}Start learning{{end}}</p>
                 <p class="continue-hint">
                   {{if eq .Shell.Lang "id"}}Pilih jalur di bawah, atau jelajahi semua kursus.{{else}}Pick a path below,
                   or browse all courses.{{end}}
                 </p>
+              </div>
+              <div data-continue-view="resume" hidden>
+                <p class="continue-title">
+                  {{if eq .Shell.Lang "id"}}Lanjutkan belajar{{else}}Continue learning{{end}}
+                </p>
+                <p class="continue-name" data-continue-name></p>
+                <p class="continue-hint" data-continue-note hidden></p>
               </div>
               <a
                 href="/{{.Shell.Lang}}/learn#career-paths"
@@ -28,6 +45,28 @@
                 class="continue-action"
                 >{{if eq .Shell.Lang "id"}}Pilih jalur{{else}}Choose a path{{end}}</a
               >
+              <ul hidden data-continue-paths>
+                {{range .Continue.Paths}}
+                <li
+                  data-continue-path="{{.ID}}"
+                  data-continue-title="{{.Title}}"
+                  data-continue-href="{{.Href}}"
+                  data-continue-members="{{.Members}}"
+                  data-continue-core="{{.Core}}"
+                ></li>
+                {{end}}
+              </ul>
+              <ul hidden data-continue-courses>
+                {{range .Continue.Courses}}
+                <li
+                  data-continue-course="{{.ID}}"
+                  data-continue-title="{{.Title}}"
+                  data-continue-href="{{.Href}}"
+                  data-continue-keys="{{.Keys}}"
+                  data-continue-hrefs="{{.Hrefs}}"
+                ></li>
+                {{end}}
+              </ul>
             </div>
             <section id="career-paths" aria-labelledby="career-paths-heading" class="learn-section">
               <h2 id="career-paths-heading">{{if eq .Shell.Lang "id"}}Jalur karier{{else}}Career paths{{end}}</h2>

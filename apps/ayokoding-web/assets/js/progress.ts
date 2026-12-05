@@ -690,6 +690,231 @@ export function detectBlockedStorage(probe: () => void): boolean {
   }
 }
 
+/** A course the Continue card can resume: its title, its landing link, and its page keys and page links in sequence order. */
+export interface ResumeCourse {
+  id: string;
+  title: string;
+  href: string;
+  keys: string[];
+  hrefs: string[];
+}
+
+/** A path the Continue card can resume: its title and link, every course it holds, and its core courses. */
+export interface ResumePath {
+  id: string;
+  title: string;
+  href: string;
+  members: ResumeCourse[];
+  core: ResumeCourse[];
+}
+
+/** One page of a course landing's page list: its key, its link, and its title. */
+export interface CoursePage {
+  key: string;
+  href: string;
+  title: string;
+}
+
+/**
+ * What the Learn home's Continue card shows for the stored record, in the old card's three modes (tech-docs/003): the start
+ * card, a path's next step, a path whose core is finished, or a remembered course.
+ */
+export type ResumeView =
+  | { kind: "start" }
+  | { kind: "path-next"; name: string; href: string; mode: "start" | "continue"; course: string }
+  | { kind: "path-finished"; name: string; href: string }
+  | { kind: "course"; name: string; href: string };
+
+/** The course landing's start control: continue at the next unfinished page, or review a finished course from its first page. */
+export type StartAction = { kind: "continue"; href: string; title: string } | { kind: "review"; href: string };
+
+/**
+ * recordVisit returns the record after a visit to `courseID`. A course opened with a path records that path; a course opened
+ * without one keeps the remembered path only while it is the same course. Pure — no IO, never throws.
+ */
+export function recordVisit(record: ProgressRecord, courseID: string, pathID: string): ProgressRecord {
+  const lastPath = pathID !== "" ? pathID : record.lastCourse === courseID ? record.lastPath : "";
+  return { ...record, lastCourse: courseID, lastPath };
+}
+
+/** withPath keeps the reader's path in a link, so the path context survives the next page (AYB-096). Pure. */
+export function withPath(href: string, pathID: string): string {
+  return pathID === "" ? href : `${href}?path=${pathID}`;
+}
+
+/**
+ * courseNextHref is the link of a course's next unfinished page. A course the reader has not started, and a finished course,
+ * link to its landing. Pure — no IO, never throws.
+ */
+export function courseNextHref(record: ProgressRecord, course: ResumeCourse): string {
+  const progress = courseProgressOf(record, course.id, course.keys);
+  if (progress.done === 0 || progress.status === "done") return course.href;
+  const completed = new Set(record.completed);
+  const next = course.keys.findIndex((key) => !completed.has(`${course.id}/${key}`));
+  return course.hrefs[next] as string;
+}
+
+/**
+ * resumeView picks the Continue card's view (tech-docs/003 Learn Home Card, in order): a remembered path that is loaded is
+ * path mode; otherwise a remembered course with pages is course mode; otherwise the start card. Pure — no IO.
+ */
+export function resumeView(
+  record: ProgressRecord,
+  paths: readonly ResumePath[],
+  courses: readonly ResumeCourse[],
+): ResumeView {
+  const path = paths.find((candidate) => candidate.id === record.lastPath);
+  if (path !== undefined) return pathView(record, path);
+
+  const course = courses.find((candidate) => candidate.id === record.lastCourse);
+  if (course !== undefined && course.keys.length > 0) {
+    return { kind: "course", name: course.title, href: courseNextHref(record, course) };
+  }
+  return { kind: "start" };
+}
+
+/** pathView is the path mode's next step: the remembered course while unfinished, else the first unfinished core course. */
+function pathView(record: ProgressRecord, path: ResumePath): ResumeView {
+  const remembered = path.members.find((course) => course.id === record.lastCourse);
+  if (remembered !== undefined && !isCourseFinished(record, remembered)) {
+    return {
+      kind: "path-next",
+      name: path.title,
+      href: withPath(courseNextHref(record, remembered), path.id),
+      mode: "continue",
+      course: remembered.title,
+    };
+  }
+
+  const next = path.core.find((course) => !isCourseFinished(record, course));
+  if (next === undefined) return { kind: "path-finished", name: path.title, href: path.href };
+  const started = path.members.some((course) => courseProgressOf(record, course.id, course.keys).done > 0);
+  return {
+    kind: "path-next",
+    name: path.title,
+    href: withPath(courseNextHref(record, next), path.id),
+    mode: started ? "continue" : "start",
+    course: next.title,
+  };
+}
+
+function isCourseFinished(record: ProgressRecord, course: ResumeCourse): boolean {
+  return courseProgressOf(record, course.id, course.keys).status === "done";
+}
+
+/**
+ * courseStartAction is the course landing's start control. A reader with no page of the course done keeps the Start link
+ * (`null`); a finished course reviews from its first page; any other reader continues at the next unfinished page. Pure.
+ */
+export function courseStartAction(
+  record: ProgressRecord,
+  courseID: string,
+  pages: readonly CoursePage[],
+): StartAction | null {
+  const progress = courseProgressOf(
+    record,
+    courseID,
+    pages.map((page) => page.key),
+  );
+  if (progress.done === 0) return null;
+  if (progress.status === "done") return { kind: "review", href: (pages[0] as CoursePage).href };
+  const completed = new Set(record.completed);
+  const next = pages.find((page) => !completed.has(`${courseID}/${page.key}`)) as CoursePage;
+  return { kind: "continue", href: next.href, title: next.title };
+}
+
+/** withTitle puts a title into a label that carries the `{title}` placeholder. */
+function withTitle(template: string, title: string): string {
+  return template.split("{title}").join(title);
+}
+
+/** readResumeCatalog reads the Continue card's catalog hooks: every course, then every path with its courses resolved. */
+function readResumeCatalog(card: ParentNode): { courses: ResumeCourse[]; paths: ResumePath[] } {
+  const courses = Array.from(card.querySelectorAll<HTMLElement>("[data-continue-course]")).map((item) => ({
+    id: String(item.dataset["continueCourse"]),
+    title: String(item.dataset["continueTitle"]),
+    href: String(item.dataset["continueHref"]),
+    keys: listOf(item.dataset["continueKeys"]),
+    hrefs: listOf(item.dataset["continueHrefs"]),
+  }));
+  const resolve = (ids: string[]): ResumeCourse[] =>
+    ids
+      .map((id) => courses.find((course) => course.id === id))
+      .filter((course): course is ResumeCourse => course !== undefined);
+  const paths = Array.from(card.querySelectorAll<HTMLElement>("[data-continue-path]")).map((item) => ({
+    id: String(item.dataset["continuePath"]),
+    title: String(item.dataset["continueTitle"]),
+    href: String(item.dataset["continueHref"]),
+    members: resolve(listOf(item.dataset["continueMembers"])),
+    core: resolve(listOf(item.dataset["continueCore"])),
+  }));
+  return { courses, paths };
+}
+
+/**
+ * renderContinueCard fills the Learn home's Continue card from the stored record: the start card, a path's next step, a
+ * finished path's core, or a remembered course. Only the card's text and primary link change, so its fixed box never moves
+ * (CLS). A page without the card is left as it is.
+ */
+export function renderContinueCard(root: ParentNode, record: ProgressRecord): void {
+  const card = root.querySelector<HTMLElement>("[data-continue-card]");
+  if (card === null) return;
+  const { courses, paths } = readResumeCatalog(card);
+  const view = resumeView(record, paths, courses);
+  const start = card.querySelector<HTMLElement>("[data-continue-view='start']") as HTMLElement;
+  const resume = card.querySelector<HTMLElement>("[data-continue-view='resume']") as HTMLElement;
+  const name = card.querySelector<HTMLElement>("[data-continue-name]") as HTMLElement;
+  const note = card.querySelector<HTMLElement>("[data-continue-note]") as HTMLElement;
+  const primary = card.querySelector<HTMLAnchorElement>(
+    "[data-progress-control='continue-primary']",
+  ) as HTMLAnchorElement;
+  const labels = card.dataset;
+
+  start.hidden = view.kind !== "start";
+  resume.hidden = view.kind === "start";
+  if (view.kind === "start") {
+    primary.setAttribute("href", String(labels["continueStartHref"]));
+    primary.textContent = String(labels["continueChooseLabel"]);
+    return;
+  }
+
+  name.textContent = view.name;
+  primary.setAttribute("href", view.href);
+  note.hidden = view.kind !== "path-finished";
+  if (view.kind === "path-finished") {
+    note.textContent = withTitle(String(labels["continueFinishedLabel"]), view.name);
+    primary.textContent = String(labels["continueViewLabel"]);
+    return;
+  }
+  const target = view.kind === "path-next" ? view.course : view.name;
+  const template =
+    view.kind === "path-next" && view.mode === "start" ? labels["continueStartLabel"] : labels["continueNextLabel"];
+  primary.textContent = withTitle(String(template), target);
+}
+
+/**
+ * renderCourseStart points a course landing's start control at the reader's next unfinished page, labelled Continue with that
+ * page's title, or at the first page of a finished course, labelled Review. A course with no page done keeps its Start link,
+ * and a page without the control is left as it is. The path the course was opened with stays in the link.
+ */
+export function renderCourseStart(root: ParentNode, record: ProgressRecord): void {
+  const control = root.querySelector<HTMLElement>("[data-course-start]");
+  if (control === null) return;
+  const link = control.querySelector<HTMLAnchorElement>("a.course-start-link") as HTMLAnchorElement;
+  const pages = Array.from(root.querySelectorAll<HTMLElement>("[data-course-pages] li[data-key]")).map((item) => ({
+    key: String(item.dataset["key"]),
+    href: String(item.dataset["href"]),
+    title: String(item.textContent).trim(),
+  }));
+  const action = courseStartAction(record, String(control.dataset["course"]), pages);
+  if (action === null) return;
+  link.setAttribute("href", withPath(action.href, String(control.dataset["path"])));
+  link.textContent =
+    action.kind === "continue"
+      ? `${String(control.dataset["continueLabel"])}: ${action.title}`
+      : String(control.dataset["reviewLabel"]);
+}
+
 /*
  * Browser bootstrap: bind progress controls once per document. The progress
  * island lives outside htmx-swapped regions, so one DOMContentLoaded binding
@@ -737,6 +962,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
           remove: remover,
           labels: resetLabels,
         });
+        // The reset clears the record, so the counts and the Continue card return to their start state at once.
+        renderCourseDisplay(loadRecord(reader));
       });
     }
 
@@ -891,7 +1118,18 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       });
       renderPathDisplay(record);
       renderLearnCardDisplay(document, record);
+      renderContinueCard(document, record);
+      renderCourseStart(document, record);
     };
+    // AYB-099: a course landing or a lesson records its course, and the path it was opened with, so the Continue card can
+    // resume there. The visit hook is hidden; the record stays in this browser.
+    const visit = document.querySelector<HTMLElement>("[data-progress-visit]");
+    if (visit !== null) {
+      saveRecord(
+        writer,
+        recordVisit(loadRecord(reader), String(visit.dataset["course"]), String(visit.dataset["path"])),
+      );
+    }
     decorateContentsLessons(document);
     renderCourseDisplay(loadRecord(reader));
 

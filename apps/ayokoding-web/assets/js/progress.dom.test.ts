@@ -665,3 +665,78 @@ describe("progress storage edges", () => {
     expect(el("[data-copy]").textContent).toBe("Copied");
   });
 });
+
+// The visit record and the course start control (AYB-099, AYB-100). The course landing and a lesson each carry a hidden
+// visit hook; the start control links to the reader's next unfinished page, or to the first page of a finished course.
+const landingFixture = (startHref: string, visitPath: string, startAttrs = 'data-path=""'): string => `<main>
+  <h1>Go Basics</h1>
+  <span hidden data-progress-visit data-course="go-basics" data-path="${visitPath}"></span>
+  <section class="course-progress" data-course-progress data-course="go-basics" data-lessons="setup hello-world" data-total="2" data-count-pattern="{done} of {total} pages done">
+    <span data-course-status data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done">Not started</span>
+    <span data-course-count>0 of 2 pages done</span>
+    <div data-course-fill></div>
+  </section>
+  <div class="course-start" data-progress-control="course-primary" data-course-start data-course="go-basics" ${startAttrs} data-continue-label="Continue course" data-review-label="Review course">
+    <a class="course-start-link" href="${startHref}">Start course</a>
+  </div>
+  <ol hidden data-course-pages>
+    <li data-key="setup" data-href="/en/learn/courses/go-basics/learning/setup">Setup</li>
+    <li data-key="hello-world" data-href="/en/learn/courses/go-basics/learning/hello-world">Hello World</li>
+  </ol>
+</main>`;
+
+const startLink = (): HTMLAnchorElement => el<HTMLAnchorElement>("[data-course-start] a.course-start-link");
+
+describe("course visit record and start control (AYB-099, AYB-100)", () => {
+  it("records the course and the path a course page opened with (AYB-099)", () => {
+    render(landingFixture("/en/learn/courses/go-basics/learning/setup", "careers/x/backend"));
+    expect(loadRecord(() => localStorage.getItem(PROGRESS_KEY))).toMatchObject({
+      lastCourse: "go-basics",
+      lastPath: "careers/x/backend",
+    });
+  });
+
+  it("records a lesson's course with no path and clears the path of another course (AYB-099)", () => {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...emptyRecord(), lastCourse: "go-web", lastPath: "p/x" }));
+    render(
+      `<article data-lesson-meta><span hidden data-progress-visit data-course="go-basics" data-path=""></span></article>`,
+    );
+    expect(loadRecord(() => localStorage.getItem(PROGRESS_KEY))).toMatchObject({
+      lastCourse: "go-basics",
+      lastPath: "",
+    });
+  });
+
+  it("leaves a page with no visit hook and no start control untouched", () => {
+    render(`<main><p>Plain page</p></main>`);
+    expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
+  });
+
+  it("keeps the Start course link for a course the reader has not started (AYB-100)", () => {
+    render(landingFixture("/en/learn/courses/go-basics/learning/setup", ""));
+    expect(startLink().getAttribute("href")).toBe("/en/learn/courses/go-basics/learning/setup");
+    expect(startLink().textContent).toBe("Start course");
+  });
+
+  it("continues at the next unfinished page and keeps the path in the link (AYB-100)", () => {
+    seedRecord(["go-basics/setup"]);
+    render(
+      landingFixture(
+        "/en/learn/courses/go-basics/learning/setup",
+        "careers/x/backend",
+        'data-path="careers/x/backend"',
+      ),
+    );
+    expect(startLink().getAttribute("href")).toBe(
+      "/en/learn/courses/go-basics/learning/hello-world?path=careers/x/backend",
+    );
+    expect(startLink().textContent).toBe("Continue course: Hello World");
+  });
+
+  it("reviews a finished course from its first page (AYB-100)", () => {
+    seedRecord(["go-basics/setup", "go-basics/hello-world"]);
+    render(landingFixture("/en/learn/courses/go-basics/learning/setup", ""));
+    expect(startLink().getAttribute("href")).toBe("/en/learn/courses/go-basics/learning/setup");
+    expect(startLink().textContent).toBe("Review course");
+  });
+});

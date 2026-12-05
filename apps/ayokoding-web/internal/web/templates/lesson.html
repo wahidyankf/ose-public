@@ -11,6 +11,12 @@
         <div class="content-column" id="content" tabindex="-1">
           <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
             {{template "breadcrumb" .Crumbs}} {{if .CourseLesson}}
+            <span
+              hidden
+              data-progress-visit
+              data-course="{{.Page.Course}}"
+              data-path="{{if .PathActive}}{{.PathID}}{{end}}"
+            ></span>
             <nav aria-label="{{.Chrome.ContextLabel}}" data-progress-slot="context-bar" class="lesson-context">
               <a class="lesson-context-course" href="{{.Chrome.CourseURL}}">{{.Chrome.CourseTitle}}</a>
               <div

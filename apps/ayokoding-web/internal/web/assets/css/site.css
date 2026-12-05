@@ -2283,6 +2283,14 @@ article.article-body .ayk-sr-only {
   color: var(--ayk-muted-fg);
 }
 
+/* The resumed item's name: the course or path the Continue card names, one line in the card's fixed box. */
+.continue-name {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .continue-action,
 .path-card-action {
   display: inline-flex;

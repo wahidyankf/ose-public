@@ -370,6 +370,7 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 		"Description":       description,
 		"Arcs":              s.learnArcs(locale),
 		"Skills":            s.learnSkills(locale),
+		"Continue":          s.continueCatalogFor(locale),
 		"CatalogCourses":    len(courses),
 		"CatalogCategories": len(categories),
 	})

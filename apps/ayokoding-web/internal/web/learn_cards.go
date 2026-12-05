@@ -51,21 +51,15 @@ type learnArc struct {
 func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) learnCard {
 	flat := path.Category == "skills" && len(path.Phases) == 1
 	var cores, extensions int
-	var everyCourse, coreCourses []string
 	for _, phase := range path.Phases {
-		everyCourse = append(everyCourse, phase.Courses...)
 		switch phase.Kind {
 		case "core":
 			cores++
-			coreCourses = append(coreCourses, phase.Courses...)
 		case "extension":
 			extensions++
 		}
 	}
-	counted := coreCourses
-	if flat {
-		counted = everyCourse
-	}
+	everyCourse, counted := pathCourseIDs(path)
 
 	var hours float64
 	withoutEstimate := 0
@@ -115,6 +109,22 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 			Courses: hooks,
 		},
 	}
+}
+
+// pathCourseIDs lists a path's courses in phase order, and the courses the path counts: its core courses, or every course
+// when the path is a flat skills path. The Learn home's cards and the Continue card both count from this list.
+func pathCourseIDs(path coursepaths.LearningPath) (everyCourse, counted []string) {
+	var coreCourses []string
+	for _, phase := range path.Phases {
+		everyCourse = append(everyCourse, phase.Courses...)
+		if phase.Kind == "core" {
+			coreCourses = append(coreCourses, phase.Courses...)
+		}
+	}
+	if path.Category == "skills" && len(path.Phases) == 1 {
+		return everyCourse, everyCourse
+	}
+	return everyCourse, coreCourses
 }
 
 // learnSize states a path's size: its core and optional phases, or its course count when it is flat.

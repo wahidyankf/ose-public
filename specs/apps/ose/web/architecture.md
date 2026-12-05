@@ -41,23 +41,23 @@ facades.
 
 ## Bounded contexts
 
-| Context    | Facade               | Owns                                                              |
-| ---------- | -------------------- | ----------------------------------------------------------------- |
-| `content`  | `OseWeb.Content`     | Page lookup by slug, update listing newest-first, draft gating    |
-| `search`   | `OseWeb.Search`      | Full-text search over loaded pages with limit                     |
-| `site_meta`| `OseWeb.SiteMeta`    | RSS feed, sitemap, robots.txt, canonical host rules               |
+| Context     | Facade            | Owns                                                           |
+| ----------- | ----------------- | -------------------------------------------------------------- |
+| `content`   | `OseWeb.Content`  | Page lookup by slug, update listing newest-first, draft gating |
+| `search`    | `OseWeb.Search`   | Full-text search over loaded pages with limit                  |
+| `site_meta` | `OseWeb.SiteMeta` | RSS feed, sitemap, robots.txt, canonical host rules            |
 
 Health is a plug-level probe (`/health` returns `ok`); it owns no context.
 
 ## Configuration
 
-| Variable                 | Meaning                                                        | Default                        |
-| ------------------------ | -------------------------------------------------------------- | ------------------------------ |
-| `OSE_WEB_PORT`           | Listener port                                                  | `3210`                         |
-| `OSE_WEB_CONTENT_DIR`    | Directory of `about.md` + `updates/*.md`                       | `priv/content`                 |
-| `OSE_WEB_SEARCH_DATA_PATH` | Reserved: external search index path (unused; search derives from the content store) | —                |
-| `OSE_WEB_SHOW_DRAFTS`    | `true` includes `draft: true` pages in listings                | unset (excluded)               |
-| `OSE_WEB_SITE_URL`       | Canonical origin for feed, sitemap, robots, links              | `https://www.oseplatform.com`  |
+| Variable                   | Meaning                                                                              | Default                       |
+| -------------------------- | ------------------------------------------------------------------------------------ | ----------------------------- |
+| `OSE_WEB_PORT`             | Listener port                                                                        | `3210`                        |
+| `OSE_WEB_CONTENT_DIR`      | Directory of `about.md` + `updates/*.md`                                             | `priv/content`                |
+| `OSE_WEB_SEARCH_DATA_PATH` | Reserved: external search index path (unused; search derives from the content store) | —                             |
+| `OSE_WEB_SHOW_DRAFTS`      | `true` includes `draft: true` pages in listings                                      | unset (excluded)              |
+| `OSE_WEB_SITE_URL`         | Canonical origin for feed, sitemap, robots, links                                    | `https://www.oseplatform.com` |
 
 ## Constraints
 

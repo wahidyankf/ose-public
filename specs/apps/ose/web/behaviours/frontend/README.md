@@ -8,10 +8,10 @@ Organized per bounded context (one folder per BC).
 
 ## Coverage
 
-| Bounded Context | Folder      | Features       | Behaviour IDs |
-| --------------- | ----------- | -------------- | ------------- |
-| landing         | `landing/`  | `landing-page` | OSE-WEB-008   |
-| search          | `search/`   | `search-page`  | OSE-WEB-010   |
+| Bounded Context | Folder     | Features       | Behaviour IDs |
+| --------------- | ---------- | -------------- | ------------- |
+| landing         | `landing/` | `landing-page` | OSE-WEB-008   |
+| search          | `search/`  | `search-page`  | OSE-WEB-010   |
 
 Page-rendering scenarios (`OSE-WEB-009`: about, updates, unknown update) live
 once in the api corpus

@@ -13,13 +13,13 @@ Organized per bounded context (one folder per BC).
 
 ## Coverage
 
-| Bounded Context | Folder      | Feature             | Behaviour IDs                    |
-| --------------- | ----------- | ------------------- | -------------------------------- |
+| Bounded Context | Folder      | Feature             | Behaviour IDs                         |
+| --------------- | ----------- | ------------------- | ------------------------------------- |
 | content         | `content/`  | `content-retrieval` | OSE-WEB-001, OSE-WEB-002, OSE-WEB-003 |
-| search          | `search/`   | `search`            | OSE-WEB-004                      |
-| rss-feed        | `rss-feed/` | `rss-feed`          | OSE-WEB-005                      |
-| seo             | `seo/`      | `seo`               | OSE-WEB-006                      |
-| health          | `health/`   | `health`            | OSE-WEB-007                      |
+| search          | `search/`   | `search`            | OSE-WEB-004                           |
+| rss-feed        | `rss-feed/` | `rss-feed`          | OSE-WEB-005                           |
+| seo             | `seo/`      | `seo`               | OSE-WEB-006                           |
+| health          | `health/`   | `health`            | OSE-WEB-007                           |
 
 ## File naming
 

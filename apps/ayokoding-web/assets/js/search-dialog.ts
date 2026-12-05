@@ -1,0 +1,193 @@
+// The search dialog opened from the header control and the Ctrl/Cmd+K shortcut. While it is open, Tab and Shift+Tab wrap
+// between its controls, focus that lands outside it is pulled back to the input, and the arrow keys move between the
+// input and the result links. Escape and the Close control hide it and return focus to the control that opened it. After
+// each results swap, a polite status region states the result count in the page language.
+
+export type StatusMessages = { none: string; one: string; many: string };
+
+const focusableSelector = "input:not([disabled]), button:not([disabled]), a[href]";
+const resultLinkSelector = "[data-search-results-live] a[href]";
+
+// arrowTarget returns the index, in the sequence of the input followed by the result links, that an arrow key moves focus
+// to, or null when the key does not move focus. index is -1 when focus is not in the sequence.
+export function arrowTarget(key: string, index: number, count: number): number | null {
+  if (index < 0) {
+    return null;
+  }
+  if (key === "ArrowDown") {
+    return Math.min(index + 1, count - 1);
+  }
+  if (key === "ArrowUp") {
+    return Math.max(index - 1, 0);
+  }
+  return null;
+}
+
+// trapTarget returns the index of the dialog control that Tab or Shift+Tab moves focus to so that it stays inside the
+// dialog, or null when the browser's own order already keeps it there. index is -1 when focus is outside the dialog.
+export function trapTarget(count: number, index: number, shift: boolean): number | null {
+  if (count === 0) {
+    return null;
+  }
+  if (index < 0) {
+    return shift ? count - 1 : 0;
+  }
+  if (shift && index === 0) {
+    return count - 1;
+  }
+  if (!shift && index === count - 1) {
+    return 0;
+  }
+  return null;
+}
+
+// statusText returns the line the status region states for a results container: the one or many message for a found
+// result count, the none message when a query matched nothing, and "" when the query is blank or invalid.
+export function statusText(results: ParentNode, messages: StatusMessages): string {
+  const query = results.querySelector<HTMLElement>("[data-query]")?.dataset.query ?? "";
+  if (query.trim() === "") {
+    return "";
+  }
+  const count = results.querySelectorAll("[data-result]").length;
+  if (count === 1) {
+    return messages.one;
+  }
+  if (count > 1) {
+    return messages.many.replace("{count}", String(count));
+  }
+  return results.querySelector("[data-search-empty]") ? messages.none : "";
+}
+
+// focusItem moves focus to an index the caller has already checked against the list's length.
+function focusItem(items: HTMLElement[], index: number): void {
+  (items[index] as HTMLElement).focus();
+}
+
+// messagesOf reads the localised result lines the template renders on the status region.
+function messagesOf(status: HTMLElement): StatusMessages {
+  return {
+    none: status.dataset.searchStatusNone as string,
+    one: status.dataset.searchStatusOne as string,
+    many: status.dataset.searchStatusMany as string,
+  };
+}
+
+// initSearchDialog wires the search dialog found in the document and returns a function that removes every listener it
+// added. A document without the dialog is left alone.
+export function initSearchDialog(doc: Document): () => void {
+  const found = doc.querySelector<HTMLElement>("[data-search-dialog]");
+  if (!found) {
+    return () => undefined;
+  }
+  const dialog: HTMLElement = found;
+  const input = doc.querySelector<HTMLElement>("[data-search-input]") as HTMLElement;
+  const opener = doc.querySelector<HTMLElement>("[data-search-opener]");
+  const results = doc.querySelector<HTMLElement>("[data-search-results-live]") as HTMLElement;
+  const status = doc.querySelector<HTMLElement>("[data-search-status]") as HTMLElement;
+  let lastOpener: HTMLElement | null = null;
+
+  const isOpen = (): boolean => !dialog.hasAttribute("hidden");
+  const activeElement = (): HTMLElement => doc.activeElement as HTMLElement;
+  const controls = (): HTMLElement[] => Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector));
+  const inputAndResults = (): HTMLElement[] => [
+    input,
+    ...Array.from(dialog.querySelectorAll<HTMLElement>(resultLinkSelector)),
+  ];
+
+  // restoreTarget is the control focus returns to when the dialog closes: the one that holds focus when the dialog opens,
+  // or the header opener when the page itself holds focus.
+  function restoreTarget(): HTMLElement | null {
+    const active = doc.activeElement as HTMLElement | null;
+    return active && active !== doc.body ? active : opener;
+  }
+
+  // open shows the dialog and focuses its input. Only an opening from the closed state records where focus returns.
+  function open(restoreTo: HTMLElement | null): void {
+    if (!isOpen()) {
+      lastOpener = restoreTo;
+    }
+    dialog.removeAttribute("hidden");
+    input.focus();
+  }
+
+  // close hides the dialog and returns focus to the control that opened it.
+  function close(): void {
+    dialog.setAttribute("hidden", "");
+    if (lastOpener) {
+      lastOpener.focus();
+    }
+  }
+
+  function onKeydown(event: KeyboardEvent): void {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      open(restoreTarget());
+      return;
+    }
+    if (event.key === "Escape" && isOpen()) {
+      close();
+      return;
+    }
+    if (!isOpen()) {
+      return;
+    }
+    if (event.key === "Tab") {
+      const items = controls();
+      const target = trapTarget(items.length, items.indexOf(activeElement()), event.shiftKey);
+      if (target !== null) {
+        event.preventDefault();
+        focusItem(items, target);
+      }
+      return;
+    }
+    const sequence = inputAndResults();
+    const index = sequence.indexOf(activeElement());
+    const next = arrowTarget(event.key, index, sequence.length);
+    if (next === null || next === index) {
+      return;
+    }
+    event.preventDefault();
+    focusItem(sequence, next);
+  }
+
+  function onClick(event: MouseEvent): void {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+    const clicked = event.target.closest<HTMLElement>("[data-search-opener]");
+    if (clicked) {
+      open(clicked);
+      return;
+    }
+    if (event.target.closest("[data-search-close]")) {
+      close();
+    }
+  }
+
+  // Focus that lands outside the open dialog is pulled back to its input, so the dialog keeps focus while it is open.
+  function onFocusIn(event: FocusEvent): void {
+    if (isOpen() && !dialog.contains(event.target as Node)) {
+      input.focus();
+    }
+  }
+
+  // htmx fires htmx:afterSwap on each swapped target; only the results container's swap updates the status region.
+  function onSwap(event: Event): void {
+    if (event.target === results) {
+      status.textContent = statusText(results, messagesOf(status));
+    }
+  }
+
+  doc.addEventListener("keydown", onKeydown);
+  doc.addEventListener("click", onClick);
+  doc.addEventListener("focusin", onFocusIn);
+  doc.addEventListener("htmx:afterSwap", onSwap);
+  return () => {
+    doc.removeEventListener("keydown", onKeydown);
+    doc.removeEventListener("click", onClick);
+    doc.removeEventListener("focusin", onFocusIn);
+    doc.removeEventListener("htmx:afterSwap", onSwap);
+  };
+}
+
+initSearchDialog(document);

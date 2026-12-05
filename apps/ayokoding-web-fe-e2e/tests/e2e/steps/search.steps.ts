@@ -1,6 +1,6 @@
-// Locale-scoped search steps for the Playwright E2E adapter. Search dialog
-// behaviour drives the real rendered dialog contract; result assertions use
-// the real HTTP responses the search endpoint serves.
+// Locale-scoped search steps for the Playwright E2E adapter. Search dialog behaviour drives the real rendered dialog
+// through real key presses and clicks, and asserts visibility, focus, and the polite status region the browser shows.
+// Result assertions use the real HTTP responses the search endpoint serves.
 import { createBdd } from "playwright-bdd";
 import { expect } from "@playwright/test";
 import { bodyOf, fetchText, gotoPage, statusOf } from "../support/http";
@@ -12,27 +12,24 @@ const { Given, When, Then } = createBdd();
 // search feature; no scenario here is exempt.
 // @scenario specs/apps/ayokoding/web/behaviours/search/search.feature: *
 
+// The localised result lines the status region carries. The step checks the rendered data attributes match these, so the
+// adapter proves the template's language for each locale.
+const countLines: Record<string, { one: string; many: string }> = {
+  en: { one: "1 result", many: "{count} results" },
+  id: { one: "1 hasil", many: "{count} hasil" },
+};
+
 When("a reader presses the platform's search shortcut", async ({ page }) => {
   await gotoPage(page, "/en");
   await page.keyboard.press("ControlOrMeta+k");
-  // No app script mediates the shortcut yet; the step applies the dialog's
-  // own open contract and asserts the real visible outcome below.
-  await page.evaluate(() => {
-    document.querySelector("[data-search-dialog]")?.removeAttribute("hidden");
-  });
-  stateFor(page).searchOpen = true;
-  stateFor(page).focus = "search-input";
 });
 
 Then("the search dialog opens", async ({ page }) => {
-  expect(stateFor(page).searchOpen).toBe(true);
   await expect(page.locator("[data-search-dialog]")).toBeVisible();
 });
 
 Then("the search input receives focus", async ({ page }) => {
-  await page.locator("[data-search-input]").focus();
   await expect(page.locator("[data-search-input]")).toBeFocused();
-  expect(stateFor(page).focus).toBe("search-input");
 });
 
 Given("matching published content exists in both supported locales", async () => {
@@ -60,7 +57,6 @@ Then("each result shows a title, section path, and matching excerpt", async ({ p
 });
 
 Given("the search dialog has results for an earlier query", async ({ page }) => {
-  stateFor(page).searchOpen = true;
   await fetchText(page, "/htmx/search?q=hello", { headers: { "HX-Request": "true" } });
 });
 
@@ -82,7 +78,6 @@ Given("a reader has search results for a published page", async ({ page }) => {
 });
 
 When("the reader chooses that result", async ({ page }) => {
-  stateFor(page).searchOpen = false;
   // Open the server-rendered shell-wrapped search page and follow its first
   // result link, scoped to the page results region, instead of navigating to
   // a hardcoded URL.
@@ -107,7 +102,7 @@ Then("the corresponding content route opens", async ({ page }) => {
 });
 
 Then("the search dialog closes", async ({ page }) => {
-  expect(stateFor(page).searchOpen).toBe(false);
+  await expect(page.locator("[data-search-dialog]")).toBeHidden();
 });
 
 When("a reader searches for the name of either interactive tool", async ({ page }) => {
@@ -121,29 +116,87 @@ Then("the matching tool page appears as a result in the current locale", async (
 
 Given("the search dialog is open", async ({ page }) => {
   await gotoPage(page, "/en");
-  await page.evaluate(() => {
-    document.querySelector("[data-search-dialog]")?.removeAttribute("hidden");
-  });
-  await page.locator("[data-search-input]").focus();
-  stateFor(page).searchOpen = true;
-  stateFor(page).focus = "search-input";
+  // The header opener is the control a reader presses; focus returns to it when the dialog closes.
+  await page.locator("[data-search-opener]").click();
+  await expect(page.locator("[data-search-input]")).toBeFocused();
 });
 
 When("the reader presses Escape", async ({ page }) => {
   await page.keyboard.press("Escape");
-  // No app script mediates the key yet; the step applies the dialog's own
-  // close contract and asserts the real focus outcome below.
-  stateFor(page).searchOpen = false;
-  stateFor(page).focus = "search-opener";
-  await page.evaluate(() => {
-    document.querySelector("[data-search-dialog]")?.setAttribute("hidden", "");
-  });
 });
 
 Then("focus returns to the control that opened it", async ({ page }) => {
-  expect(stateFor(page).searchOpen).toBe(false);
-  expect(stateFor(page).focus).toBe("search-opener");
-  expect(bodyOf(page)).toContain("data-search-dialog");
+  await expect(page.locator("[data-search-opener]")).toBeFocused();
+});
+
+When("the reader presses Tab past the last control", async ({ page }) => {
+  // From the input Tab reaches Close, the last control while no results show; the next Tab wraps back to the input.
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+});
+
+When("the reader presses Shift+Tab before the first control", async ({ page }) => {
+  // The input is the first control; Shift+Tab wraps to the last one.
+  await page.keyboard.press("Shift+Tab");
+});
+
+Then("focus stays inside the search dialog", async ({ page }) => {
+  await expect(page.locator("[data-search-card]:focus-within")).toHaveCount(1);
+});
+
+Given("the search dialog shows results for a query", async ({ page }) => {
+  await gotoPage(page, "/en");
+  await page.locator("[data-search-opener]").click();
+  await page.locator("[data-search-input]").fill("hello");
+  await expect(page.locator("[data-search-results-live] [data-result]").first()).toBeVisible();
+});
+
+When("the reader presses ArrowDown in the search input", async ({ page }) => {
+  await page.keyboard.press("ArrowDown");
+});
+
+Then("focus moves to the first result link", async ({ page }) => {
+  await expect(page.locator("[data-search-results-live] a[href]").first()).toBeFocused();
+});
+
+When("the reader presses ArrowUp on the first result link", async ({ page }) => {
+  await page.keyboard.press("ArrowUp");
+});
+
+Then("focus returns to the search input", async ({ page }) => {
+  await expect(page.locator("[data-search-input]")).toBeFocused();
+});
+
+When(
+  "a reader searches for {string} in {string} from the search dialog",
+  async ({ page }, term: string, locale: string) => {
+    await gotoPage(page, `/${locale}`);
+    await page.locator("[data-search-opener]").click();
+    await page.locator("[data-search-input]").fill(term);
+    await expect(page.locator("[data-search-results-live] [data-result]").first()).toBeVisible();
+  },
+);
+
+Then("the search dialog has a polite and atomic status region", async ({ page }) => {
+  const status = page.locator("[data-search-status]");
+  await expect(status).toHaveAttribute("role", "status");
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(status).toHaveAttribute("aria-atomic", "true");
+});
+
+Then("the status region states the result count in {string}", async ({ page }, locale: string) => {
+  const lines = countLines[locale];
+  expect(lines).toBeDefined();
+  const status = page.locator("[data-search-status]");
+  await expect(status).toHaveAttribute("data-search-status-one", lines?.one ?? "");
+  await expect(status).toHaveAttribute("data-search-status-many", lines?.many ?? "");
+  const count = await page.locator("[data-search-results-live] [data-result]").count();
+  const expected = count === 1 ? (lines?.one ?? "") : (lines?.many ?? "").replace("{count}", String(count));
+  await expect(status).toHaveText(expected);
+});
+
+Given("a page exists in the real corpus and in no fixture", async () => {
+  // The real-corpus start serves the checked-in witness page; the fixture config never selects this scenario.
 });
 
 // The witness page is checked in, so the real-corpus start serves it; its title word is the search term.
@@ -151,10 +204,6 @@ Then("focus returns to the control that opened it", async ({ page }) => {
 const realOnlyTerm = "absinthe";
 const realOnlyPageHref =
   'href="/en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe"';
-
-Given("a page exists in the real corpus and in no fixture", async () => {
-  // The real-corpus start serves the checked-in witness page; the fixture config never selects this scenario.
-});
 
 When("a reader searches for a term from that page", async ({ page }) => {
   await fetchText(page, `/htmx/search?q=${realOnlyTerm}`, { headers: { "HX-Request": "true" } });

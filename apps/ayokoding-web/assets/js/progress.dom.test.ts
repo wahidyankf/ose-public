@@ -237,6 +237,31 @@ describe("progress browser wiring", () => {
     expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
   });
 
+  it("asks and announces the Indonesian reset wording the button carries in its data", () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    seedRecord(["learn/hello-world"]);
+    render(
+      `<div><button data-progress-control="reset-trigger" ` +
+        `data-confirm-text="Atur ulang semua progres? Ini menghapus semua halaman yang sudah selesai di browser ini. Tindakan ini tidak bisa dibatalkan." ` +
+        `data-done-text="Progres diatur ulang.">Atur ulang progres</button><p role="status"></p></div>`,
+    );
+    el<HTMLElement>("[data-progress-control='reset-trigger']").click();
+    expect(confirm).toHaveBeenCalledWith(
+      "Atur ulang semua progres? Ini menghapus semua halaman yang sudah selesai di browser ini. Tindakan ini tidak bisa dibatalkan.",
+    );
+    expect(el("[role='status']").textContent).toBe("Progres diatur ulang.");
+    expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
+  });
+
+  it("falls back to the English reset wording when the button carries no localized data", () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    seedRecord(["learn/hello-world"]);
+    render(`<div><button data-progress-control="reset-trigger">Reset</button><p role="status"></p></div>`);
+    el<HTMLElement>("[data-progress-control='reset-trigger']").click();
+    expect(confirm).toHaveBeenCalledWith("Reset all learning progress in this browser?");
+    expect(el("[role='status']").textContent).toBe("Progress reset.");
+  });
+
   it("marks a lesson complete and unmarks it, updating its live region", () => {
     render(
       `<section data-progress-region>` +

@@ -633,6 +633,7 @@ describe("reset control wiring", () => {
         remove: (key: string) => {
           removed.push(key);
         },
+        labels: { confirm: "Reset all learning progress in this browser?", done: "Progress reset." },
       },
     );
     return { wired, removed, notices, focused: () => focused };
@@ -644,6 +645,38 @@ describe("reset control wiring", () => {
     expect(removed).toEqual([PROGRESS_KEY]);
     expect(notices).toEqual(["Progress reset."]);
     expect(focused()).toBe(1);
+  });
+
+  it("asks the injected confirmation and announces the injected status text", () => {
+    const asked: string[] = [];
+    const notices: string[] = [];
+    const removed: string[] = [];
+    const labels = {
+      confirm:
+        "Atur ulang semua progres? Ini menghapus semua halaman yang sudah selesai di browser ini. Tindakan ini tidak bisa dibatalkan.",
+      done: "Progres diatur ulang.",
+    };
+    wireResetControl(
+      { focus: () => undefined },
+      {
+        setText: (message: string) => {
+          notices.push(message);
+        },
+      },
+      {
+        confirmDialog: (message: string) => {
+          asked.push(message);
+          return true;
+        },
+        remove: (key: string) => {
+          removed.push(key);
+        },
+        labels,
+      },
+    );
+    expect(asked).toEqual([labels.confirm]);
+    expect(notices).toEqual(["Progres diatur ulang."]);
+    expect(removed).toEqual([PROGRESS_KEY]);
   });
 
   it("keeps the record and still refocuses on cancel", () => {
@@ -665,6 +698,7 @@ describe("reset control wiring", () => {
         remove: (key: string) => {
           removed.push(key);
         },
+        labels: { confirm: "Reset all learning progress in this browser?", done: "Progress reset." },
       },
     );
     expect(wired).toBe(true);
@@ -683,6 +717,7 @@ describe("reset control wiring", () => {
         remove: () => {
           called = true;
         },
+        labels: { confirm: "Reset all learning progress in this browser?", done: "Progress reset." },
       }),
     ).toBe(false);
     expect(called).toBe(false);

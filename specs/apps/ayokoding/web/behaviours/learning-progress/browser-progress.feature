@@ -72,6 +72,13 @@ Feature: Browser learning progress
     Then saved progress remains unchanged
     And focus returns to the reset control
 
+  # Behaviour: AYB-044
+  Scenario: The reset confirmation and status are in the Indonesian locale
+    Given a reader has saved progress
+    When the reader confirms resetting learning progress on the Indonesian Learn home
+    Then the reset confirmation asks "Atur ulang semua progres? Ini menghapus semua halaman yang sudah selesai di browser ini. Tindakan ini tidak bisa dibatalkan."
+    And the reset status says "Progres diatur ulang."
+
   # Behaviour: AYB-045
   Scenario: Another tab receives completion changes
     Given the same course is open in two tabs of this origin

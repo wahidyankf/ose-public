@@ -35,6 +35,7 @@ export type ScenarioState = {
   progressLesson?: { route: string; key: string };
   searchResultTitle?: string;
   otherUrl?: string;
+  dialogMessage?: string;
   pathId?: string;
   courseId?: string;
   journey?: string;

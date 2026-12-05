@@ -84,11 +84,7 @@ func tabHref(state CalculatorState, tab, locale string) string {
 	if tab != "cost" {
 		state.CityID = ""
 	}
-	href := "/" + locale + "/tools/cost-of-living-calculator"
-	if encoded := EncodeState(state); encoded != "" {
-		href += "?" + encoded
-	}
-	return href
+	return pageHref(state, locale)
 }
 
 // indonesianMonths are the Indonesian month names, January first.

@@ -9,6 +9,8 @@ import (
 func registerShellSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader opens the "([^"]*)" home page$`, world.StepReaderOpensHomePage)
 	ctx.Then(`^the document language is "([^"]*)"$`, world.StepDocumentLanguage)
+	ctx.When(`^a reader requests the "([^"]*)" page in the "([^"]*)" locale$`, world.StepReaderRequestsTitledPageInLocale)
+	ctx.Then(`^the page title is "([^"]*)"$`, world.StepPageTitleIs)
 	ctx.Step(`^the header, footer, and primary controls use that language$`, world.StepHeaderFooterPrimaryControlsUseLanguage)
 	ctx.Given(`^a reader is on a page with a translation in the other supported locale$`, world.StepReaderPageTranslationOtherSupportedLocale)
 	ctx.When(`^the reader switches locale$`, world.StepReaderSwitchesLocale)

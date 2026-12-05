@@ -231,11 +231,13 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 			fragment.CityDetail = BuildCityDetail(dataset, &city, state, locale)
 		} else {
 			fragment.CostTable = BuildCostTable(dataset, scope, state.Household, state.SchoolType, state.Area, locale)
+			linkCostRows(&fragment.CostTable, state, dataset, locale)
 		}
 	}
 	fragment.ShowSavings = state.Tab == "savings"
 	if fragment.ShowSavings {
 		fragment.SavingsTable = BuildSavingsTable(dataset, scope, matrix, state.Gross, state.Household, state.SchoolType, state.Area, locale)
+		linkSavingsRows(&fragment.SavingsTable, state, dataset, locale)
 		ApplySavingsSort(&fragment.SavingsTable, state.Sort == "asc")
 		fragment.SavingsTable.ToggleQuery = EncodeState(sortToggled(state))
 	}

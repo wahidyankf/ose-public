@@ -723,6 +723,71 @@ Then("the city is cleared", async ({ page }) => {
   await expect(page.locator('select[name="city"]')).toHaveValue("");
 });
 
+// P8T-24 (AYB-105): the city and country links of a cost table row, and the back link of the city detail, keep the shared
+// inputs. Each step reads the query the browser actually requested after the click.
+const calcRegionOnlyURL =
+  "/en/tools/cost-of-living-calculator?region=asean&adults=2&schoolkids=1&schooltype=private&area=rural";
+
+// firstCostRowLink is the link at one index of the first cost table row: 0 is the country link, 1 the city link.
+function firstCostRowLink(page: Page, index: number) {
+  return page.locator("tr[data-city-row]").first().locator("a").nth(index);
+}
+
+// sharedHouseholdAndArea checks the household, school type, and area in the browser's query.
+function sharedHouseholdAndArea(page: Page): void {
+  const query = new URL(page.url()).searchParams;
+  expect(query.get("adults")).toBe("2");
+  expect(query.get("schoolkids")).toBe("1");
+  expect(query.get("schooltype")).toBe("private");
+  expect(query.get("area")).toBe("rural");
+}
+
+Given("a reader has chosen a region, a household, a school type, and an area on the cost table", async ({ page }) => {
+  await gotoPage(page, calcRegionOnlyURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader follows the city link of the first cost table row", async ({ page }) => {
+  await firstCostRowLink(page, 1).click();
+  await expect(page).toHaveURL(/[?&]city=/);
+});
+
+When("the reader follows the country link of the first cost table row", async ({ page }) => {
+  await firstCostRowLink(page, 0).click();
+  await expect(page).toHaveURL(/[?&]country=/);
+});
+
+Then("the city is chosen with its country and region", async ({ page }) => {
+  const query = new URL(page.url()).searchParams;
+  expect(query.get("city")).toBeTruthy();
+  expect(query.get("country")).toBeTruthy();
+  expect(query.get("region")).toBeTruthy();
+});
+
+Then("the country is chosen with its region", async ({ page }) => {
+  const query = new URL(page.url()).searchParams;
+  expect(query.get("country")).toBeTruthy();
+  expect(query.get("region")).toBeTruthy();
+  expect(query.has("city")).toBe(false);
+});
+
+Then("the household, school type, and area stay chosen", async ({ page }) => {
+  sharedHouseholdAndArea(page);
+});
+
+When("the reader goes back to all cities", async ({ page }) => {
+  await page.locator('[data-back-link="true"]').click();
+  await expect(page).toHaveURL(/cost-of-living-calculator/);
+});
+
+Then("the region, country, household, school type, and area stay chosen on the cost tab", async ({ page }) => {
+  const query = new URL(page.url()).searchParams;
+  expect(query.get("region")).toBeTruthy();
+  expect(query.get("country")).toBeTruthy();
+  expect(query.get("tab") ?? "cost").toBe("cost");
+  sharedHouseholdAndArea(page);
+});
+
 // P8T-08: the control a reader changed keeps the keyboard focus after its htmx swap, and the calculator arrow keys continue
 // from it. The focus position is read from the browser, after the swapped fragment is in place.
 Then("the Rural area option keeps the keyboard focus", async ({ page }) => {

@@ -34,3 +34,37 @@ func TestCalculatorTabLinksKeepTheSharedInputs(t *testing.T) {
 		t.Fatal("the tab navigation must not hold bare ?tab= queries that drop the shared inputs")
 	}
 }
+
+// TestCalculatorDrillLinksKeepTheSharedInputs checks the rendered country and city links of the cost table and the back
+// link of the city detail (P8T-24). A country link keeps the region and the shared household, school type, and area; a
+// city link also carries the city's country; the back link drops only the city. None is a bare ?tab= query.
+func TestCalculatorDrillLinksKeepTheSharedInputs(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	const shared = "adults=2&amp;schoolkids=1&amp;schooltype=private&amp;area=rural"
+	table := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=asean&adults=2&schoolkids=1&schooltype=private&area=rural")
+	if table.Code != http.StatusOK {
+		t.Fatalf("calculator status = %d, want 200", table.Code)
+	}
+	tableBody := table.Body.String()
+	for _, link := range []string{
+		`href="/en/tools/cost-of-living-calculator?region=asean&amp;country=id&amp;` + shared + `"`,
+		`href="/en/tools/cost-of-living-calculator?region=asean&amp;country=id&amp;city=jakarta&amp;` + shared + `"`,
+	} {
+		if !strings.Contains(tableBody, link) {
+			t.Fatalf("cost table must render the drill link %s", link)
+		}
+	}
+	for _, bare := range []string{`href="?tab=cost&amp;country=`, `href="?tab=cost&amp;city=`, `href="?tab=cost&country=`, `href="?tab=cost&city=`} {
+		if strings.Contains(tableBody, bare) {
+			t.Fatalf("the drill links must not hold the bare query %s", bare)
+		}
+	}
+	detail := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=asean&country=id&city=jakarta&adults=2&schoolkids=1&schooltype=private&area=rural")
+	if detail.Code != http.StatusOK {
+		t.Fatalf("city detail status = %d, want 200", detail.Code)
+	}
+	back := `href="/en/tools/cost-of-living-calculator?region=asean&amp;country=id&amp;` + shared + `" data-back-link="true"`
+	if !strings.Contains(detail.Body.String(), back) {
+		t.Fatalf("the city detail must render the back link %s", back)
+	}
+}

@@ -36,11 +36,8 @@
       <tbody>
         {{range .Rows}}
         <tr data-savings-row data-city-id="{{.CityID}}" data-currency="{{.Currency}}">
-          <td>
-            {{if .HasCountry}}<a href="?tab=cost&country={{.CountryID}}">{{.CountryName}}</a
-            >{{else}}{{.CountryID}}{{end}}
-          </td>
-          <td><a href="?tab=cost&city={{.CityID}}">{{.CityName}}</a></td>
+          <td>{{if .HasCountry}}<a href="{{.CountryHref}}">{{.CountryName}}</a>{{else}}{{.CountryID}}{{end}}</td>
+          <td><a href="{{.CityHref}}">{{.CityName}}</a></td>
           <td class="calc-num calc-col-detail" data-col="net" data-usd="{{.NetRaw}}">
             {{.Net}}{{if .SubNational}} <span class="calc-sub-national">{{$.T.subNationalIndicator}}</span>{{end}}
           </td>
@@ -84,7 +81,7 @@
     {{range .Rows}}
     <article class="calc-city-card">
       <div class="calc-city-card-head">
-        <a href="?tab=cost&city={{.CityID}}" class="calc-city-card-city">{{.CityName}}</a>
+        <a href="{{.CityHref}}" class="calc-city-card-city">{{.CityName}}</a>
         {{if .HasCountry}}<span class="calc-city-card-country">{{.CountryName}}</span>{{end}}
       </div>
       <dl class="calc-city-card-body">

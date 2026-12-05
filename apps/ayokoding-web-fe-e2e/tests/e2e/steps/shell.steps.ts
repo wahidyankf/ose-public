@@ -42,6 +42,36 @@ Then("the header, footer, and primary controls use that language", async ({ page
   await expect(page.locator('nav[aria-label="Primary"]')).toContainText(courses);
 });
 
+// The routes of the page title scenarios (AYB-103, AYB-104). The lesson is the seeded go-basics lesson, so the outline
+// carries @fixture and runs only on the parity fixture.
+const titledPageRoutes: Record<string, string> = {
+  home: "",
+  lesson: "/learn/courses/go-basics/learning/hello-world",
+  calculator: "/tools/cost-of-living-calculator",
+  benchmark: "/tools/ai-benchmark",
+  "tools index": "/tools",
+  browse: "/browse",
+  "learn home": "/learn",
+  catalog: "/learn/courses",
+  paths: "/learn/paths",
+  search: "/search",
+  "not found": "/no-such-page",
+};
+
+When("a reader requests the {string} page in the {string} locale", async ({ page }, name: string, locale: string) => {
+  const route = titledPageRoutes[name];
+  if (route === undefined) {
+    throw new Error(`no route is named for the page "${name}"`);
+  }
+  stateFor(page).locale = locale;
+  await gotoPage(page, `/${locale}${route}`);
+});
+
+// The browser's document title is the page's own title followed by the site name, and the home page is the bare site name.
+Then("the page title is {string}", async ({ page }, title: string) => {
+  await expect(page).toHaveTitle(title);
+});
+
 Given("a reader is on a page with a translation in the other supported locale", async ({ page }) => {
   stateFor(page).locale = "en";
   // Fixture-owned: the seeded go-basics lesson has an Indonesian translation. The real corpus has no translated en/id

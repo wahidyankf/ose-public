@@ -127,6 +127,22 @@ Feature: Cost-of-living and savings calculation
     Then the region, country, household, school type, and area stay chosen
     And the city is cleared
 
+  # The city and country links of a cost table row, and the back link of the city detail, keep the shared inputs. A city
+  # link adds the city's country and region, a country link adds its region, and the back link drops only the city, as
+  # the old selects merge the scope and keep the rest of the state (P8T-24).
+  # Behaviour: AYB-105
+  Scenario: The city and country links of the cost table keep the shared inputs, and the back link keeps them too
+    Given a reader has chosen a region, a household, a school type, and an area on the cost table
+    When the reader follows the city link of the first cost table row
+    Then the city is chosen with its country and region
+    And the household, school type, and area stay chosen
+    When the reader goes back to all cities
+    Then the city is cleared
+    And the region, country, household, school type, and area stay chosen on the cost tab
+    When the reader follows the country link of the first cost table row
+    Then the country is chosen with its region
+    And the household, school type, and area stay chosen
+
   # The default calculator shows no reset beside the area choice, because the old page shows none there. While the
   # school type is disabled no option shows as selected; its value still travels with the form (P8T-18, DWT-006 3 and 4).
   # Behaviour: AYB-093

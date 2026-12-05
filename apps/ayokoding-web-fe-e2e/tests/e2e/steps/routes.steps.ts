@@ -25,6 +25,29 @@ Then("the sidebar expands its ancestors and identifies the active page", async (
   }
 });
 
+// Every sidebar tree link shows its full label as its tooltip, so a label the rail clips stays readable (S-02, AYB-106).
+Then("every sidebar link shows its full label as its tooltip", async ({ page }) => {
+  const links = page.locator("[data-sidebar-nav] a");
+  const count = await links.count();
+  expect(count).toBeGreaterThan(2);
+  for (let index = 0; index < count; index += 1) {
+    const link = links.nth(index);
+    const label = ((await link.textContent()) ?? "").trim();
+    await expect(link).toHaveAttribute("title", label);
+  }
+});
+
+// The tooltip adds no accessible name: each link's name is its visible label alone (AYB-106).
+Then("the accessible name of each sidebar link is its label alone", async ({ page }) => {
+  const links = page.locator("[data-sidebar-nav] a");
+  const count = await links.count();
+  for (let index = 0; index < count; index += 1) {
+    const link = links.nth(index);
+    const label = ((await link.textContent()) ?? "").trim();
+    await expect(link).toHaveAccessibleName(label);
+  }
+});
+
 Then("the breadcrumbs link to its current section and course ancestors", async ({ page }) => {
   const { course } = primaryCourse();
   for (const marker of ["data-breadcrumbs", course.route]) {

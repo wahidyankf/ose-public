@@ -538,8 +538,9 @@
 </li>
 {{end}}{{else}}
 <li>{{template "sidebar-link" .}}</li>
-{{end}}{{end}}{{end}} {{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" aria-current="page">{{.Title}}</a
->{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
+{{end}}{{end}}{{end}} {{define "sidebar-link"}}{{if .Current}}<a href="{{.Href}}" title="{{.Title}}" aria-current="page"
+  >{{.Title}}</a
+>{{else}}<a href="{{.Href}}" title="{{.Title}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
 <nav aria-label="Breadcrumb" data-breadcrumbs>
   <ol>
     {{range $index, $crumb := .}}

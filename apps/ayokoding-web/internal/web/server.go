@@ -281,6 +281,18 @@ func markLabel(locale string, mark bool) string {
 	return "Mark as not complete"
 }
 
+// siteName is the home page's whole title and the suffix every other page title ends with (D51).
+const siteName = "AyoKoding"
+
+// documentTitle builds the <title> text: the page's own title followed by the site name, or the bare site name for the
+// home page, as the old app's root layout sets it.
+func documentTitle(title string) string {
+	if title == "" || title == siteName {
+		return siteName
+	}
+	return title + " | " + siteName
+}
+
 // baseShell builds chrome for a locale, linking only available translations.
 func (s *Server) baseShell(locale, title, description, canonical string) shell {
 	other := "id"
@@ -311,7 +323,7 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 		}
 	}
 	return shell{
-		Lang: locale, Title: title, Description: description,
+		Lang: locale, Title: documentTitle(title), Description: description,
 		Canonical: s.cfg.SiteURL + canonical, Alternates: alternates,
 		OtherLocale: other, ThemeHook: true,
 		ThemeToggleLabel: labels["toggle"], ThemeLightLabel: labels["light"],
@@ -360,7 +372,7 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 	for _, course := range courses {
 		categories[course.Category] = true
 	}
-	page := s.baseShell(locale, "Learn", "Learn", "/"+locale+"/learn")
+	page := s.baseShell(locale, title, "Learn", "/"+locale+"/learn")
 	// The Learn section's node opens its branch in the content sidebar, as the old Learn home shows it (P6L-01).
 	learnNode, _ := s.deps.Content.Lookup(locale, "learn")
 	s.render(writer, request, "learn", map[string]any{
@@ -677,7 +689,7 @@ func (s *Server) handleCatalog(writer http.ResponseWriter, request *http.Request
 	if !ok {
 		node = content.Page{Path: "learn/courses", Slug: "courses"}
 	}
-	page := s.baseShell(locale, "Courses", "Catalog", "/"+locale+"/learn/courses")
+	page := s.baseShell(locale, localisedLabel(locale, "Courses", "Kursus"), "Catalog", "/"+locale+"/learn/courses")
 	data := map[string]any{
 		"Shell":     page,
 		"Groups":    groups,
@@ -705,7 +717,7 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 			description = node.Description
 		}
 	}
-	page := s.baseShell(locale, "Paths", "Paths", "/"+locale+"/learn/paths")
+	page := s.baseShell(locale, title, "Paths", "/"+locale+"/learn/paths")
 	data := map[string]any{
 		"Shell":       page,
 		"Title":       title,
@@ -797,7 +809,7 @@ func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request)
 	}
 	results := s.deps.Index.Search(query.Get("q"), locale, limit)
 	data := map[string]any{
-		"Shell":   s.baseShell(locale, "Search", "Search", "/"+locale+"/search"),
+		"Shell":   s.baseShell(locale, localisedLabel(locale, "Search", "Cari"), "Search", "/"+locale+"/search"),
 		"Results": results,
 		"Query":   query.Get("q"),
 		"Lang":    locale,
@@ -866,7 +878,7 @@ func (s *Server) handleCalculator(writer http.ResponseWriter, request *http.Requ
 	}
 	page := calculator.BuildPage(s.deps.Calculator, s.deps.Matrix, request.URL.Query(), locale)
 	data := map[string]any{
-		"Shell": s.baseShell(locale, "Cost Calculator", "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
+		"Shell": s.baseShell(locale, page.Title, "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
 		"Page":  page,
 	}
 	s.render(writer, request, "calculator", data)
@@ -899,7 +911,7 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusNotFound)
-	page := s.baseShell(locale, "Not found", "Missing page", "/"+locale)
+	page := s.baseShell(locale, localisedLabel(locale, "Not Found", "Tidak ditemukan"), "Missing page", "/"+locale)
 	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{
 		"Shell":   page,
 		"Sidebar": sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
@@ -910,7 +922,7 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 // control, which reloads the same URL (P6P-04, D28). It names no source path, listener, environment value, or
 // browser state.
 const serverUnavailableHTML = `<!doctype html>` +
-	`<html lang="en"><head><title>Something went wrong</title></head>` +
+	`<html lang="en"><head><title>Something went wrong | AyoKoding</title></head>` +
 	`<body><h1>Something went wrong</h1>` +
 	`<p>An error occurred while rendering this content.</p>` +
 	`<p><a href="">Try again</a></p></body></html>`

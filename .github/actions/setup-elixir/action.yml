@@ -20,7 +20,6 @@ runs:
       with:
         elixir-version: ${{ inputs.elixir-version }}
         otp-version: ${{ inputs.otp-version }}
-        version-type: strict
 
     # setup-elixir owns the Mix dependency and build caches; no second cache
     # action touches them. The cache is keyed on the OSE Web lockfile.

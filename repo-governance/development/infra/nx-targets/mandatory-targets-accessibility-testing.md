@@ -10,9 +10,9 @@ Accessibility testing is compulsory for all UI-related projects. It operates at 
 **Static a11y linting** (enforced via the `lint` target at both gates: the PR quality gate and
 scheduled Test CI workflows):
 
-| Project                                                                               | Static a11y tool           |
-| ------------------------------------------------------------------------------------- | -------------------------- |
-| `organiclever-app-web`, `organiclever-www`, `ayokoding-www`, `ose-www`, `libs/web-ui` | `oxlint --jsx-a11y-plugin` |
+| Project                                                       | Static a11y tool           |
+| ------------------------------------------------------------- | -------------------------- |
+| `organiclever-www`, `ayokoding-www`, `ose-www`, `libs/web-ui` | `oxlint --jsx-a11y-plugin` |
 
 Static a11y linting catches common accessibility violations at compile time: missing alt text,
 missing ARIA labels, invalid ARIA attributes, missing form labels, and incorrect role usage.

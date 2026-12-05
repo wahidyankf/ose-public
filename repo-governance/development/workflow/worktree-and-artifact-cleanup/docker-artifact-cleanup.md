@@ -9,8 +9,9 @@ Bring down only the Podman artifacts **this session started or built**: the Comp
 brought up, the containers, networks, and anonymous volumes those projects created, and the images
 it built locally for them. Inventory before removal, as for every other class.
 
-Run this **before** the worktree is removed. `infra/dev/ose-app` and `infra/dev/organiclever-app`
-bind-mount worktree paths read-write, so a running stack holds the directory the next step deletes.
+Run this **before** the worktree is removed. The dev stacks (`infra/dev/ayokoding-www`,
+`infra/dev/organiclever-www`, `infra/dev/ose-www`) build from worktree paths, so a running stack
+holds references into the directory the next step deletes.
 
 ## A Dev Stack Is Shared Machine State
 

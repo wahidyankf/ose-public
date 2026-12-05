@@ -17,7 +17,7 @@ when_to_use: "Use for an incorrect knowledge-capture example."
 ## FAIL: Code change landed inline instead of filed as a two-pager
 
 ```markdown
-**Routing**: `apps/organiclever-be` (code) — routed INLINE, landed in commit `def5678` of this
+**Routing**: `apps/ayokoding-web` (code) — routed INLINE, landed in commit `def5678` of this
 governance plan's PR.
 ```
 

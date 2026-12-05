@@ -1,4 +1,4 @@
-// Contract for the Podman setup action and the two image-publication paths. scripts/ imports no YAML parser, so these
+// Contract for the Podman setup action and the remaining image-publication path. scripts/ imports no YAML parser, so these
 // are text assertions in the style of workflow-container-lookup.test.mjs. They check the reviewed runner-tuple pin row,
 // the rootless and explicit-provider assertions, the absence of Docker actions, Docker commands and Buildx, and the
 // podman login/build/push argv. Triggers, permissions, GHCR image names, tags and caller image inputs are compared with
@@ -10,14 +10,9 @@ import test from "node:test";
 
 const REPO = resolve(import.meta.dirname, "..");
 const ACTION = ".github/actions/setup-podman/action.yml";
-const PUBLISH = ".github/workflows/publish-images.yml";
 const REUSABLE = ".github/workflows/_reusable-be-build-deploy.yml";
-const CALLERS = [
-  ".github/workflows/organiclever-be-build-deploy-stag.yml",
-  ".github/workflows/ose-be-build-deploy-stag.yml",
-];
-const PODMAN_FILES = [ACTION, PUBLISH, REUSABLE];
-const PUBLISH_FILES = [PUBLISH, REUSABLE];
+const PODMAN_FILES = [ACTION, REUSABLE];
+const PUBLISH_FILES = [REUSABLE];
 const NON_PRODUCT = ".github/workflows/non-product-full-quality.yml";
 const PODMAN_STEP = "      - uses: ./.github/actions/setup-podman";
 const ASSERT_STEP = "Assert the rootless engine and the explicit provider";
@@ -25,7 +20,6 @@ const CAPABILITY_STEP = "Assert cgroup v2, netavark DNS and overlay storage befo
 
 // Pins the pre-migration externally visible contract (names, tags, triggers, permissions), captured once from origin/main.
 const PINNED_ON = {
-  [PUBLISH]: ["on:", "  push:", "    branches: [main]"].join("\n"),
   [REUSABLE]: `on:
   workflow_call:
     inputs:
@@ -44,17 +38,7 @@ const PINNED_PERMISSIONS = `permissions:
   contents: read
   packages: write`;
 const PINNED_TAGS = {
-  [PUBLISH]: [
-    "ghcr.io/wahidyankf/organiclever-be:latest",
-    "ghcr.io/wahidyankf/organiclever-be:${{ github.sha }}",
-    "ghcr.io/wahidyankf/ose-be:latest",
-    "ghcr.io/wahidyankf/ose-be:${{ github.sha }}",
-  ],
   [REUSABLE]: ["${{ inputs.image-name }}:latest", "${{ inputs.image-name }}:${{ github.sha }}"],
-};
-const PINNED_CALLER_IMAGES = {
-  ".github/workflows/organiclever-be-build-deploy-stag.yml": ["ghcr.io/wahidyankf/organiclever-be"],
-  ".github/workflows/ose-be-build-deploy-stag.yml": ["ghcr.io/wahidyankf/ose-be"],
 };
 
 const LOGIN_LINE =
@@ -93,10 +77,6 @@ function dockerCommands(text) {
 
 function imageTags(text) {
   return [...text.matchAll(IMAGE_TAG)].map((match) => match[0]).sort();
-}
-
-function callerImages(text) {
-  return [...text.matchAll(/^[ \t]+image-name:[ \t]+(\S+)[ \t]*$/gm)].map((match) => match[1]);
 }
 
 // The lines of one job under the top-level jobs: map: its header line plus every following line up to the next job.
@@ -232,12 +212,6 @@ for (const path of PUBLISH_FILES) {
     assert.deepEqual([...new Set(imageTags(read(path)))], [...PINNED_TAGS[path]].sort());
   });
 }
-
-test("the caller workflows keep their pinned image-name inputs", () => {
-  for (const path of CALLERS) {
-    assert.deepEqual(callerImages(read(path)), PINNED_CALLER_IMAGES[path], path);
-  }
-});
 
 test(`${NON_PRODUCT} installs Podman once in the e2e job before the test:e2e run, and not in integration`, () => {
   const text = read(NON_PRODUCT);

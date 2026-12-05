@@ -28,7 +28,7 @@ When adding a new library to `libs/`:
 
 E2E test suites do NOT require a per-directory LICENSE file — they inherit the root MIT license by
 default, and `apps/*-e2e/` are the only directories that still do. Internal CLI tools once shared
-that exemption; `apps/crane-cli/` carries its own LICENSE file, so a new in-repository CLI tool
+that exemption; `apps/ayokoding-cli/` carries its own LICENSE file, so a new in-repository CLI tool
 takes one too.
 
 ## Examples
@@ -41,7 +41,7 @@ apps/
     LICENSE          <-- MIT (product app)
     src/
     ...
-  crane-cli/
+  ayokoding-cli/
     LICENSE          <-- MIT (CLI tool)
     src/
     ...

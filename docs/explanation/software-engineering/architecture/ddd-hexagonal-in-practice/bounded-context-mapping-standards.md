@@ -34,9 +34,9 @@ OSE Platform standards for translating DDD bounded context decisions into Hexago
 
 The rule maps directly onto Nx app boundaries per
 [DDD Bounded Context Standards](../domain-driven-design-ddd/bounded-context-standards.md). In this
-convention's Procure-to-Pay example, OrganicLever hosts multiple bounded contexts within one Nx app
-(`organiclever-be`); each context still has its own isolated hexagon within that app's package
-structure.
+convention's Procure-to-Pay example, OrganicLever hosts multiple bounded contexts within one
+illustrative backend (`procurement-platform-be`, not a live Nx app); each context still has its own
+isolated hexagon within that backend's package structure.
 
 **Rationale**: Hexagonal architecture's value — replaceable adapters, testable domain core — is lost when the hexagon boundary does not coincide with the context boundary. Mixing contexts inside the hexagon means the domain core cannot be independently reasoned about, tested, or evolved.
 
@@ -62,7 +62,7 @@ structure.
 
 ## Standard 3: OrganicLever Context Boundary Catalog
 
-Authoritative mapping of OrganicLever bounded contexts to hexagonal structure. All five contexts live within `organiclever-be`.
+Authoritative mapping of OrganicLever bounded contexts to hexagonal structure. All five contexts live within the illustrative `procurement-platform-be` backend (not a live Nx app).
 
 ### Purchasing Context
 

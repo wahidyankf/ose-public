@@ -30,7 +30,7 @@ These are **OSE Platform-specific standards**, not an introduction to Hexagonal 
 - **[Hexagonal Architecture By Example in FP](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Ports as function type aliases, adapters as record literals, partial application DI
 - **[Hexagonal Architecture By Example in OOP](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Ports as interfaces, adapters as implementing classes, constructor DI
 
-**What this documentation covers**: OSE Platform-specific port naming, adapter package placement, composition root wiring in F#/Giraffe, Nx target integration, OrganicLever bounded context wiring, and hexagonal-specific testing conventions.
+**What this documentation covers**: OSE Platform-specific port naming, adapter package placement, composition root wiring (illustrated in F#/Giraffe), Nx target integration, OrganicLever bounded context wiring, and hexagonal-specific testing conventions.
 
 **What this documentation does NOT cover**: hexagonal architecture concepts, port/adapter theory, general DI patterns (those are in ayokoding-www).
 
@@ -42,7 +42,7 @@ These are **OSE Platform-specific standards**, not an introduction to Hexagonal 
 
 1. **[Port Standards](./port-standards.md) — Port (interface) naming, ownership, package placement, and OrganicLever port catalog**
 2. **[Adapter Standards](./adapter-standards.md) — Adapter (implementation) naming, package placement, forbidden imports, and polyglot conventions**
-3. **[Composition Root Standards](./composition-root-standards.md) — DI wiring conventions for F#/Giraffe, Nx-aware startup**
+3. **[Composition Root Standards](./composition-root-standards.md) — DI wiring conventions (F#/Giraffe and Java/Spring Boot illustrations), Nx-aware startup**
 4. **[Testing Standards](./testing-standards.md) — Port contract tests, in-memory adapter swap, integration boundary rules, Nx target mapping**
 
 ## OrganicLever Bounded Context Overview
@@ -53,16 +53,16 @@ OrganicLever productivity product. Its hexagonal boundaries align with the follo
 contexts (each maps to an Nx app boundary per
 [DDD Bounded Context Standards](../domain-driven-design-ddd/bounded-context-standards.md)):
 
-| Bounded Context | Nx App             | Primary Stack      | Status  |
-| --------------- | ------------------ | ------------------ | ------- |
-| Purchasing      | `organiclever-be`  | F#/Giraffe         | Active  |
-| Supplier        | `organiclever-be`  | F#/Giraffe         | Active  |
-| Receiving       | `organiclever-be`  | F#/Giraffe         | Active  |
-| Invoicing       | `organiclever-be`  | F#/Giraffe         | Planned |
-| Payments        | `organiclever-be`  | F#/Giraffe         | Planned |
-| Frontend shell  | `organiclever-www` | Next.js/TypeScript | Active  |
+| Bounded Context | Illustrative Host         | Primary Stack      | Status  |
+| --------------- | ------------------------- | ------------------ | ------- |
+| Purchasing      | `procurement-platform-be` | F#/Giraffe         | Active  |
+| Supplier        | `procurement-platform-be` | F#/Giraffe         | Active  |
+| Receiving       | `procurement-platform-be` | F#/Giraffe         | Active  |
+| Invoicing       | `procurement-platform-be` | F#/Giraffe         | Planned |
+| Payments        | `procurement-platform-be` | F#/Giraffe         | Planned |
+| Frontend shell  | `organiclever-www`        | Next.js/TypeScript | Active  |
 
-The F#/Giraffe backend (`organiclever-be`) exposes the composition root and HTTP adapter while the domain and port definitions are language-agnostic by design.
+The illustrative F#/Giraffe backend (`procurement-platform-be`, not a live Nx app) exposes the composition root and HTTP adapter while the domain and port definitions are language-agnostic by design.
 
 ## Dependency Direction Rule
 

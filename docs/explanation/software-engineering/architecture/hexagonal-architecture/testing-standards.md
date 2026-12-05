@@ -238,7 +238,7 @@ Kafka, NATS, HTTP, and any other external network path (E2E through a public bou
 boundary. They verify the full stack — public adapter → application service → output port → real
 adapter → controlled resource — using isolated synthetic data and identities.
 
-E2E tests in `organiclever-be-e2e` target the running `organiclever-be` process. They MUST NOT
+E2E tests in `ayokoding-web-be-e2e` target the running `ayokoding-web` process. They MUST NOT
 bypass the HTTP layer to call application services directly or use uncontrolled external services.
 
 **See**: [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for `test:e2e` caching and parallelism rules.

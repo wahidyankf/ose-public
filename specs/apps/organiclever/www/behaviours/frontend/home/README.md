@@ -1,10 +1,10 @@
 # home — organiclever-www Gherkin Domain
 
-UI-semantic scenarios for the OrganicLever marketing website home domain.
+UI-semantic scenarios for the OrganicLever coming-soon placeholder page.
 
 ## Feature Files
 
-- **[home.feature](./home.feature)** — Marketing landing page scenarios
+- **[home.feature](./home.feature)** — Coming-soon scenarios (headline, paused-product note, no forms)
 
 ## Related
 

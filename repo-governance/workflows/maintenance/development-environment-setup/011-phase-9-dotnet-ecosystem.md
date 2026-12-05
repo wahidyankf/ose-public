@@ -1,5 +1,5 @@
 ---
-description: "Phase 9 (full scope only): install the .NET SDK pinned by the .NET projects' global.json files, plus the Fantomas and CSharpier global tools."
+description: "Phase 9 (full scope only): install the .NET SDK for the F# library, plus the Fantomas and CSharpier global tools."
 when_to_use: "Use when setting up .NET for the F# projects and C# course content, or when doctor reports dotnet, fantomas, or csharpier missing."
 ---
 
@@ -7,10 +7,9 @@ when_to_use: "Use when setting up .NET for the F# projects and C# course content
 
 **Condition**: `{input.scope} == full`
 
-Required for: the F# projects `organiclever-be`, `ose-be`, `crane-cli`, `fsharp-crane-core`, and
-`fsharp-env-loader`, and the F# and C# formatting in `scripts/format-staged`. No first-party C# project
-exists today; `csharpier` formats the C# course content. `dotnet`, `fantomas`, and `csharpier` are
-declared under `toolchains` in `repo-config.yml`.
+Required for: the F# library `fsharp-env-loader`, and the F# and C# formatting in
+`scripts/format-staged`. No first-party C# project exists today; `csharpier` formats the C# course
+content. `dotnet`, `fantomas`, and `csharpier` are declared under `toolchains` in `repo-config.yml`.
 
 ## 9.1 Install .NET SDK
 
@@ -21,10 +20,11 @@ brew install dotnet
 # Linux — https://learn.microsoft.com/en-us/dotnet/core/install/linux
 ```
 
-Each .NET project pins its SDK in its own `global.json` (for example `apps/ose-be/global.json`).
-Doctor proves only that `dotnet --version` runs, so install the major version those files name.
+No `global.json` pin exists in the tree; the .NET SDK major is pinned by the `setup-dotnet`
+composite action's `dotnet-version` default (10.0.x). Doctor proves only that `dotnet --version`
+runs, so install that major.
 
-**Success criteria**: `dotnet --version` shows the same major version as `apps/ose-be/global.json`.
+**Success criteria**: `dotnet --version` shows the major version the `setup-dotnet` action pins.
 
 ## 9.2 Install Fantomas and CSharpier
 

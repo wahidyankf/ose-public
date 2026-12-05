@@ -34,7 +34,7 @@ Two problems motivate this convention:
    file requires opening files until the matching name is found.
 
 2. **Grouping**: Sorting `.github/workflows/` alphabetically should cluster files by the product/domain
-   they serve. A domain-first filename prefix (`organiclever-app-*`, `commons-*`, etc.) ensures related
+   they serve. A domain-first filename prefix (`organiclever-www-*`, `commons-*`, etc.) ensures related
    workflows appear together regardless of what action they perform.
 
 This convention eliminates both friction points with a two-part standard: a domain-first grammar for

@@ -15,7 +15,7 @@ and `api/mcp/` are reserved for future transports. All transport-specific code s
 
 ## Directory Layout
 
-### F#/Giraffe — `organiclever-be` / `ose-be`
+### F#/Giraffe
 
 ```
 src/

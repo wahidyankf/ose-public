@@ -86,13 +86,8 @@ jobs:
       # The shellcheck, hadolint, and actionlint gates call their binaries from PATH, and a missing
       # gate binary fails rather than skips, so the pinned releases are installed before the surface.
       - uses: ./.github/actions/setup-lint-tools
-      # ruff is installed into the project's virtual environment, not onto PATH, exactly as prettier
-      # is installed into node_modules. The pull-request surface formats every changed path, so the
-      # formatter it calls has to be the version the projects pin rather than whatever a machine has.
-      - name: Install the pinned Python formatter
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx run ferret-cli:install
+      # prettier is installed into node_modules rather than onto PATH, so the pull-request surface that
+      # formats every changed path prepends its bin directory before it runs.
       - name: Verify the declared lifecycle surface
         env:
           RHINO_BASE: ${{ github.event.pull_request.base.sha }}
@@ -100,7 +95,7 @@ jobs:
           RHINO_GATE_SURFACE: pull-request
         run: |
           set -euo pipefail
-          PATH="node_modules/.bin:apps/ferret-cli/.venv/bin:$PATH" ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
+          PATH="node_modules/.bin:$PATH" ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
             ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD"
 
   # Every language lane below always runs and reports success when nothing is affected: the affected
@@ -331,14 +326,6 @@ jobs:
           npx nx affected -t install
           --exclude='tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
           --parallel=1
-      # The ferret-cli-e2e integration target builds the CLI artifact with ferret-cli's own venv. The affected install
-      # above installs that venv only when ferret-cli itself changed, so install it explicitly, as
-      # repository-policy does.
-      - name: Install the ferret CLI venv for the integration build
-        if: ${{ needs.detect.result != 'success' || needs.detect.outputs.has-python == 'true' }}
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx run ferret-cli:install
       - if: ${{ needs.detect.result != 'success' || needs.detect.outputs.has-python == 'true' }}
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --

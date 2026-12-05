@@ -5,5 +5,5 @@ export const siteMetadata: Metadata = {
     default: "OrganicLever",
     template: "%s | OrganicLever",
   },
-  description: "OrganicLever – a personal life-event tracker. Your life, tracked. Analyzed.",
+  description: "OrganicLever is coming soon — the product is paused for now.",
 };

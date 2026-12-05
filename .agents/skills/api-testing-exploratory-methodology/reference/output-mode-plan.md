@@ -7,7 +7,7 @@ Use only when the caller literally selects `output-mode: plan`. When omitted, us
 write the folder under `plans/in-progress/<slug>/` with no date prefix instead of `plans/backlog/`.)
 
 Create `plans/backlog/<slug>/` where `<slug>` is a kebab-case identifier derived from the target +
-goal (e.g. `organiclever-be-activities-api-findings`). Follow the
+goal (e.g. `ayokoding-web-search-api-findings`). Follow the
 [Plans Organization Convention](../../../../repo-governance/conventions/structure/plans.md) and the
 `plan-creating-project-plans` Skill for structure and tone.
 

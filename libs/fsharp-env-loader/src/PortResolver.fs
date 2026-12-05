@@ -3,10 +3,9 @@ namespace FsharpEnvLoader
 open System
 open System.Globalization
 
-/// The repo-wide runtime port contract for this repo's F# backends (`ose-be`,
-/// `organiclever-be`). Mirrors the sibling TypeScript resolver at
-/// `libs/ts-env-loader/src/port-resolver.ts` (`resolvePort`), so a TypeScript
-/// service and an F# service accept and reject exactly the same port values.
+/// The runtime port contract for F# backends. Mirrors the sibling TypeScript
+/// resolver at `libs/ts-env-loader/src/port-resolver.ts` (`resolvePort`), so a
+/// TypeScript service and an F# service accept and reject exactly the same port values.
 ///
 /// Mirrored: the three-tier precedence below, the grammar of a valid port
 /// (plain decimal digits, 1-65535), blank-falls-through, and
@@ -15,7 +14,7 @@ open System.Globalization
 /// Precedence, highest first:
 ///   1. CLI flag  — an explicit `--port` passed at start time, in either
 ///                  `--port 4000` or `--port=4000` form.
-///   2. Env var   — the app's own prefixed variable (e.g. `OSE_BE_PORT`),
+///   2. Env var   — the app's own prefixed variable (e.g. `<APP>_PORT`),
 ///                  never a bare `PORT`. A prefixed name is what lets one
 ///                  shell hold every app's port at once; see
 ///                  `repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md`.

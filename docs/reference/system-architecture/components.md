@@ -73,5 +73,4 @@ graph LR
 ## C4 Level 4: Code Architecture
 
 This page records no Level 4 code architecture: RHINO's source lives upstream, not in this
-repository. For the in-tree F# CLI (`crane-cli` with its `fsharp-crane-core` library), see
-[Hexagonal Architecture — CLI Apps: Directory Layout](../../../repo-governance/development/pattern/hexagonal-architecture-cli/overview-and-directory-layout.md).
+repository.

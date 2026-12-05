@@ -60,9 +60,9 @@ Do not duplicate that exception here.
 case selection follows [Focused Runs and Regression Gates](../../../../repo-governance/development/workflow/test-driven-development/the-red-green-refactor-cycle.md#focused-runs-and-regression-gates)):
 
 ```markdown
-- [ ] Create `apps/organiclever-be/src/Middleware/RateLimit.fs` (siblings: `Auth.fs`, `Cors.fs`)
-      implementing token-bucket rate limiting per `tech-docs.md §Rate Limiting`. Verify by running
-      `[verified runner command selecting RateLimit_RejectsExceedingRequests]` — the named case
+- [ ] Create `apps/ayokoding-web/internal/search/prefix.go` (siblings: `search.go`, `path.go`)
+      implementing prefix-token matching per `tech-docs.md §Search`. Verify by running
+      `[verified runner command selecting TestSearchMatchesForwardPrefixes]` — the named case
       executes and passes with a positive count.
 ```
 

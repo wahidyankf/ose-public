@@ -72,5 +72,3 @@ function Button({
 
 export { Button, buttonVariants };
 ```
-
-Note: `organiclever-app-web` currently uses `React.forwardRef` and `@radix-ui/react-slot`. Migrate it to the `React.ComponentProps` + `radix-ui` pattern described above when updating that component.

@@ -15,9 +15,8 @@ criticality rules stay generic; this adapter adds only what this repository deci
 
 ## Tools
 
-The checker reads the PDF through the `crane` command-line tool (`apps/crane-cli`), plus `tesseract` for image-only
-pages and `jq` for `crane` output. Build and put `crane` on the path through HIPPO (the project's `build` target, then
-the `bin/Release/net10.0` output directory); install `tesseract` and `jq` with the system package manager.
+The checker reads the PDF through the `crane` command-line tool, plus `tesseract` for image-only
+pages and `jq` for `crane` output. `crane` must be on `PATH`; install `tesseract` and `jq` with the system package manager.
 
 - `crane check-all <pdf> <md>` runs the core dimensions with one shared extraction; prefer it. `--cache-dir <dir>`
   caches extractions by the PDF's SHA-256.

@@ -304,7 +304,7 @@ TypeScript path mappings are configured in `tsconfig.base.json`.
 
 ### Additional Checklist for Apps with OpenAPI Contracts
 
-Apps that use a shared OpenAPI contract (e.g., `organiclever-be`, `organiclever-app-web`) must
+Apps that use a shared OpenAPI contract must
 satisfy these additional requirements:
 
 **Required and applicable Nx targets**:

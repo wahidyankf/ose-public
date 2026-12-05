@@ -22,21 +22,24 @@ path points to the project's logical owner tree under `specs/apps/` or `specs/li
 | Executable tool | Implementation, test adapters, and build metadata    | Tool owner corpus                                          |
 | Dedicated E2E   | E2E adapters and runner configuration                | The owning application's corpus and required test fixtures |
 
-The F# `crane-cli` executable consumes its corpus from mandatory Unit adapters and applicable
+The Go `ayokoding-cli` executable consumes its corpus from mandatory Unit adapters and applicable
 higher-layer adapters. Its runtime and static coverage targets include the CLI's own spec files:
 
-| CLI App     | Gherkin specs input                                            |
-| ----------- | -------------------------------------------------------------- |
-| `crane-cli` | `{workspaceRoot}/specs/apps/crane/cli/behaviours/**/*.feature` |
+| CLI App         | Gherkin specs input                                                |
+| --------------- | ------------------------------------------------------------------ |
+| `ayokoding-cli` | `{workspaceRoot}/specs/apps/ayokoding/cli/behaviours/**/*.feature` |
 
-Example for an executable's `test:unit` inputs (from `apps/crane-cli/project.json`):
+Example for an executable's `test:unit` inputs (from `apps/ayokoding-cli/project.json`):
 
 ```json
 "inputs": [
-  "{projectRoot}/src/**/*.fs",
-  "{projectRoot}/tests/unit/**/*.fs",
-  "{projectRoot}/crane-cli.fsproj",
-  "{workspaceRoot}/specs/apps/crane/cli/behaviours/**/*.feature"
+  "{projectRoot}/**/*.go",
+  "{projectRoot}/scripts/coverage-gate.sh",
+  "{projectRoot}/tests/coverage/exemptions.txt",
+  "{projectRoot}/go.mod",
+  "{projectRoot}/go.sum",
+  "{workspaceRoot}/scripts/container-runtime-check",
+  "{workspaceRoot}/specs/apps/ayokoding/cli/behaviours/**/*.feature"
 ]
 ```
 

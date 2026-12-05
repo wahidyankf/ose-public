@@ -11,8 +11,7 @@ PDF_TYPE=$(crane pdf --type "$PDF_FILE" | jq -r .type)
 ```
 
 `"text"` (exit 0) → text-based PDF, proceed with crane extraction. `"image"` (exit 1) → image-only
-PDF, use the OCR path. If `crane` not found: prefix with `cargo run --manifest-path
-apps/crane-cli/Cargo.toml --`.
+PDF, use the OCR path.
 
 ## Step 2a: Text-Based PDF Extraction
 

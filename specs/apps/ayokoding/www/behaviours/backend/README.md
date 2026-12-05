@@ -6,8 +6,7 @@ bounded-context map.
 
 The slug `api` is a **perspective slug**, not a container. There is no separate API
 container — tRPC procedures execute inside the same `web` container's Next.js server.
-The `organiclever` peer keeps the slug `be` because `organiclever-be` is a real F#/Giraffe
-container; ayokoding renamed `be` → `api` because it has no separate backend service.
+Ayokoding uses the slug `api` because it has no separate backend service.
 
 ## Structure
 

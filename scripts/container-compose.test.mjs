@@ -67,22 +67,8 @@ function calls(f) {
   return existsSync(f.log) ? readFileSync(f.log, "utf8").split("\n").filter(Boolean) : [];
 }
 
-const UP_ARGS = [
-  "--env-file",
-  "infra/dev/organiclever-app/.env",
-  "-f",
-  "infra/dev/organiclever-app/docker-compose.yml",
-  "up",
-  "--build",
-];
-const DOWN_ARGS = [
-  "--env-file",
-  "infra/dev/organiclever-app/.env",
-  "-f",
-  "infra/dev/organiclever-app/docker-compose.yml",
-  "down",
-  "-v",
-];
+const UP_ARGS = ["-f", "infra/dev/ose-www/docker-compose.yml", "up", "--build"];
+const DOWN_ARGS = ["-f", "infra/dev/ose-www/docker-compose.yml", "down", "-v"];
 
 test("the wrapper is a committed executable POSIX shell script", () => {
   assert.notEqual(statSync(wrapper).mode & 0o111, 0, "the wrapper must be executable");
@@ -96,7 +82,7 @@ test("up --build exports the provider and BUILDAH_FORMAT=docker, preflights, the
     assert.equal(result.stdout, "");
     assert.deepEqual(calls(f), [
       "preflight [--compose] PCP=podman-compose BF=docker",
-      "podman [compose] [--env-file] [infra/dev/organiclever-app/.env] [-f] [infra/dev/organiclever-app/docker-compose.yml] [up] [--build] PCP=podman-compose BF=docker",
+      "podman [compose] [-f] [infra/dev/ose-www/docker-compose.yml] [up] [--build] PCP=podman-compose BF=docker",
     ]);
   }));
 
@@ -106,7 +92,7 @@ test("down -v exports the provider and leaves the ambient build format untouched
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(calls(f), [
       "preflight [--compose] PCP=podman-compose BF=buildah",
-      "podman [compose] [--env-file] [infra/dev/organiclever-app/.env] [-f] [infra/dev/organiclever-app/docker-compose.yml] [down] [-v] PCP=podman-compose BF=buildah",
+      "podman [compose] [-f] [infra/dev/ose-www/docker-compose.yml] [down] [-v] PCP=podman-compose BF=buildah",
     ]);
   }));
 
@@ -116,7 +102,7 @@ test("down -v without an ambient build format passes none to podman compose", ()
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(calls(f), [
       "preflight [--compose] PCP=podman-compose BF=unset",
-      "podman [compose] [--env-file] [infra/dev/organiclever-app/.env] [-f] [infra/dev/organiclever-app/docker-compose.yml] [down] [-v] PCP=podman-compose BF=unset",
+      "podman [compose] [-f] [infra/dev/ose-www/docker-compose.yml] [down] [-v] PCP=podman-compose BF=unset",
     ]);
   }));
 

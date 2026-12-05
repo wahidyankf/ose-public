@@ -2,7 +2,7 @@
 
 The behavioural corpus for [fsharp-env-loader](../../../libs/fsharp-env-loader/README.md), the
 shared `.env.<APP_ENV>` tiered env-file loader and runtime port resolver for this repo's F#
-backends (`ose-be`, `organiclever-be`).
+services.
 
 A library owns exactly one surface, so the two corpus entries sit directly under the library root
 rather than under an owner directory — see

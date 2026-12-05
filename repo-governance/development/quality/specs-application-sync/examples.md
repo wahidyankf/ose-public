@@ -7,23 +7,21 @@ when_to_use: "Use when you need a concrete example of a change that does or does
 
 ## PASS: Adding an endpoint with synchronized specs
 
-A developer adds a `GET /api/products/:id` endpoint to `organiclever-be`.
+A developer adds a `GET /api/search` endpoint to `ayokoding-web`.
 
 They:
 
-1. Update `specs/apps/organiclever/be/contracts/` (OpenAPI spec) with the new endpoint definition
-2. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-contracts:codegen` and related codegen targets
-3. Add a Gherkin scenario to `specs/apps/organiclever/be/behaviours/products/get-product.feature`
-4. Update `specs/apps/organiclever/be/architecture.md` if the endpoint belongs to a new component
-5. Implement the endpoint in `apps/organiclever-be/`
+1. Add a Gherkin scenario to `specs/apps/ayokoding/web/behaviours/search/` covering the new endpoint
+2. Update `specs/apps/ayokoding/web/architecture.md` if the endpoint belongs to a new component
+3. Implement the endpoint in `apps/ayokoding-web/`
 
 All changes are in a single commit or PR.
 
 ## FAIL: Adding an endpoint without updating specs
 
-A developer adds `GET /api/products/:id` to `apps/organiclever-be/` but does not update the OpenAPI contract, Gherkin feature files, or C4 diagrams.
+A developer adds `GET /api/search` to `apps/ayokoding-web/` but does not update the Gherkin feature files or C4 diagrams.
 
-The `codegen` target dependency fails at `typecheck` because the generated types are stale. Even if `codegen` is run, the missing Gherkin scenario means the behaviour is unspecified, and the C4 diagram no longer reflects what the system does.
+The missing Gherkin scenario means the behaviour is unspecified, and the C4 diagram no longer reflects what the system does.
 
 This is a violation of the sync convention.
 
@@ -41,9 +39,9 @@ The C4 diagram is updated to remove the container if it was represented separate
 
 ## FAIL: Renaming an app without updating specs
 
-The team renames `apps/organiclever-app-web` to `apps/organiclever-landing`. The `specs/apps/organiclever-app-web/` folder is not renamed.
+The team renames `apps/ose-www` to `apps/ose-landing`. The `specs/apps/ose/www/` folder is not renamed.
 
-CI now has a mismatch: the app path and the spec path use different names. Reviewers and new contributors cannot determine whether `specs/apps/organiclever-app-web/` refers to the current `organiclever-landing` app or a removed app. This is a violation.
+CI now has a mismatch: the app path and the spec path use different names. Reviewers and new contributors cannot determine whether `specs/apps/ose/www/` refers to the current `ose-landing` app or a removed app. This is a violation.
 
 ## PASS: Bug fix with no spec change
 

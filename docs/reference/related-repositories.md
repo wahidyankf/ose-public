@@ -34,7 +34,7 @@ governed by the
 | [RHINO](https://github.com/wahidyankf/rhino)               | Public, MIT | Upstream repository-hygiene validation, specifications, releases | You are changing RHINO behavior rather than OSE integration.       |
 | [HIPPO](https://github.com/wahidyankf/hippo)               | Public, MIT | Upstream resource coordination, specifications, releases         | You are changing HIPPO behavior rather than OSE integration.       |
 | [BeaverNest](https://github.com/wahidyankf/beaver-nest)    | Public, MIT | Independent family product and applied learning lab              | You are changing the BeaverNest product.                           |
-| [py-typekit](https://github.com/wahidyankf/py-typekit)     | Public, MIT | Upstream typed-result library `ferret-cli` bundles               | You are changing py-typekit rather than FERRET's use of it.        |
+| [py-typekit](https://github.com/wahidyankf/py-typekit)     | Public, MIT | Upstream typed-result library the retired `ferret-cli` bundled   | You are changing py-typekit rather than FERRET's use of it.        |
 | [ose-rules](https://github.com/wahidyankf/ose-rules)       | Public, MIT | Shared rules catalog, adopted here only by explicit copy         | You want to propose a rule that holds beyond this repository.      |
 | [ex-bdd](https://github.com/wahidyankf/ex-bdd)             | Public, MIT | Behaviour-driven development testing for Elixir                  | You are changing ex-bdd rather than its use.                       |
 

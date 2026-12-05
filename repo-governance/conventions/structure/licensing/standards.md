@@ -20,23 +20,18 @@ all use the same MIT text.
 
 ### Current Directory LICENSE Inventory
 
-| Directory                    | License | Notes |
-| ---------------------------- | ------- | ----- |
-| `LICENSE` (root)             | MIT     |       |
-| `apps/ayokoding-www/`        | MIT     |       |
-| `apps/crane-cli/`            | MIT     |       |
-| `apps/organiclever-app-web/` | MIT     |       |
-| `apps/organiclever-be/`      | MIT     |       |
-| `apps/organiclever-www/`     | MIT     |       |
-| `apps/ose-be/`               | MIT     |       |
-| `apps/ose-app-web/`          | MIT     |       |
-| `apps/ose-www/`              | MIT     |       |
-| `specs/`                     | MIT     |       |
-| `libs/fsharp-crane-core/`    | MIT     |       |
-| `libs/fsharp-env-loader/`    | MIT     |       |
-| `libs/ts-env-loader/`        | MIT     |       |
-| `libs/web-ui/`               | MIT     |       |
-| `libs/web-ui-token/`         | MIT     |       |
+| Directory                 | License | Notes |
+| ------------------------- | ------- | ----- |
+| `LICENSE` (root)          | MIT     |       |
+| `apps/ayokoding-cli/`     | MIT     |       |
+| `apps/ayokoding-www/`     | MIT     |       |
+| `apps/organiclever-www/`  | MIT     |       |
+| `apps/ose-www/`           | MIT     |       |
+| `specs/`                  | MIT     |       |
+| `libs/fsharp-env-loader/` | MIT     |       |
+| `libs/ts-env-loader/`     | MIT     |       |
+| `libs/web-ui/`            | MIT     |       |
+| `libs/web-ui-token/`      | MIT     |       |
 
 Any third-party code that is vendored or archived retains its original license (see LICENSING-NOTICE.md).
 
@@ -46,7 +41,7 @@ The root `LICENSE` file is MIT. It covers any code or content not covered by a m
 per-directory LICENSE file, including:
 
 - E2E test suites (`apps/*-e2e/`) — the only directories currently without a per-directory
-  LICENSE file; every internal CLI tool (such as `apps/crane-cli/`) carries one
+  LICENSE file; every internal CLI tool (such as `apps/ayokoding-cli/`) carries one
 - Documentation (`docs/`, `repo-governance/`, `plans/`)
 - AI agent configuration (`.claude/`, `.opencode/`)
 

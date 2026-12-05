@@ -13,7 +13,7 @@ TypeScript and other statically typed projects:
 | ----------- | -------------------------------------------------------------------------- |
 | `typecheck` | Run the type checker without emitting artifacts (`tsc --noEmit`, `mypy .`) |
 
-**Statically typed backends declare `typecheck`** with `dependsOn: ["codegen"]` where contract codegen applies. The `ose-be` example: `dotnet build apps/ose-be/ose-be.fsproj -c Release`.
+**Statically typed backends declare `typecheck`** with `dependsOn` on whatever generates their sources. The `ayokoding-web` example (`dependsOn: ["build:assets"]`): `go build ./... && go vet ./...`.
 
 **Not required for dynamically typed languages** (plain JavaScript, Ruby) or languages where
 compilation already enforces types and `build` covers it — except when an additional static

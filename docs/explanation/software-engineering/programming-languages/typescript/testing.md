@@ -284,25 +284,24 @@ never production identity or data.
 ### E2E project structure
 
 ```text
-specs/apps/organiclever/app-web/behaviours/
-  auth/
-    login.feature
+specs/apps/ose/www/behaviours/
+  frontend/
+    landing/
+      landing-page.feature
 
-apps/organiclever-app-web-e2e/
-  steps/
-    auth/
-      login.steps.ts
-      logout.steps.ts
-    members/
-      member-list.steps.ts
-      member-deletion.steps.ts
+apps/ose-www-fe-e2e/
+  src/
+    steps/
+      landing-page.steps.ts
+      seo.steps.ts
+      theme.steps.ts
   playwright.config.ts
 ```
 
 ### E2E test (no mocking)
 
 ```typescript
-// apps/organiclever-app-web-e2e/steps/auth/login.steps.ts
+// apps/ose-www-fe-e2e/src/steps/login.steps.ts
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 
@@ -333,8 +332,8 @@ Then("the user is redirected to the dashboard", async ({ page }) => {
 ### Nx targets for E2E
 
 ```bash
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-app-web-e2e:test:e2e
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-app-web-e2e:test:e2e:ui
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-www-fe-e2e:test:e2e
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ose-www-fe-e2e:test:e2e:ui
 ```
 
 ---

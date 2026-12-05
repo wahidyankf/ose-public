@@ -43,7 +43,8 @@ This document defines **authoritative standards** for visualizing Nx monorepo st
 apps/
 ├── ose-www/        # Next.js 16 fullstack platform
 ├── ayokoding-www/          # Next.js 16 fullstack platform
-└── crane-cli/              # F# CLI tool
+├── ayokoding-web/          # Go service
+└── ayokoding-cli/          # Go CLI tool
 ```
 
 **C4 Container Diagram**:
@@ -51,12 +52,12 @@ apps/
 ```mermaid
 graph TD
     accTitle: Apps → Containers
-    accDescr: AyoKoding CLI Container: Rust Content link validation leads to AyoKoding Web Next.js 16, tRPC Educational content via Validates links File system; and 2 more links.
+    accDescr: AyoKoding CLI Container: Go Course example checks leads to AyoKoding Web Next.js 16, tRPC Educational content via Checks examples Containers; and 2 more links.
     OseWeb["OSE Platform Web<br/>[Next.js 16 App<br/>Router]<br/>Landing page"]:::blue
     AyoWeb["AyoKoding Web<br/>[Next.js 16, tRPC]<br/>Educational content"]:::blue
-    AyoCLI["AyoKoding CLI<br/>[Container: Rust]<br/>Content link<br/>validation"]:::blue
+    AyoCLI["AyoKoding CLI<br/>[Container: Go]<br/>Course example<br/>checks"]:::blue
 
-    AyoCLI -->|"Validates links<br/>[File system]"| AyoWeb
+    AyoCLI -->|"Checks examples<br/>[Containers]"| AyoWeb
 
     classDef blue fill:#0173B2,stroke:#000000,color:#FFFFFF
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
@@ -84,7 +85,7 @@ graph TD
 
 **Example**:
 
-If `crane-cli` has an Nx dependency on `fsharp-crane-core` (builds it), show this as a relationship in the container diagram.
+If an app has an Nx dependency on a library it builds (for example, `ayokoding-web` reads content data from `libs/ayokoding-data`), show this as a relationship in the container diagram.
 
 ## Container Naming for Nx Apps
 
@@ -98,7 +99,7 @@ If `crane-cli` has an Nx dependency on `fsharp-crane-core` (builds it), show thi
 
 - `"OSE Platform Web<br/>[Container: Next.js 16 (App Router)]<br/>Landing page and platform documentation"`
 - `"AyoKoding Web<br/>[Container: Next.js 16 (App Router, TypeScript, tRPC)]<br/>Bilingual educational content"`
-- `"AyoKoding CLI<br/>[Container: Rust]<br/>Content link validation"`
+- `"AyoKoding CLI<br/>[Container: Go (Cobra)]<br/>Course example checks"`
 - `"Zakat API<br/>[Container: Spring Boot]<br/>Zakat calculation business logic"`
 
 ## Example: OSE Platform Container Diagram
@@ -110,10 +111,10 @@ If `crane-cli` has an Nx dependency on `fsharp-crane-core` (builds it), show thi
 ```mermaid
 graph LR
     accTitle: Full Platform View
-    accDescr: AyoKoding CLI Container: Rust Content link validation leads to AyoKoding Web Next.js 16, tRPC Educational content; and 3 more links.
+    accDescr: AyoKoding CLI Container: Go Course example checks leads to AyoKoding Web Next.js 16, tRPC Educational content; and 3 more links.
     OseWeb["OSE Platform Web<br/>[Next.js 16 App<br/>Router]<br/>Landing page"]:::blue
     AyoWeb["AyoKoding Web<br/>[Next.js 16, tRPC]<br/>Educational content"]:::blue
-    AyoCLI["AyoKoding CLI<br/>[Container: Rust]<br/>Content link<br/>validation"]:::blue
+    AyoCLI["AyoKoding CLI<br/>[Container: Go]<br/>Course example<br/>checks"]:::blue
     Vercel["Vercel<br/>[Platform]<br/>Next.js hosting"]:::teal
 
     AyoCLI --> AyoWeb

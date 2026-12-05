@@ -53,6 +53,7 @@ type lessonChrome struct {
 	CourseTitle   string
 	PageOf        string
 	PagesDone     string
+	Keys          string
 	Total         int
 	PreviousLabel string
 	NextLabel     string
@@ -92,6 +93,7 @@ func (s *Server) lessonChromeFor(locale string, page content.Page, pathID string
 		CourseTitle:   courseTitle,
 		PageOf:        strings.NewReplacer("{position}", strconv.Itoa(position), "{total}", strconv.Itoa(len(sequence))).Replace(text.pageOf),
 		PagesDone:     text.pagesDone,
+		Keys:          pageKeysOf(sequence),
 		Total:         len(sequence),
 		PreviousLabel: text.previous,
 		NextLabel:     text.next,

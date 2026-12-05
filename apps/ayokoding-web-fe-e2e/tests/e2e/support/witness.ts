@@ -280,6 +280,37 @@ export function learningSectionWhere(rule: (text: string) => boolean, reason: st
   throw new Error(`no published learning section in the real corpus has ${reason}`);
 }
 
+// subfolderLessonWhere returns the first published learning lesson kept in a sub-folder of its track (learning/<folder>/<leaf>,
+// such as learning/capstone/overview). Its completion key has three segments, which the browser must still store.
+export function subfolderLessonWhere(rule: (text: string) => boolean, reason: string): LearningPage {
+  for (const entry of readdirSync(coursesRoot).sort()) {
+    const learningRoot = path.join(coursesRoot, entry, "learning");
+    let files: string[];
+    try {
+      files = markdownFiles(learningRoot);
+    } catch {
+      continue;
+    }
+    for (const file of files) {
+      const parts = path.relative(learningRoot, file).split(path.sep);
+      if (parts.length < 2 || path.basename(file) === "_index.md") continue;
+      const text = readFileSync(file, "utf8");
+      if (!isPublished(text) || !rule(text)) continue;
+      const slug = parts.map((segment) => segment.replace(/\.md$/, "")).join("/");
+      return {
+        course: entry,
+        slug,
+        kind: "learning",
+        route: `/en/learn/courses/${entry}/learning/${slug}`,
+        title: fieldOf(frontmatterOf(text), "title"),
+        weight: 0,
+        text,
+      };
+    }
+  }
+  throw new Error(`no published sub-folder lesson of a learning track in the real corpus has ${reason}`);
+}
+
 // primaryCourse is the first course with at least two published learning pages, with those pages in weight order.
 export function primaryCourse(): { course: CourseIndex; pages: LearningPage[] } {
   for (const course of courseIndexes()) {

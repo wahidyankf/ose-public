@@ -120,12 +120,15 @@ export const PROGRESS_ISLAND_KEY = "progressIsland";
 
 const BLOCKED_NOTICE = "Progress cannot be saved in this browser; it is kept for the current visit only.";
 
-/** isValidPageID checks one course/lesson completion identity. */
+/**
+ * isValidPageID checks one completion identity: a course, then its lesson's key, which is one segment for a page of the
+ * track and more for a page kept in a sub-folder of the track, such as learning/capstone/overview (AYB-079).
+ */
 export function isValidPageID(page: string): boolean {
   if (page.length === 0 || page.length > MAX_ENTRY) return false;
   if (page.includes("..") || page.includes("\\") || page.includes(" ")) return false;
   const segments = page.split("/");
-  return segments.length === 2 && segments.every(isKebabSegment);
+  return segments.length >= 2 && segments.every(isKebabSegment);
 }
 
 /** serializeRecord renders the record deterministically for comparisons. */
@@ -201,11 +204,33 @@ export function courseCompletedCount(record: ProgressRecord, courseID: string): 
 /** CourseStatus is a course's state for a reader: none of its lessons, some of them, or all of them. */
 export type CourseStatus = "not-started" | "in-progress" | "done";
 
-/** courseStatusOf reads one course's state from the record. A course with no lessons is never done (AYB-064). */
-export function courseStatusOf(record: ProgressRecord, courseID: string, lessons: number): CourseStatus {
-  const done = courseCompletedCount(record, courseID);
-  if (lessons > 0 && done >= lessons) return "done";
-  return done > 0 ? "in-progress" : "not-started";
+/**
+ * listOf reads a space-separated hook: a course's page keys, or the route paths that match them. An absent hook is empty.
+ */
+export function listOf(value: string | undefined): string[] {
+  return (value ?? "").split(" ").filter((entry) => entry !== "");
+}
+
+/**
+ * courseProgressOf counts a course's listed pages the reader has completed. Only the listed keys count, so a completed
+ * page outside the course's own sequence never raises the count above its total, and the course is done only when every
+ * listed page is complete (AYB-076). A course with no listed page is never done (AYB-064). Pure.
+ */
+export function courseProgressOf(
+  record: ProgressRecord,
+  courseID: string,
+  keys: readonly string[],
+): { done: number; total: number; status: CourseStatus } {
+  const completed = new Set(record.completed);
+  const done = keys.filter((key) => completed.has(`${courseID}/${key}`)).length;
+  const total = keys.length;
+  const status: CourseStatus = total > 0 && done === total ? "done" : done > 0 ? "in-progress" : "not-started";
+  return { done, total, status };
+}
+
+/** courseStatusOf reads one course's state from the record, over the course's listed page keys. */
+export function courseStatusOf(record: ProgressRecord, courseID: string, keys: readonly string[]): CourseStatus {
+  return courseProgressOf(record, courseID, keys).status;
 }
 
 /** courseStateLabel picks the status word a course landing shows, from the labels its block carries as data hooks. */
@@ -218,7 +243,7 @@ export function courseStateLabel(state: CourseStatus, labels: Record<string, str
 /** rowStatus reads a syllabus row's course state from its data hooks and the stored record. */
 function rowStatus(row: HTMLElement, record: ProgressRecord): CourseStatus {
   // The rows are selected by their course and lesson hooks, so both are present here.
-  return courseStatusOf(record, String(row.dataset["course"]), Number(row.dataset["lessons"]));
+  return courseStatusOf(record, String(row.dataset["course"]), listOf(row.dataset["lessons"]));
 }
 
 /** phaseStatusOf is a phase's state: done when every course is, in progress when some are, else not started. */
@@ -350,19 +375,23 @@ export const LESSON_MARKER_SELECTOR = "[data-lesson-marker]";
  * shows it from the stored record. Each link gets at most one mark, so a second pass changes nothing.
  */
 export function decorateContentsLessons(root: ParentNode): void {
-  root.querySelectorAll<HTMLElement>("[data-course-progress][data-lessons]").forEach((section) => {
+  root.querySelectorAll<HTMLElement>("[data-course-progress][data-lesson-paths]").forEach((section) => {
     const course = section.dataset["course"] ?? "";
     const label = section.dataset["completedLabel"] ?? "";
-    const slugs = (section.dataset["lessons"] ?? "").split(" ").filter((slug) => slug !== "");
+    const keys = listOf(section.dataset["lessons"]);
+    const routes = listOf(section.dataset["lessonPaths"]);
+    if (routes.length !== keys.length) return;
     root.querySelectorAll<HTMLAnchorElement>(".prose-body a[href]").forEach((link) => {
       const href = link.pathname.replace(/\/$/, "");
-      const slug = slugs.find((candidate) => href.endsWith(`/${course}/learning/${candidate}`));
-      if (slug === undefined) return;
+      const index = routes.findIndex((route) => href.endsWith(`/${route}`));
+      const lesson = keys[index];
+      if (lesson === undefined) return;
       if (link.nextElementSibling?.hasAttribute("data-lesson-marker") === true) return;
       const mark = document.createElement("span");
       mark.setAttribute("data-lesson-marker", "");
+      mark.classList.add("course-contents-mark");
       mark.dataset["course"] = course;
-      mark.dataset["lesson"] = slug;
+      mark.dataset["lesson"] = lesson;
       mark.hidden = true;
       mark.textContent = label;
       link.insertAdjacentElement("afterend", mark);
@@ -421,7 +450,13 @@ export function syncCompletionToggle(
 export function wireCompletionToggle(
   toggle: CompletionToggle | null,
   status: ResetStatus | null,
-  deps: { read: Reader; write: Writer; labels: CompletionLabels },
+  deps: {
+    read: Reader;
+    write: Writer;
+    labels: CompletionLabels;
+    /** Called with the saved record after each change, so the course counts on the page follow it at once. */
+    onChange?: (record: ProgressRecord) => void;
+  },
 ): boolean {
   if (toggle === null) return false;
   syncCompletionToggle(toggle, loadRecord(deps.read), deps.labels);
@@ -430,6 +465,7 @@ export function wireCompletionToggle(
     saveRecord(deps.write, next.record);
     toggle.setPressed(next.completed, next.completed ? deps.labels.unmark : deps.labels.mark);
     status?.setText(next.completed ? deps.labels.unmark : deps.labels.mark);
+    deps.onChange?.(next.record);
   });
   return true;
 }
@@ -790,40 +826,6 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       wireSidebarResize(control, () => window.innerWidth, { read: reader, write: writer });
     }
 
-    // E1: lesson completion toggles bound to the progress island.
-    const completionBindings: Array<{ toggle: CompletionToggle; labels: CompletionLabels }> = [];
-    document.querySelectorAll<HTMLElement>(COMPLETE_TRIGGER_SELECTOR).forEach((button) => {
-      const pageID = button.dataset["page"] ?? "";
-      if (!isValidPageID(pageID)) return;
-      const labels: CompletionLabels = {
-        mark: button.dataset["markLabel"] ?? "Mark as complete",
-        unmark: button.dataset["unmarkLabel"] ?? "Mark as not complete",
-      };
-      const region = button.closest("[data-progress-region]");
-      const live = region?.querySelector<HTMLElement>("[data-progress-status]") ?? null;
-      const status =
-        live === null
-          ? null
-          : {
-              setText: (message: string) => {
-                live.textContent = message;
-              },
-            };
-      const toggle: CompletionToggle = {
-        pageID,
-        setPressed: (pressed, label) => {
-          button.setAttribute("aria-pressed", pressed ? "true" : "false");
-          button.textContent = label;
-        },
-        onToggle: (handler) => {
-          button.addEventListener("click", handler);
-        },
-      };
-      if (wireCompletionToggle(toggle, status, { read: reader, write: writer, labels })) {
-        completionBindings.push({ toggle, labels });
-      }
-    });
-
     // AYB-064: the path landing reads the same record. Each syllabus row shows its course state, each core phase line
     // counts its finished courses, and the start card counts the finished core courses. An extension counts its own
     // rows in its summary line, and no start-card count includes it.
@@ -867,18 +869,21 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       });
       const done = refreshCourseDisplay(markers, record);
       document.querySelectorAll<HTMLElement>(COURSE_COUNT_SELECTOR).forEach((section) => {
-        const total = Number(section.dataset["total"] ?? "0");
         const course = section.dataset["course"];
-        // A section that names its course counts that course across the whole record, as the lesson context bar does.
-        const count = course === undefined ? done : courseCompletedCount(record, course);
+        // A section that names its course counts the pages that course lists, the same list the course landing, the path
+        // rows, and the lesson bar read (AYB-076). A section with no course counts its own markers against its total.
+        const keys = listOf(section.dataset["lessons"]);
+        const progress = course === undefined ? null : courseProgressOf(record, course, keys);
+        const total = progress === null ? Number(section.dataset["total"] ?? "0") : progress.total;
+        const count = progress === null ? done : progress.done;
         const line = section.querySelector<HTMLElement>("[data-course-count]");
         if (line !== null) line.textContent = formatProgressCount(count, total, section.dataset["countPattern"] ?? "");
         const fill = section.querySelector<HTMLElement>("[data-course-fill]");
         if (fill !== null) fill.style.width = `${total > 0 ? Math.min(100, (count / total) * 100) : 0}%`;
         // The old progress summary's status word: not started, in progress, or done, from the same stored pages.
         const status = section.querySelector<HTMLElement>("[data-course-status]");
-        if (status !== null && course !== undefined) {
-          status.textContent = courseStateLabel(courseStatusOf(record, course, total), status.dataset);
+        if (status !== null && progress !== null) {
+          status.textContent = courseStateLabel(progress.status, status.dataset);
         }
         // The storage line says the progress is saved in this browser, so it stays hidden while storage is blocked.
         const saved = section.querySelector<HTMLElement>("[data-course-saved]");
@@ -889,6 +894,42 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     };
     decorateContentsLessons(document);
     renderCourseDisplay(loadRecord(reader));
+
+    // E1: lesson completion toggles bound to the progress island. Each change re-renders the course counts in place.
+    const completionBindings: Array<{ toggle: CompletionToggle; labels: CompletionLabels }> = [];
+    document.querySelectorAll<HTMLElement>(COMPLETE_TRIGGER_SELECTOR).forEach((button) => {
+      const pageID = button.dataset["page"] ?? "";
+      if (!isValidPageID(pageID)) return;
+      const labels: CompletionLabels = {
+        mark: button.dataset["markLabel"] ?? "Mark as complete",
+        unmark: button.dataset["unmarkLabel"] ?? "Mark as not complete",
+      };
+      const region = button.closest("[data-progress-region]");
+      const live = region?.querySelector<HTMLElement>("[data-progress-status]") ?? null;
+      const status =
+        live === null
+          ? null
+          : {
+              setText: (message: string) => {
+                live.textContent = message;
+              },
+            };
+      const toggle: CompletionToggle = {
+        pageID,
+        setPressed: (pressed, label) => {
+          button.setAttribute("aria-pressed", pressed ? "true" : "false");
+          button.textContent = label;
+        },
+        onToggle: (handler) => {
+          button.addEventListener("click", handler);
+        },
+      };
+      if (
+        wireCompletionToggle(toggle, status, { read: reader, write: writer, labels, onChange: renderCourseDisplay })
+      ) {
+        completionBindings.push({ toggle, labels });
+      }
+    });
 
     // E1: the lesson's primary action completes the lesson when it is not yet complete, then follows its link.
     document.querySelectorAll<HTMLElement>("[data-progress-control='lesson-primary']").forEach((link) => {

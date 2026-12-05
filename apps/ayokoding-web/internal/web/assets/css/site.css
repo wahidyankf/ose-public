@@ -2607,6 +2607,16 @@ article.article-body section.course-progress .course-progress-saved {
   color: var(--ayk-muted-fg);
 }
 
+/* The completed mark after a contents link sits apart from the link text, so "Beginner Examples" and its mark never run
+   together (EWT-15, UWT-011). The hidden attribute still removes it from layout while the page is not completed. */
+article.article-body .course-contents-mark {
+  margin-inline-start: 0.5em;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--ayk-muted-fg);
+}
+
 /* The Course contents heading is the old mb-4 under the header's mb-8: the prose h2 margins (2em above, 1em below)
    would add 16 px above and 8 px below. */
 article.article-body h2.course-contents-heading {

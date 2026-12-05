@@ -31,7 +31,8 @@
                 class="course-progress"
                 data-course-progress
                 data-course="{{.Course.ID}}"
-                data-lessons="{{range .Lessons}}{{.Slug}} {{end}}"
+                data-lessons="{{.Keys}}"
+                data-lesson-paths="{{.Paths}}"
                 data-completed-label="{{$done}}"
                 data-total="{{len .Lessons}}"
                 data-count-pattern="{{.CountPattern}}"

@@ -558,6 +558,27 @@ func (s *Server) lessonSequence(locale, course string) []content.Page {
 	return walk[start:]
 }
 
+// pageKeysOf is the space-separated page-key list a course hook carries: each page's progress slug, in sequence order.
+// The browser stores a completed page as "course/key", so the list is what a surface counts the reader's record against.
+func pageKeysOf(sequence []content.Page) string {
+	keys := make([]string, 0, len(sequence))
+	for _, page := range sequence {
+		keys = append(keys, page.Slug)
+	}
+	return strings.Join(keys, " ")
+}
+
+// pagePathsOf is the route-path list of a sequence, in the same order as pageKeysOf. The contents hook carries it so the
+// browser matches each listed page's contents link by its route: the track overview's key is its track slug, while its
+// route is learning/overview.
+func pagePathsOf(sequence []content.Page) string {
+	paths := make([]string, 0, len(sequence))
+	for _, page := range sequence {
+		paths = append(paths, page.Path)
+	}
+	return strings.Join(paths, " ")
+}
+
 func indexOfPage(pages []content.Page, match func(content.Page) bool) int {
 	for index, page := range pages {
 		if match(page) {
@@ -615,6 +636,8 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Body":          template.HTML(node.BodyHTML),
 	}
 	data["CountLabel"] = progressCountLabel(countPattern, len(lessons))
+	data["Keys"] = pageKeysOf(lessons)
+	data["Paths"] = pagePathsOf(lessons)
 	data["StatusLabels"] = courseStatusLabelsFor(locale)
 	data["SavedLabel"] = localisedLabel(locale, "Saved in this browser", "Tersimpan di browser ini")
 	if !node.Date.IsZero() {

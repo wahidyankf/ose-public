@@ -118,7 +118,7 @@
   </p>
   <ul hidden data-path-courses>
     {{range .Progress.Courses}}
-    <li data-course="{{.ID}}" data-lessons="{{.Lessons}}"></li>
+    <li data-course="{{.ID}}" data-lessons="{{.Keys}}"></li>
     {{end}}
   </ul>
   <a class="path-card-action" href="{{.Href}}">{{.Action}} →</a>

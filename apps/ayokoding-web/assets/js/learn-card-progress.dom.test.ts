@@ -14,8 +14,9 @@ function seedRecord(completed: string[]): void {
   localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...emptyRecord(), completed }));
 }
 
-// card renders one careers card with its progress line, its meter, and its counted courses (P6L-01).
-function card(lessons: { "go-basics": number; "go-web": number }): string {
+// card renders one careers card with its progress line, its meter, and its counted courses (P6L-01). Each counted course
+// lists its page keys, the course's own sequence, so the card reads the same completed pages as the course (AYB-076).
+function card(lessons: { "go-basics": string; "go-web": string }): string {
   return `<div class="path-card">
     <p class="path-card-progress">
       <span data-path-status data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done">Not started</span>
@@ -29,7 +30,7 @@ function card(lessons: { "go-basics": number; "go-web": number }): string {
   </div>`;
 }
 
-const page = (): string => `<main>${card({ "go-basics": 2, "go-web": 1 })}</main>`;
+const page = (): string => `<main>${card({ "go-basics": "setup hello-world", "go-web": "intro" })}</main>`;
 
 const statusWord = (): string => document.querySelector("[data-path-status]")?.textContent ?? "";
 const countLine = (): string => document.querySelector("[data-path-count]")?.textContent ?? "";
@@ -67,6 +68,14 @@ describe("Learn card progress wiring (P6L-01)", () => {
     expect(meterWidth()).toBe("50%");
   });
 
+  it("never counts a completed page outside a counted course's listed pages (AYB-076)", () => {
+    seedRecord(["go-basics/retired-page", "go-web/retired-page"]);
+    render(page());
+    expect(statusWord()).toBe("Not started");
+    expect(countLine()).toBe("0 of 2 core courses done");
+    expect(meterWidth()).toBe("0%");
+  });
+
   it("shows Done once every counted course is finished", () => {
     seedRecord(["go-basics/setup", "go-basics/hello-world", "go-web/intro"]);
     render(page());
@@ -92,17 +101,19 @@ describe("Learn card progress wiring (P6L-01)", () => {
 
   it("fills only the hooks a card has, and skips a counted list that sits outside any card", () => {
     render(
-      `<div class="path-card"><ul hidden data-path-courses><li data-course="go-basics" data-lessons="2"></li></ul></div>`,
+      `<div class="path-card"><ul hidden data-path-courses><li data-course="go-basics" data-lessons="setup hello-world"></li></ul></div>`,
     );
     expect(document.querySelector("[data-path-courses]")).not.toBeNull();
-    render(`<main><ul hidden data-path-courses><li data-course="go-basics" data-lessons="2"></li></ul></main>`);
+    render(
+      `<main><ul hidden data-path-courses><li data-course="go-basics" data-lessons="setup hello-world"></li></ul></main>`,
+    );
     expect(document.querySelector("[data-path-courses]")).not.toBeNull();
   });
 
   it("writes the count without a pattern as an empty line when the count carries none", () => {
     render(
       `<div class="path-card"><span data-path-count>0 of 2</span>` +
-        `<ul hidden data-path-courses><li data-course="go-basics" data-lessons="2"></li></ul></div>`,
+        `<ul hidden data-path-courses><li data-course="go-basics" data-lessons="setup hello-world"></li></ul></div>`,
     );
     expect(countLine()).toBe("");
   });

@@ -8,6 +8,7 @@ import {
   completedInCourse,
   confirmReset,
   courseCompletedCount,
+  courseProgressOf,
   courseStateLabel,
   courseStatusOf,
   createBlockedStore,
@@ -39,6 +40,7 @@ import {
   wireThemeToggle,
   type CompletionToggle,
   type CopyControl,
+  type ProgressRecord,
   type SidebarControl,
   type TabGroup,
   type ThemeControl,
@@ -61,26 +63,41 @@ function memoryStorage(initial: Record<string, string> = {}) {
 describe("path landing course status (P6-Fix-Learn, AYB-064)", () => {
   const withCompleted = (completed: string[]) =>
     loadRecord(memoryStorage({ [PROGRESS_KEY]: JSON.stringify({ ...emptyRecord(), completed }) }).read);
+  // The page keys a course lists: its own sequence, which the course landing, the path rows, and the lesson bar share.
+  const setup = ["setup", "hello-world"];
 
-  it("reads a course with some of its lessons complete as in-progress", () => {
-    expect(courseStatusOf(withCompleted(["go-basics/setup"]), "go-basics", 2)).toBe("in-progress");
+  it("reads a course with some of its listed pages complete as in-progress", () => {
+    expect(courseStatusOf(withCompleted(["go-basics/setup"]), "go-basics", setup)).toBe("in-progress");
   });
 
-  it("reads a course with every lesson complete as done", () => {
+  it("reads a course with every listed page complete as done", () => {
     const record = withCompleted(["go-basics/setup", "go-basics/hello-world"]);
-    expect(courseStatusOf(record, "go-basics", 2)).toBe("done");
+    expect(courseStatusOf(record, "go-basics", setup)).toBe("done");
   });
 
-  it("reads a course with no completed lesson as not-started", () => {
-    expect(courseStatusOf(withCompleted([]), "go-basics", 2)).toBe("not-started");
+  it("reads a course with no completed page as not-started", () => {
+    expect(courseStatusOf(withCompleted([]), "go-basics", setup)).toBe("not-started");
   });
 
-  it("never reads a course with no lessons as done", () => {
-    expect(courseStatusOf(withCompleted([]), "go-basics", 0)).toBe("not-started");
+  it("never reads a course with no listed pages as done", () => {
+    expect(courseStatusOf(withCompleted([]), "go-basics", [])).toBe("not-started");
   });
 
-  it("counts only the lessons of the course it names", () => {
-    expect(courseStatusOf(withCompleted(["go-web/intro"]), "go-basics", 2)).toBe("not-started");
+  it("counts only the pages of the course it names", () => {
+    expect(courseStatusOf(withCompleted(["go-web/intro"]), "go-basics", setup)).toBe("not-started");
+  });
+
+  it("never reads a course as done or in progress on a completed page outside its list (AYB-076)", () => {
+    expect(courseStatusOf(withCompleted(["go-basics/retired-page"]), "go-basics", setup)).toBe("not-started");
+    const record = withCompleted(["go-basics/setup", "go-basics/hello-world", "go-basics/retired-page"]);
+    expect(courseStatusOf(record, "go-basics", setup)).toBe("done");
+  });
+
+  it("counts the listed pages done and never above the list's total (AYB-076)", () => {
+    const record = withCompleted(["go-basics/setup", "go-basics/retired-page"]);
+    expect(courseProgressOf(record, "go-basics", setup)).toEqual({ done: 1, total: 2, status: "in-progress" });
+    const every = withCompleted(["go-basics/setup", "go-basics/hello-world", "go-basics/retired-page"]);
+    expect(courseProgressOf(every, "go-basics", setup)).toEqual({ done: 2, total: 2, status: "done" });
   });
 });
 
@@ -120,9 +137,18 @@ describe("browser progress record (P1H stub)", () => {
 describe("browser progress v1 contract (P2)", () => {
   it("accepts course/lesson page identities and rejects unsafe ones", () => {
     expect(isValidPageID("go-basics/hello-world")).toBe(true);
-    for (const bad of ["", "no-slash", "/lead", "trail/", "a/b/c", "../x", "a/../b", "UPPER/x", "has space/x"]) {
+    for (const bad of ["", "no-slash", "/lead", "trail/", "go-basics//x", "../x", "a/../b", "UPPER/x", "has space/x"]) {
       expect(isValidPageID(bad)).toBe(false);
     }
+  });
+
+  // A lesson inside a sub-folder of its track keeps a three-segment key (learning/capstone/overview). The control must
+  // still store it, or the course can never reach Done on that page (AYB-079).
+  it("accepts a lesson in a sub-folder of its track as a course/folder/lesson identity", () => {
+    expect(isValidPageID("capstone-data-pipeline/capstone/overview")).toBe(true);
+    expect(markComplete(emptyRecord(), "capstone-data-pipeline/capstone/overview").completed).toEqual([
+      "capstone-data-pipeline/capstone/overview",
+    ]);
   });
 
   it("rejects completion for an invalid page identity", () => {
@@ -312,6 +338,27 @@ describe("completion toggle wiring (P3 E1)", () => {
     const undone = togglePageCompletion(done.record, "go-basics/hello-world");
     expect(undone.completed).toBe(false);
     expect(undone.record.completed).toEqual([]);
+  });
+
+  it("reports each completion change to the caller, so the course counts follow the mark (AYB-077)", () => {
+    const storage = memoryStorage();
+    const seen: ProgressRecord[] = [];
+    let handler: (() => void) | undefined;
+    wireCompletionToggle(
+      {
+        pageID: "go-basics/hello-world",
+        setPressed: () => undefined,
+        onToggle: (next) => {
+          handler = next;
+        },
+      },
+      null,
+      { read: storage.read, write: storage.write, labels, onChange: (record) => seen.push(record) },
+    );
+    handler?.();
+    expect(seen.map((record) => record.completed)).toEqual([["go-basics/hello-world"]]);
+    handler?.();
+    expect(seen.map((record) => record.completed)).toEqual([["go-basics/hello-world"], []]);
   });
 
   it("refreshes course markers and counts completed pages", () => {

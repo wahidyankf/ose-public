@@ -66,4 +66,19 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^the real corpus has a published learning lesson$`, world.StepRealCorpusHasPublishedLearningLesson)
 	ctx.When(`^the reader marks that lesson complete and reloads it$`, world.StepReaderMarksThatLessonCompleteReloadsIt)
 	ctx.Then(`^that lesson remains marked complete$`, world.StepThatLessonRemainsMarkedComplete)
+
+	// The course counts (AYB-076 to AYB-079).
+	ctx.Given(`^a reader has completed every page of a course in this browser$`, world.StepReaderCompletedEveryPageOfCourse)
+	ctx.Step(`^the reader has also completed a page that is not in the course sequence$`, world.StepReaderAlsoCompletedPageOutsideSequence)
+	ctx.Then(`^the course landing reads the course total as pages done$`, world.StepCourseLandingReadsCourseTotalAsPagesDone)
+	ctx.When(`^the reader opens a lesson of the course$`, world.StepReaderOpensLessonOfCourse)
+	ctx.Then(`^the lesson count of pages done matches the stored record$`, world.StepLessonCountMatchesStoredRecord)
+	ctx.Then(`^the course row of the path reads "([^"]*)"$`, world.StepCourseRowOfPathReads)
+	ctx.When(`^the reader marks a learning page of a course complete on its lesson page$`, world.StepReaderMarksLessonOfCourseOnLessonPage)
+	ctx.When(`^the reader activates the same completion control on the lesson page$`, world.StepReaderActivatesSameCompletionControlOnLessonPage)
+	ctx.Given(`^a reader has completed two learning pages of a course in this browser$`, world.StepReaderCompletedTwoLearningPagesOfCourse)
+	ctx.Then(`^the course header counts two pages done$`, world.StepCourseHeaderCountsTwoPagesDone)
+	ctx.Then(`^the contents link of each completed page carries exactly one completed mark$`, world.StepEachCompletedContentsLinkCarriesOneMark)
+	ctx.Then(`^the completed mark sits apart from the link text$`, world.StepCompletedMarkSitsApartFromLinkText)
+	ctx.Given(`^the real corpus has a published lesson inside a sub-folder of a learning track$`, world.StepRealCorpusHasSubfolderLesson)
 }

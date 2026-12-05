@@ -15,8 +15,9 @@ type statusLabels struct {
 }
 
 // syllabusCourse is one course row of a path's syllabus. Its estimate and format are already in the page's locale.
-// Status is the row's initial progress state, which is not started until the reader has progress to show. Lessons
-// is the course's lesson count, the total the progress script compares the reader's completed lessons against.
+// Status is the row's initial progress state, which is not started until the reader has progress to show. Keys is the
+// course's page-key list, the same set the course landing lists, which the progress script counts the reader's
+// completed pages against.
 type syllabusCourse struct {
 	Position    int
 	ID          string
@@ -27,7 +28,7 @@ type syllabusCourse struct {
 	Outline     bool
 	OutlineText string
 	Status      string
-	Lessons     int
+	Keys        string
 	Labels      statusLabels
 }
 
@@ -63,7 +64,6 @@ type syllabusView struct {
 // extension phases in path order, as the old roadmap numbers them.
 func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) syllabusView {
 	id := locale == "id"
-	lessons := s.lessonCounts(locale)
 	var view syllabusView
 	position := 0
 	coreNumber := 0
@@ -79,7 +79,7 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 				Title:    courseID,
 				Href:     "/" + locale + "/learn/courses/" + courseID,
 				Status:   localisedLabel(locale, "Not started", "Belum dimulai"),
-				Lessons:  lessons[courseID],
+				Keys:     pageKeysOf(s.lessonSequence(locale, courseID)),
 				Labels:   progressStatusLabels(id),
 			}
 			if course, ok := s.deps.Paths.Course(courseID); ok {
@@ -117,15 +117,6 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 		view.StartLabel = localisedLabel(locale, "Start: ", "Mulai: ") + view.Start.Title
 	}
 	return view
-}
-
-// lessonCounts counts the published pages of each course in the locale, the same count the course page shows.
-func (s *Server) lessonCounts(locale string) map[string]int {
-	counts := map[string]int{}
-	for _, page := range s.deps.Content.Published(locale) {
-		counts[page.Course]++
-	}
-	return counts
 }
 
 // progressStatusLabels are the three row states in the locale, as the progress script reads them from the row.

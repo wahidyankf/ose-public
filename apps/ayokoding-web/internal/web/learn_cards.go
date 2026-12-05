@@ -32,10 +32,10 @@ type learnProgress struct {
 	Courses []learnCourseHook
 }
 
-// learnCourseHook is one counted course of a card: its ID and its lesson count.
+// learnCourseHook is one counted course of a card: its ID and its page-key list, the course's own sequence.
 type learnCourseHook struct {
-	ID      string
-	Lessons int
+	ID   string
+	Keys string
 }
 
 // learnArc is one careers arc on the Learn home: its title and the cards of its roles, in path order.
@@ -91,10 +91,9 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 	if id {
 		action = "Lihat jalur"
 	}
-	lessons := s.lessonCounts(locale)
 	hooks := make([]learnCourseHook, 0, len(counted))
 	for _, courseID := range counted {
-		hooks = append(hooks, learnCourseHook{ID: courseID, Lessons: lessons[courseID]})
+		hooks = append(hooks, learnCourseHook{ID: courseID, Keys: pageKeysOf(s.lessonSequence(locale, courseID))})
 	}
 	english, indonesian := "core courses done", "kursus inti selesai"
 	if flat {

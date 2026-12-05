@@ -1,0 +1,145 @@
+defmodule OseWeb.FileStoreTest do
+  @moduledoc """
+  Adapter proof for the file-backed store over an in-memory file system: page
+  lookup, update listing and ordering, draft visibility data, malformed input,
+  and missing roots. The scenarios stay bound in the facade tests; this module
+  keeps the adapter lines covered without touching a real directory.
+  """
+
+  use ExUnit.Case, async: true
+
+  alias OseWeb.Content.Adapters.FileStore
+  alias OseWeb.Test.FakeFileSystem
+
+  @about """
+  ---
+  title: "About OSE Platform"
+  ---
+  # About OSE Platform
+  ## Mission
+  """
+
+  @phase2 """
+  ---
+  title: "Phase 2 End"
+  date: 2026-02-06T00:00:00Z
+  summary: "Phase two."
+  tags: ["phase", "enterprise"]
+  ---
+  # Phase 2 End
+  """
+
+  @phase1 """
+  ---
+  title: "Phase 1 End"
+  date: 2026-02-04T00:00:00Z
+  summary: "Phase one."
+  tags: ["phase"]
+  ---
+  # Phase 1 End
+  """
+
+  @draft """
+  ---
+  title: "Draft Post"
+  date: 2026-02-09T00:00:00Z
+  draft: true
+  ---
+  # Draft Post
+  """
+
+  setup do
+    files = %{
+      "/content/about.md" => @about,
+      "/content/updates/2026-02-06-phase-2.md" => @phase2,
+      "/content/updates/2026-02-04-phase-1.md" => @phase1,
+      "/content/updates/2026-02-09-draft.md" => @draft,
+      "/content/updates/notes.txt" => "not markdown",
+      "/content/broken.md" => "no front matter here",
+      "/content/bad.md" => "---\n: unbalanced: [oops\n---\n# Bad\n"
+    }
+
+    {:ok, store: FileStore.new("/content", FakeFileSystem.io(files))}
+  end
+
+  test "reads the about page with metadata and headings", %{store: store} do
+    page = FileStore.get_page(store, "about")
+
+    assert page.title == "About OSE Platform"
+    assert page.html =~ "About OSE Platform"
+    assert page.headings == ["About OSE Platform", "Mission"]
+    assert page.update == false
+  end
+
+  test "lists updates with drafts included for the facade to order", %{store: store} do
+    slugs = store |> FileStore.list_updates() |> Enum.map(& &1.slug)
+
+    assert Enum.sort(slugs) == ["2026-02-04-phase-1", "2026-02-06-phase-2", "2026-02-09-draft"]
+  end
+
+  test "finds updates by slug and ignores non-markdown files", %{store: store} do
+    assert %{title: "Phase 2 End", update: true} = FileStore.get_page(store, "2026-02-06-phase-2")
+    assert FileStore.get_page(store, "notes") == nil
+  end
+
+  test "skips files without front matter or with bad yaml", %{store: store} do
+    assert FileStore.get_page(store, "broken") == nil
+    assert FileStore.get_page(store, "bad") == nil
+  end
+
+  test "returns nothing for an unreadable updates directory" do
+    io = %{
+      read: fn _ -> {:error, :enoent} end,
+      list: fn _ -> {:error, :enoent} end,
+      regular?: fn _ -> false end
+    }
+
+    store = FileStore.new("/gone", io)
+
+    assert FileStore.list_updates(store) == []
+    assert FileStore.get_page(store, "about") == nil
+  end
+
+  test "undated and non-iso updates sink with nil dates" do
+    files = %{
+      "/c/updates/dated.md" => "---\ntitle: D\ndate: 2026-01-01T00:00:00Z\n---\n# D\n",
+      "/c/updates/plain.md" => "---\ntitle: P\ndate:\n---\n# P\n",
+      "/c/updates/soon.md" => "---\ntitle: S\ndate: soon\n---\n# S\n"
+    }
+
+    store = FileStore.new("/c", FakeFileSystem.io(files))
+    updates = FileStore.list_updates(store)
+
+    assert Enum.sort(Enum.map(updates, & &1.slug)) == ["dated", "plain", "soon"]
+
+    dated = Enum.find(updates, &(&1.slug == "dated"))
+    assert %DateTime{} = dated.date
+
+    for slug <- ["plain", "soon"] do
+      assert %{date: nil} = Enum.find(updates, &(&1.slug == slug))
+    end
+  end
+
+  test "returns nil for unknown slugs and missing roots" do
+    empty = FileStore.new("/missing", FakeFileSystem.io(%{}))
+
+    assert FileStore.list_updates(empty) == []
+    assert FileStore.get_page(empty, "about") == nil
+  end
+
+  test "new/0 builds a handle over the configured directory" do
+    assert %{adapter: FileStore} = FileStore.new()
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Content is read from the directory named by OSE_WEB_CONTENT_DIR
+  test "reads updates from the handle's directory" do
+    files = %{
+      "/named/updates/2026-02-08-phase-0.md" =>
+        "---\ntitle: Phase 0 End\ndate: 2026-02-08T00:00:00Z\n---\n# Phase 0 End\n"
+    }
+
+    store = FileStore.new("/named", FakeFileSystem.io(files))
+
+    assert [%{slug: "2026-02-08-phase-0"}] = FileStore.list_updates(store)
+  end
+end

@@ -30,11 +30,12 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-dotnet
       - uses: ./.github/actions/setup-go
+      - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-python
       - name: Run complete non-product quick gates serially
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:quick
-          --projects=fsharp-env-loader,ts-env-loader,web-ui,web-ui-token,ayokoding-cli
+          --projects=fsharp-env-loader,ts-env-loader,web-ui,web-ui-token,ayokoding-cli,ose-web,ose-web-be-e2e,ose-web-fe-e2e
           --parallel=1
 
   integration:
@@ -47,11 +48,12 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-dotnet
       - uses: ./.github/actions/setup-go
+      - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-python
       - name: Run every applicable non-product Integration target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:integration
-          --projects=fsharp-env-loader,ts-env-loader,ayokoding-cli
+          --projects=fsharp-env-loader,ts-env-loader,ayokoding-cli,ose-web,ose-web-be-e2e,ose-web-fe-e2e
           --parallel=1
 
   e2e:
@@ -64,11 +66,12 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-dotnet
       - uses: ./.github/actions/setup-go
+      - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/setup-python
       - uses: ./.github/actions/setup-podman
       - name: Run every applicable non-product E2E target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:e2e
-          --projects=ts-env-loader,web-ui,ayokoding-cli,ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e
+          --projects=ts-env-loader,web-ui,ayokoding-cli,ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e,ose-web-be-e2e,ose-web-fe-e2e
           --parallel=1

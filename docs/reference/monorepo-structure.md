@@ -83,6 +83,9 @@ Flat structure - all apps at the same level, no subdirectories.
 - `ose-www` - OSE Platform public website (Next.js 16 content platform, port 3100)
 - `ose-www-be-e2e` - Playwright BE E2E tests for ose-www tRPC API
 - `ose-www-fe-e2e` - Playwright FE E2E tests for ose-www UI
+- `ose-web` - OSE Platform public website rewrite (Elixir Phoenix LiveView + GraphQL, port 3210)
+- `ose-web-be-e2e` - Playwright GraphQL-boundary E2E tests for ose-web
+- `ose-web-fe-e2e` - Playwright browser-boundary E2E tests for ose-web LiveView pages
 - `ayokoding-www` - AyoKoding educational platform (Next.js 16 fullstack content platform, port 3101)
 - `ayokoding-www-be-e2e` - Playwright BE E2E tests for ayokoding-www tRPC API
 - `ayokoding-www-fe-e2e` - Playwright FE E2E tests for ayokoding-www UI

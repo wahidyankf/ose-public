@@ -14,6 +14,7 @@ created: 2026-08-14
 | App              | Domain                                                | Port | Prod Branch             |
 | ---------------- | ----------------------------------------------------- | ---- | ----------------------- |
 | ose-www          | [www.oseplatform.com](https://www.oseplatform.com/)   | 3100 | `prod-ose-www`          |
+| ose-web          | TBD (local Elixir + LiveView rewrite, in progress)    | 3210 | —                       |
 | ayokoding-www    | [www.ayokoding.com](https://www.ayokoding.com/)       | 3101 | `prod-ayokoding-www`    |
 | ayokoding-web    | TBD (local Go + htmx rewrite, in progress)            | 3102 | —                       |
 | organiclever-www | [www.organiclever.com](https://www.organiclever.com/) | 3200 | `prod-organiclever-www` |
@@ -27,6 +28,7 @@ than falling back silently.
 | App              | Variable                |
 | ---------------- | ----------------------- |
 | ose-www          | `OSE_WWW_PORT`          |
+| ose-web          | `OSE_WEB_PORT`          |
 | ayokoding-www    | `AYOKODING_WWW_PORT`    |
 | ayokoding-web    | `AYOKODING_WEB_PORT`    |
 | organiclever-www | `ORGANICLEVER_WWW_PORT` |
@@ -80,6 +82,7 @@ tables above:
 | Port | Owner                                          | Use                                                                                         |
 | ---- | ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | 3190 | `ose-www-fe-e2e`, `ose-www-be-e2e`             | The `ose-www` server Playwright starts for the E2E suites                                   |
+| 3220 | `ose-web-fe-e2e`, `ose-web-be-e2e`             | The `ose-web` server Playwright starts for the E2E suites                                   |
 | 3191 | `ayokoding-web-be-e2e`, `ayokoding-web-fe-e2e` | The `ayokoding-web` server Playwright starts for the E2E suites; the two homes run serially |
 | 6006 | `libs/web-ui`                                  | Storybook (`storybook` target and its Playwright suite)                                     |
 

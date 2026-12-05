@@ -35,6 +35,14 @@ Feature: Cost-of-living and savings calculation
     Then the selection follows the current tool's fallback behavior
     And the visible results match the resulting geography and city selection
 
+  # A salary too large for a 64-bit integer is shown in full as digits, never as an exponent or a saturated figure
+  # (P8T-21, EWT-17). The old page prints the same digits with toLocaleString.
+  # Behaviour: AYB-109
+  Scenario: A very large gross salary is shown in full as digits
+    Given a reader opens the cost-of-living calculator on the Savings tab with a gross salary of 99999999999999999999
+    Then the gross monthly salary input shows the digits 100000000000000000000
+    And the annual gross line shows 1,200,000,000,000,000,000,000 USD
+
   Scenario: Currency-converted estimates show the FX snapshot date and each currency's source
     Given the city, salary, and currency datasets have their own source dates
     When either implementation calculates a currency-converted estimate
@@ -102,6 +110,34 @@ Feature: Cost-of-living and savings calculation
     Then no gross salary input is shown
     When the reader opens the Savings tab
     Then a labelled gross monthly salary input shows the USD currency indicator
+
+  # The gross salary and my gross inputs start empty when no salary is entered, as the old page's fields do, so a click at
+  # the end never prepends a digit to a prefilled zero. The address still omits an unset salary (P8T-20, UWT-017).
+  # Behaviour: AYB-107
+  Scenario: The gross salary input starts empty when no salary is entered
+    Given a reader opens the cost-of-living calculator on the Savings tab with no gross salary
+    Then the gross monthly salary input is empty
+    And the page address does not carry a gross salary
+
+  # The savings figures follow the typed salary after a short pause, without the reader leaving the field. The field keeps
+  # focus and the typed value while the results refresh (P8T-20, UWT-017, EWT-16).
+  # Behaviour: AYB-108
+  Scenario: The savings figures follow the gross salary after a pause without leaving the field
+    Given a reader is on the Savings tab with the gross monthly salary input focused
+    When the reader types a gross monthly salary and pauses without leaving the field
+    Then the savings figures update for the typed salary
+    And the gross monthly salary input keeps focus and the typed value
+    When the reader then leaves the field
+    Then one results request has been sent for that salary
+
+  # A digit typed once the results have refreshed goes to the end of the salary. The swap must not move the caret of the
+  # salary field to its start, which would put the digit in front of the typed figure (P8T-20, EWT-16).
+  # Behaviour: AYB-108
+  Scenario: A digit typed after the results refresh is added to the end of the gross salary
+    Given a reader is on the Savings tab with the gross monthly salary input focused
+    When the reader types a gross monthly salary and pauses without leaving the field
+    And the reader types one more digit at the end of the field
+    Then the gross monthly salary input shows the digits 45000
 
   # P6-Fix-Calc (P6P-11): the minimum-role baseline inputs match the old page. The salary currency is a segmented
   # toggle between the salary city's currency and USD, shown only for a non-USD city. An unset salary or reference city

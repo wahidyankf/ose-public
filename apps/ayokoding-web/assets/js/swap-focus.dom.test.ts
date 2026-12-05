@@ -9,6 +9,7 @@ function fragment(options: {
   withClear?: boolean;
   text?: string;
   gross?: string;
+  grossValue?: string;
   sort?: boolean;
 }): string {
   const checked = options.checked ?? "center";
@@ -24,7 +25,7 @@ function fragment(options: {
       <input type="radio" name="area" value="rural" ${checked === "rural" ? "checked" : ""} />
       <select name="region" data-focus-key="region"><option value="">All</option><option value="europe">Europe</option></select>
       <input type="text" name="target" value="${options.text ?? "3000"}" />
-      <input type="number" id="${options.gross ?? "gross-salary-input"}" name="gross" value="0" />
+      <input type="number" id="${options.gross ?? "gross-salary-input"}" name="gross" value="${options.grossValue ?? "0"}" />
       <textarea name="notes" data-focus-key="notes">note</textarea>
       ${clear}
       ${sort}
@@ -33,16 +34,16 @@ function fragment(options: {
 }
 
 // swapFragment replays what htmx does for an outerHTML swap of the fragment: it announces the swap on the element being
-// replaced, puts the new markup in its place, and announces the settled result.
-function swapFragment(html: string, beforeSettle?: () => void): void {
+// replaced, puts the new markup in its place, and announces the swapped result.
+function swapFragment(html: string, beforeSwapped?: () => void): void {
   const old = document.querySelector<HTMLElement>('[data-fragment="calculator"]') as HTMLElement;
   old.dispatchEvent(new CustomEvent("htmx:beforeSwap", { bubbles: true, detail: { target: old } }));
   const template = document.createElement("template");
   template.innerHTML = html.trim();
   const next = template.content.firstElementChild as HTMLElement;
   old.replaceWith(next);
-  beforeSettle?.();
-  next.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+  beforeSwapped?.();
+  next.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
 }
 
 function active(): string {
@@ -151,6 +152,36 @@ describe("focus after an htmx swap of a fragment", () => {
     expect(active()).toBe("gross");
   });
 
+  it("keeps the number the reader typed when the swap brings back an older number", () => {
+    const gross = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+    gross.focus();
+    gross.value = "45";
+    expect(() => swapFragment(fragment({ grossValue: "4" }))).not.toThrow();
+    const restored = document.activeElement as HTMLInputElement;
+    expect(restored.name).toBe("gross");
+    expect(restored.value).toBe("45");
+  });
+
+  it("leaves a number the swap brings back unchanged when the reader has not typed since", () => {
+    const gross = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+    gross.focus();
+    gross.value = "4";
+    swapFragment(fragment({ grossValue: "4" }));
+    const restored = document.activeElement as HTMLInputElement;
+    expect(restored.name).toBe("gross");
+    expect(restored.value).toBe("4");
+  });
+
+  it("keeps the typed text of a text input too when the swap brings back another value", () => {
+    const text = document.querySelector<HTMLInputElement>('input[name="target"]') as HTMLInputElement;
+    text.focus();
+    text.value = "4500";
+    swapFragment(fragment({ text: "45" }));
+    const restored = document.activeElement as HTMLInputElement;
+    expect(restored.name).toBe("target");
+    expect(restored.value).toBe("4500");
+  });
+
   it("restores a textarea's focus key and leaves its selection alone", () => {
     const notes = document.querySelector<HTMLTextAreaElement>("textarea") as HTMLTextAreaElement;
     notes.focus();
@@ -175,12 +206,49 @@ describe("focus after an htmx swap of a fragment", () => {
     expect(active()).toBe("BODY");
   });
 
-  it("keeps the focus the user moved elsewhere before the new fragment settled", () => {
+  it("keeps the focus the user moved elsewhere before the new fragment was swapped in", () => {
     (document.querySelector('input[value="center"]') as HTMLInputElement).focus();
     swapFragment(fragment({}), () => {
       (document.getElementById("opener") as HTMLElement).focus();
     });
     expect(active()).toBe("opener");
+  });
+
+  it("keeps the typed number of a number input that htmx has already focused", () => {
+    mount(fragment({}));
+    const gross = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+    gross.focus();
+    gross.value = "4500";
+    swapFragment(fragment({ grossValue: "4500" }), () => {
+      const replaced = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+      replaced.focus();
+    });
+    const restored = document.activeElement as HTMLInputElement;
+    expect(restored.name).toBe("gross");
+    expect(restored.value).toBe("4500");
+  });
+
+  it("does not write an older number back over a digit typed after the swap, when htmx settles", () => {
+    mount(fragment({}));
+    const gross = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+    gross.focus();
+    gross.value = "4500";
+    swapFragment(fragment({ grossValue: "4500" }));
+    const restored = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+    restored.value = "45000";
+    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+    expect(restored.value).toBe("45000");
+  });
+
+  it("writes a refocused number input back with the same value, so its caret sits at the end", () => {
+    mount(fragment({}));
+    const gross = document.querySelector<HTMLInputElement>('input[name="gross"]') as HTMLInputElement;
+    gross.focus();
+    gross.value = "4500";
+    swapFragment(fragment({ grossValue: "4500" }));
+    const restored = document.activeElement as HTMLInputElement;
+    expect(restored.name).toBe("gross");
+    expect(restored.value).toBe("4500");
   });
 
   it("keeps a control that htmx has already focused, and still restores its caret", () => {
@@ -212,7 +280,7 @@ describe("focus after an htmx swap of a fragment", () => {
     const template = document.createElement("template");
     template.innerHTML = fragment({}).trim();
     old.replaceWith(template.content.firstElementChild as Element);
-    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+    document.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
     expect(active()).toBe("BODY");
   });
 
@@ -225,19 +293,19 @@ describe("focus after an htmx swap of a fragment", () => {
     const template = document.createElement("template");
     template.innerHTML = fragment({}).trim();
     old.replaceWith(template.content.firstElementChild as Element);
-    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+    document.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
     expect(active()).toBe("BODY");
   });
 
   it("ignores a swap announced without a target element", () => {
     (document.querySelector('select[name="region"]') as HTMLSelectElement).focus();
     document.dispatchEvent(new Event("htmx:beforeSwap"));
-    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+    document.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
     expect(active()).toBe("region");
   });
 
-  it("ignores a settle that no swap announced", () => {
-    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+  it("ignores a swap that no request announced", () => {
+    document.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
     expect(active()).toBe("BODY");
   });
 
@@ -257,7 +325,7 @@ describe("focus after an htmx swap of a fragment", () => {
     old.dispatchEvent(new CustomEvent("htmx:beforeSwap", { bubbles: true, detail: { target: old } }));
     old.removeAttribute("data-fragment");
     old.setAttribute("data-fragment", "other");
-    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+    document.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
     expect(active()).toBe("region");
   });
 
@@ -267,7 +335,7 @@ describe("focus after an htmx swap of a fragment", () => {
     const plain = document.getElementById("plain") as HTMLElement;
     plain.dispatchEvent(new CustomEvent("htmx:beforeSwap", { bubbles: true, detail: { target: plain } }));
     plain.innerHTML = '<select name="region"><option>B</option></select>';
-    document.dispatchEvent(new CustomEvent("htmx:afterSettle", { bubbles: true, detail: {} }));
+    document.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: {} }));
     expect(active()).toBe("region");
   });
 });
@@ -281,7 +349,7 @@ describe("initSwapFocus cleanup", () => {
     expect(names).toEqual(
       expect.arrayContaining([
         "htmx:beforeSwap",
-        "htmx:afterSettle",
+        "htmx:afterSwap",
         "htmx:responseError",
         "htmx:sendError",
         "htmx:swapError",

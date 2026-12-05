@@ -7,7 +7,7 @@
     hx-get="/htmx/calculator?locale={{.Locale}}"
     hx-target="closest div[data-fragment]"
     hx-swap="outerHTML"
-    hx-trigger="change[target.name!='country'&&target.name!='region'], submit"
+    hx-trigger="change[target.name!='country'&&target.name!='region'], input[target.name=='gross'] delay:300ms, submit"
     hx-push-url="true"
     hx-sync="this:replace"
   >
@@ -20,7 +20,7 @@
     <div class="calc-salary" data-salary-block>
       <label class="calc-salary-label" for="gross-salary-input">{{index $copy "grossMonthlySalaryLabel"}}</label>
       <div class="calc-salary-row">
-        <input id="gross-salary-input" type="number" min="0" name="gross" value="{{$state.Gross}}" />
+        <input id="gross-salary-input" type="number" min="0" name="gross" value="{{.GrossValue}}" />
         <span class="calc-salary-currency">{{index $copy "salaryCurrencyIndicator"}}</span>
       </div>
       <p class="calc-salary-explanation">{{index $copy "salaryCurrencyExplanation"}}</p>
@@ -29,7 +29,7 @@
       {{end}}
     </div>
     {{else}}
-    <input type="hidden" name="gross" value="{{$state.Gross}}" />
+    <input type="hidden" name="gross" value="{{.GrossValue}}" />
     {{end}} {{if .ShowMinRole}}
     <section class="calc-baseline-section" data-baseline-section>
       <div class="calc-baseline-source">
@@ -84,7 +84,7 @@
       <p class="calc-hint calc-baseline-hint" data-baseline-source-hint>{{index $copy "hintMySalary"}}</p>
       <label
         >{{index $copy "labelMyGrossMonthly"}}
-        <input name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
+        <input name="mygross" value="{{.MyGrossValue}}" />
       </label>
       {{$salaryCurLabel := index $copy "labelSalaryInputCurrency"}} {{if .ShowSalaryCurrency}}
       <div class="calc-segment-row" data-salary-currency-row>
@@ -140,7 +140,7 @@
     <input type="hidden" name="targetcur" value="{{$state.MinRole.TargetCurrency}}" />
     <input type="hidden" name="refrole" value="{{$state.MinRole.RefRole}}" />
     <input type="hidden" name="refcity" value="{{$state.MinRole.RefCityID}}" />
-    <input type="hidden" name="mygross" value="{{$state.MinRole.MyGrossMonthly}}" />
+    <input type="hidden" name="mygross" value="{{.MyGrossValue}}" />
     <input type="hidden" name="mygrosscur" value="{{$state.MinRole.MyGrossCurrency}}" />
     <input type="hidden" name="mysalarycity" value="{{$state.MinRole.MySalaryCityID}}" />
     <input type="hidden" name="displaycur" value="{{$state.MinRole.DisplayCurrency}}" />

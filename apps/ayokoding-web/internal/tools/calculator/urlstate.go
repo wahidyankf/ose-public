@@ -573,10 +573,32 @@ func formatCount(n int) string {
 // String(n) rendering: plain digits without grouping, shortest round-trip
 // form, exponent padding removed.
 func formatNumber(n float64) string {
+	if n == 0 {
+		return "0"
+	}
 	if n == math.Trunc(n) && math.Abs(n) < 1e21 {
-		return strconv.FormatInt(int64(n), 10)
+		// The shortest 'f' form writes every digit. An int64 conversion would saturate above 2^63, which a salary can reach.
+		return strconv.FormatFloat(n, 'f', -1, 64)
 	}
 	return trimExponentPadding(strconv.FormatFloat(n, 'g', -1, 64))
+}
+
+// inputNumber writes a stored number as plain digits for a form field. Unlike formatNumber it never uses an exponent, so a
+// value beyond 1e21 is still shown in full. A non-finite value has no digits and is written empty.
+func inputNumber(n float64) string {
+	if math.IsNaN(n) || math.IsInf(n, 0) {
+		return ""
+	}
+	return strconv.FormatFloat(n, 'f', -1, 64)
+}
+
+// grossInputValue is the value of a salary field: empty when the salary is zero or unset, as the old page shows it, so
+// the reader types into an empty field rather than after a prefilled zero.
+func grossInputValue(n float64) string {
+	if n == 0 {
+		return ""
+	}
+	return inputNumber(n)
 }
 
 // trimExponentPadding removes the padded zero Go adds to short exponents

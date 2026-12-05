@@ -38,6 +38,11 @@ type FragmentData struct {
 	MinRoleID        string
 	Qualifying       int
 	Hidden           int
+
+	// GrossValue and MyGrossValue are the salary fields' values: plain digits, or empty when the salary is unset (P8T-20).
+	GrossValue   string
+	MyGrossValue string
+
 	// NeedsCity replaces the estimate block with selection guidance when no
 	// city is selected yet, so defaults never show blank money values.
 	NeedsCity bool
@@ -171,6 +176,8 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 		Copy:              formCopy(locale),
 		State:             state,
 		Encoded:           EncodeState(state),
+		GrossValue:        grossInputValue(state.Gross),
+		MyGrossValue:      grossInputValue(state.MinRole.MyGrossMonthly),
 		NeedsCity:         strings.TrimSpace(state.CityID) == "",
 		UpdatedLabel:      calcCopy(locale, "dataLastUpdated"),
 		UpdatedDate:       FormatSnapshot(dataset.SnapshotDate, locale),

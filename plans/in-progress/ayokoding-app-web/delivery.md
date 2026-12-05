@@ -53,6 +53,7 @@ until then.
 | `ayokoding-web-p7-fe`           | `delivery`    | delivered       | `P7-FE`: one browser owner on the real corpus; merged as PR #826 at `8dcd19f23`; head `dd1ddc5456ef232fd29abebc2dbb5be81e0080e1`.                                                                                                                                                                      |
 | `ayokoding-web-p7-gate`         | `delivery`    | active          | `Phase 7 Gate`: the gate run, the old-home check, and the plan records (documents and evidence only). Cut from `origin/main` at `8dcd19f23`.                                                                                                                                                           |
 | `ayokoding-web-p8-manual`       | `delivery`    | active          | `Phase 8` manual browser, HTTP, and fragment verification (evidence in `evidence/P8-Manual/`, plan records, and the six named fragment tests of the be home). Cut from `origin/main` at `911041ea1`.                                                                                                   |
+| `ayokoding-web-p8-fix`          | `delivery`    | active          | `Phase 8` defect fixes P8-F1, P8-F2, P8-F3, and P8-F5, plus the P8-S1 and P8-F4 dispositions (evidence in `evidence/P8-Fix/`). Cut from `origin/main` at `eb5f0dbe5`.                                                                                                                                  |
 | `ayokoding-web-p8-hardening`    | `planned`     | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                                                                                            |
 
 Append every delivery branch before use and record the merged PR plus reviewed 40-character head
@@ -2077,38 +2078,110 @@ packet and retain the accepted evidence after repair.
 
 ### P8 manual verification findings (source: `evidence/P8-Manual/`)
 
-- [ ] [AI] P8-F1 (MEDIUM, defect; source `evidence/P8-Manual/findings/p8-f1-unknown-path-category-200.txt`): an unknown path
+- [x] [AI] P8-F1 (MEDIUM, defect; source `evidence/P8-Manual/findings/p8-f1-unknown-path-category-200.txt`): an unknown path
       category or arc (`/{locale}/learn/paths/not-a-category`, `/learn/paths/careers/not-a-real`,
       `/learn/paths/skills/not-a-real-parity-page`) and the draft index pages `skills/e2e-fixture-alpha` and `-beta` answer `200`
       with the "No paths are available" empty state, where the old app answers `404`. Fix: unknown category or arc, and a draft
       index, return the localized `404`; the empty state stays for a known category with no paths (AYB-020, AYB-053). Add the
       scenario and regression test first. Owner: path category handler (`learn_paths.go`).
-- [ ] [AI] P8-F2 (MEDIUM, defect, accessibility; source `evidence/P8-Manual/browser/interaction-results.txt`, six
+  - Evidence: `evidence/P8-Fix/findings/p8-f1-after.txt`, `evidence/P8-Fix/red-green.txt`, `evidence/P8-Fix/web-test-quick.txt`,
+    `evidence/P8-Fix/be-e2e.txt`, `evidence/P8-Fix/fe-e2e.txt`.
+  - Note: scenarios `An unknown path category or arc answers not found` (outline, five routes in both locales) and
+    `@real-corpus A draft path index page answers not found and is not listed` in `course-catalog-and-paths.feature`, bound in the
+    godog unit and integration adapters and the fe Playwright steps. RED: `status = 200, want 404`. `handlePathOrCategory` now
+    answers the localized `404` for any id that is not a known path, a careers arc with roles, or the categories `careers` and
+    `skills`; the empty state stays for those two known categories (scenario unchanged). The dead fallback and its
+    `Names`/`Category` branch in `path.html` are removed. Behaviour change worth knowing: the prefix-only category `tracks` and the
+    undeclared category `languages` listed an empty-state page before and now answer `404`, as the old app does. The sitemap and
+    feed are unchanged and do not list a draft (test in `discovery_test.go`). No parity-inventory change: the inventory lists no
+    unknown or draft URL (`www-url-inventory.json`) and the checker's stale-entry check covers only listed starts. The 008 delta
+    map is not updated: its header covers only the criteria added on 2026-11-28.
+- [x] [AI] P8-F2 (MEDIUM, defect, accessibility; source `evidence/P8-Manual/browser/interaction-results.txt`, six
       `search-keyboard-focus` rows): the search dialog is `aria-modal="true"` but does not trap focus (Tab moves from the
       Close button and the results into the page behind it; the old dialog cycles inside), ArrowDown from the input does not
       move to a result, and the result region has no live-region semantics (`[data-search-results-live]` has no `role` or
       `aria-live`). Fix: trap Tab inside the open dialog and restore focus on close; decide arrow-key result navigation and
       result announcements under the search specification (AYB-035 to AYB-037). Owner: search dialog script and template.
-- [ ] [AI] P8-F3 (LOW, defect, i18n; source `evidence/P8-Manual/browser/progress-network-notes.txt`, line `[id 375] reset
+  - Evidence: `evidence/P8-Fix/red-green.txt`, `evidence/P8-Fix/web-test-quick.txt`, `evidence/P8-Fix/fe-e2e.txt`.
+  - Note: the search dialog code left the inline script of `layout.html` for `assets/js/search-dialog.ts` (bundle
+    `search-dialog.js`, listed in `project.json` `build:assets`, the `go:embed` line, and the `staticFiles` allowlist), so it has a
+    vitest DOM test (`search-dialog.dom.test.ts`, 100% of `search-dialog.ts`; all vitest thresholds stay at 99). Decisions under
+    AYB-035 to AYB-037: Tab and Shift+Tab wrap inside the open dialog and focus that is outside is pulled back in; ArrowDown from
+    the input focuses the first result, ArrowDown and ArrowUp move between results, and ArrowUp on the first result returns to the
+    input; a pre-existing `role="status" aria-live="polite" aria-atomic="true"` element (`data-search-status`, visually hidden,
+    localized through data attributes) states the result count after each swap ("N results" or "Tidak ada hasil"); the visible
+    results markup and `/htmx/search` fragment are unchanged. Escape still closes the phone navigation and the locale menu from
+    the inline script. Scenarios in `search.feature`: `Tab stays inside the open search dialog`, `ArrowDown from the search input
+moves to the first result`, and the outline `Search results are announced politely in the reader's language`; the fe steps
+    for the shortcut and Escape no longer fake the app behaviour (they press the real keys). Consequence found by the browser
+    run: the reset status step used a bare `[role='status']` that now matched two elements; it is scoped to the reset
+    control's own status (`fc7f183b2`). Ctrl or Cmd+K now restores focus to the header opener when the page body held focus.
+- [x] [AI] P8-F3 (LOW, defect, i18n; source `evidence/P8-Manual/browser/progress-network-notes.txt`, line `[id 375] reset
 dialog`): in the Indonesian locale the reset confirmation ("Reset all learning progress in this browser?") and the status
       text ("Progress reset.") are hard-coded English in `assets/js/progress.ts`, while the button and blocked-storage notice are
       localized; the old app localizes them (`resetDialogTitle: "Atur ulang semua progres?"`). Fix: pass the localized strings
       through data attributes. Owner: progress island and Learn home template.
-- [ ] [AI] P8-F4 (LOW, old home, flaky start; source `evidence/P8-Manual/trpc/old-fe-e2e.raw.txt`): in a full run of
+  - Evidence: `evidence/P8-Fix/red-green.txt`, `evidence/P8-Fix/web-test-quick.txt`, `evidence/P8-Fix/fe-e2e.txt`.
+  - Note: the Learn home reset button carries `data-confirm-text` and `data-done-text` in both locales; `progress.ts` reads them
+    (the English strings stay the defaults) and `wireResetControl` receives them as dependencies. Indonesian wording is copied from
+    the old app's `translations.ts` (`resetDialogTitle`, `resetDialogBody`, `resetDone`): the confirmation reads the title and
+    body together and the status reads "Progres diatur ulang.". Scenario `The reset confirmation and status are in the Indonesian
+locale` (AYB-044) in `browser-progress.feature`, bound in the godog unit adapter and the fe steps; the integration driver
+    excludes non-real-corpus scenarios of this feature. RED: vitest received the English string, and the Go template test failed
+    for both locales.
+- [x] [AI] P8-F4 (LOW, old home, flaky start; source `evidence/P8-Manual/trpc/old-fe-e2e.raw.txt`): in a full run of
       `ayokoding-www-fe-e2e:test:e2e` two chromium scenarios of `static-delivery.feature` (the language and security-header
       cases, the first of the run) fail with `read ECONNRESET` on the "the app is running" tRPC health request against a cold
       standalone server; a focused rerun passes. Find the root cause (readiness of the `webServer` url versus the first
       request) and fix it; no retry, sleep, or widening. Owner: old fe home or its server start.
-- [ ] [AI] P8-F5 (LOW, defect, invalid HTML; source `evidence/P8-Manual/wire/page-lesson.html.txt` lines 888 to 895 and
+  - Evidence: `evidence/P8-Fix/accepted-exceptions.txt`; the old homes stay byte-identical to `evidence/P3-E2E/old-homes.txt`
+    (`evidence/P8-Fix/old-homes-check.txt`).
+  - Note: recorded as an EXCEPTION, not fixed. Root-cause note: the first request of a cold suite, the "the app is running"
+    tRPC health call, reaches the old server before it accepts connections reliably, so the socket is reset
+    (`read ECONNRESET`); the first scenarios of the run are the only ones that can hit it, and a focused rerun of the same
+    spec passed 5 of 5 once the server was warm. The cause is in the old home's server start, which lives in
+    `apps/ayokoding-www-fe-e2e` and the old app, and the old home must stay byte-identical to `evidence/P3-E2E/old-homes.txt`
+    until the old app retires, so no change is made there (and no retry, sleep, or widened wait is added). The old home
+    retires with the old app, which removes the failure. The new fe home is not affected: its `webServer` is the Go binary and
+    all three browsers passed with `retries: 0` in the full runs of this unit. Diagnosis only: the single failing run was not
+    reproduced under a controlled cold start, so the cause is the readiness gap shown by the failure text, not a proven
+    sequence.
+- [x] [AI] P8-F5 (LOW, defect, invalid HTML; source `evidence/P8-Manual/wire/page-lesson.html.txt` lines 888 to 895 and
       `apps/ayokoding-web/internal/web/templates/layout.html` template `breadcrumb`): every breadcrumb list starts with a stray
       `</li>` right after `<ol>` (the `{{else}}</li><li>` branch for a non-middle crumb), and a later non-middle crumb emits a
       second `</li>` after the previous item closed. Browsers ignore the stray end tag, so nothing renders wrongly, but the
       output is not valid HTML (prettier refuses to parse the captured page). Fix: open and close each `<li>` once per crumb,
       with a regression test that parses the breadcrumb markup. Owner: layout template.
-- [ ] [AI] P8-S1 (suggestion, spec gap; triage separately): the benchmark and calculator filter forms have no submit control,
+  - Evidence: `evidence/P8-Fix/red-green.txt`, `evidence/P8-Fix/web-test-quick.txt`.
+  - Note: `breadcrumb_markup_test.go` parses five rendered pages (deep lesson, browse, `?path=` lesson, and both locales) with the
+    `golang.org/x/net/html` tokenizer, already in `go.mod`, and checks tag balance, that only `<li>` is a direct child of `<ol>`, the
+    `<li>` start and end counts, and the crumb labels. RED: `unmatched end tag </li> in the breadcrumb nav` and `7 <li> start tags
+and 9 </li> end tags`. The template opens and closes one `<li>` per crumb; the rendered `<li>` and `<li data-crumb-middle>`
+    bytes are unchanged, and `prettier --check` on the template passes. No spec applies: markup validity only, behaviour
+    unchanged.
+- [x] [AI] P8-S1 (suggestion, spec gap; triage separately): the benchmark and calculator filter forms have no submit control,
       so with JavaScript disabled a reader cannot change a filter (only the query-string fallback URLs work, as the PRD
       states); the search dialog and phone navigation also need JavaScript. Decide whether the no-JavaScript promise should
       include a submit button. Source: `evidence/P8-Manual/browser/tools-results.txt`, rows `no-javascript-fallbacks`.
+  - Evidence: `evidence/P8-Fix/accepted-exceptions.txt`.
+  - Note: triaged as an ACCEPTED DIFFERENCE, no code change. Reasons: (1) the old app renders no `<form>` and no submit
+    control for either tool (`apps/ayokoding-www/src/features/ai-benchmark/shell/benchmark-filters.tsx` and the calculator
+    shell contain no `<form>`, `type="submit"`, or `<noscript>`; the filters are controlled React inputs), so a visible submit button would be a new control that the old
+    page never shows, and the design-parity and pixel gates compare these pages against the old app; (2) the PRD promise
+    (`prd.md`, "full-page query-parameter fallbacks that work without JavaScript") is about URLs: every filter state has a
+    server-rendered URL, and the `no-javascript-fallbacks` rows prove each of those answers `200` with the filtered result.
+    The search dialog and phone navigation need JavaScript in both apps, and the search page `/{locale}/search?q=` is the no-JavaScript
+    path to search. If the owner later wants a no-JavaScript submit control, it is one `<noscript>` submit button per form
+    plus a scenario in `ai-benchmark.feature` and `cost-of-living-calculator.feature`; this is not scheduled.
+
+Delivery proof of the `ayokoding-web-p8-fix` unit (C4, evidence in `evidence/P8-Fix/`): `ayokoding-web:test:quick` exit 0
+(Go unit coverage 100.0%, minimum 99; vitest 186 tests, all metrics at least 99; `behaviour coverage` checked 1088 scenarios with
+no findings), `ayokoding-web:build`, `test:integration` (bdd-integration and integration packages), and `test:e2e` (godog over the
+built binary) exit 0; `ayokoding-web-be-e2e:test:e2e` exit 0 (fixture 40, unavailable-catalog 2, real-corpus 46 passed);
+`ayokoding-web-fe-e2e:test:e2e` exit 0 after the locator fix (real corpus 507 passed in chromium, firefox, and webkit; fixture 9
+passed; the run before the fix, `fe-e2e-before-locator-fix.txt`, failed 3 scenarios because the new search status element made a
+bare `[role='status']` locator ambiguous); design parity at tolerance 1: 233 passed unmasked and 233 passed masked. Every
+Playwright config keeps `retries: 0`; skips, sleeps, and quarantine stay at zero.
 
 ### Terminal behavior retests
 

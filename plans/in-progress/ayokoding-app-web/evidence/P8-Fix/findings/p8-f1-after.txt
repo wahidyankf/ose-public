@@ -1,0 +1,16 @@
+# P8-F1 after the fix: new app (built binary, default real-corpus configuration), port 3102, run 2026-12-05
+curl: curl 8.7.1
+GET /en/learn/paths/not-a-category -> 404
+GET /en/learn/paths/careers/not-a-real -> 404
+GET /en/learn/paths/skills/not-a-real-parity-page -> 404
+GET /en/learn/paths/skills/e2e-fixture-alpha -> 404
+GET /en/learn/paths/skills/e2e-fixture-beta -> 404
+GET /id/learn/paths/not-a-category -> 404
+GET /id/learn/paths/careers/not-a-real -> 404
+GET /en/learn/paths/careers -> 200
+GET /en/learn/paths/skills -> 200
+GET /en/learn/paths -> 200
+GET /en/learn/paths/skills/sharia-accounting -> 200
+sitemap lines naming e2e-fixture: 0
+feed lines naming e2e-fixture: 0
+404 body shows empty state text: 0

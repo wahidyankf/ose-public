@@ -1,0 +1,29 @@
+P8-Fix accepted exceptions and propagation record
+
+P8-F4 (old home flaky start): EXCEPTION, not fixed
+- Source: evidence/P8-Manual/trpc/old-fe-e2e.raw.txt. In one full run of ayokoding-www-fe-e2e:test:e2e (1200 passed, 2 failed, 4 skipped)
+  the two failures were the first chromium scenarios of static-delivery.feature: `apiRequestContext.get: read ECONNRESET` on
+  GET /api/trpc/meta.health, the "the app is running" step (tests/e2e/steps/common.steps.ts). A focused rerun of the same spec passed 5 of 5.
+- Root-cause note: the first request of a cold suite, the tRPC health check, reaches the old server before it accepts connections
+  reliably, so the socket is reset; later requests meet a warm server. The cause is in the old home's server start and the old app.
+  This is the readiness gap between the Playwright webServer url check and the first scenario request; it was not reproduced under a
+  controlled cold start, so this is the diagnosis the failure text supports, not a proven sequence.
+- Why no fix: the old home (apps/ayokoding-www-fe-e2e, apps/ayokoding-www-be-e2e) must stay byte-identical to
+  evidence/P3-E2E/old-homes.txt (checked in old-homes-check.txt: IDENTICAL), and the old home retires with the old app, which removes
+  the failure. No retry, sleep, or widened wait is added.
+
+P8-S1 (no-JavaScript submit control): ACCEPTED DIFFERENCE, no change
+- Old app: no <form>, type="submit", or <noscript> in apps/ayokoding-www/src/features/ai-benchmark/shell and
+  apps/ayokoding-www/src/features/cost-of-living-calculator/shell (grep over *.tsx returned no match); the filters are controlled React inputs.
+- A visible submit button would be a control the old page never shows and would move the pixel and design-parity comparisons.
+- The PRD promise is "full-page query-parameter fallbacks that work without JavaScript" (prd.md line 261): the no-javascript-fallbacks
+  rows of evidence/P8-Manual/browser/tools-results.txt show every filter state URL answers 200 with the filtered result.
+- Search without JavaScript: /{locale}/search?q= works (searchFormActionPresent in the same rows). Search dialog and phone navigation need
+  JavaScript in both apps.
+
+C5 propagation: no rule changes.
+- Search: grep -rli "search dialog|focus trap|breadcrumb" repo-governance docs specs/apps/ayokoding/web/architecture.md returns only the
+  generic accessibility rules (repo-governance/development/frontend/accessibility/, nx-targets accessibility target, docs explanation
+  pages for React and Next.js). The fixes conform to them (focus trap, arrow keys, polite status) and change none of their text.
+- architecture.md lists no browser asset names, so no as-built boundary text changes; apps/ayokoding-web/README.md names
+  assets/js/search-dialog.ts (updated by the F2 change); specs README files of courses/ and search/ were updated with the new scenarios.

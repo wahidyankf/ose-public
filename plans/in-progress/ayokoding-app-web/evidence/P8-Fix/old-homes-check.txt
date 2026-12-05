@@ -1,0 +1,12 @@
+P8-Fix: old ayokoding-www-*-e2e homes against evidence/P3-E2E/old-homes.txt (same method: git log -1 --format=%H -- <path> and git rev-parse HEAD:<path>)
+Checked at HEAD of branch ayokoding-web-p8-fix (base origin/main eb5f0dbe5).
+
+apps/ayokoding-www-be-e2e
+  current last commit: 71c7ae84001229ba3d822d9a7be5ca8d91b5fb6d
+  current tree:        905cf5e89ea2316939946cbb8c5f516285b595f2
+apps/ayokoding-www-fe-e2e
+  current last commit: 71c7ae84001229ba3d822d9a7be5ca8d91b5fb6d
+  current tree:        05bf5d07456e9d47b7803dacf06a70d56900a49e
+
+recorded (P3-E2E): be tree 905cf5e89ea2316939946cbb8c5f516285b595f2, fe tree 05bf5d07456e9d47b7803dacf06a70d56900a49e, both last commit 71c7ae84001229ba3d822d9a7be5ca8d91b5fb6d
+git diff --stat origin/main..HEAD over both homes: []

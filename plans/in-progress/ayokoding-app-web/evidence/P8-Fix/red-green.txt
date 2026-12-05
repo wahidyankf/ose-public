@@ -1,0 +1,64 @@
+# P8-Fix RED and GREEN record (failing assertion text as reported by the developer runs; GREEN exit codes from the full runs in this directory)
+
+## P8-F1 RED
+godog unit: step assertion failed: status = 200, want 404 (5 outline rows)
+godog unit: draft route /en/learn/paths/skills/e2e-fixture-alpha answered 200, want 404
+go test: learn_paths_test.go:161: /en/learn/paths/not-a-category status = 200, want 404
+go test: learn_branches_test.go:170: /en/learn/paths/languages status = 200, want 404
+go test: server_test.go:744: prefix category status = 200, want 404
+go test: learn_paths_test.go:174: /en/learn/paths/skills/e2e-fixture-alpha status = 200, want 404
+
+## P8-F5 RED
+breadcrumb_markup_test.go: unmatched end tag </li> in the breadcrumb nav, open element is <ol> (twice per deep page)
+breadcrumb_markup_test.go: breadcrumb nav has 7 <li> start tags and 9 </li> end tags (path page 5 vs 7; browse 2 vs 4)
+
+## P8-F3 RED
+vitest: asks the injected confirmation... and asks and announces the Indonesian reset wording...: received "Reset all learning progress in this browser?"
+go test: TestLearnHomeResetControlCarriesItsLocalizedWording failed for /en and /id
+godog unit: Then the reset confirmation asks ...: body misses data-confirm-text
+
+## P8-F2 RED (vitest)
+
+ RUN  v4.1.0 <worktree>/apps/ayokoding-web
+
+ ❯ assets/js/search-dialog.dom.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  assets/js/search-dialog.dom.test.ts [ assets/js/search-dialog.dom.test.ts ]
+Error: Failed to resolve import "./search-dialog" from "assets/js/search-dialog.dom.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: <worktree>/apps/ayokoding-web/assets/js/search-dialog.dom.test.ts:3:91
+  1  |  // @vitest-environment jsdom
+  2  |  import { afterEach, beforeEach, describe, expect, it } from "vitest";
+  3  |  import { arrowTarget, initSearchDialog, statusText, trapTarget } from "./search-dialog";
+     |                                                                         ^
+  4  |  // The search dialog markup layout.html renders: a header opener, the hidden dialog with its input, Close control, re...
+  5  |  // container, and the polite status region carrying its localised messages as data attributes.
+ ❯ TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:30486:39
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:30483:14
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/node.js:27725:18
+ ❯ ../../node_modules/vite/dist/node/chunks/node.js:27788:30
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:27756:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:30271:14
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:24532:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  08:48:46
+   Duration  612ms (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 493ms)
+
+
+## P8-F2 RED (go unit)
+--- FAIL: TestSearchDialogAnnouncesResultsPolitely (0.02s)
+    search_dialog_test.go:33: /en search dialog misses "role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" data-search-status"
+--- FAIL: TestSearchDialogScriptIsServedFromItsOwnAsset (0.00s)
+    search_dialog_test.go:45: layout does not reference search-dialog.js
+FAIL
+FAIL	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	0.388s
+FAIL
+
+## P8-F2 godog unit RED: first run had 15 undefined steps, then failing assertions (rhino behaviour coverage passes statically through wildcard bindings, so that layer has no true RED)

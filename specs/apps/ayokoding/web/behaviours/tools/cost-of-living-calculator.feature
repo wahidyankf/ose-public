@@ -79,10 +79,14 @@ Feature: Cost-of-living and savings calculation
     Then the school-type segmented control offers the Public and Private options
     And the Public option is selected by default
 
+  # The arrow key continues from the control after its results swap: focus stays on the option the reader moved to (P8T-08).
   Scenario: A segmented control moves its selection with the arrow keys
     Given a reader opens the cost-of-living calculator
     When the reader focuses the City center area option and presses the right arrow key
     Then the Rural area option is selected
+    And the Rural area option keeps the keyboard focus
+    When the reader presses the left arrow key
+    Then the City center area option is selected
 
   Scenario: The gross salary input is shown on the Savings tab only
     Given a reader opens the cost-of-living calculator on the Cost tab
@@ -104,3 +108,12 @@ Feature: Cost-of-living and savings calculation
   Scenario: Public schooling shows the foreigner note
     Given a reader opens the cost-of-living calculator with one school-age child and public schooling chosen
     Then a note says public schooling is not open to foreign residents everywhere
+
+  # Each tab link keeps every shared input of the page, so switching tab never resets them. Only the city clears, and
+  # only when the reader leaves the cost tab, as the old calculator does (P8T-04, EWT-04).
+  # Behaviour: AYB-080
+  Scenario: Switching tab keeps the shared inputs and clears only the city outside the cost tab
+    Given a reader has chosen a region, a country, a city, a household, a school type, and an area on the cost tab
+    When the reader selects the Savings tab
+    Then the region, country, household, school type, and area stay chosen
+    And the city is cleared

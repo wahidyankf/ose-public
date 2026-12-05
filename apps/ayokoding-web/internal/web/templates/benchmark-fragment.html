@@ -84,7 +84,7 @@
           >{{index .T "aiBenchFilterReset"}}</a
         >
       </div>
-      <p class="bench-count" role="status">{{.ResultCount}}</p>
+      <p class="bench-count" role="status" aria-live="polite">{{.ResultCount}}</p>
     </section>
   </form>
   {{if .Invalid}}

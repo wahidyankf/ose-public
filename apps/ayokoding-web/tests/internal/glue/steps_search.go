@@ -2,6 +2,7 @@ package glue
 
 import (
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -164,15 +165,20 @@ func (w *World) StepSearchDialogCloses() error {
 	return nil
 }
 
-func (w *World) StepReaderSearchesNameEitherInteractiveTool() error {
-	return w.get("/htmx/search?q=benchmark")
+// StepReaderSearchesForInteractiveTool sends the search fragment request the dialog sends from a page of the given
+// locale. The fragment takes its locale from the current page URL, so the header names that page.
+func (w *World) StepReaderSearchesForInteractiveTool(query, locale string) error {
+	headers := http.Header{}
+	headers.Set("HX-Current-URL", "/"+locale+"/")
+	return w.callWith(http.MethodGet, "/htmx/search?q="+url.QueryEscape(query), headers)
 }
 
-func (w *World) StepMatchingToolPageAppearsResultCurrentLocale() error {
+// StepToolPageAppearsResultInLocale checks that the search results list the tool's page in the given locale.
+func (w *World) StepToolPageAppearsResultInLocale(tool, locale string) error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	return w.mustContain("/en/tools/ai-benchmark")
+	return w.mustContain("/" + locale + "/tools/" + tool)
 }
 
 func (w *World) StepSearchDialogOpen() error {

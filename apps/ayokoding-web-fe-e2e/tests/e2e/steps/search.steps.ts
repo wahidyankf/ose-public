@@ -105,13 +105,19 @@ Then("the search dialog closes", async ({ page }) => {
   await expect(page.locator("[data-search-dialog]")).toBeHidden();
 });
 
-When("a reader searches for the name of either interactive tool", async ({ page }) => {
-  await fetchText(page, "/htmx/search?q=benchmark", { headers: { "HX-Request": "true" } });
-});
+// The fragment takes its locale from the page the request names, so the header carries the locale's page URL.
+When(
+  "a reader searches for {string} in {string} for an interactive tool",
+  async ({ page }, query: string, locale: string) => {
+    await fetchText(page, `/htmx/search?q=${encodeURIComponent(query)}`, {
+      headers: { "HX-Request": "true", "HX-Current-URL": `/${locale}/` },
+    });
+  },
+);
 
-Then("the matching tool page appears as a result in the current locale", async ({ page }) => {
+Then("the {string} tool page appears as a result in {string}", async ({ page }, tool: string, locale: string) => {
   expect(statusOf(page)).toBe(200);
-  expect(bodyOf(page)).toContain("/en/tools/ai-benchmark");
+  expect(bodyOf(page)).toContain(`/${locale}/tools/${tool}`);
 });
 
 Given("the search dialog is open", async ({ page }) => {

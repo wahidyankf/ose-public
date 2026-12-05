@@ -38,7 +38,7 @@
             {{range .Page.Tabs}}
             <li>
               <a
-                href="?tab={{.Value}}"
+                href="{{.Href}}"
                 class="calc-tab{{if .Active}} is-active{{end}}"
                 {{if
                 .Active}}aria-current="page"

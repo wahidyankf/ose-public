@@ -76,3 +76,28 @@ func TestFormatSnapshotInEachLocale(t *testing.T) {
 		t.Fatalf("invalid snapshot must come back unchanged, got %q", got)
 	}
 }
+
+// TestBuildPageTabLinksCarryTheSharedInputs checks that each tab link is the canonical page URL of the full shared state,
+// in codec order with defaults omitted (AYB-080, P8T-04). Leaving the cost tab clears the city, as the old tab change
+// does; the cost tab keeps it.
+func TestBuildPageTabLinksCarryTheSharedInputs(t *testing.T) {
+	dataset, matrix := loadData(t)
+	query := url.Values{}
+	for key, value := range map[string]string{
+		"region": "europe", "country": "de", "city": "berlin", "adults": "2",
+		"schoolkids": "1", "schooltype": "private", "area": "rural",
+	} {
+		query.Set(key, value)
+	}
+	page := calculator.BuildPage(dataset, matrix, query, "en")
+	want := map[string]string{
+		"cost":     "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural",
+		"savings":  "/en/tools/cost-of-living-calculator?tab=savings&region=europe&country=de&adults=2&schoolkids=1&schooltype=private&area=rural",
+		"min-role": "/en/tools/cost-of-living-calculator?tab=min-role&region=europe&country=de&adults=2&schoolkids=1&schooltype=private&area=rural",
+	}
+	for _, tab := range page.Tabs {
+		if tab.Href != want[tab.Value] {
+			t.Fatalf("tab %s href = %q, want %q", tab.Value, tab.Href, want[tab.Value])
+		}
+	}
+}

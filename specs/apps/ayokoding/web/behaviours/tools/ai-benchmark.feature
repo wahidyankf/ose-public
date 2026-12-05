@@ -149,3 +149,12 @@ Feature: AI model benchmark comparison
     When the reader opens the Indonesian AI benchmark page without filters
     Then the table shows the model note "Dirilis terbatas di Codex; cek paket Anda."
     And the table does not show the model note "Limited rollout in Codex; check your plan."
+
+  # A filter change swaps the results in place. The control the reader changed keeps the keyboard focus, and the count of
+  # models shown stays in a polite live region after the swap (P8T-08, EWT-08, UWT-007).
+  # Behaviour: AYB-081
+  Scenario: A benchmark filter keeps the keyboard focus and states the count politely after its results swap
+    Given the full benchmark roster is loaded
+    When the reader changes the tier filter with the keyboard
+    Then the tier filter keeps the keyboard focus
+    And the count of models shown is in a polite live region

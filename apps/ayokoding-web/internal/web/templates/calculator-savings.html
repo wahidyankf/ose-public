@@ -16,6 +16,7 @@
             <button
               type="button"
               data-sort-toggle
+              data-focus-key="sort-toggle"
               hx-get="/htmx/calculator?locale={{.Locale}}&{{.ToggleQuery}}"
               hx-params="none"
               hx-target="closest div[data-fragment]"
@@ -70,6 +71,7 @@
       type="button"
       class="calc-sort-mobile"
       data-sort-toggle-mobile
+      data-focus-key="sort-toggle-mobile"
       hx-get="/htmx/calculator?locale={{.Locale}}&{{.ToggleQuery}}"
       hx-params="none"
       hx-target="closest div[data-fragment]"

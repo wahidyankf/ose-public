@@ -112,3 +112,37 @@ func TestBuildKeepsToolEntriesInEveryLocale(t *testing.T) {
 		t.Fatalf("Indonesian tool results = %+v, want the benchmark tool", indonesian)
 	}
 }
+
+// TestToolEntriesAreFoundByTheirDisplayedNames proves each tool answers to the name its locale's tools index shows, and to
+// the keywords the earlier index used, so existing queries keep working (AYB-082, P8T-03, EWT-03, UWT-020).
+func TestToolEntriesAreFoundByTheirDisplayedNames(t *testing.T) {
+	index := search.Build(nil, nil)
+	cases := []struct{ locale, query, url string }{
+		{"en", "cost of living", "/en/tools/cost-of-living-calculator"},
+		{"en", "Cost of Living Calculator", "/en/tools/cost-of-living-calculator"},
+		{"en", "Cost Calculator", "/en/tools/cost-of-living-calculator"},
+		{"en", "calculator", "/en/tools/cost-of-living-calculator"},
+		{"en", "AI Model Benchmark", "/en/tools/ai-benchmark"},
+		{"en", "AI Benchmark", "/en/tools/ai-benchmark"},
+		{"en", "benchmark", "/en/tools/ai-benchmark"},
+		{"id", "kalkulator", "/id/tools/cost-of-living-calculator"},
+		{"id", "Kalkulator Biaya Hidup", "/id/tools/cost-of-living-calculator"},
+		{"id", "calculator", "/id/tools/cost-of-living-calculator"},
+		{"id", "tolok ukur", "/id/tools/ai-benchmark"},
+		{"id", "Tolok Ukur Model AI", "/id/tools/ai-benchmark"},
+		{"id", "AI Benchmark", "/id/tools/ai-benchmark"},
+		{"id", "benchmark", "/id/tools/ai-benchmark"},
+	}
+	for _, tc := range cases {
+		results := index.Search(tc.query, tc.locale, 20)
+		found := false
+		for _, entry := range results {
+			if entry.URL == tc.url && entry.Kind == "tool" && entry.Locale == tc.locale {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("query %q in %s = %+v, want the tool at %s", tc.query, tc.locale, results, tc.url)
+		}
+	}
+}

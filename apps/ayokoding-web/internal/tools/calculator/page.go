@@ -16,6 +16,7 @@ type Tab struct {
 	Value  string
 	Label  string
 	Desc   string
+	Href   string
 	Active bool
 }
 
@@ -65,6 +66,7 @@ func BuildPage(dataset Dataset, matrix RoleMatrix, query url.Values, locale stri
 			Value:  tab.value,
 			Label:  calcCopy(locale, tab.label),
 			Desc:   calcCopy(locale, tab.desc),
+			Href:   tabHref(fragment.State, tab.value, locale),
 			Active: tab.value == active,
 		})
 	}
@@ -72,6 +74,21 @@ func BuildPage(dataset Dataset, matrix RoleMatrix, query url.Values, locale stri
 		page.Disclaimers = append(page.Disclaimers, calcCopy(locale, key))
 	}
 	return page
+}
+
+// tabHref is the canonical locale-prefixed page URL that opens one tab with the full shared state. It encodes the state in
+// codec order with defaults omitted, so the link reads as the page URL codec produces. Leaving the cost tab clears the
+// city, as the old tab change does; the cost tab keeps it.
+func tabHref(state CalculatorState, tab, locale string) string {
+	state.Tab = tab
+	if tab != "cost" {
+		state.CityID = ""
+	}
+	href := "/" + locale + "/tools/cost-of-living-calculator"
+	if encoded := EncodeState(state); encoded != "" {
+		href += "?" + encoded
+	}
+	return href
 }
 
 // indonesianMonths are the Indonesian month names, January first.

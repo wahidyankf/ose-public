@@ -166,6 +166,8 @@
       <button
         type="button"
         data-clear-region
+        data-focus-key="clear-region"
+        data-focus-fallback="select[name=region]"
         hx-get="/htmx/calculator?locale={{$locale}}&{{.ClearRegionQuery}}"
         hx-params="none"
         hx-target="closest div[data-fragment]"

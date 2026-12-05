@@ -636,6 +636,80 @@ Then("a note says public schooling is not open to foreign residents everywhere",
   await expect(page.locator("[data-foreigner-public-school-note]")).toBeVisible();
 });
 
+// P8T-04 (AYB-080): a tab link keeps the shared inputs of the page; only the city clears when the reader leaves the cost tab.
+const calcSharedInputsURL =
+  "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural";
+
+Given(
+  "a reader has chosen a region, a country, a city, a household, a school type, and an area on the cost tab",
+  async ({ page }) => {
+    await gotoPage(page, calcSharedInputsURL);
+    expect(statusOf(page)).toBe(200);
+  },
+);
+
+When("the reader selects the Savings tab", async ({ page }) => {
+  await page.locator("nav.calc-tabs a", { hasText: "Savings" }).first().click();
+  await expect(page).toHaveURL(/[?&]tab=savings(&|$)/);
+});
+
+Then("the region, country, household, school type, and area stay chosen", async ({ page }) => {
+  const query = new URL(page.url()).searchParams;
+  expect(query.get("region")).toBe("europe");
+  expect(query.get("country")).toBe("de");
+  expect(query.get("adults")).toBe("2");
+  expect(query.get("schoolkids")).toBe("1");
+  expect(query.get("schooltype")).toBe("private");
+  expect(query.get("area")).toBe("rural");
+  await expect(page.locator('select[name="region"]')).toHaveValue("europe");
+  await expect(page.locator('select[name="country"]')).toHaveValue("de");
+  await expect(page.locator('select[name="adults"]')).toHaveValue("2");
+  await expect(page.locator('input[name="schooltype"][value="private"]')).toBeChecked();
+  await expect(page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "Rural" })).toBeChecked();
+});
+
+Then("the city is cleared", async ({ page }) => {
+  expect(new URL(page.url()).searchParams.has("city")).toBe(false);
+  await expect(page.locator('select[name="city"]')).toHaveValue("");
+});
+
+// P8T-08: the control a reader changed keeps the keyboard focus after its htmx swap, and the calculator arrow keys continue
+// from it. The focus position is read from the browser, after the swapped fragment is in place.
+Then("the Rural area option keeps the keyboard focus", async ({ page }) => {
+  await expect(page.locator('[data-area-row] input[name="area"][value="rural"]')).toBeFocused();
+});
+
+When("the reader presses the left arrow key", async ({ page }) => {
+  await page.keyboard.press("ArrowLeft");
+});
+
+Then("the City center area option is selected", async ({ page }) => {
+  await expect(
+    page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "City center" }),
+  ).toBeChecked();
+});
+
+When("the reader changes the tier filter with the keyboard", async ({ page }) => {
+  await gotoPage(page, benchPagePath);
+  expect(statusOf(page)).toBe(200);
+  const tier = page.locator('select[name="tier"]');
+  const before = await tier.elementHandle();
+  await tier.focus();
+  await tier.selectOption("planning");
+  await page.waitForFunction((old) => old !== null && !old.isConnected, before);
+});
+
+Then("the tier filter keeps the keyboard focus", async ({ page }) => {
+  await expect(page.locator('select[name="tier"]')).toBeFocused();
+});
+
+Then("the count of models shown is in a polite live region", async ({ page }) => {
+  const count = page.locator(".bench-count");
+  await expect(count).toHaveAttribute("role", "status");
+  await expect(count).toHaveAttribute("aria-live", "polite");
+  await expect(count).toContainText("models shown");
+});
+
 // Score-basis steps: the per-benchmark ranking, its tier sections with their anchors and floors, the closed
 // unranked disclosure, and the URL that carries the basis. A control change is the URL the form pushes.
 const scoreBasisIDs: Record<string, string> = {

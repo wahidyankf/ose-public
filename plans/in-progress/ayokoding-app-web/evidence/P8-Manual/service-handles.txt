@@ -1,6 +1,6 @@
 # Owned service handles for the Phase 8 manual pass (P8-Manual), 2026-12-04 to 2026-12-05
 # Worktree: <worktree>; branch ayokoding-web-p8-manual cut from origin/main 911041ea1822f84adae5264c73aa9ab1255ab52e
-# Node 24.16.0 first on PATH; RUFF_NO_CACHE=true. Each service is one `rtk ./hippo run --class service` job. Only these
+# Node 24.16.0 first on PATH; RUFF_NO_CACHE=true. Each service is one `rtk ./hippo run --class service --resource-tier standard` job. Only these
 # services were started and only these were stopped (SIGTERM to the hippo run process; the launcher and child exit with it).
 
 ## S1 new app, default configuration, port 3102 (the first box's command)

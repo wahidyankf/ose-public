@@ -90,8 +90,8 @@ const scripts = require("./package.json").scripts;
 const guarded = [
   "build", "test", "lint",
   "affected:build", "affected:test", "affected:lint", "graph", "nx", "nx:show",
-  "organiclever:dev", "organiclever:dev:reset", "dev:ayokoding-www", "dev:ose-www",
-  "dev:organiclever", "test:validators"
+  "dev:ayokoding-www", "dev:ose-www",
+  "test:validators"
 ];
 for (const name of guarded) {
   const command = scripts[name];
@@ -107,7 +107,7 @@ const markdownOnly = {
 for (const [name, command] of Object.entries(markdownOnly)) {
   if (scripts[name] !== command || scripts[name].includes("./hippo run")) process.exit(1);
 }
-for (const name of ["prepare", "postinstall", "organiclever:dev:restart"]) {
+for (const name of ["prepare", "postinstall"]) {
   if (scripts[name].includes("./hippo run ")) process.exit(1);
 }
 for (const name of [
@@ -122,50 +122,10 @@ if (!scripts["nx:show"].includes("--class ephemeral")) process.exit(1);
 for (const name of ["build", "test", "lint", "affected:build", "affected:test", "affected:lint"]) {
   if (!scripts[name].includes("--class ephemeral")) process.exit(1);
 }
-if (!scripts["organiclever:dev:reset"].includes("--class transactional")) process.exit(1);
-if (!scripts["organiclever:dev"].includes("--class service")) process.exit(1);
-if (scripts["organiclever:dev:restart"] !== "npm run organiclever:dev:reset && npm run organiclever:dev --") process.exit(1);
+if (!scripts["dev:ayokoding-www"].includes("--class service")) process.exit(1);
+if (!scripts["dev:ose-www"].includes("--class service")) process.exit(1);
 if (scripts.doctor !== ".github/scripts/run-doctor.sh") process.exit(1);
 '
-
-# The composite restart must reset transactionally, then start the service,
-# while forwarding every appended npm argument to the service leaf.
-real_npm=$(command -v npm)
-restart_fixture="$temporary_root/restart-fixture"
-mkdir -p "$restart_fixture/node_modules/.bin"
-cat >"$restart_fixture/package.json" <<'EOF'
-{
-  "private": true,
-  "scripts": {
-    "organiclever:dev:restart": "npm run organiclever:dev:reset && npm run organiclever:dev --"
-  }
-}
-EOF
-cat >"$restart_fixture/node_modules/.bin/npm" <<'EOF'
-#!/bin/sh
-set -eu
-printf '%s\n' --call-- >>"$HIPPO_TEST_NPM_ARGUMENTS"
-for argument in "$@"; do
-  printf '%s\n' "$argument" >>"$HIPPO_TEST_NPM_ARGUMENTS"
-done
-EOF
-chmod 755 "$restart_fixture/node_modules/.bin/npm"
-restart_arguments="$temporary_root/restart-arguments"
-(
-	cd "$restart_fixture"
-	HIPPO_TEST_NPM_ARGUMENTS="$restart_arguments" \
-		"$real_npm" run --silent organiclever:dev:restart -- sentinel-one 'sentinel two'
-)
-expected_restart_arguments='--call--
-run
-organiclever:dev:reset
---call--
-run
-organiclever:dev
---
-sentinel-one
-sentinel two'
-[ "$(sed -n '1,$p' "$restart_arguments")" = "$expected_restart_arguments" ]
 
 # The retained package-script adapter is read-only and maps only to the direct
 # v0.4 toolchain validation. It must not translate former Doctor arguments.

@@ -3,10 +3,10 @@
 The orchestrator (or user) provides:
 
 1. **Endpoint / base URL** — one or more live targets (required). May be production, staging, preview,
-   or a local dev server (e.g. `http://localhost:8202/...` for `organiclever-be`,
-   `http://localhost:8302/...` for `ose-be`, or a tRPC/GraphQL endpoint).
-2. **Goal** — the testing mission (required). Examples: "verify the activities REST endpoints honour
-   the OpenAPI contract and reject bad payloads", "find auth-bypass and over-fetch defects in the
+   or a local dev server (e.g. `http://localhost:3102/...` for `ayokoding-web`,
+   or a tRPC endpoint).
+2. **Goal** — the testing mission (required). Examples: "verify the search HTTP endpoints honour
+   the Gherkin scenarios and reject bad payloads", "find auth-bypass and over-fetch defects in the
    GraphQL API", "audit pagination and error envelopes for consistency across all list endpoints".
 3. **Protocol** — `rest` | `graphql` (optional). When omitted, **auto-detect**: an OpenAPI/Swagger
    document (`openapi`/`swagger` key) or many distinct paths → REST; a single endpoint answering an
@@ -14,8 +14,8 @@ The orchestrator (or user) provides:
    Record the detected protocol in the coverage map.
 4. **Optional refinements**:
    - **Scope hints** — specific endpoints/operations/resources to focus on or avoid.
-   - **Contract pointer** — the authoritative contract to test against: an OpenAPI 3.x spec
-     (e.g. `specs/apps/organiclever/be/contracts/openapi.yaml`), a GraphQL SDL file, or a live
+   - **Contract pointer** — the authoritative contract to test against: a Gherkin behaviours
+     directory (e.g. `specs/apps/ayokoding/web/behaviours/search/`), a GraphQL SDL file, or a live
      introspection/`/openapi.json` URL. Even when none is named, the agent discovers it — see
      _Contract & Specs as Ground Truth_.
    - **Auth context** — how to obtain a **non-privileged, synthetic** test credential (a test bearer

@@ -6,7 +6,7 @@ responsibility, or the load boundary updates this document in the same delivery 
 ## Scope
 
 `fsharp-env-loader` holds this repo's `.env.<APP_ENV>` tier convention and runtime listener-port
-contract for its F# backends, mirroring the sibling
+contract for F# services, mirroring the sibling
 [`ts-env-loader`](../ts-env-loader/README.md) package one-for-one so a TypeScript service and an F#
 service resolve their tier file and their port by exactly the same rules.
 
@@ -15,9 +15,8 @@ service resolve their tier file and their port by exactly the same rules.
 ```mermaid
 flowchart LR
     accTitle: Consuming Boundary
-    accDescr: ose-be leads to fsharp-env-loader; organiclever-be leads to fsharp-env-loader; fsharp-env-loader leads to .env.APP_ENV tier file; fsharp-env-loader leads to process environment.
-    OSB[ose-be] --> LIB[fsharp-env-loader]
-    OLB[organiclever-be] --> LIB
+    accDescr: F# services lead to fsharp-env-loader; fsharp-env-loader leads to .env.APP_ENV tier file; fsharp-env-loader leads to process environment.
+    FSVC[F# services] --> LIB[fsharp-env-loader]
     LIB --> FILE[(.env.APP_ENV tier<br/>file)]
     LIB --> PROC[(process<br/>environment)]
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF

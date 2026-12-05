@@ -8,9 +8,9 @@ command placeholder to a verified guarded runner invocation when authoring a pla
 **Annotation format** (sub-bullet under the checkbox prose, before any implementation notes):
 
 ```markdown
-- [ ] Edit `apps/organiclever-be/src/Domain/User.fs`: add `email: string option` field
-      with case-insensitive uniqueness. Verify by running
-      `[verified runner command selecting User_RejectsDuplicateEmailIgnoringCase]` — the named
+- [ ] Edit `apps/ayokoding-web/internal/search/search.go`: clamp an out-of-range `limit`
+      in `Search` to the valid range. Verify by running
+      `[verified runner command selecting TestSearchLimitBoundaries]` — the named
       case executes and passes with a positive count.
   - _Suggested executor: `swe-developer`_
 ```

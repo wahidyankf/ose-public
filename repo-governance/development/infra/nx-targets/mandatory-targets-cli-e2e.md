@@ -1,6 +1,6 @@
 ---
-description: The run/install targets required on CLI applications, the install/test:e2e/test:e2e:ui/test:e2e:report targets required on Playwright *-e2e projects, the test:e2e/test:behaviour:coverage/serve targets required on Dotnet/Reqnroll *-be-e2e projects, and the uv-based target sets of Python CLI owners and dedicated Python CLI E2E projects.
-when_to_use: Use when scaffolding a new CLI application or a new *-e2e project, whether a Playwright runner, a Dotnet/Reqnroll runner, or a Python pytest runner.
+description: The run/install targets required on CLI applications, the install/test:e2e/test:e2e:ui/test:e2e:report targets required on Playwright *-e2e projects, and the test:e2e/test:behaviour:coverage/serve targets required on Dotnet/Reqnroll *-be-e2e projects.
+when_to_use: Use when scaffolding a new CLI application or a new *-e2e project, whether a Playwright runner or a Dotnet/Reqnroll runner.
 ---
 
 # Mandatory Targets — CLI and E2E Test Projects
@@ -13,22 +13,6 @@ Executable CLIs and similar tools:
 | --------- | ----------------------------------------------------- |
 | `run`     | Execute the application through its project toolchain |
 | `install` | Restore or sync project dependencies                  |
-
-### Python CLI Owners
-
-A Python CLI owner (`lang:python`, built as a zipapp) declares the targets below. Each runs real behaviour: no echo,
-no-op, or success-sentinel target exists.
-
-| Target                    | Requirement                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `install`                 | Synchronize locked dependencies only: `uv sync --locked`, run through a transactional HIPPO boundary         |
-| `build`                   | Produce the reproducible zipapp artifact under `dist/`                                                       |
-| `run`                     | Execute the built artifact, never the source tree                                                            |
-| `lint`, `typecheck`       | Ruff check plus Ruff format check; strict Pyright over source and tests                                      |
-| `test:unit`               | pytest Unit suite naming `--cov=<package>` and `--cov-fail-under=<n>` with `n` at least 99                   |
-| `test:integration`        | Real filesystem, SQLite, or process-boundary pytest suite, declared when the owner has a local boundary      |
-| `test:behaviour:coverage` | RHINO's shared static check (`./rhino behaviour coverage validate`), per the same contract                   |
-| `test:quick`              | Aggregates `lint`, `typecheck`, `test:unit`, and `test:behaviour:coverage`; never Integration or E2E runtime |
 
 ## E2E Test Projects
 
@@ -49,7 +33,7 @@ full-quality workflows run complete Integration suites before complete unfiltere
 **BDD suites**: When the E2E project uses playwright-bdd, `test:e2e` runs
 `npx bddgen && npx playwright test`. The `bddgen` step regenerates `.features-gen/`
 spec files from the Gherkin feature files before Playwright executes them.
-See `apps/organiclever-be-e2e/project.json` for a canonical product-app example.
+See `apps/ayokoding-web-be-e2e/project.json` for a canonical product-app example.
 
 An E2E project also exposes `test:behaviour:coverage`. The check statically proves each scenario's
 e2e reference or exemption without running Playwright. The owning corpus is an explicit Nx input of
@@ -69,18 +53,3 @@ implementation language, not the test framework, drives this choice):
 `install` and `test:e2e:ui`/`test:e2e:report` are Playwright/npm-specific and inapplicable here
 (omitted per `target-naming-rules.md`'s "omit an inapplicable target" rule); dependency restore is
 implicit in `dotnet test`, and there is no Playwright UI runner or HTML report to open.
-
-### Python CLI E2E Test Projects
-
-A `*-cli-e2e` project proves the public process boundary of one Python CLI owner's corpus by running pytest subprocess
-tests against the built artifact. It declares only the targets below and owns no Unit or Integration target:
-
-| Target                    | Requirement                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| `install`                 | Synchronize locked dependencies only: `uv sync --locked`                              |
-| `lint`, `typecheck`       | Ruff check plus Ruff format check; strict Pyright over E2E source and tests           |
-| `test:e2e`                | Run the subprocess suite against the built artifact                                   |
-| `test:behaviour:coverage` | Statically prove owner-scenario E2E and binding mapping, same as the other E2E shapes |
-| `test:quick`              | Runs `lint`, `typecheck`, and `test:behaviour:coverage`; never `test:e2e`             |
-
-`install` applies here, unlike the Dotnet shape above, because Python dependencies are locked and synchronized by `uv`.

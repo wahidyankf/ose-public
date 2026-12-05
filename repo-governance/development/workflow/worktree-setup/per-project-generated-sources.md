@@ -15,7 +15,7 @@ the repository. Every freshly provisioned worktree therefore starts without it, 
 only once that project's `codegen` target runs:
 
 ```bash
-# Run once per project whose generated sources are absent, e.g. ose-be
+# Run once per project whose generated sources are absent, e.g. ayokoding-www
 rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run <project>:codegen
 ```
 

@@ -7,51 +7,43 @@ when_to_use: Use when copying an existing project's tag set as a template or che
 
 ## Current Project Tags
 
-| Project                    | Tags                                                                     |
-| -------------------------- | ------------------------------------------------------------------------ |
-| `ayokoding-cli`            | `["type:app", "platform:cli", "lang:go", "domain:ayokoding"]`            |
-| `ayokoding-www`            | `["type:app", "platform:nextjs", "lang:ts", "domain:ayokoding"]`         |
-| `ayokoding-www-be-e2e`     | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`     |
-| `ayokoding-www-fe-e2e`     | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`     |
-| `crane-cli`                | `["type:app", "platform:cli", "lang:fsharp", "domain:crane"]`            |
-| `ferret-cli`               | `["type:app", "platform:cli", "lang:python", "domain:ferret"]`           |
-| `ferret-cli-e2e`           | `["type:e2e", "platform:cli", "lang:python", "domain:ferret"]`           |
-| `organiclever-app-web`     | `["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]`      |
-| `organiclever-app-web-e2e` | `["type:e2e", "platform:playwright", "lang:ts", "domain:organiclever"]`  |
-| `organiclever-be`          | `["type:app", "platform:giraffe", "lang:fsharp", "domain:organiclever"]` |
-| `organiclever-be-e2e`      | `["type:e2e", "platform:playwright", "lang:ts", "domain:organiclever"]`  |
-| `organiclever-www`         | `["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]`      |
-| `organiclever-www-fe-e2e`  | `["type:e2e", "platform:playwright", "lang:ts", "domain:organiclever"]`  |
-| `ose-app-web`              | `["type:app", "platform:nextjs", "lang:ts", "domain:ose"]`               |
-| `ose-app-web-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`           |
-| `ose-be`                   | `["type:app", "platform:giraffe", "lang:fsharp", "domain:ose"]`          |
-| `ose-be-e2e`               | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`           |
-| `ose-www`                  | `["type:app", "platform:nextjs", "lang:ts", "domain:ose"]`               |
-| `ose-www-be-e2e`           | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`           |
-| `ose-www-fe-e2e`           | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`           |
-| `fsharp-crane-core`        | `["type:lib", "lang:fsharp", "domain:crane"]`                            |
-| `fsharp-env-loader`        | `["type:lib", "lang:fsharp", "domain:config"]`                           |
-| `ts-env-loader`            | `["type:lib", "lang:ts", "domain:config"]`                               |
-| `web-ui`                   | `["type:lib", "lang:ts", "domain:ui"]`                                   |
-| `web-ui-token`             | `["type:lib", "lang:ts", "domain:ui"]`                                   |
+| Project                   | Tags                                                                    |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `ayokoding-cli`           | `["type:app", "platform:cli", "lang:go", "domain:ayokoding"]`           |
+| `ayokoding-www`           | `["type:app", "platform:nextjs", "lang:ts", "domain:ayokoding"]`        |
+| `ayokoding-www-be-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
+| `ayokoding-www-fe-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
+| `ayokoding-web`           | `["type:app", "platform:web", "lang:go", "domain:ayokoding"]`           |
+| `ayokoding-web-be-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
+| `ayokoding-web-fe-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
+| `organiclever-www`        | `["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]`     |
+| `organiclever-www-fe-e2e` | `["type:e2e", "platform:playwright", "lang:ts", "domain:organiclever"]` |
+| `ose-www`                 | `["type:app", "platform:nextjs", "lang:ts", "domain:ose"]`              |
+| `ose-www-be-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
+| `ose-www-fe-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
+| `ayokoding-data`          | `["type:lib", "lang:ts", "domain:ayokoding"]`                           |
+| `fsharp-env-loader`       | `["type:lib", "lang:fsharp", "domain:config"]`                          |
+| `ts-env-loader`           | `["type:lib", "lang:ts", "domain:config"]`                              |
+| `web-ui`                  | `["type:lib", "lang:ts", "domain:ui"]`                                  |
+| `web-ui-token`            | `["type:lib", "lang:ts", "domain:ui"]`                                  |
 
 ## Example: Complete Tag Declaration
 
-An F#/Giraffe backend app declares all four dimensions:
+A Go backend app declares all four dimensions:
 
 ```json
 {
-  "name": "organiclever-be",
-  "tags": ["type:app", "platform:giraffe", "lang:fsharp", "domain:organiclever"]
+  "name": "ayokoding-web",
+  "tags": ["type:app", "platform:web", "lang:go", "domain:ayokoding"]
 }
 ```
 
-A Python CLI owner follows the same four-dimension shape; its dedicated E2E project shares `lang:python` and the owner's domain:
+A Go CLI owner follows the same four-dimension shape:
 
 ```json
 {
-  "name": "ferret-cli",
-  "tags": ["type:app", "platform:cli", "lang:python", "domain:ferret"]
+  "name": "ayokoding-cli",
+  "tags": ["type:app", "platform:cli", "lang:go", "domain:ayokoding"]
 }
 ```
 
@@ -68,7 +60,7 @@ A Next.js frontend app follows the same four-dimension shape:
 
 ```json
 {
-  "name": "ose-app-web",
+  "name": "ose-www",
   "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:ose"]
 }
 ```

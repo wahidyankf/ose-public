@@ -74,9 +74,8 @@ a developer's `.env.local` values are never silently clobbered by a stray tier f
 
 ### Next.js
 
-All five Next.js apps (`ayokoding-www`, `ose-www`, `organiclever-www`, `ose-app-web`,
-`organiclever-app-web`) use the same loader pattern, canonically implemented at
-`apps/ayokoding-www/src/env-loader.ts`. It calls `dotenv.config({ override: false })` against the
+All three Next.js apps (`ayokoding-www`, `ose-www`, `organiclever-www`) use the same loader
+pattern, canonically implemented at `apps/ayokoding-www/src/env-loader.ts`. It calls `dotenv.config({ override: false })` against the
 resolved `.env.<tier>` path, then runs immediately as a module-level side effect
 (`loadTierEnv()` at the bottom of the file).
 
@@ -100,30 +99,9 @@ error. At any tier other than `local`, `env-loader.ts` throws if `.env`, `.env.p
 values into a staging or production build. The `local` tier is exempt from this guard, since
 Next.js auto-loading these files alongside an explicit `.env.local` tier file is not a deploy risk.
 
-### F# backends
-
-Both F# backends (`ose-be`, `organiclever-be`) use the same loader shape, in
-`Contexts/**/Infrastructure/EnvTier.fs`. `loadEnvTier()` reads `.env.<tier>` line by
-line, applying each `KEY=VALUE` pair to the process environment only when that key is not already
-set (rule 3), and does nothing if no matching tier file is found in any of its search directories
-(rule 4).
-
-Call `loadEnvTier()` as the first statement in `Program.fs`'s `main`, before any other config is
-read:
-
-```fsharp
-// apps/ose-be/src/OseBe/Program.fs
-open OseBe.Contexts.Config.Infrastructure
-
-[<EntryPoint>]
-let main args =
-    loadEnvTier ()
-    // ...
-```
-
 ### Playwright e2e
 
-All 11 `apps/*-e2e/playwright.config.ts` files pin the tier deterministically, right after the
+All `apps/*-e2e/playwright.config.ts` files pin the tier deterministically, right after the
 `playwright-bdd` import:
 
 ```typescript

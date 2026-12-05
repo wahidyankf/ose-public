@@ -66,8 +66,5 @@ copy. The finding work continues on a workaround instead of absorbing the fix, s
 | RHINO | [rhino](https://github.com/wahidyankf/rhino)        |
 
 Adopting this standard is the standing request under which a defect's idea brief, a blocking defect's bug-fix plan, and
-a merged fix's release once its tests pass need no further authorization. FERRET, built here in `apps/ferret-cli`, is
-fixed in place under [Proactive Preexisting Error Resolution](../practice/proactive-preexisting-error-resolution.md)
-instead; as its owner, this repository accepts consumers' FERRET two-pagers and bug-fix plans through its worktree-to-PR
-route and releases any merged FERRET defect fix, a consumer's or its own, per step 5 with an annotated
-`ferret-cli/vX.Y.Z` tag. Adopted from the [ose-rules](https://github.com/wahidyankf/ose-rules) catalog by explicit copy.
+a merged fix's release once its tests pass need no further authorization. Adopted from the
+[ose-rules](https://github.com/wahidyankf/ose-rules) catalog by explicit copy.

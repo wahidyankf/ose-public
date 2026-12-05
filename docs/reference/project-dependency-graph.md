@@ -29,7 +29,7 @@ Declared in `project.json`. When the dependency project changes, `nx affected`
 flags the dependent project for re-testing.
 
 ```json
-"implicitDependencies": ["fsharp-crane-core"]
+"implicitDependencies": ["organiclever-www"]
 ```
 
 ### 2. `dependsOn` (Task-Level)
@@ -62,21 +62,17 @@ pinned external executable, not an Nx project, so it has no node here.
 ```mermaid
 graph TD
   accTitle: Visual Dependency Graph
-  accDescr: crane-cli leads to fsharp-crane-core; ayokoding-www examples-check depends on ayokoding-cli build.
-  CC[crane-cli]
-  FCC[fsharp-crane-core]
+  accDescr: ayokoding-www examples-check depends on ayokoding-cli build.
   AC[ayokoding-cli]
   AYO[ayokoding-www]
 
-  CC --> FCC
   AYO -.->|dependsOn build| AC
 
   classDef lib fill:#029E73,stroke:#000000,color:#000000
   classDef cli fill:#DE8F05,stroke:#000000,color:#000000
   classDef site fill:#CC78BC,stroke:#000000,color:#000000
 
-  class FCC lib
-  class CC,AC cli
+  class AC cli
   class AYO site
   classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
 ```
@@ -86,40 +82,29 @@ graph TD
 ```mermaid
 graph TD
   accTitle: Visual Dependency Graph 2
-  accDescr: organiclever-www-fe-e2e leads to organiclever-www; organiclever-app-web-e2e leads to organiclever-app-web and organiclever-be; organiclever-be-e2e leads to organiclever-be; organiclever-www leads to web-ui and web-ui-token; organiclever-app-web leads to organiclever-contracts and web-ui; organiclever-be leads to organiclever-contracts.
+  accDescr: organiclever-www-fe-e2e leads to organiclever-www; organiclever-www leads to web-ui and web-ui-token.
   %% E2E tests (top level)
   OLWWWFEE2E[organiclever-<br/>www-fe-e2e]
-  OLAPPE2E[organiclever-<br/>app-web-e2e]
-  OLBE2E[organiclever-be-e2e]
 
   %% Apps
   OLWWW[organiclever-www]
-  OLAPP[organiclever-app-web]
-  OLB[organiclever-be]
 
   %% Shared
-  OLC[organiclever-<br/>contracts]
   WU[web-ui]
   WUT[web-ui-token]
 
   %% Edges
   OLWWWFEE2E --> OLWWW
-  OLAPPE2E --> OLAPP
-  OLAPPE2E --> OLB
-  OLBE2E --> OLB
   OLWWW --> WU
   OLWWW --> WUT
-  OLAPP --> OLC
-  OLAPP --> WU
-  OLB --> OLC
 
   classDef lib fill:#029E73,stroke:#000000,color:#000000
   classDef product fill:#CA9161,stroke:#000000,color:#000000
   classDef e2e fill:#0173B2,stroke:#000000,color:#FFFFFF
 
   class WU,WUT lib
-  class OLWWW,OLAPP,OLB,OLC product
-  class OLWWWFEE2E,OLAPPE2E,OLBE2E e2e
+  class OLWWW product
+  class OLWWWFEE2E e2e
   classDef default fill:#FFFFFF,stroke:#000000,color:#000000
 ```
 
@@ -144,40 +129,27 @@ graph TD
 
 ### OrganicLever
 
-| Project                  | Dependencies                          | Spec Inputs                                     |
-| ------------------------ | ------------------------------------- | ----------------------------------------------- |
-| organiclever-contracts   | (none)                                | (self — project root is spec dir)               |
-| organiclever-www         | web-ui, web-ui-token                  | organiclever-www/\* (test:integration)          |
-| organiclever-app-web     | organiclever-contracts, web-ui        | organiclever-app-web/\* (test:integration)      |
-| organiclever-be          | organiclever-contracts                | organiclever-be/\* (test:integration)           |
-| organiclever-www-fe-e2e  | organiclever-www                      | organiclever-www/\* (test:e2e)                  |
-| organiclever-app-web-e2e | organiclever-app-web, organiclever-be | organiclever-app-web/\* (typecheck, test:quick) |
-| organiclever-be-e2e      | organiclever-be                       | organiclever-be/\* (typecheck, test:quick)      |
+| Project                 | Dependencies         | Spec Inputs                            |
+| ----------------------- | -------------------- | -------------------------------------- |
+| organiclever-www        | web-ui, web-ui-token | organiclever-www/\* (test:integration) |
+| organiclever-www-fe-e2e | organiclever-www     | organiclever-www/\* (test:e2e)         |
 
 ### CLI Tools
 
-| Project       | Dependencies      | Spec Inputs                                             |
-| ------------- | ----------------- | ------------------------------------------------------- |
-| crane-cli     | fsharp-crane-core | crane-cli/\* (test:integration)                         |
-| ayokoding-cli | (none)            | ayokoding/cli/\*\* (test:unit, test:behaviour:coverage) |
-
-### Libraries
-
-| Project           | Dependencies | Spec Inputs                      |
-| ----------------- | ------------ | -------------------------------- |
-| fsharp-crane-core | (none)       | fsharp-crane-core/\* (test:unit) |
+| Project       | Dependencies | Spec Inputs                                             |
+| ------------- | ------------ | ------------------------------------------------------- |
+| ayokoding-cli | (none)       | ayokoding/cli/\*\* (test:unit, test:behaviour:coverage) |
 
 ## Spec Directory Mapping
 
 All Gherkin specs and API contracts live under `specs/` and are consumed via
 `{workspaceRoot}` inputs.
 
-| Spec Directory                          | Consumed By                                    | Targets                                 |
-| --------------------------------------- | ---------------------------------------------- | --------------------------------------- |
-| `specs/apps/organiclever/be/contracts/` | organiclever-app-web, organiclever-be          | codegen                                 |
-| `specs/apps/organiclever/`              | organiclever-app-web, organiclever-app-web-e2e | test:integration, typecheck, test:quick |
-| `specs/apps/ayokoding/`                 | ayokoding-www                                  | test:integration                        |
-| `specs/apps/ose/`                       | ose-www                                        | test:integration                        |
+| Spec Directory             | Consumed By      | Targets                                 |
+| -------------------------- | ---------------- | --------------------------------------- |
+| `specs/apps/organiclever/` | organiclever-www | test:integration, typecheck, test:quick |
+| `specs/apps/ayokoding/`    | ayokoding-www    | test:integration                        |
+| `specs/apps/ose/`          | ose-www          | test:integration                        |
 
 ## Related Documentation
 

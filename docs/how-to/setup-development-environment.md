@@ -38,8 +38,8 @@ and `hippo.lock`.
   it reports the ones you skipped; that is expected. A commit that stages a file whose formatter
   you skipped (an `.fs`, `.py`, or `.sh` file, say) fails the pre-commit `format-staged` gate.
 - **Full** — Every toolchain declared under `toolchains` in `repo-config.yml`, so `npm run doctor`
-  reports no findings. Required for the .NET projects (`organiclever-be`, `ose-be`, `crane-cli`),
-  OpenAPI code generation (needs a Java runtime), FERRET, and course content in other languages. The
+  reports no findings. Required for the .NET projects (the F# `fsharp-env-loader` library),
+  OpenAPI code generation (needs a Java runtime), and course content in other languages. The
   [tool inventory](../../repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
   lists each toolchain and where to install it.
 - **Automated** — When the read-only `npm run doctor` reports a missing or drifted toolchain, run
@@ -203,9 +203,9 @@ from this page:
 
 ### Step 4: .NET SDK
 
-Required for the F# projects (`organiclever-be`, `ose-be`, `crane-cli`, and the `fsharp-*`
-libraries). Each pins its SDK in its own `global.json` (for example
-`apps/ose-be/global.json`); doctor proves only that `dotnet --version` runs, so install that major
+Required for the F# projects (the `fsharp-env-loader` library, which targets .NET 10 —
+`TargetFramework: net10.0` in `libs/fsharp-env-loader/fsharp-env-loader.fsproj`).
+Doctor proves only that `dotnet --version` runs, so install that major
 version. The pre-commit formatter also needs the `fantomas` and `csharpier` global tools at the
 versions `.config/dotnet-tools.json` pins — see
 [Phase 9](../../repo-governance/workflows/maintenance/development-environment-setup/011-phase-9-dotnet-ecosystem.md).
@@ -384,8 +384,8 @@ copying a set from this page:
 ### Test Integration tests
 
 ```bash
-# Run the OrganicLever backend's non-networked local-resource suite
-npm exec nx -- run organiclever-be:test:integration
+# Run a library's non-networked local-resource suite
+npm exec nx -- run fsharp-env-loader:test:integration
 ```
 
 If this passes, the app's isolated filesystem and process-environment boundaries work correctly.
@@ -484,7 +484,7 @@ runs; the version manager or project build enforces the pin:
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Node.js        | `package.json` → `volta.node`                                                                                                         |
 | npm            | `package.json` → `volta.npm`                                                                                                          |
-| .NET           | each .NET project's `global.json` → `sdk.version`                                                                                     |
+| .NET           | `libs/fsharp-env-loader/fsharp-env-loader.fsproj` → `TargetFramework`                                                                 |
 | Go             | `.github/actions/setup-go` → `go-version` input                                                                                       |
 | podman-compose | `pipx install podman-compose==1.6.0` (Step 2)                                                                                         |
 | Podman, jq     | Podman: the reviewed package pin in `.github/actions/setup-podman/action.yml` (Step 2; macOS has no pin); jq: any (no pinned version) |

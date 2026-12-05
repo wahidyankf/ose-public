@@ -1,7 +1,7 @@
 // A language lane in the PR quality gate must run its own language and nothing else, and the
 // repository-policy job must carry a toolchain for every language whose files the staged formatter
-// touches. Both invariants broke silently when this repository gained its first Python projects: the
-// other lanes kept running FERRET targets without `uv`, and the policy job could not run `ruff`.
+// touches. Both invariants broke silently once before, when a lane ran another language's targets
+// without its toolchain and the policy job could not run the pinned formatter.
 // The same workflow must also run on pull requests only: a push trigger on `main` would repeat the
 // run of the tree that the protected, up-to-date pull request already tested.
 import { strict as assert } from "node:assert";
@@ -107,14 +107,11 @@ test("the repository policy job sets up every language the staged formatter form
   }
 });
 
-// A composite action is not always enough. prettier and ruff are installed into a project-local
-// environment rather than onto PATH, so the policy job has to prepend that environment's bin
-// directory before it runs the pull-request surface. Setting up Python without doing so is what let
-// `format-staged` reach a bare `ruff` that only exists on a developer's own machine.
-const PROJECT_LOCAL_FORMATTERS = [
-  { binary: "prettier", bin: "node_modules/.bin" },
-  { binary: "ruff", bin: "apps/ferret-cli/.venv/bin" },
-];
+// A composite action is not always enough. prettier is installed into node_modules rather than
+// onto PATH, so the policy job has to prepend its bin directory before it runs the pull-request
+// surface. ruff needs no entry here: it resolves from the required toolchain on PATH, so it is not
+// a project-local install.
+const PROJECT_LOCAL_FORMATTERS = [{ binary: "prettier", bin: "node_modules/.bin" }];
 
 test("the repository policy job puts every project-local formatter on PATH", () => {
   const workflow = readFileSync(WORKFLOW, "utf8");

@@ -20,4 +20,4 @@ returns.
 ## Related
 
 - [`apps/ose-www/README.md`](../../../../apps/ose-www/README.md) — the implementing project.
-- [OSE App Web](../app-web/README.md) — the product this site introduces.
+- [Product overview](../overview.md) — what OSE is for and who it serves.

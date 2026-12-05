@@ -1,28 +1,13 @@
 ---
-description: The double-indirection and direct-value token formatting approaches (direct value is recommended), and the requirement that every visual token have a .dark counterpart
+description: The direct-value token formatting approach, and the requirement that every visual token have a .dark counterpart
 when_to_use: Use when writing a new token's globals.css declaration, or adding dark-mode support for a token.
 ---
 
 # Token Format and Dark Mode
 
-## Token Format: Two Current Approaches
+## Token Format: Direct Value
 
-The monorepo currently has two formatting approaches in production apps.
-
-**Double indirection** (`organiclever-app-web`):
-
-```css
-/* globals.css */
-:root {
-  --primary: 0 0% 9%;
-}
-
-@theme {
-  --color-primary: hsl(var(--primary));
-}
-```
-
-The bare variable holds only the HSL components (no `hsl()` wrapper), and the `@theme` alias wraps it.
+Production apps declare complete values directly.
 
 **Direct value** (`ayokoding-www`):
 
@@ -35,7 +20,7 @@ The bare variable holds only the HSL components (no `hsl()` wrapper), and the `@
 
 The `@theme` alias holds the complete value directly.
 
-**Recommended for `web-ui-token`**: Use the direct value approach. It is simpler to read, easier to override via CSS cascade, and removes the indirection layer that double indirection introduces without measurable benefit. The shared library defines complete `hsl(...)` values; per-app overrides replace the `--color-*` alias in the app's own `@theme` block.
+**Used by `web-ui-token`**: the direct value approach. It is simpler to read, easier to override via CSS cascade, and removes the indirection layer that double indirection introduces without measurable benefit. The shared library defines complete `hsl(...)` values; per-app overrides replace the `--color-*` alias in the app's own `@theme` block.
 
 ## Dark Mode Requirements
 

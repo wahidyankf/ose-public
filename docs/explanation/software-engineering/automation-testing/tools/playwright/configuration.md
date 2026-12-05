@@ -122,9 +122,9 @@ import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
 const testDir = defineBddConfig({
-  featuresRoot: "../../specs/apps/organiclever-be",
-  features: "../../specs/apps/organiclever-be/**/*.feature",
-  steps: "./tests/steps/**/*.ts",
+  featuresRoot: "../../specs/apps/ose/www/behaviours/backend",
+  features: "../../specs/apps/ose/www/behaviours/backend/**/*.feature",
+  steps: "./src/steps/**/*.steps.ts",
 });
 
 export default defineConfig({

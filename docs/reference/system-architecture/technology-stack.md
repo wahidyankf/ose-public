@@ -23,26 +23,9 @@ Technology stack summary, quality tools, and future architecture considerations 
 - **React**: 19
 - **Styling**: TailwindCSS + Radix UI / shadcn-ui
 - **Deployment**: Vercel
-- **Applications**: ose-www, organiclever-www, organiclever-app-web, ayokoding-www (with tRPC backend)
-
-### Backend
-
-**REST API** (F#/Giraffe):
-
-- **Framework**: Giraffe (ASP.NET Core)
-- **Language**: F# (.NET 10)
-- **Build**: dotnet via Nx
-- **Testing**: NUnit / xUnit + Testcontainers (>=99% Unit line coverage)
-- **Applications**: organiclever-be, ose-be
+- **Applications**: ose-www, organiclever-www, ayokoding-www (with tRPC backend)
 
 ### CLI Tools
-
-**F# CLI Tools**:
-
-- **Language**: F# (.NET 10)
-- **Build**: dotnet via Nx
-- **Distribution**: Local binaries
-- **Applications**: crane-cli (Content Retrieval And Normalization Engine)
 
 **Repository Tooling**:
 

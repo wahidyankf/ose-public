@@ -48,7 +48,7 @@ normalization but never word changes.
 
 | Tool Missing                      | Behaviour                                                                                 |
 | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| `crane` not found                 | Prefix with `cargo run --manifest-path apps/crane-cli/Cargo.toml --`                      |
+| `crane` not found                 | Fail: `ERROR: crane is required on PATH for PDF extraction`                               |
 | `tesseract` not found (image PDF) | Fail: `ERROR: tesseract required for image-only PDFs. Install: brew install tesseract`    |
 | `jq` not found                    | Parse JSON manually; `crane pdf --info` returns `{"pages":N,...}` — extract with grep/cut |
 | `pdftoppm` not found              | Try `convert` (ImageMagick) as fallback for image extraction                              |

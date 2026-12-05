@@ -239,7 +239,7 @@ OrganicLeverBe/
 
 ## Standard 7: OrganicLever Module Catalog
 
-Reference package/module catalog for this convention's Procure-to-Pay `organiclever-be` example.
+Reference package/module catalog for this convention's illustrative Procure-to-Pay (`procurement-platform-be`) example.
 
 ### Java Package Catalog (Active Contexts)
 

@@ -707,22 +707,12 @@ policies:
         - glob: "apps/ayokoding-www/README.md"
         - glob: "apps/ayokoding-www-be-e2e/README.md"
         - glob: "apps/ayokoding-www-fe-e2e/README.md"
-        - glob: "apps/crane-cli/README.md"
-        - glob: "apps/organiclever-app-web/README.md"
-        - glob: "apps/organiclever-app-web-e2e/README.md"
-        - glob: "apps/organiclever-be/README.md"
-        - glob: "apps/organiclever-be-e2e/README.md"
         - glob: "apps/organiclever-www/README.md"
         - glob: "apps/organiclever-www-fe-e2e/README.md"
-        - glob: "apps/ose-app-web/README.md"
-        - glob: "apps/ose-app-web-e2e/README.md"
-        - glob: "apps/ose-be/README.md"
-        - glob: "apps/ose-be-e2e/README.md"
         - glob: "apps/ose-www/README.md"
         - glob: "apps/ose-www-be-e2e/README.md"
         - glob: "apps/ose-www-fe-e2e/README.md"
         - glob: "libs/ayokoding-data/README.md"
-        - glob: "libs/fsharp-crane-core/README.md"
         - glob: "libs/fsharp-env-loader/README.md"
         - glob: "libs/ts-env-loader/README.md"
         - glob: "libs/web-ui/README.md"
@@ -833,15 +823,7 @@ policies:
           require-direct-children: true
         - path: specs/apps/ayokoding
           require-direct-children: true
-        - path: specs/apps/crane
-          require-direct-children: true
-        - path: specs/apps/ferret
-          require-direct-children: true
         - path: specs/apps/organiclever
-          require-direct-children: true
-        - path: specs/apps/ose/app-web
-          require-direct-children: true
-        - path: specs/apps/ose/be
           require-direct-children: true
         - path: specs/apps/ose/www/behaviours/backend
           require-direct-children: true
@@ -1134,7 +1116,6 @@ policies:
         - apps/*/tests/unit/**/*.ts
         - apps/*/tests/unit/**/*.tsx
         - apps/*/tests/unit/**/*.fs
-        - apps/ferret-cli/tests/unit/**/*.py
         - libs/*/tests/unit/**/*.ts
         - libs/*/tests/unit/**/*.tsx
         - libs/*/tests/unit/**/*.fs
@@ -1145,12 +1126,10 @@ policies:
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
-        - apps/ferret-cli-e2e/tests/**/*.py
         - apps/ayokoding-cli/tests/bdd/**/*_test.go
         - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
         - apps/*/tests/integration/**/*.ts
         - apps/*/tests/integration/**/*.fs
-        - apps/ferret-cli/tests/integration/**/*.py
         - libs/*/tests/integration/**/*.ts
         - libs/*/tests/integration/**/*.fs
         # web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
@@ -1161,7 +1140,6 @@ policies:
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
-        - apps/ferret-cli-e2e/tests/**/*.py
         - libs/*/tests/e2e/**/*.ts
     # The test files of a runner that executes whole feature files (godog, playwright-bdd,
     # vitest-cucumber, pytest-bdd, TickSpec), so a `<feature>: *` reference covers the file (B05).
@@ -1185,11 +1163,7 @@ environment:
   examples:
     - { source: apps/ayokoding-web/.env.example, target: apps/ayokoding-web/.env.local }
     - { source: apps/ayokoding-www/.env.example, target: apps/ayokoding-www/.env.local }
-    - { source: apps/organiclever-app-web/.env.example, target: apps/organiclever-app-web/.env.local }
-    - { source: apps/organiclever-be/.env.example, target: apps/organiclever-be/.env.local }
     - { source: apps/organiclever-www/.env.example, target: apps/organiclever-www/.env.local }
-    - { source: apps/ose-app-web/.env.example, target: apps/ose-app-web/.env.local }
-    - { source: apps/ose-be/.env.example, target: apps/ose-be/.env.local }
     - { source: apps/ose-www/.env.example, target: apps/ose-www/.env.local }
   staged:
     # What the pre-commit and pull-request guard refuses anywhere in the Git index; an ignore entry does not stop
@@ -1231,11 +1205,7 @@ environment:
       - apps/ayokoding-www/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
       - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
       - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
-      - apps/organiclever-app-web/.env.example
-      - apps/organiclever-be/.env.example
       - apps/organiclever-www/.env.example
-      - apps/ose-app-web/.env.example
-      - apps/ose-be/.env.example
       - apps/ose-www/.env.example
   contracts:
     - path: apps/ayokoding-web/.env.example
@@ -1251,8 +1221,6 @@ environment:
     - path: apps/ayokoding-www/.env.example
       keys:
         [AYOKODING_WEB_CONTENT_DIR, AYOKODING_WEB_SHOW_DRAFTS, AYOKODING_WEB_MANIFESTS_DIR, AYOKODING_WWW_BUILD_WORKERS]
-    - path: apps/organiclever-app-web/.env.example
-      keys: [ORGANICLEVER_BE_URL]
     - path: apps/ose-www/.env.example
       keys: [OSE_WEB_CONTENT_DIR, OSE_WEB_SEARCH_DATA_PATH, OSE_WEB_SHOW_DRAFTS]
   detectors:
@@ -1260,7 +1228,6 @@ environment:
       paths:
         - apps/ayokoding-www/src/env.ts
         - apps/ayokoding-www/src/build-workers.ts
-        - apps/organiclever-app-web/src/env.ts
         - apps/ose-www/src/env.ts
     - language: go
       paths:
@@ -1275,8 +1242,8 @@ toolchains:
     - { id: dotnet, executable: dotnet, probe: [--version], required: true }
     - { id: go, executable: go, probe: [version], required: true }
     - { id: golangci-lint, executable: golangci-lint, probe: [version], required: true }
-    # A JRE stays required because openapi-generator-cli runs `java -jar` for the ose-be and
-    # organiclever-be contract code generation; no first-party project is written in Java.
+    # A JRE stays required because openapi-generator-cli runs `java -jar`;
+    # no first-party project is written in Java.
     - { id: java, executable: java, probe: [--version], required: true }
     - { id: podman, executable: podman, probe: [--version], required: true }
     - { id: podman-compose, executable: podman-compose, probe: [--version], required: true }
@@ -1744,56 +1711,12 @@ extensions:
         path: apps/ayokoding-cli
         kind: app
         stacks: [golang]
-      crane-cli:
-        path: apps/crane-cli
-        kind: app
-        stacks: [fsharp]
-      ferret-cli:
-        path: apps/ferret-cli
-        kind: app
-        stacks: [python]
-      ferret-cli-e2e:
-        path: apps/ferret-cli-e2e
-        kind: app
-        stacks: [python]
-      organiclever-app-web:
-        path: apps/organiclever-app-web
-        kind: app
-        stacks: [typescript, react, nextjs]
-      organiclever-app-web-e2e:
-        path: apps/organiclever-app-web-e2e
-        kind: app
-        stacks: [typescript]
-      organiclever-be:
-        path: apps/organiclever-be
-        kind: app
-        stacks: [fsharp, aspnet-core, giraffe]
-      organiclever-be-e2e:
-        path: apps/organiclever-be-e2e
-        kind: app
-        stacks: [typescript]
       organiclever-www:
         path: apps/organiclever-www
         kind: app
         stacks: [typescript, react, nextjs]
       organiclever-www-fe-e2e:
         path: apps/organiclever-www-fe-e2e
-        kind: app
-        stacks: [typescript]
-      ose-app-web:
-        path: apps/ose-app-web
-        kind: app
-        stacks: [typescript, react, nextjs]
-      ose-app-web-e2e:
-        path: apps/ose-app-web-e2e
-        kind: app
-        stacks: [typescript]
-      ose-be:
-        path: apps/ose-be
-        kind: app
-        stacks: [fsharp, aspnet-core, giraffe]
-      ose-be-e2e:
-        path: apps/ose-be-e2e
         kind: app
         stacks: [typescript]
       ose-www:
@@ -1812,10 +1735,6 @@ extensions:
         path: libs/ayokoding-data
         kind: library
         stacks: [typescript]
-      fsharp-crane-core:
-        path: libs/fsharp-crane-core
-        kind: library
-        stacks: [fsharp]
       fsharp-env-loader:
         path: libs/fsharp-env-loader
         kind: library

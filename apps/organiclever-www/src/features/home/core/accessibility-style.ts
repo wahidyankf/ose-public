@@ -24,7 +24,7 @@ function luminance(hex: string): number {
   );
 }
 
-/** WCAG contrast ratio used by the landing-page style decision and its Unit contract. */
+/** WCAG contrast ratio used by the coming-soon page style decision and its Unit contract. */
 export function contrastRatio(foreground: string, background: string): number {
   const lighter = Math.max(luminance(foreground), luminance(background));
   const darker = Math.min(luminance(foreground), luminance(background));

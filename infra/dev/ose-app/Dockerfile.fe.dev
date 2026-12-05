@@ -1,8 +1,0 @@
-FROM docker.io/library/node:24-alpine
-
-WORKDIR /workspace
-
-EXPOSE 3300
-
-# Install dependencies on start, then run dev server
-CMD ["sh", "-c", "npm install && npx next dev --port 3300 --hostname 0.0.0.0"]

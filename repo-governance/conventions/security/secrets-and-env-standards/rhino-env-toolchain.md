@@ -28,9 +28,10 @@ not report environment values.
 `env validate` is a **static** scanner: it finds a key by matching the key literal beside the
 reader it is passed to. Injecting the reader is good design — it is what lets a resolver be
 unit-tested without touching the OS — so the rule is not "call the reader directly" but **keep the
-key literal at the composition root, beside the reader**. `ose-be`'s `Program.fs` passes
-`readEnvironment "OSE_BE_PORT"`; `organiclever-be`'s `Program.fs` passes
-`readEnvironment "ORGANICLEVER_BE_PORT"`. Move the key into a constant the resolver dereferences and the
+key literal at the composition root, beside the reader**. In
+`libs/fsharp-env-loader/tests/unit/Tests/PortResolverTests.fs`, the call
+`resolvePort [||] readEnvironment "OSE_WWW_PORT" 3100` keeps the `"OSE_WWW_PORT"` literal beside
+the reader. Move the key into a constant the resolver dereferences and the
 scanner sees no read at all, reporting a key that is genuinely read as `declared-but-unread`.
 
 `allowlist:` is for keys that are legitimately not read. Using it to silence a key the scanner

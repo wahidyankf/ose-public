@@ -1170,7 +1170,7 @@ function calculateZakat(input: z.infer<typeof zakatInput>): number {
 ```
 
 ```rust
-// Rust: CLI validation with compile-time Result propagation (organiclever-be style)
+// Rust: CLI validation with compile-time Result propagation
 use std::fmt;
 
 #[derive(Debug)]
@@ -1208,8 +1208,8 @@ fn calculate_zakat(wealth: f64, nisab: f64) -> Result<f64, ZakatError> {
 
 **OSE Platform Usage**:
 
-- **TypeScript**: `ose-www`, `ayokoding-www`, `organiclever-www`, `ose-app-web` — all web frontends and tRPC backends
-- **F#**: `organiclever-be` (REST API), `ose-be` (REST API), `Rhino` (repo management), `crane-cli` (PDF pipeline)
+- **TypeScript**: `ose-www`, `ayokoding-www`, `organiclever-www` — all web frontends and tRPC backends
+- **F#**: `fsharp-env-loader` (shared env-loading library; its app consumers live outside this repo)
 
 **When to Choose**:
 
@@ -1251,7 +1251,7 @@ function describeStatus(status: MurabahaStatus): string {
 ```
 
 ```fsharp
-// F#: same domain model — crane-cli style, exhaustive match enforced at compile time
+// F#: same domain model — exhaustive match enforced at compile time
 type MurabahaStatus =
     | Pending of RequestedAt: DateTimeOffset
     | Approved of ProfitRate: decimal * ApprovedAt: DateTimeOffset
@@ -1279,7 +1279,7 @@ let describeStatus status =
 **OSE Platform Usage**:
 
 - **TypeScript**: All web apps and tRPC backends — web-first, npm ecosystem integration
-- **F#**: `crane-cli` — PDF-to-Markdown pipeline; hexagonal ports-and-adapters architecture where exhaustive pattern matching and discriminated unions model pipeline stages cleanly
+- **F#**: data-transformation pipelines with hexagonal ports-and-adapters architecture, where exhaustive pattern matching and discriminated unions model pipeline stages cleanly (no F# pipeline app remains in this repo)
 
 **When to Choose**:
 
@@ -1305,14 +1305,14 @@ let describeStatus status =
 
 **Choose Rust when**:
 
-- Building performance-critical CLI tools (`Rhino`, `crane-cli`)
+- Building performance-critical CLI tools (single-binary distribution with no runtime dependency)
 - Single-binary distribution with no runtime dependency
 - Systems-level code where zero-cost abstractions are required
 
 **Choose F# when**:
 
-- Building REST API backends where functional-first design and domain modelling matter (`organiclever-be`, `ose-be`)
-- Building document-processing or data-transformation pipelines (`crane-cli`)
+- Building backend services where functional-first design and domain modelling matter (no F# backend remains in this repo; F# survives here as `libs/fsharp-env-loader`)
+- Building document-processing or data-transformation pipelines (illustrative — no F# pipeline app remains in this repo)
 - Domain modelling that benefits from exhaustive discriminated unions and pattern matching
 - Functional-first design within the .NET ecosystem
 - Interop with C# libraries is needed alongside a functional style

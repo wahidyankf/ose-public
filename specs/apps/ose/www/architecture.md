@@ -65,7 +65,7 @@ Seven feature contexts under `src/features/`:
 needs per-request rendering changes the deployment's cost and cache behaviour.
 
 **Content is a build input.** Markdown and its frontmatter are read at build time, not fetched. A
-page that needs live data belongs in `ose-app-web`.
+page that needs live data does not belong on this site.
 
 **Accessibility is asserted, not reviewed.** WCAG AA behaviour is covered by scenarios.
 

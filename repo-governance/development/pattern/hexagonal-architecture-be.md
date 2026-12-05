@@ -7,7 +7,7 @@ when_to_use: "Use when structuring a backend bounded context, wiring F# dependen
 
 Backend apps combine hexagonal architecture with Domain-Driven Design (DDD) bounded contexts. Each bounded
 context lives under `contexts/<name>/` and owns its hexagonal layers independently. DDD applies **only** to
-backend apps (`organiclever-be`, `ose-be`). Next.js web apps do not use hexagonal/DDD at all — see
+backend apps. Next.js web apps do not use hexagonal/DDD at all — see
 [Functional Core / Imperative Shell — Web Apps](../pattern/functional-core-imperative-shell-web.md).
 
 ## Contents

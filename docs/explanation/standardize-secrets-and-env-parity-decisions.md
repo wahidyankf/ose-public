@@ -129,14 +129,13 @@ an explicitly-blessed unprefixed shared name, not an oversight.
 > for the rule now in force. The text below is kept as the historical record of what was decided.
 
 **Decision (historical)**: In Next.js webs (`ose-www`, `ayokoding-www`, etc.), `PORT` stays
-unprefixed — it is a framework-reserved name the Next.js dev server reads natively. In F# backends
-(`organiclever-be`, `ose-be`), the port var takes the full prefix (`ORGANICLEVER_BE_PORT`,
-`OSE_BE_PORT`).
+unprefixed — it is a framework-reserved name the Next.js dev server reads natively. In the F#
+backends then in the tree, the port var took the full prefix (`<PRODUCT>_BE_PORT`-style names).
 
 **Why (historical)**: This asymmetry follows from who owns the binding. The Next.js dev server reads
-`PORT` from the platform (PaaS or OS) with no indirection through app code. ASP.NET/Giraffe backends
-bind whatever value _our own code_ reads from the environment, so the backend port is app-defined and
-takes the prefix.
+`PORT` from the platform (PaaS or OS) with no indirection through app code. The F# backends of that
+era bound whatever value _our own code_ read from the environment, so the backend port was app-defined
+and took the prefix.
 
 **Deviation from the private sibling**: the private sibling has no Next.js applications, so the web exemption is
 structural rather than a policy divergence — the underlying rule (framework-reserved names stay

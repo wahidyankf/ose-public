@@ -23,4 +23,4 @@ when the exact resulting `main` state is safe to deploy to production immediatel
 ready unit promptly. See
 [Natural Seams and Deployable State](../../../conventions/structure/plans/prs-open-at-delivery-boundaries-natural-seams.md).
 
-Note: this does **not** affect environment branches (`prod-ayokoding-www`, `prod-ose-www`, `stag-organiclever-app-web`, `stag-organiclever-be`). Those follow their own documented deployment workflows. The OrganicLever app staging branches (`stag-organiclever-app-web`, `stag-organiclever-be`) are CI-automated by `organiclever-app-test-local-deploy-stag.yml`. Production promotion for the OrganicLever app is **deferred** to a separate plan — no production-CD workflow exists yet.
+Note: this does **not** affect environment branches (`prod-ayokoding-www`, `prod-ose-www`, `prod-organiclever-www`). Those follow their own documented deployment workflows.

@@ -24,8 +24,7 @@ setup behaviour in the relevant `action.yml`; this README explains intent so a
 reader can choose the right place to investigate.
 
 `setup-python` declares no inputs. Its Python patch version, uv version, and
-uv checksum are literals inside the action. The patch version must equal the
-FERRET `.python-version` files, so change them together. It installs the
+uv checksum are literals inside the action. It installs the
 toolchain only; a workflow syncs the locked dependencies through each
 project's `install` target.
 

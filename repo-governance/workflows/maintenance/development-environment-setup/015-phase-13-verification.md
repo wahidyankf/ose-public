@@ -38,7 +38,7 @@ not warm the Nx cache. Discover the live gate set with `./rhino gate list`.
 
 ```bash
 # Pick any backend to validate its isolated non-network local-resource boundary
-nx run organiclever-be:test:integration
+nx run ayokoding-web:test:integration
 ```
 
 **Success criteria**: Integration tests pass using isolated local files, embedded non-network
@@ -53,12 +53,12 @@ E2E verification in the next section.
 
 ```bash
 # Start a backend
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-be:dev &
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:dev &
 
 # Wait for it to be ready, then run E2E
 sleep 5
 ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
-  npm exec nx -- run organiclever-be-e2e:test:e2e
+  npm exec nx -- run ayokoding-web-be-e2e:test:e2e
 
 # Stop the backend
 kill %1

@@ -29,6 +29,10 @@ scoped to FSL-1.1-MIT; now MIT throughout.
 
 ## Production Dependency License Summary
 
+> **Retired rows.** This audit records the 2026-04-04 tree. `organiclever-app-web`, `organiclever-be`,
+> `ose-be`, and `crane-cli` have since been retired and no longer exist in `apps/` — their rows below
+> are historical evidence, not current inventory.
+
 | App                    | Ecosystem    | Result                                                                                                                                                                                |
 | ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ayokoding-www`        | npm          | All permissive after LGPL removal (see below)                                                                                                                                         |

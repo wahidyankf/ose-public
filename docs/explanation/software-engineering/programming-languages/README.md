@@ -47,7 +47,7 @@ Multiple domain-focused standards files covering specific areas (testing, securi
 **Platform Guidance**:
 
 - **TypeScript**: Active for frontend applications, including Next.js sites
-- **F#**: Active for REST API backends (organiclever-be, ose-be) and CLI tooling (Rhino, crane-cli — Content Retrieval And Normalization Engine)
+- **F#**: Active for the shared `libs/fsharp-env-loader` library (consumed by app code outside this repo); no F# backend or CLI app remains in the tree
 - **Rust**: Retained for the AyoKoding Rust course content standards only; no active platform app (Rhino was ported to F# 2026-08-30)
 - **C# and Java**: Not used for first-party code and have no standards here. Both appear only as AyoKoding course content under `apps/ayokoding-www/content/`. F# remains the default for new backends
 
@@ -138,7 +138,7 @@ Each language directory contains a README.md (language overview and version info
 
 **F# development with functional-first programming, railway-oriented error handling, and Giraffe**
 
-F# is a functional-first .NET language where immutability is the default and discriminated unions enable type-driven domain modeling. crane-cli (Content Retrieval And Normalization Engine) is built in F#.
+F# is a functional-first .NET language where immutability is the default and discriminated unions enable type-driven domain modeling. In this repo F# survives as `libs/fsharp-env-loader`, a shared env-loading library consumed outside it.
 
 **Use F# when you need:**
 
@@ -146,7 +146,7 @@ F# is a functional-first .NET language where immutability is the default and dis
 - Railway-oriented programming with Result types
 - Functional microservices with Giraffe or Saturn
 - Pure computation engines with units of measure
-- Content pipeline tooling (PDF-to-Markdown conversion, crane-cli)
+- Content pipeline tooling (PDF-to-Markdown conversion)
 
 ### 🦀 [Rust](./rust/README.md) — Rust development with ownership-based memory safety, zero-cost abstractions, and Axum
 
@@ -206,11 +206,11 @@ Languages in this documentation are chosen based on:
 
 ### Current Language Usage
 
-| Language       | Primary Use Cases                              | Status                                                      |
-| -------------- | ---------------------------------------------- | ----------------------------------------------------------- |
-| **F#**         | REST API backends, CLI tools, content pipeline | ✅ Active — organiclever-be, ose-be, Rhino, crane-cli       |
-| **Rust**       | AyoKoding course content standards             | 📋 Retained — no active app (Rhino ported to F# 2026-08-30) |
-| **TypeScript** | Frontend applications, tRPC backends           | ✅ Active — all Next.js apps                                |
+| Language       | Primary Use Cases                    | Status                                                                 |
+| -------------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| **F#**         | Shared env-loading library           | ✅ Active — `libs/fsharp-env-loader` (app consumers outside this repo) |
+| **Rust**       | AyoKoding course content standards   | 📋 Retained — no active app (Rhino ported to F# 2026-08-30)            |
+| **TypeScript** | Frontend applications, tRPC backends | ✅ Active — all Next.js apps                                           |
 
 **Legend**: ✅ Active (in use in ose-public) | 📋 Retained (standards documented; not yet used in active apps)
 
@@ -218,7 +218,7 @@ C# and Java are not listed because no first-party code uses them and no standard
 
 ### For Backend Developers
 
-1. **F# backends** - See [organiclever-be](../../../../apps/organiclever-be/README.md) and [ose-be](../../../../apps/ose-be/README.md) for active examples
+1. **F# library** - See [fsharp-env-loader](../../../../libs/fsharp-env-loader/README.md) for the live in-tree example (app consumers live outside this repo)
 2. **Apply Rust standards** - [Rust Standards](./rust/README.md) — Rust development with ownership-based memory safety, zero-cost abstractions, and Axum
 3. **Hexagonal DDD** - [DDD + Hexagonal In Practice](../architecture/ddd-hexagonal-in-practice/README.md)
 4. **For F# standards** - See the [F# README](./f-sharp/README.md)

@@ -73,9 +73,9 @@ const readRepo = (file) => readFileSync(resolve(ROOT, file), "utf8");
 
 test("the scan reaches the known supported compose files and Dockerfiles", () => {
   for (const expected of [
-    "apps/ose-be/docker-compose.e2e.yml",
+    "infra/dev/ose-www/docker-compose.yml",
     "apps/ose-www/Dockerfile",
-    "infra/dev/ose-app/Dockerfile.be.dev",
+    "apps/organiclever-www/Dockerfile",
   ]) {
     assert.ok(containerFiles.includes(expected), `${expected} is not scanned`);
   }

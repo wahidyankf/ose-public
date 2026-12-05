@@ -31,15 +31,10 @@ jobs:
       - uses: ./.github/actions/setup-dotnet
       - uses: ./.github/actions/setup-go
       - uses: ./.github/actions/setup-python
-      - name: Install locked Python dependencies
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . -- npx nx run-many -t install
-          --projects=ferret-cli,ferret-cli-e2e
-          --parallel=1
       - name: Run complete non-product quick gates serially
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:quick
-          --projects=crane-cli,fsharp-crane-core,fsharp-env-loader,ts-env-loader,web-ui,web-ui-token,ferret-cli,ferret-cli-e2e,ayokoding-cli
+          --projects=fsharp-env-loader,ts-env-loader,web-ui,web-ui-token,ayokoding-cli
           --parallel=1
 
   integration:
@@ -53,15 +48,10 @@ jobs:
       - uses: ./.github/actions/setup-dotnet
       - uses: ./.github/actions/setup-go
       - uses: ./.github/actions/setup-python
-      - name: Install locked Python dependencies
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . -- npx nx run-many -t install
-          --projects=ferret-cli,ferret-cli-e2e
-          --parallel=1
       - name: Run every applicable non-product Integration target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:integration
-          --projects=fsharp-crane-core,fsharp-env-loader,ts-env-loader,ferret-cli,ferret-cli-e2e,ayokoding-cli
+          --projects=fsharp-env-loader,ts-env-loader,ayokoding-cli
           --parallel=1
 
   e2e:
@@ -77,13 +67,8 @@ jobs:
       - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/setup-python
       - uses: ./.github/actions/setup-podman
-      - name: Install locked Python dependencies
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . -- npx nx run-many -t install
-          --projects=ferret-cli,ferret-cli-e2e
-          --parallel=1
       - name: Run every applicable non-product E2E target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:e2e
-          --projects=crane-cli,ts-env-loader,web-ui,ferret-cli-e2e,ayokoding-cli,ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e
+          --projects=ts-env-loader,web-ui,ayokoding-cli,ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e
           --parallel=1

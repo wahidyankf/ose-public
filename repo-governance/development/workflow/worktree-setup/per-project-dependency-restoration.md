@@ -17,7 +17,7 @@ F#/.NET does NOT auto-restore and needs an explicit one-time step in a freshly p
 worktree:
 
 ```bash
-# F#/.NET — run once per affected src and tests project, e.g. apps/ose-be, apps/organiclever-be
+# F#/.NET — run once per affected src and tests project, e.g. libs/fsharp-env-loader
 rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- dotnet restore [project-or-solution]
 ```
 

@@ -1,6 +1,6 @@
 # accessibility — organiclever-www Gherkin Domain
 
-UI-semantic scenarios for the OrganicLever marketing website accessibility domain.
+UI-semantic scenarios for the OrganicLever coming-soon page accessibility domain.
 
 ## Feature Files
 

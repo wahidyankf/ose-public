@@ -54,8 +54,7 @@ For apps with a distinctive brand identity, a dedicated brand token file lives a
 
 ### `organiclever.css`
 
-Warm OKLCH design system for the OrganicLever applications (`organiclever-app-web` and
-`organiclever-www`):
+Warm OKLCH design system for the OrganicLever application (`organiclever-www`):
 
 - **6 semantic hues × 3 tints** — terracotta, honey, sage, teal, sky, plum (base / ink / wash)
 - **Warm neutral scale** — `--warm-0` through `--warm-900` (OKLCH with hue ~80)
@@ -65,7 +64,7 @@ Warm OKLCH design system for the OrganicLever applications (`organiclever-app-we
 - **Dark mode block** — `[data-theme="dark"], .dark { … }` with warm hue lifts
 
 ```css
-/* apps/organiclever-app-web/src/app/globals.css */
+/* apps/organiclever-www/src/app/globals.css */
 @import "@open-sharia-enterprise/web-ui-token/src/tokens.css";
 @import "@open-sharia-enterprise/web-ui-token/src/organiclever.css";
 ```

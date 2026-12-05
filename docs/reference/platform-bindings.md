@@ -167,9 +167,8 @@ must never carry content that diverges from `AGENTS.md`. See the
 
 ### FERRET lifecycle registrations
 
-FERRET (`apps/ferret-cli`) receives harness lifecycle metadata through hand-authored registrations, one per
-supported harness. Each forwards the raw hook payload to `ferret capture-hook` and never reads the result. The
-repository keeps only the OpenCode plugin; the other harnesses register FERRET at user level. The rules
+FERRET (the retired `apps/ferret-cli`; the hook registrations below remain in tree) receives harness lifecycle metadata through hand-authored `source` registrations, one per
+supported harness. Each forwards the raw hook payload to `ferret capture-hook` and never reads the result. The rules
 live in the
 [Harness Compatibility Protocol](../../.agents/skills/harness-compatibility-protocol/SKILL.md). Documentation and
 installed CLIs were verified 2026-09-21 against Claude Code 2.1.278, Codex 0.155.1, and OpenCode 1.18.7.

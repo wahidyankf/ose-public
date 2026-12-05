@@ -167,20 +167,22 @@ must never carry content that diverges from `AGENTS.md`. See the
 
 ### FERRET lifecycle registrations
 
-FERRET (the retired `apps/ferret-cli`; the hook registrations below remain in tree) receives harness lifecycle metadata through hand-authored `source` registrations, one per
-supported harness. Each forwards the raw hook payload to `ferret capture-hook` and never reads the result. The rules
-live in the
-[Harness Compatibility Protocol](../../.agents/skills/harness-compatibility-protocol/SKILL.md). Documentation and
-installed CLIs were verified 2026-09-21 against Claude Code 2.1.278, Codex 0.155.1, and OpenCode 1.18.7.
+FERRET (the retired `apps/ferret-cli`) receives harness lifecycle metadata through hand-authored `source` registrations,
+one per supported harness. Each forwards the raw hook payload to `ferret capture-hook` and never reads the result. Two
+hook files are tracked: `.claude/hooks/ferret-capture.sh`, the wrapper for Claude Code and Codex, and
+`.opencode/plugins/ferret.ts`, the OpenCode plugin. The Claude Code, Codex, and Command Code registrations live in
+user-level settings, which this repository does not track. The rules live in the [Harness Compatibility
+Protocol](../../.agents/skills/harness-compatibility-protocol/SKILL.md). Documentation and installed CLIs were verified
+2026-09-21 against Claude Code 2.1.278, Codex 0.155.1, and OpenCode 1.18.7.
 
 | Harness      | Registration source                                           | Documented lifecycle events available to register                                                             | Trust and timing                                                                                                                                                                                   |
 | ------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude Code  | User level, to `.claude/hooks/ferret-capture.sh`              | SessionStart, SessionEnd, SubagentStart, SubagentStop, PreToolUse, PostToolUse, PostToolUseFailure            | An interactive session holds hooks until the workspace trust dialog is accepted; `claude -p` runs them and kills async hooks still running at teardown; SessionEnd hooks share a 1.5 s budget      |
 | Codex        | User level, to `.claude/hooks/ferret-capture.sh`              | SessionStart, SessionEnd, SubagentStart, SubagentStop, PreToolUse, PostToolUse                                | The project `.codex/` layer must be trusted and each hook's exact hash reviewed in `/hooks`, so editing `hooks.json` re-prompts; SessionEnd defaults to 1 s and takes an explicit larger `timeout` |
 | OpenCode     | `.opencode/plugins/ferret.ts` (auto-loaded, plural directory) | session.created, session.deleted, session.idle, tool.execute.before, tool.execute.after, message.part.updated | No trust step is documented for project plugins; hooks run in sequence with no documented timeout, so the plugin never awaits the child on frequent events and swallows every exception            |
-| Command Code | User level, to `.claude/hooks/ferret-capture.sh`              | SessionStart, PreToolUse, PostToolUse                                                                         | Raw stdin forwarding under the shared wrapper deadline; live registration and leaf discovery still require a probe                                                                                 |
+| Command Code | User level, global settings (target untracked)                | SessionStart, PreToolUse, PostToolUse                                                                         | Raw stdin forwarding under the shared wrapper deadline; live registration and leaf discovery still require a probe                                                                                 |
 
-Capabilities a harness does not expose stay `unknown` rather than inferred. FERRET registers eight Claude Code
+Capabilities a harness does not expose stay `unknown` rather than inferred. FERRET registered eight Claude Code
 events (the tool start, completion, and failure events and a `Skill`-matched `PreToolUse` for skill invocation, which
 names the skill in `tool_input.skill`), six Codex events, and four OpenCode events (session created, tool start, tool
 completion, and a `skill` tool start). Codex `PostToolUse` also fires after a Bash command exits non-zero, so a

@@ -79,10 +79,23 @@ Feature: Cost-of-living and savings calculation
     Then the school-type segmented control offers the Public and Private options
     And the Public option is selected by default
 
+  # The arrow key continues from the control after its results swap: focus stays on the option the reader moved to (P8T-08).
   Scenario: A segmented control moves its selection with the arrow keys
     Given a reader opens the cost-of-living calculator
     When the reader focuses the City center area option and presses the right arrow key
     Then the Rural area option is selected
+    And the Rural area option keeps the keyboard focus
+    When the reader presses the left arrow key
+    Then the City center area option is selected
+
+  # A second arrow key can be pressed while the first results request is still in flight. The form replaces that request, so
+  # the last selection is the one the page shows, and no earlier swap lands after it (P8T-08 follow-up).
+  # Behaviour: AYB-095
+  Scenario: A second arrow key pressed before the results arrive keeps the last selection
+    Given a reader opens the cost-of-living calculator with the results held
+    When the reader focuses the City center area option and presses the right arrow key and then the left arrow key before the results arrive
+    And the held results arrive
+    Then the City center area option is selected
 
   Scenario: The gross salary input is shown on the Savings tab only
     Given a reader opens the cost-of-living calculator on the Cost tab
@@ -104,3 +117,30 @@ Feature: Cost-of-living and savings calculation
   Scenario: Public schooling shows the foreigner note
     Given a reader opens the cost-of-living calculator with one school-age child and public schooling chosen
     Then a note says public schooling is not open to foreign residents everywhere
+
+  # Each tab link keeps every shared input of the page, so switching tab never resets them. Only the city clears, and
+  # only when the reader leaves the cost tab, as the old calculator does (P8T-04, EWT-04).
+  # Behaviour: AYB-080
+  Scenario: Switching tab keeps the shared inputs and clears only the city outside the cost tab
+    Given a reader has chosen a region, a country, a city, a household, a school type, and an area on the cost tab
+    When the reader selects the Savings tab
+    Then the region, country, household, school type, and area stay chosen
+    And the city is cleared
+
+  # The default calculator shows no reset beside the area choice, because the old page shows none there. While the
+  # school type is disabled no option shows as selected; its value still travels with the form (P8T-18, DWT-006 3 and 4).
+  # Behaviour: AYB-093
+  Scenario: The default calculator shows no reset control, and a disabled school type shows no selection
+    Given a reader opens the cost-of-living calculator with no school-age children
+    Then no reset control is shown beside the area choice
+    And no school-type option is shown as selected
+
+  # The Clear control beside the region is the old app's small underlined text button, with no box. A boxed control is
+  # wider than the old text: at tablet width the City field wrapped onto a second row and the page grew 57 px (P8T-18,
+  # design-parity row calculator filters at 768 px). The old page keeps the region, country, and city fields on one row.
+  # Behaviour: AYB-102
+  Scenario: The region clear control is a text button and the geography fields keep one row at tablet width
+    Given a reader has selected a region and a country
+    When the reader views the calculator filters at "768" pixels wide
+    Then the region clear control is a small underlined text button with no box
+    And the region, country, and city fields share one row

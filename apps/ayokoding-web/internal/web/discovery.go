@@ -67,7 +67,12 @@ func (s *Server) sitemapEntries() []sitemapEntry {
 			entries = append(entries, sitemapEntry{Loc: origin + "/" + locale + route, Priority: sitemapSectionPriority})
 		}
 		if s.deps.Paths != nil {
+			// A course landing is listed only in a locale where the course has a published page (the landing answers 404 otherwise).
+			published := s.publishedCourses(locale)
 			for _, course := range s.deps.Paths.Courses() {
+				if !published[course.ID] {
+					continue
+				}
 				entries = append(entries, sitemapEntry{Loc: origin + "/" + locale + "/learn/courses/" + course.ID, Priority: sitemapSectionPriority})
 			}
 			for _, learningPath := range s.deps.Paths.Paths() {

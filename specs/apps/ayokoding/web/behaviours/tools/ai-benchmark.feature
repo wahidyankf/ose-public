@@ -149,3 +149,31 @@ Feature: AI model benchmark comparison
     When the reader opens the Indonesian AI benchmark page without filters
     Then the table shows the model note "Dirilis terbatas di Codex; cek paket Anda."
     And the table does not show the model note "Limited rollout in Codex; check your plan."
+
+  # A filter change swaps the results in place. The control the reader changed keeps the keyboard focus, and the count of
+  # models shown stays in a polite live region after the swap (P8T-08, EWT-08, UWT-007).
+  # Behaviour: AYB-081
+  Scenario: A benchmark filter keeps the keyboard focus and states the count politely after its results swap
+    Given the full benchmark roster is loaded
+    When the reader changes the tier filter with the keyboard
+    Then the tier filter keeps the keyboard focus
+    And the count of models shown is in a polite live region
+
+  # The reset control is a real control only once a filter is set. With no filter it is shown disabled, as the old
+  # button is, and it does nothing (P8T-18, DWT-007 c).
+  # Behaviour: AYB-091
+  Scenario: The reset control looks disabled while no filter is set
+    Given the full benchmark roster is loaded
+    When the reader opens the AI benchmark page without filters
+    Then the reset filters control is shown disabled
+    When the reader chooses the "ultra" tier filter
+    Then the reset filters control is enabled
+
+  # Each tier heading carries a colour dot before its name, and each limited-access chip has a dashed border, as the old
+  # page draws them (P8T-18, DWT-007 d and f).
+  # Behaviour: AYB-092
+  Scenario: Each tier heading shows its colour dot and each limited-access chip is dashed
+    Given the full benchmark roster is loaded
+    When the reader opens the AI benchmark page without filters
+    Then each tier heading shows a colour dot before its tier name
+    And each limited-access chip has a dashed border

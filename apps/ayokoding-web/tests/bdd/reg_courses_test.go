@@ -54,4 +54,12 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a learner opens each of them$`, world.StepLearnerOpensEachDraftPathIndex)
 	ctx.Then(`^each answers 404$`, world.StepEachDraftPathIndexAnswers404)
 	ctx.Then(`^neither appears in the sitemap or the feed$`, world.StepDraftPathIndexesNotInSitemapOrFeed)
+	ctx.Given(`^the course (\S+) is open on its landing page$`, world.StepCourseIsOpenOnItsLandingPage)
+	ctx.When(`^a learner activates "Start course" on the course landing page$`, world.StepLearnerActivatesStartCourse)
+	ctx.Then(`^the page (\S+) opens$`, world.StepStartCourseOpensThePage)
+	ctx.Then(`^that page is not inside a folder that has no index page$`, world.StepPageNotInsideFolderWithoutIndex)
+	ctx.Given(`^a course has no published page in the Indonesian locale$`, world.StepCourseHasNoPublishedPageInIndonesianLocale)
+	ctx.When(`^a reader opens that course in the Indonesian locale$`, world.StepReaderOpensCourseInIndonesianLocale)
+	ctx.Then(`^the reader is shown the localized not-found page$`, world.StepReaderShownLocalizedNotFound)
+	ctx.Then(`^the Indonesian sitemap does not list the course$`, world.StepIndonesianSitemapDoesNotListCourse)
 }

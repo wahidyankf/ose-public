@@ -593,10 +593,16 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 			t.Fatalf("%s status = %d, want 200", target, recorder.Code)
 		}
 	}
+	// The web course has English pages only, so its Indonesian landing is the localized 404 (D48). The catalog still lists it
+	// in both locales, as the Indonesian catalog links every course.
 	for _, locale := range []string{"en", "id"} {
+		wantStatus := http.StatusOK
+		if locale == "id" {
+			wantStatus = http.StatusNotFound
+		}
 		course := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/web")
-		if course.Code != http.StatusOK {
-			t.Fatalf("/%s/learn/courses/web status = %d, want the listed course", locale, course.Code)
+		if course.Code != wantStatus {
+			t.Fatalf("/%s/learn/courses/web status = %d, want %d", locale, course.Code, wantStatus)
 		}
 		catalog := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses")
 		if catalog.Code != http.StatusOK {

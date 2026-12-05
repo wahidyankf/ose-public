@@ -37,11 +37,13 @@ const testDir = defineBddConfig({
 // htmx-fragments.spec.ts moved to the HTTP home's fixture config: it asserts fixture content the real corpus lacks.
 const specFiles = [
   "browser-progress.spec.ts",
+  "design-fidelity.spec.ts",
   "lesson-breadcrumb.spec.ts",
   "lesson-chrome.spec.ts",
   "lesson-sequence.spec.ts",
   "page-height.spec.ts",
   "section-children.spec.ts",
+  "theme-contrast.spec.ts",
   "playwright-owned-server.spec.ts",
 ];
 

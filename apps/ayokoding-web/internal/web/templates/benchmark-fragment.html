@@ -80,11 +80,16 @@
             {{end}}
           </select></label
         >
-        <a class="bench-reset" href="/{{.Locale}}/tools/ai-benchmark" data-filter-reset
+        {{if or $.State.Harness $.State.Tier $.State.Benchmark}}<a
+          class="bench-reset"
+          href="/{{.Locale}}/tools/ai-benchmark"
+          data-filter-reset
           >{{index .T "aiBenchFilterReset"}}</a
-        >
+        >{{else}}<span class="bench-reset" aria-disabled="true" data-filter-reset
+          >{{index .T "aiBenchFilterReset"}}</span
+        >{{end}}
       </div>
-      <p class="bench-count" role="status">{{.ResultCount}}</p>
+      <p class="bench-count" role="status" aria-live="polite">{{.ResultCount}}</p>
     </section>
   </form>
   {{if .Invalid}}
@@ -104,7 +109,9 @@
         aria-labelledby="ai-bench-tier-{{$tier.Tier}}-heading"
         data-tier-section="{{$tier.Tier}}"
       >
-        <h3 id="ai-bench-tier-{{$tier.Tier}}-heading">{{$tier.Label}}</h3>
+        <h3 id="ai-bench-tier-{{$tier.Tier}}-heading">
+          <span class="bench-swatch bench-swatch-{{$tier.Tier}}" aria-hidden="true"></span>{{$tier.Label}}
+        </h3>
         <p>{{$tier.Use}}</p>
         {{if $tier.Rule}}
         <p>{{$tier.Rule}}</p>
@@ -118,7 +125,7 @@
               <span class="bench-name">{{.Name}}</span>
               <span class="bench-vendor">{{.Vendor}}</span>
               {{if .Anchor}}<span class="bench-chip">{{index $.T "aiBenchAnchorBadge"}}</span>{{end}} {{if
-              .Limited}}<span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+              .Limited}}<span class="bench-chip bench-chip-limited">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
             </div>
             <div class="bench-bar-row">
               <div class="bench-bar" aria-hidden="true">
@@ -145,7 +152,7 @@
           {{range .Unranked.Items}}
           <li data-model="{{.ID}}">
             <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
-            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-chip bench-chip-limited">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
             <span class="bench-muted">{{.Scores}}</span>
           </li>
           {{end}}
@@ -161,7 +168,7 @@
           {{range .NoConsensus.Items}}
           <li data-model="{{.ID}}">
             <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
-            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-chip bench-chip-limited">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
             <span class="bench-muted">{{.Scores}}</span>
           </li>
           {{end}}
@@ -177,7 +184,7 @@
           {{range .Insufficient.Items}}
           <li data-model="{{.ID}}">
             <span class="bench-name">{{.Name}}</span> <span class="bench-vendor">{{.Vendor}}</span>{{if .Limited}}
-            <span class="bench-chip">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
+            <span class="bench-chip bench-chip-limited">{{index $.T "aiBenchLimitedAccess"}}</span>{{end}}
             <span class="bench-muted">{{.Scores}}</span>
           </li>
           {{end}}
@@ -211,7 +218,7 @@
             {{range .Table}}
             <tr data-model="{{.ID}}" data-tier="{{.Tier}}">
               <th scope="row" class="bench-model">
-                <span class="bench-name">{{.Name}}</span> {{if .Limited}}<span class="bench-chip"
+                <span class="bench-name">{{.Name}}</span> {{if .Limited}}<span class="bench-chip bench-chip-limited"
                   >{{index $.T "aiBenchLimitedAccess"}}</span
                 >{{end}}
                 <div class="bench-muted">{{.Vendor}}</div>

@@ -31,7 +31,7 @@ var templates embed.FS
 // serves them because go:embed paths must stay inside the source directory;
 // the plan's app-root assets tree keeps the TypeScript authoring sources.
 //
-//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/dist/last-updated.js assets/dist/mobile-nav-width.js assets/dist/search-dialog.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
+//go:embed assets/vendor/htmx.min.js assets/dist/progress.js assets/dist/copy.js assets/dist/last-updated.js assets/dist/mobile-nav-width.js assets/dist/search-dialog.js assets/dist/swap-focus.js assets/dist/shell.js assets/favicon.svg assets/css/site.css assets/vendor/mermaid/mermaid.min.js assets/vendor/katex/katex.min.js assets/vendor/katex/katex.min.css assets/vendor/katex/fonts/*.woff2
 var staticAssets embed.FS
 
 // staticFiles allowlists the servable scripts and styles by request name
@@ -43,6 +43,8 @@ var staticFiles = map[string]string{
 	"last-updated.js":     "assets/dist/last-updated.js",
 	"mobile-nav-width.js": "assets/dist/mobile-nav-width.js",
 	"search-dialog.js":    "assets/dist/search-dialog.js",
+	"swap-focus.js":       "assets/dist/swap-focus.js",
+	"shell.js":            "assets/dist/shell.js",
 	"site.css":            "assets/css/site.css",
 }
 
@@ -368,6 +370,7 @@ func (s *Server) handleLearnHome(writer http.ResponseWriter, request *http.Reque
 		"Description":       description,
 		"Arcs":              s.learnArcs(locale),
 		"Skills":            s.learnSkills(locale),
+		"Continue":          s.continueCatalogFor(locale),
 		"CatalogCourses":    len(courses),
 		"CatalogCategories": len(categories),
 	})
@@ -418,11 +421,12 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	canonical := "/" + locale + "/" + target
 	if node.IsSection {
 		page := s.baseShell(locale, node.Title, node.Description, canonical)
+		bodyHTML := s.deps.Content.DisplayHTML(node)
 		data := map[string]any{
 			"Shell":    page,
 			"Title":    node.Title,
-			"BodyHTML": template.HTML(node.BodyHTML), // sanitized by the page pipeline
-			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), node.BodyHTML),
+			"BodyHTML": template.HTML(bodyHTML), // sanitized by the page pipeline
+			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), bodyHTML),
 			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
 			"Crumbs":   breadcrumbTrail(locale, node.Path),
 		}
@@ -442,7 +446,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Shell":       page,
 		"Page":        node,
 		"Kind":        node.Kind,
-		"BodyHTML":    template.HTML(node.BodyHTML), // sanitized by the page pipeline
+		"BodyHTML":    template.HTML(s.deps.Content.DisplayHTML(node)), // sanitized by the page pipeline
 		"PathID":      pathID,
 		"PathActive":  pathActive,
 		"TOC":         node.TOC,
@@ -456,6 +460,8 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 		"Crumbs":      crumbs,
 	}
 	data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
+	// Only a course lesson shows the course progress card, the context bar, and the mark-complete controls.
+	data["CourseLesson"] = isCourseLesson(node)
 	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
 }
@@ -470,7 +476,7 @@ type pageLink struct {
 // which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
 // neighbours among the non-section pages of its own level, as the old app's computePrevNext does, and a section has none.
 func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
-	if page.Course == "" {
+	if !isCourseLesson(page) {
 		return s.levelNeighbors(locale, page)
 	}
 	sequence := s.lessonSequence(locale, page.Course)
@@ -524,8 +530,8 @@ func levelParent(path string) string {
 }
 
 // lessonSequence walks a course depth first, the order the course navigation uses: siblings at each level sort by
-// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page
-// (learning/overview, else the first page of learning, else the top-level overview) and is empty when none exists.
+// weight then slug, sections recurse, and pages list in that order. The sequence starts at the course's start page, the
+// page the Start course link opens (courseStartPath), and is empty when none exists.
 func (s *Server) lessonSequence(locale, course string) []content.Page {
 	root := "learn/courses/" + course
 	walk := []content.Page{}
@@ -548,17 +554,33 @@ func (s *Server) lessonSequence(locale, course string) []content.Page {
 	}
 	visit(root)
 
-	start := indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/learning/overview" })
-	if start == -1 {
-		start = indexOfPage(walk, func(page content.Page) bool { return strings.HasPrefix(page.Path, root+"/learning/") })
-	}
-	if start == -1 {
-		start = indexOfPage(walk, func(page content.Page) bool { return page.Path == root+"/overview" })
-	}
+	startPath := s.courseStartPath(locale, course)
+	start := indexOfPage(walk, func(page content.Page) bool { return startPath != "" && page.Path == startPath })
 	if start == -1 {
 		return nil
 	}
 	return walk[start:]
+}
+
+// pageKeysOf is the space-separated page-key list a course hook carries: each page's progress slug, in sequence order.
+// The browser stores a completed page as "course/key", so the list is what a surface counts the reader's record against.
+func pageKeysOf(sequence []content.Page) string {
+	keys := make([]string, 0, len(sequence))
+	for _, page := range sequence {
+		keys = append(keys, page.Slug)
+	}
+	return strings.Join(keys, " ")
+}
+
+// pagePathsOf is the route-path list of a sequence, in the same order as pageKeysOf. The contents hook carries it so the
+// browser matches each listed page's contents link by its route: the track overview's key is its track slug, while its
+// route is learning/overview.
+func pagePathsOf(sequence []content.Page) string {
+	paths := make([]string, 0, len(sequence))
+	for _, page := range sequence {
+		paths = append(paths, page.Path)
+	}
+	return strings.Join(paths, " ")
 }
 
 func indexOfPage(pages []content.Page, match func(content.Page) bool) int {
@@ -585,13 +607,14 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 	course, ok := s.deps.Paths.Course(courseID)
-	if !ok {
+	// A course with no published page in the locale has no landing there: the locale answers its localized not-found page.
+	if !ok || !s.publishedCourses(locale)[courseID] {
 		s.notFound(writer, request, locale)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && s.deps.Paths.PathContains(pathID, courseID)
-	// The landing counts and starts the lesson sequence the old app uses: the learning pages from its start page.
+	// The landing counts the lesson sequence the old app uses, from the start page the Start course link opens.
 	lessons := s.lessonSequence(locale, courseID)
 	countPattern := "{done} of {total} pages done"
 	if locale == "id" {
@@ -611,12 +634,14 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Lessons":       lessons,
 		"PathID":        pathID,
 		"PathActive":    pathActive,
-		"Header":        s.courseHeaderFor(locale, course, lessons, pathID, pathActive),
+		"Header":        s.courseHeaderFor(locale, course, s.courseStartPath(locale, courseID), pathID, pathActive),
 		"Sidebar":       sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
 		"Crumbs":        breadcrumbTrail(locale, "learn/courses/"+courseID),
-		"Body":          template.HTML(node.BodyHTML),
+		"Body":          template.HTML(s.deps.Content.DisplayHTML(node)),
 	}
 	data["CountLabel"] = progressCountLabel(countPattern, len(lessons))
+	data["Keys"] = pageKeysOf(lessons)
+	data["Paths"] = pagePathsOf(lessons)
 	data["StatusLabels"] = courseStatusLabelsFor(locale)
 	data["SavedLabel"] = localisedLabel(locale, "Saved in this browser", "Tersimpan di browser ini")
 	if !node.Date.IsZero() {
@@ -715,7 +740,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		body := template.HTML("") // sanitized by the page pipeline
 		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+id)
 		if found {
-			body = template.HTML(node.BodyHTML) // sanitized by the page pipeline
+			body = template.HTML(s.deps.Content.DisplayHTML(node)) // sanitized by the page pipeline
 		} else {
 			node = content.Page{Path: "learn/paths/" + id, Slug: id[strings.LastIndex(id, "/")+1:]}
 		}

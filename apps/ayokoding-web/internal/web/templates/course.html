@@ -8,7 +8,7 @@
     <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <article class="article-body">
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Course.Title}}</h1>
@@ -27,11 +27,18 @@
                   >Outline: planned material, not a completed collection.</span
                 >{{end}}
               </div>
+              <span
+                hidden
+                data-progress-visit
+                data-course="{{.Course.ID}}"
+                data-path="{{if .PathActive}}{{.PathID}}{{end}}"
+              ></span>
               <section
                 class="course-progress"
                 data-course-progress
                 data-course="{{.Course.ID}}"
-                data-lessons="{{range .Lessons}}{{.Slug}} {{end}}"
+                data-lessons="{{.Keys}}"
+                data-lesson-paths="{{.Paths}}"
                 data-completed-label="{{$done}}"
                 data-total="{{len .Lessons}}"
                 data-count-pattern="{{.CountPattern}}"
@@ -50,9 +57,22 @@
                 <p class="course-progress-saved" data-course-saved hidden>{{.SavedLabel}}</p>
               </section>
               {{if .Header.StartHref}}
-              <div class="course-start">
+              <div
+                class="course-start"
+                data-progress-control="course-primary"
+                data-course-start
+                data-course="{{.Course.ID}}"
+                data-path="{{if .PathActive}}{{.PathID}}{{end}}"
+                data-continue-label="{{if eq .Shell.Lang `id`}}Lanjutkan kursus{{else}}Continue course{{end}}"
+                data-review-label="{{if eq .Shell.Lang `id`}}Ulas kursus{{else}}Review course{{end}}"
+              >
                 <a class="course-start-link" href="{{.Header.StartHref}}">{{.Header.StartLabel}}</a>
               </div>
+              <ol hidden data-course-pages>
+                {{range .Lessons}}
+                <li data-key="{{.Slug}}" data-href="/{{$.Shell.Lang}}/{{.Path}}">{{.Title}}</li>
+                {{end}}
+              </ol>
               {{end}} {{if .Prerequisites}}
               <section data-prerequisites>
                 <h2>Prerequisites</h2>

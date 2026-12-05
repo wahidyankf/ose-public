@@ -81,6 +81,8 @@ type World struct {
 	realCorpus bool
 	// real holds the witnesses the P7-FE real-corpus scenarios found by rule.
 	real realCorpusState
+	// courseStart is the Start course journey: the Start target the scenario followed.
+	courseStart courseStartState
 	// exitCode and exitStderr keep a refused launch for its Then step.
 	exitCode   int
 	exitStderr string

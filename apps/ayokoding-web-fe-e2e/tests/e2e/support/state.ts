@@ -33,11 +33,13 @@ export type ScenarioState = {
   draftRoutes?: string[];
   draftVisits?: { route: string; status: number }[];
   progressLesson?: { route: string; key: string };
+  courseSequence?: { key: string; href: string; title: string }[];
   searchResultTitle?: string;
   otherUrl?: string;
   dialogMessage?: string;
   pathId?: string;
   courseId?: string;
+  startTarget?: string;
   journey?: string;
   mode?: string;
   envPort?: string;

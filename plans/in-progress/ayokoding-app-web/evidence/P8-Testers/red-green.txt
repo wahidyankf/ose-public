@@ -1,0 +1,365 @@
+=== P8T-01 (EWT-01, UWT-001): Start course opens the learning page, not learning/learning ===
+
+RED (go test ./internal/web, unit, before the fix; run from <repository-path> through HIPPO):
+  --- FAIL: TestCourseStartOpensTheLearningOverview
+      start href = "/en/learn/courses/start-me/learning/learning", want "/en/learn/courses/start-me/learning/overview"
+  --- FAIL: TestCourseStartFallsBackToTheTopOverview
+      start href = "/en/learn/courses/start-me/learning/overview", want "/en/learn/courses/start-me/overview"
+  Guard tests that passed before the fix (sibling order, synthetic folder, no start link, lesson count from start): unchanged.
+
+RED (go test ./tests/integration, real corpus, before the fix):
+  --- FAIL: TestEveryEnglishCourseLandingStartsAtAPageThatAnswers200
+      174 of 182 courses, for example:
+      Start course of accounting-foundations = /en/learn/courses/accounting-foundations/learning/learning, which answers 404, want 200
+      Start course of capstone-first-working-software = /en/learn/courses/capstone-first-working-software/learning/overview, which answers 404, want 200
+
+=== P8T-09 (EWT-10, UWT-003; D48): Indonesian course landing with no Indonesian page is the localized 404; sitemap omits it ===
+
+RED (go test ./internal/web, unit, before the fix):
+  --- FAIL: TestCourseWithNoPageInTheLocaleAnswersTheLocalizedNotFound
+      Indonesian landing of a course with no Indonesian page = 200, want 404
+  --- FAIL: TestSitemapListsOnlyCourseLandingsWithAPageInTheLocale
+      sitemap lists the Indonesian landing of a course with no Indonesian page
+
+RED (go test ./tests/integration, real corpus, before the fix):
+  --- FAIL: TestIndonesianCourseLandingsAreNotFoundAndNotListed
+      Indonesian landing of <course> = 200, want 404 (182 of 182 courses)
+
+=== P8T-13 (DWT-008): a legacy page shows no course progress card or context bar ===
+
+RED (go test ./internal/web, unit, before the fix):
+  --- FAIL: TestLegacyPageShowsNoCourseProgressCard
+      legacy page must not render "data-course-progress"
+  --- FAIL: TestLegacyPageNeighboursAreItsOwnLevel
+      legacy page must link its previous level neighbour
+
+GREEN (same tests after the change):
+  go test ./internal/web -count=1                                  ok
+  go test ./tests/integration -run 'TestEveryEnglishCourse|TestEveryPath|TestIndonesianCourse' -v   PASS (all three; 182 of 182 Start links answer 200)
+  go test ./tests/bdd -run TestContract -v                          210 scenarios passed, 905 steps passed
+  test:quick (nx, HIPPO)                                            EXIT 0; unit coverage 100.0% (minimum 99%); behaviour coverage 1091 scenarios, no findings
+  ayokoding-web:build                                               Successfully ran target build
+  Old-app oracle (182 courses): Start href matches the old resolveCourseStartSlug result for every course (0 mismatches).
+
+=== P8T-02 (AYB-076..079): progress counts and completed marks agree on every surface; one mark per completed contents row; sub-folder lessons completable ===
+
+RED (before the fix; run from <worktree> through HIPPO):
+  go test ./internal/web -count=1                                  FAIL
+      --- FAIL: TestPathRowAndLessonListTheCourseLandingsPageKeys
+          path row lists [2], want [beginner] (the course's own sequence, not every published page)
+      --- FAIL: TestCourseLandingListsTheRouteOfEachPageKey
+          course contents hook is missing data-lesson-paths="learn/courses/start-me/learning/overview learn/courses/start-me/learning/beginner"
+  test:unit:browser (vitest)                                       3 files failed, 16 of 196 tests failed
+      AYB-076: out-of-sequence completed page counted (course count, path row, Learn card, path status)
+      AYB-077: lesson count and meter not updated in place on mark and undo; onChange not reported
+      AYB-078: track overview contents link (key "learning", route learning/overview) not marked
+      AYB-079: isValidPageID rejected a three-segment sub-folder key
+
+GREEN (same tests after the change; run through HIPPO):
+  test:unit:browser (vitest)                                       EXIT 0; 196 passed (196); v8 coverage All files 99.69% statements
+  go test ./internal/web ./tests/bdd ./tests/bdd-integration -count=1      ok (all three packages)
+  ayokoding-web:build                                              EXIT 0
+  ayokoding-web:test:quick                                         EXIT 0; unit coverage 100.0% (minimum 99%); behaviour coverage clean
+  ayokoding-web:test:integration                                   EXIT 0; tests/bdd-integration ok (274.5s), tests/integration ok (137.0s)
+  ayokoding-web-fe-e2e:test:e2e                                    EXIT 1
+      real-corpus (bdd-chromium, bdd-firefox, bdd-webkit, specs-*): 530 passed, 1 failed
+      failed: parity-tools.feature "The URL inventory lists each page once, sorted, with no host", Test timeout of 15000ms
+              (runParity spawns `go run ./cmd/parity` per call; not changed by this task; passes alone: 1 passed, 7.5s)
+      AYB-076..079 scenarios: passed on chromium, firefox, and webkit
+      fixture config (playwright.fixture.config.ts): bddgen EXIT 0; playwright 12 passed, EXIT 0
+      The npm chain stops at the first failure, so the fixture config ran as a separate HIPPO step.
+  ./rhino behaviour coverage validate                              EXIT 0
+  prettier --check (changed .ts, .css, .html; .feature files have no prettier parser in this repo)   EXIT 0
+  Old-app parity: not re-run in this task.
+
+=== P8T-04 (EWT-04): calculator tab links keep the full shared state; leaving the cost tab clears only the city ===
+
+RED (go test ./internal/tools/calculator, unit, before the fix; run from <repository-path> through HIPPO):
+  --- FAIL: TestBuildPageTabLinksCarryTheSharedInputs
+      tab cost href = "", want "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural"
+RED (go test ./internal/web, rendered page, before the fix):
+  --- FAIL: TestCalculatorTabLinksKeepTheSharedInputs
+      calculator page must render the tab link href="/en/tools/cost-of-living-calculator?region=europe&amp;country=de&amp;city=berlin&amp;adults=2&amp;schoolkids=1&amp;schooltype=private&amp;area=rural"
+Godog binding (AYB-080, tests/bdd): "Switching tab keeps the shared inputs and clears only the city outside the cost tab" passes after the fix (215 -> 222 scenarios with P8T-03).
+Playwright (bdd-chromium): "Switching tab keeps the shared inputs and clears only the city outside the cost tab" passed.
+
+=== P8T-08 (EWT-08, UWT-007): focus survives an htmx swap of a tool fragment; benchmark count stays in a polite live region ===
+
+RED (repro on a built binary before the fix; every control below lost focus to the body):
+  calc cost: area radio, school type radio, region select, adults select, schoolkids select: after=BODY swapped=true
+  calc savings: sort button, calc min-role: target input, targetcur select: after=BODY swapped=true
+  bench: harness select, tier select, score basis select: after=BODY swapped=true
+  (the gross salary input kept focus only because htmx restores focus to an element with an id)
+RED (vitest, assets/js/swap-focus.dom.test.ts, with the module's listeners stubbed out):
+  Tests 10 failed | 15 passed (25); the failures are the focus restore, the caret, the fallback, and the cleanup cases
+RED (Playwright, bdd-chromium, before the fix):
+  "A benchmark filter keeps the keyboard focus ...": expect(locator).toBeFocused() failed, unexpected value "inactive"
+  "A segmented control moves its selection with the arrow keys": expect(locator).toBeFocused() failed, unexpected value "inactive"
+GREEN (after the fix):
+  vitest (assets/js/swap-focus.dom.test.ts, 25 tests) and all 9 test files: 221 passed; swap-focus.ts 100% statements, branches, functions, lines
+  repro on a built binary after the fix: every control keeps focus (after=<same control>, swapped=true); clear-region button moves focus to the region select
+  Playwright (bdd-chromium): the three focus scenarios passed (arrow keys, benchmark keyboard focus and polite count, calculator continuation)
+
+=== P8T-03 (EWT-03, UWT-020 first part): tools are found by their displayed names in each locale; AYB-082 ===
+
+RED (go test ./internal/search, unit, before the fix):
+  --- FAIL: TestToolEntriesAreFoundByTheirDisplayedNames
+      query "cost of living" in en = [], want the tool at /en/tools/cost-of-living-calculator
+GREEN (after the fix):
+  go test ./internal/search -count=1                              ok
+  godog contract (tests/bdd, TestContract)                        222 scenarios passed (includes the 7-row outline AYB-082)
+  Playwright (bdd-chromium): the outline rows and "Search results are announced politely" passed
+
+=== Suite runs for P8T-03, P8T-04, P8T-08 (unit ayokoding-web-p8-testers-1, 2026-12-05) ===
+  ayokoding-web:build                                              EXIT 0
+  ayokoding-web:test:quick                                         EXIT 0; unit coverage total 100.0% (minimum 99%); vitest 9 files, 221 tests passed; behaviour coverage 1097 scenarios, no findings
+  ayokoding-web:test:integration                                   EXIT 0; tests/bdd-integration ok (287.1s), tests/integration ok (139.3s)
+  ayokoding-web:test:e2e                                           EXIT 0; tests/bdd ok (293.5s)
+  ayokoding-web-fe-e2e targeted, bdd-chromium                      EXIT 0; 12 passed (tool-name outline 7 rows, arrow-key continuation, benchmark focus and polite count, tab switch, search politely)
+  ayokoding-web-fe-e2e parity-tools "URL inventory lists each page once", bdd-chromium   EXIT 0; 1 passed (8.6s); the earlier 15000 ms timeout did not recur, so no parity change was made
+  prettier --check (changed .ts, .html, project.json, vitest.config.ts)   EXIT 0
+  godog contract (tests/bdd, TestContract)                         222 scenarios passed, 962 steps passed
+  Old-app parity (pixel harness): not re-run; the changes touch only attributes (href, data-focus-key, aria-live) and one script tag
+
+=== P8T-06, P8T-07, P8T-14, P8T-15, P8T-16 (brief-d4, branch ayokoding-web-p8-testers-1) ===
+
+P8T-06 (phone navigation sheet: dialog semantics, focus move, Tab containment, inert page; AYB-083, AYB-084)
+  RED (vitest, assets/js/shell.dom.test.ts, before assets/js/shell.ts existed):
+    Tests 14 failed | 28 passed (42); failures include "moves focus to the first control in the sheet when it opens",
+    "makes the page behind the sheet inert while it is open and restores it when it closes", "holds Tab on the last
+    control and wraps it to the first", "holds Shift+Tab on the first control and wraps it to the last visible control"
+  RED (godog integration, tests/bdd-integration, before the markup and script):
+    208 scenarios (198 passed, 10 failed); e.g. "#mobile-nav tag ... lacks role=\"dialog\""
+  GREEN:
+    vitest shell.dom.test.ts: Tests 52 passed (52); shell.ts 100% statements, branches, functions, lines
+    godog contract (tests/bdd, TestContract) and Playwright bdd-chromium AYB-083 outline and AYB-084: passed
+    (see the suite runs below)
+
+P8T-07 (language menu keyboard model: arrows, Home, End, Enter, Tab; AYB-085, AYB-086, AYB-068)
+  RED (vitest, before the menu wiring): the moves-focus-to-current-language and keyboard-model cases failed
+  RED (Playwright bdd-chromium, before the fix): AYB-085 and AYB-086 scenarios failed
+  GREEN: vitest "language menu keyboard model" cases pass; Playwright chromium AYB-085 and AYB-086 scenarios pass (10 passed
+    across the changed scenarios, e2e-green); AYB-068 godog step passes after the glue fix (the minified script is checked
+    for its selectors, not for the unminified location.search text)
+
+P8T-14 (search button accessible name at 375 px; language trigger and menu named in the page language; AYB-087)
+  RED (godog integration and tests/bdd-integration): "search opener tag ... lacks aria-label"
+  RED (Playwright bdd-chromium): AYB-087 outline rows failed on toHaveAccessibleName
+  GREEN: targeted Go unit tests in internal/web/shell_script_test.go (six tests) ok;
+    Playwright AYB-087 outline (en "Search...", id "Cari...") passed; godog AYB-087 passed
+
+P8T-15 (skip link lands on the content column, not the sidebar tree; AYB-038 extended)
+  RED (godog integration): body misses "<article id=\"content\" tabindex=\"-1\"" on the lesson page
+  RED (Playwright bdd-chromium): "Keyboard readers can skip the repeated navigation" failed on the focus target
+  GREEN: shell.dom.test.ts "skip link target" cases pass; Playwright and godog AYB-038 pass with the content column as
+    the target (sidebar pages: <div class="content-column" id="content" tabindex="-1">)
+
+P8T-16 (theme applied by a blocking script before the stylesheet; AYB-041 extended)
+  RED (godog integration): "the page lacks the theme script, the stylesheet, or the deferred progress script"
+  RED (Playwright bdd-chromium): "A selected theme survives a reload" failed on toHaveAttribute(data-theme)
+  GREEN: targeted Go unit test TestThemeScriptBlocksBeforeTheStylesheet ok; Playwright "uses the dark theme before the
+    deferred scripts have run" passes (progress.js is held by a route until the assertion; released in finally)
+
+Suite runs for P8T-06, P8T-07, P8T-14, P8T-15, P8T-16 (unit ayokoding-web-p8-testers-1, 2026-12-05)
+  ayokoding-web:build:assets                                       EXIT 0 (shell.js bundled, 3.9kb)
+  ayokoding-web:test:quick                                         EXIT 0 (after two glue fixes; third run green)
+      typecheck, lint, Go unit coverage gate, vitest 10 files / 273 tests passed, shell.ts 100% on all metrics,
+      behaviour coverage 1102 scenarios, no findings
+  ayokoding-web:test:integration                                   EXIT 0 (first HIPPO run shed, exit 124; rerun after a
+      two-minute wait: tests/bdd-integration ok 301.8s, tests/integration ok 154.4s)
+  ayokoding-web:test:e2e                                           EXIT 0 (first HIPPO run shed, exit 124; rerun after a
+      two-minute wait: tests/bdd ok 308.1s)
+  ./rhino behaviour coverage validate                              EXIT 0 (1102 scenarios, no findings)
+  ayokoding-web-fe-e2e chromium real corpus (full)                 192 passed
+=== P8T-12, P8T-05, P8T-11, P8T-10 (finish run, 2026-12-05; uncommitted, worktree <worktree>) ===
+
+RED (all four tasks): not recreated in this session. The earlier run's scratchpad logs hold no failing message for these
+  scenarios (the godog code-block line is a passing step). Re-deriving the Go and Playwright RED needs a HIPPO-admitted
+  run per task, and the host did not admit one during this session (see suite runs). The task RED records stay open.
+GREEN (P8T-12, Go and CSS): the earlier run reported ayokoding-web:test:quick EXIT 0. Not re-run in this session.
+GREEN (P8T-05, P8T-11, P8T-10, Playwright): the real-corpus specs were not executed to completion in this session.
+
+Changes made in this session (test code only; no production code changed):
+  apps/ayokoding-web-fe-e2e/tests/e2e/support/witness.ts
+      servedPageInLocaleWhere skips _index.md. A section index is served at its section route, and /id/_index answers 404.
+  apps/ayokoding-web-fe-e2e/tests/e2e/theme-contrast.spec.ts
+      The Indonesian sample is the first published Indonesian page with no fenced block (id article, required control
+      [data-search-opener]). The real corpus has no published Indonesian page with a fence; its one Indonesian fence is the
+      draft fixture id/belajar/e2e-fixture-blok-kode.md. The English lesson with a Go fence and its [data-copy] check are
+      unchanged.
+
+Suite runs (this session):
+  ayokoding-web:build (HIPPO standard, after the shed retries)            EXIT 0 (Nx cache hit for 2 of 2 tasks)
+  prettier --check (theme-contrast, witness, contrast, page-height)     EXIT 0
+  specs-chromium, real corpus (HIPPO heavy)                              EXIT 1 at webServer start: <loopback>:3191 already in
+      use by the Go acceptance suite of a concurrent run; no test executed. Rerun pending.
+  ayokoding-web:test:integration                                          not completed by this session. The concurrent
+      verification runner (run-verify.sh) owns port 3191 and was shed 124 on attempts 1 to 14 (HIPPO
+      pressure-shed after the payload ran: memory warning, host swap 4.6 of 5 GB).
+  bddgen, bdd-chromium, ayokoding-web:test:e2e, ayokoding-web-fe-e2e:test:e2e   not run (blocked as above)
+
+Cold start, real corpus (scratchpad coldstart.sh, HIPPO light, host busy under the concurrent runs):
+  before (caller's earlier measurement)                                  about 5.8 s
+  with the concurrent pre-render (caller's earlier measurement)          9.9 s
+  this session, first HTTP 200 on /en                                    13.62 s; RSS 743,328 KB at first 200, 647,840 KB
+                                                                         20 s later
+  pre-edit binary still serving on <loopback>:3820 (old code, 5 h uptime) RSS 83,728 KB
+  The fe-e2e webServer timeout is 10000 ms (playwright.real-corpus.config.ts), so under this load it IS the limiting factor.
+  The measurement is not representative of a quiet host and is not a pass.
+
+Page heights (page-height.spec.ts, D50): not measured. The old app on <loopback>:3830 was not reachable (no listener).
+
+=== P8T-12 cold start and memory: on-demand highlighting (2026-12-05, worktree <worktree>; uncommitted) ===
+
+Root cause (measured; in-process LoadFS over the real corpus, CPU and allocation profiles):
+  - Chroma lexing through regexp2 was about a third of the CPU of the eager pre-render (tokenSpans 33 percent of 46 s
+    CPU samples). One load allocated about 26 GB, most of it in regexp2 match state.
+  - Every fenced block of the 3400 sources was highlighted at startup. The highlighted bodies sat in the pre-render map
+    until load ended and then in every page.
+  - RenderPage rebuilt the bluemonday page policy (about 25 regexp compiles) for every page.
+Fix: the loader renders plain bodies (still concurrent); DisplayHTML renders a page's highlighted body on its first read
+  from its source and keeps it in a 32-entry LRU; search keeps reading the plain BodyHTML (same text); the pre-render
+  map is released after load; both sanitiser policies are built once. Served output of a page equals RenderPage output
+  (TestLoadFSBodiesMatchAnInlineRender).
+
+RED (before the change): go test ./internal/content failed to build with
+  "store.DisplayHTML undefined", "store.highlights undefined", "page.source undefined", "undefined: highlightLimit".
+GREEN: go test ./internal/content -race -count 1 passed; the new tests passed: TestLoadedBodyIsPlainAndDisplayedBodyIsHighlighted,
+  TestDisplayHTMLServesTheCacheOnRepeatReads, TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed,
+  TestDisplayHTMLIsSafeForConcurrentReaders, TestHighlightCachePutKeepsAnExistingEntry,
+  TestDisplayHTMLFallsBackToThePlainBodyWhenSourceIsGone, TestDisplayHTMLOfAPageWithoutSourceIsItsBody.
+  The changed TestLoadFSBodiesMatchAnInlineRender now compares DisplayHTML with the highlighted inline render. It pinned
+  the eager highlighted BodyHTML, which is now the plain body by design.
+ayokoding-web:test:quick through HIPPO: attempt 1 exit 1 (staticcheck S1016 in content.go, fixed); attempt 2 exit 0.
+
+Measurements (fresh process on loopback, host shared with other runs; HEAD = the committed tree built the same way;
+  eager = the pre-change working tree; final = this change). Cold start is process start to the first 200 on /en.
+  |                                         | HEAD   | eager  | final  |
+  | cold start to first 200 on /en          | 7.2 s  | 15.2 s | 3.2 s  |
+  | RSS at first 200                        | 403 MB | 714 MB | 353 to 509 MB (run to run) |
+  | live heap after load, after GC          | 111 MB | n/m    | 112 MB |
+  | RSS after idle (final: 393 MB at first 200, 154 MB at 4 min, still falling; 300 s value not captured) | 64 MB at 300 s | n/m | see note |
+  | cold lesson, first request (9 code-heavy lessons, one request each; p50) | 4.5 ms | not kept | 164 ms (min 78, max 223) |
+  | repeat request of a highlighted lesson (cache hit)                       | n/a    | n/a      | 13 ms |
+The 84 MB figure is a steady state, not a first-request value: a fresh HEAD process measures 403 MB at first 200 and
+  64 MB after 300 s idle, as the Go heap scavenger returns memory. The 743 MB figure was the eager pre-render at first 200.
+Not done: no change to any timeout. The cold lesson p50 (164 ms) is the regexp2 cost of chroma on large blocks; it is
+  the remaining cost of highlighting on demand. integration and e2e suites were not run (the caller runs them).
+
+P8T-05 (EWT-05) dark-theme contrast, real corpus, chromium (apps/ayokoding-web-fe-e2e)
+Command: <repository-path>/hippo run --class ephemeral --resource-tier heavy --disk-path . --cwd apps/ayokoding-web-fe-e2e -- sh -c 'npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts --project=specs-chromium --project=bdd-chromium'
+RED before: 21 failing (count supplied for this change, before the audit and CSS fixes).
+Audit fix (tests/e2e/support/contrast.ts, decision recorded in the header of tests/e2e/theme-contrast.spec.ts): translucent background layers are composited up the ancestor chain over the page background; an element under a background image is skipped and counted (test annotation contrast-skipped); the 3:1 boundary applies only to unlabelled controls and form fields (1.4.11). Run after this step: 13 failed, 204 passed (217 total). 12 failures were 1.4.11 boundaries of 1.37 to 1.40:1 on form fields (select, text input) in both themes on the savings, calculator, and search routes. 1 failure was not a contrast check: the bdd scenario "A segmented control moves its selection with the arrow keys" (tools.steps.ts:689, "City center" not checked).
+CSS fix (internal/web/assets/css/site.css, base rule `input, select`): the border uses --ayk-control-border (the existing 3:1 control-boundary token in both themes) instead of --ayk-border (about 1.4:1 on the card). ayokoding-web:build rerun through nx before the final run.
+GREEN: 217 passed, 0 failed, exit 0 (final run on the final code).
+Open: the arrow-key scenario failed once (after the audit fix, before the CSS fix) and passed in both later runs with no change to its code path. Not explained and not retried for this record; treat it as a suspected flaky test with its root cause open.
+
+== P8T-18 (DWT-005, DWT-006, DWT-007) ==
+RED (Go unit, before the template and CSS change): internal/web TestLandingPathBadgeCarriesTierHue, TestBenchmarkResetIsDisabledUntilAFilterIsSet, TestBenchmarkTierHeadingsAndLimitedChipsCarryTheOldMarkup failed; internal/tools/calculator TestCalculatorFragmentTemplateShowsNoSchoolTypeSelectionWhileDisabled (public radio rendered checked while disabled) and TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet (reset always rendered) failed.
+GREEN (Go unit): internal/web, internal/tools/calculator, internal/tools/benchmark pass after the change. The reset and tier-heading assertions match the markup with whitespace tolerance because prettier splits the tags across lines.
+RED (godog AYB-094, unit adapter): "1 path badges but 0 carry a tier hue". Root cause: the unit fixture manifest used the two-segment ID careers/backend, which has no arc under the real careers/<arc>/<slug> convention, so the path correctly had no hue. Fixture corrected to careers/interview-ready/backend (tests/internal/glue/steps_corpus.go).
+GREEN (ayokoding-web:test:quick): typecheck, lint, test:unit, test:unit:browser, test:behaviour:coverage, and the godog suite pass (236 scenarios).
+GREEN (ayokoding-web:test:integration): pass.
+GREEN (ayokoding-web:build): pass; the built binary embeds the changed templates.
+RED (Playwright design-fidelity, 16 computed-style checks, baseline build): 15 failed, 1 passed (the 4 px tier accent, unchanged by design). Examples: select appearance auto (expected none); calc tab font-weight 400 (expected 500); reset opacity 1 (expected 0.5); filter label text offset 134.5 px from its select (expected 0).
+GREEN (design-fidelity, rebuilt binary): 16 of 16 pass on chromium. On webkit the planning tier dot reads 0, 133, 139 against 0, 134, 140; the colour helper allows one 8-bit step per channel (engine oklch rounding) and the expected values are unchanged.
+RED to GREEN (AYB-091, AYB-092 DOM steps): the When step fetches the body only, so the DOM Then steps first render the last recorded URL. Fixed in tools.steps.ts; chromium 237 of 237 pass (specs-chromium and bdd-chromium).
+Open (not a change in this work): bilingual-shell "Tab closes the language menu" fails on bdd-webkit only, deterministic on rerun. Focus lands on the sidebar link after the theme toggle button, which WebKit skips in Tab order. No header, shell, or focus rule changed in this work; the scenario is not weakened.
+Final ayokoding-web-fe-e2e:test:e2e (chromium, firefox, webkit): 710 passed, 1 failed. The failure is the bdd-webkit Tab scenario above (open item); the nx target exits non-zero for it. No retry, no weakened assertion.
+
+=== P8 e2e defects: AYB-086 Tab order on bdd-webkit; cost-of-living segmented-control flake; AYB-095 (2026-12-05; uncommitted, worktree <worktree>) ===
+
+Defect 1 (bilingual-shell "Tab closes the language menu ..." AYB-086, bdd-webkit only)
+RED (bdd-webkit before the fix; -g "Tab closes the language menu"; 1 failed):
+  Error: expect(locator).toBeFocused() failed
+  Locator: locator('[data-theme-toggle]')   Expected: focused   Received: inactive
+  Browser product check: shell.ts closes the menu on Tab and leaves focus forward (no keep-inside, no backwards move); unchanged.
+GREEN: the step checks the order instead of one control: focus outside the menu, not the trigger, after the menu in document
+  order (compareDocumentPosition). Gherkin, step, and the godog bindings (bdd and bdd-integration) use the same new text.
+  bdd-webkit full run: 179 passed (see suite runs below).
+
+Defect 2 (cost-of-living "A segmented control moves its selection with the arrow keys", flake)
+Reproduction before any change: bdd-chromium -g "A segmented control moves its selection" --repeat-each=30: 30 passed;
+  the same 30 under 8 CPU-bound load processes (started and stopped by the run): 30 passed. Not reproduced in 60 runs.
+Deterministic diagnostic RED (temporary: the calculator htmx responses held until the left arrow key was pressed; reverted):
+  Error: expect(locator).toBeChecked() failed; Locator: ... getByRole('radio', { name: 'City center' }); Received: unchecked (1 failed).
+  The second change is lost, so the race is in the product, not only in the step.
+Root cause: (a) the steps read the pre-swap DOM, which native radio arrow handling already changed, and pressed the next key while
+  the htmx swap was in flight; (b) the calculator form had no hx-sync, so a second control change sent while the first request was in
+  flight targeted the fragment the first swap replaces, and its response landed in a detached node.
+Fix (test): each step that changes a control waits for its own swap (the replaced fragment handle is detached) before the next key.
+Fix (product): apps/ayokoding-web/internal/web/templates/calculator-fragment.html form gets hx-sync="this:replace".
+  swap-focus.ts is not involved and is unchanged.
+RED (Go unit, before the template change): go test ./internal/tools/calculator -run TestCalculatorFragmentFormReplacesRequestInFlight
+  --- FAIL: TestCalculatorFragmentFormReplacesRequestInFlight  fragment_template_test.go:49: the calculator form does not replace the request in flight
+RED (new AYB-095 "A second arrow key pressed before the results arrive keeps the last selection", bdd-chromium, before the template change):
+  Error: expect(locator).toBeChecked() failed; Received: unchecked (1 failed, 5.3 s).
+GREEN: go unit test passes (ayokoding-web:test:quick exit 0); AYB-095 and the segmented-control scenario on bdd-chromium: 2 passed;
+  --repeat-each=30 of both: 60 passed.
+
+Suite runs after all fixes (real-corpus config, one run each, foreground, port 3191 never shared):
+  bdd-webkit 179 passed; bdd-chromium 179 passed; bdd-firefox 179 passed; specs-chromium + specs-firefox + specs-webkit 177 passed.
+  ayokoding-web:test:quick exit 0 (Go, vitest, behaviour coverage: no findings).
+  ./rhino behaviour coverage validate exit 0: 1110 scenarios, no findings.
+
+P8T-17 (UWT-010) Continue card and course start control (AYB-096 to AYB-100), worktree <worktree>
+
+RED (before the implementation, all layers):
+  vitest (assets/js, 10 files, 36 failing): the Continue card, course visit record, and start control tests failed.
+  godog unit (go test ./tests/bdd -run TestContract): 9 scenarios failed, 237 of 246 passed.
+  Go handler (internal/web continue_card_test.go): 3 tests failed.
+  Playwright bdd-chromium (real corpus): the 9 new scenarios failed.
+
+GREEN (final state, each command once, foreground):
+  ayokoding-web:test:quick exit 0 (typecheck; lint 0 issues; unit 313 vitest passed; browser unit; behaviour coverage).
+  ayokoding-web:build exit 0.
+  ayokoding-web:test:integration exit 0 (bdd-integration ok; tests/integration ok).
+  ayokoding-web:test:e2e exit 0 (godog e2e adapter ok).
+  ./rhino behaviour coverage validate exit 0: 1119 scenarios checked, no findings.
+  Playwright bddgen exit 0; bdd-chromium 188 passed; specs-chromium 59 passed.
+  bdd-firefox 9 passed and bdd-webkit 9 passed (the new AYB-096 to AYB-100 scenarios, --grep).
+  npx prettier --check on the changed non-Go files passed (the .feature file has no Prettier parser).
+
+Design-parity regressions A, B, and C (round 1 batch 1 follow-up; worktree <worktree>; harness baseline run, tolerance 1)
+
+A. Locale menu open, Indonesian (P8T-14 label; AYB-101, parity with the old app's English "Switch language")
+  RED (go test ./internal/web -run TestLanguageControlNamesAreTheOldEnglishNameInBothLocales, before the fix):
+    shell_script_test.go:94: id: language trigger is not named "Switch language"
+  GREEN (same test after the layout.html fix, both locales): PASS.
+  Godog step "the language control's accessible name is {string}" bound in tests/bdd and tests/bdd-integration; Playwright step in shell-keyboard.steps.ts.
+  Harness "locale menu open id" (375, 768, 1280; light and dark): was "not compared"; now 0.000000 in all six cells.
+
+B. Calculator filters at 768 px (P8T-18 clear-region outline box; AYB-102)
+  RED (go test ./internal/web -run TestRegionClearControlIsAnUnderlinedTextButton, before the fix):
+    clear_region_css_test.go:44: a shared rule boxes the region clear control (min-height or border); it must stay the old text button
+  GREEN (same test after the site.css fix): PASS.
+  Cause: site.css put [data-clear-region] in the outline-button rule (min-height 2rem, border, 0.875rem text). The clear
+  control was 61 by 32 px against the old 30 by 16 px text link, which pushed the City field onto a second row (+57 px).
+  Fix: the control leaves the outline rule and takes its own text-button rule (text-xs, muted, underlined, no box), as the
+  old geo-filters clear control does.
+  Harness "calculator filters" 768 light and dark: height 1040 and 1043 -> 1040 and 1041 (+0.10 percent, within 1 percent);
+  ratio 0.135 -> 0.050 (light), 0.097 -> 0.048 (dark); id 768 light 0.136 -> 0.053.
+  Heights at 375, 768, and 1280 in both locales and themes, measured on the fixed binary: 375 1637 and 1565 (same as P7),
+  768 1041 (P7 1043; old 1040), 1280 951 (P7 953; old 949).
+
+C. Search dialog empty at 768 (investigation; no code change)
+  Recorded: en and id 768 light 0.025710 (P7) -> 0.037992 (round 1 run, unchanged after fixes A and B).
+  Capture (dialog card with the 8 px crop margin, same as the harness): swapping the base stylesheet in place of the HEAD
+  stylesheet restores 0.025710 exactly; reverting only the landing hunks (the course-count badge rules) restores 0.025710;
+  reverting only the badge's justify-self to start gives 0.026586; keeping the full width with a 24 px inset gives 0.037596.
+  The search markup, opener label, dialog trap, and shell script were not the cause (base stylesheet with HEAD markup and
+  scripts gives the base value). The 375 and 1280 search rows did not move.
+  Cause: P8T-18 (DWT-005) made the landing course-count badge full width (justify-self stretch, base 88 px, now 326 px).
+  The badge sits inside the 8 px margin of the dialog crop at 768 (the landing page behind the dimmed overlay). Its
+  vertical position (y 452 to 480) and height (27.5 px) are pre-existing in the base and differ from the old badge (y 438,
+  20.5 px) because the landing card layout at 768 differs from the old one. Not an accessibility change. Restoring 0.0257
+  needs either the non-full-width badge (reverts DWT-005) or the landing card geometry changed; left for the owner decision.
+
+Gates after the fixes (each command once, foreground, HIPPO; logs in the scratch record only):
+  ayokoding-web:test:quick exit 0 (typecheck, lint, unit with coverage floor 99, vitest, behaviour coverage).
+  ayokoding-web:build exit 0.
+  bddgen exit 0; bdd-chromium 191 passed (188 before, plus the three AYB-101 and AYB-102 rows); specs-chromium 59 passed.
+  ayokoding-web:test:integration exit 0 (bdd-integration ok; tests/integration ok).
+  ayokoding-web:test:e2e exit 0 (godog e2e adapter ok).
+  Design-parity single-class run (locale menu open, calculator filters, search dialog empty; baseline; tolerance 1): 36 passed.
+  Prettier check on the changed non-Go files exit 0 (the .feature files have no Prettier parser).

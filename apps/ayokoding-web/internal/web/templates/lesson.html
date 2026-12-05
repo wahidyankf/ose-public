@@ -8,15 +8,22 @@
     <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <article class="article-body" data-lesson-meta data-course="{{.Page.Course}}" data-lesson="{{.Page.Slug}}">
-            {{template "breadcrumb" .Crumbs}} {{if .Page.Course}}
+            {{template "breadcrumb" .Crumbs}} {{if .CourseLesson}}
+            <span
+              hidden
+              data-progress-visit
+              data-course="{{.Page.Course}}"
+              data-path="{{if .PathActive}}{{.PathID}}{{end}}"
+            ></span>
             <nav aria-label="{{.Chrome.ContextLabel}}" data-progress-slot="context-bar" class="lesson-context">
               <a class="lesson-context-course" href="{{.Chrome.CourseURL}}">{{.Chrome.CourseTitle}}</a>
               <div
                 class="lesson-context-count"
                 data-course-progress
                 data-course="{{.Page.Course}}"
+                data-lessons="{{.Chrome.Keys}}"
                 data-total="{{.Chrome.Total}}"
                 data-count-pattern="{{.Chrome.PagesDone}}"
               >
@@ -38,7 +45,7 @@
             {{end}}
             <h1>{{.Page.Title}}</h1>
             <div class="prose-body">{{.BodyHTML}}</div>
-            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .Page.Course}}
+            {{if .LastUpdated}}{{template "last-updated" .}}{{end}} {{if .CourseLesson}}
             <nav
               aria-label="Page navigation"
               data-lesson-nav
@@ -49,11 +56,13 @@
             >
               {{if .Prev.URL}}
               <a href="{{.Prev.URL}}" data-prev class="lesson-nav-prev">
+                <span aria-hidden="true">←</span>
                 <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
                 <span data-nav-title>{{.Prev.Title}}</span>
               </a>
               {{else}}
               <a href="{{.Chrome.CourseURL}}" data-back-course class="lesson-nav-prev">
+                <span aria-hidden="true">←</span>
                 <span data-nav-label>{{.Chrome.PreviousLabel}}</span>
                 <span data-nav-title>{{.Chrome.CourseTitle}}</span>
               </a>

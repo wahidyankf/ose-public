@@ -8,7 +8,7 @@
     <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <div class="browse-body">
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Copy.BrowseTitle}}</h1>

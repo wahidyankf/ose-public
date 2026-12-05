@@ -29,6 +29,33 @@ func registerPathProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^that lesson remains marked complete$`, world.StepThatLessonRemainsMarkedComplete)
 }
 
+// registerContinueSteps binds the Continue card, the course start control, and the visit record steps (AYB-096 to AYB-100)
+// to the integration world. The steps read the server markup, so they bind the same glue as the unit adapter.
+func registerContinueSteps(ctx *godog.ScenarioContext, world *glue.World) {
+	ctx.Given(`^a reader has completed the first page of a course in this browser$`, world.StepReaderCompletedFirstPageOfCourse)
+	ctx.Given(`^a reader has completed the first page of a course opened with its path in this browser$`, world.StepReaderCompletedFirstPageOfCourseOpenedWithPath)
+	ctx.Given(`^a reader has completed every core course of a path opened in this browser$`, world.StepReaderCompletedEveryCoreCourseOfPath)
+	ctx.Given(`^a reader has completed every page of a course in this browser$`, world.StepReaderCompletedEveryPageOfCourse)
+	ctx.When(`^the reader opens the Learn home$`, world.StepReaderOpensLearnHome)
+	ctx.When(`^the reader opens the course landing page$`, world.StepReaderOpensCourseLandingPage)
+	ctx.When(`^the reader opens the course landing page with its path$`, world.StepReaderOpensCourseLandingWithPath)
+	ctx.When(`^the reader opens a lesson of a course without its path$`, world.StepReaderOpensLessonOfCourse)
+	ctx.Then(`^the Continue card names that course$`, world.StepContinueCardNamesCourse)
+	ctx.Then(`^the card's primary control links to the course's next unfinished page$`, world.StepContinueCardLinksNextUnfinishedPage)
+	ctx.Then(`^the Continue card reads "([^"]*)" and names that path$`, world.StepContinueCardReadsAndNamesPath)
+	ctx.Then(`^the card's primary control links to the course's next unfinished page with the path kept in the link$`, world.StepContinueCardLinksNextUnfinishedPageWithPath)
+	ctx.Then(`^the Continue card says the reader finished the core of that path$`, world.StepContinueCardSaysCoreFinished)
+	ctx.Then(`^the card's primary control links to the path page$`, world.StepContinueCardPrimaryLinksPathPage)
+	ctx.Then(`^the Continue card reads "([^"]*)"$`, world.StepContinueCardReads)
+	ctx.Then(`^the card's primary control links to the career paths$`, world.StepContinueCardPrimaryLinksCareerPaths)
+	ctx.Then(`^the stored record names that course as the last course and that path as the last path$`, world.StepVisitRecordNamesCourseAndPath)
+	ctx.Then(`^the stored record names that course as the last course and no path$`, world.StepVisitRecordNamesCourseWithoutPath)
+	ctx.Then(`^the start control reads "([^"]*)" and names the next unfinished page$`, world.StepCourseStartNamesNextUnfinishedPage)
+	ctx.Then(`^the start control links to that page$`, world.StepCourseStartLinksNextPage)
+	ctx.Then(`^the start control reads "([^"]*)"$`, world.StepCourseStartReads)
+	ctx.Then(`^the start control links to the first page of the course$`, world.StepCourseStartLinksFirstPage)
+}
+
 // TestBrowserProgressPathLanding runs the @real-corpus scenarios of the browser progress feature against a real binary.
 // The path landing scenario's by-name reference sits in the Playwright home.
 //
@@ -57,6 +84,7 @@ func TestBrowserProgressPathLanding(t *testing.T) {
 			})
 			registerCommonSteps(ctx, world)
 			registerPathProgressSteps(ctx, world)
+			registerContinueSteps(ctx, world)
 		},
 		Options: &godog.Options{
 			Format: "pretty",

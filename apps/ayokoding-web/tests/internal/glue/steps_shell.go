@@ -1,6 +1,9 @@
 package glue
 
-import "regexp"
+import (
+	"regexp"
+	"strings"
+)
 
 // closedMobilePanel and closedMobileOverlay match the mobile navigation panel and its overlay as the page renders them
 // while closed: each element carries the hidden attribute.
@@ -214,4 +217,87 @@ func (w *World) StepPageAtLeastAsTallAsSidebarTree() error {
 		return err
 	}
 	return w.mustContain("overflow-y: visible;")
+}
+
+// StepTextMeetsContrastInDarkTheme is the static part of the AYB-041 contrast contract: the stylesheet carries the
+// control boundary token and the dark overrides for the badges and negative amounts that the browser audit reads. The
+// computed contrast itself is measured in the Playwright home, which renders the page in the dark theme.
+func (w *World) StepTextMeetsContrastInDarkTheme() error {
+	for _, marker := range []string{"--ayk-control-border", `[data-theme="dark"] .calc-negative`, `[data-theme="dark"] .calc-hue-sage`} {
+		if err := w.stylesheetContains(marker); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// StepReaderOnCourseLessonWithPrevious is the Given for a course lesson that has a previous lesson (AYB-090).
+func (w *World) StepReaderOnCourseLessonWithPrevious() error {
+	return w.get("/en/learn/courses/go-basics/learning/setup")
+}
+
+// StepBreadcrumbLinksMutedNoUnderline checks the served lesson carries the breadcrumb trail, and that the stylesheet
+// excludes the trail from the prose link rule (AYB-090). The computed colour and underline are measured in the browser.
+func (w *World) StepBreadcrumbLinksMutedNoUnderline() error {
+	if err := w.mustContain("data-breadcrumbs"); err != nil {
+		return err
+	}
+	return w.mustContainChromeExclusion()
+}
+
+// StepCourseTitleAboveLessonNoUnderline checks the served lesson carries the course title link of the progress card.
+func (w *World) StepCourseTitleAboveLessonNoUnderline() error {
+	if err := w.mustContain(`class="lesson-context-course"`); err != nil {
+		return err
+	}
+	return w.mustContainChromeExclusion()
+}
+
+// StepPreviousLessonControlArrowRadiusNoUnderline checks the previous control carries the old left arrow (AYB-090).
+func (w *World) StepPreviousLessonControlArrowRadiusNoUnderline() error {
+	if err := w.mustContain(`class="lesson-nav-prev"`); err != nil {
+		return err
+	}
+	return w.mustContain(`<span aria-hidden="true">←</span>`)
+}
+
+// mustContainChromeExclusion checks the stylesheet excludes the chrome containers from the prose link rule. It fetches the
+// stylesheet on its own request, so the lesson body the next step reads is kept.
+func (w *World) mustContainChromeExclusion() error {
+	return w.stylesheetContains("article.article-body a:not(nav[data-breadcrumbs] a, .lesson-context a, .lesson-nav a, .page-nav a)")
+}
+
+// stylesheetContains reports whether the served stylesheet holds the fragment, leaving the scenario's last response as it was.
+func (w *World) stylesheetContains(fragment string) error {
+	body, status, header := w.body, w.status, w.header
+	if err := w.get("/assets/css/site.css"); err != nil {
+		return err
+	}
+	css := w.body
+	w.body, w.status, w.header = body, status, header
+	if !strings.Contains(css, fragment) {
+		return fail("the stylesheet misses %q", fragment)
+	}
+	return nil
+}
+
+// StepFooterNotCoveredByTree is the static part of the D50 contract: the desktop rail has no fixed viewport height that
+// its tree overflows, so the tree is in flow and the footer sits below it. The footer's position at 768 and 1280 pixels is
+// measured in the Playwright home.
+func (w *World) StepFooterNotCoveredByTree() error {
+	if err := w.get("/assets/css/site.css"); err != nil {
+		return err
+	}
+	start := strings.Index(w.body, "\n  [data-sidebar-nav] {")
+	if start < 0 {
+		return fail("stylesheet has no desktop rail rule")
+	}
+	rule := w.body[start:]
+	if end := strings.Index(rule, "\n  }"); end >= 0 {
+		rule = rule[:end]
+	}
+	if strings.Contains(rule, " height: calc(100vh") {
+		return fail("the desktop rail keeps a fixed viewport height that its tree overflows: %s", rule)
+	}
+	return nil
 }

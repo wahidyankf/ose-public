@@ -23,7 +23,16 @@ import {
 import { portAnswers, startExternalStub } from "../support/servers";
 import { stateFor, trackOwned } from "../support/state";
 import fixtureRecords from "../fixtures/progress-records.json";
-import { learningPageWhere, pathContaining, primaryCourse, primaryPage } from "../support/witness";
+import {
+  courseIndexes,
+  learningPageWhere,
+  learningPages,
+  pathContaining,
+  pathWitnesses,
+  primaryCourse,
+  primaryPage,
+  subfolderLessonWhere,
+} from "../support/witness";
 
 const lessonOne = () => primaryPage(0);
 const lessonTwo = () => primaryPage(1);
@@ -56,6 +65,19 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A path landing shows the reader's stored progress
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A completed learning page is marked in the course contents
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Completion on a real lesson survives a reload
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A course reads the same completed state on every surface
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Marking and undoing a lesson updates its visible count at once
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Every completed page of the course contents carries one completed mark
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A lesson inside a sub-folder of the learning track can be marked complete
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card names the course the reader was last in
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card resumes the path the reader was following
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card says the core of a finished path is complete and links to the path
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card shows the start card when nothing is remembered
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card shows the start card when storage is blocked
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Opening a course landing page with its path records the course and the path
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Opening a lesson of a course records the course without a path
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The course landing start control continues at the next unfinished page
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The course landing start control reviews a finished course
 
 // withOrigin navigates the suite origin so localStorage is available.
 async function withOrigin(page: Page): Promise<void> {
@@ -482,4 +504,271 @@ Then("that lesson remains marked complete", async ({ page }) => {
   await expect(page.locator(completeControl)).toHaveAttribute("aria-pressed", "true");
   const record = await readRecord(page);
   expect(record.completed).toContain(lesson.key);
+});
+
+// The course counts (AYB-076 to AYB-079). A course's pages are its own sequence, which the course landing, the path rows, and
+// the lesson context bar all list in their data-lessons hook. A completed key outside that list never counts.
+const courseHook = (page: Page) => page.locator("[data-course-progress][data-course]").first();
+const courseKeysOf = async (page: Page): Promise<string[]> =>
+  ((await courseHook(page).getAttribute("data-lessons")) ?? "").split(" ").filter((key) => key !== "");
+// readSequence reads the open course landing's own page list, in the order the app counts and links by. The course's first
+// page is its start page (the overview leads), so the witness's weight order is not this sequence; the steps read it here.
+const readSequence = async (page: Page): Promise<{ key: string; href: string; title: string }[]> => {
+  const sequence = await page.locator("[data-course-pages] li[data-key]").evaluateAll((items) =>
+    items.map((item) => ({
+      key: item.getAttribute("data-key") ?? "",
+      href: item.getAttribute("data-href") ?? "",
+      title: (item.textContent ?? "").trim(),
+    })),
+  );
+  stateFor(page).courseSequence = sequence;
+  return sequence;
+};
+// pageAt is the course landing's page at an index of the sequence the Given step read.
+const pageAt = (page: Page, index: number) => {
+  const found = stateFor(page).courseSequence?.[index];
+  if (!found) throw new Error(`the course landing lists no page ${index} for the scenario`);
+  return found;
+};
+const completedInSequence = (record: ProgressRecord, course: string, keys: string[]) =>
+  keys.filter((key) => record.completed.includes(`${course}/${key}`)).length;
+
+Given("a reader has completed every page of a course in this browser", async ({ page }) => {
+  await withOrigin(page);
+  const course = primaryCourse().course.slug;
+  await gotoPage(page, `/en/learn/courses/${course}`);
+  const keys = await courseKeysOf(page);
+  expect(keys.length).toBeGreaterThan(0);
+  await readSequence(page);
+  await writeRecord(page, {
+    version: 1,
+    completed: keys.map((key) => `${course}/${key}`),
+    lastPath: "",
+    lastCourse: course,
+  } as ProgressRecord);
+});
+
+Given("the reader has also completed a page that is not in the course sequence", async ({ page }) => {
+  const record = await readRecord(page);
+  await writeRecord(page, {
+    ...record,
+    completed: [...record.completed, `${primaryCourse().course.slug}/retired-page`],
+  });
+});
+
+Then("the course landing reads the course total as pages done", async ({ page }) => {
+  const hook = courseHook(page);
+  const total = Number(await hook.getAttribute("data-total"));
+  await expect(hook.locator("[data-course-count]")).toHaveText(`${total} of ${total} pages done`);
+  await expect(hook.locator("[data-course-status]")).toHaveText("Done");
+});
+
+When("the reader opens a lesson of the course", async ({ page }) => {
+  await gotoPage(page, lessonOne().route);
+});
+
+Then("the lesson count of pages done matches the stored record", async ({ page }) => {
+  const hook = courseHook(page);
+  const course = (await hook.getAttribute("data-course")) ?? "";
+  const total = Number(await hook.getAttribute("data-total"));
+  const done = completedInSequence(await readRecord(page), course, await courseKeysOf(page));
+  await expect(hook.locator("[data-course-count]")).toHaveText(`${done} of ${total} pages done`);
+  const percent = total > 0 ? Math.min(100, (done / total) * 100) : 0;
+  await expect
+    .poll(() => hook.locator("[data-course-fill]").evaluate((fill) => (fill as HTMLElement).style.width))
+    .toBe(`${percent}%`);
+});
+
+Then("the course row of the path reads {string}", async ({ page }, expected: string) => {
+  const course = primaryCourse().course.slug;
+  await expect(page.locator(`li[data-course="${course}"] [data-course-status]`).first()).toHaveText(expected);
+});
+
+When("the reader marks a learning page of a course complete on its lesson page", async ({ page }) => {
+  await gotoPage(page, lessonOne().route);
+  await page.locator(completeControl).click();
+  await expect(page.locator(completeControl)).toHaveAttribute("aria-pressed", "true");
+});
+
+When("the reader activates the same completion control on the lesson page", async ({ page }) => {
+  await page.locator(completeControl).click();
+  await expect(page.locator(completeControl)).toHaveAttribute("aria-pressed", "false");
+});
+
+Given("a reader has completed two learning pages of a course in this browser", async ({ page }) => {
+  await withOrigin(page);
+  await completePage(page, keyOf(lessonOne()));
+  await completePage(page, keyOf(lessonTwo()));
+});
+
+Then("the course header counts two pages done", async ({ page }) => {
+  const hook = courseHook(page);
+  const total = Number(await hook.getAttribute("data-total"));
+  await expect(hook.locator("[data-course-count]")).toHaveText(`2 of ${total} pages done`);
+});
+
+Then("the contents link of each completed page carries exactly one completed mark", async ({ page }) => {
+  for (const lesson of [lessonOne(), lessonTwo()]) {
+    await expect(page.locator(contentsMark(lesson))).toHaveCount(1);
+    await expect(page.locator(contentsMark(lesson))).toBeVisible();
+  }
+});
+
+Then("the completed mark sits apart from the link text", async ({ page }) => {
+  const lesson = lessonOne();
+  const linkBox = await page.locator(contentsLink(lesson)).first().boundingBox();
+  const markBox = await page.locator(contentsMark(lesson)).boundingBox();
+  if (linkBox === null || markBox === null) throw new Error("the contents link or its completed mark has no box");
+  expect(markBox.x - (linkBox.x + linkBox.width)).toBeGreaterThanOrEqual(4);
+});
+
+Given("the real corpus has a published lesson inside a sub-folder of a learning track", async ({ page }) => {
+  const lesson = subfolderLessonWhere(() => true, "a published lesson in a sub-folder");
+  stateFor(page).progressLesson = { route: lesson.route, key: `${lesson.course}/${lesson.slug}` };
+});
+
+// The Learn home's Continue card, the course landing's start control, and the visit record (AYB-096 to AYB-100). The
+// witnesses are the primary course and its first two pages, a path that holds the course, and a path whose core
+// courses all have pages. Each step reads the page it checks, so no title or link is copied from the fixture.
+const continueCard = "[data-continue-card]";
+const resumeName = `${continueCard} [data-continue-view='resume'] [data-continue-name]`;
+const resumeNote = `${continueCard} [data-continue-view='resume'] [data-continue-note]`;
+const visibleTitle = `${continueCard} [data-continue-view]:visible .continue-title`;
+const primaryControl = `${continueCard} [data-progress-control='continue-primary']`;
+const startControl = "[data-course-start] a.course-start-link";
+const courseRoute = () => `/en/learn/courses/${primaryCourse().course.slug}`;
+const courseTitle = () => {
+  const found = courseIndexes().find((course) => course.slug === primaryCourse().course.slug);
+  if (!found) throw new Error("the primary course has no index page");
+  return found.title;
+};
+// The path whose core courses every have a page in their course landing. The core is finished by completing each
+// course's listed pages, so each course is read from its own landing first.
+const corePath = () => {
+  const found = pathWitnesses().find(
+    (path) =>
+      path.core.length > 0 && path.core.every((course) => learningPages().some((page) => page.course === course)),
+  );
+  if (!found) throw new Error("no path in the real corpus has a core whose every course has a learning page");
+  return found;
+};
+
+Given("a reader has completed the first page of a course in this browser", async ({ page }) => {
+  await withOrigin(page);
+  await gotoPage(page, `/en/learn/courses/${lessonOne().course}`);
+  const [first] = await readSequence(page);
+  await writeRecord(page, {
+    version: 1,
+    completed: [`${lessonOne().course}/${first?.key ?? ""}`],
+    lastPath: "",
+    lastCourse: lessonOne().course,
+  } as ProgressRecord);
+});
+
+Given("a reader has completed the first page of a course opened with its path in this browser", async ({ page }) => {
+  await withOrigin(page);
+  await gotoPage(page, `/en/learn/courses/${lessonOne().course}`);
+  const [first] = await readSequence(page);
+  await writeRecord(page, {
+    version: 1,
+    completed: [`${lessonOne().course}/${first?.key ?? ""}`],
+    lastPath: pathId(),
+    lastCourse: lessonOne().course,
+  } as ProgressRecord);
+});
+
+Given("a reader has completed every core course of a path opened in this browser", async ({ page }) => {
+  await withOrigin(page);
+  const path = corePath();
+  const completed: string[] = [];
+  for (const course of path.core) {
+    await gotoPage(page, `/en/learn/courses/${course}`);
+    completed.push(...(await courseKeysOf(page)).map((key) => `${course}/${key}`));
+  }
+  await writeRecord(page, {
+    version: 1,
+    completed,
+    lastPath: path.id,
+    lastCourse: path.core[0] ?? "",
+  } as ProgressRecord);
+});
+
+When("the reader opens the Learn home", async ({ page }) => {
+  await gotoPage(page, "/en/learn");
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the Continue card names that course", async ({ page }) => {
+  await expect(page.locator(resumeName)).toHaveText(courseTitle());
+});
+
+Then("the card's primary control links to the course's next unfinished page", async ({ page }) => {
+  await expect(page.locator(primaryControl)).toHaveAttribute("href", pageAt(page, 1).href);
+});
+
+Then("the Continue card reads {string} and names that path", async ({ page }, expected: string) => {
+  await expect(page.locator(visibleTitle)).toHaveText(expected);
+  await expect(page.locator(resumeName)).toHaveText(pathContaining(primaryCourse().course.slug).title);
+});
+
+Then(
+  "the card's primary control links to the course's next unfinished page with the path kept in the link",
+  async ({ page }) => {
+    await expect(page.locator(primaryControl)).toHaveAttribute("href", `${pageAt(page, 1).href}?path=${pathId()}`);
+  },
+);
+
+Then("the Continue card says the reader finished the core of that path", async ({ page }) => {
+  await expect(page.locator(resumeNote)).toHaveText(`You finished the core of ${corePath().title}.`);
+});
+
+Then("the card's primary control links to the path page", async ({ page }) => {
+  await expect(page.locator(primaryControl)).toHaveAttribute("href", corePath().route);
+});
+
+Then("the Continue card reads {string}", async ({ page }, expected: string) => {
+  await expect(page.locator(visibleTitle)).toHaveText(expected);
+});
+
+Then("the card's primary control links to the career paths", async ({ page }) => {
+  await expect(page.locator(primaryControl)).toHaveAttribute("href", "/en/learn#career-paths");
+});
+
+When("the reader opens the course landing page with its path", async ({ page }) => {
+  await gotoPage(page, `${courseRoute()}?path=${pathId()}`);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the stored record names that course as the last course and that path as the last path", async ({ page }) => {
+  const record = await readRecord(page);
+  expect(record.lastCourse).toBe(primaryCourse().course.slug);
+  expect(record.lastPath).toBe(pathId());
+});
+
+When("the reader opens a lesson of a course without its path", async ({ page }) => {
+  await gotoPage(page, lessonOne().route);
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the stored record names that course as the last course and no path", async ({ page }) => {
+  const record = await readRecord(page);
+  expect(record.lastCourse).toBe(lessonOne().course);
+  expect(record.lastPath).toBe("");
+});
+
+Then("the start control reads {string} and names the next unfinished page", async ({ page }, expected: string) => {
+  await expect(page.locator(startControl)).toContainText(expected);
+  await expect(page.locator(startControl)).toContainText(pageAt(page, 1).title);
+});
+
+Then("the start control links to that page", async ({ page }) => {
+  await expect(page.locator(startControl)).toHaveAttribute("href", pageAt(page, 1).href);
+});
+
+Then("the start control reads {string}", async ({ page }, expected: string) => {
+  await expect(page.locator(startControl)).toContainText(expected);
+});
+
+Then("the start control links to the first page of the course", async ({ page }) => {
+  await expect(page.locator(startControl)).toHaveAttribute("href", pageAt(page, 0).href);
 });

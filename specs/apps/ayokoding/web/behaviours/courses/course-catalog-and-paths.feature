@@ -126,3 +126,30 @@ Feature: Course catalog and learning paths
     Given the real corpus has courses in the catalog and paths in the paths hub
     When a learner follows the link of a course card and the link of a path card
     Then each link opens a page whose title heading is the title shown on its card
+
+  # The Start course link opens the best first page of the course, by the old app's rule: learning/overview when it is a
+  # real page, else the first page of the learning subtree, else the top-level overview. Each row is a real course.
+  # Behaviour: AYB-074
+  @real-corpus
+  Scenario Outline: Start course opens the best first page
+    Given the course <course> is open on its landing page
+    When a learner activates "Start course" on the course landing page
+    Then the page <best first page> opens
+    And that page is not inside a folder that has no index page
+
+    Examples:
+      | course                          | best first page                                                     |
+      | sql-essentials                  | /en/learn/courses/sql-essentials/learning/overview                  |
+      | capstone-data-pipeline          | /en/learn/courses/capstone-data-pipeline/learning/capstone/overview |
+      | capstone-first-working-software | /en/learn/courses/capstone-first-working-software/overview          |
+      | just-enough-python              | /en/learn/courses/just-enough-python/learning/overview              |
+
+  # A course with no published page in a locale has no landing there: the locale answers the localized not-found page
+  # and the sitemap lists no course landing for it. The fixture course "web" has pages in English only.
+  # Behaviour: AYB-075
+  @fixture
+  Scenario: A course with no pages in the locale is not offered as a course landing
+    Given a course has no published page in the Indonesian locale
+    When a reader opens that course in the Indonesian locale
+    Then the reader is shown the localized not-found page
+    And the Indonesian sitemap does not list the course

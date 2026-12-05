@@ -74,13 +74,22 @@ func pageEntry(page content.Page, courseTitles map[string]string) Entry {
 	}
 }
 
+// toolNames are the names each locale's tools index shows for the two tools. A tool is indexed under its displayed name,
+// so a reader's search for that name finds it (AYB-082). Each body keeps the keywords the earlier index used, so the old
+// queries still find the tool.
+var toolNames = map[string]struct{ benchmark, calculator string }{
+	"en": {benchmark: "AI Model Benchmark", calculator: "Cost of Living Calculator"},
+	"id": {benchmark: "Tolok Ukur Model AI", calculator: "Kalkulator Biaya Hidup"},
+}
+
 // toolEntries are the two interactive tool pages, in every locale they are served in.
 func toolEntries() []Entry {
 	var entries []Entry
 	for _, locale := range toolLocales {
+		names := toolNames[locale]
 		entries = append(entries,
-			Entry{Title: "AI Benchmark", Section: "Tools", Excerpt: "compare models", URL: "/" + locale + "/tools/ai-benchmark", Locale: locale, Kind: "tool", Body: "benchmark compare models"},
-			Entry{Title: "Cost Calculator", Section: "Tools", Excerpt: "living costs", URL: "/" + locale + "/tools/cost-of-living-calculator", Locale: locale, Kind: "tool", Body: "calculator living costs savings"},
+			Entry{Title: names.benchmark, Section: "Tools", Excerpt: "compare models", URL: "/" + locale + "/tools/ai-benchmark", Locale: locale, Kind: "tool", Body: "benchmark compare models"},
+			Entry{Title: names.calculator, Section: "Tools", Excerpt: "living costs", URL: "/" + locale + "/tools/cost-of-living-calculator", Locale: locale, Kind: "tool", Body: "calculator living costs savings"},
 		)
 	}
 	return entries

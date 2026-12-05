@@ -122,3 +122,113 @@ Feature: Browser learning progress
     And the real corpus has a published learning lesson
     When the reader marks that lesson complete and reloads it
     Then that lesson remains marked complete
+
+  # A course counts only the pages of its own sequence. The course landing, a lesson, and the path row read one completed
+  # state, and a completed page outside the sequence never pushes a count above the course total.
+  # Behaviour: AYB-076
+  Scenario: A course reads the same completed state on every surface
+    Given a reader has completed every page of a course in this browser
+    And the reader has also completed a page that is not in the course sequence
+    When the reader opens the course landing page
+    Then the course landing reads the course total as pages done
+    When the reader opens a lesson of the course
+    Then the lesson count of pages done matches the stored record
+    When the reader opens the landing page of a path that contains the course
+    Then the course row of the path reads "Done"
+
+  # The lesson's count and meter follow the completion control at once, with no page load in between.
+  # Behaviour: AYB-077
+  Scenario: Marking and undoing a lesson updates its visible count at once
+    Given a reader has no saved progress
+    When the reader marks a learning page of a course complete on its lesson page
+    Then the lesson count of pages done matches the stored record
+    When the reader activates the same completion control on the lesson page
+    Then the lesson count of pages done matches the stored record
+
+  # Every completed page of the contents carries exactly one completed mark, set apart from its link text.
+  # Behaviour: AYB-078
+  Scenario: Every completed page of the course contents carries one completed mark
+    Given a reader has completed two learning pages of a course in this browser
+    When the reader opens the course landing page
+    Then the course header counts two pages done
+    And the contents link of each completed page carries exactly one completed mark
+    And the completed mark sits apart from the link text
+
+  # A lesson inside a sub-folder of the learning track is a course page like any other: its completion key has three
+  # segments, and the control stores it.
+  # Behaviour: AYB-079
+  Scenario: A lesson inside a sub-folder of the learning track can be marked complete
+    Given a reader has no saved progress
+    And the real corpus has a published lesson inside a sub-folder of a learning track
+    When the reader marks that lesson complete and reloads it
+    Then that lesson remains marked complete
+
+  # The Learn home's Continue card resumes where the reader was, in the three modes the old card has: course, path, and
+  # start. The card's box keeps its size in every mode.
+  # Behaviour: AYB-096
+  @real-corpus
+  Scenario: The Continue card names the course the reader was last in
+    Given a reader has completed the first page of a course in this browser
+    When the reader opens the Learn home
+    Then the Continue card names that course
+    And the card's primary control links to the course's next unfinished page
+
+  # Behaviour: AYB-097
+  @real-corpus
+  Scenario: The Continue card resumes the path the reader was following
+    Given a reader has completed the first page of a course opened with its path in this browser
+    When the reader opens the Learn home
+    Then the Continue card reads "Continue learning" and names that path
+    And the card's primary control links to the course's next unfinished page with the path kept in the link
+
+  # Behaviour: AYB-097
+  @real-corpus
+  Scenario: The Continue card says the core of a finished path is complete and links to the path
+    Given a reader has completed every core course of a path opened in this browser
+    When the reader opens the Learn home
+    Then the Continue card says the reader finished the core of that path
+    And the card's primary control links to the path page
+
+  # Behaviour: AYB-098
+  Scenario: The Continue card shows the start card when nothing is remembered
+    Given a reader has no saved progress
+    When the reader opens the Learn home
+    Then the Continue card reads "Start learning"
+    And the card's primary control links to the career paths
+
+  # Behaviour: AYB-098
+  Scenario: The Continue card shows the start card when storage is blocked
+    Given the browser refuses storage reads and writes
+    When the reader opens the Learn home
+    Then the Continue card reads "Start learning"
+
+  # A visit records its course, and the path too when the course is opened with one, so the Continue card can resume it.
+  # Behaviour: AYB-099
+  @real-corpus
+  Scenario: Opening a course landing page with its path records the course and the path
+    Given a reader has no saved progress
+    When the reader opens the course landing page with its path
+    Then the stored record names that course as the last course and that path as the last path
+
+  # Behaviour: AYB-099
+  @real-corpus
+  Scenario: Opening a lesson of a course records the course without a path
+    Given a reader has no saved progress
+    When the reader opens a lesson of a course without its path
+    Then the stored record names that course as the last course and no path
+
+  # The course landing's start control continues the reader's course as the old course header does. Behaviour: AYB-100
+  @real-corpus
+  Scenario: The course landing start control continues at the next unfinished page
+    Given a reader has completed the first page of a course in this browser
+    When the reader opens the course landing page
+    Then the start control reads "Continue course" and names the next unfinished page
+    And the start control links to that page
+
+  # Behaviour: AYB-100
+  @real-corpus
+  Scenario: The course landing start control reviews a finished course
+    Given a reader has completed every page of a course in this browser
+    When the reader opens the course landing page
+    Then the start control reads "Review course"
+    And the start control links to the first page of the course

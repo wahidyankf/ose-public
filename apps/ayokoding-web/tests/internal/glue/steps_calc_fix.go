@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"regexp"
 	"strconv"
+	"strings"
 )
 
 // The calculator fix scenarios (P6-Fix-Calc, AYB-064 to AYB-067) and the figure edit of AYB-025. A control is followed the
@@ -255,4 +256,99 @@ func (w *World) StepDisplayedCostsSavingsAnnualGrossTotalCompPercentMinimumRole(
 		return err
 	}
 	return w.StepDisplayedCostsSavingsMinimumQualifyingRoleMatchV()
+}
+
+// The region clear control and the geography row at tablet width (AYB-102). The unit layer reads the served stylesheet and
+// the rendered markup; the browser layer measures the box and the row (apps/ayokoding-web-fe-e2e, tools.steps.ts).
+
+const calcRegionCountryPageURL = "/en/tools/cost-of-living-calculator?region=asean&country=sg"
+
+// calcStyleComment and calcStyleRule read the stylesheet's comments and rule blocks.
+var (
+	calcStyleComment = regexp.MustCompile(`(?s)/\*.*?\*/`)
+	calcStyleRule    = regexp.MustCompile(`([^{}]+)\{([^{}]*)\}`)
+	calcBorderDecl   = regexp.MustCompile(`(?:^|[;\s])border:([^;]*)`)
+	calcClearTag     = regexp.MustCompile(`<button\b[^>]*\bdata-clear-region\b[^>]*>`)
+	calcGeoGroup     = regexp.MustCompile(`(?s)data-geo-filters[^>]*>(.*?)<div class="calc-filter-group" data-household-filters`)
+)
+
+// calcDraws reports whether a declaration block gives a control a box: a minimum height, or a border that is not zero.
+func calcDraws(declarations string) bool {
+	if strings.Contains(declarations, "min-height") {
+		return true
+	}
+	for _, match := range calcBorderDecl.FindAllStringSubmatch(declarations, -1) {
+		if strings.TrimSpace(match[1]) != "0" {
+			return true
+		}
+	}
+	return false
+}
+
+// StepReaderHasSelectedRegionAndCountry opens the calculator with a region and a country chosen, the state the City field
+// shares its row in.
+func (w *World) StepReaderHasSelectedRegionAndCountry() error {
+	if err := w.get(calcRegionCountryPageURL); err != nil {
+		return err
+	}
+	return w.mustStatus(http.StatusOK)
+}
+
+// StepReaderViewsCalculatorFiltersAtWidth records the viewport width the browser layer applies. The unit layer reads the
+// markup, which is the same at every width, so it checks the region clear control is rendered at this state.
+func (w *World) StepReaderViewsCalculatorFiltersAtWidth(width string) error {
+	w.viewportWidth = width
+	return w.mustContain(`data-clear-region`)
+}
+
+// StepRegionClearControlIsUnderlinedTextButton checks the rendered clear control is a button, and that the served
+// stylesheet gives it no box: no shared outline rule sets its minimum height or its border, and its own rule underlines it.
+func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
+	page, status, header := w.body, w.status, w.header
+	if calcClearTag.FindString(page) == "" {
+		return fail("the page renders no region clear control")
+	}
+	if err := w.get("/assets/css/site.css"); err != nil {
+		return err
+	}
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	css := calcStyleComment.ReplaceAllString(w.body, "")
+	boxed, textOnly := false, false
+	for _, rule := range calcStyleRule.FindAllStringSubmatch(css, -1) {
+		selectors, declarations := rule[1], rule[2]
+		if !strings.Contains(selectors, "[data-clear-region]") {
+			continue
+		}
+		if calcDraws(declarations) {
+			boxed = true
+		}
+		if strings.TrimSpace(selectors) == "[data-clear-region]" && strings.Contains(declarations, "text-decoration: underline") {
+			textOnly = true
+		}
+	}
+	w.body, w.status, w.header = page, status, header
+	if boxed {
+		return fail("a shared rule boxes the region clear control; it must stay the old underlined text button")
+	}
+	if !textOnly {
+		return fail("the region clear control has no rule of its own that underlines it as a text button")
+	}
+	return nil
+}
+
+// StepGeographyFieldsShareOneRow checks the region, country, and city fields sit in the one geography group, which the
+// stylesheet lays out as one row. The browser layer measures that the three fields share a top edge.
+func (w *World) StepGeographyFieldsShareOneRow() error {
+	group := calcGeoGroup.FindStringSubmatch(w.body)
+	if group == nil {
+		return fail("the page has no geography group before the household filters")
+	}
+	for _, field := range []string{`name="region"`, `name="country"`, `name="city"`} {
+		if !strings.Contains(group[1], field) {
+			return fail("the geography group lacks %s", field)
+		}
+	}
+	return nil
 }

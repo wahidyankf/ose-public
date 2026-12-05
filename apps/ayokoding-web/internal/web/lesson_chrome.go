@@ -39,6 +39,12 @@ var lessonTexts = map[string]lessonText{
 	},
 }
 
+// isCourseLesson reports whether a page belongs to a course. A legacy archive page carries the legacy track as its course,
+// but it is not a course lesson: it has no course sequence, progress card, or context bar, and its neighbours are its level.
+func isCourseLesson(page content.Page) bool {
+	return page.Course != "" && page.Course != content.KindLegacy
+}
+
 // lessonChrome is the course context around a lesson body: the course link and title, the lesson's place in the course
 // sequence, and the target of the primary action. The labels follow the page's locale.
 type lessonChrome struct {
@@ -47,6 +53,7 @@ type lessonChrome struct {
 	CourseTitle   string
 	PageOf        string
 	PagesDone     string
+	Keys          string
 	Total         int
 	PreviousLabel string
 	NextLabel     string
@@ -86,6 +93,7 @@ func (s *Server) lessonChromeFor(locale string, page content.Page, pathID string
 		CourseTitle:   courseTitle,
 		PageOf:        strings.NewReplacer("{position}", strconv.Itoa(position), "{total}", strconv.Itoa(len(sequence))).Replace(text.pageOf),
 		PagesDone:     text.pagesDone,
+		Keys:          pageKeysOf(sequence),
 		Total:         len(sequence),
 		PreviousLabel: text.previous,
 		NextLabel:     text.next,

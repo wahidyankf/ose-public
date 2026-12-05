@@ -65,7 +65,7 @@
     <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <div class="paths-page">
             <h1>{{.Title}}</h1>
             <p class="paths-intro">{{.Description}}</p>
@@ -88,7 +88,7 @@
     <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <div class="paths-page">
             <h1>{{.Title}}</h1>
             {{template "paths-section" .Section}} {{if not (or .Section.Arcs .Section.Cards)}}
@@ -111,7 +111,7 @@
     <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <div class="paths-page">
             <h1>{{.Title}}</h1>
             <p class="paths-intro">{{.Description}}</p>

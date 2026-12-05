@@ -3,7 +3,6 @@ package web
 import (
 	"strconv"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 )
 
@@ -29,9 +28,9 @@ type courseHeaderView struct {
 	Paths         []coursePathLink
 }
 
-// courseHeaderFor builds the course landing header. The start link opens the course's first lesson and keeps the
-// reader's path as ?path= when a path is active.
-func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, lessons []content.Page, pathID string, pathActive bool) courseHeaderView {
+// courseHeaderFor builds the course landing header. The start link opens the course's start page, startPath, and keeps the
+// reader's path as ?path= when a path is active. A course with no start page has no start link.
+func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, startPath, pathID string, pathActive bool) courseHeaderView {
 	id := locale == "id"
 	view := courseHeaderView{
 		Label:         localisedLabel(locale, "Course summary", "Ringkasan kursus"),
@@ -45,8 +44,8 @@ func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, lesso
 		// The old course page hard-codes "This course is part of" in both locales (path-course-links.tsx), so the port keeps that text.
 		PathsLabel: "This course is part of",
 	}
-	if len(lessons) > 0 {
-		view.StartHref = "/" + locale + "/learn/courses/" + course.ID + "/learning/" + lessons[0].Slug
+	if startPath != "" {
+		view.StartHref = "/" + locale + "/" + startPath
 		if pathActive {
 			view.StartHref += "?path=" + pathID
 		}

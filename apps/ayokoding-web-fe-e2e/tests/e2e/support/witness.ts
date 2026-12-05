@@ -35,6 +35,8 @@ export type PathWitness = {
   title: string;
   phases: string[][];
   courses: string[];
+  // The courses of the core phases, in manifest order: the courses a path's core is finished by.
+  core: string[];
 };
 
 function frontmatterOf(text: string): string {
@@ -185,6 +187,8 @@ export function servedLearnPageWhere(rule: (text: string) => boolean, reason: st
 
 // servedPageInLocaleWhere returns the first published page under one locale's content tree, in relative-path order,
 // whose source satisfies the rule. It reaches pages outside en/learn, such as the Indonesian konten-video tree.
+// A section's _index.md is served at the section route, never at its own file name (/id/_index answers 404), so it is
+// not a page here.
 export function servedPageInLocaleWhere(
   locale: string,
   rule: (text: string) => boolean,
@@ -192,6 +196,7 @@ export function servedPageInLocaleWhere(
 ): { route: string; text: string } {
   const root = path.join(contentRoot, locale);
   for (const file of markdownFiles(root).sort()) {
+    if (path.basename(file) === "_index.md") continue;
     const text = readFileSync(file, "utf8");
     if (!isPublished(text) || !rule(text)) continue;
     const trail = path
@@ -280,6 +285,37 @@ export function learningSectionWhere(rule: (text: string) => boolean, reason: st
   throw new Error(`no published learning section in the real corpus has ${reason}`);
 }
 
+// subfolderLessonWhere returns the first published learning lesson kept in a sub-folder of its track (learning/<folder>/<leaf>,
+// such as learning/capstone/overview). Its completion key has three segments, which the browser must still store.
+export function subfolderLessonWhere(rule: (text: string) => boolean, reason: string): LearningPage {
+  for (const entry of readdirSync(coursesRoot).sort()) {
+    const learningRoot = path.join(coursesRoot, entry, "learning");
+    let files: string[];
+    try {
+      files = markdownFiles(learningRoot);
+    } catch {
+      continue;
+    }
+    for (const file of files) {
+      const parts = path.relative(learningRoot, file).split(path.sep);
+      if (parts.length < 2 || path.basename(file) === "_index.md") continue;
+      const text = readFileSync(file, "utf8");
+      if (!isPublished(text) || !rule(text)) continue;
+      const slug = parts.map((segment) => segment.replace(/\.md$/, "")).join("/");
+      return {
+        course: entry,
+        slug,
+        kind: "learning",
+        route: `/en/learn/courses/${entry}/learning/${slug}`,
+        title: fieldOf(frontmatterOf(text), "title"),
+        weight: 0,
+        text,
+      };
+    }
+  }
+  throw new Error(`no published sub-folder lesson of a learning track in the real corpus has ${reason}`);
+}
+
 // primaryCourse is the first course with at least two published learning pages, with those pages in weight order.
 export function primaryCourse(): { course: CourseIndex; pages: LearningPage[] } {
   for (const course of courseIndexes()) {
@@ -305,15 +341,19 @@ export function pathWitnesses(): PathWitness[] {
     const manifest = JSON.parse(readFileSync(file, "utf8")) as {
       pathId: string;
       title: string;
-      phases?: { courses?: string[] }[];
+      phases?: { kind?: string; courses?: string[] }[];
     };
     const phases = (manifest.phases ?? []).map((phase) => phase.courses ?? []);
+    const core = (manifest.phases ?? [])
+      .filter((phase) => phase.kind === "core")
+      .flatMap((phase) => phase.courses ?? []);
     paths.push({
       id: manifest.pathId,
       route: `/en/learn/paths/${manifest.pathId}`,
       title: manifest.title,
       phases,
       courses: phases.flat(),
+      core,
     });
   }
   return paths.sort((a, b) => a.id.localeCompare(b.id));

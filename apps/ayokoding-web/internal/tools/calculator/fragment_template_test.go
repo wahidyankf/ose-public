@@ -3,6 +3,7 @@ package calculator_test
 import (
 	"html/template"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -35,6 +36,18 @@ func renderFragment(t *testing.T, parsed *template.Template, fragment calculator
 	// The formatter wraps long tags across lines. The markers check attribute order and values, so the comparison
 	// runs on whitespace-collapsed markup.
 	return strings.Join(strings.Fields(out.String()), " ")
+}
+
+// TestCalculatorFragmentFormReplacesRequestInFlight pins hx-sync on the form: a second control change sent while the first
+// results request is in flight replaces that request, so no earlier swap lands after the last selection.
+func TestCalculatorFragmentFormReplacesRequestInFlight(t *testing.T) {
+	dataset, matrix := loadData(t)
+	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta")
+	fragment := calculator.BuildFragment(dataset, matrix, state, "en")
+	body := renderFragment(t, fragmentTemplate(t), fragment)
+	if !strings.Contains(body, `hx-sync="this:replace"`) {
+		t.Fatal("the calculator form does not replace the request in flight")
+	}
 }
 
 func TestCalculatorFragmentTemplateRendersEstimate(t *testing.T) {
@@ -230,5 +243,40 @@ func TestCalculatorFragmentTemplateMarksDisabledSchoolTypeOptions(t *testing.T) 
 	body := renderFragment(t, fragmentTemplate(t), none)
 	if got := strings.Count(body, `aria-disabled="true"`); got < 3 {
 		t.Fatalf("the disabled school-type group and each of its two options must carry aria-disabled, found %d", got)
+	}
+}
+
+// TestCalculatorFragmentTemplateShowsNoSchoolTypeSelectionWhileDisabled (AYB-093): with no school-age children the
+// school-type group is disabled and shows no option as selected, as the old page does. The chosen value still travels
+// in the hidden input, so the state is kept (DWT-006 item 3).
+func TestCalculatorFragmentTemplateShowsNoSchoolTypeSelectionWhileDisabled(t *testing.T) {
+	dataset, matrix := loadData(t)
+	none := calculator.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=0&schooltype=public"), dataset, matrix, "en")
+	body := renderFragment(t, fragmentTemplate(t), none)
+	public := regexp.MustCompile(`<input type="radio" value="public"[^>]*>`).FindString(body)
+	if public == "" {
+		t.Fatal("the disabled school-type group must still render its Public option")
+	}
+	if strings.Contains(public, " checked") {
+		t.Fatalf("a disabled school-type group must not show Public as selected: %s", public)
+	}
+	if !strings.Contains(body, `<input type="hidden" name="schooltype" value="public"`) {
+		t.Fatal("the disabled school-type value must still travel in the hidden input")
+	}
+}
+
+// TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet (AYB-093): the default calculator shows no reset beside
+// Area, because the old page shows none there; a changed input shows the reset (DWT-006 item 4).
+func TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet(t *testing.T) {
+	dataset, matrix := loadData(t)
+	defaults := calculator.DecodeFragment(mustParseCalculatorQuery(t, ""), dataset, matrix, "en")
+	if body := renderFragment(t, fragmentTemplate(t), defaults); strings.Contains(body, `data-filter-reset`) {
+		t.Fatal("the default calculator must show no reset control beside Area")
+	}
+	for _, query := range []string{"area=rural", "adults=2", "schoolkids=1", "region=asean"} {
+		changed := calculator.DecodeFragment(mustParseCalculatorQuery(t, query), dataset, matrix, "en")
+		if body := renderFragment(t, fragmentTemplate(t), changed); !strings.Contains(body, `data-filter-reset`) {
+			t.Fatalf("a calculator with %s must show the reset control", query)
+		}
 	}
 }

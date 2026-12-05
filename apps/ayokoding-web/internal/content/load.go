@@ -48,11 +48,15 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 	}
 	sort.Strings(locales)
 	store := NewFakeStore(nil)
+	store.source = fsys
+	store.prerender(fsys, locales)
 	for _, locale := range locales {
 		if err := loadLocale(store, fsys, locale); err != nil {
 			return nil, err
 		}
 	}
+	// The pre-pass bodies are now held by their pages, so the map that carried them is released.
+	store.rendered = nil
 	return store, nil
 }
 
@@ -219,7 +223,10 @@ func (s *FakeStore) readSource(fsys fs.FS, locale, full, display string) (Page, 
 			routePathOf = ""
 		}
 	}
-	rendered := RenderPage(body, RenderContext{Locale: locale, Slug: source, IsSection: isSection})
+	rendered, cached := s.rendered[full]
+	if !cached {
+		rendered = renderSource(locale, full, body, false)
+	}
 	return Page{
 		Locale:      locale,
 		Path:        routePathOf,
@@ -231,6 +238,7 @@ func (s *FakeStore) readSource(fsys fs.FS, locale, full, display string) (Page, 
 		Weight:      frontInt(meta["weight"]),
 		Date:        frontDate(meta["date"]),
 		IsSection:   isSection,
+		source:      sourceRef{locale: locale, full: full},
 	}, true
 }
 

@@ -11,7 +11,8 @@
   browser history, and the learn-entry pages. Bound by `ayokoding-web-fe-e2e` (browser) and the Go unit and integration
   drivers. Bindings are implemented.
 - [Routes and navigation over HTTP](./routes-and-navigation-http.feature) — locale entry, permanent redirects, query
-  preservation, a fixture-only redirect (`@fixture`), and a legacy archived page. Bound by `ayokoding-web-be-e2e`, and by
+  preservation, a fixture-only redirect (`@fixture`), and a legacy archived page with no course progress card. Bound by
+  `ayokoding-web-be-e2e`, and by
   the Go unit and integration drivers. Bindings are implemented.
 - [URL compatibility](./url-compatibility.feature) — a temporary redirect of the previous site answers 308, a redirect
   chain reaches a successful page within five hops, every URL and redirect source of the previous site still answers,

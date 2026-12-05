@@ -91,8 +91,8 @@ func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
 		"0 of 2 core courses done",
 		`data-path-meter`,
 		`data-path-courses`,
-		`<li data-course="go-basics" data-lessons="0"></li>`,
-		`<li data-course="go-web" data-lessons="0"></li>`,
+		`<li data-course="go-basics" data-lessons=""></li>`,
+		`<li data-course="go-web" data-lessons=""></li>`,
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("Learn home card is missing %q", want)

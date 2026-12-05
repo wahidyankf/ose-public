@@ -24,9 +24,10 @@ var unitRealRepoFiles = map[string]string{
 	"repo-config.yml": "# unit repository marker\n",
 	"apps/ayokoding-www/content/en/learn/courses/just-enough-python/_index.md":            "---\ntitle: Just Enough Python\ndescription: Python basics\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
 	"apps/ayokoding-www/content/en/learn/courses/just-enough-python/learning/beginner.md": "---\ntitle: Beginner\ndescription: First steps\nweight: 1\n---\n\n# Beginner\n\nServed from the real corpus.\n",
-	"apps/ayokoding-www/src/features/course-paths/manifests/careers/backend.json": `{
-  "pathId": "careers/backend",
+	"apps/ayokoding-www/src/features/course-paths/manifests/careers/interview-ready/backend.json": `{
+  "pathId": "careers/interview-ready/backend",
   "title": "Backend",
+  "arc": "interview-ready",
   "phases": [{"id": "fundamentals", "title": "Fundamentals", "courses": ["just-enough-python"]}]
 }`,
 }

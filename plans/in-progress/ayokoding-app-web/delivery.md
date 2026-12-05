@@ -2183,6 +2183,254 @@ passed; the run before the fix, `fe-e2e-before-locator-fix.txt`, failed 3 scenar
 bare `[role='status']` locator ambiguous); design parity at tolerance 1: 233 passed unmasked and 233 passed masked. Every
 Playwright config keeps `retries: 0`; skips, sleeps, and quarantine stay at zero.
 
+### P8 tester retest findings (source: `evidence/P8-Testers/findings/`, round 1, 2026-12-05)
+
+Round 1 of the three terminal charters ran against the built new binary at `016948445` and the old app (read only):
+`swe-web-tester` exploratory (EWT, 22 findings), `swe-usability-tester` (UWT, 23), and `swe-web-tester` design (DWT, 14).
+Their reports are copied to `evidence/P8-Testers/findings/`. Every finding was classified against the specs, the old app
+source (`apps/ayokoding-www`, read only), the old app running under `next dev`, the built new binary, and the owner
+decisions (`design-parity-exceptions.md`, D40 to D47, the 2026-12-01 and 2026-12-04 decisions). Classes: (a) real defect
+against a spec, the old behaviour, or an accepted decision; (b) identical old behaviour, an accepted difference; (c) already
+covered by an owner decision; (d) specification gap or suggestion (triaged separately, no code change).
+
+Counts (59 findings): (a) 43, (b) 6, (c) 4, (d) 6. Tester duplicates are merged into one task each below.
+
+Coordinator decisions applied and recorded (2026-12-05):
+
+- **D48 — An Indonesian course with no Indonesian page answers 404.** The old app answers `404` for
+  `/id/learn/courses/<course>`, for `/id/learn`, and for `/id/learn/courses` (verified on the old dev server:
+  `/id/learn` 404, `/id/learn/courses` 404, `/id/learn/courses/just-enough-python` 404, `/id/learn/paths` 200,
+  `/id/learn/paths/careers` 200), and `prd.md` states that locale coverage "does not mean inventing Indonesian counterparts
+  for English-only courses". The new app therefore answers the localized `404` for an Indonesian course landing whose course
+  has no published page in the locale, and the Indonesian sitemap does not list it. The scope is kept narrow: the
+  Indonesian Learn home, catalog, and paths stay `200`, because the shell's own Courses link, AYB-044 (the Indonesian reset
+  confirmation on the Learn home), and the old spec AYW-156 (the paths hub and path landing in Indonesian) depend on them.
+  Whether the Indonesian Learn home and catalog should also answer `404`, as the old app does, is suggestion S-01 below. The
+  Indonesian catalog and path cards keep linking to course URLs; the old Indonesian path pages link to the same `404`
+  courses (class (b)).
+- **D49 — Code blocks get goldmark syntax highlighting.** `tech-docs/002-architecture-and-content.md` specifies goldmark's
+  highlighting extension with a bundled language set and the accessible light and dark palette. It was never wired, and
+  DWT-001 reports plain, semibold code. The fix wires it and keeps unknown languages as escaped readable code with working
+  copy.
+- **D50 — The sidebar never overlaps the footer.** The owner accepted on 2026-12-01 (P6C-01, P6C-02) that the old sidebar
+  overflow past the footer is not copied. D44 let the tree extend the page, but the aside is sticky, so the tree is drawn
+  over the footer (DWT-002, UWT-012). The fix keeps the tree inside the content area, so the footer always sits below it. A
+  changed pixel row is recorded as a justified exception citing D44, D46a, and this decision; the harness is not loosened.
+
+Triage table (one row per finding; the last column names the merged task, or the reason when no code changes).
+
+| Finding | Class | Task or disposition                                                                                       |
+| ------- | ----- | --------------------------------------------------------------------------------------------------------- |
+| EWT-01  | a     | P8T-01                                                                                                    |
+| EWT-02  | a     | P8T-02                                                                                                    |
+| EWT-03  | a     | P8T-03                                                                                                    |
+| EWT-04  | a     | P8T-04                                                                                                    |
+| EWT-05  | a     | P8T-05                                                                                                    |
+| EWT-06  | a     | P8T-06                                                                                                    |
+| EWT-07  | a     | P8T-07                                                                                                    |
+| EWT-08  | a     | P8T-08                                                                                                    |
+| EWT-09  | a     | P8T-02                                                                                                    |
+| EWT-10  | a     | P8T-09 (D48)                                                                                              |
+| EWT-11  | a     | P8T-10                                                                                                    |
+| EWT-12  | a     | P8T-16 (trivial, same head template as P8T-05)                                                            |
+| EWT-13  | a     | P8T-19 (LOW, next batch)                                                                                  |
+| EWT-14  | c     | P6P-03 (accepted: the old 404 copy is English in both locales)                                            |
+| EWT-15  | a     | P8T-02 (trivial, same template)                                                                           |
+| EWT-16  | a     | P8T-20 (LOW, next batch)                                                                                  |
+| EWT-17  | a     | P8T-21 (LOW, next batch)                                                                                  |
+| EWT-18  | b     | the old breadcrumb also derives "Api design" from the slug (old page `api-design/learning/beginner`)      |
+| EWT-19  | d     | S-02                                                                                                      |
+| EWT-20  | d     | S-03 (print styles; the old app has none)                                                                 |
+| EWT-21  | b     | the old language switch also swaps only the locale segment; S-04 proposes a fallback                      |
+| EWT-22  | d     | S-05                                                                                                      |
+| UWT-001 | a     | P8T-01                                                                                                    |
+| UWT-002 | c     | D43 and D46b (ranking and the 2000-character clip accepted); course names in result titles are S-06       |
+| UWT-003 | a     | P8T-09 (D48); the English catalog under the Indonesian shell is class (b), the old Indonesian paths match |
+| UWT-004 | b     | same as EWT-21 (S-04)                                                                                     |
+| UWT-005 | a     | P8T-14                                                                                                    |
+| UWT-006 | a     | P8T-15 (the sidebar inside `main` equals the old layout; the skip target and focus order are the defect)  |
+| UWT-007 | a     | P8T-08                                                                                                    |
+| UWT-008 | a     | P8T-02                                                                                                    |
+| UWT-009 | a     | P8T-02                                                                                                    |
+| UWT-010 | a     | P8T-17 (the old Learn home has a Continue card; the new card never leaves start mode)                     |
+| UWT-011 | a     | P8T-02                                                                                                    |
+| UWT-012 | a     | P8T-10 (D50)                                                                                              |
+| UWT-013 | a     | P8T-19 (Sev2, next batch; merged with EWT-13)                                                             |
+| UWT-014 | b     | the old page renders the same two rows ("Previous: Capstone", then "Previous: Just Enough Python")        |
+| UWT-015 | c     | P6S-01 (Home and Courses labels accepted)                                                                 |
+| UWT-016 | d     | S-07                                                                                                      |
+| UWT-017 | a     | P8T-20 (Sev2, next batch; merged with EWT-16; the old field debounces live)                               |
+| UWT-018 | a     | P8T-07                                                                                                    |
+| UWT-019 | c     | Decision 5(a) of the Phase 6 owner decision (P6S-05: theme default)                                       |
+| UWT-020 | a     | P8T-03 (the Indonesian tool names) and P8T-22 (Enter selects the first result, as the old cmdk list does) |
+| UWT-021 | b     | the 404 structure was matched to the old page in P6-Fix-Misc                                              |
+| UWT-022 | d     | S-08                                                                                                      |
+| UWT-023 | b     | the course landing matched the old structure and heading outline in P6-Fix-Learn                          |
+| DWT-001 | a     | P8T-12 (D49)                                                                                              |
+| DWT-002 | a     | P8T-10 (D50)                                                                                              |
+| DWT-003 | a     | P8T-10                                                                                                    |
+| DWT-004 | a     | P8T-11                                                                                                    |
+| DWT-005 | a     | P8T-18                                                                                                    |
+| DWT-006 | a     | P8T-18                                                                                                    |
+| DWT-007 | a     | P8T-18                                                                                                    |
+| DWT-008 | a     | P8T-13 (verified: the old legacy page has no progress card, the new one prints "0 of 0 pages done")       |
+| DWT-009 | d     | S-09 (the new 2 px ring is consistent and more visible; the old default outline is not copied)            |
+| DWT-010 | a     | P8T-23 (Minor, next batch)                                                                                |
+| DWT-011 | a     | P8T-23 (Minor, next batch)                                                                                |
+| DWT-012 | a     | P8T-23 (Minor, next batch)                                                                                |
+| DWT-013 | a     | P8T-23 (Minor, next batch)                                                                                |
+| DWT-014 | a     | P8T-23 (Minor, next batch)                                                                                |
+
+Accepted or already decided (classes (b) and (c), ticked with the reason; no code change):
+
+- [x] [AI] EWT-18 (b): breadcrumb labels derived from the slug ("Api design") are identical in the old page.
+- [x] [AI] EWT-21 and UWT-004 (b): the language menu swaps only the locale segment, as the old switcher does; S-04 records the suggestion.
+- [x] [AI] UWT-014 (b): the two previous and next rows on a lesson are the old page's rows.
+- [x] [AI] UWT-021 (b) and UWT-023 (b): the 404 page and the contents list were matched to the old structure in Phase 6.
+- [x] [AI] EWT-14 (c): the Indonesian not-found copy is the accepted P6P-03 row.
+- [x] [AI] UWT-002 (c): the "go" ranking and the 2000-character clip are the accepted D43 and D46b exception.
+- [x] [AI] UWT-015 (c): Home and Courses labels are the accepted P6S-01 row.
+- [x] [AI] UWT-019 (c): the light default with a stored choice is Decision 5(a) (P6S-05).
+
+Batch 1 (unit `ayokoding-web-p8-testers-1`): every class (a) task of severity HIGH, Major, or Sev3 and Sev4, the three
+MEDIUM accessibility rows the coordinator listed, and the trivial rows named above. Each task adds its Gherkin scenario
+first, a unit test that is RED before the fix, and every higher layer that applies.
+
+- [x] [AI] P8T-01 (HIGH, Sev4; EWT-01, UWT-001): "Start course" opens a `404` on 174 of 182 course landings because the
+      target doubles the `learning` segment when the first entry of `data-lessons` is the section key `learning`. Fix: resolve
+      the start target as the old `resolveCourseStartSlug` does (`learning/overview`, else the first leaf of the learning
+      subtree, else a top-level `overview`, else no button) and keep `?path=`. Prove on all 182 course landings in the real
+      corpus that the target answers `200`. Owner: `learn_course.go`.
+- [x] [AI] P8T-02 (HIGH; EWT-02, EWT-09, EWT-15, UWT-008, UWT-009, UWT-011): the course page, the path page, and the lesson
+      context bar count a course's pages differently (`7 of 6 pages done`; the path row reads `In progress` while the course
+      reads `Done`), the lesson count and meter stay stale after marking or undoing a page, the course landing carries a
+      completed mark on only some completed pages, and the mark is glued to the link text. Fix: one page-key set per course
+      shared by the course page, the path page, and the lesson context bar; update the count, meter, and mark in place on mark
+      and undo; one completed mark per completed page with readable spacing. Owner: course and path templates, `progress.ts`.
+- [x] [AI] P8T-03 (HIGH; EWT-03, UWT-020 first part): search finds neither tool by its displayed name ("Cost of Living
+      Calculator", "AI Model Benchmark", "Kalkulator Biaya Hidup", "Tolok Ukur Model AI"). Fix: index the tools under the
+      names the locale's tools index shows, per `search.feature` "Search includes both interactive tools". Owner:
+      `internal/search`.
+- [x] [AI] P8T-04 (HIGH; EWT-04): the calculator tab links drop every other input. Fix: each tab link keeps region, country,
+      household, schooling, area, and the other shared inputs, and clears only the city outside the cost tab, as the old
+      `handleTabChange` does. Owner: calculator templates.
+- [x] [AI] P8T-05 (HIGH; EWT-05): in the dark theme the code Copy buttons (1.29:1), Reset progress, the savings sort button,
+      the search page button (1.10:1), the `tax-funded` badge (2.27:1), and the negative amounts (3.03:1) fail WCAG 1.4.3, and
+      the buttons carry no site styling. Fix: style every button class with the site tokens in both themes and correct the two
+      colour tokens; prove 4.5:1 with a computed-contrast browser test over those controls. Owner: `site.css`.
+- [x] [AI] P8T-06 (MEDIUM, listed for batch 1; EWT-06): the phone navigation sheet has no dialog semantics, no focus move, and
+      no focus containment. Fix: `role="dialog"`, `aria-modal`, a label, focus moves into the sheet, Tab and Shift+Tab wrap,
+      focus returns to the opener on close (AYB-039, AYB-069). Owner: the shell script.
+- [x] [AI] P8T-07 (MEDIUM, listed for batch 1; EWT-07, UWT-018): the language menu is `role="menu"` without a menu keyboard
+      model. Fix: focus enters the menu on open, Up, Down, Home, and End move, Enter selects, Escape and Tab close it
+      (AYB-068). Owner: the shell script.
+- [x] [AI] P8T-08 (MEDIUM, Sev3; EWT-08, UWT-007): the calculator radio segments, and the benchmark and calculator controls,
+      lose focus after an htmx swap, so a second arrow press or the next Tab starts from the top. Fix: restore focus to the
+      same control after each swap. Owner: the swap script and the fragment templates.
+- [x] [AI] P8T-09 (MEDIUM, Sev3; EWT-10, UWT-003; D48): Indonesian course landings are empty shells and sit in the sitemap.
+      Fix: the localized `404` for an Indonesian course with no Indonesian page and no sitemap entry, scenario first. Owner:
+      `learn_course.go`, `discovery.go`.
+- [x] [AI] P8T-10 (MEDIUM, Major, Sev2; EWT-11, DWT-002, DWT-003, UWT-012; D50): the sidebar tree is drawn over the footer, its
+      category rows have no chevron and no uppercase label, and counts are glued to labels and wrap digit by digit. Fix: the
+      old category row (flex row, chevron, small uppercase label, right-aligned tabular count) and a tree that never overlaps
+      the footer. Owner: `site.css`, `sidebar.go`.
+- [x] [AI] P8T-11 (Major; DWT-004): the article link style leaks into the breadcrumb, the progress card title, and the lesson
+      previous and next controls (blue, underlined, weight 500). Fix: scope the prose link rule to prose. Owner: `site.css`.
+- [x] [AI] P8T-12 (Major; DWT-001; D49): code blocks have no syntax highlighting and render in semibold. Fix: goldmark
+      highlighting with the bundled language set and the accessible palette, weight 400. Owner: the markdown renderer,
+      `site.css`.
+- [x] [AI] P8T-13 (Major; DWT-008): legacy lessons print a "Page 0 of 0 / 0 of 0 pages done" progress card. Fix: render no
+      progress card on a page that is not a course lesson. Owner: `lesson.html`, `lesson_chrome.go`.
+- [x] [AI] P8T-14 (Sev3; UWT-005): the 375 px search button has no accessible name. Fix: `aria-label` "Search" or "Cari".
+      Owner: the layout template.
+- [x] [AI] P8T-15 (Sev3; UWT-006): the skip link lands on `main`, which holds the whole sidebar tree, so the next Tab press
+      starts inside 60 sidebar stops. Fix: the skip link lands on the article (or the first content region) so the next Tab
+      press continues inside the content. Owner: the layout template.
+- [x] [AI] P8T-16 (MEDIUM, trivial; EWT-12): a stored dark theme is applied by a deferred script, so the first paint is light.
+      Fix: a small blocking script in `head` sets the theme before the stylesheet paints (the old app uses a blocking
+      `next-themes` script). Owner: the layout template.
+- [x] [AI] P8T-17 (Sev3; UWT-010): no way to resume: the Learn home card stays in start mode and `lastCourse` and `lastPath`
+      stay empty. The old Learn home has a Continue card (`continue-learning-card.tsx`). Fix: record the last visited course
+      and path and render the Continue card as the old card does, with the next page target. Owner: `progress.ts`,
+      `learn.html`. Scenario first.
+- [x] [AI] P8T-18 (Major; DWT-005, DWT-006, DWT-007): the course-count badges lose their per-tier colour and uppercase form;
+      the calculator tabs, selects, school-type control, reset control, healthcare badges, table, and mobile city cards differ
+      from the old page; the benchmark labels, selects, reset state, tier colours, and chips differ. Fix: bring each listed
+      item to the old appearance. Owner: `site.css`, the calculator and benchmark templates.
+
+Batch 1 outcome (unit `ayokoding-web-p8-testers-1`, 2026-12-05). Each task was fixed test first: the Gherkin scenario
+(AYB-073 to AYB-102), a unit test that failed before the fix, and every higher layer that applies. The RED and GREEN record
+per task, with suite exit codes, is `evidence/P8-Testers/red-green.txt`; the final proof is `evidence/P8-Testers/proof-run.md`.
+
+| Task                                    | Commit      |
+| --------------------------------------- | ----------- |
+| P8T-01, P8T-09, P8T-13                  | `43d4c773d` |
+| P8T-02                                  | `a5599bd1b` |
+| P8T-03, P8T-04, P8T-08                  | `f9da07403` |
+| P8T-06, P8T-07, P8T-14 to -16           | `d7e7cf10d` |
+| P8T-05, P8T-10 to P8T-12                | `b2f6760c2` |
+| P8T-18                                  | `17bad7d35` |
+| AYB-095 race, AYB-086 Tab               | `09e08afe7` |
+| P8T-17                                  | `13993b2be` |
+| Parity regressions of P8T-07 and P8T-18 | `a862e92cf` |
+
+Decisions the developers took while fixing, for the owner to confirm or reverse:
+
+- **Search by tool name (P8T-03).** The two tools are indexed under the names the locale's tools index shows.
+- **Last path (P8T-17).** `lastPath` stores the path id only. The Continue card resolves the title and the next core course
+  from data attributes rendered by the server, so the card needs no network request and moves nothing (CLS). The course
+  start control reads "Continue course" with the next unfinished page when the reader has progress, and "Review course"
+  (the old `courseReviewCourse` label) when every page is done, as the old course page does.
+- **Calculator race (found while fixing P8T-08).** The calculator form uses `hx-sync="this:replace"`, so a second arrow key
+  press before the results arrive keeps the last selection. Scenario AYB-095 covers it. The flake seen once earlier in the
+  contrast run had this root cause; no retry or wait was added.
+- **Code highlighting (P8T-12, D49).** Highlighting runs on first read through `DisplayHTML` and an LRU cache, not at load.
+  Rendering the whole corpus at start-up raised the cold start from 7.2 s to 15.2 s and the memory at first request from
+  403 MB to 714 MB; the lazy design starts in 3.2 s, and a cold highlighted lesson costs a median 164 ms (13 ms cached).
+- **Contrast audit scope (P8T-05).** The Playwright contrast audit composites translucent layers over the page background and
+  applies the WCAG 1.4.11 boundary check (3:1) only to unlabelled controls and form fields, not to every bordered box.
+  Form field borders now use the existing 3:1 control-boundary token.
+- **Language control name (P8T-14, P8T-07).** The language trigger and menu keep the English name "Switch language" in both
+  locales, as the old app does (AYB-101). The design-parity harness caught the localized name.
+- **Clear-region control (P8T-18).** It is the old underlined text button, not an outline button (AYB-102); the outline box
+  wrapped the City field at 768 px.
+
+Design parity after batch 1: `evidence/P8-Testers/design-parity-report.md` and `design-parity-masked-report.md` (233 passed
+each, the Phase 7 bar of D32 unchanged, the harness untouched). The row comparison with the Phase 7 gate report is in
+`design-parity-vs-p7.txt` and `design-parity-masked-vs-p7.txt`. Two groups of rows changed on purpose and are recorded in
+`evidence/P6-Harness/design-parity-exceptions.md` (P8 tester round 1): the course landing, section index, and lesson heights
+and pixel ratios at 768 and 1280 (D50, the sidebar tree above the footer), and the empty search dialog at 768 (DWT-005
+badge). Every other cell keeps its Phase 7 height and structure, and the calculator, benchmark, and landing rows improved.
+
+Next batch (class (a), MEDIUM, LOW, or Minor, left unchecked and reported):
+
+- [ ] [AI] P8T-19 (LOW, Sev2; EWT-13, UWT-013): titles lack the old `%s | AyoKoding` suffix, and the Indonesian not-found
+      title is English.
+- [ ] [AI] P8T-20 (LOW, Sev2; EWT-16, UWT-017): the gross salary field is prefilled `0` and commits only on blur or Enter; the
+      old field starts empty and debounces live.
+- [ ] [AI] P8T-21 (LOW; EWT-17): a 20-digit gross salary shows the saturated int64 maximum as the annual gross.
+- [ ] [AI] P8T-22 (Sev2; UWT-020 second part): Enter in the search box does nothing unless a result was selected; the old list
+      selects the first result.
+- [ ] [AI] P8T-23 (Minor; DWT-010 to DWT-014): header link and card hover states, landing explore card alignment, catalog card
+      title wrapping, the course progress card status icon, and the Mermaid diagram size.
+
+- [ ] [AI] P8T-24 (found while fixing P8T-04; MEDIUM): the calculator drill links (`?tab=cost&city=`, `country=`, and the city
+      detail back link `?tab=cost`) still drop the shared inputs, the same defect class as EWT-04 outside the named tab links.
+
+Suggestions and spec gaps (class (d), triaged separately, no code change; each needs an owner answer):
+
+- [ ] [AI] S-01 (D48 follow-up): decide whether the Indonesian Learn home and catalog (`/id/learn`, `/id/learn/courses`)
+      also answer `404`, as the old app does. Today they answer `200` because the shell's Courses link and AYB-044 use them.
+- [ ] [AI] S-02 (EWT-19): long sidebar labels are clipped without a scroll, ellipsis, or tooltip (D44 keeps `overflow-x: clip`).
+- [ ] [AI] S-03 (EWT-20): print styles; scenario proposal in `evidence/P8-Testers/findings/ewt-findings.md`.
+- [ ] [AI] S-04 (EWT-21, UWT-004): the language menu can lead to a `404` for a page with one locale; the old app does the same;
+      scenario proposal in the EWT report.
+- [ ] [AI] S-05 (EWT-22): courses and paths are not searchable by name.
+- [ ] [AI] S-06 (UWT-002): result titles carry the course name, and a "more results" cue.
+- [ ] [AI] S-07 (UWT-016): glosses for the benchmark and calculator terms.
+- [ ] [AI] S-08 (UWT-022): a level filter or a "start here" cue on the catalog.
+- [ ] [AI] S-09 (DWT-009): keep the consistent 2 px focus ring instead of the old mixed indicators.
+
 ### Terminal behavior retests
 
 - [ ] [AI] Run `swe-web-tester` exploratory, `swe-usability-tester`, and `swe-web-tester` design
@@ -2191,6 +2439,9 @@ Playwright config keeps `retries: 0`; skips, sleeps, and quarantine stay at zero
       unchecked tasks with their source; fix actual defects and rerun affected proof. Explicit user
       permission is required only to defer a genuinely impossible defect; triage spec-gap/suggestion
       rows separately. This is future runtime hardening, not a docs-authoring browser test.
+      Round 1 (2026-12-05) ran all three charters and found 59 findings; batch 1 fixed 18 tasks and the
+      rest are listed above (P8T-19 to P8T-24, S-01 to S-09). This item stays open until a later round of
+      the three charters finds no class (a) defect and the owner answers the suggestions.
 - [x] [AI] Record Rule16 REST/GraphQL API-tester as not applicable: no REST/GraphQL service is added
       or changed. Keep manual HTTP and fragment proof mandatory; this is not a test exemption
       for the app's observable interfaces. Reopen the disposition if scope adds such an API.

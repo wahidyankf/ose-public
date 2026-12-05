@@ -1,5 +1,16 @@
 {{define "head"}}<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  // Applies the stored theme before the first paint, so a dark reader never sees a light flash. Blocked storage or an
+  // unknown value falls back to the light default, as the shell's theme toggle does.
+  (function () {
+    var theme = null;
+    try {
+      theme = localStorage.getItem("theme");
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+  })();
+</script>
 <title>{{.Title}}</title>
 <meta name="description" content="{{.Description}}" />
 <link rel="canonical" href="{{.Canonical}}" />
@@ -45,6 +56,8 @@
 ></script>
 <script src="/assets/js/copy.js{{assetQuery `/assets/js/copy.js`}}" defer></script>
 <script src="/assets/js/search-dialog.js{{assetQuery `/assets/js/search-dialog.js`}}" defer></script>
+<script src="/assets/js/swap-focus.js{{assetQuery `/assets/js/swap-focus.js`}}" defer></script>
+<script src="/assets/js/shell.js{{assetQuery `/assets/js/shell.js`}}" defer></script>
 <script src="/assets/js/mobile-nav-width.js{{assetQuery `/assets/js/mobile-nav-width.js`}}" defer></script>
 <script src="/assets/js/last-updated.js{{assetQuery `/assets/js/last-updated.js`}}" defer></script>
 {{end}}{{define "header"}}<a class="skip-link" href="#main"
@@ -81,7 +94,12 @@
       <a href="/{{.Lang}}/learn/courses">{{if eq .Lang "id"}}Kursus{{else}}Courses{{end}}</a>
     </nav>
     <span class="ayk-spacer"></span>
-    <button type="button" data-search-opener aria-haspopup="dialog">
+    <button
+      type="button"
+      data-search-opener
+      aria-haspopup="dialog"
+      aria-label="{{if eq .Lang `id`}}Cari...{{else}}Search...{{end}}"
+    >
       <svg
         aria-hidden="true"
         width="24"
@@ -207,7 +225,17 @@
   </div>
 </header>
 <div data-nav-overlay hidden></div>
-<div id="mobile-nav" data-nav="mobile" data-width="280" data-close-on-escape hidden>
+<div
+  id="mobile-nav"
+  data-nav="mobile"
+  data-width="280"
+  data-close-on-escape
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{if eq .Lang `id`}}Menu navigasi{{else}}Navigation menu{{end}}"
+  tabindex="-1"
+  hidden
+>
   <div class="mobile-nav-head">
     <h2 data-nav-title>AyoKoding</h2>
     <div class="mobile-nav-width" role="group" aria-labelledby="mobile-nav-width-label">
@@ -314,120 +342,6 @@
 </div>
 <script>
   (function () {
-    // setMobileNav opens or closes the mobile sheet and its overlay, and keeps the opener's aria-expanded in step.
-    function setMobileNav(open) {
-      var panel = document.querySelector("#mobile-nav");
-      var dim = document.querySelector("[data-nav-overlay]");
-      var opener = document.querySelector("[data-nav-opener]");
-      if (panel) {
-        if (open) panel.removeAttribute("hidden");
-        else panel.setAttribute("hidden", "");
-      }
-      if (dim) {
-        if (open) dim.removeAttribute("hidden");
-        else dim.setAttribute("hidden", "");
-      }
-      if (opener) opener.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-    document.addEventListener("click", function (event) {
-      var skip = event.target && event.target.closest ? event.target.closest(".skip-link") : null;
-      if (skip) {
-        // A bare href="#main" only scrolls; keyboard readers resume from the
-        // skip link afterwards. Programmatically focus the main content
-        // (which carries tabindex="-1") so tabbing continues from there,
-        // keeping the hash in sync for deep-linking parity.
-        var main = document.getElementById("main");
-        if (main) {
-          event.preventDefault();
-          main.focus();
-          try {
-            history.replaceState(null, "", "#main");
-          } catch (e) {}
-        }
-        return;
-      }
-      var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;
-      if (navOpener) {
-        setMobileNav(true);
-        return;
-      }
-      var closer = event.target && event.target.closest ? event.target.closest("[data-nav-closer]") : null;
-      var overlay = event.target && event.target.closest ? event.target.closest("[data-nav-overlay]") : null;
-      if (closer || overlay) {
-        setMobileNav(false);
-        var openerBtn = document.querySelector("[data-nav-opener]");
-        if (openerBtn) openerBtn.focus();
-      }
-    });
-    // Preserve the current path across locale switches, mirroring the old
-    // product's locale switcher (replace the locale segment, keep the rest).
-    function preserveLocaleSwitchHrefs() {
-      try {
-        var path = window.location.pathname || "/";
-        var segments = path.split("/").filter(Boolean);
-        var links = document.querySelectorAll("[data-locale-switch]");
-        for (var i = 0; i < links.length; i++) {
-          var link = links[i];
-          var target = link.getAttribute("hreflang") || "";
-          if (!target) continue;
-          var rest = segments.slice(1).join("/");
-          var href = "/" + target + (rest ? "/" + rest : "") + window.location.search;
-          link.setAttribute("href", href);
-        }
-      } catch (e) {}
-    }
-    // The footer's copyright year is the current year, set in the browser.
-    function setCopyrightYear() {
-      var years = document.querySelectorAll("[data-year]");
-      for (var i = 0; i < years.length; i++) years[i].textContent = String(new Date().getFullYear());
-    }
-    // The language menu opens from its trigger, closes on Escape or an outside press, and returns focus to the trigger.
-    function setupLocaleMenu() {
-      var trigger = document.querySelector("[data-locale-trigger]");
-      var menu = document.querySelector("[data-locale-menu]");
-      if (!trigger || !menu) return;
-      // The old menu is a floating layer, and its left edge snaps to whole pixels; the menu's right edge is the
-      // trigger's, so the left edge is rounded from it and set relative to the wrapper it is positioned in.
-      function placeMenu() {
-        var wrapper = menu.offsetParent;
-        if (!wrapper) return;
-        menu.style.right = "auto";
-        menu.style.left = "0px";
-        var left = Math.round(trigger.getBoundingClientRect().right - menu.offsetWidth);
-        menu.style.left = left - wrapper.getBoundingClientRect().left + "px";
-      }
-      function setOpen(open) {
-        menu.hidden = !open;
-        trigger.setAttribute("aria-expanded", open ? "true" : "false");
-        if (open) placeMenu();
-      }
-      trigger.addEventListener("click", function () {
-        setOpen(menu.hidden);
-      });
-      document.addEventListener("click", function (event) {
-        if (menu.hidden) return;
-        if (!menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
-      });
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !menu.hidden) {
-          setOpen(false);
-          trigger.focus();
-        }
-      });
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", function () {
-        preserveLocaleSwitchHrefs();
-        setupLocaleMenu();
-        enhanceContentHooks();
-        setCopyrightYear();
-      });
-    } else {
-      preserveLocaleSwitchHrefs();
-      setupLocaleMenu();
-      enhanceContentHooks();
-      setCopyrightYear();
-    }
     // Render authored diagrams and math through the vendored libraries the
     // old app uses (mermaid in the browser, KaTeX in the browser), on
     // hook-bearing pages only. The authored source stays as the fallback, so
@@ -519,18 +433,11 @@
           });
       }
     }
-    // Escape closes the mobile navigation sheet and returns focus to its opener. The search dialog handles its own Escape
-    // in search-dialog.js.
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        var nav = document.querySelector("#mobile-nav");
-        if (nav && !nav.hasAttribute("hidden")) {
-          setMobileNav(false);
-          var navOpener = document.querySelector("[data-nav-opener]");
-          if (navOpener) navOpener.focus();
-        }
-      }
-    });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", enhanceContentHooks);
+    } else {
+      enhanceContentHooks();
+    }
   })();
 </script>
 {{end}}{{define "sidebar"}}
@@ -550,7 +457,7 @@
 </aside>
 {{end}}{{define "sidebar-items"}}{{range .}}{{if .Group}}{{if .Open}}
 <li>
-  <details open>
+  <details open data-sidebar-group>
     <summary>{{.Title}} <span>{{.Count}}</span></summary>
     <ul>
       {{template "sidebar-items" .Children}}
@@ -559,7 +466,7 @@
 </li>
 {{else}}
 <li>
-  <details>
+  <details data-sidebar-group>
     <summary>{{.Title}} <span>{{.Count}}</span></summary>
   </details>
 </li>

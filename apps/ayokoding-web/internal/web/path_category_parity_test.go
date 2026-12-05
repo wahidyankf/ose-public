@@ -139,7 +139,8 @@ func TestPathCardStatusKeepsTheOldIconWidth(t *testing.T) {
 
 // TestDesktopSidebarTreeIsNotClipped proves the desktop sidebar's section tree is not clipped by its own scroll container, so
 // a tree taller than the article extends the document as the old sidebar does (D44, coordinator decision, reversible).
-// The height itself is measured in the browser (the sidebar scenario in bilingual-shell.feature).
+// It also proves the footer is not covered by the tree (D50): the rail has no fixed height that the tree would overflow,
+// so the tree is in flow and the footer sits below it. The positions are measured in the browser (bilingual-shell.feature).
 func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
@@ -147,6 +148,10 @@ func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
 	nav := cssBlock(t, css, "  [data-sidebar-nav] nav")
 	if !strings.Contains(nav, "overflow-y: visible;") {
 		t.Fatalf("the desktop sidebar tree must not clip its height, as the old sidebar tree does; rule: %s", nav)
+	}
+	rail := cssBlock(t, css, "  [data-sidebar-nav]")
+	if strings.Contains(rail, " height: calc(100vh") {
+		t.Fatalf("the desktop rail must grow with its tree, not keep a fixed viewport height the tree overflows: %s", rail)
 	}
 }
 

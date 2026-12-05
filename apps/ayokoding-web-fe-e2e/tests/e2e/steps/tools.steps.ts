@@ -4,7 +4,7 @@
 // current codec from ai-benchmark/core/url-state.ts and
 // cost-of-living-calculator/core/url-state.ts.
 import { createBdd } from "playwright-bdd";
-import { expect, type Page } from "@playwright/test";
+import { expect, type ElementHandle, type Page } from "@playwright/test";
 import { bodyOf, fetchText, gotoPage, statusOf } from "../support/http";
 import { stateFor } from "../support/state";
 
@@ -29,6 +29,8 @@ const calcSavingsURL = "/en/tools/cost-of-living-calculator?city=singapore&gross
 const calcSavingsFigureURL = "/en/tools/cost-of-living-calculator?tab=savings&gross=5000";
 const calcMinRoleURL = "/en/tools/cost-of-living-calculator?tab=min-role";
 const calcRegionURL = "/en/tools/cost-of-living-calculator?region=asean";
+// The harness's filters state: a region and a country, so the City field is in the geography row (AYB-102).
+const calcRegionCountryURL = "/en/tools/cost-of-living-calculator?region=asean&country=sg";
 const calcPlainURL = "/en/tools/cost-of-living-calculator";
 
 // refreshBody stores the page as it is after a control changed it, so the Then steps read the new state.
@@ -499,6 +501,42 @@ When("the reader clears the region filter", async ({ page }) => {
   await refreshBody(page);
 });
 
+// The region clear control is a small underlined text button, and the geography fields keep one row at tablet width
+// (AYB-102, design-parity row calculator filters at 768 px). The browser measures the box and the row.
+Given("a reader has selected a region and a country", async ({ page }) => {
+  await gotoPage(page, calcRegionCountryURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader views the calculator filters at {string} pixels wide", async ({ page }, width: string) => {
+  await page.setViewportSize({ width: Number(width), height: 800 });
+});
+
+Then("the region clear control is a small underlined text button with no box", async ({ page }) => {
+  const clear = page.locator("[data-clear-region]");
+  await expect(clear).toBeVisible();
+  const box = await clear.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return {
+      border: style.borderTopWidth,
+      underlined: style.textDecorationLine.includes("underline"),
+      height: node.getBoundingClientRect().height,
+    };
+  });
+  expect(box.border).toBe("0px");
+  expect(box.underlined).toBe(true);
+  expect(box.height).toBeLessThanOrEqual(20);
+});
+
+Then("the region, country, and city fields share one row", async ({ page }) => {
+  const tops = await Promise.all(
+    ["region", "country", "city"].map((name) =>
+      page.locator(`select[name="${name}"]`).evaluate((node) => Math.round(node.getBoundingClientRect().top)),
+    ),
+  );
+  expect(new Set(tops).size).toBe(1);
+});
+
 Then("the region, country, and city filters return to all choices", async ({ page }) => {
   await expect(page.locator('select[name="region"]')).toHaveValue("");
   await expect(page.locator('select[name="country"]')).toHaveValue("");
@@ -565,10 +603,22 @@ Given("a reader opens the cost-of-living calculator", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
 });
 
+// calcFragment is the element a control change replaces: htmx swaps the whole calculator fragment, so every handle to it
+// goes stale at the swap.
+const calcFragment = '[data-fragment="calculator"]';
+
+// waitForFragmentSwap waits until htmx has replaced the fragment the handle points at. A key pressed before that lands on a
+// control the swap is about to remove, so each step that changes a control waits for its own swap to finish.
+async function waitForFragmentSwap(page: Page, replaced: ElementHandle<Node> | null): Promise<void> {
+  await page.waitForFunction((old: Node | null) => old !== null && !old.isConnected, replaced);
+}
+
 When("the reader focuses the City center area option and presses the right arrow key", async ({ page }) => {
   const area = page.locator('[data-area-row] [role="radiogroup"]');
+  const fragment = await page.locator(calcFragment).elementHandle();
   await area.getByRole("radio", { name: "City center" }).focus();
   await page.keyboard.press("ArrowRight");
+  await waitForFragmentSwap(page, fragment);
 });
 
 Then("the Rural area option is selected", async ({ page }) => {
@@ -634,6 +684,115 @@ Given(
 
 Then("a note says public schooling is not open to foreign residents everywhere", async ({ page }) => {
   await expect(page.locator("[data-foreigner-public-school-note]")).toBeVisible();
+});
+
+// P8T-04 (AYB-080): a tab link keeps the shared inputs of the page; only the city clears when the reader leaves the cost tab.
+const calcSharedInputsURL =
+  "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural";
+
+Given(
+  "a reader has chosen a region, a country, a city, a household, a school type, and an area on the cost tab",
+  async ({ page }) => {
+    await gotoPage(page, calcSharedInputsURL);
+    expect(statusOf(page)).toBe(200);
+  },
+);
+
+When("the reader selects the Savings tab", async ({ page }) => {
+  await page.locator("nav.calc-tabs a", { hasText: "Savings" }).first().click();
+  await expect(page).toHaveURL(/[?&]tab=savings(&|$)/);
+});
+
+Then("the region, country, household, school type, and area stay chosen", async ({ page }) => {
+  const query = new URL(page.url()).searchParams;
+  expect(query.get("region")).toBe("europe");
+  expect(query.get("country")).toBe("de");
+  expect(query.get("adults")).toBe("2");
+  expect(query.get("schoolkids")).toBe("1");
+  expect(query.get("schooltype")).toBe("private");
+  expect(query.get("area")).toBe("rural");
+  await expect(page.locator('select[name="region"]')).toHaveValue("europe");
+  await expect(page.locator('select[name="country"]')).toHaveValue("de");
+  await expect(page.locator('select[name="adults"]')).toHaveValue("2");
+  await expect(page.locator('input[name="schooltype"][value="private"]')).toBeChecked();
+  await expect(page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "Rural" })).toBeChecked();
+});
+
+Then("the city is cleared", async ({ page }) => {
+  expect(new URL(page.url()).searchParams.has("city")).toBe(false);
+  await expect(page.locator('select[name="city"]')).toHaveValue("");
+});
+
+// P8T-08: the control a reader changed keeps the keyboard focus after its htmx swap, and the calculator arrow keys continue
+// from it. The focus position is read from the browser, after the swapped fragment is in place.
+Then("the Rural area option keeps the keyboard focus", async ({ page }) => {
+  await expect(page.locator('[data-area-row] input[name="area"][value="rural"]')).toBeFocused();
+});
+
+When("the reader presses the left arrow key", async ({ page }) => {
+  const fragment = await page.locator(calcFragment).elementHandle();
+  await page.keyboard.press("ArrowLeft");
+  await waitForFragmentSwap(page, fragment);
+});
+
+// The results requests of a scenario are held until the scenario releases them, so the next arrow key is pressed while the
+// first one is still in flight. The release function is kept per page.
+const releaseHeldResults = new WeakMap<Page, () => void>();
+
+Given("a reader opens the cost-of-living calculator with the results held", async ({ page }) => {
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  releaseHeldResults.set(page, release);
+  await page.route("**/htmx/calculator*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await gotoPage(page, calcCostPageURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When(
+  "the reader focuses the City center area option and presses the right arrow key and then the left arrow key before the results arrive",
+  async ({ page }) => {
+    await page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "City center" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowLeft");
+  },
+);
+
+When("the held results arrive", async ({ page }) => {
+  const fragment = await page.locator(calcFragment).elementHandle();
+  releaseHeldResults.get(page)?.();
+  await waitForFragmentSwap(page, fragment);
+});
+
+Then("the City center area option is selected", async ({ page }) => {
+  await expect(
+    page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "City center" }),
+  ).toBeChecked();
+});
+
+When("the reader changes the tier filter with the keyboard", async ({ page }) => {
+  await gotoPage(page, benchPagePath);
+  expect(statusOf(page)).toBe(200);
+  const tier = page.locator('select[name="tier"]');
+  const before = await tier.elementHandle();
+  await tier.focus();
+  await tier.selectOption("planning");
+  await page.waitForFunction((old) => old !== null && !old.isConnected, before);
+});
+
+Then("the tier filter keeps the keyboard focus", async ({ page }) => {
+  await expect(page.locator('select[name="tier"]')).toBeFocused();
+});
+
+Then("the count of models shown is in a polite live region", async ({ page }) => {
+  const count = page.locator(".bench-count");
+  await expect(count).toHaveAttribute("role", "status");
+  await expect(count).toHaveAttribute("aria-live", "polite");
+  await expect(count).toContainText("models shown");
 });
 
 // Score-basis steps: the per-benchmark ranking, its tier sections with their anchors and floors, the closed
@@ -780,4 +939,52 @@ Then("the URL carries the {string} score basis", async ({ page }, name: string) 
 Then("reloading that URL shows the same per-benchmark ranking", async ({ page }) => {
   await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
   expect(scoreBody(page)).toContain("Ranking by ");
+});
+
+// P8T-18 (DWT-006, DWT-007): the reset control is a disabled span until a filter is set, each tier heading starts with
+// its colour dot, each limited-access chip is dashed, the default calculator shows no reset beside Area, and a disabled
+// school type shows no selected option. Behaviour: AYB-091, AYB-092, AYB-093.
+// The When step fetches the page body for the text steps, so the DOM steps render the last recorded URL first.
+Then("the reset filters control is shown disabled", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  const reset = page.locator("[data-filter-reset]");
+  await expect(reset).toHaveCount(1);
+  await expect(reset).toHaveAttribute("aria-disabled", "true");
+});
+
+Then("the reset filters control is enabled", async ({ page }) => {
+  const reset = page.locator("a[data-filter-reset]");
+  await expect(reset).toHaveCount(1);
+  await expect(reset).not.toHaveAttribute("aria-disabled", "true");
+});
+
+Then("each tier heading shows a colour dot before its tier name", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  const sections = await page.locator("[data-tier-section]").count();
+  expect(sections, "tier sections").toBeGreaterThan(0);
+  await expect(page.locator("[data-tier-section] h3 > span.bench-swatch")).toHaveCount(sections);
+  const leading = await page
+    .locator("[data-tier-section] h3")
+    .first()
+    .evaluate((heading) => heading.firstElementChild?.className ?? "");
+  expect(leading).toContain("bench-swatch");
+});
+
+Then("each limited-access chip has a dashed border", async ({ page }) => {
+  await gotoPage(page, stateFor(page).lastUrl ?? benchPagePath);
+  const chips = page.locator(".bench-chip", { hasText: "Limited access" });
+  const count = await chips.count();
+  expect(count, "limited-access chips").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    await expect(chips.nth(index)).toHaveClass(/bench-chip-limited/);
+    expect(await chips.nth(index).evaluate((chip) => getComputedStyle(chip).borderTopStyle)).toBe("dashed");
+  }
+});
+
+Then("no reset control is shown beside the area choice", async ({ page }) => {
+  await expect(page.locator("[data-filter-reset]")).toHaveCount(0);
+});
+
+Then("no school-type option is shown as selected", async ({ page }) => {
+  await expect(page.locator(schoolTypeGroup).locator("input:checked")).toHaveCount(0);
 });

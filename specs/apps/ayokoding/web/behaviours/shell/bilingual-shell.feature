@@ -30,6 +30,7 @@ Feature: Bilingual accessible shell
   Scenario: Keyboard readers can skip the repeated navigation
     When a keyboard reader activates the skip-to-content link
     Then focus moves to the main content
+    And the next Tab press moves focus to the first control of the content, not the sidebar tree
     And the page retains a visible focus indicator
 
   Scenario Outline: The shell fits the viewport without document overflow
@@ -55,7 +56,9 @@ Feature: Bilingual accessible shell
     Given a reader has chosen the dark theme
     When the reader reloads the page
     Then the page uses the dark theme
+    And the page uses the dark theme before the deferred scripts have run
     And theme text and controls remain accessible
+    And the text of the page meets 4.5 to 1 and each control boundary meets 3 to 1 in the dark theme
 
   # Behaviour: AYB-042
   Scenario: A resized sidebar retains its width within supported bounds
@@ -70,6 +73,7 @@ Feature: Bilingual accessible shell
     Given a course page whose sidebar section tree is taller than its article
     When a reader opens that page at a desktop width
     Then the page is at least as tall as the sidebar tree reaches
+    And the footer is not covered by the tree
 
   # Behaviour: AYB-061
   Scenario: The closed mobile navigation panel and its overlay stay hidden on phones
@@ -98,3 +102,78 @@ Feature: Bilingual accessible shell
     When the reader opens the page again
     Then the navigation sheet is wide
     And the navigation sheet offers the default and the wide widths
+
+  # Behaviour: AYB-083
+  Scenario Outline: The phone navigation sheet is a labelled modal dialog
+    Given a reader is on the "<locale>" course page at "375" pixels wide
+    When the reader opens the navigation sheet
+    Then the navigation sheet is a modal dialog named "<name>"
+    And the page behind the navigation sheet is inert
+
+    Examples:
+      | locale | name            |
+      | en     | Navigation menu |
+      | id     | Menu navigasi   |
+
+  # Behaviour: AYB-084
+  Scenario: Keyboard focus stays inside the open phone navigation sheet
+    Given a reader is on a course page at "375" pixels wide
+    When the reader opens the navigation sheet
+    Then focus moves to the first control in the navigation sheet
+    When the reader presses Tab on the last control in the navigation sheet
+    Then focus wraps to the first control in the navigation sheet
+    When the reader presses Shift+Tab on the first control in the navigation sheet
+    Then focus wraps to the last control in the navigation sheet
+
+  # Behaviour: AYB-085
+  Scenario: The language menu answers the arrow, Home, and End keys and activates the focused language
+    Given a reader is on the English browse page with a query string
+    When the reader opens the language menu with the keyboard
+    Then focus moves to the current language in the language menu
+    When the reader presses ArrowDown in the language menu
+    Then focus moves to the Indonesian entry of the language menu
+    When the reader presses ArrowDown in the language menu
+    Then focus wraps to the English entry of the language menu
+    When the reader presses End in the language menu
+    Then focus moves to the Indonesian entry of the language menu
+    When the reader presses Enter in the language menu
+    Then the Indonesian browse page with the same query string opens
+
+  # Behaviour: AYB-086
+  Scenario: Tab closes the language menu and the page order continues after the language control
+    Given a reader is on the English browse page with a query string
+    When the reader opens the language menu with the keyboard
+    And the reader presses Tab in the language menu
+    Then the language menu closes
+    And focus leaves the language menu and moves forward in the page order, not back to its trigger
+
+  # Behaviour: AYB-087
+  Scenario Outline: The search button has an accessible name at phone width
+    When a reader opens the "<locale>" home page at "375" pixels wide
+    Then the search button's accessible name is "<name>"
+
+    Examples:
+      | locale | name     |
+      | en     | Search... |
+      | id     | Cari...   |
+
+  # Behaviour: AYB-090
+  Scenario: Chrome links inside the lesson article keep their own style
+    Given a reader is on a course lesson that has a previous lesson
+    Then the breadcrumb links use the muted text colour without underline
+    And the course title above the lesson has no underline
+    And the previous lesson control has the arrow, the 12 pixel radius, and no underline
+
+  # The language control keeps the English name "Switch language" in Indonesian too. The old app names it so in both
+  # locales, the plan records this as parity with the old app (P8 manual note), and the design-parity harness finds the
+  # control by that name, so a localized name would take the open-menu row out of the comparison.
+  # Behaviour: AYB-101
+  Scenario Outline: The language control has the old app's English accessible name in both locales
+    When a reader opens the "<locale>" home page at "375" pixels wide
+    Then the language control's accessible name is "Switch language"
+
+    Examples:
+      | locale |
+      | en     |
+      | id     |
+

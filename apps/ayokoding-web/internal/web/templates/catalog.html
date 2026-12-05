@@ -8,7 +8,7 @@
     <main id="main" tabindex="-1" class="content-main catalog-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
-        <div class="content-column">
+        <div class="content-column" id="content" tabindex="-1">
           <article class="catalog">
             {{template "breadcrumb" .Crumbs}}
             <h1>{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</h1>

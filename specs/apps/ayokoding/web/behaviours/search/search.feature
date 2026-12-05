@@ -32,9 +32,21 @@ Feature: Locale-scoped site search
     Then the corresponding content route opens
     And the search dialog closes
 
-  Scenario: Search includes both interactive tools
-    When a reader searches for the name of either interactive tool
-    Then the matching tool page appears as a result in the current locale
+  # Each interactive tool is found by the name its locale's tools index shows, and still by its earlier keywords (P8T-03).
+  # Behaviour: AYB-082
+  Scenario Outline: Search finds each interactive tool by its displayed name in the reader's locale
+    When a reader searches for "<query>" in "<locale>" for an interactive tool
+    Then the "<tool>" tool page appears as a result in "<locale>"
+
+    Examples:
+      | locale | query              | tool                      |
+      | en     | cost of living     | cost-of-living-calculator |
+      | en     | Cost Calculator    | cost-of-living-calculator |
+      | en     | AI Model Benchmark | ai-benchmark              |
+      | en     | AI Benchmark       | ai-benchmark              |
+      | id     | kalkulator         | cost-of-living-calculator |
+      | id     | tolok ukur         | ai-benchmark              |
+      | id     | benchmark          | ai-benchmark              |
 
   # Behaviour: AYB-037
   Scenario: Escape returns focus to the search opener

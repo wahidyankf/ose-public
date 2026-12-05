@@ -9,6 +9,7 @@
     hx-swap="outerHTML"
     hx-trigger="change[target.name!='country'&&target.name!='region'], submit"
     hx-push-url="true"
+    hx-sync="this:replace"
   >
     {{$state := .State}}{{$locale := .Locale}}{{$copy := .Copy}}{{$adults := print $state.Household.Adults}}{{$preschool
     := print $state.Household.PreschoolKids}}{{$schoolkids := print $state.Household.SchoolKids}}{{$baseline :=
@@ -166,6 +167,8 @@
       <button
         type="button"
         data-clear-region
+        data-focus-key="clear-region"
+        data-focus-fallback="select[name=region]"
         hx-get="/htmx/calculator?locale={{$locale}}&{{.ClearRegionQuery}}"
         hx-params="none"
         hx-target="closest div[data-fragment]"
@@ -257,9 +260,12 @@
             $schoolDisabled}}name="schooltype"
             {{end}}value="{{.Value}}"
             {{if
-            eq
+            and
+            (not
+            $schoolDisabled)
+            (eq
             .Value
-            $state.SchoolType}}checked
+            $state.SchoolType)}}checked
             {{end}}{{if
             $schoolDisabled}}disabled
             aria-disabled="true"
@@ -287,9 +293,12 @@
         >
         {{end}}
       </div>
-      <a href="/{{$locale}}/tools/cost-of-living-calculator" data-filter-reset
+      {{if or $state.Region $state.CountryID $state.CityID (ne $state.Area "center") (ne $state.SchoolType "public") (ne
+      $state.Household.Adults 1) (ne $state.Household.PreschoolKids 0) (ne $state.Household.SchoolKids 0)}}<a
+        href="/{{$locale}}/tools/cost-of-living-calculator"
+        data-filter-reset
         >{{if eq $locale "id"}}Atur ulang{{else}}Reset{{end}}</a
-      >
+      >{{end}}
     </div>
   </form>
   <p class="calc-updated" data-last-updated>{{.UpdatedLabel}}: {{.UpdatedDate}} · <span>{{.UpdatedEstimates}}</span></p>

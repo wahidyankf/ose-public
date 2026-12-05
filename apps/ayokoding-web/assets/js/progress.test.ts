@@ -4,10 +4,19 @@ import {
   PROGRESS_KEY,
   RESET_CONTROL_ID,
   claimProgressIsland,
+  courseNextHref,
+  courseStartAction,
+  recordVisit,
+  resumeView,
+  withPath,
+  type CoursePage,
+  type ResumeCourse,
+  type ResumePath,
   clearRecord,
   completedInCourse,
   confirmReset,
   courseCompletedCount,
+  courseProgressOf,
   courseStateLabel,
   courseStatusOf,
   createBlockedStore,
@@ -39,6 +48,7 @@ import {
   wireThemeToggle,
   type CompletionToggle,
   type CopyControl,
+  type ProgressRecord,
   type SidebarControl,
   type TabGroup,
   type ThemeControl,
@@ -61,26 +71,41 @@ function memoryStorage(initial: Record<string, string> = {}) {
 describe("path landing course status (P6-Fix-Learn, AYB-064)", () => {
   const withCompleted = (completed: string[]) =>
     loadRecord(memoryStorage({ [PROGRESS_KEY]: JSON.stringify({ ...emptyRecord(), completed }) }).read);
+  // The page keys a course lists: its own sequence, which the course landing, the path rows, and the lesson bar share.
+  const setup = ["setup", "hello-world"];
 
-  it("reads a course with some of its lessons complete as in-progress", () => {
-    expect(courseStatusOf(withCompleted(["go-basics/setup"]), "go-basics", 2)).toBe("in-progress");
+  it("reads a course with some of its listed pages complete as in-progress", () => {
+    expect(courseStatusOf(withCompleted(["go-basics/setup"]), "go-basics", setup)).toBe("in-progress");
   });
 
-  it("reads a course with every lesson complete as done", () => {
+  it("reads a course with every listed page complete as done", () => {
     const record = withCompleted(["go-basics/setup", "go-basics/hello-world"]);
-    expect(courseStatusOf(record, "go-basics", 2)).toBe("done");
+    expect(courseStatusOf(record, "go-basics", setup)).toBe("done");
   });
 
-  it("reads a course with no completed lesson as not-started", () => {
-    expect(courseStatusOf(withCompleted([]), "go-basics", 2)).toBe("not-started");
+  it("reads a course with no completed page as not-started", () => {
+    expect(courseStatusOf(withCompleted([]), "go-basics", setup)).toBe("not-started");
   });
 
-  it("never reads a course with no lessons as done", () => {
-    expect(courseStatusOf(withCompleted([]), "go-basics", 0)).toBe("not-started");
+  it("never reads a course with no listed pages as done", () => {
+    expect(courseStatusOf(withCompleted([]), "go-basics", [])).toBe("not-started");
   });
 
-  it("counts only the lessons of the course it names", () => {
-    expect(courseStatusOf(withCompleted(["go-web/intro"]), "go-basics", 2)).toBe("not-started");
+  it("counts only the pages of the course it names", () => {
+    expect(courseStatusOf(withCompleted(["go-web/intro"]), "go-basics", setup)).toBe("not-started");
+  });
+
+  it("never reads a course as done or in progress on a completed page outside its list (AYB-076)", () => {
+    expect(courseStatusOf(withCompleted(["go-basics/retired-page"]), "go-basics", setup)).toBe("not-started");
+    const record = withCompleted(["go-basics/setup", "go-basics/hello-world", "go-basics/retired-page"]);
+    expect(courseStatusOf(record, "go-basics", setup)).toBe("done");
+  });
+
+  it("counts the listed pages done and never above the list's total (AYB-076)", () => {
+    const record = withCompleted(["go-basics/setup", "go-basics/retired-page"]);
+    expect(courseProgressOf(record, "go-basics", setup)).toEqual({ done: 1, total: 2, status: "in-progress" });
+    const every = withCompleted(["go-basics/setup", "go-basics/hello-world", "go-basics/retired-page"]);
+    expect(courseProgressOf(every, "go-basics", setup)).toEqual({ done: 2, total: 2, status: "done" });
   });
 });
 
@@ -120,9 +145,18 @@ describe("browser progress record (P1H stub)", () => {
 describe("browser progress v1 contract (P2)", () => {
   it("accepts course/lesson page identities and rejects unsafe ones", () => {
     expect(isValidPageID("go-basics/hello-world")).toBe(true);
-    for (const bad of ["", "no-slash", "/lead", "trail/", "a/b/c", "../x", "a/../b", "UPPER/x", "has space/x"]) {
+    for (const bad of ["", "no-slash", "/lead", "trail/", "go-basics//x", "../x", "a/../b", "UPPER/x", "has space/x"]) {
       expect(isValidPageID(bad)).toBe(false);
     }
+  });
+
+  // A lesson inside a sub-folder of its track keeps a three-segment key (learning/capstone/overview). The control must
+  // still store it, or the course can never reach Done on that page (AYB-079).
+  it("accepts a lesson in a sub-folder of its track as a course/folder/lesson identity", () => {
+    expect(isValidPageID("capstone-data-pipeline/capstone/overview")).toBe(true);
+    expect(markComplete(emptyRecord(), "capstone-data-pipeline/capstone/overview").completed).toEqual([
+      "capstone-data-pipeline/capstone/overview",
+    ]);
   });
 
   it("rejects completion for an invalid page identity", () => {
@@ -312,6 +346,27 @@ describe("completion toggle wiring (P3 E1)", () => {
     const undone = togglePageCompletion(done.record, "go-basics/hello-world");
     expect(undone.completed).toBe(false);
     expect(undone.record.completed).toEqual([]);
+  });
+
+  it("reports each completion change to the caller, so the course counts follow the mark (AYB-077)", () => {
+    const storage = memoryStorage();
+    const seen: ProgressRecord[] = [];
+    let handler: (() => void) | undefined;
+    wireCompletionToggle(
+      {
+        pageID: "go-basics/hello-world",
+        setPressed: () => undefined,
+        onToggle: (next) => {
+          handler = next;
+        },
+      },
+      null,
+      { read: storage.read, write: storage.write, labels, onChange: (record) => seen.push(record) },
+    );
+    handler?.();
+    expect(seen.map((record) => record.completed)).toEqual([["go-basics/hello-world"]]);
+    handler?.();
+    expect(seen.map((record) => record.completed)).toEqual([["go-basics/hello-world"], []]);
   });
 
   it("refreshes course markers and counts completed pages", () => {
@@ -774,5 +829,233 @@ describe("courseStateLabel", () => {
   it("uses the Indonesian labels when the block carries them", () => {
     const id = { statusNotStarted: "Belum dimulai", statusInProgress: "Sedang berjalan", statusDone: "Selesai" };
     expect(courseStateLabel("in-progress", id)).toBe("Sedang berjalan");
+  });
+});
+
+// The Continue card and the course start control (AYB-096 to AYB-100). The fixtures are the catalog the server hands the
+// browser: each course with its page keys and links in order, and each path with every course it holds and its core.
+const goBasics: ResumeCourse = {
+  id: "go-basics",
+  title: "Go Basics",
+  href: "/en/learn/courses/go-basics",
+  keys: ["setup", "hello-world"],
+  hrefs: ["/en/learn/courses/go-basics/learning/setup", "/en/learn/courses/go-basics/learning/hello-world"],
+};
+const goWeb: ResumeCourse = {
+  id: "go-web",
+  title: "Go Web",
+  href: "/en/learn/courses/go-web",
+  keys: ["intro"],
+  hrefs: ["/en/learn/courses/go-web/learning/intro"],
+};
+const extension: ResumeCourse = { id: "web", title: "Web", href: "/en/learn/courses/web", keys: [], hrefs: [] };
+const backend: ResumePath = {
+  id: "careers/x/backend",
+  title: "Backend",
+  href: "/en/learn/paths/careers/x/backend",
+  members: [goBasics, goWeb, extension],
+  core: [goBasics, goWeb],
+};
+const catalog = [goBasics, goWeb, extension];
+const withRecord = (overrides: Partial<ProgressRecord>): ProgressRecord => ({ ...emptyRecord(), ...overrides });
+
+describe("recordVisit (AYB-099)", () => {
+  it("records the course and no path when the course is opened without one", () => {
+    expect(recordVisit(emptyRecord(), "go-basics", "")).toEqual(withRecord({ lastCourse: "go-basics" }));
+  });
+
+  it("records the path the course was opened with", () => {
+    expect(recordVisit(emptyRecord(), "go-basics", "careers/x/backend")).toEqual(
+      withRecord({ lastCourse: "go-basics", lastPath: "careers/x/backend" }),
+    );
+  });
+
+  it("keeps the remembered path while the same course is opened without one", () => {
+    const before = withRecord({ lastCourse: "go-basics", lastPath: "careers/x/backend" });
+    expect(recordVisit(before, "go-basics", "").lastPath).toBe("careers/x/backend");
+  });
+
+  it("clears the remembered path when another course is opened without one", () => {
+    const before = withRecord({ lastCourse: "go-web", lastPath: "careers/x/backend" });
+    expect(recordVisit(before, "go-basics", "")).toEqual(withRecord({ lastCourse: "go-basics" }));
+  });
+
+  it("leaves the completed pages and never mutates its input", () => {
+    const before = withRecord({ completed: ["go-basics/setup"] });
+    const after = recordVisit(before, "go-basics", "careers/x/backend");
+    expect(after.completed).toEqual(["go-basics/setup"]);
+    expect(before.lastCourse).toBe("");
+  });
+});
+
+describe("withPath and courseNextHref (AYB-096, AYB-100)", () => {
+  it("keeps a link unchanged without a path and adds the path to it with one", () => {
+    expect(withPath("/en/learn/courses/go-basics", "")).toBe("/en/learn/courses/go-basics");
+    expect(withPath("/en/learn/courses/go-basics", "careers/x/backend")).toBe(
+      "/en/learn/courses/go-basics?path=careers/x/backend",
+    );
+  });
+
+  it("opens the landing of a course the reader has not started", () => {
+    expect(courseNextHref(emptyRecord(), goBasics)).toBe(goBasics.href);
+  });
+
+  it("opens the first unfinished page of a course in progress", () => {
+    expect(courseNextHref(withRecord({ completed: ["go-basics/setup"] }), goBasics)).toBe(goBasics.hrefs[1]);
+  });
+
+  it("opens the landing of a finished course", () => {
+    const done = withRecord({ completed: ["go-basics/setup", "go-basics/hello-world"] });
+    expect(courseNextHref(done, goBasics)).toBe(goBasics.href);
+  });
+
+  it("opens the landing of a course with no listed page", () => {
+    expect(courseNextHref(withRecord({ completed: ["web/x"] }), extension)).toBe(extension.href);
+  });
+});
+
+describe("resumeView (AYB-096, AYB-097, AYB-098)", () => {
+  it("is the start card when nothing is remembered", () => {
+    expect(resumeView(emptyRecord(), [backend], catalog)).toEqual({ kind: "start" });
+  });
+
+  it("is the start card when the remembered course has no listed page", () => {
+    expect(resumeView(withRecord({ lastCourse: "web" }), [], catalog)).toEqual({ kind: "start" });
+  });
+
+  it("is the start card when the remembered course is not in the catalog", () => {
+    expect(resumeView(withRecord({ lastCourse: "retired" }), [], catalog)).toEqual({ kind: "start" });
+  });
+
+  it("names the remembered course and links to its next unfinished page with no path (course mode)", () => {
+    const record = withRecord({ completed: ["go-basics/setup"], lastCourse: "go-basics" });
+    expect(resumeView(record, [], catalog)).toEqual({
+      kind: "course",
+      name: "Go Basics",
+      href: goBasics.hrefs[1],
+    });
+  });
+
+  it("continues the remembered course inside its path, keeping the path (path mode)", () => {
+    const record = withRecord({
+      completed: ["go-basics/setup"],
+      lastCourse: "go-basics",
+      lastPath: "careers/x/backend",
+    });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "path-next",
+      name: "Backend",
+      href: `${goBasics.hrefs[1]}?path=careers/x/backend`,
+      mode: "continue",
+      course: "Go Basics",
+    });
+  });
+
+  it("moves to the next core course when the remembered one is finished", () => {
+    const record = withRecord({
+      completed: ["go-basics/setup", "go-basics/hello-world"],
+      lastCourse: "go-basics",
+      lastPath: "careers/x/backend",
+    });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "path-next",
+      name: "Backend",
+      href: `${goWeb.href}?path=careers/x/backend`,
+      mode: "continue",
+      course: "Go Web",
+    });
+  });
+
+  it("starts the first core course when the path has no progress yet", () => {
+    const record = withRecord({ lastPath: "careers/x/backend" });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "path-next",
+      name: "Backend",
+      href: `${goBasics.href}?path=careers/x/backend`,
+      mode: "start",
+      course: "Go Basics",
+    });
+  });
+
+  it("continues the path when progress sits in another course of the path", () => {
+    const record = withRecord({ completed: ["go-web/intro"], lastPath: "careers/x/backend" });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "path-next",
+      name: "Backend",
+      href: `${goBasics.href}?path=careers/x/backend`,
+      mode: "continue",
+      course: "Go Basics",
+    });
+  });
+
+  it("reports the core finished once every core course is done", () => {
+    const record = withRecord({
+      completed: ["go-basics/setup", "go-basics/hello-world", "go-web/intro"],
+      lastCourse: "go-basics",
+      lastPath: "careers/x/backend",
+    });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "path-finished",
+      name: "Backend",
+      href: backend.href,
+    });
+  });
+
+  it("reports a path with no core course as finished", () => {
+    const record = withRecord({ lastPath: "careers/x/backend" });
+    expect(resumeView(record, [{ ...backend, core: [] }], catalog)).toEqual({
+      kind: "path-finished",
+      name: "Backend",
+      href: backend.href,
+    });
+  });
+
+  it("ignores a remembered path that is not in the catalog", () => {
+    const record = withRecord({
+      completed: ["go-basics/setup"],
+      lastCourse: "go-basics",
+      lastPath: "careers/x/retired",
+    });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "course",
+      name: "Go Basics",
+      href: goBasics.hrefs[1],
+    });
+  });
+
+  it("treats a remembered course outside the path as no remembered course", () => {
+    const record = withRecord({ completed: ["go-web/intro"], lastCourse: "retired", lastPath: "careers/x/backend" });
+    expect(resumeView(record, [backend], catalog)).toEqual({
+      kind: "path-next",
+      name: "Backend",
+      href: `${goBasics.href}?path=careers/x/backend`,
+      mode: "continue",
+      course: "Go Basics",
+    });
+  });
+});
+
+describe("courseStartAction (AYB-100)", () => {
+  const pages: CoursePage[] = [
+    { key: "setup", href: goBasics.hrefs[0] ?? "", title: "Setup" },
+    { key: "hello-world", href: goBasics.hrefs[1] ?? "", title: "Hello World" },
+  ];
+
+  it("keeps the start control when the reader has no page of the course done", () => {
+    expect(courseStartAction(emptyRecord(), "go-basics", pages)).toBeNull();
+  });
+
+  it("continues at the next unfinished page once some pages are done", () => {
+    const record = withRecord({ completed: ["go-basics/setup"] });
+    expect(courseStartAction(record, "go-basics", pages)).toEqual({
+      kind: "continue",
+      href: goBasics.hrefs[1],
+      title: "Hello World",
+    });
+  });
+
+  it("reviews the first page once every page is done", () => {
+    const record = withRecord({ completed: ["go-basics/setup", "go-basics/hello-world"] });
+    expect(courseStartAction(record, "go-basics", pages)).toEqual({ kind: "review", href: goBasics.hrefs[0] });
   });
 });

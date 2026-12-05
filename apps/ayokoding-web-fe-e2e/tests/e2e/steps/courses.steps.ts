@@ -302,3 +302,61 @@ Then("neither appears in the sitemap or the feed", async ({ page }) => {
     }
   }
 });
+
+// Start course opens the best first page (AYB-074). The outline's course is opened on its landing page, its Start link is
+// clicked in the browser, and the page it opens must answer 200 and sit inside a folder that has its own index page.
+Given(/^the course (\S+) is open on its landing page$/, async ({ page }, course: string) => {
+  await gotoPage(page, `/en/learn/courses/${course}`);
+  expect(statusOf(page)).toBe(200);
+  stateFor(page).courseId = course;
+});
+
+When('a learner activates "Start course" on the course landing page', async ({ page }) => {
+  const link = page.getByRole("link", { name: "Start course" });
+  const target = await link.getAttribute("href");
+  expect(target, "the course landing names a Start course link").not.toBeNull();
+  stateFor(page).startTarget = target ?? "";
+  await link.click();
+  await page.waitForURL(`**${target ?? ""}`);
+});
+
+Then(/^the page (\S+) opens$/, async ({ page }, target: string) => {
+  expect(stateFor(page).startTarget).toBe(target);
+  expect(new URL(page.url()).pathname).toBe(target);
+  const response = await page.request.get(target);
+  expect(response.status(), `the Start course page ${target}`).toBe(200);
+});
+
+Then("that page is not inside a folder that has no index page", async ({ page }) => {
+  const target = stateFor(page).startTarget ?? "";
+  const folder = target.slice(0, target.lastIndexOf("/"));
+  const response = await page.request.get(folder);
+  expect(response.status(), `the folder ${folder} of the start page`).toBe(200);
+});
+
+// A course with no published page in a locale is not offered as a course landing there (AYB-075). This is a fixture
+// scenario: the fixture course "web" has English pages only.
+Given("a course has no published page in the Indonesian locale", async ({ page }) => {
+  stateFor(page).courseId = "web";
+});
+
+When("a reader opens that course in the Indonesian locale", async ({ page }) => {
+  const route = `/id/learn/courses/${stateFor(page).courseId ?? ""}`;
+  stateFor(page).lastUrl = route;
+  await gotoPage(page, route);
+});
+
+Then("the reader is shown the localized not-found page", async ({ page }) => {
+  expect(statusOf(page)).toBe(404);
+  expect(bodyOf(page)).toContain('lang="id"');
+  expect(bodyOf(page)).toContain("<h2>Tidak ditemukan</h2>");
+  expect(bodyOf(page)).toContain("data-usable-nav");
+});
+
+Then("the Indonesian sitemap does not list the course", async ({ page }) => {
+  const course = stateFor(page).courseId ?? "";
+  await fetchText(page, "/sitemap.xml");
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain(`/en/learn/courses/${course}</loc>`);
+  expect(bodyOf(page)).not.toContain(`/id/learn/courses/${course}</loc>`);
+});

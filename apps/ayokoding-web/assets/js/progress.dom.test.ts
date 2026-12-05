@@ -55,8 +55,8 @@ const pathLanding = `<div class="path-page">
     <section data-phase="1">
       <p class="path-phase-progress" data-phase-progress data-count-pattern="{done} of {total} done">0 of 2 done</p>
       <ol>
-        <li data-course="go-basics" data-lessons="2" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span class="path-status" data-course-status>Not started</span></li>
-        <li data-course="go-web" data-lessons="1" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span class="path-status" data-course-status>Not started</span></li>
+        <li data-course="go-basics" data-lessons="setup hello-world" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span class="path-status" data-course-status>Not started</span></li>
+        <li data-course="go-web" data-lessons="intro" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span class="path-status" data-course-status>Not started</span></li>
       </ol>
     </section>
   </div>
@@ -89,11 +89,11 @@ describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
         <section data-phase="1">
           <p data-phase-progress>0</p>
           <ol>
-            <li data-course="go-basics" data-lessons="2"><span data-course-status>x</span></li>
-            <li data-course="go-web" data-lessons="1"></li>
+            <li data-course="go-basics" data-lessons="setup hello-world"><span data-course-status>x</span></li>
+            <li data-course="go-web" data-lessons="intro"></li>
           </ol>
         </section>
-        <section data-phase="2"><ol><li data-course="go-web" data-lessons="1" data-status-done="Done"></li></ol></section>
+        <section data-phase="2"><ol><li data-course="go-web" data-lessons="intro" data-status-done="Done"></li></ol></section>
       </div>`,
     );
     expect(statusOfCourse("go-basics")).toBe("");
@@ -111,7 +111,7 @@ describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
             <p class="path-phase-progress" data-phase-progress data-count-pattern="{done} of {total} done">0 of 1 done</p>
           </summary>
           <ol>
-            <li data-course="web" data-lessons="1" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
+            <li data-course="web" data-lessons="intro" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
           </ol>
         </details>
       </div>`,
@@ -135,8 +135,8 @@ describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
             <span class="path-phase-meter"><span class="path-phase-track"><span data-phase-fill style="width: 0%"></span></span></span>
           </span>
           <ol>
-            <li data-course="go-basics" data-lessons="2" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
-            <li data-course="go-web" data-lessons="1" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
+            <li data-course="go-basics" data-lessons="setup hello-world" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
+            <li data-course="go-web" data-lessons="intro" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done" class="path-row"><span data-course-status>Not started</span></li>
           </ol>
         </section>
       </div>`,
@@ -179,6 +179,22 @@ describe("path landing progress wiring (P6-Fix-Learn, AYB-064)", () => {
       </div>`,
     );
     expect(el("[data-phase-status]").textContent).toBe("");
+  });
+
+  it("reads a row's course from its listed pages, so a finished course reads Done (AYB-076)", () => {
+    seedRecord(["go-basics/setup", "go-basics/hello-world"]);
+    render(
+      `<div><section data-phase="1"><ol><li data-course="go-basics" data-lessons="setup hello-world" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done"><span data-course-status>Not started</span></li></ol></section></div>`,
+    );
+    expect(statusOfCourse("go-basics")).toBe("Done");
+  });
+
+  it("never reads a row In progress on a completed page outside its listed pages (AYB-076)", () => {
+    seedRecord(["go-basics/retired-page"]);
+    render(
+      `<div><section data-phase="1"><ol><li data-course="go-basics" data-lessons="setup hello-world" data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done"><span data-course-status>Not started</span></li></ol></section></div>`,
+    );
+    expect(statusOfCourse("go-basics")).toBe("Not started");
   });
 
   it("keeps the zero line when no lesson is complete", () => {
@@ -307,6 +323,7 @@ describe("progress browser wiring", () => {
     seedRecord(["learn/hello-world"]);
     render(
       `<section data-course-progress data-course="learn" data-total="2" data-lessons="hello-world other" ` +
+        `data-lesson-paths="learn/courses/learn/learning/hello-world learn/courses/learn/learning/other" ` +
         `data-completed-label="Completed"><p data-course-count></p></section>` +
         `<div class="prose-body"><ul>` +
         `<li><a href="/en/learn/courses/learn/learning/hello-world">Hello</a></li>` +
@@ -336,6 +353,7 @@ describe("progress browser wiring", () => {
     seedRecord([]);
     render(
       `<section data-course-progress data-course="learn" data-total="1" data-lessons="hello-world" ` +
+        `data-lesson-paths="learn/courses/learn/learning/hello-world" ` +
         `data-completed-label="Completed"><p data-course-count></p></section>` +
         `<div class="prose-body"><a href="/en/learn/courses/learn/learning/hello-world">Hello</a></div>`,
     );
@@ -349,11 +367,59 @@ describe("progress browser wiring", () => {
     render(
       `<nav data-progress-slot="context-bar">` +
         `<section data-course-progress data-course="accounting-foundations" data-total="2" ` +
+        `data-lessons="learning intro" data-count-pattern="{done} of {total} pages done"><p data-course-count></p>` +
+        `<span><span data-course-fill style="width: 0%"></span></span></section></nav>`,
+    );
+    expect(el("[data-course-count]").textContent).toBe("1 of 2 pages done");
+    expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("50%");
+  });
+
+  it("moves the lesson count and meter at once when the page is marked and unmarked (AYB-077)", () => {
+    seedRecord([]);
+    render(
+      `<nav data-progress-slot="context-bar"><section data-course-progress data-course="learn" data-lessons="hello-world other" ` +
+        `data-total="2" data-count-pattern="{done} of {total} pages done"><p data-course-count>0 of 2 pages done</p>` +
+        `<span><span data-course-fill style="width: 0%"></span></span></section></nav>` +
+        `<section data-progress-region><button data-progress-control="complete-trigger" data-page="learn/hello-world" ` +
+        `data-mark-label="Mark as complete" data-unmark-label="Mark as not complete" aria-pressed="false">Mark as complete</button>` +
+        `<p data-progress-status></p></section>`,
+    );
+    const button = el<HTMLElement>("[data-progress-control='complete-trigger']");
+    button.click();
+    expect(el("[data-course-count]").textContent).toBe("1 of 2 pages done");
+    expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("50%");
+    button.click();
+    expect(el("[data-course-count]").textContent).toBe("0 of 2 pages done");
+    expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("0%");
+  });
+
+  it("counts only the listed pages of a course, so a page outside its sequence never raises the count (AYB-076)", () => {
+    seedRecord(["learn/hello-world", "learn/retired-page"]);
+    render(
+      `<nav><section data-course-progress data-course="learn" data-lessons="hello-world other" data-total="2" ` +
         `data-count-pattern="{done} of {total} pages done"><p data-course-count></p>` +
         `<span><span data-course-fill style="width: 0%"></span></span></section></nav>`,
     );
     expect(el("[data-course-count]").textContent).toBe("1 of 2 pages done");
     expect(el<HTMLElement>("[data-course-fill]").style.width).toBe("50%");
+  });
+
+  it("marks the contents link of the track overview, whose key is its track slug, with a spaced mark (AYB-078)", () => {
+    seedRecord(["learn/learning"]);
+    render(
+      `<section data-course-progress data-course="learn" data-total="2" data-lessons="learning beginner" ` +
+        `data-lesson-paths="learn/courses/learn/learning/overview learn/courses/learn/learning/beginner" ` +
+        `data-completed-label="Completed"><p data-course-count></p></section>` +
+        `<div class="prose-body"><ul>` +
+        `<li><a href="/en/learn/courses/learn/learning/overview">Overview</a></li>` +
+        `<li><a href="/en/learn/courses/learn/learning/beginner">Beginner</a></li>` +
+        `</ul></div>`,
+    );
+    const marks = Array.from(document.querySelectorAll<HTMLElement>("[data-lesson-marker]"));
+    expect(marks.map((mark) => mark.dataset["lesson"])).toEqual(["learning", "beginner"]);
+    expect(marks[0]?.hasAttribute("hidden")).toBe(false);
+    expect(marks[1]?.hasAttribute("hidden")).toBe(true);
+    expect(marks[0]?.classList.contains("course-contents-mark")).toBe(true);
   });
 
   it("marks the lesson complete from its primary action, as the old app does", () => {
@@ -385,13 +451,13 @@ describe("progress browser wiring", () => {
     seedRecord(["learn/a", "learn/b"]);
     const labels = `data-status-done="Finished" data-status-in-progress="Going" data-status-not-started="Waiting"`;
     render(
-      `<section data-course-progress data-course="learn" data-total="2"><span data-course-status ${labels}></span>` +
+      `<section data-course-progress data-course="learn" data-total="2" data-lessons="a b"><span data-course-status ${labels}></span>` +
         `<span data-course-saved></span></section>` +
-        `<section data-course-progress data-course="learn" data-total="3"><span data-course-status ${labels}></span></section>` +
-        `<section data-course-progress data-course="other" data-total="2"><span data-course-status ${labels}></span></section>` +
-        `<section data-course-progress data-course="learn" data-total="2"><span data-course-status></span></section>` +
-        `<section data-course-progress data-course="learn" data-total="3"><span data-course-status></span></section>` +
-        `<section data-course-progress data-course="other" data-total="2"><span data-course-status></span></section>`,
+        `<section data-course-progress data-course="learn" data-total="3" data-lessons="a b c"><span data-course-status ${labels}></span></section>` +
+        `<section data-course-progress data-course="other" data-total="2" data-lessons="x y"><span data-course-status ${labels}></span></section>` +
+        `<section data-course-progress data-course="learn" data-total="2" data-lessons="a b"><span data-course-status></span></section>` +
+        `<section data-course-progress data-course="learn" data-total="3" data-lessons="a b c"><span data-course-status></span></section>` +
+        `<section data-course-progress data-course="other" data-total="2" data-lessons="x y"><span data-course-status></span></section>`,
     );
     const words = Array.from(document.querySelectorAll<HTMLElement>("[data-course-status]")).map((s) => s.textContent);
     expect(words).toEqual(["Finished", "Going", "Waiting", "Done", "In progress", "Not started"]);
@@ -597,5 +663,80 @@ describe("progress storage edges", () => {
     await flush();
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith("");
     expect(el("[data-copy]").textContent).toBe("Copied");
+  });
+});
+
+// The visit record and the course start control (AYB-099, AYB-100). The course landing and a lesson each carry a hidden
+// visit hook; the start control links to the reader's next unfinished page, or to the first page of a finished course.
+const landingFixture = (startHref: string, visitPath: string, startAttrs = 'data-path=""'): string => `<main>
+  <h1>Go Basics</h1>
+  <span hidden data-progress-visit data-course="go-basics" data-path="${visitPath}"></span>
+  <section class="course-progress" data-course-progress data-course="go-basics" data-lessons="setup hello-world" data-total="2" data-count-pattern="{done} of {total} pages done">
+    <span data-course-status data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done">Not started</span>
+    <span data-course-count>0 of 2 pages done</span>
+    <div data-course-fill></div>
+  </section>
+  <div class="course-start" data-progress-control="course-primary" data-course-start data-course="go-basics" ${startAttrs} data-continue-label="Continue course" data-review-label="Review course">
+    <a class="course-start-link" href="${startHref}">Start course</a>
+  </div>
+  <ol hidden data-course-pages>
+    <li data-key="setup" data-href="/en/learn/courses/go-basics/learning/setup">Setup</li>
+    <li data-key="hello-world" data-href="/en/learn/courses/go-basics/learning/hello-world">Hello World</li>
+  </ol>
+</main>`;
+
+const startLink = (): HTMLAnchorElement => el<HTMLAnchorElement>("[data-course-start] a.course-start-link");
+
+describe("course visit record and start control (AYB-099, AYB-100)", () => {
+  it("records the course and the path a course page opened with (AYB-099)", () => {
+    render(landingFixture("/en/learn/courses/go-basics/learning/setup", "careers/x/backend"));
+    expect(loadRecord(() => localStorage.getItem(PROGRESS_KEY))).toMatchObject({
+      lastCourse: "go-basics",
+      lastPath: "careers/x/backend",
+    });
+  });
+
+  it("records a lesson's course with no path and clears the path of another course (AYB-099)", () => {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...emptyRecord(), lastCourse: "go-web", lastPath: "p/x" }));
+    render(
+      `<article data-lesson-meta><span hidden data-progress-visit data-course="go-basics" data-path=""></span></article>`,
+    );
+    expect(loadRecord(() => localStorage.getItem(PROGRESS_KEY))).toMatchObject({
+      lastCourse: "go-basics",
+      lastPath: "",
+    });
+  });
+
+  it("leaves a page with no visit hook and no start control untouched", () => {
+    render(`<main><p>Plain page</p></main>`);
+    expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
+  });
+
+  it("keeps the Start course link for a course the reader has not started (AYB-100)", () => {
+    render(landingFixture("/en/learn/courses/go-basics/learning/setup", ""));
+    expect(startLink().getAttribute("href")).toBe("/en/learn/courses/go-basics/learning/setup");
+    expect(startLink().textContent).toBe("Start course");
+  });
+
+  it("continues at the next unfinished page and keeps the path in the link (AYB-100)", () => {
+    seedRecord(["go-basics/setup"]);
+    render(
+      landingFixture(
+        "/en/learn/courses/go-basics/learning/setup",
+        "careers/x/backend",
+        'data-path="careers/x/backend"',
+      ),
+    );
+    expect(startLink().getAttribute("href")).toBe(
+      "/en/learn/courses/go-basics/learning/hello-world?path=careers/x/backend",
+    );
+    expect(startLink().textContent).toBe("Continue course: Hello World");
+  });
+
+  it("reviews a finished course from its first page (AYB-100)", () => {
+    seedRecord(["go-basics/setup", "go-basics/hello-world"]);
+    render(landingFixture("/en/learn/courses/go-basics/learning/setup", ""));
+    expect(startLink().getAttribute("href")).toBe("/en/learn/courses/go-basics/learning/setup");
+    expect(startLink().textContent).toBe("Review course");
   });
 });

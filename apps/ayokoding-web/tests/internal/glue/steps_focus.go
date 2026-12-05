@@ -35,6 +35,18 @@ func (w *World) StepReaderPressesLeftArrowKey() error {
 	return w.StepReaderFocusesCityCenterAreaOptionPressesRightArrowKey()
 }
 
+// StepReaderPressesArrowKeysBeforeResultsArrive binds the same group contract as the single right arrow key; the two key
+// presses against held results are end-to-end only.
+func (w *World) StepReaderPressesArrowKeysBeforeResultsArrive() error {
+	return w.StepReaderFocusesCityCenterAreaOptionPressesRightArrowKey()
+}
+
+// StepHeldResultsArrive checks that the calculator form replaces the request in flight when a second change is sent, so the
+// last selection is the one the swap shows.
+func (w *World) StepHeldResultsArrive() error {
+	return w.mustContain(`hx-sync="this:replace"`)
+}
+
 // StepCityCenterAreaOptionIsSelected checks that the Area group holds the City center option the left arrow key moves to.
 func (w *World) StepCityCenterAreaOptionIsSelected() error {
 	group := areaGroup.FindString(w.body)

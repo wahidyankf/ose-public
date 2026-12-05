@@ -138,8 +138,9 @@ func (w *World) StepLanguageMenuCloses() error {
 	return nil
 }
 
-// StepFocusMovesToThemeToggle checks the theme toggle is the control after the language control in the page order.
-func (w *World) StepFocusMovesToThemeToggle() error {
+// StepFocusMovesForwardPastLanguageMenu checks the theme toggle follows the language control in the page order, so a Tab
+// from the menu has a control after it to move forward to.
+func (w *World) StepFocusMovesForwardPastLanguageMenu() error {
 	return w.mustContain(`data-theme-toggle`)
 }
 

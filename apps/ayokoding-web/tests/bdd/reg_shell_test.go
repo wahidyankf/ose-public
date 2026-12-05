@@ -83,7 +83,7 @@ func registerShellKeyboardSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the reader presses Enter in the language menu$`, world.StepReaderPressesEnterInLanguageMenu)
 	ctx.When(`^the reader presses Tab in the language menu$`, world.StepReaderPressesTabInLanguageMenu)
 	ctx.Then(`^the language menu closes$`, world.StepLanguageMenuCloses)
-	ctx.Then(`^focus moves to the theme toggle, the next control in the page order$`, world.StepFocusMovesToThemeToggle)
+	ctx.Then(`^focus leaves the language menu and moves forward in the page order, not back to its trigger$`, world.StepFocusMovesForwardPastLanguageMenu)
 	ctx.When(`^a reader opens the "([^"]*)" home page at "(\d+)" pixels wide$`, world.StepReaderOpensLocaleHomeAtWidth)
 	ctx.Then(`^the search button's accessible name is "([^"]*)"$`, world.StepSearchButtonAccessibleName)
 }

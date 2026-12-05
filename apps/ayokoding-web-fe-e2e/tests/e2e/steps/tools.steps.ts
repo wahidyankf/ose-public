@@ -4,7 +4,7 @@
 // current codec from ai-benchmark/core/url-state.ts and
 // cost-of-living-calculator/core/url-state.ts.
 import { createBdd } from "playwright-bdd";
-import { expect, type Page } from "@playwright/test";
+import { expect, type ElementHandle, type Page } from "@playwright/test";
 import { bodyOf, fetchText, gotoPage, statusOf } from "../support/http";
 import { stateFor } from "../support/state";
 
@@ -565,10 +565,22 @@ Given("a reader opens the cost-of-living calculator", async ({ page }) => {
   expect(statusOf(page)).toBe(200);
 });
 
+// calcFragment is the element a control change replaces: htmx swaps the whole calculator fragment, so every handle to it
+// goes stale at the swap.
+const calcFragment = '[data-fragment="calculator"]';
+
+// waitForFragmentSwap waits until htmx has replaced the fragment the handle points at. A key pressed before that lands on a
+// control the swap is about to remove, so each step that changes a control waits for its own swap to finish.
+async function waitForFragmentSwap(page: Page, replaced: ElementHandle<Node> | null): Promise<void> {
+  await page.waitForFunction((old: Node | null) => old !== null && !old.isConnected, replaced);
+}
+
 When("the reader focuses the City center area option and presses the right arrow key", async ({ page }) => {
   const area = page.locator('[data-area-row] [role="radiogroup"]');
+  const fragment = await page.locator(calcFragment).elementHandle();
   await area.getByRole("radio", { name: "City center" }).focus();
   await page.keyboard.press("ArrowRight");
+  await waitForFragmentSwap(page, fragment);
 });
 
 Then("the Rural area option is selected", async ({ page }) => {
@@ -680,7 +692,42 @@ Then("the Rural area option keeps the keyboard focus", async ({ page }) => {
 });
 
 When("the reader presses the left arrow key", async ({ page }) => {
+  const fragment = await page.locator(calcFragment).elementHandle();
   await page.keyboard.press("ArrowLeft");
+  await waitForFragmentSwap(page, fragment);
+});
+
+// The results requests of a scenario are held until the scenario releases them, so the next arrow key is pressed while the
+// first one is still in flight. The release function is kept per page.
+const releaseHeldResults = new WeakMap<Page, () => void>();
+
+Given("a reader opens the cost-of-living calculator with the results held", async ({ page }) => {
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  releaseHeldResults.set(page, release);
+  await page.route("**/htmx/calculator*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await gotoPage(page, calcCostPageURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When(
+  "the reader focuses the City center area option and presses the right arrow key and then the left arrow key before the results arrive",
+  async ({ page }) => {
+    await page.locator('[data-area-row] [role="radiogroup"]').getByRole("radio", { name: "City center" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowLeft");
+  },
+);
+
+When("the held results arrive", async ({ page }) => {
+  const fragment = await page.locator(calcFragment).elementHandle();
+  releaseHeldResults.get(page)?.();
+  await waitForFragmentSwap(page, fragment);
 });
 
 Then("the City center area option is selected", async ({ page }) => {

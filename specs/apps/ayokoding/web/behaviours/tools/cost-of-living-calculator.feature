@@ -88,6 +88,15 @@ Feature: Cost-of-living and savings calculation
     When the reader presses the left arrow key
     Then the City center area option is selected
 
+  # A second arrow key can be pressed while the first results request is still in flight. The form replaces that request, so
+  # the last selection is the one the page shows, and no earlier swap lands after it (P8T-08 follow-up).
+  # Behaviour: AYB-095
+  Scenario: A second arrow key pressed before the results arrive keeps the last selection
+    Given a reader opens the cost-of-living calculator with the results held
+    When the reader focuses the City center area option and presses the right arrow key and then the left arrow key before the results arrive
+    And the held results arrive
+    Then the City center area option is selected
+
   Scenario: The gross salary input is shown on the Savings tab only
     Given a reader opens the cost-of-living calculator on the Cost tab
     Then no gross salary input is shown

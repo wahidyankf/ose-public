@@ -9,6 +9,7 @@
     hx-swap="outerHTML"
     hx-trigger="change[target.name!='country'&&target.name!='region'], submit"
     hx-push-url="true"
+    hx-sync="this:replace"
   >
     {{$state := .State}}{{$locale := .Locale}}{{$copy := .Copy}}{{$adults := print $state.Household.Adults}}{{$preschool
     := print $state.Household.PreschoolKids}}{{$schoolkids := print $state.Household.SchoolKids}}{{$baseline :=

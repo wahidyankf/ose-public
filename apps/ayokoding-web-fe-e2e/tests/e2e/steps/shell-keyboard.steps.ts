@@ -138,9 +138,28 @@ Then("the language menu closes", async ({ page }) => {
   await expect(page.locator("[data-locale-menu]")).toBeHidden();
 });
 
-Then("focus moves to the theme toggle, the next control in the page order", async ({ page }) => {
-  await expect(page.locator("[data-theme-toggle]")).toBeFocused();
-});
+// The control Tab reaches after the trigger differs by engine (WebKit on macOS skips buttons), so the check is the order:
+// focus is outside the menu, is not the trigger, and comes after the menu in the document.
+Then(
+  "focus leaves the language menu and moves forward in the page order, not back to its trigger",
+  async ({ page }) => {
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const menu = document.querySelector("[data-locale-menu]");
+          const trigger = document.querySelector("[data-locale-trigger]");
+          const active = document.activeElement;
+          if (menu === null || trigger === null || active === null) return null;
+          return {
+            outsideMenu: !menu.contains(active),
+            notTrigger: active !== trigger,
+            afterMenu: (menu.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+          };
+        }),
+      )
+      .toEqual({ outsideMenu: true, notTrigger: true, afterMenu: true });
+  },
+);
 
 When(
   "a reader opens the {string} home page at {string} pixels wide",

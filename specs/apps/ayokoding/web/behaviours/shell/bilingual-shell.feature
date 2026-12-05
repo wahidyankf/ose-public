@@ -145,7 +145,7 @@ Feature: Bilingual accessible shell
     When the reader opens the language menu with the keyboard
     And the reader presses Tab in the language menu
     Then the language menu closes
-    And focus moves to the theme toggle, the next control in the page order
+    And focus leaves the language menu and moves forward in the page order, not back to its trigger
 
   # Behaviour: AYB-087
   Scenario Outline: The search button has an accessible name at phone width

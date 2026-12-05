@@ -38,6 +38,18 @@ func renderFragment(t *testing.T, parsed *template.Template, fragment calculator
 	return strings.Join(strings.Fields(out.String()), " ")
 }
 
+// TestCalculatorFragmentFormReplacesRequestInFlight pins hx-sync on the form: a second control change sent while the first
+// results request is in flight replaces that request, so no earlier swap lands after the last selection.
+func TestCalculatorFragmentFormReplacesRequestInFlight(t *testing.T) {
+	dataset, matrix := loadData(t)
+	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta")
+	fragment := calculator.BuildFragment(dataset, matrix, state, "en")
+	body := renderFragment(t, fragmentTemplate(t), fragment)
+	if !strings.Contains(body, `hx-sync="this:replace"`) {
+		t.Fatal("the calculator form does not replace the request in flight")
+	}
+}
+
 func TestCalculatorFragmentTemplateRendersEstimate(t *testing.T) {
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings&gross=3000")

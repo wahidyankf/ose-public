@@ -44,6 +44,7 @@
   data-progress-key="ayokoding-learn-progress-v1"
 ></script>
 <script src="/assets/js/copy.js{{assetQuery `/assets/js/copy.js`}}" defer></script>
+<script src="/assets/js/search-dialog.js{{assetQuery `/assets/js/search-dialog.js`}}" defer></script>
 <script src="/assets/js/mobile-nav-width.js{{assetQuery `/assets/js/mobile-nav-width.js`}}" defer></script>
 <script src="/assets/js/last-updated.js{{assetQuery `/assets/js/last-updated.js`}}" defer></script>
 {{end}}{{define "header"}}<a class="skip-link" href="#main"
@@ -299,20 +300,20 @@
       </svg>
     </button>
     <div data-search-results-live></div>
+    <div
+      class="ayk-sr-only"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-search-status
+      data-search-status-none="{{if eq .Lang `id`}}Tidak ada hasil{{else}}No results found{{end}}"
+      data-search-status-one="{{if eq .Lang `id`}}1 hasil{{else}}1 result{{end}}"
+      data-search-status-many="{{if eq .Lang `id`}}{count} hasil{{else}}{count} results{{end}}"
+    ></div>
   </div>
 </div>
 <script>
   (function () {
-    var lastSearchOpener = null;
-    function searchDialog() {
-      return document.querySelector("[data-search-dialog]");
-    }
-    function searchInput() {
-      return document.querySelector("[data-search-input]");
-    }
-    function searchOpener() {
-      return document.querySelector("[data-search-opener]");
-    }
     // setMobileNav opens or closes the mobile sheet and its overlay, and keeps the opener's aria-expanded in step.
     function setMobileNav(open) {
       var panel = document.querySelector("#mobile-nav");
@@ -343,23 +344,6 @@
             history.replaceState(null, "", "#main");
           } catch (e) {}
         }
-        return;
-      }
-      var opener = event.target && event.target.closest ? event.target.closest("[data-search-opener]") : null;
-      if (opener) {
-        lastSearchOpener = opener;
-        var dialog = searchDialog();
-        if (dialog) dialog.removeAttribute("hidden");
-        var input = searchInput();
-        if (input) input.focus();
-        return;
-      }
-      // The dialog's Close control hides the dialog and returns focus to the control that opened it (Escape does the same).
-      var searchClose = event.target && event.target.closest ? event.target.closest("[data-search-close]") : null;
-      if (searchClose) {
-        var closingDialog = searchDialog();
-        if (closingDialog) closingDialog.setAttribute("hidden", "");
-        if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
         return;
       }
       var navOpener = event.target && event.target.closest ? event.target.closest("[data-nav-opener]") : null;
@@ -535,27 +519,10 @@
           });
       }
     }
+    // Escape closes the mobile navigation sheet and returns focus to its opener. The search dialog handles its own Escape
+    // in search-dialog.js.
     document.addEventListener("keydown", function (event) {
-      var isShortcut = (event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === "k";
-      if (isShortcut) {
-        event.preventDefault();
-        lastSearchOpener = document.activeElement;
-        var dialog = searchDialog();
-        if (dialog) dialog.removeAttribute("hidden");
-        var input = searchInput();
-        if (input) input.focus();
-        return;
-      }
       if (event.key === "Escape") {
-        var openDialog = searchDialog();
-        if (openDialog && !openDialog.hasAttribute("hidden")) {
-          openDialog.setAttribute("hidden", "");
-          if (lastSearchOpener && lastSearchOpener.focus) lastSearchOpener.focus();
-          else {
-            var fallback = searchOpener();
-            if (fallback) fallback.focus();
-          }
-        }
         var nav = document.querySelector("#mobile-nav");
         if (nav && !nav.hasAttribute("hidden")) {
           setMobileNav(false);
@@ -668,10 +635,9 @@
 >{{else}}<a href="{{.Href}}">{{.Title}}</a>{{end}}{{end}}{{define "breadcrumb"}}
 <nav aria-label="Breadcrumb" data-breadcrumbs>
   <ol>
-    {{range $index, $crumb := .}}{{if $crumb.Middle}}
-    <li data-crumb-middle>{{else}}</li>
-    <li>
-      {{end}}{{if $index}}<svg
+    {{range $index, $crumb := .}}
+    <li {{- if $crumb.Middle}} data-crumb-middle{{end}}>
+      {{if $index}}<svg
         aria-hidden="true"
         width="12"
         height="12"

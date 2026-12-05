@@ -1,0 +1,51 @@
+# attempt 1: ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:quick
+
+> nx run ayokoding-web-be-e2e:"test:quick"
+
+> npm exec -- nx run ayokoding-web-be-e2e:typecheck
+
+
+> nx run ayokoding-web-be-e2e:typecheck
+
+> npx tsc --noEmit
+
+
+
+
+ NX   Successfully ran target typecheck for project ayokoding-web-be-e2e
+
+
+> npm exec -- nx run ayokoding-web-be-e2e:lint
+
+
+> nx run ayokoding-web-be-e2e:lint
+
+> npx oxlint .
+
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web-be-e2e
+
+
+> npm exec -- nx run ayokoding-web-be-e2e:test:behaviour:coverage
+
+
+> nx run ayokoding-web-be-e2e:"test:behaviour:coverage"
+
+> ./rhino behaviour coverage validate
+
+[behaviour-coverage] checked 1088 scenarios, no findings
+
+
+
+ NX   Successfully ran target test:behaviour:coverage for project ayokoding-web-be-e2e
+
+
+
+
+
+ NX   Successfully ran target test:quick for project ayokoding-web-be-e2e
+
+
+# exit 0

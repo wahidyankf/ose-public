@@ -50,6 +50,7 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Corrupt saved progress is ignored and the reader can still read and complete pages
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Confirming reset clears learning progress and keeps other site settings
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Cancelling reset preserves progress and restores focus
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The reset confirmation and status are in the Indonesian locale
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Another tab receives completion changes
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Progress saved at another site address is not imported
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A path landing shows the reader's stored progress
@@ -268,11 +269,15 @@ Given("a reader has saved progress and unrelated site settings", async ({ page }
   await setStoredValue(page, "theme", "dark");
 });
 
+// The reset control's own live status: the role="status" line directly after the reset trigger in its container. The
+// search dialog carries a second role="status" on the same page, so a bare role locator matches both and fails strict mode.
+const resetStatus = (page: Page) => page.locator("[data-progress-control='reset-trigger'] + [role='status']");
+
 When("the reader confirms resetting learning progress", async ({ page }) => {
   await gotoPage(page, "/en/learn");
   page.once("dialog", (dialog) => void dialog.accept());
   await page.locator("[data-progress-control='reset-trigger']").click();
-  await expect(page.locator("[role='status']")).toContainText("Progress reset.");
+  await expect(resetStatus(page)).toContainText("Progress reset.");
 });
 
 Then("the learning progress key is cleared", async ({ page }) => {
@@ -301,6 +306,25 @@ Then("saved progress remains unchanged", async ({ page }) => {
 
 Then("focus returns to the reset control", async ({ page }) => {
   await expect(page.locator("#reset-control")).toBeFocused();
+});
+
+// The Indonesian Learn home: the browser's own confirm dialog carries the localized question, and the live status in the
+// reset footer announces the localized outcome. The dialog message is recorded here, then checked by the Then steps.
+When("the reader confirms resetting learning progress on the Indonesian Learn home", async ({ page }) => {
+  await gotoPage(page, "/id/learn");
+  page.once("dialog", (dialog) => {
+    stateFor(page).dialogMessage = dialog.message();
+    void dialog.accept();
+  });
+  await page.locator("[data-progress-control='reset-trigger']").click();
+});
+
+Then("the reset confirmation asks {string}", async ({ page }, expected: string) => {
+  await expect.poll(() => stateFor(page).dialogMessage).toBe(expected);
+});
+
+Then("the reset status says {string}", async ({ page }, expected: string) => {
+  await expect(resetStatus(page)).toHaveText(expected);
 });
 
 Given("the same course is open in two tabs of this origin", async ({ page }) => {

@@ -15,6 +15,7 @@ export default defineConfig({
       "assets/js/copy.dom.test.ts",
       "assets/js/last-updated.dom.test.ts",
       "assets/js/mobile-nav-width.dom.test.ts",
+      "assets/js/search-dialog.dom.test.ts",
     ],
     coverage: {
       provider: "v8",
@@ -23,6 +24,7 @@ export default defineConfig({
         "assets/js/copy.ts",
         "assets/js/last-updated.ts",
         "assets/js/mobile-nav-width.ts",
+        "assets/js/search-dialog.ts",
       ],
       all: true,
       reportsDirectory: "coverage/browser",

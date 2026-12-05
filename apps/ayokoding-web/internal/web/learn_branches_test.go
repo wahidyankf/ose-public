@@ -152,9 +152,10 @@ func TestCareerArcWithoutAContentPageStillListsItsRoles(t *testing.T) {
 	requireAll(t, "arc without a content page", body, []string{"Orphan", "Backend"})
 }
 
-// TestPathCategoryListsTheTitlesOfItsOwnPaths proves a path category other than careers and skills lists the titles of
-// the paths that declare it.
-func TestPathCategoryListsTheTitlesOfItsOwnPaths(t *testing.T) {
+// TestUndeclaredPathCategoryAnswersNotFound proves a path category other than careers and skills answers the not-found
+// page even when a path declares it: only careers and skills are path categories, and the declared path stays open at
+// its own route.
+func TestUndeclaredPathCategoryAnswersNotFound(t *testing.T) {
 	deps := learnBranchDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{
@@ -166,8 +167,8 @@ func TestPathCategoryListsTheTitlesOfItsOwnPaths(t *testing.T) {
 		[]coursepaths.Course{{ID: "go-basics", Title: "Go Basics", Description: "Learn Go", Format: "by-example", Hours: 19}},
 		nil,
 	)
-	body := getPage(t, deps, "/en/learn/paths/languages")
-	requireAll(t, "path category", body, []string{"Ramp Languages"})
+	requireNotFound(t, deps, "/en/learn/paths/languages")
+	requireAll(t, "declared path", getPage(t, deps, "/en/learn/paths/languages/ramp"), []string{"Ramp Languages"})
 }
 
 // TestCourseWithOnlyAnOverviewStartsItsSequenceAtTheOverview proves a course whose only learning page is its top-level

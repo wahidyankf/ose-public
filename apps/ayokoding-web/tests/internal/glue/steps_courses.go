@@ -2,6 +2,7 @@ package glue
 
 import (
 	"net/http"
+	"strings"
 )
 
 func (w *World) StepLearnerOpensCourseCatalog() error {
@@ -181,6 +182,34 @@ func (w *World) StepPageExplainsPathsAvailableCategory() error {
 
 func (w *World) StepRestLearningNavigationRemainsUsable() error {
 	return w.mustContain("data-learning-nav")
+}
+
+// StepLearnerOpensRoute opens the route the scenario names and keeps it, so the not-found step reads its locale.
+func (w *World) StepLearnerOpensRoute(route string) error {
+	w.pathID = route
+	return w.get(route)
+}
+
+// StepPageIsLocalizedNotFoundPage checks the not-found page in the locale of the route the scenario opened: its language,
+// its heading in that language, and its usable navigation.
+func (w *World) StepPageIsLocalizedNotFoundPage() error {
+	locale := strings.SplitN(strings.TrimPrefix(w.pathID, "/"), "/", 2)[0]
+	heading := "Page Not Found"
+	if locale == "id" {
+		heading = "Tidak ditemukan"
+	}
+	if err := w.mustContain(`lang="` + locale + `"`); err != nil {
+		return err
+	}
+	if err := w.mustContain("<h2>" + heading + "</h2>"); err != nil {
+		return err
+	}
+	return w.mustContain("data-usable-nav")
+}
+
+// StepPageDoesNotSayNoPathsAvailable checks the page carries no empty-state sentence for a path category.
+func (w *World) StepPageDoesNotSayNoPathsAvailable() error {
+	return w.mustNotContain("No paths are available")
 }
 
 // StepPathCategoryContainsPublishedPaths points the category steps at the careers category, which has published paths.

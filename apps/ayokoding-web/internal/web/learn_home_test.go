@@ -103,6 +103,45 @@ func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
 	}
 }
 
+// TestLearnHomeResetControlCarriesItsLocalizedWording proves the reset control hands the browser its confirmation and
+// status text in the reader's locale: the English wording in English, and the old app's Indonesian wording in id.
+func TestLearnHomeResetControlCarriesItsLocalizedWording(t *testing.T) {
+	cases := []struct {
+		path    string
+		confirm string
+		done    string
+	}{
+		{
+			path:    "/en/learn",
+			confirm: "Reset all learning progress in this browser?",
+			done:    "Progress reset.",
+		},
+		{
+			path:    "/id/learn",
+			confirm: "Atur ulang semua progres? Ini menghapus semua halaman yang sudah selesai di browser ini. Tindakan ini tidak bisa dibatalkan.",
+			done:    "Progres diatur ulang.",
+		},
+	}
+	for _, tc := range cases {
+		handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, tc.path, nil))
+		if recorder.Code != http.StatusOK {
+			t.Fatalf("%s status = %d, want 200", tc.path, recorder.Code)
+		}
+		body := recorder.Body.String()
+		for _, want := range []string{
+			`data-progress-control="reset-trigger"`,
+			`data-confirm-text="` + tc.confirm + `"`,
+			`data-done-text="` + tc.done + `"`,
+		} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s reset control is missing %q", tc.path, want)
+			}
+		}
+	}
+}
+
 // TestLearnHomeKeepsTheContentSidebar proves the Learn home sits beside the content sidebar, as the old Learn home does
 // from the medium breakpoint up (P6L-01). The sidebar's landmarks are part of the page's structure.
 func TestLearnHomeKeepsTheContentSidebar(t *testing.T) {

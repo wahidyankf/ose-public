@@ -1,12 +1,11 @@
 {{define "path"}}<!doctype html>
-<html lang="{{.Shell.Lang}}" data-theme-hook{{if .Path}} data-sidebar style="--sidebar-width: 250px" {{end}}>
+<html lang="{{.Shell.Lang}}" data-theme-hook data-sidebar style="--sidebar-width: 250px">
   <head>
     {{template "head" .Shell}}
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1" {{if .Path}} class="content-main" {{end}}>
-      {{if .Path}}
+    <main id="main" tabindex="-1" class="content-main">
       <div class="content-layout">
         {{template "sidebar" .Sidebar}}
         <div class="content-column">
@@ -63,19 +62,6 @@
           </div>
         </div>
       </div>
-      {{else}}
-      <h1>{{if eq .Shell.Lang "id"}}Jalur{{else}}Paths{{end}}</h1>
-      {{if .Names}}
-      <ul>
-        {{range .Names}}
-        <li>{{.}}</li>
-        {{end}}
-      </ul>
-      {{else}}
-      <p data-empty-state>No paths are available in the {{.Category}} category.</p>
-      {{end}}
-      <nav data-learning-nav><a href="/{{.Shell.Lang}}/learn/courses">Courses</a></nav>
-      {{end}}
     </main>
     {{template "footer" .Shell}}
   </body>

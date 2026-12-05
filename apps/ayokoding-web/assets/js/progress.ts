@@ -302,22 +302,28 @@ export interface ResetStatus {
   setText(message: string): void;
 }
 
+/** ResetLabels carries the localized reset confirmation question and the outcome the live region announces. */
+export interface ResetLabels {
+  confirm: string;
+  done: string;
+}
+
 /**
  * wireResetControl binds one reset confirmation: the button asks the reader to
- * confirm (a real dialog in the browser, injected in tests), clears only the
- * progress record on confirmation, announces the outcome in the live region,
- * and returns focus to the button either way. Returns false when the page
- * has no reset control.
+ * confirm with the localized question (a real dialog in the browser, injected
+ * in tests), clears only the progress record on confirmation, announces the
+ * localized outcome in the live region, and returns focus to the button either
+ * way. Returns false when the page has no reset control.
  */
 export function wireResetControl(
   button: ResetControl | null,
   status: ResetStatus | null,
-  deps: { confirmDialog(message: string): boolean; remove(key: string): void },
+  deps: { confirmDialog(message: string): boolean; remove(key: string): void; labels: ResetLabels },
 ): boolean {
   if (button === null) return false;
-  const confirmed = deps.confirmDialog("Reset all learning progress in this browser?");
+  const confirmed = deps.confirmDialog(deps.labels.confirm);
   if (confirmReset(confirmed, deps.remove)) {
-    status?.setText("Progress reset.");
+    status?.setText(deps.labels.done);
   }
   button.focus();
   return true;
@@ -684,10 +690,16 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
                 notice.textContent = message;
               },
             };
+      // The shell renders the localized wording on the button; English is the fallback when an attribute is absent.
+      const resetLabels: ResetLabels = {
+        confirm: resetButton.dataset["confirmText"] ?? "Reset all learning progress in this browser?",
+        done: resetButton.dataset["doneText"] ?? "Progress reset.",
+      };
       resetButton.addEventListener("click", () => {
         wireResetControl(resetButton, status, {
           confirmDialog: (message) => window.confirm(message),
           remove: remover,
+          labels: resetLabels,
         });
       });
     }

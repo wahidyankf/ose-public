@@ -3,9 +3,17 @@
 // course or path lacks a witness for them, so they run only in the fixture config.
 import { createBdd } from "playwright-bdd";
 import { expect, type Page } from "@playwright/test";
-import { bodyOf, gotoPage, statusOf } from "../support/http";
+import { bodyOf, fetchText, gotoPage, statusOf } from "../support/http";
 import { stateFor } from "../support/state";
-import { courseIndexes, courseWhere, nth, pathWhere, pathWitnesses, primaryCourse } from "../support/witness";
+import {
+  courseIndexes,
+  courseWhere,
+  draftPathIndexRoutes,
+  nth,
+  pathWhere,
+  pathWitnesses,
+  primaryCourse,
+} from "../support/witness";
 
 const { Given, When, Then } = createBdd();
 // Behaviour corpus binding (contract C13). The Playwright home runs the whole feature; no scenario is exempt.
@@ -236,5 +244,61 @@ Then("each link opens a page whose title heading is the title shown on its card"
   expect(visits.length).toBe(2);
   for (const visit of visits) {
     expect(visit.heading, `the page at ${visit.href}`).toBe(visit.title);
+  }
+});
+
+// Unknown path categories and arcs (AYB-020, AYB-053). The Outline opens each route in a learner's browser and checks the
+// localized not-found page, which names no empty state.
+When("a learner opens {string}", async ({ page }, route: string) => {
+  await gotoPage(page, route);
+});
+
+Then("the response status is 404", async ({ page }) => {
+  expect(statusOf(page)).toBe(404);
+});
+
+Then("the page is the localized not-found page", async ({ page }) => {
+  const locale = (stateFor(page).lastUrl ?? "").split("/")[1];
+  expect(bodyOf(page)).toContain(`lang="${locale}"`);
+  expect(bodyOf(page)).toContain(`<h2>${locale === "id" ? "Tidak ditemukan" : "Page Not Found"}</h2>`);
+  expect(bodyOf(page)).toContain("data-usable-nav");
+});
+
+Then("the page does not say that no paths are available", async ({ page }) => {
+  expect(bodyOf(page)).not.toContain("No paths are available");
+});
+
+// Draft path index pages (AYB-020). The routes come from the real corpus by rule, so no step names a draft title.
+Given("the real corpus holds the draft index pages of the e2e fixture paths", async ({ page }) => {
+  const routes = draftPathIndexRoutes();
+  expect(routes.length).toBeGreaterThan(0);
+  stateFor(page).draftRoutes = routes;
+});
+
+When("a learner opens each of them", async ({ page }) => {
+  const visits: { route: string; status: number }[] = [];
+  for (const route of stateFor(page).draftRoutes ?? []) {
+    await gotoPage(page, route);
+    visits.push({ route, status: statusOf(page) });
+  }
+  stateFor(page).draftVisits = visits;
+});
+
+Then("each answers 404", async ({ page }) => {
+  const routes = stateFor(page).draftRoutes ?? [];
+  const visits = stateFor(page).draftVisits ?? [];
+  expect(visits.length).toBe(routes.length);
+  for (const visit of visits) {
+    expect(visit.status, `the page at ${visit.route}`).toBe(404);
+  }
+});
+
+Then("neither appears in the sitemap or the feed", async ({ page }) => {
+  for (const document of ["/sitemap.xml", "/feed.xml"]) {
+    await fetchText(page, document);
+    expect(statusOf(page), `the ${document} document`).toBe(200);
+    for (const route of stateFor(page).draftRoutes ?? []) {
+      expect(bodyOf(page), `the ${document} document`).not.toContain(route);
+    }
   }
 });

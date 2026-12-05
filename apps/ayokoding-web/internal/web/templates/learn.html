@@ -66,7 +66,13 @@
                 {{if eq .Shell.Lang "id"}}Progres Anda hanya tersimpan di browser ini dan tidak pernah dikirim ke mana
                 pun.{{else}}Your progress is saved in this browser only. It is never sent anywhere.{{end}}
               </p>
-              <button type="button" id="reset-control" data-progress-control="reset-trigger">
+              <button
+                type="button"
+                id="reset-control"
+                data-progress-control="reset-trigger"
+                data-confirm-text="{{if eq .Shell.Lang `id`}}Atur ulang semua progres? Ini menghapus semua halaman yang sudah selesai di browser ini. Tindakan ini tidak bisa dibatalkan.{{else}}Reset all learning progress in this browser?{{end}}"
+                data-done-text="{{if eq .Shell.Lang `id`}}Progres diatur ulang.{{else}}Progress reset.{{end}}"
+              >
                 {{if eq .Shell.Lang "id"}}Atur ulang progres{{else}}Reset progress{{end}}
               </button>
 

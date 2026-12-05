@@ -47,4 +47,11 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^the real corpus has courses in the catalog and paths in the paths hub$`, world.StepRealCorpusHasCoursesCatalogPathsHub)
 	ctx.When(`^a learner follows the link of a course card and the link of a path card$`, world.StepLearnerFollowsCourseCardLinkPathCardLink)
 	ctx.Then(`^each link opens a page whose title heading is the title shown on its card$`, world.StepEachLinkOpensPageTitleHeadingCardTitle)
+	ctx.When(`^a learner opens "([^"]*)"$`, world.StepLearnerOpensRoute)
+	ctx.Then(`^the page is the localized not-found page$`, world.StepPageIsLocalizedNotFoundPage)
+	ctx.Then(`^the page does not say that no paths are available$`, world.StepPageDoesNotSayNoPathsAvailable)
+	ctx.Given(`^the real corpus holds the draft index pages of the e2e fixture paths$`, world.StepRealCorpusHoldsDraftPathIndexPages)
+	ctx.When(`^a learner opens each of them$`, world.StepLearnerOpensEachDraftPathIndex)
+	ctx.Then(`^each answers 404$`, world.StepEachDraftPathIndexAnswers404)
+	ctx.Then(`^neither appears in the sitemap or the feed$`, world.StepDraftPathIndexesNotInSitemapOrFeed)
 }

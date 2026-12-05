@@ -222,6 +222,29 @@ func (w *World) StepFocusReturnsResetControl() error {
 	return nil
 }
 
+// StepReaderConfirmsResettingOnIndonesianLearnHome clears the record and loads the Indonesian Learn home, whose reset
+// control carries the wording the browser shows in its confirmation and status.
+func (w *World) StepReaderConfirmsResettingOnIndonesianLearnHome() error {
+	w.progress.clear()
+	return w.get("/id/learn")
+}
+
+// StepResetConfirmationAsks checks the Indonesian reset control hands the browser the confirmation text.
+func (w *World) StepResetConfirmationAsks(text string) error {
+	if err := w.mustStatus(200); err != nil {
+		return err
+	}
+	return w.mustContain(`data-confirm-text="` + text + `"`)
+}
+
+// StepResetStatusSays checks the Indonesian reset control hands the browser the status text it announces after a reset.
+func (w *World) StepResetStatusSays(text string) error {
+	if err := w.mustStatus(200); err != nil {
+		return err
+	}
+	return w.mustContain(`data-done-text="` + text + `"`)
+}
+
 func (w *World) StepSameCourseOpenTwoTabsThisOrigin() error {
 	w.progressPage = "go-basics/hello-world"
 	return nil

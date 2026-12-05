@@ -727,7 +727,9 @@ func TestPathCategoryWithPaths(t *testing.T) {
 	}
 }
 
-func TestPathCategoryFallsBackToIdPrefix(t *testing.T) {
+// TestPrefixOnlyPathCategoryAnswersNotFound proves an identifier prefix is not a path category: the nested path stays open
+// at its own route, and the bare prefix answers the not-found page instead of listing that path.
+func TestPrefixOnlyPathCategoryAnswersNotFound(t *testing.T) {
 	deps := fixtureDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{
@@ -736,16 +738,20 @@ func TestPathCategoryFallsBackToIdPrefix(t *testing.T) {
 		nil,
 		nil,
 	)
-	recorder := request(t, web.NewServer(web.Config{Port: 3102}, deps).Handler(), http.MethodGet, "/en/learn/paths/tracks")
-	if recorder.Code != http.StatusOK {
-		t.Fatalf("prefix category status = %d, want 200", recorder.Code)
+	handler := web.NewServer(web.Config{Port: 3102}, deps).Handler()
+	prefix := request(t, handler, http.MethodGet, "/en/learn/paths/tracks")
+	if prefix.Code != http.StatusNotFound {
+		t.Fatalf("prefix category status = %d, want 404", prefix.Code)
 	}
-	body := recorder.Body.String()
-	if !strings.Contains(body, "Go Track") {
-		t.Fatal("prefix category page must list the nested path")
+	if strings.Contains(prefix.Body.String(), "Go Track") {
+		t.Fatal("prefix category must not list the nested path")
 	}
-	if strings.Contains(body, "data-empty-state") {
-		t.Fatal("prefix category with paths must not render the empty state")
+	nested := request(t, handler, http.MethodGet, "/en/learn/paths/tracks/go")
+	if nested.Code != http.StatusOK {
+		t.Fatalf("nested path status = %d, want 200", nested.Code)
+	}
+	if !strings.Contains(nested.Body.String(), "Go Track") {
+		t.Fatal("nested path must still open at its own route")
 	}
 }
 

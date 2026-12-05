@@ -43,6 +43,35 @@ Feature: Locale-scoped site search
     Then the search dialog closes
     And focus returns to the control that opened it
 
+  # Behaviour: AYB-037
+  Scenario: Tab stays inside the open search dialog
+    Given the search dialog is open
+    When the reader presses Tab past the last control
+    Then focus stays inside the search dialog
+    When the reader presses Shift+Tab before the first control
+    Then focus stays inside the search dialog
+    When the reader presses Escape
+    Then focus returns to the control that opened it
+
+  # Behaviour: AYB-036
+  Scenario: ArrowDown from the search input moves to the first result
+    Given the search dialog shows results for a query
+    When the reader presses ArrowDown in the search input
+    Then focus moves to the first result link
+    When the reader presses ArrowUp on the first result link
+    Then focus returns to the search input
+
+  # Behaviour: AYB-036
+  Scenario Outline: Search results are announced politely in the reader's language
+    When a reader searches for "<term>" in "<locale>" from the search dialog
+    Then the search dialog has a polite and atomic status region
+    And the status region states the result count in "<locale>"
+
+    Examples:
+      | locale | term  |
+      | en     | hello |
+      | id     | halo  |
+
   @real-corpus
   Scenario: Search finds a page that exists only in the real corpus
     Given a page exists in the real corpus and in no fixture

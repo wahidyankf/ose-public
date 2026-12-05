@@ -5,9 +5,9 @@ when_to_use: Read this when a hand edit made inside a generated mirror needs kee
 
 # Rule 9 — Divergence Triage and Reviewed Promotion
 
-**Generation is one-way by default.** A hand edit inside a generated mirror fails
-`harness adapters validate`, exactly as it did before triage existed. Triage explains the failure;
-promotion proposes a patch. Neither writes canonical source.
+**Generation is one-way by default.** A hand edit inside a committed generated mirror fails
+`harness adapters validate`. Move the change into the canonical source by hand and regenerate. An edit to a
+machine-local agent adapter is not reported and is lost at the next generation. Neither writes canonical source.
 
 ## Detection is by content, never by timestamp
 

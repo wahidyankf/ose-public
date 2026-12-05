@@ -45,7 +45,7 @@ Checks that fail one or both criteria stay outside staged-path gates:
 | --------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | `md internal-link validate`       | Not per-file isolated — adding, deleting, or renaming any `.md` file can break links in untouched files | Whole-tree gate `md-internal-link` (pull-request) |
 | `governance word-budget validate` | Not per-file isolated — a surface's glob or thresholds can change without the measured file staged      | Whole-tree gate `word-budget` (pull-request)      |
-| `harness adapters generate`       | Not file-type-based — regenerates every adapter from the canonical `.agents/` source                    | Explicit `./rhino` transaction (no gate)          |
+| `harness adapters generate`       | Not file-type-based — regenerates every adapter from the canonical sources                              | Explicit `./rhino` transaction (no gate)          |
 | `test:quick`, `typecheck`, `lint` | Not file-type-based — project-scoped compile / test                                                     | Nx target (PR quality gate language jobs)         |
 
 ## Consequences for the Nx Target Set

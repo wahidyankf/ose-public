@@ -38,14 +38,14 @@ Push fewer commits at once if the range scan is the slow gate.
 **Solutions**:
 
 1. Identify which gate failed — Rhino prints each gate id. The configuration gate is
-   `repo-config`, which checks `repo-config.yml`. The `harness-adapters` gate checks every generated
-   harness binding.
+   `repo-config`, which checks `repo-config.yml`. The `harness-adapters` gate checks the committed generated
+   harness adapters.
 
 2. Run validation manually to debug:
 
    ```bash
    ./rhino repo-config validate        # Check repo-config.yml
-   ./rhino harness adapters validate   # Check every generated harness binding
+   ./rhino harness adapters validate   # Check the committed generated adapters
    ./rhino harness adapters generate   # Regenerate the bindings from their canonical sources
    ```
 

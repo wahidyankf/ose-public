@@ -22,10 +22,11 @@ mechanical changes within editable paths.
 
 Canonical agent and skill sources live under `agents/` and `.agents/skills/`; every
 `.claude/agents/` file is a generated route, never hand-authored. After editing a canonical
-source, run `./rhino harness adapters generate`; every changed mirror MUST land in the **same
-commit** as its source. Verify with `./rhino harness adapters validate`, which covers all registered
-harnesses; the `harness-adapters` gate also runs it at pre-commit and pull request. No hook or gate
-runs `generate` for you.
+source, run `./rhino harness adapters generate`. Every changed tracked mirror (instruction and skill
+adapter) MUST land in the **same commit** as its source; agent adapters are machine-local and never
+committed. Verify with `./rhino harness adapters validate`, which covers all registered harnesses;
+the `harness-adapters` gate also runs it at pull request. No hook or gate regenerates the committed
+adapters for you.
 Edit a vendored path in place only when the registry assigns that class; see
 [the two vendored subclasses](../../../repo-governance/glossary/vendored-exception-subclasses.md).
 See also [File-Touch Discipline](../../../repo-governance/development/practice/file-touch-discipline.md).

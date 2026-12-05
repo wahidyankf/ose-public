@@ -119,7 +119,7 @@ adapter is added on 2026-10-12; its hook allow path is verified by the adapter t
     for them. Verified 2026-08-19 against codex-cli 0.146.0.
 
 [^skills]:
-    Codex reads the vendor-neutral `.agents/skills/` tree. It does **not** read `.agents/skills/`.
+    Codex reads the vendor-neutral `.agents/skills/` tree. It does **not** read `.claude/skills/`.
     The older `~/.codex/prompts/` custom-prompt mechanism is officially deprecated in favour of
     Skills.
 
@@ -284,8 +284,8 @@ capability and do not affect the canonical `AGENTS.md` instruction surface.
 Every generated-tier harness in `repo-config.yml` receives its binding mechanically from
 `./rhino harness adapters generate` — never by hand:
 
-- **`.opencode/agents/*.md`** — mirrors of `.claude/agents/**/*.md`, flattened to one level, with
-  color, model, and tool frontmatter translated (see Translation Artifacts below).
+- **`.opencode/agents/*.md`** — mirrors of the canonical `agents/*.md`, with tool frontmatter translated into a
+  permission map and no model key (see Translation Artifacts below).
 - **`.codex/agents/*.toml`** — one flat TOML file per Claude agent, keyed on the agent's `name`
   frontmatter rather than its filename or role subfolder, carrying `name`, `description`, `model`,
   `model_reasoning_effort`, and `developer_instructions`. Codex reads a role's `config_file` as a
@@ -298,17 +298,17 @@ Every generated-tier harness in `repo-config.yml` receives its binding mechanica
 - **`.codex/config.toml`** — hand-maintained: the `ci-monitor-subagent` table and the `mcp_servers` and `features`
   settings. It registers no generated agent file; Codex loads each standalone `.codex/agents/*.toml` file on its own,
   and a registration would name a file a fresh clone does not hold. The pinned emitter writes none of it.
-- **`.agents/skills/`** — a real-file mirror of the whole `.agents/skills/` tree, never symlinks, because the
+- **`.claude/skills/`** — a real-file mirror of the whole `.agents/skills/` tree, never symlinks, because the
   mirror is committed and a symlink would not survive `git archive`, a Windows checkout, or a
-  container `COPY`. Codex discovers skills only under `.agents/skills/`, whereas Claude Code and
-  OpenCode read `.agents/skills/<name>/SKILL.md` natively and need no copy. The registry's
+  container `COPY`. Codex discovers skills only under `.agents/skills/`, whereas OpenCode
+  reads `.agents/skills/<name>/SKILL.md` natively and needs no copy. The registry's
   `vendored:` list names the directories the emitter must never write, delete, or regenerate;
   ownership there is declared, never inferred from "this directory has no source counterpart".
 
 These files are deterministic and idempotent — never hand-edit them. The companion guard
 `./rhino harness adapters validate` enforces byte-for-byte parity of the committed adapters against the generator,
-refuses a tracked agent adapter or local file, and runs as the `harness-adapters` gate on the pull-request surface. The same guard asserts that every present binding directory under `.claude`,
-`.opencode`, `.codex`, `.agents`, and `.github` is referenced in this catalog.
+refuses a tracked agent adapter or local file, and runs as the `harness-adapters` gate on the pull-request surface. No gate checks that every present binding directory under `.claude`,
+`.opencode`, `.codex`, `.agents`, and `.github` is referenced in this catalog; keeping it complete is a review obligation.
 
 ### Accepted capability loss: `.opencode/skills/` and `.opencode/commands/`
 

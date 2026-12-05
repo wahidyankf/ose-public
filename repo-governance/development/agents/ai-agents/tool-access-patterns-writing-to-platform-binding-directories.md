@@ -18,5 +18,5 @@ within editable paths.
 - Maintaining an exact registry-declared vendored path in place
 
 **Sync requirement**: After editing canonical sources, run `./rhino harness adapters generate` and commit
-every changed generated mirror with its source. The generator preserves registry-declared vendored
+every changed tracked mirror with its source; agent adapters are machine-local and never committed. The generator preserves registry-declared vendored
 paths.

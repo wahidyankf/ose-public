@@ -1216,6 +1216,7 @@ environment:
       - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
       - apps/organiclever-www/.env.example
       - apps/ose-www/.env.example
+      - apps/ose-web/.env.example
   contracts:
     - path: apps/ayokoding-web/.env.example
       keys:

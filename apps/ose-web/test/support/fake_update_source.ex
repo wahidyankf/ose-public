@@ -1,0 +1,37 @@
+defmodule OseWeb.Test.FakeUpdateSource do
+  @moduledoc """
+  The in-memory update-source double for SiteMeta unit proof: plain feed
+  entries shaped like the production adapter's output.
+  """
+
+  @behaviour OseWeb.SiteMeta.Ports.PageSource
+
+  @doc "A source over the published fixture updates."
+  @spec new() :: OseWeb.SiteMeta.Ports.PageSource.handle()
+  def new, do: handle()
+
+  @doc "A source over the published fixture updates."
+  @spec handle() :: OseWeb.SiteMeta.Ports.PageSource.handle()
+  def handle do
+    %{
+      adapter: __MODULE__,
+      pages: [
+        %{
+          title: "Phase 2 End",
+          slug: "2026-02-06-phase-2",
+          date: ~U[2026-02-06 00:00:00Z],
+          description: "Phase two closes with the enterprise search milestone."
+        },
+        %{
+          title: "Phase 1 End",
+          slug: "2026-02-04-phase-1",
+          date: ~U[2026-02-04 00:00:00Z],
+          description: "Phase one closes with the content pipeline."
+        }
+      ]
+    }
+  end
+
+  @impl true
+  def all_updates(%{pages: pages}), do: pages
+end

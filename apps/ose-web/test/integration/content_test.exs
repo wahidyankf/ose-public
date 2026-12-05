@@ -1,0 +1,137 @@
+defmodule OseWeb.ContentIntegrationTest do
+  @moduledoc """
+  Integration proof for the content-retrieval scenarios: the file-backed
+  store over a real temporary content directory, environment wiring, and
+  LiveView renders through the router. Isolated local files and environment
+  state only.
+  """
+
+  use ExUnit.Case, async: false
+
+  import Phoenix.ConnTest
+  import Phoenix.LiveViewTest
+
+  alias OseWeb.Content
+  alias OseWeb.Content.Adapters.FileStore
+  alias OseWeb.Test.ContentDir
+
+  @endpoint OseWebWeb.Endpoint
+
+  setup do
+    dir = ContentDir.write()
+    System.delete_env("OSE_WEB_CONTENT_DIR")
+    System.delete_env("OSE_WEB_SHOW_DRAFTS")
+    previous_adapter = Application.get_env(:ose_web, OseWeb.Content)
+    previous_dir = Application.get_env(:ose_web, :content_dir)
+    Application.put_env(:ose_web, OseWeb.Content, store: FileStore)
+    Application.put_env(:ose_web, :content_dir, dir)
+
+    on_exit(fn ->
+      ContentDir.remove(dir)
+      System.delete_env("OSE_WEB_CONTENT_DIR")
+      System.delete_env("OSE_WEB_SHOW_DRAFTS")
+
+      if previous_adapter == nil,
+        do: Application.delete_env(:ose_web, OseWeb.Content),
+        else: Application.put_env(:ose_web, OseWeb.Content, previous_adapter)
+
+      if previous_dir == nil,
+        do: Application.delete_env(:ose_web, :content_dir),
+        else: Application.put_env(:ose_web, :content_dir, previous_dir)
+    end)
+
+    {:ok, dir: dir}
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Retrieve a page by slug
+  test "retrieves the about page from disk with title, html, and headings" do
+    page = Content.get_page("about")
+
+    assert page.title == "About OSE Platform"
+    assert page.html =~ "About OSE Platform"
+    assert page.headings == ["About OSE Platform", "Mission", "Principles"]
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Updates are listed newest first
+  test "lists disk updates newest first" do
+    assert ["2026-02-08-phase-0", "2026-02-06-phase-2", "2026-02-04-phase-1"] =
+             Content.list_updates() |> Enum.map(& &1.slug)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Each update shows title, date, summary, and tags
+  test "disk updates carry title, date, summary, and tags" do
+    for update <- Content.list_updates() do
+      assert is_binary(update.title) and update.title != ""
+      assert %DateTime{} = update.date
+      assert is_binary(update.summary) and update.summary != ""
+      assert [_ | _] = update.tags
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Draft pages are excluded from listings
+  test "excludes draft pages unless the environment shows them" do
+    slugs = Content.list_updates() |> Enum.map(& &1.slug)
+
+    refute "2026-02-09-draft" in slugs
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Non-existent slug returns null
+  test "returns nil for an unknown slug on disk" do
+    assert Content.get_page("nonexistent") == nil
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The About page renders at /about with its title and content
+  test "about page renders its title and headings" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~ "<h1>About OSE Platform</h1>"
+    assert html =~ "Mission"
+    assert html =~ "Principles"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first
+  test "updates page lists published updates newest first" do
+    {:ok, _view, html} = live(build_conn(), "/updates")
+
+    assert html =~ "Phase 0 End"
+    assert html =~ "Phase 2 End"
+    assert html =~ "Phase 1 End"
+    refute html =~ "Draft Post"
+
+    assert :binary.match(html, "Phase 0 End") < :binary.match(html, "Phase 2 End")
+    assert :binary.match(html, "Phase 2 End") < :binary.match(html, "Phase 1 End")
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Opening an unknown update URL returns 404
+  test "unknown update url raises the not-found error" do
+    assert_raise OseWebWeb.NotFoundError, fn ->
+      live(build_conn(), "/updates/no-such-update")
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Setting OSE_WEB_SHOW_DRAFTS to true includes draft pages in listings
+  test "showing drafts includes draft pages from disk" do
+    System.put_env("OSE_WEB_SHOW_DRAFTS", "true")
+
+    try do
+      assert "2026-02-09-draft" in (Content.list_updates() |> Enum.map(& &1.slug))
+    after
+      System.delete_env("OSE_WEB_SHOW_DRAFTS")
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Content is read from the directory named by OSE_WEB_CONTENT_DIR
+  test "reads updates from the OSE_WEB_CONTENT_DIR directory", %{dir: dir} do
+    System.put_env("OSE_WEB_CONTENT_DIR", dir)
+    Application.delete_env(:ose_web, :content_dir)
+
+    try do
+      slugs = Content.list_updates() |> Enum.map(& &1.slug)
+
+      assert "2026-02-08-phase-0" in slugs
+    after
+      System.delete_env("OSE_WEB_CONTENT_DIR")
+      Application.put_env(:ose_web, :content_dir, dir)
+    end
+  end
+end

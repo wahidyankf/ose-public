@@ -1,0 +1,32 @@
+defmodule OseWeb.Search do
+  @moduledoc """
+  The Search bounded context: full-text search over published pages.
+
+  This module is the context's application-service facade. Every GraphQL
+  resolver and LiveView calls only this module. The page source comes from
+  application configuration under `config :ose_web, OseWeb.Search`, so a test
+  can supply an in-memory double.
+  """
+
+  # One boundary per bounded context: the facade and its adapters share it.
+  # Search observes Content only through the Content facade (the sibling dep);
+  # sibling internals stay unreachable.
+  use Boundary,
+    top_level?: true,
+    type: :strict,
+    deps: [OseWeb.Content, OseWeb.Search.Domain, OseWeb.Search.Ports],
+    exports: [{OseWeb.Search.Domain, []}, {OseWeb.Search.Ports, []}]
+
+  alias OseWeb.Search.Domain.Query
+  alias OseWeb.Search.Ports.PageSource
+
+  @doc "The configured adapter for the Search page-source port."
+  @spec adapter() :: module()
+  def adapter, do: :ose_web |> Application.fetch_env!(__MODULE__) |> Keyword.fetch!(:page_source)
+
+  @doc "Pages matching `query`, at most `limit`, in listing order."
+  @spec search(String.t(), pos_integer(), PageSource.handle()) :: [Query.result()]
+  def search(query, limit \\ 10, source \\ %{adapter: adapter()}) do
+    Query.run(PageSource.all_pages(source), query, limit)
+  end
+end

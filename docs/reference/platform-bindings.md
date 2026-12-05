@@ -125,10 +125,9 @@ adapter is added on 2026-10-12; its hook allow path is verified by the adapter t
 
 ### Ownership classes
 
-Every path in this catalog carries exactly one declared ownership class, recorded in the
-`harness[].ownership` list in `repo-config.yml`. There is no fourth class and no unclassified
-residue: `./rhino harness adapters validate` enumerates every tracked file under every binding
-directory and fails naming any file it cannot classify.
+Every path in this catalog belongs to exactly one of three ownership classes, and the table below lists the paths in
+each class. There is no fourth class. `./rhino harness adapters validate` compares every committed generated adapter
+with the generator's output; the other paths carry their class by convention.
 
 | Class       | What it means                                                               | Paths here                                                                                                                         |
 | ----------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -136,10 +135,9 @@ directory and fails naming any file it cannot classify.
 | `generated` | Emitted from canonical source; must reproduce byte-for-byte                 | `.opencode/agents/`, `.codex/agents/`, `.agents/skills/` (emitter-owned subdirectories)                                            |
 | `vendored`  | Third-party payload with no in-repo source; survives regeneration untouched | `.opencode/opencode.json`, `.codex/config.toml`, `.codex/ci-monitor-subagent.toml`, the eight `.agents/skills/` plugin directories |
 
-`.codex/config.toml` is wholly `vendored`: every table in it is maintained by hand, and none registers a generated
-agent file, because those are machine-local and absent from a fresh clone. Every `vendored`
-declaration carries a reason, because an exemption from regeneration with a blank justification is
-indistinguishable from an oversight someone silenced.
+`.codex/config.toml` is wholly `vendored`: every table in it is maintained by hand, and none registers a generated agent
+file, because those are machine-local and absent from a fresh clone. A `vendored` path needs a stated reason, because an
+exemption from regeneration with a blank justification is indistinguishable from an oversight someone silenced.
 
 **See**: [Total Ownership of Binding Files (Rule 8)](../../repo-governance/conventions/structure/multi-harness-binding/ownership-classes.md)
 
@@ -169,20 +167,22 @@ must never carry content that diverges from `AGENTS.md`. See the
 
 ### FERRET lifecycle registrations
 
-FERRET (the retired `apps/ferret-cli`; the hook registrations below remain in tree) receives harness lifecycle metadata through hand-authored `source` registrations, one per
-supported harness. Each forwards the raw hook payload to `ferret capture-hook` and never reads the result. The rules
-live in the
-[Harness Compatibility Protocol](../../.agents/skills/harness-compatibility-protocol/SKILL.md). Documentation and
-installed CLIs were verified 2026-09-21 against Claude Code 2.1.278, Codex 0.155.1, and OpenCode 1.18.7.
+FERRET (the retired `apps/ferret-cli`) receives harness lifecycle metadata through hand-authored `source` registrations,
+one per supported harness. Each forwards the raw hook payload to `ferret capture-hook` and never reads the result. Two
+hook files are tracked: `.claude/hooks/ferret-capture.sh`, the wrapper for Claude Code and Codex, and
+`.opencode/plugins/ferret.ts`, the OpenCode plugin. The Claude Code, Codex, and Command Code registrations live in
+user-level settings, which this repository does not track. The rules live in the [Harness Compatibility
+Protocol](../../.agents/skills/harness-compatibility-protocol/SKILL.md). Documentation and installed CLIs were verified
+2026-09-21 against Claude Code 2.1.278, Codex 0.155.1, and OpenCode 1.18.7.
 
-| Harness      | Registration source                                               | Documented lifecycle events available to register                                                             | Trust and timing                                                                                                                                                                                   |
-| ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code  | `.claude/settings.json` to `.claude/hooks/ferret-capture.sh`      | SessionStart, SessionEnd, SubagentStart, SubagentStop, PreToolUse, PostToolUse, PostToolUseFailure            | An interactive session holds hooks until the workspace trust dialog is accepted; `claude -p` runs them and kills async hooks still running at teardown; SessionEnd hooks share a 1.5 s budget      |
-| Codex        | `.codex/hooks.json` to `.claude/hooks/ferret-capture.sh`          | SessionStart, SessionEnd, SubagentStart, SubagentStop, PreToolUse, PostToolUse                                | The project `.codex/` layer must be trusted and each hook's exact hash reviewed in `/hooks`, so editing `hooks.json` re-prompts; SessionEnd defaults to 1 s and takes an explicit larger `timeout` |
-| OpenCode     | `.opencode/plugins/ferret.ts` (auto-loaded, plural directory)     | session.created, session.deleted, session.idle, tool.execute.before, tool.execute.after, message.part.updated | No trust step is documented for project plugins; hooks run in sequence with no documented timeout, so the plugin never awaits the child on frequent events and swallows every exception            |
-| Command Code | `.commandcode/settings.json` to `.claude/hooks/ferret-capture.sh` | SessionStart, PreToolUse, PostToolUse                                                                         | Raw stdin forwarding under the shared wrapper deadline; live registration and leaf discovery still require a probe                                                                                 |
+| Harness      | Registration source                                           | Documented lifecycle events available to register                                                             | Trust and timing                                                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code  | User level, to `.claude/hooks/ferret-capture.sh`              | SessionStart, SessionEnd, SubagentStart, SubagentStop, PreToolUse, PostToolUse, PostToolUseFailure            | An interactive session holds hooks until the workspace trust dialog is accepted; `claude -p` runs them and kills async hooks still running at teardown; SessionEnd hooks share a 1.5 s budget      |
+| Codex        | User level, to `.claude/hooks/ferret-capture.sh`              | SessionStart, SessionEnd, SubagentStart, SubagentStop, PreToolUse, PostToolUse                                | The project `.codex/` layer must be trusted and each hook's exact hash reviewed in `/hooks`, so editing `hooks.json` re-prompts; SessionEnd defaults to 1 s and takes an explicit larger `timeout` |
+| OpenCode     | `.opencode/plugins/ferret.ts` (auto-loaded, plural directory) | session.created, session.deleted, session.idle, tool.execute.before, tool.execute.after, message.part.updated | No trust step is documented for project plugins; hooks run in sequence with no documented timeout, so the plugin never awaits the child on frequent events and swallows every exception            |
+| Command Code | User level, global settings (target untracked)                | SessionStart, PreToolUse, PostToolUse                                                                         | Raw stdin forwarding under the shared wrapper deadline; live registration and leaf discovery still require a probe                                                                                 |
 
-Capabilities a harness does not expose stay `unknown` rather than inferred. FERRET registers eight Claude Code
+Capabilities a harness does not expose stay `unknown` rather than inferred. FERRET registered eight Claude Code
 events (the tool start, completion, and failure events and a `Skill`-matched `PreToolUse` for skill invocation, which
 names the skill in `tool_input.skill`), six Codex events, and four OpenCode events (session created, tool start, tool
 completion, and a `skill` tool start). Codex `PostToolUse` also fires after a Bash command exits non-zero, so a
@@ -298,12 +298,11 @@ Every generated-tier harness in `repo-config.yml` receives its binding mechanica
 - **`.codex/config.toml`** — hand-maintained: the `ci-monitor-subagent` table and the `mcp_servers` and `features`
   settings. It registers no generated agent file; Codex loads each standalone `.codex/agents/*.toml` file on its own,
   and a registration would name a file a fresh clone does not hold. The pinned emitter writes none of it.
-- **`.claude/skills/`** — a real-file mirror of the whole `.agents/skills/` tree, never symlinks, because the
-  mirror is committed and a symlink would not survive `git archive`, a Windows checkout, or a
-  container `COPY`. Codex discovers skills only under `.agents/skills/`, whereas OpenCode
-  reads `.agents/skills/<name>/SKILL.md` natively and needs no copy. The registry's
-  `vendored:` list names the directories the emitter must never write, delete, or regenerate;
-  ownership there is declared, never inferred from "this directory has no source counterpart".
+- **`.claude/skills/`** — a real-file mirror of the whole `.agents/skills/` tree, never symlinks, because the mirror is
+  committed and a symlink would not survive `git archive`, a Windows checkout, or a container `COPY`. Codex discovers
+  skills only under `.agents/skills/`, whereas OpenCode reads `.agents/skills/<name>/SKILL.md` natively and needs no
+  copy. The `vendored` class covers the directories the emitter must never write, delete, or regenerate; ownership there
+  is declared, never inferred from "this directory has no source counterpart".
 
 These files are deterministic and idempotent — never hand-edit them. The companion guard
 `./rhino harness adapters validate` enforces byte-for-byte parity of the committed adapters against the generator,
@@ -446,7 +445,12 @@ wins**, which makes declaration order significant. This repository's generated m
 
 To add a new generated binding:
 
-1. Add a `harness:` entry to `repo-config.yml` (tier, agent-dir, mirrors, instruction surfaces, shadow globs, and `skills-dir` / `skills-mirrors` / `vendored:` if the harness needs a skills mirror). Add a `model-map:` giving that harness's model ID for each grade named in the top-level `model-grades:` block only if the harness pins a model per agent; omit it — as the `opencode` entry does — and the mirror emits no `model` key. Also add an `ownership:` list classifying every binding path this entry claims as `generated`, `vendored`, or `source` — `./rhino harness adapters validate`, which the `harness-adapters` gate runs on the pull-request surface, fails on any tracked binding file with no declared class.
+1. Add a `harness:` entry to `repo-config.yml` (tier, agent-dir, mirrors, instruction surfaces, shadow globs, and
+   `skills-dir` / `skills-mirrors` if the harness needs a skills mirror). Add a `tiers:` map giving that harness's model
+   for each grade (`ultra`, `plan`, `execution`, `fast`) only if the harness pins a model per agent; omit it — as the
+   `opencode` entry does — and the mirror emits no `model` key. Classify each binding path this entry claims under [Rule
+   8](../../repo-governance/conventions/structure/multi-harness-binding/ownership-classes.md) as `generated`,
+   `vendored`, or `source`.
 2. Add the profile's native representation and validate that each required capability is representable.
 3. Implement product behavior upstream; consumers only declare profile data and never add a local converter.
 4. Add the appropriate consumer proof and upstream product scenarios.
@@ -471,5 +475,5 @@ To add a new generated binding:
 Regenerated **committed** adapters are part of your change: they belong on your touched-file ledger and MUST land in the
 **same commit** as the canonical source that produced them, never a follow-up sync commit. Agent adapters are ignored and
 never committed. Verify with `./rhino harness adapters validate`. Every generated file MUST NOT be hand-edited — except a
-path an entry's `ownership:` list in `repo-config.yml` declares `vendored`, which is hand-maintained by design. See
+path classed `vendored` under Rule 8, which is hand-maintained by design. See
 [File-Touch Discipline](../../repo-governance/development/practice/file-touch-discipline.md).

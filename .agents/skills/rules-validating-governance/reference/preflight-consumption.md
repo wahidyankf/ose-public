@@ -23,7 +23,7 @@ running the declared Rhino governance checks.
 
    **Not in this envelope**: file naming, frontmatter shape, emoji codepoints, heading hierarchy,
    README index presence, license presence, and agent/skill verbatim duplication run under the
-   sibling `./rhino md`, `convention`, and `harness` subcommands (pre-commit/CI gates) — the
+   sibling `./rhino md`, `convention`, and `harness` subcommands (pull-request gates) — the
    per-step "deterministic-gate annotation" notes say which gate owns each.
 
 5. Embed retained findings under `## Deterministic Domain Findings`; they count at their declared

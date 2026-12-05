@@ -11,7 +11,7 @@ machine-local agent adapter is not reported and is lost at the next generation. 
 
 ## Detection is by content, never by timestamp
 
-`harness sync triage` regenerates every `generated`-class file into a scratch tree and compares
+`./rhino harness adapters validate` compares each committed generated adapter with the generator's output
 bytes. It reads no modification time, and none may be reintroduced: **git does not store
 modification times**, so in a fresh clone every file carries checkout time. A timestamp-based
 detector reports the whole tree as simultaneously changed there, and reports nothing at all where an
@@ -20,28 +20,27 @@ editor preserved stamps. Content is the only signal that survives both.
 Scope is the `generated` class alone. A `vendored` file covers two structurally different
 subclasses — see [the two vendored
 subclasses](../../../glossary/vendored-exception-subclasses.md) — and a `source` file is the
-promotion target rather than a triage subject; see [Rule 8](./ownership-classes.md).
+canonical input, not a subject of this check; see [Rule 8](./ownership-classes.md).
 
 ## The three outcomes
 
-| Outcome          | Meaning                                | What is offered            |
-| ---------------- | -------------------------------------- | -------------------------- |
-| in sync          | the mirror is what the generator emits | nothing; exit 0            |
-| one side moved   | the mirror, or the canonical source    | promotion, or regeneration |
-| both sides moved | both were hand-edited                  | **nothing — a hard stop**  |
+| Outcome          | Meaning                                | What to do                                          |
+| ---------------- | -------------------------------------- | --------------------------------------------------- |
+| in sync          | the mirror is what the generator emits | nothing; exit 0                                     |
+| one side moved   | the mirror, or the canonical source    | copy a mirror edit into the source, then regenerate |
+| both sides moved | both were hand-edited                  | **reconcile by hand; no automatic winner**          |
 
 There is no fourth outcome and no automatic winner. When both sides moved, no correct automatic
 answer exists, so none is guessed.
 
 ## Promotion is human-reviewed
 
-`harness sync promote --from <mirror>` prints a unified diff against the canonical file and exits.
-It also lists the canonical fields the editing harness's schema cannot carry, computed by
-intersecting that file's frontmatter keys with the harness's own field policy. Cross-harness
-translation is lossy; a promote that silently dropped those fields would be a data-loss event, so
-applying the diff stays a human act.
+Promotion is manual. A person copies a mirror edit into the canonical file by hand, then regenerates the mirror with
+`./rhino harness adapters generate`. Cross-harness translation is lossy: the editing harness's schema may not carry
+every canonical frontmatter key, so the person checks which keys the mirror cannot carry before the edit lands, because
+a silent drop would be a data-loss event.
 
 ## Related
 
 - [Rules 4-5](./rules-4-to-5.md) — the generation and parity guard this rule builds on
-- [Rule 8](./ownership-classes.md) — the ownership classes that make triage scope decidable
+- [Rule 8](./ownership-classes.md) — the ownership classes that define which files this rule covers

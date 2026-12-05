@@ -85,6 +85,7 @@ jobs:
           flutter-version-file: .fvmrc
       - uses: ./.github/actions/setup-java
       - uses: ./.github/actions/setup-go
+      - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-python
       # The shellcheck, hadolint, and actionlint gates call their binaries from PATH, and a missing
       # gate binary fails rather than skips, so the pinned releases are installed before the surface.

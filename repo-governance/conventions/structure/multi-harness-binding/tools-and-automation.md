@@ -11,17 +11,14 @@ the commit-discipline rule for their output.
 ## Tools and Automation
 
 - **`./rhino harness adapters generate`** — generator subcommand; emits all platform-binding
-  artifacts (generated agent mirrors and Tier-2 bridge files) from the canonical `.agents/` source
-  in a single invocation (AD4). Run it directly whenever binding sources change; there is no npm
+  artifacts (generated agent mirrors and Tier-2 bridge files) from the canonical `agents/` and `.agents/skills/`
+  sources in a single invocation (AD4). Run it directly whenever binding sources change; there is no npm
   script wrapper.
 - **`./rhino harness adapters validate`** — deterministic subcommand (AD7); re-derives each
-  generated binding in memory, asserts byte-equality, asserts catalog completeness, and asserts that
-  every file in a generated agent directory still resolves to a source agent. Exits non-zero on
-  any mismatch.
-  - The orphan assertion exists because byte-equality alone is blind in one direction: it compares
-    the mirrors a source produces, never the mirrors a source no longer produces. Renaming an agent
-    therefore left the old mirror in place, and generation does not remove it — the emitter writes
-    the files it can derive and never deletes the ones it cannot.
+  committed generated binding in memory and asserts byte-equality, and refuses a tracked agent adapter.
+  It does not check catalog completeness or machine-local agent adapters. Exits non-zero on any mismatch.
+  - `generate` removes a machine-local agent adapter that the family's previous `catalog.json` lists and
+    the run no longer renders, so a renamed agent's old adapter does not persist.
   - A file the entry's own `ownership:` list declares `vendored` is exempt: a hand-maintained
     tooling agent living inside a generated directory has no source by design. The exemption is a
     declaration, never an inference — an undeclared file with no source is still an orphan.

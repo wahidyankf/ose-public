@@ -12,7 +12,7 @@ resolvable by a normal rebase or merge.
 
 When the conflicting hunk falls inside a **marker-owned or generated file** (a block regenerated
 by a registry/codegen command — e.g. a harness adapter emitted by `./rhino harness adapters
-generate` from the canonical `.agents/` source, or any other file a `validate`/`sync` command checks
+generate` from `agents/` and `.agents/skills/`, or any other file a `validate`/`sync` command checks
 for drift),
 resolve the conflict at the **source** the generator reads from, then regenerate — never hand-resolve
 directly in the generated artifact. A hand-resolution can satisfy `git` while still drifting from

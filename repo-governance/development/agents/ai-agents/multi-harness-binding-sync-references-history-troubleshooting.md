@@ -7,29 +7,29 @@ when_to_use: Use when an agent or Skill change needs to propagate across the mul
 
 ## Sync Automation
 
-**Generator**: `./rhino harness adapters generate` (Rust). No `scripts/sync-agent-configs.sh` /
+**Generator**: `./rhino harness adapters generate` (the pinned RHINO binary). No `scripts/sync-agent-configs.sh` /
 `.js` exists in this repository.
 
 **Commands**:
 
 - `./rhino harness adapters generate` - Full sync, every generated-tier harness, in one declared
   transaction
-- `./rhino harness adapters validate` - every generated-tier binding including `.codex/`; the `harness-adapters`
+- `./rhino harness adapters validate` - every committed generated adapter; the `harness-adapters`
   pull-request gate runs it
 
 Neither command has an npm script wrapper.
 
 **Conversion Logic**:
 
-- **`.opencode/agents/`**: canonical Markdown/YAML → Markdown/YAML permission object plus model
-  mapping
+- **`.opencode/agents/`**: canonical Markdown/YAML → Markdown/YAML permission object; no model key
+  is written
 - **`.codex/agents/`**: canonical metadata/body → TOML `name`, `description`, and
-  `developer_instructions`; tool/model frontmatter is omitted; Codex loads each file without a
+  `developer_instructions`, plus the tier's `model` and `model_reasoning_effort`; Codex loads each file without a
   `.codex/config.toml` entry
-- **Agent skills**: one harness reads `.agents/skills/` natively; the other gets non-vendored
-  real-file byte-copy mirrors under `.agents/skills/`; vendored plugin subtrees are preserved
-- **Validation**: three generated sets now, not two — `.opencode/agents/`, `.codex/agents/`, and non-vendored mirrors under `.agents/skills/`.
-  `./rhino harness adapters validate` checks all three.
+- **Agent skills**: the canonical `.agents/skills/` tree is read natively by some harnesses; the others get
+  tracked real-file mirrors under `.claude/skills/`; vendored plugin subtrees are preserved
+- **Validation**: `./rhino harness adapters validate` compares the committed adapters only; it refuses a
+  tracked agent adapter and does not check machine-local agent adapters.
 
 ## Documentation References
 

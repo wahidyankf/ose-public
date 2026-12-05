@@ -21,7 +21,7 @@ link, and word-budget checks all run in the pull-request gate. That keeps the ho
 pull request.
 
 Harness adapters are checked by the `harness-adapters` gate at pull-request; run `./rhino harness adapters generate`
-explicitly when a canonical `.agents/` source changes.
+explicitly when a canonical `agents/` or `.agents/skills/` source changes.
 
 **What Happens on Failure**:
 

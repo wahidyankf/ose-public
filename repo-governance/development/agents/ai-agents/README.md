@@ -21,12 +21,12 @@ when_to_use: "Read this index to find the right AI Agents Convention child docum
 - [Report-Generating Agents](./tool-access-patterns-progressive-report-writing.md) — Implementing or reviewing how a checker agent writes its audit report progressively.
 - [Writing to Platform Binding Directories](./tool-access-patterns-writing-to-platform-binding-directories.md) — An agent's tools list must allow writing to a binding directory.
 - [Model Selection Guidelines](./model-selection-guidelines.md) — Deciding which model tier a new or existing agent should declare.
-- [Agent Color Categorization](./agent-color-categorization.md) — Assigning or validating the color field on an agent definition.
+- [Agent Color Categorization](./agent-color-categorization.md) — Choosing an agent's documentation-only role color.
 - [Color Translation Table](./platform-binding-examples-color-translation-table.md) — The full color-to-role translation table used across platform bindings.
 - [Categorization Rationale and Link Checker Note](./platform-binding-examples-categorization-rationale-and-notes.md) — Justifying a color choice, or a link-checker's assignment.
 - [Research Agent Note](./platform-binding-examples-research-agent-note.md) — Handling a research agent's color assignment.
-- [Assigning Colors to New Agents](./platform-binding-examples-assigning-colors-to-new-agents.md) — Creating a new agent and choosing its color field value.
-- [Color Accessibility for Agent Identification](./platform-binding-examples-color-accessibility.md) — Verifying that an agent's assigned color remains distinguishable for accessibility.
+- [Assigning Colors to New Agents](./platform-binding-examples-assigning-colors-to-new-agents.md) — Creating a new agent and choosing its documentation-only role color.
+- [Color Accessibility for Agent Identification](./platform-binding-examples-color-accessibility.md) — Verifying that an agent's documentation color remains distinguishable for accessibility.
 - [Agent Identification Example](./platform-binding-examples-agent-identification.md) — Continues color accessibility guidance with a worked agent-identification example.
 - [Using Colors in Documentation and Examples](./platform-binding-examples-using-colors-in-documentation.md) — Documenting an agent's color, or picking an example color value.
 - [Agent Responsibility Boundaries](./agent-responsibility-boundaries.md) — Single-responsibility, overlap-avoidance, and specialization-vs-generalization rules for agents.

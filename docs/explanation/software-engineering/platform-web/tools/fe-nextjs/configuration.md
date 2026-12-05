@@ -214,11 +214,11 @@ export default nextConfig;
 
 ```
 project/
-├── .env                    # All environments (committed)
+├── .env                    # All environments (never committed)
 ├── .env.local              # Local overrides (never commit)
-├── .env.development        # Development (committed)
-├── .env.production         # Production (committed)
-├── .env.test               # Test (committed)
+├── .env.development        # Development (never committed)
+├── .env.production         # Production (never committed)
+├── .env.test               # Test (never committed)
 └── .env.example            # Template (committed)
 ```
 

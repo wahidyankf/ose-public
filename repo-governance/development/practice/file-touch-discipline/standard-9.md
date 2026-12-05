@@ -1,6 +1,6 @@
 ---
 description: Committed generated mirrors belong on the ledger and must land in the same commit as their canonical source, never a follow-up sync commit
-when_to_use: Use whenever you edit a file under the canonical `.agents/` directory, or any other file that has a generated mirror or derived artifact.
+when_to_use: Use whenever you edit a file under the canonical `agents/` or `.agents/skills/` directories, or any other file that has a generated mirror or derived artifact.
 ---
 
 # Standard 9: Generated Mirrors
@@ -16,10 +16,10 @@ own.
 
 Rhino provides the generators:
 
-| Command                             | What it does                                                       |
-| ----------------------------------- | ------------------------------------------------------------------ |
-| `./rhino harness adapters generate` | Regenerates every generated adapter in one declared transaction    |
-| `./rhino harness adapters validate` | Byte-parity guard against the emitter output, across every harness |
+| Command                             | What it does                                                    |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `./rhino harness adapters generate` | Regenerates every generated adapter in one declared transaction |
+| `./rhino harness adapters validate` | Byte-parity check of committed adapters against the emitter     |
 
 The `harness-adapters` registry gate runs `validate` on the pull-request surface, so a stale committed adapter fails the
 pull request that carries it. The generation hooks refresh only the ignored agent adapters. The obligations follow:

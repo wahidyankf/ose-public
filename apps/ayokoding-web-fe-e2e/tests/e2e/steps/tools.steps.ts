@@ -29,6 +29,8 @@ const calcSavingsURL = "/en/tools/cost-of-living-calculator?city=singapore&gross
 const calcSavingsFigureURL = "/en/tools/cost-of-living-calculator?tab=savings&gross=5000";
 const calcMinRoleURL = "/en/tools/cost-of-living-calculator?tab=min-role";
 const calcRegionURL = "/en/tools/cost-of-living-calculator?region=asean";
+// The harness's filters state: a region and a country, so the City field is in the geography row (AYB-102).
+const calcRegionCountryURL = "/en/tools/cost-of-living-calculator?region=asean&country=sg";
 const calcPlainURL = "/en/tools/cost-of-living-calculator";
 
 // refreshBody stores the page as it is after a control changed it, so the Then steps read the new state.
@@ -497,6 +499,42 @@ When("the reader clears the region filter", async ({ page }) => {
   await page.locator("[data-clear-region]").click();
   await expect(page.locator('select[name="region"]')).toHaveValue("");
   await refreshBody(page);
+});
+
+// The region clear control is a small underlined text button, and the geography fields keep one row at tablet width
+// (AYB-102, design-parity row calculator filters at 768 px). The browser measures the box and the row.
+Given("a reader has selected a region and a country", async ({ page }) => {
+  await gotoPage(page, calcRegionCountryURL);
+  expect(statusOf(page)).toBe(200);
+});
+
+When("the reader views the calculator filters at {string} pixels wide", async ({ page }, width: string) => {
+  await page.setViewportSize({ width: Number(width), height: 800 });
+});
+
+Then("the region clear control is a small underlined text button with no box", async ({ page }) => {
+  const clear = page.locator("[data-clear-region]");
+  await expect(clear).toBeVisible();
+  const box = await clear.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return {
+      border: style.borderTopWidth,
+      underlined: style.textDecorationLine.includes("underline"),
+      height: node.getBoundingClientRect().height,
+    };
+  });
+  expect(box.border).toBe("0px");
+  expect(box.underlined).toBe(true);
+  expect(box.height).toBeLessThanOrEqual(20);
+});
+
+Then("the region, country, and city fields share one row", async ({ page }) => {
+  const tops = await Promise.all(
+    ["region", "country", "city"].map((name) =>
+      page.locator(`select[name="${name}"]`).evaluate((node) => Math.round(node.getBoundingClientRect().top)),
+    ),
+  );
+  expect(new Set(tops).size).toBe(1);
 });
 
 Then("the region, country, and city filters return to all choices", async ({ page }) => {

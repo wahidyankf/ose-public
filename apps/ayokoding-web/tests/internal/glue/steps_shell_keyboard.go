@@ -22,6 +22,7 @@ func courseRoute(locale string) string {
 var (
 	mobileNavOpenTag = regexp.MustCompile(`<div[^>]*\sid="mobile-nav"[^>]*>`)
 	searchOpenerTag  = regexp.MustCompile(`<button[^>]*\sdata-search-opener[^>]*>`)
+	localeTriggerTag = regexp.MustCompile(`<button[^>]*\sdata-locale-trigger[^>]*>`)
 	closedLocaleMenu = regexp.MustCompile(`<div[^>]*\sdata-locale-menu[^>]*\shidden[\s>]`)
 )
 
@@ -172,6 +173,19 @@ func (w *World) StepSearchButtonAccessibleName(name string) error {
 	}
 	if !strings.Contains(tag, fmt.Sprintf(`aria-label="%s"`, name)) {
 		return fail("search opener tag %q lacks aria-label %q", tag, name)
+	}
+	return nil
+}
+
+// StepLanguageControlAccessibleName checks the language trigger carries the accessible name the old app gives it, in both
+// locales: the English "Switch language" (AYB-101, parity with the old app and the design-parity harness).
+func (w *World) StepLanguageControlAccessibleName(name string) error {
+	tag := localeTriggerTag.FindString(w.body)
+	if tag == "" {
+		return fail("the page renders no language trigger")
+	}
+	if !strings.Contains(tag, fmt.Sprintf(`aria-label="%s"`, name)) {
+		return fail("language trigger tag %q lacks aria-label %q", tag, name)
 	}
 	return nil
 }

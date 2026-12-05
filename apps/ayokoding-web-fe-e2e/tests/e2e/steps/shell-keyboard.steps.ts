@@ -173,3 +173,8 @@ When(
 Then("the search button's accessible name is {string}", async ({ page }, name: string) => {
   await expect(page.locator("[data-search-opener]")).toHaveAccessibleName(name);
 });
+
+// The language control keeps the old app's English name in both locales (AYB-101).
+Then("the language control's accessible name is {string}", async ({ page }, name: string) => {
+  await expect(page.locator("[data-locale-trigger]")).toHaveAccessibleName(name);
+});

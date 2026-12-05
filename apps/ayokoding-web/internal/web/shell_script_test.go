@@ -83,11 +83,12 @@ func TestSearchOpenerHasAnAccessibleName(t *testing.T) {
 	}
 }
 
-// TestLanguageControlNamesAreLocalized proves the language trigger and its menu are named in the page language, so each
-// name is unique and reads in the reader's language (P8T-14).
-func TestLanguageControlNamesAreLocalized(t *testing.T) {
+// TestLanguageControlNamesAreTheOldEnglishNameInBothLocales proves the language trigger and its menu keep the English name
+// "Switch language" in Indonesian too, as the old app names them (AYB-101). The design-parity harness finds the control by
+// that name, so a localized name would drop the open-menu row out of the comparison (P8T-14 changed this to "Ganti bahasa").
+func TestLanguageControlNamesAreTheOldEnglishNameInBothLocales(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	for locale, name := range map[string]string{"en": "Switch language", "id": "Ganti bahasa"} {
+	for locale, name := range map[string]string{"en": "Switch language", "id": "Switch language"} {
 		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
 		if !strings.Contains(openingTag(t, body, "data-locale-trigger"), `aria-label="`+name+`"`) {
 			t.Fatalf("%s: language trigger is not named %q", locale, name)

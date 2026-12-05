@@ -164,3 +164,16 @@ Feature: Bilingual accessible shell
     And the course title above the lesson has no underline
     And the previous lesson control has the arrow, the 12 pixel radius, and no underline
 
+  # The language control keeps the English name "Switch language" in Indonesian too. The old app names it so in both
+  # locales, the plan records this as parity with the old app (P8 manual note), and the design-parity harness finds the
+  # control by that name, so a localized name would take the open-menu row out of the comparison.
+  # Behaviour: AYB-101
+  Scenario Outline: The language control has the old app's English accessible name in both locales
+    When a reader opens the "<locale>" home page at "375" pixels wide
+    Then the language control's accessible name is "Switch language"
+
+    Examples:
+      | locale |
+      | en     |
+      | id     |
+

@@ -832,14 +832,13 @@ a:focus-visible {
 }
 
 /* Outline buttons: the old shadcn outline variant (border, card background, shadow-xs, 6 px radius, text-sm medium) on the
-   site tokens, for every control family that had no site styling: code Copy, Reset progress, the calculator sort and
-   clear-region buttons, and the search page's Search button. The boundary and the text each hold 3:1 and 4.5:1 in both
-   themes (the computed-contrast spec checks them). */
+   site tokens, for every control family that had no site styling: code Copy, Reset progress, the calculator sort, and the
+   search page's Search button. The boundary and the text each hold 3:1 and 4.5:1 in both themes (the computed-contrast
+   spec checks them). The region's Clear control is not one of them: it is the old text button below. */
 [data-code-block] > button[data-copy],
 #reset-control,
 [data-sort-toggle],
 .calc-sort-mobile,
-[data-clear-region],
 form[data-search-page-form] > button[type="submit"] {
   display: inline-flex;
   align-items: center;
@@ -861,9 +860,24 @@ form[data-search-page-form] > button[type="submit"] {
 #reset-control:hover,
 [data-sort-toggle]:hover,
 .calc-sort-mobile:hover,
-[data-clear-region]:hover,
 form[data-search-page-form] > button[type="submit"]:hover {
   background: var(--ayk-accent);
+}
+
+/* The region's Clear control is the old app's small underlined text button with no box (text-xs, muted, underlined). As an
+   outline button it was wider than the old text, and at tablet width the City field wrapped onto a second row (AYB-102). */
+[data-clear-region] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ayk-muted-fg);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Footer: the old footer, py-10 with a four-column link grid (grid-cols-2, sm:3, lg:4) and a copyright line. */

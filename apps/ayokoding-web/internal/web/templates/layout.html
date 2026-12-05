@@ -122,7 +122,7 @@
         type="button"
         class="locale-trigger"
         data-locale-trigger
-        aria-label="{{if eq .Lang `id`}}Ganti bahasa{{else}}Switch language{{end}}"
+        aria-label="Switch language"
         aria-haspopup="menu"
         aria-expanded="false"
         aria-controls="locale-menu"
@@ -144,14 +144,7 @@
         </svg>
         <span class="locale-label">{{if eq .Lang "id"}}Bahasa Indonesia{{else}}English{{end}}</span>
       </button>
-      <div
-        id="locale-menu"
-        class="locale-menu"
-        role="menu"
-        aria-label="{{if eq .Lang `id`}}Ganti bahasa{{else}}Switch language{{end}}"
-        data-locale-menu
-        hidden
-      >
+      <div id="locale-menu" class="locale-menu" role="menu" aria-label="Switch language" data-locale-menu hidden>
         {{if eq .Lang "id"}}
         <a role="menuitem" href="/en" hreflang="en" class="locale-item" data-locale-switch>English</a>
         <a

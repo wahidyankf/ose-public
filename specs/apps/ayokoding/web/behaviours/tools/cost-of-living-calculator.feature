@@ -134,3 +134,13 @@ Feature: Cost-of-living and savings calculation
     Given a reader opens the cost-of-living calculator with no school-age children
     Then no reset control is shown beside the area choice
     And no school-type option is shown as selected
+
+  # The Clear control beside the region is the old app's small underlined text button, with no box. A boxed control is
+  # wider than the old text: at tablet width the City field wrapped onto a second row and the page grew 57 px (P8T-18,
+  # design-parity row calculator filters at 768 px). The old page keeps the region, country, and city fields on one row.
+  # Behaviour: AYB-102
+  Scenario: The region clear control is a text button and the geography fields keep one row at tablet width
+    Given a reader has selected a region and a country
+    When the reader views the calculator filters at "768" pixels wide
+    Then the region clear control is a small underlined text button with no box
+    And the region, country, and city fields share one row

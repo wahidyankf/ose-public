@@ -52,6 +52,7 @@ until then.
 | `ayokoding-web-p7-crawl`        | `delivery`    | delivered       | `P7-Crawl`: the parity crawler (inventory-wide gate, sitemap self-check, TypeScript crawler adapter); merged as PR #825 at `92094e522`; head `8f6545bb82764247a79c226fb18101ed5c2b31b1`.                                                                                                               |
 | `ayokoding-web-p7-fe`           | `delivery`    | delivered       | `P7-FE`: one browser owner on the real corpus; merged as PR #826 at `8dcd19f23`; head `dd1ddc5456ef232fd29abebc2dbb5be81e0080e1`.                                                                                                                                                                      |
 | `ayokoding-web-p7-gate`         | `delivery`    | active          | `Phase 7 Gate`: the gate run, the old-home check, and the plan records (documents and evidence only). Cut from `origin/main` at `8dcd19f23`.                                                                                                                                                           |
+| `ayokoding-web-p8-manual`       | `delivery`    | active          | `Phase 8` manual browser, HTTP, and fragment verification (evidence in `evidence/P8-Manual/`, plan records, and the six named fragment tests of the be home). Cut from `origin/main` at `911041ea1`.                                                                                                   |
 | `ayokoding-web-p8-hardening`    | `planned`     | planned         | Phase 8 hardening and archival preparation.                                                                                                                                                                                                                                                            |
 
 Append every delivery branch before use and record the merged PR plus reviewed 40-character head
@@ -1807,21 +1808,60 @@ hardening pull request (`P8-Hardening`) as well, with C2 and C3 satisfied by the
 
 ### Manual browser verification
 
-- [ ] [AI] Start the old app without a generator pass using
+- [x] [AI] Start the old app without a generator pass using
       `rtk ./hippo run --class service --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- node ../../scripts/next-with-port.mjs dev --env AYOKODING_WWW_PORT --default 3101`.
       Start the new app in a second owned service with
       `rtk ./hippo run --class service --resource-tier standard --disk-path . --cwd apps/ayokoding-web -- go run ./cmd/ayokoding-web --port 3102`.
       Record owned service handles and successful responses from both ports.
-- [ ] [AI] In each supported locale at 375/768/1280 px, exercise landing, content/browse, catalog,
+  - Evidence: `evidence/P8-Manual/service-handles.txt`.
+  - Note: new app (port 3102, real corpus) and old app (port 3101) each ran as one `class service` HIPPO job; both answered
+    `200` on `/en` and `/id`. The old dev server printed an upgrade notice on its first start and exited without a
+    listener; the notice was removed from the record and not acted on, and the box's own start command was run once more.
+    The regenerated `apps/ayokoding-www/next-env.d.ts` was restored. Only these services were stopped, and ports 3101,
+    3102, and 3191 were free at the end.
+- [x] [AI] In each supported locale at 375/768/1280 px, exercise landing, content/browse, catalog,
       paths, lesson navigation, search keyboard/focus, theme/sidebar, progress/reset, tools/all
       query modes, math/Mermaid/tabs/copy, htmx swaps with JavaScript enabled and the full-page
       fallbacks with JavaScript disabled, and missing pages. Inspect language, accessible
       names/contrast, focus order, browser console and network. Capture feature/locale/
       breakpoint-named screenshots in `evidence/`; compare with the existing reference screens.
-- [ ] [AI] Inspect network traffic while marking/undoing completion, navigating, and opening
+  - Evidence: `evidence/P8-Manual/browser/` (`survey-table.txt`, `survey-detail.json`, `focus-order.json`,
+    `interaction-results.txt`, `lesson-navigation-results.txt`, `tools-results.txt`, `search-later-input-wins.txt`,
+    `error500-table.txt`, `old-vs-new-metrics.txt`, and 186 lossless `.webp` screenshots named
+    `feature-locale-breakpoint`, plus `oldapp-*` captures of the old app).
+  - Note: headless Chromium (playwright-core 1.61, Chromium 149) at 375, 768, and 1280 px in `en` and `id`, run against the
+    default-configuration app at `911041ea1`. 81 page views (landing, browse, content, catalog, course, paths, path, lesson,
+    Learn home, tools, calculator, benchmark, search, missing): 75 `200` and 6 expected `404`, correct `<html lang>`, one
+    `main`, no horizontal overflow, zero unnamed controls, zero images without `alt`, zero page errors, and 0 contrast
+    failures in 25,886 sampled text nodes. Focus order starts at the skip link and every focus stop shows a ring. The 500 page
+    (unavailable-catalog fixture) is clean in both locales at all three widths. Interaction cells: theme persistence,
+    sidebar resize and phone sheet, lesson previous/next and back/forward, Mermaid, tabs, copy, and math all pass; benchmark
+    and calculator htmx swaps push the canonical page URL (never `/htmx/`), survive back, forward, and reload, and reset; query
+    modes recover unknown scalars and report `invalid_filters` for nested values; with JavaScript disabled every full-page
+    query fallback renders; the search dialog opens from the shortcut and the opener, returns focus to the opener on Escape,
+    clears stale results, stays in the current locale, and lets the later input win over a delayed earlier response. Old app
+    comparison: document heights equal within 6 percent at every cell (`old-vs-new-metrics.txt`); the landing differs only
+    in the accepted P6S-01 navigation labels and count-badge styling. Defects found are recorded below as P8-F1 to P8-F5
+    (unknown path categories answer `200`, the search dialog does not trap focus, the Indonesian reset dialog is English, the old fe home's cold-start reset, and a stray `</li>` in the breadcrumb)
+    and suggestion P8-S1. The six `search-keyboard-focus` FAIL rows of `interaction-results.txt` record P8-F2; its two
+    `lesson-navigation` EXCEPTION rows were a probe error (the outline is hidden below 1280 px) and
+    `lesson-navigation-results.txt` is the corrected run. Not defects: Mermaid parse warnings on the jvm-spring by-example
+    pages are identical in the old app (authored content); the locale switch keeps the English name "Switch language" in `id`
+    as the old app does; the 500 page is English in both locales, mirroring the old error boundary (D28). Screenshots are
+    lossless `.webp` to keep the record small.
+- [x] [AI] Inspect network traffic while marking/undoing completion, navigating, and opening
       another tab. Assert no stored progress field or record is sent in any request. Capture
       sanitized evidence, invalid/blocked storage recovery, unrelated-key preservation, and
       separation between 3101/3102 origins. Stop only the services created by this plan.
+  - Evidence: `evidence/P8-Manual/browser/progress-network-notes.txt`, `progress-requests.json`, and the
+    `progress-*-en-*` screenshots.
+  - Note: at each width, marking and undoing completion triggered zero requests; the whole session (105 requests per width,
+    all `GET`) carried no progress key, no `completed`/`lastPath` word, no page identifier in a query or body, no cookie, and
+    no `Set-Cookie`. Reload keeps the state, the course page shows `1 of 6 pages done`, a second tab follows mark and undo
+    without reload, reset asks for confirmation (cancel keeps, accept clears and focuses the control), the unrelated key
+    survives, corrupt, wrong-version, non-array, and empty stored values recover, and blocked storage shows the notice on the
+    lesson and Learn home with no page error. Origin separation: 3102 holds the record while 3101 holds no keys, and the same
+    app on `127.0.0.1` sees none. The Indonesian reset dialog and status text are English (P8-F3).
 
 ### Manual HTTP and fragment verification
 
@@ -1850,19 +1890,41 @@ rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/frag-benchmark.head
 rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/frag-calculator.headers -o plans/in-progress/ayokoding-app-web/evidence/frag-calculator.html -H 'Accept: text/html' -H 'HX-Request: true' 'http://localhost:3102/htmx/calculator?tab=cost&adults=1&preschool=0&schoolkids=0&area=center'
 ```
 
-- [ ] [AI] Re-run the page, redirect, sitemap, feed, robots, and wrong-method cases above at the final head: pages
+- [x] [AI] Re-run the page, redirect, sitemap, feed, robots, and wrong-method cases above at the final head: pages
       `200` with `<html lang="en|id">`, missing pages `404` HTML, the legacy course redirect `308` with its query
       retained, the redirect miss `404`, sitemap and feed `200` with their XML media types and no drafts or removed
       routes, robots `200` plain text naming the configured origin, and the robots `POST` `405`. Also run
       recipes HTTP-01 to HTTP-09 of the [manual HTTP recipe registry](#manual-http-recipe-registry). Route any
       mismatch to its owning packet and rerun the case after repair.
-- [ ] [AI] Re-run the fragment cases above at the final head: each fragment `200` returns its HTML partial with the
+  - Evidence: `evidence/P8-Manual/wire/` (headers, bodies, `assertions.txt`, `sitemap-fetch-status.txt`,
+    `feed-fetch-status.txt`), `evidence/P8-Manual/http-recipes.txt`, `evidence/P8-Manual/http-08-09-configured-origin.txt`.
+  - Note: every case at `911041ea1`: five pages `200` with the right `<html lang>`, missing `404` HTML, legacy course `308`
+    with `?from=local` kept, `/EN?from=local` `308` to `/en?from=local`, redirect miss `404`, sitemap `application/xml`
+    (2,725 entries) and feed `application/rss+xml` (2,227 items, equal to `feed-count.txt`) both well-formed, every sitemap and
+    feed URL answers `200`, none on another origin, none a duplicate, none a draft or `/htmx/` or `/api/` route; robots `200`
+    plain text, `POST` `405`. Recipes HTTP-01 to HTTP-12 all print their expected values (42 passes, 0 failures), and
+    HTTP-08/09 pass on a restart with `AYOKODING_WEB_SITE_URL=http://localhost:3102`. The captured bodies keep their bytes and
+    carry a `.txt` suffix (`*.html.txt`, `*.xml.txt`) so the formatter leaves them unchanged. The `sitemap.xml.txt` and
+    `feed.xml.txt` bodies are truncated in the record (full byte counts and sha256 in the file tails). The direct URLs of the two draft path
+    index pages answer `200` (P8-F1); no draft is listed.
+- [x] [AI] Re-run the fragment cases above at the final head: each fragment `200` returns its HTML partial with the
       expected inline state (`invalid_search` or `invalid_filters` on the invalid cases) and no source or private
       disclosure.
-- [ ] [AI] Assert the caching policy at the final head: pages return `Cache-Control: public, max-age=0, must-revalidate`
+  - Evidence: `evidence/P8-Manual/wire/frag-*.{headers,html.txt}` and `evidence/P8-Manual/fragments/*.json`.
+  - Note: all four manual fragment requests `200` `text/html` `no-store`; the invalid search carries
+    `data-code="invalid_search"` and no result; the benchmark with unknown scalars returns the 109-model default roster with
+    `HX-Push-URL: /en/tools/ai-benchmark`; the calculator fragment returns its results and the canonical push URL. No source
+    path, stack, or private value appears (see `assertions.txt` and the six fragment tests).
+- [x] [AI] Assert the caching policy at the final head: pages return `Cache-Control: public, max-age=0, must-revalidate`
       (recipe HTTP-04), and fragments, `404` and `500` pages, and fixture-mode responses return `no-store`. The
       pre-amendment assertion that every local response returns `no-store` is withdrawn, because the wire captures
       below show it for pages that now revalidate.
+  - Evidence: `evidence/P8-Manual/wire/*.headers`, `evidence/P8-Manual/http-recipes.txt` (HTTP-04, HTTP-05, HTTP-06b),
+    `evidence/P8-Manual/caching-fixture-mode.txt`.
+  - Note: pages, sitemap, feed, robots, and `304` revalidation return `public, max-age=0, must-revalidate`; hashed assets
+    `public, max-age=31536000, immutable`; permanent redirects `public, max-age=3600`; fragments, `404` pages, the `500`
+    page, and every response of the parity and unavailable-catalog fixture modes return `no-store`. The `405` on robots `POST`
+    sets no `Cache-Control` and no policy names it.
 - [x] [AI] Pre-amendment wire evidence (checked 2026-10-30) is recorded in `evidence/P3/wire-2026-10-30/`: 17 + 12
       files, pages `200` with `<html lang="en|id">`, missing `404`, redirect `308` `Location: /en?from=local`, legacy
       course `308` to `/en/learn/courses/just-enough-python?from=local`, redirect-miss `404`, sitemap
@@ -1871,6 +1933,8 @@ rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/frag-calculator.hea
       roster. Its `no-store` headers on pages are superseded by the final-head assertion above.
       The checked items of this section (the wire evidence above and the unavailable-catalog run below) were
       proven at the pre-amendment head and are redone at the final head before the Phase 8 gate.
+  - Final-head re-run: `evidence/P8-Manual/wire/` and `evidence/P8-Manual/http-recipes.txt` (2026-12-05, `911041ea1`); every
+    pre-amendment assertion holds, with the cache policy updated as stated in the caching item above.
 - [x] [AI] Stop the normal test server if owned and start the test-only unavailable-catalog
       fixture using
       `rtk ./hippo run --class service --resource-tier standard --disk-path . --cwd apps/ayokoding-web -- env AYOKODING_WEB_PORT=3191 go run ./cmd/ayokoding-web --port 3191 --fixture unavailable-catalog`.
@@ -1879,13 +1943,17 @@ rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/frag-calculator.hea
       `Unavailable` HTML for sitemap.xml and feed.xml with zero stack/trace/panic/`.go:`
       markers (`evidence/P3/wire-2026-10-30/sitemap-error.*`, `feed-error.*`); server stopped
       and artifacts removed after 2026-10-30.
+      Final-head re-run (2026-12-05, `911041ea1`): owned 3191 server (`service-handles.txt`, S4) returned `500` `no-store`
+      HTML titled "Something went wrong" (the P6-Fix-Misc 500 page, 19,245 bytes) for `sitemap.xml` and `feed.xml`, with zero
+      path, stack, trace, or panic markers (`evidence/P8-Manual/wire/sitemap-error.*`, `feed-error.*`); every HTML page of
+      that fixture is `500` `no-store` and `/en/learn` and `/en/tools` are `200` `no-store`. The server was stopped.
 
 ```bash
 rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/sitemap-error.headers -o plans/in-progress/ayokoding-app-web/evidence/sitemap-error.html http://localhost:3191/sitemap.xml
 rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/feed-error.headers -o plans/in-progress/ayokoding-app-web/evidence/feed-error.html http://localhost:3191/feed.xml
 ```
 
-- [ ] [AI] Stop only the owned unavailable-catalog fixture, then run the be home's fixture config on 3191 with the fixture
+- [x] [AI] Stop only the owned unavailable-catalog fixture, then run the be home's fixture config on 3191 with the fixture
       content and the plain Go server binary. Extend `apps/ayokoding-web-be-e2e/tests/e2e/htmx-fragments.spec.ts`, which `P5-Surfaces` moves into the be home and rewrites as request-level tests, with the named cases below. The
       catalog-failure cases run in the unavailable-catalog config.
       The configured Playwright server must own 3191 (`reuseExistingServer: false`), and retries
@@ -1894,6 +1962,19 @@ rtk curl -sS -D plans/in-progress/ayokoding-app-web/evidence/feed-error.headers 
       under `local-tmp/plan/ayokoding-app-web/fragments/`. On a failed case, route it to the named
       owner in the table, repair that boundary, and rerun only its command before the final
       all-scenario gate.
+  - Evidence: `evidence/P8-Manual/fragments/` (six `<case>.json`, six `<case>.raw.txt`, `full-spec.raw.txt`); the spec is
+    `apps/ayokoding-web-be-e2e/tests/e2e/htmx-fragments.spec.ts` with the writer
+    `apps/ayokoding-web-be-e2e/tests/e2e/support/fragment-evidence.ts`.
+  - Note: the unavailable-catalog fixture was stopped first. The six named tests did not exist, so they were added by
+    `swe-developer` (test code only, no app change). Each of the six commands reports 1 passed on the playwright-owned 3191
+    server (the plain Go binary built by `ayokoding-web:build`, `reuseExistingServer: false`, retries zero), and the whole
+    spec reports 13 passed, 0 failed, 0 skipped; `typecheck` and `lint` of the be home pass. Deviations, decided here: the parity
+    fixture has no `golang` hit, so the search cases use the fixture term `hello`, as the be home's search steps do; the be home
+    has no browser project, so the `.png` of each case, the stale-result clearing, the no-progress-field check, and URL
+    back/forward are proven in the browser pass instead (`evidence/P8-Manual/browser/benchmark-swap-*`,
+    `calculator-swap-*`, `search-dialog-*`, `search-later-input-wins.txt`, `progress-network-notes.txt`); the JSON files
+    are written only when `FRAGMENT_EVIDENCE_DIR` is set. `benchmark rejects nested values` returns `Hx-Push-Url: false`,
+    which htmx treats as no push.
 
 ```bash
 rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . --cwd apps/ayokoding-web-be-e2e -- npm exec playwright -- test tests/e2e/htmx-fragments.spec.ts --project=http-specs --config=playwright.fixture.config.ts --grep "search accepts valid query"
@@ -1929,6 +2010,16 @@ packet and retain the accepted evidence after repair.
       by the content plans, untouched by this worktree, recorded as a finding for those owners, not
       repaired here. Full old-app unit/E2E rerun still pending; tRPC surfaces unchanged (no new
       consumer introduced).
+  - Evidence (2026-12-05, `911041ea1`): `evidence/P8-Manual/trpc/`, `evidence/P8-Manual/invalid-fixture-startup.txt`,
+    `evidence/P8-Manual/http-recipes.txt` (HTTP-07).
+  - Note: PARTIAL, left unchecked. `ayokoding-www-be-e2e:test:e2e` (builds the old app first) passed 40 of 40. The first
+    attempt stopped at the build with the Next.js upgrade notice (removed from the record, not acted on); the same command
+    ran once more. `ayokoding-www-fe-e2e:test:e2e` reports 1200 passed, 2 failed, 4 skipped: both failures are the first
+    request of the suite, the tRPC health probe of the step "the app is running", failing with `read ECONNRESET` on a cold
+    server in chromium (P8-F4); a focused rerun of that spec passes 5 of 5. Every other tRPC health call and tRPC scenario
+    passes, the new app serves `404` for `/api/trpc/meta.health` with no disclosure (HTTP-07), and no new tRPC consumer exists.
+    Invalid fixture startup (`--fixture=bogus`, `AYOKODING_WEB_FIXTURE=bogus`) exits `1` with a message before any listener
+    opens. The earlier old-app unit failures of the stale `estimatedHours` content are unchanged and were not rerun here.
 
 ### P3 tester findings repair (source: `evidence/P3/manual-2026-10-30/p3-findings.md`)
 
@@ -1983,6 +2074,41 @@ packet and retain the accepted evidence after repair.
 - [x] [AI] U4: switch the lesson fixture embed to `youtube-nocookie` (privacy); confirm no test
       asserts the old embed host.
       Evidence: lesson fixture embed switched to youtube-nocookie; no test pins the old host (suites green).
+
+### P8 manual verification findings (source: `evidence/P8-Manual/`)
+
+- [ ] [AI] P8-F1 (MEDIUM, defect; source `evidence/P8-Manual/findings/p8-f1-unknown-path-category-200.txt`): an unknown path
+      category or arc (`/{locale}/learn/paths/not-a-category`, `/learn/paths/careers/not-a-real`,
+      `/learn/paths/skills/not-a-real-parity-page`) and the draft index pages `skills/e2e-fixture-alpha` and `-beta` answer `200`
+      with the "No paths are available" empty state, where the old app answers `404`. Fix: unknown category or arc, and a draft
+      index, return the localized `404`; the empty state stays for a known category with no paths (AYB-020, AYB-053). Add the
+      scenario and regression test first. Owner: path category handler (`learn_paths.go`).
+- [ ] [AI] P8-F2 (MEDIUM, defect, accessibility; source `evidence/P8-Manual/browser/interaction-results.txt`, six
+      `search-keyboard-focus` rows): the search dialog is `aria-modal="true"` but does not trap focus (Tab moves from the
+      Close button and the results into the page behind it; the old dialog cycles inside), ArrowDown from the input does not
+      move to a result, and the result region has no live-region semantics (`[data-search-results-live]` has no `role` or
+      `aria-live`). Fix: trap Tab inside the open dialog and restore focus on close; decide arrow-key result navigation and
+      result announcements under the search specification (AYB-035 to AYB-037). Owner: search dialog script and template.
+- [ ] [AI] P8-F3 (LOW, defect, i18n; source `evidence/P8-Manual/browser/progress-network-notes.txt`, line `[id 375] reset
+dialog`): in the Indonesian locale the reset confirmation ("Reset all learning progress in this browser?") and the status
+      text ("Progress reset.") are hard-coded English in `assets/js/progress.ts`, while the button and blocked-storage notice are
+      localized; the old app localizes them (`resetDialogTitle: "Atur ulang semua progres?"`). Fix: pass the localized strings
+      through data attributes. Owner: progress island and Learn home template.
+- [ ] [AI] P8-F4 (LOW, old home, flaky start; source `evidence/P8-Manual/trpc/old-fe-e2e.raw.txt`): in a full run of
+      `ayokoding-www-fe-e2e:test:e2e` two chromium scenarios of `static-delivery.feature` (the language and security-header
+      cases, the first of the run) fail with `read ECONNRESET` on the "the app is running" tRPC health request against a cold
+      standalone server; a focused rerun passes. Find the root cause (readiness of the `webServer` url versus the first
+      request) and fix it; no retry, sleep, or widening. Owner: old fe home or its server start.
+- [ ] [AI] P8-F5 (LOW, defect, invalid HTML; source `evidence/P8-Manual/wire/page-lesson.html.txt` lines 888 to 895 and
+      `apps/ayokoding-web/internal/web/templates/layout.html` template `breadcrumb`): every breadcrumb list starts with a stray
+      `</li>` right after `<ol>` (the `{{else}}</li><li>` branch for a non-middle crumb), and a later non-middle crumb emits a
+      second `</li>` after the previous item closed. Browsers ignore the stray end tag, so nothing renders wrongly, but the
+      output is not valid HTML (prettier refuses to parse the captured page). Fix: open and close each `<li>` once per crumb,
+      with a regression test that parses the breadcrumb markup. Owner: layout template.
+- [ ] [AI] P8-S1 (suggestion, spec gap; triage separately): the benchmark and calculator filter forms have no submit control,
+      so with JavaScript disabled a reader cannot change a filter (only the query-string fallback URLs work, as the PRD
+      states); the search dialog and phone navigation also need JavaScript. Decide whether the no-JavaScript promise should
+      include a submit button. Source: `evidence/P8-Manual/browser/tools-results.txt`, rows `no-javascript-fallbacks`.
 
 ### Terminal behavior retests
 

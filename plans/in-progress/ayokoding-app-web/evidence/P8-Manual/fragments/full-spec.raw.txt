@@ -1,0 +1,18 @@
+
+Running 13 tests using 1 worker
+
+  ✓   1 [http-specs] › tests/e2e/htmx-fragments.spec.ts:9:5 › search falls back to full-page results without scripts (335ms)
+  ✓   2 [http-specs] › tests/e2e/htmx-fragments.spec.ts:16:5 › empty search input clears results without an error (5ms)
+  ✓   3 [http-specs] › tests/e2e/htmx-fragments.spec.ts:23:5 › benchmark filters fall back to full-page rendering (7ms)
+  ✓   4 [http-specs] › tests/e2e/htmx-fragments.spec.ts:33:5 › benchmark recovers unknown filter values with defaults (7ms)
+  ✓   5 [http-specs] › tests/e2e/htmx-fragments.spec.ts:40:5 › calculator inputs fall back to full-page rendering (5ms)
+  ✓   6 [http-specs] › tests/e2e/htmx-fragments.spec.ts:50:5 › calculator rejects invalid arithmetic with an inline state (4ms)
+  ✓   7 [http-specs] › tests/e2e/htmx-fragments.spec.ts:57:5 › pages expose the htmx hooks the fragments will use (4ms)
+  ✓   8 [http-specs] › tests/e2e/htmx-fragments.spec.ts:83:5 › search accepts valid query (11ms)
+  ✓   9 [http-specs] › tests/e2e/htmx-fragments.spec.ts:119:5 › search rejects malformed query (4ms)
+  ✓  10 [http-specs] › tests/e2e/htmx-fragments.spec.ts:136:5 › benchmark recovers scalar values (7ms)
+  ✓  11 [http-specs] › tests/e2e/htmx-fragments.spec.ts:153:5 › benchmark rejects nested values (5ms)
+  ✓  12 [http-specs] › tests/e2e/htmx-fragments.spec.ts:170:5 › calculator applies valid values (13ms)
+  ✓  13 [http-specs] › tests/e2e/htmx-fragments.spec.ts:187:5 › calculator rejects nested values (4ms)
+
+  13 passed (1.4s)

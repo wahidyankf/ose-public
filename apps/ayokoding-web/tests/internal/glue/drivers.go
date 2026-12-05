@@ -44,16 +44,16 @@ func (d *BinaryDriver) Setup(t *testing.T) (func(), error) {
 	// The binary owns 3191 per the test-listener convention; start it once
 	// for the suite and stop it after.
 	SuiteBaseURL = "http://127.0.0.1:3191"
-	proc, err := startBinary(d.Binary, nil, map[string]string{"AYOKODING_WEB_PORT": "3191", "AYOKODING_WEB_FIXTURE": "parity"})
+	proc, err := StartBinary(d.Binary, nil, map[string]string{"AYOKODING_WEB_PORT": "3191", "AYOKODING_WEB_FIXTURE": "parity"})
 	if err != nil {
 		return nil, err
 	}
 	d.base = "http://127.0.0.1:3191"
-	if err := waitReady(d.base + "/en"); err != nil {
-		proc()
+	if err := WaitReady(d.base+"/en", proc, readyPause); err != nil {
+		proc.Stop()
 		return nil, err
 	}
-	return proc, nil
+	return proc.Stop, nil
 }
 
 // Corpus holds the canonical web behaviours, four levels above the suites.

@@ -191,16 +191,16 @@ func (w *World) launch() error {
 		return nil
 	}
 	port := w.resolvedPort
-	proc, err := startBinary(SuiteBinary, w.args, w.launchEnv())
+	proc, err := StartBinary(SuiteBinary, w.args, w.launchEnv())
 	if err != nil {
 		if strings.Contains(err.Error(), "address already in use") {
 			return fail("port %d is busy; refusing to reuse another process", port)
 		}
 		return err
 	}
-	w.stops = append(w.stops, proc)
+	w.stops = append(w.stops, proc.Stop)
 	w.baseURL = fmt.Sprintf("http://127.0.0.1:%d", port)
-	if err := waitReady(w.baseURL + "/en"); err != nil {
+	if err := WaitReady(w.baseURL+"/en", proc, readyPause); err != nil {
 		return err
 	}
 	return nil

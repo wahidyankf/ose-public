@@ -1,0 +1,203 @@
+# 1203 passing "✓" result lines omitted from this record; the totals at the end are authoritative (1200 passed, 2 failed, 4 skipped)
+
+> nx run ayokoding-www-fe-e2e:"test:e2e"
+
+> if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\$?test\.skip\([^,)]*\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && AYOKODING_WEB_MANIFESTS_DIR="$PWD/fixtures/manifests" AYOKODING_WEB_SHOW_DRAFTS=true npm exec -- nx run ayokoding-www:build && npx bddgen && npx playwright test
+
+
+ NX   Running target build for project ayokoding-www and 2 tasks it depends on:
+
+
+
+> nx run ayokoding-www:generate-search-data
+
+> npx tsx src/features/search/shell/generate-search-data.ts
+
+
+> nx run ayokoding-www:generate-indexes
+
+> npx tsx src/scripts/generate-indexes.ts
+
+Generated search data: 2329 documents (4.1 MB)
+
+> nx run ayokoding-www:build
+
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+  Running TypeScript ...
+  Finished TypeScript in 1493ms ...
+  Collecting page data using 2 workers ...
+Turbopack build encountered 2 warnings:
+./apps/ayokoding-www/src/features/content/shell/reader.ts:8:54
+Warning: The file pattern '/ROOT/apps/ayokoding-www/content' matches 13209 files in [project]/apps/ayokoding-www
+   6 | import { nodeContentFileSystem, type ContentFileSystem } from "./repository-fs";
+   7 |
+>  8 | const CONTENT_DIR = env.AYOKODING_WEB_CONTENT_DIR ?? path.resolve(process.cwd(), "content");
+     |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 |
+  10 | export function getContentDir(): string {
+  11 |   return CONTENT_DIR;
+
+Overly broad patterns can lead to build performance issues and over bundling.
+
+Import traces:
+  App Route:
+    ./apps/ayokoding-www/src/features/content/shell/reader.ts
+    ./apps/ayokoding-www/src/features/content/shell/service.ts
+    ./apps/ayokoding-www/src/features/app-shell/shell/trpc-init.ts
+    ./apps/ayokoding-www/src/app/api/trpc/[trpc]/route.ts
+
+  Server Component:
+    ./apps/ayokoding-www/src/features/content/shell/reader.ts
+    ./apps/ayokoding-www/src/features/content/shell/service.ts
+    ./apps/ayokoding-www/src/features/app-shell/shell/trpc-init.ts
+    ./apps/ayokoding-www/src/lib/trpc/server.ts
+    ./apps/ayokoding-www/src/app/[locale]/page.tsx
+
+
+./apps/ayokoding-www/src/features/content/shell/repository-fs.ts:9:62
+Warning: The file pattern '/ROOT/apps/ayokoding-www/content' matches 13209 files in [project]/apps/ayokoding-www
+   7 | ...
+   8 | ...
+>  9 | ...DING_WEB_CONTENT_DIR ?? path.resolve(process.cwd(), "content");
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | ...
+  11 | ...
+  12 | ...ry reads through. The default is the real `node:fs/promises`
+
+Overly broad patterns can lead to build performance issues and over bundling.
+
+Import traces:
+  App Route:
+    ./apps/ayokoding-www/src/features/content/shell/repository-fs.ts
+    ./apps/ayokoding-www/src/features/app-shell/shell/trpc-init.ts
+    ./apps/ayokoding-www/src/app/api/trpc/[trpc]/route.ts
+
+  Server Component:
+    ./apps/ayokoding-www/src/features/content/shell/repository-fs.ts
+    ./apps/ayokoding-www/src/features/app-shell/shell/trpc-init.ts
+    ./apps/ayokoding-www/src/app/[locale]/(content)/[...slug]/page.tsx
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[locale]
+│ ├ ● /en
+│ └ ● /id
+├   /[locale]/[...slug]
+│ ├ ● /en/about-ayokoding
+│ ├ ● /en/learn/courses
+│ ├ ● /en/learn/courses/accounting-foundations
+│ └ ● [+3260 more paths]
+├   /[locale]/browse
+│ ├ ● /en/browse
+│ └ ● /id/browse
+├   /[locale]/tools
+│ ├ ● /en/tools
+│ └ ● /id/tools
+├   /[locale]/tools/ai-benchmark
+│ ├ ● /en/tools/ai-benchmark
+│ └ ● /id/tools/ai-benchmark
+├   /[locale]/tools/cost-of-living-calculator
+│ ├ ● /en/tools/cost-of-living-calculator
+│ └ ● /id/tools/cost-of-living-calculator
+├ ƒ /api/trpc/[trpc]
+├ ○ /feed.xml
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+
+
+ NX   Successfully ran target build for project ayokoding-www and 2 tasks it depends on
+
+
+
+Running 1206 tests using 6 workers
+
+  ✘    37 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:38:7 › Statically delivered content pages › Pages are served with security headers, including frame denial and a content security policy (276ms)
+  ✘    35 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:24:9 › Statically delivered content pages › The document language reflects the localized page locale › Example #1 (298ms)
+  -   418 [firefox] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/code-block-copy.feature.spec.js:28:7 › Code-Block Copy Button › Clicking copy places the verbatim annotated source on the clipboard
+  -   419 [firefox] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/code-block-copy.feature.spec.js:34:7 › Code-Block Copy Button › The copy button confirms success to the visitor
+  -   820 [webkit] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/code-block-copy.feature.spec.js:28:7 › Code-Block Copy Button › Clicking copy places the verbatim annotated source on the clipboard
+  -   821 [webkit] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/code-block-copy.feature.spec.js:34:7 › Code-Block Copy Button › The copy button confirms success to the visitor
+
+
+  1) [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:24:9 › Statically delivered content pages › The document language reflects the localized page locale › Example #1 
+
+    Error: apiRequestContext.get: read ECONNRESET
+    Call log:
+      - → GET http://localhost:3101/api/trpc/meta.health?batch=1&input=%7B%220%22%3A%7B%7D%7D
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.7827.55 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+
+
+       at ../tests/e2e/steps/common.steps.ts:8
+
+       6 |
+       7 | Given("the app is running", async ({ request }) => {
+    >  8 |   const response = await request.get(buildTrpcUrl("meta.health", undefined));
+         |                                  ^
+       9 |   expect(response.ok()).toBe(true);
+      10 |   expect(extractTrpcData(await response.json())).toEqual({ status: "ok" });
+      11 | });
+        at Object.<anonymous> (<worktree>/apps/ayokoding-www-fe-e2e/tests/e2e/steps/common.steps.ts:8:34)
+        at <worktree>/apps/ayokoding-www-fe-e2e/.features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:7:5
+
+    Error Context: test-results/specs-apps-ayokoding-www-b-e19c6-lized-page-locale-Example-1-chromium/error-context.md
+
+  2) [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:38:7 › Statically delivered content pages › Pages are served with security headers, including frame denial and a content security policy 
+
+    Error: apiRequestContext.get: read ECONNRESET
+    Call log:
+      - → GET http://localhost:3101/api/trpc/meta.health?batch=1&input=%7B%220%22%3A%7B%7D%7D
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.7827.55 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+
+
+       at ../tests/e2e/steps/common.steps.ts:8
+
+       6 |
+       7 | Given("the app is running", async ({ request }) => {
+    >  8 |   const response = await request.get(buildTrpcUrl("meta.health", undefined));
+         |                                  ^
+       9 |   expect(response.ok()).toBe(true);
+      10 |   expect(extractTrpcData(await response.json())).toEqual({ status: "ok" });
+      11 | });
+        at Object.<anonymous> (<worktree>/apps/ayokoding-www-fe-e2e/tests/e2e/steps/common.steps.ts:8:34)
+        at <worktree>/apps/ayokoding-www-fe-e2e/.features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:7:5
+
+    Error Context: test-results/specs-apps-ayokoding-www-b-86672-d-a-content-security-policy-chromium/error-context.md
+
+  2 failed
+    [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:24:9 › Statically delivered content pages › The document language reflects the localized page locale › Example #1 
+    [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:38:7 › Statically delivered content pages › Pages are served with security headers, including frame denial and a content security policy 
+  4 skipped
+  1200 passed (5.0m)
+Warning: command "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\$?test\.skip\([^,)]*\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && AYOKODING_WEB_MANIFESTS_DIR="$PWD/fixtures/manifests" AYOKODING_WEB_SHOW_DRAFTS=true npm exec -- nx run ayokoding-www:build && npx bddgen && npx playwright test" exited with non-zero status code
+
+
+ NX   Running target test:e2e for project ayokoding-www-fe-e2e failed
+
+Failed tasks:
+
+- ayokoding-www-fe-e2e:test:e2e
+
+Hint: run the command with --verbose for more details.
+
+exit=1

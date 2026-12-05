@@ -1,0 +1,72 @@
+[375] initial aria-pressed=false label="Mark as complete" storage=null
+[375] marked: aria-pressed=true label="Mark as not complete" stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} requests-triggered-by-click=0
+[375] status region text="Mark as not complete"
+[375] after reload aria-pressed=true
+[375] course count text="1 of 6 pages done"
+[375] learn home continue card visible=true
+[375] second tab sees pressed=true
+[375] undo in tab 1 -> tab 2 (no reload) pressed=false stored={"version":1,"completed":[],"lastPath":"","lastCourse":""}
+[375] mark in tab 1 -> tab 2 (no reload) pressed=true
+[375] reset dialog type=confirm text="Reset all learning progress in this browser?" -> dismiss
+[375] after cancel key present=true
+[375] reset dialog -> accept
+[375] after reset status="Progress reset." key=null unrelated=hello focus=reset-control
+[375] recovery corrupt-json: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[375] recovery wrong-version: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[375] recovery completed-not-array: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[375] recovery empty-string: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[375] requests in session: 105 (local 105); non-GET: 0; carrying progress key: 0; carrying completed/lastPath words in query/body/cookie: 0; page id in query/body: 0; request cookies: 0; Set-Cookie responses: 0
+[375] external hosts attempted (blocked by the harness): none
+[375] pageerrors=0 console=0
+[768] initial aria-pressed=false label="Mark as complete" storage=null
+[768] marked: aria-pressed=true label="Mark as not complete" stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} requests-triggered-by-click=0
+[768] status region text="Mark as not complete"
+[768] after reload aria-pressed=true
+[768] course count text="1 of 6 pages done"
+[768] learn home continue card visible=true
+[768] second tab sees pressed=true
+[768] undo in tab 1 -> tab 2 (no reload) pressed=false stored={"version":1,"completed":[],"lastPath":"","lastCourse":""}
+[768] mark in tab 1 -> tab 2 (no reload) pressed=true
+[768] reset dialog type=confirm text="Reset all learning progress in this browser?" -> dismiss
+[768] after cancel key present=true
+[768] reset dialog -> accept
+[768] after reset status="Progress reset." key=null unrelated=hello focus=reset-control
+[768] recovery corrupt-json: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[768] recovery wrong-version: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[768] recovery completed-not-array: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[768] recovery empty-string: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[768] requests in session: 105 (local 105); non-GET: 0; carrying progress key: 0; carrying completed/lastPath words in query/body/cookie: 0; page id in query/body: 0; request cookies: 0; Set-Cookie responses: 0
+[768] external hosts attempted (blocked by the harness): none
+[768] pageerrors=0 console=0
+[1280] initial aria-pressed=false label="Mark as complete" storage=null
+[1280] marked: aria-pressed=true label="Mark as not complete" stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} requests-triggered-by-click=0
+[1280] status region text="Mark as not complete"
+[1280] after reload aria-pressed=true
+[1280] course count text="1 of 6 pages done"
+[1280] learn home continue card visible=true
+[1280] second tab sees pressed=true
+[1280] undo in tab 1 -> tab 2 (no reload) pressed=false stored={"version":1,"completed":[],"lastPath":"","lastCourse":""}
+[1280] mark in tab 1 -> tab 2 (no reload) pressed=true
+[1280] reset dialog type=confirm text="Reset all learning progress in this browser?" -> dismiss
+[1280] after cancel key present=true
+[1280] reset dialog -> accept
+[1280] after reset status="Progress reset." key=null unrelated=hello focus=reset-control
+[1280] recovery corrupt-json: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[1280] recovery wrong-version: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[1280] recovery completed-not-array: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[1280] recovery empty-string: initial pressed=false pageerrors=0 after mark stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""} unrelated=hello
+[1280] requests in session: 105 (local 105); non-GET: 0; carrying progress key: 0; carrying completed/lastPath words in query/body/cookie: 0; page id in query/body: 0; request cookies: 0; Set-Cookie responses: 0
+[1280] external hosts attempted (blocked by the harness): none
+[1280] pageerrors=0 console=0
+[375] blocked storage lesson: status=200 notice visible=true text="Progress can't be saved in this browser. It lasts until you close this tab." pageerrors=0
+[375] blocked storage learn: status=200 notice visible=true text="Progress can't be saved in this browser. It lasts until you close this tab." pageerrors=0
+[375] blocked storage course: status=200 notice visible=false text="" pageerrors=0
+[768] blocked storage lesson: status=200 notice visible=true text="Progress can't be saved in this browser. It lasts until you close this tab." pageerrors=0
+[768] blocked storage learn: status=200 notice visible=true text="Progress can't be saved in this browser. It lasts until you close this tab." pageerrors=0
+[768] blocked storage course: status=200 notice visible=false text="" pageerrors=0
+[1280] blocked storage lesson: status=200 notice visible=true text="Progress can't be saved in this browser. It lasts until you close this tab." pageerrors=0
+[1280] blocked storage learn: status=200 notice visible=true text="Progress can't be saved in this browser. It lasts until you close this tab." pageerrors=0
+[1280] blocked storage course: status=200 notice visible=false text="" pageerrors=0
+[id 375] reset dialog text="Reset all learning progress in this browser?"
+[id 375] after reset key=null unrelated=hi
+origin separation: 3102 stored={"version":1,"completed":["just-enough-python/beginner"],"lastPath":"","lastCourse":""}; 3101 keys=[] progress key on 3101=null; same app on the 127.0.0.1 origin sees key=false (different origin => separate storage)

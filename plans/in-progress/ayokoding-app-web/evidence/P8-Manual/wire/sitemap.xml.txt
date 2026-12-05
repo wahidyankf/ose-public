@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.ayokoding.com/en</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/browse</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/tools/ai-benchmark</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/tools/cost-of-living-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/paths</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/accounting-foundations</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/accounts-payable-and-procure-to-pay</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/accounts-receivable-and-order-to-cash</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/accrual-accounting-and-revenue-recognition</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/actor-model-concurrency</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/advanced-algorithms</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/advanced-frontend</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/advanced-networking</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/advanced-sql-and-query-performance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/agent-context-and-memory</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/agent-orchestration-subagents-and-observability</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/agent-permissions-and-sandboxing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/agent-tools-and-mcp</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.ayokoding.com/en/learn/courses/agentic-ai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+<!-- truncated for the evidence record: 569267 bytes in full, sha256 d0f746962e68cb0df76eeeff6bccf90561b29d9184772142f514d821e167d8dd; full counts and checks are in assertions.txt -->

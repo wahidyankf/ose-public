@@ -1,0 +1,76 @@
+
+<ul data-search-results data-query="golang">
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/golang/in-the-field/authentication-authorization">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/golang/in-the-field/authentication-authorization">Authentication Authorization</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Golang / In The Field</p>
+    <p data-search-excerpt>...tions (no JWT, no sessions), then use production libraries (golang-jwt/jwt for tokens, OAuth2 packages) for comprehensive auth...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/golang/in-the-field/docker-containerization">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/golang/in-the-field/docker-containerization">Docker Containerization</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Golang / In The Field</p>
+    <p data-search-excerpt>...ges. Simple Dockerfile : dockerfile # File: Dockerfile FROM golang:1.23 # =&gt; Full Golang image (800MB) # =&gt; Includes Go compil...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/golang/in-the-field/testing-qa">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/golang/in-the-field/testing-qa">Testing Qa</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Golang / In The Field</p>
+    <p data-search-excerpt>...ools (vet, race detector) combined with production linters (golangci-lint) provide comprehensive quality gates essential for r...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/golang/overview">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/golang/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Golang</p>
+    <p data-search-excerpt>...aster Go step-by-step. This directory contains the complete Golang Full Set tutorial series - a comprehensive learning path fr...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/java/overview">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/java/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Java</p>
+    <p data-search-excerpt>...ring Java, you&#39;re ready for Kotlin (modern JVM language) or Golang (systems programming). See Programming Languages Overview f...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/kotlin/overview">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/kotlin/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Kotlin</p>
+    <p data-search-excerpt>...allback hell). What&#39;s next? After mastering Kotlin, explore Golang for a completely different paradigm focused on simplicity a...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/overview">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages</p>
+    <p data-search-excerpt>...ures (null safety, coroutines), functional &#43; OOP hybrid. 4. Golang - Systems &amp; Concurrent Programming Minimalist language focu...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/programming-languages/python/overview">
+    <a href="/en/learn/legacy/software-engineering/programming-languages/python/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Programming Languages / Python</p>
+    <p data-search-excerpt>...pment. Learning path progression : Python → Java → Kotlin → Golang . See Programming Languages Overview for the complete pedag...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/software-architecture/by-example/cases/in-procedural/overview">
+    <a href="/en/learn/legacy/software-engineering/software-architecture/by-example/cases/in-procedural/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Software Architecture / By Example / Cases / In Procedural</p>
+    <p data-search-excerpt>...eference architecture and Boyle&#39;s Domain-Driven Design with Golang as the book-length anchor) and Rust / axum / sqlx / tokio v...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-procedural-by-example/beginner">
+    <a href="/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-procedural-by-example/beginner">Beginner</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Software Architecture / Domain Driven Design Ddd / In Procedural By Example</p>
+    <p data-search-excerpt>...nguage, following Matthew Boyle&#39;s Domain-Driven Design with Golang (Packt, 2022). Rust shows how ownership reshapes aggregate ...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-procedural-by-example/intermediate">
+    <a href="/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-procedural-by-example/intermediate">Intermediate</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Software Architecture / Domain Driven Design Ddd / In Procedural By Example</p>
+    <p data-search-excerpt>...nonical sources : Matthew Boyle — Domain-Driven Design with Golang (Packt, 2022); Three Dots Labs — DDD &#43; CQRS &#43; Clean Archite...</p>
+  </li>
+  
+  <li data-result="/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-procedural-by-example/overview">
+    <a href="/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-procedural-by-example/overview">Overview</a>
+    <p data-search-path>Learn / Legacy / Software Engineering / Software Architecture / Domain Driven Design Ddd / In Procedural By Example</p>
+    <p data-search-excerpt>...ences for Go DDD: Matthew Boyle — Domain-Driven Design with Golang (Packt, 2022) — book-length treatment with code repository ...</p>
+  </li>
+  
+</ul>

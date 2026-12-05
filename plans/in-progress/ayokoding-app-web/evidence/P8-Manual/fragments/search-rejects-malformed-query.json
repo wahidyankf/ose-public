@@ -1,0 +1,17 @@
+{
+  "case": "search rejects malformed query",
+  "requestUri": "/htmx/search?q=%12&limit=999",
+  "response": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store",
+    "bodyBytes": 104,
+    "bodySha256": "54170ccc4af3c6423ddf1bdb8c4e20e2a2c60ad959b3608560d755e841295ad0"
+  },
+  "assertedOutcomes": [
+    "status 200, text/html, cache-control no-store",
+    "inline data-code=\"invalid_search\"",
+    "no result links",
+    "no source path, stack, goroutine, or panic text"
+  ]
+}

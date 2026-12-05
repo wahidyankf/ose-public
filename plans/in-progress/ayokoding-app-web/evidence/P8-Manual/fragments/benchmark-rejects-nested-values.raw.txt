@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [http-specs] › tests/e2e/htmx-fragments.spec.ts:153:5 › benchmark rejects nested values (343ms)
+
+  1 passed (1.3s)

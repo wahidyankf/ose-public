@@ -19,6 +19,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -188,54 +189,140 @@ func realLaunchExpectExit(args []string, env map[string]string) (int, string, er
 	return 0, stderr.String(), nil
 }
 
-// startBinary launches the server binary with the given arguments and
-// environment.
-func startBinary(binary string, args []string, env map[string]string) (func(), error) {
+// stderrTail keeps the last bytes a child wrote to stderr, so a server that dies reports why it died. It is safe for
+// the copy goroutine exec starts and the reader that reports the exit.
+type stderrTail struct {
+	mu   sync.Mutex
+	tail []byte
+}
+
+// stderrTailLimit bounds the diagnostic a dead server reports.
+const stderrTailLimit = 4096
+
+func (t *stderrTail) Write(p []byte) (int, error) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.tail = append(t.tail, p...)
+	if extra := len(t.tail) - stderrTailLimit; extra > 0 {
+		t.tail = t.tail[extra:]
+	}
+	return len(p), nil
+}
+
+func (t *stderrTail) String() string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return strings.TrimSpace(string(t.tail))
+}
+
+// Process is a started server binary. It records when the process exits and what it wrote to stderr, so a wait for
+// readiness can tell a slow server from a dead one.
+type Process struct {
+	cmd     *exec.Cmd
+	done    chan struct{}
+	stderr  *stderrTail
+	exitErr error
+}
+
+// StartBinary launches the server binary with the given arguments and environment.
+func StartBinary(binary string, args []string, env map[string]string) (*Process, error) {
 	cmd := exec.Command(binary, args...)
 	cmd.Env = os.Environ()
 	for key, value := range env {
 		cmd.Env = append(cmd.Env, key+"="+value)
 	}
+	proc := &Process{cmd: cmd, done: make(chan struct{}), stderr: &stderrTail{}}
 	cmd.Stdout = io.Discard
-	cmd.Stderr = io.Discard
+	cmd.Stderr = proc.stderr
 	if err := cmd.Start(); err != nil {
 		return nil, fmt.Errorf("bdd: start binary: %w", err)
 	}
-	done := make(chan struct{})
 	go func() {
-		_ = cmd.Wait()
-		close(done)
+		proc.exitErr = cmd.Wait()
+		close(proc.done)
 	}()
-	return func() {
-		_ = cmd.Process.Kill()
-		<-done
-	}, nil
+	return proc, nil
 }
 
-// waitReady polls until the server answers an HTTP request or the deadline passes. Readiness means the listener
-// serves HTTP; the status is the scenario's assertion, not the probe's. The unavailable-catalog fixture answers 500
-// at /en by design (AYB-009), so a 200 requirement here would never pass for that fixture.
-func waitReady(url string) error {
+// Stop kills the process and waits for it to be reaped. It is safe to call after the process exited.
+func (p *Process) Stop() {
+	_ = p.cmd.Process.Kill()
+	<-p.done
+}
+
+// exitReport says how the process ended and what it wrote to stderr. It reads the exit state, so call it only after
+// done is closed.
+func (p *Process) exitReport() string {
+	how := "exit status 0"
+	if p.exitErr != nil {
+		how = p.exitErr.Error()
+	}
+	if tail := p.stderr.String(); tail != "" {
+		return how + "; stderr: " + tail
+	}
+	return how + "; stderr empty"
+}
+
+// readyPause is the pause between two readiness probes of a server that has not answered yet.
+func readyPause() { time.Sleep(200 * time.Millisecond) }
+
+// WaitReady polls until the server answers an HTTP request, or reports why it never will. Readiness means the
+// listener serves HTTP; the status is the scenario's assertion, not the probe's. The unavailable-catalog fixture
+// answers 500 at /en by design (AYB-009), so a 200 requirement here would never pass for that fixture.
+//
+// The wait follows the server's real signals and keeps no wall-clock deadline. The real-corpus server loads about ten
+// CPU-seconds of content before it listens, so the time it needs is the runner's, not the test's; a fixed deadline
+// failed whenever a loaded runner was slower than the guess. A server that exits first is the one failure the wait
+// can know about, and it is reported with its exit status and stderr. A server that neither answers nor exits is
+// stopped by the test binary's own timeout. pause separates two failed probes.
+func WaitReady(url string, proc *Process, pause func()) error {
 	host := strings.TrimPrefix(url, "http://")
 	host = strings.TrimPrefix(host, "https://")
 	if index := strings.IndexByte(host, '/'); index >= 0 {
 		host = host[:index]
 	}
-	deadline := time.Now().Add(15 * time.Second)
-	for time.Now().Before(deadline) {
-		conn, err := net.DialTimeout("tcp", host, time.Second)
-		if err == nil {
-			_ = conn.Close()
-			response, err := http.Get(url) //nolint:gosec,noctx
-			if err == nil {
-				_, _ = io.Copy(io.Discard, response.Body)
-				_ = response.Body.Close()
-				return nil
-			}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go func() {
+		select {
+		case <-proc.done:
+			cancel()
+		case <-ctx.Done():
 		}
-		time.Sleep(200 * time.Millisecond)
+	}()
+	for {
+		answered := probe(ctx, host, url)
+		select {
+		case <-proc.done:
+			return fmt.Errorf("bdd: server at %s exited before it answered: %s", url, proc.exitReport())
+		default:
+		}
+		if answered {
+			return nil
+		}
+		pause()
 	}
-	return fmt.Errorf("bdd: server at %s never became ready", url)
+}
+
+// probe reports whether the server at host answered one HTTP request to url.
+func probe(ctx context.Context, host, url string) bool {
+	var dialer net.Dialer
+	conn, err := dialer.DialContext(ctx, "tcp", host)
+	if err != nil {
+		return false
+	}
+	_ = conn.Close()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return false
+	}
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		return false
+	}
+	_, _ = io.Copy(io.Discard, response.Body)
+	_ = response.Body.Close()
+	return true
 }
 
 // BuildBinary compiles the app server for drivers that bind real listeners.

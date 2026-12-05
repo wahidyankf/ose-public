@@ -1,0 +1,17 @@
+{
+  "case": "benchmark rejects nested values",
+  "requestUri": "/htmx/benchmark?harness[x]=1",
+  "response": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store",
+    "bodyBytes": 1948,
+    "bodySha256": "24a727c89f0b10b517553b455e483a1a0498cd95828cf9aec9f9c4a8849ee527",
+    "hxPushUrl": "false"
+  },
+  "assertedOutcomes": [
+    "status 200, text/html, cache-control no-store",
+    "inline invalid_filters state",
+    "no echo of the nested payload, no source detail, stack, goroutine, or panic text"
+  ]
+}

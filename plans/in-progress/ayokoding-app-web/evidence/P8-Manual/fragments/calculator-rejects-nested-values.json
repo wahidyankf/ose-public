@@ -1,0 +1,18 @@
+{
+  "case": "calculator rejects nested values",
+  "requestUri": "/htmx/calculator?adults[x]=1",
+  "response": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store",
+    "bodyBytes": 3550,
+    "bodySha256": "68db876b002cdf8e1ec1ed954638d4b29dbaac5c04b5aea04863e239b39ab539",
+    "hxPushUrl": "false"
+  },
+  "assertedOutcomes": [
+    "status 200, text/html, cache-control no-store",
+    "inline invalid_filters state",
+    "no data-tool-estimate, so no finite estimate is shown",
+    "no echo of the nested payload, no source detail, stack, goroutine, or panic text"
+  ]
+}

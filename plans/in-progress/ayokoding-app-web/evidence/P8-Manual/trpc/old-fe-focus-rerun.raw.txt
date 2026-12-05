@@ -1,0 +1,10 @@
+
+Running 5 tests using 5 workers
+
+  ✓  5 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:38:7 › Statically delivered content pages › Pages are served with security headers, including frame denial and a content security policy (703ms)
+  ✓  1 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:10:7 › Statically delivered content pages › A repeat request to a content page remains cacheable (720ms)
+  ✓  3 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:24:9 › Statically delivered content pages › The document language reflects the localized page locale › Example #1 (808ms)
+  ✓  2 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:30:9 › Statically delivered content pages › The document language reflects the localized page locale › Example #2 (811ms)
+  ✓  4 [chromium] › .features-gen/specs/apps/ayokoding/www/behaviours/frontend/content/static-delivery.feature.spec.js:16:7 › Statically delivered content pages › The packaged site answers its navigation, search, and course-path requests successfully (2.6s)
+
+  5 passed (4.5s)

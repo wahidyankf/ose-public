@@ -1,0 +1,18 @@
+{
+  "case": "calculator applies valid values",
+  "requestUri": "/htmx/calculator?tab=cost&adults=1&preschool=0&schoolkids=0&area=center",
+  "response": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store",
+    "bodyBytes": 108307,
+    "bodySha256": "6dd11653c36ccfd0a31ad25b799c0d574370d1131cf3d73ced0a3bae15ac29c7",
+    "hxPushUrl": "/en/tools/cost-of-living-calculator"
+  },
+  "assertedOutcomes": [
+    "status 200, text/html, cache-control no-store",
+    "rendered cost result matches the shared essentials vector (SGD 4,718)",
+    "HX-Push-Url is the canonical /en/tools/cost-of-living-calculator",
+    "no source path, stack, goroutine, or panic text"
+  ]
+}

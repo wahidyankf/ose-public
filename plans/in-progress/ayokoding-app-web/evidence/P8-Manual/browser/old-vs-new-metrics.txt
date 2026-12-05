@@ -1,0 +1,34 @@
+feature | locale | bp | old status | new status | old h1 | new h1 | old doc height | new doc height | height ratio new/old | old overflowX | new overflowX
+landing | en | 375 | 200 | 200 | Learn to build software, the clear way. | Learn to build software, the clear way. | 2415 | 2431 | 1.01 | false | false
+landing | id | 375 | 200 | 200 | Belajar membangun perangkat lunak, denga | Belajar membangun perangkat lunak, denga | 2619 | 2643 | 1.01 | false | false
+browse | en | 375 | 200 | 200 | Browse | Browse | 919 | 919 | 1.00 | false | false
+catalog | en | 375 | 200 | 200 | Courses | Courses | 32817 | 33011 | 1.01 | false | false
+course | en | 375 | 200 | 200 | Just Enough Python | Just Enough Python | 1543 | 1543 | 1.00 | false | false
+lesson | en | 375 | 200 | 200 | Beginner Examples | Beginner Examples | 40354 | 41950 | 1.04 | false | false
+tools | en | 375 | 200 | 200 | Tools | Tools | 800 | 800 | 1.00 | false | false
+calculator | en | 375 | 200 | 200 | Cost of Living Calculator | Cost of Living Calculator | 12460 | 12467 | 1.00 | false | false
+benchmark | en | 375 | 200 | 200 | AI Model Benchmark | AI Model Benchmark | 17463 | 17504 | 1.00 | false | false
+missing | en | 375 | 404 | 404 |  |  | 800 | 800 | 1.00 | false | false
+missing | id | 375 | 404 | 404 |  |  | 800 | 800 | 1.00 | false | false
+landing | en | 768 | 200 | 200 | Learn to build software, the clear way. | Learn to build software, the clear way. | 1654 | 1662 | 1.00 | false | false
+landing | id | 768 | 200 | 200 | Belajar membangun perangkat lunak, denga | Belajar membangun perangkat lunak, denga | 1782 | 1798 | 1.01 | false | false
+browse | en | 768 | 200 | 200 | Browse | Browse | 1371 | 1371 | 1.00 | false | false
+catalog | en | 768 | 200 | 200 | Courses | Courses | 23196 | 23377 | 1.01 | false | false
+course | en | 768 | 200 | 200 | Just Enough Python | Just Enough Python | 1427 | 1427 | 1.00 | false | false
+lesson | en | 768 | 200 | 200 | Beginner Examples | Beginner Examples | 34137 | 35733 | 1.05 | false | false
+tools | en | 768 | 200 | 200 | Tools | Tools | 1024 | 1024 | 1.00 | false | false
+calculator | en | 768 | 200 | 200 | Cost of Living Calculator | Cost of Living Calculator | 2206 | 2209 | 1.00 | false | false
+benchmark | en | 768 | 200 | 200 | AI Model Benchmark | AI Model Benchmark | 15819 | 15853 | 1.00 | false | false
+missing | en | 768 | 404 | 404 |  |  | 1371 | 1371 | 1.00 | false | false
+missing | id | 768 | 404 | 404 |  |  | 1371 | 1371 | 1.00 | false | false
+landing | en | 1280 | 200 | 200 | Learn to build software, the clear way. | Learn to build software, the clear way. | 1546 | 1554 | 1.01 | false | false
+landing | id | 1280 | 200 | 200 | Belajar membangun perangkat lunak, denga | Belajar membangun perangkat lunak, denga | 1606 | 1614 | 1.00 | false | false
+browse | en | 1280 | 200 | 200 | Browse | Browse | 1055 | 1055 | 1.00 | false | false
+catalog | en | 1280 | 200 | 200 | Courses | Courses | 14150 | 14215 | 1.00 | false | false
+course | en | 1280 | 200 | 200 | Just Enough Python | Just Enough Python | 1251 | 1329 | 1.06 | false | false
+lesson | en | 1280 | 200 | 200 | Beginner Examples | Beginner Examples | 29945 | 31541 | 1.05 | false | false
+tools | en | 1280 | 200 | 200 | Tools | Tools | 800 | 800 | 1.00 | false | false
+calculator | en | 1280 | 200 | 200 | Cost of Living Calculator | Cost of Living Calculator | 2110 | 2123 | 1.01 | false | false
+benchmark | en | 1280 | 200 | 200 | AI Model Benchmark | AI Model Benchmark | 15447 | 15456 | 1.00 | false | false
+missing | en | 1280 | 404 | 404 |  |  | 1055 | 1055 | 1.00 | false | false
+missing | id | 1280 | 404 | 404 |  |  | 1055 | 1055 | 1.00 | false | false

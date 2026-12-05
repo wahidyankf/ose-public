@@ -30,7 +30,7 @@ when_to_use: Use when writing any delivery checklist step that ships code, or wh
 - [Acceptance Criteria Convention](../infra/acceptance-criteria.md) - Gherkin criteria as the source of first failing tests
 - [plan-writing-gherkin-criteria skill](../../../.agents/skills/plan-writing-gherkin-criteria/SKILL.md) - Writing Gherkin scenarios that map to first failing tests
 - [Gherkin Implementation Review](../../workflows/quality/gherkin-implementation-review.md) - Semantic proof beyond static binding coverage
-- [Code Quality Convention](../quality/code.md) - Pre-push hooks that run the test suite TDD produces
+- [Code Quality Convention](../quality/code.md) - Code quality tools and git hooks; no hook runs the test suite
 - [User-Facing Delivery Hardening Convention](../quality/user-facing-delivery-hardening.md) - Rules on UI-calculation test assertions
 
 ## Relationship to Implementation Workflow

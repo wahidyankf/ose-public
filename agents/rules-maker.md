@@ -42,7 +42,7 @@ new conventions and any shards a split produces per
 a shard is not a step, so it takes a plain name and the parent index carries order. For a
 gate-surface rule change, update the registry-managed documentation to use `gate list`, verify the
 registry with `gate validate`, update affected workflow and hook documentation plus their indexes,
-then regenerate harness adapters from the canonical `.claude/` source.
+then regenerate harness adapters from the canonical `agents/` and `.agents/skills/` sources.
 
 During rules-propagation Step 6, inventory every rule and discoverability surface in the classified
 subject. Record keep, amend, merge, delete, relocate, or supersede plus the surviving canonical
@@ -54,7 +54,7 @@ first. A rules-propagation run mutates this repository only and records no oblig
 never hold a ready PR for another repository's timing. Preserve the active goal during runner
 contention: investigate and poll patiently, never cancel merely because a runner is queued. Require
 immediate exact-path cleanup only for worktrees the plan itself created and verified; never touch
-foreign worktrees. Regenerate bindings after every `.claude/` edit and validate synchronization.
+foreign worktrees. Regenerate bindings after every `agents/` or `.agents/skills/` edit and validate synchronization.
 
 ## Reference Documentation
 

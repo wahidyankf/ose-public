@@ -17,8 +17,8 @@ when_to_use: Use as a quick-reference checklist before and during any session th
    [No Destructive Git Operations Convention](../../workflow/no-destructive-git-operations.md).
 7. **Leave foreign paths untouched** — report and stop rather than resolving them yourself.
 8. **Without a ledger, assume nothing is yours** — reconstruct from the transcript, or ask.
-9. **Count generated mirrors as yours** — a canonical `.claude/` agent or Skill edit produces
-   registry-declared generated changes under `.opencode/`, `.codex/`, and `.agents/` that belong on
+9. **Count generated mirrors as yours** — a canonical skill or instruction edit can rewrite committed adapters
+   (`CLAUDE.md`, `.claude/skills/`) that belong on
    your ledger and in the same commit; regenerate with
    `./rhino harness adapters generate`, verify with `./rhino harness adapters validate`
    (all-harness), and never hand-edit a `class: generated` mirror — a

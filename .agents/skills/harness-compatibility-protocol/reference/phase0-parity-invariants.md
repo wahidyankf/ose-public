@@ -28,12 +28,11 @@ Run the full standalone inventory before Phase 1. Quality-gate filtering is defi
 - **Tool**: `./rhino harness adapters generate && git diff --quiet .claude/ .opencode/ .codex/`. The diff reads the
   committed adapters only; agent adapters are machine-local and ignored.
 - **Pass**: sync exits 0 AND `git diff --quiet` exits 0 (no changes produced)
-- **Fail**: sync produced drift in `.opencode/` — report the changed files
+- **Fail**: sync changed a tracked adapter (`CLAUDE.md` or under `.claude/`) — report the changed files
 - **Default criticality**: MEDIUM (drift means canonical `.agents/` edits were not synced).
   **Confidence**: HIGH
-- **Fix scope**: **auto-fixable** — re-run `./rhino harness adapters generate`, stage the `.opencode/`
-  changes, re-run to confirm idempotence, hand them back for commit
-  (`chore(opencode): re-sync agents from .agents/`)
+- **Fix scope**: **auto-fixable** — re-run `./rhino harness adapters generate`, stage the tracked adapters
+  with their canonical source (never an agent adapter), re-run to confirm idempotence, hand them back for commit.
 
 ## Invariant 4 — Agent inventory parity
 
@@ -43,8 +42,9 @@ Run the full standalone inventory before Phase 1. Quality-gate filtering is defi
 - **Pass**: empty output
 - **Fail**: any line — tab-indented names are `.claude/` orphans, the rest are missing routes
 - **Default criticality**: HIGH (divergent agent inventories). **Confidence**: HIGH
-- **Known intentional skip**: `README.md` is an index, not an agent. Codex and OpenCode render only the agents their
-  profile's `agents` list in `repo-config.yml` names; `./rhino harness adapters validate` checks those sets.
+- **Known intentional skip**: `README.md` is an index, not an agent. Codex and OpenCode render every canonical
+  agent; Command Code renders only its profile's `agents` list in `repo-config.yml`.
+  `./rhino harness adapters validate` does not check machine-local agent sets.
 - **Fix scope**: human-required — deleting a route orphan or authoring a missing canonical agent both have product
   implications
 

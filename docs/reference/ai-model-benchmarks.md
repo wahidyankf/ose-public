@@ -341,8 +341,8 @@ Superseded by Claude Sonnet 5 (above). See the Legacy Models table above for its
 OpenCode Go is a flat-rate subscription ($5 first month, then $10/month) providing access to
 curated models from six AI labs (Z.ai, MiniMax, Moonshot AI, Xiaomi, Alibaba, DeepSeek). All models
 use the `opencode-go/` provider prefix in OpenCode configuration. Claude Code agents use Claude
-models — the `opencode-go/` models are only active in the OpenCode runtime (and, per the
-`upgrade-opencode-go-models` plan, in Pi's `.pi/settings.json` model pin).
+models — the `opencode-go/` models are only active in the OpenCode runtime, and only where a person's own
+OpenCode configuration selects them.
 
 **Subscription model**: No per-token billing for subscribers. Rate limits (requests per 5-hour
 window) serve as the effective capability signal — lower limit = heavier/more capable model,
@@ -877,8 +877,8 @@ Notes: (a) Alibaba Cloud Model Studio prices by region; Singapore/International 
 Current Anthropic/OpenAI/Google/xAI pricing and independent benchmark results (generated — see the
 block caption for its date; per-model prose above was last hand-researched 2026-07-05). A few of these
 (GPT Luna, Grok) are also selectable on OpenCode Go, but they are listed here purely for
-cost/capability contrast — **none of these are, or will be, routed to by this repo's `convert_model()`
-or Pi's model pin** (see Decision 0, `upgrade-opencode-go-models` plan `tech-docs.md`: BYOM harnesses
+cost/capability contrast — **none of these are, or will be, routed to by any OpenCode or Pi agent in
+this repo**, which pins no model for either harness (see Decision 0, `upgrade-opencode-go-models` plan `tech-docs.md`: BYOM harnesses
 in this repo must not route to Anthropic, OpenAI, Google, or other frontier/big-brand providers).
 
 <!-- BEGIN GENERATED: frontier -->
@@ -1085,7 +1085,7 @@ Qwen3.6 Plus. Space Bunny Free is on OpenCode Go but excluded here: it names no 
 
 12. **Accuracy as of**: 2026-07-28 for the generated tables (roster, pricing, frontier, capability-summary); 2026-07-05 for the hand-curated model-by-model prose. Model versions, scores, pricing, and OpenCode Go roster change frequently. Re-verify when making tier assignment decisions more than 3 months from these dates.
 
-13. **Per-harness pricing vs. `opencode-go` subscription pricing**: the "Per-Harness Standard-Tier Pricing" table above mixes both — metered harnesses (`claude-code`, `codex-cli`, `cursor`, `opencode-zen`) at each model's own provider's direct pay-as-you-go rate, and `opencode-go` rows showing the flat-rate subscription this repo's actual OpenCode/Pi configuration pays. The two pricing models are not interchangeable for cost planning.
+13. **Per-harness pricing vs. `opencode-go` subscription pricing**: the "Per-Harness Standard-Tier Pricing" table above mixes both — metered harnesses (`claude-code`, `codex-cli`, `cursor`, `opencode-zen`) at each model's own provider's direct pay-as-you-go rate, and `opencode-go` rows showing the flat-rate subscription price; the repository pins no OpenCode or Pi model. The two pricing models are not interchangeable for cost planning.
 
 ---
 

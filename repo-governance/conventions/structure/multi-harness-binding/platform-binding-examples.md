@@ -29,9 +29,9 @@ The following file name is known to be ranked above `AGENTS.md` by a supported h
 - **OpenCode** — reads `AGENTS.md` natively. Agent routes for the agents its profile selects are
   generated from `agents/` into `.opencode/agents/` by `./rhino harness adapters generate`; agent skill
   files are read natively from `.agents/skills/`.
-- **OpenAI Codex CLI** — reads `AGENTS.md` natively since April 2025. Agent routes for the agents its
-  profile selects are generated at `.codex/agents/` from `agents/`, and non-vendored skills are mirrored under
-  `.agents/skills/`, both by `./rhino harness adapters generate`. Registry-declared plugin
+- **OpenAI Codex CLI** — reads `AGENTS.md` natively since April 2025. Agent routes for every canonical agent are
+  generated at `.codex/agents/` from `agents/` by `./rhino harness adapters generate`. Codex reads the canonical
+  `.agents/skills/` natively, so no skill mirror is generated. Registry-declared plugin
   subtrees under the same skills root are vendored and preserved in place.
 
 There is no `native` tier and no `source-config` tier: a harness is either the single source tier or

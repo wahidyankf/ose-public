@@ -5,7 +5,7 @@
     {
       "id": "skill/agent-developing-agents",
       "path": ".agents/skills/agent-developing-agents/SKILL.md",
-      "digest": "3e7143291202788536b271f8acd1e67f4edbe001467f02b07703c5baae3e7e98"
+      "digest": "ecf6d40f32d7386c98a71bba8e346960752f243a4b5bda116bd5fbbc748fb4f6"
     },
     {
       "id": "skill/api-testing-exploratory-methodology",
@@ -170,7 +170,7 @@
     {
       "id": "skill/harness-compatibility-protocol",
       "path": ".agents/skills/harness-compatibility-protocol/SKILL.md",
-      "digest": "dda452f4e35fb05e250ac50c3848195b3a2544395eb945527791eec1d4cf5d90"
+      "digest": "926b11022c2bd6f829b5d8f18b0c8f7a6895fbd234efb2c6ce4d1ca4e8a58cea"
     },
     {
       "id": "skill/modeling-threats",
@@ -635,7 +635,7 @@
     {
       "id": "agent/rules-maker",
       "path": "agents/rules-maker.md",
-      "digest": "958b19d96cb80dfc286b297f637849db7b69b4df88b914466648873d6a2c04ac"
+      "digest": "153a54f9e5b4aecacf660d2f795ff6f9750825d5f236a7986999461b052e51a8"
     },
     {
       "id": "agent/social-linkedin-post-maker",

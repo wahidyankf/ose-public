@@ -37,7 +37,8 @@ every other gate runs on explicit request.
 
 ## Entry and Exit Tools
 
-`./rhino gate run --surface pre-commit` and `--surface pull-request` run the declared tools that each gate's
+`./rhino gate run --surface pre-commit` runs only `format-staged` and `tracked-paths`; `--surface pull-request`
+runs the declared tools that each gate's
 Deterministic Boundary names: formatting, `markdownlint`, front matter, heading hierarchy, Markdown naming, both Mermaid
 validators, harness adapters, governance vendor independence, public safety, and this contract's own
 `governance-quality-gates` check. The pull-request surface alone adds internal links, README indexes, and word

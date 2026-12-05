@@ -47,13 +47,14 @@ detects; the fixer remediates what's safely mechanical and flags the rest for hu
 
 ## Lifecycle Capture Registrations
 
-Hand-authored registrations that forward harness lifecycle events to FERRET (`.claude/settings.json`,
-`.codex/hooks.json`, `.opencode/plugins/ferret.ts`, `.commandcode/settings.json`) follow these rules; a violation is a parity defect.
+The repository's remaining hand-authored FERRET registration, `.opencode/plugins/ferret.ts`, follows these
+rules; other harnesses register FERRET at user level. A violation is a parity defect.
 
 1. **Verified events only.** Register an event only when current official documentation for that harness
    names it, and record the URL and accessed date in the delivery evidence. A capability the harness does not
    expose stays `unknown` and is never inferred (Codex skill invocation is `unknown`).
-2. **Raw forwarding through one wrapper.** Claude Code, Codex, and Command Code register `.claude/hooks/ferret-capture.sh`. It
+2. **Raw forwarding through one wrapper.** The shared wrapper `.claude/hooks/ferret-capture.sh` serves the
+   Claude Code and Codex hooks, which are registered at user level. It
    forwards stdin byte-for-byte to `ferret capture-hook --harness <slug> --event <event>` with static
    arguments, never parses or interpolates payload text, always exits 0, writes nothing to stdout, and kills
    its child by 1,000 ms (TERM at 900 ms). The OpenCode plugin forwards its raw bounded payload to the same

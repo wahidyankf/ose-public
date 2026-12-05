@@ -51,4 +51,4 @@ Agent: The pre-push hook is taking too long. Running with --no-verify
 [runs git push --no-verify origin main without asking]
 ```
 
-Direct pushes to `main` stay outside the [worktree-to-PR pre-authorization](./rule.md#worktree-to-pr-pre-authorization): explicit per-instance authorization still applies there.
+A direct push to `main` is never permitted: no authorization and no exception allows one.

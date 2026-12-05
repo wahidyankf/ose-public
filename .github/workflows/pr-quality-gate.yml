@@ -210,6 +210,12 @@ jobs:
         if: needs.detect.outputs.has-elixir == 'true'
       - uses: ./.github/actions/setup-elixir
         if: needs.detect.outputs.has-elixir == 'true'
+      - if: needs.detect.outputs.has-elixir == 'true'
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . --
+          npx nx affected -t install
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
+          --parallel=1
       # No compat:min-version here: no Elixir project declares that target yet.
       - if: needs.detect.outputs.has-elixir == 'true'
         run: >-
@@ -343,6 +349,12 @@ jobs:
         if: needs.detect.outputs.has-elixir == 'true'
       - uses: ./.github/actions/setup-elixir
         if: needs.detect.outputs.has-elixir == 'true'
+      - if: needs.detect.outputs.has-elixir == 'true'
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . --
+          npx nx affected -t install
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
+          --parallel=1
       - if: needs.detect.outputs.has-elixir == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --

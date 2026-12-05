@@ -360,3 +360,41 @@ Then("the Indonesian sitemap does not list the course", async ({ page }) => {
   expect(bodyOf(page)).toContain(`/en/learn/courses/${course}</loc>`);
   expect(bodyOf(page)).not.toContain(`/id/learn/courses/${course}</loc>`);
 });
+
+// P8T-23 (DWT-012): the catalog card titles set in the old CardTitle typography, and "Build Automation and Task Runners"
+// wraps where the old title wraps (one line at 1280 and 375 pixels, two at 768). Behaviour: AYB-114.
+When(/^a learner opens the course catalog at "(\d+)" pixels wide$/, async ({ page }, width: string) => {
+  await page.setViewportSize({ width: Number(width), height: 900 });
+  await page.goto("/en/learn/courses");
+});
+
+Then("each catalog course title sets in the old size, weight, leading, and tight tracking", async ({ page }) => {
+  const titles = page.locator(".course-card-title");
+  const count = await titles.count();
+  expect(count, "catalog course titles").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const style = await titles.nth(index).evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return {
+        size: computed.fontSize,
+        weight: computed.fontWeight,
+        leading: computed.lineHeight,
+        tracking: computed.letterSpacing,
+      };
+    });
+    expect(style, `catalog title ${index}`).toEqual({
+      size: "16px",
+      weight: "600",
+      leading: "16px",
+      tracking: "-0.4px",
+    });
+  }
+});
+
+Then(/^"Build Automation and Task Runners" wraps to (one line|two lines)$/, async ({ page }, wrap: string) => {
+  const title = page.locator(".course-card-title", { hasText: "Build Automation and Task Runners" }).first();
+  const lines = await title.evaluate((element) =>
+    Math.round(element.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(element).lineHeight)),
+  );
+  expect(lines, `lines at ${page.viewportSize()?.width ?? "?"} pixels`).toBe(wrap === "one line" ? 1 : 2);
+});

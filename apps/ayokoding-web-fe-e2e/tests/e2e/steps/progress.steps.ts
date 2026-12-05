@@ -772,3 +772,21 @@ Then("the start control reads {string}", async ({ page }, expected: string) => {
 Then("the start control links to the first page of the course", async ({ page }) => {
   await expect(page.locator(startControl)).toHaveAttribute("href", pageAt(page, 0).href);
 });
+
+// P8T-23 (DWT-013): the course landing status word carries the icon of its state, and the icon follows the word as the
+// progress changes. Behaviour: AYB-115.
+const courseIconStates: Record<string, string> = {
+  circle: "not-started",
+  "dashed circle": "in-progress",
+  "check circle": "done",
+};
+
+Then(
+  /^the course status reads "([^"]*)" and shows the (circle|dashed circle|check circle) icon$/,
+  async ({ page }, word: string, icon: string) => {
+    const section = page.locator("[data-course-progress]").first();
+    await expect(section.locator("[data-course-status]")).toHaveText(word);
+    await expect(section.locator(`[data-course-icon="${courseIconStates[icon]}"]`)).toBeVisible();
+    await expect(section.locator("[data-course-icon]:visible")).toHaveCount(1);
+  },
+);

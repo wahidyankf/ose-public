@@ -344,3 +344,29 @@ Then("the footer is not covered by the tree", async ({ page }) => {
     expect(measured.footerTop, `footer top at ${width}px`).toBeGreaterThanOrEqual(measured.treeBottom);
   }
 });
+
+// P8T-23 (DWT-010): a primary navigation link changes its colour on hover and underlines nothing, as the old header link
+// does. Behaviour: AYB-111.
+const primaryLinkNotCurrent = '[data-shell="header"] nav[aria-label="Primary"] a:not([aria-current="page"])';
+
+When("the reader hovers over a primary navigation link that is not the current page", async ({ page }) => {
+  await page.locator(primaryLinkNotCurrent).filter({ visible: true }).first().hover();
+});
+
+Then("that link changes its text colour and has no underline", async ({ page }) => {
+  const link = page.locator(primaryLinkNotCurrent).filter({ visible: true }).first();
+  await expect(link).toHaveCSS("text-decoration-line", "none");
+  // The hovered colour must be the full foreground token; the resting colour is that token at 80 percent. The colour is
+  // read until the hover transition settles on it.
+  const full = await link.evaluate((element) => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--ayk-fg)";
+    element.after(probe);
+    const colour = getComputedStyle(probe).color;
+    probe.remove();
+    return colour;
+  });
+  await expect
+    .poll(() => link.evaluate((element) => getComputedStyle(element).color), { message: "hovered link colour" })
+    .toBe(full);
+});

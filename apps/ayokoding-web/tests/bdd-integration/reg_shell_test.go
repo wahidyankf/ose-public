@@ -33,6 +33,8 @@ func registerShellSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Step(`^the text of the page meets 4.5 to 1 and each control boundary meets 3 to 1 in the dark theme$`, world.StepTextMeetsContrastInDarkTheme)
 	ctx.Given(`^a reader is on a course lesson that has a previous lesson$`, world.StepReaderOnCourseLessonWithPrevious)
 	ctx.Step(`^the breadcrumb links use the muted text colour without underline$`, world.StepBreadcrumbLinksMutedNoUnderline)
+	ctx.When(`^the reader hovers over a primary navigation link that is not the current page$`, world.StepReaderHoversPrimaryNavLink)
+	ctx.Then(`^that link changes its text colour and has no underline$`, world.StepPrimaryNavLinkHoverChangesColourOnly)
 	ctx.Step(`^the course title above the lesson has no underline$`, world.StepCourseTitleAboveLessonNoUnderline)
 	ctx.Step(`^the previous lesson control has the arrow, the 12 pixel radius, and no underline$`, world.StepPreviousLessonControlArrowRadiusNoUnderline)
 	ctx.Given(`^a reader has resized the desktop sidebar within the supported bounds$`, world.StepReaderHasResizedDesktopSidebarWithinSupportedBou)
@@ -87,6 +89,7 @@ func registerShellKeyboardSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the language menu closes$`, world.StepLanguageMenuCloses)
 	ctx.Then(`^focus leaves the language menu and moves forward in the page order, not back to its trigger$`, world.StepFocusMovesForwardPastLanguageMenu)
 	ctx.When(`^a reader opens the "([^"]*)" home page at "(\d+)" pixels wide$`, world.StepReaderOpensLocaleHomeAtWidth)
+	ctx.Given(`^a reader opens the "([^"]*)" home page at "(\d+)" pixels wide$`, world.StepReaderOpensLocaleHomeAtWidth)
 	ctx.Then(`^the search button's accessible name is "([^"]*)"$`, world.StepSearchButtonAccessibleName)
 	ctx.Then(`^the language control's accessible name is "([^"]*)"$`, world.StepLanguageControlAccessibleName)
 }

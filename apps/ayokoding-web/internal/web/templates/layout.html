@@ -386,7 +386,13 @@
           window.mermaid
             .render(id, chart)
             .then(function (result) {
-              node.innerHTML = result.svg;
+              // The source stays in the block's layout and is hidden once the diagram exists, so the diagram is fitted
+              // into the box the source reserves, as the old block does (P8T-23, DWT-014).
+              var fit = document.createElement("div");
+              fit.className = "mermaid-fit";
+              fit.innerHTML = result.svg;
+              node.appendChild(fit);
+              node.setAttribute("data-rendered", "");
             })
             .catch(function (err) {
               console.warn("[mermaid] Failed to render diagram:", err);

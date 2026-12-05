@@ -277,6 +277,19 @@ function renderPhaseLine(phase: HTMLElement, status: CourseStatus, done: number,
   if (fill !== null) fill.style.width = `${total > 0 ? (done / total) * 100 : 0}%`;
 }
 
+/**
+ * renderCourseStatusIcon shows the icon of a course landing's state beside its status word, hides the other two, and records
+ * the state on the section, which the stylesheet colours by (P8T-23, DWT-013). The word is a sibling of the icons, so setting
+ * the word's text never removes them. A section without icons is left as it is.
+ */
+export function renderCourseStatusIcon(section: HTMLElement, status: CourseStatus): void {
+  section.dataset["courseState"] = status;
+  section.querySelectorAll<SVGElement>("[data-course-icon]").forEach((icon) => {
+    if (icon.dataset["courseIcon"] === status) icon.removeAttribute("hidden");
+    else icon.setAttribute("hidden", "");
+  });
+}
+
 /** pathStatusLabel is the row's label for a state, in the locale the row's data hooks carry. */
 function pathStatusLabel(row: HTMLElement, status: CourseStatus): string {
   const labels: Record<CourseStatus, string | undefined> = {
@@ -1112,6 +1125,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (status !== null && progress !== null) {
           status.textContent = courseStateLabel(progress.status, status.dataset);
         }
+        // The old status label's icon follows the same state as the word (DWT-013).
+        if (progress !== null) renderCourseStatusIcon(section, progress.status);
         // The storage line says the progress is saved in this browser, so it stays hidden while storage is blocked.
         const saved = section.querySelector<HTMLElement>("[data-course-saved]");
         if (saved !== null) saved.hidden = blocked;

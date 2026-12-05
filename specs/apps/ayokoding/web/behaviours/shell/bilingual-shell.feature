@@ -216,3 +216,10 @@ Feature: Bilingual accessible shell
     When a reader requests the "not found" page in the "id" locale
     Then the page title is "Tidak ditemukan | AyoKoding"
 
+  # A primary navigation link changes its text colour on hover and gains no underline, as the old header link does. Only
+  # the current page keeps its underline (P8T-23, DWT-010).
+  # Behaviour: AYB-111
+  Scenario: A primary navigation link changes colour on hover and gains no underline
+    Given a reader opens the "en" home page at "1280" pixels wide
+    When the reader hovers over a primary navigation link that is not the current page
+    Then that link changes its text colour and has no underline

@@ -232,3 +232,19 @@ Feature: Browser learning progress
     When the reader opens the course landing page
     Then the start control reads "Review course"
     And the start control links to the first page of the course
+
+  # The course landing status word carries the icon the old status label carries, and the icon changes with the word as
+  # progress changes: a circle for not started, a dashed circle for in progress, a circle with a check for done (P8T-23,
+  # DWT-013).
+  # Behaviour: AYB-115
+  @real-corpus
+  Scenario Outline: The course landing status shows the icon of its state
+    Given <setup>
+    When the reader opens the course landing page
+    Then the course status reads "<word>" and shows the <icon> icon
+
+    Examples:
+      | setup                                                              | word        | icon          |
+      | a reader has no saved progress                                     | Not started | circle        |
+      | a reader has completed the first page of a course in this browser | In progress | dashed circle |
+      | a reader has completed every page of a course in this browser     | Done        | check circle  |

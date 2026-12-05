@@ -477,3 +477,61 @@ Then("the lesson links to its previous lesson and its next lesson", async ({ pag
   await expect(page.locator("[data-lesson-nav] [data-prev]")).toHaveAttribute("href", witness.prev);
   await expect(page.locator("[data-lesson-nav] [data-next]")).toHaveAttribute("href", witness.next);
 });
+
+// P8T-23 (DWT-014): a Mermaid diagram is drawn inside the box its source reserves, no wider than its natural width, and
+// drawing it does not change the block's height. Behaviour: AYB-116. The witness is the gobuster beginner lesson of the
+// real corpus, the page the old app's diagram was measured on.
+const mermaidPage = "/en/learn/legacy/information-security/tools/gobuster/beginner";
+
+Given("the real corpus has a page with a Mermaid diagram", async ({ page }) => {
+  const response = await page.goto(mermaidPage);
+  expect(response?.status(), "the Mermaid witness page").toBe(200);
+  await expect(page.locator(".mermaid").first()).toBeAttached();
+});
+
+When(/^a reader opens that page at "(\d+)" pixels wide$/, async ({ page }, width: string) => {
+  await page.setViewportSize({ width: Number(width), height: 800 });
+  await page.goto(mermaidPage);
+  // The page holds several diagrams; the scenario measures the first, as the Then steps do.
+  await expect(page.locator(".mermaid[data-rendered] > .mermaid-fit > svg").first()).toBeVisible({ timeout: 30000 });
+});
+
+Then("the diagram is drawn inside the box its source reserves", async ({ page }) => {
+  const box = await page.evaluate(() => {
+    const block = document.querySelector<HTMLElement>(".mermaid[data-rendered]");
+    const pre = block?.querySelector("pre");
+    const svg = block?.querySelector(".mermaid-fit > svg");
+    if (!pre || !svg) return null;
+    return { preHeight: pre.getBoundingClientRect().height, svgHeight: svg.getBoundingClientRect().height };
+  });
+  expect(box, "a drawn diagram in its block").not.toBeNull();
+  // The source's content box is its height less its 16 px padding top and bottom; the diagram fills that box.
+  expect(Math.abs((box?.svgHeight ?? Number.NaN) - ((box?.preHeight ?? Number.NaN) - 32))).toBeLessThanOrEqual(1);
+});
+
+Then("the diagram is no wider than its natural width", async ({ page }) => {
+  const size = await page.evaluate(() => {
+    const svg = document.querySelector<SVGSVGElement>(".mermaid[data-rendered] > .mermaid-fit > svg");
+    if (!svg) return null;
+    return { rendered: svg.getBoundingClientRect().width, natural: svg.viewBox.baseVal.width };
+  });
+  expect(size, "a drawn diagram").not.toBeNull();
+  expect((size?.rendered ?? Number.NaN) <= (size?.natural ?? 0) + 1, "diagram width against its natural width").toBe(
+    true,
+  );
+});
+
+Then("the diagram does not change the height of the page", async ({ page }) => {
+  const block = await page.evaluate(() => {
+    const element = document.querySelector<HTMLElement>(".mermaid[data-rendered]");
+    const pre = element?.querySelector("pre");
+    if (!element || !pre) return null;
+    return {
+      block: element.getBoundingClientRect().height,
+      source: pre.getBoundingClientRect().height,
+      visibility: getComputedStyle(pre).visibility,
+    };
+  });
+  expect(block?.visibility, "the drawn diagram's source").toBe("hidden");
+  expect(Math.abs((block?.block ?? Number.NaN) - (block?.source ?? Number.NaN))).toBeLessThanOrEqual(1);
+});

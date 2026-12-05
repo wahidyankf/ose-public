@@ -89,3 +89,48 @@ Then("each landing path card shows its course count as a tinted uppercase badge"
     expect(style.background).not.toBe("rgba(0, 0, 0, 0)");
   }
 });
+
+// P8T-23 (DWT-010, DWT-011): a landing path card takes the accent fill and the medium shadow on hover; an Explore card
+// takes the accent fill with no shadow; each Explore card sets its description directly under its title. Behaviour:
+// AYB-112, AYB-113.
+Then("each landing path card takes the accent fill and the medium shadow on hover", async ({ page }) => {
+  const cards = page.locator("[data-landing-path] a.card");
+  const count = await cards.count();
+  expect(count, "landing path cards").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const card = cards.nth(index);
+    const resting = await card.evaluate((element) => getComputedStyle(element).backgroundColor);
+    await card.hover();
+    await expect.poll(() => card.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(resting);
+    await expect.poll(() => card.evaluate((element) => getComputedStyle(element).boxShadow)).toContain("4px 8px");
+  }
+});
+
+Then("each Explore card takes the accent fill on hover without a shadow", async ({ page }) => {
+  const cards = page.locator("[data-landing-sections] a.card");
+  const count = await cards.count();
+  expect(count, "Explore cards").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const card = cards.nth(index);
+    const resting = await card.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const restingShadow = await card.evaluate((element) => getComputedStyle(element).boxShadow);
+    await card.hover();
+    await expect.poll(() => card.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(resting);
+    expect(await card.evaluate((element) => getComputedStyle(element).boxShadow)).toBe(restingShadow);
+  }
+});
+
+Then("each Explore card sets its description directly under its title", async ({ page }) => {
+  const cards = page.locator("[data-landing-sections] a.card");
+  const count = await cards.count();
+  expect(count, "Explore cards").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const gap = await cards.nth(index).evaluate((element) => {
+      const title = element.querySelector(".card-title")?.getBoundingClientRect();
+      const description = element.querySelector(".card-description")?.getBoundingClientRect();
+      return title && description ? description.top - title.bottom : Number.NaN;
+    });
+    // The old section card stacks its title and description with a 6 px step, whatever the description's line count.
+    expect(Math.abs(gap - 6), `Explore card ${index} title-to-description gap`).toBeLessThanOrEqual(1);
+  }
+});

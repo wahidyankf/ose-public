@@ -8,7 +8,7 @@ import { bodyOf, gotoPage, statusOf } from "../support/http";
 import { storedValue, THEME_KEY } from "../support/storage";
 import { stateFor } from "../support/state";
 import { primaryPage } from "../support/witness";
-import { auditContrast, contrastFailures } from "../support/contrast";
+import { auditContrast, contrastFailures, settleStyles } from "../support/contrast";
 
 const { Given, When, Then } = createBdd();
 
@@ -40,6 +40,36 @@ Then("the header, footer, and primary controls use that language", async ({ page
   await expect(page.locator('[data-shell="footer"]')).toBeVisible();
   await expect(page.locator('nav[aria-label="Primary"]')).toContainText(home);
   await expect(page.locator('nav[aria-label="Primary"]')).toContainText(courses);
+});
+
+// The routes of the page title scenarios (AYB-103, AYB-104). The lesson is the seeded go-basics lesson, so the outline
+// carries @fixture and runs only on the parity fixture.
+const titledPageRoutes: Record<string, string> = {
+  home: "",
+  lesson: "/learn/courses/go-basics/learning/hello-world",
+  calculator: "/tools/cost-of-living-calculator",
+  benchmark: "/tools/ai-benchmark",
+  "tools index": "/tools",
+  browse: "/browse",
+  "learn home": "/learn",
+  catalog: "/learn/courses",
+  paths: "/learn/paths",
+  search: "/search",
+  "not found": "/no-such-page",
+};
+
+When("a reader requests the {string} page in the {string} locale", async ({ page }, name: string, locale: string) => {
+  const route = titledPageRoutes[name];
+  if (route === undefined) {
+    throw new Error(`no route is named for the page "${name}"`);
+  }
+  stateFor(page).locale = locale;
+  await gotoPage(page, `/${locale}${route}`);
+});
+
+// The browser's document title is the page's own title followed by the site name, and the home page is the bare site name.
+Then("the page title is {string}", async ({ page }, title: string) => {
+  await expect(page).toHaveTitle(title);
 });
 
 Given("a reader is on a page with a translation in the other supported locale", async ({ page }) => {
@@ -187,6 +217,9 @@ Then(
   "the text of the page meets 4.5 to 1 and each control boundary meets 3 to 1 in the dark theme",
   async ({ page }) => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    // The held-script step reloads only to commit and releases its script afterwards, so the stylesheet may still be
+    // arriving. Measure only once the page is at rest (the header links would otherwise fade in from the default colour).
+    await settleStyles(page);
     const audit = await auditContrast(page, [
       "button",
       "a",
@@ -313,4 +346,30 @@ Then("the footer is not covered by the tree", async ({ page }) => {
     });
     expect(measured.footerTop, `footer top at ${width}px`).toBeGreaterThanOrEqual(measured.treeBottom);
   }
+});
+
+// P8T-23 (DWT-010): a primary navigation link changes its colour on hover and underlines nothing, as the old header link
+// does. Behaviour: AYB-111.
+const primaryLinkNotCurrent = '[data-shell="header"] nav[aria-label="Primary"] a:not([aria-current="page"])';
+
+When("the reader hovers over a primary navigation link that is not the current page", async ({ page }) => {
+  await page.locator(primaryLinkNotCurrent).filter({ visible: true }).first().hover();
+});
+
+Then("that link changes its text colour and has no underline", async ({ page }) => {
+  const link = page.locator(primaryLinkNotCurrent).filter({ visible: true }).first();
+  await expect(link).toHaveCSS("text-decoration-line", "none");
+  // The hovered colour must be the full foreground token; the resting colour is that token at 80 percent. The colour is
+  // read until the hover transition settles on it.
+  const full = await link.evaluate((element) => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--ayk-fg)";
+    element.after(probe);
+    const colour = getComputedStyle(probe).color;
+    probe.remove();
+    return colour;
+  });
+  await expect
+    .poll(() => link.evaluate((element) => getComputedStyle(element).color), { message: "hovered link colour" })
+    .toBe(full);
 });

@@ -153,3 +153,18 @@ Feature: Course catalog and learning paths
     When a reader opens that course in the Indonesian locale
     Then the reader is shown the localized not-found page
     And the Indonesian sitemap does not list the course
+
+  # The catalog card title sets in the old tight tracking as well as the old size, weight, and leading, so a title wraps
+  # where the old title wraps. "Build Automation and Task Runners" is one line at 1280 and 375 pixels and two lines at 768
+  # pixels in the old app (P8T-23, DWT-012).
+  # Behaviour: AYB-114
+  Scenario Outline: Each catalog course title sets in the old tight tracking at "<width>" pixels wide
+    When a learner opens the course catalog at "<width>" pixels wide
+    Then each catalog course title sets in the old size, weight, leading, and tight tracking
+    And "Build Automation and Task Runners" wraps to <wrap>
+
+    Examples:
+      | width | wrap      |
+      | 1280  | one line  |
+      | 768   | two lines |
+      | 375   | one line  |

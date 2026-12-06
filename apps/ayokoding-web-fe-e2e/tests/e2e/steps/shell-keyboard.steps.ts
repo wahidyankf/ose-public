@@ -161,14 +161,19 @@ Then(
   },
 );
 
-When(
-  "a reader opens the {string} home page at {string} pixels wide",
-  async ({ page }, locale: string, width: string) => {
-    await page.setViewportSize({ width: Number(width), height: 800 });
-    stateFor(page).locale = locale;
-    await gotoPage(page, `/${locale}`);
-  },
-);
+// openLocaleHomeAtWidth loads a locale's home page at a width. playwright-bdd matches a step by its text, so the one When
+// definition also serves the Given form the P8T-23 hover scenario (AYB-111) uses.
+async function openLocaleHomeAtWidth(
+  { page }: { page: import("@playwright/test").Page },
+  locale: string,
+  width: string,
+): Promise<void> {
+  await page.setViewportSize({ width: Number(width), height: 800 });
+  stateFor(page).locale = locale;
+  await gotoPage(page, `/${locale}`);
+}
+
+When("a reader opens the {string} home page at {string} pixels wide", openLocaleHomeAtWidth);
 
 Then("the search button's accessible name is {string}", async ({ page }, name: string) => {
   await expect(page.locator("[data-search-opener]")).toHaveAccessibleName(name);

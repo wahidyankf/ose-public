@@ -1,8 +1,12 @@
 // Keeps keyboard focus inside a tool after htmx replaces its fragment. The swap removes the control that held focus, so focus
 // falls to the body and a second arrow key or the next Tab starts from the top. Before the swap this script records the
 // focused control's identity; after the swap it focuses the control with the same identity in the new fragment, or the
-// fragment's named fallback, and restores the caret or selection of a text input. A swap that a control outside the
-// fragment starts never moves focus, and focus the user has moved elsewhere is left where it is.
+// fragment's named fallback, and restores the caret or selection of a text input. A reader's typed text survives the swap:
+// when the swap brings back a different value for the focused field, the typed value is written back. A number input
+// exposes no selection, so a number input refocused by the swap takes its caret at the end of its value, where a reader keeps
+// typing. All of this runs on htmx:afterSwap, the moment the new markup is in place, so a key pressed after the swap lands in
+// the restored control and is never overwritten by a later write-back. A swap that a control outside the fragment starts
+// never moves focus, and focus the user has moved elsewhere is left where it is.
 
 const selectableTextTypes = new Set(["text", "search", "url", "tel", "password"]);
 
@@ -10,6 +14,7 @@ type Pending = {
   selector: string;
   fallback: string | null;
   scope: string | null;
+  value: string | null;
   start: number | null;
   end: number | null;
 };
@@ -39,6 +44,14 @@ export function focusSelector(el: HTMLElement): string | null {
   return `${el.tagName.toLowerCase()}[name="${escapeAttr(name)}"]`;
 }
 
+// placeCaretAtEnd moves the caret of a number input to the end of its value. Writing the value again is the only way to place
+// that caret, since a number input has no selection to set and focus() leaves the caret at the start.
+function placeCaretAtEnd(el: HTMLInputElement): void {
+  const value = el.value;
+  el.value = "";
+  el.value = value;
+}
+
 // initSwapFocus wires the focus restoration into the document and returns a function that removes its listeners.
 export function initSwapFocus(doc: Document): () => void {
   let pending: Pending | null = null;
@@ -57,18 +70,20 @@ export function initSwapFocus(doc: Document): () => void {
       return;
     }
     const textual = active instanceof HTMLInputElement && selectableTextTypes.has(active.type);
+    const typed = active instanceof HTMLInputElement && (textual || active.type === "number");
     pending = {
       selector,
       fallback: active.getAttribute("data-focus-fallback"),
       scope: target.getAttribute("data-fragment"),
+      value: typed ? (active as HTMLInputElement).value : null,
       start: textual ? (active as HTMLInputElement).selectionStart : null,
       end: textual ? (active as HTMLInputElement).selectionEnd : null,
     };
   }
 
-  // onAfterSettle restores focus once the new fragment is in place. Focus that sits elsewhere is only restored when htmx has
-  // already focused the same control, so the caret can still be restored.
-  function onAfterSettle(): void {
+  // onAfterSwap restores focus as soon as the new fragment is in place. Focus that sits elsewhere is only restored when htmx
+  // has already focused the same control, so the caret can still be restored.
+  function onAfterSwap(): void {
     const record = pending;
     pending = null;
     if (record === null) {
@@ -92,7 +107,12 @@ export function initSwapFocus(doc: Document): () => void {
     } else if (current !== next) {
       return;
     }
-    if (record.start !== null && record.end !== null && next instanceof HTMLInputElement) {
+    if (record.value !== null && next instanceof HTMLInputElement && next.value !== record.value) {
+      next.value = record.value;
+    }
+    if (next instanceof HTMLInputElement && next.type === "number") {
+      placeCaretAtEnd(next);
+    } else if (record.start !== null && record.end !== null && next instanceof HTMLInputElement) {
       next.setSelectionRange(record.start, record.end);
     }
   }
@@ -103,13 +123,13 @@ export function initSwapFocus(doc: Document): () => void {
   }
 
   doc.addEventListener("htmx:beforeSwap", onBeforeSwap);
-  doc.addEventListener("htmx:afterSettle", onAfterSettle);
+  doc.addEventListener("htmx:afterSwap", onAfterSwap);
   doc.addEventListener("htmx:responseError", onSwapFailed);
   doc.addEventListener("htmx:sendError", onSwapFailed);
   doc.addEventListener("htmx:swapError", onSwapFailed);
   return () => {
     doc.removeEventListener("htmx:beforeSwap", onBeforeSwap);
-    doc.removeEventListener("htmx:afterSettle", onAfterSettle);
+    doc.removeEventListener("htmx:afterSwap", onAfterSwap);
     doc.removeEventListener("htmx:responseError", onSwapFailed);
     doc.removeEventListener("htmx:sendError", onSwapFailed);
     doc.removeEventListener("htmx:swapError", onSwapFailed);

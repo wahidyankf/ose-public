@@ -16,6 +16,8 @@ func registerRoutesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Step(`^the redirect does not depend on the old page still existing$`, world.StepRedirectDoesDependOldPageStillExisting)
 	ctx.When(`^a reader opens a nested published lesson$`, world.StepReaderOpensNestedPublishedLesson)
 	ctx.Then(`^the sidebar expands its ancestors and identifies the active page$`, world.StepSidebarExpandsAncestorsIdentifiesActivePage)
+	ctx.Then(`^every sidebar link shows its full label as its tooltip$`, world.StepEverySidebarLinkShowsFullLabelAsTooltip)
+	ctx.Then(`^the accessible name of each sidebar link is its label alone$`, world.StepSidebarLinkAccessibleNameIsLabelAlone)
 	ctx.Step(`^the breadcrumbs link to its current section and course ancestors$`, world.StepBreadcrumbsLinkCurrentSectionCourseAncestors)
 	ctx.Step(`^every link stays within the selected locale$`, world.StepEveryLinkStaysWithinSelectedLocale)
 	ctx.Given(`^a reader opened a lesson through a valid learning path$`, world.StepReaderOpenedLessonThroughValidLearningPath)

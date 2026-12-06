@@ -22,3 +22,22 @@ Feature: Locale landing page
     Given the corpus has sections and the manifests define paths
     When a reader requests a locale landing page
     Then each landing path card shows its course count as a tinted uppercase badge
+
+  # Each Explore card sets its description directly under its title, from the top of the card, as the old section card
+  # does. A one-line description therefore sits level with a two-line one (P8T-23, DWT-011).
+  # Behaviour: AYB-113
+  @real-corpus
+  Scenario: Each Explore card sets its description directly under its title
+    Given the corpus has sections and the manifests define paths
+    When a reader requests a locale landing page
+    Then each Explore card sets its description directly under its title
+
+  # A landing path card takes the accent fill and the medium shadow on hover, and an Explore card takes the accent fill on
+  # hover with no shadow, as the old cards do (P8T-23, DWT-010).
+  # Behaviour: AYB-112
+  @real-corpus
+  Scenario: The landing cards take the accent fill on hover, and a path card also takes the medium shadow
+    Given the corpus has sections and the manifests define paths
+    When a reader requests a locale landing page
+    Then each landing path card takes the accent fill and the medium shadow on hover
+    And each Explore card takes the accent fill on hover without a shadow

@@ -363,3 +363,413 @@ Gates after the fixes (each command once, foreground, HIPPO; logs in the scratch
   ayokoding-web:test:e2e exit 0 (godog e2e adapter ok).
   Design-parity single-class run (locale menu open, calculator filters, search dialog empty; baseline; tolerance 1): 36 passed.
   Prettier check on the changed non-Go files exit 0 (the .feature files have no Prettier parser).
+
+
+############################################################################
+# Batch 2 (unit ayokoding-web-p8-testers-2, 2026-12-06): RED and GREEN per task
+# Order: A (P8T-19, P8T-24, S-02), B and C (P8T-20, P8T-21, P8T-22), D (P8T-23), E (CSS reader repair)
+############################################################################
+
+RED/GREEN NOTES - unit ayokoding-web-p8-testers-2, batch A
+Worktree: <worktree> (apps/ayokoding-web). Compute: every run through HIPPO (ephemeral, heavy), one job at a time.
+
+=====================================================================
+TASK P8T-19 (EWT-13, UWT-013): page titles = "<page title> | AyoKoding", home = "AyoKoding" (D51)
+=====================================================================
+
+Gherkin (first): specs/apps/ayokoding/web/behaviours/shell/bilingual-shell.feature
+  AYB-103 Scenario Outline (@fixture, 22 rows: home, lesson, calculator, benchmark, tools index, browse,
+          learn home, catalog, paths (en), search, not found; each in en/id where localized)
+  AYB-104 Scenario: The Indonesian not-found page has an Indonesian page title
+
+RED (unit, internal/web/page_title_test.go, written before the fix):
+  $ go test ./internal/web -run TestPageTitle -count=1
+  --- FAIL: TestPageTitleEndsWithSiteName (0.01s)
+      page_title_test.go:44: GET /en/learn/courses/go-basics/learning/hello-world misses "<title>Hello World | AyoKoding</title>"
+  FAIL  .../internal/web  0.342s
+  (The loop stops at the first miss; the lesson row was the first title that was bare.
+   TestServerErrorPageTitleEndsWithSiteName was written in the same file but its own RED run was not captured;
+   it asserts the 500 title with the suffix, and the 500 fallback const was changed in the same fix.)
+
+RED (bdd layer): the first attempt to register the step failed at build time, not on the scenario:
+  tests/internal/glue/steps_routes.go:185: method World.StepReaderOpensPageInLocale already declared
+  Cause: the same step text already existed for the learn-entry pages (AYB-015/019). Fixed by renaming the new
+  step to a distinct phrase: "a reader requests the {string} page in the {string} locale".
+
+GREEN fix:
+  internal/web/server.go: documentTitle() + siteName const; baseShell applies documentTitle (one place).
+    handleLearnHome passes its localized title (was the English "Learn" literal).
+    handleCatalog: localisedLabel("Courses","Kursus"); handlePathsHub passes its h1 title;
+    handleSearch: localisedLabel("Search","Cari"); calculator uses page.Title (was "Cost Calculator");
+    notFound: localisedLabel("Not Found","Tidak ditemukan") (was "Not found");
+    serverUnavailableHTML fallback <title> = "Something went wrong | AyoKoding".
+  Shell title only feeds <title> (layout.html line 14). No og:title exists in the layout; none added.
+  $ go test ./internal/web -run TestPageTitle -count=1 -v
+  --- PASS: TestPageTitleEndsWithSiteName
+  ok  .../internal/web  0.589s  EXIT=0
+  $ go test ./tests/bdd -count=1          -> ok  (EXIT=0), strict unit corpus, includes AYB-103/104
+
+Bindings: tests/bdd/reg_shell_test.go, tests/bdd-integration/reg_shell_test.go (When/Then),
+  tests/internal/glue/steps_page_title.go (route map + title check),
+  apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts (toHaveTitle, route map),
+  AYB-103 tagged @fixture for the Playwright fixture config (lesson title is the seeded one).
+  be-e2e: not applicable (bilingual-shell.feature is not in the be-e2e HTTP-only feature list).
+Existing tests asserting bare titles: none found (grep of unit, bdd, bdd-integration, fe-e2e, be-e2e).
+
+=====================================================================
+TASK P8T-24: cost table and city-detail links keep the shared inputs (old merge)
+=====================================================================
+
+Old-app evidence (read-only): core/url-state.ts applyCountryChange (region follows the country, the city
+clears unless it is in that country, every other field spread through) and applyCityChange (country and
+region follow the city, everything else kept); back link = parentScopeParams (region + country only).
+NOTE: the old back link drops household, school type, and area. The task says the new back link must keep
+the shared inputs, so this port keeps them (the task text overrides parity here). Flagged in the report.
+Drill links: country -> ApplyCountryChange, city -> ApplyCityChange, tab forced to cost, EncodeState
+canonical, via pageHref (the same helper as the tab links).
+
+Gherkin (first): specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature
+  AYB-105 Scenario: The city and country links of the cost table keep the shared inputs, and the back link keeps them too
+
+RED (calculator package, internal/tools/calculator/drill_links_test.go; struct fields added as empty
+scaffold first so the failures are behavioural):
+  $ go test ./internal/tools/calculator -run "CountryLink|SavingsRowCity|BackLinkToAll" -count=1
+  --- FAIL: TestCostRowCountryLinkKeepsTheSharedInputs (0.00s)
+      drill_links_test.go:22: country link = "", want "/en/tools/cost-of-living-calculator?region=asean&country=id&adults=2&schoolkids=1&schooltype=private&area=rural"
+  --- FAIL: TestSavingsRowCityLinkKeepsTheSavingsInputs (0.00s)
+      drill_links_test.go:40: savings city link = "", want "/en/tools/cost-of-living-calculator?region=asean&country=id&city=jakarta&adults=2&schoolkids=1&schooltype=private&area=rural&gross=3000"
+  --- FAIL: TestBackLinkToAllCitiesKeepsTheSharedInputs (0.00s)
+      drill_links_test.go:57: back link = "?country=id&region=asean&tab=cost", want "/en/tools/cost-of-living-calculator?region=asean&country=id&adults=2&schoolkids=1&schooltype=private&area=rural"
+
+RED (rendered page, internal/web/calculator_tabs_test.go TestCalculatorDrillLinksKeepTheSharedInputs):
+  Run with the drill-link templates temporarily restored to the old bare hrefs (backup copies kept, restored after):
+  $ go test ./internal/web -run TestCalculatorDrillLinks -count=1
+  --- FAIL: TestCalculatorDrillLinksKeepTheSharedInputs (0.01s)
+      calculator_tabs_test.go:54: cost table must render the drill link href="/en/tools/cost-of-living-calculator?region=asean&amp;country=id&amp;adults=2&amp;schoolkids=1&amp;schooltype=private&amp;area=rural"
+
+GREEN fix:
+  internal/tools/calculator/drill.go (new): pageHref, countryHref, cityHref, linkCostRows, linkSavingsRows.
+  internal/tools/calculator/page.go: tabHref now delegates to pageHref (same output).
+  internal/tools/calculator/city_detail.go: backHref(state, locale) = shared state with city cleared, cost tab.
+  internal/tools/calculator/fragment.go: linkCostRows / linkSavingsRows after the tables are built.
+  internal/tools/calculator/cost_table.go, savings_table.go: CountryHref / CityHref fields (gofmt applied).
+  internal/web/templates/calculator-cost.html, calculator-savings.html: href="{{.CountryHref}}" / "{{.CityHref}}".
+  Existing test updated: city_detail_internal_test.go TestBackHrefWithoutAScopeIsTheBareCostTab now expects
+  backHref(DefaultState(), "en") == "/en/tools/cost-of-living-calculator" (was "?tab=cost" with an empty state,
+  which the new canonical encoder correctly rejects as non-default).
+
+  $ go test ./internal/tools/calculator ./internal/web -run "CountryLink|SavingsRowCity|BackLinkToAll|BackHref|CityDetail|CalculatorDrill|CalculatorTab|Calculator" -count=1
+  ok  .../internal/tools/calculator  0.915s
+  ok  .../internal/web  1.224s          EXIT=0
+
+Bindings: tests/internal/glue/steps_calc_drill.go (new steps), registered in tests/bdd/reg_tools_test.go and
+  tests/bdd-integration/reg_tools_test.go; apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts (new steps).
+  bdd unit: go test ./tests/bdd -count=1 -> ok (EXIT=0). bdd-integration: go vet ./tests/bdd-integration -> clean.
+  be-e2e: not applicable (calculator feature not in the be-e2e HTTP-only list).
+
+=====================================================================
+TASK S-02 (EWT-19): sidebar links carry the full label as their title; no layout/CSS change
+=====================================================================
+
+Old evidence: apps/ayokoding-www/src/features/navigation/shell/sidebar-tree.tsx line 110 title={node.title}.
+The old tree has no title on category rows (grep of the navigation feature: one title attribute only), so the
+new category <summary> rows are NOT changed.
+
+Gherkin (first): specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature
+  AYB-106 Scenario: Each sidebar link shows its full label as a tooltip and keeps the label as its accessible name
+
+RED (unit, internal/web/sidebar_tooltip_test.go, written before the fix):
+  $ go test ./internal/web -run TestSidebarLinksCarryTheirFullLabelAsTooltip -count=1
+  --- FAIL: TestSidebarLinksCarryTheirFullLabelAsTooltip (0.01s)
+      sidebar_tooltip_test.go:36: sidebar link "Learn" must carry its full label as its title: "href=\"/en/learn\""
+  FAIL  .../internal/web  0.393s
+
+GREEN fix: internal/web/templates/layout.html "sidebar-link" template adds title="{{.Title}}" to both
+  branches (the current and the other link). No CSS or layout change.
+  $ go test ./internal/web -count=1      -> ok  (EXIT=0), full package
+  $ go test ./tests/bdd -count=1         -> ok  (EXIT=0)
+
+Bindings: tests/internal/glue/steps_sidebar_labels.go (new steps), registered in tests/bdd/reg_routes_test.go and
+  tests/bdd-integration/reg_routes_test.go; apps/ayokoding-web-fe-e2e/tests/e2e/steps/routes.steps.ts (new steps:
+  toHaveAttribute title, toHaveAccessibleName). be-e2e: not applicable (routes-and-navigation.feature is not in the
+  be-e2e HTTP-only list).
+Shared template: the phone drawer's links (mobile-nav-items) use the same "sidebar-link" template, so they gain
+  the same tooltip. Flagged in the report.
+
+=====================================================================
+FRONT-END CHECKS (apps/ayokoding-web-fe-e2e)
+=====================================================================
+  npx tsc --noEmit                                  -> clean (EXIT=0)
+  npx oxlint .                                      -> exit 0; 2 pre-existing warnings in files this unit does not touch
+  npx bddgen --config=playwright.fixture.config.ts  -> EXIT=0
+  npx bddgen --config=playwright.real-corpus.config.ts -> EXIT=0
+  Playwright runs: not run (slow/browser; the coordinator runs fe-e2e). See the report for the focused-run status.
+
+=====================================================================
+GATE: ayokoding-web:test:quick (run once, through HIPPO, after all three tasks)
+=====================================================================
+  npm exec nx -- run ayokoding-web:test:quick --skip-nx-cache   -> HIPPO_EXIT=0
+  unit coverage total 99.9% (minimum 99%)
+  tests/bdd (unit corpus, strict) ok; test:unit:browser 313 vitest tests passed; test:behaviour:coverage exit 0
+  log: <scratchpad>/b2/test-quick.log (full output of the run)
+
+=====================================================================
+FOCUSED FE-E2E (cheap, chromium only; slow suites not run)
+=====================================================================
+  fixture config, project bdd-fixture-chromium, -g "page title names|Indonesian not-found page|sidebar link shows
+    its full label|city and country links of the cost table" -> 21 passed (the AYB-103 outline @fixture rows)
+  real-corpus config, project bdd-chromium, -g "Indonesian not-found page|sidebar link shows its full label|city and
+    country links of the cost table" -> 3 passed (AYB-104, AYB-106, AYB-105)
+  Other browsers and the rest of the fe-e2e and be-e2e suites: not run (coordinator).
+  Integration suite (tests/bdd-integration, AYB-103..106 bindings compile): vet clean; not run (coordinator).
+
+
+RED/GREEN notes: ayokoding-web-p8-testers-2, tasks P8T-20, P8T-21, P8T-22
+Worktree: <worktree> (branch ayokoding-web-p8-testers-2). Nothing staged or committed.
+
+== P8T-21 (AYB-109): large salaries shown in full ==
+
+Scenario: specs/apps/ayokoding/web/behaviours/tools/cost-of-living-calculator.feature "A very large gross salary is shown in full as digits"
+
+RED (Go, apps/ayokoding-web/internal/tools/calculator, fx_test.go):
+  --- FAIL: TestFmtNumWritesEveryFiniteNumberInFullDigits
+      fx_test.go:44: FmtNum(1e+20) = "9,223,372,036,854,775,807", want "100,000,000,000,000,000,000"
+      fx_test.go:44: FmtNum(1.2e+21) = "9,223,372,036,854,775,807", want "1,200,000,000,000,000,000,000"
+      fx_test.go:44: FmtNum(-1e+20) = "-9,223,372,036,854,775,807", want "-100,000,000,000,000,000,000"
+  --- FAIL: TestFmtNumWritesTheLargestFiniteNumberWithoutSaturating
+      fx_test.go:55: FmtNum(MaxFloat64) = "9,223,372,036,854,775,807", want 309 digits starting 17976931348623157
+  --- FAIL: TestFmtNumNeverPrintsANonFiniteAsANumber
+      fx_test.go:63: FmtNum(NaN) = "0", want NaN
+  --- FAIL: TestCalculatorEncodeKeepsALargeSalaryAsDigits
+      fx_test.go:80: EncodeState = "tab=savings&gross=9223372036854775807", want the digits gross=100000000000000000000
+RED (Go, internal/web, calculator_gross_test.go):
+  --- FAIL: TestCalculatorShowsAVeryLargeSalaryInFullDigits
+  GREEN: FmtNum guards NaN/Inf and formats with strconv 'f', -1; formatDigits(int64) replaced by groupDigits(string);
+  formatNumber (urlstate.go) and the canonical encoder no longer convert to int64, and integers below 1e21 use 'f'.
+  Browser: "A very large gross salary is shown in full as digits" passes (chromium).
+
+== P8T-20 (AYB-107, AYB-108): salary field empty at zero, commit after pause, keep focus and typed value ==
+
+Scenarios: cost-of-living-calculator.feature AYB-107 "The gross salary input starts empty when no salary is entered";
+AYB-108 "The savings figures follow the gross salary after a pause without leaving the field" and
+"A digit typed after the results refresh is added to the end of the gross salary".
+
+RED (Go, fragment_template_test.go / calculator_gross_test.go):
+  --- FAIL: TestGrossSalaryInputStartsEmptyWhenNoSalaryIsEntered
+  --- FAIL: TestGrossSalaryInputShowsThePlainDigitsOfAStoredSalary
+  --- FAIL: TestGrossSalaryFormCommitsAfterAPauseWithoutLeavingTheField
+  --- FAIL: TestMyGrossInputStartsEmptyWhenNoSalaryIsEntered
+  --- FAIL: TestCalculatorSavingsInputStartsEmptyWithoutASalary
+RED (vitest, swap-focus.dom.test.ts, number and text values kept across the swap):
+  AssertionError: expected '4' to be '45' // Object.is equality
+  AssertionError: expected '45' to be '4500' // Object.is equality
+RED (fe-e2e, bdd-chromium, the digit typed after the refresh):
+  ✘ A digit typed after the results refresh is added to the end of the gross salary
+    Expected: "45000"
+    Received: "4500"
+GREEN:
+  - Empty-when-zero for gross and my-gross (old app parity; target raw string field left alone).
+  - htmx trigger input[target.name=='gross'] delay:300ms added; calculator-request.ts drops an identical repeat request.
+  - swap-focus.ts restores focus, the typed value, and the caret on htmx:afterSwap (was afterSettle).
+    Root cause of the lost digit: a value written back at afterSettle overwrote a digit typed in the settle window
+    (the caret sat at the start after the swap, so the digit landed in front and the write-back erased it).
+    Before the fix the digit scenario failed 3 of 10 repeats; after the fix it passed 10 of 10.
+  - Regression unit test added: "does not write an older number back over a digit typed after the swap, when htmx settles".
+  - The pinned trigger regex in calculator_trigger_test.go was updated to the new trigger string. It failed once the
+    trigger changed (--- FAIL: TestCalculatorGeographyControlsSendOwnTrigger) and was then re-pinned; this is a pin, not new behaviour.
+
+== P8T-22 (AYB-110): Enter in the search dialog opens the first result ==
+
+Scenarios: search.feature "Enter in the search input opens the first result when the results are for the typed query" and
+"Enter in the search input searches again when the results are not for the typed query".
+
+RED (godog, tests/bdd):
+  --- FAIL: TestContract (3.09s)
+  FAIL	.../apps/ayokoding-web/tests/bdd	3.433s
+  (The per-step failure text was not re-captured in the transcript extract. The glue messages are
+  "focus = %q, want search-input in an open dialog" and "focus = %q, want the first result link".)
+RED (fe-e2e): the Enter scenarios were not run to a captured RED line in this notes file.
+GREEN: search-dialog.ts exports enterTarget(results, typed); Enter opens the first result only when the results answer
+  the typed query, otherwise the form's default submit runs. ArrowDown/ArrowUp and Escape unchanged.
+  search-dialog.dom.test.ts "enterTarget" and "Enter in the search input" tests pass.
+
+== Finish checklist ==
+
+1. npm exec nx -- run ayokoding-web:test:quick --skip-nx-cache (HIPPO, heavy): EXIT=0.
+   Go unit coverage total 99.9% (minimum 99%). Vitest All files: 99.8 stmts, 99.26 branch, 99.55 funcs, 100 lines.
+   Vitest: 11 files, 348 tests passed. search-dialog.ts and swap-focus.ts at 100%.
+2. ./rhino behaviour coverage validate: EXIT=0 ("checked 931 scenarios, no findings").
+3. Focused fe-e2e, bdd-chromium, playwright.real-corpus.config.ts, grep over the salary, Enter, arrow, held-result,
+   Tab, and search scenarios: 25 passed, 0 failed. The digit scenario also passed 10 of 10 repeats.
+4. Temporary probe files (zz-caret-probe.spec.ts, playwright.zz-probe.config.ts) deleted.
+
+== Left undone or limited ==
+- mygross live debounce from the old app not added (only gross was in scope).
+- Number inputs cannot hold a mid-string caret; after a swap the caret goes to the end of the value.
+- The blur-within-pause duplicate case is covered only by the calculator-request unit tests.
+
+
+P8T-23 (DWT-010 to DWT-014) RED/GREEN notes, apps/ayokoding-web. Worktree written as <worktree>.
+Scope: AYB-111 (header hover), AYB-112 (landing and Explore hover), AYB-113 (Explore alignment), AYB-114 (catalog title
+typography), AYB-115 (course status icon), AYB-116 (Mermaid box). Uncommitted; nothing staged.
+
+=== OLD-APP MEASUREMENTS (apps/ayokoding-www under next dev, read-only; source: old-measure.json) ===
+- Header link resting colour: oklab(0.18 ... / 0.8) (80% foreground). Hovered: lab(5.26078 1.68304 3.85763), no underline.
+- Hero landing card hover: background lab(93.8639 11.7722 7.83559) (accent); box-shadow adds
+  rgba(27,21,12,0.08) 0 4px 8px -2px and rgba(27,21,12,0.06) 0 2px 4px -2px (shadow-md). Resting shadow: none.
+- Catalog course title: 16px, weight 600, line-height 16px, letter-spacing -0.4px (-0.025em).
+  "Build Automation and Task Runners" wraps: 1 line at 1280, 2 lines at 768, 1 line at 375.
+- Gobuster beginner page, 1280 px: Mermaid source pre ~841.09 px tall; drawn svg ~499 x 809 px; container = pre height.
+
+=== AYB-111 header hover (DWT-010) ===
+RED (go test ./internal/web -run TestPrimaryNavLinkHoverChangesColourWithoutUnderline):
+  header_hover_css_test.go:39: the primary navigation links have no hover rule of their own
+GREEN: site.css gains `[data-shell="header"] nav[aria-label="Primary"] a:hover { color: var(--ayk-fg); }`; the resting
+  link keeps its 80% colour; the current-page underline is kept on a[aria-current="page"].
+RED (godog tests/bdd): 289 scenarios, 288 passed, 1 undefined:
+  Given a reader opens the "en" home page at "1280" pixels wide  (only a When binding existed; godog is keyword-strict)
+GREEN: added ctx.Given binding in tests/bdd and tests/bdd-integration reg_shell_test.go (same glue function).
+RED (playwright-bdd bddgen): "Multiple definitions matched" when the step was bound as both Given and When in
+  shell-keyboard.steps.ts (playwright-bdd is keyword-insensitive). GREEN: one When binding kept.
+RED (fe-e2e focused, first run): hover target "Learn" does not exist (header has Home and Courses).
+GREEN: test and BDD step target the non-current "Courses" link; colour is polled until the transition settles on the
+  full foreground token (computed from a var(--ayk-fg) probe).
+
+=== AYB-112 landing and Explore hover (DWT-010) ===
+RED (go test -run TestLandingPathCardsTakeTheAccentFillAndMediumShadowOnHover):
+  landing_card_hover_css_test.go:14: a landing path card does not take the accent fill on hover (rule "")
+RED (go test -run TestEntryCardsTakeTheAccentFillOnHoverWithoutAShadow):
+  landing_card_hover_css_test.go:26: an Explore card does not take the accent fill on hover (rule "")
+GREEN: `.landing-path-grid .card:hover` (accent fill + old shadow-md); `.entry-cards .card:hover` (accent fill, no shadow).
+RED (fe-e2e focused, first run): "hovered landing card fill: 255, 254, 254 against 255, 229, 223" (read mid-transition).
+GREEN: spec and BDD step poll until the fill settles (settlesToColour); fill then matches the old accent within 1 step.
+
+=== AYB-113 Explore alignment (DWT-011) ===
+RED (go test -run TestEntryCardsTopAlignTheirContent):
+  explore_alignment_css_test.go:15: the Explore cards stretch their rows, which moves a one-line description down (rule "\n  gap: 0.375rem;\n")
+GREEN: `.entry-cards .card { align-content: start; }`. Old measure: description top = title bottom + 6 px in both cards.
+
+=== AYB-114 catalog title typography (DWT-012) ===
+RED (go test -run TestCatalogCourseTitleSetsInTheOldTypography):
+  catalog_title_css_test.go:18: the catalog course card title misses "letter-spacing: -0.025em" (rule "\n  margin: 0;\n  font-size: 1rem;\n  font-weight: 600;\n  line-height: 1;\n"); the old CardTitle sets it
+GREEN: `.course-card-title { letter-spacing: -0.025em; }`. Computed style check and 1280/768/375 wrap verified in chromium
+  (see GREEN below).
+
+=== AYB-115 course status icon (DWT-013) ===
+RED (go test -run TestCourseStatusCarriesTheIconOfEachState):
+  course_status_icon_test.go:17: the course status has no "not-started" icon
+RED (vitest, assets/js/progress.dom.test.ts, new test "shows the icon of a course's state beside its status word, and hides the other two icons"):
+  AssertionError: expected 'not-started' to be 'in-progress' (1 failed | 53 skipped)
+GREEN (go): ok; GREEN (vitest): 54 passed.
+GREEN: course.html renders three svg icons (not-started, in-progress, done) beside the status word; progress.ts
+  renderCourseStatusIcon sets section data-course-state and shows only the icon of the state; CSS colours the in-progress
+  and done states.
+RED (godog tests/bdd-integration, first run): 14 scenarios (11 passed, 3 undefined): the three
+  "the course status reads ... and shows the ... icon" steps. GREEN: Then bound in reg_progress_test.go.
+RED (rhino behaviour coverage validate, via test:quick): B02, scenario "The course landing status shows the icon of its state"
+  has no integration reference. GREEN: @scenario marker added in bdd-integration reg_progress_test.go. Validator: no findings.
+
+=== AYB-116 Mermaid box (DWT-014) ===
+RED (go test -run TestMermaidDiagramIsFittedIntoTheBoxItsSourceReserves):
+  mermaid_fit_css_test.go:26: the stylesheet has no .mermaid rule
+RED (go test -run TestMermaidRendererWrapsTheDiagramAndKeepsItsSource):
+  mermaid_fit_css_test.go:44: the page's renderer does not wrap the diagram in a mermaid-fit box
+GREEN: layout.html renderDiagrams wraps the svg in div.mermaid-fit and sets data-rendered; site.css adds .mermaid
+  (position relative), pre margin 1rem 0, hidden source pre, fit box at inset 1rem, svg height 100% width auto max-width 100%.
+RED (fe-e2e focused, first run): Mermaid When step strict-mode violation: the gobuster page has four diagrams and the
+  wait resolved 4 elements. GREEN: wait takes .first(), as the Then steps do; scenario passes (bdd-chromium).
+
+=== AYB-111 to AYB-116 bindings, final ===
+- tests/internal/glue/steps_p8t23_design.go (new): step functions for all new steps (AYB-111 to AYB-116).
+- Registrations: tests/bdd and tests/bdd-integration reg_shell, reg_entry_pages, reg_courses, reg_content; progress in both suites.
+- Playwright: shell.steps.ts, shell-keyboard.steps.ts (Given/When text), entry-pages.steps.ts, courses.steps.ts,
+  progress.steps.ts, content.steps.ts; computed-style block in design-fidelity.spec.ts (describe "P8T-23 design fidelity").
+- Limits (stated): the Go Given for the Mermaid page only checks the vendored renderer is served; the diagram witness
+  and drawn-box measurements run in the browser layer. The Go wrap step checks the wrap name only; the wrap is measured in the browser.
+
+=== GREEN RUNS (final) ===
+- go vet ./tests/... ./internal/web/...                              exit 0
+- go test ./tests/bdd (through HIPPO)                                 exit 0
+- go test ./tests/bdd-integration (through HIPPO)                     ok (120.3 s)
+- npx tsc --noEmit (apps/ayokoding-web-fe-e2e)                        exit 0
+- npx bddgen --config=playwright.real-corpus.config.ts                exit 0
+- nx run ayokoding-web:build:assets --skip-nx-cache                   exit 0
+- nx run ayokoding-web:build --skip-nx-cache                          exit 0
+- Focused chromium, bdd-chromium: 10 scenarios passed (shell nav hover; Explore description; landing and Explore hover;
+  catalog title at 1280/768/375 (3); course status icon (3); Mermaid box)
+- Focused chromium, specs-chromium: 4 passed (P8T-23 design fidelity describe)
+- nx run ayokoding-web:test:quick --skip-nx-cache                     exit 0
+    unit coverage total 99.9% (minimum 99%); vitest 349 passed; behaviour coverage 937 scenarios, no findings
+- ./rhino behaviour coverage validate                                 exit 0 (937 scenarios, no findings)
+- gofmt -l internal tests                                             clean
+
+=== DISCREPANCIES AND OPEN ITEMS ===
+- DWT-010 fill claim: the old Explore cards already take the accent fill; the new Explore fill already matched. The real gap
+  was the old hero path cards also adding shadow-md on hover; implemented only on landing path cards.
+- Learn-home icon premise: learn.html has no svg or circle icon markup (only path.html phase lines do). Icon implemented on
+  the course landing (course.html), as AYB-115 specifies. The learn-home premise is not addressed here.
+- Scenario placement: scenarios sit per surface (shell, navigation, courses, learning-progress, content), not in one file.
+[next dev-server upgrade notice removed]
+- Paths not touched by this task, reported only: .serena/project.yml (modified, 191 lines); plans/in-progress/ayokoding-app-web/
+  tech-docs/005-decisions-and-file-impact.md (modified, +45); untracked apps/ayokoding-www/AGENTS.md, apps/organiclever-app-web/,
+  apps/organiclever-be-e2e/, apps/ose-be-e2e/. Not reverted.
+
+
+Unit E: whitespace-tolerant CSS declaration matching (ayokoding-web, worktree <worktree>)
+
+RED 1 (godog, go -C apps/ayokoding-web test ./tests/bdd -count=1, exit=1; full output in <scratch>/red-E-bdd.txt)
+  step assertion failed: a landing path card does not take the medium shadow on hover: "\n  background: var(--ayk-accent);\n  box-shadow:\n    0 4px 8px -2px oklch(20% 0.02 75 / 0.08),\n    0 2px 4px -2px oklch(20% 0.02 75 / 0.06);\n"
+  289 scenarios (288 passed, 1 failed); 1254 steps (1252 passed, 1 failed, 1 skipped); --- FAIL: TestContract
+
+RED 2 (unit, go -C apps/ayokoding-web test ./internal/web -run 'TestLandingPath|TestEntryCards|...' -v, exit=1; output in <scratch>/red-E-units.txt)
+  landing_card_hover_css_test.go:17: a landing path card does not take the medium shadow on hover, as the old card does (rule "...box-shadow:\n    0 4px ...")
+  --- FAIL: TestLandingPathCardsTakeTheAccentFillAndMediumShadowOnHover
+
+Behaviour unchanged: the scenario at specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature:39 already exists; no new AYB number.
+
+RED 3 (new regression test TestDeclarationReadersIgnoreLineWraps, internal/web/header_hover_css_test.go): build failed, undefined: hasDeclaration (red-E-units2 file in same dir).
+
+GREEN (after the change)
+- go -C apps/ayokoding-web test ./tests/bdd -count=1 : exit=0, "ok" (red-E-bdd.txt is RED, green-E-bdd.txt is GREEN)
+- go -C apps/ayokoding-web test ./internal/web -count=1 : exit=0, "ok" (green-E-web-full.txt)
+- focused -v run of the CSS readers and the regression test : exit=0 (green-E-units-focused.txt)
+- gofmt -l internal/web tests/internal/glue : empty output, exit=0 (gofmt-E.txt)
+- node_modules/.bin/prettier --check apps/ayokoding-web/internal/web/assets/css/site.css : "All matched files use Prettier code style!", exit=0 (prettier-E.txt). site.css values unchanged.
+- prettier cannot parse .go files ("No parser could be inferred"), so the Go files are checked with gofmt instead.
+
+- npm exec nx -- run ayokoding-web:test:quick --skip-nx-cache (through HIPPO, Node 24 first on PATH) : exit=0, "Successfully ran target test:quick" (quick-E.txt). unit coverage total 99.9% (minimum 99%); tests/bdd ok; behaviour coverage: 937 scenarios, no findings.
+
+Not changed (same fragile raw-text class, outside the named files; left for the coordinator):
+- internal/web/course_header_parity_test.go cssBlock ("\n"+selector+" {" index match), used by bench_table_parity_test.go
+- internal/web/bench_table_parity_test.go:145 (literal multi-line @media block)
+- internal/web/paths_hub_parity_test.go:95-96 (literal newline-indented rule text)
+- internal/web/shell_test.go:187-325 (index matches on "\ndiv[data-search-card] {" style prefixes)
+- tests/internal/glue/steps_calc_fix.go calcDraws / clear-region step (raw declaration text)
+Files changed (uncommitted): internal/web/{catalog_title,clear_region,course_status_icon,explore_alignment,header_hover,landing_card_hover,mermaid_fit}_*_test.go and tests/internal/glue/steps_p8t23_design.go. site.css unchanged.
+
+
+=====================================================================
+FE-E2E FAILURES FOUND BY THE FULL RUN AT THE FIRST CODE HEAD (345556206), AND THEIR ROOT CAUSES (unit F)
+=====================================================================
+First full run: ayokoding-web-fe-e2e:test:e2e EXIT 1 (816 passed, 3 failed; log fe-e2e-first-run.raw.txt).
+  RED 1 (bdd-firefox, bdd-webkit): "A selected theme survives a reload", dark-theme contrast step: header links "Home" and "Courses" 2.2685:1.
+    Root cause: the audit read the links before the load finished; a 150 ms colour transition from the unstyled default was still
+    running. No page or CSS change. Fix: settleStyles (load state, then every running animation finished) before the audit, in
+    tests/e2e/support/contrast.ts and steps/shell.steps.ts; regression test in tests/e2e/theme-contrast.spec.ts, RED with a no-op
+    stub on firefox and webkit, no threshold changed.
+  RED 2 (bdd-webkit): AYB-114 catalog title step, Test timeout of 15000ms at title 94 of 182 (one round trip per title).
+    Fix: one evaluateAll over all titles (webkit 362 to 945 ms), same expected values, timeout unchanged.
+  GREEN: both scenarios on chromium, firefox, webkit and the regression spec on the three projects: 24 passed; theme-contrast spec: 69 passed.
+
+=====================================================================
+SUITE RUNS, batch 2 (unit ayokoding-web-p8-testers-2, 2026-12-06), through HIPPO one job at a time, --skip-nx-cache
+=====================================================================
+  ayokoding-web:test:quick                       EXIT 0 (unit coverage total 99.9% against the 99 floor; vitest 349 passed; behaviour coverage 937 scenarios, no findings)
+  ayokoding-web:build                            EXIT 0
+  ayokoding-web:test:integration                 EXIT 0 (bdd-integration ok, tests/integration ok)
+  ayokoding-web:test:e2e                         EXIT 0 (tests/bdd ok)
+  ayokoding-web-be-e2e:test:e2e                  EXIT 0 (fixture 40, unavailable-catalog 2, real-corpus 47 passed)
+  ayokoding-web-fe-e2e:test:e2e                  EXIT 0 at the final head (real-corpus config 822 passed, fixture config 75 passed)
+  typecheck and lint of the three projects       EXIT 0 each (the lint warnings are the two baseline unicorn/no-useless-spread rows in fe-e2e)
+  ./rhino behaviour coverage validate            EXIT 0
+  design parity, unmasked and masked             EXIT 0 each, 233 passed

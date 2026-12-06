@@ -127,3 +127,14 @@ Feature: Shared learning content rendering
     Then the lesson shows a table of contents that links to its body headings
     And its code block offers a control that copies its source text
     And the lesson links to its previous lesson and its next lesson
+
+  # A Mermaid diagram is fitted into the box its source reserves: it keeps the source box height, is no wider than its
+  # natural width, and does not grow the page, as the old diagram does (P8T-23, DWT-014).
+  # Behaviour: AYB-116
+  @real-corpus
+  Scenario: A Mermaid diagram is fitted into the box its source reserves
+    Given the real corpus has a page with a Mermaid diagram
+    When a reader opens that page at "1280" pixels wide
+    Then the diagram is drawn inside the box its source reserves
+    And the diagram is no wider than its natural width
+    And the diagram does not change the height of the page

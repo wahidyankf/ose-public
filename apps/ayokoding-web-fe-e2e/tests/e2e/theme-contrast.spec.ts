@@ -15,7 +15,7 @@
 //
 // Colours pass through a canvas, so the browser's computed value reads the same whether it is rgb, hex, or oklch.
 import { expect, test, type Page } from "@playwright/test";
-import { auditContrast, contrastFailures } from "./support/contrast";
+import { auditContrast, contrastFailures, settleStyles } from "./support/contrast";
 import { setStoredValue, THEME_KEY } from "./support/storage";
 import { fenceLanguages, learningPageWhere, servedPageInLocaleWhere } from "./support/witness";
 
@@ -113,6 +113,42 @@ for (const theme of themes) {
     });
   }
 }
+
+// AYB-041 (reload): a stylesheet that arrives after the page's first style computation starts a 150 ms colour transition on
+// the header links, from the browser's default link blue. The audit must read the resting colour (80 percent foreground,
+// no transition still running), so it waits for the page to settle. The held stylesheet reproduces the reload scenario's
+// commit-only reload, where the page can be styled before its stylesheet has applied.
+test("the header links are read at rest when their stylesheet arrives after the first style", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/en");
+  await setStoredValue(page, THEME_KEY, "dark");
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/assets/css/site.css*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: "commit" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const home = page.locator('[data-shell="header"] nav[aria-label="Primary"] a', { hasText: /^Home$/ });
+  await home.evaluate((element) => getComputedStyle(element).color);
+  release();
+  await settleStyles(page);
+  const alpha = await home.evaluate((element) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (context === null) throw new Error("no 2d canvas for colour conversion");
+    context.fillStyle = getComputedStyle(element).color;
+    context.fillRect(0, 0, 1, 1);
+    return (context.getImageData(0, 0, 1, 1).data[3] ?? 0) / 255;
+  });
+  expect(alpha, "the resting primary-nav colour is 80 percent foreground").toBeCloseTo(0.8, 2);
+  expect(await home.evaluate((element) => element.getAnimations().length), "no transition runs on the link").toBe(0);
+});
 
 // AYB-088: the token colours of a highlighted block clear 4.5:1 on the code surface in both themes.
 for (const theme of themes) {

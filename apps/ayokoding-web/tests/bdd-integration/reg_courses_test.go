@@ -8,6 +8,9 @@ import (
 
 func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a learner opens the course catalog$`, world.StepLearnerOpensCourseCatalog)
+	ctx.When(`^a learner opens the course catalog at "(\d+)" pixels wide$`, world.StepLearnerOpensCatalogAtWidth)
+	ctx.Then(`^each catalog course title sets in the old size, weight, leading, and tight tracking$`, world.StepCatalogTitlesSetOldTypography)
+	ctx.Then(`^"Build Automation and Task Runners" wraps to (one line|two lines)$`, world.StepBuildAutomationTitleWraps)
 	ctx.Then(`^courses are grouped by their authored categories$`, world.StepCoursesGroupedTheirAuthoredCategories)
 	ctx.Step(`^each course shows its title, description, format, and applicable effort estimate$`, world.StepEachCourseShowsTitleDescriptionFormatApplicableE)
 	ctx.Step(`^no catalog count depends on a frozen copy of the shared corpus$`, world.StepCatalogCountDependsFrozenCopySharedCorpus)

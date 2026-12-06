@@ -5,10 +5,6 @@ package calculator
 // total, and the relocation and liquidity figures in local and USD. Every figure comes from
 // the existing calc functions.
 
-import (
-	"net/url"
-)
-
 // DetailLine is one monthly expense line in the detail view.
 type DetailLine struct {
 	Key   string
@@ -59,7 +55,7 @@ func BuildCityDetail(dataset Dataset, city *City, state CalculatorState, locale 
 	view := CityDetailView{
 		CityName:   localizedName(city.Name, locale),
 		HasCountry: hasCountry,
-		BackHref:   backHref(state),
+		BackHref:   backHref(state, locale),
 		T:          detailCopy(locale),
 	}
 	if hasCountry {
@@ -108,17 +104,12 @@ func dualOrLocal(local float64, currency string, usd func() (float64, error)) st
 	return FmtDualCurrency(local, currency, value)
 }
 
-// backHref returns the bare calculator for the cost tab, keeping the region and country
-// scope but not the city, so the back link returns to the scope the user chose.
-func backHref(state CalculatorState) string {
-	query := url.Values{"tab": {"cost"}}
-	if state.Region != "" {
-		query.Set("region", state.Region)
-	}
-	if state.CountryID != "" {
-		query.Set("country", state.CountryID)
-	}
-	return "?" + query.Encode()
+// backHref is the cost-tab link back to all cities: the shared state with the city cleared, so the region, the country,
+// and the household, school type, and area the reader chose all stay (P8T-24).
+func backHref(state CalculatorState, locale string) string {
+	state.CityID = ""
+	state.Tab = "cost"
+	return pageHref(state, locale)
 }
 
 // detailCopy copies the detail view's copy keys for the locale.

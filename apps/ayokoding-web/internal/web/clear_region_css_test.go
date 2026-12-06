@@ -17,8 +17,10 @@ var (
 	borderDeclaration = regexp.MustCompile(`(?:^|[;\s])border:([^;]*)`)
 )
 
-// draws reports whether a declaration block gives a control a box: a minimum height, or a border that is not zero.
+// draws reports whether a declaration block gives a control a box: a minimum height, or a border that is not zero. The
+// block is read in canonical form, so a prettier line wrap never hides a declaration from it.
 func draws(declarations string) bool {
+	declarations = cssCanonical(declarations)
 	if strings.Contains(declarations, "min-height") {
 		return true
 	}
@@ -50,7 +52,7 @@ func TestRegionClearControlIsAnUnderlinedTextButton(t *testing.T) {
 		if draws(declarations) {
 			boxed = true
 		}
-		if strings.TrimSpace(selectors) == "[data-clear-region]" && strings.Contains(declarations, "text-decoration: underline") {
+		if cssCanonical(selectors) == "[data-clear-region]" && hasDeclaration(declarations, "text-decoration: underline") {
 			textOnly = true
 		}
 	}

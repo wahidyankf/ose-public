@@ -280,3 +280,59 @@ func TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet(t *testing.T) 
 		}
 	}
 }
+
+// TestGrossSalaryInputStartsEmptyWhenNoSalaryIsEntered pins P8T-20 (UWT-017): an unset salary renders an empty field, as
+// the old page does, so a click at the end of the field never prepends a digit to a prefilled zero.
+func TestGrossSalaryInputStartsEmptyWhenNoSalaryIsEntered(t *testing.T) {
+	dataset, matrix := loadData(t)
+	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings")
+	body := renderFragment(t, fragmentTemplate(t), calculator.BuildFragment(dataset, matrix, state, "en"))
+	if !strings.Contains(body, `id="gross-salary-input" type="number" min="0" name="gross" value=""`) {
+		t.Fatal("an unset gross salary must render an empty input")
+	}
+}
+
+// TestGrossSalaryInputShowsThePlainDigitsOfAStoredSalary pins the visible value: a stored salary is written as plain
+// digits, so a large salary never shows an exponent.
+func TestGrossSalaryInputShowsThePlainDigitsOfAStoredSalary(t *testing.T) {
+	dataset, matrix := loadData(t)
+	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings&gross=3000")
+	body := renderFragment(t, fragmentTemplate(t), calculator.BuildFragment(dataset, matrix, state, "en"))
+	if !strings.Contains(body, `id="gross-salary-input" type="number" min="0" name="gross" value="3000"`) {
+		t.Fatal("a stored gross salary must render its plain digits")
+	}
+	huge, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings&gross=99999999999999999999")
+	body = renderFragment(t, fragmentTemplate(t), calculator.BuildFragment(dataset, matrix, huge, "en"))
+	if !strings.Contains(body, `name="gross" value="100000000000000000000"`) {
+		t.Fatal("a salary beyond the 64-bit range must render its plain digits, not an exponent or a saturated figure")
+	}
+}
+
+// TestGrossSalaryFormCommitsAfterAPauseWithoutLeavingTheField pins P8T-20 (b): the form also sends a request when the
+// salary input fires an input event that stays quiet for 300 ms, so the figures follow the typing without a blur. The
+// change and submit triggers stay as they are.
+func TestGrossSalaryFormCommitsAfterAPauseWithoutLeavingTheField(t *testing.T) {
+	dataset, matrix := loadData(t)
+	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings")
+	body := renderFragment(t, fragmentTemplate(t), calculator.BuildFragment(dataset, matrix, state, "en"))
+	for _, trigger := range []string{
+		`input[target.name=='gross'] delay:300ms`,
+		`change[target.name!='country'&&target.name!='region']`,
+		`submit"`,
+	} {
+		if !strings.Contains(body, trigger) {
+			t.Fatalf("the calculator form trigger must include %s", trigger)
+		}
+	}
+}
+
+// TestMyGrossInputStartsEmptyWhenNoSalaryIsEntered pins the minimum-role "my gross" field, which the old page also shows
+// empty when it is zero (P8T-20).
+func TestMyGrossInputStartsEmptyWhenNoSalaryIsEntered(t *testing.T) {
+	dataset, matrix := loadData(t)
+	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=min-role&baseline=my_salary")
+	body := renderFragment(t, fragmentTemplate(t), calculator.BuildFragment(dataset, matrix, state, "en"))
+	if !strings.Contains(body, `name="mygross" value=""`) {
+		t.Fatal("an unset my gross salary must render an empty input")
+	}
+}

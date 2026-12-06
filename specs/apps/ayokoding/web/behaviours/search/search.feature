@@ -73,6 +73,22 @@ Feature: Locale-scoped site search
     When the reader presses ArrowUp on the first result link
     Then focus returns to the search input
 
+  # Enter opens the first result without arrowing to it, as the old dialog's auto-selected first item does. The results
+  # must be for the query now typed; otherwise Enter searches again (P8T-22, UWT-020).
+  # Behaviour: AYB-110
+  Scenario: Enter in the search input opens the first result when the results are for the typed query
+    Given the search dialog shows results for a query
+    When the reader presses Enter in the search input without choosing a result
+    Then the page of the first result opens
+
+  # Behaviour: AYB-110
+  Scenario: Enter in the search input searches again when the results are not for the typed query
+    Given the search dialog shows results for a query
+    And the reader has typed a different query in the search input
+    When the reader presses Enter in the search input without choosing a result
+    Then the search runs for the typed query
+    And the search dialog stays open
+
   # Behaviour: AYB-036
   Scenario Outline: Search results are announced politely in the reader's language
     When a reader searches for "<term>" in "<locale>" from the search dialog

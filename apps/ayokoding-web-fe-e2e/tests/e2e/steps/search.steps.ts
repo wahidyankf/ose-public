@@ -233,3 +233,36 @@ Then("the search page says {string}", async ({ page }, message: string) => {
   expect(bodyOf(page)).toContain("data-search-empty");
   expect(bodyOf(page)).toContain(message);
 });
+
+// Enter in the search input (P8T-22, UWT-020). The browser presses the real key. Enter opens the first result only when
+// the results on screen answer the query in the input; a stale list leaves the form's default submit to search again.
+When("the reader presses Enter in the search input without choosing a result", async ({ page }) => {
+  // The first result's href is the page Enter must open when the results are current; it is read before the key press.
+  const href = await page.locator("[data-search-results-live] [data-result] a[href]").first().getAttribute("href");
+  stateFor(page).searchPickedHref = href ?? "";
+  await page.keyboard.press("Enter");
+});
+
+Then("the page of the first result opens", async ({ page }) => {
+  const href = stateFor(page).searchPickedHref ?? "";
+  expect(href).not.toBe("");
+  await page.waitForURL((url) => url.pathname === href);
+  await expect(page.locator("main h1")).toHaveCount(1);
+});
+
+// The input takes the new text without an input event, so no debounced search runs before Enter: the results on screen
+// still answer the earlier query when Enter is pressed. That is the stale state the step needs.
+When("the reader has typed a different query in the search input", async ({ page }) => {
+  await page.locator("[data-search-input]").evaluate((input: HTMLInputElement) => {
+    input.value = "halo";
+  });
+});
+
+Then("the search runs for the typed query", async ({ page }) => {
+  await expect(page.locator('[data-search-results-live] [data-query="halo"]')).toHaveCount(1);
+});
+
+Then("the search dialog stays open", async ({ page }) => {
+  await expect(page.locator("[data-search-dialog]")).toBeVisible();
+  await expect(page.locator("[data-search-input]")).toBeFocused();
+});

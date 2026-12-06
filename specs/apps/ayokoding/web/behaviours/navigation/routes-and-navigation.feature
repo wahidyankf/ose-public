@@ -13,6 +13,14 @@ Feature: Canonical routes and learning navigation
     Then the sidebar expands its ancestors and identifies the active page
     And every link stays within the selected locale
 
+  # The sidebar clips a label too long for its rail (D44), so each link carries its full label as its tooltip, as the old
+  # tree does. The tooltip adds no name of its own: the accessible name stays the label alone (EWT-19, S-02).
+  # Behaviour: AYB-106
+  Scenario: Each sidebar link shows its full label as a tooltip and keeps the label as its accessible name
+    When a reader opens a nested published lesson
+    Then every sidebar link shows its full label as its tooltip
+    And the accessible name of each sidebar link is its label alone
+
   # Behaviour: AYB-047
   Scenario: Breadcrumbs link to the section and course ancestors
     When a reader opens a nested published lesson

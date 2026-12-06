@@ -464,6 +464,29 @@ describe("progress browser wiring", () => {
     expect(el<HTMLElement>("[data-course-saved]").hidden).toBe(false);
   });
 
+  // The old status label carries the icon of its state (P8T-23, DWT-013): the script shows that state's icon beside the
+  // word, hides the other two, and records the state the stylesheet colours by.
+  it("shows the icon of a course's state beside its status word, and hides the other two icons", () => {
+    seedRecord(["learn/a"]);
+    const icons =
+      `<svg data-course-icon="not-started"></svg>` +
+      `<svg data-course-icon="in-progress" hidden></svg>` +
+      `<svg data-course-icon="done" hidden></svg>`;
+    render(
+      `<section data-course-progress data-course="learn" data-total="2" data-lessons="a b" data-course-state="not-started">` +
+        `<span class="course-progress-status">${icons}<span data-course-status data-status-not-started="Not started" ` +
+        `data-status-in-progress="In progress" data-status-done="Done">Not started</span></span></section>`,
+    );
+    const section = el<HTMLElement>("[data-course-progress]");
+    expect(section.dataset["courseState"]).toBe("in-progress");
+    const shown = (state: string): boolean =>
+      section.querySelector(`[data-course-icon="${state}"]`)?.hasAttribute("hidden") === false;
+    expect(shown("in-progress")).toBe(true);
+    expect(shown("not-started")).toBe(false);
+    expect(shown("done")).toBe(false);
+    expect(el("[data-course-status]").textContent).toBe("In progress");
+  });
+
   it("leaves a status word alone in a count section that names no course", () => {
     seedRecord([]);
     render(

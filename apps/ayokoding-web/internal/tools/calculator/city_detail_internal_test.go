@@ -17,10 +17,10 @@ func TestDualOrLocalShowsTheLocalAmountAlone(t *testing.T) {
 	}
 }
 
-// TestBackHrefWithoutAScopeIsTheBareCostTab checks the bare back link.
+// TestBackHrefWithoutAScopeIsTheBareCostTab checks the bare back link: with no input chosen it is the calculator's cost tab.
 func TestBackHrefWithoutAScopeIsTheBareCostTab(t *testing.T) {
-	if got := backHref(CalculatorState{}); got != "?tab=cost" {
-		t.Fatalf("backHref = %q, want ?tab=cost", got)
+	if got := backHref(DefaultState(), "en"); got != "/en/tools/cost-of-living-calculator" {
+		t.Fatalf("backHref = %q, want /en/tools/cost-of-living-calculator", got)
 	}
 }
 

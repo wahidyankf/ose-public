@@ -246,14 +246,20 @@ a {
   gap: 1.5rem;
 }
 
+/* The old link carries transition-colors, and on hover changes its colour only (hover:text-foreground). */
 [data-shell="header"] nav[aria-label="Primary"] a {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
   color: color-mix(in oklab, var(--ayk-fg) 80%, transparent);
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-[data-shell="header"] nav[aria-label="Primary"] a:hover,
+[data-shell="header"] nav[aria-label="Primary"] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* The current page keeps its underline in the primary colour (decoration-primary, underline-offset-4). */
 [data-shell="header"] nav[aria-label="Primary"] a[aria-current="page"] {
   color: var(--ayk-fg);
   text-decoration: underline;
@@ -1646,10 +1652,34 @@ article.article-body .callout {
   background: var(--ayk-card);
 }
 
-/* Mermaid diagrams fit the reserved box; math inherits text color. */
-.mermaid svg {
+/* A Mermaid block reserves its source's box, as the old block does (P8T-23, DWT-014). The source pre keeps its layout, with
+   the old pre's my-4 margin, and is hidden once the diagram is drawn. The drawn SVG sits inside the pre's content box at
+   inset 1 rem (the old absolute inset-4), with its height set to that box and its width at the natural aspect, never wider
+   than the column. Math inherits text color. */
+.mermaid {
+  position: relative;
+}
+
+article.article-body .mermaid pre {
+  margin: 1rem 0;
+}
+
+.mermaid[data-rendered] > pre {
+  visibility: hidden;
+}
+
+.mermaid > .mermaid-fit {
+  position: absolute;
+  inset: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mermaid > .mermaid-fit > svg {
+  height: 100%;
+  width: auto;
   max-width: 100%;
-  height: auto;
 }
 
 .katex {
@@ -2653,11 +2683,14 @@ article.article-body .ayk-sr-only {
   box-sizing: border-box;
 }
 
+/* The old CardTitle: text at the inherited 16 px size, semibold, leading-none, and tracking-tight. Without the tight tracking
+   the title is wider and wraps earlier than the old one (DWT-012). */
 .course-card-title {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.025em;
 }
 
 .course-card-title a {
@@ -2817,6 +2850,33 @@ article.article-body section.course-progress .course-progress-row {
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: var(--ayk-muted-fg);
+}
+
+/* The old CourseStatusLabel: a 14 px lucide icon (stroke currentColor) before the word, a 4 px gap, and the status colour
+   (text-amber-700 in progress, text-green-700 done). The progress script shows the icon of the current state (DWT-013). */
+article.article-body section.course-progress .course-progress-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+article.article-body section.course-progress .course-progress-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+article.article-body section.course-progress[data-course-state="in-progress"] .course-progress-status {
+  color: #b45309;
+}
+
+article.article-body section.course-progress[data-course-state="done"] .course-progress-status {
+  color: #15803d;
 }
 
 article.article-body section.course-progress .course-progress-track {
@@ -3407,14 +3467,24 @@ section.paths-category > .card-grid {
 }
 
 /* Browse cards take the old shadcn card's 6 px step between title and description (space-y-1.5). The landing path grid
-   keeps its own gap. */
+   keeps its own gap. The content stacks from the top, as the old CardHeader does: a stretched grid row would give the free
+   space to the title row and move a one-line description down (DWT-011). */
 .entry-cards .card {
   gap: 0.375rem;
+  align-content: start;
 }
 
-.entry-cards .card:hover,
+/* The old section card takes the accent fill on hover (hover:bg-accent) and no shadow change. */
+.entry-cards .card:hover {
+  background: var(--ayk-accent);
+}
+
+/* The old path card takes the accent fill and the medium shadow on hover (hover:bg-accent hover:shadow-md). */
 .landing-path-grid .card:hover {
   background: var(--ayk-accent);
+  box-shadow:
+    0 4px 8px -2px oklch(20% 0.02 75 / 0.08),
+    0 2px 4px -2px oklch(20% 0.02 75 / 0.06);
 }
 
 .entry-cards .card:focus-visible,

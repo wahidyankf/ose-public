@@ -42,15 +42,55 @@
                 data-completed-label="{{$done}}"
                 data-total="{{len .Lessons}}"
                 data-count-pattern="{{.CountPattern}}"
+                data-course-state="not-started"
               >
                 <div class="course-progress-row">
-                  <span
-                    data-course-status
-                    data-status-not-started="{{.StatusLabels.NotStarted}}"
-                    data-status-in-progress="{{.StatusLabels.InProgress}}"
-                    data-status-done="{{.StatusLabels.Done}}"
-                    >{{.StatusLabels.NotStarted}}</span
-                  >
+                  <span class="course-progress-status">
+                    <svg
+                      data-course-icon="not-started"
+                      class="course-progress-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                    </svg>
+                    <svg
+                      data-course-icon="in-progress"
+                      class="course-progress-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      focusable="false"
+                      hidden
+                    >
+                      <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
+                      <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
+                      <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
+                      <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
+                      <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
+                      <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
+                      <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
+                      <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+                    </svg>
+                    <svg
+                      data-course-icon="done"
+                      class="course-progress-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      focusable="false"
+                      hidden
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span
+                      data-course-status
+                      data-status-not-started="{{.StatusLabels.NotStarted}}"
+                      data-status-in-progress="{{.StatusLabels.InProgress}}"
+                      data-status-done="{{.StatusLabels.Done}}"
+                      >{{.StatusLabels.NotStarted}}</span
+                    >
+                  </span>
                   <span data-course-count role="status" aria-live="polite">{{.CountLabel}}</span>
                 </div>
                 <div class="course-progress-track"><div data-course-fill></div></div>

@@ -7,6 +7,7 @@ package calculator
 import (
 	"fmt"
 	"math"
+	"strconv"
 	"strings"
 )
 
@@ -31,22 +32,30 @@ func USDToDisplay(fx FxTable, usd float64, displayCurrency string) (float64, err
 	return usd / rate, nil
 }
 
-// FmtNum formats a number with US thousands separators and no decimals,
-// rounding half away from zero as the old runtime's maximumFractionDigits
-// formatting does.
+// FmtNum formats a number with US thousands separators and no decimals, rounding half away from zero as the old runtime's
+// maximumFractionDigits formatting does. Every finite value is written in full: the digits of its shortest round-trip
+// decimal form, padded with zeros, so a value beyond the 64-bit integer range never saturates. NaN and the infinities are
+// named as the old runtime names them, so no figure is invented for them.
 func FmtNum(n float64) string {
+	switch {
+	case math.IsNaN(n):
+		return "NaN"
+	case math.IsInf(n, 1):
+		return "∞"
+	case math.IsInf(n, -1):
+		return "-∞"
+	}
 	rounded := math.Round(n)
 	negative := rounded < 0
-	digits := formatDigits(int64(math.Abs(rounded)))
+	digits := groupDigits(strconv.FormatFloat(math.Abs(rounded), 'f', -1, 64))
 	if negative {
 		return "-" + digits
 	}
 	return digits
 }
 
-// formatDigits groups a non-negative integer with thousands separators.
-func formatDigits(n int64) string {
-	digits := fmt.Sprintf("%d", n)
+// groupDigits inserts a thousands separator between every group of three digits of a non-negative integer string.
+func groupDigits(digits string) string {
 	var out []byte
 	for index := 0; index < len(digits); index++ {
 		if index > 0 && (len(digits)-index)%3 == 0 {

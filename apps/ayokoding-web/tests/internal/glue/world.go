@@ -46,6 +46,7 @@ type World struct {
 	// search journey state.
 	searchOpen   bool
 	searchQuery  string
+	searchTyped  string
 	searchPicked string
 	// shell journey state.
 	locale        string

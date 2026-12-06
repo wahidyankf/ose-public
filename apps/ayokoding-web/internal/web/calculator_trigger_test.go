@@ -25,7 +25,7 @@ func TestCalculatorGeographyControlsSendOwnTrigger(t *testing.T) {
 			t.Errorf("select %q has no hx-get of its own, so htmx would not report it as the trigger", name)
 		}
 	}
-	if !regexp.MustCompile(`hx-trigger="change\[target\.name!='country'&&target\.name!='region'\], submit"`).MatchString(body) {
-		t.Errorf("form trigger does not exclude the country and region changes")
+	if !regexp.MustCompile(`hx-trigger="change\[target\.name!='country'&&target\.name!='region'\], input\[target\.name=='gross'\] delay:300ms, submit"`).MatchString(body) {
+		t.Errorf("form trigger does not exclude the country and region changes, or lacks the paused gross salary input")
 	}
 }

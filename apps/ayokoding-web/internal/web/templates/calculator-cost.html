@@ -32,11 +32,8 @@
       <tbody>
         {{range .Rows}}
         <tr data-city-row="{{.CityID}}">
-          <td>
-            {{if .HasCountry}}<a href="?tab=cost&country={{.CountryID}}">{{.CountryName}}</a
-            >{{else}}{{.CountryID}}{{end}}
-          </td>
-          <td><a href="?tab=cost&city={{.CityID}}">{{.CityName}}</a></td>
+          <td>{{if .HasCountry}}<a href="{{.CountryHref}}">{{.CountryName}}</a>{{else}}{{.CountryID}}{{end}}</td>
+          <td><a href="{{.CityHref}}">{{.CityName}}</a></td>
           <td class="calc-num" data-col="total">{{.Total}}</td>
           <td class="calc-num" data-col="essentials" data-raw="{{.Raw.Essentials}}">{{.Essentials}}</td>
           <td class="calc-col-detail">
@@ -69,9 +66,9 @@
     {{range .Rows}}
     <article class="calc-city-card">
       <div class="calc-city-card-head">
-        <a href="?tab=cost&city={{.CityID}}" class="calc-city-card-city">{{.CityName}}</a>
+        <a href="{{.CityHref}}" class="calc-city-card-city">{{.CityName}}</a>
         {{if .HasCountry}}
-        <a href="?tab=cost&country={{.CountryID}}" class="calc-city-card-country">{{.CountryName}}</a>
+        <a href="{{.CountryHref}}" class="calc-city-card-country">{{.CountryName}}</a>
         <span class="calc-badge calc-hue-{{.HealthcareHue}}" data-healthcare-badge>{{.HealthcareText}}</span>
         {{end}}
       </div>

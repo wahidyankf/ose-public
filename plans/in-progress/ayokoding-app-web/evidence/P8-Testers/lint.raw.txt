@@ -1,0 +1,39 @@
+
+> nx run ayokoding-web:lint
+
+> go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+0 issues.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web
+
+
+EXIT=0
+
+> nx run ayokoding-web-be-e2e:lint
+
+> npx oxlint .
+
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web-be-e2e
+
+
+EXIT=0
+
+> nx run ayokoding-web-fe-e2e:lint
+
+> npx oxlint .
+
+playwright.fixture.config.ts:68:5: warning unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily. help: `browsers.map` returns a new array. Spreading it into an array expression to create a new array is redundant.
+tests/e2e/design-fidelity.spec.ts:52:13: warning unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily. help: `context.getImageData(0, 0, 1, 1).data.slice` returns a new array. Spreading it into an array expression to create a new array is redundant.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web-fe-e2e
+
+
+EXIT=0

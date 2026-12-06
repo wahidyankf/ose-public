@@ -9,11 +9,14 @@ import "strconv"
 
 // CostRow is one city's figures, formatted for display.
 type CostRow struct {
-	CityID         string
-	CityName       string
-	CountryID      string
-	CountryName    string
-	HasCountry     bool
+	CityID      string
+	CityName    string
+	CountryID   string
+	CountryName string
+	HasCountry  bool
+	// CountryHref and CityHref are the cost-tab links of the row, with the shared inputs kept (P8T-24).
+	CountryHref    string
+	CityHref       string
 	HealthcareHue  string
 	HealthcareText string
 	Total          string

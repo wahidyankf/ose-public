@@ -78,6 +78,27 @@ async function colourOf(locator: Locator, property: "backgroundColor" | "color" 
   return locator.evaluate((element, name) => getComputedStyle(element)[name], property);
 }
 
+// settlesToColour waits until a hover transition ends on the expected colour, to within one 8-bit step per channel. A hover
+// fades over its transition, so the colour is read until it settles, not at the first frame.
+async function settlesToColour(
+  page: Page,
+  locator: Locator,
+  property: "backgroundColor" | "color",
+  expected: string,
+  message: string,
+): Promise<void> {
+  const want = (await rgbOf(page, expected)).split(",").map(Number);
+  await expect
+    .poll(
+      async () => {
+        const got = (await rgbOf(page, await colourOf(locator, property))).split(",").map(Number);
+        return got.every((channel, index) => Math.abs(channel - (want[index] ?? NaN)) <= 1);
+      },
+      { message },
+    )
+    .toBe(true);
+}
+
 // DWT-005 and AYB-094: the landing course-count badge is an uppercase tinted pill in its path's hue.
 test.describe("landing course-count badges (DWT-005)", () => {
   test("each path badge is uppercase in its hue wash, as the old badge is", async ({ page }) => {
@@ -293,5 +314,64 @@ test.describe("AI benchmark controls (DWT-007)", () => {
     const computed = await style(chip, ["border-top-style"]);
     expect(computed["border-top-style"]).toBe("dashed");
     expectSameColour(await rgbOf(page, await colourOf(chip, "color")), MUTED_FG, "limited chip text");
+  });
+});
+
+// P8T-23 (AYB-111 to AYB-116): the header hover, the landing hover fills, the catalog title, and the Mermaid box, each
+// checked against the old app's computed values (apps/ayokoding-www measured under next dev).
+test.describe("P8T-23 design fidelity (AYB-111 to AYB-116)", () => {
+  const home = "/en";
+  const catalog = "/en/learn/courses";
+  const mermaidPage = "/en/learn/legacy/information-security/tools/gobuster/beginner";
+
+  // The old hovered header link colour and the old hovered landing card fill, as the old app computes them.
+  const OLD_NAV_HOVER = "lab(5.26078 1.68304 3.85763)";
+  const OLD_CARD_HOVER_FILL = "lab(93.8639 11.7722 7.83559)";
+
+  test("a primary navigation link hovers to the full foreground colour", async ({ page }) => {
+    await openLight(page, home);
+    // "Courses" is the link that is not the current page on the home page; the hover transition settles on the full colour.
+    const link = visible(
+      page,
+      '[data-shell="header"] nav[aria-label="Primary"] a:not([aria-current="page"])',
+      "Courses",
+    );
+    await link.hover();
+    await settlesToColour(page, link, "color", OLD_NAV_HOVER, "hovered header link text");
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+  });
+
+  test("a landing path card hovers to the accent fill and the old medium shadow", async ({ page }) => {
+    await openLight(page, home);
+    const card = visible(page, "[data-landing-path] a.card");
+    await card.hover();
+    await settlesToColour(page, card, "backgroundColor", OLD_CARD_HOVER_FILL, "hovered landing card fill");
+    // The shadow's colour is serialised by the engine (oklab in Chromium); its offset, blur, and spread are the old values.
+    expect((await style(card, ["box-shadow"]))["box-shadow"]).toContain("0px 4px 8px -2px");
+  });
+
+  test("the catalog course title sets in the old 16 px, 600, tight-tracked type", async ({ page }) => {
+    await openLight(page, catalog);
+    const title = visible(page, ".course-card-title");
+    const computed = await style(title, ["font-size", "font-weight", "line-height", "letter-spacing"]);
+    expect(computed["font-size"]).toBe("16px");
+    expect(computed["font-weight"]).toBe("600");
+    expect(computed["line-height"]).toBe("16px");
+    expect(computed["letter-spacing"]).toBe("-0.4px");
+  });
+
+  test("a Mermaid diagram is drawn at the old box size on the gobuster page", async ({ page }) => {
+    await openLight(page, mermaidPage);
+    const block = page.locator(".mermaid[data-rendered]").first();
+    await expect(block.locator(".mermaid-fit > svg")).toBeVisible({ timeout: 30000 });
+    const pre = await block.locator("pre").first().boundingBox();
+    const svg = await block.locator(".mermaid-fit > svg").boundingBox();
+    expect(pre, "the reserved source box").not.toBeNull();
+    expect(svg, "the drawn diagram").not.toBeNull();
+    // The old app's source box is 841.09 px tall and its diagram 809 px tall (the box less its 16 px padding), 499 px wide.
+    expect(Math.abs((pre?.height ?? 0) - 841.09), "source box height").toBeLessThanOrEqual(2);
+    expect(Math.abs((svg?.height ?? 0) - 809), "diagram height").toBeLessThanOrEqual(2);
+    expect(Math.abs((svg?.width ?? 0) - 499), "diagram width").toBeLessThanOrEqual(2);
+    expect((await style(block.locator("pre").first(), ["visibility"]))["visibility"]).toBe("hidden");
   });
 });

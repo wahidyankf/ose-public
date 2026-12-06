@@ -115,6 +115,15 @@ export async function auditContrast(page: Page, selectors: string[]): Promise<Co
   );
 }
 
+// settleStyles waits until the page is at rest to be measured: the load event, by which every stylesheet has applied, and
+// then every CSS transition still running. A stylesheet that arrives after the element's first style starts a transition
+// from the colour the element had before it (the browser's default link blue), so a read taken earlier sees a colour
+// mid-fade or the default, not the resting one. The wait is on the page's own completion events, not a fixed delay.
+export async function settleStyles(page: Page): Promise<void> {
+  await page.waitForLoadState("load");
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
+}
+
 // contrastFailures keeps the findings below their minimum: 4.5:1 for text, 3:1 for a control boundary.
 export function contrastFailures(findings: ContrastFinding[]): ContrastFinding[] {
   return findings.filter((finding) =>

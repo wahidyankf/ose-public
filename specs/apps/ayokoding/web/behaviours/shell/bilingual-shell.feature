@@ -177,3 +177,49 @@ Feature: Bilingual accessible shell
       | en     |
       | id     |
 
+  # Every page title is the page's own title followed by the site name, as the old app's root layout sets it (D51).
+  # The home page is the bare site name in both locales. Each page title is localized in the page's locale, the same
+  # word as the page's own heading, so an Indonesian page never carries an English title.
+  # The lesson row names the seeded go-basics lesson, so the outline carries @fixture and runs on the parity fixture.
+  # Behaviour: AYB-103
+  @fixture
+  Scenario Outline: The page title names the page and ends with the site name, and the home page is the bare site name
+    When a reader requests the "<page>" page in the "<locale>" locale
+    Then the page title is "<title>"
+
+    Examples:
+      | page        | locale | title                                    |
+      | home        | en     | AyoKoding                                |
+      | home        | id     | AyoKoding                                |
+      | lesson      | en     | Hello World \| AyoKoding                 |
+      | lesson      | id     | Halo Dunia \| AyoKoding                  |
+      | calculator  | en     | Cost of Living Calculator \| AyoKoding  |
+      | calculator  | id     | Kalkulator Biaya Hidup \| AyoKoding      |
+      | benchmark   | en     | AI Model Benchmark \| AyoKoding          |
+      | benchmark   | id     | Tolok Ukur Model AI \| AyoKoding         |
+      | tools index | en     | Tools \| AyoKoding                       |
+      | tools index | id     | Alat \| AyoKoding                        |
+      | browse      | en     | Browse \| AyoKoding                      |
+      | browse      | id     | Jelajahi \| AyoKoding                    |
+      | learn home  | en     | Learn \| AyoKoding                       |
+      | learn home  | id     | Belajar \| AyoKoding                     |
+      | catalog     | en     | Courses \| AyoKoding                     |
+      | catalog     | id     | Kursus \| AyoKoding                      |
+      | paths       | en     | Paths \| AyoKoding                       |
+      | search      | en     | Search \| AyoKoding                      |
+      | search      | id     | Cari \| AyoKoding                        |
+      | not found   | en     | Not Found \| AyoKoding                   |
+      | not found   | id     | Tidak ditemukan \| AyoKoding             |
+
+  # Behaviour: AYB-104
+  Scenario: The Indonesian not-found page has an Indonesian page title
+    When a reader requests the "not found" page in the "id" locale
+    Then the page title is "Tidak ditemukan | AyoKoding"
+
+  # A primary navigation link changes its text colour on hover and gains no underline, as the old header link does. Only
+  # the current page keeps its underline (P8T-23, DWT-010).
+  # Behaviour: AYB-111
+  Scenario: A primary navigation link changes colour on hover and gains no underline
+    Given a reader opens the "en" home page at "1280" pixels wide
+    When the reader hovers over a primary navigation link that is not the current page
+    Then that link changes its text colour and has no underline

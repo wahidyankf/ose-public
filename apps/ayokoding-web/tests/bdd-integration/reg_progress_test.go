@@ -48,6 +48,7 @@ func registerContinueSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the card's primary control links to the path page$`, world.StepContinueCardPrimaryLinksPathPage)
 	ctx.Then(`^the Continue card reads "([^"]*)"$`, world.StepContinueCardReads)
 	ctx.Then(`^the card's primary control links to the career paths$`, world.StepContinueCardPrimaryLinksCareerPaths)
+	ctx.Then(`^the course status reads "([^"]*)" and shows the (circle|dashed circle|check circle) icon$`, world.StepCourseStatusShowsIcon)
 	ctx.Then(`^the stored record names that course as the last course and that path as the last path$`, world.StepVisitRecordNamesCourseAndPath)
 	ctx.Then(`^the stored record names that course as the last course and no path$`, world.StepVisitRecordNamesCourseWithoutPath)
 	ctx.Then(`^the start control reads "([^"]*)" and names the next unfinished page$`, world.StepCourseStartNamesNextUnfinishedPage)
@@ -61,6 +62,7 @@ func registerContinueSteps(ctx *godog.ScenarioContext, world *glue.World) {
 //
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: An extension summary counts the courses the reader has finished
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A phase line reads its status word, icon, and meter from its count
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The course landing status shows the icon of its state
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Completion on a real lesson survives a reload
 func TestBrowserProgressPathLanding(t *testing.T) {
 	binary, err := glue.BuildBinary(t)

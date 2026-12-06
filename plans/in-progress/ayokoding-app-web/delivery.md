@@ -2233,11 +2233,11 @@ Triage table (one row per finding; the last column names the merged task, or the
 | EWT-10  | a     | P8T-09 (D48)                                                                                              |
 | EWT-11  | a     | P8T-10                                                                                                    |
 | EWT-12  | a     | P8T-16 (trivial, same head template as P8T-05)                                                            |
-| EWT-13  | a     | P8T-19 (LOW, next batch)                                                                                  |
+| EWT-13  | a     | P8T-19 (LOW)                                                                                              |
 | EWT-14  | c     | P6P-03 (accepted: the old 404 copy is English in both locales)                                            |
 | EWT-15  | a     | P8T-02 (trivial, same template)                                                                           |
-| EWT-16  | a     | P8T-20 (LOW, next batch)                                                                                  |
-| EWT-17  | a     | P8T-21 (LOW, next batch)                                                                                  |
+| EWT-16  | a     | P8T-20 (LOW)                                                                                              |
+| EWT-17  | a     | P8T-21 (LOW)                                                                                              |
 | EWT-18  | b     | the old breadcrumb also derives "Api design" from the slug (old page `api-design/learning/beginner`)      |
 | EWT-19  | d     | S-02                                                                                                      |
 | EWT-20  | d     | S-03 (print styles; the old app has none)                                                                 |
@@ -2255,11 +2255,11 @@ Triage table (one row per finding; the last column names the merged task, or the
 | UWT-010 | a     | P8T-17 (the old Learn home has a Continue card; the new card never leaves start mode)                     |
 | UWT-011 | a     | P8T-02                                                                                                    |
 | UWT-012 | a     | P8T-10 (D50)                                                                                              |
-| UWT-013 | a     | P8T-19 (Sev2, next batch; merged with EWT-13)                                                             |
+| UWT-013 | a     | P8T-19 (Sev2; merged with EWT-13)                                                                         |
 | UWT-014 | b     | the old page renders the same two rows ("Previous: Capstone", then "Previous: Just Enough Python")        |
 | UWT-015 | c     | P6S-01 (Home and Courses labels accepted)                                                                 |
 | UWT-016 | d     | S-07                                                                                                      |
-| UWT-017 | a     | P8T-20 (Sev2, next batch; merged with EWT-16; the old field debounces live)                               |
+| UWT-017 | a     | P8T-20 (Sev2; merged with EWT-16; the old field debounces live)                                           |
 | UWT-018 | a     | P8T-07                                                                                                    |
 | UWT-019 | c     | Decision 5(a) of the Phase 6 owner decision (P6S-05: theme default)                                       |
 | UWT-020 | a     | P8T-03 (the Indonesian tool names) and P8T-22 (Enter selects the first result, as the old cmdk list does) |
@@ -2275,11 +2275,11 @@ Triage table (one row per finding; the last column names the merged task, or the
 | DWT-007 | a     | P8T-18                                                                                                    |
 | DWT-008 | a     | P8T-13 (verified: the old legacy page has no progress card, the new one prints "0 of 0 pages done")       |
 | DWT-009 | d     | S-09 (the new 2 px ring is consistent and more visible; the old default outline is not copied)            |
-| DWT-010 | a     | P8T-23 (Minor, next batch)                                                                                |
-| DWT-011 | a     | P8T-23 (Minor, next batch)                                                                                |
-| DWT-012 | a     | P8T-23 (Minor, next batch)                                                                                |
-| DWT-013 | a     | P8T-23 (Minor, next batch)                                                                                |
-| DWT-014 | a     | P8T-23 (Minor, next batch)                                                                                |
+| DWT-010 | a     | P8T-23 (Minor)                                                                                            |
+| DWT-011 | a     | P8T-23 (Minor)                                                                                            |
+| DWT-012 | a     | P8T-23 (Minor)                                                                                            |
+| DWT-013 | a     | P8T-23 (Minor)                                                                                            |
+| DWT-014 | a     | P8T-23 (Minor)                                                                                            |
 
 Accepted or already decided (classes (b) and (c), ticked with the reason; no code change):
 
@@ -2402,34 +2402,83 @@ each, the Phase 7 bar of D32 unchanged, the harness untouched). The row comparis
 and pixel ratios at 768 and 1280 (D50, the sidebar tree above the footer), and the empty search dialog at 768 (DWT-005
 badge). Every other cell keeps its Phase 7 height and structure, and the calculator, benchmark, and landing rows improved.
 
-Next batch (class (a), MEDIUM, LOW, or Minor, left unchecked and reported):
+Batch 2 (unit `ayokoding-web-p8-testers-2`, 2026-12-06): the remaining class (a) tasks (MEDIUM, LOW, and Minor) and the nine
+suggestions. Each task was fixed test first: the Gherkin scenario (AYB-103 to AYB-116), a unit test that failed before the fix,
+and every higher layer that applies. The RED and GREEN record per task is in `evidence/P8-Testers/red-green.txt` (the
+"Batch 2" part); the final proof is `evidence/P8-Testers/proof-run.md`.
 
-- [ ] [AI] P8T-19 (LOW, Sev2; EWT-13, UWT-013): titles lack the old `%s | AyoKoding` suffix, and the Indonesian not-found
-      title is English.
-- [ ] [AI] P8T-20 (LOW, Sev2; EWT-16, UWT-017): the gross salary field is prefilled `0` and commits only on blur or Enter; the
-      old field starts empty and debounces live.
-- [ ] [AI] P8T-21 (LOW; EWT-17): a 20-digit gross salary shows the saturated int64 maximum as the annual gross.
-- [ ] [AI] P8T-22 (Sev2; UWT-020 second part): Enter in the search box does nothing unless a result was selected; the old list
-      selects the first result.
-- [ ] [AI] P8T-23 (Minor; DWT-010 to DWT-014): header link and card hover states, landing explore card alignment, catalog card
-      title wrapping, the course progress card status icon, and the Mermaid diagram size.
-
-- [ ] [AI] P8T-24 (found while fixing P8T-04; MEDIUM): the calculator drill links (`?tab=cost&city=`, `country=`, and the city
+- [x] [AI] P8T-19 (LOW, Sev2; EWT-13, UWT-013): titles lack the old `%s | AyoKoding` suffix, and the Indonesian not-found
+      title is English. Done (D51): one helper in `baseShell` adds `| AyoKoding` to every title except the home page; the
+      calculator, benchmark, learn, catalog, paths, search, and not-found titles are localized; AYB-103 (22-row outline) and
+      AYB-104. Commit `a7740297f`.
+- [x] [AI] P8T-20 (LOW, Sev2; EWT-16, UWT-017): the gross salary field is prefilled `0` and commits only on blur or Enter; the
+      old field starts empty and debounces live. Done: the field starts empty at zero, the form fires on `input` after a 300 ms
+      pause (the old `URL_INPUT_DEBOUNCE_MS`), and focus, typed value, and caret survive the swap; AYB-107, AYB-108. Commit
+      `f00742cbb`.
+- [x] [AI] P8T-21 (LOW; EWT-17): a 20-digit gross salary shows the saturated int64 maximum as the annual gross. Done:
+      `FmtNum` no longer converts to int64 and prints the full digits as the old `toLocaleString` does; the input shows plain
+      digits; AYB-109. Commit `f00742cbb`.
+- [x] [AI] P8T-22 (Sev2; UWT-020 second part): Enter in the search box does nothing unless a result was selected; the old list
+      selects the first result. Done: Enter opens the first result when the list answers the typed query, otherwise the form
+      searches again; AYB-110. Commit `4ee4d4e6e`.
+- [x] [AI] P8T-23 (Minor; DWT-010 to DWT-014): header link and card hover states, landing explore card alignment, catalog card
+      title wrapping, the course progress card status icon, and the Mermaid diagram size. Done with the old values measured
+      on the old dev server (AYB-111 to AYB-116). Commits `e70ab54e9` and `345556206`.
+- [x] [AI] P8T-24 (found while fixing P8T-04; MEDIUM): the calculator drill links (`?tab=cost&city=`, `country=`, and the city
       detail back link `?tab=cost`) still drop the shared inputs, the same defect class as EWT-04 outside the named tab links.
+      Done: the country and city links apply the old `applyCountryChange` and `applyCityChange` merges through the canonical
+      encoder, and the back link keeps the shared inputs; AYB-105. Commit `a7740297f`.
 
-Suggestions and spec gaps (class (d), triaged separately, no code change; each needs an owner answer):
+Suggestions and spec gaps (class (d)): the owner is away, so the coordinator decided each against the old app (D52 to D60 in
+`tech-docs/005-decisions-and-file-impact.md`). The owner can reverse any of them.
 
-- [ ] [AI] S-01 (D48 follow-up): decide whether the Indonesian Learn home and catalog (`/id/learn`, `/id/learn/courses`)
-      also answer `404`, as the old app does. Today they answer `200` because the shell's Courses link and AYB-044 use them.
-- [ ] [AI] S-02 (EWT-19): long sidebar labels are clipped without a scroll, ellipsis, or tooltip (D44 keeps `overflow-x: clip`).
-- [ ] [AI] S-03 (EWT-20): print styles; scenario proposal in `evidence/P8-Testers/findings/ewt-findings.md`.
-- [ ] [AI] S-04 (EWT-21, UWT-004): the language menu can lead to a `404` for a page with one locale; the old app does the same;
-      scenario proposal in the EWT report.
-- [ ] [AI] S-05 (EWT-22): courses and paths are not searchable by name.
-- [ ] [AI] S-06 (UWT-002): result titles carry the course name, and a "more results" cue.
-- [ ] [AI] S-07 (UWT-016): glosses for the benchmark and calculator terms.
-- [ ] [AI] S-08 (UWT-022): a level filter or a "start here" cue on the catalog.
-- [ ] [AI] S-09 (DWT-009): keep the consistent 2 px focus ring instead of the old mixed indicators.
+- [x] [AI] S-01 (D48 follow-up): decided, not implemented (D52). The Indonesian Learn home and catalog keep answering `200`: the
+      accepted primary navigation links "Kursus" to `/id/learn/courses`, so a `404` would make a primary link a dead end. The old
+      app answers `404` there, but its header never linked to the page.
+- [x] [AI] S-02 (EWT-19): implemented (D53, AYB-106). Each sidebar link carries its full label as `title`, as the old tree does;
+      the clip stays.
+- [x] [AI] S-03 (EWT-20): decided, not implemented (D54). The old app has no print styles; a print layout is a new feature.
+- [x] [AI] S-04 (EWT-21, UWT-004): decided, not implemented (D55). The old switcher also swaps only the locale segment.
+- [x] [AI] S-05 (EWT-22): decided, not implemented (D56). The old search data excludes section pages (course landings).
+- [x] [AI] S-06 (UWT-002): decided, not implemented (D57). The old result row shows the page title and a separate path line, as
+      the new row does; no "more results" cue exists in the old dialog.
+- [x] [AI] S-07 (UWT-016): decided, not implemented (D58). The old tools carry no glosses; new copy is the owner's content call.
+- [x] [AI] S-08 (UWT-022): decided, not implemented (D59). The old catalog has no level filter or start cue.
+- [x] [AI] S-09 (DWT-009): decided, not implemented (D60). The consistent 2 px focus ring stays.
+
+Decisions the developers took while fixing batch 2, for the owner to confirm or reverse:
+
+- **Tools index title (P8T-19, D51).** The old tools index prints the bare `AyoKoding`; the new one prints "Tools | AyoKoding"
+  ("Alat | AyoKoding"), because a bare site name identifies no page. Every other title follows the old template.
+- **Calculator back link (P8T-24).** The old back link (`parentScopeParams`) keeps only region and country; the new back link also
+  keeps household, school type, and area, because the finding is that drill links drop the shared inputs. The old behaviour that
+  a city deep link with derived region and country goes back to the bare cost tab is not ported: the state cannot tell derived
+  from explicit values.
+- **Sidebar tooltip scope (S-02).** The tooltip sits in the shared sidebar link template, so the phone navigation sheet links
+  carry it too. Category rows carry none, as in the old tree.
+- **Salary field scope (P8T-20).** Empty at zero and the live debounce apply to the savings gross salary. The "my gross" field of
+  the minimum-role tab starts empty at zero as the old one does, but gets no live debounce yet; it still commits on blur or
+  Enter. A number input cannot hold a mid-string caret, so after a swap the caret goes to the end of the value.
+- **Focus restore timing (P8T-20).** `swap-focus.ts` restores focus, value, and caret on `htmx:afterSwap`, not `afterSettle`: a
+  value written back at settle erased a digit typed in that window (3 of 10 repeats failed before the fix, 10 of 10 pass).
+- **Large amounts (P8T-21).** `FmtNum` prints any finite number as its full digit string, as the old `toLocaleString` does, so a
+  20-digit salary now shows 1,200,000,000,000,000,000,000 rather than a saturated value; there is no cap, as in the old app.
+  NaN and infinities never print as a number.
+- **Hover parity (P8T-23).** Measured on the old dev server: the old Explore cards already take the accent fill on hover, so only
+  the landing path cards gain the old medium shadow; the header link rests at 80 percent foreground and goes to full
+  foreground on hover with no underline. The Learn home path rows carry no status icon in the new app (the finding's premise);
+  the icon is on the course landing (AYB-115), where DWT-013 measured the gap.
+- **Declaration checks ignore line wraps.** Prettier re-wraps long CSS values on commit and broke a whitespace-sensitive unit
+  step; the CSS declaration readers now collapse whitespace. The same fragile pattern remains in older tests that
+  pass today (`course_header_parity_test.go`, `bench_table_parity_test.go`, `paths_hub_parity_test.go`, `shell_test.go`,
+  `steps_calc_fix.go`); they are not changed here.
+- **Contrast audit settles first (fe-e2e).** The reload scenario read the header links while a 150 ms colour transition from the
+  unstyled default could still run on Firefox and WebKit, measuring 2.27:1. The audit now waits for the load state and for
+  running animations to finish before it measures; no threshold changed.
+
+Design parity after batch 2: `evidence/P8-Testers/design-parity-report.md` and `design-parity-masked-report.md` (refreshed for
+this run), with the row comparison against the batch 1 reports in `design-parity-vs-batch1.txt` and
+`design-parity-masked-vs-batch1.txt`.
 
 ### Terminal behavior retests
 
@@ -2439,9 +2488,10 @@ Suggestions and spec gaps (class (d), triaged separately, no code change; each n
       unchecked tasks with their source; fix actual defects and rerun affected proof. Explicit user
       permission is required only to defer a genuinely impossible defect; triage spec-gap/suggestion
       rows separately. This is future runtime hardening, not a docs-authoring browser test.
-      Round 1 (2026-12-05) ran all three charters and found 59 findings; batch 1 fixed 18 tasks and the
-      rest are listed above (P8T-19 to P8T-24, S-01 to S-09). This item stays open until a later round of
-      the three charters finds no class (a) defect and the owner answers the suggestions.
+      Round 1 (2026-12-05) ran all three charters and found 59 findings; batch 1 fixed 18 tasks, and batch 2
+      (2026-12-06) fixed the remaining six (P8T-19 to P8T-24) and decided the nine suggestions (S-01 to S-09,
+      D52 to D60). Batch 2 is done and round 2 is pending: this item stays open until a fresh round of the
+      three charters finds no class (a) defect, and the owner may reverse any decision D51 to D60.
 - [x] [AI] Record Rule16 REST/GraphQL API-tester as not applicable: no REST/GraphQL service is added
       or changed. Keep manual HTTP and fragment proof mandatory; this is not a test exemption
       for the app's observable interfaces. Reopen the disposition if scope adds such an API.

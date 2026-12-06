@@ -103,4 +103,5 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the start control links to that page$`, world.StepCourseStartLinksNextPage)
 	ctx.Then(`^the start control reads "([^"]*)"$`, world.StepCourseStartReads)
 	ctx.Then(`^the start control links to the first page of the course$`, world.StepCourseStartLinksFirstPage)
+	ctx.Then(`^the course status reads "([^"]*)" and shows the (circle|dashed circle|check circle) icon$`, world.StepCourseStatusShowsIcon)
 }

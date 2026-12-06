@@ -12,11 +12,14 @@ const referenceRole = "senior_swe"
 
 // SavingsRowView is one city's savings figures, formatted for display.
 type SavingsRowView struct {
-	CityID           string
-	CityName         string
-	CountryID        string
-	CountryName      string
-	HasCountry       bool
+	CityID      string
+	CityName    string
+	CountryID   string
+	CountryName string
+	HasCountry  bool
+	// CountryHref and CityHref are the cost-tab links of the row, with the shared inputs kept (P8T-24).
+	CountryHref      string
+	CityHref         string
 	SubNational      bool
 	Net              string
 	Essentials       string

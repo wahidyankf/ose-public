@@ -8,7 +8,7 @@ when_to_use: Use when locating the tooling/agents that enforce this convention o
 ## Tools and Automation
 
 `actionlint` validates every `.github/workflows/*.yml` file for syntax, job references, and input
-types — it runs in the PR gate (`pr-quality-gate.yml`) and the local pre-commit Husky hook.
+types — it runs in the PR gate (`pr-quality-gate.yml`) as the `actionlint` registry gate; no local hook runs it.
 The `rules-checker` agent validates adherence to this naming convention during governance
 audits.
 

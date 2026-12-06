@@ -39,8 +39,6 @@ commit narrowly and reconcile later.
 `validate` does not flag an agent-adapter edit. The change disappears with no error, and the time is spent twice.
 
 **Fix**: Standard 9 — `agents/` and `.agents/skills/` are the hand-authored _canonical
-source_ surfaces for generated mirrors. Edit the source, regenerate, and let `class: generated` mirrors follow. A `class: vendored`
-path (classed under Rule 8) is the one exception, and it covers
-two structurally different subclasses — see [the two vendored
-subclasses](../../../glossary/vendored-exception-subclasses.md)
-for which one applies before hand-editing.
+source_ surfaces for generated mirrors. Edit the source, regenerate, and let the generated mirrors follow. A
+hand-maintained path is edited in place; for one classed `vendored` by convention under Rule 8, see
+[the two vendored subclasses](../../../glossary/vendored-exception-subclasses.md) before hand-editing.

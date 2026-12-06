@@ -7,23 +7,7 @@ when_to_use: Use when documenting an agent's color in prose or when picking an e
 
 ## Using Colors in Documentation
 
-**Agent README Listings:**
-
-When listing agents in the agent definition directory README (`agents/README.md` or equivalent), use the colored square emoji:
-
-```markdown
-### 🟦 `docs-maker.md`
-
-Expert documentation writer specializing in GitHub-compatible markdown and Diátaxis framework.
-```
-
-**Consistency with Emoji Convention:**
-
-Colored square emojis follow the [Emoji Usage Convention](../../../conventions/formatting/emoji.md):
-
-- Use at the start of headings for visual categorization
-- Maintain semantic consistency (same color = same role across all docs)
-- Avoid overuse (1 emoji per agent listing)
+Agent listings, `agents/README.md` included, need no colored emoji.
 
 ## Role Examples
 

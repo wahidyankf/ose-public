@@ -9,15 +9,16 @@ when_to_use: Use when you need the catalog of platform-binding directories, or t
 
 Each AI coding platform that integrates with this repository has a dedicated binding directory at the repo root:
 
-| Platform         | Binding paths                                                          | Root instruction file            | Harness tier |
-| ---------------- | ---------------------------------------------------------------------- | -------------------------------- | ------------ |
-| Claude Code      | `.claude/`                                                             | `CLAUDE.md` (shim → `AGENTS.md`) | source       |
-| OpenCode         | `.opencode/agents/`; vendored config                                   | `AGENTS.md` (read natively)      | generated    |
-| OpenAI Codex CLI | `.codex/agents/`; generated and vendored paths under `.agents/skills/` | `AGENTS.md` (read natively)      | generated    |
+| Platform         | Binding paths                            | Root instruction file            | Harness tier |
+| ---------------- | ---------------------------------------- | -------------------------------- | ------------ |
+| Claude Code      | `.claude/`                               | `CLAUDE.md` (shim → `AGENTS.md`) | source       |
+| OpenCode         | `.opencode/agents/`; vendored config     | `AGENTS.md` (read natively)      | generated    |
+| OpenAI Codex CLI | `.codex/agents/`; hand-maintained config | `AGENTS.md` (read natively)      | generated    |
 
-The `harness:` registry in `repo-config.yml` is authoritative for this table's membership and for
-path-level `source`, `generated`, or `vendored` ownership. Harness tier does not make every path in
-its binding root generated. A platform absent from that registry is not supported, whatever a
+The `harness:` registry in `repo-config.yml` is authoritative for which platforms are supported and which adapters
+are generated. It declares no ownership class: a path is either generator output or hand-maintained, as the
+[platform catalog](../../../../docs/reference/platform-bindings.md#ownership-classes) records by convention. Harness tier does not
+make every path in its binding root generated. A platform absent from that registry is not supported, whatever a
 binding directory's presence on some other machine might suggest.
 
 Governance prose may name these binding directories directly — a path is not a vendor term. It must

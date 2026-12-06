@@ -16,9 +16,9 @@ when_to_use: "Use when checking which tool and CI job gate a given artifact type
 | Dockerfiles           | `hadolint`              | `--failure-threshold warning`; `.hadolint.yaml`         | `hadolint` gate; CI `repository-policy` job      |
 | GitHub Actions YAML   | `actionlint`            | every finding; embedded `shellcheck` on `run:` blocks   | `actionlint` gate; CI `repository-policy` job    |
 
-The five registry gates run from the `repo-config.yml` gate registry through `./rhino gate run`: at
-`pre-commit` in the Husky hook (formatting applies to the index) and on the `pull-request` surface
-in CI's always-run `repository-policy` job (formatting replays and must stay clean).
+The five registry gates run from the `repo-config.yml` gate registry through `./rhino gate run`: all five on the
+`pull-request` surface in CI's always-run `repository-policy` job (formatting replays and must stay clean), and only
+`format-staged` also at `pre-commit` in the Husky hook (formatting applies to the index).
 `scripts/format-staged` selects Prettier, `rustfmt`, `fantomas`, `ruff format`, `gofmt`, `mix`
 (through `scripts/format-elixir.sh`), `csharpier`, `dart format`, `shfmt`, `tofu fmt`, `stylua`,
 `clang-format`, or `buildifier` by extension; `*.java` goes through Prettier with `prettier-plugin-java`. The F#

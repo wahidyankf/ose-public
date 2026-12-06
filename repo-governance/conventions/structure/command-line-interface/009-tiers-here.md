@@ -21,12 +21,12 @@ built here, and they meet the full bar; everything that merely runs from a shell
 
 `ayokoding-cli` starts `podman` (its default container CLI, overridable through `AYOKODING_CONTAINER_CLI`) and `git`, and therefore owes the supervisor statuses.
 
-FERRET records coding-agent harness activity. This repository builds it and keeps its capture wrapper under
-`.claude/hooks/` and its plugin under `.opencode/plugins/`; other harnesses register FERRET at user level,
-so a session is recorded once. Query the local record with the installed `ferret status --json`.
+FERRET records coding-agent harness activity. This repository no longer builds it (`apps/ferret-cli` is retired) but
+keeps its capture wrapper under `.claude/hooks/` and its plugin under `.opencode/plugins/`; other harnesses register
+FERRET at user level, so a session is recorded once. Query the local record with the installed `ferret status --json`.
 
-There is no `./ferret` here by decision, not by omission: FERRET is built in this repository, so pinning a released
-copy of it would run a different build than the one under change. The same holds for the other products above.
+There is no `./ferret` here: the capture hooks call the installed `ferret`. The products built here have no root
+wrapper by decision, not by omission: a pinned released copy would run a different build than the one under change.
 
 The wrappers start the tool they install and return `125` when they refuse.
 

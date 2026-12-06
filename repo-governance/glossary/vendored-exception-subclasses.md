@@ -1,5 +1,5 @@
 ---
-description: The two structurally different shapes a registry-declared class vendored path can take, and why confusing one for the other misfires in opposite directions.
+description: The two structurally different shapes a class vendored path can take, and why confusing one for the other misfires in opposite directions.
 when_to_use: Use before hand-editing a vendored path, or before writing a sentence that states the vendored class rule.
 ---
 
@@ -10,15 +10,15 @@ from [Governance Surfaces](./governance-surfaces.md)'s "never hand-edited" rule 
 is not uniform — it covers two structurally different shapes, both real, and confusing one for the other misfires in
 opposite directions.
 
-| Subclass             | Registry signal                                                                                                                       | What is actually true                                                                                                                                                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Delimited-region** | `reason:` names an emitter that owns a marked region (no path here has this shape today)                                              | **Partially generated.** Content _inside_ the marked region (`>>> ... generated ... <<<`) is emitted from `.claude/` and silently reverted on the next `generate:bindings`; content _outside_ the markers is genuinely hand-authored. |
-| **Wholly external**  | `reason:` states there is no in-repo source (e.g. `.codex/config.toml`, `.codex/ci-monitor-subagent.toml`, `.opencode/opencode.json`) | **Fully hand-maintained.** There is no delimited region and nothing to regenerate; the whole path is authored by hand.                                                                                                                |
+| Subclass             | Signal                                                                                                               | What is actually true                                                                                                                                                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Delimited-region** | An emitter owns a marked region in the file (no path here has this shape today)                                      | **Partially generated.** Content _inside_ the marked region (`>>> ... generated ... <<<`) is emitted from canonical source and silently reverted on the next generate; content _outside_ the markers is genuinely hand-authored. |
+| **Wholly external**  | There is no in-repo source (e.g. `.codex/config.toml`, `.codex/ci-monitor-subagent.toml`, `.opencode/opencode.json`) | **Fully hand-maintained.** There is no delimited region and nothing to regenerate; the whole path is authored by hand.                                                                                                           |
 
 Any surface stating the `class: vendored` rule states one of these two shapes, or links here rather
-than restating either. A claim that "a vendored path has no `.claude/` source to regenerate from"
+than restating either. A claim that "a vendored path has no canonical source to regenerate from"
 is true for the wholly-external subclass and **false** for the delimited-region subclass, whose
-region is regenerated from `.claude/` on every `generate:bindings` run.
+region is regenerated from canonical source on every generate run.
 
 **Failure mode this entry exists to prevent**: an agent reads a too-broad statement of the rule,
 concludes a whole delimited-region file is hand-editable, edits inside the delimited region, and

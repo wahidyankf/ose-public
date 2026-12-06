@@ -15,10 +15,10 @@ Comprehensive guidance for creating AI agents following repository conventions.
 
 ## File Operations in Binding Directories
 
-Use normal file-editing tools only on paths that `repo-config.yml` classifies as `source` or
-`vendored`. Platform authorization permits access; it does not override ownership. Never hand-edit
-a `generated` path or generated delimited region. Bulk substitution is appropriate only for
-mechanical changes within editable paths.
+Use normal file-editing tools only on hand-maintained paths: canonical sources and the binding files
+the generator does not write. Platform authorization permits access; it does not override ownership.
+Never hand-edit generator output. Bulk substitution is appropriate only for mechanical changes within
+editable paths.
 
 Canonical agent and skill sources live under `agents/` and `.agents/skills/`; every
 `.claude/agents/` file is a generated route, never hand-authored. After editing a canonical
@@ -27,8 +27,9 @@ adapter) MUST land in the **same commit** as its source; agent adapters are mach
 committed. Verify with `./rhino harness adapters validate`, which covers all registered harnesses;
 the `harness-adapters` gate also runs it at pull request. No hook or gate regenerates the committed
 adapters for you.
-Edit a vendored path in place only when the registry assigns that class; see
-[the two vendored subclasses](../../../repo-governance/glossary/vendored-exception-subclasses.md).
+Before hand-editing a path the platform catalog classes `vendored`, see
+[the two vendored subclasses](../../../repo-governance/glossary/vendored-exception-subclasses.md); no check enforces
+that class.
 See also [File-Touch Discipline](../../../repo-governance/development/practice/file-touch-discipline.md).
 
 ## References

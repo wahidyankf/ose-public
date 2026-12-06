@@ -129,11 +129,11 @@ Every path in this catalog belongs to exactly one of three ownership classes, an
 each class. There is no fourth class. `./rhino harness adapters validate` compares every committed generated adapter
 with the generator's output; the other paths carry their class by convention.
 
-| Class       | What it means                                                               | Paths here                                                                                                                         |
-| ----------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `source`    | Hand-authored canonical input; never written by the emitter                 | `.claude/`, `agents/`, `CLAUDE.md`, `AGENTS.md`                                                                                    |
-| `generated` | Emitted from canonical source; must reproduce byte-for-byte                 | `.opencode/agents/`, `.codex/agents/`, `.agents/skills/` (emitter-owned subdirectories)                                            |
-| `vendored`  | Third-party payload with no in-repo source; survives regeneration untouched | `.opencode/opencode.json`, `.codex/config.toml`, `.codex/ci-monitor-subagent.toml`, the eight `.agents/skills/` plugin directories |
+| Class       | What it means                                                               | Paths here                                                                                       |
+| ----------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `source`    | Hand-authored canonical input; never written by the emitter                 | `agents/`, `.agents/skills/`, `AGENTS.md`, hand-authored binding settings, hooks, and extensions |
+| `generated` | Emitted from canonical source; must reproduce byte-for-byte                 | `CLAUDE.md`, `.claude/skills/`, and the machine-local agent adapters, `.claude/agents/` included |
+| `vendored`  | Third-party payload with no in-repo source; survives regeneration untouched | `.opencode/opencode.json`, `.codex/config.toml`, `.codex/ci-monitor-subagent.toml`               |
 
 `.codex/config.toml` is wholly `vendored`: every table in it is maintained by hand, and none registers a generated agent
 file, because those are machine-local and absent from a fresh clone. A `vendored` path needs a stated reason, because an
@@ -298,11 +298,10 @@ Every generated-tier harness in `repo-config.yml` receives its binding mechanica
 - **`.codex/config.toml`** — hand-maintained: the `ci-monitor-subagent` table and the `mcp_servers` and `features`
   settings. It registers no generated agent file; Codex loads each standalone `.codex/agents/*.toml` file on its own,
   and a registration would name a file a fresh clone does not hold. The pinned emitter writes none of it.
-- **`.claude/skills/`** — a real-file mirror of the whole `.agents/skills/` tree, never symlinks, because the mirror is
-  committed and a symlink would not survive `git archive`, a Windows checkout, or a container `COPY`. Codex discovers
-  skills only under `.agents/skills/`, whereas OpenCode reads `.agents/skills/<name>/SKILL.md` natively and needs no
-  copy. The `vendored` class covers the directories the emitter must never write, delete, or regenerate; ownership there
-  is declared, never inferred from "this directory has no source counterpart".
+- **`.claude/skills/`** — one generated route adapter per canonical skill, carrying its `name` and `description` and an
+  instruction to read `.agents/skills/<name>/SKILL.md`. The adapters are committed real files, never symlinks, because
+  a symlink would not survive `git archive`, a Windows checkout, or a container `COPY`. Codex discovers skills only
+  under `.agents/skills/`, and OpenCode reads `.agents/skills/<name>/SKILL.md` natively and needs no adapter.
 
 These files are deterministic and idempotent — never hand-edit them. The companion guard
 `./rhino harness adapters validate` enforces byte-for-byte parity of the committed adapters against the generator,

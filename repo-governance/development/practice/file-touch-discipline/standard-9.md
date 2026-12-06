@@ -33,12 +33,11 @@ pull request that carries it. The generation hooks refresh only the ignored agen
 4. **Verify rather than assume.** `./rhino harness adapters validate` is the all-harness check. Run
    it after every canonical-source edit, before committing, rather than waiting for the gate to
    reject the commit.
-5. **Never hand-edit a generated mirror.** A direct edit to a registry-declared `class: generated`
-   path or generated delimited region is overwritten by the next generate. A registry-declared
-   `class: vendored` path is maintained in place and covers two structurally different subclasses;
-   see [the two vendored
-   subclasses](../../../glossary/vendored-exception-subclasses.md)
-   for which one applies before hand-editing.
+5. **Never hand-edit a generated mirror.** A direct edit to generator output is overwritten by the next generate. A
+   path the generator does not write is hand-maintained and edited in place. For one the
+   [platform catalog](../../../../docs/reference/platform-bindings.md#ownership-classes) classes `vendored`, see
+   [the two vendored subclasses](../../../glossary/vendored-exception-subclasses.md) first; that class is a review
+   convention that nothing checks.
 
 The same reasoning covers every other generated artifact — lockfiles, coverage manifests, emitted
 spec stubs. Record the generating command, and let its declared outputs ride in the same commit.

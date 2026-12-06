@@ -22,10 +22,9 @@ Use this Skill when:
 
 ### Lifecycle Delegation
 
-No declared gate validates internal links, so path and fragment checks stay here alongside the
-semantic correctness of prerequisite relationships and all separation checks.
-`./rhino md internal-link validate` (on demand) reports missing target files but does not check
-`#fragment` anchors.
+The `md-internal-link` gate checks link targets on pull requests but not `#fragment` anchors. Anchor checks stay here
+alongside the semantic correctness of prerequisite relationships and all separation checks, as do target checks that
+a calling gate's Deterministic Boundary does not list.
 
 **CRITICAL**: Only validate relationships **explicitly listed** in the Software Design Reference prerequisite table.
 

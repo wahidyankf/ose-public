@@ -23,13 +23,12 @@ Use this Skill when:
 
 ### Lifecycle Delegation
 
-No declared gate validates internal links (`./rhino gate list` declares none), so internal paths and fragments
-always stay in scope here, as the
-[Quality Gate Contract](../../../repo-governance/development/workflow/quality-gate-contract.md) boundary allows.
-`./rhino md internal-link validate` runs on demand only: it reports links whose target file is
-missing, skips links in code spans and fenced blocks and the sources `repo-config.yml` excludes, and
-does not check `#fragment` anchors, so verify anchors yourself. Continue external HTTP
-reachability and cache maintenance.
+The `md-internal-link` gate runs `./rhino md internal-link validate` on pull requests. It reports links whose target
+file is missing, skips links in code spans and fenced blocks and the sources `repo-config.yml` excludes (the web
+content trees among them), and does not check `#fragment` anchors. In a quality-gate invocation, leave link targets to
+the gate when the calling Deterministic Boundary lists them, as the
+[Quality Gate Contract](../../../repo-governance/development/workflow/quality-gate-contract.md) requires; verify
+anchors and excluded sources yourself. Continue external HTTP reachability and cache maintenance.
 
 ### Why Link Validation Matters
 

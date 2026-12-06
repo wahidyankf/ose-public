@@ -11,7 +11,7 @@ the project `test:behaviour:coverage` target for explicit When/Then and corpus s
 the Gherkin corpus only, not the layout).
 
 In a quality-gate invocation, skip a command and any LLM substitute when the gate's Deterministic Boundary lists
-its property. No gate owns internal links, so the link command above always runs.
+its property. The `md-internal-link` gate owns internal link targets, so that rule covers them; anchors stay judgeable.
 
 Route-level drift (endpoints, contracts) is not currently implemented — the placeholder command
 files were removed in the BDD+DDD tooling gap-fill plan; re-introduction needs a new dedicated

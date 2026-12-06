@@ -56,7 +56,8 @@ You validate link-checker findings before applying fixes.
 
 ## Input Parameters
 
-- No declared gate validates internal links, so internal path and fragment fixes always stay in scope.
+- The `md-internal-link` gate skips `apps/ayokoding-www/content/**`, so no gate validates this tree's links; internal
+  path and fragment fixes always stay in scope.
 
 ## Web Research Delegation
 

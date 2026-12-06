@@ -38,7 +38,7 @@ graph TD
 
 ## AI Agent Categorization
 
-**Location**: `agents/README.md`
+**Location**: an agent index that marks roles by color (`agents/README.md` currently uses no colored squares)
 
 ```markdown
 ### 🟦 docs-maker.md

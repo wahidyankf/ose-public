@@ -24,4 +24,4 @@ formatters in Phases 2.4 and 4 through 10). Treat those findings as expected, no
 
 The skipped formatters matter only when you stage a file they own: `scripts/format-staged` fails
 pre-commit on a machine that lacks the formatter for a staged file's extension. Add the matching
-phase if you edit course code, or Phase 6 for FERRET.
+phase if you edit course code (Phase 6 for Python).

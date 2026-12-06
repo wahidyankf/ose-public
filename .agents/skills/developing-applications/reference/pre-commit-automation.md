@@ -43,8 +43,8 @@ Each Husky hook runs one surface of the `repo-config.yml` gate registry through
 
 - Don't manually format code (Prettier handles it)
 - Don't worry about markdown formatting (automated)
-- Run `./rhino md internal-link validate` when you add, move, or rename a Markdown file (no gate
-  checks links)
+- Run `./rhino md internal-link validate` when you add, move, or rename a Markdown file (`md-internal-link`
+  checks links only on the pull request)
 - Trust that affected tests run in the PR quality gate
 
 **If Pre-commit Hook Fails**:

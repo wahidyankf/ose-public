@@ -44,15 +44,15 @@ This convention applies to:
 
 This repository maintains **multi-harness compatibility** across multiple AI coding agent platforms.
 `agents/` is the agent source of truth. Every harness agent directory, `.claude/agents/`
-included, holds generated routes, while registry-declared configuration and plugin paths remain vendored.
+included, holds generated routes; configuration, hooks, and plugins beside them are hand-maintained.
 
 - **Source of Truth**: The canonical agent directory `agents/` — edit agents here
 - **Harness routes (Generated)**: Synced from the canonical sources using `./rhino harness adapters generate`
-- **Secondary exceptions (Vendored)**: Maintained in place as declared by `repo-config.yml`
+- **Hand-maintained paths**: Binding configuration, hooks, and plugins, edited in place
 
-**Workflow**: For a generated mirror, edit its declared source and run the binding generator. For a
-vendored path with no in-repository source, edit that path in place. `repo-config.yml` decides which
-case applies.
+**Workflow**: For generator output, edit its canonical source and run the generator. Edit a hand-maintained path in
+place. `repo-config.yml` declares no ownership class; the [platform catalog](../../../../docs/reference/platform-bindings.md#ownership-classes)
+records which case applies, by convention.
 
 **See**: [CLAUDE.md](../../../../CLAUDE.md) and [AGENTS.md](../../../../AGENTS.md) for platform-specific documentation.
 

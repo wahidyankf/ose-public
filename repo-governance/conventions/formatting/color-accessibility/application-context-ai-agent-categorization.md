@@ -5,7 +5,7 @@ when_to_use: "Use when assigning or reviewing a colored-square emoji for an agen
 
 # Application Contexts: AI Agent Color Categorization
 
-**Context**: Agents are visually categorized by role using colored square emojis in the agent definition index file (e.g., the platform binding's `agents/README.md`).
+**Context**: An agent index may categorize agents visually by role using colored square emojis. `agents/README.md` currently uses none; this scheme applies where an index does.
 
 ## Agent Color Assignment
 

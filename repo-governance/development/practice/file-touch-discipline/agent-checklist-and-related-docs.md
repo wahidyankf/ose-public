@@ -21,11 +21,9 @@ when_to_use: Use as a quick-reference checklist before and during any session th
    (`CLAUDE.md`, `.claude/skills/`) that belong on
    your ledger and in the same commit; regenerate with
    `./rhino harness adapters generate`, verify with `./rhino harness adapters validate`
-   (all-harness), and never hand-edit a `class: generated` mirror — a
-   `class: vendored` path is the exception, covering two structurally different subclasses; see
-   [the two vendored
-   subclasses](../../../glossary/vendored-exception-subclasses.md)
-   for which one applies before hand-editing.
+   (all-harness), and never hand-edit generator output — a hand-maintained path is edited in place; before
+   editing one the platform catalog classes `vendored`, see [the two vendored
+   subclasses](../../../glossary/vendored-exception-subclasses.md).
 
 ## Related Documentation
 

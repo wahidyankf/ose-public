@@ -5,7 +5,7 @@
     {
       "id": "skill/agent-developing-agents",
       "path": ".agents/skills/agent-developing-agents/SKILL.md",
-      "digest": "ecf6d40f32d7386c98a71bba8e346960752f243a4b5bda116bd5fbbc748fb4f6"
+      "digest": "44f87565a51c726b11b182084d040d51600139c3f540f1c9e1a597b6c261ed64"
     },
     {
       "id": "skill/api-testing-exploratory-methodology",
@@ -125,12 +125,12 @@
     {
       "id": "skill/docs-validating-links",
       "path": ".agents/skills/docs-validating-links/SKILL.md",
-      "digest": "f3556c02d151e3b3db55a41bcffa6d23dcbcb23bf6d6e8f2073a42d2bf3d1566"
+      "digest": "ae2b2657f09b18fb54b6f69ae8f425347100f2428ef4dd81d0aae291c8dadb72"
     },
     {
       "id": "skill/docs-validating-software-engineering-separation",
       "path": ".agents/skills/docs-validating-software-engineering-separation/SKILL.md",
-      "digest": "13d4d6364fa487d2c6f53f5c3ea1650f1b80041ccdcb7465cdc2072bfd087e0d"
+      "digest": "a2effc566547798fcde088e1587a73bd3c4924d899f28dcfa4a65793c3115dfd"
     },
     {
       "id": "skill/evolving-database-schemas",
@@ -395,7 +395,7 @@
     {
       "id": "agent/apps-ayokoding-www-link-fixer",
       "path": "agents/apps-ayokoding-www-link-fixer.md",
-      "digest": "fbbdb0286124cc85185fa1f4d584178b3c575509b2e2fbc40fa7fb4391537a93"
+      "digest": "de9aadf366ca3f056796c682dc025ba0b98bc61ce2030ec55ac5b2be15149b74"
     },
     {
       "id": "agent/apps-ayokoding-www-primer-maker",
@@ -445,7 +445,7 @@
     {
       "id": "agent/docs-link-checker",
       "path": "agents/docs-link-checker.md",
-      "digest": "a57788e5724610f835bc53e089d405566c27df82153170962f412e09d9e7ec85"
+      "digest": "3c7552fd725b9852d61b237a606fdd7573d930d70c396d3f61d6fc0bd7bb79eb"
     },
     {
       "id": "agent/docs-maker",

@@ -6,7 +6,7 @@ when_to_use: "Use when you need background on why this workflow behaves the way 
 # Notes
 
 - **Version pinning**: All version requirements are read from config files in the repo
-  (package.json, go.mod, global.json, .python-version and uv.lock, .fvmrc,
+  (package.json, go.mod, global.json, .fvmrc,
   .config/dotnet-tools.json). The doctor command proves each declared tool is present; it does not
   compare versions, because no `toolchains` entry declares one.
 - **Idempotency**: Every step can be re-run safely. Running an install command for an

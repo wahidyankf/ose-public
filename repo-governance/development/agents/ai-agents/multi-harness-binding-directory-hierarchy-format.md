@@ -28,7 +28,7 @@ generator changes only paths or delimited regions declared as generated.
 │   └── config.toml         # vendored file
 └── .agents/                # Canonical cross-harness root
     ├── agents/             # canonical agents, flat, one file per agent
-    └── skills/             # canonical skills plus declared vendored plugin subtrees
+    └── skills/             # canonical skills
 ```
 
 ## Source of Truth Hierarchy
@@ -122,6 +122,6 @@ Content...
 **Optional fields**: `context` (inline or fork)
 
 Agent skills need no format conversion when a registry-declared binding reads
-`.agents/skills/{name}/SKILL.md` natively. The binding generator also mirrors canonical
-`.agents/skills/` content byte-for-byte to registry-declared generated skill directories while
-preserving directories that `repo-config.yml` explicitly classifies as vendored.
+`.agents/skills/{name}/SKILL.md` natively. Where the registry declares a skill adapter, the binding generator writes
+a route adapter, not a copy: the skill's `name` and `description` plus an instruction to read the canonical
+`SKILL.md`.

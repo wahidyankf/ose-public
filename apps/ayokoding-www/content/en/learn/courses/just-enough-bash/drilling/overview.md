@@ -1163,8 +1163,8 @@ not have set.
 
 </details>
 
-**E6.** `shellcheck` and `shfmt` are two entirely separate tools with non-overlapping jobs, run
-back-to-back in this repo's pre-commit hook. Why not have a single tool do both linting and
+**E6.** `shellcheck` and `shfmt` are two entirely separate tools with non-overlapping jobs: this repo runs `shfmt`
+in its pre-commit hook and `shellcheck` in its pull-request gate. Why not have a single tool do both linting and
 formatting, the way some other language ecosystems bundle both into one command?
 
 <details>

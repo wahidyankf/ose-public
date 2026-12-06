@@ -28,8 +28,7 @@ are forbidden.
 
 **Out of scope** (vendor terms are intentionally present here):
 
-- `.claude/`, `.opencode/`, `.codex/`, `.agents/` — platform-binding roots with path-level
-  `source`, `generated`, or `vendored` ownership declared by `repo-config.yml`; vendor terms are
-  expected throughout these roots regardless of ownership class.
+- `.claude/`, `.opencode/`, `.codex/`, `.agents/` — platform-binding roots holding both generator output and
+  hand-maintained paths; vendor terms are expected throughout these roots either way.
 - `docs/reference/platform-bindings.md` — catalog of all platform bindings; references them by necessity.
 - `plans/` — planning documents; may reference vendor specifics when discussing implementation details.

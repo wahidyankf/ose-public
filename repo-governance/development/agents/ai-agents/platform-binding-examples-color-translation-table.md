@@ -9,7 +9,7 @@ The content below is platform-specific. It records a documentation-only pairing 
 
 ## Color Translation Table
 
-**Translation table**: the portable native adapter profile owns this mapping.
+**Translation table**: documentation only; no harness profile declares this mapping.
 
 | Claude color | OpenCode value | Role hint                         |
 | ------------ | -------------- | --------------------------------- |
@@ -22,8 +22,7 @@ The content below is platform-specific. It records a documentation-only pairing 
 | `pink`       | `accent`       | Reserved future role              |
 | `cyan`       | `info`         | Reserved future role              |
 
-**Single source of truth**: the declared Rhino harness profile. Any mapping change MUST update
-the profile and this table in the same commit.
+**Single source of truth**: this table. A mapping change needs no harness profile change.
 
 **No generated color**: canonical agents in `agents/` carry no `color`, so no generated route renders one. The table maps role colors for documentation only.
 

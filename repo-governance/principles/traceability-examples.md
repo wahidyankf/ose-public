@@ -33,8 +33,8 @@ When documenting a new convention or practice, ALWAYS reference which principles
 
 **Implementation**: Actual agent files
 
-- Frontmatter `color` field uses accessible colors
-- README displays colored emojis
+- Canonical agent files carry no `color` field
+- `agents/README.md` displays no colored emojis
 - Text labels primary, color secondary
 
 ### Example 2: Explicit Over Implicit Principle

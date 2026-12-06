@@ -5,7 +5,8 @@
 **Deterministic boundary**: The `md-mermaid` gate checks accessibility, the colour palette, and label
 length, not Mermaid syntax, so it never replaces `crane check-all` or Step 7. Leave generic Markdown
 mechanics to `markdownlint`, `format-staged`, `md-heading-hierarchy`, `md-frontmatter`, and `md-naming`.
-No declared gate validates internal links, so link checks always run. Retain all source-comparison
+The `md-internal-link` gate runs only on pull requests, skips the sources `repo-config.yml` excludes, and checks no
+`#fragment` anchors, so link checks still run here. Retain all source-comparison
 checks, including PDF-corresponding heading depth/order and figure representation.
 
 **Step 0 — Initialize report**: `crane report --init "$PDF_FILE" --md "$MD_FILE" --scope pdf-to-md`

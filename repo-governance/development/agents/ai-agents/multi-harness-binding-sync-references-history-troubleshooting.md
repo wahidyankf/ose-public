@@ -26,20 +26,20 @@ Neither command has an npm script wrapper.
 - **`.codex/agents/`**: canonical metadata/body → TOML `name`, `description`, and
   `developer_instructions`, plus the tier's `model` and `model_reasoning_effort`; Codex loads each file without a
   `.codex/config.toml` entry
-- **Agent skills**: the canonical `.agents/skills/` tree is read natively by some harnesses; the others get
-  tracked real-file mirrors under `.claude/skills/`; vendored plugin subtrees are preserved
+- **Agent skills**: the canonical `.agents/skills/` tree is read natively by some harnesses; `.claude/skills/` holds a
+  tracked, generated route adapter per canonical skill, not a copy
 - **Validation**: `./rhino harness adapters validate` compares the committed adapters only; it refuses a
   tracked agent adapter and does not check machine-local agent adapters.
 
 ## Documentation References
 
-- **[CLAUDE.md](../../../../CLAUDE.md)** - the coding agent's shim, `class: source` (hand-authored)
+- **[CLAUDE.md](../../../../CLAUDE.md)** - the coding agent's shim, generator output; do not hand-edit
 - **[AGENTS.md](../../../../AGENTS.md)** - vendor-neutral root file read by `.opencode/` and
-  `.codex/`, `class: source` for both (hand-authored, no auto-generated warning)
+  `.codex/`, hand-maintained (no auto-generated warning)
 - **[Agent catalog](../../../../agents/README.md)** - authoritative for every binding;
   `.opencode/agents/` and `.codex/agents/` carry no catalog of their own
 - **[Agent skills catalog](../../../../.agents/skills/README.md)** - authoritative source catalog;
-  **[secondary mirror](../../../../.agents/skills/README.md)** is Codex's generated real-file copy
+  Codex reads that tree natively
 
 ## Migration History
 
@@ -48,8 +48,8 @@ Neither command has an npm script wrapper.
 
 ## Best Practices
 
-1. **Edit the declared source** - Never edit a `class: generated` file directly; changes will be
-   overwritten. Edit registry-declared vendored paths such as `.opencode/opencode.json` or
+1. **Edit the declared source** - Never edit generator output directly; changes will be
+   overwritten. Edit hand-maintained paths such as `.opencode/opencode.json` or
    `.codex/config.toml` in place.
 2. **Run sync after changes** - Ensure every generated-tier binding stays synchronized
 3. **Test every platform** - Verify agents work in all supported platforms after major changes

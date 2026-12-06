@@ -92,5 +92,5 @@ Scenario: Clean-up retains an artifact
 - **A plan page's prose understates its model list.** A plan-scoped harness takes its members from the
   plan page's own model list, not from the sentence naming which models need a higher plan. Fix: diff the
   catalog against that list and record every model it leaves out.
-- **The pre-commit `convention-emoji` gate scans the gitignored, regenerable
-  `apps/ayokoding-www/generated/`.** Fix: delete it before committing.
+- **The `convention-emoji` gate, run at `pull-request`, scans the gitignored, regenerable
+  `apps/ayokoding-www/generated/` when run locally.** Fix: delete it before running the check.

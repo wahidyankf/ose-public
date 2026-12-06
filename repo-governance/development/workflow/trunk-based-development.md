@@ -21,7 +21,7 @@ when_to_use: Use when deciding how a change reaches main, choosing a delivery mo
      entry point)
   Skill sources remain in .agents/skills/: the secondary coding agent reads them natively, while the binding
   generator mirrors them to non-vendored paths under .agents/skills/ for Codex. Never hand-edit a
-  generated mirror; registry-declared vendored plugin subtrees remain hand-maintained.
+  generated mirror; the other binding paths the generator does not write remain hand-maintained.
   When updating, synchronize all seven locations.
 -->
 

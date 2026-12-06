@@ -43,7 +43,7 @@ boundary sits on the target.
   target holds only the task worktree and its installed dependencies. After the work ends, remove the worktree and its
   branch, then delete the dispatch record last. The dispatch note lists the target's `/var/tmp` entries, `git worktree
 list`, containers, and disk use before the first remote step and after teardown. Never remove what existed before the
-  task or what another session made. (RD-B4, unenforced by decision: the state exists only on the target; review
+  task or what another session made, unless the owner authorized it. (RD-B4, unenforced by decision: the state exists only on the target; review
   compares the listings with what the task created.)
 - Each dispatch has one dispatch record identifying the dispatch semantically and listing what it created and what
   teardown left. Write the record before remote work and delete it last, as RD-B4 orders, so a dropped session leaves
@@ -53,9 +53,9 @@ list`, containers, and disk use before the first remote step and after teardown.
   enforce, per-repo and global: every active dispatch-created worktree is included in the cap count, and a dispatch
   waits or moves to another eligible host when the cap is full. (RD-B6, unenforced by decision: active worktrees live
   only on their hosts, which no catalog check lists.)
-- A project may clean up state on a target only when that state is proven unused: confirm over ssh on the target that no
-  live session or process uses it, remove only the confirmed-unused items, and report what was removed; cleaning by age
-  alone never suffices. (RD-B7, unenforced by decision: live use needs the target's own session and process listing at
+- A project may clean up state on a target only when that state is proven unused and either the task created it or the
+  owner authorized its removal: confirm over ssh on the target that no live session or process uses it, remove only the
+  confirmed-unused items that qualify, and report what was removed; cleaning by age alone never suffices. (RD-B7, unenforced by decision: live use needs the target's own session and process listing at
   cleanup time, which no check here can replay.)
 
 ## Confidentiality

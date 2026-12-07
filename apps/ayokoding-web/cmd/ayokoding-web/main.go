@@ -33,6 +33,7 @@ type host struct {
 	listen      func(address string) (net.Listener, error)
 	notify      func(parent context.Context) (context.Context, context.CancelFunc)
 	shutdown    func(server *http.Server, ctx context.Context) error
+	now         func() time.Time
 	stderr      io.Writer
 }
 
@@ -62,6 +63,7 @@ func osHost() host {
 			return signal.NotifyContext(parent, syscall.SIGINT, syscall.SIGTERM)
 		},
 		shutdown: (*http.Server).Shutdown,
+		now:      time.Now,
 		stderr:   os.Stderr,
 	}
 }
@@ -95,14 +97,21 @@ func run(args []string, process host) int {
 		return 1
 	}
 	httpServer := &http.Server{Handler: server.Handler()}
+	shutdownErr := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
-		timeout, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+		timeout, cancel := context.WithDeadline(context.Background(), process.now().Add(shutdownTimeout))
 		defer cancel()
-		_ = process.shutdown(httpServer, timeout)
+		shutdownErr <- process.shutdown(httpServer, timeout)
 	}()
 	if err := httpServer.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serve: %v\n", err)
+		return 1
+	}
+	// A failed drain fails the release loudly instead of exiting clean while
+	// connections were cut.
+	if err := <-shutdownErr; err != nil {
+		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: shutdown: %v\n", err)
 		return 1
 	}
 	return 0

@@ -75,6 +75,10 @@ func (refusingListener) Close() error { return nil }
 
 func (l refusingListener) Addr() net.Addr { return l.addr }
 
+// unitTestTime is the fixed wall time every test host reports, so deadline
+// assertions compare exact values instead of reading the wall clock.
+var unitTestTime = time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC)
+
 func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), notify func(context.Context) (context.Context, context.CancelFunc)) host {
 	return host{
 		environment: noLauncher,
@@ -82,18 +86,18 @@ func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), n
 		listen:      listen,
 		notify:      notify,
 		shutdown:    refuseShutdown,
+		now:         func() time.Time { return unitTestTime },
 		stderr:      stderr,
 	}
 }
 
 // refuseShutdown is the shutdown double for tests that exit through a
 // canceled context without asserting shutdown semantics: it closes the
-// listener the way a real Shutdown does so Serve returns, and run keeps
-// ignoring the result exactly like it ignored Close. Only the shutdown tests
-// wire their own probe.
+// listener the way a real Shutdown does so Serve returns, and reports success
+// so run keeps exiting clean. Only the shutdown tests wire their own probe.
 func refuseShutdown(server *http.Server, _ context.Context) error {
 	_ = server.Close()
-	return errors.New("shutdown must not run")
+	return nil
 }
 
 func TestRunRejectsInvalidFlag(t *testing.T) {
@@ -280,17 +284,23 @@ func (missingFS) Open(string) (fs.File, error) { return nil, fs.ErrNotExist }
 
 // shutdownProbe records the graceful shutdown run requests: how many times it
 // ran, the deadline it carried, and an optional release gate that holds the
-// server open until the test lets it finish.
+// server open until the test lets it finish. err is the drain result the
+// probe reports: nil for a clean drain, a sentinel for a failed one.
 type shutdownProbe struct {
 	calls    int32
 	deadline time.Time
 	called   chan struct{}
 	release  chan struct{}
+	err      error
 }
 
 func newShutdownProbe() *shutdownProbe {
 	return &shutdownProbe{called: make(chan struct{}), release: make(chan struct{})}
 }
+
+// errShutdownDrain is the sentinel a failing drain reports, so the test can
+// tell a waited-for shutdown apart from a path that never shut down.
+var errShutdownDrain = errors.New("drain failed")
 
 func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error {
 	atomic.AddInt32(&probe.calls, 1)
@@ -299,7 +309,8 @@ func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) e
 	}
 	close(probe.called)
 	<-probe.release
-	return server.Close()
+	_ = server.Close()
+	return probe.err
 }
 
 func TestRunShutsDownGracefully(t *testing.T) {
@@ -309,15 +320,14 @@ func TestRunShutsDownGracefully(t *testing.T) {
 	probe := newShutdownProbe()
 	close(probe.release)
 	process.shutdown = probe.shutdown
-	before := time.Now()
 	if status := run([]string{"--port", "3300", "--fixture", "parity"}, process); status != 0 {
 		t.Fatalf("status = %d, want 0 after a graceful shutdown; stderr %q", status, stderr.String())
 	}
 	if calls := atomic.LoadInt32(&probe.calls); calls != 1 {
 		t.Fatalf("shutdown calls = %d, want exactly 1 graceful shutdown", calls)
 	}
-	if probe.deadline.Before(before) || probe.deadline.After(before.Add(shutdownTimeout+time.Second)) {
-		t.Fatalf("shutdown deadline = %v, want within (now, now+%v]", probe.deadline, shutdownTimeout+time.Second)
+	if want := unitTestTime.Add(shutdownTimeout); !probe.deadline.Equal(want) {
+		t.Fatalf("shutdown deadline = %v, want exactly %v", probe.deadline, want)
 	}
 }
 
@@ -334,32 +344,25 @@ func TestRunWaitsForShutdownRelease(t *testing.T) {
 	}
 	process := testHost(&stderr, func(string) (net.Listener, error) { return listener, nil }, notify)
 	probe := newShutdownProbe()
+	probe.err = errShutdownDrain
 	process.shutdown = probe.shutdown
 	done := make(chan int, 1)
 	go func() { done <- run([]string{"--port", "3301", "--fixture", "parity"}, process) }()
-	select {
-	case <-started:
-	case <-time.After(10 * time.Second):
-		t.Fatal("run did not start")
-	}
+	<-started
 	cancel()
+	// Either the shutdown ran, or run returned without shutting down. Serve
+	// cannot return first: the listener only closes inside the probe, after
+	// called, so done is never ready before called on a graceful path.
 	select {
 	case <-probe.called:
-	case <-time.After(10 * time.Second):
-		t.Fatal("shutdown was not requested after cancel")
-	}
-	select {
 	case status := <-done:
-		t.Fatalf("run returned %d before the shutdown release; in-flight work was not awaited", status)
-	default:
+		t.Fatalf("run returned %d without shutting down; the drain was not awaited", status)
 	}
 	close(probe.release)
-	select {
-	case status := <-done:
-		if status != 0 {
-			t.Fatalf("status = %d, want 0 after the released shutdown; stderr %q", status, stderr.String())
-		}
-	case <-time.After(10 * time.Second):
-		t.Fatal("run did not return after the shutdown release")
+	if status := <-done; status != 1 {
+		t.Fatalf("status = %d, want 1 for the failed drain; stderr %q", status, stderr.String())
+	}
+	if !strings.Contains(stderr.String(), errShutdownDrain.Error()) {
+		t.Fatalf("stderr = %q, want the drain failure", stderr.String())
 	}
 }

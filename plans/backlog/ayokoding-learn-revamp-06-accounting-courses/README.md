@@ -89,7 +89,7 @@ paths are restructured. See [tech-docs/006](./tech-docs/006-execution-model.md).
 
 ## Go Rewrite Prerequisite
 
-The [AyoKoding Go and htmx rewrite](../../in-progress/ayokoding-app-web/README.md) must complete before this plan starts. This plan retains ownership of its AyoKoding content and source files. The Go rewrite may reconcile the merged results at its own delivery boundaries after this plan completes.
+The [AyoKoding Go and htmx rewrite](../../done/2026-12-07__ayokoding-app-web/README.md) completed 2026-12-07; this plan starts unblocked on that front. This plan retains ownership of its AyoKoding content and source files. The Go rewrite may reconcile the merged results at its own delivery boundaries after this plan completes.
 
 ## Navigation
 

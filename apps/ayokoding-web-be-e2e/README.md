@@ -47,7 +47,7 @@ until it exists.
   `BASE_URL` mode, where it starts none.
 - `retries: 0`, `trace: "retain-on-failure"`, one worker, no `test.skip`.
 - Timeouts: the test timeout is 15 s and the server-start timeout is 10 s in each config. The measured basis is in
-  [server-start-measure.txt](../../plans/in-progress/ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
+  [server-start-measure.txt](../../plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
 - One scenario starts a second server (draft viewing on) on a free loopback port. The start is a single attempt: a port
   collision fails the scenario and is not retried.
 

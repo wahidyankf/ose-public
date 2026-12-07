@@ -87,8 +87,9 @@ jobs:
       - uses: ./.github/actions/setup-go
       - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-python
-      # The shellcheck, hadolint, and actionlint gates call their binaries from PATH, and a missing
-      # gate binary fails rather than skips, so the pinned releases are installed before the surface.
+      # The shellcheck, hadolint, and actionlint gates call their binaries from PATH, and the
+      # format gate calls ruff the same way, and a missing gate binary fails rather than skips,
+      # so the pinned releases are installed before the surface.
       - uses: ./.github/actions/setup-lint-tools
       # prettier is installed into node_modules rather than onto PATH, so the pull-request surface that
       # formats every changed path prepends its bin directory before it runs.

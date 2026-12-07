@@ -154,6 +154,18 @@ Feature: Course catalog and learning paths
     Then the reader is shown the localized not-found page
     And the Indonesian sitemap does not list the course
 
+  # A course with no published page in a locale is not offered as a course landing there either: the Indonesian catalog
+  # card and the Indonesian path syllabus row link to the course's landing in the locale where it is published, instead
+  # of leading to a not-found page. The fixture course "web" has pages in English only; the backend-id path holds it.
+  # Behaviour: AYB-117
+  @fixture
+  Scenario: A course with no pages in the locale links to its available landing
+    Given a course has no published page in the Indonesian locale
+    When a reader opens the Indonesian course catalog
+    Then the course card links to the course's English landing
+    When a reader opens the Indonesian path holding that course
+    Then the syllabus row links to the course's English landing
+
   # The catalog card title sets in the old tight tracking as well as the old size, weight, and leading, so a title wraps
   # where the old title wraps. "Build Automation and Task Runners" is one line at 1280 and 375 pixels and two lines at 768
   # pixels in the old app (P8T-23, DWT-012).

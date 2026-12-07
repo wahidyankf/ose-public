@@ -16,7 +16,9 @@ test("search falls back to full-page results without scripts", async ({ request 
 test("empty search input clears results without an error", async ({ request }) => {
   await fetchText(request, "/en/search?q=%20%20");
   expect(statusOf(request)).toBe(200);
-  expect(bodyOf(request)).toContain("data-search-empty");
+  // AYB-122: a blank query prompts for one; data-search-empty stays reserved for no-match.
+  expect(bodyOf(request)).toContain("data-search-prompt");
+  expect(bodyOf(request)).not.toContain("data-search-empty");
   expect(bodyOf(request)).not.toContain("data-result=");
 });
 

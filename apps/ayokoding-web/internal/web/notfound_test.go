@@ -82,3 +82,16 @@ func TestNotFoundPageIsLocalisedInIndonesian(t *testing.T) {
 	}
 	indexes(t, recorder.Body.String(), `lang="id"`, "Tidak ditemukan", `data-sidebar-nav`)
 }
+
+// TestNotFoundPageExplainsInBothLocales proves the not-found page carries its explanatory sentence in both locales
+// (AYB-118, R2-03): the Indonesian page had only its heading, while the old page renders the sentence in both locales
+// (P6P-03).
+func TestNotFoundPageExplainsInBothLocales(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	for _, locale := range []string{"en", "id"} {
+		body := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/not-a-real-parity-page").Body.String()
+		if !strings.Contains(body, "<p>The page you are looking for does not exist or has been moved.</p>") {
+			t.Fatalf("%s: not-found page lacks the explanatory sentence", locale)
+		}
+	}
+}

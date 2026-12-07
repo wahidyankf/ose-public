@@ -814,6 +814,9 @@ func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request)
 		"Results": results,
 		"Query":   query.Get("q"),
 		"Lang":    locale,
+		// An empty search page prompts for a query instead of answering a failed search (UWT-12, AYB-122). The htmx
+		// dialog fragment never sets Prompt, so its cleared and no-hit states are unchanged.
+		"Prompt": strings.TrimSpace(query.Get("q")) == "",
 	}
 	s.render(writer, request, "search-page", data)
 }

@@ -5,7 +5,15 @@
   {{else if .NoQualifiers}}
   <p class="calc-minrole-empty" data-no-qualifier-message>{{.T.noQualifierMessage}}</p>
   {{end}} {{if .Ready}}
-  <div class="calc-cost-desktop" data-min-role-table data-baseline-usd="{{.BaselineRaw}}" data-min-rank="{{.MinRank}}">
+  <div
+    class="calc-cost-desktop"
+    data-min-role-table
+    data-baseline-usd="{{.BaselineRaw}}"
+    data-min-rank="{{.MinRank}}"
+    tabindex="0"
+    role="region"
+    aria-label="{{.T.minRoleTableLabel}}"
+  >
     <table class="calc-table">
       <caption>
         {{.T.seRolesCaption}}

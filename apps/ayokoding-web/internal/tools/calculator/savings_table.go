@@ -57,7 +57,7 @@ type SavingsTable struct {
 var savingsCopyKeys = []string{
 	"colCountry", "colCity", "colNet", "colEssentials", "colSavingsEssential", "colSavingsLifestyle",
 	"colNonSalaryComp", "colTotalComp", "subNationalIndicator", "savingsEmptyStateMessage", "nonSalaryCompNote",
-	"annualGrossLabel", "sortBySavings",
+	"annualGrossLabel", "sortBySavings", "savingsTableLabel",
 }
 
 // BuildSavingsTable computes the savings rows for the scoped cities. A city whose currency

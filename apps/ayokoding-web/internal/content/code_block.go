@@ -81,11 +81,26 @@ func (codeBlock codeBlockRenderer) renderFencedCode(writer util.BufWriter, sourc
 	return ast.WalkContinue, nil
 }
 
+// shellFallbackLexer is the lexer a shell-family fence falls back to when its own lexer returns the whole block as one
+// untyped run: chroma's shell lexers are line-oriented, so a single-line command tokenises to a lone Text token and the
+// block renders single-colour. The fish lexer names the command and its flags, which the old page colours distinctly;
+// the fence language, label, and copy control are unchanged, only the token spans.
+var shellFallbackLexer = map[string]string{"bash": "fish", "sh": "fish", "shell": "fish"}
+
 // writeCodeBody writes the block's text: token spans when a bundled lexer is given, otherwise the escaped source lines.
-// A tokenising failure falls back to the escaped lines, so the source is never lost.
+// A tokenising failure falls back to the escaped lines, so the source is never lost. A shell-family block the bundled
+// lexer leaves as one flat run is retried with the shell fallback lexer, so a one-line command highlights like its
+// multi-line siblings.
 func writeCodeBody(writer util.BufWriter, source []byte, block *ast.FencedCodeBlock, lexer chroma.Lexer) {
 	if lexer != nil {
-		if highlighted, err := tokenSpans(lexer, blockText(source, block)); err == nil {
+		text := blockText(source, block)
+		highlighted, err := tokenSpans(lexer, text)
+		if (err != nil || !strings.Contains(highlighted, "<span")) && shellFallbackLexer[strings.ToLower(string(block.Language(source)))] != "" {
+			if retry, ferr := tokenSpans(lexers.Get(shellFallbackLexer[strings.ToLower(string(block.Language(source)))]), text); ferr == nil && strings.Contains(retry, "<span") {
+				highlighted, err = retry, nil
+			}
+		}
+		if err == nil {
 			_, _ = writer.WriteString(highlighted)
 			return
 		}

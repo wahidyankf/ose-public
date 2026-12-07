@@ -202,6 +202,18 @@ Feature: Browser learning progress
     When the reader opens the Learn home
     Then the Continue card reads "Start learning"
 
+  # The Indonesian Learn home resumes stored progress too: a course with no Indonesian page falls back to its English
+  # lessons and landing, instead of staying in start mode (UWT-02). The real corpus has no Indonesian course lessons,
+  # so every course is such a course there; the unit double is the English-only just-enough-python course.
+  # Behaviour: AYB-119
+  @real-corpus
+  Scenario: The Indonesian Learn home resumes the reader's stored course
+    Given no fixture is selected
+    And a reader has completed the first page of the English-only course in this browser
+    When the reader opens the Indonesian Learn home
+    Then the Continue card names the English-only course
+    And the card's primary control links to the English-only course's next unfinished page
+
   # A visit records its course, and the path too when the course is opened with one, so the Continue card can resume it.
   # Behaviour: AYB-099
   @real-corpus

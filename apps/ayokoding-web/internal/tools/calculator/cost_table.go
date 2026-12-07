@@ -61,7 +61,7 @@ var costCopyKeys = []string{
 	"colTransport", "colUtilities", "colHealthcareOOPPrefix", "colChildcare", "colSchool", "colLifestyle",
 	"colEssentials", "colTotal", "colRelocationSunk", "colLiquidityReserve", "tooltipRelocationSunk",
 	"tooltipLiquidityReserve", "oopLegend", "healthcareTaxFunded", "healthcareMandatoryPayroll",
-	"healthcareOutOfPocket", "optCenter", "optRural", "publicSchoolForeignerFlagBadge",
+	"healthcareOutOfPocket", "optCenter", "optRural", "publicSchoolForeignerFlagBadge", "costTableLabel",
 }
 
 // BuildCostTable computes every scoped city's figures for the household, school type, and area.

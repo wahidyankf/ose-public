@@ -112,3 +112,18 @@ func (w *World) StepEachLandingBadgeIsHued() error {
 	}
 	return nil
 }
+
+// StepLandingPathPillKeepsSideRhythm checks the landing path pill keeps the card's side rhythm on both sides, like the
+// title and description above it, so its wash never touches the card's edge on a narrow phone (AYB-120, UWT-04).
+func (w *World) StepLandingPathPillKeepsSideRhythm() error {
+	declarations, err := w.p8t23Rule(".landing-path-grid .card-badge")
+	if err != nil {
+		return err
+	}
+	for _, want := range []string{"margin: 0 1.5rem 0.375rem", "justify-self: stretch"} {
+		if !hasDeclaration(declarations, want) {
+			return fail("the landing path pill misses %q (rule %q)", want, declarations)
+		}
+	}
+	return nil
+}

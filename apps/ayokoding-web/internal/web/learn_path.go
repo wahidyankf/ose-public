@@ -64,6 +64,11 @@ type syllabusView struct {
 // extension phases in path order, as the old roadmap numbers them.
 func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) syllabusView {
 	id := locale == "id"
+	here := s.publishedCourses(locale)
+	fallback := map[string]bool{}
+	if locale != fallbackLocale {
+		fallback = s.publishedCourses(fallbackLocale)
+	}
 	var view syllabusView
 	position := 0
 	coreNumber := 0
@@ -77,9 +82,9 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 				Position: position,
 				ID:       courseID,
 				Title:    courseID,
-				Href:     "/" + locale + "/learn/courses/" + courseID,
+				Href:     courseLandingHref(locale, here, fallback, courseID),
 				Status:   localisedLabel(locale, "Not started", "Belum dimulai"),
-				Keys:     pageKeysOf(s.lessonSequence(locale, courseID)),
+				Keys:     pageKeysOf(s.lessonSequenceOrFallback(locale, courseID)),
 				Labels:   progressStatusLabels(id),
 			}
 			if course, ok := s.deps.Paths.Course(courseID); ok {

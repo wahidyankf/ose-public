@@ -163,4 +163,6 @@ func registerToolsSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the reader changes the tier filter with the keyboard$`, world.StepReaderChangesTierFilterWithKeyboard)
 	ctx.Then(`^the tier filter keeps the keyboard focus$`, world.StepTierFilterKeepsKeyboardFocus)
 	ctx.Then(`^the count of models shown is in a polite live region$`, world.StepCountOfModelsShownIsInPoliteLiveRegion)
+	ctx.Given(`^a reader opens the cost-of-living calculator on the "(Cost|Savings|Min-role)" tab with results$`, world.StepReaderOpensCalculatorTabWithResults)
+	ctx.Then(`^the wide table is a focusable region labelled "([^"]*)"$`, world.StepWideTableIsFocusableLabelledRegion)
 }

@@ -87,6 +87,14 @@ Feature: Shared learning content rendering
     Then the code block's keywords and strings are wrapped in token spans
     And the code block keeps its line structure and its copy control
 
+  # A single-line shell command highlights like its multi-line siblings: the shell lexers tokenise a one-line command
+  # as one untyped run, so the fallback names the command and its flags (R2D-01).
+  # Behaviour: AYB-123
+  Scenario: A single-line shell command shows its command and flags in token spans
+    Given a lesson contains a single-line shell command
+    When a reader opens that lesson
+    Then the command and its flags are wrapped in token spans
+
   # Behaviour: AYB-089
   Scenario: A fenced block in an unknown language shows escaped plain code with a copy control
     Given a lesson contains a fenced block in a language outside the bundled set

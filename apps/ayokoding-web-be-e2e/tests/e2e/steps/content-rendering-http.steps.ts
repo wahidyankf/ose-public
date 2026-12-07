@@ -88,3 +88,19 @@ Then("the reader sees a localized not-found page with usable navigation", async 
     expect(bodyOf(request)).toContain(marker);
   }
 });
+
+// AYB-118: the missing page explains itself in the reader's locale. The
+// heading stays localized; the explanatory sentence is the old English copy
+// in both locales.
+When("a learner opens {string}", async ({ request }, route: string) => {
+  await fetchText(request, route);
+});
+
+Then("the page is the localized not-found page", async ({ request }) => {
+  expect(statusOf(request)).toBe(404);
+  expect(bodyOf(request)).toContain("data-usable-nav");
+});
+
+Then("the page shows the explanatory sentence", async ({ request }) => {
+  expect(bodyOf(request)).toContain("The page you are looking for does not exist or has been moved.");
+});

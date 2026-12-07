@@ -65,4 +65,9 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader opens that course in the Indonesian locale$`, world.StepReaderOpensCourseInIndonesianLocale)
 	ctx.Then(`^the reader is shown the localized not-found page$`, world.StepReaderShownLocalizedNotFound)
 	ctx.Then(`^the Indonesian sitemap does not list the course$`, world.StepIndonesianSitemapDoesNotListCourse)
+	ctx.When(`^a reader opens the Indonesian course catalog$`, world.StepReaderOpensIndonesianCourseCatalog)
+	ctx.Then(`^the course card links to the course's English landing$`, world.StepCourseCardLinksEnglishLanding)
+	ctx.When(`^a reader opens the Indonesian path holding that course$`, world.StepReaderOpensIndonesianPathHoldingCourse)
+	ctx.Then(`^the syllabus row links to the course's English landing$`, world.StepSyllabusRowLinksEnglishLanding)
+	ctx.Then(`^the page shows the explanatory sentence$`, world.StepPageShowsExplanatorySentence)
 }

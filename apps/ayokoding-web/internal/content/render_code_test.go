@@ -141,6 +141,29 @@ func TestSanitizerAllowsOnlyTokenSpanClasses(t *testing.T) {
 	}
 }
 
+// AYB-123 (R2D-01): a single-line shell command highlights its command and flags like its multi-line siblings, instead
+// of rendering single-colour. chroma's shell lexers leave a one-line command as one untyped run; the shell fallback
+// names the command and its flags.
+func TestSingleLineShellFenceWrapsCommandAndFlagsInSpans(t *testing.T) {
+	body := renderedBody("```bash\ngobuster dir -u http://testphp.vulnweb.com -w /usr/share/wordlists/dirb/common.txt\n```\n")
+	for _, want := range []string{`<span class="tok-nf">gobuster</span>`, `<span class="tok-na">-u</span>`, `<span class="tok-na">-w</span>`} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("single-line bash fence lacks %q in %q", want, body)
+		}
+	}
+	if got := visibleCodeText(body); got != "gobuster dir -u http://testphp.vulnweb.com -w /usr/share/wordlists/dirb/common.txt\n" {
+		t.Fatalf("single-line bash fence lost its verbatim source: %q", got)
+	}
+}
+
+// AYB-123 (R2D-01): a block the bundled and fallback lexers both leave flat keeps its escaped plain source.
+func TestSingleLineShellFenceWithoutTokensStaysPlain(t *testing.T) {
+	body := renderedBody("```bash\n \n```\n")
+	if strings.Contains(body, "<span") {
+		t.Fatalf("blank bash fence must not be highlighted: %q", body)
+	}
+}
+
 // visibleCodeText returns the text inside the first pre of a rendered body, with every tag removed and entities
 // decoded, so a token-spanned block compares to its source as plain text.
 func visibleCodeText(body string) string {

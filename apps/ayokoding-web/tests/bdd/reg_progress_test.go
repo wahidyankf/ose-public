@@ -104,4 +104,8 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the start control reads "([^"]*)"$`, world.StepCourseStartReads)
 	ctx.Then(`^the start control links to the first page of the course$`, world.StepCourseStartLinksFirstPage)
 	ctx.Then(`^the course status reads "([^"]*)" and shows the (circle|dashed circle|check circle) icon$`, world.StepCourseStatusShowsIcon)
+	ctx.Given(`^a reader has completed the first page of the English-only course in this browser$`, world.StepReaderCompletedFirstPageOfEnglishOnlyCourse)
+	ctx.When(`^the reader opens the Indonesian Learn home$`, world.StepReaderOpensIndonesianLearnHome)
+	ctx.Then(`^the Continue card names the English-only course$`, world.StepContinueCardNamesEnglishOnlyCourse)
+	ctx.Then(`^the card's primary control links to the English-only course's next unfinished page$`, world.StepContinueCardLinksEnglishOnlyNextPage)
 }

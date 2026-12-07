@@ -130,6 +130,21 @@ func TestPathLandingCarriesTheProgressHooks(t *testing.T) {
 	})
 }
 
+// TestIndonesianPathSyllabusLinksCourseWithoutIndonesianPageToItsEnglishLanding proves an Indonesian path syllabus row
+// never offers a not-found course landing (AYB-117, R2-01): the course has English lessons and no Indonesian page, so
+// the backend-id syllabus links it to the English landing and still carries its English page keys for progress.
+func TestIndonesianPathSyllabusLinksCourseWithoutIndonesianPageToItsEnglishLanding(t *testing.T) {
+	body := getPage(t, englishOnlyCourseDeps(), "/id/learn/paths/backend-id")
+	requireAll(t, "Indonesian path syllabus", body, []string{
+		`data-course="go-basics"`,
+		`<a href="/en/learn/courses/go-basics">Go Basics</a>`,
+		`data-lessons="setup hello-world"`,
+	})
+	if strings.Contains(body, `<a href="/id/learn/courses/go-basics">`) {
+		t.Error("Indonesian path syllabus offers the not-found landing /id/learn/courses/go-basics")
+	}
+}
+
 // TestPathLandingShowsTheLearnSidebarBesideItsColumn proves the path landing uses the content layout the old page uses
 // (P6-Fix-Learn, P6L-07): the Learn sidebar beside a column, so the phase rows and headings wrap as they do on the old
 // page at 768 and 1280. The sidebar is the same markup the arc landing renders.

@@ -23,6 +23,15 @@ Feature: Locale landing page
     When a reader requests a locale landing page
     Then each landing path card shows its course count as a tinted uppercase badge
 
+  # The path card's course-count pill keeps the card's side rhythm on both sides, like the title and description above
+  # it, so its wash never touches the card's edge on a narrow phone (UWT-04).
+  # Behaviour: AYB-120
+  @real-corpus
+  Scenario: Each landing path pill keeps the card's side rhythm
+    Given the corpus has sections and the manifests define paths
+    When a reader requests a locale landing page
+    Then each landing path pill keeps the card's side rhythm
+
   # Each Explore card sets its description directly under its title, from the top of the card, as the old section card
   # does. A one-line description therefore sits level with a two-line one (P8T-23, DWT-011).
   # Behaviour: AYB-113

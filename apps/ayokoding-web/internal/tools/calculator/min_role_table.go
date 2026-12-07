@@ -65,7 +65,7 @@ var minRoleCopyKeys = []string{
 	"seRolesCaption", "colRole", "colTrack", "colCity", "colP25", "colMedian", "colP75",
 	"colEssentialSavings", "colNonSalaryCompInfo", "colTotalComp", "tooltipP25", "tooltipMedian",
 	"tooltipP75", "tooltipNonSalaryComp", "qualifyingDivider", "moreBelowBar", "minimumMarker",
-	"trackIc", "trackMgmt",
+	"trackIc", "trackMgmt", "minRoleTableLabel",
 }
 
 // BuildMinRoleTable turns the enumerated role entries into the tab's view. Entries are only

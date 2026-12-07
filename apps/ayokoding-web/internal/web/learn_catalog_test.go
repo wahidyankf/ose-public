@@ -72,3 +72,21 @@ func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 		t.Errorf("category order = %d, %d, %d; want taxonomy order with the unknown group last", first, second, last)
 	}
 }
+
+// TestIndonesianCatalogLinksCourseWithoutIndonesianPageToItsEnglishLanding proves the Indonesian catalog never offers
+// a not-found course landing (AYB-117, R2-01): the course has English lessons and no Indonesian page, so its
+// Indonesian card links to the English landing, while the English catalog is unchanged.
+func TestIndonesianCatalogLinksCourseWithoutIndonesianPageToItsEnglishLanding(t *testing.T) {
+	deps := englishOnlyCourseDeps()
+	idBody := getPage(t, deps, "/id/learn/courses")
+	if !strings.Contains(idBody, `<a href="/en/learn/courses/go-basics">Go Basics</a>`) {
+		t.Error("Indonesian catalog is missing the English landing link for the course with no Indonesian page")
+	}
+	if strings.Contains(idBody, `<a href="/id/learn/courses/go-basics">`) {
+		t.Error("Indonesian catalog offers the not-found landing /id/learn/courses/go-basics")
+	}
+	enBody := getPage(t, deps, "/en/learn/courses")
+	if !strings.Contains(enBody, `<a href="/en/learn/courses/go-basics">Go Basics</a>`) {
+		t.Error("English catalog lost the go-basics landing link")
+	}
+}

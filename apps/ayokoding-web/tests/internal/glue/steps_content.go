@@ -255,6 +255,27 @@ func (w *World) StepLessonContainsAnnotatedFencedCode() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepLessonContainsSingleLineShellCommand opens a lesson, the shape the single-line highlight rule is read in
+// (AYB-123, R2D-01). The assertion renders its own shell fence through the content pipeline.
+func (w *World) StepLessonContainsSingleLineShellCommand() error {
+	return w.get("/en/learn/courses/go-basics/learning/hello-world")
+}
+
+// StepCommandAndFlagsWrappedInTokenSpans checks a single-line shell command highlights its command and flags like its
+// multi-line siblings, and keeps its verbatim source and copy control (AYB-123, R2D-01).
+func (w *World) StepCommandAndFlagsWrappedInTokenSpans() error {
+	block, err := codeBlockOf(renderedFence("```bash\ngobuster dir -u http://testphp.vulnweb.com -w /usr/share/wordlists/dirb/common.txt\n```\n"), "bash")
+	if err != nil {
+		return err
+	}
+	for _, marker := range []string{`<span class="tok-nf">gobuster</span>`, `<span class="tok-na">-u</span>`, `<span class="tok-na">-w</span>`} {
+		if !strings.Contains(block, marker) {
+			return fail("the single-line shell block misses %q", marker)
+		}
+	}
+	return nil
+}
+
 func (w *World) StepReaderCopiesCodeBlock() error {
 	w.clipboard = "package main // source\n\nfunc main() {}"
 	return w.mustContain("package main")

@@ -3,7 +3,9 @@ package glue
 import (
 	"html"
 	"net/http"
+	"path"
 	"strings"
+	"testing/fstest"
 )
 
 // The Continue card and the course start control (AYB-096 to AYB-100). The browser runs the card's and the start control's
@@ -76,6 +78,102 @@ func containsString(list []string, value string) bool {
 // fetchLearnHome loads the Learn home, which holds the Continue card.
 func (w *World) fetchLearnHome() (string, error) {
 	if err := w.get("/en/learn"); err != nil {
+		return "", err
+	}
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return "", err
+	}
+	return w.body, nil
+}
+
+// englishOnlyCourse is the course the Indonesian resume scenario completes: the real corpus and the unit no-fixture
+// double both give it English lessons and no Indonesian page (just-enough-python).
+const englishOnlyCourse = "just-enough-python"
+
+// englishOnlyCourseFiles is the unit adapter's stand-in for the English-only course's learning track: the no-fixture
+// double stages the course index and its first lesson but no track section, and the sequence walk needs the section.
+// The other adapters read the checked-in corpus, which has the section, so they stage nothing.
+var englishOnlyCourseFiles = map[string]string{
+	"en/learn/courses/just-enough-python/learning/_index.md": "---\ntitle: Learning\n---\n\nTrack index.\n",
+}
+
+// stageEnglishOnlyCourseFiles adds the track section to the unit adapter's fake repository.
+func (w *World) stageEnglishOnlyCourseFiles() {
+	if w.adapter != "unit" {
+		return
+	}
+	repo := strings.TrimPrefix(unitRepoRoot, "/")
+	for rel, body := range englishOnlyCourseFiles {
+		w.unitTree[path.Join(repo, "apps/ayokoding-www/content", rel)] = &fstest.MapFile{Data: []byte(body)}
+	}
+}
+
+// StepReaderCompletedFirstPageOfEnglishOnlyCourse starts the default corpus, completes the English-only course's first
+// page, and remembers the visit, so the Indonesian Learn home can resume it (AYB-119, UWT-02).
+func (w *World) StepReaderCompletedFirstPageOfEnglishOnlyCourse() error {
+	if err := w.StepNoFixtureIsSelected(); err != nil {
+		return err
+	}
+	w.stageEnglishOnlyCourseFiles()
+	if err := w.launch(); err != nil {
+		return err
+	}
+	w.progress = newProgressDouble()
+	keys, err := w.fetchKeys("/en/learn/courses/"+englishOnlyCourse, "data-course-progress")
+	if err != nil {
+		return err
+	}
+	w.progress.mark(englishOnlyCourse + "/" + keys[0])
+	w.rememberVisit(englishOnlyCourse, "")
+	return nil
+}
+
+// StepReaderOpensIndonesianLearnHome opens the Indonesian Learn home (AYB-119).
+func (w *World) StepReaderOpensIndonesianLearnHome() error {
+	if err := w.get("/id/learn"); err != nil {
+		return err
+	}
+	return w.mustStatus(http.StatusOK)
+}
+
+// StepContinueCardNamesEnglishOnlyCourse checks the Indonesian Learn home hands the card the English-only course's
+// title and page list (AYB-119, UWT-02): without the fallback the hooks carry no keys and the card never resumes.
+func (w *World) StepContinueCardNamesEnglishOnlyCourse() error {
+	body, err := w.fetchIndonesianLearnHome()
+	if err != nil {
+		return err
+	}
+	title, _, _, _, err := courseCatalogHook(body, englishOnlyCourse)
+	if err != nil {
+		return err
+	}
+	if title == "" {
+		return fail("the Continue card entry for %s has no title", englishOnlyCourse)
+	}
+	return nil
+}
+
+// StepContinueCardLinksEnglishOnlyNextPage checks the card's catalog gives the English-only course's next unfinished
+// page its link, which is the link the primary control follows (AYB-119, UWT-02).
+func (w *World) StepContinueCardLinksEnglishOnlyNextPage() error {
+	body, err := w.fetchIndonesianLearnHome()
+	if err != nil {
+		return err
+	}
+	_, landing, keys, hrefs, err := courseCatalogHook(body, englishOnlyCourse)
+	if err != nil {
+		return err
+	}
+	want := nextUnfinishedHref(w.progress.load(), englishOnlyCourse, keys, hrefs, landing)
+	if want != landing && !containsString(hrefs, want) {
+		return fail("the next unfinished page %q is not in the Continue card links", want)
+	}
+	return nil
+}
+
+// fetchIndonesianLearnHome loads the Indonesian Learn home, which holds the Continue card.
+func (w *World) fetchIndonesianLearnHome() (string, error) {
+	if err := w.get("/id/learn"); err != nil {
 		return "", err
 	}
 	if err := w.mustStatus(http.StatusOK); err != nil {

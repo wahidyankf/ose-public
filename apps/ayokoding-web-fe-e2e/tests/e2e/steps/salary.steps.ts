@@ -91,3 +91,24 @@ Then(/^the gross monthly salary input shows the digits (\d+)$/, async ({ page },
 Then(/^the annual gross line shows ([0-9,]+ USD)$/, async ({ page }, amount: string) => {
   await expect(page.locator("[data-annual-gross]")).toContainText(amount);
 });
+
+// A wide results table scrolls inside its own focusable labelled region (AYB-121, UWT-11).
+Given(
+  /^a reader opens the cost-of-living calculator on the "(Cost|Savings|Min-role)" tab with results$/,
+  async ({ page }, tab: string) => {
+    const urls: Record<string, string> = {
+      Cost: "/en/tools/cost-of-living-calculator",
+      Savings: "/en/tools/cost-of-living-calculator?tab=savings&gross=5000",
+      "Min-role": "/en/tools/cost-of-living-calculator?tab=min-role&target=3000",
+    };
+    await gotoPage(page, urls[tab] ?? "/en/tools/cost-of-living-calculator");
+    expect(statusOf(page)).toBe(200);
+  },
+);
+
+Then(/^the wide table is a focusable region labelled "([^"]*)"$/, async ({ page }, label: string) => {
+  const region = page.locator(".calc-cost-desktop").first();
+  await expect(region).toHaveAttribute("tabindex", "0");
+  await expect(region).toHaveAttribute("role", "region");
+  await expect(region).toHaveAttribute("aria-label", label);
+});

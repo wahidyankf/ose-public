@@ -38,6 +38,32 @@ func TestCalculatorTabLinksKeepTheSharedInputs(t *testing.T) {
 // TestCalculatorDrillLinksKeepTheSharedInputs checks the rendered country and city links of the cost table and the back
 // link of the city detail (P8T-24). A country link keeps the region and the shared household, school type, and area; a
 // city link also carries the city's country; the back link drops only the city. None is a bare ?tab= query.
+// TestCalculatorWideTablesAreFocusableLabelledRegions proves each calculator tab's wide table wrapper is a labelled
+// region a keyboard reader can focus to scroll (AYB-121, UWT-11): the cost table overflows into an auto-scrolling div
+// the keyboard could not reach. The label is localized per tab.
+func TestCalculatorWideTablesAreFocusableLabelledRegions(t *testing.T) {
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	for _, route := range []struct{ query, label string }{
+		{"tab=cost&gross=5000", "Cost of living table"},
+		{"tab=savings&gross=5000", "Savings table"},
+		{"tab=min-role&target=3000", "Minimum role table"},
+	} {
+		body := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?"+route.query).Body.String()
+		if !strings.Contains(body, `class="calc-cost-desktop"`) {
+			t.Fatalf("%s: page has no wide-table scroll region", route.query)
+		}
+		for _, want := range []string{`tabindex="0"`, `role="region"`, `aria-label="` + route.label + `"`} {
+			if !strings.Contains(body, want) {
+				t.Fatalf("%s: scroll region lacks %s", route.query, want)
+			}
+		}
+	}
+	idBody := request(t, handler, http.MethodGet, "/id/tools/cost-of-living-calculator?tab=savings&gross=5000").Body.String()
+	if !strings.Contains(idBody, `aria-label="Tabel tabungan"`) {
+		t.Fatal("id: savings scroll region lacks its Indonesian label")
+	}
+}
+
 func TestCalculatorDrillLinksKeepTheSharedInputs(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	const shared = "adults=2&amp;schoolkids=1&amp;schooltype=private&amp;area=rural"

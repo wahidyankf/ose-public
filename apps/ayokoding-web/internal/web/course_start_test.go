@@ -36,6 +36,24 @@ func lessonNode(slug string, weight int) content.Page {
 	return content.Page{Locale: "en", Course: startCourse, Kind: "learning", Slug: slug, Path: "learn/courses/" + startCourse + "/learning/" + slug, Title: slug, Weight: weight}
 }
 
+// englishOnlyCourseDeps serves the fixture paths with content where the course "go-basics" has English lessons and no
+// Indonesian page: the fallback case of R2-01 and UWT-02. The backend-id path still holds go-basics, so the path
+// syllabus and the Continue card read the same course.
+func englishOnlyCourseDeps() web.Deps {
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps.Content = content.NewFakeStore([]content.Page{
+		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", IsSection: true, Weight: 1},
+		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", IsSection: true, Weight: 1},
+		{Locale: "en", Course: "go-basics", Slug: "setup", Title: "Setup", Weight: 0, BodyHTML: "<p>Prepare.</p>"},
+		{Locale: "en", Course: "go-basics", Slug: "hello-world", Title: "Hello World", Weight: 1, BodyHTML: "<p>Hello.</p>"},
+		{Locale: "id", Path: "learn", Title: "Belajar", IsSection: true, Weight: 1},
+		{Locale: "id", Path: "learn/courses", Title: "Kursus", IsSection: true, Weight: 1},
+	})
+	return deps
+}
+
 // startHrefOf returns the course landing's start link target, or the empty string when the landing has no start link.
 func startHrefOf(t *testing.T, deps web.Deps, target string) string {
 	t.Helper()

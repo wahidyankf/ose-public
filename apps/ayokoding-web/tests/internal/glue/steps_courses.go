@@ -264,3 +264,46 @@ func (w *World) StepEachCatalogCourseIsThirdLevelHeading() error {
 	}
 	return w.mustContain(`<h3 class="course-card-title"><a href=`)
 }
+
+// StepReaderOpensIndonesianCourseCatalog opens the Indonesian course catalog (AYB-117).
+func (w *World) StepReaderOpensIndonesianCourseCatalog() error {
+	return w.get("/id/learn/courses")
+}
+
+// StepCourseCardLinksEnglishLanding checks the Indonesian card of the course with no Indonesian page links to its
+// English landing instead of a not-found page (AYB-117, R2-01).
+func (w *World) StepCourseCardLinksEnglishLanding() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	if err := w.mustContain(`<a href="/en/learn/courses/` + w.courseID + `">`); err != nil {
+		return err
+	}
+	return w.mustNotContain(`<a href="/id/learn/courses/` + w.courseID + `">`)
+}
+
+// StepReaderOpensIndonesianPathHoldingCourse opens the Indonesian landing of the path that holds the course (AYB-117).
+// The fixture backend-id path holds the English-only fixture course.
+func (w *World) StepReaderOpensIndonesianPathHoldingCourse() error {
+	return w.get("/id/learn/paths/backend-id")
+}
+
+// StepSyllabusRowLinksEnglishLanding checks the Indonesian syllabus row of the course with no Indonesian page links to
+// its English landing instead of a not-found page (AYB-117, R2-01).
+func (w *World) StepSyllabusRowLinksEnglishLanding() error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	if err := w.mustContain(`<a href="/en/learn/courses/` + w.courseID + `">`); err != nil {
+		return err
+	}
+	return w.mustNotContain(`<a href="/id/learn/courses/` + w.courseID + `">`)
+}
+
+// StepPageShowsExplanatorySentence checks the not-found page carries its explanatory sentence (AYB-118, R2-03).
+func (w *World) StepPageShowsExplanatorySentence() error {
+	if err := w.mustStatus(http.StatusNotFound); err != nil {
+		return err
+	}
+	return w.mustContain("<p>The page you are looking for does not exist or has been moved.</p>")
+}

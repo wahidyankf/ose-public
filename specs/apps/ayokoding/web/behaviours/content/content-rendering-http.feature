@@ -37,6 +37,19 @@ Feature: Shared learning content rendering over HTTP
     Then the response status is 404
     And the reader sees a localized not-found page with usable navigation
 
+  # The not-found page carries its explanatory sentence in both locales. The Indonesian page had only its heading; the
+  # old page renders the sentence in both locales, and the heading stays localized (R2-03).
+  # Behaviour: AYB-118
+  Scenario Outline: A missing page explains itself in the reader's locale
+    When a learner opens "<route>"
+    Then the page is the localized not-found page
+    And the page shows the explanatory sentence
+
+    Examples:
+      | route                                 |
+      | /en/learn/courses/not-a-real-page     |
+      | /id/learn/courses/not-a-real-page     |
+
   # Behaviour: AYB-007
   @fixture
   Scenario: With AYOKODING_WEB_SHOW_DRAFTS set to true a draft lesson is shown

@@ -30,6 +30,7 @@ import (
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/routes-and-navigation-http.feature: *
+// @scenario specs/apps/ayokoding/web/behaviours/operations/operational-readiness.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/url-compatibility.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/parity-tools/parity-tools.feature: *
 // @scenario specs/apps/ayokoding/web/behaviours/search/search.feature: *
@@ -86,6 +87,7 @@ func TestContract(t *testing.T) {
 			registerProgressSteps(ctx, world)
 			registerToolsSteps(ctx, world)
 			registerLocaldevSteps(ctx, world)
+			registerOperationsSteps(ctx, world)
 			registerParityToolsSteps(ctx)
 		},
 		Options: &godog.Options{

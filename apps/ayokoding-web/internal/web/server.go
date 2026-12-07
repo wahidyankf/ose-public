@@ -109,6 +109,8 @@ func NewServer(cfg Config, deps Deps) *Server {
 	server.mux.HandleFunc("GET /sitemap.xml", server.handleSitemap)
 	server.mux.HandleFunc("GET /feed.xml", server.handleFeed)
 	server.mux.HandleFunc("GET /robots.txt", server.handleRobots)
+	server.mux.HandleFunc("GET /healthz", server.handleHealthz)
+	server.mux.HandleFunc("GET /readyz", server.handleReadyz)
 	server.mux.HandleFunc("GET /htmx/search", server.handleSearchFragment)
 	server.mux.HandleFunc("GET /htmx/benchmark", server.handleBenchmarkFragment)
 	server.mux.HandleFunc("GET /htmx/calculator", server.handleCalculatorFragment)
@@ -136,9 +138,10 @@ func NewServer(cfg Config, deps Deps) *Server {
 // Handler exposes the route table for in-process tests; no socket is bound.
 // Ordered redirects run before page routing so historical URLs resolve with
 // the exact next.config.ts precedence; the inventory and trailing-slash
-// normalization follow before the mux serves canonical pages.
+// normalization follow before the mux serves canonical pages. The DR-48
+// security headers wrap every answer, including the operational endpoints.
 func (s *Server) Handler() http.Handler {
-	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+	return securityHeadersMiddleware(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		path := request.URL.Path
 		if unsafeRequestPath(request) {
 			s.notFound(writer, request, requestLocale(path))
@@ -157,7 +160,7 @@ func (s *Server) Handler() http.Handler {
 			return
 		}
 		s.mux.ServeHTTP(writer, request)
-	})
+	}))
 }
 
 // handleAsset serves an allowlisted script from the embedded bundle.

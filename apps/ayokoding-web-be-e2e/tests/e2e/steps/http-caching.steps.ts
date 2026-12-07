@@ -146,3 +146,22 @@ Then("the response carries Cache-Control public, max-age=0, must-revalidate and 
 Then("the response carries Cache-Control public, max-age=3600", async ({ request }) => {
   expectHeader(request, "cache-control", "public, max-age=3600");
 });
+
+// DR-48 (Unit A): the one header case the be-e2e home covers, pinned to the
+// live capture of row ZF-7.
+const securityHeaders: Array<[string, string]> = [
+  [
+    "content-security-policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com;",
+  ],
+  ["referrer-policy", "strict-origin-when-cross-origin"],
+  ["strict-transport-security", "max-age=63072000"],
+  ["x-content-type-options", "nosniff"],
+  ["x-frame-options", "SAMEORIGIN"],
+];
+
+Then("the response carries the DR-48 security headers", async ({ request }) => {
+  for (const [name, want] of securityHeaders) {
+    expectHeader(request, name, want);
+  }
+});

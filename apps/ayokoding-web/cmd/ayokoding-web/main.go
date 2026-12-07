@@ -14,9 +14,14 @@ import (
 	"os/signal"
 	"strconv"
 	"syscall"
+	"time"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
+
+// shutdownTimeout bounds the graceful drain after SIGTERM: in-flight requests
+// finish, then the server closes. Phase 4 proves the bound against the release.
+const shutdownTimeout = 10 * time.Second
 
 // host is the process surface the launcher touches: launcher variables,
 // source roots, the listener, shutdown signals, and diagnostics. main supplies
@@ -27,6 +32,8 @@ type host struct {
 	working     string
 	listen      func(address string) (net.Listener, error)
 	notify      func(parent context.Context) (context.Context, context.CancelFunc)
+	shutdown    func(server *http.Server, ctx context.Context) error
+	now         func() time.Time
 	stderr      io.Writer
 }
 
@@ -55,7 +62,9 @@ func osHost() host {
 		notify: func(parent context.Context) (context.Context, context.CancelFunc) {
 			return signal.NotifyContext(parent, syscall.SIGINT, syscall.SIGTERM)
 		},
-		stderr: os.Stderr,
+		shutdown: (*http.Server).Shutdown,
+		now:      time.Now,
+		stderr:   os.Stderr,
 	}
 }
 
@@ -88,12 +97,21 @@ func run(args []string, process host) int {
 		return 1
 	}
 	httpServer := &http.Server{Handler: server.Handler()}
+	shutdownErr := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
-		_ = httpServer.Close()
+		timeout, cancel := context.WithDeadline(context.Background(), process.now().Add(shutdownTimeout))
+		defer cancel()
+		shutdownErr <- process.shutdown(httpServer, timeout)
 	}()
 	if err := httpServer.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serve: %v\n", err)
+		return 1
+	}
+	// A failed drain fails the release loudly instead of exiting clean while
+	// connections were cut.
+	if err := <-shutdownErr; err != nil {
+		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: shutdown: %v\n", err)
 		return 1
 	}
 	return 0

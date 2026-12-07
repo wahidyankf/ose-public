@@ -44,3 +44,10 @@ Feature: Production caching
     Given a permanent redirect
     When a reader requests it
     Then the response carries Cache-Control public, max-age=3600
+
+  # Behaviour: DR-48 (Unit A). The one header case the be-e2e home covers.
+  @fixture
+  Scenario: Pages carry the edge security headers
+    Given the app is running
+    When a visitor requests "/en"
+    Then the response carries the DR-48 security headers

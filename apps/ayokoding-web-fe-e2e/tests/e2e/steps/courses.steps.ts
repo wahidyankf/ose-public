@@ -400,3 +400,34 @@ Then(/^"Build Automation and Task Runners" wraps to (one line|two lines)$/, asyn
   );
   expect(lines, `lines at ${page.viewportSize()?.width ?? "?"} pixels`).toBe(wrap === "one line" ? 1 : 2);
 });
+
+// A course with no published page in a locale is not offered as a course landing there either: the Indonesian card and
+// path row link to the course's English landing instead of a not-found page (AYB-117, R2-01). Fixture scenario: the
+// fixture course "web" has English pages only; the backend-id path holds it.
+When("a reader opens the Indonesian course catalog", async ({ page }) => {
+  await gotoPage(page, "/id/learn/courses");
+});
+
+Then("the course card links to the course's English landing", async ({ page }) => {
+  const course = stateFor(page).courseId ?? "";
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain(`<a href="/en/learn/courses/${course}">`);
+  expect(bodyOf(page)).not.toContain(`<a href="/id/learn/courses/${course}">`);
+});
+
+When("a reader opens the Indonesian path holding that course", async ({ page }) => {
+  await gotoPage(page, "/id/learn/paths/backend-id");
+});
+
+Then("the syllabus row links to the course's English landing", async ({ page }) => {
+  const course = stateFor(page).courseId ?? "";
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain(`<a href="/en/learn/courses/${course}">`);
+  expect(bodyOf(page)).not.toContain(`<a href="/id/learn/courses/${course}">`);
+});
+
+// The not-found page carries its explanatory sentence in both locales (AYB-118, R2-03).
+Then("the page shows the explanatory sentence", async ({ page }) => {
+  expect(statusOf(page)).toBe(404);
+  expect(bodyOf(page)).toContain("<p>The page you are looking for does not exist or has been moved.</p>");
+});

@@ -21,4 +21,5 @@ func registerEntryPagesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader requests the tools index in a locale$`, world.StepEntryWhenToolsRequested)
 	ctx.Then(`^both tools appear with that locale's link text and description$`, world.StepEntryThenBothToolsAppear)
 	ctx.Then(`^each link opens its tool page$`, world.StepEntryThenEachToolLinkOpens)
+	ctx.Then(`^each landing path pill keeps the card's side rhythm$`, world.StepLandingPathPillKeepsSideRhythm)
 }

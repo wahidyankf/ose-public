@@ -137,7 +137,12 @@ Given("the new site's sitemap lists its canonical URLs", async ({ request }) => 
   expect(statusOf(request)).toBe(200);
 });
 
-When("a crawler requests each listed URL", async ({ request }) => {
+// Same order-of-magnitude hang bound as the previous-site crawl above: the sitemap lists 1352 canonical URLs against
+// the previous-site inventory's 3291 (measured 6.0 s for the inventory on the reference machine, so the sitemap is
+// proportionally quicker there), and 60 s keeps the identical bound for the same crawl family. It bounds a hang and
+// is not a retry.
+When("a crawler requests each listed URL", async ({ request, $test }) => {
+  $test.setTimeout(crawlTimeoutMs);
   const report = await crawlSitemap(bodyOf(request), fetchOnceOf(request), maxCrawlConcurrency);
   reports.set(request, report);
 });

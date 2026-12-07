@@ -11,9 +11,7 @@
         <div class="content-column" id="content" tabindex="-1">
           <div class="not-found-body">
             <h2>{{if eq .Shell.Lang "id"}}Tidak ditemukan{{else}}Page Not Found{{end}}</h2>
-            {{if ne .Shell.Lang "id"}}
             <p>The page you are looking for does not exist or has been moved.</p>
-            {{end}}
             <div data-usable-nav>
               <a href="/{{.Shell.Lang}}">{{if eq .Shell.Lang "id"}}Beranda{{else}}Go Home{{end}}</a>
               <a href="/{{.Shell.Lang}}/learn/courses">{{if eq .Shell.Lang "id"}}Kursus{{else}}Courses{{end}}</a>

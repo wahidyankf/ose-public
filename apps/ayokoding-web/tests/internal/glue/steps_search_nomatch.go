@@ -3,6 +3,7 @@ package glue
 import (
 	"fmt"
 	"net/http"
+	"strings"
 )
 
 // noMatchTerm is a term that no page of the corpus or the fixtures contains.
@@ -23,4 +24,25 @@ func (w *World) StepSearchThenSaysNoResults(message string) error {
 		return err
 	}
 	return w.mustContain(">" + message + "</p>")
+}
+
+// StepReaderOpensSearchPageWithNoQuery opens the locale's search page with no query (AYB-122, UWT-12).
+func (w *World) StepReaderOpensSearchPageWithNoQuery(locale string) error {
+	return w.get("/" + locale + "/search")
+}
+
+// StepSearchPagePromptsWith checks the reply answers 200 with the query prompt, and never the failed-search state:
+// an empty search is not a failed search (AYB-122, UWT-12). The prompt sentence may wrap across source lines, so the
+// message is matched with collapsed whitespace.
+func (w *World) StepSearchPagePromptsWith(message string) error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	if err := w.mustContain(`data-search-prompt`); err != nil {
+		return err
+	}
+	if !strings.Contains(strings.Join(strings.Fields(w.body), " "), message) {
+		return fail("the search prompt misses %q", message)
+	}
+	return w.mustNotContain(`data-search-empty`)
 }

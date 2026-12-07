@@ -4,7 +4,7 @@
   <div class="calc-savings-empty" data-savings-empty-state>{{.T.savingsEmptyStateMessage}}</div>
   {{else}}
   <p class="calc-savings-note" data-non-salary-note>{{.T.nonSalaryCompNote}}</p>
-  <div class="calc-cost-desktop">
+  <div class="calc-cost-desktop" tabindex="0" role="region" aria-label="{{.T.savingsTableLabel}}">
     <table class="calc-table">
       <thead>
         <tr>

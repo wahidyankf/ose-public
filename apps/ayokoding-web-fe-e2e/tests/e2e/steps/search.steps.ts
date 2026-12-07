@@ -234,6 +234,19 @@ Then("the search page says {string}", async ({ page }, message: string) => {
   expect(bodyOf(page)).toContain(message);
 });
 
+// An empty search is not a failed search: the page prompts for a query with a next step (AYB-122, UWT-12).
+When("a reader opens the search page in {string} with no query", async ({ page }, locale: string) => {
+  await fetchText(page, `/${locale}/search`);
+});
+
+Then("the search page prompts with {string}", async ({ page }, message: string) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain("data-search-prompt");
+  // The prompt sentence may wrap across source lines, so the message is matched with collapsed whitespace.
+  expect(bodyOf(page).replace(/\s+/g, " ")).toContain(message);
+  expect(bodyOf(page)).not.toContain("data-search-empty");
+});
+
 // Enter in the search input (P8T-22, UWT-020). The browser presses the real key. Enter opens the first result only when
 // the results on screen answer the query in the input; a stale list leaves the form's default submit to search again.
 When("the reader presses Enter in the search input without choosing a result", async ({ page }) => {

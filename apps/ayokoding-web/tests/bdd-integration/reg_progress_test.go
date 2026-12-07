@@ -55,6 +55,10 @@ func registerContinueSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the start control links to that page$`, world.StepCourseStartLinksNextPage)
 	ctx.Then(`^the start control reads "([^"]*)"$`, world.StepCourseStartReads)
 	ctx.Then(`^the start control links to the first page of the course$`, world.StepCourseStartLinksFirstPage)
+	ctx.Given(`^a reader has completed the first page of the English-only course in this browser$`, world.StepReaderCompletedFirstPageOfEnglishOnlyCourse)
+	ctx.When(`^the reader opens the Indonesian Learn home$`, world.StepReaderOpensIndonesianLearnHome)
+	ctx.Then(`^the Continue card names the English-only course$`, world.StepContinueCardNamesEnglishOnlyCourse)
+	ctx.Then(`^the card's primary control links to the English-only course's next unfinished page$`, world.StepContinueCardLinksEnglishOnlyNextPage)
 }
 
 // TestBrowserProgressPathLanding runs the @real-corpus scenarios of the browser progress feature against a real binary.
@@ -87,6 +91,8 @@ func TestBrowserProgressPathLanding(t *testing.T) {
 			registerCommonSteps(ctx, world)
 			registerPathProgressSteps(ctx, world)
 			registerContinueSteps(ctx, world)
+			// AYB-119's @real-corpus scenario starts with no fixture selected.
+			registerLocaldevSteps(ctx, world)
 		},
 		Options: &godog.Options{
 			Format: "pretty",

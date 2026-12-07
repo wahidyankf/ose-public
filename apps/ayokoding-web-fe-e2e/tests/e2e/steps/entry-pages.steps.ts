@@ -90,6 +90,26 @@ Then("each landing path card shows its course count as a tinted uppercase badge"
   }
 });
 
+// The path pill keeps the card's side rhythm on both sides, like the title and description above it, so its wash never
+// touches the card's edge on a narrow phone (AYB-120, UWT-04). The 1.5 rem rhythm is 24 px at the root size.
+Then("each landing path pill keeps the card's side rhythm", async ({ page }) => {
+  const pills = page.locator("[data-landing-path] .card-badge");
+  const count = await pills.count();
+  expect(count, "landing path pills").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const pillBox = await pills.nth(index).boundingBox();
+    const cardBox = await page.locator("[data-landing-path] .card").nth(index).boundingBox();
+    expect(pillBox, `pill ${index} box`).not.toBeNull();
+    expect(cardBox, `card ${index} box`).not.toBeNull();
+    if (!pillBox || !cardBox) continue;
+    expect(Math.abs(pillBox.x - cardBox.x - 24), `pill ${index} left inset`).toBeLessThanOrEqual(1);
+    expect(
+      Math.abs(cardBox.x + cardBox.width - (pillBox.x + pillBox.width) - 24),
+      `pill ${index} right inset`,
+    ).toBeLessThanOrEqual(1);
+  }
+});
+
 // P8T-23 (DWT-010, DWT-011): a landing path card takes the accent fill and the medium shadow on hover; an Explore card
 // takes the accent fill with no shadow; each Explore card sets its description directly under its title. Behaviour:
 // AYB-112, AYB-113.

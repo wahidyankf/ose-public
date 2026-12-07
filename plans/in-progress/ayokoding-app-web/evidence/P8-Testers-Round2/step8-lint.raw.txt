@@ -1,0 +1,59 @@
+
+> nx run ayokoding-web:lint
+
+> go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js
+
+0 issues.
+Found 0 warnings and 0 errors.
+Finished in 20ms on 20 files with 111 rules using 4 threads.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web
+
+
+
+> nx run ayokoding-web-be-e2e:lint
+
+> npx oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 14ms on 24 files with 96 rules using 4 threads.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web-be-e2e
+
+
+
+> nx run ayokoding-web-fe-e2e:lint
+
+> npx oxlint .
+
+
+  [38;2;244;191;117;1m⚠[0m [38;2;244;191;117;1municorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.[0m
+    ╭─[[38;2;92;157;255;1mtests/e2e/design-fidelity.spec.ts[0m:52:13]
+ [2m51[0m │     context.fillRect(0, 0, 1, 1);
+ [2m52[0m │     return [...context.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(", ");
+    · [38;2;246;87;248m            ───[0m
+ [2m53[0m │   }, colour);
+    ╰────
+[38;2;106;159;181m  help: [0m`context.getImageData(0, 0, 1, 1).data.slice` returns a new array. Spreading it into an array expression to create a new array is redundant.
+
+  [38;2;244;191;117;1m⚠[0m [38;2;244;191;117;1municorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.[0m
+    ╭─[[38;2;92;157;255;1mplaywright.fixture.config.ts[0m:68:5]
+ [2m67[0m │   projects: [
+ [2m68[0m │     ...browsers.map(({ name, device }) => ({
+    · [38;2;246;87;248m    ───[0m
+ [2m69[0m │       name: `bdd-fixture-${name}`,
+    ╰────
+[38;2;106;159;181m  help: [0m`browsers.map` returns a new array. Spreading it into an array expression to create a new array is redundant.
+
+Found 2 warnings and 0 errors.
+Finished in 20ms on 44 files with 96 rules using 4 threads.
+
+
+
+ NX   Successfully ran target lint for project ayokoding-web-fe-e2e
+
+

@@ -26,6 +26,11 @@
   </li>
   {{end}}
 </ul>
+{{else if .Prompt}}
+<p data-search-prompt>
+  {{if eq .Lang "id"}}Ketik kata kunci di atas untuk mencari pelajaran dan alat.{{else}}Type a query above to search
+  lessons and tools.{{end}}
+</p>
 {{else}}
 <p data-search-empty data-query="{{.Query}}">{{if eq .Lang "id"}}Tidak ada hasil{{else}}No results found{{end}}</p>
 {{end}}{{end}} {{define "search-invalid"}}

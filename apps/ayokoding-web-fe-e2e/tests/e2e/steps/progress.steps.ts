@@ -74,6 +74,7 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card says the core of a finished path is complete and links to the path
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card shows the start card when nothing is remembered
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Continue card shows the start card when storage is blocked
+// @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The Indonesian Learn home resumes the reader's stored course
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Opening a course landing page with its path records the course and the path
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Opening a lesson of a course records the course without a path
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The course landing start control continues at the next unfinished page
@@ -771,6 +772,44 @@ Then("the start control reads {string}", async ({ page }, expected: string) => {
 
 Then("the start control links to the first page of the course", async ({ page }) => {
   await expect(page.locator(startControl)).toHaveAttribute("href", pageAt(page, 0).href);
+});
+
+// The Indonesian Learn home resumes stored progress too: a course with no Indonesian page falls back to its English
+// lessons and landing, instead of staying in start mode (AYB-119, UWT-02). The real corpus has no Indonesian course
+// lessons, so just-enough-python stands in for every such course; the suite's web server already serves the real
+// corpus, so "no fixture is selected" needs no action here.
+Given("no fixture is selected", async () => {});
+
+Given("a reader has completed the first page of the English-only course in this browser", async ({ page }) => {
+  await withOrigin(page);
+  await gotoPage(page, "/en/learn/courses/just-enough-python");
+  const [first] = await readSequence(page);
+  expect(first?.key, "just-enough-python first lesson").toBeTruthy();
+  await writeRecord(page, {
+    version: 1,
+    completed: [`just-enough-python/${first?.key ?? ""}`],
+    lastPath: "",
+    lastCourse: "just-enough-python",
+  } as ProgressRecord);
+});
+
+When("the reader opens the Indonesian Learn home", async ({ page }) => {
+  await gotoPage(page, "/id/learn");
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("the Continue card names the English-only course", async ({ page }) => {
+  const title = courseIndexes().find((course) => course.slug === "just-enough-python")?.title;
+  expect(title, "just-enough-python index title").toBeTruthy();
+  await expect(page.locator(resumeName)).toHaveText(title ?? "");
+});
+
+Then("the card's primary control links to the English-only course's next unfinished page", async ({ page }) => {
+  await gotoPage(page, "/en/learn/courses/just-enough-python");
+  const [, second] = await readSequence(page);
+  expect(second?.href, "just-enough-python second lesson").toBeTruthy();
+  await gotoPage(page, "/id/learn");
+  await expect(page.locator(primaryControl)).toHaveAttribute("href", second?.href ?? "");
 });
 
 // P8T-23 (DWT-013): the course landing status word carries the icon of its state, and the icon follows the word as the

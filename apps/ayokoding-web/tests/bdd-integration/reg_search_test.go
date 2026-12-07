@@ -51,6 +51,8 @@ func registerSearchSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^the reader has typed a different query in the search input$`, world.StepReaderHasTypedDifferentQueryInSearchInput)
 	ctx.Then(`^the search runs for the typed query$`, world.StepSearchRunsForTypedQuery)
 	ctx.Then(`^the search dialog stays open$`, world.StepSearchDialogStaysOpen)
+	ctx.When(`^a reader opens the search page in "([^"]*)" with no query$`, world.StepReaderOpensSearchPageWithNoQuery)
+	ctx.Then(`^the search page prompts with "([^"]*)"$`, world.StepSearchPagePromptsWith)
 	ctx.When(`^a reader searches for "([^"]*)" in "([^"]*)" from the search dialog$`, world.StepReaderSearchesMatchingTermInLocaleFromDialog)
 	ctx.Then(`^the search dialog has a polite and atomic status region$`, world.StepSearchDialogHasPoliteAtomicStatusRegion)
 	ctx.Then(`^the status region states the result count in "([^"]*)"$`, world.StepStatusRegionStatesResultCountInLocale)

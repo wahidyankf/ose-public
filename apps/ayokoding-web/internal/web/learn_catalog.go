@@ -74,6 +74,11 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 	id := locale == "id"
 	byCategory := map[string][]catalogCard{}
 	var unknown []string
+	here := s.publishedCourses(locale)
+	fallback := map[string]bool{}
+	if locale != fallbackLocale {
+		fallback = s.publishedCourses(fallbackLocale)
+	}
 	for _, course := range s.deps.Paths.Courses() {
 		category := course.Category
 		if category == "" {
@@ -83,7 +88,7 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 				unknown = append(unknown, category)
 			}
 		}
-		byCategory[category] = append(byCategory[category], s.catalogCardFor(locale, course))
+		byCategory[category] = append(byCategory[category], s.catalogCardFor(locale, course, here, fallback))
 	}
 
 	var groups []catalogGroup
@@ -112,12 +117,13 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 }
 
 // catalogCardFor builds one course's card: its link, description, format or outline badge, estimate, and path count.
-func (s *Server) catalogCardFor(locale string, course coursepaths.Course) catalogCard {
+// here and fallback are the courses published in the requested and fallback locales, computed once per render.
+func (s *Server) catalogCardFor(locale string, course coursepaths.Course, here, fallback map[string]bool) catalogCard {
 	id := locale == "id"
 	card := catalogCard{
 		ID:          course.ID,
 		Title:       course.Title,
-		Href:        "/" + locale + "/learn/courses/" + course.ID,
+		Href:        courseLandingHref(locale, here, fallback, course.ID),
 		Description: course.Description,
 		Outline:     course.Outline,
 		Paths:       s.coursePathCountText(id, course.ID),

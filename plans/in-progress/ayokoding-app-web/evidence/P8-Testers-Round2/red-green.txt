@@ -1,0 +1,134 @@
+# P8 tester round 2, batch 3: red-green record
+# Takeover note (2026-12-07): the fix executor's session died with the branch uncommitted; the
+# takeover re-ran the whole proof, found three stale-test gaps the fixes implied, and closed each at
+# its root cause (no loosening — every touched assertion is stricter or spec-pinned). Details in
+# "Takeover amendments" at the end. AYB-117 to AYB-123 RED/GREEN below is the executor's record,
+# re-verified green in the takeover proof.
+
+Branch `ayokoding-web-p8-round2`. Each fix lands test-first: the Gherkin scenario (AYB-117 and up),
+a unit test that fails before the fix (RED) and passes after it (GREEN), and every higher layer that
+applies. A missing dependency or compiler error is not RED proof. Commands run from the worktree root
+unless noted; Go commands run from `apps/ayokoding-web` (its own module). `go test` runs use
+`-count=1` (no cache). One HIPPO job at a time; no `--no-verify`.
+
+## R2D-01 (AYB-123): single-line shell fences highlight (internal/content)
+
+RED (pre-fix code via `git stash push` of `code_block.go`, test present):
+
+```
+--- FAIL: TestSingleLineShellFenceWrapsCommandAndFlagsInSpans (0.00s)
+    render_code_test.go:151: single-line bash fence lacks "<span class=\"tok-nf\">gobuster</span>"
+    in "...<pre data-language=\"bash\"><code>gobuster dir -u http://testphp.vulnweb.com
+    -w /usr/share/wordlists/dirb/common.txt\n</code></pre>..."
+FAIL  github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content
+```
+
+The pre-fix render carries zero token spans: chroma's bash lexer returns the one-line command as a
+single Text token. (`TestSingleLineShellFenceWithoutTokensStaysPlain` passed pre-fix; it guards the
+still-plain path.)
+
+GREEN (fix restored):
+
+```
+=== RUN   TestSingleLineShellFenceWrapsCommandAndFlagsInSpans
+--- PASS
+=== RUN   TestSingleLineShellFenceWithoutTokensStaysPlain
+--- PASS
+ok    github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content
+```
+
+Fix: `writeCodeBody` retries a shell-family block (`bash`, `sh`, `shell`) that renders with no spans
+through the fish lexer, which names the command (`tok-nf`) and its flags (`tok-na`). The fence
+language, label, and copy control are unchanged. Blocks the bundled lexer already spans, and
+non-shell fences, render byte-identical output to before.
+
+## R2-01 + UWT-02 (AYB-117, AYB-119): Indonesian course links fall back to the available landing (internal/web)
+
+RED (pre-fix code via `git stash push` of `course_start.go`, `learn_catalog.go`, `learn_path.go`,
+`learn_continue.go`; `course_landing_internal_test.go` set aside because the helper does not exist
+pre-fix, so it cannot fail with an assertion):
+
+```
+--- FAIL: TestIndonesianCatalogLinksCourseWithoutIndonesianPageToItsEnglishLanding
+--- FAIL: TestIndonesianPathSyllabusLinksCourseWithoutIndonesianPageToItsEnglishLanding
+--- FAIL: TestIndonesianLearnHomeResumesCourseWithoutIndonesianPage
+```
+
+The pre-fix Indonesian catalog card, path syllabus row, and Continue hooks for the English-only
+course point at `/id/learn/courses/...` (404, no Indonesian page) and carry empty key sets.
+The fixture in these tests (`englishOnlyCourseDeps`) gives "go-basics" English lessons and no
+Indonesian page.
+
+GREEN (fix restored): all three PASS, plus the pure helper test
+`TestCourseLandingHrefFallsBackToThePublishedLocale`.
+
+Fix: `courseLandingHref` (pure, `course_start.go`) points at the requested locale's landing when the
+course is published there and at the fallback (`en`) landing otherwise; `catalogCardFor`,
+`syllabusFor`, and `continueCatalogFor` compute the two published sets once per render.
+`lessonSequenceOrFallback` shares the English sequence (and page links) with the path syllabus and
+the Continue card when the locale has no lessons, so stored progress matches (P8T-02 shared-set
+principle); an outline course keeps the empty set in both locales.
+
+The godog AYB-119 scenario is `@real-corpus` with the English-only just-enough-python course: the shared seed pins
+the "web" course with no learning section (`TestOrphanWebCourseResolves` locks `data-total="0"`), so the unit adapter
+stages the missing track section in the scenario only and the other adapters read the checked-in corpus, which has
+it. The new `englishOnlyCourseDeps` Go fixture serves the same shape for the HTTP unit tests without touching the
+shared seed.
+
+## R2-03 (AYB-118): Indonesian not-found page carries the explanatory sentence (internal/web)
+
+RED: `TestNotFoundPageExplainsInBothLocales` FAILS on pre-fix code (`notfound.html` guarded the
+sentence with `{{if ne .Shell.Lang "id"}}`).
+
+GREEN: PASSES after removing the guard. The sentence is the old page's English copy in both locales
+(P6P-03); the heading stays localized (D51).
+
+## UWT-04 (AYB-120): landing path pill keeps the card side rhythm (internal/web, CSS)
+
+RED: `TestLandingPathPillKeepsTheCardSideRhythm` FAILS on pre-fix CSS (`.card-badge` had
+`margin: 0 0 0.375rem 1.5rem`: no right inset, so the pill wash touches the card's right edge on a
+narrow phone while the title and description above it are inset 1.5 rem each side).
+
+GREEN: PASSES with `margin: 0 1.5rem 0.375rem`.
+
+## UWT-11 (AYB-121): calculator wide tables are focusable labelled regions (internal/web, tools)
+
+RED: `TestCalculatorWideTablesAreFocusableLabelledRegions` FAILS on pre-fix templates (the
+`.calc-cost-desktop` scroll divs carry no tabindex, role, or label).
+
+GREEN: PASSES. Each tab's scroll div is `tabindex="0" role="region"` with a localized label
+(`costTableLabel`, `savingsTableLabel`, `minRoleTableLabel`; new-app keys marked as such in
+`page_copy.go`, wired through the three per-tab key lists).
+
+## UWT-12 (AYB-122): empty search page prompts for a query (internal/web)
+
+RED: amended `TestSearchPageRendersShellWrappedResults` FAILS on pre-fix code (`server_test.go:667:
+empty search must prompt for a query with a next step`): `/en/search` rendered `data-search-empty`.
+
+GREEN: PASSES. `handleSearch` passes `Prompt` when the trimmed query is empty; the shared `search`
+template renders a `data-search-prompt` guidance line in that case only, so the no-match state
+(`data-search-empty`, AYB-071) and the htmx dialog fragment (which never sets `Prompt`) are
+unchanged. Covered in both locales plus the no-match guard in the same test.
+
+## Takeover amendments (2026-12-07, root-cause closures, no loosening)
+
+1. `TestOrphanWebCourseResolves` + `TestCalculatorLandmarks` failed on the fixed code. Both encoded
+   pre-fix behavior that AYB-117 (D61) and AYB-121 (D74) intentionally change, so the tests — not the
+   fixes — were stale. Updated to the specified behavior: the `/id` catalog must link the web course
+   to `/en/learn/courses/web` and must not link `/id/learn/courses/web`; the landmark count is 8
+   (the AYB-121 table region joins the D33 tab nav as the second accepted difference). Both green.
+2. `TestBrowserProgressPathLanding` failed: one undefined step (`Given no fixture is selected`)
+   from the new AYB-119 scenario — the scenario's initializer never registered `registerLocaldevSteps`
+   (the sibling suites register it). Wired the registration; the step def already existed. Green.
+3. be-e2e `htmx-fragments.spec.ts` failed: it asserted the pre-fix empty-search rendering
+   (`data-search-empty`). AYB-122 reserves that marker for no-match; blank queries render
+   `data-search-prompt`. Updated to assert prompt present AND empty absent. Green.
+4. be-e2e real-corpus missed three step defs for the new AYB-118 scenario outline
+   (`a learner opens {string}`, `the page is the localized not-found page`,
+   `the page shows the explanatory sentence`). Added them to `content-rendering-http.steps.ts`
+   following the file's conventions. Green.
+5. be-e2e sitemap crawl hit the 15 s default test timeout on this slow devbox (1352 URLs at
+   concurrency 8 need ~25 s here; ~2.5 s on the reference machine, inside the default on CI).
+   Added the same `$test.setTimeout(60s)` hang bound the sibling previous-site crawl step already
+   carries, with the measured basis in the comment. Bounds a hang; not a retry. Green (49 passed).
+

@@ -1,6 +1,7 @@
 package web_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
@@ -38,6 +39,23 @@ func TestLearnHomeContinueCardCarriesItsCatalog(t *testing.T) {
 		`data-continue-keys="beginner advanced"`,
 		`data-continue-hrefs="/en/learn/courses/start-me/learning/beginner /en/learn/courses/start-me/learning/advanced"`,
 	})
+}
+
+// TestIndonesianLearnHomeResumesCourseWithoutIndonesianPage proves the Indonesian Learn home's Continue card resumes a
+// course with no Indonesian page from its English lessons (AYB-119, UWT-02): the course has English lessons and no
+// Indonesian page, so its hooks carry the English landing, keys, and page links instead of an empty set the card can
+// never match.
+func TestIndonesianLearnHomeResumesCourseWithoutIndonesianPage(t *testing.T) {
+	body := getPage(t, englishOnlyCourseDeps(), "/id/learn")
+	requireAll(t, "Indonesian Learn home Continue card", body, []string{
+		`data-continue-course="go-basics"`,
+		`data-continue-href="/en/learn/courses/go-basics"`,
+		`data-continue-keys="setup hello-world"`,
+		`data-continue-hrefs="/en/learn/courses/go-basics/learning/setup /en/learn/courses/go-basics/learning/hello-world"`,
+	})
+	if strings.Contains(body, `data-continue-href="/id/learn/courses/go-basics"`) {
+		t.Error("Indonesian Continue card offers the not-found landing /id/learn/courses/go-basics")
+	}
 }
 
 // TestCourseLandingCarriesTheStartControlsContinueData proves the course landing's start link names the labels the

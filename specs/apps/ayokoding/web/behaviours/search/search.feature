@@ -115,3 +115,15 @@ Feature: Locale-scoped site search
       | locale | message          |
       | en     | No results found |
       | id     | Tidak ada hasil  |
+
+  # An empty search is not a failed search: the page prompts for a query with a next step instead of answering
+  # "No results found" with no way forward (UWT-12).
+  # Behaviour: AYB-122
+  Scenario Outline: An empty search prompts for a query in the reader's language
+    When a reader opens the search page in "<locale>" with no query
+    Then the search page prompts with "<message>"
+
+    Examples:
+      | locale | message                                                              |
+      | en     | Type a query above to search lessons and tools.                      |
+      | id     | Ketik kata kunci di atas untuk mencari pelajaran dan alat.           |

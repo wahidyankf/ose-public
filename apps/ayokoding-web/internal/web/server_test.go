@@ -594,7 +594,7 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 		}
 	}
 	// The web course has English pages only, so its Indonesian landing is the localized 404 (D48). The catalog still lists it
-	// in both locales, as the Indonesian catalog links every course.
+	// in both locales; the Indonesian catalog links it to its available English landing instead of the 404 (AYB-117, D61).
 	for _, locale := range []string{"en", "id"} {
 		wantStatus := http.StatusOK
 		if locale == "id" {
@@ -608,8 +608,15 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 		if catalog.Code != http.StatusOK {
 			t.Fatalf("/%s/learn/courses status = %d, want 200", locale, catalog.Code)
 		}
-		if !strings.Contains(catalog.Body.String(), "/"+locale+"/learn/courses/web") {
-			t.Fatalf("/%s catalog must list the web course", locale)
+		wantLink := "/" + locale + "/learn/courses/web"
+		if locale == "id" {
+			wantLink = "/en/learn/courses/web"
+		}
+		if !strings.Contains(catalog.Body.String(), wantLink) {
+			t.Fatalf("/%s catalog must link the web course at %q", locale, wantLink)
+		}
+		if locale == "id" && strings.Contains(catalog.Body.String(), "/id/learn/courses/web") {
+			t.Fatal("/id catalog must not link the web course to its missing Indonesian landing")
 		}
 	}
 	english := request(t, handler, http.MethodGet, "/en/learn/courses/web")
@@ -660,8 +667,22 @@ func TestSearchPageRendersShellWrappedResults(t *testing.T) {
 	if empty.Code != http.StatusOK {
 		t.Fatalf("empty search status = %d, want 200", empty.Code)
 	}
-	if !strings.Contains(empty.Body.String(), "data-search-empty") || !strings.Contains(empty.Body.String(), "<main") {
-		t.Fatal("empty search must render the shell-wrapped empty state")
+	// An empty search prompts for a query with a next step instead of answering a failed search (AYB-122, UWT-12);
+	// only a term with no match renders the empty-result state.
+	emptyBody := empty.Body.String()
+	if !strings.Contains(emptyBody, "data-search-prompt") || !strings.Contains(emptyBody, "Type a query above") {
+		t.Fatal("empty search must prompt for a query with a next step")
+	}
+	if strings.Contains(emptyBody, "data-search-empty") {
+		t.Fatal("empty search must not answer a failed search with no query")
+	}
+	idEmpty := request(t, handler, http.MethodGet, "/id/search").Body.String()
+	if !strings.Contains(idEmpty, "data-search-prompt") || !strings.Contains(idEmpty, "Ketik kata kunci di atas") {
+		t.Fatal("empty Indonesian search must prompt in Indonesian")
+	}
+	nomatch := request(t, handler, http.MethodGet, "/en/search?q=zqxvnomatchterm").Body.String()
+	if !strings.Contains(nomatch, "data-search-empty") || !strings.Contains(nomatch, "No results found") {
+		t.Fatal("a term with no match must still render the empty-result state")
 	}
 }
 

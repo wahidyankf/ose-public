@@ -111,6 +111,19 @@ Feature: Cost-of-living and savings calculation
     When the reader opens the Savings tab
     Then a labelled gross monthly salary input shows the USD currency indicator
 
+  # A wide results table scrolls inside its own region, so a keyboard reader can focus it and scroll with the arrow
+  # keys instead of tabbing into a cut-off cell link (UWT-11).
+  # Behaviour: AYB-121
+  Scenario Outline: Each calculator tab's wide table is a focusable labelled region
+    Given a reader opens the cost-of-living calculator on the "<tab>" tab with results
+    Then the wide table is a focusable region labelled "<label>"
+
+    Examples:
+      | tab      | label                |
+      | Cost     | Cost of living table |
+      | Savings  | Savings table        |
+      | Min-role | Minimum role table   |
+
   # The gross salary and my gross inputs start empty when no salary is entered, as the old page's fields do, so a click at
   # the end never prepends a digit to a prefilled zero. The address still omits an unset salary (P8T-20, UWT-017).
   # Behaviour: AYB-107

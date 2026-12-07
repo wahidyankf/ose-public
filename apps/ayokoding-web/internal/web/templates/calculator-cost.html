@@ -1,7 +1,7 @@
 {{define "calculator-cost"}}
 <section class="calc-cost" data-cost-table aria-label="{{.Caption}}">
   <p class="calc-cost-legend" data-oop-legend>{{.OOPLegend}}</p>
-  <div class="calc-cost-desktop">
+  <div class="calc-cost-desktop" tabindex="0" role="region" aria-label="{{.T.costTableLabel}}">
     <table class="calc-table">
       <caption>
         {{.Caption}}

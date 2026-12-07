@@ -262,6 +262,166 @@ old catalog (`course-catalog.tsx`) has neither; the P6 catalog fix matched it. A
 indicators (browser outline on links, a shadcn ring on controls) are not copied: the single 2 px ring is consistent and more
 visible, and DWT-009 itself calls it consistent and arguably better, "a fidelity note, not an accessibility fail".
 
+**Round-2 tester decisions (coordinator, 2026-12-06; reversible).** The three charters re-ran against the batch-1+2 head
+`b68e69a94` and filed EWT R2-01..R2-08, UWT-01..12 (plus B-1..B-4 and C-1..C-5), and DWT R2D-01..R2D-03. Each finding was
+re-validated against its spec, the plan, and the old app source (read only). Fixes are test-first (AYB-117 to AYB-123);
+everything else is decided below, and the owner may reverse any of it. B-1 stays an open owner question (no oracle).
+
+**D61 — Indonesian course links fall back to the available landing (coordinator decision, 2026-12-06; fixes R2-01, reversible).**
+A course with no Indonesian page has no Indonesian landing (AYB-075, D48), yet the Indonesian catalog and path rows
+offered its `/id/learn/courses/<course>` URL — all 182 catalog links and 114 of 115 path links answer 404. The offered
+link now falls back to the English landing (`courseLandingHref`); `catalogCardFor`, `syllabusFor`, and the Continue
+catalog share the English sequence and page links too, so stored progress still matches (P8T-02 shared-set principle,
+UWT-02). The landing 404 and the sitemap omission (D48) are unchanged; a course published in neither locale keeps the
+requested locale's URL. Reversal: repoint the three call sites at the locale-prefixed URL and the sequences at the
+locale walk.
+
+**D62 — A 20-digit gross salary keeps its full digits (coordinator decision, 2026-12-06; R2-02 rejected, not a defect).**
+The reported `1,200,000,000,000,000,000,000` annual gross is exactly what AYB-109 (P8T-21) specifies for the
+`99999999999999999999` input, and the old app's `parseNonNegNumber` has no magnitude bound either: it passes the
+float through and prints the same digits with `toLocaleString`. There is no cap in either implementation, so the
+re-raise is rejected against the spec and the old-app oracle; AYB-109 stands.
+
+**D63 — The Indonesian not-found page carries the old English sentence (coordinator decision, 2026-12-06; fixes R2-03,
+reversible).** The Indonesian page had only its heading while the English page explains itself; the old `not-found.tsx`
+renders "The page you are looking for does not exist or has been moved." in both locales (P6P-03), so the sentence is
+now unconditional and the heading stays localized (D51). Reversal: restore the `{{if ne .Shell.Lang "id"}}` guard, or
+authorize an Indonesian sentence.
+
+**D64 — The locale switch keeps swapping only the locale segment (coordinator decision, 2026-12-06; UWT-01 and R2-08
+not implemented).** The old `buildLocaleSwitchHref` swaps the segment with no existence check, so switching locale on a
+renamed slug (`/en/rants/...`, `/id/celoteh/...`, `/en/about-ayokoding`) offers a 404 in the old app exactly as in the
+new one; the no-JavaScript fallback to the locale home is already strictly better. Mapping renamed slugs (and pointing
+`hreflang` at the translations, C-3) is new behaviour, not a defect; the scenario proposal stays in the UWT report.
+D55 stands. Reversal: build the slug map and serve it to the switcher.
+
+**D65 — The Indonesian Learn home resumes stored progress from the English sequence (coordinator decision, 2026-12-06;
+fixes UWT-02, reversible).** With identical stored progress `/en/learn` showed the Continue card while `/id/learn`
+stayed in start mode, because no Indonesian lesson exists anywhere in the corpus and every id continue entry kept an
+empty key set. `continueCatalogFor` now falls back to the English sequence, links, and landing; a course with no
+sequence in either locale (an outline course) still never resumes. There is no old-app oracle (the old `/id/learn`
+answers 404); the fix follows the P8T-02 shared-set principle. Reversal: drop the fallback branch.
+
+**D66 — The phone sheet keeps the drawer-width control (coordinator decision, 2026-12-06; UWT-03 not a defect).** The
+control, its position at the top of the sheet, its labels, and its storage key (`ayokoding-mobilenav-width`) mirror the
+old `MobileNav` drawer exactly (DD-7: preset widths, not free drag), including the benefit hint the old UWT-005 fix
+added. Initial focus also matches: the old Radix sheet focuses the first tabbable control, which is the same preset
+button. Nothing is changed.
+
+**D67 — The landing path pill keeps the card's 1.5 rem side rhythm (coordinator decision, 2026-12-06; fixes UWT-04,
+reversible).** The title and description are inset 1.5 rem each side while the full-width pill had no right inset, so
+its wash touched the card's right edge (a 1 px clearance in this environment, an observed bleed in the tester's). The
+pill now carries `margin: 0 1.5rem 0.375rem`, closer to the old content-width Badge the DWT-005 comparison accepted.
+Reversal: restore the left-only margin.
+
+**D68 — The 404 pages keep the old heading outline (coordinator decision, 2026-12-06; UWT-05 not a defect).** Both
+locales render zero `h1`, exactly as the old `not-found.tsx` does (its heading is an `h2`, "Page Not Found"). AYW/AYB
+pin no `h1` for the error page; changing the outline would diverge from the matched old structure (P6-Fix-Misc,
+UWT-021). Nothing is changed.
+
+**D69 — The lesson keeps the old heading demotion (coordinator decision, 2026-12-06; UWT-06 not a defect).** The
+`H1` + identical `H2` is the page title plus the body's own `# ...` heading demoted by the shared normalization: the
+old `normalizeHeadingLevels` maps the first body heading to `h2` while the page owns the `h1`, so the old lesson renders
+the same duplication from the same Markdown. Nothing is changed.
+
+**D70 — The search dialog keeps its polite status announcement (coordinator decision, 2026-12-06; UWT-07 not a defect).**
+The no-results text appears twice in the DOM by design: the visible empty state (not in a live region) and the
+visually-hidden `role="status"` region that announces the result count (P8-F2, scenario-bound by AYB-036). There is a
+single announcement plus normal readable text; removing the status would regress the deliberate P8-F2 fix, and the old
+`cmdk` dialog announces less, not more. Nothing is changed.
+
+**D71 — `/id/learn` and `/id/belajar` stay separate pages (coordinator decision, 2026-12-06; UWT-08 disproven, C-4 not
+implemented).** The finding's premise does not reproduce: `/id/learn` is the Learn home (paths, Continue card,
+canonical `/id/learn`) and `/id/belajar` is the docs section index (canonical `/id/belajar`); the mains, headings, and
+canonicals all differ (verified over HTTP at the test head). A redirect collapsing one into the other would break real
+navigation. Nothing is changed.
+
+**D72 — English app routes with localized content slugs stay (coordinator decision, 2026-12-06; UWT-09 not a defect).**
+The old app uses the same scheme: locale-parametric English route segments (`/[locale]/browse`, `/[locale]/tools`) with
+localized content slugs (`belajar`, `celoteh`, `tentang-ayokoding`, `konten-video`). `/id/learn` and `/id/browse` are
+new app routes kept `200` by owner-accepted D52; `/id/jelajahi`, `/id/rants`, and `/id/about-ayokoding` 404 in the old
+app too. Nothing is changed.
+
+**D73 — Path cards keep the manifest English (coordinator decision, 2026-12-06; UWT-10 not a defect).** The old locale
+home renders `manifest.title` and `manifest.description` untranslated in both locales, as do the old path landings; the
+manifests are English-only data. Translating them is a content decision for the owner, not a defect. Nothing is
+changed.
+
+**D74 — Calculator wide tables are focusable labelled regions (coordinator decision, 2026-12-06; fixes UWT-11,
+reversible).** The `.calc-cost-desktop` overflow wrapper existed in neither app with keyboard access (the old
+`overflow-x-auto` div has no tabindex either), but a scroll region no keyboard reader can focus is a genuine barrier,
+and the fix is one standard pattern: `tabindex="0"`, `role="region"`, and a localized label per tab (new-app copy keys
+`costTableLabel`, `savingsTableLabel`, `minRoleTableLabel`, marked as such). Reversal: drop the three attributes.
+
+**D75 — An empty search page prompts for a query (coordinator decision, 2026-12-06; fixes UWT-12, reversible).** The old
+app has no `/search` page, so there is no oracle; answering "No results found" with no next step is a dead end of the
+new surface. The page now renders a `data-search-prompt` guidance line when the trimmed query is empty, in both
+locales; a term with no match still renders `data-search-empty` (AYB-071), and the dialog fragment (which never sets
+`Prompt`) is unchanged. Reversal: drop the `Prompt` flag and the prompt branch.
+
+**D76 — The search trigger keeps the `⌘K` glyph on all platforms (coordinator decision, 2026-12-06; B-2 confirmed).**
+The old header renders the same `{String.fromCharCode(0x2318)}K` kbd hint on every platform while `Ctrl+K` works on
+Linux/Windows. Internal consistency and old parity agree. Nothing is changed.
+
+**D77 — Only `Ctrl/⌘+K` focuses search (coordinator decision, 2026-12-06; B-3 confirmed).** The old dialog binds only
+`(metaKey || ctrlKey) && key === "k"`; no `/` shortcut exists in either app. Consistent and intended. Nothing is
+changed.
+
+**D78 — Reset progress keeps the native confirm (coordinator decision, 2026-12-06; B-4 kept, owner may authorize a
+styled dialog).** The old app confirms through a styled Radix dialog (`resetDialogTitle`/`resetDialogBody`), so the
+native `confirm()` is not old parity — but it is functional, safe, and accessible, and a matching styled dialog is new
+surface work (markup, focus trap, styling, localized strings that already exist) with a cost/benefit call that belongs
+to the owner. The oracle evidence is recorded here; reversal means authorizing and building that dialog.
+
+**D79 — Single-line shell fences fall back to the fish lexer (coordinator decision, 2026-12-06; fixes R2D-01,
+reversible).** Chroma's shell lexers return a one-line command as a single `Text` token, so three one-line `bash`
+blocks rendered single-colour while the old page colours command, flags, strings, and comments distinctly
+(AYB-088). When the bundled lexer yields no spans, `bash`/`sh`/`shell` fences retry through fish, which names the
+command (`tok-nf`) and flags (`tok-na`); the fence language, label, and copy control are unchanged, and blocks the
+bundled lexer already spans render byte-identical output. Reversal: drop the fallback map.
+
+**D80 — Breadcrumb labels keep the old slug derivation (coordinator decision, 2026-12-06; R2-04 not implemented).**
+Round 1 already showed the old breadcrumb derives "Api design" from the slug the same way (EWT-18, class (b)); the
+old derivation was never verified as a contract, and AYB pins no label format. Sourcing titles from the sidebar is a
+suggestion for the owner. Nothing is changed.
+
+**D81 — Deep sidebar labels keep `overflow-x: clip` with no ellipsis (coordinator decision, 2026-12-06; R2-05 and
+R2D-02 not implemented).** D44 keeps the clip and D53 added the old `title` tooltip; every sidebar link carries its
+full label as `title`, and the phone sheet's Wide preset is the touch reader's recovery. The repeated ellipsis
+suggestion is refused again; D44 and D53 stand. Nothing is changed.
+
+**D82 — No print styles (coordinator decision, 2026-12-06; R2-06 not implemented).** D54 stands: the old app has no
+print rules and a print layout is a new feature. Nothing is changed.
+
+**D83 — Search does not index course and path landings (coordinator decision, 2026-12-06; R2-07 not implemented).**
+D56 stands: the old search data holds only non-section pages, and `search.feature` protects lessons and tools.
+Nothing is changed.
+
+**D84 — Path-card links keep their full-content accessible names (coordinator decision, 2026-12-06; C-1 not
+implemented).** Every card link already has an accessible name (title, description, badge, action) and the site has no
+unnamed links; the old concise `aria-label` ("Start the X path — N courses") is a naming improvement the owner can
+authorize. Nothing is changed.
+
+**D85 — Header icon buttons keep 36 px targets (coordinator decision, 2026-12-06; C-2 not implemented).** The old app
+mixes 36 px icon buttons with 44 px preset buttons exactly as the new one does; enlarging touch targets moves
+harness-pinned pixels for an unmeasured gain. Nothing is changed.
+
+**D86 — `hreflang` alternates keep pointing at locale roots (coordinator decision, 2026-12-06; C-3 not implemented).**
+Pointing alternates at translations depends on the slug mapping D64 refuses; the current alternates never 404.
+Nothing is changed.
+
+**D87 — Long sidebar lists are not collapsed (coordinator decision, 2026-12-06; C-5 not implemented).** The mobile
+breadcrumb collapsing works and stays; collapsing sidebar lists would contradict D44 (the tree extends the document)
+for no proven gain. Nothing is changed.
+
+**D88 — The uniform 2 px focus ring stays (coordinator decision, 2026-12-06; R2D-03 not implemented).** D60 stands;
+R2D-03 itself suggests accepting it. Nothing is changed.
+
+**Owner question left open (no oracle).** B-1: the theme toggle names the current state ("Light" while light) rather
+than the action. The old app uses a dropdown menu ("Toggle theme" trigger with Light/Dark/System items), so the old
+app cannot confirm or deny the toggle's label and no AYB pins it; the owner decides whether to keep the state name or
+rename to the action.
+
 ## File-Impact Analysis
 
 The tree is repository-relative. `[N]` means new; `[E]` edit; `[G]` generate/regenerate. No current

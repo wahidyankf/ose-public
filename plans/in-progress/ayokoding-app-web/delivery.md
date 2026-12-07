@@ -2480,6 +2480,144 @@ Design parity after batch 2: `evidence/P8-Testers/design-parity-report.md` and `
 this run), with the row comparison against the batch 1 reports in `design-parity-vs-batch1.txt` and
 `design-parity-masked-vs-batch1.txt`.
 
+### P8 tester retest findings, round 2 (source: `evidence/P8-Testers-Round2/`, 2026-12-06)
+
+Round 2 of the three terminal charters ran against the built new binary at `b68e69a94` (batch 1+2 head) and the old
+app (read only): `swe-web-tester` exploratory (R2-01 to R2-08), `swe-usability-tester` (UWT-01 to UWT-12, B-1 to B-4,
+C-1 to C-5), and `swe-web-tester` design (R2D-01 to R2D-03). Their reports are copied to
+`evidence/P8-Testers-Round2/`. Every finding was re-validated against the specs, the plan, and the old app source
+(`apps/ayokoding-www`, read only). Classes: (a) real defect, (b) parity-with-old-app accepted difference,
+(c) suggestion; — rejected, disproven, or deliberately kept; ? open owner question. Tester duplicates and repeat
+suggestions are merged into one task each below.
+
+Counts (32 items: 8 EWT + 12 UWT + 4 B + 5 C + 3 DWT): (a) 7 code fixes (R2-01, R2-03, UWT-02, UWT-04, UWT-11,
+UWT-12, R2D-01); (b) 9 parity acceptances; (c) 12 suggestions decided without implementation; plus R2-02 rejected
+against its spec (AYB-109 stands), UWT-07 kept as a deliberate pattern, UWT-08 disproven on re-validation, and B-1 left
+as an open owner question.
+
+Triage table (one row per finding; the last column names the merged task, or the reason when no code changes).
+
+| Finding | Class | Task or disposition                                                                   |
+| ------- | ----- | ------------------------------------------------------------------------------------- |
+| R2-01   | a     | P8T-25 (indonesian course links fall back to the available landing)                   |
+| R2-02   | —     | rejected: AYB-109 specifies the full digits and the old codec has no cap either (D62) |
+| R2-03   | a     | P8T-26 (indonesian not-found page carries the explanatory sentence)                   |
+| R2-04   | c     | the old breadcrumb derives labels from the slug too (D80)                             |
+| R2-05   | c     | D44 keeps the clip and D53 added the title tooltip (D81)                              |
+| R2-06   | c     | D54 (the old app has no print styles)                                                 |
+| R2-07   | c     | D56 (the old search data excludes section pages)                                      |
+| R2-08   | c     | the old switcher swaps only the locale segment too; slug mapping is new (D64)         |
+| UWT-01  | b     | same as R2-08: the old switcher offers the swapped 404 too (D64)                      |
+| UWT-02  | a     | P8T-27 (indonesian Learn home resumes stored progress)                                |
+| UWT-03  | b     | the old phone drawer has the same width control in the same place (D66)               |
+| UWT-04  | a     | P8T-28 (landing pill keeps the card side rhythm)                                      |
+| UWT-05  | b     | the old not-found page has no `h1` either (D68)                                       |
+| UWT-06  | b     | the old normalization demotes the body `h1` to `h2` too (D69)                         |
+| UWT-07  | —     | deliberate: the P8-F2 status announcement plus readable text, one announcement (D70)  |
+| UWT-08  | —     | disproven: `/id/learn` and `/id/belajar` are different pages (D71)                    |
+| UWT-09  | b     | the old app uses English routes with localized slugs too (D72)                        |
+| UWT-10  | b     | the old pages render the English manifests untranslated (D73)                         |
+| UWT-11  | a     | P8T-29 (calculator wide tables are focusable labelled regions)                        |
+| UWT-12  | a     | P8T-30 (empty search page prompts for a query)                                        |
+| B-1     | ?     | owner question: the old app has a menu, not a state toggle; no AYB pins the name      |
+| B-2     | b     | the old header shows the same `⌘K` glyph on all platforms (D76)                       |
+| B-3     | b     | the old dialog binds only `Ctrl/⌘+K`, no `/` shortcut (D77)                           |
+| B-4     | b     | the old app uses a styled dialog; the native confirm stays (D78)                      |
+| C-1     | c     | concise card labels are an owner naming call (D84)                                    |
+| C-2     | c     | the old app mixes 36 px and 44 px targets too (D85)                                   |
+| C-3     | c     | depends on the refused slug mapping (D86)                                             |
+| C-4     | c     | moot: no duplicate route exists (D71)                                                 |
+| C-5     | c     | collapsing sidebar lists contradicts D44 (D87)                                        |
+| R2D-01  | a     | P8T-31 (single-line shell fences highlight through the fallback lexer)                |
+| R2D-02  | c     | same as R2-05 (D81)                                                                   |
+| R2D-03  | c     | D60 stands (D88)                                                                      |
+
+Accepted or already decided (classes (b) and (c), decided with the old-app evidence; no code change):
+
+- [x] [AI] UWT-01 and R2-08 (b/c): the old `buildLocaleSwitchHref` swaps only the locale segment with no existence
+      check, so renamed slugs offer a 404 in both apps; the no-JavaScript home fallback is already strictly better
+      (D64). Slug mapping and translated `hreflang` targets (C-3) stay unbuilt.
+- [x] [AI] UWT-03 (b): the drawer-width control, position, labels, and storage key mirror the old drawer (D66).
+- [x] [AI] UWT-05 and UWT-06 (b): the old 404 has no `h1` (D68); the old lesson demotes the body `h1` to `h2` (D69).
+- [x] [AI] UWT-07 (deliberate): the visible empty state plus the P8-F2 polite status region is one announcement plus
+      readable text (D70).
+- [x] [AI] UWT-08 (disproven): `/id/learn` and `/id/belajar` serve different mains with correct self-canonicals
+      (verified over HTTP at the test head); C-4 is moot (D71).
+- [x] [AI] UWT-09 and UWT-10 (b): the old URL scheme and the untranslated manifest titles match (D72, D73).
+- [x] [AI] R2-02 (rejected): AYB-109 specifies the full digits for this exact input and the old codec has no cap
+      (D62).
+- [x] [AI] R2-04 to R2-07, R2D-02, R2D-03, C-1, C-2, C-5 (c): decided, not implemented (D80 to D83, D88, D84,
+      D85, D87; D81 also closes R2D-02). C-4 is moot per UWT-08.
+- [x] [AI] B-2 to B-4 (b): `⌘K` on all platforms, no `/` shortcut, and the native confirm stay (D76 to D78; B-4
+      records the styled-dialog reversal path). B-1 stays an open owner question (no oracle, no AYB).
+
+Batch 3 (unit `ayokoding-web-p8-testers-3`, 2026-12-06): the seven class (a) fixes. Each task was fixed test first:
+the Gherkin scenario (AYB-117 to AYB-123), a unit test that failed before the fix, and every higher layer that
+applies. The RED and GREEN record per task, with suite exit codes, is
+`evidence/P8-Testers-Round2/red-green.txt`; the final proof is `evidence/P8-Testers-Round2/proof-run.md`.
+
+- [x] [AI] P8T-25 (MEDIUM; R2-01): the Indonesian catalog and path syllabus offer `/id/learn/courses/<course>` links
+      that all answer 404, because no course has an Indonesian page. Done: `courseLandingHref` falls back to the
+      English landing, and the catalog, syllabus, and Continue catalog share the English sequence and page links so
+      stored progress still matches; AYB-117. Owner: course link helpers (`course_start.go`, `learn_catalog.go`,
+      `learn_path.go`, `learn_continue.go`).
+- [x] [AI] P8T-26 (LOW; R2-03): the Indonesian not-found page has only its heading. Done: the page carries the old
+      English explanatory sentence in both locales while the heading stays localized; AYB-118. Owner: `notfound.html`.
+- [x] [AI] P8T-27 (Sev3; UWT-02): the Indonesian Learn home never leaves start mode. Done: the Continue catalog
+      falls back to the English sequence, links, and landing when the locale has none; AYB-119. Owner:
+      `learn_continue.go`.
+- [x] [AI] P8T-28 (Sev2; UWT-04): the path-count pill wash touches the card's right edge at 375 px. Done: the pill
+      keeps the card's 1.5 rem side rhythm on both sides; AYB-120. Owner: `site.css`.
+- [x] [AI] P8T-29 (Sev2; UWT-11): the calculator wide-table scroll regions are unreachable by keyboard. Done: each
+      tab's `.calc-cost-desktop` is `tabindex="0"` with `role="region"` and a localized label; AYB-121. Owner: the
+      three calculator templates and `page_copy.go`.
+- [x] [AI] P8T-30 (Sev1; UWT-12): the empty search page answers "No results found" with no next step. Done: the
+      page renders a `data-search-prompt` guidance line when the query is empty, in both locales; AYB-122. Owner:
+      `server.go`, `search.html`.
+- [x] [AI] P8T-31 (Minor; R2D-01): single-line `bash` fences render with zero token spans. Done: shell-family blocks
+      the bundled lexer leaves flat retry through the fish lexer, which names the command and its flags; AYB-123.
+      Owner: `internal/content/code_block.go`.
+
+Batch 3 outcome (unit `ayokoding-web-p8-testers-3`, 2026-12-06). The RED and GREEN record per task is in
+`evidence/P8-Testers-Round2/red-green.txt` (the unit-test REDs ran on stashed pre-fix code, the GREENs on the
+restored fix); the final proof is `evidence/P8-Testers-Round2/proof-run.md`.
+
+| Task                           | Commit    |
+| ------------------------------ | --------- |
+| P8T-31                         | `<r2d01>` |
+| P8T-25, P8T-27                 | `<r201>`  |
+| P8T-26, P8T-28, P8T-29, P8T-30 | `<misc>`  |
+| AYB-117 to AYB-123 bindings    | `<glue>`  |
+| proof-run, delivery, D61-D88   | `<proof>` |
+
+Decisions the developers took while fixing, for the owner to confirm or reverse:
+
+- **Fallback scope (P8T-25, D61).** The path syllabus rows and Continue entries use the same English fallback as the
+  catalog, not just the catalog the finding names, because all three offered the same dead 404s; the round-1 (b) for
+  old path rows described the old pages, while new pages offering 404s contradicts AYB-075's "not offered as a course
+  landing". Path progress keys also use the English set (P8T-02 shared-set principle); the old counts matched only
+  because there was nothing to match.
+- **404 sentence language (P8T-26, D63).** The added sentence is the old English copy in both locales (P6P-03), not a
+  new Indonesian translation; the page stays mixed-language as the old page is, and D51's localized title is untouched.
+- **Outline courses never resume (P8T-27, D65).** The fallback engages only when the fallback locale has a real lesson
+  sequence; an outline course keeps the empty set in both locales, so the card still never resumes it.
+- **Pill inset, not ellipsis (P8T-28, D67).** The fix insets the pill rather than clipping with an ellipsis, keeping
+  D44's clip rule sidebar-only and moving the pill toward the old inset Badge.
+- **Scroll-region labels are new copy (P8T-29, D74).** The three region labels have no old-app counterpart and are
+  marked as new-app keys; the cost table keeps its dynamic area caption separately.
+- **Shell fallback is span-gated (P8T-31, D79).** The fish retry runs only when the bundled lexer yields zero spans,
+  so every block that already highlighted renders byte-identical output and the design-parity blast radius is limited
+  to previously flat blocks.
+- **Test fixture for en-only-with-lessons (P8T-25, P8T-27).** The shared seed pins the "web" course with no learning
+  section (`TestOrphanWebCourseResolves` locks `data-total="0"`), so the Go unit tests use a local
+  `englishOnlyCourseDeps` fixture and the godog AYB-119 scenario stages a track section in the unit adapter only; the
+  shared seed is untouched.
+
+Design parity after batch 3: `evidence/P8-Testers-Round2/design-parity-report.md` and
+`design-parity-masked-report.md`, with the row comparison against the batch 2 reports in
+`design-parity-vs-batch2.txt` and `design-parity-masked-vs-batch2.txt`. Changed rows are recorded as justified
+exceptions citing D61, D63, D67, D75, and D79; the harness, masks, tolerance, and bars are unchanged.
+
 ### Terminal behavior retests
 
 - [ ] [AI] Run `swe-web-tester` exploratory, `swe-usability-tester`, and `swe-web-tester` design

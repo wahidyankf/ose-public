@@ -44,6 +44,8 @@ func registerContentSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^AYOKODING_WEB_SHOW_DRAFTS is set to true for the app$`, world.StepShowDraftsSetForApp)
 	ctx.Then(`^the draft lesson's page shows its title and body$`, world.StepDraftLessonPageShowsTitleBody)
 	ctx.Given(`^a lesson contains annotated fenced code$`, world.StepLessonContainsAnnotatedFencedCode)
+	ctx.Given(`^a lesson contains a single-line shell command$`, world.StepLessonContainsSingleLineShellCommand)
+	ctx.Then(`^the command and its flags are wrapped in token spans$`, world.StepCommandAndFlagsWrappedInTokenSpans)
 	ctx.When(`^a reader copies that code block$`, world.StepReaderCopiesCodeBlock)
 	ctx.Then(`^the clipboard contains its exact source text and newlines$`, world.StepClipboardContainsExactSourceTextNewlines)
 	ctx.Step(`^the code block shows its language label and readable highlighting$`, world.StepCodeBlockShowsLanguageLabelReadableHighlighting)

@@ -4,6 +4,7 @@ import (
 	"html"
 	"net/http"
 	"regexp"
+	"strings"
 )
 
 // The tab-switch scenario of P8T-04 (AYB-080). A reader on the cost tab with every shared input chosen clicks the Savings
@@ -62,6 +63,35 @@ func (w *World) StepCityIsCleared() error {
 	}
 	if cityParameter.MatchString(state) {
 		return fail("the Savings tab still carries a city: %q", state)
+	}
+	return nil
+}
+
+// StepReaderOpensCalculatorTabWithResults opens the named calculator tab with inputs that render its wide results
+// table (AYB-121, UWT-11).
+func (w *World) StepReaderOpensCalculatorTabWithResults(tab string) error {
+	targets := map[string]string{
+		"Cost":     "/en/tools/cost-of-living-calculator",
+		"Savings":  "/en/tools/cost-of-living-calculator?tab=savings&gross=5000",
+		"Min-role": "/en/tools/cost-of-living-calculator?tab=min-role&target=3000",
+	}
+	target, ok := targets[tab]
+	if !ok {
+		return fail("unknown calculator tab %q", tab)
+	}
+	return w.calcOpenPage(target)
+}
+
+// StepWideTableIsFocusableLabelledRegion checks the tab's wide results table is a labelled region a keyboard reader
+// can focus to scroll, instead of an anonymous overflow the keyboard cannot reach (AYB-121, UWT-11).
+func (w *World) StepWideTableIsFocusableLabelledRegion(label string) error {
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	for _, want := range []string{`tabindex="0"`, `role="region"`, `aria-label="` + label + `"`} {
+		if !strings.Contains(w.body, want) {
+			return fail("the wide table misses %s", want)
+		}
 	}
 	return nil
 }

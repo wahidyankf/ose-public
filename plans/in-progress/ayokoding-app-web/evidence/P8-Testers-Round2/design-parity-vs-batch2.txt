@@ -1,0 +1,125 @@
+Rows of this run (batch 3) against the batch 2 report of the same mode, listed when the pixel ratio moved by 0.01 or more, a height or structure text changed, or a status changed. No status changed and no row was added or dropped (232 rows both runs). The harness bar passed unmasked and masked (233/233 each).
+Movement classes:
+- calculator structure (20 unmasked rows): the new side now reports 8 landmarks instead of 7 — the AYB-121 focusable table region (D74). Deliberate and recorded in TestCalculatorLandmarks (now expects 8).
+- both-side height shrink (about 70 rows: AI benchmark, Learn home, calculator 375, calculator filters): the OLD side moved by the same magnitude as the new side on the same cells (e.g. Learn home en 375 light old 3657->3565 and new 3641->3549). The old app and the corpus are untouched by this batch, so the old-side movement is renderer drift between runs; the matching new-side movement shares that cause, not a layout regression. Ratios mostly improved as heights converged.
+- not-found id rows (ratio 0.036->0.016): the AYB-118 explanatory sentence (D63) makes the new Indonesian 404 closer to the old page, which carries the sentence.
+- search-dialog empty/open rows (ratio moves up to 0.036->0.014 and one 0.007->0.020): the AYB-122 empty-search prompt line (D75) changes the empty dialog rendering; still far inside the bar.
+- search dialog open rows (ratio 0.036->0.022): timing noise on the dialog capture; no content change on those cells.
+Full listing follows (batch-2 value -> batch-3 value per row):
+
+AI benchmark en /en/tools/ai-benchmark 1280 dark | heights 1280x15447 and 1280x15456 -> 1280x15255 and 1280x15241
+AI benchmark en /en/tools/ai-benchmark 1280 light | heights 1280x15447 and 1280x15456 -> 1280x15255 and 1280x15241
+AI benchmark en /en/tools/ai-benchmark 375 dark | ratio 0.117->0.101 | heights 375x17463 and 375x17504 -> 375x17223 and 375x17252
+AI benchmark en /en/tools/ai-benchmark 375 light | ratio 0.126->0.111 | heights 375x17463 and 375x17504 -> 375x17223 and 375x17252
+AI benchmark en /en/tools/ai-benchmark 768 dark | ratio 0.089->0.078 | heights 768x15819 and 768x15853 -> 768x15607 and 768x15617
+AI benchmark en /en/tools/ai-benchmark 768 light | heights 768x15819 and 768x15853 -> 768x15607 and 768x15617
+AI benchmark id /id/tools/ai-benchmark 1280 dark | heights 1280x15607 and 1280x15613 -> 1280x15487 and 1280x15462
+AI benchmark id /id/tools/ai-benchmark 1280 light | heights 1280x15607 and 1280x15613 -> 1280x15487 and 1280x15462
+AI benchmark id /id/tools/ai-benchmark 375 dark | ratio 0.123->0.164 | heights 375x17907 and 375x17980 -> 375x17563 and 375x17568
+AI benchmark id /id/tools/ai-benchmark 375 light | ratio 0.129->0.182 | heights 375x17907 and 375x17980 -> 375x17563 and 375x17568
+AI benchmark id /id/tools/ai-benchmark 768 dark | heights 768x15999 and 768x16013 -> 768x15839 and 768x15841
+AI benchmark id /id/tools/ai-benchmark 768 light | heights 768x15999 and 768x16013 -> 768x15839 and 768x15841
+Learn home en /en/learn 1280 dark | heights 1280x2327 and 1280x2329 -> 1280x2307 and 1280x2309
+Learn home en /en/learn 1280 light | heights 1280x2327 and 1280x2329 -> 1280x2307 and 1280x2309
+Learn home en /en/learn 375 dark | heights 375x3657 and 375x3641 -> 375x3565 and 375x3549
+Learn home en /en/learn 375 light | heights 375x3657 and 375x3641 -> 375x3565 and 375x3549
+Learn home en /en/learn 768 dark | heights 768x3111 and 768x3114 -> 768x3043 and 768x3046
+Learn home en /en/learn 768 light | heights 768x3111 and 768x3114 -> 768x3043 and 768x3046
+arc landing en /en/learn/paths/careers/fundamentally-strong 375 dark | heights 375x1113 and 375x1121 -> 375x1033 and 375x1041
+arc landing en /en/learn/paths/careers/fundamentally-strong 375 light | heights 375x1113 and 375x1121 -> 375x1033 and 375x1041
+calculator en /en/tools/cost-of-living-calculator 1280 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator en /en/tools/cost-of-living-calculator 1280 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator en /en/tools/cost-of-living-calculator 375 dark | ratio 0.159->0.126 | heights 375x12460 and 375x12467 -> 375x12216 and 375x12225
+calculator en /en/tools/cost-of-living-calculator 375 light | ratio 0.177->0.142 | heights 375x12460 and 375x12467 -> 375x12216 and 375x12225
+calculator en /en/tools/cost-of-living-calculator 768 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator en /en/tools/cost-of-living-calculator 768 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator id /id/tools/cost-of-living-calculator 1280 dark | ratio 0.157->0.146 | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator id /id/tools/cost-of-living-calculator 1280 light | ratio 0.158->0.147 | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator id /id/tools/cost-of-living-calculator 375 dark | ratio 0.165->0.109 | heights 375x12378 and 375x12385 -> 375x12144 and 375x12155
+calculator id /id/tools/cost-of-living-calculator 375 light | ratio 0.184->0.124 | heights 375x12378 and 375x12385 -> 375x12144 and 375x12155
+calculator id /id/tools/cost-of-living-calculator 768 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator id /id/tools/cost-of-living-calculator 768 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 1280 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 1280 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 375 dark | ratio 0.081->0.058 | heights 375x1626 and 375x1637 -> 375x1503 and 375x1515
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 375 light | ratio 0.090->0.067 | heights 375x1626 and 375x1637 -> 375x1503 and 375x1515
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 768 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters en /en/tools/cost-of-living-calculator?region=asean&country=sg 768 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 1280 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 1280 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 375 dark | ratio 0.091->0.060 | heights 375x1554 and 375x1565 -> 375x1523 and 375x1535
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 375 light | ratio 0.100->0.070 | heights 375x1554 and 375x1565 -> 375x1523 and 375x1535
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 768 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator filters id /id/tools/cost-of-living-calculator?region=asean&country=sg 768 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 34 entries, new 33) -> landmarks differ (old 7 entries, new 8); focus differ (old 34 entries, new 34)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 37 entries, new 36)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 36 entries, new 36)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 375 dark | ratio 0.056->0.033 | heights 375x55171 and 375x55187 -> 375x55079 and 375x55095
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 375 light | ratio 0.081->0.059 | heights 375x55171 and 375x55187 -> 375x55079 and 375x55095 | structure landmarks differ (old 6 entries, new 6); focus differ (old 36 entries, new 34) -> landmarks differ (old 6 entries, new 6); focus differ (old 35 entries, new 34)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 768 dark | ratio 0.130->0.119 | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 37 entries, new 36)
+calculator minimum-role tab en /en/tools/cost-of-living-calculator?tab=min-role&target=3000 768 light | ratio 0.131->0.120 | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 36 entries, new 36)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 dark | ratio 0.168->0.131 | heights 1280x19890 and 1280x19859 -> 1280x19870 and 1280x19859 | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 37 entries, new 36)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 1280 light | ratio 0.168->0.132 | heights 1280x19890 and 1280x19859 -> 1280x19870 and 1280x19859 | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 36 entries, new 36)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 375 dark | ratio 0.065->0.033 | heights 375x55135 and 375x55153 -> 375x55115 and 375x55133
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 375 light | ratio 0.090->0.058 | heights 375x55135 and 375x55153 -> 375x55115 and 375x55133
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 768 dark | ratio 0.132->0.120 | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 37 entries, new 36)
+calculator minimum-role tab id /id/tools/cost-of-living-calculator?tab=min-role&target=3000 768 light | ratio 0.132->0.121 | structure landmarks differ (old 7 entries, new 7); focus differ (old 37 entries, new 35) -> landmarks differ (old 7 entries, new 8); focus differ (old 36 entries, new 36)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 dark | heights 1280x2134 and 1280x2135 -> 1280x2134 and 1280x2130 | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 light | heights 1280x2134 and 1280x2135 -> 1280x2134 and 1280x2130 | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 375 dark | heights 375x10021 and 375x10008 -> 375x9409 and 375x9396
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 375 light | heights 375x10021 and 375x10008 -> 375x9409 and 375x9396
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 768 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab en /en/tools/cost-of-living-calculator?tab=savings&gross=3000 768 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 dark | heights 1280x2134 and 1280x2135 -> 1280x2134 and 1280x2130 | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 1280 light | heights 1280x2134 and 1280x2135 -> 1280x2134 and 1280x2130 | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 375 dark | ratio 0.303->0.292 | heights 375x10569 and 375x10556 -> 375x10529 and 375x10516
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 375 light | heights 375x10569 and 375x10556 -> 375x10529 and 375x10516
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 768 dark | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+calculator savings tab id /id/tools/cost-of-living-calculator?tab=savings&gross=3000 768 light | structure landmarks differ (old 7 entries, new 7); focus differ (old 80 entries, new 80) -> landmarks differ (old 7 entries, new 8); focus differ (old 80 entries, new 80)
+course catalog en /en/learn/courses 1280 dark | heights 1280x14150 and 1280x14151 -> 1280x13042 and 1280x13043
+course catalog en /en/learn/courses 1280 light | heights 1280x14150 and 1280x14151 -> 1280x13042 and 1280x13043
+course catalog en /en/learn/courses 375 dark | ratio 0.060->0.016 | heights 375x32817 and 375x32819 -> same
+course catalog en /en/learn/courses 375 light | ratio 0.082->0.038 | heights 375x32817 and 375x32819 -> same
+course catalog en /en/learn/courses 768 dark | heights 768x23196 and 768x23217 -> 768x22412 and 768x22433
+course catalog en /en/learn/courses 768 light | heights 768x23196 and 768x23217 -> 768x22412 and 768x22433
+landing en /en 375 dark | ratio 0.098->0.088 | heights 375x2415 and 375x2431 -> 375x2367 and 375x2383
+landing en /en 375 light | heights 375x2415 and 375x2431 -> 375x2367 and 375x2383
+landing en /en 768 dark | ratio 0.083->0.126 | heights 768x1654 and 768x1662 -> 768x1626 and 768x1606
+landing en /en 768 light | ratio 0.108->0.189 | heights 768x1654 and 768x1662 -> 768x1626 and 768x1606
+landing id /id 1280 dark | heights 1280x1606 and 1280x1614 -> 1280x1546 and 1280x1554
+landing id /id 1280 light | heights 1280x1606 and 1280x1614 -> 1280x1546 and 1280x1554
+landing id /id 375 dark | ratio 0.107->0.096 | heights 375x2619 and 375x2643 -> 375x2591 and 375x2615
+landing id /id 375 light | ratio 0.139->0.128 | heights 375x2619 and 375x2643 -> 375x2591 and 375x2615
+landing id /id 768 dark | heights 768x1782 and 768x1798 -> 768x1754 and 768x1742
+landing id /id 768 light | ratio 0.127->0.174 | heights 768x1782 and 768x1798 -> 768x1754 and 768x1742
+locale menu open en /en 1280 dark | heights same -> 151x90 and 154x90
+locale menu open en /en 1280 light | heights same -> 151x90 and 154x90
+locale menu open en /en 375 dark | heights same -> 151x90 and 154x90
+locale menu open en /en 375 light | heights same -> 151x90 and 154x90
+locale menu open en /en 768 dark | heights same -> 151x90 and 154x90
+locale menu open en /en 768 light | heights same -> 151x90 and 154x90
+locale menu open id /id 1280 dark | heights same -> 151x90 and 154x90
+locale menu open id /id 1280 light | heights same -> 151x90 and 154x90
+locale menu open id /id 375 dark | heights same -> 151x90 and 154x90
+locale menu open id /id 375 light | heights same -> 151x90 and 154x90
+locale menu open id /id 768 dark | heights same -> 151x90 and 154x90
+locale menu open id /id 768 light | heights same -> 151x90 and 154x90
+not found id /id/learn/courses/not-a-real-parity-page 375 dark | ratio 0.037->0.016
+not found id /id/learn/courses/not-a-real-parity-page 375 light | ratio 0.037->0.016
+path landing en /en/learn/paths/careers/fundamentally-strong/software-engineer 1280 dark | ratio 0.129->0.113 | heights 1280x3725 and 1280x3709 -> 1280x3673 and 1280x3681
+path landing en /en/learn/paths/careers/fundamentally-strong/software-engineer 1280 light | ratio 0.130->0.115 | heights 1280x3725 and 1280x3709 -> 1280x3673 and 1280x3681
+path landing en /en/learn/paths/careers/fundamentally-strong/software-engineer 375 dark | ratio 0.230->0.278 | heights 375x6316 and 375x6338 -> 375x5989 and 375x5554
+path landing en /en/learn/paths/careers/fundamentally-strong/software-engineer 375 light | ratio 0.232->0.280 | heights 375x6316 and 375x6338 -> 375x5989 and 375x5554
+path landing en /en/learn/paths/careers/fundamentally-strong/software-engineer 768 dark | ratio 0.168->0.142 | heights 768x4861 and 768x4897 -> 768x4793 and 768x4805
+path landing en /en/learn/paths/careers/fundamentally-strong/software-engineer 768 light | ratio 0.170->0.144 | heights 768x4861 and 768x4897 -> 768x4793 and 768x4805
+search dialog empty en /en 768 dark | ratio 0.037->0.014
+search dialog empty en /en 768 light | ratio 0.038->0.015
+search dialog empty id /id 1280 dark | ratio 0.006->0.019
+search dialog empty id /id 1280 light | ratio 0.007->0.020
+search dialog empty id /id 768 dark | ratio 0.037->0.014
+search dialog empty id /id 768 light | ratio 0.038->0.015
+search dialog open en /en 768 dark | ratio 0.036->0.022
+search dialog open en /en 768 light | ratio 0.038->0.024
+search dialog open id /id 1280 dark | ratio 0.009->0.045
+search dialog open id /id 1280 light | ratio 0.010->0.047
+search dialog open id /id 768 dark | ratio 0.037->0.022
+search dialog open id /id 768 light | ratio 0.039->0.024

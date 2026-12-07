@@ -35,8 +35,10 @@ type continueCourse struct {
 	Hrefs string
 }
 
-// continueCatalogFor builds the Continue card's catalog for a locale. A course with no lesson sequence keeps an empty key
-// list, so the card never resumes it.
+// continueCatalogFor builds the Continue card's catalog for a locale. A course with no lesson sequence in either
+// locale keeps an empty key list, so the card never resumes it. A course with no sequence in the requested locale
+// falls back to the fallback locale's sequence and landing, so the card resumes stored progress instead of staying
+// in start mode on a locale with no lessons (UWT-02, R2-01).
 func (s *Server) continueCatalogFor(locale string) continueCatalog {
 	var catalog continueCatalog
 	for _, path := range s.deps.Paths.Paths() {
@@ -49,14 +51,25 @@ func (s *Server) continueCatalogFor(locale string) continueCatalog {
 			Core:    strings.Join(core, " "),
 		})
 	}
+	here := s.publishedCourses(locale)
+	fallback := map[string]bool{}
+	if locale != fallbackLocale {
+		fallback = s.publishedCourses(fallbackLocale)
+	}
 	for _, course := range s.deps.Paths.Courses() {
 		sequence := s.lessonSequence(locale, course.ID)
+		hrefLocale := locale
+		if len(sequence) == 0 && locale != fallbackLocale {
+			if fallbackSequence := s.lessonSequence(fallbackLocale, course.ID); len(fallbackSequence) != 0 {
+				sequence, hrefLocale = fallbackSequence, fallbackLocale
+			}
+		}
 		catalog.Courses = append(catalog.Courses, continueCourse{
 			ID:    course.ID,
 			Title: course.Title,
-			Href:  "/" + locale + "/learn/courses/" + course.ID,
+			Href:  courseLandingHref(locale, here, fallback, course.ID),
 			Keys:  pageKeysOf(sequence),
-			Hrefs: pageHrefsOf(locale, sequence),
+			Hrefs: pageHrefsOf(hrefLocale, sequence),
 		})
 	}
 	return catalog

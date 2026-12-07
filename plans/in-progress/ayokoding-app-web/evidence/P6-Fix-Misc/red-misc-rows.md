@@ -1,0 +1,30 @@
+# RED pixel and structure rows (P6G-03 not-found, P6P-07 AI benchmark)
+
+Reconstructed 2026-12-07 from the values the Phase 6 gate recorded in
+`evidence/P6-Gate/design-report.md` (gate run on main at 3f886cade, pre-fix baseline).
+The unit RED run log was not saved; these are the same numbers the gate run measured:
+
+| AI benchmark | en | /en/tools/ai-benchmark | 375 | light | 0.376185 | 6769 | 375x17463 and 375x14506 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | en | /en/tools/ai-benchmark | 375 | dark | 0.331676 | 7410 | 375x17463 and 375x14506 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | en | /en/tools/ai-benchmark | 768 | light | 0.296089 | 9637 | 768x15819 and 768x13991 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | en | /en/tools/ai-benchmark | 768 | dark | 0.255857 | 10277 | 768x15819 and 768x13991 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | en | /en/tools/ai-benchmark | 1280 | light | 0.252299 | 12955 | 1280x15447 and 1280x13734 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | en | /en/tools/ai-benchmark | 1280 | dark | 0.224453 | 13412 | 1280x15447 and 1280x13734 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | id | /id/tools/ai-benchmark | 375 | light | 0.386834 | 6700 | 375x17907 and 375x14580 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | id | /id/tools/ai-benchmark | 375 | dark | 0.345121 | 7271 | 375x17907 and 375x14580 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | id | /id/tools/ai-benchmark | 768 | light | 0.306010 | 10395 | 768x15999 and 768x13994 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | id | /id/tools/ai-benchmark | 768 | dark | 0.266512 | 11015 | 768x15999 and 768x13994 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | id | /id/tools/ai-benchmark | 1280 | light | 0.261230 | 13264 | 1280x15607 and 1280x13734 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| AI benchmark | id | /id/tools/ai-benchmark | 1280 | dark | 0.233938 | 13745 | 1280x15607 and 1280x13734 | headings differ (old 19 entries, new 18); focus differ (old 80 entries, new 80) | listed: P6P-07 (and P6P-06) |
+| not found | en | /en/learn/courses/not-a-real-parity-page | 375 | light | 0.063100 | 45 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 14 entries, new 15) | not listed before this gate; added P6G-03 |
+| not found | en | /en/learn/courses/not-a-real-parity-page | 375 | dark | 0.053063 | 45 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 14 entries, new 15) | not listed before this gate; added P6G-03 |
+| not found | en | /en/learn/courses/not-a-real-parity-page | 768 | light | 0.043430 | 292 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 40 entries, new 19) | not listed before this gate; added P6G-03 |
+| not found | en | /en/learn/courses/not-a-real-parity-page | 768 | dark | 0.039433 | 286 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 40 entries, new 19) | not listed before this gate; added P6G-03 |
+| not found | en | /en/learn/courses/not-a-real-parity-page | 1280 | light | 0.028506 | 287 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 40 entries, new 19) | not listed before this gate; added P6G-03 |
+| not found | en | /en/learn/courses/not-a-real-parity-page | 1280 | dark | 0.026498 | 285 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 40 entries, new 19) | not listed before this gate; added P6G-03 |
+| not found | id | /id/learn/courses/not-a-real-parity-page | 375 | light | 0.082533 | 62 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 14 entries, new 15) | listed: P6P-03 |
+| not found | id | /id/learn/courses/not-a-real-parity-page | 375 | dark | 0.072287 | 64 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 14 entries, new 15) | listed: P6P-03 |
+| not found | id | /id/learn/courses/not-a-real-parity-page | 768 | light | 0.037354 | 112 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 22 entries, new 20) | not listed before this gate; added P6G-03 |
+| not found | id | /id/learn/courses/not-a-real-parity-page | 768 | dark | 0.032898 | 112 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 22 entries, new 20) | not listed before this gate; added P6G-03 |
+| not found | id | /id/learn/courses/not-a-real-parity-page | 1280 | light | 0.024761 | 116 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 22 entries, new 20) | not listed before this gate; added P6G-03 |
+| not found | id | /id/learn/courses/not-a-real-parity-page | 1280 | dark | 0.022504 | 112 | same | landmarks differ (old 7 entries, new 8); headings differ (old 5 entries, new 5); focus differ (old 22 entries, new 20) | not listed before this gate; added P6G-03 |

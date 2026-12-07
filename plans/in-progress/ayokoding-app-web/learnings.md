@@ -528,3 +528,92 @@ self-match, foreign-content reds, shed-vs-failure ambiguity).
 - Witnesses are chosen by rule and sorted, so a Given and its When resolve the same page on every run: a lesson with a
   heading, a fenced code block, and a neighbour on each side in the app's own order; the first course card and first path
   card in page order; and a published learning lesson for the progress scenario.
+
+## Triage (2026-12-07, Phase 9)
+
+Every entry appended for Phases 3 to 8 is routed below to exactly one durable owner or discarded with a
+reason; terminal states are recorded. Phase 8 / round-2 entries are triaged with the batch-3 unit that follows.
+No entry proposes a governance, skill, or shared-doc edit except where named; execution-instance
+observations are retained as execution evidence in this archived record (precedent: the 2026-10-30 triage).
+
+- 2026-11-28 "A fixture default hides gaps": routed to tech-docs/006 (the parity program's gap table;
+  G1 names the fixture default; P3-Corpus delivered the real-corpus proof). Already embodied; no doc
+  edit. Terminal: routed/filed.
+- P3-E2E behaviour-coverage +1: execution record of a move; no owner. Terminal: retained as evidence.
+- P3-E2E real-corpus drafts / fixture literals / WebKit skip-link (host behaviour, owner-decides) /
+  browser install / port-collision retry / freePort race / webkit root cause (fixed, host behaviour) /
+  arm64 fusion (toolchain fact, no rule) / server-port product change (not part of any unit): all
+  execution-instance observations. The WebKit skip-link owner decision and the freePort race + server-port
+  product change stay open for the owner (recorded in their sections). Rest: retained as evidence.
+  Terminal: retained, with the three named owner items open.
+- P3-Corpus entries (canned-witness, goldmark priority, guard pattern, hippo class, stale specs,
+  witness 404, legacy witnesses, details line-start, forbidigo boundary, Gherkin split, product gaps for
+  P4-Render, later-unit gaps, venv sync, cli True path, coverage error branches): execution-instance
+  observations, each with its evidence path. The CLI `true`-from-PATH and the P4-Render/P4-Tree/P4-Search
+  gaps are owner decisions recorded in their sections. Rest: retained as evidence. Terminal: retained,
+  with the named owner items open.
+- P3-Corpus refactor/C4/RED entries (commit-msg wrap, format-staged hook, deviation notes, RED path
+  recording, binding-without-red, resolveSourceRoot, toolchain coverage rule, goldmark unsafe, bluemonday
+  policy, math tokenization, overview routing, gap-6 guard, lesson-template h1, unreachable branches,
+  bddgen regeneration, witness allowlist, relative-link rule, Heading.Text deprecation, nilaway slices,
+  stale-base affected, HIPPO exit-line authority): execution-instance observations. Durable rules already
+  live where named (coverage toolchain rule, bddgen regeneration rule, format-before-gates rule,
+  RED-path recording, exit-line authority). No new rule edits. Terminal: retained as evidence.
+- P3-Inventory entries (C24 scope, RED corrections, source-revision flag, old-app verification, expansion,
+  next-env revert, determinism, Body.Close, redirect guard, coverage, fixture-config selection, plan C4
+  deviations, gap report, REFACTOR history): execution-instance observations with evidence paths.
+  Terminal: retained as evidence.
+- P4-Tree + follow-ups (canonical paths, Node alias, dot segments, 500 contract, catch-all removal,
+  Serena failure, not-done items, search/catalog gap, locale-switch tag, YouTube tag, lesson route,
+  progress guard, 114 frontmatter-less sources, youtube-nocookie deviation, sanitiser shortcode, CSP):
+  execution-instance observations. Owner decisions recorded in their sections (derived titles,
+  youtube-nocookie confirmation, tree-tag removal). Rest: retained as evidence. Terminal: retained,
+  with the named owner items open.
+- P4-Redirects HTTP-06a + P4-Search entries (recipe oracle check, canned index removal, expectation
+  changes, result-list scoping, leaked canned index, memory unevaluated, HTTP-12 typo, both-apps run,
+  old-app fe-steps flake, next-env revert): execution-instance observations with evidence paths. The
+  old-app fe-steps timing flake is owned under the old-app-unchanged gate, not patched here.
+  Terminal: retained as evidence.
+- P5-Surfaces/Discovery/Cache/Gate + 2026-12-01 P6-Content + 2026-12-04 close-out + P7-Crawl/P7-FE
+  entries: execution-instance observations with evidence paths. Durable rules already live where named
+  (fixture-scenarios reconciliation, 007 permanent fixture config, inventory flag correction, ETag
+  generation rule, typecheck-e2e-homes C4 addition from the "Missed typecheck" entry — the batch-3
+  proof runs typecheck+lint of all three e2e homes because of it). No new rule edits. Terminal:
+  retained as evidence.
+- P8 / round-2 batch-3 entries (below): execution-instance observations of this unit's proof. The
+  crawl-timeout sibling-convention and the stale-test/spec-update rules are already applied in the
+  committed code; no separate rule edit. The B-1 owner naming question stays open (recorded in
+  delivery.md). Terminal: retained as evidence, B-1 open.
+- No-generalizable-learnings disposition: not used — the entries above route to owners or stand as
+  evidence; nothing was invented.
+
+## 2026-12-07 — P8 tester round 2, batch 3 (AYB-117 to AYB-123)
+
+- Stale tests, not stale code. Two unit tests failed on the fixed code because they encoded the pre-fix behavior the
+  new Gherkin intentionally changes (the `/id` catalog link in `TestOrphanWebCourseResolves`, the 7-landmark pin in
+  `TestCalculatorLandmarks`). The fix updates the test to the specified behavior and strengthens it (the catalog must
+  not link the missing landing), never loosens it.
+- Missing glue registration. The new AYB-119 `@real-corpus` scenario needs `Given no fixture is selected`, whose step
+  def exists but was never registered in `TestBrowserProgressPathLanding`'s initializer (the sibling suites register
+  it). One-line wiring; the step def already existed.
+- Fix-implied gaps surface in sibling suites. The AYB-122 prompt line broke a be-e2e http spec asserting the old
+  empty-search marker, and the new AYB-118 scenarios needed three be-e2e step defs that only existed in Go glue. Run
+  every suite the fix can touch (the proof table's 11 steps exist for this), not just the suite the fix was built in.
+- Slow-box timeouts are environmental, not verdicts. The real-corpus godog suites need more than `go test`'s 10-minute
+  default on a 4 CPU / 7 GiB devbox (TestContract alone takes 10m40s there) while passing inside the default on CI
+  hardware. The local proof runs them with `go test -timeout 50m`; repo targets and CI defaults are unchanged.
+- One browser at a time on a small box. Three parallel Playwright browsers OOM-kill each other here (102
+  browser-closed failures); serial per-browser runs pass on all three (chromium 276, firefox 275, webkit 276).
+  Firefox and webkit were installed on the devbox for the run; only chromium ships with the checkout.
+- A shed job orphans its servers. A HIPPO memory-pressure shed (exit 124/125) can leave the spawned app and Next.js
+  dev servers listening, so the retry fails with "port already in use". Reap the orphaned listeners before retrying;
+  never touch another session's live scratch.
+- The sitemap crawl needs the same hang bound as its sibling. The previous-site crawl step carries
+  `$test.setTimeout(60s)` with a measured basis; the sitemap crawl step (1352 URLs at concurrency 8) had only the
+  15 s project default and timed out on the slow box. Same 60 s bound, same documented convention.
+- A dead executor's branch is still verifiable. The fix branch sat uncommitted for ~19 hours after its session died;
+  the takeover re-ran the whole proof, found three fix-implied gaps at their root causes, and committed in two
+  commits (code, then proof records). The parity unmasked report was lost to an output-dir overwrite; the masked run
+  had already passed, and a re-run on the idle box restored it.
+- Corrupt nothing shared while proving. The parity dev server auto-touched `apps/ayokoding-www/next-env.d.ts`; it
+  was reverted, never committed. Sanitizing rule: replace worktree and home paths with placeholders in committed logs.

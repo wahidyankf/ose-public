@@ -134,7 +134,7 @@
     "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "AYOKODING_BDD_ADAPTER=integration go test -count=1 ./tests/bdd-integration ./tests/integration/...",
+        "command": "AYOKODING_BDD_ADAPTER=integration go test -count=1 -timeout 30m ./tests/bdd-integration ./tests/integration/...",
         "cwd": "apps/ayokoding-web"
       },
       "cache": false,

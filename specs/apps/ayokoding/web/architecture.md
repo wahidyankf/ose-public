@@ -90,7 +90,7 @@ flowchart LR
 
 ## Design location
 
-The [rewrite plan](../../../../plans/in-progress/ayokoding-app-web/README.md) carries the
+The [rewrite plan](../../../../plans/done/2026-12-07__ayokoding-app-web/README.md) carries the
 accepted Go components, interfaces, dependency choices, diagrams, local commands, and recovery
 steps. The [behaviors](./behaviours/README.md) in this corpus are the accepted outcomes that
 implementation proves through godog, Vitest, and Playwright adapters.

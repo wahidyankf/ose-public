@@ -146,7 +146,7 @@ open until the user decides. See [tech-docs/006](./tech-docs/006-execution-model
 
 ## Go Rewrite Prerequisite
 
-The [AyoKoding Go and htmx rewrite](../ayokoding-app-web/README.md) must complete before the remaining work in this plan resumes. Keep its current worktree checkpoint and completed evidence intact. This plan retains ownership of course authoring and its mapping; do not inspect or consume unmerged work from the Go rewrite worktree. After the Go rewrite, follow the live DAG: this plan may run alongside other AyoKoding plans that are not its declared predecessors, and it reconciles all shared content against merged `main` at each delivery boundary.
+The [AyoKoding Go and htmx rewrite](../../done/2026-12-07__ayokoding-app-web/README.md) completed 2026-12-07, so the remaining work in this plan resumes unblocked. This plan retains ownership of course authoring and its mapping. After the Go rewrite, follow the live DAG: this plan may run alongside other AyoKoding plans that are not its declared predecessors, and it reconciles all shared content against merged `main` at each delivery boundary.
 
 ## Navigation
 

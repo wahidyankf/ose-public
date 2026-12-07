@@ -53,7 +53,7 @@ HTTP home (`ayokoding-web-be-e2e`) in `P5-Surfaces`, as request-level tests.
   and always starts its own server.
 - `retries: 0`, `trace: "retain-on-failure"`, one worker, no `test.skip`.
 - Timeouts: the test timeout is 15 s and the server-start timeout is 10 s. The measured basis is in
-  [server-start-measure.txt](../../plans/in-progress/ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
+  [server-start-measure.txt](../../plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
 - The browsers must be installed on the host (`npx playwright install`). The repository's CI action runs the same command.
 
 ## Layout

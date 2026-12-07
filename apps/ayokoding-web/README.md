@@ -58,6 +58,8 @@ rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exe
 - `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.
 - `assets/js` — browser progress, copy, last-updated, shell, swap-focus, and search-dialog scripts, each unit-tested under Vitest (`test:unit:browser`).
 
-## Corpus wording debt
+## Operations notes
 
-Four canonical step texts still name the pre-Go stack (`Next.js build artifact`, `LiveView event`, `Phoenix server`, `TypeScript and Elixir`). P1H binds them to Go+htmx equivalents; the landing unit rewords the corpus per tech-docs/005. No production progress record ever leaves the browser.
+- Error page: the unavailable-catalog fixture answers the generic 500 retry page (`server.go`); only the catalog route reaches it.
+- Benchmark sections (tiers, methodology, score basis) render from `internal/tools/benchmark`.
+- Parity page classes: fe `tests/e2e/support/design-parity.ts` (`PAGE_CLASSES`), sampled per `DESIGN_PARITY_MODE`.

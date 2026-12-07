@@ -28,8 +28,17 @@ class whose rule matches an inventory URL owns it. A class with no URL in a loca
 | not found                   |              0 |
 | locale menu open            |              0 |
 | mobile sheet open           |              0 |
+| search dialog open          |              0 |
+| search dialog results       |              0 |
+| search dialog empty         |              0 |
+| error page                  |              0 |
 
 Unassigned inventory URLs (excluding non-page documents): 0
+
+State classes (`locale menu open`, `mobile sheet open`, the three search dialog states) and the
+`error page` carry no inventory URLs: they open a state on a fixed route. The error page runs only
+in the error mode; every other class runs only outside it (`sampledInMode`). Added 2026-12-07 for the
+P6-Fix-Misc RED box; the classes already ran in the harness before this listing.
 
 ## Samples
 
@@ -69,3 +78,11 @@ Unassigned inventory URLs (excluding non-page documents): 0
 | locale menu open            | id     | /id                                                            |
 | mobile sheet open           | en     | /en                                                            |
 | mobile sheet open           | id     | /id                                                            |
+| search dialog open          | en     | /en                                                            |
+| search dialog open          | id     | /id                                                            |
+| search dialog results       | en     | /en                                                            |
+| search dialog results       | id     | /id                                                            |
+| search dialog empty         | en     | /en                                                            |
+| search dialog empty         | id     | /id                                                            |
+| error page                  | en     | /en/learn/courses                                              |
+| error page                  | id     | /id/learn/courses                                              |

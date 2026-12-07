@@ -188,3 +188,24 @@ test("CI installs, and the registry declares, every lint gate binary before the 
     assert.match(config, new RegExp(`- id: ${binary}\\n\\s+type: check`), `repo-config.yml declares no ${binary} gate`);
   }
 });
+
+// The format gate has no standalone check per binary: scripts/format-staged invokes ruff and
+// tofu directly, and a missing binary fails rather than skips. So setup-lint-tools has to
+// install those format binaries too, and each has to stay declared under `toolchains`.
+test("CI installs every setup-lint-tools-owned format binary before the pull-request surface", () => {
+  const action = readFileSync(".github/actions/setup-lint-tools/action.yml", "utf8");
+  const config = readFileSync("repo-config.yml", "utf8");
+
+  for (const binary of ["ruff", "tofu"]) {
+    assert.match(
+      action,
+      new RegExp(`install -m 0755 \\S+ "\\$bin/${binary}"`),
+      `setup-lint-tools never installs ${binary}`,
+    );
+    assert.match(
+      config,
+      new RegExp(`- \\{ id: ${binary}, executable: ${binary}, probe: \\[--version\\], required: true \\}`),
+      `repo-config.yml toolchains does not declare ${binary}`,
+    );
+  }
+});

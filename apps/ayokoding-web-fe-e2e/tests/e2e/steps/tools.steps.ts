@@ -1202,6 +1202,8 @@ Then("the {string} control is at least 44 pixels tall", async ({ page }, control
   const selectors: Record<string, string> = {
     "segmented radio": ".calc-segment-option",
     "baseline source option": ".calc-segment-option",
+    "tab trigger": "a.calc-tab",
+    "geo-filter select": "[data-geo-filters] select",
   };
   const selector = selectors[control] ?? "";
   expect(selector, "a selector is named for " + control).not.toBe("");

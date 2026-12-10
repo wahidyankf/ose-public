@@ -4992,7 +4992,6 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
 .calc-tabs ul {
   display: flex;
   box-sizing: border-box;
-  height: 2.25rem;
   padding: 3px;
   margin: 0;
   list-style: none;
@@ -5005,9 +5004,10 @@ form:has(> .calc-baseline-section) ~ .calc-minrole {
 }
 
 /* The old tab: 14 px medium text at 60 % of the foreground; the selected tab is the primary fill with the primary text (DWT-006). */
+/* Each tab trigger is at least 44 px tall, the touch target the old tabs met, so the tab strip sizes to its triggers. */
 .calc-tab {
   display: flex;
-  height: 100%;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: 0.75rem;
@@ -5154,6 +5154,7 @@ form[data-input-form] .calc-filter-group[data-geo-filters] > label > select {
   flex: 1 1 auto;
   min-width: 0;
   height: 2.75rem;
+  min-height: 44px;
 }
 
 @media (min-width: 640px) {

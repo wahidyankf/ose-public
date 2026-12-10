@@ -44,6 +44,8 @@ var calculatorSelectFor = map[string]string{"Adults": "adults", "Country": "coun
 var touchTargetSelectors = map[string]string{
 	"segmented radio":        ".calc-segment-option",
 	"baseline source option": ".calc-segment-option",
+	"tab trigger":            ".calc-tab",
+	"geo-filter select":      "[data-geo-filters] > label > select",
 }
 
 // StepBenchmarkURLCarries opens the benchmark page with the query the scenario names.

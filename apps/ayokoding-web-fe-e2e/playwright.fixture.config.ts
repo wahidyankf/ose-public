@@ -10,7 +10,8 @@ import { defineBddConfig } from "playwright-bdd";
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/web/behaviours");
 
-// The nine HTTP-only feature files (008) belong to the be home, even when one carries @fixture.
+// The nine HTTP-only feature files (008) belong to the be home, even when one carries @fixture. The operations readiness
+// file belongs to the Go suite, which is the only binding of its steps.
 const httpOnlyFeatures = [
   "content/content-tree-routes.feature",
   "content/content-rendering-http.feature",
@@ -21,6 +22,7 @@ const httpOnlyFeatures = [
   "discovery/discovery-documents.feature",
   "discovery/http-caching.feature",
   "local-development/local-development-http.feature",
+  "operations/operational-readiness.feature",
 ].map((file) => `!${path.join(behaviours, file)}`);
 
 // Bddgen generates the fixture scenarios below the project root, with the same steps as the real-corpus config.

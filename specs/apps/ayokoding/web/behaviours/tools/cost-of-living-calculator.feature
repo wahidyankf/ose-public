@@ -257,3 +257,5 @@ Feature: Cost-of-living and savings calculation
       | Cost     | 375   | segmented radio        |
       | Min-role | 320   | baseline source option |
       | Min-role | 375   | baseline source option |
+      | Cost     | 375   | tab trigger            |
+      | Cost     | 375   | geo-filter select      |

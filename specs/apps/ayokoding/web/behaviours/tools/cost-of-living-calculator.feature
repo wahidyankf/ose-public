@@ -209,3 +209,51 @@ Feature: Cost-of-living and savings calculation
     When the reader views the calculator filters at "768" pixels wide
     Then the region clear control is a small underlined text button with no box
     And the region, country, and city fields share one row
+
+  Scenario: The cost table shows the Country column immediately left of the City column
+    Given a reader has chosen a region, a household, a school type, and an area on the cost table
+    Then the results table shows the Country column immediately left of the City column
+
+  Scenario: The savings table shows the Country column immediately left of the City column
+    Given a reader opens the cost-of-living calculator on the "Savings" tab with results
+    Then the results table shows the Country column immediately left of the City column
+
+  Scenario: Every money cell of the cost table shows its local currency amount and its USD equivalent
+    Given a reader has chosen a region, a household, a school type, and an area on the cost table
+    Then every money cell of the results table shows its local currency amount and its USD equivalent
+
+  Scenario: Every money cell of the savings table shows its local currency amount and its USD equivalent
+    Given a reader opens the cost-of-living calculator on the "Savings" tab with results
+    Then every money cell of the results table shows its local currency amount and its USD equivalent
+
+  Scenario: The minimum-role table never lists the local currency before the display currency
+    Given a reader opens the cost-of-living calculator on the "Min-role" tab with results
+    Then no money cell of the minimum-role table shows its local currency before its display currency
+
+  Scenario: Each calculator tab is described by its own description element
+    Given a reader opens the cost-of-living calculator
+    Then each calculator tab is described by its own description element
+
+  Scenario Outline: An invalid deep-link value returns its control to the default
+    Given a deep link to the cost-of-living calculator with the query "<query>"
+    Then the "<control>" control shows its default "<default>"
+
+    Examples:
+      | query             | control | default       |
+      | adults=4          | Adults  | 1             |
+      | country=Indonesia | Country | All countries |
+      | city=atlantis     | City    | All cities    |
+
+  Scenario: The city detail back link keeps the explicit geography scope and drops the city
+    Given a reader is on the single-city detail with the query "region=asean&country=sg&city=singapore"
+    Then the back link to all cities keeps "region=asean&country=sg" and drops the city
+
+  Scenario Outline: Each calculator control is at least 44 pixels tall
+    Given a reader views the "<tab>" tab of the cost-of-living calculator at "<width>" pixels wide
+    Then the "<control>" control is at least 44 pixels tall
+
+    Examples:
+      | tab      | width | control                |
+      | Cost     | 375   | segmented radio        |
+      | Min-role | 320   | baseline source option |
+      | Min-role | 375   | baseline source option |

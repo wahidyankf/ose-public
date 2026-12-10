@@ -108,4 +108,5 @@ func registerProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^the reader opens the Indonesian Learn home$`, world.StepReaderOpensIndonesianLearnHome)
 	ctx.Then(`^the Continue card names the English-only course$`, world.StepContinueCardNamesEnglishOnlyCourse)
 	ctx.Then(`^the card's primary control links to the English-only course's next unfinished page$`, world.StepContinueCardLinksEnglishOnlyNextPage)
+	ctx.Then(`^each course row with no completed lesson reads "Not started"$`, world.StepEachCourseRowWithNoCompletedLessonReadsNotStarted)
 }

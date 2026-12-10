@@ -206,6 +206,8 @@ Feature: Bilingual accessible shell
       | catalog     | en     | Courses \| AyoKoding                     |
       | catalog     | id     | Kursus \| AyoKoding                      |
       | paths       | en     | Paths \| AyoKoding                       |
+      | path landing | en     | Backend \| AyoKoding                     |
+      | course landing | en    | Go Basics \| AyoKoding                  |
       | search      | en     | Search \| AyoKoding                      |
       | search      | id     | Cari \| AyoKoding                        |
       | not found   | en     | Not Found \| AyoKoding                   |
@@ -223,3 +225,13 @@ Feature: Bilingual accessible shell
     Given a reader opens the "en" home page at "1280" pixels wide
     When the reader hovers over a primary navigation link that is not the current page
     Then that link changes its text colour and has no underline
+
+  Scenario Outline: The phone navigation sheet labels its primary links in the page's language
+    Given a reader is on the "<locale>" course page at "375" pixels wide
+    When the reader opens the navigation sheet
+    Then the navigation sheet labels its primary links "<learn>" and "<tools>"
+
+    Examples:
+      | locale | learn   | tools |
+      | en     | Learn   | Tools |
+      | id     | Belajar | Alat  |

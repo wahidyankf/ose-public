@@ -45,6 +45,8 @@ Feature: AI model benchmark comparison
     And it states that a tie goes to the highest tied tier
     And it states that a tier needs at least half of the model's tiered benchmarks to agree
     And it states that no average or composite score is computed
+    And it states that a model below half has no consensus tier
+    And it states that inside a tier, models are ordered by how many benchmarks agree, then by how many benchmarks rated the model
 
   # Behaviour: AYB-024
   # The methodology names the five score basis options (the consensus tiers and the four benchmarks), as the old copy does.
@@ -177,3 +179,19 @@ Feature: AI model benchmark comparison
     When the reader opens the AI benchmark page without filters
     Then each tier heading shows a colour dot before its tier name
     And each limited-access chip has a dashed border
+
+  Scenario: Each rated model's consensus bar is as long as its agreeing share of its benchmarks
+    Given the full benchmark roster is loaded
+    When the reader opens the AI benchmark page without filters
+    Then each rated model's consensus bar is as long as its agreeing count out of the four benchmarks
+
+  Scenario Outline: Resetting one control removes only its own parameter from the URL
+    Given the benchmark URL carries "<query>"
+    When the reader resets the "<control>" control to its default
+    Then the URL no longer carries the "<parameter>" parameter
+    And the URL still carries "<kept>"
+
+    Examples:
+      | query                               | control     | parameter | kept                     |
+      | tier=ultra&benchmark=terminal-bench | tier filter | tier      | benchmark=terminal-bench |
+      | tier=ultra&benchmark=terminal-bench | score basis | benchmark | tier=ultra               |

@@ -92,4 +92,5 @@ func registerShellKeyboardSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^a reader opens the "([^"]*)" home page at "(\d+)" pixels wide$`, world.StepReaderOpensLocaleHomeAtWidth)
 	ctx.Then(`^the search button's accessible name is "([^"]*)"$`, world.StepSearchButtonAccessibleName)
 	ctx.Then(`^the language control's accessible name is "([^"]*)"$`, world.StepLanguageControlAccessibleName)
+	ctx.Then(`^the navigation sheet labels its primary links "([^"]*)" and "([^"]*)"$`, world.StepNavigationSheetLabelsPrimaryLinks)
 }

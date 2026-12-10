@@ -1053,3 +1053,163 @@ Then("no reset control is shown beside the area choice", async ({ page }) => {
 Then("no school-type option is shown as selected", async ({ page }) => {
   await expect(page.locator(schoolTypeGroup).locator("input:checked")).toHaveCount(0);
 });
+
+// AI benchmark: each rated bar follows its agreeing count out of the four benchmarks; the methodology sentences; and a control's reset.
+Then(
+  "each rated model's consensus bar is as long as its agreeing count out of the four benchmarks",
+  async ({ page }) => {
+    await page.setContent(bodyOf(page));
+    const rows = page.locator("li[data-model][data-tier]");
+    const count = await rows.count();
+    expect(count, "the benchmark page renders rated model rows").toBeGreaterThan(0);
+    let checked = 0;
+    for (let index = 0; index < count; index++) {
+      const row = rows.nth(index);
+      const score = row.locator(".bench-score");
+      if ((await score.count()) === 0) continue;
+      const match = /(\d+) of (\d+) benchmarks/.exec((await score.textContent()) ?? "");
+      expect(match, "the rated row states its consensus count").not.toBeNull();
+      const style = (await row.locator(".bench-bar-fill").getAttribute("style")) ?? "";
+      const width = Number(/width:\s*([0-9.]+)%/.exec(style)?.[1]);
+      expect(width).toBeCloseTo((Number(match?.[1]) / 4) * 100, 1);
+      checked++;
+    }
+    expect(checked, "at least one rated bar is checked").toBeGreaterThan(0);
+  },
+);
+
+Then("it states that a model below half has no consensus tier", async ({ page }) => {
+  expect(bodyOf(page)).toContain("a model below half has no consensus tier");
+});
+
+Then(
+  "it states that inside a tier, models are ordered by how many benchmarks agree, then by how many benchmarks rated the model",
+  async ({ page }) => {
+    expect(bodyOf(page)).toContain(
+      "Inside a tier, models are ordered by how many benchmarks agree, then by how many benchmarks rated the model.",
+    );
+  },
+);
+
+Given("the benchmark URL carries {string}", async ({ page }, query: string) => {
+  await gotoPage(page, "/en/tools/ai-benchmark?" + query);
+});
+
+When("the reader resets the {string} control to its default", async ({ page }, control: string) => {
+  const name = control === "tier filter" ? "tier" : "benchmark";
+  await page.locator('select[name="' + name + '"]').selectOption({ index: 0 });
+});
+
+Then("the URL no longer carries the {string} parameter", async ({ page }, parameter: string) => {
+  await expect.poll(() => new URL(page.url()).searchParams.has(parameter)).toBe(false);
+});
+
+Then("the URL still carries {string}", async ({ page }, pair: string) => {
+  const [key = "", value] = pair.split("=");
+  expect(new URL(page.url()).searchParams.get(key)).toBe(value);
+});
+
+// Cost-of-living calculator: column order, money cells, tab descriptions, deep links, back link, and touch targets.
+Then("the results table shows the Country column immediately left of the City column", async ({ page }) => {
+  const table = page.locator("table.calc-table").first();
+  await expect(table).toBeAttached();
+  const headers = (await table.locator("thead th").allTextContents()).map((header) => header.trim());
+  expect(headers, "the cost table lists its columns").toContain("Country");
+  expect(headers[headers.indexOf("Country") + 1], "the column after Country").toBe("City");
+});
+
+Then(
+  "every money cell of the results table shows its local currency amount and its USD equivalent",
+  async ({ page }) => {
+    await expect(page.locator("table.calc-table td.calc-num").first()).toBeAttached();
+    const cells = (await page.locator("table.calc-table td.calc-num").allTextContents())
+      .map((cell) => cell.trim())
+      .filter((cell) => cell !== "—");
+    expect(cells.length, "the results table renders money cells with amounts").toBeGreaterThan(0);
+    for (const cell of cells) {
+      expect(cell).toContain("$");
+      expect(cell).toMatch(/[A-Z]{3}/);
+    }
+  },
+);
+
+Then(
+  "no money cell of the minimum-role table shows its local currency before its display currency",
+  async ({ page }) => {
+    const shapes = await page.locator("td:has(.calc-money-local)").evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        localFirst: node.firstElementChild?.classList.contains("calc-money-local") ?? false,
+        hasDisplay: node.querySelector(":scope > span:not(.calc-money-local)") !== null,
+      })),
+    );
+    expect(shapes.length, "the minimum-role table renders local money cells").toBeGreaterThan(0);
+    const paired = shapes.filter((shape) => shape.hasDisplay);
+    expect(paired.length, "a money cell pairs a display amount with its local amount").toBeGreaterThan(0);
+    expect(paired.filter((shape) => shape.localFirst).length, "no paired money cell lists its local amount first").toBe(
+      0,
+    );
+  },
+);
+
+Then("each calculator tab is described by its own description element", async ({ page }) => {
+  const tabs = page.locator("a.calc-tab");
+  const count = await tabs.count();
+  expect(count, "the calculator renders three tab triggers").toBe(3);
+  for (let index = 0; index < count; index++) {
+    const describedBy = (await tabs.nth(index).getAttribute("aria-describedby")) ?? "";
+    await expect(page.locator('[id="' + describedBy + '"]')).toHaveCount(1);
+    await expect(page.locator('[id="' + describedBy + '"]')).toHaveClass(/calc-tab-desc/);
+  }
+});
+
+Given("a deep link to the cost-of-living calculator with the query {string}", async ({ page }, query: string) => {
+  await gotoPage(page, "/en/tools/cost-of-living-calculator?" + query);
+});
+
+Then("the {string} control shows its default {string}", async ({ page }, control: string, label: string) => {
+  const names: Record<string, string> = { Adults: "adults", Country: "country", City: "city" };
+  const name = names[control] ?? "";
+  expect(name, "a select is named for " + control).not.toBe("");
+  await expect(page.locator('select[name="' + name + '"] option:checked')).toHaveText(label);
+});
+
+Given("a reader is on the single-city detail with the query {string}", async ({ page }, query: string) => {
+  await gotoPage(page, "/en/tools/cost-of-living-calculator?" + query);
+});
+
+Then("the back link to all cities keeps {string} and drops the city", async ({ page }, scope: string) => {
+  const href = (await page.getByRole("link", { name: "Back to all cities" }).getAttribute("href")) ?? "";
+  const url = new URL(href, "http://localhost");
+  expect(url.searchParams.has("city")).toBe(false);
+  for (const [key, value] of new URLSearchParams(scope)) {
+    expect(url.searchParams.get(key)).toBe(value);
+  }
+});
+
+Given(
+  "a reader views the {string} tab of the cost-of-living calculator at {string} pixels wide",
+  async ({ page }, tab: string, width: string) => {
+    await page.setViewportSize({ width: Number(width), height: 900 });
+    await gotoPage(page, "/en/tools/cost-of-living-calculator");
+    await page
+      .getByRole("link", { name: tab === "Min-role" ? "Minimum role" : tab })
+      .first()
+      .click();
+  },
+);
+
+Then("the {string} control is at least 44 pixels tall", async ({ page }, control: string) => {
+  const selectors: Record<string, string> = {
+    "segmented radio": ".calc-segment-option",
+    "baseline source option": ".calc-segment-option",
+  };
+  const selector = selectors[control] ?? "";
+  expect(selector, "a selector is named for " + control).not.toBe("");
+  const targets = page.locator(selector).filter({ visible: true });
+  const count = await targets.count();
+  expect(count, "the page shows " + control).toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const box = await targets.nth(index).boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+});

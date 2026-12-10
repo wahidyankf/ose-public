@@ -615,10 +615,42 @@ harness:
           effort: effort
         effort-values: [none, minimal, low, medium, high, xhigh, max, ultra]
       tiers:
-        ultra: { model: muse-wonder-1.0, effort: high }
-        plan: { model: muse-spark-1.3, effort: xhigh }
-        execution: { model: muse-spark-1.3, effort: high }
-        fast: { model: muse-spark-1.3, effort: medium }
+        ultra:
+          model-resolve:
+            command:
+              - muse
+              - exec
+              - --list-models
+            pattern: muse-wonder-*
+            fallback: muse-wonder-1.0
+          effort: medium
+        plan:
+          model-resolve:
+            command:
+              - muse
+              - exec
+              - --list-models
+            pattern: muse-ember-*
+            fallback: muse-ember-1.1
+          effort: xhigh
+        execution:
+          model-resolve:
+            command:
+              - muse
+              - exec
+              - --list-models
+            pattern: muse-ember-*
+            fallback: muse-ember-1.1
+          effort: high
+        fast:
+          model-resolve:
+            command:
+              - muse
+              - exec
+              - --list-models
+            pattern: muse-ember-*
+            fallback: muse-ember-1.1
+          effort: medium
     # Pi pins no committed model. It has no native web tool, so `network` is unsupported and an agent that needs it is
     # not rendered for Pi.
     - id: pi

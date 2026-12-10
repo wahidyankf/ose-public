@@ -46,6 +46,7 @@ Feature: Production caching
     Then the response carries Cache-Control public, max-age=3600
 
   # Behaviour: DR-48 (Unit A). The one header case the be-e2e home covers.
+  # The pinned set: the six headers the old Vercel site served, including X-XSS-Protection.
   @fixture
   Scenario: Pages carry the edge security headers
     Given the app is running

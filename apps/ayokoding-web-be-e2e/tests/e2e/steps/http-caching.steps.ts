@@ -158,6 +158,7 @@ const securityHeaders: Array<[string, string]> = [
   ["strict-transport-security", "max-age=63072000"],
   ["x-content-type-options", "nosniff"],
   ["x-frame-options", "SAMEORIGIN"],
+  ["x-xss-protection", "1; mode=block"],
 ];
 
 Then("the response carries the DR-48 security headers", async ({ request }) => {

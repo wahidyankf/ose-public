@@ -88,3 +88,14 @@ Then("the navigation sheet offers the default and the wide widths", async ({ pag
   await expect(page.locator('#mobile-nav [data-width-preset="280"]')).toHaveCount(1);
   await expect(page.locator('#mobile-nav [data-width-preset="360"]')).toHaveCount(1);
 });
+
+// The phone navigation sheet labels its primary links in the page's language (AYB-068, AYW-034).
+Then(
+  "the navigation sheet labels its primary links {string} and {string}",
+  async ({ page }, learn: string, tools: string) => {
+    const lang = (await page.locator("html").getAttribute("lang")) ?? "";
+    const sheet = page.locator("#mobile-nav");
+    await expect(sheet.locator(`a[href="/${lang}/browse"]`)).toHaveText(learn);
+    await expect(sheet.locator(`a[href="/${lang}/tools"]`)).toHaveText(tools);
+  },
+);

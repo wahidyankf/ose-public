@@ -70,4 +70,12 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader opens the Indonesian path holding that course$`, world.StepReaderOpensIndonesianPathHoldingCourse)
 	ctx.Then(`^the syllabus row links to the course's English landing$`, world.StepSyllabusRowLinksEnglishLanding)
 	ctx.Then(`^the page shows the explanatory sentence$`, world.StepPageShowsExplanatorySentence)
+	ctx.Then(`^the page has exactly one prerequisites list$`, world.StepPageHasExactlyOnePrerequisitesList)
+	ctx.Then(`^the page has at most one "This course is part of" list$`, world.StepPageHasAtMostOneCoursePathsList)
+	ctx.Given(`^a published course declares no prerequisites$`, world.StepPublishedCourseDeclaresNoPrerequisites)
+	ctx.When(`^a learner opens the landing page of that course$`, world.StepLearnerOpensLandingOfThatCourse)
+	ctx.Then(`^the page has no prerequisites heading and no prerequisites list$`, world.StepPageHasNoPrerequisitesHeadingOrList)
+	ctx.Given(`^the real corpus has a career arc with published paths$`, world.StepRealCorpusHasCareerArcWithPaths)
+	ctx.When(`^a learner opens that arc's landing page$`, world.StepLearnerOpensPath)
+	ctx.Then(`^each role card of the arc shows its title, its size, and its progress$`, world.StepEachRoleCardShowsOwnFacts)
 }

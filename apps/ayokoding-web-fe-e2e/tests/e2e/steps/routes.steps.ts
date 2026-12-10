@@ -144,3 +144,15 @@ Then("the page lists its entries in the {string} locale", async ({ page }, local
   expect(bodyOf(page)).toContain(`/${locale}${known.entry()}`);
   expect(bodyOf(page)).not.toContain('href="//');
 });
+
+// The paths hub closes with its course library link, in the page's language (AYW-118, AYW-156), and the not-found page
+// links Go Home to the English home page (AYW-048).
+Then("the paths hub links to the course library with the label {string}", async ({ page }, label: string) => {
+  expect(statusOf(page)).toBe(200);
+  const lang = /<html lang="([a-z]+)"/.exec(bodyOf(page))?.[1] ?? "";
+  expect(bodyOf(page)).toContain(`<a class="paths-browse" href="/${lang}/browse">${label} →</a>`);
+});
+
+Then("the page offers a {string} link to the English home page", async ({ page }, label: string) => {
+  await expect(page.locator('a[href="/en"]', { hasText: label })).toHaveCount(1);
+});

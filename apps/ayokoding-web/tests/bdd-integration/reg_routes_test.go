@@ -34,4 +34,6 @@ func registerRoutesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a reader opens the "([^"]*)" page in the "([^"]*)" locale$`, world.StepReaderOpensPageInLocale)
 	ctx.Then(`^the page lists its entries in the "([^"]*)" locale$`, world.StepPageListsEntriesInLocale)
 	ctx.Then(`^the response shows a retry page with its heading, text, and Try again control$`, world.StepResponseIsRetryPage)
+	ctx.Then(`^the paths hub links to the course library with the label "([^"]*)"$`, world.StepPathsHubLinksToCourseLibrary)
+	ctx.Then(`^the page offers a "Go Home" link to the English home page$`, world.StepPageOffersGoHomeLinkToEnglishHome)
 }

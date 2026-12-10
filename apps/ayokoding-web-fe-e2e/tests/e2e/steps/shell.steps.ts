@@ -54,6 +54,8 @@ const titledPageRoutes: Record<string, string> = {
   "learn home": "/learn",
   catalog: "/learn/courses",
   paths: "/learn/paths",
+  "path landing": "/learn/paths/backend-id",
+  "course landing": "/learn/courses/go-basics",
   search: "/search",
   "not found": "/no-such-page",
 };

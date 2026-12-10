@@ -27,6 +27,7 @@ func registerPathProgressSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^the real corpus has a published learning lesson$`, world.StepRealCorpusHasPublishedLearningLesson)
 	ctx.When(`^the reader marks that lesson complete and reloads it$`, world.StepReaderMarksThatLessonCompleteReloadsIt)
 	ctx.Then(`^that lesson remains marked complete$`, world.StepThatLessonRemainsMarkedComplete)
+	ctx.Then(`^each course row with no completed lesson reads "Not started"$`, world.StepEachCourseRowWithNoCompletedLessonReadsNotStarted)
 }
 
 // registerContinueSteps binds the Continue card, the course start control, and the visit record steps (AYB-096 to AYB-100)

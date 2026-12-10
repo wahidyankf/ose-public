@@ -56,3 +56,17 @@ Feature: Canonical routes and learning navigation
   Scenario: The paths hub ends with its browse link and no separate learning navigation block
     When a reader opens the "paths hub" page in the "en" locale
     Then the page has no separate learning navigation block
+
+  Scenario Outline: The paths hub links to the course library in the page's language
+    When a reader opens the "paths hub" page in the "<locale>" locale
+    Then the paths hub links to the course library with the label "<label>"
+
+    Examples:
+      | locale | label                           |
+      | en     | Browse the full course library  |
+      | id     | Jelajahi seluruh pustaka kursus |
+
+  Scenario: A missing page shows Page Not Found with a Go Home link
+    When a learner opens "/en/no-such-page"
+    Then the page is the localized not-found page
+    And the page offers a "Go Home" link to the English home page

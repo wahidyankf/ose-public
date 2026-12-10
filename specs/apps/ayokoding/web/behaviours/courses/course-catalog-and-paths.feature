@@ -180,3 +180,20 @@ Feature: Course catalog and learning paths
       | 1280  | one line  |
       | 768   | two lines |
       | 375   | one line  |
+
+  Scenario: A course page shows its prerequisites list and its paths list at most once
+    Given a published course declares prerequisites
+    When a learner opens its course landing page
+    Then the page has exactly one prerequisites list
+    And the page has at most one "This course is part of" list
+
+  Scenario: A course that declares no prerequisites shows no prerequisites heading or list
+    Given a published course declares no prerequisites
+    When a learner opens the landing page of that course
+    Then the page has no prerequisites heading and no prerequisites list
+
+  @real-corpus
+  Scenario: An arc landing renders one full card per role
+    Given the real corpus has a career arc with published paths
+    When a learner opens that arc's landing page
+    Then each role card of the arc shows its title, its size, and its progress

@@ -431,3 +431,57 @@ Then("the page shows the explanatory sentence", async ({ page }) => {
   expect(statusOf(page)).toBe(404);
   expect(bodyOf(page)).toContain("<p>The page you are looking for does not exist or has been moved.</p>");
 });
+
+// Course prerequisites and paths at most once, and a course with no prerequisites (AYW-107, AYW-141). The witnesses are a
+// published course that declares prerequisites, and a published course that declares none.
+Given("a published course declares no prerequisites", async ({ page }) => {
+  stateFor(page).courseId = courseWhere(
+    (course) => course.prerequisites.length === 0,
+    "a course without prerequisites",
+  ).slug;
+});
+
+When("a learner opens the landing page of that course", async ({ page }) => {
+  await gotoPage(page, `/en/learn/courses/${stateFor(page).courseId ?? ""}`);
+});
+
+Then("the page has exactly one prerequisites list", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  await expect(page.locator("[data-prerequisites]")).toHaveCount(1);
+});
+
+Then('the page has at most one "This course is part of" list', async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  expect(await page.locator("nav.course-paths").count()).toBeLessThanOrEqual(1);
+});
+
+Then("the page has no prerequisites heading and no prerequisites list", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  await expect(page.locator("[data-prerequisites]")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Prerequisites", exact: true })).toHaveCount(0);
+});
+
+// A career arc of the paths hub, read from the hub's own markup: its role cards each carry a title, a size, and a progress.
+Given("the real corpus has a career arc with published paths", async ({ page }) => {
+  await gotoPage(page, "/en/learn/paths");
+  const arc = await page.locator('[data-category="careers"] [data-learn-arc]').first().getAttribute("data-learn-arc");
+  expect(arc, "the paths hub lists a career arc").toBeTruthy();
+  stateFor(page).pathId = `careers/${arc ?? ""}`;
+});
+
+When("a learner opens that arc's landing page", async ({ page }) => {
+  await gotoPage(page, `/en/learn/paths/${stateFor(page).pathId ?? ""}`);
+});
+
+Then("each role card of the arc shows its title, its size, and its progress", async ({ page }) => {
+  expect(statusOf(page)).toBe(200);
+  const cards = page.locator(".path-card");
+  const count = await cards.count();
+  expect(count, "the arc renders role cards").toBeGreaterThan(0);
+  for (let index = 0; index < count; index++) {
+    const card = cards.nth(index);
+    expect(((await card.locator(".path-card-title").textContent()) ?? "").trim()).not.toBe("");
+    expect(await card.locator(".path-card-meta").textContent()).toMatch(/core phase|course/);
+    expect(((await card.locator("[data-path-status]").textContent()) ?? "").trim()).not.toBe("");
+  }
+});

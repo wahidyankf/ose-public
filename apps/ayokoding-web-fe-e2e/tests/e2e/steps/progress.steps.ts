@@ -829,3 +829,14 @@ Then(
     await expect(section.locator("[data-course-icon]:visible")).toHaveCount(1);
   },
 );
+
+// A course row of a path landing reads one of the three statuses; a row with no completed lesson reads Not started.
+Then("each course row with no completed lesson reads {string}", async ({ page }, status: string) => {
+  const rows = page.locator("[data-course-status]");
+  const words = (await rows.allTextContents()).map((word) => word.trim());
+  expect(words.length, "the path landing lists its course rows").toBeGreaterThan(0);
+  for (const word of words) {
+    expect(["Not started", "In progress", "Done"]).toContain(word);
+    if (word !== "In progress" && word !== "Done") expect(word).toBe(status);
+  }
+});

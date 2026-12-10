@@ -100,6 +100,7 @@ Feature: Browser learning progress
     Then the start card counts the core courses the reader has finished
     And each phase counts the courses the reader has finished
     And each course row reads "In progress" or "Done" from its completed lessons
+    And each course row with no completed lesson reads "Not started"
 
   # Behaviour: AYB-064
   @real-corpus

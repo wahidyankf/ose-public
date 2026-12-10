@@ -2,14 +2,16 @@ import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
-// The browser boundary's one config. It binds every feature file under the corpus except the nine HTTP-only
-// files, which the HTTP home binds (008). The server starts with no fixture selected, so it serves the real corpus.
+// The browser boundary's one config. It binds every feature file under the corpus except the HTTP-only files: the nine
+// the HTTP home binds (008), and the operations readiness file, whose steps only the Go suite binds. The server starts
+// with no fixture selected, so it serves the real corpus.
 // The Go server owns port 3191 for the acceptance suite. The binary under test is built by `ayokoding-web-fe-e2e:test:e2e`
 // through its declared dependency on `ayokoding-web:build`, and Playwright always owns this server's lifecycle.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/web/behaviours");
 
-// The nine HTTP-only feature files (008). The browser home excludes them by negated globs.
+// The nine HTTP-only feature files (008), and the operations readiness file that only the Go suite binds. The browser
+// home excludes them by negated globs.
 const httpOnlyFeatures = [
   "content/content-tree-routes.feature",
   "content/content-rendering-http.feature",
@@ -20,6 +22,7 @@ const httpOnlyFeatures = [
   "discovery/discovery-documents.feature",
   "discovery/http-caching.feature",
   "local-development/local-development-http.feature",
+  "operations/operational-readiness.feature",
 ].map((file) => `!${path.join(behaviours, file)}`);
 
 // Bddgen generates the browser corpus specs below the project root. The ordinary specs in tests/e2e run under the

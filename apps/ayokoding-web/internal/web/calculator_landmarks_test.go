@@ -8,12 +8,12 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
-// landmarkPattern matches the elements the design-parity harness counts as landmarks (its readStructure selector):
-// the header, nav, main, aside, and footer tags, and the explicit landmark roles.
+// landmarkPattern is the landmark selector this test counts with: the header, nav, main, aside, and footer tags,
+// and the explicit landmark roles.
 var landmarkPattern = regexp.MustCompile(`<(header|nav|main|aside|footer)[\s>]|role="(banner|navigation|main|complementary|contentinfo|search|region)"`)
 
 // TestCalculatorLandmarks checks that each calculator tab adds no landmark beyond the layout's own plus the one
-// deliberate region. Each city card's header was a banner-like landmark to the harness, so the cards inflated the
+// deliberate region. Each city card's header was a banner-like landmark, so the cards inflated the
 // count by one per city (P6G-02). The old page also nests a second main inside the layout's main, which is invalid
 // HTML; the new page keeps one main, but adds the calculator tab list as a navigation landmark; the old tab list is
 // not one. AYB-121 (D74) adds the wide table's focusable labelled region, so the expected count is eight: the old

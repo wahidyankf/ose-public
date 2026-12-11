@@ -35,7 +35,7 @@ rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exe
 
 Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only. The `content/` tree is course data, and its example programs are not part of this app, so package patterns never walk it (`manifests/` and `docs/` hold no Go packages).
 
-`test:quick` runs lint, typecheck, Unit (99% floor), and the static behaviour gates. Integration and browser E2E never run inside quick. Runtime E2E proof lives in `ayokoding-web-be-e2e` (HTTP-only scenarios, request by request) and `ayokoding-web-fe-e2e` (browser scenarios, `<owner>:test:e2e`). `test:behaviour:coverage` checks the `e2e` adapter reference, which asserts only that the corpus keeps its shape for those owners; it runs no browser or server. `DESIGN_PARITY_MASK=accepted` masks the accepted shell and footer rectangles (D27) in both captures.
+`test:quick` runs lint, typecheck, Unit (99% floor), and the static behaviour gates. Integration and browser E2E never run inside quick. Runtime E2E proof lives in `ayokoding-web-be-e2e` (HTTP-only scenarios, request by request) and `ayokoding-web-fe-e2e` (browser scenarios, `<owner>:test:e2e`). `test:behaviour:coverage` checks the `e2e` adapter reference, which asserts only that the corpus keeps its shape for those owners; it runs no browser or server.
 
 ## Parity tools
 
@@ -64,4 +64,3 @@ Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only.
 
 - Error page: the unavailable-catalog fixture answers the generic 500 retry page (`server.go`); only the catalog route reaches it.
 - Benchmark sections (tiers, methodology, score basis) render from `internal/tools/benchmark`.
-- Parity page classes: fe `tests/e2e/support/design-parity.ts` (`PAGE_CLASSES`), sampled per `DESIGN_PARITY_MODE`.

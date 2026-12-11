@@ -178,7 +178,7 @@ func (w *World) StepSearchButtonAccessibleName(name string) error {
 }
 
 // StepLanguageControlAccessibleName checks the language trigger carries the accessible name the earlier TypeScript site gives it, in both
-// locales: the English "Switch language" (AYB-101, parity with the earlier TypeScript site and the design-parity harness).
+// locales: the English "Switch language" (AYB-101, parity with the earlier TypeScript site).
 func (w *World) StepLanguageControlAccessibleName(name string) error {
 	tag := localeTriggerTag.FindString(w.body)
 	if tag == "" {

@@ -84,8 +84,8 @@ func TestSearchOpenerHasAnAccessibleName(t *testing.T) {
 }
 
 // TestLanguageControlNamesAreTheOldEnglishNameInBothLocales proves the language trigger and its menu keep the English name
-// "Switch language" in Indonesian too, as the earlier TypeScript site names them (AYB-101). The design-parity harness finds the control by
-// that name, so a localized name would drop the open-menu row out of the comparison (P8T-14 changed this to "Ganti bahasa").
+// "Switch language" in Indonesian too, as the earlier TypeScript site names them (AYB-101). The control is found by that name,
+// so a localized name would drop the open-menu row out of the browser checks (P8T-14 changed this to "Ganti bahasa").
 func TestLanguageControlNamesAreTheOldEnglishNameInBothLocales(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Switch language", "id": "Switch language"} {

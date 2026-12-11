@@ -502,7 +502,7 @@ When("the reader clears the region filter", async ({ page }) => {
 });
 
 // The region clear control is a small underlined text button, and the geography fields keep one row at tablet width
-// (AYB-102, design-parity row calculator filters at 768 px). The browser measures the box and the row.
+// (AYB-102, the calculator filters at 768 px). The browser measures the box and the row.
 Given("a reader has selected a region and a country", async ({ page }) => {
   await gotoPage(page, calcRegionCountryURL);
   expect(statusOf(page)).toBe(200);

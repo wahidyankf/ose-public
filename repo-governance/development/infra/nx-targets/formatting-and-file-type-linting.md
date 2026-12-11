@@ -60,3 +60,5 @@ AyoKoding course content under `apps/ayokoding-web/content/`, so `csharpier`, `p
 These are **not** Nx targets. Targets such as `shell:lint`, `dockerfiles:lint`, and `actions:lint`
 **must not exist** as Nx targets — the gates run over the changed paths on the pull-request surface, through `scripts/lint-shell`,
 `scripts/lint-dockerfiles`, and `scripts/lint-workflows`.
+
+`actionlint` takes `regular-files` too, so a change that only deletes a workflow or a local composite action no longer triggers it; a change that adds or modifies one still does. The gap is recorded in `repo-config.yml` next to the gate.

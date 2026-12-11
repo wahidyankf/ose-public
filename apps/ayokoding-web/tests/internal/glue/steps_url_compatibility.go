@@ -6,8 +6,9 @@ import (
 	"net/http/httptest"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // oldAddressChain is an address of the previous site whose page now sits three
@@ -30,7 +31,7 @@ func (w *World) StepChainGivenOldAddress() error {
 }
 
 func (w *World) StepChainWhenFollowed() error {
-	w.chainResult, w.chainErr = web.FollowRedirectChain(w.chainFetch(), w.chainStart)
+	w.chainResult, w.chainErr = redirect.FollowRedirectChain(w.chainFetch(), w.chainStart)
 	return nil
 }
 
@@ -48,8 +49,8 @@ func (w *World) StepChainThenFiveHopsAtMost() error {
 	if w.chainErr != nil {
 		return fail("the chain did not reach a page: %v", w.chainErr)
 	}
-	if w.chainResult.Hops > web.MaxRedirectHops {
-		return fail("the chain took %d hops, want at most %d", w.chainResult.Hops, web.MaxRedirectHops)
+	if w.chainResult.Hops > redirect.MaxRedirectHops {
+		return fail("the chain took %d hops, want at most %d", w.chainResult.Hops, redirect.MaxRedirectHops)
 	}
 	return nil
 }
@@ -58,10 +59,10 @@ func (w *World) StepChainThenFiveHopsAtMost() error {
 // redirect. The unit adapter answers from the redirect table and treats every
 // other address as a page, which is the redirect fixture. The integration
 // adapter asks the running app for each address.
-func (w *World) chainFetch() web.ChainFetch {
+func (w *World) chainFetch() redirect.ChainFetch {
 	if w.adapter == "unit" {
 		return func(path string) (int, string, error) {
-			if destination, status, ok := web.ResolveOrderedRedirect(path); ok {
+			if destination, status, ok := redirect.ResolveOrderedRedirect(path); ok {
 				return status, destination, nil
 			}
 			return http.StatusOK, "", nil
@@ -123,7 +124,7 @@ func (w *World) startDefaultServer() error {
 // crawlFetch answers one GET per address without following a redirect. The unit
 // adapter asks the in-process handler; the others ask the running server. It
 // writes no World state, because the crawl's workers call it concurrently.
-func (w *World) crawlFetch() web.ChainFetch {
+func (w *World) crawlFetch() redirect.ChainFetch {
 	if w.adapter == "unit" {
 		handler := w.handler
 		return func(path string) (int, string, error) {

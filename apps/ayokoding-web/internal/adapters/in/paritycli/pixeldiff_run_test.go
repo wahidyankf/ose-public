@@ -1,4 +1,4 @@
-package parity
+package paritycli
 
 import (
 	"encoding/json"
@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // pixelFiles holds a block pair, the first image changed by a 12 by 9 block, at the repository root.
@@ -32,11 +34,11 @@ func TestRunPixelDiffPrintsTheRegionAsJSON(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
 	}
-	var report PixelDiffReport
+	var report parity.PixelDiffReport
 	if err := json.Unmarshal(stdout.Bytes(), &report); err != nil {
 		t.Fatalf("output is not JSON: %v: %s", err, stdout.String())
 	}
-	want := []Box{{X: 8, Y: 6, Width: 12, Height: 9}}
+	want := []parity.Box{{X: 8, Y: 6, Width: 12, Height: 9}}
 	if !slices.Equal(report.Regions, want) {
 		t.Fatalf("regions = %+v, want %+v", report.Regions, want)
 	}
@@ -137,13 +139,13 @@ func TestRunPixelDiffPrintsTheExtraHeightOfATallerImage(t *testing.T) {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
 	}
 	var report struct {
-		ExtraHeight int   `json:"extraHeight"`
-		Regions     []Box `json:"regions"`
+		ExtraHeight int          `json:"extraHeight"`
+		Regions     []parity.Box `json:"regions"`
 	}
 	if err := json.Unmarshal(stdout.Bytes(), &report); err != nil {
 		t.Fatalf("output is not JSON: %v: %s", err, stdout.String())
 	}
-	want := []Box{{X: 0, Y: 30, Width: 40, Height: 6}}
+	want := []parity.Box{{X: 0, Y: 30, Width: 40, Height: 6}}
 	if report.ExtraHeight != 6 || !slices.Equal(report.Regions, want) {
 		t.Fatalf("extraHeight %d regions %+v, want 6 and %+v", report.ExtraHeight, report.Regions, want)
 	}

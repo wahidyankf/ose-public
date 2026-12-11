@@ -1,4 +1,4 @@
-package parity
+package paritycli
 
 import (
 	"bytes"
@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // repoFiles is the in-memory repository the doubles expose: a root marker and
@@ -23,7 +25,7 @@ func repoFiles() fstest.MapFS {
 
 // fakeHost returns a Host whose files live in files, whose probes answer from
 // replies, and whose output goes to the returned buffers.
-func fakeHost(files map[string]string, replies map[string]Reply) (Host, *bytes.Buffer, *bytes.Buffer, map[string]string) {
+func fakeHost(files map[string]string, replies map[string]parity.Reply) (Host, *bytes.Buffer, *bytes.Buffer, map[string]string) {
 	stdout, stderr := &bytes.Buffer{}, &bytes.Buffer{}
 	written := map[string]string{}
 	host := Host{
@@ -40,10 +42,10 @@ func fakeHost(files map[string]string, replies map[string]Reply) (Host, *bytes.B
 			written[name] = string(data)
 			return nil
 		},
-		Fetch: func(url string) (Reply, error) {
+		Fetch: func(url string) (parity.Reply, error) {
 			reply, ok := replies[url]
 			if !ok {
-				return Reply{}, errors.New("no reply scripted")
+				return parity.Reply{}, errors.New("no reply scripted")
 			}
 			return reply, nil
 		},
@@ -82,15 +84,15 @@ func TestRunWithoutASubcommandPrintsUsage(t *testing.T) {
 
 func TestRunInventoryWritesTheInventoryToTheOutFile(t *testing.T) {
 	files := map[string]string{
-		"/repo/evidence/sitemap.xml":                                        runSitemap,
-		"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
+		"/repo/evidence/sitemap.xml": runSitemap,
+		"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
 	}
 	host, _, stderr, written := fakeHost(files, nil)
 	args := []string{"inventory", "--sitemap", "evidence/sitemap.xml", "--routes", "routes", "--source-revision", "abc123", "--out", "/repo/inventory.json"}
 	if code := Run(args, host); code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
 	}
-	var inv Inventory
+	var inv parity.Inventory
 	if err := json.Unmarshal([]byte(written["/repo/inventory.json"]), &inv); err != nil {
 		t.Fatalf("written inventory is not JSON: %v", err)
 	}
@@ -107,14 +109,14 @@ func TestRunInventoryWritesTheInventoryToTheOutFile(t *testing.T) {
 func TestRunInventoryPrintsTheInventoryToStdoutWithoutAnOutFile(t *testing.T) {
 	files := map[string]string{
 		"/repo/sitemap.xml": runSitemap,
-		"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
+		"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
 	}
 	host, stdout, stderr, _ := fakeHost(files, nil)
 	args := []string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123"}
 	if code := Run(args, host); code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
 	}
-	var inv Inventory
+	var inv parity.Inventory
 	if err := json.Unmarshal(stdout.Bytes(), &inv); err != nil {
 		t.Fatalf("stdout is not the inventory JSON: %v", err)
 	}
@@ -126,7 +128,7 @@ func TestRunInventoryPrintsTheInventoryToStdoutWithoutAnOutFile(t *testing.T) {
 func TestRunGapReportPrintsTheReportForTheInventoryFile(t *testing.T) {
 	inventory := `{"sourceRevision":"abc123","urls":["/en","/en/section"],"redirects":[]}`
 	files := map[string]string{"/repo/inventory.json": inventory}
-	replies := map[string]Reply{
+	replies := map[string]parity.Reply{
 		"http://127.0.0.1:3102/en":         {Status: 200},
 		"http://127.0.0.1:3102/en/section": {Status: 404},
 	}
@@ -193,7 +195,7 @@ func TestRunRefusesAWorkingDirectoryOutsideTheRepository(t *testing.T) {
 func TestRunReportsWriteFailuresWithExitOne(t *testing.T) {
 	files := map[string]string{
 		"/repo/sitemap.xml": runSitemap,
-		"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
+		"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
 		"/repo/inventory.json": `{"urls":["/en"]}`,
 	}
 	host, _, stderr, _ := fakeHost(files, nil)
@@ -202,7 +204,7 @@ func TestRunReportsWriteFailuresWithExitOne(t *testing.T) {
 	if code := Run(args, host); code != 1 {
 		t.Fatalf("exit %d, want 1; stderr %q", code, stderr.String())
 	}
-	host, _, stderr, _ = fakeHost(files, map[string]Reply{"http://base/en": {Status: 200}})
+	host, _, stderr, _ = fakeHost(files, map[string]parity.Reply{"http://base/en": {Status: 200}})
 	host.Stdout = failingWriter{}
 	if code := Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123"}, host); code != 1 {
 		t.Fatalf("inventory stdout failure: exit %d, want 1; stderr %q", code, stderr.String())
@@ -230,11 +232,11 @@ func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
 		{name: "a missing redirect export", files: map[string]string{"/repo/sitemap.xml": runSitemap}},
 		{name: "a malformed sitemap", files: map[string]string{
 			"/repo/sitemap.xml": "<urlset><url>",
-			"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
+			"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
 		}},
 		{name: "an unreadable route tree", files: map[string]string{
 			"/repo/sitemap.xml": runSitemap,
-			"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
+			"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
 		}, mutate: routesFail},
 	}
 	for _, tt := range tests {

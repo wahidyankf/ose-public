@@ -103,7 +103,7 @@
         "{projectRoot}/internal/**/testdata/**/*",
         "{projectRoot}/internal/web/templates/**/*",
         "{projectRoot}/internal/web/assets/**/*",
-        "{projectRoot}/internal/web/redirects.go",
+        "{projectRoot}/internal/domain/redirect/redirects.go",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature"
       ],
@@ -193,7 +193,7 @@
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
         "{projectRoot}/internal/**/testdata/**/*",
-        "{projectRoot}/internal/web/redirects.go",
+        "{projectRoot}/internal/domain/redirect/redirects.go",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature",
         "{projectRoot}/assets/js/**/*",

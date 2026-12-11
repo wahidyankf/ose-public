@@ -18,7 +18,8 @@ The earlier Next.js site is removed. The app reads its Markdown, manifests and p
 
 ### Parity tools
 
-`cmd/parity` is the entry and `internal/parity` holds the logic, both in `apps/ayokoding-web`. They
+`cmd/parity` is the entry, `internal/adapters/in/paritycli` parses its command line, and
+`internal/application/parity` holds the use cases, all in `apps/ayokoding-web`. They
 build the inventory of old-site URLs from a saved sitemap, the committed redirect export, and the old
 route tree, and they request each inventory URL from the new app once to report its gaps. Only the
 owner's command line runs them. The pixel diff compares the rows two screenshots share and reports a taller image's extra rows as

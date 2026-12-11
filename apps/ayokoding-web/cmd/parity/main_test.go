@@ -10,25 +10,25 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/paritycli"
 )
 
 // runMain drives main through its seams with one host double and the given
 // arguments, restores the process state, and returns the exit code main gave.
-func runMain(t *testing.T, args []string, host parity.Host) int {
+func runMain(t *testing.T, args []string, host paritycli.Host) int {
 	t.Helper()
 	code := -1
 	savedExit, savedHost, savedArgs := exit, hostFor, os.Args
 	t.Cleanup(func() { exit, hostFor, os.Args = savedExit, savedHost, savedArgs })
 	exit = func(c int) { code = c }
-	hostFor = func() parity.Host { return host }
+	hostFor = func() paritycli.Host { return host }
 	os.Args = append([]string{"parity"}, args...)
 	main()
 	return code
 }
 
-func repoHost(stderr *bytes.Buffer, read *[]string) parity.Host {
-	return parity.Host{
+func repoHost(stderr *bytes.Buffer, read *[]string) paritycli.Host {
+	return paritycli.Host{
 		Working: "/repo",
 		Sub:     func(string) fs.FS { return fstest.MapFS{"repo-config.yml": {}} },
 		ReadFile: func(name string) ([]byte, error) {

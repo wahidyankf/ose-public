@@ -13,9 +13,12 @@ import (
 	"strconv"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/paritycli"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
 	"github.com/cucumber/godog"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // The pixel-diff pairs are encoded at test time into the scenario's temporary
@@ -171,10 +174,10 @@ func (w *pixelDiffIntegration) comparesTheTallPair() error {
 
 // run runs pixel-diff over two files of the scenario directory with the operating-system host.
 func (w *pixelDiffIntegration) run(before, after, tolerance string) pixelRunResult {
-	host := parity.OSHost()
+	host := wiring.ParityHost()
 	var stdout, stderr bytes.Buffer
 	host.Stdout, host.Stderr = &stdout, &stderr
-	code := parity.Run([]string{
+	code := paritycli.Run([]string{
 		"pixel-diff",
 		filepath.Join(w.dir, before),
 		filepath.Join(w.dir, after),

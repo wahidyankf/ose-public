@@ -7,6 +7,13 @@ import (
 	"strings"
 )
 
+// Reply is what one request to the new app answered: its status and, for a
+// redirect, the target it names. A redirect is recorded, never followed.
+type Reply struct {
+	Status   int
+	Location string
+}
+
 // Result is the outcome of one inventory URL: its status, its class, and, for
 // a failing URL, the cause group and the unit that closes it.
 type Result struct {

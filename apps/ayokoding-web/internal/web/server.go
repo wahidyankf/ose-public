@@ -11,6 +11,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
@@ -147,7 +149,7 @@ func (s *Server) Handler() http.Handler {
 			s.notFound(writer, request, requestLocale(path))
 			return
 		}
-		if destination, status, ok := ResolveOrderedRedirect(path); ok {
+		if destination, status, ok := redirect.ResolveOrderedRedirect(path); ok {
 			s.redirect(writer, request, destination, status)
 			return
 		}

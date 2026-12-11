@@ -23,7 +23,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 )
 
 // RequestedAdapter reports the BDD adapter and e2e binary the environment
@@ -429,7 +429,7 @@ func realPreviousSiteInventory() ([]byte, error) {
 
 // realCrawlFetch answers one GET per address against the running server. It follows no redirect and keeps no state,
 // so the crawl's concurrent workers share nothing but the client.
-func realCrawlFetch(base string) web.ChainFetch {
+func realCrawlFetch(base string) redirect.ChainFetch {
 	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
 		return http.ErrUseLastResponse
 	}}

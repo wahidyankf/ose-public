@@ -36,7 +36,7 @@ front-matter and heading surfaces and in the internal-link `exclude-sources`. Th
   `tools/` is legal as an area name, never as a track.
 - **Overviews.** Every new topic directory has an `overview.md` of about 150 to 400 words. A track folder that holds only
   subdirectories also needs an `overview.md`, so its parent page renders.
-- **Renames redirect.** Every URL rename adds an entry to `apps/ayokoding-web/internal/web/redirects.go`; the
+- **Renames redirect.** Every URL rename adds an entry to `apps/ayokoding-web/internal/domain/redirect/redirects.go`; the
   propagation may edit that file for a rename row.
 - **Front matter.** Present and conforming to the site's metadata standards in the `apps-ayokoding-web-developing-content`
   skill; missing front matter is a HIGH-confidence repair. The `author` field appears only on rants (`celoteh`).

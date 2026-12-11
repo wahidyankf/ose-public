@@ -1,9 +1,8 @@
-package web
+package redirect
 
 import (
 	"errors"
 	"fmt"
-	"net/http"
 )
 
 // MaxRedirectHops is the most permanent redirects a compatible URL may take
@@ -41,9 +40,9 @@ func FollowRedirectChain(fetch ChainFetch, start string) (ChainResult, error) {
 			return ChainResult{Hops: hops, Final: current}, err
 		}
 		switch status {
-		case http.StatusOK:
+		case statusOK:
 			return ChainResult{Hops: hops, Final: current, Status: status}, nil
-		case http.StatusPermanentRedirect:
+		case statusPermanentRedirect:
 			if hops == MaxRedirectHops {
 				return ChainResult{Hops: hops, Final: current, Status: status}, ErrRedirectTooLong
 			}

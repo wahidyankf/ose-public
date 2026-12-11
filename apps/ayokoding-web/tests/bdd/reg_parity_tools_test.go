@@ -13,9 +13,11 @@ import (
 	"strings"
 	"testing/fstest"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/paritycli"
+
 	"github.com/cucumber/godog"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // unitSitemap has three entries on the old origin, one of them a repeat.
@@ -147,7 +149,7 @@ func (w *parityWorld) runPixelDiff(before, after, tolerance string) pixelRun {
 	host := w.host()
 	var stdout, stderr bytes.Buffer
 	host.Stdout, host.Stderr = &stdout, &stderr
-	code := parity.Run([]string{"pixel-diff", before, after, "--tolerance", tolerance}, host)
+	code := paritycli.Run([]string{"pixel-diff", before, after, "--tolerance", tolerance}, host)
 	return pixelRun{code: code, stdout: stdout.String(), stderr: stderr.String()}
 }
 
@@ -287,8 +289,8 @@ func (w *parityWorld) extraHeightIsOneFullWidthRegion() error {
 
 // host wires Run to the world's doubles. Every Sub call returns the same small
 // route tree, and the working directory is the repository root marker's home.
-func (w *parityWorld) host() parity.Host {
-	return parity.Host{
+func (w *parityWorld) host() paritycli.Host {
+	return paritycli.Host{
 		Working: "/repo",
 		Sub: func(string) fs.FS {
 			return fstest.MapFS{"repo-config.yml": {}, "[locale]/page.tsx": {}}
@@ -316,12 +318,12 @@ func (w *parityWorld) host() parity.Host {
 
 func (w *parityWorld) sitemapHasAnEntryTwice() error {
 	w.files["/repo/sitemap.xml"] = unitSitemap
-	w.files["/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json"] = "[]"
+	w.files["/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json"] = "[]"
 	return nil
 }
 
 func (w *parityWorld) runInventory() error {
-	w.code = parity.Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "fixture-rev"}, w.host())
+	w.code = paritycli.Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "fixture-rev"}, w.host())
 	return nil
 }
 
@@ -360,7 +362,7 @@ func (w *parityWorld) inventoryListsTwoPages() error {
 }
 
 func (w *parityWorld) runGapReport() error {
-	w.code = parity.Run([]string{"gap-report", "--inventory", "inventory.json", "--base-url", unitBase}, w.host())
+	w.code = paritycli.Run([]string{"gap-report", "--inventory", "inventory.json", "--base-url", unitBase}, w.host())
 	return nil
 }
 

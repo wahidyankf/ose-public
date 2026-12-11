@@ -33,7 +33,7 @@ func newCrawlSite(replies map[string]crawlReply) *crawlSite {
 	return &crawlSite{replies: replies, requests: map[string]int{}}
 }
 
-// fetch is the web.ChainFetch the crawl is given.
+// fetch is the redirect.ChainFetch the crawl is given.
 func (s *crawlSite) fetch(path string) (int, string, error) {
 	s.begin(path)
 	defer s.end()

@@ -2,7 +2,7 @@
 // reports which of them the new app answers. It is the owner's parity tooling,
 // run through cmd/parity. Every file and network read goes through a Host, so
 // the logic runs over in-memory doubles in unit tests.
-package parity
+package paritycli
 
 import (
 	"encoding/json"
@@ -11,60 +11,23 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
-	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
-	"time"
-)
 
-// Reply is what one request to the new app answered: its status and, for a
-// redirect, the target it names. A redirect is recorded, never followed.
-type Reply struct {
-	Status   int
-	Location string
-}
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
+)
 
 // Host is the process surface Run touches: the working directory, read-only
 // trees, file reads and writes, one HTTP probe, and the two output streams.
-// OSHost wires the operating system; unit tests supply doubles.
+// The composition root wires the operating system; unit tests supply doubles.
 type Host struct {
 	Working   string
 	Sub       func(dir string) fs.FS
 	ReadFile  func(name string) ([]byte, error)
 	WriteFile func(name string, data []byte, perm fs.FileMode) error
-	Fetch     func(url string) (Reply, error)
+	Fetch     func(url string) (parity.Reply, error)
 	Stdout    io.Writer
 	Stderr    io.Writer
-}
-
-// probeTimeout bounds one request. Requests are never retried.
-const probeTimeout = 30 * time.Second
-
-// OSHost returns the real process surface. It is the only operating-system
-// wiring of the Host, and cmd/parity calls it.
-func OSHost() Host {
-	return osHost(os.Getwd)
-}
-
-// osHost wires the process surface around the given working-directory reader,
-// so the failure path is testable without removing the test's own directory.
-func osHost(getwd func() (string, error)) Host {
-	// Without a working directory no relative path can resolve, so the process
-	// fails loudly here rather than reporting a misleading repository error.
-	working, err := getwd()
-	if err != nil {
-		panic(fmt.Sprintf("parity: cannot read the working directory: %v", err))
-	}
-	return Host{
-		Working:   working,
-		Sub:       os.DirFS,
-		ReadFile:  os.ReadFile,
-		WriteFile: os.WriteFile,
-		Fetch:     newFetch(&http.Client{CheckRedirect: noFollow, Timeout: probeTimeout}),
-		Stdout:    os.Stdout,
-		Stderr:    os.Stderr,
-	}
 }
 
 const usage = `usage: parity <inventory|gap-report|pixel-diff> [flags]
@@ -99,7 +62,7 @@ func runInventory(args []string, process Host) int {
 	sitemap := flags.String("sitemap", "", "the old site's saved /sitemap.xml (required)")
 	revision := flags.String("source-revision", "", "the old app's git revision recorded in the inventory (required)")
 	routes := flags.String("routes", "", "the old app's route tree (required)")
-	export := flags.String("export", "apps/ayokoding-web/internal/web/testdata/www-redirects.json", "the committed redirect export")
+	export := flags.String("export", "apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json", "the committed redirect export")
 	out := flags.String("out", "", "write the inventory to this file instead of stdout")
 	if err := flags.Parse(args); err != nil {
 		return usageExit(err)
@@ -121,7 +84,7 @@ func runInventory(args []string, process Host) int {
 	if err != nil {
 		return reportError(process, err)
 	}
-	inventory, err := BuildInventory(inputs.sitemap, inputs.export, patterns, *revision)
+	inventory, err := parity.BuildInventory(inputs.sitemap, inputs.export, patterns, *revision)
 	if err != nil {
 		return reportError(process, err)
 	}
@@ -152,12 +115,12 @@ func readInventoryInputs(process Host, root, sitemap, export string) (inventoryI
 
 // expandRoutes lists the route patterns of the earlier TypeScript site's route tree.
 func expandRoutes(process Host, root, routes string) ([]string, error) {
-	return RoutePatterns(process.Sub(resolve(root, routes)))
+	return parity.RoutePatterns(process.Sub(resolve(root, routes)))
 }
 
 // encodeInventory renders the inventory as indented JSON with a final newline.
 // Inventory holds only strings and integers, so MarshalIndent cannot fail and its error is discarded.
-func encodeInventory(inventory Inventory) []byte {
+func encodeInventory(inventory parity.Inventory) []byte {
 	data, _ := json.MarshalIndent(inventory, "", "  ")
 	return append(data, '\n')
 }
@@ -193,15 +156,15 @@ func runGapReport(args []string, process Host) int {
 	if err != nil {
 		return reportError(process, err)
 	}
-	inventory, err := ParseInventory(data)
+	inventory, err := parity.ParseInventory(data)
 	if err != nil {
 		return reportError(process, fmt.Errorf("%s: %w", *inventoryFile, err))
 	}
-	results, err := GapReport(inventory, strings.TrimSuffix(*baseURL, "/"), process.Fetch)
+	results, err := parity.GapReport(inventory, strings.TrimSuffix(*baseURL, "/"), process.Fetch)
 	if err != nil {
 		return reportError(process, err)
 	}
-	if _, err := io.WriteString(process.Stdout, RenderGapReport(results)); err != nil {
+	if _, err := io.WriteString(process.Stdout, parity.RenderGapReport(results)); err != nil {
 		return reportError(process, err)
 	}
 	return 0
@@ -241,8 +204,8 @@ func runPixelDiff(args []string, process Host) int {
 	if err != nil {
 		return reportError(process, err)
 	}
-	report, err := PixelDiff(first, second, *tolerance)
-	if errors.Is(err, ErrWidthMismatch) {
+	report, err := parity.PixelDiff(first, second, *tolerance)
+	if errors.Is(err, parity.ErrWidthMismatch) {
 		_, _ = fmt.Fprintf(process.Stderr, "parity pixel-diff: %v\n", err)
 		return 2
 	}

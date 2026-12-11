@@ -8,7 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
@@ -22,7 +24,7 @@ const maxPrintedFailures = 20
 // crawlServer starts the launcher's default configuration over httptest on the
 // real repository. It returns the server and a fetch that sends one GET per
 // address and follows no redirect.
-func crawlServer(t *testing.T) (*httptest.Server, web.ChainFetch) {
+func crawlServer(t *testing.T) (*httptest.Server, redirect.ChainFetch) {
 	t.Helper()
 	working, err := os.Getwd()
 	if err != nil {

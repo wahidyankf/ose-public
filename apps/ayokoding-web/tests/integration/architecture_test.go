@@ -20,15 +20,13 @@ import (
 func migrating() map[string]string {
 	return map[string]string{
 		"cmd/ayokoding-web":         "step 9: main imports wiring and the web adapter",
-		"cmd/parity":                "step 2: main imports wiring and the parity CLI adapter",
 		"internal/content":          "step 3: domain/content, adapters/out/markdown, adapters/out/contentfs",
 		"internal/coursepaths":      "step 4: domain/coursepaths, adapters/out/manifestfs",
-		"internal/parity":           "step 2: application/parity, adapters/in/paritycli, adapters/out/httpfetch and osfiles",
 		"internal/search":           "step 5: domain/search",
 		"internal/tools/benchmark":  "step 7: domain/benchmark, application/benchmarkpage",
 		"internal/tools/calculator": "step 6: domain/calculator, application/calculatorpage",
 		"internal/tools/shareddata": "step 8: adapters/out/shareddata",
-		"internal/web":              "steps 2 and 9: domain/redirect, adapters/in/web, wiring, adapters/out/fixture",
+		"internal/web":              "step 9: adapters/in/web, wiring, adapters/out/fixture",
 	}
 }
 

@@ -4,7 +4,9 @@ import (
 	"net/http"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
@@ -70,7 +72,7 @@ type World struct {
 	caching cachingState
 	// url-compatibility journey state: the chain start, and the chain outcome.
 	chainStart  string
-	chainResult web.ChainResult
+	chainResult redirect.ChainResult
 	chainErr    error
 	// crawl journey state: the inventory a crawl walks, its outcome, and the
 	// outcome of the sitemap crawl.

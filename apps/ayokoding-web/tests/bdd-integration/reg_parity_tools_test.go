@@ -13,16 +13,19 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/paritycli"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
 	"github.com/cucumber/godog"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // integrationSitemap has three entries on the old origin, one of them a repeat.
 const integrationSitemap = `<urlset><url><loc>http://localhost:3101/en/browse</loc></url><url><loc>http://localhost:3101/en</loc></url><url><loc>http://localhost:3101/en</loc></url></urlset>`
 
 // committedExport is the redirect export the inventory reads, relative to the repository root.
-const committedExport = "apps/ayokoding-web/internal/web/testdata/www-redirects.json"
+const committedExport = "apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json"
 
 // parityIntegration is the state one scenario's steps share. It runs the
 // command over real files in a temporary directory and a real loopback server.
@@ -51,8 +54,8 @@ func registerParityToolsSteps(ctx *godog.ScenarioContext, t *testing.T) {
 }
 
 // host is the operating-system host with its output captured in the world.
-func (w *parityIntegration) host() parity.Host {
-	host := parity.OSHost()
+func (w *parityIntegration) host() paritycli.Host {
+	host := wiring.ParityHost()
 	host.Stdout = &w.stdout
 	host.Stderr = &w.stderr
 	return host
@@ -77,7 +80,7 @@ func (w *parityIntegration) sitemapHasAnEntryTwice() error {
 func (w *parityIntegration) runInventory() error {
 	sitemap := filepath.Join(w.dir, "sitemap.xml")
 	routes := filepath.Join(w.dir, "routes")
-	w.code = parity.Run([]string{
+	w.code = paritycli.Run([]string{
 		"inventory",
 		"--sitemap", sitemap,
 		"--routes", routes,
@@ -139,7 +142,7 @@ func (w *parityIntegration) inventoryListsTwoPages() error {
 
 func (w *parityIntegration) runGapReport() error {
 	inventory := filepath.Join(w.dir, "inventory.json")
-	w.code = parity.Run([]string{"gap-report", "--inventory", inventory, "--base-url", w.base}, w.host())
+	w.code = paritycli.Run([]string{"gap-report", "--inventory", inventory, "--base-url", w.base}, w.host())
 	return nil
 }
 

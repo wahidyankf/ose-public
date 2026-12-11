@@ -1,4 +1,4 @@
-package parity
+package paritycli
 
 import (
 	"bytes"
@@ -8,7 +8,14 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
+
+// failingFS refuses every open, standing in for an unreadable route tree.
+type failingFS struct{}
+
+func (failingFS) Open(string) (fs.File, error) { return nil, fs.ErrPermission }
 
 func TestReadInventoryInputsReadsBothFilesThroughTheHost(t *testing.T) {
 	files := map[string]string{"/repo/sitemap.xml": "<urlset/>", "/repo/export.json": "[]"}
@@ -77,7 +84,7 @@ func TestRunInventoryRefusesAMissingRouteTree(t *testing.T) {
 }
 
 func TestEncodeInventoryWritesIndentedJSONWithAFinalNewline(t *testing.T) {
-	inventory := Inventory{SourceRevision: "abc123", URLs: []string{"/en"}, Redirects: []Redirect{}}
+	inventory := parity.Inventory{SourceRevision: "abc123", URLs: []string{"/en"}, Redirects: []parity.Redirect{}}
 	data := encodeInventory(inventory)
 	if !bytes.HasSuffix(data, []byte("}\n")) {
 		t.Fatalf("encoded inventory does not end with a closing brace and a newline: %q", data)
@@ -85,7 +92,7 @@ func TestEncodeInventoryWritesIndentedJSONWithAFinalNewline(t *testing.T) {
 	if !bytes.Contains(data, []byte("\n  \"urls\"")) {
 		t.Fatalf("encoded inventory is not indented by two spaces: %s", data)
 	}
-	var back Inventory
+	var back parity.Inventory
 	if err := json.Unmarshal(data, &back); err != nil {
 		t.Fatalf("encoded inventory is not JSON: %v", err)
 	}

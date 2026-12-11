@@ -4,12 +4,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net/http"
 	"slices"
 	"strings"
 	"sync"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 )
 
 // MaxCrawlConcurrency is the most addresses a crawl keeps in flight at once.
@@ -62,7 +61,7 @@ type CrawlReport struct {
 // prefix, each requested at the source the pattern maps it from. A redirect start
 // listed in KnownOldSiteDeadEnds may instead end 404 at its recorded address. The
 // concurrency is clamped to 1 through MaxCrawlConcurrency.
-func CrawlInventory(inv Inventory, fetch web.ChainFetch, concurrency int) CrawlReport {
+func CrawlInventory(inv Inventory, fetch redirect.ChainFetch, concurrency int) CrawlReport {
 	starts := inventoryStarts(inv)
 	return newCrawlReport(len(starts), runStarts(starts, fetch, concurrency))
 }
@@ -70,7 +69,7 @@ func CrawlInventory(inv Inventory, fetch web.ChainFetch, concurrency int) CrawlR
 // CrawlSitemap requests each sitemap location once, with no redirect follow,
 // and reports each location that does not answer 200. It returns an error when
 // the sitemap is malformed or lists no location.
-func CrawlSitemap(sitemap []byte, fetch web.ChainFetch, concurrency int) (CrawlReport, error) {
+func CrawlSitemap(sitemap []byte, fetch redirect.ChainFetch, concurrency int) (CrawlReport, error) {
 	paths, err := sitemapPaths(sitemap)
 	if err != nil {
 		return CrawlReport{}, fmt.Errorf("crawl sitemap: %w", err)
@@ -183,7 +182,7 @@ func clampConcurrency(concurrency int) int {
 // runStarts checks each start on a pool of workers and returns the failures in
 // no particular order. The workers share only the queue of starts and the
 // channel their failures return on.
-func runStarts(starts []crawlStart, fetch web.ChainFetch, concurrency int) []CrawlFailure {
+func runStarts(starts []crawlStart, fetch redirect.ChainFetch, concurrency int) []CrawlFailure {
 	queue := make(chan crawlStart, len(starts))
 	for _, start := range starts {
 		queue <- start
@@ -216,7 +215,7 @@ func runStarts(starts []crawlStart, fetch web.ChainFetch, concurrency int) []Cra
 }
 
 // checkStart requests one start and returns its failure, if its answer is not compatible.
-func checkStart(start crawlStart, fetch web.ChainFetch) (CrawlFailure, bool) {
+func checkStart(start crawlStart, fetch redirect.ChainFetch) (CrawlFailure, bool) {
 	trace := &walk{fetch: fetch}
 	var reason string
 	switch start.kind {
@@ -244,7 +243,7 @@ func deadEndVerdict(start crawlStart, trace *walk, reason string) string {
 		return reason
 	case reason == "":
 		return fmt.Sprintf("stale allowlist entry: %s now answers 200; remove it from KnownOldSiteDeadEnds", start.url)
-	case start.kind == redirectStart && trace.endsAt(final, http.StatusNotFound):
+	case start.kind == redirectStart && trace.endsAt(final, statusNotFound):
 		return ""
 	default:
 		return reason
@@ -260,7 +259,7 @@ type crawlAnswer struct {
 // walk records the requests one start makes: each address in order, and the
 // status each answered, zero when the request failed. It belongs to one start.
 type walk struct {
-	fetch    web.ChainFetch
+	fetch    redirect.ChainFetch
 	hops     []string
 	statuses []int
 	held     *crawlAnswer // a first answer already requested, given to the chain once
@@ -295,7 +294,7 @@ func (w *walk) direct(path string) string {
 	if err != nil {
 		return err.Error()
 	}
-	if got.status != http.StatusOK {
+	if got.status != statusOK {
 		return fmt.Sprintf("answered %d, want 200", got.status)
 	}
 	return ""
@@ -303,7 +302,7 @@ func (w *walk) direct(path string) string {
 
 // chain checks a chainStart by following its permanent redirects to a 200.
 func (w *walk) chain(path string) string {
-	if _, err := web.FollowRedirectChain(w.get, path); err != nil {
+	if _, err := redirect.FollowRedirectChain(w.get, path); err != nil {
 		return err.Error()
 	}
 	return ""
@@ -316,7 +315,7 @@ func (w *walk) redirect(path, expect string) string {
 	if err != nil {
 		return err.Error()
 	}
-	if got.status != http.StatusPermanentRedirect {
+	if got.status != statusPermanentRedirect {
 		return fmt.Sprintf("answered %d, want 308 to %q", got.status, expect)
 	}
 	if got.location != expect {

@@ -1,4 +1,4 @@
-package parity
+package httpfetch
 
 import (
 	"errors"
@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // roundTripFunc answers requests in memory, so the probe opens no socket.
@@ -21,13 +23,6 @@ func answer(status int, location string) *http.Response {
 	return &http.Response{StatusCode: status, Header: header, Body: io.NopCloser(strings.NewReader(""))}
 }
 
-func TestOSHostWiresEveryField(t *testing.T) {
-	h := OSHost()
-	if h.Working == "" || h.Sub == nil || h.ReadFile == nil || h.WriteFile == nil || h.Fetch == nil || h.Stdout == nil || h.Stderr == nil {
-		t.Fatalf("OSHost leaves a field unwired: %+v", h)
-	}
-}
-
 // failingClose is a response body whose Close fails after the status was read.
 type failingClose struct{ io.Reader }
 
@@ -39,7 +34,7 @@ func TestProbeReportsAFailedBodyCloseInsteadOfDiscardingIt(t *testing.T) {
 		response.Body = failingClose{strings.NewReader("")}
 		return response, nil
 	})
-	probe := newFetch(&http.Client{Transport: transport, CheckRedirect: noFollow})
+	probe := New(&http.Client{Transport: transport, CheckRedirect: NoFollow})
 
 	if _, err := probe("http://127.0.0.1:3102/en"); err == nil || err.Error() != "close failed" {
 		t.Fatalf("probe error = %v; want the body close failure returned", err)
@@ -58,12 +53,12 @@ func TestProbeReportsTheStatusAndNeverFollowsARedirect(t *testing.T) {
 		}
 		return answer(404, ""), nil
 	})
-	probe := newFetch(&http.Client{Transport: transport, CheckRedirect: noFollow})
+	probe := New(&http.Client{Transport: transport, CheckRedirect: NoFollow})
 
-	if got, err := probe("http://127.0.0.1:3102/en"); err != nil || got != (Reply{Status: 200}) {
+	if got, err := probe("http://127.0.0.1:3102/en"); err != nil || got != (parity.Reply{Status: 200}) {
 		t.Fatalf("200 probe = %+v, %v", got, err)
 	}
-	if got, err := probe("http://127.0.0.1:3102/moved"); err != nil || got != (Reply{Status: 308, Location: "/en"}) {
+	if got, err := probe("http://127.0.0.1:3102/moved"); err != nil || got != (parity.Reply{Status: 308, Location: "/en"}) {
 		t.Fatalf("308 probe = %+v, %v; want the redirect recorded, not followed", got, err)
 	}
 	if _, err := probe("http://127.0.0.1:3102/down"); err == nil {
@@ -72,15 +67,4 @@ func TestProbeReportsTheStatusAndNeverFollowsARedirect(t *testing.T) {
 	if _, err := probe("://not a url"); err == nil {
 		t.Fatal("malformed URL returned no error")
 	}
-}
-
-// TestOSHostFailsLoudlyWithoutAWorkingDirectory proves the host refuses to wire a root it cannot resolve, rather than
-// reporting a misleading repository error later.
-func TestOSHostFailsLoudlyWithoutAWorkingDirectory(t *testing.T) {
-	defer func() {
-		if recover() == nil {
-			t.Fatal("osHost without a working directory must panic")
-		}
-	}()
-	osHost(func() (string, error) { return "", errors.New("working directory removed") })
 }

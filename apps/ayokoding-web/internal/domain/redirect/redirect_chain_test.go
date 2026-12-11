@@ -1,4 +1,4 @@
-package web_test
+package redirect_test
 
 import (
 	"errors"
@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 )
 
 // chainAnswer is one scripted response of a fixture address.
@@ -56,8 +56,8 @@ func TestRedirectChainReportsLoopWithoutRequestingAfterIt(t *testing.T) {
 		"/a": {status: http.StatusPermanentRedirect, location: "/b"},
 		"/b": {status: http.StatusPermanentRedirect, location: "/a"},
 	}}
-	_, err := web.FollowRedirectChain(chain.fetch, "/a")
-	if !errors.Is(err, web.ErrRedirectLoop) {
+	_, err := redirect.FollowRedirectChain(chain.fetch, "/a")
+	if !errors.Is(err, redirect.ErrRedirectLoop) {
 		t.Fatalf("error = %v, want a redirect loop", err)
 	}
 	if want := []string{"/a", "/b"}; !slices.Equal(chain.requested, want) {
@@ -67,8 +67,8 @@ func TestRedirectChainReportsLoopWithoutRequestingAfterIt(t *testing.T) {
 
 func TestRedirectChainFailsSixthHopBeforeRequestingIt(t *testing.T) {
 	chain := hopChain(6)
-	_, err := web.FollowRedirectChain(chain.fetch, "/h0")
-	if !errors.Is(err, web.ErrRedirectTooLong) {
+	_, err := redirect.FollowRedirectChain(chain.fetch, "/h0")
+	if !errors.Is(err, redirect.ErrRedirectTooLong) {
 		t.Fatalf("error = %v, want a chain that exceeds five hops", err)
 	}
 	if slices.Contains(chain.requested, "/h6") {
@@ -81,7 +81,7 @@ func TestRedirectChainFailsSixthHopBeforeRequestingIt(t *testing.T) {
 
 func TestRedirectChainAcceptsFiveHopsEndingInPage(t *testing.T) {
 	chain := hopChain(5)
-	result, err := web.FollowRedirectChain(chain.fetch, "/h0")
+	result, err := redirect.FollowRedirectChain(chain.fetch, "/h0")
 	if err != nil {
 		t.Fatalf("error = %v, want the five-hop chain to succeed", err)
 	}
@@ -92,7 +92,7 @@ func TestRedirectChainAcceptsFiveHopsEndingInPage(t *testing.T) {
 
 func TestRedirectChainAnswersPageWithoutHops(t *testing.T) {
 	chain := &scriptedChain{answers: map[string]chainAnswer{"/page": {status: http.StatusOK}}}
-	result, err := web.FollowRedirectChain(chain.fetch, "/page")
+	result, err := redirect.FollowRedirectChain(chain.fetch, "/page")
 	if err != nil || result.Hops != 0 || result.Final != "/page" {
 		t.Fatalf("result = %+v, error = %v, want the page itself with no hops", result, err)
 	}
@@ -102,7 +102,7 @@ func TestRedirectChainRejectsTemporaryRedirectWithoutRetry(t *testing.T) {
 	chain := &scriptedChain{answers: map[string]chainAnswer{
 		"/t": {status: http.StatusTemporaryRedirect, location: "/x"},
 	}}
-	if _, err := web.FollowRedirectChain(chain.fetch, "/t"); err == nil {
+	if _, err := redirect.FollowRedirectChain(chain.fetch, "/t"); err == nil {
 		t.Fatal("error = nil, want a temporary redirect to fail the chain")
 	}
 	if want := []string{"/t"}; !slices.Equal(chain.requested, want) {
@@ -115,7 +115,7 @@ func TestRedirectChainStopsOnFetchErrorWithoutRetry(t *testing.T) {
 		answers: map[string]chainAnswer{"/s": {status: http.StatusPermanentRedirect, location: "/down"}},
 		failAt:  "/down",
 	}
-	if _, err := web.FollowRedirectChain(chain.fetch, "/s"); err == nil {
+	if _, err := redirect.FollowRedirectChain(chain.fetch, "/s"); err == nil {
 		t.Fatal("error = nil, want the failed fetch to be returned")
 	}
 	if want := []string{"/s", "/down"}; !slices.Equal(chain.requested, want) {

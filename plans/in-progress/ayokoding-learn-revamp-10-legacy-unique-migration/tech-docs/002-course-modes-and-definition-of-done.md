@@ -54,7 +54,7 @@ A course is done when, and only when:
 2. It passes its mode quality gate and the Content Quality Gate, each with `max-cycles` 2, with a
    verdict of `PASS` or `PASS_WITH_FINDINGS` and no blocking finding.
 3. Every code example, kata, and capstone unit is green in the harness
-   (`ayokoding-www:examples:check`), per [tech-docs/003](./003-code-harness-determinism-and-toolchain-additions.md).
+   (the author's own run of each code unit), per [tech-docs/003](./003-code-harness-determinism-and-toolchain-additions.md).
 
 A course that reaches the 2-cycle cap without a clean verdict is marked BLOCKED (not shipped with a
 known defect); see [tech-docs/006](./006-execution-model-waves-and-ledger.md).

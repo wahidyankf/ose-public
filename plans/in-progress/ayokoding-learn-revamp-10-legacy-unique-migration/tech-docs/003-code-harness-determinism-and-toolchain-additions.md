@@ -52,7 +52,7 @@ the merged names everywhere; there is no second design for a different merge ord
 
 This plan makes four changes to the catalog, following plan 05's "Adding a Toolchain" procedure (an entry or
 entry edit, a `Dockerfile` with SHA-256-checked downloads where an image changes, a smoke course under
-`apps/ayokoding-cli/tests/testdata/toolchain-smoke/` with its row in the toolchain smoke table,
+the retired example-harness CLI's toolchain smoke folder, with its row in the smoke table,
 `toolchains build <id>`, and the smoke for that id; Phase 0 records the as-merged layout):
 
 1. **`JarFetch.java` learns one optional lock field (shared by `java`, `kotlin`, and `clojure`).** A lock
@@ -80,8 +80,8 @@ entry edit, a `Dockerfile` with SHA-256-checked downloads where an image changes
    deterministic WASI runtime (no browser, no JIT nondeterminism); the course's examples are Rust compiled
    to WebAssembly and executed under that runtime.
 
-Every change under `apps/ayokoding-cli/toolchains/` puts the pull request's examples check in full mode
-(plan 05's rule, series decision 33), so one full `ayokoding-www:examples:check` run is scheduled once in
+Every change to a toolchain of the retired example-harness CLI would have put the pull request's examples check in full mode
+(plan 05's rule, series decision 33), so one full author run of every code unit is scheduled once in
 Phase 1 of [delivery.md](../delivery.md), before any course that depends on a changed entry is marked done.
 Because the `java` image copy of `JarFetch.java` also changes with change 1, that full run is also the
 proof that plan 09's Java units still pass.

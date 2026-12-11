@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/mobile/tools/react-native` (6 files, 39,364 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/mobile/tools/react-native` (6 files, 39,364 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches React Native's component, navigation, and state model for shared iOS/Android logic, tested at the JavaScript/TypeScript layer. It excludes native Android and iOS development, already in `android-app-development` and `ios-app-development`.

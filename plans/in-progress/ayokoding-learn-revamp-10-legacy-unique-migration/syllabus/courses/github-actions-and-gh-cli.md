@@ -4,8 +4,8 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-tools/github-actions` (7 files, 36,300 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-tools/gh-cli` (7 files, 21,437 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-tools/github-actions` (7 files, 36,300 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-tools/gh-cli` (7 files, 21,437 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches GitHub Actions' workflow syntax and the gh CLI's own command surface in depth. It excludes general CI/CD strategy, already in `cicd-and-release-engineering`.

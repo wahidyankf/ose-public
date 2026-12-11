@@ -4,10 +4,10 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-zod` (7 files, 28,397 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-effect` (6 files, 38,237 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-trpc` (6 files, 29,984 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-xstate` (6 files, 63,421 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-zod` (7 files, 28,397 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-effect` (6 files, 38,237 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-trpc` (6 files, 29,984 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ts-xstate` (6 files, 63,421 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches four widely used TypeScript libraries that each close a specific typed-safety gap: runtime validation (Zod), typed effects and errors (Effect), end-to-end typed APIs (tRPC), and explicit state machines (XState). It excludes `type-systems`' language-level type theory.

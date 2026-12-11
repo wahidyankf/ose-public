@@ -9,7 +9,9 @@ Depends-on: [ayokoding-app-web]
 > unexecuted plans 06 to 09) is recorded in Phase 0 evidence, not a blocker, per the user's
 > explicit execution order.
 
-`apps/ayokoding-www/content/en/learn/legacy/` holds 1,150 Markdown files (about 6.65 million words)
+**Amendment (retirement unit, 2026-12-11).** The retired Next.js app, its example-harness command-line tool and the old end-to-end homes were removed from the repository. Read this plan with these changes. The content lives in `apps/ayokoding-web/content` and is served by the Go app `apps/ayokoding-web`; its checks are `ayokoding-web:test:quick`, `ayokoding-web:test:integration`, `ayokoding-web-fe-e2e:test:e2e` and `ayokoding-web-be-e2e:test:e2e`. The example harness no longer exists, so no step requires a `run.yaml`, a harness exit code, a harness coverage report or a toolchain catalog entry. Where a step still names a harness command (`EX-VALIDATE`, `EX-SYNC`, `EX-SYNC-WRITE`, `EX-RECORD`, `EX-CHECK`, `EX-CHECK-ALL`, `EX-COVERAGE`, `SMOKE` or the `CLI` runner), the author's own check replaces it: run the unit's documented command from its folder, compare the output with the lesson's Output block, and record the command and its exit code in the progress log. Where a command, path or sentence reads "the retired Next.js app", the code it named no longer exists, and the owner must rewrite that step against `apps/ayokoding-web` (Go) or drop it before execution. Work whose whole purpose was the harness (converting units to `run.yaml`, harness spikes, harness CI measurement, toolchain additions) is void and the plan owner must re-scope it before execution starts.
+
+`apps/ayokoding-web/content/en/learn/legacy/` holds 1,150 Markdown files (about 6.65 million words)
 self-described as "kept for reference while the course library fills". On 2026-10-09 this plan
 inventoried every one of them against the 182-course library built by plans 01 to 09 and classified
 each legacy topic as **covered** by an existing course, **new** (no equivalent exists), or **obsolete**
@@ -38,15 +40,12 @@ is plan 14's job, using this plan's mapping as its only input.
   current-behaviour claim is re-verified against the vendor's own documentation on the day the lesson is
   written, dated, and cited; every runnable example drives a deterministic fixture shim, never the live
   product. See [tech-docs/005](./tech-docs/005-fast-changing-tool-sourcing-policy.md).
-- **One new toolchain and two extended entries.** WebAssembly is not in `apps/ayokoding-cli`'s toolchain
-  catalog and is added through plan 05's "Adding a Toolchain" procedure (1 course:
-  `webassembly-essentials`). Plan 09 merges first and already adds the `clojure` entry and gives `java` a
-  hash-locked jar `install` recipe; this plan does not add Clojure again. It extends the merged `clojure`
-  entry (and the `kotlin` entry) with that same install recipe so the three Clojure courses
-  (`clojure-essentials`, `web-backends-in-clojure-with-pedestal`,
-  `database-migrations-with-clojure-and-migratus`) and the two Kotlin courses can pin their libraries, and
-  it reuses the `java` recipe unchanged for the Java courses. See
-  [tech-docs/003](./tech-docs/003-code-harness-determinism-and-toolchain-additions.md#toolchain-changes).
+- **Toolchain additions removed.** The WebAssembly toolchain and the install-recipe extensions of the `clojure`
+  and `kotlin` entries were additions to the retired example-harness CLI's toolchain catalog, so they are removed
+  from this plan. The `webassembly-essentials` course stays in scope: the author runs each of its code units and
+  compares the output with the lesson's Output block. The three Clojure courses and the two Kotlin courses keep
+  their content; their library pins are checked by the author. See
+  [tech-docs/003](./tech-docs/003-code-harness-determinism-and-toolchain-additions.md).
 - **Catalog and metadata.** All 48 courses get plan 03's metadata (`category`, `description`,
   `estimatedHours`, `format`, no `status: outline`); the hard-coded 182-course and per-category catalog
   counts become 230, and every affected test is updated in the same PR. See
@@ -55,8 +54,8 @@ is plan 14's job, using this plan's mapping as its only input.
   a reason (plan 02 closure rule R4 only binds courses that are already path members); assigning any of
   the 48 into a career or skills path manifest is left to a later plan or to the path's own maintainer.
 - **Do not delete anything under `learn/legacy/`.** This plan's own commits touch only
-  `apps/ayokoding-www/content/en/learn/courses/`, this plan's own `plans/` folder, the catalog/metadata
-  code and tests plan 03 built, and `apps/ayokoding-cli`'s toolchain catalog. `learn/legacy/` is read-only
+  `apps/ayokoding-web/content/en/learn/courses/`, this plan's own `plans/` folder, the catalog/metadata
+  code and tests plan 03 built. `learn/legacy/` is read-only
   source material for this plan; plan 14 is the only plan that edits or deletes it.
 - **End-state share of the series gate** (decision 40): this plan's own completion gate proves every one
   of the 105 mapping rows is resolved (covered, migrated, or justified obsolete), all 48 new courses are
@@ -76,9 +75,7 @@ is plan 14's job, using this plan's mapping as its only input.
   plan's mapping marks `covered`.
 - Assigning any of the 48 new courses to a career or skills path manifest.
 - Indonesian content: `content/id/**` stays untouched (decision 35).
-- Any change to plan 05's harness beyond the one new toolchain (WebAssembly) and the install-recipe
-  extensions of the merged `clojure` and `kotlin` entries (plus the one optional `JarFetch.java` lock
-  field they need).
+- Any change to the retired example-harness CLI (plan 05), including any new toolchain or install-recipe extension.
 
 ## Flags for the User
 
@@ -119,22 +116,22 @@ predecessors must complete, while plans without an edge may run in parallel afte
 decision this plan relies on is copied into
 [brd.md](./brd.md#resolved-series-decisions-this-plan-relies-on).
 
-| NN  | Plan suffix                           | Scope                                                                                                                        | Series inputs    |
-| --- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| 01  | `navigation-and-display`              | Strip `NN ·` title prefixes; path position numbers; sidebar auto-scroll; render fixes                                        | —                |
-| 02  | `path-model`                          | Phases, goals, `assumes`, outline marker, prerequisite revision, closure checks, career copy                                 | 01               |
-| 03  | `catalog-and-metadata`                | Course metadata schema and backfill, categories, catalog page, course landing header                                         | 01               |
-| 04  | `learning-experience`                 | Browser progress, phase roadmap page, context bar, mark complete, Learn home                                                 | 02, 03           |
-| 05  | `code-harness`                        | `ayokoding-cli`, `run.yaml` contract, runners, Nx target, CI, quality-gate propagation                                       | —                |
-| 06  | `accounting-courses`                  | Write 24 accounting courses; restructure both accounting paths in the same PR                                                | 02, 03, 05       |
-| 07  | `erp-courses`                         | Write 30 ERP courses; restructure both ERP paths in the same PR                                                              | 06               |
-| 08  | `capstone-courses`                    | Rewrite 8 skeleton capstones; give the AI Engineer path its goal                                                             | 02, 03, 05       |
-| 09  | `filler-rewrites`                     | Rewrite 8 templated filler courses                                                                                           | 03, 05           |
-| 10  | `legacy-unique-migration` (this plan) | Inventory legacy topics vs courses; build 48 new courses for topics without equivalents; record the legacy-to-course mapping | 03, 05           |
-| 11  | `audit-languages-and-tooling`         | Audit and fix language and tooling courses                                                                                   | 05               |
-| 12  | `audit-cs-systems-and-data`           | Audit and fix CS, systems, concurrency, distributed, database, and data courses                                              | 05               |
-| 13  | `audit-product-security-ai`           | Audit and fix web, backend, mobile, security, AI, testing, architecture, product courses                                     | 05               |
-| 14  | `legacy-removal`                      | Delete `learn/legacy`, add 308 redirects, repoint `docs/` links, update specs and tests, carry the series-completion gate    | 10 (+11–13 done) |
+| NN  | Plan suffix                           | Scope                                                                                                                        | Series inputs                            |
+| --- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 01  | `navigation-and-display`              | Strip `NN ·` title prefixes; path position numbers; sidebar auto-scroll; render fixes                                        | —                                        |
+| 02  | `path-model`                          | Phases, goals, `assumes`, outline marker, prerequisite revision, closure checks, career copy                                 | 01                                       |
+| 03  | `catalog-and-metadata`                | Course metadata schema and backfill, categories, catalog page, course landing header                                         | 01                                       |
+| 04  | `learning-experience`                 | Browser progress, phase roadmap page, context bar, mark complete, Learn home                                                 | 02, 03                                   |
+| 05  | `code-harness`                        | Code-example harness: `run.yaml` contract, runners, Nx target, CI, quality-gate propagation (delivered and since retired)    | —                                        |
+| 06  | `accounting-courses`                  | Write 24 accounting courses; restructure both accounting paths in the same PR                                                | 02, 03, 05 (delivered and since retired) |
+| 07  | `erp-courses`                         | Write 30 ERP courses; restructure both ERP paths in the same PR                                                              | 06                                       |
+| 08  | `capstone-courses`                    | Rewrite 8 skeleton capstones; give the AI Engineer path its goal                                                             | 02, 03, 05 (delivered and since retired) |
+| 09  | `filler-rewrites`                     | Rewrite 8 templated filler courses                                                                                           | 03, 05 (delivered and since retired)     |
+| 10  | `legacy-unique-migration` (this plan) | Inventory legacy topics vs courses; build 48 new courses for topics without equivalents; record the legacy-to-course mapping | 03, 05 (delivered and since retired)     |
+| 11  | `audit-languages-and-tooling`         | Audit and fix language and tooling courses                                                                                   | 05 (delivered and since retired)         |
+| 12  | `audit-cs-systems-and-data`           | Audit and fix CS, systems, concurrency, distributed, database, and data courses                                              | 05 (delivered and since retired)         |
+| 13  | `audit-product-security-ai`           | Audit and fix web, backend, mobile, security, AI, testing, architecture, product courses                                     | 05 (delivered and since retired)         |
+| 14  | `legacy-removal`                      | Delete `learn/legacy`, add 308 redirects, repoint `docs/` links, update specs and tests, carry the series-completion gate    | 10 (+11–13 done)                         |
 
 ## How the Work Runs
 

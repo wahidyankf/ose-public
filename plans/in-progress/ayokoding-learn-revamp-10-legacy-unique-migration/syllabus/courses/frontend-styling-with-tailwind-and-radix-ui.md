@@ -4,8 +4,8 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-tailwindcss` (7 files, 33,580 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-radix-ui` (7 files, 35,262 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-tailwindcss` (7 files, 33,580 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-radix-ui` (7 files, 35,262 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches utility-first styling with Tailwind CSS and unstyled, accessible component primitives with Radix UI, used together. It excludes general CSS fundamentals and general accessibility, already touched in `frontend-essentials` and `advanced-frontend`.

@@ -14,11 +14,11 @@ No career or skills path holds any of the 48 courses. Every one of the 48 course
 members, per [tech-docs/004](../../tech-docs/004-catalog-metadata-and-path-membership.md)). A finished course
 therefore changes no core path and no extension phase; the courses are discoverable only via the catalog's
 category grouping until a later plan (or a path's own maintainer) assigns them. In Phase 0 the executor
-re-reads the merged manifests under `apps/ayokoding-www/content/en/learn/` and confirms none of the 48 slugs
+re-reads the merged manifests under `apps/ayokoding-web/content/en/learn/` and confirms none of the 48 slugs
 appears in any of them. The Phase 0 search is, run from the repository root:
 
 ```bash
-grep -rln -E "clojure-essentials|web-backends-in-clojure-with-pedestal|database-migrations-with-clojure-and-migratus" apps/ayokoding-www/content apps/ayokoding-www/src apps/ayokoding-www/tests specs/apps/ayokoding
+grep -rln -E "clojure-essentials|web-backends-in-clojure-with-pedestal|database-migrations-with-clojure-and-migratus" apps/ayokoding-web/content apps/ayokoding-web/manifests specs/apps/ayokoding
 ```
 
 repeated for the remaining 45 slugs from

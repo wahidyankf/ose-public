@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/f-sharp` (13 files, 47,548 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/f-sharp` (13 files, 47,548 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches F# itself in depth, beyond the `just-enough-fsharp` primer: idioms, the standard library, error handling, testing, and tooling a working F# developer needs day to day. It excludes any specialized angle already owned by another course (noted in Why this exists).
@@ -38,7 +38,7 @@ After this course you can:
 Provenance to cite in the course `## References` section. The maker re-verifies each item and the Content Quality Gate checks it; no inline confidence label is used.
 
 - F#'s own official documentation and standard-library reference, read and dated at writing time, since standard-library APIs change between versions.
-- The pinned toolchain version in `apps/ayokoding-cli` is the single source of truth for any version-specific syntax or API; no example claims a behaviour the pinned version does not have.
+- The pinned toolchain version named in the lesson is the single source of truth for any version-specific syntax or API; no example claims a behaviour the pinned version does not have.
 
 ## Concepts
 
@@ -116,7 +116,7 @@ Build a small, idiomatic F# command-line tool (reads input, transforms it, write
 
 ## Course-specific checks
 
-Every example's pinned F# toolchain version is the one declared in `apps/ayokoding-cli`; a change to that pinned version triggers the full examples run (plan 05's toolchain-change rule).
+Every example's pinned F# toolchain version is the one the lesson names; a change to that pinned version means the author re-runs each affected example and compares its output with the lesson's Output block.
 
 ## Lineage
 

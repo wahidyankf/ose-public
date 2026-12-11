@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/artificial-intelligence/tools/pi-coding-agent` (12 files, 42,533 words)
+- `apps/ayokoding-web/content/en/learn/legacy/artificial-intelligence/tools/pi-coding-agent` (12 files, 42,533 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Pi coding agent as an engineer would actually drive it from a terminal: configuration, prompting discipline, tool/permission scoping, and failure recovery. It excludes the vendor's own onboarding tutorial and any content that only a live account can prove.

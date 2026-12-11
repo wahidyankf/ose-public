@@ -4,8 +4,8 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-testing/tools/testing-library` (5 files, 36,103 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-testing/tools/vitest` (5 files, 33,839 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-testing/tools/testing-library` (5 files, 36,103 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-testing/tools/vitest` (5 files, 33,839 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Vitest's runner, mocking, and coverage model together with Testing Library's user-facing query philosophy. It excludes end-to-end browser testing (playwright-end-to-end-testing).

@@ -117,10 +117,10 @@ flowchart TD
 
 - **Plan path after promotion:** `plans/in-progress/ayokoding-learn-revamp-10-legacy-unique-migration/`
   (written below as `<plan>/`). Evidence goes to `<plan>/evidence/`.
-- **Course folder:** `<dir>` means `apps/ayokoding-www/content/en/learn/courses/<slug>` for the
+- **Course folder:** `<dir>` means `apps/ayokoding-web/content/en/learn/courses/<slug>` for the
   course in hand.
-- **Test files:** `<wtests>` means `apps/ayokoding-www/tests`. Every `UNIT-NODE` step path below
-  is written as `<wtests>/unit/…` (relative to `apps/ayokoding-www`, which is `UNIT-NODE`'s `--cwd`).
+- **Test files:** `<wtests>` means `apps/ayokoding-web/tests`. Every the author's manual check step path below
+  is written as `<wtests>/unit/…` (relative to `apps/ayokoding-web`, which is the author's manual check's `--cwd`).
 - **Scratch:** the execution ledger, saved partial work, and probe content live in the execution
   worktree's `local-tmp/ayokoding-learn/` (gitignored). The ledger is
   `local-tmp/ayokoding-learn/execution-ledger.md`; this plan writes only under its heading
@@ -138,13 +138,11 @@ flowchart TD
 - **Evidence hygiene:** evidence files contain repository-relative paths only. Never paste an
   absolute home-directory path, a hostname, a token, or `.env*` content (the PR leak review treats
   machine-specific values as leaks).
-- **Never commit** `apps/ayokoding-www/next-env.d.ts` (the dev server and `next build` rewrite it) or
-  `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
+- **Never commit** `.serena/project.yml`. Before every commit run `rtk git status --short` and restore it with
   `rtk git checkout -- <file>` if it shows as modified.
-- **Never touch** `.env.prod` or `.env.stag`. If the dev server needs a variable, copy the key from
-  `apps/ayokoding-www/.env.example` into an uncommitted `apps/ayokoding-www/.env.local`.
-- **English only.** Nothing under `apps/ayokoding-www/content/id/**` changes. After every
-  `GEN-INDEXES`, `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+- **Never touch** `.env.prod` or `.env.stag`.
+- **English only.** Nothing under `apps/ayokoding-web/content/id/**` changes. After every
+  `GEN-INDEXES`, `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
 - **Bounded loops:** every maker→checker loop and every quality gate in this plan (mode gate, Content
   Quality Gate, the toolchain procedure's own checks, and every code-review loop) runs at **most 2
   cycles**; a harness repair runs at most 2 attempts. A course, toolchain, or finding still failing
@@ -167,46 +165,26 @@ flowchart TD
 
 Run every command from the execution worktree root. Expected results are stated at each use.
 
-| Name                   | Command                                                                                                                                                                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UNIT-FE <file>`       | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit-fe <file>`                                                                                                             |
-| `UNIT-NODE <file>`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit <file>`                                                                                                                |
-| `TYPECHECK`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:typecheck`                                                                                                                                   |
-| `LINT`                 | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-www:lint`                                                                                                                                           |
-| `UNIT`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:unit`                                                                                                                                   |
-| `QUICK`                | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:quick`                                                                                                                                  |
-| `E2E-QUICK`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:quick`                                                                                                                           |
-| `BE-E2E-QUICK`         | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:quick`                                                                                                                           |
-| `INTEGRATION`          | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:test:integration`                                                                                                                               |
-| `E2E`                  | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e`                                                                                                                                |
-| `BE-E2E`               | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:e2e`                                                                                                                                |
-| `GEN-INDEXES`          | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes`                                                                                                                        |
-| `VALIDATE-INDEXES`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:validate-indexes`                                                                                                                            |
-| `DEV`                  | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-www` (serves `http://localhost:3101`)                                                                                                              |
-| `BUILD`                | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:build`                                                                                                                                          |
-| `START`                | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:start` (serves port 3101)                                                                                                                      |
-| `HARNESS-GENERATE`     | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ./rhino harness adapters generate`                                                                                                                                           |
-| `HARNESS-VALIDATE`     | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino harness adapters validate`                                                                                                                                               |
-| `LINT-MD`              | `rtk npm run lint:md`                                                                                                                                                                                                                                      |
-| `CORPUS-GUARD`         | `UNIT-NODE <wtests>/unit/be-steps/course-metadata.steps.ts` (plan 03's real-corpus guard, extended by this plan's Phase 2 to the 48 new slugs and the 230-course totals; prints "Expected estimatedHours for every non-outline course:" on drift)          |
-| `MAPPING-GUARD`        | `UNIT-NODE <wtests>/unit/be-steps/legacy-mapping.steps.ts` (this plan's new mapping-completeness and legacy-untouched test)                                                                                                                                |
-| `CLI-BUILD`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:build`                                                                                                                                       |
-| `CLI-TEST`             | the as-merged Go test command for `apps/ayokoding-cli`, confirmed at Phase 0 (expected form: `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:test`)                                          |
-| `TOOLCHAIN-LIST`       | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli toolchains list`                                                                                                                           |
-| `TOOLCHAIN-BUILD <id>` | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli toolchains build <id>`                                                                                                              |
-| `SMOKE`                | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli --content apps/ayokoding-cli/tests/testdata/toolchain-smoke examples check --all` (plan 05's toolchain smoke table, one row per toolchain) |
-| `PROBE <args>`         | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli --content local-tmp/ayokoding-learn/probe-content <args>` (throwaway probe courses; never committed)                                       |
-| `EX-VALIDATE [<slug>]` | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples validate [--course <slug>]`                                                                                                    |
-| `EX-SYNC <slug>`       | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples sync --course <slug>`                                                                                                          |
-| `EX-SYNC-WRITE <slug>` | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples sync --write --course <slug>`                                                                                              |
-| `EX-RUN <slug>`        | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples run --course <slug>`                                                                                                              |
-| `EX-RECORD <slug>`     | `rtk ./hippo run --class transactional --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples run --course <slug> --record`                                                                                                 |
-| `EX-CHECK <slug>`      | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples check --course <slug>`                                                                                                            |
-| `EX-CHECK-ALL`         | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples check --all` (the full run; required once after any change under `toolchains/`, per plan 05's decision 33)                        |
-| `EX-CHECK-SINCE`       | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:examples:check` (selects the opted-in courses changed since `origin/main`)                                                                      |
-| `EX-COVERAGE`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples coverage`                                                                                                                      |
-| `FORMAT-PY <files>`    | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ruff format --no-cache <files>` (Phase 0 confirms this form)                                                                                                                 |
-| `FORMAT-MD <files>`    | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- npx prettier --write <files>`                                                                                                                                                |
+| Name                                                     | Command                                                                                                                                        |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| the author's manual check of the retired TypeScript step | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-web -- npx vitest run --project unit-fe <file>` |
+| the author's manual check of the retired TypeScript step | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-web -- npx vitest run --project unit <file>`    |
+| `TYPECHECK`                                              | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:typecheck`                       |
+| `LINT`                                                   | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-web:lint`                               |
+| `UNIT`                                                   | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick`                      |
+| `QUICK`                                                  | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick`                      |
+| `E2E-QUICK`                                              | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:quick`               |
+| `BE-E2E-QUICK`                                           | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:quick`               |
+| `INTEGRATION`                                            | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration`                   |
+| `E2E`                                                    | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`                    |
+| `BE-E2E`                                                 | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:e2e`                    |
+| `DEV`                                                    | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-web`                                   |
+| `BUILD`                                                  | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:build`                              |
+| `HARNESS-GENERATE`                                       | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ./rhino harness adapters generate`                               |
+| `HARNESS-VALIDATE`                                       | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino harness adapters validate`                                   |
+| `LINT-MD`                                                | `rtk npm run lint:md`                                                                                                                          |
+| `FORMAT-PY <files>`                                      | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ruff format --no-cache <files>` (Phase 0 confirms this form)     |
+| `FORMAT-MD <files>`                                      | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- npx prettier --write <files>`                                    |
 
 Notes:
 
@@ -219,10 +197,8 @@ Notes:
   `EX-RECORD` writes only expected files that are missing; it never overwrites one. `EX-CHECK-ALL`
   runs every opted-in course in the repository (230 by the end of this plan), so it takes hours; run
   it in the background and poll every 2 minutes.
-- `E2E` builds the app with the fixture manifests in `apps/ayokoding-www-fe-e2e/fixtures/manifests/`
+- `E2E` builds the app with the fixture manifests in `apps/ayokoding-web-fe-e2e/fixtures/manifests/`
   and runs every scenario in three browsers. `INTEGRATION` depends on `build`, so it is heavy too.
-- `DEV` and `START` both bind port 3101: never run them at the same time, and stop each one before
-  `E2E` or `BE-E2E` (their Playwright `webServer` also binds 3101).
 
 ### Agent Topology
 
@@ -231,7 +207,7 @@ serially in the coordinator, because its edits share `catalog.yaml` and `JarFetc
 shared-output edge); only its read-only probes of the two Clojure framework courses may fan out, to at
 most 2 agents, once the `clojure` install recipe is green. Phase 3 fans out to
 at most 3 background maker agents per wave, one per course, using the maker for the course's mode
-(`apps-ayokoding-www-by-example-maker` or `apps-ayokoding-www-annotated-concept-maker`), then the
+(`apps-ayokoding-web-by-example-maker` or `apps-ayokoding-web-annotated-concept-maker`), then the
 mode's checker and quality gate, the Content Quality Gate, and a harness job. Gherkin goes to
 `specs-maker` (checked by `specs-checker`); the TypeScript test-extension work of Phase 2 is
 delegated to `swe-developer`. Phase 5 uses `swe-web-tester` and `swe-usability-tester` for the tester
@@ -272,20 +248,20 @@ flowchart TD
       are separate commits.
 - [ ] Follow Conventional Commits: `<type>(<scope>): <description>`, imperative, no period, header
       at most 100 characters. Planned messages:
-  - `feat(ayokoding-cli): extend the Clojure toolchain with an install recipe`,
-    `feat(ayokoding-cli): extend the Kotlin toolchain with an install recipe`, and
-    `feat(ayokoding-cli): add the WebAssembly toolchain` (Phase 1; the shared `JarFetch.java` change rides
+  - (void toolchain commit),
+    (void toolchain commit), and
+    (void toolchain commit) (Phase 1; the shared `JarFetch.java` change rides
     in the first of them, and a recipe extension for another toolchain gets its own commit only if Phase 0
     finds a course that needs one)
-  - `test(ayokoding-www): add the legacy-migration test extensions` (Phase 2)
-  - `docs(ayokoding-www): write legacy-migration courses, wave N` (16 commits; the body names the 3 slugs)
-  - `fix(ayokoding-www): <finding summary>` (one per tester-gate fix, if any)
+  - `test(ayokoding-web): add the legacy-migration test extensions` (Phase 2)
+  - `docs(ayokoding-web): write legacy-migration courses, wave N` (16 commits; the body names the 3 slugs)
+  - `fix(ayokoding-web): <finding summary>` (one per tester-gate fix, if any)
   - `docs(plans): record ayokoding-learn-revamp-10 evidence`
   - `chore(plans): move ayokoding-learn-revamp-10-legacy-unique-migration to done`
 - [ ] Keep each change with its tests, specs, regenerated indexes, and generated harness routes in
       the same commit; stage explicit paths only, never `git add -A`.
 - [ ] Before every commit, run `rtk git status --short` and confirm
-      `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are neither staged nor modified.
+      `.serena/project.yml` are neither staged nor modified.
 
 ---
 
@@ -380,27 +356,27 @@ Phase 0 opens no PR. Its evidence rides the DU-10 PR.
       not a requirement that plans 01 to 09 be archived before this plan starts.
 - [ ] [AI] Confirm the shared source names and contracts against `origin/main`; record the merged
       results in `<plan>/evidence/phase-0-contracts.md`:
-  - plan 02: `rtk git grep -n "R4" origin/main -- apps/ayokoding-www/src/features/course-paths/core`
+  - plan 02: (a retired Next.js source check, void)
     shows the closure rule this plan relies on (no path assignment needs R4's stronger rules);
-  - plan 03: `rtk git cat-file -e origin/main:apps/ayokoding-www/src/features/content/core/course-metadata.ts`
-    and `...course-categories.ts` both exit 0; `rtk git grep -n "COURSE_CATEGORIES" origin/main -- apps/ayokoding-www/src`
+  - plan 03: (a retired Next.js source check, void)
+    and `...course-categories.ts` both exit 0; (a retired Next.js source check, void)
     shows the 14-category constant;
-  - plan 05: `rtk git grep -n "examples:check" origin/main -- apps/ayokoding-www/project.json` shows
-    the Nx target; `rtk git ls-tree -r --name-only origin/main apps/ayokoding-cli` lists the Go
+  - plan 05: `rtk git grep -n "examples:check" origin/main -- apps/ayokoding-web/project.json` shows
+    the Nx target; the retired example-harness CLI check (void) lists the Go
     project; the "Adding a Toolchain" procedure lives at
     `plans/done/2026-10-19__ayokoding-learn-revamp-05-code-harness/tech-docs/005-runners-and-toolchain-catalog.md:218`
     (`## Adding a Toolchain`); confirm that heading still exists on `origin/main` and record any
-    difference; `rtk git grep -n "toolchains build\|toolchains list" origin/main -- apps/ayokoding-cli`
+    difference; the retired example-harness CLI check (void)
     confirms the CLI subcommand names this plan's `TOOLCHAIN-BUILD`/`TOOLCHAIN-LIST` commands use, and
-    `rtk git grep -n "^test" origin/main -- apps/ayokoding-cli/project.json` confirms the `CLI-TEST`
+    the retired example-harness CLI check (void) confirms the `CLI-TEST`
     Nx target name. Record every as-merged name (or "same as planned") in
     `<plan>/evidence/phase-0-contracts.md`; a renamed item is used under its merged name from here on.
   - plan 09 (the toolchain contract this plan extends): re-read the merged catalog and confirm what
     [tech-docs/003](./tech-docs/003-code-harness-determinism-and-toolchain-additions.md#toolchain-changes)
-    describes. Run `rtk git grep -n "clojure" origin/main -- apps/ayokoding-cli/toolchains/catalog.yaml`
+    describes. Run the retired example-harness CLI check (void)
     (the `clojure` entry exists: `kind: language`, version 1.12.6, the `eclipse-temurin:25-jdk` base,
     three SHA-256-checked jars under `/opt/clojure/`, a wrapper on `PATH`, and **no** `install` block);
-    `rtk git ls-tree -r --name-only origin/main apps/ayokoding-cli/toolchains/java apps/ayokoding-cli/toolchains/clojure apps/ayokoding-cli/toolchains/kotlin`
+    the retired example-harness CLI check (void)
     (the `java` directory holds `JarFetch.java`; record the other two directories' files); and read the
     `java` entry's `install` block (the lockfile name `jars.lock`, the install argv
     `java /opt/tools/JarFetch.java /deps/lock/jars.lock /deps/java`, the run-time variable
@@ -410,21 +386,19 @@ Phase 0 opens no PR. Its evidence rides the DU-10 PR.
     this plan uses the merged name everywhere from here on (file name, lockfile name, argv, variable,
     base image). Also record, for `kotlin`, `rust`, `dotnet`, and `elixir`, whether the merged catalog
     entry has an `install` block
-    (`rtk git grep -n "install:" origin/main -- apps/ayokoding-cli/toolchains/catalog.yaml`); Phase 1's
+    the retired example-harness CLI check (void); Phase 1's
     AC-5 uses that record.
   - plans 06 to 08: record their current course additions and any changed shared contracts as part of
     the corpus reconciliation; use only merged content, never another worktree's uncommitted files.
 - [ ] [HUMAN] If a merged-source difference leaves a course mapping or prerequisite unresolved, report
       the specific row and continue only the independent work. Do not treat another live plan's status
       as a blocker unless it is listed in this plan's Depends-on declaration.
-- [ ] [AI] Re-probe Vercel MCP: record in `<plan>/evidence/phase-0-baseline.md` whether any Vercel MCP
-      tool is listed in this session (`present` or `absent`). Either way this plan uses no Vercel tool
-      (it adds no `app` deploy surface); record no Vercel identifiers.
-- [ ] [AI] Confirm no API-code boundary is touched: `rtk git grep -n "" origin/main -- apps/ayokoding-www/src/server`
+
+- [ ] [AI] Confirm no API-code boundary is touched: (a retired Next.js source check, void)
       is read only for context, and this plan's own File-Impact tree
       ([tech-docs/010](./tech-docs/010-file-impact.md)) touches no file under `src/server`. Record the
       line `api-gate: not applicable` in `<plan>/evidence/phase-0-baseline.md` with the reason "this
-      plan adds Markdown content and test files only; no tRPC procedure or payload shape changes."
+      plan adds Markdown content and test files only; no API procedure or payload shape changes."
       Phase 5 follows that record (no wire verification needed; only the UI-gate and rule-15 triad run).
 
 ### Contracts and Toolchain Lock Source
@@ -453,7 +427,7 @@ Phase 0 opens no PR. Its evidence rides the DU-10 PR.
 
 ### Baseline and Inventory
 
-- [ ] [AI] **Legacy tree re-count.** `find apps/ayokoding-www/content/en/learn/legacy -type f -name '*.md' | wc -l`.
+- [ ] [AI] **Legacy tree re-count.** `find apps/ayokoding-web/content/en/learn/legacy -type f -name '*.md' | wc -l`.
       Acceptance: `1150`, matching the authoring-time evidence
       ([brd.md](./brd.md#evidence-measured-2026-10-09-at-originmain-bb7f90137)). A different count means
       `learn/legacy/` changed since authoring (it should not have, by every earlier plan's own stated
@@ -467,14 +441,14 @@ Phase 0 opens no PR. Its evidence rides the DU-10 PR.
       before the test exists).
 - [ ] [AI] **Slug-collision check.** Compare the 48 slugs in
       [syllabus/courses/README.md](./syllabus/courses/README.md) against
-      `rtk git ls-tree --name-only origin/main apps/ayokoding-www/content/en/learn/courses/`. Acceptance:
+      `rtk git ls-tree --name-only origin/main apps/ayokoding-web/content/en/learn/courses/`. Acceptance:
       zero overlap; any collision is an unexpected state (stop and report; a later plan must have
       claimed the same slug).
-- [ ] [AI] **Outline baseline.** `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md`.
+- [ ] [AI] **Outline baseline.** `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md`.
       Acceptance: 0 files (plans 06 to 09 filled every skeleton; decision 40's share so far). A nonzero
       count is an unexpected state: stop and report to the user rather than assume which course is
       still outline.
-- [ ] [AI] **Course-count baseline.** `grep -l "^category: " apps/ayokoding-www/content/en/learn/courses/*/_index.md | wc -l`.
+- [ ] [AI] **Course-count baseline.** `grep -l "^category: " apps/ayokoding-web/content/en/learn/courses/*/_index.md | wc -l`.
       Acceptance: `182`, matching [tech-docs/004](./tech-docs/004-catalog-metadata-and-path-membership.md#category-totals-after-this-plan)'s
       "Before" column.
 - [ ] [AI] Run `QUICK`. Acceptance: exit 0. Save the summary (exit code, test counts, line coverage)
@@ -488,11 +462,11 @@ Phase 0 opens no PR. Its evidence rides the DU-10 PR.
       counts (the 182 pre-existing courses are covered; the 48 new slugs do not exist yet, so they are
       not yet in the denominator).
 - [ ] [AI] Start `DEV` in the background. With Playwright MCP at 1280×800, open
-      `http://localhost:3101/en/learn/courses`. Acceptance: the catalog shows 182 courses and the
+      the local dev server's `/en/learn/courses`. Acceptance: the catalog shows 182 courses and the
       "Before" per-category counts of
       [tech-docs/004](./tech-docs/004-catalog-metadata-and-path-membership.md#category-totals-after-this-plan).
       Save `<plan>/evidence/phase-0-before-catalog-en-1280px.png`. Stop `DEV`, then run
-      `rtk git status --short` and restore `apps/ayokoding-www/next-env.d.ts` if changed.
+      `rtk git status --short`.
 
 ### Ledger
 
@@ -528,168 +502,27 @@ Phase 0 opens no PR. Its evidence rides the DU-10 PR.
 
 ## Phase 1: Toolchain Changes (Jar Install Recipes and WebAssembly) and the Full-Run Baseline
 
-- **Input:** [tech-docs/003](./tech-docs/003-code-harness-determinism-and-toolchain-additions.md#toolchain-changes)
-  (plan 05's "Adding a Toolchain" procedure, confirmed as-merged in Phase 0; plan 09's `clojure` entry
-  and `java` install recipe, as recorded in `<plan>/evidence/phase-0-contracts.md`).
-- **Outcome:** `JarFetch.java` accepts the optional `clojars` repository field; the merged `clojure`
-  entry and the `kotlin` entry each carry the hash-locked jar `install` recipe; the new `webassembly`
-  toolchain exists; every install-recipe gap Phase 0 found for the other toolchains is closed (or
-  recorded as "none found"); each change is smoke-tested; the Pedestal, Migratus, and Ktor-with-Flyway
-  library sets are proven by probes; one full `EX-CHECK-ALL` run is green on this branch, recorded
-  before any course needing a changed entry starts in Phase 3; the real per-toolchain run time is
-  measured against the CI budget.
-- **Proof:** `<plan>/evidence/phase-1-toolchains.md` (RED/GREEN outputs),
-  `<plan>/evidence/phase-1-probes.md`, and `<plan>/evidence/phase-1-timing.md`.
-- _Suggested executor: `swe-developer` (the `ayokoding-cli` toolchain catalog and its Go tests)._
-
-Every production-code outcome below keeps RED, GREEN, and REFACTOR as separate steps, per the
-plan-authoring contract; this is code (catalog entries, Dockerfiles, `JarFetch.java`, and their smoke
-courses and Go tests), not course content. The acceptance criteria run in order, because AC-1 changes
-the shared tool that AC-2 and AC-3 copy. Phase 1 generates no course's `jars.lock`; each lock-bearing
-course generates its own in Phase 3 by the [Lock Generation Procedure](#lock-generation-procedure)
-below. Plan 09's `clojure` entry and `java` install recipe are consumed as merged and are not
-re-added; where the steps below say "the merged name", Phase 0's record is the source.
+**Void.** Every task in this phase extended the retired example-harness CLI's toolchain catalog (install recipes, the WebAssembly toolchain, and the conditional recipes of AC-5). Those tasks are removed from this plan; the plan owner re-scopes this phase before execution. The acceptance tasks below are not run.
 
 ### AC-1 — `JarFetch.java` accepts the optional repository field
 
-- **Input:** the merged `toolchains/java/JarFetch.java`, its catalog `install` block, and plan 09's
-  lock-agreement unit; tech-docs/003, change 1.
-- **Outcome:** a lock line `<group>:<artifact>:<version> <sha256> [<repository>]` is valid, where
-  `<repository>` is `central` (the default, `https://repo.maven.apache.org/maven2/`) or `clojars`
-  (`https://repo.clojars.org/`); a two-field line behaves exactly as before; any other repository name,
-  and any hash difference, fails the build naming the line.
-- [ ] [AI] **RED:** add a smoke course under `apps/ayokoding-cli/tests/testdata/toolchain-smoke/` (plan
-      05's layout, as plan 09 used it) with one `java` unit that declares
-      `dependencies.lockfile: jars.lock`. The lock holds two lines: a small Maven Central jar, and `migratus:migratus:1.6.8`
-      with the `clojars` field (a coordinate that Maven Central does not serve). The unit prints the
-      sorted file names found in `$JARS`. Executor records both SHA-256 values from the repositories
-      and the access date. Add the course's row to the toolchain smoke table and extend plan 09's
-      lock-agreement unit to expect the three-field format and to reject an unknown repository name.
-      Run `CLI-TEST` and `TOOLCHAIN-BUILD java` against the smoke course. Acceptance: both fail —
-      the merged recipe reads Maven Central only, so the Clojars coordinate cannot be fetched; save the
-      output in `<plan>/evidence/phase-1-toolchains.md`.
-- [ ] [AI] **GREEN:** edit `toolchains/java/JarFetch.java`: parse the optional third field, map `central`
-      and `clojars` to their base URLs, reject any other name, and keep the SHA-256 check unchanged.
-      Run `CLI-BUILD`, `TOOLCHAIN-BUILD java`, `CLI-TEST`, and `SMOKE`. Acceptance: all exit 0; the
-      smoke unit prints both jar file names on two executions with agreeing output.
-- [ ] [AI] **Negative cases:** in scratch copies, (a) change one hash of the smoke lock and rebuild its
-      environment; (b) change the third field to `elsewhere` and rebuild. Acceptance: each build fails
-      with a message naming the line (hash mismatch, unknown repository) and never starts the unit; save
-      both outputs and discard the copies.
-- [ ] [AI] **REFACTOR:** comment the field in `JarFetch.java` and in the `java` catalog entry's recipe
-      note; no behaviour change. Run `CLI-TEST`. Acceptance: exit 0.
+**Void with this phase.** The toolchain task of the retired example-harness CLI is removed; the plan owner re-scopes it before execution.
 
 ### AC-2 — The merged `clojure` entry gains the install recipe
 
-- **Input:** the Phase 0 record of the merged `clojure` entry (no `install` block); tech-docs/003,
-  change 2.
-- **Outcome:** the `clojure` entry has an `install` block (lockfile `jars.lock`, argv
-  `java /opt/tools/JarFetch.java /deps/lock/jars.lock /deps/clojure`, run-time variable
-  `JARS=/deps/clojure`); `toolchains/clojure/` holds a byte-identical copy of `JarFetch.java` and its
-  Dockerfile copies it; the `clojure` wrapper builds the class path from the three core jars and then
-  every jar in `$JARS` in sorted file-name order as explicit entries (no `*` wildcard).
-- [ ] [AI] **RED:** add a smoke course with one `clojure` unit that declares
-      `dependencies.lockfile: jars.lock` (one `org.clojure:test.check` 1.1.3 line from Maven Central,
-      hash recorded by the executor), requires `clojure.test.check.generators`, and prints a value drawn
-      with a fixed seed plus the class-path file names in order. Add its smoke-table row and a Go unit
-      that asserts every `JarFetch.java` under `toolchains/` is byte-identical to
-      `toolchains/java/JarFetch.java`. Run `CLI-TEST` and `TOOLCHAIN-BUILD clojure` against the smoke
-      course. Acceptance: the smoke course fails (a toolchain without an `install` recipe cannot host a
-      unit that has a lockfile); save the output.
-- [ ] [AI] **GREEN:** add `COPY JarFetch.java /opt/tools/JarFetch.java` and the copy itself to
-      `toolchains/clojure/`, rewrite the wrapper's class path as described, and add the catalog
-      `install` block. The version stays 1.12.6 and the three core jars stay as plan 09 pinned them. Run
-      `CLI-BUILD`, `TOOLCHAIN-BUILD clojure`, `CLI-TEST`, and `SMOKE`. Acceptance: all exit 0; the unit
-      passes under `--network none` on two executions with agreeing output, and the printed class path
-      lists the three core jars first, then the locked jars in sorted order; the byte-identity unit
-      passes.
-- [ ] [AI] **REFACTOR:** align the entry's field order, comments, and wrapper style with the `java`
-      entry; no behaviour change. Run `CLI-TEST`. Acceptance: exit 0.
-- [ ] [AI] Commit AC-1 and AC-2 together (the Clojure recipe is the first user of the field):
-      `feat(ayokoding-cli): extend the Clojure toolchain with an install recipe`, explicit paths only.
+**Void with this phase.** The toolchain task of the retired example-harness CLI is removed; the plan owner re-scopes it before execution.
 
 ### AC-3 — The `kotlin` entry gains the same install recipe
 
-- **Input:** the Phase 0 record of the `kotlin` entry (a derived image on the same Temurin 25 base);
-  tech-docs/003, change 3. If Phase 0 found an `install` block already on `kotlin`, record it, run only
-  the smoke step below, and skip RED, GREEN, and REFACTOR.
-- **Outcome:** the `kotlin` entry has the identical `install` block with `JARS=/deps/kotlin`;
-  `toolchains/kotlin/` holds a byte-identical `JarFetch.java` and its Dockerfile copies it.
-- [ ] [AI] **RED:** add a smoke course with one `kotlin` unit that declares
-      `dependencies.lockfile: jars.lock` (one small Maven Central jar), loads one class from it, and prints a fixed line,
-      using `$JARS` in the class path the way the merged `java` smoke unit does. Add its smoke-table
-      row. Run `CLI-TEST` and `TOOLCHAIN-BUILD kotlin` against the smoke course. Acceptance: the smoke
-      course fails for the missing `install` recipe; save the output.
-- [ ] [AI] **GREEN:** copy `JarFetch.java` into `toolchains/kotlin/`, add the `COPY` line, and add the
-      catalog `install` block. Run `CLI-BUILD`, `TOOLCHAIN-BUILD kotlin`, `CLI-TEST`, and `SMOKE`.
-      Acceptance: all exit 0; the unit passes under `--network none` on two executions with agreeing
-      output; the byte-identity unit still passes (now three copies).
-- [ ] [AI] **REFACTOR:** align comments and field order with the `java` and `clojure` entries. Run
-      `CLI-TEST`. Acceptance: exit 0.
-- [ ] [AI] Commit: `feat(ayokoding-cli): extend the Kotlin toolchain with an install recipe`, explicit
-      paths only.
+**Void with this phase.** The toolchain task of the retired example-harness CLI is removed; the plan owner re-scopes it before execution.
 
 ### AC-4 — The WebAssembly toolchain exists and is smoke-tested
 
-- **Input:** the same procedure; `webassembly-essentials` needs it. This is the only new catalog entry
-  in this plan.
-- **Outcome:** a `webassembly` entry under `apps/ayokoding-cli/toolchains/webassembly/`: the Rust
-  toolchain's WASI compilation target (named `wasm32-wasip1` in current Rust; older text says
-  `wasm32-wasi`, so the executor reads the pinned Rust version's target list and records the name)
-  plus a pinned, deterministic WASI runtime (no browser, no JIT nondeterminism).
-- [ ] [AI] **RED:** add a smoke course with one `webassembly` unit (a small Rust program compiled to
-      the WASI target and run under the runtime, printing a fixed line) and a smoke-table row. Run
-      `CLI-TEST` and `TOOLCHAIN-BUILD webassembly`. Acceptance: both fail with the unknown-toolchain-id
-      reason; save the output.
-- [ ] [AI] **GREEN:** add the `webassembly` catalog entry and Dockerfile (the WASI target plus the
-      pinned WASI runtime, every download checked with `sha256sum -c` against a value written in the
-      file). Run `CLI-BUILD`, `TOOLCHAIN-BUILD webassembly`, `CLI-TEST`, and `SMOKE`. Acceptance: all
-      exit 0; `TOOLCHAIN-LIST` now lists `webassembly`; two executions agree.
-- [ ] [AI] **REFACTOR:** align naming and comments with the existing `rust` entry (the WASI target is a
-      derived variant of it, not a duplicate toolchain definition). Run `CLI-TEST`. Acceptance: exit
-      0, no behaviour change.
-- [ ] [AI] Commit: `feat(ayokoding-cli): add the WebAssembly toolchain`, explicit paths only.
+**Void with this phase.** The toolchain task of the retired example-harness CLI is removed; the plan owner re-scopes it before execution.
 
 ### AC-5 — Install-recipe gaps for the other toolchains (conditional)
 
-- **Input:** the Phase 0 record of which of `rust`, `dotnet`, and `elixir` have an `install` block;
-  [tech-docs/003](./tech-docs/003-code-harness-determinism-and-toolchain-additions.md#install-recipes-for-the-other-toolchains)
-  lists the eight courses (Rust: `database-migrations-with-rust-and-sqlx`, `web-backends-in-rust-with-axum`;
-  .NET: `database-migrations-with-csharp-and-ef-core`, `web-backends-in-csharp-with-aspnetcore`,
-  `database-migrations-with-fsharp-and-dbup`, `web-backends-in-fsharp-with-giraffe`; Elixir:
-  `database-migrations-with-elixir-and-ecto`, `web-backends-in-elixir-with-phoenix-and-liveview`).
-- **Outcome:** each of the three toolchains that lacks a recipe gets one, built the same way as AC-2
-  (a lockfile whose own content hashes are checked at image build, using the toolchain's locked or
-  offline mode: `Cargo.lock`, NuGet `packages.lock.json`, or `mix.lock`; network only at image build,
-  `--network none` at run time). A toolchain that already has a recipe is left unchanged. If all three
-  already have one, the outcome is the line "none found" in `<plan>/evidence/phase-1-toolchains.md`
-  with the Phase 0 inventory as proof.
-- [ ] [AI] Write the decision for each of the three toolchains (`recipe exists` or `recipe missing`) in
-      `<plan>/evidence/phase-1-toolchains.md`, and add one `PENDING` ledger row per missing recipe.
-- [ ] [AI] **Rust RED (only if marked `recipe missing`):** add a smoke course with one `rust` unit
-      that declares `dependencies.lockfile` and fails for the missing recipe. Skip this and the next
-      three steps for a toolchain marked `recipe exists`.
-- [ ] [AI] **Rust GREEN:** add the `install` block and Dockerfile support; the smoke unit passes under
-      `--network none` on two executions with agreeing output, and `SMOKE` is green.
-- [ ] [AI] **Rust REFACTOR:** align with AC-2. Run `CLI-TEST`. Acceptance: exit 0.
-- [ ] [AI] **Rust commit:** `feat(ayokoding-cli): extend the Rust toolchain with an install recipe`,
-      explicit paths only.
-- [ ] [AI] **.NET RED (only if marked `recipe missing`):** add a smoke course with one `dotnet` unit
-      that declares `dependencies.lockfile` and fails for the missing recipe. Skip this and the next
-      three steps for a toolchain marked `recipe exists`.
-- [ ] [AI] **.NET GREEN:** add the `install` block and Dockerfile support; the smoke unit passes under
-      `--network none` on two executions with agreeing output, and `SMOKE` is green.
-- [ ] [AI] **.NET REFACTOR:** align with AC-2. Run `CLI-TEST`. Acceptance: exit 0.
-- [ ] [AI] **.NET commit:** `feat(ayokoding-cli): extend the .NET toolchain with an install recipe`,
-      explicit paths only.
-- [ ] [AI] **Elixir RED (only if marked `recipe missing`):** add a smoke course with one `elixir` unit
-      that declares `dependencies.lockfile` and fails for the missing recipe. Skip this and the next
-      three steps for a toolchain marked `recipe exists`.
-- [ ] [AI] **Elixir GREEN:** add the `install` block and Dockerfile support; the smoke unit passes under
-      `--network none` on two executions with agreeing output, and `SMOKE` is green.
-- [ ] [AI] **Elixir REFACTOR:** align with AC-2. Run `CLI-TEST`. Acceptance: exit 0.
-- [ ] [AI] **Elixir commit:** `feat(ayokoding-cli): extend the Elixir toolchain with an install recipe`,
-      explicit paths only.
+**Void with this phase.** The toolchain task of the retired example-harness CLI is removed; the plan owner re-scopes it before execution.
 
 ### Lock Generation Procedure
 
@@ -754,7 +587,7 @@ by the Lock Generation Procedure. Record each result and the decision it forces 
 
 ### The one full run and the timing measurement
 
-- [ ] [AI] Any change under `apps/ayokoding-cli/toolchains/` puts the PR's examples check in full mode
+- [ ] [AI] Void: any change to the retired example-harness CLI's toolchains would have put the PR's examples check in full mode
       (series decision 33). After the last toolchain commit, run `EX-CHECK-ALL` in the background now
       (before any course uses a changed entry, so this run's own baseline is clean); poll every 2
       minutes. Acceptance: exit 0 across all 182 pre-existing courses (the 48 new ones do not exist
@@ -819,14 +652,14 @@ by the Lock Generation Procedure. Record each result and the decision it forces 
 
 - **Input:** scenario 1–3 of `legacy-mapping-completeness.feature`; the real `learn/legacy` tree; the
   real `syllabus/legacy-to-course-mapping.md` table (already complete at authoring time).
-- **Outcome:** `<wtests>/unit/be-steps/legacy-mapping.steps.ts` binds all 3 scenarios and passes, because
+- **Outcome:** the author's manual check of `legacy-mapping.steps.ts` (retired TypeScript step) binds all 3 scenarios and passes, because
   the mapping artifact this plan authored is already complete; this is the one AC in this phase that
   does not wait for Phase 3.
-- [ ] [AI] **RED:** write `<wtests>/unit/be-steps/legacy-mapping.steps.ts` (`loadFeature` +
+- [ ] [AI] **RED:** write the author's manual check of `legacy-mapping.steps.ts` (retired TypeScript step) (`loadFeature` +
       `describeFeature`), binding scenario 1 (every legacy file matched by exactly one row), scenario 2
       (every row's Target resolves to a real course directory or a dash), and scenario 3 (`learn/legacy`
       is untouched, diffed against the commit where plan 09 merged). Run
-      `UNIT-NODE <wtests>/unit/be-steps/legacy-mapping.steps.ts`. Acceptance: it fails only because the
+      the author's manual check of the retired TypeScript step. Acceptance: it fails only because the
       step file is new and unbound test infrastructure does not exist yet (for example, a missing shared
       word-count helper); save the output.
 - [ ] [AI] **GREEN:** implement the shared helpers the step file needs (a legacy-tree walker, a mapping
@@ -847,14 +680,14 @@ by the Lock Generation Procedure. Record each result and the decision it forces 
 ### AC-7 — Legacy-migrated course completion (RED only — GREEN is Phase 4's job)
 
 - **Input:** the 4 scenarios of `legacy-migrated-course-completion.feature`; the existing
-  `<wtests>/unit/be-steps/course-metadata.steps.ts` and its `checkCourseCorpus` helper.
+  the author's manual check of `course-metadata.steps.ts` (retired TypeScript step) and its `checkCourseCorpus` helper.
 - **Outcome:** the step file is extended to check, for each of the 48 named slugs: no outline status;
   the mode's word floor, capstone, and drilling sections; every code-bearing example/kata/capstone has a
   `run.yaml` with no real network call; the 4 AI-agent courses' References dates are within 30 days of
   the last content commit. **This extension is intentionally RED now** — none of the 48 directories
   exists yet — and turns GREEN incrementally through Phase 3 as each course lands, with full GREEN
   confirmed only at Phase 4's end-state gate.
-- [ ] [AI] **RED:** extend `<wtests>/unit/be-steps/course-metadata.steps.ts` to bind the 4 new scenarios
+- [ ] [AI] **RED:** extend the author's manual check of `course-metadata.steps.ts` (retired TypeScript step) to bind the 4 new scenarios
       against the 48 named slugs (the list in
       [syllabus/courses/README.md](./syllabus/courses/README.md)) and the 4 AI-agent slugs' date check.
       Run `CORPUS-GUARD`. Acceptance: it fails, naming all 48 missing course directories; save the
@@ -872,7 +705,7 @@ by the Lock Generation Procedure. Record each result and the decision it forces 
   [tech-docs/004](./tech-docs/004-catalog-metadata-and-path-membership.md#category-totals-after-this-plan)'s
   "After" column. **Intentionally RED now** (the real corpus is still 182 courses).
 - [ ] [AI] **RED:** bind the scenario; update every hard-coded "181" and every stale per-category count
-      found by `rtk git grep -rn "\b181\b" tests/ apps/ayokoding-www/src` to the 229 totals in the same
+      found by (a retired Next.js source check, void) to the 229 totals in the same
       commit as the binding. Run `CORPUS-GUARD`. Acceptance: it fails, reporting the real count (182) against
       the now-updated expectation (230); save the output.
 - [ ] [AI] **(GREEN deferred.)** Confirmed at [Phase 4](#phase-4-end-state-gate-and-full-local-suites).
@@ -882,7 +715,7 @@ by the Lock Generation Procedure. Record each result and the decision it forces 
 
 - [ ] [AI] Run `TYPECHECK` and `LINT`. Acceptance: exit 0 (the new step files compile and lint clean
       even while their assertions are red against the current corpus).
-- [ ] [AI] Commit `test(ayokoding-www): add the legacy-migration test extensions` (explicit paths: the
+- [ ] [AI] Commit `test(ayokoding-web): add the legacy-migration test extensions` (explicit paths: the
       3 new feature files, the new `legacy-mapping.steps.ts`, and the extended
       `course-metadata.steps.ts`).
 
@@ -951,7 +784,7 @@ This mitigation is the same shape plans 06 to 08 already used at smaller scale (
   48 per-course commits across 16 wave gates, with a checkpoint push after every wave (see [Wave
   Strategy and PR-Size Risk](#wave-strategy-and-pr-size-risk)).
 - **Proof:** the ledger, the per-course commits, and `<plan>/evidence/execution-summary.md`.
-- _Suggested executors: `apps-ayokoding-www-by-example-maker` or `apps-ayokoding-www-annotated-concept-maker`
+- _Suggested executors: `apps-ayokoding-web-by-example-maker` or `apps-ayokoding-web-annotated-concept-maker`
   per course, checked by the matching tutorial checker and quality gate._
 
 Waves run strictly in order, with at most three courses in parallel inside a wave. A course owns one
@@ -989,8 +822,8 @@ coordinator instance runs it.
       course by course; after this wave, confirm `CORPUS-GUARD`'s remaining failures name only the
       courses **not yet** `DONE` in the ledger — no other failure is acceptable).
 - [ ] [AI] `rtk git status --short` lists only this wave's 3 course directories, the plan folder, and
-      nothing under `next-env.d.ts` or `.serena/`. Commit each `DONE` course separately (explicit paths
-      per course) with the header `docs(ayokoding-www): write <slug> (legacy migration, wave N)`.
+      nothing under `.serena/`. Commit each `DONE` course separately (explicit paths
+      per course) with the header `docs(ayokoding-web): write <slug> (legacy migration, wave N)`.
       Acceptance: 3 commits exist (fewer only if a course is `BLOCKED`), and `rtk git status --short` is
       clean for those paths.
 - [ ] [AI] Push the branch (`rtk git push`, or `rtk git push -u origin <branch>` on the first wave).
@@ -998,7 +831,7 @@ coordinator instance runs it.
       Risk](#wave-strategy-and-pr-size-risk)); every later wave's push updates that PR. Poll
       `rtk gh pr checks <number>` every 2 minutes for the affected-courses `examples:check` shard on
       this push. Acceptance: green, or a failure fixed at its root cause before the next wave starts.
-- [ ] [AI] **Wave 1 only:** open the draft PR with `rtk gh pr create --draft --title "docs(ayokoding-www): migrate 48 unique legacy topics into new courses" --body "Draft for the 48-course legacy migration (DU-10); the full body is written at Phase 7."`.
+- [ ] [AI] **Wave 1 only:** open the draft PR with `rtk gh pr create --draft --title "docs(ayokoding-web): migrate 48 unique legacy topics into new courses" --body "Draft for the 48-course legacy migration (DU-10); the full body is written at Phase 7."`.
       Record the PR number in the wave's evidence and use it as `<number>` from here on.
 
 > **Pause Safety**: every committed course is complete and green; every other course does not exist
@@ -1053,7 +886,7 @@ coordinator instance runs it.
 - [ ] [AI] **Ledger.** Row `<slug>` in `local-tmp/ayokoding-learn/execution-ledger.md` set to `DONE` or
       `BLOCKED` with the Loop's fields. Acceptance: the row is complete.
 
-`<dir>` = `apps/ayokoding-www/content/en/learn/courses/<slug>/`; `tutorial-<mode>-quality-gate` is
+`<dir>` = `apps/ayokoding-web/content/en/learn/courses/<slug>/`; `tutorial-<mode>-quality-gate` is
 `tutorial-by-example-quality-gate` or `tutorial-annotated-concept-quality-gate` per the course's mode.
 
 ### Wave 1: `claude-code-for-engineers`, `hermes-agent-for-engineers`, `openclaw-for-engineers`
@@ -1064,7 +897,7 @@ coordinator instance runs it.
 #### `claude-code-for-engineers` (By Example, `ai-engineering`)
 
 - **Spec:** [syllabus/courses/claude-code-for-engineers.md](./syllabus/courses/claude-code-for-engineers.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
   courses" row (Python 3.14 fixture shim; no real network, key, or binary).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** the `## References` access date is within 30 days of this course's last
@@ -1073,7 +906,7 @@ coordinator instance runs it.
 #### `hermes-agent-for-engineers` (By Example, `ai-engineering`)
 
 - **Spec:** [syllabus/courses/hermes-agent-for-engineers.md](./syllabus/courses/hermes-agent-for-engineers.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same References-date check as above (FR5,
@@ -1082,7 +915,7 @@ coordinator instance runs it.
 #### `openclaw-for-engineers` (By Example, `ai-engineering`)
 
 - **Spec:** [syllabus/courses/openclaw-for-engineers.md](./syllabus/courses/openclaw-for-engineers.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same References-date check as above.
@@ -1098,7 +931,7 @@ coordinator instance runs it.
 #### `pi-coding-agent-for-engineers` (By Example, `ai-engineering`)
 
 - **Spec:** [syllabus/courses/pi-coding-agent-for-engineers.md](./syllabus/courses/pi-coding-agent-for-engineers.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "4 AI coding-agent
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same References-date check as Wave 1's three AI-agent courses; plus the
@@ -1108,14 +941,14 @@ coordinator instance runs it.
 #### `playwright-end-to-end-testing` (By Example, `tools-and-practices`)
 
 - **Spec:** [syllabus/courses/playwright-end-to-end-testing.md](./syllabus/courses/playwright-end-to-end-testing.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** Node/TypeScript with Playwright
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** Node/TypeScript with Playwright
   driving committed fixture HTML pages; no real network call.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `frontend-unit-testing-with-vitest-and-testing-library` (By Example, `tools-and-practices`)
 
 - **Spec:** [syllabus/courses/frontend-unit-testing-with-vitest-and-testing-library.md](./syllabus/courses/frontend-unit-testing-with-vitest-and-testing-library.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** Node/TypeScript, Vitest plus
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** Node/TypeScript, Vitest plus
   Testing Library against jsdom; no real network call.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
@@ -1130,7 +963,7 @@ coordinator instance runs it.
 #### `github-actions-and-gh-cli` (By Example, `infrastructure-and-operations`)
 
 - **Spec:** [syllabus/courses/github-actions-and-gh-cli.md](./syllabus/courses/github-actions-and-gh-cli.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's
   `github-actions-and-gh-cli` row (Shell plus Python validators; workflow YAML schema-validated
   offline; `gh` responses from committed JSON fixtures, never a live call).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
@@ -1140,14 +973,14 @@ coordinator instance runs it.
 #### `text-processing-with-awk-sed-and-jq` (Annotated-Concept, `programming-languages`)
 
 - **Spec:** [syllabus/courses/text-processing-with-awk-sed-and-jq.md](./syllabus/courses/text-processing-with-awk-sed-and-jq.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** tech-docs/003's shell row
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** tech-docs/003's shell row
   (GNU awk, GNU sed, jq pinned; no network).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `corporate-finance-essentials` (Annotated-Concept, `accounting`)
 
 - **Spec:** [syllabus/courses/corporate-finance-essentials.md](./syllabus/courses/corporate-finance-essentials.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** Python 3.14, standard
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** Python 3.14, standard
   library only.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
@@ -1162,14 +995,14 @@ coordinator instance runs it.
 #### `practical-data-analytics` (Annotated-Concept, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/practical-data-analytics.md](./syllabus/courses/practical-data-analytics.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** Python 3.14, pinned
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** Python 3.14, pinned
   libraries, SQL against the catalog's existing Postgres toolchain.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `datomic-and-datalog-essentials` (Annotated-Concept, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/datomic-and-datalog-essentials.md](./syllabus/courses/datomic-and-datalog-essentials.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** tech-docs/003's
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** tech-docs/003's
   `datomic-and-datalog-essentials` row (Python 3.14, an in-process reference datom store and Datalog
   evaluator; no real Datomic server).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
@@ -1180,7 +1013,7 @@ coordinator instance runs it.
 #### `advanced-shell-scripting-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/advanced-shell-scripting-in-depth.md](./syllabus/courses/advanced-shell-scripting-in-depth.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's shell row.
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's shell row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 - Run the [wave template](#wave-template-applied-identically-in-every-wave-below)'s "after" (Wave 4
@@ -1195,7 +1028,7 @@ coordinator instance runs it.
 #### `clojure-essentials` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/clojure-essentials.md](./syllabus/courses/clojure-essentials.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** the `clojure` entry plan 09
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** the `clojure` entry plan 09
   added, extended in Phase 1 with the install recipe (tech-docs/003, "The Clojure entry").
 - **Lock-bearing:** `org.clojure:test.check` 1.1.3 and `org.clojure:core.async` 1.9.865 with their
   transitive jars, all from Maven Central; only the property-based-testing and `core.async` examples
@@ -1209,14 +1042,14 @@ coordinator instance runs it.
 #### `python-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/python-in-depth.md](./syllabus/courses/python-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row (Python's pinned toolchain, standard library only).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `golang-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/golang-in-depth.md](./syllabus/courses/golang-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
@@ -1231,21 +1064,21 @@ coordinator instance runs it.
 #### `java-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/java-in-depth.md](./syllabus/courses/java-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `elixir-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/elixir-in-depth.md](./syllabus/courses/elixir-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `typescript-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/typescript-in-depth.md](./syllabus/courses/typescript-in-depth.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language
   in-depth courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
@@ -1260,21 +1093,21 @@ coordinator instance runs it.
 #### `rust-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/rust-in-depth.md](./syllabus/courses/rust-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `csharp-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/csharp-in-depth.md](./syllabus/courses/csharp-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `fsharp-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/fsharp-in-depth.md](./syllabus/courses/fsharp-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
@@ -1290,21 +1123,21 @@ coordinator instance runs it.
 #### `kotlin-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/kotlin-in-depth.md](./syllabus/courses/kotlin-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `dart-in-depth` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/dart-in-depth.md](./syllabus/courses/dart-in-depth.md). **Maker:**
-  `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
+  `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "12 per-language in-depth
   courses" row.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `webassembly-essentials` (By Example, `programming-languages`)
 
 - **Spec:** [syllabus/courses/webassembly-essentials.md](./syllabus/courses/webassembly-essentials.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** the WebAssembly toolchain added
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** the WebAssembly toolchain added
   in Phase 1 (the only new toolchain: Rust compiled to the WASI target recorded in Phase 1 AC-4,
   executed under the pinned WASI runtime; no real browser).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
@@ -1320,7 +1153,7 @@ coordinator instance runs it.
 #### `database-migrations-with-python-and-alembic` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-python-and-alembic.md](./syllabus/courses/database-migrations-with-python-and-alembic.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (Python toolchain, real pinned PostgreSQL 18 container, reusing
   Phase 0's lock source).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
@@ -1330,7 +1163,7 @@ coordinator instance runs it.
 #### `database-migrations-with-java-and-liquibase` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-java-and-liquibase.md](./syllabus/courses/database-migrations-with-java-and-liquibase.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (the merged `java` toolchain, real PostgreSQL 18 container).
 - **Lock-bearing:** `org.liquibase:liquibase-core` 5.0.4 and `org.postgresql:postgresql` 42.7.14 with
   their transitive jars, through the merged `java` recipe unchanged (all Maven Central).
@@ -1340,7 +1173,7 @@ coordinator instance runs it.
 #### `database-migrations-with-kotlin-and-flyway` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-kotlin-and-flyway.md](./syllabus/courses/database-migrations-with-kotlin-and-flyway.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (the `kotlin` toolchain with the install recipe Phase 1 AC-3 adds,
   real PostgreSQL 18 container).
 - **Lock-bearing:** `org.flywaydb:flyway-core` and `flyway-database-postgresql` 13.10.0 and
@@ -1359,7 +1192,7 @@ coordinator instance runs it.
 #### `database-migrations-with-golang-and-goose` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-golang-and-goose.md](./syllabus/courses/database-migrations-with-golang-and-goose.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (Go toolchain, real PostgreSQL 18 container).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same real-Postgres note as Wave 9.
@@ -1367,7 +1200,7 @@ coordinator instance runs it.
 #### `database-migrations-with-rust-and-sqlx` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-rust-and-sqlx.md](./syllabus/courses/database-migrations-with-rust-and-sqlx.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (Rust toolchain, real PostgreSQL 18 container). Uses `Cargo.lock` through whatever `rust` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same real-Postgres note as Wave 9.
@@ -1375,7 +1208,7 @@ coordinator instance runs it.
 #### `database-migrations-with-csharp-and-ef-core` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-csharp-and-ef-core.md](./syllabus/courses/database-migrations-with-csharp-and-ef-core.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (.NET toolchain, real PostgreSQL 18 container). Uses `packages.lock.json` through whatever `dotnet` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same real-Postgres note as Wave 9.
@@ -1392,7 +1225,7 @@ coordinator instance runs it.
 #### `database-migrations-with-fsharp-and-dbup` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-fsharp-and-dbup.md](./syllabus/courses/database-migrations-with-fsharp-and-dbup.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (.NET/F# toolchain, real PostgreSQL 18 container). Uses `packages.lock.json` through whatever `dotnet` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same real-Postgres note as Wave 9.
@@ -1400,7 +1233,7 @@ coordinator instance runs it.
 #### `database-migrations-with-elixir-and-ecto` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-elixir-and-ecto.md](./syllabus/courses/database-migrations-with-elixir-and-ecto.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (Elixir toolchain, real PostgreSQL 18 container). Uses `mix.lock` through whatever `elixir` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same real-Postgres note as Wave 9.
@@ -1408,7 +1241,7 @@ coordinator instance runs it.
 #### `database-migrations-with-clojure-and-migratus` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-clojure-and-migratus.md](./syllabus/courses/database-migrations-with-clojure-and-migratus.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** the `clojure` entry with the
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** the `clojure` entry with the
   install recipe Phase 1 AC-2 adds, real PostgreSQL 18 container.
 - **Lock-bearing:** `migratus:migratus` 1.6.8 and `com.github.seancorfield:next.jdbc` 1.3.1118 (both
   Clojars-only, so their lock lines carry the `clojars` field), `org.postgresql:postgresql` 42.7.14 and
@@ -1429,7 +1262,7 @@ coordinator instance runs it.
 #### `database-migrations-with-typescript-and-effect-sql` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-typescript-and-effect-sql.md](./syllabus/courses/database-migrations-with-typescript-and-effect-sql.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (Node/TypeScript toolchain, real PostgreSQL 18 container).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same real-Postgres note as Wave 9.
@@ -1437,7 +1270,7 @@ coordinator instance runs it.
 #### `database-migrations-with-java-and-spring-data-jpa` (By Example, `data-and-databases`)
 
 - **Spec:** [syllabus/courses/database-migrations-with-java-and-spring-data-jpa.md](./syllabus/courses/database-migrations-with-java-and-spring-data-jpa.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "11
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "11
   database-migration courses" row (the merged `java` toolchain, real PostgreSQL 18 container).
 - **Lock-bearing:** the Spring Boot version plan 09 pins (read from the merged catalog or plan 09's
   lock, not assumed), its data-JPA starter, and `org.postgresql:postgresql` 42.7.14, with their
@@ -1450,7 +1283,7 @@ coordinator instance runs it.
 #### `web-backends-in-go-with-gin` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-go-with-gin.md](./syllabus/courses/web-backends-in-go-with-gin.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (Go toolchain, in-process, loopback port chosen by the harness).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** every example binds a loopback port chosen by the harness; no real
@@ -1467,7 +1300,7 @@ coordinator instance runs it.
 #### `web-backends-in-rust-with-axum` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-rust-with-axum.md](./syllabus/courses/web-backends-in-rust-with-axum.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (Rust toolchain). Uses `Cargo.lock` through whatever `rust` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same loopback-port note as Wave 12.
@@ -1475,7 +1308,7 @@ coordinator instance runs it.
 #### `web-backends-in-csharp-with-aspnetcore` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-csharp-with-aspnetcore.md](./syllabus/courses/web-backends-in-csharp-with-aspnetcore.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (.NET toolchain). Uses `packages.lock.json` through whatever `dotnet` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same loopback-port note as Wave 12.
@@ -1483,7 +1316,7 @@ coordinator instance runs it.
 #### `web-backends-in-fsharp-with-giraffe` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-fsharp-with-giraffe.md](./syllabus/courses/web-backends-in-fsharp-with-giraffe.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (.NET/F# toolchain). Uses `packages.lock.json` through whatever `dotnet` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same loopback-port note as Wave 12.
@@ -1500,7 +1333,7 @@ coordinator instance runs it.
 #### `web-backends-in-the-jvm-with-vertx` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-the-jvm-with-vertx.md](./syllabus/courses/web-backends-in-the-jvm-with-vertx.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (the merged `java` toolchain).
 - **Lock-bearing:** `io.vertx:vertx-core`, `vertx-web`, and `vertx-web-client` 5.2.1 with their
   transitive jars (all Maven Central), through the merged `java` recipe unchanged.
@@ -1510,7 +1343,7 @@ coordinator instance runs it.
 #### `web-backends-in-kotlin-with-ktor` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-kotlin-with-ktor.md](./syllabus/courses/web-backends-in-kotlin-with-ktor.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (the `kotlin` toolchain with the install recipe Phase 1 AC-3 adds).
 - **Lock-bearing:** `io.ktor:ktor-server-core`, `ktor-server-cio`, and `ktor-server-test-host` 3.6.0
   with their transitive jars (all Maven Central).
@@ -1520,7 +1353,7 @@ coordinator instance runs it.
 #### `web-backends-in-clojure-with-pedestal` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-clojure-with-pedestal.md](./syllabus/courses/web-backends-in-clojure-with-pedestal.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** the `clojure` entry with the
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** the `clojure` entry with the
   install recipe Phase 1 AC-2 adds, in-process.
 - **Lock-bearing:** `io.pedestal:pedestal.service` and `pedestal.jetty` 0.8.2 (Clojars-only, so their
   lock lines carry the `clojars` field) and `org.slf4j:slf4j-simple` 2.0.20 (Maven Central), with
@@ -1541,7 +1374,7 @@ coordinator instance runs it.
 #### `web-backends-in-elixir-with-phoenix-and-liveview` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/web-backends-in-elixir-with-phoenix-and-liveview.md](./syllabus/courses/web-backends-in-elixir-with-phoenix-and-liveview.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's "8 web-backend
   courses" row (Elixir toolchain). Uses `mix.lock` through whatever `elixir` install recipe the merged catalog has or Phase 1 AC-5 adds.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 - **Extra Course check note:** same loopback-port note as Wave 12.
@@ -1549,14 +1382,14 @@ coordinator instance runs it.
 #### `flutter-for-the-web` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/flutter-for-the-web.md](./syllabus/courses/flutter-for-the-web.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's
   `flutter-for-the-web` row (Dart/Flutter widget-test harness, headless, no real browser).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `cross-platform-mobile-with-react-native` (By Example, `application-development`)
 
 - **Spec:** [syllabus/courses/cross-platform-mobile-with-react-native.md](./syllabus/courses/cross-platform-mobile-with-react-native.md).
-  **Maker:** `apps-ayokoding-www-by-example-maker`. **Runtime group:** tech-docs/003's
+  **Maker:** `apps-ayokoding-web-by-example-maker`. **Runtime group:** tech-docs/003's
   `cross-platform-mobile-with-react-native` row (Node/TypeScript for 7 of 9 anchors; `mode: static`,
   `reason: android` for 2 of 9).
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
@@ -1575,21 +1408,21 @@ coordinator instance runs it.
 #### `modern-frontend-meta-frameworks` (Annotated-Concept, `application-development`)
 
 - **Spec:** [syllabus/courses/modern-frontend-meta-frameworks.md](./syllabus/courses/modern-frontend-meta-frameworks.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** Node/TypeScript toolchain
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** Node/TypeScript toolchain
   (already in the catalog); no special runtime rule.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `frontend-styling-with-tailwind-and-radix-ui` (Annotated-Concept, `application-development`)
 
 - **Spec:** [syllabus/courses/frontend-styling-with-tailwind-and-radix-ui.md](./syllabus/courses/frontend-styling-with-tailwind-and-radix-ui.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** Node/TypeScript toolchain;
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** Node/TypeScript toolchain;
   no special runtime rule.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
 #### `typescript-advanced-tooling-zod-effect-trpc-and-xstate` (Annotated-Concept, `application-development`)
 
 - **Spec:** [syllabus/courses/typescript-advanced-tooling-zod-effect-trpc-and-xstate.md](./syllabus/courses/typescript-advanced-tooling-zod-effect-trpc-and-xstate.md).
-  **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Runtime group:** Node/TypeScript toolchain;
+  **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Runtime group:** Node/TypeScript toolchain;
   no special runtime rule.
 - Run the [per-course checklist template](#per-course-checklist-template-applied-identically-to-every-course-below).
 
@@ -1604,10 +1437,10 @@ coordinator instance runs it.
       decision (retry now `DONE`, defer, or stop). Phase 4 cannot confirm the end state while any new
       course is still missing: if the user defers a course, stop at a `[HUMAN]` checkpoint and let the
       user decide how the mapping's `new` row for that course is resolved.
-- [ ] [AI] `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md` lists
+- [ ] [AI] `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md` lists
       zero files.
 - [ ] [AI] `CORPUS-GUARD` and `VALIDATE-INDEXES` exit 0, and
-      `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+      `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
 - [ ] [AI] Write `<plan>/evidence/execution-summary.md`: one row per course with its mode, examples,
       diagrams, words, `estimatedHours`, gate verdicts with cycle counts, harness repair attempts, and
       notes. Use repository-relative paths and no scratch paths. Acceptance: 48 rows, matching the
@@ -1634,7 +1467,7 @@ coordinator instance runs it.
       per-category totals), and AC-6 (mapping completeness, already green since Phase 2) all pass
       together on the final tree. Save the output as the GREEN half of AC-7 and AC-8's RED/GREEN pair
       in `<plan>/evidence/phase-4-end-state.md`.
-- [ ] [AI] **Legacy-untouched proof.** `rtk git diff --stat <plan-base-commit>..HEAD -- apps/ayokoding-www/content/en/learn/legacy`.
+- [ ] [AI] **Legacy-untouched proof.** `rtk git diff --stat <plan-base-commit>..HEAD -- apps/ayokoding-web/content/en/learn/legacy`.
       Acceptance: empty output (FR11). This is also what `MAPPING-GUARD`'s scenario 3 checks
       mechanically; this line is the same proof read by a human.
 - [ ] [AI] Run `INTEGRATION`, `E2E`, `BE-E2E`, and `BUILD`. Acceptance: all exit 0.
@@ -1645,13 +1478,13 @@ coordinator instance runs it.
 
   | Item                              | Command (from the worktree root)                                                                   | Expected                                                                                                                  |
   | --------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-  | Total courses in the catalog      | `grep -l "^category: " apps/ayokoding-www/content/en/learn/courses/*/_index.md \| wc -l`           | 230                                                                                                                       |
+  | Total courses in the catalog      | `grep -l "^category: " apps/ayokoding-web/content/en/learn/courses/*/_index.md \| wc -l`           | 230                                                                                                                       |
   | Per-category counts (14 rows)     | `grep -l "^category: <id>" ...` for each category                                                  | [tech-docs/004](./tech-docs/004-catalog-metadata-and-path-membership.md#category-totals-after-this-plan)'s "After" column |
   | New courses this plan added       | `comm` of the 230-list against the Phase 0 182-list, or count the 48 named slugs directly          | 48                                                                                                                        |
   | By Example new courses            | `grep -l "^format: by-example"` over the 48 new slugs                                              | 41                                                                                                                        |
   | Annotated-Concept new courses     | `grep -l "^format: annotated-concept"` over the 48 new slugs                                       | 7                                                                                                                         |
   | New courses with `estimatedHours` | `grep -l "^estimatedHours: "` over the 48 new slugs                                                | 48                                                                                                                        |
-  | Outline courses in the library    | `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md`               | 0                                                                                                                         |
+  | Outline courses in the library    | `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md`               | 0                                                                                                                         |
   | Mapping rows resolved             | `MAPPING-GUARD` (scenarios 1 and 2)                                                                | 105 rows, all resolved                                                                                                    |
   | Legacy files matched              | Same test, scenario 1                                                                              | 1,150                                                                                                                     |
   | Course words per new course       | The word-count commands of [tech-docs/002](./tech-docs/002-course-modes-and-definition-of-done.md) | At or above the floor of its assigned mode                                                                                |
@@ -1700,9 +1533,8 @@ Playwright MCP, all locales × all breakpoints, confirming the catalog renders t
 counts correctly (the reason a manual pass is still done even though the [UI Design
 Funnel](./prd.md#ui-design-funnel) states no new screen or component was written).
 
-- [ ] [AI] Confirm the locale set: `SUPPORTED_LOCALES` in
-      `apps/ayokoding-www/src/features/i18n/core/config.ts` is `["en", "id"]`. Record it.
-- [ ] [AI] Start `DEV` (port 3101). For every page below, at each of 375×800, 768×800, and 1280×800,
+- [ ] [AI] Confirm the locale set: the Go app serves `en` and `id`. Record it.
+- [ ] [AI] Start `DEV`. For every page below, at each of 375×800, 768×800, and 1280×800,
       take a `browser_snapshot` (confirm `html[lang]` matches the locale, no untranslated string),
       read `browser_console_messages` (zero errors; hydration warnings count as errors), and capture one
       screenshot per breakpoint.
@@ -1722,13 +1554,13 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       be reader-visible; confirm the course text itself explains the 7-of-9/2-of-9 split instead).
       Screenshot each as `phase-5-<slug>-en-<width>px.png`.
 - [ ] [AI] Indonesian: `/id` and the Phase 0 Indonesian baseline page. Acceptance: `html[lang="id"]`, no
-      untranslated new string, no layout regression, and `rtk git status --short -- apps/ayokoding-www/content/id`
+      untranslated new string, no layout regression, and `rtk git status --short -- apps/ayokoding-web/content/id`
       prints nothing. Screenshots `phase-5-id-home-<width>px.png` and `phase-5-id-content-<width>px.png`.
-- [ ] [AI] Stop `DEV`; restore `next-env.d.ts` if changed.
+- [ ] [AI] Stop `DEV`.
 
 ### Rendered Production Sign-Off (local production build)
 
-- [ ] [AI] Run `BUILD`, then start `START` in the background (port 3101). At 375 and 1280 px open
+- [ ] [AI] Run `BUILD`, then start `START` in the background. At 375 and 1280 px open
       `/en/learn/courses` and `claude-code-for-engineers`. Acceptance: the layout, counts, and content
       match the dev run; zero console errors. Screenshots `phase-5-prodbuild-<what>-en-<width>px.png`.
       Leave `START` running for the tester gates.
@@ -1736,7 +1568,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
 ### UI Quality Gate and Rule-15 Retest
 
 - [ ] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
-      against `http://localhost:3101` for the catalog page and one new course page, `mode: normal`,
+      against the local server for the catalog page and one new course page, `mode: normal`,
       `max-cycles` 2. Append each finding as an unchecked checkbox in the follow-ups section below and
       fix it with a regression test.
 - [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md)
@@ -1747,11 +1579,11 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       `EWT-###`, `UWT-###`, or `DWT-###` checkbox; `SG-###` spec gaps as their own checkboxes. Fix every
       defect with a regression test.
 - [ ] [AI] **Rule-16 API retest: not applicable.** Per Phase 0's `api-gate: not applicable` record,
-      this plan changes no tRPC procedure or payload shape; record this line again here with the same
+      this plan changes no API procedure or payload shape; record this line again here with the same
       reason, rather than running a wire check against nothing.
-- [ ] [AI] Stop `START`; restore `next-env.d.ts` if changed.
+- [ ] [AI] Stop `START`.
 - [ ] [AI] After all fixes, rerun `QUICK`, `INTEGRATION`, `E2E`, and `BE-E2E`. Acceptance: exit 0.
-      Commit each fix as `fix(ayokoding-www): <finding summary>` with its test.
+      Commit each fix as `fix(ayokoding-web): <finding summary>` with its test.
 
 ### Phase 5 Gate
 
@@ -1790,7 +1622,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
 - [ ] [AI] **5–6. Toolchain catalog documentation:** confirm Phase 1's toolchain changes already
       updated any toolchain-catalog reference doc that lists available toolchains or their install
       recipes by name (part of following plan 05's procedure, not a separate rule edit). Acceptance:
-      `rtk git grep -ln "clojure\|webassembly\|JarFetch" apps/ayokoding-cli` shows the catalog entries
+      the retired example-harness CLI check (void) shows the catalog entries
       and any such reference doc in agreement, including the `clojars` repository field.
 - [ ] [AI] **7. Binding generation:** run `HARNESS-GENERATE`, then `HARNESS-VALIDATE`. Acceptance: both
       exit 0; record `rtk git status --short` (expected: none, since no rule or skill text changed).
@@ -1813,7 +1645,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       boundary changed; this plan adds content, one toolchain definition, and two install-recipe extensions, not an architectural
       element).
 - [ ] [AI] If Automatic Rule-Impact Coverage found and fixed a gap above, commit
-      `docs(ayokoding-www): reconcile rules and docs after the legacy migration` with the touched
+      `docs(ayokoding-web): reconcile rules and docs after the legacy migration` with the touched
       paths. If nothing was found (the expected case), make no commit.
 
 ### Phase 6 Gate
@@ -1851,7 +1683,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       Acceptance: exit 0.
 - [ ] [AI] Run `INTEGRATION`, `E2E`, `BE-E2E`, and `VALIDATE-INDEXES` once more on the final tree. If
       any course or toolchain file changed after Phase 4
-      (`rtk git diff --stat <phase-4-head>..HEAD -- apps/ayokoding-www/content apps/ayokoding-cli`), also
+      the retired example-harness CLI check (void), also
       run `EX-CHECK-SINCE`. Acceptance: exit 0.
 - [ ] [AI] Run `LINT-MD`. Acceptance: exit 0.
 - [ ] [AI] Run `./rhino gate run --surface pre-push`. Acceptance: exit 0.
@@ -1861,8 +1693,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
 
 - [ ] [AI] Commit the evidence gathered so far with the planned `docs(plans)` evidence message
       (explicit `<plan>/` paths).
-- [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and
-      `.serena/project.yml` are neither staged nor modified; restore them if they are.
+- [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` are neither staged nor modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Read the commits locally with git: the range is far larger than GitHub's diff view can show.
@@ -1871,7 +1702,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       cost and benefit, PR size and how to review it, the deferred plan-quality-gate fact if it
       matters, and a link to this plan, as listed in the next step).
 - [ ] [AI] Push the branch (the draft PR already exists, opened at Wave 1's checkpoint); update its
-      title to `docs(ayokoding-www): migrate 48 unique legacy topics into new courses` and write the
+      title to `docs(ayokoding-web): migrate 48 unique legacy topics into new courses` and write the
       body with `gh pr edit <number> --body-file <plan>/evidence/phase-7-pr-body.md`. The body states the scope (48 courses across
       16 waves, one new toolchain (WebAssembly) and the install-recipe extensions of the merged
       `clojure` and `kotlin` entries, the mapping artifact for plan 14, zero edits under
@@ -1994,9 +1825,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       recorded as not applicable). Record each.
 - [ ] [AI] Merge the PR once (a)–(e) hold. Record the merge commit.
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
-- [ ] [AI] Deploy: run `rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main` (or
-      wait for its next scheduled run) and poll it every 2 minutes until it succeeds; it moves `main` to
-      `prod-ayokoding-www`, which Vercel builds.
+- [ ] [AI] Release: the merge reaches production at the next scheduled `ayokoding-web` release from `main` through the release pipeline. Wait for that release, then check that `/_release` shows the merged head commit.
 - [ ] [AI] Live production visual sign-off: with Playwright MCP, open
       `https://www.ayokoding.com/en/learn/courses`,
       `https://www.ayokoding.com/en/learn/courses/claude-code-for-engineers`, and
@@ -2033,7 +1862,7 @@ checkboxes and folded into the `specs/` steps.
 
 ## Rule-16 API Exploratory-Test Retest Follow-Ups
 
-Not applicable: Phase 0 recorded `api-gate: not applicable` (this plan changes no tRPC procedure or
+Not applicable: Phase 0 recorded `api-gate: not applicable` (this plan changes no API procedure or
 payload shape), and Phase 5 recorded the same determination again before the tester gates ran. No
 `AET-###` finding is expected; if the determination is later found wrong, reopen Phase 5 and run the
 full API HTTP Quality Gate and rule-16 retest before archival.

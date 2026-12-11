@@ -4,8 +4,8 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-nextjs` (13 files, 56,298 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-tanstack-start` (5 files, 30,342 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-nextjs` (13 files, 56,298 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/fe-tanstack-start` (5 files, 30,342 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches the meta-framework layer on top of a component library: file-based routing, server rendering and data loading, and deployment. It excludes component-level React teaching, already in `frontend-essentials` and `advanced-frontend`.

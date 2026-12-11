@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/linux/tools/shell` (11 files, 75,817 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/linux/tools/shell` (11 files, 75,817 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches robust, production-grade Bash: option parsing, error handling, process control, and safe scripting idioms. It excludes `just-enough-bash`'s primer-level pipes-and-redirection introduction and the dedicated `text-processing-with-awk-sed-and-jq` course.

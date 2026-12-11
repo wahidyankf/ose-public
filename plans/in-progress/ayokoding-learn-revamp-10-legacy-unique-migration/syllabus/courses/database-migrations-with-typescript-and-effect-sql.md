@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/data/tools/typescript-effect-sql` (5 files, 35,782 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/data/tools/typescript-effect-sql` (5 files, 35,782 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Effect SQL as a dedicated schema-migration tool in TypeScript: writing, ordering, running, and rolling back migrations safely against a real database. It excludes the generic ORM and query-builder concepts already in `data-access-orms-and-query-builders`.

@@ -4,8 +4,8 @@
 
 | Tree                                           | Files                                                                          | Words                    | Status                                                                                                                                                                                       |
 | ---------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/ayokoding-www/content/en/learn/courses/` | 182 course directories (181 real courses plus the directory's own `_index.md`) | —                        | The series's intended single source of truth, built by plans 01 to 09                                                                                                                        |
-| `apps/ayokoding-www/content/en/learn/legacy/`  | 1,150 Markdown files                                                           | about 6.65 million words | Self-described in its own `_index.md`/`overview.md` as "kept for reference while the course library fills"; redirected to from `/en/learn/<domain>` by `src/redirects/learn-three-bucket.ts` |
+| `apps/ayokoding-web/content/en/learn/courses/` | 182 course directories (181 real courses plus the directory's own `_index.md`) | —                        | The series's intended single source of truth, built by plans 01 to 09                                                                                                                        |
+| `apps/ayokoding-web/content/en/learn/legacy/`  | 1,150 Markdown files                                                           | about 6.65 million words | Self-described in its own `_index.md`/`overview.md` as "kept for reference while the course library fills"; redirected to from `/en/learn/<domain>` by `src/redirects/learn-three-bucket.ts` |
 
 Legacy domain breakdown (files / words), from a recursive walk:
 
@@ -52,7 +52,7 @@ Legacy domain breakdown (files / words), from a recursive walk:
    [tech-docs/009](./009-decision-records.md#decision-d2-one-consistent-rule-for-every-per-language-legacy-corpus).
 4. **Merge only where a topic alone is below its mode's floor.** A legacy topic below the Annotated-Concept
    floor (45 worked examples) on its own was merged with a closely related topic (for example, awk + sed +
-   jq; or Zod + Effect + tRPC + XState) rather than becoming an undersized course. A topic already at or
+   jq; or Zod + Effect + API + XState) rather than becoming an undersized course. A topic already at or
    above a mode's floor on its own (for example, each of the four AI coding-agent tools, each already
    about 80 to 90 example headings) was kept as its own course, even where a thematically similar topic
    existed, because merging would have pushed the result over the mode's ceiling.

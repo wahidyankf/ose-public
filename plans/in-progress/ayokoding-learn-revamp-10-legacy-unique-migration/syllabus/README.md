@@ -2,7 +2,7 @@
 
 **Custodian**: ayokoding-learn-revamp-10-legacy-unique-migration
 
-This corpus specifies the inventory of `apps/ayokoding-www/content/en/learn/legacy/` against the course
+This corpus specifies the inventory of `apps/ayokoding-web/content/en/learn/legacy/` against the course
 library, and the 48 new courses this plan writes for the legacy topics that have no existing equivalent.
 It is learning-bearing because the plan authors new course content; it is also the single artifact plan 14
 (`legacy-removal`) consumes mechanically to build its redirect set and repoint the 94 `docs/` files that

@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/golang-gin` (5 files, 32,979 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/golang-gin` (5 files, 32,979 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Gin as a dedicated HTTP backend framework in Go: routing, middleware, request and response handling, and testing. It excludes general backend architecture, already in `backend-essentials` and `backend-at-scale`, which use Python and FastAPI.

@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-testing/tools/playwright` (32 files, 146,397 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-testing/tools/playwright` (32 files, 146,397 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Playwright itself in depth: selectors, waiting, fixtures, network interception, visual and accessibility checks, and CI integration. It excludes general test-strategy material already in `software-testing`.
@@ -38,7 +38,7 @@ After this course you can:
 Provenance to cite in the course `## References` section. The maker re-verifies each item and the Content Quality Gate checks it; no inline confidence label is used.
 
 - Playwright's own documentation, read and dated at writing time, since its API evolves between major versions.
-- The pinned Playwright version in `apps/ayokoding-cli`'s node toolchain lockfile is the single source of truth for behaviour; no example claims a behaviour the pinned version does not have.
+- The pinned Playwright version named in the lesson is the single source of truth for behaviour; no example claims a behaviour the pinned version does not have.
 
 ## Concepts
 

@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/rust-axum` (5 files, 28,630 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/rust-axum` (5 files, 28,630 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Axum as a dedicated HTTP backend framework in Rust: routing, middleware, request and response handling, and testing. It excludes general backend architecture, already in `backend-essentials` and `backend-at-scale`, which use Python and FastAPI.

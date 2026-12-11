@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/dart-flutter-web` (5 files, 37,569 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/dart-flutter-web` (5 files, 37,569 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches deploying a Flutter app to the web target: rendering trade-offs, routing, responsive layout, and the service-worker and PWA concerns specific to the web build. It excludes Flutter's mobile and desktop targets, already in `hybrid-app-development`.

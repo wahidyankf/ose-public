@@ -7,7 +7,7 @@ shown, and records any difference. Unmarked rows are containers or files this pl
 ## File-impact tree
 
 ```text
-apps/ayokoding-www/
+apps/ayokoding-web/
   content/en/learn/
     courses/
       claude-code-for-engineers/                       # [N] (48 new course directories total)
@@ -26,17 +26,8 @@ apps/ayokoding-www/
            plans/backlog/ayokoding-learn-revamp-10-legacy-unique-migration/syllabus/courses/README.md)  # [N]
     legacy/                                             # untouched (read-only source material; FR11)
   src/
-    features/content/core/course-categories.ts          # unchanged (no new category; counts read at build time)
-apps/ayokoding-cli/
-  toolchains/
-    catalog.yaml                                         # [E] install block on clojure and kotlin; new webassembly entry
-    java/JarFetch.java                                   # [E] gains the optional repository field
-    clojure/                                             # [E] (plan 09's entry): Dockerfile, JarFetch.java copy, wrapper class path
-    kotlin/                                              # [E] Dockerfile, JarFetch.java copy
-    webassembly/ (WASI target + WASI runtime pin)         # [N] the only new toolchain
-  tests/                                                 # [N] one unit: the three JarFetch.java copies are byte-identical
-    testdata/toolchain-smoke/                            # [N] new smoke courses: java clojars field, clojure install, kotlin install, webassembly
-<wtests>/unit/be-steps/
+    # the retired Next.js app's src/ is gone; catalog counts are checked by hand
+(retired TypeScript steps, checked by hand)
   course-metadata.steps.ts                               # [E] extended: 48 new slugs, new totals
   legacy-mapping.steps.ts                                # [N] mapping completeness + target resolution + legacy-untouched checks
 specs/apps/ayokoding/www/behaviours/
@@ -58,16 +49,11 @@ local-tmp/ayokoding-learn/
 
 ## What this plan's own commits touch
 
-- `apps/ayokoding-www/content/en/learn/courses/<48 new slugs>/**` — new course content.
-- `apps/ayokoding-cli/toolchains/{catalog.yaml,java/JarFetch.java,clojure/**,kotlin/**,webassembly/**}` —
-  one new toolchain definition (WebAssembly) and the install-recipe extensions of the merged `clojure`
-  entry and of `kotlin`, per plan 05's "Adding a Toolchain" procedure; plus a recipe extension for `rust`,
-  `dotnet`, or `elixir` only if the Phase 0 inventory finds a course that needs one
-  ([tech-docs/003](./003-code-harness-determinism-and-toolchain-additions.md#install-recipes-for-the-other-toolchains)).
-- `apps/ayokoding-cli/tests/**` — the new fixture units and the `JarFetch.java` byte-identity unit.
-- `<wtests>/unit/be-steps/course-metadata.steps.ts` — extended corpus assertions (230 total, new per-category
+- `apps/ayokoding-web/content/en/learn/courses/<48 new slugs>/**` — new course content.
+- The retired example-harness CLI's toolchains: no change in this plan (the toolchain additions are removed; see the README).
+- the author's manual check of `course-metadata.steps.ts` (retired TypeScript step) — extended corpus assertions (230 total, new per-category
   counts).
-- `<wtests>/unit/be-steps/legacy-mapping.steps.ts` — new file, the mapping-completeness and
+- the author's manual check of `legacy-mapping.steps.ts` (retired TypeScript step) — new file, the mapping-completeness and
   legacy-untouched checks.
 - `specs/apps/ayokoding/www/behaviours/{backend/content,frontend/course-paths}/*.feature` — the three new
   feature files in [prd.md](../prd.md#acceptance-criteria-gherkin).
@@ -75,11 +61,11 @@ local-tmp/ayokoding-learn/
 
 ## What this plan's own commits never touch
 
-- `apps/ayokoding-www/content/en/learn/legacy/**` (FR11; verified by the legacy-untouched test).
-- `apps/ayokoding-www/content/id/**` (decision 35).
+- `apps/ayokoding-web/content/en/learn/legacy/**` (FR11; verified by the legacy-untouched test).
+- `apps/ayokoding-web/content/id/**` (decision 35).
 - Any of the 182 pre-existing course directories (plans 11 to 13's job).
 - Any of the 8 career/skills path manifest files (decision D7 in
   [tech-docs/009](./009-decision-records.md)).
-- `apps/ayokoding-www/next-env.d.ts` (a local dev rewrite, never committed) and `.serena/project.yml`
+- `.serena/project.yml`
   (worktree-local Serena state, never committed).
 - `plans/backlog/README.md`.

@@ -4,8 +4,8 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/elixir-phoenix` (14 files, 67,071 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/platforms/web/tools/elixir-phoenix-liveview` (13 files, 69,266 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/elixir-phoenix` (14 files, 67,071 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/elixir-phoenix-liveview` (13 files, 69,266 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Phoenix's HTTP and channel model and LiveView's server-rendered, stateful-process UI model together. It excludes general Elixir language material, covered by `elixir-in-depth`, and general OTP concurrency, covered by `actor-model-concurrency`.

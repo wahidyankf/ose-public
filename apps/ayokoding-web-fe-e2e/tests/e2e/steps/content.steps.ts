@@ -539,7 +539,9 @@ Then("the diagram does not change the height of the page", async ({ page }) => {
 // A single-line shell command highlights like its multi-line siblings: the command and its flags are token spans
 // (AYB-123, R2D-01). The gobuster lesson carries single-line fenced bash one-liners in the real corpus.
 Given("a lesson contains a single-line shell command", async ({ page }) => {
-  await gotoPage(page, "/en/learn/legacy/information-security/tools/gobuster/beginner");
+  const route = "/en/learn/legacy/information-security/tools/gobuster/beginner";
+  stateFor(page).lessonRoute = route;
+  await gotoPage(page, route);
 });
 
 Then("the command and its flags are wrapped in token spans", async ({ page }) => {

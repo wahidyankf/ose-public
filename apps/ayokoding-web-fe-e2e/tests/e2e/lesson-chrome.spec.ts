@@ -1,7 +1,7 @@
-// The lesson chrome keeps the old app's geometry at 1280px: the course context bar (72px, 16px below the breadcrumb),
+// The lesson chrome keeps the design's fixed geometry at 1280px: the course context bar (72px, 16px below the breadcrumb),
 // the reserved storage-notice line (20px, 16px below the bar), the last-updated line (20px, 32px below the body), and
-// the bordered action row (48px below the last-updated line, 81px tall). The values are the old app's measurements of
-// /en/learn/courses/accounting-foundations/drilling/overview (evidence/P6-Content/round5-chrome-probe.raw.txt).
+// the bordered action row (48px below the last-updated line, 81px tall). The values are the design's fixed measurements of
+// /en/learn/courses/accounting-foundations/drilling/overview.
 import { expect, test } from "@playwright/test";
 import { gotoPage } from "./support/http";
 

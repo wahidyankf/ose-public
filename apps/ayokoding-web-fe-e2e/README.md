@@ -5,29 +5,20 @@ real browser against the real Go server. The HTTP-only scenarios are bound by `a
 
 ## Targets
 
-| Target                    | What it runs                                                                                                                                                                                                               |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `typecheck`               | `npx tsc --noEmit`                                                                                                                                                                                                         |
-| `lint`                    | `npx oxlint .`                                                                                                                                                                                                             |
-| `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`. It starts no server and no browser.                                                                                                                                        |
-| `test:e2e`                | `bddgen` and `playwright test` on `playwright.real-corpus.config.ts`, for Chromium, Firefox, and WebKit, on port 3191. `dependsOn` the `build` target of `ayokoding-web`. The command builds nothing.                      |
-| `test:behaviour:coverage` | `./rhino behaviour coverage validate`                                                                                                                                                                                      |
-| `test:e2e:design-parity`  | `playwright.design-parity.config.ts`: the design-parity capture of both sites, with owned servers on 3101 (old app) and 3191 (new app). Not part of `test:quick` or CI. `dependsOn` the `build` target of `ayokoding-web`. |
-| `test:e2e:ui`             | The real-corpus config in Playwright UI mode                                                                                                                                                                               |
-| `test:e2e:report`         | The Playwright HTML report                                                                                                                                                                                                 |
-| `deps:audit`              | `npm audit`                                                                                                                                                                                                                |
+| Target                    | What it runs                                                                                                                                                                                          |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `typecheck`               | `npx tsc --noEmit`                                                                                                                                                                                    |
+| `lint`                    | `npx oxlint .`                                                                                                                                                                                        |
+| `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`. It starts no server and no browser.                                                                                                                   |
+| `test:e2e`                | `bddgen` and `playwright test` on `playwright.real-corpus.config.ts`, for Chromium, Firefox, and WebKit, on port 3191. `dependsOn` the `build` target of `ayokoding-web`. The command builds nothing. |
+| `test:behaviour:coverage` | `./rhino behaviour coverage validate`                                                                                                                                                                 |
+| `test:e2e:ui`             | The real-corpus config in Playwright UI mode                                                                                                                                                          |
+| `test:e2e:report`         | The Playwright HTML report                                                                                                                                                                            |
+| `deps:audit`              | `npm audit`                                                                                                                                                                                           |
 
 Layers this home omits, and why:
 
 - **Unit and Integration.** The `ayokoding-web` Go module owns both layers.
-- **Design-parity harness.** The design-parity harness is test-support code with no Unit or Integration adapter, because
-  the Dedicated E2E project row of the BDD standard allows only its owner's corpus. Its pixel logic is Unit-tested in
-  `apps/ayokoding-web` and runs through `parity pixel-diff`, which the harness starts with a spawn. The harness is reached
-  only through `test:e2e:design-parity`.
-
-The design-parity target has no server reuse and no retry of tests. Its old-app webServer retries the Next.js start up to
-three times, because Next.js exits with code 1 on some starts to show its upgrade reminder. The old app's dev server
-rewrites `apps/ayokoding-www/next-env.d.ts` and creates `apps/ayokoding-www/AGENTS.md`; revert both after each run.
 
 ## Corpus and config
 
@@ -63,6 +54,4 @@ HTTP home (`ayokoding-web-be-e2e`) in `P5-Surfaces`, as request-level tests.
 - `tests/e2e/support/*.ts`: per-test state, storage records, network recording, and owned-server helpers. No
   `Given`/`When`/`Then` calls live there.
 - `tests/e2e/*.spec.ts`: the three ordinary specs above.
-- `tests/e2e/design/design-parity.spec.ts` and `tests/e2e/support/design-parity.ts`: the design-parity capture, structural
-  checks, and the `parity pixel-diff` spawn, run only by `playwright.design-parity.config.ts`. `DESIGN_PARITY_MASK=accepted` is the closing-run mode that masks the accepted shell rectangles (D27); unset is the RED and noise mode.
 - `tests/e2e/fixtures/`: suite-owned storage-record fixtures.

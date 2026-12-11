@@ -20,7 +20,7 @@
     {
       "id": "skill/apps-ayokoding-web-developing-content",
       "path": ".agents/skills/apps-ayokoding-web-developing-content/SKILL.md",
-      "digest": "e3d937ae4a8bcbd36ed5ef6401d20cbd781d5da53c159eab2bb66d5196a3ed7a"
+      "digest": "4e959b0c406f1c65ae4cb96fae8af0d73e3fd3a0ab74d637ec6148362bffc297"
     },
     {
       "id": "skill/apps-deploying-vercel-branches",
@@ -60,7 +60,7 @@
     {
       "id": "skill/docs-applying-content-quality",
       "path": ".agents/skills/docs-applying-content-quality/SKILL.md",
-      "digest": "17954dfd963ba0f3f6db9ae3bb9b3e2f2a2d2aad2fce68f21955714e78e1c578"
+      "digest": "4f868af46735f4c3f7bc657aae5aacb90eaab291277420e990eb7139330ef128"
     },
     {
       "id": "skill/docs-applying-diataxis-framework",

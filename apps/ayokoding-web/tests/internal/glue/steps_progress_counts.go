@@ -5,11 +5,14 @@ import (
 	"io/fs"
 	"net/http"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // The course-count steps (AYB-076 to AYB-079). The browser lane proves the rendered counts, the completed marks, and the
@@ -48,18 +51,16 @@ func listedKeys(body, marker string) ([]string, bool) {
 func completedOf(record progressRecord, course string, keys []string) int {
 	done := 0
 	for _, key := range keys {
-		for _, stored := range record.Completed {
-			if stored == course+"/"+key {
-				done++
-				break
-			}
+		if slices.Contains(record.Completed, course+"/"+key) {
+			done++
 		}
 	}
 	return done
 }
 
 // fetchKeys loads one page and returns the keys its course-progress hook lists.
-func (w *World) fetchKeys(target, marker string) ([]string, error) {
+func (w *World) fetchKeys(target string) ([]string, error) {
+	const marker = "data-course-progress"
 	if err := w.get(target); err != nil {
 		return nil, err
 	}
@@ -76,7 +77,7 @@ func (w *World) fetchKeys(target, marker string) ([]string, error) {
 // StepReaderCompletedEveryPageOfCourse stores every page the course landing lists as completed.
 func (w *World) StepReaderCompletedEveryPageOfCourse() error {
 	w.progress = newProgressDouble()
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -94,7 +95,7 @@ func (w *World) StepReaderAlsoCompletedPageOutsideSequence() error {
 
 // StepCourseLandingReadsCourseTotalAsPagesDone checks every listed page is completed and the landing's total is the list.
 func (w *World) StepCourseLandingReadsCourseTotalAsPagesDone() error {
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -112,11 +113,11 @@ func (w *World) StepReaderOpensLessonOfCourse() error {
 // StepLessonCountMatchesStoredRecord checks the lesson context bar and the course landing list one page-key set, and that
 // the completed count of that set never passes its total.
 func (w *World) StepLessonCountMatchesStoredRecord() error {
-	lessonKeys, err := w.fetchKeys(progressLessonPath, "data-course-progress")
+	lessonKeys, err := w.fetchKeys(progressLessonPath)
 	if err != nil {
 		return err
 	}
-	courseKeys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	courseKeys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -174,7 +175,7 @@ func (w *World) StepReaderCompletedTwoLearningPagesOfCourse() error {
 
 // StepCourseHeaderCountsTwoPagesDone checks the landing lists its pages and the stored record holds exactly two of them.
 func (w *World) StepCourseHeaderCountsTwoPagesDone() error {
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -187,7 +188,7 @@ func (w *World) StepCourseHeaderCountsTwoPagesDone() error {
 // StepEachCompletedContentsLinkCarriesOneMark checks the contents hooks give every listed page exactly one route, so the
 // browser marks each completed link once.
 func (w *World) StepEachCompletedContentsLinkCarriesOneMark() error {
-	if _, err := w.fetchKeys(progressCoursePath, "data-course-progress"); err != nil {
+	if _, err := w.fetchKeys(progressCoursePath); err != nil {
 		return err
 	}
 	return requireMarkup(w, "contents marks", `data-lesson-paths="`)
@@ -201,11 +202,13 @@ func (w *World) StepCompletedMarkSitsApartFromLinkText() error {
 
 // subfolderLessonDoubleFiles is the unit adapter's in-memory course with one lesson kept in a sub-folder of its track, as
 // the real corpus keeps learning/capstone/overview.
-var subfolderLessonDoubleFiles = map[string]string{
-	"en/learn/courses/sub-folder-course/_index.md":                     "---\ntitle: Sub Folder Course\ndescription: One nested lesson\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
-	"en/learn/courses/sub-folder-course/learning/_index.md":            "---\ntitle: Learning\n---\n\nTrack index.\n",
-	"en/learn/courses/sub-folder-course/learning/capstone/_index.md":   "---\ntitle: Capstone\n---\n\nFolder index.\n",
-	"en/learn/courses/sub-folder-course/learning/capstone/overview.md": "---\ntitle: Capstone Overview\nweight: 1\n---\n\nBody of the capstone overview.\n",
+func subfolderLessonDoubleFiles() map[string]string {
+	return map[string]string{
+		"en/learn/courses/sub-folder-course/_index.md":                     "---\ntitle: Sub Folder Course\ndescription: One nested lesson\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
+		"en/learn/courses/sub-folder-course/learning/_index.md":            "---\ntitle: Learning\n---\n\nTrack index.\n",
+		"en/learn/courses/sub-folder-course/learning/capstone/_index.md":   "---\ntitle: Capstone\n---\n\nFolder index.\n",
+		"en/learn/courses/sub-folder-course/learning/capstone/overview.md": "---\ntitle: Capstone Overview\nweight: 1\n---\n\nBody of the capstone overview.\n",
+	}
 }
 
 // StepRealCorpusHasSubfolderLesson starts the default corpus and finds a published lesson kept in a sub-folder of its track.
@@ -216,7 +219,7 @@ func (w *World) StepRealCorpusHasSubfolderLesson() error {
 	}
 	if w.adapter == "unit" {
 		repo := strings.TrimPrefix(unitRepoRoot, "/")
-		for rel, body := range subfolderLessonDoubleFiles {
+		for rel, body := range subfolderLessonDoubleFiles() {
 			w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 		}
 	}
@@ -234,7 +237,7 @@ func (w *World) StepRealCorpusHasSubfolderLesson() error {
 // realSubfolderLesson applies the sub-folder rule: the first published learning lesson kept below its track, such as
 // learning/capstone/overview, in route order. Its key has three segments, which the progress record must still store.
 func realSubfolderLesson(fsys fs.FS) (learningWitness, error) {
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		return learningWitness{}, fmt.Errorf("bdd: load content: %w", err)
 	}

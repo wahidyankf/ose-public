@@ -1,4 +1,4 @@
-package bdd
+package bdd_test
 
 import (
 	"github.com/cucumber/godog"
@@ -27,8 +27,8 @@ func registerCoursesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.When(`^a learner opens its course landing page$`, world.StepLearnerOpensCourseLandingPage)
 	ctx.Then(`^each prerequisite is shown with its current title and canonical route$`, world.StepEachPrerequisiteShownCurrentTitleCanonicalRoute)
 	ctx.Step(`^the path does not place a required core prerequisite after its dependent course$`, world.StepPathDoesPlaceRequiredCorePrerequisiteAfterDepend)
-	ctx.Given(`^a course URL contains a path identifier that is missing or does not contain that course$`, world.StepCourseUrlContainsPathIdentifierMissingDoesContai)
-	ctx.When(`^a learner opens that URL$`, world.StepLearnerOpensUrl)
+	ctx.Given(`^a course URL contains a path identifier that is missing or does not contain that course$`, world.StepCourseURLContainsPathIdentifierMissingDoesContai)
+	ctx.When(`^a learner opens that URL$`, world.StepLearnerOpensURL)
 	ctx.Then(`^the course still renders its breadcrumb back to the course catalog$`, world.StepCourseStillRendersCanonicalNavigation)
 	ctx.Step(`^no path-specific control claims the invalid path is active$`, world.StepPathSpecificControlClaimsInvalidPathActive)
 	ctx.Given(`^the manifest collection contains one malformed file and one valid path$`, world.StepManifestCollectionContainsOneMalformedFileOneVal)

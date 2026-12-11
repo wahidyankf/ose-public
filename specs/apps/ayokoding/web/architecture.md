@@ -16,20 +16,82 @@ reads neutral JSON directly, and browser-only progress never leaves the browser.
 The earlier Next.js site is removed. The app reads its Markdown, manifests and public assets from
 `apps/ayokoding-web/content` and `apps/ayokoding-web/manifests`, inside its own module.
 
+### Hexagonal layers
+
+The module follows a hexagonal layout with a light domain model. Each package under `cmd` and `internal`
+belongs to one layer, and dependencies point inward.
+
+| Layer             | Packages                                                                              | May import                                    |
+| ----------------- | ------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Domain            | `internal/domain`: benchmark, calculator, content, coursepaths, redirect, search      | other domain packages, pure standard packages |
+| Application       | `internal/application`: benchmarkpage, calculatorpage, parity                         | domain, application, `io/fs`                  |
+| Inbound adapters  | `internal/adapters/in`: web, paritycli                                                | domain, application, libraries                |
+| Outbound adapters | `internal/adapters/out`: corpus, manifestfs, shareddata, tooldata, httpfetch, fixture | domain, application, libraries                |
+| Wiring            | `internal/wiring`                                                                     | every layer above                             |
+| Commands          | `cmd/ayokoding-web`, `cmd/parity`                                                     | inbound adapters, wiring                      |
+
+- The domain does no I/O. It imports no process, disk, network, logging, or runtime package, not even `io/fs`,
+  and no third-party module.
+- An application use case also does no I/O of its own. It reads files only through `io/fs`, the read-only
+  file-system port, and imports no third-party module.
+- Adapters hold the libraries: goldmark, chroma, and bluemonday in `corpus`, YAML in the readers.
+- `internal/wiring` is the composition root. It snapshots the process environment (`OSEnvironment`) and builds
+  the served `Deps` and the parity host from the adapters.
+- One departure from the design: config and corpus-root resolution (`ResolveConfig`, `ResolveCorpus`) and the
+  canned fixture builder (`FixtureDeps`) stay in `internal/adapters/in/web`. They read only the injected
+  `Environment` and `Sources` seams, never process state. The handler tests in that package build their servers
+  from `FixtureDeps`, and they cannot import `internal/wiring`, which imports `web`.
+- Test support under `tests` may import any layer. No production package imports test support or a command.
+
+`tests/architecture` holds the rule (`LayerOf`, `Violations`) and its unit tests.
+`tests/integration/architecture_test.go` parses the imports of every production package and fails on a
+breach, or on a package that fits no layer. The `depguard` rules in `.golangci.yml` repeat the rule so an
+editor flags a breach as it is typed; `tests/architecture` stays the authority.
+
+```mermaid
+%% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
+flowchart LR
+    accTitle: Hexagonal layers of the Go web app
+    accDescr: The commands use the inbound adapters and the wiring. The wiring composes the inbound and outbound adapters. Both kinds of adapter depend on the application and the domain, and the application depends on the domain. The domain depends on nothing outside itself.
+    CMD[["Commands"]] --> IN["Inbound adapters"]
+    CMD --> WIRE[["Wiring"]]
+    WIRE --> IN
+    WIRE --> OUT["Outbound adapters"]
+    IN --> APP["Application"]
+    OUT --> APP
+    IN --> DOM[("Domain")]
+    OUT --> DOM
+    APP --> DOM
+    classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
+    classDef teal fill:#029E73,stroke:#000000,color:#000000,stroke-width:2px
+    classDef gray fill:#808080,stroke:#000000,color:#000000,stroke-width:2px
+    class CMD,WIRE teal
+    class DOM gray
+```
+
+### Lint policy
+
+`.golangci.yml` runs every golangci-lint linter on production and test code, apart from a short list it disables
+with a reason for each. `nolintlint` requires a linter name and a reason on every `//nolint` comment, and each
+exclusion names its paths and says why. The `lint` target runs the formatter check, golangci-lint, and NilAway.
+`govulncheck` is a module tool, but no gate runs it: the [SDLC gate standard](../../../../docs/reference/sdlc-gate-standard.md)
+keeps dependency audits on a schedule, outside every gate surface.
+
 ### Parity tools
 
-`cmd/parity` is the entry and `internal/parity` holds the logic, both in `apps/ayokoding-web`. They
+`cmd/parity` is the entry, `internal/adapters/in/paritycli` parses its command line, and
+`internal/application/parity` holds the use cases, all in `apps/ayokoding-web`. They
 build the inventory of old-site URLs from a saved sitemap, the committed redirect export, and the old
 route tree, and they request each inventory URL from the new app once to report its gaps. Only the
 owner's command line runs them. The pixel diff compares the rows two screenshots share and reports a taller image's extra rows as
 one full-width region; images of different widths are refused. Every file read, tree, write, and HTTP request goes through
-`parity.Host`, and `OSHost` is the only operating-system wiring. Their behaviour is bound at Unit,
+`paritycli.Host`, and `wiring.ParityHost` is the only operating-system wiring. Their behaviour is bound at Unit,
 Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-tools/README.md).
 
-The same package holds the crawl gate, `CrawlInventory` and `CrawlSitemap`. Tests call it; no subcommand runs it. It requests every
+`internal/application/parity/crawl.go` holds the crawl gate, `CrawlInventory` and `CrawlSitemap`. Tests call it; no subcommand runs it. It requests every
 inventory URL, every redirect source, and, for each catch-all redirect, its bare root and two real sub-paths, and it requests every
 sitemap entry of the new site. It sends one attempt per address, no retry, and at most eight requests at once, and it follows
-permanent redirects through the chain follower of `internal/web` (five hops at most). The `ayokoding-web-be-e2e` home runs the same
+permanent redirects through the chain follower of `internal/domain/redirect` (five hops at most). The `ayokoding-web-be-e2e` home runs the same
 rules through its own TypeScript crawler, so the two share only the inventory file format; with `BASE_URL` set, that crawler sends GET
 requests only. Two redirect starts that the old site also ended in a 404 are listed by name in both crawlers and fail if they ever reach 200.
 
@@ -53,15 +115,15 @@ flowchart LR
 ### Site origin and discovery
 
 The launcher resolves one site origin: `--site-url`, then `AYOKODING_WEB_SITE_URL`, then `https://www.ayokoding.com`.
-`internal/web/config.go` validates it as an absolute http or https origin with no path, query, fragment, or user
-information, and an invalid value stops startup. `internal/web/discovery.go` builds the sitemap, the feed, and the robots
+`internal/adapters/in/web/config.go` validates it as an absolute http or https origin with no path, query, fragment, or user
+information, and an invalid value stops startup. `internal/adapters/in/web/discovery.go` builds the sitemap, the feed, and the robots
 `Sitemap` line from that origin and from the content tree (`Visible`), so a page held only by the tree is listed. The
 sitemap lists the index and tool routes, the course and path landings, and every visible page; it fails loudly with the
 generic server error when it would exceed 50,000 URLs or 50 MB. Canonical and alternate links use the same origin.
 
 ### Production caching
 
-`internal/web/cache.go` is the one writer of `Cache-Control` and `ETag`. Every handler names its response class and the
+`internal/adapters/in/web/cache.go` is the one writer of `Cache-Control` and `ETag`. Every handler names its response class and the
 helper writes the policy: pages and discovery documents revalidate with a strong validator built from the server's
 snapshot generation and the request target; the layout links each fingerprinted asset with a content-hash `?v=` query,
 which is immutable for a year; a permanent redirect is cached for an hour; fragments, the generic 404 and 500 responses,

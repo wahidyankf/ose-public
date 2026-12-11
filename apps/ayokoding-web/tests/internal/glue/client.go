@@ -1,17 +1,23 @@
 package glue
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"path"
+	"slices"
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // sha256Hex fingerprints one shared source for the no-rewrite proof.
@@ -22,7 +28,7 @@ func sha256Hex(raw []byte) string {
 
 // errStepFailed marks every step-assertion failure; the text after it names
 // the mismatch.
-var errStepFailed = fmt.Errorf("step assertion failed")
+var errStepFailed = errors.New("step assertion failed")
 
 func fail(format string, args ...any) error {
 	return fmt.Errorf("%w: %s", errStepFailed, fmt.Sprintf(format, args...))
@@ -57,10 +63,8 @@ func (w *World) callWith(method, target string, headers http.Header) error {
 		return w.callRemote(w.baseURL, method, target, headers)
 	}
 	recorder := httptest.NewRecorder()
-	request := httptest.NewRequest(method, target, nil)
-	for name, values := range headers {
-		request.Header[name] = values
-	}
+	request := httptest.NewRequestWithContext(context.Background(), method, target, nil)
+	maps.Copy(request.Header, headers)
 	w.handler.ServeHTTP(recorder, request)
 	w.status = recorder.Code
 	w.header = recorder.Header()
@@ -161,15 +165,15 @@ func (w *World) resolve() error {
 	if err != nil {
 		w.startErr = err
 		w.listenerStarted = false
-		return nil
+		return nil //nolint:nilerr // the start error is recorded for the scenario's Then step to assert
 	}
 	// The seed reads the source-root and draft variables through the scenario
 	// sources, so it serves the configured fixture.
-	deps, err := web.SeedDeps(cfg, w.sources())
+	deps, err := wiring.SeedDeps(cfg, w.sources())
 	if err != nil {
 		w.startErr = err
 		w.listenerStarted = false
-		return nil
+		return nil //nolint:nilerr // the start error is recorded for the scenario's Then step to assert
 	}
 	w.cfg = cfg
 	w.resolvedPort = cfg.Port
@@ -185,7 +189,7 @@ func (w *World) launch() error {
 		return err
 	}
 	if w.startErr != nil {
-		return nil
+		return nil //nolint:nilerr // the start error is recorded for the scenario's Then step to assert
 	}
 	if w.adapter == "unit" {
 		return nil
@@ -217,7 +221,7 @@ func (w *World) launchExpectExit() (int, string, error) {
 	if err != nil {
 		return 1, fmt.Sprintf("ayokoding-web: %v\n", err), nil
 	}
-	if _, err := web.SeedDeps(cfg, w.sources()); err != nil {
+	if _, err := wiring.SeedDeps(cfg, w.sources()); err != nil {
 		return 1, fmt.Sprintf("ayokoding-web: %v\n", err), nil
 	}
 	return 0, "", nil
@@ -246,8 +250,8 @@ func (w *World) externalUp(port int) bool {
 
 // CloseScenario stops scenario-owned servers and stubs.
 func (w *World) CloseScenario() {
-	for index := len(w.stops) - 1; index >= 0; index-- {
-		w.stops[index]()
+	for _, v := range slices.Backward(w.stops) {
+		v()
 	}
 	w.stops = nil
 }

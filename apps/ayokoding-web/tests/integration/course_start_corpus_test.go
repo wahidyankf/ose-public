@@ -11,7 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // The real-corpus links the Start course proof follows. Each is a link the page renders, so the proof reads what a reader
@@ -35,7 +37,7 @@ func startRealCorpusServer(t *testing.T) *httptest.Server {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
@@ -47,11 +49,11 @@ func startRealCorpusServer(t *testing.T) *httptest.Server {
 // fetchBody GETs a route of the server and returns its status and body.
 func fetchBody(t *testing.T, server *httptest.Server, route string) (int, string) {
 	t.Helper()
-	response, err := http.Get(server.URL + route)
+	response, err := httpGet(t, http.DefaultClient, server.URL+route)
 	if err != nil {
 		t.Fatalf("GET %s: %v", route, err)
 	}
-	defer func() { _ = response.Body.Close() }()
+	defer closeBody(t, response)
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
 		t.Fatalf("read %s: %v", route, err)
@@ -79,6 +81,7 @@ func englishCourses(t *testing.T) []string {
 // answers 200, that its Start course link opens a page that answers 200 inside a folder with its own index page, and that the
 // lesson context bar's course link answers 200. The courses come from the content root, not from the catalog page.
 func TestEveryEnglishCourseLandingStartsAtAPageThatAnswers200(t *testing.T) {
+	t.Parallel()
 	server := startRealCorpusServer(t)
 	courses := englishCourses(t)
 	if len(courses) < 2 {
@@ -121,6 +124,7 @@ func TestEveryEnglishCourseLandingStartsAtAPageThatAnswers200(t *testing.T) {
 
 // TestEveryPathStartLinkAnswers200 proves, over the real corpus, that every path page's "Start" link answers 200.
 func TestEveryPathStartLinkAnswers200(t *testing.T) {
+	t.Parallel()
 	server := startRealCorpusServer(t)
 	status, hub := fetchBody(t, server, "/en/learn/paths")
 	if status != http.StatusOK {
@@ -148,6 +152,7 @@ func TestEveryPathStartLinkAnswers200(t *testing.T) {
 // since the corpus holds no Indonesian course page: each answers the localized 404, and the Indonesian sitemap lists none
 // of them. The Indonesian Learn home, catalog, and paths keep answering 200 and stay listed.
 func TestIndonesianCourseLandingsAreNotFoundAndNotListed(t *testing.T) {
+	t.Parallel()
 	server := startRealCorpusServer(t)
 	for _, course := range englishCourses(t) {
 		status, body := fetchBody(t, server, "/id/learn/courses/"+course)

@@ -14,11 +14,12 @@ import (
 const calcSharedInputsURL = "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural"
 
 var (
-	savingsTabLink    = regexp.MustCompile(`(?s)<a\s+href="([^"]+)"\s+class="calc-tab[^"]*"[^>]*>\s*Savings\s*</a`)
-	encodedStateAttr  = regexp.MustCompile(`data-encoded-state="([^"]*)"`)
-	cityParameter     = regexp.MustCompile(`(^|&)city=`)
-	savingsKeptInputs = "tab=savings&region=europe&country=de&adults=2&schoolkids=1&schooltype=private&area=rural"
+	savingsTabLink   = regexp.MustCompile(`(?s)<a\s+href="([^"]+)"\s+class="calc-tab[^"]*"[^>]*>\s*Savings\s*</a`)
+	encodedStateAttr = regexp.MustCompile(`data-encoded-state="([^"]*)"`)
+	cityParameter    = regexp.MustCompile(`(^|&)city=`)
 )
+
+const savingsKeptInputs = "tab=savings&region=europe&country=de&adults=2&schoolkids=1&schooltype=private&area=rural"
 
 // calcEncodedState returns the canonical encoded state the rendered calculator fragment carries.
 func (w *World) calcEncodedState() (string, error) {
@@ -29,6 +30,8 @@ func (w *World) calcEncodedState() (string, error) {
 	return html.UnescapeString(match[1]), nil
 }
 
+// StepReaderHasChosenSharedInputsOnCostTab runs the step "a reader has chosen a region, a country, a city, a
+// household, a school type, and an area on the cost tab".
 func (w *World) StepReaderHasChosenSharedInputsOnCostTab() error {
 	return w.calcOpenPage(calcSharedInputsURL)
 }
@@ -45,6 +48,7 @@ func (w *World) StepReaderSelectsSavingsTab() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepSharedInputsStayChosen runs the step "the region, country, household, school type, and area stay chosen".
 func (w *World) StepSharedInputsStayChosen() error {
 	state, err := w.calcEncodedState()
 	if err != nil {
@@ -56,6 +60,7 @@ func (w *World) StepSharedInputsStayChosen() error {
 	return nil
 }
 
+// StepCityIsCleared runs the step "the city is cleared".
 func (w *World) StepCityIsCleared() error {
 	state, err := w.calcEncodedState()
 	if err != nil {

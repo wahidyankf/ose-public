@@ -10,7 +10,9 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // treeContentRel is the default corpus root below the repository root. The unit adapter stages the same relative
@@ -54,23 +56,25 @@ type treeState struct {
 // treeUnitFiles is the in-memory corpus the unit adapter stages for every content-tree scenario. It holds one authored
 // page of each kind the tree serves, a section with three direct children, a nested lesson, and a tools address that a
 // specific route owns.
-var treeUnitFiles = map[string]string{
-	"en/about-ayokoding.md":                                   "---\ntitle: About\n---\n\nBody of About.\n",
-	"en/learn/courses/go-basics/_index.md":                    "---\ntitle: Go Basics\n---\n\nCourse index.\n",
-	"en/learn/courses/go-basics/overview.md":                  "---\ntitle: Course Overview\n---\n\nBody of the course overview.\n",
-	"en/learn/courses/go-basics/learning/_index.md":           "---\ntitle: Learning\n---\n\nTrack index.\n",
-	"en/learn/courses/go-basics/learning/beginner.md":         "---\ntitle: Beginner\nweight: 1\n---\n\nBody of Beginner.\n",
-	"en/learn/courses/go-basics/learning/alpha.md":            "---\ntitle: Alpha\nweight: 1\n---\n\nBody of Alpha.\n",
-	"en/learn/courses/go-basics/learning/setup.md":            "---\ntitle: Setup\nweight: 0\n---\n\nBody of Setup.\n",
-	"en/learn/courses/go-basics/learning/capstone/project.md": "---\ntitle: Capstone Project\n---\n\nBody of the capstone project.\n",
-	"en/learn/courses/go-basics/drilling/_index.md":           "---\ntitle: Drilling\n---\n\n- [Drill Alpha](/en/learn/courses/go-basics/drilling/drill-alpha)\n- [Drill Beta](/en/learn/courses/go-basics/drilling/drill-beta)\n",
-	"en/learn/courses/go-basics/drilling/drill-alpha.md":      "---\ntitle: Drill Alpha\nweight: 1\n---\n\nBody of Drill Alpha.\n",
-	"en/learn/courses/go-basics/drilling/drill-beta.md":       "---\ntitle: Drill Beta\nweight: 2\n---\n\nBody of Drill Beta.\n",
-	"en/learn/legacy/_index.md":                               "---\ntitle: Legacy\n---\n\nLegacy index.\n",
-	"en/learn/legacy/software-engineering/notes.md":           "---\ntitle: Notes\n---\n\nBody of Notes.\n",
-	"en/rants/2023/post.md":                                   "---\ntitle: A Post\n---\n\nBody of A Post.\n",
-	"en/tools/ai-benchmark.md":                                "---\ntitle: Staged Content\n---\n\nBody of Staged Content.\n",
-	"id/belajar/ikhtisar.md":                                  "---\ntitle: Ikhtisar\n---\n\nBody of Ikhtisar.\n",
+func treeUnitFiles() map[string]string {
+	return map[string]string{
+		"en/about-ayokoding.md":                                   "---\ntitle: About\n---\n\nBody of About.\n",
+		"en/learn/courses/go-basics/_index.md":                    "---\ntitle: Go Basics\n---\n\nCourse index.\n",
+		"en/learn/courses/go-basics/overview.md":                  "---\ntitle: Course Overview\n---\n\nBody of the course overview.\n",
+		"en/learn/courses/go-basics/learning/_index.md":           "---\ntitle: Learning\n---\n\nTrack index.\n",
+		"en/learn/courses/go-basics/learning/beginner.md":         "---\ntitle: Beginner\nweight: 1\n---\n\nBody of Beginner.\n",
+		"en/learn/courses/go-basics/learning/alpha.md":            "---\ntitle: Alpha\nweight: 1\n---\n\nBody of Alpha.\n",
+		"en/learn/courses/go-basics/learning/setup.md":            "---\ntitle: Setup\nweight: 0\n---\n\nBody of Setup.\n",
+		"en/learn/courses/go-basics/learning/capstone/project.md": "---\ntitle: Capstone Project\n---\n\nBody of the capstone project.\n",
+		"en/learn/courses/go-basics/drilling/_index.md":           "---\ntitle: Drilling\n---\n\n- [Drill Alpha](/en/learn/courses/go-basics/drilling/drill-alpha)\n- [Drill Beta](/en/learn/courses/go-basics/drilling/drill-beta)\n",
+		"en/learn/courses/go-basics/drilling/drill-alpha.md":      "---\ntitle: Drill Alpha\nweight: 1\n---\n\nBody of Drill Alpha.\n",
+		"en/learn/courses/go-basics/drilling/drill-beta.md":       "---\ntitle: Drill Beta\nweight: 2\n---\n\nBody of Drill Beta.\n",
+		"en/learn/legacy/_index.md":                               "---\ntitle: Legacy\n---\n\nLegacy index.\n",
+		"en/learn/legacy/software-engineering/notes.md":           "---\ntitle: Notes\n---\n\nBody of Notes.\n",
+		"en/rants/2023/post.md":                                   "---\ntitle: A Post\n---\n\nBody of A Post.\n",
+		"en/tools/ai-benchmark.md":                                "---\ntitle: Staged Content\n---\n\nBody of Staged Content.\n",
+		"id/belajar/ikhtisar.md":                                  "---\ntitle: Ikhtisar\n---\n\nBody of Ikhtisar.\n",
+	}
 }
 
 // treeFS is the content root the scenario reads: the staged unit corpus, or the real content tree.
@@ -93,7 +97,7 @@ func (w *World) treeLaunch() error {
 	}
 	if w.adapter == "unit" {
 		repo := strings.TrimPrefix(unitRepoRoot, "/")
-		for rel, body := range treeUnitFiles {
+		for rel, body := range treeUnitFiles() {
 			w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 		}
 	}
@@ -139,14 +143,14 @@ func readTreeSource(fsys fs.FS, name string) (treeSource, bool, error) {
 		return treeSource{}, false, err
 	}
 	front, _ := content.SplitFrontmatter(string(raw))
-	meta, err := content.ParseFrontmatter(front)
+	meta, err := corpus.ParseFrontmatter(front)
 	if err != nil {
+		return treeSource{}, false, nil //nolint:nilerr // a source whose front matter does not parse is not a tree source
+	}
+	if draft, _ := meta["draft"].(bool); draft { //nolint:errcheck // a missing or non-boolean draft flag reads as published
 		return treeSource{}, false, nil
 	}
-	if draft, _ := meta["draft"].(bool); draft {
-		return treeSource{}, false, nil
-	}
-	title, _ := meta["title"].(string)
+	title, _ := meta["title"].(string) //nolint:errcheck // a missing or non-string title reads as empty
 	title = strings.TrimSpace(title)
 	if title == "" {
 		return treeSource{}, false, nil
@@ -156,7 +160,7 @@ func readTreeSource(fsys fs.FS, name string) (treeSource, bool, error) {
 	case int:
 		weight = value
 	case string:
-		weight, _ = strconv.Atoi(strings.TrimSpace(value))
+		weight, _ = strconv.Atoi(strings.TrimSpace(value)) //nolint:errcheck // a non-numeric weight sorts as zero
 	}
 	return treeSource{title: title, weight: weight}, true, nil
 }
@@ -210,30 +214,7 @@ func (w *World) StepTreeGivenFirstPageOfEachKind() error {
 	if err != nil {
 		return err
 	}
-	kinds := []func(treeSource) bool{
-		func(s treeSource) bool { return s.locale == "en" && !strings.Contains(s.rel, "/") && !s.isIndex() },
-		func(s treeSource) bool {
-			parts := coursePart(s)
-			return s.locale == "en" && len(parts) == 2 && parts[1] == "overview.md"
-		},
-		func(s treeSource) bool {
-			parts := coursePart(s)
-			return s.locale == "en" && len(parts) == 3 && parts[1] == "learning" && parts[2] == "_index.md"
-		},
-		func(s treeSource) bool {
-			parts := coursePart(s)
-			return s.locale == "en" && len(parts) == 3 && parts[1] == "learning" && !s.isIndex()
-		},
-		func(s treeSource) bool {
-			parts := coursePart(s)
-			return s.locale == "en" && len(parts) == 4 && parts[1] == "learning" && !s.isIndex()
-		},
-		func(s treeSource) bool {
-			return s.locale == "en" && strings.HasPrefix(s.rel, "learn/legacy/") && !s.isIndex()
-		},
-		func(s treeSource) bool { return s.locale == "en" && strings.HasPrefix(s.rel, "rants/") && !s.isIndex() },
-		func(s treeSource) bool { return s.locale == "id" && !s.isIndex() },
-	}
+	kinds := authoredKinds()
 	w.tree = treeState{}
 	for _, match := range kinds {
 		source, ok := firstSource(sources, match)
@@ -297,11 +278,12 @@ func (w *World) StepTreeGivenNestedLesson() error {
 	}
 	for _, source := range sources {
 		parts := coursePart(source)
-		if source.locale != "en" || len(parts) != 4 || parts[1] != "learning" || source.isIndex() {
+		// isNestedLesson implies four parts; the length check states it where the parts are read.
+		if len(parts) != 4 || !isNestedLesson(source) {
 			continue
 		}
 		collapsedRel := path.Join("learn/courses", parts[0], "learning", path.Base(source.rel))
-		if known[source.locale+"/"+collapsedRel+".md"] || known[source.locale+"/"+collapsedRel+"/_index.md"] {
+		if namesSource(known, source.locale, collapsedRel) {
 			continue
 		}
 		w.tree.canonical = source.address()
@@ -335,37 +317,15 @@ func (w *World) StepTreeGivenSectionChildren() error {
 		return err
 	}
 	for _, section := range sources {
-		parts := coursePart(section)
-		if section.locale != "en" || len(parts) != 3 || parts[1] != "learning" || parts[2] != "_index.md" {
+		if !isLearningSection(section) {
 			continue
 		}
-		dir := path.Dir(section.rel)
-		var children []treeSource
-		for _, candidate := range sources {
-			if candidate.locale != "en" || candidate.rel == section.rel {
-				continue
-			}
-			if path.Dir(candidate.rel) == dir && !candidate.isIndex() {
-				children = append(children, candidate)
-			}
-			if candidate.isIndex() && path.Dir(path.Dir(candidate.rel)) == dir {
-				children = append(children, candidate)
-			}
-		}
+		children := orderedChildren(sources, section)
 		if len(children) < 2 {
 			continue
 		}
-		sort.SliceStable(children, func(i, j int) bool {
-			if children[i].weight != children[j].weight {
-				return children[i].weight < children[j].weight
-			}
-			return children[i].title < children[j].title
-		})
-		w.tree.section = "/en/" + dir
-		w.tree.children = nil
-		for _, child := range children {
-			w.tree.children = append(w.tree.children, child.address())
-		}
+		w.tree.section = "/en/" + path.Dir(section.rel)
+		w.tree.children = childAddresses(children)
 		return nil
 	}
 	return fail("the corpus holds no section with two direct children")
@@ -493,28 +453,19 @@ func (w *World) StepTreeGivenLinkedSection() error {
 		if err != nil {
 			return err
 		}
-		linked := true
-		for _, child := range children {
-			if !strings.Contains(string(raw), "("+child.address()+")") {
-				linked = false
-				break
-			}
-		}
-		if !linked {
+		if !linksEvery(string(raw), children) {
 			continue
 		}
 		// Only a section the section template serves counts: the locale and learn home pages answer other templates.
-		if err := w.get(section.address()); err != nil {
+		served, err := w.servesSectionTemplate(section.address())
+		if err != nil {
 			return err
 		}
-		if w.status != http.StatusOK || !strings.Contains(w.body, "<article") {
+		if !served {
 			continue
 		}
 		w.tree.section = section.address()
-		w.tree.children = nil
-		for _, child := range children {
-			w.tree.children = append(w.tree.children, child.address())
-		}
+		w.tree.children = childAddresses(children)
 		return nil
 	}
 	return fail("the corpus holds no section whose body links every direct child")
@@ -539,4 +490,113 @@ func (w *World) StepTreeThenChildrenLinkedOnce() error {
 		}
 	}
 	return nil
+}
+
+// authoredKinds match the first page of each authored kind, in the order the scenario names them.
+func authoredKinds() []func(treeSource) bool {
+	return []func(treeSource) bool{
+		isRootPage, isCourseOverview, isLearningSection, isLesson, isNestedLesson, isLegacyPage, isRantsPage,
+		isIndonesianPage,
+	}
+}
+
+// isRootPage matches an English page at the content root.
+func isRootPage(s treeSource) bool {
+	return s.locale == "en" && !strings.Contains(s.rel, "/") && !s.isIndex()
+}
+
+// isCourseOverview matches an English course overview.
+func isCourseOverview(s treeSource) bool {
+	parts := coursePart(s)
+	return s.locale == "en" && len(parts) == 2 && parts[1] == "overview.md"
+}
+
+// isLearningSection matches the index of an English course's learning track.
+func isLearningSection(s treeSource) bool {
+	parts := coursePart(s)
+	return s.locale == "en" && len(parts) == 3 && parts[1] == "learning" && parts[2] == "_index.md"
+}
+
+// isLesson matches an English lesson directly in a learning track.
+func isLesson(s treeSource) bool {
+	parts := coursePart(s)
+	return s.locale == "en" && len(parts) == 3 && parts[1] == "learning" && !s.isIndex()
+}
+
+// isNestedLesson matches an English lesson in a folder under its learning track.
+func isNestedLesson(s treeSource) bool {
+	parts := coursePart(s)
+	return s.locale == "en" && len(parts) == 4 && parts[1] == "learning" && !s.isIndex()
+}
+
+// isLegacyPage matches an English legacy page.
+func isLegacyPage(s treeSource) bool {
+	return s.locale == "en" && strings.HasPrefix(s.rel, "learn/legacy/") && !s.isIndex()
+}
+
+// isRantsPage matches an English rants page.
+func isRantsPage(s treeSource) bool {
+	return s.locale == "en" && strings.HasPrefix(s.rel, "rants/") && !s.isIndex()
+}
+
+// isIndonesianPage matches any Indonesian page that is not an index.
+func isIndonesianPage(s treeSource) bool {
+	return s.locale == "id" && !s.isIndex()
+}
+
+// namesSource reports whether rel, as a page or a section index, names a known source in the locale.
+func namesSource(known map[string]bool, locale, rel string) bool {
+	return known[locale+"/"+rel+".md"] || known[locale+"/"+rel+"/_index.md"]
+}
+
+// orderedChildren lists a section's direct English children, pages beside its index and the indexes of the folders
+// under it, by weight and then by title.
+func orderedChildren(sources []treeSource, section treeSource) []treeSource {
+	dir := path.Dir(section.rel)
+	var children []treeSource
+	for _, candidate := range sources {
+		if candidate.locale != "en" || candidate.rel == section.rel {
+			continue
+		}
+		if path.Dir(candidate.rel) == dir && !candidate.isIndex() {
+			children = append(children, candidate)
+		}
+		if candidate.isIndex() && path.Dir(path.Dir(candidate.rel)) == dir {
+			children = append(children, candidate)
+		}
+	}
+	sort.SliceStable(children, func(i, j int) bool {
+		if children[i].weight != children[j].weight {
+			return children[i].weight < children[j].weight
+		}
+		return children[i].title < children[j].title
+	})
+	return children
+}
+
+// childAddresses lists the children's addresses in order.
+func childAddresses(children []treeSource) []string {
+	var addresses []string
+	for _, child := range children {
+		addresses = append(addresses, child.address())
+	}
+	return addresses
+}
+
+// linksEvery reports whether the body links each child by its address.
+func linksEvery(body string, children []treeSource) bool {
+	for _, child := range children {
+		if !strings.Contains(body, "("+child.address()+")") {
+			return false
+		}
+	}
+	return true
+}
+
+// servesSectionTemplate reports whether the address answers 200 with the section template's article.
+func (w *World) servesSectionTemplate(address string) (bool, error) {
+	if err := w.get(address); err != nil {
+		return false, err
+	}
+	return w.status == http.StatusOK && strings.Contains(w.body, "<article"), nil
 }

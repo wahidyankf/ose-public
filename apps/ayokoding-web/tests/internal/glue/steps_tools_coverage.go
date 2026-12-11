@@ -35,17 +35,23 @@ var (
 )
 
 // benchmarkParamFor maps a score filter control to the query parameter it owns.
-var benchmarkParamFor = map[string]string{"tier filter": "tier", "score basis": scoreBasisParam}
+func benchmarkParamFor() map[string]string {
+	return map[string]string{"tier filter": "tier", "score basis": scoreBasisParam}
+}
 
 // calculatorSelectFor maps a control named in a deep-link scenario to its form select.
-var calculatorSelectFor = map[string]string{"Adults": "adults", "Country": "country", "City": "city"}
+func calculatorSelectFor() map[string]string {
+	return map[string]string{"Adults": "adults", "Country": "country", "City": "city"}
+}
 
 // touchTargetSelectors names the stylesheet selector of each calculator control the 44 pixel scenario checks.
-var touchTargetSelectors = map[string]string{
-	"segmented radio":        ".calc-segment-option",
-	"baseline source option": ".calc-segment-option",
-	"tab trigger":            ".calc-tab",
-	"geo-filter select":      "[data-geo-filters] > label > select",
+func touchTargetSelectors() map[string]string {
+	return map[string]string{
+		"segmented radio":        ".calc-segment-option",
+		"baseline source option": ".calc-segment-option",
+		"tab trigger":            ".calc-tab",
+		"geo-filter select":      "[data-geo-filters] > label > select",
+	}
 }
 
 // StepBenchmarkURLCarries opens the benchmark page with the query the scenario names.
@@ -55,7 +61,7 @@ func (w *World) StepBenchmarkURLCarries(query string) error {
 
 // StepReaderResetsControlToDefault clears the parameter the control owns, as choosing its default does.
 func (w *World) StepReaderResetsControlToDefault(control string) error {
-	param, ok := benchmarkParamFor[control]
+	param, ok := benchmarkParamFor()[control]
 	if !ok {
 		return fail("no parameter is named for the control %q", control)
 	}
@@ -216,7 +222,7 @@ func (w *World) StepDeepLinkWithQuery(query string) error {
 
 // StepControlShowsDefault checks the named calculator select shows its default option.
 func (w *World) StepControlShowsDefault(control, label string) error {
-	name, ok := calculatorSelectFor[control]
+	name, ok := calculatorSelectFor()[control]
 	if !ok {
 		return fail("no select is named for the control %q", control)
 	}
@@ -275,7 +281,7 @@ func (w *World) StepBackLinkKeepsScopeDropsCity(scope string) error {
 
 // StepReaderViewsCalculatorTabAtWidth checks the width is a pixel count and opens the calculator. The touch-target
 // check reads the stylesheet the calculator links; the layout measurement is in the browser suite.
-func (w *World) StepReaderViewsCalculatorTabAtWidth(_ string, width string) error {
+func (w *World) StepReaderViewsCalculatorTabAtWidth(_, width string) error {
 	if _, err := strconv.Atoi(width); err != nil {
 		return fail("width %q is not a number", width)
 	}
@@ -284,7 +290,7 @@ func (w *World) StepReaderViewsCalculatorTabAtWidth(_ string, width string) erro
 
 // StepControlAtLeast44PixelsTall checks the stylesheet the calculator links gives the control a 44 pixel minimum height.
 func (w *World) StepControlAtLeast44PixelsTall(control string) error {
-	needle, ok := touchTargetSelectors[control]
+	needle, ok := touchTargetSelectors()[control]
 	if !ok {
 		return fail("no selector is named for the control %q", control)
 	}

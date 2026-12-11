@@ -5,7 +5,7 @@ import (
 	"context"
 	"errors"
 	"io/fs"
-	"net"
+	"net" //nolint:depguard // listener and address types for the fakes; this test opens no socket
 	"net/http"
 	"os"
 	"path/filepath"
@@ -77,7 +77,9 @@ func (l refusingListener) Addr() net.Addr { return l.addr }
 
 // unitTestTime is the fixed wall time every test host reports, so deadline
 // assertions compare exact values instead of reading the wall clock.
-var unitTestTime = time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC)
+func unitTestTime() time.Time {
+	return time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC)
+}
 
 func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), notify func(context.Context) (context.Context, context.CancelFunc)) host {
 	return host{
@@ -86,21 +88,21 @@ func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), n
 		listen:      listen,
 		notify:      notify,
 		shutdown:    refuseShutdown,
-		now:         func() time.Time { return unitTestTime },
+		now:         unitTestTime,
 		stderr:      stderr,
 	}
 }
 
 // refuseShutdown is the shutdown double for tests that exit through a
 // canceled context without asserting shutdown semantics: it closes the
-// listener the way a real Shutdown does so Serve returns, and reports success
-// so run keeps exiting clean. Only the shutdown tests wire their own probe.
-func refuseShutdown(server *http.Server, _ context.Context) error {
-	_ = server.Close()
-	return nil
+// listener the way a real Shutdown does so Serve returns, and returns what Close
+// returns, which is success, so run keeps exiting clean. Only the shutdown tests wire their own probe.
+func refuseShutdown(server *http.Server, _ context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
+	return server.Close()
 }
 
 func TestRunRejectsInvalidFlag(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listened := false
 	process := testHost(&stderr, func(string) (net.Listener, error) {
@@ -119,6 +121,7 @@ func TestRunRejectsInvalidFlag(t *testing.T) {
 }
 
 func TestRunReportsListenFailure(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	process := testHost(&stderr, func(address string) (net.Listener, error) {
 		if address != "127.0.0.1:3102" {
@@ -135,6 +138,7 @@ func TestRunReportsListenFailure(t *testing.T) {
 }
 
 func TestRunServesUntilShutdown(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	// The shutdown context is already canceled, so the serve goroutine closes
 	// the server at once and run returns without a timer.
@@ -149,6 +153,7 @@ func TestRunServesUntilShutdown(t *testing.T) {
 }
 
 func TestRunReportsServeFailure(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	process := testHost(&stderr, func(string) (net.Listener, error) {
 		return refusingListener{addr: &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 3102}}, nil
@@ -161,6 +166,7 @@ func TestRunReportsServeFailure(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // it swaps the package-level exit, hostFor and os.Args seams, so it runs alone
 func TestMainExitsWithTheRunStatus(t *testing.T) {
 	var stderr bytes.Buffer
 	code := -1
@@ -176,6 +182,7 @@ func TestMainExitsWithTheRunStatus(t *testing.T) {
 }
 
 func TestOSHostWiresEveryProcessSurface(t *testing.T) {
+	t.Parallel()
 	process := osHost()
 	if process.environment == nil || process.root == nil || process.listen == nil || process.notify == nil || process.stderr == nil {
 		t.Fatalf("osHost left a process surface unwired: %+v", process)
@@ -196,6 +203,7 @@ func TestOSHostWiresEveryProcessSurface(t *testing.T) {
 // with no fixture and no repository above the working directory, startup exits
 // non-zero, names the setting, and opens no listener.
 func TestRunRefusesADefaultStartWithoutAReadableCorpus(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listened := false
 	process := testHost(&stderr, func(string) (net.Listener, error) {
@@ -219,6 +227,7 @@ func TestRunRefusesADefaultStartWithoutAReadableCorpus(t *testing.T) {
 // opens, instead of serving the fixture over it. The refusal is injected
 // through the root seam, so it holds on every platform and for every user.
 func TestRunRefusesAFixtureStartWithAnUnreadableNamedRoot(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listened := false
 	process := testHost(&stderr, func(string) (net.Listener, error) {
@@ -248,6 +257,7 @@ func TestRunRefusesAFixtureStartWithAnUnreadableNamedRoot(t *testing.T) {
 // over a temporary repository: the launcher logs the roots it chose, then
 // serves until shutdown.
 func TestRunServesTheDefaultCorpusFromTheRepository(t *testing.T) {
+	t.Parallel()
 	// The repository is an in-memory tree: unit scope reads no disk. Only the
 	// repository marker and the two default corpus directories exist; every
 	// other directory answers as missing.
@@ -287,11 +297,12 @@ func (missingFS) Open(string) (fs.File, error) { return nil, fs.ErrNotExist }
 // server open until the test lets it finish. err is the drain result the
 // probe reports: nil for a clean drain, a sentinel for a failed one.
 type shutdownProbe struct {
-	calls    int32
-	deadline time.Time
-	called   chan struct{}
-	release  chan struct{}
-	err      error
+	calls         atomic.Int32
+	deadline      time.Time
+	headerTimeout time.Duration
+	called        chan struct{}
+	release       chan struct{}
+	err           error
 }
 
 func newShutdownProbe() *shutdownProbe {
@@ -302,18 +313,22 @@ func newShutdownProbe() *shutdownProbe {
 // tell a waited-for shutdown apart from a path that never shut down.
 var errShutdownDrain = errors.New("drain failed")
 
-func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error {
-	atomic.AddInt32(&probe.calls, 1)
+func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
+	probe.calls.Add(1)
+	probe.headerTimeout = server.ReadHeaderTimeout
 	if deadline, ok := ctx.Deadline(); ok {
 		probe.deadline = deadline
 	}
 	close(probe.called)
 	<-probe.release
-	_ = server.Close()
+	if err := server.Close(); err != nil {
+		return err
+	}
 	return probe.err
 }
 
 func TestRunShutsDownGracefully(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listener := newBlockingListener()
 	process := testHost(&stderr, func(string) (net.Listener, error) { return listener, nil }, immediateNotify)
@@ -323,15 +338,34 @@ func TestRunShutsDownGracefully(t *testing.T) {
 	if status := run([]string{"--port", "3300", "--fixture", "parity"}, process); status != 0 {
 		t.Fatalf("status = %d, want 0 after a graceful shutdown; stderr %q", status, stderr.String())
 	}
-	if calls := atomic.LoadInt32(&probe.calls); calls != 1 {
+	if calls := probe.calls.Load(); calls != 1 {
 		t.Fatalf("shutdown calls = %d, want exactly 1 graceful shutdown", calls)
 	}
-	if want := unitTestTime.Add(shutdownTimeout); !probe.deadline.Equal(want) {
+	if want := unitTestTime().Add(shutdownTimeout); !probe.deadline.Equal(want) {
 		t.Fatalf("shutdown deadline = %v, want exactly %v", probe.deadline, want)
 	}
 }
 
+// TestRunBoundsTheRequestHeaderRead pins the slow-sender guard: the server run
+// starts must bound how long a client may take to send its request headers.
+func TestRunBoundsTheRequestHeaderRead(t *testing.T) {
+	t.Parallel()
+	var stderr bytes.Buffer
+	listener := newBlockingListener()
+	process := testHost(&stderr, func(string) (net.Listener, error) { return listener, nil }, immediateNotify)
+	probe := newShutdownProbe()
+	close(probe.release)
+	process.shutdown = probe.shutdown
+	if status := run([]string{"--port", "3302", "--fixture", "parity"}, process); status != 0 {
+		t.Fatalf("status = %d, want 0 after a graceful shutdown; stderr %q", status, stderr.String())
+	}
+	if probe.headerTimeout != readHeaderTimeout {
+		t.Fatalf("ReadHeaderTimeout = %v, want %v", probe.headerTimeout, readHeaderTimeout)
+	}
+}
+
 func TestRunWaitsForShutdownRelease(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listener := newBlockingListener()
 	var cancel context.CancelFunc

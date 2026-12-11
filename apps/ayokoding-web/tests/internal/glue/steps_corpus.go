@@ -1,6 +1,7 @@
 package glue
 
 import (
+	"maps"
 	"path"
 	"strconv"
 	"strings"
@@ -20,23 +21,25 @@ const (
 // unitRealRepoFiles is the minimal real-corpus layout the default start
 // discovers: the repository marker, one published lesson of the real content
 // root, and one path manifest of the real manifests root.
-var unitRealRepoFiles = map[string]string{
-	"repo-config.yml": "# unit repository marker\n",
-	"apps/ayokoding-web/content/en/learn/courses/just-enough-python/_index.md":            "---\ntitle: Just Enough Python\ndescription: Python basics\ncategory: fundamentals\nformat: course\nestimatedHours: 19\n---\n\nCourse index.\n",
-	"apps/ayokoding-web/content/en/learn/courses/just-enough-python/learning/beginner.md": "---\ntitle: Beginner\ndescription: First steps\nweight: 1\n---\n\n# Beginner\n\nServed from the real corpus.\n",
-	"apps/ayokoding-web/manifests/careers/interview-ready/backend.json": `{
-  "pathId": "careers/interview-ready/backend",
-  "title": "Backend",
-  "arc": "interview-ready",
-  "description": "For backend engineers.",
-  "phases": [{"id": "fundamentals", "title": "Fundamentals", "kind": "core", "courses": ["just-enough-python"]}]
-}`,
-	"apps/ayokoding-web/manifests/skills/ramp-go.json": `{
-  "pathId": "skills/ramp-go",
-  "title": "Ramp Go",
-  "description": "Ramp into Go.",
-  "phases": [{"id": "ramp", "title": "Ramp", "kind": "core", "courses": ["just-enough-python"]}]
-}`,
+func unitRealRepoFiles() map[string]string {
+	return map[string]string{
+		"repo-config.yml": "# unit repository marker\n",
+		"apps/ayokoding-web/content/en/learn/courses/just-enough-python/_index.md":            "---\ntitle: Just Enough Python\ndescription: Python basics\ncategory: fundamentals\nformat: course\nestimatedHours: 19\n---\n\nCourse index.\n",
+		"apps/ayokoding-web/content/en/learn/courses/just-enough-python/learning/beginner.md": "---\ntitle: Beginner\ndescription: First steps\nweight: 1\n---\n\n# Beginner\n\nServed from the real corpus.\n",
+		"apps/ayokoding-web/manifests/careers/interview-ready/backend.json": `{
+	  "pathId": "careers/interview-ready/backend",
+	  "title": "Backend",
+	  "arc": "interview-ready",
+	  "description": "For backend engineers.",
+	  "phases": [{"id": "fundamentals", "title": "Fundamentals", "kind": "core", "courses": ["just-enough-python"]}]
+	}`,
+		"apps/ayokoding-web/manifests/skills/ramp-go.json": `{
+	  "pathId": "skills/ramp-go",
+	  "title": "Ramp Go",
+	  "description": "Ramp into Go.",
+	  "phases": [{"id": "ramp", "title": "Ramp", "kind": "core", "courses": ["just-enough-python"]}]
+	}`,
+	}
 }
 
 // launchEnv is the environment a launch sees. A scenario that names no corpus
@@ -45,9 +48,7 @@ var unitRealRepoFiles = map[string]string{
 // and launches with the environment it names.
 func (w *World) launchEnv() map[string]string {
 	env := make(map[string]string, len(w.env)+1)
-	for key, value := range w.env {
-		env[key] = value
-	}
+	maps.Copy(env, w.env)
 	if w.realCorpus || hasFixtureChoice(w.args, env) {
 		return env
 	}
@@ -93,7 +94,7 @@ func (w *World) StepNoFixtureIsSelected() error {
 		return nil
 	}
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range unitRealRepoFiles {
+	for rel, body := range unitRealRepoFiles() {
 		w.unitTree[path.Join(repo, rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 	return nil

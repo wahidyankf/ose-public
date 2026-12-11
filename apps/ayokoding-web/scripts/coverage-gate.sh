@@ -17,7 +17,7 @@ rm -f "$profile"
 AYOKODING_BDD_ADAPTER=unit go test -race -count=1 \
 	-coverpkg=./internal/...,./cmd/... \
 	-coverprofile="$profile" \
-	./internal/... ./cmd/... ./tests/bdd
+	./internal/... ./cmd/... ./tests/bdd ./tests/architecture
 
 if [ ! -s "$profile" ] || [ "$(wc -l <"$profile")" -lt 2 ]; then
 	echo "unit coverage report ${profile} is empty; the gate measured nothing" >&2

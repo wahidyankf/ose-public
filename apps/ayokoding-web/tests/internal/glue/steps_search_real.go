@@ -16,13 +16,17 @@ const (
 )
 
 // searchRealOnlyFiles is the unit adapter's stand-in for the real-corpus witness page.
-var searchRealOnlyFiles = map[string]string{
-	"en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe.md": "---\ntitle: GraphQL Absinthe\n---\n\nBody of GraphQL Absinthe.\n",
+func searchRealOnlyFiles() map[string]string {
+	return map[string]string{
+		"en/learn/legacy/software-engineering/programming-languages/elixir/in-the-field/graphql-absinthe.md": "---\ntitle: GraphQL Absinthe\n---\n\nBody of GraphQL Absinthe.\n",
+	}
 }
 
 // searchIndonesianFiles is the unit adapter's stand-in for the Indonesian page of the locale scenario.
-var searchIndonesianFiles = map[string]string{
-	"id/belajar/gelombang.md": "---\ntitle: Gelombang\n---\n\nBody of Gelombang.\n",
+func searchIndonesianFiles() map[string]string {
+	return map[string]string{
+		"id/belajar/gelombang.md": "---\ntitle: Gelombang\n---\n\nBody of Gelombang.\n",
+	}
 }
 
 // stageSearchFiles adds the stand-in pages to the unit adapter's fake repository. The other adapters read the
@@ -42,7 +46,7 @@ func (w *World) StepSearchGivenRealOnlyPage() error {
 	if err := w.StepNoFixtureIsSelected(); err != nil {
 		return err
 	}
-	w.stageSearchFiles(searchRealOnlyFiles)
+	w.stageSearchFiles(searchRealOnlyFiles())
 	return w.launch()
 }
 
@@ -65,7 +69,7 @@ func (w *World) StepSearchGivenBothLocales() error {
 	if err := w.StepNoFixtureIsSelected(); err != nil {
 		return err
 	}
-	w.stageSearchFiles(searchIndonesianFiles)
+	w.stageSearchFiles(searchIndonesianFiles())
 	return w.launch()
 }
 
@@ -118,8 +122,8 @@ func resultList(body string) string {
 		return ""
 	}
 	rest := body[start:]
-	if end := strings.Index(rest, "</ul>"); end >= 0 {
-		return rest[:end]
+	if before, _, ok := strings.Cut(rest, "</ul>"); ok {
+		return before
 	}
 	return rest
 }

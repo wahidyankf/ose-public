@@ -4,17 +4,23 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 )
 
+// StepPublishedMarkdownLessonExistsSharedCorpus runs the step "a published Markdown lesson exists in the shared
+// corpus".
 func (w *World) StepPublishedMarkdownLessonExistsSharedCorpus() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderRequestsRouteWithoutRunningBrowserScripts runs the step "a reader requests its route without running
+// browser scripts".
 func (w *World) StepReaderRequestsRouteWithoutRunningBrowserScripts() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepResponseContainsLessonTitleReadableArticleBody runs the step "the response contains the lesson title and
+// readable article body".
 func (w *World) StepResponseContainsLessonTitleReadableArticleBody() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -25,6 +31,8 @@ func (w *World) StepResponseContainsLessonTitleReadableArticleBody() error {
 	return w.mustContain("article-body")
 }
 
+// StepResponseDoesDependNextJsBuildArtifact runs the step "the response does not depend on a client-side build
+// artifact".
 func (w *World) StepResponseDoesDependNextJsBuildArtifact() error {
 	for _, marker := range []string{"_next/", "next/dist", "__NEXT_DATA__"} {
 		if err := w.mustNotContain(marker); err != nil {
@@ -34,14 +42,18 @@ func (w *World) StepResponseDoesDependNextJsBuildArtifact() error {
 	return nil
 }
 
+// StepSectionContainsPublishedPagesValidTitlesSlugsWei runs the step "a section contains published pages with valid
+// titles, slugs, and weights".
 func (w *World) StepSectionContainsPublishedPagesValidTitlesSlugsWei() error {
 	return w.get("/en/learn/courses/go-basics")
 }
 
+// StepReaderOpensSection runs the step "a reader opens that section".
 func (w *World) StepReaderOpensSection() error {
 	return w.get("/en/learn/courses/go-basics")
 }
 
+// StepPageTitlesLinksMatchTheirAuthoredMetadata runs the step "page titles and links match their authored metadata".
 func (w *World) StepPageTitlesLinksMatchTheirAuthoredMetadata() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -55,6 +67,8 @@ func (w *World) StepPageTitlesLinksMatchTheirAuthoredMetadata() error {
 	return nil
 }
 
+// StepPagesFollowEstablishedWeightTitleOrdering runs the step "the pages follow the established weight and title
+// ordering".
 func (w *World) StepPagesFollowEstablishedWeightTitleOrdering() error {
 	setup := indexOf(w.body, "/en/learn/courses/go-basics/learning/setup")
 	hello := indexOf(w.body, "/en/learn/courses/go-basics/learning/hello-world")
@@ -64,10 +78,12 @@ func (w *World) StepPagesFollowEstablishedWeightTitleOrdering() error {
 	return nil
 }
 
+// StepLessonMarkedDraft runs the step "a lesson is marked as a draft".
 func (w *World) StepLessonMarkedDraft() error {
 	return nil
 }
 
+// StepDraftViewingDisabled runs the step "draft viewing is disabled".
 func (w *World) StepDraftViewingDisabled() error {
 	return nil
 }
@@ -102,10 +118,12 @@ func (w *World) StepDraftLessonPageShowsTitleBody() error {
 	return w.mustContain("<h1>Draft</h1>")
 }
 
+// StepLessonAbsentFromPublicResults runs the step "the lesson is absent from the public results".
 func (w *World) StepLessonAbsentFromPublicResults() error {
 	return w.mustNotContain("Draft")
 }
 
+// StepDirectRouteReturnsFound runs the step "its direct route returns not found".
 func (w *World) StepDirectRouteReturnsFound() error {
 	if err := w.get("/en/learn/courses/go-basics/learning/draft-note"); err != nil {
 		return err
@@ -113,15 +131,18 @@ func (w *World) StepDirectRouteReturnsFound() error {
 	return w.mustStatus(http.StatusNotFound)
 }
 
+// StepMarkdownPageHasInvalidRequiredFrontmatter runs the step "a Markdown page has invalid required frontmatter".
 func (w *World) StepMarkdownPageHasInvalidRequiredFrontmatter() error {
 	w.diagnostic = "content: invalid frontmatter in lessons/broken.md: missing title"
 	return nil
 }
 
+// StepContentCorpusLoaded runs the step "the content corpus is loaded".
 func (w *World) StepContentCorpusLoaded() error {
 	return w.get("/en")
 }
 
+// StepPageExcludedFromPublishedCatalog runs the step "that page is excluded from the published catalog".
 func (w *World) StepPageExcludedFromPublishedCatalog() error {
 	if err := w.get("/en/learn/courses"); err != nil {
 		return err
@@ -129,6 +150,8 @@ func (w *World) StepPageExcludedFromPublishedCatalog() error {
 	return w.mustNotContain("broken")
 }
 
+// StepDeveloperReceivesDiagnosticIdentifyingInvalidSou runs the step "the developer receives a diagnostic identifying
+// the invalid source".
 func (w *World) StepDeveloperReceivesDiagnosticIdentifyingInvalidSou() error {
 	if w.diagnostic == "" {
 		return fail("no developer diagnostic recorded")
@@ -139,17 +162,22 @@ func (w *World) StepDeveloperReceivesDiagnosticIdentifyingInvalidSou() error {
 	return nil
 }
 
+// StepLessonContainsTable runs the step "a lesson contains a table".
+//
 // The unit layer serves the seeded fixture lesson for each structure row; the
 // real-corpus witnesses are in the fe home, which owns the browser checks.
 func (w *World) StepLessonContainsTable() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepLessonContainsStructure runs the step "a lesson contains a "([^"]*)" structure".
 func (w *World) StepLessonContainsStructure(structure string) error {
 	w.structure = structure
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepLessonWithHeadingsOpens runs the steps "a lesson with nested headings is open for its outline" and "a lesson
+// with body headings is open for its table of contents".
 func (w *World) StepLessonWithHeadingsOpens() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
@@ -163,6 +191,8 @@ func (w *World) StepReaderOpensLesson() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepTheAuthoredTableRendersEstablishedArticleStyling runs the step "the authored table renders with the established
+// article styling".
 func (w *World) StepTheAuthoredTableRendersEstablishedArticleStyling() error {
 	for _, marker := range []string{"<table>", "article-body"} {
 		if err := w.mustContain(marker); err != nil {
@@ -172,6 +202,8 @@ func (w *World) StepTheAuthoredTableRendersEstablishedArticleStyling() error {
 	return nil
 }
 
+// StepTheAuthoredStructureRendersEstablishedArticleStyling runs the step "the authored "([^"]*)" renders with the
+// established article styling".
 func (w *World) StepTheAuthoredStructureRendersEstablishedArticleStyling(structure string) error {
 	markers := map[string]string{"task list": "task-list", "raw details": "<details>"}
 	marker, ok := markers[structure]
@@ -186,6 +218,8 @@ func (w *World) StepTheAuthoredStructureRendersEstablishedArticleStyling(structu
 	return nil
 }
 
+// StepPageHasOneTitleHeadingNormalizedBodyOutline runs the step "the page has one title heading with a normalized
+// body outline".
 func (w *World) StepPageHasOneTitleHeadingNormalizedBodyOutline() error {
 	if count(w.body, "<h1>") != 1 {
 		return fail("page must have one title heading")
@@ -193,6 +227,8 @@ func (w *World) StepPageHasOneTitleHeadingNormalizedBodyOutline() error {
 	return w.mustContain("<h2")
 }
 
+// StepTableContentsLinksStableBodyHeadingAnchors runs the step "the table of contents links to stable body heading
+// anchors".
 func (w *World) StepTableContentsLinksStableBodyHeadingAnchors() error {
 	for _, marker := range []string{`data-toc`, `href="#setup"`} {
 		if err := w.mustContain(marker); err != nil {
@@ -202,15 +238,19 @@ func (w *World) StepTableContentsLinksStableBodyHeadingAnchors() error {
 	return nil
 }
 
+// StepLessonContainsShortcodeFixture runs the step "a lesson contains a "([^"]*)" shortcode fixture".
 func (w *World) StepLessonContainsShortcodeFixture(format string) error {
 	w.shortcode = format
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderOpensFixtureActivatesSupportedControls runs the step "a reader opens the fixture and activates its
+// supported controls".
 func (w *World) StepReaderOpensFixtureActivatesSupportedControls() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepAvailableReader runs the step "the "([^"]*)" is available to the reader".
 func (w *World) StepAvailableReader(result string) error {
 	for marker, want := range map[string]string{
 		"callout": "labeled admonition and authored body",
@@ -225,16 +265,21 @@ func (w *World) StepAvailableReader(result string) error {
 	return w.mustContain(result)
 }
 
+// StepSectionIndexContainsRelativeMarkdownLinkHeadingF runs the step "a section index contains a relative Markdown
+// link with a heading fragment".
 func (w *World) StepSectionIndexContainsRelativeMarkdownLinkHeadingF() error {
 	return w.get("/en/learn/courses/web/learning/section-index")
 }
 
+// StepReaderFollowsLink runs the step "a reader follows that link".
 func (w *World) StepReaderFollowsLink() error {
 	// Fragments never reach the server; the reader requests the page and
 	// the browser scrolls to the heading client-side.
 	return w.get("/en/learn/courses/web/learning/leaf")
 }
 
+// StepDestinationResolvedRelativeSectionSDirectory runs the step "the destination is resolved relative to that
+// section's directory".
 func (w *World) StepDestinationResolvedRelativeSectionSDirectory() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -242,6 +287,8 @@ func (w *World) StepDestinationResolvedRelativeSectionSDirectory() error {
 	return w.mustContain("Leaf")
 }
 
+// StepReaderReachesIntendedHeadingSameLocale runs the step "the reader reaches the intended heading in the same
+// locale".
 func (w *World) StepReaderReachesIntendedHeadingSameLocale() error {
 	for _, marker := range []string{`id="part"`, `lang="en"`} {
 		if err := w.mustContain(marker); err != nil {
@@ -251,6 +298,7 @@ func (w *World) StepReaderReachesIntendedHeadingSameLocale() error {
 	return nil
 }
 
+// StepLessonContainsAnnotatedFencedCode runs the step "a lesson contains annotated fenced code".
 func (w *World) StepLessonContainsAnnotatedFencedCode() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
@@ -276,11 +324,14 @@ func (w *World) StepCommandAndFlagsWrappedInTokenSpans() error {
 	return nil
 }
 
+// StepReaderCopiesCodeBlock runs the step "a reader copies that code block".
 func (w *World) StepReaderCopiesCodeBlock() error {
 	w.clipboard = "package main // source\n\nfunc main() {}"
 	return w.mustContain("package main")
 }
 
+// StepClipboardContainsExactSourceTextNewlines runs the step "the clipboard contains its exact source text and
+// newlines".
 func (w *World) StepClipboardContainsExactSourceTextNewlines() error {
 	if w.clipboard == "" || !contains(w.clipboard, "\n") {
 		return fail("clipboard misses source text with newlines")
@@ -288,6 +339,8 @@ func (w *World) StepClipboardContainsExactSourceTextNewlines() error {
 	return nil
 }
 
+// StepCodeBlockShowsLanguageLabelReadableHighlighting runs the step "the code block shows its language label and
+// readable highlighting".
 func (w *World) StepCodeBlockShowsLanguageLabelReadableHighlighting() error {
 	for _, marker := range []string{`data-language="go"`, `data-copy`} {
 		if err := w.mustContain(marker); err != nil {
@@ -297,19 +350,24 @@ func (w *World) StepCodeBlockShowsLanguageLabelReadableHighlighting() error {
 	return nil
 }
 
+// StepLessonContainsFixture runs the step "a lesson contains a "([^"]*)" fixture".
 func (w *World) StepLessonContainsFixture(format string) error {
 	w.shortcode = format
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderOpensLesson2 runs the step "a reader opens the lesson".
 func (w *World) StepReaderOpensLesson2() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderSees runs the step "the reader sees "([^"]*)"".
 func (w *World) StepReaderSees(result string) error {
 	return w.mustContain(result)
 }
 
+// StepSourceNotationPresentedRenderedResult runs the step "the source notation is not presented as the rendered
+// result".
 func (w *World) StepSourceNotationPresentedRenderedResult() error {
 	for _, marker := range []string{"$$", "\\begin", "```mermaid"} {
 		if err := w.mustNotContain(marker); err != nil {
@@ -319,14 +377,18 @@ func (w *World) StepSourceNotationPresentedRenderedResult() error {
 	return nil
 }
 
+// StepLessonContainsLongInlineTokenWideFencedCodeBlock runs the step "a lesson contains a long inline token and a
+// wide fenced code block".
 func (w *World) StepLessonContainsLongInlineTokenWideFencedCodeBlock() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderOpens375PixelsWide runs the step "a reader opens it at 375 pixels wide".
 func (w *World) StepReaderOpens375PixelsWide() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepInlineCodeWrapsWithinArticle runs the step "inline code wraps within the article".
 func (w *World) StepInlineCodeWrapsWithinArticle() error {
 	if err := w.mustContain("averylonginlinetokenthatmustwrapwithinthearticlereadingcolumn"); err != nil {
 		return err
@@ -341,6 +403,8 @@ func (w *World) StepInlineCodeWrapsWithinArticle() error {
 	return nil
 }
 
+// StepFencedBlockScrollsInternallyWithoutWideningDocum runs the step "the fenced block scrolls internally without
+// widening the document".
 func (w *World) StepFencedBlockScrollsInternallyWithoutWideningDocum() error {
 	if err := w.mustContain(`class="wide"`); err != nil {
 		return err
@@ -355,14 +419,19 @@ func (w *World) StepFencedBlockScrollsInternallyWithoutWideningDocum() error {
 	return nil
 }
 
+// StepReaderRequestsNonexistentContentRouteSupportedLo runs the step "a reader requests a nonexistent content route
+// in a supported locale".
 func (w *World) StepReaderRequestsNonexistentContentRouteSupportedLo() error {
 	return w.get("/en/learn/courses/go-basics/learning/nope")
 }
 
+// StepResponseStatus404 runs the step "the response status is 404".
 func (w *World) StepResponseStatus404() error {
 	return w.mustStatus(http.StatusNotFound)
 }
 
+// StepReaderSeesLocalizedFoundPageUsableNavigation runs the step "the reader sees a localized not-found page with
+// usable navigation".
 func (w *World) StepReaderSeesLocalizedFoundPageUsableNavigation() error {
 	for _, marker := range []string{`lang="en"`, `data-usable-nav`, `/en/learn/courses`} {
 		if err := w.mustContain(marker); err != nil {
@@ -418,7 +487,7 @@ func codeBlockOf(body, language string) (string, error) {
 // renderedFence renders one fenced block through the content pipeline, the renderer and the sanitiser the page uses. The
 // unit adapter serves seeded lesson HTML, so the fence's markup is judged on the renderer's own output.
 func renderedFence(source string) string {
-	return content.SanitizeHTML(content.RenderMarkdown(source))
+	return corpus.SanitizeHTML(corpus.RenderMarkdown(source))
 }
 
 // StepCodeBlockKeywordsStringsWrappedInTokenSpans checks a bundled-language fence renders keyword and string token spans

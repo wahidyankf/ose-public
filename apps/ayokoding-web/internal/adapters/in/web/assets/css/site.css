@@ -1,0 +1,5386 @@
+/*
+ * AyoKoding shell stylesheet. Plain CSS, served as-is. Every value is copied by name from the earlier TypeScript site (the source of
+ * each value is named beside it):
+ * - colour tokens (--ayk-*): libs/web-ui-token/src/ayokoding.css and the earlier TypeScript site's globals.css
+ *   (the @theme and .dark blocks), mapped to their old names as listed below.
+ * - type, spacing, and the article body: Tailwind v4 defaults (node_modules/tailwindcss/theme.css and preflight.css)
+ *   and the @tailwindcss/typography DEFAULT and base modifiers and the prose-neutral palette
+ *   (node_modules/@tailwindcss/typography/src/styles.js), with the prose modifiers of
+ *   the earlier TypeScript site's markdown renderer.
+ * - header, footer, and mobile sheet: the earlier TypeScript site's shell header and footer, and the
+ *   sheet primitive in libs/web-ui/src/primitives/sheet/sheet.tsx.
+ */
+
+:root {
+  /* --color-background (ayokoding.css: var(--warm-0)) */
+  --ayk-bg: oklch(99% 0.006 85);
+  /* --color-foreground (var(--warm-900)) */
+  --ayk-fg: oklch(18% 0.016 70);
+  /* --color-card (#ffffff) */
+  --ayk-card: #ffffff;
+  /* --color-muted (var(--warm-100)) */
+  --ayk-muted: oklch(94% 0.012 85);
+  /* --color-muted-foreground (var(--warm-500)) */
+  --ayk-muted-fg: oklch(48% 0.018 80);
+  /* --color-border (var(--warm-200)) */
+  --ayk-border: oklch(88% 0.014 85);
+  /* --color-accent (var(--hue-terracotta-wash)) */
+  --ayk-accent: oklch(95% 0.04 30);
+  /* --color-primary (globals.css @theme) */
+  --ayk-primary: hsl(221.2 83.2% 53.3%);
+  /* --color-primary-foreground (globals.css @theme) */
+  --ayk-primary-fg: hsl(210 40% 98%);
+  /* --color-ring (globals.css @theme) */
+  --ayk-ring: hsl(221.2 83.2% 53.3%);
+  /* --radius (ayokoding.css @theme, after tokens.css) */
+  --ayk-radius: 0.75rem;
+  /* --font-sans (tailwindcss/theme.css): the body font stack */
+  --ayk-font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* --font-mono (tailwindcss/theme.css) */
+  --ayk-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* --breakpoint-2xl (96rem) is the header container width (max-w-screen-2xl) */
+  --ayk-header-maxw: 96rem;
+  /* the content column keeps the 80rem width the shell already used */
+  --ayk-maxw: 80rem;
+  --ayk-reading: 48rem;
+  /* h-16 on the header row */
+  --ayk-header-h: 4rem;
+  /* prose-neutral palette (typography styles.js: neutral block), light values */
+  --ayk-prose-body: oklch(37.1% 0 0);
+  --ayk-prose-headings: var(--ayk-fg);
+  --ayk-prose-bold: oklch(20.5% 0 0);
+  --ayk-prose-counters: oklch(55.6% 0 0);
+  --ayk-prose-bullets: oklch(87% 0 0);
+  --ayk-prose-hr: oklch(92.2% 0 0);
+  --ayk-prose-quotes: oklch(20.5% 0 0);
+  --ayk-prose-quote-border: oklch(92.2% 0 0);
+  --ayk-prose-code: oklch(20.5% 0 0);
+  --ayk-prose-pre-code: oklch(92.2% 0 0);
+  --ayk-prose-th-border: oklch(87% 0 0);
+  --ayk-prose-td-border: oklch(92.2% 0 0);
+  /* shadow-lg (ayokoding.css @theme) */
+  --ayk-shadow-lg: 0 12px 24px -6px oklch(20% 0.02 75 / 0.12), 0 4px 8px -4px oklch(20% 0.02 75 / 0.08);
+  /* The six accent hues (libs/web-ui-token/src/ayokoding.css, light values): the path cards' hue bars use them. */
+  --hue-terracotta: oklch(65% 0.16 30);
+  --hue-honey: oklch(76% 0.15 75);
+  --hue-sage: oklch(70% 0.1 150);
+  --hue-teal: oklch(66% 0.1 200);
+  --hue-sky: oklch(68% 0.11 230);
+  --hue-plum: oklch(60% 0.12 305);
+  /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, light values) */
+  --hue-honey-ink: oklch(44% 0.12 75);
+  --hue-sky-ink: oklch(39% 0.1 230);
+  /* Hue wash and the rest of the ink tokens (libs/web-ui-token/src/ayokoding.css, light values): the course-count badges
+     and the calculator's healthcare and flag badges take a wash, a hue border, and an ink. */
+  --hue-honey-wash: oklch(96% 0.05 75);
+  --hue-terracotta-wash: oklch(95% 0.04 30);
+  --hue-sage-wash: oklch(95% 0.03 150);
+  --hue-teal-wash: oklch(95% 0.03 200);
+  --hue-sky-wash: oklch(95% 0.03 230);
+  --hue-plum-wash: oklch(95% 0.03 305);
+  --hue-terracotta-ink: oklch(40% 0.13 30);
+  --hue-sage-ink: oklch(37% 0.09 150);
+  --hue-teal-ink: oklch(37% 0.09 200);
+  --hue-plum-ink: oklch(37% 0.1 305);
+  /* The AI benchmark tier colours: the old chart tokens (ultra is the plum hue, planning the teal, execution the honey, and
+     fast the muted text colour), light values. */
+  --ayk-tier-ultra: oklch(60% 0.12 305);
+  --ayk-tier-planning: oklch(56% 0.1 200);
+  --ayk-tier-execution: oklch(60% 0.15 75);
+  --ayk-tier-fast: oklch(48% 0.018 80);
+  /* Syntax tokens on the light code surface (#f6f8fa): each holds at least 4.5:1 (computed-contrast spec). */
+  --ayk-code-keyword: #cf222e;
+  --ayk-code-string: #0a3069;
+  --ayk-code-comment: #57606a;
+  --ayk-code-number: #0550ae;
+  --ayk-code-name: #8250df;
+  --ayk-code-type: #953800;
+  --ayk-code-tag: #116329;
+  --ayk-code-error: #cf222e;
+  /* Outline-button boundary on the light card and code surfaces: 3:1 or more (WCAG 1.4.11). */
+  --ayk-control-border: #6e7781;
+}
+
+[data-theme="dark"] {
+  /* .dark block of globals.css */
+  --ayk-bg: hsl(222.2 84% 4.9%);
+  --ayk-fg: hsl(210 40% 98%);
+  --ayk-card: hsl(222.2 84% 4.9%);
+  --ayk-muted: hsl(217.2 32.6% 17.5%);
+  --ayk-muted-fg: hsl(215 20.2% 65.1%);
+  --ayk-border: hsl(217.2 32.6% 17.5%);
+  --ayk-accent: hsl(217.2 32.6% 17.5%);
+  --ayk-primary: hsl(217.2 91.2% 59.8%);
+  --ayk-primary-fg: hsl(222.2 47.4% 11.2%);
+  --ayk-ring: hsl(224.3 76.3% 48%);
+  /* prose-invert palette (typography styles.js: neutral block, invert values) */
+  --ayk-prose-body: oklch(87% 0 0);
+  --ayk-prose-headings: var(--ayk-fg);
+  --ayk-prose-bold: #ffffff;
+  --ayk-prose-counters: oklch(70.8% 0 0);
+  --ayk-prose-bullets: oklch(43.9% 0 0);
+  --ayk-prose-hr: oklch(37.1% 0 0);
+  --ayk-prose-quotes: oklch(97% 0 0);
+  --ayk-prose-quote-border: oklch(37.1% 0 0);
+  --ayk-prose-code: #ffffff;
+  --ayk-prose-pre-code: oklch(87% 0 0);
+  --ayk-prose-th-border: oklch(43.9% 0 0);
+  --ayk-prose-td-border: oklch(37.1% 0 0);
+  /* Syntax tokens on the dark code surface (#24292e): each holds at least 4.5:1 (computed-contrast spec). */
+  --ayk-code-keyword: #ff7b72;
+  --ayk-code-string: #a5d6ff;
+  --ayk-code-comment: #8b949e;
+  --ayk-code-number: #79c0ff;
+  --ayk-code-name: #d2a8ff;
+  --ayk-code-type: #ffa657;
+  --ayk-code-tag: #7ee787;
+  --ayk-code-error: #ffa198;
+  /* Outline-button boundary on the dark card, accent, and code surfaces: 3:1 or more (WCAG 1.4.11). */
+  --ayk-control-border: #8b949e;
+  /* The six accent hues, dark values (libs/web-ui-token/src/ayokoding.css). */
+  --hue-terracotta: oklch(70% 0.18 30);
+  --hue-honey: oklch(82% 0.17 75);
+  --hue-sage: oklch(74% 0.12 150);
+  --hue-teal: oklch(70% 0.12 200);
+  --hue-sky: oklch(72% 0.13 230);
+  --hue-plum: oklch(66% 0.14 305);
+  /* --hue-honey-ink and --hue-sky-ink (libs/web-ui-token/src/ayokoding.css, dark values) */
+  --hue-honey-ink: oklch(90% 0.14 75);
+  --hue-sky-ink: oklch(86% 0.12 230);
+  /* Hue wash, dark values, and the remaining ink tokens (libs/web-ui-token/src/ayokoding.css, dark values). */
+  --hue-honey-wash: oklch(36% 0.08 75);
+  --hue-terracotta-wash: oklch(36% 0.08 30);
+  --hue-sage-wash: oklch(34% 0.06 150);
+  --hue-teal-wash: oklch(34% 0.06 200);
+  --hue-sky-wash: oklch(34% 0.06 230);
+  --hue-plum-wash: oklch(36% 0.07 305);
+  --hue-terracotta-ink: oklch(88% 0.14 30);
+  --hue-sage-ink: oklch(86% 0.11 150);
+  --hue-teal-ink: oklch(86% 0.11 200);
+  --hue-plum-ink: oklch(84% 0.12 305);
+  /* The AI benchmark tier colours, dark values (the dark block of the chart tokens). */
+  --ayk-tier-ultra: oklch(66% 0.14 305);
+  --ayk-tier-planning: oklch(70% 0.12 200);
+  --ayk-tier-execution: oklch(82% 0.17 75);
+  --ayk-tier-fast: oklch(48% 0.018 80);
+}
+
+/* Base: the preflight values of Tailwind (html line height, body font, smoothing) and the body rules of globals.css. */
+html {
+  background: var(--ayk-bg);
+  color: var(--ayk-fg);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ayk-bg);
+  color: var(--ayk-fg);
+  font-family: var(--ayk-font-sans);
+  font-feature-settings:
+    "rlig" 1,
+    "calt" 1;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Preflight: links inherit colour and decoration; the article body sets its own link colour below. */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Header: sticky, 4rem row, background at 60% with an 8px backdrop blur (bg-background/60, backdrop-blur). */
+[data-shell="header"] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ayk-border);
+  background: color-mix(in oklab, var(--ayk-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+[data-shell-inner] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--ayk-header-h);
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  box-sizing: border-box;
+}
+
+/* sm:gap-4 */
+@media (min-width: 40rem) {
+  [data-shell-inner] {
+    gap: 1rem;
+  }
+}
+
+/* text-lg font-bold tracking-tight: the brand link. */
+[data-shell="header"] [data-brand] {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* text-sm font-medium, gap-6: the primary navigation, shown from the md breakpoint. */
+[data-shell="header"] nav[aria-label="Primary"] {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* The old link carries transition-colors, and on hover changes its colour only (hover:text-foreground). */
+[data-shell="header"] nav[aria-label="Primary"] a {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--ayk-fg) 80%, transparent);
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-shell="header"] nav[aria-label="Primary"] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* The current page keeps its underline in the primary colour (decoration-primary, underline-offset-4). */
+[data-shell="header"] nav[aria-label="Primary"] a[aria-current="page"] {
+  color: var(--ayk-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--ayk-primary);
+  text-underline-offset: 4px;
+}
+
+[data-shell="header"] .ayk-spacer {
+  flex: 1 1 auto;
+}
+
+/* Controls: the Button primitive's ghost (icon) and outline (small) variants. */
+[data-shell="header"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+[data-shell="header"] button:hover {
+  background: var(--ayk-accent);
+}
+
+[data-shell="header"] button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+/* Menu opens the sheet below the md breakpoint only (md:hidden). */
+[data-shell="header"] [data-nav-opener] {
+  display: inline-flex;
+}
+
+@media (min-width: 48rem) {
+  [data-shell="header"] [data-nav-opener] {
+    display: none;
+  }
+
+  [data-shell="header"] nav[aria-label="Primary"] {
+    display: flex;
+  }
+}
+
+/* Search: outline, small (h-8, px-3, text-sm font-medium, text-muted-foreground, shadow-xs), full label from sm up. */
+/* The search control is the old outline button: a 2rem pill with its 1rem icon and label, and the shortcut hint from
+   the large breakpoint. Colours are the old switcher's border-input, background, and foreground tokens. */
+[data-shell="header"] [data-search-opener] {
+  width: auto;
+  height: 2rem;
+  padding: 0 0.625rem;
+  gap: 0.5rem;
+  border: 1px solid lab(86.1348 0.424385 5.35419);
+  border-radius: 0.75rem;
+  background: lab(98.8645 0.164628 2.28311);
+  color: lab(39.7237 1.18545 6.89404);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px 0 lab(7.23295 2.12745 6.00792 / 0.06);
+}
+
+[data-shell="header"] [data-search-opener] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-search-hint] {
+  display: none;
+  align-items: center;
+  height: 1rem;
+  margin-left: 0.5rem;
+  padding: 0 0.375rem;
+  border: 1px solid lab(86.1348 0.424385 5.35419);
+  border-radius: 0.25rem;
+  background: lab(93.0876 0.35277 4.58177);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  [data-search-hint] {
+    display: inline-flex;
+  }
+}
+
+/* The old dark search control: a translucent fill with the dark-theme border and text, not the light-theme fill. */
+[data-theme="dark"] [data-shell="header"] [data-search-opener] {
+  background: oklab(0.279491 -0.00636676 -0.0362855 / 0.3);
+  border-color: rgb(30 41 59);
+  color: rgb(148 163 184);
+}
+
+[data-theme="dark"] [data-search-hint] {
+  border-color: rgb(30 41 59);
+  background: rgb(30 41 59);
+  color: rgb(148 163 184);
+}
+
+[data-shell="header"] [data-search-opener]:hover {
+  background: var(--ayk-accent);
+  color: var(--ayk-fg);
+}
+
+/* Below the sm breakpoint the search control shows its icon only (sm:hidden label, icon-only button). */
+@media (max-width: 39.99rem) {
+  [data-search-label] {
+    display: none;
+  }
+
+  [data-shell="header"] [data-search-opener] {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: lab(5.26078 1.68304 3.85763);
+  }
+
+  /* The old dark icon button is transparent with a light icon, so the desktop dark fill does not apply below 40rem. */
+  [data-theme="dark"] [data-shell="header"] [data-search-opener] {
+    background: transparent;
+    color: rgb(248 250 252);
+  }
+}
+
+/* Locale switch: two text links, the current language in full ink. */
+[data-locale] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+[data-locale] a {
+  color: var(--ayk-muted-fg);
+}
+
+[data-locale] [data-locale-active] {
+  color: var(--ayk-fg);
+}
+
+/* Language menu: a ghost trigger with a globe icon and the locale label (hidden below 640 px), opening a menu of the
+   two locales with the current one in bold (the old switcher's DropdownMenu). */
+[data-shell="header"] button.locale-trigger {
+  width: auto;
+  height: 2rem;
+  padding: 0 0.625rem;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* While the menu is open the old page takes no pointer hover (the modal menu locks the page), so the trigger keeps no fill. */
+[data-shell="header"] button.locale-trigger[aria-expanded="true"]:hover {
+  background: transparent;
+}
+
+/* The globe is the old switcher's 16 px icon, not the header's 20 px icon. */
+[data-shell="header"] button.locale-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.locale-trigger .locale-label {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .locale-trigger .locale-label {
+    display: inline;
+  }
+}
+
+[data-locale] .locale-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 8rem;
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid lab(86.1348 0.424385 5.35419);
+  border-radius: 0.75rem;
+  background: var(--ayk-card);
+  box-shadow:
+    0 4px 8px -2px lab(7.23295 2.12745 6.00792 / 0.08),
+    0 2px 4px -2px lab(7.23295 2.12745 6.00792 / 0.06);
+}
+
+/* The dark menu keeps the site's dark border and text tokens, which equal the old switcher's dark values. */
+[data-theme="dark"] [data-locale] .locale-menu {
+  border-color: var(--ayk-border);
+}
+
+[data-locale] .locale-menu[hidden] {
+  display: none;
+}
+
+[data-locale] .locale-menu .locale-item {
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
+  color: lab(5.26078 1.68304 3.85763);
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] [data-locale] .locale-menu .locale-item {
+  color: var(--ayk-fg);
+}
+
+[data-locale] .locale-menu .locale-item:hover {
+  background: var(--ayk-accent);
+}
+
+[data-locale] .locale-menu .locale-item.is-current {
+  font-weight: 700;
+}
+
+/* Theme choice: one button each for light, dark, and system. The pressed choice carries aria-pressed and a ring. */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.theme-toggle [data-theme-option][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* The visible label is for the name only; the button's aria-label carries the accessible name. */
+.ayk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile sheet: a left panel over a dimmed overlay, 280px (the default width preset), below the md breakpoint. */
+[data-nav-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+[data-nav="mobile"] {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  width: 280px;
+  max-width: 100%;
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--ayk-bg);
+  border-inline-end: 1px solid var(--ayk-border);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+/* The drawer matches the old sheet: the 16 px sheet inset, a 16 px head inset, 44 px rows, and the old colour tokens
+   (the values are the old sheet's computed colours, so the state crop reads the same pixels). */
+[data-nav="mobile"] {
+  background: lab(98.8645 0.164628 2.28311);
+  color: lab(5.26078 1.68304 3.85763);
+}
+
+.mobile-nav-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+}
+
+[data-nav="mobile"] [data-nav-title] {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: lab(5.26078 1.68304 3.85763);
+}
+
+[data-nav="mobile"] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The chosen width preset: the default 280 px, or the wide 360 px (the old drawer's two presets). */
+[data-nav="mobile"][data-width="360"] {
+  width: 360px;
+}
+
+/* Width control: the label, the hint, and the two preset buttons, the old drawer's fieldset. */
+.mobile-nav-width {
+  margin: 0 0 0.5rem;
+}
+
+.mobile-nav-width-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: lab(39.7237 1.18545 6.89404);
+}
+
+.mobile-nav-width-hint {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: lab(39.7237 1.18545 6.89404);
+}
+
+.mobile-nav-width-presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mobile-nav-width-presets button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: lab(98.8645 0.164628 2.28311);
+  color: lab(5.26078 1.68304 3.85763);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* The unpressed preset is the old outline button, which carries shadow-xs; the pressed preset is the secondary button. */
+.mobile-nav-width-presets button[aria-pressed="false"] {
+  border: 1px solid lab(86.1348 0.424385 5.35419);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.mobile-nav-width-presets button[aria-pressed="true"] {
+  background: lab(93.0876 0.35277 4.58177);
+}
+
+/* The menu: the "Menu" eyebrow, the two primary links, then the content tree, with the old spacing. */
+.mobile-nav-body {
+  margin-top: 2rem;
+}
+
+.mobile-nav-eyebrow {
+  margin: 0 0 0.5rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: lab(39.7237 1.18545 6.89404);
+}
+
+[data-nav="mobile"] [data-nav-primary] ul {
+  margin: 0 0 1rem;
+}
+
+[data-nav="mobile"] [data-nav-primary] li + li {
+  margin-top: 0.25rem;
+}
+
+[data-nav="mobile"] [data-nav-primary] a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: lab(5.26078 1.68304 3.85763);
+  text-decoration: none;
+}
+
+[data-nav="mobile"] [data-nav-tree] ul {
+  min-width: max-content;
+}
+
+[data-nav="mobile"] [data-nav-tree] li + li {
+  margin-top: 0.125rem;
+}
+
+[data-nav="mobile"] [data-nav-tree] li > a,
+[data-nav="mobile"] [data-nav-tree] summary a {
+  display: block;
+  flex: 1 1 auto;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: lab(39.7237 1.18545 6.89404);
+  text-decoration: none;
+}
+
+[data-nav="mobile"] [data-nav-tree] summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+[data-nav="mobile"] [data-nav-tree] summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav-chevron {
+  display: flex;
+  flex: 0 0 auto;
+  padding: 0.25rem;
+  color: lab(39.7237 1.18545 6.89404);
+}
+
+.mobile-nav-chevron svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-nav="mobile"] [data-nav-tree] details ul {
+  padding-inline-start: 0.75rem;
+}
+
+[data-nav-closer] {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: lab(5.26078 1.68304 3.85763);
+  opacity: 0.7;
+}
+
+[data-nav-closer] svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Dark theme: the old dark tokens (background rgb(2 8 23), foreground rgb(248 250 252), muted foreground
+   rgb(148 163 184), and the secondary and border rgb(30 41 59)), so the drawer matches the old dark sheet (P6S-03, D41). */
+[data-theme="dark"] [data-nav="mobile"] {
+  background: rgb(2 8 23);
+  color: rgb(248 250 252);
+}
+
+[data-theme="dark"] [data-nav="mobile"] [data-nav-title],
+[data-theme="dark"] [data-nav="mobile"] [data-nav-primary] a,
+[data-theme="dark"] [data-nav-closer] {
+  color: rgb(248 250 252);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-label,
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-hint,
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-eyebrow,
+[data-theme="dark"] [data-nav="mobile"] [data-nav-tree] li > a,
+[data-theme="dark"] [data-nav="mobile"] [data-nav-tree] summary a,
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-chevron {
+  color: rgb(148 163 184);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button {
+  background: rgb(2 8 23);
+  color: rgb(248 250 252);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button[aria-pressed="true"] {
+  background: rgb(30 41 59);
+}
+
+[data-theme="dark"] [data-nav="mobile"] .mobile-nav-width-presets button[aria-pressed="false"] {
+  border-color: rgb(30 41 59);
+  background: rgb(30 41 59 / 0.3);
+}
+
+@media (min-width: 48rem) {
+  [data-nav="mobile"],
+  [data-nav-overlay] {
+    display: none !important;
+  }
+}
+
+/* Main column: px-4, py-8 at the base size (the 2rem top pad is the shell's own). */
+main {
+  width: 100%;
+  max-width: var(--ayk-maxw);
+  margin-inline: auto;
+  padding: 2rem 1rem 4rem;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 2rem 0 0.75rem;
+}
+
+/* Controls: buttons, inputs, selects share the token border and radius. */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* A form field has no text to identify it, so its border is its only visible boundary: it takes the control-boundary token,
+   which holds 3:1 on the card, muted, and accent surfaces in both themes (WCAG 1.4.11). The faint --ayk-border token
+   (about 1.2:1) left every select and text input unidentifiable. */
+input,
+select {
+  border: 1px solid var(--ayk-control-border);
+  background: var(--ayk-card);
+  border-radius: var(--ayk-radius);
+  padding: 0.375rem 0.5rem;
+  max-width: 100%;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ayk-ring);
+  outline-offset: 2px;
+}
+
+/* Outline buttons: the old shadcn outline variant (border, card background, shadow-xs, 6 px radius, text-sm medium) on the
+   site tokens, for every control family that had no site styling: code Copy, Reset progress, the calculator sort, and the
+   search page's Search button. The boundary and the text each hold 3:1 and 4.5:1 in both themes (the computed-contrast
+   spec checks them). The region's Clear control is not one of them: it is the old text button below. */
+[data-code-block] > button[data-copy],
+#reset-control,
+[data-sort-toggle],
+.calc-sort-mobile,
+form[data-search-page-form] > button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ayk-control-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  box-shadow: 0 1px 2px 0 oklch(0% 0 0 / 0.05);
+  cursor: pointer;
+}
+
+[data-code-block] > button[data-copy]:hover,
+#reset-control:hover,
+[data-sort-toggle]:hover,
+.calc-sort-mobile:hover,
+form[data-search-page-form] > button[type="submit"]:hover {
+  background: var(--ayk-accent);
+}
+
+/* The region's Clear control is the earlier TypeScript site's small underlined text button with no box (text-xs, muted, underlined). As an
+   outline button it was wider than the old text, and at tablet width the City field wrapped onto a second row (AYB-102). */
+[data-clear-region] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ayk-muted-fg);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Footer: the old footer, py-10 with a four-column link grid (grid-cols-2, sm:3, lg:4) and a copyright line. */
+[data-shell="footer"] {
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+  border-top: 1px solid var(--ayk-border);
+  padding-block: 2.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+[data-shell="footer"] > div {
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+[data-shell="footer"] nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 40rem) {
+  [data-shell="footer"] nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-shell="footer"] nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+[data-shell="footer"] h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--ayk-fg);
+}
+
+[data-shell="footer"] nav a {
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+[data-shell="footer"] nav a:hover {
+  color: var(--ayk-fg);
+}
+
+[data-shell="footer"] .ayk-copyright {
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ayk-border);
+  color: var(--ayk-muted-fg);
+}
+
+[data-shell="footer"] .ayk-copyright a:hover {
+  color: var(--ayk-fg);
+}
+
+/* Phase, lesson, and prerequisite lists read as cards in the old product. The catalog and the paths hub lay out their own
+   category sections (see the catalog rules below). */
+section[data-phase]:not(.path-phase),
+section[data-prerequisites] {
+  background: var(--ayk-card);
+  border: 1px solid var(--ayk-border);
+  border-radius: var(--ayk-radius);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+section[data-phase] h2 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
+
+li[data-course]:not(.path-row),
+li[data-path],
+li[data-position]:not(.path-row) {
+  margin: 0.375rem 0;
+}
+
+/* Content layout: the sidebar rail beside the reading column, inside the 96rem header container (max-w-screen-2xl).
+   The rail is hidden below md (768px), as the old sidebar is (`hidden md:block`). */
+[data-sidebar-nav] {
+  display: none;
+}
+
+/* The section tree: lists without bullets, ancestors open, a rule down each nested list (border-l border-border pl-2
+   with ml-3), and links at the old rail's size and colours (text-sm, rounded-md px-2 py-1.5, bg-primary/5 when active). */
+[data-sidebar-nav] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-sidebar-nav] details > ul {
+  margin-left: 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--ayk-border);
+}
+
+[data-sidebar-nav] li {
+  margin: 0;
+}
+
+[data-sidebar-nav] a {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-sidebar-nav] a:hover {
+  background: var(--ayk-accent);
+  color: var(--ayk-fg);
+}
+
+[data-sidebar-nav] a[aria-current="page"] {
+  background: color-mix(in oklab, var(--ayk-primary) 5%, transparent);
+  font-weight: 500;
+  color: var(--ayk-primary);
+}
+
+[data-sidebar-nav] summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+[data-sidebar-nav] summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The old list is space-y-0.5: each row after the first sits 2 px below the one before it (rows 34 px apart, not 32). */
+[data-sidebar-nav] li + li {
+  margin-top: 0.125rem;
+}
+
+/* A category row (a group of the tree with no page of its own) is the old category button: a flex row with a chevron that
+   turns to point down while open (details[open], no script), a small uppercase tracked semibold muted label, and a
+   right-aligned tabular count that never wraps. The row keeps the details/summary structure and its keyboard operation. */
+[data-sidebar-group] > summary {
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-sidebar-group] > summary:hover {
+  background: var(--ayk-accent);
+}
+
+[data-sidebar-group] > summary::before {
+  content: "";
+  flex: none;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin: 0 0.25rem 0 0.1875rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+[data-sidebar-group][open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-sidebar-group] > summary::before {
+    transition: transform 150ms ease;
+  }
+}
+
+[data-sidebar-group] > summary > span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-sidebar-nav] summary a {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+main.content-main {
+  max-width: var(--ayk-header-maxw);
+  padding: 0;
+}
+
+.content-layout {
+  display: flex;
+  width: 100%;
+  max-width: var(--ayk-header-maxw);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* The reading column and, from xl (80rem), the outline rail beside it (the old flex-1 article and w-[200px] aside). */
+.content-column {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.content-column > article.article-body {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.toc-rail {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .toc-rail {
+    display: block;
+    flex: 0 0 200px;
+    width: 200px;
+    position: sticky;
+    top: 5rem;
+    align-self: flex-start;
+    box-sizing: border-box;
+    padding: 1rem;
+  }
+}
+
+/* On this page: text-sm, a semibold label, and each level indented 12 pixels past the one above (level 2 flush). */
+[data-toc] {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+[data-toc] h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--ayk-fg);
+}
+
+[data-toc] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-toc] li {
+  margin-top: 0.25rem;
+}
+
+[data-toc] li[data-level="3"] {
+  padding-left: 12px;
+}
+
+[data-toc] li[data-level="4"] {
+  padding-left: 24px;
+}
+
+[data-toc] li[data-level="5"] {
+  padding-left: 36px;
+}
+
+[data-toc] li[data-level="6"] {
+  padding-left: 48px;
+}
+
+[data-toc] a {
+  display: block;
+  padding: 0.25rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ayk-muted-fg);
+}
+
+[data-toc] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* Lesson chrome: breadcrumbs, sidebar rail, outline, article. */
+/* mb-4 text-sm text-muted-foreground; one non-wrapping row (flex items-center gap-1 overflow-x-auto whitespace-nowrap). */
+nav[data-breadcrumbs] {
+  color: var(--ayk-muted-fg);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+nav[data-breadcrumbs] ol {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav[data-breadcrumbs] li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav[data-breadcrumbs] svg {
+  flex-shrink: 0;
+}
+
+/* The article's prose lists (article.article-body ol, li) carry margins, indents, and markers. The trail's own list and
+   items reset them with a higher specificity, so the trail stays one 20px row as the old breadcrumb is. */
+article.article-body nav[data-breadcrumbs] ol,
+article.article-body nav[data-breadcrumbs] li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav[data-breadcrumbs] a:hover {
+  color: var(--ayk-fg);
+}
+
+/* The current page crumb of a path trail is a non-link: font-medium text-foreground, as the old crumb span. */
+nav[data-breadcrumbs] [aria-current="page"] {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+/* Phones (below sm, 40rem) show the first and last crumbs, and one ellipsis for the middle ones. */
+nav[data-breadcrumbs] li[data-crumb-middle] {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  nav[data-breadcrumbs] li[data-crumb-middle] {
+    display: flex;
+  }
+
+  nav[data-breadcrumbs] li[data-crumb-ellipsis] {
+    display: none;
+  }
+}
+
+/* Previous and next: a column on phones, a row from sm, each side with its label and the page title. */
+[data-lesson-nav] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ayk-border);
+}
+
+[data-lesson-nav] > span:empty {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  [data-lesson-nav] {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  [data-lesson-nav] a[data-next] {
+    text-align: right;
+    justify-content: flex-end;
+  }
+}
+
+[data-lesson-nav] a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+[data-lesson-nav] a:hover {
+  color: var(--ayk-fg);
+}
+
+[data-lesson-nav] a:hover [data-nav-title] {
+  color: var(--ayk-primary);
+}
+
+[data-lesson-nav] [data-nav-label] {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+[data-lesson-nav] [data-nav-title] {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+article.article-body {
+  box-sizing: border-box;
+  /* px-6 py-8, and lg:px-8 from 64rem */
+  padding: 2rem 1.5rem;
+  /* The old article is flex-1 with no reading cap: its prose carries max-w-none (prose-neutral, max-w-none). */
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  color: var(--ayk-prose-body);
+}
+
+/* The body is the prose wrapper (`div.prose-body`, the old `.prose` div): its first and last children drop the outer margin. */
+.prose-body > :first-child {
+  margin-top: 0;
+}
+
+.prose-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* prose base: paragraphs are my-4 with leading-7 (prose-p:my-4, prose-p:leading-7). */
+article.article-body p {
+  margin: 1rem 0;
+  line-height: 1.75rem;
+}
+
+/* prose base headings: the DEFAULT modifier colours and weights, with font-semibold from the markdown renderer. */
+article.article-body h1,
+article.article-body h2,
+article.article-body h3,
+article.article-body h4 {
+  color: var(--ayk-prose-headings);
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+
+/* The page title is the old h1 class list: text-4xl font-extrabold tracking-tight mb-6. */
+article.article-body h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
+}
+
+/* prose h2: the typography plugin's default margin is 2em 0 1em. */
+article.article-body h2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin: 2em 0 1em;
+}
+
+article.article-body h3 {
+  font-size: 1.25rem;
+  line-height: 2rem;
+  margin: 1.6em 0 0.6em;
+}
+
+article.article-body h4 {
+  line-height: 1.5rem;
+  margin: 1.5em 0 0.5em;
+}
+
+article.article-body h2 + *,
+article.article-body h3 + *,
+article.article-body h4 + * {
+  margin-top: 0;
+}
+
+article.article-body strong {
+  color: var(--ayk-prose-bold);
+  font-weight: 600;
+}
+
+/* The prose link rule (primary, underlined) belongs to authored links. The chrome inside the article element (the
+   breadcrumb trail, the course title of the progress card, and the lesson and page navigation) keeps its own style, as
+   the earlier TypeScript site's chrome links do, so those containers are excluded. */
+article.article-body a:not(nav[data-breadcrumbs] a, .lesson-context a, .lesson-nav a, .page-nav a) {
+  color: var(--ayk-primary);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+article.article-body ul,
+article.article-body ol {
+  margin: 1.25em 0;
+  padding-inline-start: 1.625em;
+}
+
+article.article-body ul {
+  list-style-type: disc;
+}
+
+article.article-body ol {
+  list-style-type: decimal;
+}
+
+article.article-body li {
+  margin: 0.5em 0;
+}
+
+article.article-body ul > li,
+article.article-body ol > li {
+  padding-inline-start: 0.375em;
+}
+
+article.article-body ul > li::marker {
+  color: var(--ayk-prose-bullets);
+}
+
+article.article-body ol > li::marker {
+  font-weight: 400;
+  color: var(--ayk-prose-counters);
+}
+
+article.article-body blockquote {
+  margin: 2em 0;
+  padding-inline-start: 1em;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ayk-prose-quotes);
+  border-inline-start: 0.25rem solid var(--ayk-prose-quote-border);
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+article.article-body blockquote p:first-of-type::before {
+  content: open-quote;
+}
+
+article.article-body blockquote p:last-of-type::after {
+  content: close-quote;
+}
+
+article.article-body hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--ayk-prose-hr);
+}
+
+article.article-body hr + * {
+  margin-top: 0;
+}
+
+/* Images and figures: prose margins, centred (globals.css base rules). */
+article.article-body img {
+  display: block;
+  margin: 2em auto;
+  max-width: 100%;
+  height: auto;
+}
+
+article.article-body figure:not([data-rehype-pretty-code-figure]) {
+  display: block;
+  margin: 2em auto;
+  max-width: 100%;
+  text-align: center;
+}
+
+article.article-body figcaption {
+  font-size: 0.875em;
+  line-height: 1.4286em;
+  margin-top: 0.857em;
+}
+
+/* Inline code: a chip without backticks (prose-code:before/after none, bg-muted, px-1.5, py-0.5, rounded). */
+article.article-body :not(pre) > code {
+  background-color: var(--ayk-muted);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+
+article.article-body code {
+  font-family: var(--ayk-font-mono);
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--ayk-prose-code);
+}
+
+article.article-body code::before,
+article.article-body code::after {
+  content: none;
+}
+
+article.article-body h1 code,
+article.article-body h2 code,
+article.article-body h3 code,
+article.article-body h4 code,
+article.article-body blockquote code,
+article.article-body a code {
+  color: inherit;
+}
+
+/* Code blocks: the globals.css .prose pre values, which pin the light and dark surfaces. */
+article.article-body pre {
+  background-color: #f6f8fa !important;
+  color: #24292e !important;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-family: var(--ayk-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 1.7142857em 0;
+}
+
+[data-theme="dark"] article.article-body pre {
+  background-color: #24292e !important;
+  color: #e1e4e8 !important;
+}
+
+/* A code block's text is the old pre's regular weight (the typography pre code rule is inherit), not the inline chip's. */
+article.article-body pre code {
+  font-weight: 400;
+}
+
+/* Syntax highlighting: the highlighter's token classes (tok-*, from internal/adapters/out/corpus/code_block.go) take the palette
+   tokens set in :root and the dark theme. Each group names the Chroma token types it covers. */
+article.article-body pre :is(.tok-k, .tok-kc, .tok-kd, .tok-kn, .tok-kp, .tok-kr, .tok-ow) {
+  color: var(--ayk-code-keyword);
+}
+
+article.article-body
+  pre
+  :is(
+    .tok-s,
+    .tok-s1,
+    .tok-s2,
+    .tok-sa,
+    .tok-sb,
+    .tok-sc,
+    .tok-sd,
+    .tok-se,
+    .tok-sh,
+    .tok-si,
+    .tok-sr,
+    .tok-ss,
+    .tok-sx,
+    .tok-dl
+  ) {
+  color: var(--ayk-code-string);
+}
+
+article.article-body pre :is(.tok-c, .tok-c1, .tok-ch, .tok-cm, .tok-cp, .tok-cpf, .tok-cs) {
+  color: var(--ayk-code-comment);
+}
+
+article.article-body pre :is(.tok-m, .tok-mb, .tok-mf, .tok-mh, .tok-mi, .tok-mo, .tok-il) {
+  color: var(--ayk-code-number);
+}
+
+article.article-body pre :is(.tok-nf, .tok-fm, .tok-nd, .tok-nb, .tok-bp) {
+  color: var(--ayk-code-name);
+}
+
+article.article-body pre :is(.tok-kt, .tok-nc, .tok-no, .tok-nn) {
+  color: var(--ayk-code-type);
+}
+
+article.article-body pre :is(.tok-nt, .tok-na, .tok-gi) {
+  color: var(--ayk-code-tag);
+}
+
+article.article-body pre :is(.tok-err, .tok-gd) {
+  color: var(--ayk-code-error);
+}
+
+/* Tables: prose table, th, and td, with the border and padding values of the base modifier. */
+article.article-body table {
+  width: 100%;
+  table-layout: auto;
+  margin: 2em 0;
+  font-size: 0.875em;
+  line-height: 1.7142857;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+article.article-body thead {
+  border-bottom: 1px solid var(--ayk-prose-th-border);
+}
+
+article.article-body th {
+  color: var(--ayk-prose-headings);
+  font-weight: 600;
+  vertical-align: bottom;
+  text-align: start;
+  padding: 0 0.5714286em 0.5714286em 0.5714286em;
+}
+
+article.article-body tbody tr {
+  border-bottom: 1px solid var(--ayk-prose-td-border);
+}
+
+article.article-body tbody tr:last-child {
+  border-bottom: 0;
+}
+
+article.article-body td {
+  vertical-align: baseline;
+  text-align: start;
+  padding: 0.5714286em 0.5714286em 0.5714286em 0.5714286em;
+}
+
+article.article-body th:first-child,
+article.article-body td:first-child {
+  padding-inline-start: 0;
+}
+
+article.article-body th:last-child,
+article.article-body td:last-child {
+  padding-inline-end: 0;
+}
+
+/* A fenced block is wrapped so its copy control stays outside the scrolling pre. */
+[data-code-block] {
+  position: relative;
+  margin: 1rem 0;
+}
+
+[data-code-language-label] {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ayk-fg);
+}
+
+[data-code-block] > button[data-copy] {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+article.article-body details {
+  border: 1px solid var(--ayk-border);
+  border-radius: var(--ayk-radius);
+  padding: 0.5rem 0.75rem;
+  margin: 0.75rem 0;
+}
+
+article.article-body .admonition,
+article.article-body .callout {
+  border: 1px solid var(--ayk-border);
+  border-inline-start: 4px solid var(--ayk-primary);
+  border-radius: var(--ayk-radius);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: var(--ayk-card);
+}
+
+/* A Mermaid block reserves its source's box, as the old block does (P8T-23, DWT-014). The source pre keeps its layout, with
+   the old pre's my-4 margin, and is hidden once the diagram is drawn. The drawn SVG sits inside the pre's content box at
+   inset 1 rem (the old absolute inset-4), with its height set to that box and its width at the natural aspect, never wider
+   than the column. Math inherits text color. */
+.mermaid {
+  position: relative;
+}
+
+article.article-body .mermaid pre {
+  margin: 1rem 0;
+}
+
+.mermaid[data-rendered] > pre {
+  visibility: hidden;
+}
+
+.mermaid > .mermaid-fit {
+  position: absolute;
+  inset: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mermaid > .mermaid-fit > svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.katex {
+  color: inherit;
+}
+
+/* An authored YouTube embed keeps a 16:9 frame, as the previous site's aspect-video wrapper does. */
+article.article-body [data-youtube-embed] {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+article.article-body [data-youtube-embed] iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Authored callouts show their type as a label; authored steps sit on a rule that marks the sequence. */
+article.article-body [data-callout] {
+  border: 1px solid var(--ayk-border);
+  border-inline-start: 4px solid var(--ayk-primary);
+  border-radius: var(--ayk-radius);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: var(--ayk-card);
+}
+
+article.article-body [data-callout]::before {
+  content: attr(data-callout);
+  display: block;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 0.25rem;
+}
+
+article.article-body [data-steps] {
+  border-inline-start: 2px solid var(--ayk-border);
+  padding-inline-start: 1rem;
+  margin: 1rem 0;
+}
+
+/* Tabs: the selected tab carries the primary underline. */
+[role="tablist"] {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--ayk-border);
+  margin: 1rem 0 0;
+}
+
+[role="tab"] {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--ayk-radius) var(--ayk-radius) 0 0;
+  background: transparent;
+}
+
+[role="tab"][aria-selected="true"] {
+  border-color: var(--ayk-border);
+  color: var(--ayk-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Sidebar rail: sticky on desktop at the persisted width. */
+[data-sidebar-resize] {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  cursor: row-resize;
+  border-radius: var(--ayk-radius);
+}
+
+/* Tool pages: filter and input forms wrap; results read as data. */
+form[data-filter-form] label,
+form[data-input-form] label {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0.25rem 0.75rem 0.25rem 0;
+}
+
+ol[data-tool-results] {
+  list-style: none;
+  padding: 0;
+}
+
+ol[data-tool-results] li {
+  border: 1px solid var(--ayk-border);
+  border-radius: var(--ayk-radius);
+  background: var(--ayk-card);
+  padding: 0.5rem 0.75rem;
+  margin: 0.375rem 0;
+}
+
+dl[data-tool-estimate] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  background: var(--ayk-card);
+  border: 1px solid var(--ayk-border);
+  border-radius: var(--ayk-radius);
+  padding: 1rem 1.25rem;
+  max-width: var(--ayk-reading);
+}
+
+p[data-invalid-filters],
+p[data-search-invalid] {
+  border: 1px solid var(--ayk-border);
+  border-radius: var(--ayk-radius);
+  padding: 0.75rem 1rem;
+  background: var(--ayk-muted);
+}
+
+/* Search dialog: the command palette as the earlier TypeScript site draws it (CommandDialog over DialogOverlay): a full-viewport
+   overlay at bg-black/50 and z-50, and a centred card with border, rounded-lg, shadow-lg, and max-w-lg from sm. */
+div[data-search-dialog] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+div[data-search-card] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  width: 100%;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: var(--ayk-fg);
+  box-shadow: var(--ayk-shadow-lg);
+}
+
+/* The old command palette's Command root paints bg-popover: white in light, and rgb(2 8 23) in dark as sampled from the
+   old capture (search dialog open, 375px dark). */
+[data-theme="dark"] div[data-search-card] {
+  background: #020817;
+}
+
+/* The Close control sits at the card's top-right corner, 1rem from each edge, at 70% opacity (the old dialog close). */
+div[data-search-card] [data-search-close] {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+div[data-search-card] [data-search-close]:hover {
+  opacity: 1;
+}
+
+div[data-search-card] [data-search-close] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 40rem) {
+  div[data-search-card] {
+    max-width: 32rem;
+  }
+}
+
+/* The input row: h-12, a bottom border, the search icon at half opacity, and text-sm placeholder in muted. */
+div[data-search-card] form {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+/* The old command input's search icon: 1rem, shrink-proof, at half opacity before the input. */
+div[data-search-card] [data-search-icon] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.5;
+}
+
+div[data-search-card] input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0.75rem 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: inherit;
+}
+
+div[data-search-card] input[type="search"]::placeholder {
+  color: var(--ayk-muted-fg);
+}
+
+/* The result list: max-h-[300px] and scrolls; each group and item keeps the old list padding. */
+div[data-search-card] [data-search-results-live] {
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+div[data-search-card] [data-search-empty] {
+  margin: 0;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+ul[data-search-results] {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+}
+
+ul[data-search-results] li {
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+ul[data-search-results] li:hover {
+  background: var(--ayk-accent);
+}
+
+/* The dialog's first result is the selected row, as the old cmdk list highlights it (bg-accent). */
+div[data-search-card] ul[data-search-results] li:first-child {
+  background: var(--ayk-accent);
+}
+
+ul[data-search-results] li a {
+  font-weight: 500;
+}
+
+ul[data-search-results] li p {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Responsive: one predictable column on phones, sidebar rail on desktop. */
+@media (min-width: 768px) {
+  /* sticky top-16 h-[calc(100vh-4rem)] shrink-0 md:block, with the handle on its right edge */
+  /* The rail is the old viewport-high sticky aside (min-height) and grows with its tree, so the tree never paints over the
+     footer: the row, and the document, extend to the tree's bottom and the footer sits below it (D50, which refines D44).
+     align-self keeps the rail at its own height instead of the row's, so the sticky offset still applies. */
+  [data-sidebar-nav] {
+    display: flex;
+    flex: 0 0 auto;
+    align-self: flex-start;
+    position: sticky;
+    top: var(--ayk-header-h);
+    min-height: calc(100vh - var(--ayk-header-h));
+    width: var(--sidebar-width, 250px);
+  }
+
+  /* The old sidebar tree is not clipped by a scroll container: the tree is in flow, so its height is its own (D44,
+     coordinator decision, reversible). Horizontal overflow stays clipped, as before. */
+  [data-sidebar-nav] nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1rem;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  [data-sidebar-resize] {
+    width: 0.5rem;
+    height: auto;
+    min-height: 3rem;
+    cursor: col-resize;
+    align-self: stretch;
+  }
+
+  article.article-body {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  article.article-body {
+    padding-inline: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  main {
+    padding: 1.25rem 1rem 3rem;
+  }
+}
+
+/* Lesson chrome: the context bar above the heading, the reserved storage-notice line, the last-updated line, and the
+   action row below the body. Sizes follow the earlier TypeScript site's learning-progress shell, so the lesson keeps its geometry. */
+article.article-body .lesson-context {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 4.75rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-context {
+    min-height: 4.5rem;
+  }
+}
+
+article.article-body .lesson-context-course {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+article.article-body .lesson-context-course:hover {
+  color: var(--ayk-primary);
+}
+
+article.article-body .lesson-context-count {
+  display: flex;
+  height: 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-context-count > span {
+  white-space: nowrap;
+}
+
+article.article-body .lesson-meter {
+  display: block;
+  width: 4rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-meter {
+    width: 6rem;
+  }
+}
+
+article.article-body .lesson-meter-track {
+  display: block;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+}
+
+article.article-body .lesson-meter-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: oklch(55.5% 0.163 48.998);
+}
+
+article.article-body .storage-notice {
+  height: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body p.last-updated {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle,
+article.article-body .lesson-nav-primary {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  /* rounded-md of the earlier TypeScript site's theme, 12 px (--radius-md in libs/web-ui-token/src/ayokoding.css). */
+  border-radius: 0.75rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+article.article-body .lesson-nav-prev,
+article.article-body .lesson-nav-toggle {
+  border: 1px solid var(--ayk-border);
+  background: transparent;
+  color: inherit;
+}
+
+article.article-body .lesson-nav-prev {
+  color: var(--ayk-muted-fg);
+}
+
+article.article-body .lesson-nav-toggle {
+  cursor: pointer;
+}
+
+article.article-body .lesson-nav-primary {
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ayk-primary);
+  gap: 0;
+  padding: 0.5rem 1rem;
+  color: var(--ayk-primary-fg);
+}
+
+article.article-body .lesson-nav-primary-title {
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+article.article-body .lesson-nav-primary-sub {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  article.article-body .lesson-nav-prev,
+  article.article-body .lesson-nav-toggle,
+  article.article-body .lesson-nav-primary {
+    width: auto;
+  }
+
+  article.article-body .lesson-nav-primary {
+    align-items: flex-end;
+  }
+}
+
+/* Page navigation: the previous and next pages of a plain page, the earlier TypeScript site's PrevNext (mt-12, border-t, pt-6, a column
+   of two links that becomes a row from 40rem with the links pushed apart). An empty slot keeps the row's place when one
+   neighbour is missing, as the earlier TypeScript site's empty div does. The article's paragraph and link rules are scoped out here. */
+article.article-body .page-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  article.article-body .page-nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+article.article-body .page-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+article.article-body .page-nav a:hover {
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav .page-nav-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+article.article-body .page-nav-label {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+article.article-body .page-nav-title {
+  display: block;
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+article.article-body .page-nav a:hover .page-nav-title {
+  color: var(--ayk-primary);
+}
+
+article.article-body .page-nav svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+article.article-body .page-nav-empty {
+  display: block;
+}
+
+/* Nested lists take the prose's 0.75em margins, not the top-level 1.25em (the typography plugin's nested-list rule). */
+article.article-body ul ul,
+article.article-body ul ol,
+article.article-body ol ul,
+article.article-body ol ol {
+  margin: 0.75em 0;
+}
+
+/* The sr-only status line keeps its -1px margin inside the article, where the paragraph rule would give it 1rem. */
+article.article-body .ayk-sr-only {
+  margin: -1px;
+}
+
+/* Learn home: the old learn-home.tsx layout. max-w-6xl column, a 4xl heading, the Continue card (h-44, h-32 from sm),
+   career arcs and skill paths as card grids (two columns from md), the catalog link, and the reset footer. */
+.learn-main {
+  padding: 0;
+}
+
+.learn-home {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 64rem) {
+  .learn-home {
+    padding-inline: 2rem;
+  }
+}
+
+.learn-home h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.learn-intro {
+  margin: 0.5rem 0 0;
+  max-width: 48rem;
+  color: var(--ayk-muted-fg);
+}
+
+.continue-card {
+  margin-top: 1.5rem;
+  display: flex;
+  height: 11rem;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--ayk-muted) 40%, transparent);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 40rem) {
+  .continue-card {
+    height: 8rem;
+  }
+}
+
+.continue-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.continue-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The resumed item's name: the course or path the Continue card names, one line in the card's fixed box. */
+.continue-name {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.continue-action,
+.path-card-action {
+  display: inline-flex;
+  align-items: center;
+}
+
+.continue-action {
+  justify-content: center;
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+@media (min-width: 40rem) {
+  .continue-action {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+.learn-section {
+  margin-top: 2rem;
+}
+
+.learn-section > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.arc-group {
+  margin-top: 1rem;
+}
+
+.arc-group > h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.arc-group > h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-section > .card-grid {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.path-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.path-card-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.path-card-description,
+.path-card-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-card-goal {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.path-card-meta {
+  margin-top: 0.5rem;
+}
+
+/* The reader's progress line and its meter on each Learn card (P6L-01). The script fills the word, the count, and the fill. */
+.path-card-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  min-height: 1.25rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The status keeps the old status label's 14 px circle icon and its 4 px gap (gap-1). The icon is drawn with CSS, so the
+   status is as wide as the old one and the meter wraps the same way at 375. */
+.path-card-progress [data-path-status] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.path-card-progress [data-path-status]::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+}
+
+.path-card-meter {
+  display: block;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-border);
+}
+
+@media (min-width: 40rem) {
+  .path-card-meter {
+    width: 4rem;
+  }
+}
+
+.path-card-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--ayk-primary);
+}
+
+.path-card-action {
+  margin-top: 0.5rem;
+  min-height: 2.75rem;
+  gap: 0.25rem;
+  color: var(--ayk-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.path-card-action:hover {
+  text-decoration: underline;
+}
+
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2rem;
+  min-height: 2.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalog-summary {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+}
+
+.reset-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.reset-footer > p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.legacy-prompt {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.legacy-prompt a {
+  font-weight: 500;
+  color: var(--ayk-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Course catalog: the old course-catalog.tsx layout. A max-w-6xl column, a 4xl heading, jump links, one section per
+   category with its count and blurb, and a card grid of one, two, then three columns. */
+.catalog-main,
+.paths-main {
+  padding: 0;
+}
+
+.content-column > article.catalog {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.catalog,
+.paths-page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 64rem) {
+  .catalog,
+  .paths-page {
+    padding-inline: 2rem;
+  }
+}
+
+.catalog > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
+}
+
+.catalog-intro {
+  margin: 0;
+  color: var(--ayk-muted-fg);
+}
+
+.catalog-jump {
+  margin-top: 1rem;
+}
+
+.catalog-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-jump a {
+  display: inline;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalog-jump a:hover {
+  background: var(--ayk-muted);
+}
+
+.catalog-section {
+  margin-top: 2.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.catalog-section > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.catalog-count {
+  color: var(--ayk-muted-fg);
+  font-weight: 400;
+}
+
+.catalog-blurb {
+  margin: 0.25rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.catalog-section > .card-grid {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .catalog-section > .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.catalog-section li[data-course] {
+  margin: 0;
+}
+
+.course-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.375rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: var(--ayk-card);
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* The old CardTitle: text at the inherited 16 px size, semibold, leading-none, and tracking-tight. Without the tight tracking
+   the title is wider and wraps earlier than the old one (DWT-012). */
+.course-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.course-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.course-card .course-meta {
+  margin-top: 0;
+}
+
+.course-card-title a:hover {
+  text-decoration: underline;
+}
+
+.course-card-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-fg);
+}
+
+/* Course landing header: the old course-header.tsx block, above the course contents. */
+.course-header {
+  margin-bottom: 2rem;
+}
+
+.course-lead {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The article paragraph rule (1rem 0) outranks .course-lead, so the lead restates its zero margin to keep the meta row
+   12 px below it, as the old header does. */
+article.article-body p.course-lead {
+  margin: 0;
+}
+
+.course-header .course-meta {
+  margin-top: 0.75rem;
+}
+
+.course-start {
+  margin-top: 1rem;
+}
+
+.course-start-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  color: var(--ayk-primary-fg);
+  text-decoration: none;
+}
+
+.course-paths ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-paths a {
+  display: inline-flex;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The article link rule (primary colour, underline) and the article list rule (disc marker, indent) outrank the header
+   rules above, so the header restates its own colour, underline, list style, and padding with the same specificity. */
+article.article-body a.course-start-link {
+  color: var(--ayk-primary-fg);
+  text-decoration: none;
+}
+
+article.article-body .course-paths ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The article list rule (1.25em 0 margin) and item rule (0.5em margin, prose line height) outrank the header rules, so
+   the paths restate the old pill row: no margins and a text-sm 20 px line, so the block is the old 48 px. */
+article.article-body .course-paths li {
+  height: 1.25rem;
+  margin: 0;
+  line-height: 1.25rem;
+}
+
+article.article-body .course-paths a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* The old "This course is part of" block: text-sm, mt-8, and a semibold muted label with mb-2. The prose h2 rule would
+   make the label a 1.5rem page heading with 2em margins. */
+article.article-body .course-paths {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+}
+
+/* The old CourseProgressSummary box: a bordered 4rem column with a status row, a 2px bar, and the storage line. */
+article.article-body section.course-progress {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 4rem;
+  margin-top: 1rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+}
+
+article.article-body section.course-progress .course-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The old CourseStatusLabel: a 14 px lucide icon (stroke currentColor) before the word, a 4 px gap, and the status colour
+   (text-amber-700 in progress, text-green-700 done). The progress script shows the icon of the current state (DWT-013). */
+article.article-body section.course-progress .course-progress-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+article.article-body section.course-progress .course-progress-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+article.article-body section.course-progress[data-course-state="in-progress"] .course-progress-status {
+  color: #b45309;
+}
+
+article.article-body section.course-progress[data-course-state="done"] .course-progress-status {
+  color: #15803d;
+}
+
+article.article-body section.course-progress .course-progress-track {
+  height: 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+  overflow: hidden;
+}
+
+article.article-body section.course-progress [data-course-fill] {
+  height: 100%;
+  background: var(--ayk-primary);
+}
+
+article.article-body section.course-progress .course-progress-saved {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The completed mark after a contents link sits apart from the link text, so "Beginner Examples" and its mark never run
+   together (EWT-15, UWT-011). The hidden attribute still removes it from layout while the page is not completed. */
+article.article-body .course-contents-mark {
+  margin-inline-start: 0.5em;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--ayk-muted-fg);
+}
+
+/* The Course contents heading is the old mb-4 under the header's mb-8: the prose h2 margins (2em above, 1em below)
+   would add 16 px above and 8 px below. */
+article.article-body h2.course-contents-heading {
+  margin: 0 0 1rem;
+}
+
+article.article-body .course-paths h2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Paths hub and category pages: the old hub section at max-w-6xl, with category sections, arc groups, and the browse
+   link. The path cards reuse the Learn home card rules. */
+
+.paths-page > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.paths-intro {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-category {
+  margin-top: 0;
+}
+
+/* The hub's category heading is the old CategorySection eyebrow: text-sm semibold, tracked, uppercase, muted. */
+section.paths-category > h2 {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-strapline {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+/* The category's arc heading is the old text-2xl bold heading: a 2 rem line, mt-8 above (the arc group's margin collapses
+   into it), and mb-4 before its cards. */
+.paths-category .arc-group > h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.paths-category .arc-group + .arc-group {
+  margin-top: 1.5rem;
+}
+
+/* The arc label is the old ArcGroup h3: text-xs medium, tracked, uppercase, muted, with mt-6 above it. */
+.paths-category .arc-group > h3 {
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.paths-category .card-grid {
+  margin-top: 0.5rem;
+}
+
+/* The hub's skills list sits directly in its section, mt-4 under the eyebrow, as the old skills list does. */
+section.paths-category > .card-grid {
+  margin-top: 1rem;
+}
+
+/* The hub's category sections are <section> elements and lay out three cards per row from lg, as the old hub does. The
+   category page's flat branch is a <div> and keeps two: the old category at 1280 is two columns of 475 px. */
+@media (min-width: 64rem) {
+  section.paths-category .arc-group .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.paths-browse {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+  text-decoration: none;
+}
+
+.paths-browse:hover {
+  color: inherit;
+}
+
+/* Arc landing: one card per role, and for a single-role arc the inline preview of its first phase (the old
+   syllabus-preview.tsx). */
+.arc-roles .card-grid {
+  margin-top: 2rem;
+}
+
+.syllabus-preview {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.syllabus-label {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+.syllabus-preview ol {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syllabus-preview ol li {
+  display: inline;
+}
+
+.syllabus-preview ol li + li::before {
+  content: " · ";
+}
+
+.syllabus-position {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Path landing: the old path-landing.tsx column (max-w-3xl) with its title, description, goal, and syllabus nav. Core
+   phases list their courses; optional extensions stay closed until opened. */
+.path-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.path-page > h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.path-lead {
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.path-goal {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-body {
+  margin-top: 2rem;
+  color: var(--ayk-fg);
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+
+.path-body > :first-child {
+  margin-top: 0;
+}
+
+.path-body p {
+  margin: 1rem 0;
+}
+
+.path-start {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 10rem;
+  margin-top: 2rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.path-progress {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+}
+
+.path-start-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.path-core-heading,
+.path-extensions-heading {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.path-extensions-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-timeline {
+  position: relative;
+}
+
+.path-spine {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.75rem;
+  width: 1px;
+  background: var(--ayk-border);
+}
+
+.path-phase {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-left: 2rem;
+}
+
+.path-node {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  box-sizing: border-box;
+  border: 2px solid var(--ayk-primary);
+  border-radius: 9999px;
+  background: var(--ayk-bg);
+}
+
+.path-phase > h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.75rem;
+}
+
+.path-outcome {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The phase line: the old PhaseProgress row (status in words with its icon, a dot, the count, and a meter). */
+.path-phase-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.path-phase-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.path-phase-progress[data-phase-status-state="in-progress"] .path-phase-status {
+  color: #b45309;
+}
+
+.path-phase-progress[data-phase-status-state="done"] .path-phase-status {
+  color: #15803d;
+}
+
+.path-phase-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.path-phase-meter {
+  display: block;
+  width: 3rem;
+}
+
+@media (min-width: 40rem) {
+  .path-phase-meter {
+    width: 4rem;
+  }
+}
+
+.path-phase-track {
+  display: block;
+  height: 0.5rem;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+  overflow: hidden;
+}
+
+.path-phase-fill {
+  display: block;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--ayk-primary);
+}
+
+.path-phase-progress[data-phase-status-state="in-progress"] .path-phase-fill {
+  background: #b45309;
+}
+
+.path-phase-progress[data-phase-status-state="done"] .path-phase-fill {
+  background: #15803d;
+}
+
+.path-rows {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.path-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.path-position {
+  width: 2rem;
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
+  text-align: right;
+  color: var(--ayk-muted-fg);
+}
+
+.path-row-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.path-row-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.path-status {
+  margin-left: auto;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The meta line sits on the row's own 0.25rem row gap, as the old card's line does. */
+.path-row .course-meta {
+  margin-top: 0;
+}
+
+.path-extension {
+  margin-top: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.path-extension > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  cursor: pointer;
+}
+
+.path-extension > summary h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.path-extension-count {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The extension summary line takes the same 0.25rem row gap as its title and count, not the core phase's top margin. */
+.path-extension .path-phase-progress {
+  margin: 0;
+}
+
+/* Tools index (P6-Pages): the earlier TypeScript tools page. Its wrapper is
+ * mx-auto max-w-6xl space-y-4 px-4 py-6, its heading text-2xl font-bold tracking-tight, and each tool a link (text-primary
+ * underline) with a text-sm muted description beneath it, in a space-y-2 list. */
+.tools-index {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.tools-index h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.tools-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools-index li + li {
+  margin-top: 0.5rem;
+}
+
+.tools-index a {
+  color: var(--ayk-primary);
+  text-decoration: underline;
+}
+
+.tools-index p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Browse page (P6-Pages): the old browse index, features/content/shell/browse-index.tsx, in the content frame. Its
+ * column is px-6 py-8 (lg:px-8), its heading text-4xl font-extrabold tracking-tight with mb-2, and its description
+ * mb-8 in the muted colour. The cards are the old SectionCard: a Card (rounded-xl, border, bg-card, py-6, shadow-sm)
+ * with a CardHeader (px-6, gap-2) holding a text-lg semibold title and a text-sm muted description. */
+.browse-body {
+  min-width: 0;
+  flex: 1 1 0%;
+  box-sizing: border-box;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .browse-body {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.browse-body h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.browse-body > p {
+  margin: 0 0 2rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The entry-page card grid (browse, and the landing's section cards). Scoped so the section pages' card lists keep
+ * their own rules. */
+.entry-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .entry-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .entry-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.entry-cards > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.entry-cards .card,
+.landing-path-grid .card {
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem 0;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+/* Browse cards take the old shadcn card's 6 px step between title and description (space-y-1.5). The landing path grid
+   keeps its own gap. The content stacks from the top, as the old CardHeader does: a stretched grid row would give the free
+   space to the title row and move a one-line description down (DWT-011). */
+.entry-cards .card {
+  gap: 0.375rem;
+  align-content: start;
+}
+
+/* The old section card takes the accent fill on hover (hover:bg-accent) and no shadow change. */
+.entry-cards .card:hover {
+  background: var(--ayk-accent);
+}
+
+/* The old path card takes the accent fill and the medium shadow on hover (hover:bg-accent hover:shadow-md). */
+.landing-path-grid .card:hover {
+  background: var(--ayk-accent);
+  box-shadow:
+    0 4px 8px -2px oklch(20% 0.02 75 / 0.08),
+    0 2px 4px -2px oklch(20% 0.02 75 / 0.06);
+}
+
+.entry-cards .card:focus-visible,
+.landing-path-grid .card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ayk-ring);
+}
+
+.entry-cards .card-title,
+.landing-path-grid .card-title {
+  display: block;
+  margin: 0;
+  padding: 0 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* The old card title is text-lg with a 28 px line; the landing path grid's title is set by its own rules. */
+.entry-cards .card-title {
+  line-height: 1.75rem;
+}
+
+.entry-cards .card-description,
+.landing-path-grid .card-description {
+  display: block;
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Not-found page (P6-Pages): the old (content) not-found page, app/[locale]/(content)/not-found.tsx, inside the content
+ * frame. Its column is flex-1 with px-4 py-16, its children are centred, the heading is text-2xl font-bold with mb-4,
+ * the sentence is mb-6 in the muted colour, and the action is a default Button (h-9, px-4, rounded-md, text-sm). The
+ * second link is the usable navigation the not-found contract keeps. */
+.not-found-body {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4rem 1rem;
+}
+
+.not-found-body h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.not-found-body > p {
+  margin: 0 0 1.5rem;
+  color: var(--ayk-muted-fg);
+}
+
+.not-found-body [data-usable-nav] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.not-found-body [data-usable-nav] a:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.not-found-body [data-usable-nav] a:nth-child(2) {
+  font-size: 0.875rem;
+  color: var(--ayk-primary);
+  text-decoration: underline;
+}
+
+/* Landing (P6-Pages): the old landing, features/app-shell/shell/landing.tsx, with its Hero (px-6 pt-12 pb-10, lg:px-8
+ * lg:pt-16; h1 text-4xl, sm:text-5xl, lg:text-6xl; intro text-lg), the hero's PathCard grid (one column, two from md),
+ * the Explore section cards (px-6 py-4, a text-2xl heading), and the ToolsTeaser (px-6 py-10, a bordered primary-wash
+ * card that sets its CTA beside the copy from sm). The inner column is mx-auto max-w-6xl. */
+/* The landing owns its whole main column: the old landing has no main padding, and its sections carry their own. */
+main:has(> .landing-hero) {
+  padding: 0;
+}
+
+.landing-inner {
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+.landing-hero {
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-hero {
+    padding-top: 4rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-hero h1 {
+  max-width: 48rem;
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 40rem) {
+  .landing-hero h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .landing-hero h1 {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.landing-intro {
+  max-width: 42rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-paths {
+  margin-top: 2rem;
+}
+
+.landing-paths-label {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-path-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .landing-path-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.landing-path-grid > li {
+  min-width: 0;
+  margin: 0;
+}
+
+/* The path card's hue bar: the old card's accent stripe. It is decorative; the path name carries the meaning. */
+.landing-path-grid .landing-path-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* The old path card stacks its title (text-lg, 28 px line), badge, and action with 6 px steps and no grid gap. */
+.landing-path-grid .card {
+  gap: 0;
+}
+
+.landing-path-grid .card-title {
+  margin: 0 0 0.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.025em;
+}
+
+.landing-hue-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.25rem;
+  background: var(--ayk-muted);
+}
+
+.landing-hue-bar[data-hue-bar="honey"] {
+  background: var(--hue-honey);
+}
+
+.landing-hue-bar[data-hue-bar="teal"] {
+  background: var(--hue-teal);
+}
+
+.landing-hue-bar[data-hue-bar="sage"] {
+  background: var(--hue-sage);
+}
+
+.landing-hue-bar[data-hue-bar="terracotta"] {
+  background: var(--hue-terracotta);
+}
+
+.landing-hue-bar[data-hue-bar="plum"] {
+  background: var(--hue-plum);
+}
+
+.landing-path-grid .card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.375rem;
+}
+
+/* The course-count badge is the old Badge: a full-width pill in the path's hue wash, bold, 11 px, tracked, and uppercase (the
+   old badge stretches to the card's content width). A path with no mapped hue keeps the neutral tint (DWT-005). The
+   pill keeps the card's 1.5 rem side rhythm on both sides, like the title and description above it, so its wash never
+   touches the card edge on a narrow phone (UWT-04). */
+.landing-path-grid .card-badge {
+  justify-self: stretch;
+  margin: 0 1.5rem 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background: var(--ayk-muted);
+  color: var(--ayk-fg);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.landing-path-grid .card-badge[data-hue-badge="honey"] {
+  background: var(--hue-honey-wash);
+  color: var(--hue-honey-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="teal"] {
+  background: var(--hue-teal-wash);
+  color: var(--hue-teal-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="sage"] {
+  background: var(--hue-sage-wash);
+  color: var(--hue-sage-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="terracotta"] {
+  background: var(--hue-terracotta-wash);
+  color: var(--hue-terracotta-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="plum"] {
+  background: var(--hue-plum-wash);
+  color: var(--hue-plum-ink);
+}
+
+.landing-path-grid .card-badge[data-hue-badge="sky"] {
+  background: var(--hue-sky-wash);
+  color: var(--hue-sky-ink);
+}
+
+.landing-path-grid .card-action {
+  justify-self: start;
+  margin: 0.5rem 0 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--ayk-primary);
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.landing-links a {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.landing-link-learn {
+  color: var(--hue-honey-ink);
+}
+
+.landing-link-skills {
+  color: var(--hue-sky-ink);
+}
+
+.landing-link-browse {
+  font-weight: 400;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-link-browse:hover {
+  color: var(--ayk-fg);
+}
+
+.landing-explore {
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-explore {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-explore h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* The old section card keeps 8 px below its description (the shadcn CardHeader step); the landing card matches it. */
+.landing-explore .card-description {
+  margin-bottom: 0.5rem;
+}
+
+.landing-teaser {
+  padding: 2.5rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .landing-teaser {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.landing-teaser-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--ayk-primary) 15%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--ayk-primary) 5%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .landing-teaser-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.landing-teaser-kicker {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ayk-primary);
+}
+
+.landing-teaser h2 {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.landing-teaser-desc {
+  max-width: 36rem;
+  margin: 0.5rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.landing-teaser-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  padding: 0 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* AI benchmark (P6-Pages): the old page's header, finder, filters, tier map, lists, table, methodology, and sources.
+ * Tier colours follow the light chart-tier tokens of libs/web-ui-token/src/ayokoding.css. */
+.bench-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .bench-page {
+    padding-top: 1.5rem;
+  }
+}
+
+.bench-page h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.bench-page h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.bench-page h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.bench-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bench-subtitle,
+.bench-updated,
+.bench-independent {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-subtitle {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.bench-updated {
+  font-weight: 500;
+}
+
+.bench-filters {
+  margin-bottom: 1.5rem;
+}
+
+.bench-muted {
+  color: var(--ayk-muted-fg);
+}
+
+.bench-jump {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.5rem;
+  padding: 0.25rem 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#benchmark {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.bench-finder,
+.bench-filters,
+.bench-table-section,
+.bench-tiers,
+.bench-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bench-finder p,
+.bench-filters p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.bench-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.bench-controls select {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.375rem;
+  background: var(--ayk-card);
+  color: var(--ayk-fg);
+}
+
+/* The finder is the old two-field grid: one column, two columns from 40 rem, at most 42 rem wide, full-width selects.
+   The form's filter rule gives labels a 6 px gap and 4 px vertical margins, which the old panel does not have. */
+.bench-finder .bench-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+}
+
+@media (min-width: 40rem) {
+  .bench-finder .bench-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bench-finder .bench-controls label {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  gap: 0.25rem;
+  line-height: 1.25rem;
+}
+
+/* The old finder ends its grid with a 12 px gap to an empty results block; the last control keeps that gap. */
+.bench-finder .bench-controls:last-child {
+  margin-bottom: 0.75rem;
+}
+
+.bench-finder .bench-controls select {
+  width: 100%;
+}
+
+.bench-controls a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bench-finder-rows,
+.bench-tier-rows,
+.bench-method-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-finder-rows li,
+.bench-tier-rows li,
+.bench-disclosure-body li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ayk-border);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bench-name {
+  font-weight: 600;
+}
+
+.bench-vendor {
+  color: var(--ayk-muted-fg);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.bench-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The limited-access chip is dashed and muted, as the old chip is (DWT-007 f). */
+.bench-chip-limited {
+  border-style: dashed;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-count {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The filter panel takes the old panel's grid: one column of 44 px controls below 40 rem, two columns from 40 rem,
+   and three selects with the reset from 64 rem. Each label stacks its text over its select, and the reset is a
+   44 px control, as the old h-11 button is. The result count takes the panel gap, as the old count does. */
+.bench-filters .bench-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+@media (min-width: 40rem) {
+  .bench-filters .bench-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bench-filters .bench-reset {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bench-filters .bench-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+
+  .bench-filters .bench-reset {
+    grid-column: auto;
+  }
+}
+
+/* The old label stacks its text left-aligned over its select: the shared form label centres its items, so this stretches them. */
+.bench-filters .bench-controls label {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  gap: 0.25rem;
+  line-height: 1.25rem;
+}
+
+.bench-filters .bench-controls select {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.bench-filters .bench-reset {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ayk-fg);
+}
+
+/* With no filter set the reset is the old disabled button: dimmed to half, and it takes no action (DWT-007 c). */
+.bench-filters .bench-reset[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bench-filters .bench-count {
+  margin: 0;
+}
+
+.bench-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-tier p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The tier heading carries the tier's colour dot before its name, as the old heading does (DWT-007 d). */
+.bench-tier h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bench-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+}
+
+/* The tier accents and bars take the old chart tokens: ultra the plum, planning the teal, execution the honey, fast the
+   muted text colour (DWT-007 d). The card's left accent is the same colour as its bar. */
+.bench-tier-ultra {
+  border-left-color: var(--ayk-tier-ultra);
+}
+.bench-tier-planning {
+  border-left-color: var(--ayk-tier-planning);
+}
+.bench-tier-execution {
+  border-left-color: var(--ayk-tier-execution);
+}
+.bench-tier-fast {
+  border-left-color: var(--ayk-tier-fast);
+}
+
+.bench-swatch-ultra,
+.bench-fill-ultra {
+  background: var(--ayk-tier-ultra);
+}
+.bench-swatch-planning,
+.bench-fill-planning {
+  background: var(--ayk-tier-planning);
+}
+.bench-swatch-execution,
+.bench-fill-execution {
+  background: var(--ayk-tier-execution);
+}
+.bench-swatch-fast,
+.bench-fill-fast {
+  background: var(--ayk-tier-fast);
+}
+
+.bench-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.bench-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.bench-bar {
+  flex: 1;
+  min-width: 0;
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.bench-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.bench-score,
+.bench-price {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-price {
+  margin: 0.125rem 0 0;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-empty,
+.bench-empty-tier {
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--ayk-border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.bench-disclosure {
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+/* The disclosure headings: the methodology heading is text-xl and the two data disclosures are text-base, as on the old page. */
+.bench-disclosure > summary h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+[data-tool-results] .bench-disclosure > summary h2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* The price sources are tap-target links in a space-y-1 list, as on the old page. */
+.bench-price-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bench-price-sources a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.5rem;
+  padding: 0.25rem 0;
+}
+
+/* The old methodology's benchmark anchor list: a disc list of text rows (mt-1, space-y-1, pl-5), with the benchmark name in bold. */
+ul.bench-anchors {
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+ul.bench-anchors > li + li {
+  margin-top: 0.25rem;
+}
+
+.bench-anchor-name {
+  font-weight: 600;
+}
+
+/* The old page is space-y-6 between its blocks, so the methodology and the sources keep 24 px from the block above. */
+.bench-page > .bench-disclosure,
+.bench-page > .bench-sources {
+  margin-top: 1.5rem;
+}
+
+.bench-disclosure > summary {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.bench-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--ayk-border);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.bench-disclosure-body p {
+  margin: 0;
+}
+
+.bench-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+}
+
+.bench-table-section table,
+.calc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.bench-table-section caption,
+.calc-table caption {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.bench-table-section th,
+.bench-table-section td,
+.calc-table th,
+.calc-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ayk-border);
+}
+
+.bench-table-section th,
+.bench-table-section td {
+  box-sizing: border-box;
+}
+
+.bench-table-section thead th,
+.calc-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+/* The old table sets text-sm with a 1.25rem line box (37px rows, 39px rows with a badge) and a 2.5rem header row. It puts
+   its caption below the rows (caption-bottom), so the caption takes 32 px under the rows, not a 36 px block above them. */
+.calc-table {
+  line-height: 1.25rem;
+  caption-side: bottom;
+}
+
+.calc-table caption {
+  margin-top: 1rem;
+  padding: 0;
+  line-height: 1rem;
+}
+
+.calc-table thead th {
+  height: 2.5rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--ayk-muted-fg);
+}
+
+/* The savings sort is the old inline control in the header: its label and arrow sit in the header text, with no box. */
+.calc-table thead [data-sort-toggle] {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+
+.calc-table .calc-badge {
+  white-space: nowrap;
+}
+
+.bench-note {
+  max-width: 12rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  white-space: normal;
+}
+
+@media (min-width: 40rem) {
+  .bench-note {
+    max-width: 16rem;
+  }
+}
+
+/* The old page spaces its blocks by 24 px (space-y-6), its tiers by 16 px, its table block by 8 px, and its tier rows with
+   mt-2 / mt-1 / mt-0.5 steps. The tier paragraph rule outranked the price size, so the price uses its own selector. */
+[data-tool-results] > * + * {
+  margin-top: 1.5rem;
+}
+
+.bench-finder {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.bench-finder-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bench-tiers {
+  gap: 1rem;
+}
+
+.bench-table-section {
+  gap: 0.5rem;
+}
+
+.bench-tier h3 + p {
+  margin-top: 0.25rem;
+}
+
+.bench-tier p + p {
+  margin-top: 0.125rem;
+}
+
+.bench-tier .bench-tier-rows {
+  margin-top: 0.5rem;
+}
+
+.bench-tier-rows li:last-child {
+  border-bottom: 0;
+}
+
+.bench-tier p.bench-price {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  margin: 0.125rem 0 0;
+}
+
+.bench-bar-row .bench-score {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+/* The muted lines in the table use the old table text-xs size and line. The muted class has no size of its own. */
+.bench-table-section .bench-muted {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* The old table lets the model cell wrap from min-w-36 (9 rem; 12 rem from sm) and the harness cell wrap from
+   min-w-40 at text-xs (10 rem). The shared cell rule is nowrap, which stretched the harness list to one line
+   and the table to 2132 px at 375. Each score stacks over its operator, as the old score cell does. */
+.bench-table-section th.bench-model {
+  white-space: normal;
+  min-width: 9rem;
+  font-weight: 400;
+}
+
+@media (min-width: 40rem) {
+  .bench-table-section th.bench-model {
+    min-width: 12rem;
+  }
+}
+
+.bench-table-section td.bench-harnesses {
+  white-space: normal;
+  min-width: 10rem;
+  font-size: 0.75rem;
+}
+
+.bench-table-section .bench-score-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.bench-sources ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.bench-sources a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Calculator: cost-of-living table and mobile city cards. */
+.calc-cost-legend {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The minimum-role notes are plain text-xs paragraphs on the old page: no margin, one 16 px line each. */
+/* The old page sets each ranking note as a block with mb-4, so the notes keep a 16 px gap from the rows below them. */
+.calc-rank-note {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The minimum-role baseline rows: the savings target with its currency, and the display currency. The old page lays
+   these out as flex-wrap rows (gap-3, items-end) with a 16 px gap between rows (mb-4). */
+.calc-baseline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* The old baseline labels stack above 44 px controls at 14 px: the target input is 180 px wide and each currency select
+   112 px. The form's label rule (0,1,2) sets 12 px of right margin and a 6 px gap, so these labels use the form selector
+   to take the old 4 px gap and no side margin. */
+form[data-input-form] .calc-baseline-row > label {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.calc-baseline-row input,
+.calc-baseline-row select {
+  box-sizing: border-box;
+  height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+.calc-baseline-row input[name="target"] {
+  width: 11.25rem;
+}
+
+.calc-baseline-row select {
+  width: 7rem;
+}
+
+/* The old baseline source is a label above a segmented control, with 4 px between them (space-y-1). The old control
+   insets its buttons by 4 px on every side (p-1) and wraps them with a 3 px row gap. */
+.calc-baseline-source {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calc-baseline-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.calc-baseline-source .calc-segment {
+  padding: 0.25rem;
+  border: 0;
+}
+
+/* The old page puts the filter groups 16 px below the notes (mb-4), and the household group 16 px below the geo group. */
+.calc-baseline-section + .calc-filter-group + .calc-filter-group {
+  margin-top: 1rem;
+}
+
+/* On the old page the last-updated line sits 20 px below the filters (the area row), and the results 40 px below the line. */
+form:has(> .calc-baseline-section) + .calc-updated {
+  margin-top: 1rem;
+}
+
+form:has(> .calc-baseline-section) ~ .calc-minrole {
+  margin-top: 1rem;
+}
+
+/* The old hint is text-sm, 4 px below the buttons, with a 16 px gap before the inputs (mb-4). */
+.calc-hint.calc-baseline-hint {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* The old table has no outer frame: its rows carry the rules, and its header sits on the page background (DWT-006 item 6). */
+.calc-cost-desktop {
+  display: none;
+  overflow-x: auto;
+}
+
+.calc-cost-cards {
+  display: block;
+}
+
+.calc-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The old healthcare badge is the outline Badge on its hue: the hue wash fills it, the hue sets its border, and the hue ink
+   sets its text, at 11 px bold with tracked letters (DWT-006 item 5). A badge with no hue keeps the current text colour. */
+.calc-badge {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--calc-hue-line, currentColor);
+  border-radius: 9999px;
+  background: var(--calc-hue-wash, transparent);
+  color: var(--calc-hue-ink, inherit);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  white-space: normal;
+}
+
+.calc-hue-sage {
+  --calc-hue-line: var(--hue-sage);
+  --calc-hue-wash: var(--hue-sage-wash);
+  --calc-hue-ink: var(--hue-sage-ink);
+}
+
+.calc-hue-honey {
+  --calc-hue-line: var(--hue-honey);
+  --calc-hue-wash: var(--hue-honey-wash);
+  --calc-hue-ink: var(--hue-honey-ink);
+}
+
+.calc-hue-terracotta {
+  --calc-hue-line: var(--hue-terracotta);
+  --calc-hue-wash: var(--hue-terracotta-wash);
+  --calc-hue-ink: var(--hue-terracotta-ink);
+}
+
+.calc-city-card {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+/* The old card head is a solid primary band with primary-text links and a white badge (DWT-006 item 7). */
+.calc-city-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+}
+
+.calc-city-card-head a {
+  color: inherit;
+}
+
+.calc-city-card-city {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* The old card head's country link is text-xs. At 16px it widened the head enough to wrap five more cities' heads to
+   two lines at 375 px, which made the default cost tab 157 px taller than the old page. */
+.calc-city-card-country {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* The old card head's healthcare badge is the shared badge at size sm: 11px, bold, tracked. Its width decides which
+   heads wrap, so the card head matches it. */
+.calc-city-card-head .calc-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  background: rgb(255 255 255 / 0.15);
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+
+/* The old card head's track label is text-xs; at 16px it wrapped the head to two lines on minimum-role cards. */
+.calc-card-track {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.calc-city-card-body {
+  margin: 0;
+  padding: 0.75rem;
+}
+
+/* The old card rows are text-sm lines (1.25rem) with no gap, separated by 0.25rem (space-y-1). */
+.calc-city-card-body > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.calc-city-card-body > div + div {
+  margin-top: 0.25rem;
+}
+
+.calc-city-card-body dt {
+  color: var(--ayk-muted-fg);
+}
+
+.calc-city-card-body dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-city-card-subtotal,
+.calc-city-card-total {
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 0.375rem;
+}
+
+.calc-city-card-subtotal {
+  font-weight: 500;
+}
+
+.calc-city-card-total {
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .calc-cost-desktop {
+    display: block;
+  }
+
+  .calc-cost-cards {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .calc-col-detail {
+    display: none;
+  }
+}
+
+/* Calculator: savings tab. */
+.calc-savings-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-savings-empty {
+  margin: 1rem 0;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-muted, oklch(94% 0 0));
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-negative {
+  color: oklch(50% 0.18 25);
+}
+
+/* The dark theme lifts the negative red and the sage tax-funded badge: the light values hold 2 to 3:1 on the dark
+   surfaces. Both hold 4.5:1 on the dark card and accent surfaces (the computed-contrast spec). */
+[data-theme="dark"] .calc-negative {
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .calc-hue-sage {
+  --calc-hue-ink: #4ade80;
+}
+
+.calc-sub-national {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+}
+
+/* Calculator: minimum-role tab. */
+.calc-minrole-empty {
+  margin: 1rem 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-divider {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-dimmed {
+  opacity: 0.5;
+}
+
+.calc-min-marker {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.calc-confidence {
+  font-size: 0.75rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-money-local {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* Calculator page shell: the old page's max-w-6xl column with px-4 and py-6, a 16px gap between blocks, a text-2xl
+   heading, a text-sm subtitle, a segmented tab list 36px high with the description 4px below it, and a text-xs
+   disclaimer list. These are the old values by name and measured height (the old page is 1152px wide at 1280). */
+.calc-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.calc-page > h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* The old breadcrumb: a text-sm line of links with 12px chevrons, 20px high, with the current page in medium weight. */
+.calc-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  overflow-x: auto;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.calc-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calc-breadcrumb a:hover {
+  color: var(--ayk-fg);
+}
+
+.calc-breadcrumb [aria-current="page"] {
+  font-weight: 500;
+  color: var(--ayk-fg);
+}
+
+.calc-crumb-sep {
+  flex-shrink: 0;
+}
+
+.calc-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* The tab strip, its description, and the panel share one column with an 8 px gap, as the old tabs group does (gap-2). */
+.calc-tabs-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calc-tabs ul {
+  display: flex;
+  box-sizing: border-box;
+  padding: 3px;
+  margin: 0;
+  list-style: none;
+  border-radius: 0.5rem;
+  background: var(--ayk-muted, oklch(94% 0 0));
+}
+
+.calc-tabs li {
+  flex: 1 1 0;
+}
+
+/* The old tab: 14 px medium text at 60 % of the foreground; the selected tab is the primary fill with the primary text (DWT-006). */
+/* Each tab trigger is at least 44 px tall, the touch target the old tabs met, so the tab strip sizes to its triggers. */
+.calc-tab {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--ayk-fg) 60%, transparent);
+  text-decoration: none;
+}
+
+.calc-tab.is-active {
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+}
+
+.calc-tab-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-updated {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-disclaimer summary {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+  cursor: pointer;
+}
+
+.calc-disclaimer ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-disclaimer li + li {
+  margin-top: 0.25rem;
+}
+
+/* Calculator: city detail. */
+.calc-detail {
+  max-width: 36rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-card);
+}
+
+.calc-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--ayk-accent);
+}
+
+.calc-detail-title h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.calc-detail-title a {
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.calc-detail-section {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--ayk-border);
+}
+
+.calc-detail-section h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.calc-detail-section dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.125rem 0;
+  font-size: 0.875rem;
+}
+
+.calc-detail-section dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-detail-subtotal {
+  border-top: 1px solid var(--ayk-border);
+  padding-top: 0.375rem;
+  font-weight: 500;
+}
+
+.calc-detail-total {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Calculator: shared filter layout. */
+.calc-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.calc-filter-group > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 10rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* The geo row matches the old one at every width: each field is a label beside a 44 px select. Below the sm breakpoint
+   each field is a full-width line (the old basis-full); from sm the fields share a row. */
+form[data-input-form] .calc-filter-group[data-geo-filters] > label {
+  flex-direction: row;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+form[data-input-form] .calc-filter-group[data-geo-filters] > label > select {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.75rem;
+  min-height: 44px;
+}
+
+@media (min-width: 640px) {
+  form[data-input-form] .calc-filter-group[data-geo-filters] > label {
+    flex-basis: auto;
+  }
+}
+
+/* Below the sm breakpoint the region field is one line with its clear button, as the old field is. */
+@media (max-width: 639px) {
+  form[data-input-form] .calc-filter-group[data-region-set] > label:first-of-type {
+    flex: 1 1 0;
+  }
+}
+
+/* The geo and household groups touch with no margin, as on the old page. The household row is the old flex-wrap row
+   at every width (gap-x-3 gap-y-2): each field is a label beside a 44 px select, 80 px wide (w-20). */
+form[data-input-form] .calc-filter-group {
+  margin: 0;
+}
+
+form[data-input-form] .calc-filter-group[data-household-filters] {
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+form[data-input-form] [data-household-filters] > label {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+}
+
+form[data-input-form] [data-household-filters] > label > select {
+  width: 5rem;
+  height: 2.75rem;
+}
+
+/* Segmented radio groups (school type, area) match the old SegmentedControl: a muted track with 3 px padding and a
+   44 px option, the selected option filled. The radio inputs stay in the tab order and take arrow keys natively. */
+.calc-segment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.calc-segment-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.calc-segment {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 3px;
+  min-height: 44px;
+  padding: 3px;
+  border: 1px solid var(--ayk-border);
+  border-radius: 0.5rem;
+  background: var(--ayk-muted);
+}
+
+.calc-segment[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+form[data-input-form] .calc-segment-option {
+  position: relative;
+  display: inline-flex;
+  margin: 0;
+  gap: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.calc-segment-option > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.calc-segment-option > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.calc-segment-option > input:checked + span {
+  background: var(--ayk-primary);
+  color: var(--ayk-primary-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.calc-segment-option > input:focus-visible + span {
+  outline: 2px solid var(--ayk-primary);
+  outline-offset: 2px;
+}
+
+.calc-segment-option > input:disabled + span {
+  cursor: not-allowed;
+}
+
+.calc-hint {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* The savings salary block: label, a number input with the fixed currency indicator, then the explanation. */
+.calc-salary {
+  margin: 0;
+}
+
+.calc-salary > .calc-savings-annual {
+  margin: 0.25rem 0 0;
+  line-height: 1.125rem;
+}
+
+form[data-input-form] .calc-salary-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.0625rem;
+}
+
+.calc-salary-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The old salary field is 14 px regular text with 12 px of left padding in a 44 px box (DWT-006 item 8). */
+form[data-input-form] .calc-salary-row > input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  padding-left: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.calc-salary-currency {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: var(--ayk-muted-fg);
+}
+
+.calc-salary-explanation {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ayk-muted-fg);
+}
+
+/* One select chrome for the calculator and the AI benchmark filters (DWT-006 item 2, DWT-007 b): the native arrow is
+   replaced by the old custom chevron (an inline SVG in the muted text colour), the text is 14 px regular, and the box is
+   44 px tall. The border stays the control-boundary token (WCAG 1.4.11). Declared last so it wins over the filter rules. */
+[data-tool-filters] select {
+  appearance: none;
+  height: 2.75rem;
+  padding: 0.25rem 2rem 0.25rem 0.75rem;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23635d52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+[data-theme="dark"] [data-tool-filters] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Path readout: the phone course-position line (old www path-order-nav AYW-138). The desktop rail is not in the Go app,
+   so the readout is shown below the desktop breakpoint only. */
+.path-readout {
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--muted, inherit);
+}
+
+@media (min-width: 768px) {
+  .path-readout {
+    display: none;
+  }
+}
+
+.path-ramp {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.625rem;
+  color: var(--muted, inherit);
+}
+
+.path-ramp li::before {
+  content: "";
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.path-assumes {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--border, currentColor);
+  border-radius: 0.5rem;
+}
+
+.path-assumes h2 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

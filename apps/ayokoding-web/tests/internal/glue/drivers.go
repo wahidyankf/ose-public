@@ -6,12 +6,10 @@ import (
 )
 
 // SuiteBinary is the freshly built server binary for drivers that bind real
-// listeners. SuiteBaseURL is the suite server address. Suites set both once
-// during setup.
-var (
-	SuiteBinary  string
-	SuiteBaseURL string
-)
+// listeners. Suites set it once during setup.
+//
+//nolint:gochecknoglobals // suite-wide fixture: the binary is built once per test process and every scenario runs it
+var SuiteBinary string
 
 // recordedRequest logs one client call for privacy assertions.
 type recordedRequest struct {
@@ -30,7 +28,7 @@ type Driver interface {
 type UnitDriver struct{}
 
 // Setup implements Driver.
-func (UnitDriver) Setup(t *testing.T) (func(), error) { return func() {}, nil }
+func (UnitDriver) Setup(_ *testing.T) (func(), error) { return func() {}, nil }
 
 // BinaryDriver runs a real binary on 127.0.0.1 with a fixed test port.
 type BinaryDriver struct {
@@ -43,7 +41,6 @@ func (d *BinaryDriver) Setup(t *testing.T) (func(), error) {
 	t.Helper()
 	// The binary owns 3191 per the test-listener convention; start it once
 	// for the suite and stop it after.
-	SuiteBaseURL = "http://127.0.0.1:3191"
 	proc, err := StartBinary(d.Binary, nil, map[string]string{"AYOKODING_WEB_PORT": "3191", "AYOKODING_WEB_FIXTURE": "parity"})
 	if err != nil {
 		return nil, err
@@ -57,7 +54,9 @@ func (d *BinaryDriver) Setup(t *testing.T) (func(), error) {
 }
 
 // Corpus holds the canonical web behaviours, four levels above the suites.
-var Corpus = []string{filepath.Join("..", "..", "..", "..", "specs", "apps", "ayokoding", "web", "behaviours")}
+func Corpus() []string {
+	return []string{filepath.Join("..", "..", "..", "..", "specs", "apps", "ayokoding", "web", "behaviours")}
+}
 
 // Success is the godog status reported when every scenario passes.
 const Success = 0

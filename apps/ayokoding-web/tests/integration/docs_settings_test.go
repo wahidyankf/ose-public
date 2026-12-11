@@ -23,6 +23,7 @@ func appRoot(t *testing.T) string {
 // file and the app README both name AYOKODING_WEB_SITE_URL and its default, so an operator can find them. The check
 // reads the repository files, which only the integration scope may do.
 func TestDocumentedSettingsNameTheSiteOrigin(t *testing.T) {
+	t.Parallel()
 	root := appRoot(t)
 	for _, name := range []string{".env.example", "README.md"} {
 		raw, err := os.ReadFile(filepath.Join(root, name))

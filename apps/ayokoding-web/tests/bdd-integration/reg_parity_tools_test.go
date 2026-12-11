@@ -1,4 +1,4 @@
-package bddintegration
+package bddintegration_test
 
 import (
 	"bytes"
@@ -13,16 +13,19 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/paritycli"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
 	"github.com/cucumber/godog"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // integrationSitemap has three entries on the old origin, one of them a repeat.
 const integrationSitemap = `<urlset><url><loc>http://localhost:3101/en/browse</loc></url><url><loc>http://localhost:3101/en</loc></url><url><loc>http://localhost:3101/en</loc></url></urlset>`
 
 // committedExport is the redirect export the inventory reads, relative to the repository root.
-const committedExport = "apps/ayokoding-web/internal/web/testdata/www-redirects.json"
+const committedExport = "apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json"
 
 // parityIntegration is the state one scenario's steps share. It runs the
 // command over real files in a temporary directory and a real loopback server.
@@ -37,47 +40,48 @@ type parityIntegration struct {
 	base   string
 }
 
-func registerParityToolsSteps(ctx *godog.ScenarioContext, t *testing.T) {
-	w := &parityIntegration{t: t, dir: t.TempDir()}
-	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, w.sitemapHasAnEntryTwice)
-	ctx.When(`^the URL inventory command runs over the sitemap$`, w.runInventory)
-	ctx.Then(`^the inventory lists each page address once, in sorted order$`, w.inventoryListsEachPageOnceSorted)
-	ctx.Step(`^no inventory entry names a host$`, w.inventoryNamesNoHost)
-	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, w.inventoryListsTwoPages)
-	ctx.When(`^the gap report runs against the base address$`, w.runGapReport)
-	ctx.Then(`^the page that answers 200 is classified as passing$`, w.pageThatAnswers200Passes)
-	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, w.pageThatAnswers404FailsWithCause)
-	ctx.Step(`^no redirect is followed$`, w.eachURLWasProbedOnceAndNoRedirectFollowed)
+func registerParityToolsSteps(t *testing.T, ctx *godog.ScenarioContext) {
+	t.Helper()
+	world := &parityIntegration{t: t, dir: t.TempDir()}
+	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, world.sitemapHasAnEntryTwice)
+	ctx.When(`^the URL inventory command runs over the sitemap$`, world.runInventory)
+	ctx.Then(`^the inventory lists each page address once, in sorted order$`, world.inventoryListsEachPageOnceSorted)
+	ctx.Step(`^no inventory entry names a host$`, world.inventoryNamesNoHost)
+	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, world.inventoryListsTwoPages)
+	ctx.When(`^the gap report runs against the base address$`, world.runGapReport)
+	ctx.Then(`^the page that answers 200 is classified as passing$`, world.pageThatAnswers200Passes)
+	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, world.pageThatAnswers404FailsWithCause)
+	ctx.Step(`^no redirect is followed$`, world.eachURLWasProbedOnceAndNoRedirectFollowed)
 }
 
 // host is the operating-system host with its output captured in the world.
-func (w *parityIntegration) host() parity.Host {
-	host := parity.OSHost()
+func (w *parityIntegration) host() paritycli.Host {
+	host := wiring.ParityHost()
 	host.Stdout = &w.stdout
 	host.Stderr = &w.stderr
 	return host
 }
 
-func (w *parityIntegration) write(name, content string) (string, error) {
+func (w *parityIntegration) write(name, content string) error {
 	path := filepath.Join(w.dir, name)
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		return "", err
+	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+		return err
 	}
-	return path, os.WriteFile(path, []byte(content), 0o644)
+	return os.WriteFile(path, []byte(content), 0o644)
 }
 
 func (w *parityIntegration) sitemapHasAnEntryTwice() error {
-	if _, err := w.write("routes/[locale]/page.tsx", ""); err != nil {
+	if err := w.write("routes/[locale]/page.tsx", ""); err != nil {
 		return err
 	}
-	_, err := w.write("sitemap.xml", integrationSitemap)
+	err := w.write("sitemap.xml", integrationSitemap)
 	return err
 }
 
 func (w *parityIntegration) runInventory() error {
 	sitemap := filepath.Join(w.dir, "sitemap.xml")
 	routes := filepath.Join(w.dir, "routes")
-	w.code = parity.Run([]string{
+	w.code = paritycli.Run([]string{
 		"inventory",
 		"--sitemap", sitemap,
 		"--routes", routes,
@@ -117,29 +121,29 @@ func (w *parityIntegration) inventoryNamesNoHost() error {
 // inventoryListsTwoPages starts a loopback server that answers /en with 200,
 // /en/does-not-exist with 404, and /en/moved with a 308 the report must not follow.
 func (w *parityIntegration) inventoryListsTwoPages() error {
-	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, r *http.Request) {
 		w.mu.Lock()
 		w.served = append(w.served, r.URL.Path)
 		w.mu.Unlock()
 		switch r.URL.Path {
 		case "/en":
-			rw.WriteHeader(http.StatusOK)
+			writer.WriteHeader(http.StatusOK)
 		case "/en/moved":
-			rw.Header().Set("Location", "/en")
-			rw.WriteHeader(http.StatusPermanentRedirect)
+			writer.Header().Set("Location", "/en")
+			writer.WriteHeader(http.StatusPermanentRedirect)
 		default:
-			rw.WriteHeader(http.StatusNotFound)
+			writer.WriteHeader(http.StatusNotFound)
 		}
 	}))
 	w.t.Cleanup(server.Close)
 	w.base = server.URL
-	_, err := w.write("inventory.json", `{"sourceRevision":"fixture-rev","urls":["/en","/en/does-not-exist"],"redirects":[]}`)
+	err := w.write("inventory.json", `{"sourceRevision":"fixture-rev","urls":["/en","/en/does-not-exist"],"redirects":[]}`)
 	return err
 }
 
 func (w *parityIntegration) runGapReport() error {
 	inventory := filepath.Join(w.dir, "inventory.json")
-	w.code = parity.Run([]string{"gap-report", "--inventory", inventory, "--base-url", w.base}, w.host())
+	w.code = paritycli.Run([]string{"gap-report", "--inventory", inventory, "--base-url", w.base}, w.host())
 	return nil
 }
 
@@ -147,7 +151,7 @@ func (w *parityIntegration) rowFor(url string) (string, error) {
 	if w.code != 0 {
 		return "", fmt.Errorf("gap report exited %d: %s", w.code, w.stderr.String())
 	}
-	for _, line := range strings.Split(w.stdout.String(), "\n") {
+	for line := range strings.SplitSeq(w.stdout.String(), "\n") {
 		if strings.Contains(line, "| "+url+" |") {
 			return line, nil
 		}

@@ -31,14 +31,18 @@ const (
 var savingsEssentialPattern = regexp.MustCompile(`data-col="savings-essential"\s+data-usd="([^"]*)"`)
 
 // baselineInputs names the inputs that only the chosen baseline shows.
-var baselineInputs = map[string][]string{
-	"savings_target": {`name="target"`, `name="targetcur"`},
-	"reference_role": {`name="refcity"`, `name="refrole"`},
-	"my_salary":      {`name="mygross"`, `name="mysalarycity"`},
+func baselineInputs() map[string][]string {
+	return map[string][]string{
+		"savings_target": {`name="target"`, `name="targetcur"`},
+		"reference_role": {`name="refcity"`, `name="refrole"`},
+		"my_salary":      {`name="mygross"`, `name="mysalarycity"`},
+	}
 }
 
 // baselineOrder is the order in which the segmented control lists the baselines.
-var baselineOrder = []string{"savings_target", "reference_role", "my_salary"}
+func baselineOrder() []string {
+	return []string{"savings_target", "reference_role", "my_salary"}
+}
 
 // followHxGet performs the request that the first element carrying the given attribute names in its hx-get. The
 // target is read from the rendered page, so the step sees what the control actually does.
@@ -71,6 +75,8 @@ func (w *World) savingsEssentialValues() ([]float64, error) {
 	return values, nil
 }
 
+// StepReaderHasEnteredMonthlySalaryOnSavingsTab runs the step "a reader has entered a monthly salary on the savings
+// tab".
 func (w *World) StepReaderHasEnteredMonthlySalaryOnSavingsTab() error {
 	if err := w.get(calcSavingsPageURL); err != nil {
 		return err
@@ -78,10 +84,13 @@ func (w *World) StepReaderHasEnteredMonthlySalaryOnSavingsTab() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderActivatesSavingsSortControl runs the step "the reader activates the savings sort control".
 func (w *World) StepReaderActivatesSavingsSortControl() error {
 	return w.followHxGet("data-sort-toggle")
 }
 
+// StepTableListsCitiesOppositeOrderEssentialSavings runs the step "the table lists the cities in the opposite order
+// of essential savings".
 func (w *World) StepTableListsCitiesOppositeOrderEssentialSavings() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -98,10 +107,12 @@ func (w *World) StepTableListsCitiesOppositeOrderEssentialSavings() error {
 	return nil
 }
 
+// StepSortControlReportsDirectionShowing runs the step "the sort control reports the direction that is showing".
 func (w *World) StepSortControlReportsDirectionShowing() error {
 	return w.mustContain(`aria-sort="ascending"`)
 }
 
+// StepReaderOpensMinimumRoleTab runs the step "a reader opens the minimum-role tab".
 func (w *World) StepReaderOpensMinimumRoleTab() error {
 	if err := w.get(calcMinRolePageURL); err != nil {
 		return err
@@ -109,24 +120,25 @@ func (w *World) StepReaderOpensMinimumRoleTab() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderChoosesEachBaselineInTurn runs the step "the reader chooses each baseline in turn".
 func (w *World) StepReaderChoosesEachBaselineInTurn() error {
-	for _, baseline := range baselineOrder {
+	for _, baseline := range baselineOrder() {
 		if err := w.get(calcMinRolePageURL + "&baseline=" + baseline); err != nil {
 			return err
 		}
 		if err := w.mustStatus(http.StatusOK); err != nil {
 			return err
 		}
-		for _, input := range baselineInputs[baseline] {
+		for _, input := range baselineInputs()[baseline] {
 			if err := w.mustContain(input); err != nil {
 				return fmt.Errorf("baseline %s: %w", baseline, err)
 			}
 		}
-		for _, other := range baselineOrder {
+		for _, other := range baselineOrder() {
 			if other == baseline {
 				continue
 			}
-			for _, input := range baselineInputs[other] {
+			for _, input := range baselineInputs()[other] {
 				if err := w.mustNotContain(input); err != nil {
 					return fmt.Errorf("baseline %s shows another baseline's input: %w", baseline, err)
 				}
@@ -136,6 +148,8 @@ func (w *World) StepReaderChoosesEachBaselineInTurn() error {
 	return nil
 }
 
+// StepTabShowsInputsAndHintOfBaseline runs the step "the tab shows the inputs and the hint that belong to that
+// baseline".
 func (w *World) StepTabShowsInputsAndHintOfBaseline() error {
 	if err := w.mustContain(`data-baseline-source-hint`); err != nil {
 		return err
@@ -143,6 +157,7 @@ func (w *World) StepTabShowsInputsAndHintOfBaseline() error {
 	return w.mustContain(`role="radiogroup"`)
 }
 
+// StepReaderHasSelectedRegion runs the step "a reader has selected a region".
 func (w *World) StepReaderHasSelectedRegion() error {
 	if err := w.get(calcRegionPageURL); err != nil {
 		return err
@@ -150,10 +165,13 @@ func (w *World) StepReaderHasSelectedRegion() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderClearsRegionFilter runs the step "the reader clears the region filter".
 func (w *World) StepReaderClearsRegionFilter() error {
 	return w.followHxGet("data-clear-region")
 }
 
+// StepRegionCountryCityFiltersReturnToAllChoices runs the step "the region, country, and city filters return to all
+// choices".
 func (w *World) StepRegionCountryCityFiltersReturnToAllChoices() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -166,6 +184,7 @@ func (w *World) StepRegionCountryCityFiltersReturnToAllChoices() error {
 	return nil
 }
 
+// StepResultsMatchUnfilteredGeography runs the step "the results match the unfiltered geography".
 func (w *World) StepResultsMatchUnfilteredGeography() error {
 	if err := w.mustNotContain(`data-clear-region`); err != nil {
 		return err
@@ -173,6 +192,7 @@ func (w *World) StepResultsMatchUnfilteredGeography() error {
 	return w.mustContain("Tokyo")
 }
 
+// StepReaderHasNotChosenRegion runs the step "a reader has not chosen a region".
 func (w *World) StepReaderHasNotChosenRegion() error {
 	if err := w.get(calcPlainPageURL); err != nil {
 		return err
@@ -180,6 +200,7 @@ func (w *World) StepReaderHasNotChosenRegion() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderSelectsCountry runs the step "the reader selects a country".
 func (w *World) StepReaderSelectsCountry() error {
 	headers := http.Header{
 		"Hx-Request":      {"true"},
@@ -191,6 +212,8 @@ func (w *World) StepReaderSelectsCountry() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepToolStatesRegionChangedToMatchCountry runs the step "the tool states that the region changed to match the
+// country".
 func (w *World) StepToolStatesRegionChangedToMatchCountry() error {
 	if err := w.mustContain(`data-region-advisory`); err != nil {
 		return err
@@ -301,20 +324,9 @@ func (w *World) StepReaderViewsCalculatorFiltersAtWidth(width string) error {
 	return w.mustContain(`data-clear-region`)
 }
 
-// StepRegionClearControlIsUnderlinedTextButton checks the rendered clear control is a button, and that the served
-// stylesheet gives it no box: no shared outline rule sets its minimum height or its border, and its own rule underlines it.
-func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
-	page, status, header := w.body, w.status, w.header
-	if calcClearTag.FindString(page) == "" {
-		return fail("the page renders no region clear control")
-	}
-	if err := w.get("/assets/css/site.css"); err != nil {
-		return err
-	}
-	if err := w.mustStatus(http.StatusOK); err != nil {
-		return err
-	}
-	css := calcStyleComment.ReplaceAllString(w.body, "")
+// clearControlRules reads the stylesheet's rules for the region clear control: boxed reports a rule that draws a box
+// around it, and textOnly a rule of its own that underlines it.
+func clearControlRules(css string) (bool, bool) {
 	boxed, textOnly := false, false
 	for _, rule := range calcStyleRule.FindAllStringSubmatch(css, -1) {
 		selectors, declarations := rule[1], rule[2]
@@ -328,6 +340,23 @@ func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
 			textOnly = true
 		}
 	}
+	return boxed, textOnly
+}
+
+// StepRegionClearControlIsUnderlinedTextButton checks the rendered clear control is a button, and that the served
+// stylesheet gives it no box: no shared outline rule sets its minimum height or its border, and its own rule underlines it.
+func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
+	page, status, header := w.body, w.status, w.header
+	if calcClearTag.FindString(page) == "" {
+		return fail("the page renders no region clear control")
+	}
+	if err := w.get("/assets/css/site.css"); err != nil {
+		return err
+	}
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	boxed, textOnly := clearControlRules(calcStyleComment.ReplaceAllString(w.body, ""))
 	w.body, w.status, w.header = page, status, header
 	if boxed {
 		return fail("a shared rule boxes the region clear control; it must stay the old underlined text button")

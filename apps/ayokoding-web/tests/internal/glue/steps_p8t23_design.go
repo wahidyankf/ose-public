@@ -11,10 +11,12 @@ import (
 // (apps/ayokoding-web-fe-e2e), where the layout exists. Behaviour: AYB-111 to AYB-116.
 
 // p8t23IconStates maps the icon name a scenario uses to the state the course status markup names it by.
-var p8t23IconStates = map[string]string{
-	"circle":        "not-started",
-	"dashed circle": "in-progress",
-	"check circle":  "done",
+func p8t23IconStates() map[string]string {
+	return map[string]string{
+		"circle":        "not-started",
+		"dashed circle": "in-progress",
+		"check circle":  "done",
+	}
 }
 
 // p8t23Stylesheet returns the served stylesheet without its comments, leaving the scenario's last response as it was.
@@ -180,7 +182,7 @@ func (w *World) StepBuildAutomationTitleWraps(wrap string) error {
 // StepCourseStatusShowsIcon checks the course landing's status carries the icon of its state, and names that state's word
 // (AYB-115, DWT-013). The state changes in the browser layer; the markup carries every state's icon.
 func (w *World) StepCourseStatusShowsIcon(word, icon string) error {
-	state, ok := p8t23IconStates[icon]
+	state, ok := p8t23IconStates()[icon]
 	if !ok {
 		return fail("unknown course status icon %q", icon)
 	}

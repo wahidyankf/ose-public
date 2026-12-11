@@ -1,7 +1,7 @@
 // Package bdd runs the web-contract corpus through the unit and e2e
 // drivers. The integration driver owns tests/bdd-integration, which runs the
 // corpus except browser-progress (bound by name in the Playwright home).
-package bdd
+package bdd_test
 
 import (
 	"context"
@@ -41,6 +41,8 @@ import (
 
 // TestContract runs the web-contract corpus through the driver the
 // AYOKODING_BDD_ADAPTER environment names.
+//
+//nolint:paralleltest // under the e2e adapter it sets the shared glue.SuiteBinary and binds the fixed test port 3191
 func TestContract(t *testing.T) {
 	adapter, binary := glue.RequestedAdapter()
 	if adapter == "" {
@@ -75,7 +77,7 @@ func TestContract(t *testing.T) {
 			registerCommonSteps(ctx, world)
 			registerShellSteps(ctx, world)
 			registerRoutesSteps(ctx, world)
-			registerUrlCompatibilitySteps(ctx, world)
+			registerURLCompatibilitySteps(ctx, world)
 			registerContentSteps(ctx, world)
 			registerLastUpdatedSteps(ctx, world)
 			registerContentTreeSteps(ctx, world)
@@ -92,7 +94,7 @@ func TestContract(t *testing.T) {
 		},
 		Options: &godog.Options{
 			Format: "pretty",
-			Paths:  glue.Corpus,
+			Paths:  glue.Corpus(),
 			Strict: true,
 		},
 	}

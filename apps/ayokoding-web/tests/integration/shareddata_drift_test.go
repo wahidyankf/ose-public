@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 )
 
 // sharedLibraryRoot resolves the canonical libs/ayokoding-data tree from this
@@ -26,6 +26,7 @@ func sharedLibraryRoot(t *testing.T) string {
 }
 
 func TestEmbeddedMatchesSource(t *testing.T) {
+	t.Parallel()
 	root := sharedLibraryRoot(t)
 	cases := map[string]func() ([]byte, error){
 		"ai-benchmark.json":   shareddata.Benchmark,

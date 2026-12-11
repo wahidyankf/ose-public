@@ -16,12 +16,18 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // shutdownTimeout bounds the graceful drain after SIGTERM: in-flight requests
 // finish, then the server closes. Phase 4 proves the bound against the release.
 const shutdownTimeout = 10 * time.Second
+
+// readHeaderTimeout bounds how long a client may take to send its request headers, so a slow sender cannot hold a
+// connection open indefinitely.
+const readHeaderTimeout = 10 * time.Second
 
 // host is the process surface the launcher touches: launcher variables,
 // source roots, the listener, shutdown signals, and diagnostics. main supplies
@@ -39,6 +45,8 @@ type host struct {
 
 // exit and hostFor are the process seams main uses. The real process keeps
 // os.Exit and osHost; unit tests replace them with doubles.
+//
+//nolint:gochecknoglobals // process seams: a test reaches main only through them
 var (
 	exit    = os.Exit
 	hostFor = osHost
@@ -51,13 +59,13 @@ func main() {
 // osHost wires the launcher to the real process, snapshotting the honored
 // launcher variables once at the boundary into the Environment seam.
 func osHost() host {
-	working, _ := os.Getwd()
+	working, _ := os.Getwd() //nolint:errcheck // osHost snapshots the process as it is; an unreadable working directory stays empty
 	return host{
-		environment: web.OSEnvironment(),
+		environment: wiring.OSEnvironment(),
 		root:        os.DirFS,
 		working:     working,
 		listen: func(address string) (net.Listener, error) {
-			return net.Listen("tcp", address)
+			return (&net.ListenConfig{}).Listen(context.Background(), "tcp", address)
 		},
 		notify: func(parent context.Context) (context.Context, context.CancelFunc) {
 			return signal.NotifyContext(parent, syscall.SIGINT, syscall.SIGTERM)
@@ -71,48 +79,53 @@ func osHost() host {
 func run(args []string, process host) int {
 	cfg, err := web.ResolveConfig(args, process.environment)
 	if err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
+		diagnosef(process.stderr, "ayokoding-web: %v\n", err)
 		return 1
 	}
 	ctx, stop := process.notify(context.Background())
 	defer stop()
 	sources := web.Sources{Environment: process.environment, Root: process.root, Working: process.working}
 	if cfg.Fixture == "" {
-		corpus, err := web.ResolveCorpus(sources)
-		if err != nil {
-			_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
+		corpus, corpusErr := web.ResolveCorpus(sources)
+		if corpusErr != nil {
+			diagnosef(process.stderr, "ayokoding-web: %v\n", corpusErr)
 			return 1
 		}
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serving the real corpus: content %s, manifests %s\n", corpus.ContentDir, corpus.ManifestsDir)
+		diagnosef(process.stderr, "ayokoding-web: serving the real corpus: content %s, manifests %s\n", corpus.ContentDir, corpus.ManifestsDir)
 	}
-	deps, err := web.SeedDeps(cfg, sources)
+	deps, err := wiring.SeedDeps(cfg, sources)
 	if err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
+		diagnosef(process.stderr, "ayokoding-web: %v\n", err)
 		return 1
 	}
 	server := web.NewServer(cfg, deps)
 	listener, err := process.listen("127.0.0.1:" + strconv.Itoa(cfg.Port))
 	if err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: listen: %v\n", err)
+		diagnosef(process.stderr, "ayokoding-web: listen: %v\n", err)
 		return 1
 	}
-	httpServer := &http.Server{Handler: server.Handler()}
+	httpServer := &http.Server{Handler: server.Handler(), ReadHeaderTimeout: readHeaderTimeout}
 	shutdownErr := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
 		timeout, cancel := context.WithDeadline(context.Background(), process.now().Add(shutdownTimeout))
 		defer cancel()
-		shutdownErr <- process.shutdown(httpServer, timeout)
+		shutdownErr <- process.shutdown(httpServer, timeout) //nolint:contextcheck // the drain deadline must outlive the signal context, which is already canceled here
 	}()
 	if err := httpServer.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serve: %v\n", err)
+		diagnosef(process.stderr, "ayokoding-web: serve: %v\n", err)
 		return 1
 	}
 	// A failed drain fails the release loudly instead of exiting clean while
 	// connections were cut.
 	if err := <-shutdownErr; err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: shutdown: %v\n", err)
+		diagnosef(process.stderr, "ayokoding-web: shutdown: %v\n", err)
 		return 1
 	}
 	return 0
+}
+
+// diagnosef writes one diagnostic line to stderr. Stderr is the launcher's last channel, so the write error is dropped here, once.
+func diagnosef(stderr io.Writer, format string, args ...any) {
+	_, _ = fmt.Fprintf(stderr, format, args...) //nolint:errcheck // stderr is the last channel; a failed diagnostic has nowhere left to go
 }

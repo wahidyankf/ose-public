@@ -8,8 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // committedInventory is the previous site's committed inventory, relative to
@@ -22,7 +26,7 @@ const maxPrintedFailures = 20
 // crawlServer starts the launcher's default configuration over httptest on the
 // real repository. It returns the server and a fetch that sends one GET per
 // address and follows no redirect.
-func crawlServer(t *testing.T) (*httptest.Server, web.ChainFetch) {
+func crawlServer(t *testing.T) (*httptest.Server, redirect.ChainFetch) {
 	t.Helper()
 	working, err := os.Getwd()
 	if err != nil {
@@ -33,7 +37,7 @@ func crawlServer(t *testing.T) (*httptest.Server, web.ChainFetch) {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
@@ -44,11 +48,13 @@ func crawlServer(t *testing.T) (*httptest.Server, web.ChainFetch) {
 		return http.ErrUseLastResponse
 	}}
 	fetch := func(path string) (int, string, error) {
-		response, err := client.Get(server.URL + path)
+		response, err := httpGet(t, client, server.URL+path)
 		if err != nil {
 			return 0, "", err
 		}
-		_ = response.Body.Close()
+		if err := response.Body.Close(); err != nil {
+			return 0, "", err
+		}
 		return response.StatusCode, response.Header.Get("Location"), nil
 	}
 	return server, fetch
@@ -72,6 +78,7 @@ func reportFailures(t *testing.T, report parity.CrawlReport) {
 // inventory names against the running default configuration. Every start must
 // answer 200, or reach 200 through at most five permanent redirects.
 func TestCrawlCommittedInventoryOverEveryURL(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile(committedInventory)
 	if err != nil {
 		t.Fatalf("committed inventory missing or unreadable at %s: %v", committedInventory, err)
@@ -97,13 +104,14 @@ func TestCrawlCommittedInventoryOverEveryURL(t *testing.T) {
 // TestSitemapEntriesAnswerDirectly crawls each <loc> of the sitemap once, with
 // no redirect follow. Every entry must answer 200 at once.
 func TestSitemapEntriesAnswerDirectly(t *testing.T) {
+	t.Parallel()
 	server, fetch := crawlServer(t)
-	response, err := http.Get(server.URL + "/sitemap.xml")
+	response, err := httpGet(t, http.DefaultClient, server.URL+"/sitemap.xml")
 	if err != nil {
 		t.Fatalf("GET /sitemap.xml: %v", err)
 	}
 	raw, err := io.ReadAll(response.Body)
-	_ = response.Body.Close()
+	closeBody(t, response)
 	if err != nil {
 		t.Fatalf("read /sitemap.xml: %v", err)
 	}
@@ -114,7 +122,6 @@ func TestSitemapEntriesAnswerDirectly(t *testing.T) {
 	}
 
 	report, err := parity.CrawlSitemap(raw, fetch, 8)
-
 	if err != nil {
 		t.Fatalf("CrawlSitemap: %v", err)
 	}

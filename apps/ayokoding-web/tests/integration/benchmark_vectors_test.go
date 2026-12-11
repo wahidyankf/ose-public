@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 func benchmarkDataRoot(t *testing.T) string {
@@ -45,14 +45,14 @@ func benchmarkVectors(t *testing.T, name string) map[string]json.RawMessage {
 	return vectors
 }
 
-func benchmarkModelByID(t *testing.T, dataset *benchmark.Dataset, id string) *benchmark.Model {
+func benchmarkModelByID(t *testing.T, dataset *benchmark.Dataset, modelID string) *benchmark.Model {
 	t.Helper()
 	for index := range dataset.Models {
-		if dataset.Models[index].ID == id {
+		if dataset.Models[index].ID == modelID {
 			return &dataset.Models[index]
 		}
 	}
-	t.Fatalf("model %q is missing from the shared dataset", id)
+	t.Fatalf("model %q is missing from the shared dataset", modelID)
 	return nil
 }
 
@@ -65,7 +65,22 @@ func benchmarkQuery(t *testing.T, encoded string) url.Values {
 	return query
 }
 
+// requireSpecVersions fails unless the dataset holds each spec at its version.
+func requireSpecVersions(t *testing.T, dataset *benchmark.Dataset, specs []benchmark.BenchSpec) {
+	t.Helper()
+	for _, want := range specs {
+		got, ok := dataset.Spec(want.ID)
+		if !ok {
+			t.Fatalf("spec %q is missing", want.ID)
+		}
+		if got.Version != want.Version {
+			t.Fatalf("spec %q version = %q, want %q", want.ID, got.Version, want.Version)
+		}
+	}
+}
+
 func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	if dataset.LastUpdated != "2026-11-15" {
 		t.Fatalf("lastUpdated = %q, want the shared source date", dataset.LastUpdated)
@@ -82,66 +97,60 @@ func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
 		{ID: "swe-atlas-qna", Version: "QnA"},
 		{ID: "frontiercode-aa", Version: "2.0"},
 	}
-	for index, want := range specs {
-		got, ok := dataset.Spec(want.ID)
-		if !ok {
-			t.Fatalf("spec %q is missing", want.ID)
-		}
-		if got.Version != want.Version {
-			t.Fatalf("spec %q version = %q, want %q", want.ID, got.Version, want.Version)
-		}
-		_ = index
-	}
+	requireSpecVersions(t, dataset, specs)
 	if len(dataset.Operators) == 0 || len(dataset.PriceSources) == 0 {
 		t.Fatal("operator and price provenance must travel with the dataset")
 	}
 	for _, operator := range dataset.Operators {
-		if operator.CheckedOn == "" || operator.ID == "" {
+		if anyEmpty(operator.CheckedOn, operator.ID) {
 			t.Fatalf("operator provenance is incomplete: %+v", operator)
 		}
 	}
 }
 
 func TestScoredBenchmarksMatchSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected map[string][]string
 	if err := json.Unmarshal(benchmarkVectors(t, "benchmark.json")["scoredBenchmarks"], &expected); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
-	for id, want := range expected {
-		got := dataset.ScoredBenchmarks(benchmarkModelByID(t, dataset, id))
+	for modelID, want := range expected {
+		got := dataset.ScoredBenchmarks(benchmarkModelByID(t, dataset, modelID))
 		if len(got) != len(want) {
-			t.Fatalf("scored(%s) = %v, want %v", id, got, want)
+			t.Fatalf("scored(%s) = %v, want %v", modelID, got, want)
 		}
 		for index := range want {
 			if got[index] != want[index] {
-				t.Fatalf("scored(%s) = %v, want %v", id, got, want)
+				t.Fatalf("scored(%s) = %v, want %v", modelID, got, want)
 			}
 		}
 	}
 }
 
 func TestBlendedPriceMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected map[string]*float64
 	if err := json.Unmarshal(benchmarkVectors(t, "benchmark.json")["blendedPrice"], &expected); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
-	for id, want := range expected {
-		got, ok := benchmark.BlendedPrice(benchmarkModelByID(t, dataset, id).Price, 3, 1)
+	for modelID, want := range expected {
+		got, known := benchmark.BlendedPrice(benchmarkModelByID(t, dataset, modelID).Price, 3, 1)
 		if want == nil {
-			if ok {
-				t.Fatalf("blended(%s) = %v, want undefined", id, got)
+			if known {
+				t.Fatalf("blended(%s) = %v, want undefined", modelID, got)
 			}
 			continue
 		}
-		if !ok || got != *want {
-			t.Fatalf("blended(%s) = %v,%v want %v", id, got, ok, *want)
+		if !known || got != *want {
+			t.Fatalf("blended(%s) = %v,%v want %v", modelID, got, known, *want)
 		}
 	}
 }
 
 func TestPriceRatioMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected []struct {
 		Candidate string   `json:"candidate"`
@@ -155,23 +164,24 @@ func TestPriceRatioMatchesSharedVectors(t *testing.T) {
 		t.Fatalf("priceRatio vectors = %d, want 2", len(expected))
 	}
 	for _, vector := range expected {
-		got, ok := benchmark.PriceRatio(
+		got, known := benchmark.PriceRatio(
 			benchmarkModelByID(t, dataset, vector.Candidate),
 			benchmarkModelByID(t, dataset, vector.Reference), 3, 1,
 		)
 		if vector.Value == nil {
-			if ok {
+			if known {
 				t.Fatalf("ratio(%s/%s) = %v, want undefined", vector.Candidate, vector.Reference, got)
 			}
 			continue
 		}
-		if !ok || got != *vector.Value {
-			t.Fatalf("ratio(%s/%s) = %v,%v want %v", vector.Candidate, vector.Reference, got, ok, *vector.Value)
+		if !known || got != *vector.Value {
+			t.Fatalf("ratio(%s/%s) = %v,%v want %v", vector.Candidate, vector.Reference, got, known, *vector.Value)
 		}
 	}
 }
 
 func TestFilterCountsMatchSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected []struct {
 		State map[string]string `json:"state"`
@@ -190,7 +200,7 @@ func TestFilterCountsMatchSharedVectors(t *testing.T) {
 		if vector.State["tier"] != "" {
 			continue
 		}
-		state := benchmark.UrlState{
+		state := benchmark.URLState{
 			Harness: vector.State["harness"],
 			Tier:    vector.State["tier"],
 		}
@@ -201,6 +211,7 @@ func TestFilterCountsMatchSharedVectors(t *testing.T) {
 }
 
 func TestInsufficientTargetHasNoSubstitutes(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	result := benchmark.SubstitutesFor(benchmarkModelByID(t, dataset, "claude-haiku-4-5"), dataset, "command-code-pro")
 	if result.Kind != "insufficient" || len(result.Models) != 0 {
@@ -209,6 +220,7 @@ func TestInsufficientTargetHasNoSubstitutes(t *testing.T) {
 }
 
 func TestDecodeBenchmarkURLVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var vectors []struct {
 		Query string            `json:"query"`
@@ -225,7 +237,7 @@ func TestDecodeBenchmarkURLVectors(t *testing.T) {
 		if validity != benchmark.Valid {
 			t.Fatalf("query %q must decode valid", vector.Query)
 		}
-		want := benchmark.UrlState{
+		want := benchmark.URLState{
 			Harness:    vector.State["harness"],
 			Tier:       vector.State["tier"],
 			Sub:        vector.State["sub"],
@@ -240,6 +252,7 @@ func TestDecodeBenchmarkURLVectors(t *testing.T) {
 }
 
 func TestBenchmarkRosterScopeMatchesVectors(t *testing.T) {
+	t.Parallel()
 	var expected struct {
 		En map[string]string `json:"en"`
 		ID map[string]string `json:"id"`

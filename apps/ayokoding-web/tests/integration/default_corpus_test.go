@@ -8,13 +8,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // TestDefaultStartServesTheRealCorpusOverHTTP starts the launcher's default
 // configuration over httptest on the real repository. The real lesson answers
 // 200 and the fixture-only lesson answers 404, so the default serves the corpus.
 func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
+	t.Parallel()
 	working, err := os.Getwd()
 	if err != nil {
 		t.Fatalf("Getwd: %v", err)
@@ -24,7 +27,7 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
@@ -35,11 +38,11 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 		"/en/learn/courses/just-enough-python/learning/beginner": http.StatusOK,
 		"/en/learn/courses/go-basics/learning/hello-world":       http.StatusNotFound,
 	} {
-		response, err := http.Get(server.URL + path)
+		response, err := httpGet(t, http.DefaultClient, server.URL+path)
 		if err != nil {
 			t.Fatalf("GET %s: %v", path, err)
 		}
-		_ = response.Body.Close()
+		closeBody(t, response)
 		if response.StatusCode != want {
 			t.Fatalf("GET %s = %d, want %d", path, response.StatusCode, want)
 		}
@@ -50,6 +53,7 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 // fenced-code contract over HTTP: a real Go fence on a published lesson carries
 // its language label, the pre language, and a copy control.
 func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
+	t.Parallel()
 	working, err := os.Getwd()
 	if err != nil {
 		t.Fatalf("Getwd: %v", err)
@@ -59,18 +63,18 @@ func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
 	server := httptest.NewServer(web.NewServer(cfg, deps).Handler())
 	t.Cleanup(server.Close)
 
-	response, err := http.Get(server.URL + "/en/learn/courses/backend-essentials-with-go/learning/beginner")
+	response, err := httpGet(t, http.DefaultClient, server.URL+"/en/learn/courses/backend-essentials-with-go/learning/beginner")
 	if err != nil {
 		t.Fatalf("GET lesson: %v", err)
 	}
-	defer func() { _ = response.Body.Close() }()
+	t.Cleanup(func() { closeBody(t, response) })
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
 		t.Fatalf("read lesson: %v", err)

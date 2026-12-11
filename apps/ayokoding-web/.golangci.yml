@@ -1,22 +1,86 @@
-# ayokoding-web Go lint policy. Unit-scope tests stay hermetic (test-and-gate
-# contract C21): forbidigo bans clock, environment, file-system, process,
-# socket, and randomness calls, and depguard bans the process and random
-# packages, in unit-scope test files and the BDD glue. Production code reads
-# its own environment, clock, and disk, so the ban never applies to it.
+# ayokoding-web Go lint policy: the strict shared template, filled for this module.
+#
+# - Production code: every linter runs; depguard keeps each hexagonal layer to its allowed imports, mirroring
+#   tests/architecture.
+# - Unit-scope tests stay hermetic (test-and-gate contract C21): forbidigo bans clock, environment, file-system,
+#   process, socket, and randomness calls, and depguard bans the process and random packages, in unit-scope test files
+#   and the BDD glue. Production code reads its own environment, clock, and disk, so that ban never applies to it.
+# - Suppression comments need a linter name and a reason (nolintlint). Exclusions below are narrow and say why.
 version: "2"
 
-linters:
-  default: standard
-  enable:
-    - depguard
-    - forbidigo
+run:
+  build-tags: [integration, e2e]
+  tests: true
+  modules-download-mode: readonly
+  relative-path-mode: gomod
+  allow-serial-runners: true
+
+formatters:
+  enable: [gofumpt, goimports]
   settings:
+    gofumpt:
+      extra:
+        group-params: true
+    goimports:
+      local-prefixes: [github.com/wahidyankf/ose-public/apps/ayokoding-web]
+  exclusions:
+    generated: disable
+
+linters:
+  default: all
+  disable:
+    - exhaustruct # deprecated; exhaustruct_v5 replaces it
+    - gomodguard # deprecated; gomodguard_v2 replaces it
+    - wsl # deprecated; wsl_v5 replaces it
+    - wsl_v5 # blank-line cuddling is style churn; gofumpt owns whitespace
+    - funcorder # methods are ordered by flow
+    - lll # gofmt does not wrap lines
+    - nlreturn # no signal
+    - noinlineerr # inline error check keeps the error in its smallest scope
+    - tagliatelle # JSON names are wire contracts
+  settings:
+    errcheck:
+      check-blank: true
+      check-type-assertions: true
+      disable-default-exclusions: true
+      exclude-functions:
+        - (fmt.State).Write
+        - (*strings.Builder).Write
+        - (*strings.Builder).WriteByte
+        - (*strings.Builder).WriteRune
+        - (*strings.Builder).WriteString
+        - (*bytes.Buffer).Write
+        - (*bytes.Buffer).WriteByte
+        - (*bytes.Buffer).WriteString
+        - fmt.Fprintf(*strings.Builder)
+        # A failed write to the client means the client has gone; the handler has no one left to tell.
+        - (net/http.ResponseWriter).Write
+        # goldmark renders into a buffered writer whose first error sticks; Convert reports it at Flush.
+        - (github.com/yuin/goldmark/util.BufWriter).Write
+        - (github.com/yuin/goldmark/util.BufWriter).WriteString
+    exhaustive:
+      check: [switch, mapliteral, typeswitch]
+    exhaustruct_v5:
+      explicit-mode: true
+      # The closed value types of the domain: values whose every field must be stated, because an omitted field would
+      # silently mean a wrong zero (a missing locale label, lookup key part, filter, or result count). Open records
+      # with optional fields, such as content.Page and the course-path records, stay out.
+      enforce-patterns:
+        - ^github\.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator\.(LocalizedString|Inputs|Estimate|Option)$
+        - ^github\.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content\.(Heading|LinkContext)$
+        - ^github\.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect\.ChainResult$
+        - ^github\.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark\.(Filters|Consensus|ScoredModel|Option)$
+        - ^github\.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths\.OrderingViolation$
     forbidigo:
       # analyze-types resolves receivers, so t.Setenv and t.TempDir match by type.
       analyze-types: true
       forbid:
-        - pattern: '^time\.(Now|Sleep|After|AfterFunc|NewTimer|NewTicker|Tick|Since|Until)$'
-          msg: "unit scope takes time from an injected clock, not the wall clock"
+        - pattern: ^(print|println)$
+        - pattern: ^fmt\.Print(f|ln)?$
+        - pattern: ^os\.Exit$
+          msg: "only main ends the process"
+        - pattern: ^time\.(Now|Since|Until|Sleep|After|AfterFunc|NewTimer|NewTicker|Tick)$
+          msg: "core-clock: the domain and application take time from a port"
         - pattern: '^os\.(Getenv|LookupEnv|Setenv|Unsetenv|Environ|Getwd|Chdir|ReadFile|ReadDir|WriteFile|Open|OpenFile|Create|Mkdir|MkdirAll|MkdirTemp|TempDir|Remove|RemoveAll|Stat|Lstat|DirFS|Symlink)$'
           msg: "unit scope reads no environment or disk; inject the environment or a fs.FS double"
         - pattern: '^\(\*testing\.(T|common)\)\.(Setenv|TempDir|Chdir)$'
@@ -33,8 +97,149 @@ linters:
           msg: "unit scope walks no disk; use fs.FS doubles"
         - pattern: '^rand\.'
           msg: "unit scope is deterministic; inject the randomness"
+    goconst:
+      ignore-tests: true
+    godot:
+      # A "@scenario <feature>: <name>" line is a machine-read reference to a scenario by its exact name; a period
+      # appended to it would name a scenario that does not exist.
+      exclude: ["^ @scenario "]
+    gomoddirectives:
+      replace-local: true
+    govet:
+      enable-all: true
+      disable: [fieldalignment]
+    nolintlint:
+      allow-unused: false
+      require-explanation: true
+      require-specific: true
+    paralleltest:
+      check-cleanup: true
+    ireturn:
+      # goldmark and chroma define their extension points as interfaces: a parser hands back ast.Node, the
+      # converter is a goldmark.Markdown, and a lexer is a chroma.Lexer.
+      allow:
+        - anon
+        - error
+        - empty
+        - stdlib
+        - generic
+        - github.com/yuin/goldmark.Markdown
+        - github.com/yuin/goldmark/ast.Node
+        - github.com/alecthomas/chroma/v2.Lexer
+    wrapcheck:
+      # Errors from this module's own packages already name what failed; only errors crossing in from
+      # the standard library and third-party packages need this package's context.
+      ignore-package-globs:
+        - github.com/wahidyankf/ose-public/apps/ayokoding-web/*
+
+    revive:
+      enable-default-rules: true
+      severity: error
+      rules:
+        - name: exported
+          severity: error
+    staticcheck:
+      checks: [all]
+    testpackage:
+      skip-regexp: _internal_test\.go$
     depguard:
       rules:
+        production:
+          list-mode: strict
+          files: [$all, "!$test", "!**/tests/**"]
+          allow:
+            [
+              $gostd,
+              github.com/wahidyankf/ose-public/apps/ayokoding-web,
+              github.com/alecthomas/chroma/v2,
+              github.com/microcosm-cc/bluemonday,
+              github.com/yuin/goldmark,
+              gopkg.in/yaml.v3,
+            ]
+        tests:
+          list-mode: strict
+          files: [$test, "**/tests/**"]
+          allow:
+            [
+              $gostd,
+              github.com/wahidyankf/ose-public/apps/ayokoding-web,
+              github.com/alecthomas/chroma/v2,
+              github.com/cucumber/godog,
+              github.com/yuin/goldmark,
+              golang.org/x/net/html,
+            ]
+        # The layer rules mirror tests/architecture, which stays the authority; these give the same answer in the editor.
+        layer-domain:
+          files: ["**/internal/domain/**", "!$test"]
+          deny:
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application,
+                desc: "the domain depends on nothing outside itself",
+              }
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters,
+                desc: "the domain depends on nothing outside itself",
+              }
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring,
+                desc: "the domain depends on nothing outside itself",
+              }
+            - { pkg: io/fs, desc: "the domain reads nothing; an adapter reads and hands it values" }
+            - { pkg: github.com/alecthomas, desc: "third-party code belongs in an adapter" }
+            - { pkg: github.com/microcosm-cc, desc: "third-party code belongs in an adapter" }
+            - { pkg: github.com/yuin, desc: "third-party code belongs in an adapter" }
+            - { pkg: gopkg.in, desc: "third-party code belongs in an adapter" }
+            - { pkg: os, desc: "the domain does no I/O" }
+            - { pkg: net$, desc: "the domain does no I/O" }
+            - { pkg: net/http, desc: "the domain does no I/O" }
+            - { pkg: path/filepath, desc: "the domain does no I/O" }
+            - { pkg: embed, desc: "the domain does no I/O" }
+            - { pkg: log, desc: "the domain does no I/O" }
+            - { pkg: runtime, desc: "the domain reads no process state" }
+        layer-application:
+          files: ["**/internal/application/**", "!$test"]
+          deny:
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters,
+                desc: "a use case reaches adapters through ports",
+              }
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring,
+                desc: "a use case reaches adapters through ports",
+              }
+            - { pkg: github.com/alecthomas, desc: "third-party code belongs in an adapter" }
+            - { pkg: github.com/microcosm-cc, desc: "third-party code belongs in an adapter" }
+            - { pkg: github.com/yuin, desc: "third-party code belongs in an adapter" }
+            - { pkg: gopkg.in, desc: "third-party code belongs in an adapter" }
+            - { pkg: os, desc: "a use case does no I/O" }
+            - { pkg: net$, desc: "a use case does no I/O" }
+            - { pkg: net/http, desc: "a use case does no I/O" }
+            - { pkg: path/filepath, desc: "a use case does no I/O" }
+            - { pkg: embed, desc: "a use case does no I/O" }
+            - { pkg: log, desc: "a use case does no I/O" }
+            - { pkg: runtime, desc: "a use case reads no process state" }
+        layer-inbound:
+          files: ["**/internal/adapters/in/**", "!$test"]
+          deny:
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out,
+                desc: "an inbound adapter reaches outbound adapters through wiring",
+              }
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring,
+                desc: "wiring composes the adapters, never the reverse",
+              }
+        layer-outbound:
+          files: ["**/internal/adapters/out/**", "!$test"]
+          deny:
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in,
+                desc: "an outbound adapter never calls an inbound one",
+              }
+            - {
+                pkg: github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring,
+                desc: "wiring composes the adapters, never the reverse",
+              }
         unit-scope:
           files:
             - "$test"
@@ -43,27 +248,78 @@ linters:
             - "!**/tests/integration/**"
             - "!**/tests/bdd-integration/**"
           deny:
-            - pkg: "os/exec"
-              desc: "unit scope starts no process"
-            - pkg: "math/rand"
-              desc: "unit scope is deterministic"
-            - pkg: "math/rand/v2"
-              desc: "unit scope is deterministic"
-            - pkg: "crypto/rand"
-              desc: "unit scope is deterministic"
-
+            - { pkg: os/exec, desc: "unit scope starts no process" }
+            - { pkg: net$, desc: "unit scope opens no socket" }
+            - { pkg: database/sql, desc: "unit scope opens no database" }
+            - { pkg: math/rand, desc: "unit scope is deterministic" }
+            - { pkg: crypto/rand, desc: "unit scope is deterministic" }
   exclusions:
+    generated: disable
+    warn-unused: true
     rules:
-      # Scope, not suppression: forbidigo judges unit-scope test files and the
-      # glue only. Production code is the real adapter for its own I/O.
-      - path-except: '(_test\.go|tests/internal/glue/[^/]+\.go)$'
-        linters:
-          - forbidigo
-      # The glue's one real adapter, and the integration and e2e suites, run
-      # real processes, disks, and loopback sockets by design.
-      - path: 'tests/internal/glue/host_real\.go$'
-        linters:
-          - forbidigo
-      - path: "(^|/)tests/(integration|bdd-integration)/"
-        linters:
-          - forbidigo
+      - path: (_test\.go$|(^|/)tests/)
+        linters: [err113, wrapcheck, mnd]
+      # core-clock judges only domain and application code; adapters and the composition root read the real clock.
+      - path-except: (^|/)internal/(domain|application)/
+        linters: [forbidigo]
+        text: core-clock
+      # Only the process entry point may end the process.
+      - path: (^|/)cmd/[^/]+/main\.go$
+        linters: [forbidigo]
+        text: only main ends the process
+      # Scope, not suppression: the unit-scope bans judge unit-scope test files and the glue only. Production code is
+      # the real adapter for its own I/O.
+      - path-except: (_test\.go|tests/internal/glue/[^/]+\.go)$
+        linters: [forbidigo]
+        text: unit scope
+      # The glue's one real adapter, and the integration suites, run real processes, disks, and loopback sockets by
+      # design.
+      - path: tests/internal/glue/host_real\.go$
+        linters: [forbidigo]
+        text: unit scope
+      - path: (^|/)tests/(integration|bdd-integration)/
+        linters: [forbidigo]
+        text: unit scope
+      # Test code runs the binaries it built and reads the files it wrote; no suppression comment is needed.
+      # Each rule is named; never widen this to non-test paths.
+      - path: (_test\.go$|(^|/)tests/)
+        linters: [gosec]
+        text: "G204:|G304:|G302:|G306:|G101:|G122:|G703:"
+      # goconst already skips _test.go files; the step glue under tests/ is test code too, and it repeats fixture
+      # values so each step reads on its own.
+      - path: (^|/)tests/
+        linters: [goconst]
+      # Literal tables: each row states its own values, and a constant per cell would hide the row. The redirect
+      # table, the fence-language alias table, and the canned fixture content are data, not repeated logic.
+      - path: (^|/)internal/domain/redirect/redirects\.go$
+        linters: [goconst]
+      - path: (^|/)internal/adapters/out/corpus/code_block\.go$
+        linters: [goconst]
+      - path: (^|/)internal/adapters/out/fixture/
+        linters: [goconst, mnd]
+      # Template data keys: each key names the field its HTML template reads, as a struct field name would.
+      - path: (^|/)internal/adapters/in/web/
+        linters: [goconst]
+        text: "string `(Shell|Sidebar|Crumbs|Title|Description|Sections|Copy|Page|Query|Results|Lang)` has"
+      # Locale copy tables: a word both languages share repeats across the tables by design.
+      - path: (^|/)internal/application/benchmarkpage/copy\.go$
+        linters: [goconst]
+        text: "string `Harness` has"
+      # Preallocation is a speed hint. Test code and the step glue build small lists once, and a capacity there
+      # buys nothing and hides the list being built.
+      - path: (_test\.go$|(^|/)tests/)
+        linters: [prealloc]
+      # Locale copy tables: the English and Indonesian tables list the same keys in the same order by design, so
+      # each table reads beside the other.
+      - path: (^|/)internal/application/(benchmarkpage/copy|calculatorpage/page_copy)\.go$
+        linters: [dupl]
+      # Step registration lists: each feature binds its own step phrases to its own glue methods, and the lists
+      # share only the godog call shape. A list is a flat table of bindings with no branch; its length is the
+      # feature's step count, and cutting it into pieces would only number them.
+      - path: (^|/)tests/bdd(-integration)?/reg_[a-z_]+_test\.go$
+        linters: [dupl, funlen]
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: false

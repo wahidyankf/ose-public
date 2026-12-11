@@ -38,28 +38,30 @@ func unitCourseIndex(title string) string {
 // unitStartCourses is the unit adapter's in-memory copy of each real course the Start outline names. Every course keeps the
 // pages the rule reads: its index, its learning track when the real corpus has one, and its top-level overview when it has
 // one. The keys are paths under the content root.
-var unitStartCourses = map[string]map[string]string{
-	"sql-essentials": {
-		"en/learn/courses/sql-essentials/_index.md":            unitCourseIndex("SQL Essentials"),
-		"en/learn/courses/sql-essentials/learning/_index.md":   unitCourseSource("Learning", 0),
-		"en/learn/courses/sql-essentials/learning/overview.md": unitCourseSource("Overview", 1),
-		"en/learn/courses/sql-essentials/learning/beginner.md": unitCourseSource("Beginner", 2),
-	},
-	"capstone-data-pipeline": {
-		"en/learn/courses/capstone-data-pipeline/_index.md":                     unitCourseIndex("Capstone Data Pipeline"),
-		"en/learn/courses/capstone-data-pipeline/overview.md":                   unitCourseSource("Overview", 0),
-		"en/learn/courses/capstone-data-pipeline/learning/_index.md":            unitCourseSource("Learning", 0),
-		"en/learn/courses/capstone-data-pipeline/learning/capstone/_index.md":   unitCourseSource("Capstone", 0),
-		"en/learn/courses/capstone-data-pipeline/learning/capstone/overview.md": unitCourseSource("Capstone Overview", 1),
-	},
-	"capstone-first-working-software": {
-		"en/learn/courses/capstone-first-working-software/_index.md":   unitCourseIndex("Capstone First Working Software"),
-		"en/learn/courses/capstone-first-working-software/overview.md": unitCourseSource("Overview", 0),
-	},
-	"just-enough-python": {
-		"en/learn/courses/just-enough-python/learning/_index.md":   unitCourseSource("Learning", 0),
-		"en/learn/courses/just-enough-python/learning/overview.md": unitCourseSource("Overview", 0),
-	},
+func unitStartCourses() map[string]map[string]string {
+	return map[string]map[string]string{
+		"sql-essentials": {
+			"en/learn/courses/sql-essentials/_index.md":            unitCourseIndex("SQL Essentials"),
+			"en/learn/courses/sql-essentials/learning/_index.md":   unitCourseSource("Learning", 0),
+			"en/learn/courses/sql-essentials/learning/overview.md": unitCourseSource("Overview", 1),
+			"en/learn/courses/sql-essentials/learning/beginner.md": unitCourseSource("Beginner", 2),
+		},
+		"capstone-data-pipeline": {
+			"en/learn/courses/capstone-data-pipeline/_index.md":                     unitCourseIndex("Capstone Data Pipeline"),
+			"en/learn/courses/capstone-data-pipeline/overview.md":                   unitCourseSource("Overview", 0),
+			"en/learn/courses/capstone-data-pipeline/learning/_index.md":            unitCourseSource("Learning", 0),
+			"en/learn/courses/capstone-data-pipeline/learning/capstone/_index.md":   unitCourseSource("Capstone", 0),
+			"en/learn/courses/capstone-data-pipeline/learning/capstone/overview.md": unitCourseSource("Capstone Overview", 1),
+		},
+		"capstone-first-working-software": {
+			"en/learn/courses/capstone-first-working-software/_index.md":   unitCourseIndex("Capstone First Working Software"),
+			"en/learn/courses/capstone-first-working-software/overview.md": unitCourseSource("Overview", 0),
+		},
+		"just-enough-python": {
+			"en/learn/courses/just-enough-python/learning/_index.md":   unitCourseSource("Learning", 0),
+			"en/learn/courses/just-enough-python/learning/overview.md": unitCourseSource("Overview", 0),
+		},
+	}
 }
 
 // StepCourseIsOpenOnItsLandingPage starts the default corpus, stages the named course for the unit adapter, and opens the
@@ -69,7 +71,7 @@ func (w *World) StepCourseIsOpenOnItsLandingPage(course string) error {
 		return err
 	}
 	if w.adapter == "unit" {
-		files, ok := unitStartCourses[course]
+		files, ok := unitStartCourses()[course]
 		if !ok {
 			return fail("the unit adapter has no double for course %q", course)
 		}

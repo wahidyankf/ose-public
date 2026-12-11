@@ -60,7 +60,7 @@ Do not duplicate that exception here.
 case selection follows [Focused Runs and Regression Gates](../../../../repo-governance/development/workflow/test-driven-development/the-red-green-refactor-cycle.md#focused-runs-and-regression-gates)):
 
 ```markdown
-- [ ] Create `apps/ayokoding-web/internal/search/prefix.go` (siblings: `search.go`, `path.go`)
+- [ ] Create `apps/ayokoding-web/internal/domain/search/prefix.go` (siblings: `search.go`, `path.go`)
       implementing prefix-token matching per `tech-docs.md §Search`. Verify by running
       `[verified runner command selecting TestSearchMatchesForwardPrefixes]` — the named case
       executes and passes with a positive count.

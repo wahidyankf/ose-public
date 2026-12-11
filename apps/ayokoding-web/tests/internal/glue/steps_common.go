@@ -1,5 +1,6 @@
 package glue
 
+// StepAppRunning runs the step "the app is running".
 func (w *World) StepAppRunning() error {
 	if w.handler == nil {
 		return fail("handler is not built")

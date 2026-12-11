@@ -426,7 +426,7 @@ export function relativeFragmentLink(text: string): string | undefined {
 }
 
 // Course order for the lesson pager witness (AC-22, P7-FE). The mirror follows the content loader
-// (apps/ayokoding-web/internal/content/load.go) and the app's lesson sequence (internal/web/server.go): a section takes
+// (apps/ayokoding-web/internal/adapters/out/corpus/load.go) and the app's lesson sequence (internal/adapters/in/web/server.go): a section takes
 // its route path as its slug, a learning or drilling page takes its kind-relative slug, and drafts and titleless sources
 // are left out. The Go integration witness applies the same rule to the app's own loader.
 type OrderNode = {

@@ -32,7 +32,7 @@ func (w *World) StepPageAddressNoLongerCarries(param string) error {
 	if match == nil {
 		return fail("the calculator root carries no canonical query")
 	}
-	for _, pair := range strings.Split(html.UnescapeString(match[1]), "&") {
+	for pair := range strings.SplitSeq(html.UnescapeString(match[1]), "&") {
 		if strings.SplitN(pair, "=", 2)[0] == param {
 			return fail("the canonical address still carries %q: %q", param, match[1])
 		}

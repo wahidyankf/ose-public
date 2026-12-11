@@ -8,9 +8,11 @@ import (
 // lastUpdatedRoutes names one dated fixture page per kind. The unit driver and the integration driver both serve the
 // parity fixture (the integration driver starts the binary with AYOKODING_WEB_FIXTURE=parity), so one table serves
 // both. The real-corpus witness is proven by the Go integration test in tests/integration.
-var lastUpdatedRoutes = map[string]string{
-	"lesson":  "/en/learn/courses/go-basics/learning/hello-world",
-	"section": "/en/learn/courses/go-basics/learning",
+func lastUpdatedRoutes() map[string]string {
+	return map[string]string{
+		"lesson":  "/en/learn/courses/go-basics/learning/hello-world",
+		"section": "/en/learn/courses/go-basics/learning",
+	}
 }
 
 // lastUpdatedTime matches the server's last-updated element: the RFC 3339 instant, the client-zone hook, and the
@@ -19,7 +21,7 @@ var lastUpdatedTime = regexp.MustCompile(`<time datetime="([^"]+)" data-last-upd
 
 // StepPublishedPageHasPublicationInstant is the fixture's dated page of the named kind. The When that opens the page
 // looks it up in the route table, so this Given records nothing.
-func (w *World) StepPublishedPageHasPublicationInstant(kind string) error {
+func (w *World) StepPublishedPageHasPublicationInstant(_ string) error {
 	return nil
 }
 
@@ -31,7 +33,7 @@ func (w *World) StepReaderBrowserZoneDiffers() error {
 
 // StepReaderOpensDatedPage opens the dated fixture page of the named kind.
 func (w *World) StepReaderOpensDatedPage(kind string) error {
-	route, ok := lastUpdatedRoutes[kind]
+	route, ok := lastUpdatedRoutes()[kind]
 	if !ok {
 		return fail("no dated %s witness", kind)
 	}

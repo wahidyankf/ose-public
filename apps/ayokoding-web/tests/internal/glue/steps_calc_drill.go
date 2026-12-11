@@ -84,16 +84,24 @@ func (w *World) calcStateNonEmpty(keys ...string) error {
 }
 
 // householdSchoolArea is the shared input set the drill scenario chooses.
-var householdSchoolArea = url.Values{"adults": {"2"}, "schoolkids": {"1"}, "schooltype": {"private"}, "area": {"rural"}}
+func householdSchoolArea() url.Values {
+	return url.Values{"adults": {"2"}, "schoolkids": {"1"}, "schooltype": {"private"}, "area": {"rural"}}
+}
 
+// StepReaderHasChosenRegionHouseholdSchoolAreaOnCostTable runs the step "a reader has chosen a region, a household, a
+// school type, and an area on the cost table".
 func (w *World) StepReaderHasChosenRegionHouseholdSchoolAreaOnCostTable() error {
 	return w.calcOpenPage(calcRegionOnlyURL)
 }
 
+// StepReaderFollowsCityLinkOfFirstCostRow runs the step "the reader follows the city link of the first cost table
+// row".
 func (w *World) StepReaderFollowsCityLinkOfFirstCostRow() error {
 	return w.followFirstCostRowLink(1)
 }
 
+// StepReaderFollowsCountryLinkOfFirstCostRow runs the step "the reader follows the country link of the first cost
+// table row".
 func (w *World) StepReaderFollowsCountryLinkOfFirstCostRow() error {
 	return w.followFirstCostRowLink(0)
 }
@@ -111,8 +119,9 @@ func (w *World) StepCountryChosenWithRegion() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepHouseholdSchoolAreaStayChosen runs the step "the household, school type, and area stay chosen".
 func (w *World) StepHouseholdSchoolAreaStayChosen() error {
-	return w.calcStateHolds(householdSchoolArea)
+	return w.calcStateHolds(householdSchoolArea())
 }
 
 // StepReaderGoesBackToAllCities follows the city detail's back link as the rendered page gives it.
@@ -130,7 +139,7 @@ func (w *World) StepRegionCountryHouseholdSchoolAreaStayChosenOnCostTab() error 
 	if err := w.calcStateNonEmpty("region", "country"); err != nil {
 		return err
 	}
-	if err := w.calcStateHolds(householdSchoolArea); err != nil {
+	if err := w.calcStateHolds(householdSchoolArea()); err != nil {
 		return err
 	}
 	state, err := w.calcStateValues()

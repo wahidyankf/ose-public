@@ -12,7 +12,7 @@ Domain-specialized agents hallucinate less than generic orchestration because th
 **Annotation format** (added under the checkbox prose, before implementation notes):
 
 ```markdown
-- [ ] Edit `apps/ayokoding-web/internal/search/search.go`: clamp an out-of-range `limit`
+- [ ] Edit `apps/ayokoding-web/internal/domain/search/search.go`: clamp an out-of-range `limit`
       in `Search` to the valid range. Verify by running
       `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:unit`
       — new test `TestSearchLimitBoundaries` passes.

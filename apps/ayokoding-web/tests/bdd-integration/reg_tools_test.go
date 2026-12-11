@@ -1,4 +1,4 @@
-package bddintegration
+package bddintegration_test
 
 import (
 	"github.com/cucumber/godog"
@@ -37,14 +37,14 @@ func registerToolsSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the table shows the model note "([^"]*)"$`, world.StepTableShowsModelNote)
 	ctx.Then(`^the table does not show the model note "([^"]*)"$`, world.StepTableDoesNotShowModelNote)
 	ctx.Step(`^TypeScript and Go produce the same accepted results$`, world.StepTypescriptElixirProduceSameAcceptedResults)
-	ctx.Given(`^a benchmark URL encodes supported comparison options$`, world.StepBenchmarkUrlEncodesSupportedComparisonOptions)
-	ctx.When(`^a reader opens that URL$`, world.StepReaderOpensUrl)
+	ctx.Given(`^a benchmark URL encodes supported comparison options$`, world.StepBenchmarkURLEncodesSupportedComparisonOptions)
+	ctx.When(`^a reader opens that URL$`, world.StepReaderOpensURL)
 	ctx.Then(`^every supported option reflects the encoded state$`, world.StepEverySupportedOptionReflectsEncodedState)
-	ctx.Step(`^copying the current URL preserves that state for a new visit$`, world.StepCopyingCurrentUrlPreservesStateNewVisit)
-	ctx.Given(`^a benchmark URL contains invalid or unknown filter values$`, world.StepBenchmarkUrlContainsInvalidUnknownFilterValues)
+	ctx.Step(`^copying the current URL preserves that state for a new visit$`, world.StepCopyingCurrentURLPreservesStateNewVisit)
+	ctx.Given(`^a benchmark URL contains invalid or unknown filter values$`, world.StepBenchmarkURLContainsInvalidUnknownFilterValues)
 	ctx.Then(`^the tool uses the existing codec's valid defaults for those values$`, world.StepToolUsesExistingCodecSValidDefaultsThoseValues)
 	ctx.Step(`^the comparison remains usable without an error$`, world.StepComparisonRemainsUsableWithoutError)
-	ctx.Given(`^the benchmark data has been extracted into shared JSON$`, world.StepBenchmarkDataHasBeenExtractedIntoSharedJson)
+	ctx.Given(`^the benchmark data has been extracted into shared JSON$`, world.StepBenchmarkDataHasBeenExtractedIntoSharedJSON)
 	ctx.When(`^the reader chooses "([^"]*)" as the score basis$`, world.StepReaderChoosesScoreBasis)
 	ctx.When(`^the reader chooses the "([^"]*)" tier filter$`, world.StepReaderChoosesTierFilter)
 	ctx.Then(`^the reset filters control is shown disabled$`, world.StepResetFiltersControlShownDisabled)
@@ -75,9 +75,9 @@ func registerToolsSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^the current shared city, role, and foreign-exchange data$`, world.StepCurrentSharedCityRoleForeignExchangeData)
 	ctx.When(`^a reader enters an established calculator vector's inputs$`, world.StepReaderEntersEstablishedCalculatorVectorSInputs)
 	ctx.Then(`^the displayed costs, savings, annual gross, total compensation, percent of net, and minimum qualifying role match that vector$`, world.StepDisplayedCostsSavingsAnnualGrossTotalCompPercentMinimumRole)
-	ctx.Given(`^a calculator URL encodes supported geography, household, schooling, and income options$`, world.StepCalculatorUrlEncodesSupportedGeographyHouseholdS)
+	ctx.Given(`^a calculator URL encodes supported geography, household, schooling, and income options$`, world.StepCalculatorURLEncodesSupportedGeographyHouseholdS)
 	ctx.Then(`^every supported input reflects the encoded state$`, world.StepEverySupportedInputReflectsEncodedState)
-	ctx.Step(`^copying the current URL preserves the inputs for a new visit$`, world.StepCopyingCurrentUrlPreservesInputsNewVisit)
+	ctx.Step(`^copying the current URL preserves the inputs for a new visit$`, world.StepCopyingCurrentURLPreservesInputsNewVisit)
 	ctx.Given(`^a reader provides an invalid or out-of-range calculator input$`, world.StepReaderProvidesInvalidOutRangeCalculatorInput)
 	ctx.When(`^the tool validates that input$`, world.StepToolValidatesInput)
 	ctx.Then(`^it applies the existing input codec's accepted recovery or validation result$`, world.StepAppliesExistingInputCodecSAcceptedRecoveryValida)

@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"net"
 	"net/http"
 	"os"
@@ -23,23 +24,26 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 )
 
 // RequestedAdapter reports the BDD adapter and e2e binary the environment
 // names. An empty adapter means the unit adapter.
-func RequestedAdapter() (adapter, binary string) {
+func RequestedAdapter() (string, string) {
 	return os.Getenv("AYOKODING_BDD_ADAPTER"), os.Getenv("AYOKODING_BIN")
 }
 
 // realFreePort returns an available loopback port for override scenarios.
 func realFreePort() (int, error) {
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "tcp", "127.0.0.1:0")
 	if err != nil {
 		return 0, fmt.Errorf("bdd: free port: %w", err)
 	}
-	defer func() { _ = listener.Close() }()
-	return listener.Addr().(*net.TCPAddr).Port, nil
+	port := listener.Addr().(*net.TCPAddr).Port //nolint:errcheck,forcetypeassert // a TCP listener's address is a *net.TCPAddr
+	if err := listener.Close(); err != nil {
+		return 0, fmt.Errorf("bdd: free port: %w", err)
+	}
+	return port, nil
 }
 
 // realRootFS opens a configured source root on disk for the real server.
@@ -54,10 +58,10 @@ func realStageCorpus(files map[string]string) (string, func(), error) {
 	if err != nil {
 		return "", nil, err
 	}
-	cleanup := func() { _ = os.RemoveAll(root) }
+	cleanup := func() { _ = os.RemoveAll(root) } //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
 	for rel, body := range files {
 		full := filepath.Join(root, filepath.FromSlash(rel))
-		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(full), 0o750); err != nil {
 			cleanup()
 			return "", nil, err
 		}
@@ -71,17 +75,19 @@ func realStageCorpus(files map[string]string) (string, func(), error) {
 
 // realSharedFiles lists the read-only corpus files the rewrite consumes.
 func realSharedFiles() []string {
-	_, file, _, _ := runtime.Caller(0)
-	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	appRoot, err := appRootDir()
+	if err != nil {
+		return nil
+	}
 	roots := []string{
 		filepath.Join(appRoot, "content"),
 		filepath.Join(appRoot, "manifests"),
 	}
 	var files []string
 	for _, root := range roots {
-		_ = filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		_ = filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one
 			if err != nil || entry.IsDir() {
-				return nil
+				return nil //nolint:nilerr // an unreadable entry is skipped; the callback never stops the walk
 			}
 			files = append(files, path)
 			return nil
@@ -121,16 +127,16 @@ func realSharedDrift(recorded map[string]string) string {
 // realStubListener serves a stub responder on the loopback port for a
 // coexistence scenario and returns its stop function.
 func realStubListener(port int) (func(), error) {
-	listener, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port))
+	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "tcp", fmt.Sprintf("127.0.0.1:%d", port))
 	if err != nil {
 		return nil, fail("external port %d is busy; refusing to reuse another process", port)
 	}
-	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+	server := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
 		writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = fmt.Fprint(writer, "<html><body>external</body></html>")
+		_, _ = writer.Write([]byte("<html><body>external</body></html>"))
 	})}
-	go func() { _ = server.Serve(listener) }()
-	return func() { _ = server.Close() }, nil
+	go func() { _ = server.Serve(listener) }() //nolint:errcheck // Serve returns http.ErrServerClosed once the cleanup closes it
+	return func() { _ = server.Close() }, nil  //nolint:errcheck // best-effort cleanup at the end of the scenario
 }
 
 // callRemote performs one request, carrying the given headers, against a live test server.
@@ -139,21 +145,22 @@ func (w *World) callRemote(base, method, target string, headers http.Header) err
 	if strings.HasPrefix(target, "http") {
 		url = target
 	}
-	request, err := http.NewRequest(method, url, nil)
+	request, err := http.NewRequestWithContext(context.Background(), method, url, nil)
 	if err != nil {
 		return fmt.Errorf("bdd: build request: %w", err)
 	}
-	for name, values := range headers {
-		request.Header[name] = values
-	}
+	maps.Copy(request.Header, headers)
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
 		return fmt.Errorf("bdd: do request: %w", err)
 	}
-	defer func() { _ = response.Body.Close() }()
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
+		_ = response.Body.Close() //nolint:errcheck // the read error is the one to report
 		return fmt.Errorf("bdd: read body: %w", err)
+	}
+	if err := response.Body.Close(); err != nil {
+		return fmt.Errorf("bdd: close body: %w", err)
 	}
 	w.status = response.StatusCode
 	w.header = response.Header
@@ -180,8 +187,7 @@ func realLaunchExpectExit(args []string, env map[string]string) (int, string, er
 		if ctx.Err() != nil {
 			return 124, stderr.String(), nil
 		}
-		var exit *exec.ExitError
-		if errors.As(err, &exit) {
+		if exit, ok := errors.AsType[*exec.ExitError](err); ok {
 			return exit.ExitCode(), stderr.String(), nil
 		}
 		return 0, stderr.String(), fmt.Errorf("bdd: run binary: %w", err)
@@ -199,14 +205,14 @@ type stderrTail struct {
 // stderrTailLimit bounds the diagnostic a dead server reports.
 const stderrTailLimit = 4096
 
-func (t *stderrTail) Write(p []byte) (int, error) {
+func (t *stderrTail) Write(data []byte) (int, error) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	t.tail = append(t.tail, p...)
+	t.tail = append(t.tail, data...)
 	if extra := len(t.tail) - stderrTailLimit; extra > 0 {
 		t.tail = t.tail[extra:]
 	}
-	return len(p), nil
+	return len(data), nil
 }
 
 func (t *stderrTail) String() string {
@@ -226,7 +232,7 @@ type Process struct {
 
 // StartBinary launches the server binary with the given arguments and environment.
 func StartBinary(binary string, args []string, env map[string]string) (*Process, error) {
-	cmd := exec.Command(binary, args...)
+	cmd := exec.CommandContext(context.Background(), binary, args...)
 	cmd.Env = os.Environ()
 	for key, value := range env {
 		cmd.Env = append(cmd.Env, key+"="+value)
@@ -246,7 +252,7 @@ func StartBinary(binary string, args []string, env map[string]string) (*Process,
 
 // Stop kills the process and waits for it to be reaped. It is safe to call after the process exited.
 func (p *Process) Stop() {
-	_ = p.cmd.Process.Kill()
+	_ = p.cmd.Process.Kill() //nolint:errcheck // Stop is safe after exit, when Kill reports the process already finished
 	<-p.done
 }
 
@@ -311,7 +317,7 @@ func probe(ctx context.Context, host, url string) bool {
 	if err != nil {
 		return false
 	}
-	_ = conn.Close()
+	_ = conn.Close() //nolint:errcheck // the dial only proves the port is open
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return false
@@ -320,18 +326,20 @@ func probe(ctx context.Context, host, url string) bool {
 	if err != nil {
 		return false
 	}
-	_, _ = io.Copy(io.Discard, response.Body)
-	_ = response.Body.Close()
+	_, _ = io.Copy(io.Discard, response.Body) //nolint:errcheck // a readiness probe needs only the status
+	_ = response.Body.Close()                 //nolint:errcheck // a readiness probe needs only the status
 	return true
 }
 
 // BuildBinary compiles the app server for drivers that bind real listeners.
 func BuildBinary(t *testing.T) (string, error) {
 	t.Helper()
-	_, file, _, _ := runtime.Caller(0)
-	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	appRoot, err := appRootDir()
+	if err != nil {
+		return "", err
+	}
 	binary := filepath.Join(t.TempDir(), "ayokoding-web-test")
-	cmd := exec.Command("go", "build", "-trimpath", "-o", binary, "./cmd/ayokoding-web")
+	cmd := exec.CommandContext(context.Background(), "go", "build", "-trimpath", "-o", binary, "./cmd/ayokoding-web")
 	cmd.Dir = appRoot
 	if output, err := cmd.CombinedOutput(); err != nil {
 		return "", fmt.Errorf("bdd: build binary: %w: %s", err, output)
@@ -344,7 +352,7 @@ func BuildBinary(t *testing.T) (string, error) {
 // name (contract C13), so the Go driver leaves that one feature out.
 func IntegrationCorpus() ([]string, error) {
 	var paths []string
-	err := filepath.WalkDir(Corpus[0], func(path string, entry fs.DirEntry, err error) error {
+	err := filepath.WalkDir(Corpus()[0], func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -380,8 +388,8 @@ func realUnreadableDir() (string, func(), error) {
 		return "", nil, err
 	}
 	cleanup := func() {
-		_ = os.Chmod(dir, 0o755)
-		_ = os.RemoveAll(dir)
+		_ = os.Chmod(dir, 0o755) //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
+		_ = os.RemoveAll(dir)    //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
 	}
 	if err := os.Chmod(dir, 0); err != nil {
 		cleanup()
@@ -422,19 +430,21 @@ func realRepoFS() fs.FS {
 // realPreviousSiteInventory reads the committed inventory of the previous site, the file the crawl scenarios walk.
 // The path is resolved from this file the way realSharedFiles resolves the corpus.
 func realPreviousSiteInventory() ([]byte, error) {
-	_, file, _, _ := runtime.Caller(0)
-	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	appRoot, err := appRootDir()
+	if err != nil {
+		return nil, err
+	}
 	return os.ReadFile(filepath.Join(appRoot, "..", "ayokoding-web-be-e2e", "fixtures", "www-url-inventory.json"))
 }
 
 // realCrawlFetch answers one GET per address against the running server. It follows no redirect and keeps no state,
 // so the crawl's concurrent workers share nothing but the client.
-func realCrawlFetch(base string) web.ChainFetch {
+func realCrawlFetch(base string) redirect.ChainFetch {
 	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
 		return http.ErrUseLastResponse
 	}}
 	return func(path string) (int, string, error) {
-		request, err := http.NewRequest(http.MethodGet, base+path, nil)
+		request, err := http.NewRequestWithContext(context.Background(), http.MethodGet, base+path, nil)
 		if err != nil {
 			return 0, "", fmt.Errorf("bdd: build request %s: %w", path, err)
 		}
@@ -442,7 +452,18 @@ func realCrawlFetch(base string) web.ChainFetch {
 		if err != nil {
 			return 0, "", fmt.Errorf("bdd: GET %s: %w", path, err)
 		}
-		_ = response.Body.Close()
+		if err := response.Body.Close(); err != nil {
+			return 0, "", fmt.Errorf("bdd: GET %s: %w", path, err)
+		}
 		return response.StatusCode, response.Header.Get("Location"), nil
 	}
+}
+
+// appRootDir is the app's root directory, found from this source file's location.
+func appRootDir() (string, error) {
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		return "", fail("runtime.Caller cannot locate the glue sources")
+	}
+	return filepath.Join(filepath.Dir(file), "..", "..", ".."), nil
 }

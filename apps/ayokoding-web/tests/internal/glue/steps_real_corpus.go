@@ -10,21 +10,26 @@ import (
 	"net/http"
 	"path"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // realLessonDoubleFiles is the unit adapter's in-memory course for the lesson scenario. Only its middle lesson has a
 // body heading and a fenced code block, so the rule must choose it over its neighbours.
-var realLessonDoubleFiles = map[string]string{
-	"en/learn/courses/double-course/_index.md":               "---\ntitle: Double Course\ndescription: Two steps\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
-	"en/learn/courses/double-course/learning/_index.md":      "---\ntitle: Learning\n---\n\nTrack index.\n",
-	"en/learn/courses/double-course/learning/first-step.md":  "---\ntitle: First Step\nweight: 1\n---\n\nBody of the first step.\n",
-	"en/learn/courses/double-course/learning/second-step.md": "---\ntitle: Second Step\nweight: 2\n---\n\n## Setup\n\nInstall the tools.\n\n```go\nfmt.Println(\"hello\")\n```\n\n## Run\n\nRun the program.\n",
-	"en/learn/courses/double-course/learning/third-step.md":  "---\ntitle: Third Step\nweight: 3\n---\n\nBody of the third step.\n",
+func realLessonDoubleFiles() map[string]string {
+	return map[string]string{
+		"en/learn/courses/double-course/_index.md":               "---\ntitle: Double Course\ndescription: Two steps\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
+		"en/learn/courses/double-course/learning/_index.md":      "---\ntitle: Learning\n---\n\nTrack index.\n",
+		"en/learn/courses/double-course/learning/first-step.md":  "---\ntitle: First Step\nweight: 1\n---\n\nBody of the first step.\n",
+		"en/learn/courses/double-course/learning/second-step.md": "---\ntitle: Second Step\nweight: 2\n---\n\n## Setup\n\nInstall the tools.\n\n```go\nfmt.Println(\"hello\")\n```\n\n## Run\n\nthe program.\n",
+		"en/learn/courses/double-course/learning/third-step.md":  "---\ntitle: Third Step\nweight: 3\n---\n\nBody of the third step.\n",
+	}
 }
 
 var (
@@ -73,7 +78,7 @@ type realCorpusState struct {
 // stageRealLessonDouble places the unit adapter's in-memory course under its fake repository.
 func (w *World) stageRealLessonDouble() {
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range realLessonDoubleFiles {
+	for rel, body := range realLessonDoubleFiles() {
 		w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }
@@ -112,7 +117,7 @@ func firstNode(nodes []content.Node, match func(content.Node) bool) int {
 	return -1
 }
 
-// lessonOrder is the order the app's lesson pager walks a course (internal/web lessonSequence): each level's siblings
+// lessonOrder is the order the app's lesson pager walks a course (internal/adapters/in/web lessonSequence): each level's siblings
 // sort by weight then slug, sections recurse, and the order starts at the learning overview, else the first learning
 // page, else the course overview.
 func lessonOrder(store *content.FakeStore, root string) []content.Node {
@@ -151,7 +156,7 @@ func lessonOrder(store *content.FakeStore, root string) []content.Node {
 // realLessonWitness applies the lesson rule to the English content the fsys holds: the first lesson, in course and
 // course order, with a body heading, a fenced code block, and a lesson before and after it.
 func realLessonWitness(fsys fs.FS) (lessonWitness, error) {
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		return lessonWitness{}, fmt.Errorf("bdd: load content: %w", err)
 	}
@@ -183,7 +188,7 @@ func realLessonWitness(fsys fs.FS) (lessonWitness, error) {
 
 // realLearningLesson applies the progress rule: the first published learning lesson, in route order.
 func realLearningLesson(fsys fs.FS) (learningWitness, error) {
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		return learningWitness{}, fmt.Errorf("bdd: load content: %w", err)
 	}
@@ -360,18 +365,18 @@ func (w *World) StepThatLessonRemainsMarkedComplete() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	for _, done := range w.progress.load().Completed {
-		if done == w.real.learning.key {
-			return nil
-		}
+	if slices.Contains(w.progress.load().Completed, w.real.learning.key) {
+		return nil
 	}
 	return fail("completed pages do not hold %q after the reload", w.real.learning.key)
 }
 
 // draftPathDoubleFiles is the unit adapter's in-memory pair of draft path index pages, the two the real corpus holds.
-var draftPathDoubleFiles = map[string]string{
-	"en/learn/paths/skills/e2e-fixture-alpha/_index.md": "---\ntitle: E2E Fixture Alpha\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
-	"en/learn/paths/skills/e2e-fixture-beta/_index.md":  "---\ntitle: E2E Fixture Beta\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+func draftPathDoubleFiles() map[string]string {
+	return map[string]string{
+		"en/learn/paths/skills/e2e-fixture-alpha/_index.md": "---\ntitle: E2E Fixture Alpha\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+		"en/learn/paths/skills/e2e-fixture-beta/_index.md":  "---\ntitle: E2E Fixture Beta\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+	}
 }
 
 // draftFrontmatter matches the draft flag set on a source's own line.
@@ -410,7 +415,7 @@ func realDraftPathRoutes(fsys fs.FS) ([]string, error) {
 // stageRealDraftDouble places the unit adapter's draft path index pages under its fake repository.
 func (w *World) stageRealDraftDouble() {
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range draftPathDoubleFiles {
+	for rel, body := range draftPathDoubleFiles() {
 		w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }

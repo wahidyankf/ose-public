@@ -1,4 +1,4 @@
-package bdd
+package bdd_test
 
 import (
 	"bytes"
@@ -13,9 +13,11 @@ import (
 	"strings"
 	"testing/fstest"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/paritycli"
+
 	"github.com/cucumber/godog"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/parity"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
 // unitSitemap has three entries on the old origin, one of them a repeat.
@@ -38,26 +40,26 @@ type parityWorld struct {
 }
 
 func registerParityToolsSteps(ctx *godog.ScenarioContext) {
-	w := &parityWorld{files: map[string]string{}, replies: map[string]parity.Reply{}}
-	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, w.sitemapHasAnEntryTwice)
-	ctx.When(`^the URL inventory command runs over the sitemap$`, w.runInventory)
-	ctx.Then(`^the inventory lists each page address once, in sorted order$`, w.inventoryListsEachPageOnceSorted)
-	ctx.Step(`^no inventory entry names a host$`, w.inventoryNamesNoHost)
-	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, w.inventoryListsTwoPages)
-	ctx.When(`^the gap report runs against the base address$`, w.runGapReport)
-	ctx.Then(`^the page that answers 200 is classified as passing$`, w.pageThatAnswers200Passes)
-	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, w.pageThatAnswers404FailsWithCause)
-	ctx.Step(`^no redirect is followed$`, w.eachURLWasProbedOnceAndNoRedirectFollowed)
-	ctx.Given(`^a pair of screenshots in which one block differs$`, w.aPairWithOneBlockDiffering)
-	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, w.aPairDifferingByNoise)
-	ctx.When(`^the pixel diff command compares both pairs at a tolerance of (\d+)$`, w.comparesBothPairs)
-	ctx.Then(`^the first pair reports the bounding box of the differing block$`, w.firstPairReportsTheBlock)
-	ctx.Then(`^the second pair reports no differing region$`, w.secondPairReportsNoRegion)
-	ctx.Given(`^a pair of screenshots in which the second image is taller than the first by some rows$`, w.aPairWhereTheSecondIsTaller)
-	ctx.Given(`^the rows the two images share are identical$`, w.sharedRowsAreIdentical)
-	ctx.When(`^the pixel diff command compares the pair$`, w.comparesTheTallPair)
-	ctx.Then(`^no differing region lies in the rows the two images share$`, w.noRegionInSharedRows)
-	ctx.Then(`^the extra height of the taller image is reported as one full-width region$`, w.extraHeightIsOneFullWidthRegion)
+	world := &parityWorld{files: map[string]string{}, replies: map[string]parity.Reply{}}
+	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, world.sitemapHasAnEntryTwice)
+	ctx.When(`^the URL inventory command runs over the sitemap$`, world.runInventory)
+	ctx.Then(`^the inventory lists each page address once, in sorted order$`, world.inventoryListsEachPageOnceSorted)
+	ctx.Step(`^no inventory entry names a host$`, world.inventoryNamesNoHost)
+	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, world.inventoryListsTwoPages)
+	ctx.When(`^the gap report runs against the base address$`, world.runGapReport)
+	ctx.Then(`^the page that answers 200 is classified as passing$`, world.pageThatAnswers200Passes)
+	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, world.pageThatAnswers404FailsWithCause)
+	ctx.Step(`^no redirect is followed$`, world.eachURLWasProbedOnceAndNoRedirectFollowed)
+	ctx.Given(`^a pair of screenshots in which one block differs$`, world.aPairWithOneBlockDiffering)
+	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, world.aPairDifferingByNoise)
+	ctx.When(`^the pixel diff command compares both pairs at a tolerance of (\d+)$`, world.comparesBothPairs)
+	ctx.Then(`^the first pair reports the bounding box of the differing block$`, world.firstPairReportsTheBlock)
+	ctx.Then(`^the second pair reports no differing region$`, world.secondPairReportsNoRegion)
+	ctx.Given(`^a pair of screenshots in which the second image is taller than the first by some rows$`, world.aPairWhereTheSecondIsTaller)
+	ctx.Given(`^the rows the two images share are identical$`, world.sharedRowsAreIdentical)
+	ctx.When(`^the pixel diff command compares the pair$`, world.comparesTheTallPair)
+	ctx.Then(`^no differing region lies in the rows the two images share$`, world.noRegionInSharedRows)
+	ctx.Then(`^the extra height of the taller image is reported as one full-width region$`, world.extraHeightIsOneFullWidthRegion)
 }
 
 // pixelRun is one pixel-diff run: its exit code and both output streams.
@@ -68,12 +70,17 @@ type pixelRun struct {
 }
 
 // pixelBlockBox is the changed block of the block pair, in a 40 by 30 page.
-var pixelBlockBox = parity.Box{X: 8, Y: 6, Width: 12, Height: 9}
+func pixelBlockBox() parity.Box {
+	return parity.Box{X: 8, Y: 6, Width: 12, Height: 9}
+}
 
-var (
-	pixelWhite = color.RGBA{255, 255, 255, 255}
-	pixelBlack = color.RGBA{0, 0, 0, 255}
-)
+func pixelWhite() color.RGBA {
+	return color.RGBA{255, 255, 255, 255}
+}
+
+func pixelBlack() color.RGBA {
+	return color.RGBA{0, 0, 0, 255}
+}
 
 // pixelPage encodes a 40 by 30 page, with each pixel set by paint, as PNG bytes.
 func pixelPage(paint func(x, y int) color.RGBA) (string, error) {
@@ -96,16 +103,16 @@ func pixelSized(width, height int, paint func(x, y int) color.RGBA) (string, err
 }
 
 func (w *parityWorld) aPairWithOneBlockDiffering() error {
-	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite })
+	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite() })
 	if err != nil {
 		return err
 	}
 	after, err := pixelPage(func(x, y int) color.RGBA {
-		b := pixelBlockBox
+		b := pixelBlockBox()
 		if b.X <= x && x < b.X+b.Width && b.Y <= y && y < b.Y+b.Height {
-			return pixelBlack
+			return pixelBlack()
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 	if err != nil {
 		return err
@@ -116,16 +123,16 @@ func (w *parityWorld) aPairWithOneBlockDiffering() error {
 }
 
 func (w *parityWorld) aPairDifferingByNoise(maxDiff int) error {
-	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite })
+	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite() })
 	if err != nil {
 		return err
 	}
-	noisy := uint8(255 - maxDiff)
+	noisy := uint8(255 - maxDiff) //nolint:gosec // maxDiff is a channel difference between 0 and 255
 	after, err := pixelPage(func(x, y int) color.RGBA {
 		if (x+y)%2 == 0 {
 			return color.RGBA{noisy, noisy, noisy, 255}
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (w *parityWorld) runPixelDiff(before, after, tolerance string) pixelRun {
 	host := w.host()
 	var stdout, stderr bytes.Buffer
 	host.Stdout, host.Stderr = &stdout, &stderr
-	code := parity.Run([]string{"pixel-diff", before, after, "--tolerance", tolerance}, host)
+	code := paritycli.Run([]string{"pixel-diff", before, after, "--tolerance", tolerance}, host)
 	return pixelRun{code: code, stdout: stdout.String(), stderr: stderr.String()}
 }
 
@@ -170,7 +177,7 @@ func (w *parityWorld) firstPairReportsTheBlock() error {
 	if err != nil {
 		return err
 	}
-	want := []parity.Box{pixelBlockBox}
+	want := []parity.Box{pixelBlockBox()}
 	if !slices.Equal(regions, want) {
 		return fmt.Errorf("block pair regions = %+v, want %+v", regions, want)
 	}
@@ -201,15 +208,15 @@ type pixelReport struct {
 }
 
 func (w *parityWorld) aPairWhereTheSecondIsTaller() error {
-	short, err := pixelSized(40, tallSharedRows, func(int, int) color.RGBA { return pixelWhite })
+	short, err := pixelSized(40, tallSharedRows, func(int, int) color.RGBA { return pixelWhite() })
 	if err != nil {
 		return err
 	}
 	tall, err := pixelSized(40, tallSharedRows+tallExtraRows, func(_, y int) color.RGBA {
 		if y >= tallSharedRows {
-			return pixelBlack
+			return pixelBlack()
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 	if err != nil {
 		return err
@@ -287,8 +294,8 @@ func (w *parityWorld) extraHeightIsOneFullWidthRegion() error {
 
 // host wires Run to the world's doubles. Every Sub call returns the same small
 // route tree, and the working directory is the repository root marker's home.
-func (w *parityWorld) host() parity.Host {
-	return parity.Host{
+func (w *parityWorld) host() paritycli.Host {
+	return paritycli.Host{
 		Working: "/repo",
 		Sub: func(string) fs.FS {
 			return fstest.MapFS{"repo-config.yml": {}, "[locale]/page.tsx": {}}
@@ -316,12 +323,12 @@ func (w *parityWorld) host() parity.Host {
 
 func (w *parityWorld) sitemapHasAnEntryTwice() error {
 	w.files["/repo/sitemap.xml"] = unitSitemap
-	w.files["/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json"] = "[]"
+	w.files["/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json"] = "[]"
 	return nil
 }
 
 func (w *parityWorld) runInventory() error {
-	w.code = parity.Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "fixture-rev"}, w.host())
+	w.code = paritycli.Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "fixture-rev"}, w.host())
 	return nil
 }
 
@@ -360,7 +367,7 @@ func (w *parityWorld) inventoryListsTwoPages() error {
 }
 
 func (w *parityWorld) runGapReport() error {
-	w.code = parity.Run([]string{"gap-report", "--inventory", "inventory.json", "--base-url", unitBase}, w.host())
+	w.code = paritycli.Run([]string{"gap-report", "--inventory", "inventory.json", "--base-url", unitBase}, w.host())
 	return nil
 }
 
@@ -369,7 +376,7 @@ func (w *parityWorld) rowFor(url string) (string, error) {
 	if w.code != 0 {
 		return "", fmt.Errorf("gap report exited %d: %s", w.code, w.stderr.String())
 	}
-	for _, line := range strings.Split(w.stdout.String(), "\n") {
+	for line := range strings.SplitSeq(w.stdout.String(), "\n") {
 		if strings.Contains(line, "| "+url+" |") {
 			return line, nil
 		}

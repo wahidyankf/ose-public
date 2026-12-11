@@ -22,11 +22,13 @@ const (
 )
 
 // scoreBasisIDs maps the benchmark names the feature uses to the codec values.
-var scoreBasisIDs = map[string]string{
-	"DeepSWE":         "deep-swe",
-	"Terminal-Bench":  "terminal-bench",
-	"SWE-Atlas":       "swe-atlas-qna",
-	"FrontierCode-AA": "frontiercode-aa",
+func scoreBasisIDs() map[string]string {
+	return map[string]string{
+		"DeepSWE":         "deep-swe",
+		"Terminal-Bench":  "terminal-bench",
+		"SWE-Atlas":       "swe-atlas-qna",
+		"FrontierCode-AA": "frontiercode-aa",
+	}
 }
 
 var (
@@ -58,7 +60,7 @@ func (w *World) withQuery(mutate func(url.Values)) error {
 
 // scoreBasisID resolves a benchmark name from the feature to its codec value.
 func scoreBasisID(name string) (string, error) {
-	id, ok := scoreBasisIDs[name]
+	id, ok := scoreBasisIDs()[name]
 	if !ok {
 		return "", fail("%q is not a benchmark in the score basis control", name)
 	}
@@ -73,11 +75,11 @@ func sectionByTier(body, tier string) (string, bool) {
 		return "", false
 	}
 	rest := body[start:]
-	end := strings.Index(rest, "</section>")
-	if end < 0 {
+	before, _, ok := strings.Cut(rest, "</section>")
+	if !ok {
 		return "", false
 	}
-	return rest[:end], true
+	return before, true
 }
 
 // StepReaderChoosesScoreBasis is the When that picks a benchmark as the score basis.
@@ -114,7 +116,7 @@ func (w *World) StepScoreBasisControlShows(label string) error {
 // StepScoreBasisControlOffersFour checks the select lists the four benchmarks by name.
 func (w *World) StepScoreBasisControlOffersFour() error {
 	for _, name := range []string{"DeepSWE", "Terminal-Bench", "SWE-Atlas", "FrontierCode-AA"} {
-		if err := w.mustContain(`<option value="` + scoreBasisIDs[name] + `"`); err != nil {
+		if err := w.mustContain(`<option value="` + scoreBasisIDs()[name] + `"`); err != nil {
 			return err
 		}
 	}
@@ -254,7 +256,7 @@ func (w *World) StepEveryListedModelHoldsTier(tier, name string) error {
 
 // StepURLCarriesScoreBasis checks the last URL names the benchmark as its score basis.
 func (w *World) StepURLCarriesScoreBasis(name string) error {
-	id, err := scoreBasisID(name)
+	basisID, err := scoreBasisID(name)
 	if err != nil {
 		return err
 	}
@@ -262,8 +264,8 @@ func (w *World) StepURLCarriesScoreBasis(name string) error {
 	if err != nil {
 		return fail("last request target is not a URL: %v", err)
 	}
-	if got := parsed.Query().Get(scoreBasisParam); got != id {
-		return fail("URL carries score basis %q, want %q", got, id)
+	if got := parsed.Query().Get(scoreBasisParam); got != basisID {
+		return fail("URL carries score basis %q, want %q", got, basisID)
 	}
 	return nil
 }

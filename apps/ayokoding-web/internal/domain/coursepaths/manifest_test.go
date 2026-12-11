@@ -1,0 +1,280 @@
+package coursepaths_test
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
+)
+
+const validManifest = `{
+  "pathId": "careers/fundamentally-strong/software-engineer",
+  "arc": "fundamentally-strong",
+  "title": "Fundamentally Strong Software Engineer",
+  "description": "Strong fundamentals.",
+  "goals": ["capstone-solid-core"],
+  "assumes": [],
+  "phases": [
+    {
+      "id": "programming-foundations",
+      "title": "Programming foundations",
+      "kind": "core",
+      "outcome": {"can": "write programs"},
+      "courses": ["just-enough-python", {"id": "just-enough-bash", "framing": {"intro": "Start here."}}]
+    },
+    {
+      "id": "first-working-software",
+      "title": "Building working software",
+      "kind": "core",
+      "outcome": {"can": "build working software", "cannotYet": "explain the theory"},
+      "courses": ["sql-essentials", "backend-essentials"]
+    },
+    {
+      "id": "editor-and-shell",
+      "title": "Editor and shell workflow",
+      "kind": "extension",
+      "courses": ["just-enough-nvim"]
+    }
+  ]
+}`
+
+const markedManifest = `{
+  "pathId": "skills/sharia-accounting",
+  "arc": "immediately-effective",
+  "title": "Sharia Accounting",
+  "description": "A practical accounting path.",
+  "restructurePendingIn": "plan-06",
+  "assumes": [],
+  "phases": [
+    {"id": "all-courses", "title": "Sharia Accounting", "kind": "core",
+     "courses": ["accounting-foundations", "sharia-ledger-system-architecture"]}
+  ]
+}`
+
+func TestValidatePathIDVariableDepth(t *testing.T) {
+	t.Parallel()
+	for _, pathID := range []string{
+		"careers/fundamentally-strong/software-engineer",
+		"careers/interview-ready/software-engineer",
+		"skills/sharia-accounting",
+		"skills/conventional-erp",
+		"careers/a/b/c",
+	} {
+		if err := coursepaths.ValidatePathID(pathID); err != nil {
+			t.Fatalf("ValidatePathID(%q) = %v, want nil", pathID, err)
+		}
+	}
+}
+
+func TestValidatePathIDRejectsUnsafe(t *testing.T) {
+	t.Parallel()
+	for _, pathID := range []string{
+		"",
+		"careers",
+		"skills/",
+		"/skills/x",
+		"careers//x",
+		"careers/x/",
+		"careers/../x",
+		"careers/./x",
+		`careers/a\b`,
+		"careers/UPPER",
+		"careers/has space",
+		"other/x",
+		"careers/x?path=y",
+	} {
+		if err := coursepaths.ValidatePathID(pathID); err == nil {
+			t.Fatalf("ValidatePathID(%q) = nil, want an error", pathID)
+		}
+	}
+}
+
+func TestParseManifestPhaseOrderAndCourseOrder(t *testing.T) {
+	t.Parallel()
+	manifest, err := coursepaths.ParseManifest([]byte(validManifest))
+	if err != nil {
+		t.Fatalf("ParseManifest: %v", err)
+	}
+	if len(manifest.Phases) != 3 || manifest.Phases[0].ID != "programming-foundations" {
+		t.Fatalf("phases = %+v, want manifest order", manifest.Phases)
+	}
+	want := []string{"just-enough-python", "just-enough-bash", "sql-essentials", "backend-essentials", "just-enough-nvim"}
+	if strings.Join(manifest.CourseOrder, ",") != strings.Join(want, ",") {
+		t.Fatalf("courseOrder = %q, want %q", manifest.CourseOrder, want)
+	}
+	if manifest.Phases[0].Kind != "core" || !manifest.Phases[0].HasOutcome {
+		t.Fatalf("first phase = %+v, want core with outcome", manifest.Phases[0])
+	}
+	if manifest.Phases[2].Kind != "extension" || manifest.Phases[2].HasOutcome {
+		t.Fatalf("extension phase = %+v, want no outcome", manifest.Phases[2])
+	}
+}
+
+func TestParseManifestPreservesFraming(t *testing.T) {
+	t.Parallel()
+	manifest, err := coursepaths.ParseManifest([]byte(validManifest))
+	if err != nil {
+		t.Fatalf("ParseManifest: %v", err)
+	}
+	if len(manifest.Phases) < 1 || len(manifest.Phases[0].Courses) < 2 {
+		t.Fatalf("phases = %+v, want framed second course", manifest.Phases)
+	}
+	framed := manifest.Phases[0].Courses[1]
+	if framed.ID != "just-enough-bash" || !framed.HasFraming || framed.Intro != "Start here." {
+		t.Fatalf("framed ref = %+v, want id with intro", framed)
+	}
+	if plain := manifest.Phases[0].Courses[0]; plain.HasFraming || plain.ID != "just-enough-python" {
+		t.Fatalf("plain ref = %+v, want bare id", plain)
+	}
+}
+
+func TestParseManifestRejectsCoreWithoutOutcome(t *testing.T) {
+	t.Parallel()
+	raw := `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D",
+	  "phases": [{"id": "p", "title": "P", "kind": "core", "courses": ["c"]}]}`
+	if _, err := coursepaths.ParseManifest([]byte(raw)); err == nil {
+		t.Fatal("core phase without outcome must fail")
+	}
+}
+
+func TestParseManifestRejectsUnexpectedMarker(t *testing.T) {
+	t.Parallel()
+	raw := `{"pathId": "careers/x", "arc": "a", "title": "T", "description": "D",
+	  "restructurePendingIn": "plan-06",
+	  "phases": [{"id": "all-courses", "title": "T", "kind": "core", "courses": ["c"]}]}`
+	if _, err := coursepaths.ParseManifest([]byte(raw)); err == nil {
+		t.Fatal("marker outside the skills allowlist must fail")
+	}
+}
+
+func TestParseManifestAcceptsTransitionalMarker(t *testing.T) {
+	t.Parallel()
+	manifest, err := coursepaths.ParseManifest([]byte(markedManifest))
+	if err != nil {
+		t.Fatalf("ParseManifest marked: %v", err)
+	}
+	if !manifest.HasMarker || manifest.RestructurePendingIn != "plan-06" {
+		t.Fatalf("manifest = %+v, want plan-06 marker", manifest)
+	}
+	if len(manifest.Phases) != 1 || len(manifest.CourseOrder) != 2 {
+		t.Fatalf("marked manifest = %+v, want one all-courses phase", manifest)
+	}
+}
+
+func TestParseManifestRejectsMarkedShapeViolation(t *testing.T) {
+	t.Parallel()
+	raw := `{"pathId": "skills/sharia-accounting", "arc": "a", "title": "T", "description": "D",
+	  "restructurePendingIn": "plan-06",
+	  "phases": [
+	    {"id": "one", "title": "One", "kind": "core", "courses": ["c"]},
+	    {"id": "two", "title": "Two", "kind": "core", "courses": ["d"]}
+	  ]}`
+	if _, err := coursepaths.ParseManifest([]byte(raw)); err == nil {
+		t.Fatal("marked manifest with two phases must fail")
+	}
+}
+
+func TestActivePathContextFallback(t *testing.T) {
+	t.Parallel()
+	store := fixtureStore()
+	if id, ok := store.ResolvePathFallback("backend-id", "go-basics"); !ok || id != "backend-id" {
+		t.Fatalf("ResolvePathFallback = %q %v, want backend-id true", id, ok)
+	}
+	if _, ok := store.ResolvePathFallback("no-such-path", "go-basics"); ok {
+		t.Fatal("unknown path must fall back to canonical")
+	}
+	if _, ok := store.ResolvePathFallback("backend-id", "outline-only"); ok {
+		t.Fatal("nonmember course must fall back to canonical")
+	}
+	if _, ok := store.ResolvePathFallback("", "go-basics"); ok {
+		t.Fatal("absent path must fall back to canonical")
+	}
+}
+
+func TestValidatePathIDKebabEdges(t *testing.T) {
+	t.Parallel()
+	for _, id := range []string{"careers/-lead", "skills/trail-", "careers/a--b", "skills/a_b", "skills/a b", "skills/-", "careers/UPPER/deep", "skills/a/B"} {
+		if err := coursepaths.ValidatePathID(id); err == nil {
+			t.Fatalf("ValidatePathID(%q) = nil, want an error", id)
+		}
+	}
+	if err := coursepaths.ValidatePathID("skills/a-1-b2/c3"); err != nil {
+		t.Fatalf("ValidatePathID digits/hyphens = %v, want nil", err)
+	}
+}
+
+func TestActivePathContextRejectsUnsafeIdentifiers(t *testing.T) {
+	t.Parallel()
+	store := fixtureStore()
+	for _, id := range []string{"../x", "a/b", ".", "..", `a\b`, "a..b", "backend-id/../x"} {
+		if _, ok := store.ResolvePathFallback(id, "go-basics"); ok {
+			t.Fatalf("ResolvePathFallback(%q) must fall back to canonical", id)
+		}
+	}
+}
+
+func manifestWith(phase string) string {
+	return `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "phases": [` + phase + `]}`
+}
+
+func TestParseManifestRejectsInvalidFiles(t *testing.T) {
+	t.Parallel()
+	cases := map[string]string{
+		"malformed JSON":        `{nope`,
+		"unknown field":         `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "bogus": 1, "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"bad path id":           `{"pathId": "bad", "arc": "a", "title": "T", "description": "D", "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"missing arc":           `{"pathId": "skills/x", "title": "T", "description": "D", "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"missing title":         `{"pathId": "skills/x", "arc": "a", "description": "D", "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"missing description":   `{"pathId": "skills/x", "arc": "a", "title": "T", "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"unknown marker":        `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "restructurePendingIn": "plan-99", "phases": [{"id": "all-courses", "title": "T", "kind": "core", "courses": ["c"]}]}`,
+		"marked with goals":     `{"pathId": "skills/sharia-accounting", "arc": "a", "title": "T", "description": "D", "restructurePendingIn": "plan-06", "goals": ["c"], "phases": [{"id": "all-courses", "title": "T", "kind": "core", "courses": ["c"]}]}`,
+		"bad assumes":           `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "assumes": ["BAD"], "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"bad goals":             `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "goals": ["a/b"], "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
+		"no phases":             `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "phases": []}`,
+		"bad phase id":          manifestWith(`{"id": "BAD", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}`),
+		"phase without title":   manifestWith(`{"id": "p", "title": "", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}`),
+		"bad phase kind":        manifestWith(`{"id": "p", "title": "P", "kind": "other", "courses": ["c"]}`),
+		"outcome without can":   manifestWith(`{"id": "p", "title": "P", "kind": "core", "outcome": {}, "courses": ["c"]}`),
+		"phase without courses": manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": []}`),
+		"bad course string":     manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": ["BAD"]}`),
+		"numeric course ref":    manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [42]}`),
+		"course unknown field":  manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [{"id": "c", "bogus": 1}]}`),
+		"framed bad id":         manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [{"id": "BAD"}]}`),
+	}
+	for name, raw := range cases {
+		if _, err := coursepaths.ParseManifest([]byte(raw)); err == nil {
+			t.Fatalf("%s: ParseManifest = nil, want an error", name)
+		}
+	}
+}
+
+func TestParseManifestFramingOutro(t *testing.T) {
+	t.Parallel()
+	raw := `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D",
+	  "phases": [{"id": "p", "title": "P", "kind": "extension",
+	    "courses": [{"id": "c", "framing": {"intro": "In.", "outro": "Out."}}]}]}`
+	manifest, err := coursepaths.ParseManifest([]byte(raw))
+	if err != nil {
+		t.Fatalf("ParseManifest: %v", err)
+	}
+	ref := manifest.Phases[0].Courses[0]
+	if !ref.HasFraming || ref.Intro != "In." || ref.Outro != "Out." {
+		t.Fatalf("framed ref = %+v, want intro and outro", ref)
+	}
+}
+
+func TestCheckPrerequisiteOrderViolation(t *testing.T) {
+	t.Parallel()
+	order := []string{"go-web", "go-basics"}
+	prereqs := map[string][]string{"go-web": {"go-basics"}}
+	violations := coursepaths.CheckPrerequisiteOrder(order, prereqs)
+	if len(violations) != 1 || violations[0].CourseID != "go-web" || violations[0].MissingPrerequisiteID != "go-basics" {
+		t.Fatalf("violations = %+v, want one go-web/go-basics row", violations)
+	}
+	if got := coursepaths.CheckPrerequisiteOrder([]string{"go-basics", "go-web"}, prereqs); len(got) != 0 {
+		t.Fatalf("ordered violations = %+v, want none", got)
+	}
+	if got := coursepaths.CheckPrerequisiteOrder([]string{"go-web"}, map[string][]string{"go-web": {"ghost"}}); len(got) != 0 {
+		t.Fatalf("unknown-id violations = %+v, want none (resolver miss)", got)
+	}
+}

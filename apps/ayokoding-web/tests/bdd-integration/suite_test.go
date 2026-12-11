@@ -2,7 +2,7 @@
 // integration driver against a real binary. browser-progress is not in this
 // driver's corpus: reg_progress_test.go runs its @real-corpus scenarios, and the
 // Playwright home binds it by name.
-package bddintegration
+package bddintegration_test
 
 import (
 	"context"
@@ -42,6 +42,8 @@ import (
 
 // TestContract runs the non-exempt web-contract corpus against real listeners
 // and fixture roots.
+//
+//nolint:paralleltest // it builds its own binary into the shared glue.SuiteBinary and binds the fixed test port 3191, as TestBrowserProgressPathLanding does
 func TestContract(t *testing.T) {
 	// The integration suite runs under the integration adapter or with no
 	// adapter named; any other adapter must not reach this suite silently.
@@ -74,7 +76,7 @@ func TestContract(t *testing.T) {
 			registerCommonSteps(ctx, world)
 			registerShellSteps(ctx, world)
 			registerRoutesSteps(ctx, world)
-			registerUrlCompatibilitySteps(ctx, world)
+			registerURLCompatibilitySteps(ctx, world)
 			registerContentSteps(ctx, world)
 			registerLastUpdatedSteps(ctx, world)
 			registerContentTreeSteps(ctx, world)
@@ -86,8 +88,8 @@ func TestContract(t *testing.T) {
 			registerToolsSteps(ctx, world)
 			registerLocaldevSteps(ctx, world)
 			registerOperationsSteps(ctx, world)
-			registerParityToolsSteps(ctx, t)
-			registerPixelDiffSteps(ctx, t)
+			registerParityToolsSteps(t, ctx)
+			registerPixelDiffSteps(t, ctx)
 		},
 		Options: &godog.Options{
 			Format: "pretty",

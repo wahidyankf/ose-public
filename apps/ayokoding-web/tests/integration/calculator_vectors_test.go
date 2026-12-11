@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 )
 
 func calculatorDataRoot(t *testing.T) string {
@@ -59,25 +59,25 @@ func calculatorQuery(t *testing.T, encoded string) url.Values {
 	return query
 }
 
-func calculatorCity(t *testing.T, dataset calculator.Dataset, id string) *calculator.City {
+func calculatorCity(t *testing.T, dataset calculator.Dataset, cityID string) *calculator.City {
 	t.Helper()
 	for index := range dataset.Cities {
-		if dataset.Cities[index].ID == id {
+		if dataset.Cities[index].ID == cityID {
 			return &dataset.Cities[index]
 		}
 	}
-	t.Fatalf("city %q is missing from the shared dataset", id)
+	t.Fatalf("city %q is missing from the shared dataset", cityID)
 	return nil
 }
 
-func calculatorCountry(t *testing.T, dataset calculator.Dataset, id string) *calculator.Country {
+func calculatorCountry(t *testing.T, dataset calculator.Dataset, countryID string) *calculator.Country {
 	t.Helper()
 	for index := range dataset.Countries {
-		if dataset.Countries[index].ID == id {
+		if dataset.Countries[index].ID == countryID {
 			return &dataset.Countries[index]
 		}
 	}
-	t.Fatalf("country %q is missing from the shared dataset", id)
+	t.Fatalf("country %q is missing from the shared dataset", countryID)
 	return nil
 }
 
@@ -86,6 +86,7 @@ func calculatorHousehold() calculator.Household {
 }
 
 func TestLoadDatasetPreservesSnapshotDates(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := calculatorData(t)
 	if dataset.SnapshotDate != "2026-07-30" {
 		t.Fatalf("snapshotDate = %q, want the shared cost-of-living date", dataset.SnapshotDate)
@@ -105,6 +106,7 @@ func TestLoadDatasetPreservesSnapshotDates(t *testing.T) {
 }
 
 func TestEssentialsLocalMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
 	var vectors []struct {
 		City      string `json:"city"`
@@ -138,6 +140,7 @@ func TestEssentialsLocalMatchesSharedVectors(t *testing.T) {
 }
 
 func TestNetUSDMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
 	var vectors []struct {
 		City            string  `json:"city"`
@@ -164,28 +167,9 @@ func TestNetUSDMatchesSharedVectors(t *testing.T) {
 // moving EssentialSavings one ulp from the vector (846.3808 against 846.3807999999999). The calculator now rounds
 // each product through mulRounded; do not inline it or replace it with a fused expression.
 func TestSavingsRowMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
-	var vectors []struct {
-		City            string  `json:"city"`
-		GrossMonthlyUSD float64 `json:"grossMonthlyUsd"`
-		Household       struct {
-			Adults        int `json:"adults"`
-			PreschoolKids int `json:"preschoolKids"`
-			SchoolKids    int `json:"schoolKids"`
-		} `json:"household"`
-		SchoolType string `json:"schoolType"`
-		Area       string `json:"area"`
-		Row        struct {
-			CityID                string  `json:"cityId"`
-			Currency              string  `json:"currency"`
-			GrossMonthlyUSD       float64 `json:"grossMonthlyUsd"`
-			NetUSD                float64 `json:"netUsd"`
-			EssentialsUSD         float64 `json:"essentialsUsd"`
-			LifestyleUSD          float64 `json:"lifestyleUsd"`
-			EssentialSavings      float64 `json:"essentialSavings"`
-			AfterLifestyleSavings float64 `json:"afterLifestyleSavings"`
-		} `json:"row"`
-	}
+	var vectors []savingsVector
 	if err := json.Unmarshal(calculatorVectors(t, "calculator.json")["savingsRow"], &vectors); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
@@ -193,28 +177,58 @@ func TestSavingsRowMatchesSharedVectors(t *testing.T) {
 		t.Fatalf("savings vectors = %d, want 3", len(vectors))
 	}
 	for _, vector := range vectors {
-		city := calculatorCity(t, dataset, vector.City)
-		country := calculatorCountry(t, dataset, city.CountryID)
-		household := calculator.Household{
-			Adults:        vector.Household.Adults,
-			PreschoolKids: vector.Household.PreschoolKids,
-			SchoolKids:    vector.Household.SchoolKids,
-		}
-		row, err := calculator.SavingsRowFor(vector.GrossMonthlyUSD, city, country, dataset.Fx, household, vector.SchoolType, vector.Area)
-		if err != nil {
-			t.Fatalf("SavingsRowFor(%s): %v", vector.City, err)
-		}
-		want := vector.Row
-		if row.CityID != want.CityID || row.Currency != want.Currency ||
-			row.GrossMonthlyUSD != want.GrossMonthlyUSD || row.NetUSD != want.NetUSD ||
-			row.EssentialsUSD != want.EssentialsUSD || row.LifestyleUSD != want.LifestyleUSD ||
-			row.EssentialSavings != want.EssentialSavings || row.AfterLifestyleSavings != want.AfterLifestyleSavings {
-			t.Fatalf("savings(%s) = %+v, want %+v", vector.City, row, want)
-		}
+		checkSavingsVector(t, dataset, vector)
+	}
+}
+
+// savingsVector is one shared savings-row vector: the inputs and the exact row they produce.
+type savingsVector struct {
+	City            string  `json:"city"`
+	GrossMonthlyUSD float64 `json:"grossMonthlyUsd"`
+	Household       struct {
+		Adults        int `json:"adults"`
+		PreschoolKids int `json:"preschoolKids"`
+		SchoolKids    int `json:"schoolKids"`
+	} `json:"household"`
+	SchoolType string `json:"schoolType"`
+	Area       string `json:"area"`
+	Row        struct {
+		CityID                string  `json:"cityId"`
+		Currency              string  `json:"currency"`
+		GrossMonthlyUSD       float64 `json:"grossMonthlyUsd"`
+		NetUSD                float64 `json:"netUsd"`
+		EssentialsUSD         float64 `json:"essentialsUsd"`
+		LifestyleUSD          float64 `json:"lifestyleUsd"`
+		EssentialSavings      float64 `json:"essentialSavings"`
+		AfterLifestyleSavings float64 `json:"afterLifestyleSavings"`
+	} `json:"row"`
+}
+
+// checkSavingsVector fails unless the savings row for the vector's inputs equals its row exactly.
+func checkSavingsVector(t *testing.T, dataset calculator.Dataset, vector savingsVector) {
+	t.Helper()
+	city := calculatorCity(t, dataset, vector.City)
+	country := calculatorCountry(t, dataset, city.CountryID)
+	household := calculator.Household{
+		Adults:        vector.Household.Adults,
+		PreschoolKids: vector.Household.PreschoolKids,
+		SchoolKids:    vector.Household.SchoolKids,
+	}
+	row, err := calculator.SavingsRowFor(vector.GrossMonthlyUSD, city, country, dataset.Fx, household, vector.SchoolType, vector.Area)
+	if err != nil {
+		t.Fatalf("SavingsRowFor(%s): %v", vector.City, err)
+	}
+	want := vector.Row
+	if row.CityID != want.CityID || row.Currency != want.Currency ||
+		row.GrossMonthlyUSD != want.GrossMonthlyUSD || row.NetUSD != want.NetUSD ||
+		row.EssentialsUSD != want.EssentialsUSD || row.LifestyleUSD != want.LifestyleUSD ||
+		row.EssentialSavings != want.EssentialSavings || row.AfterLifestyleSavings != want.AfterLifestyleSavings {
+		t.Fatalf("savings(%s) = %+v, want %+v", vector.City, row, want)
 	}
 }
 
 func TestMinimumRoleMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := calculatorData(t)
 	var vectors []struct {
 		BaselineUSD float64 `json:"baselineUsd"`
@@ -245,6 +259,7 @@ func TestMinimumRoleMatchesSharedVectors(t *testing.T) {
 }
 
 func TestFormatMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	var format struct {
 		FmtNum      [][2]json.RawMessage `json:"fmtNum"`
 		FmtCurrency [][2]json.RawMessage `json:"fmtCurrency"`
@@ -287,6 +302,7 @@ func TestFormatMatchesSharedVectors(t *testing.T) {
 }
 
 func TestRoleMedianGrossUSDMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := calculatorData(t)
 	var vectors []struct {
 		City  string  `json:"city"`
@@ -308,6 +324,7 @@ func TestRoleMedianGrossUSDMatchesSharedVectors(t *testing.T) {
 }
 
 func TestPolicyConstantsDriveScaling(t *testing.T) {
+	t.Parallel()
 	household := calculator.Household{Adults: 2, PreschoolKids: 1, SchoolKids: 2}
 	// Equivalised size: 1 + 0.5*(2-1) + 0.3*(1+2) = 2.4.
 	if got := calculator.PerCapita(household); got != 2.4 {
@@ -325,6 +342,7 @@ func TestPolicyConstantsDriveScaling(t *testing.T) {
 }
 
 func TestDualCurrencyMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	var vectors []struct {
 		LocalAmount   float64 `json:"localAmount"`
 		LocalCurrency string  `json:"localCurrency"`
@@ -345,81 +363,93 @@ func TestDualCurrencyMatchesSharedVectors(t *testing.T) {
 }
 
 func TestDecodeCalculatorURLVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
-	var vectors []struct {
-		Query string `json:"query"`
-		State struct {
-			Tab       string  `json:"tab"`
-			Region    *string `json:"region"`
-			CountryID *string `json:"countryId"`
-			CityID    *string `json:"cityId"`
-			Household struct {
-				Adults        int `json:"adults"`
-				PreschoolKids int `json:"preschoolKids"`
-				SchoolKids    int `json:"schoolKids"`
-			} `json:"household"`
-			SchoolType string  `json:"schoolType"`
-			Area       string  `json:"area"`
-			Gross      float64 `json:"gross"`
-			MinRole    struct {
-				BaselineSource  string  `json:"baselineSource"`
-				TargetRaw       string  `json:"targetRaw"`
-				TargetCurrency  string  `json:"targetCurrency"`
-				RefCityID       *string `json:"refCityId"`
-				RefRole         string  `json:"refRole"`
-				MyGrossMonthly  float64 `json:"myGrossMonthly"`
-				MySalaryCityID  *string `json:"mySalaryCityId"`
-				MyGrossCurrency string  `json:"myGrossCurrency"`
-				DisplayCurrency string  `json:"displayCurrency"`
-			} `json:"minRole"`
-		} `json:"state"`
-	}
+	var vectors []urlStateVector
 	if err := json.Unmarshal(calculatorVectors(t, "url-state.json")["calculator"], &vectors); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
 	if len(vectors) != 5 {
 		t.Fatalf("calculator URL vectors = %d, want 5", len(vectors))
 	}
-	deref := func(value *string) string {
-		if value == nil {
-			return ""
-		}
-		return *value
-	}
 	for _, vector := range vectors {
 		state, validity := calculatorDecodeState(t, dataset, vector.Query)
 		if validity != calculator.Valid {
 			t.Fatalf("query %q must decode valid", vector.Query)
 		}
-		want := calculator.CalculatorState{
-			Tab:        vector.State.Tab,
-			Region:     deref(vector.State.Region),
-			CountryID:  deref(vector.State.CountryID),
-			CityID:     deref(vector.State.CityID),
-			Household:  calculator.Household{Adults: vector.State.Household.Adults, PreschoolKids: vector.State.Household.PreschoolKids, SchoolKids: vector.State.Household.SchoolKids},
-			SchoolType: vector.State.SchoolType,
-			Area:       vector.State.Area,
-			Gross:      vector.State.Gross,
-			// No shared vector sets a sort, so every decoded state takes the default order.
-			Sort: "desc",
-			MinRole: calculator.MinRoleInputs{
-				BaselineSource:  vector.State.MinRole.BaselineSource,
-				TargetRaw:       vector.State.MinRole.TargetRaw,
-				TargetCurrency:  vector.State.MinRole.TargetCurrency,
-				RefCityID:       deref(vector.State.MinRole.RefCityID),
-				RefRole:         vector.State.MinRole.RefRole,
-				MyGrossMonthly:  vector.State.MinRole.MyGrossMonthly,
-				MySalaryCityID:  deref(vector.State.MinRole.MySalaryCityID),
-				MyGrossCurrency: vector.State.MinRole.MyGrossCurrency,
-				DisplayCurrency: vector.State.MinRole.DisplayCurrency,
-			},
-		}
-		if state != want {
+		if want := vector.wantState(); state != want {
 			t.Fatalf("query %q\n got %+v\nwant %+v", vector.Query, state, want)
 		}
 	}
 }
-func calculatorDecodeState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.CalculatorState, calculator.Validity) {
+
+// urlStateVector is one shared calculator URL vector: a query and the state it decodes to, with absent geography as
+// null.
+type urlStateVector struct {
+	Query string `json:"query"`
+	State struct {
+		Tab       string  `json:"tab"`
+		Region    *string `json:"region"`
+		CountryID *string `json:"countryId"`
+		CityID    *string `json:"cityId"`
+		Household struct {
+			Adults        int `json:"adults"`
+			PreschoolKids int `json:"preschoolKids"`
+			SchoolKids    int `json:"schoolKids"`
+		} `json:"household"`
+		SchoolType string  `json:"schoolType"`
+		Area       string  `json:"area"`
+		Gross      float64 `json:"gross"`
+		MinRole    struct {
+			BaselineSource  string  `json:"baselineSource"`
+			TargetRaw       string  `json:"targetRaw"`
+			TargetCurrency  string  `json:"targetCurrency"`
+			RefCityID       *string `json:"refCityId"`
+			RefRole         string  `json:"refRole"`
+			MyGrossMonthly  float64 `json:"myGrossMonthly"`
+			MySalaryCityID  *string `json:"mySalaryCityId"`
+			MyGrossCurrency string  `json:"myGrossCurrency"`
+			DisplayCurrency string  `json:"displayCurrency"`
+		} `json:"minRole"`
+	} `json:"state"`
+}
+
+// wantState is the decoded state the vector expects.
+func (v urlStateVector) wantState() calculator.State {
+	return calculator.State{
+		Tab:        v.State.Tab,
+		Region:     derefString(v.State.Region),
+		CountryID:  derefString(v.State.CountryID),
+		CityID:     derefString(v.State.CityID),
+		Household:  calculator.Household{Adults: v.State.Household.Adults, PreschoolKids: v.State.Household.PreschoolKids, SchoolKids: v.State.Household.SchoolKids},
+		SchoolType: v.State.SchoolType,
+		Area:       v.State.Area,
+		Gross:      v.State.Gross,
+		// No shared vector sets a sort, so every decoded state takes the default order.
+		Sort: "desc",
+		MinRole: calculator.MinRoleInputs{
+			BaselineSource:  v.State.MinRole.BaselineSource,
+			TargetRaw:       v.State.MinRole.TargetRaw,
+			TargetCurrency:  v.State.MinRole.TargetCurrency,
+			RefCityID:       derefString(v.State.MinRole.RefCityID),
+			RefRole:         v.State.MinRole.RefRole,
+			MyGrossMonthly:  v.State.MinRole.MyGrossMonthly,
+			MySalaryCityID:  derefString(v.State.MinRole.MySalaryCityID),
+			MyGrossCurrency: v.State.MinRole.MyGrossCurrency,
+			DisplayCurrency: v.State.MinRole.DisplayCurrency,
+		},
+	}
+}
+
+// derefString reads an optional string, with null as the empty string.
+func derefString(value *string) string {
+	if value == nil {
+		return ""
+	}
+	return *value
+}
+
+func calculatorDecodeState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.State, calculator.Validity) {
 	t.Helper()
 	return calculator.DecodeState(calculatorQuery(t, encoded), dataset)
 }

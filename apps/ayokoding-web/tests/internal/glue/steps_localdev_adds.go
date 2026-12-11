@@ -16,25 +16,29 @@ type fragmentReply struct {
 }
 
 // htmxFragments lists the fragment targets the fragment scenario requests.
-var htmxFragments = []string{"/htmx/search?q=hello", "/htmx/benchmark", "/htmx/calculator"}
+func htmxFragments() []string {
+	return []string{"/htmx/search?q=hello", "/htmx/benchmark", "/htmx/calculator"}
+}
 
 // corpusFiles is the file-backed corpus the another-corpus scenario points at.
 // It mirrors the seed file fixture: one lesson, one course, and one path.
-var corpusFiles = map[string]string{
-	"content/en/learn/courses/go-basics/learning/hello-world.md": "---\ntitle: Hello World\ndescription: First program\nweight: 1\n---\n\n# Hello\n\nServed from disk.\n",
-	"content/en/learn/courses/go-basics/_index.md":               "---\ntitle: Go Basics\ndescription: Learn Go\ncategory: fundamentals\nformat: course\nestimatedHours: 4\n---\n\nCourse index.\n",
-	"manifests/careers/backend.json": `{
-  "pathId": "careers/backend",
-  "title": "Backend",
-  "phases": [{"id": "fundamentals", "title": "Fundamentals", "courses": ["go-basics"]}]
-}`,
+func corpusFiles() map[string]string {
+	return map[string]string{
+		"content/en/learn/courses/go-basics/learning/hello-world.md": "---\ntitle: Hello World\ndescription: First program\nweight: 1\n---\n\n# Hello\n\nServed from disk.\n",
+		"content/en/learn/courses/go-basics/_index.md":               "---\ntitle: Go Basics\ndescription: Learn Go\ncategory: fundamentals\nformat: course\nestimatedHours: 4\n---\n\nCourse index.\n",
+		"manifests/careers/backend.json": `{
+	  "pathId": "careers/backend",
+	  "title": "Backend",
+	  "phases": [{"id": "fundamentals", "title": "Fundamentals", "courses": ["go-basics"]}]
+	}`,
+	}
 }
 
 // StepCorpusDirsNameAnotherRoot stages a corpus and points the content and
 // manifest variables at it. The unit adapter keeps the corpus in memory; the
 // other adapters write a directory that the scenario removes when it closes.
 func (w *World) StepCorpusDirsNameAnotherRoot() error {
-	root, err := w.stageCorpus(corpusFiles)
+	root, err := w.stageCorpus(corpusFiles())
 	if err != nil {
 		return err
 	}
@@ -75,7 +79,7 @@ func (w *World) StepRewriteServesPagesPathsFromCorpus() error {
 // fragments and keeps each reply for the Then step.
 func (w *World) StepReaderRequestsFragments() error {
 	w.fragments = nil
-	for _, target := range htmxFragments {
+	for _, target := range htmxFragments() {
 		if err := w.get(target); err != nil {
 			return err
 		}
@@ -87,8 +91,8 @@ func (w *World) StepReaderRequestsFragments() error {
 // StepEachFragmentReturnsResultsWithoutPageLayout checks every fragment answers
 // 200 with markup and no full document.
 func (w *World) StepEachFragmentReturnsResultsWithoutPageLayout() error {
-	if len(w.fragments) != len(htmxFragments) {
-		return fail("requested %d fragments, want %d", len(w.fragments), len(htmxFragments))
+	if len(w.fragments) != len(htmxFragments()) {
+		return fail("requested %d fragments, want %d", len(w.fragments), len(htmxFragments()))
 	}
 	for _, reply := range w.fragments {
 		if reply.status != http.StatusOK {

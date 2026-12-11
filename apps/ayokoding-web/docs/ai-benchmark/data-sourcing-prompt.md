@@ -26,7 +26,7 @@ a summarizing fetch can drop rows or digits.
 
 ## Rules every refresh must follow
 
-The schema and invariants behind these rules are checked by the Go tests in `apps/ayokoding-web/tests/integration/benchmark_vectors_test.go` and `apps/ayokoding-web/internal/tools/benchmark/edges_test.go`.
+The schema and invariants behind these rules are checked by the Go tests in `apps/ayokoding-web/tests/integration/benchmark_vectors_test.go` and `apps/ayokoding-web/internal/application/benchmarkpage/edges_test.go`.
 
 - **Roster**: every model from Anthropic, OpenAI, Google, and xAI, every model listed on the two
   catalog harnesses — OpenCode Go and Command Code — whose vendor is identified, and each listed
@@ -132,9 +132,10 @@ own "last updated" date, and the benchmark version each score belongs to.
    `input`, `output`, `source`, `listedBy`, and `note`; `costPerTask` carries `usd`, `operator`, and `source`.
 2. Update `dataset.lastUpdated` and each `checkedOn` in `operators` and `priceSources`.
 3. Keep the Indonesian notes in step: add, change, or remove the `idNotes` entry in
-   `apps/ayokoding-web/internal/tools/benchmark/note_text.go` for every model or price `note` you added, changed, or
+   `apps/ayokoding-web/internal/application/benchmarkpage/note_text.go` for every model or price `note` you added, changed, or
    dropped. The map is keyed by the English note text verbatim; a note with no entry reads in English.
-4. When a catalog harness's roster changes, check the Go tests in `apps/ayokoding-web/internal/tools/benchmark` for a
+4. When a catalog harness's roster changes, check the Go tests in `apps/ayokoding-web/internal/domain/benchmark` and
+   `apps/ayokoding-web/internal/application/benchmarkpage` for a
    hard-coded model count for OpenCode Go, Command Code, or Command Code Pro, and update it.
 5. Enforce the two-year age cap: drop every model whose `releaseDate` is older than
    `dataset.lastUpdated` minus two years (none affected as of 2026-11-15). Keep rows with no stated
@@ -142,7 +143,7 @@ own "last updated" date, and the benchmark version each score belongs to.
    that ages out needs a successor, which is a methodology change, not a data edit.
 6. When adding a benchmark parameter (only on explicit user direction, never silently): append its spec (id, name,
    version, weight, operatorOrder, url) to `benchmarks.specs` in `libs/ayokoding-data/data/ai-benchmark.json`, and
-   update the methodology copy in `apps/ayokoding-web/internal/tools/benchmark/copy.go` for both locales. Weight stays in
+   update the methodology copy in `apps/ayokoding-web/internal/application/benchmarkpage/copy.go` for both locales. Weight stays in
    the spec for the shared config's other consumers; the page computes no weighted score and shows no worked example.
    The Go code reads specs generically, so no id type needs extending; extend `pinned_version_test.go` to the new id and
    version.
@@ -163,7 +164,7 @@ own "last updated" date, and the benchmark version each score belongs to.
 
 ## See also
 
-- Schema: [`dataset.go`](../../internal/tools/benchmark/dataset.go).
+- Schema: [`dataset.go`](../../internal/domain/benchmark/dataset.go).
 - Scoring constants (benchmarks, versions, weights, anchors): the `benchmarks` object of
   [`ai-benchmark.json`](../../../../libs/ayokoding-data/data/ai-benchmark.json).
 - Sources and checked dates: `operators` and `priceSources` in the same file.

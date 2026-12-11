@@ -7,7 +7,7 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 )
 
 // internalDataset decodes the shared AI benchmark dataset for the package's own tests.

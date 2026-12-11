@@ -4,8 +4,8 @@ import (
 	"net/url"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
 // loadData decodes the shared cost-of-living dataset, FX snapshot, and role

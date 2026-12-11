@@ -6,8 +6,8 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
 func TestComputeTierGroupsCoversRosterInConsensusOrder(t *testing.T) {

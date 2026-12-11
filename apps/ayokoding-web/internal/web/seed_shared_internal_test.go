@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 )
 
 func unreadableSource() ([]byte, error) { return nil, errors.New("embedded copy unreadable") }

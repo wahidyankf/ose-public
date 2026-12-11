@@ -7,8 +7,8 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/calculatorpage"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
 func TestScaleAmountCoversEveryCategory(t *testing.T) {

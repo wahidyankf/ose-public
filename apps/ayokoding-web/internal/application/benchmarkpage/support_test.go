@@ -5,8 +5,8 @@ import (
 	"net/url"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
 // loadDataset decodes the shared AI benchmark dataset from the embedded copy

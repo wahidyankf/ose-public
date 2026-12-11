@@ -1,4 +1,4 @@
 dist/
 coverage/
 internal/web/assets/dist/
-internal/tools/shareddata/data/
+internal/adapters/out/shareddata/data/

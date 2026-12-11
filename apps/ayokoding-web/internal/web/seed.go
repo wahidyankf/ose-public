@@ -15,12 +15,12 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/shareddata"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
 // Read-only source roots the launcher honors. They mirror the documented

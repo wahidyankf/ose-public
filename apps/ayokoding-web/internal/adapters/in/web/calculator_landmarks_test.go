@@ -33,7 +33,7 @@ func TestCalculatorLandmarks(t *testing.T) {
 		t.Run(path, func(t *testing.T) {
 			t.Parallel()
 			handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-			recorder := request(t, handler, http.MethodGet, path)
+			recorder := request(t, handler, path)
 			if recorder.Code != http.StatusOK {
 				t.Fatalf("calculator status = %d, want 200", recorder.Code)
 			}

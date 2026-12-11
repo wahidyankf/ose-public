@@ -14,7 +14,7 @@ import (
 func TestCalculatorShowsAVeryLargeSalaryInFullDigits(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=savings&gross=99999999999999999999")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator?tab=savings&gross=99999999999999999999")
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
@@ -46,7 +46,7 @@ func flatMarkup(s string) string {
 func TestCalculatorSavingsInputStartsEmptyWithoutASalary(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=savings")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator?tab=savings")
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}

@@ -22,12 +22,12 @@ func TestHTMLResponsesRevalidate(t *testing.T) {
 		"/feed.xml",
 		"/robots.txt",
 	} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if got := recorder.Header().Get("Cache-Control"); got != "public, max-age=0, must-revalidate" {
 			t.Fatalf("GET %s Cache-Control = %q, want public, max-age=0, must-revalidate", target, got)
 		}
 	}
-	missing := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/nope")
+	missing := request(t, handler, "/en/learn/courses/go-basics/learning/nope")
 	if got := missing.Header().Get("Cache-Control"); got != "no-store" {
 		t.Fatalf("missing page Cache-Control = %q, want no-store", got)
 	}
@@ -38,7 +38,7 @@ func TestRedirectsCacheOneHour(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{"/", "/EN?from=local", "/en/old-guide?from=local"} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusPermanentRedirect {
 			t.Fatalf("GET %s status = %d, want 308", target, recorder.Code)
 		}
@@ -60,7 +60,7 @@ func TestNotFoundHidesSourcePaths(t *testing.T) {
 		"/en/definitely-missing",
 		"/robots-missing.txt",
 	} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusNotFound {
 			t.Fatalf("GET %s status = %d, want 404", target, recorder.Code)
 		}
@@ -80,7 +80,7 @@ func TestShellServesBothLocalesWithChrome(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
-		recorder := request(t, handler, http.MethodGet, "/"+locale)
+		recorder := request(t, handler, "/"+locale)
 		if recorder.Code != http.StatusOK {
 			t.Fatalf("/%s status = %d, want 200", locale, recorder.Code)
 		}
@@ -127,7 +127,7 @@ func TestConfigRejectsInvalidFixtureEnv(t *testing.T) {
 func TestHeaderSearchShowsItsShortcutHintFromLargeScreens(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	body := request(t, handler, "/en").Body.String()
 	for _, marker := range []string{`data-search-opener`, `data-search-hint`, "⌘K"} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("header search misses %q", marker)
@@ -143,7 +143,7 @@ var searchHintRulePattern = regexp.MustCompile(`(?s)\n\[data-search-hint\] \{(.*
 func TestHeaderSearchHintMatchesTheOldKeyboardHint(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	recorder := request(t, handler, "/assets/css/site.css")
 	match := searchHintRulePattern.FindStringSubmatch(recorder.Body.String())
 	if match == nil {
 		t.Fatalf("stylesheet has no base [data-search-hint] rule")
@@ -160,13 +160,13 @@ func TestHeaderSearchHintMatchesTheOldKeyboardHint(t *testing.T) {
 func TestSearchDialogShowsTheOldSearchIconBeforeItsInput(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	body := request(t, handler, "/en").Body.String()
 	icon := strings.Index(body, `data-search-icon`)
 	input := strings.Index(body, `data-search-shortcut`)
 	if icon < 0 || input < 0 || icon > input {
 		t.Fatalf("search dialog must show data-search-icon before its input; icon at %d, input at %d", icon, input)
 	}
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 	for _, marker := range []string{`div[data-search-card] [data-search-icon]`, "opacity: 0.5"} {
 		if !strings.Contains(css, marker) {
 			t.Fatalf("stylesheet misses the search icon marker %q", marker)
@@ -185,20 +185,20 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 		"/id": {`placeholder='Cari...'`, `>Command Palette</h2>`, `data-search-close`, `aria-label="Close"`},
 	}
 	for path, markers := range cases {
-		body := request(t, handler, http.MethodGet, path).Body.String()
+		body := request(t, handler, path).Body.String()
 		for _, marker := range markers {
 			if !strings.Contains(body, marker) {
 				t.Fatalf("%s search dialog misses %q", path, marker)
 			}
 		}
 	}
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 	start := strings.Index(css, "\ndiv[data-search-card] {")
 	if start < 0 {
 		t.Fatalf("stylesheet has no base div[data-search-card] rule")
 	}
 	rule := css[start:]
-	rule = rule[:strings.Index(rule, "\n}")]
+	rule = upTo(rule, "\n}")
 	if !strings.Contains(rule, "background: #ffffff;") {
 		t.Fatalf("search card must paint the popover white #ffffff; rule: %s", rule)
 	}
@@ -208,7 +208,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 		t.Fatalf("stylesheet has no dark div[data-search-card] rule")
 	}
 	darkRule := css[darkStart:]
-	darkRule = darkRule[:strings.Index(darkRule, "\n}")]
+	darkRule = upTo(darkRule, "\n}")
 	if !strings.Contains(darkRule, "background: #020817;") {
 		t.Fatalf("dark search card must paint rgb(2 8 23) #020817; rule: %s", darkRule)
 	}
@@ -218,7 +218,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 		t.Fatalf("stylesheet has no div[data-search-card] [data-search-empty] rule")
 	}
 	emptyRule := css[emptyStart:]
-	emptyRule = emptyRule[:strings.Index(emptyRule, "\n}")]
+	emptyRule = upTo(emptyRule, "\n}")
 	if !strings.Contains(emptyRule, "margin: 0;") {
 		t.Fatalf("empty search copy must drop the paragraph margin; rule: %s", emptyRule)
 	}
@@ -228,7 +228,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 		t.Fatalf("stylesheet has no div[data-search-card] form rule")
 	}
 	formRule := css[formStart:]
-	formRule = formRule[:strings.Index(formRule, "\n}")]
+	formRule = upTo(formRule, "\n}")
 	if !strings.Contains(formRule, "box-sizing: border-box;") {
 		t.Fatalf("search input row must size its border inside 3rem; rule: %s", formRule)
 	}
@@ -239,7 +239,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	recorder := request(t, handler, "/assets/css/site.css")
 	for _, marker := range []string{`[data-theme="dark"] [data-shell="header"] [data-search-opener]`, "rgb(30 41 59)", "rgb(148 163 184)", "rgb(248 250 252)"} {
 		if !strings.Contains(recorder.Body.String(), marker) {
 			t.Fatalf("stylesheet misses the dark search colours %q", marker)
@@ -252,7 +252,7 @@ func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
 func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
+	body := request(t, handler, "/en/learn/courses").Body.String()
 	for _, marker := range []string{
 		"<h1>Something went wrong</h1>",
 		"An error occurred while rendering this content.",
@@ -274,7 +274,7 @@ func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 func TestServerErrorPageSitsInsideTheShell(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
+	body := request(t, handler, "/en/learn/courses").Body.String()
 	for _, marker := range []string{
 		`data-shell="header"`,
 		`<main id="main"`,
@@ -299,7 +299,7 @@ func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
 		{"en", []string{`href="/en/browse">Learn</a>`, `href="/en/tools">Tools</a>`}},
 		{"id", []string{`href="/id/browse">Belajar</a>`, `href="/id/tools">Alat</a>`}},
 	} {
-		body := request(t, handler, http.MethodGet, "/"+tc.locale).Body.String()
+		body := request(t, handler, "/"+tc.locale).Body.String()
 		for _, link := range tc.links {
 			if !strings.Contains(body, link) {
 				t.Fatalf("/%s mobile nav misses %q", tc.locale, link)
@@ -313,7 +313,7 @@ func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
 func TestMobileNavKeepsItsDarkThemeColours(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	recorder := request(t, handler, "/assets/css/site.css")
 	for _, marker := range []string{`[data-theme="dark"] [data-nav="mobile"]`, "rgb(2 8 23)", "rgb(148 163 184)"} {
 		if !strings.Contains(recorder.Body.String(), marker) {
 			t.Fatalf("stylesheet misses the dark drawer colours %q", marker)
@@ -326,13 +326,13 @@ func TestMobileNavKeepsItsDarkThemeColours(t *testing.T) {
 func TestMobileNavWidthPresetOutlineHasTheOldShadow(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 	start := strings.Index(css, "\n.mobile-nav-width-presets button[aria-pressed=\"false\"] {")
 	if start < 0 {
 		t.Fatalf("stylesheet has no unpressed width preset rule")
 	}
 	rule := css[start:]
-	rule = rule[:strings.Index(rule, "\n}")]
+	rule = upTo(rule, "\n}")
 	if !strings.Contains(rule, "box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);") {
 		t.Fatalf("unpressed width preset must carry the old shadow-xs; rule: %s", rule)
 	}
@@ -342,7 +342,7 @@ func TestMobileNavWidthPresetOutlineHasTheOldShadow(t *testing.T) {
 		t.Fatalf("stylesheet has no dark unpressed width preset rule")
 	}
 	darkRule := css[darkStart:]
-	darkRule = darkRule[:strings.Index(darkRule, "\n}")]
+	darkRule = upTo(darkRule, "\n}")
 	if !strings.Contains(darkRule, "background: rgb(30 41 59 / 0.3);") {
 		t.Fatalf("dark unpressed width preset must paint the old bg-input/30; rule: %s", darkRule)
 	}

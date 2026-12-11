@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -39,7 +38,7 @@ func TestPageTitleEndsWithSiteName(t *testing.T) {
 		{"/en/definitely-missing", "Not Found | AyoKoding"},
 		{"/id/definitely-missing", "Tidak ditemukan | AyoKoding"},
 	} {
-		body := request(t, handler, http.MethodGet, tc.target).Body.String()
+		body := request(t, handler, tc.target).Body.String()
 		want := "<title>" + tc.title + "</title>"
 		if !strings.Contains(body, want) {
 			t.Fatalf("GET %s misses %q", tc.target, want)
@@ -51,7 +50,7 @@ func TestPageTitleEndsWithSiteName(t *testing.T) {
 func TestServerErrorPageTitleEndsWithSiteName(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
+	body := request(t, handler, "/en/learn/courses").Body.String()
 	if !strings.Contains(body, "<title>Something went wrong | AyoKoding</title>") {
 		t.Fatal("500 page misses the suffixed title")
 	}

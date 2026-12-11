@@ -84,7 +84,8 @@ var toolNames = map[string]struct{ benchmark, calculator string }{
 
 // toolEntries are the two interactive tool pages, in every locale they are served in.
 func toolEntries() []Entry {
-	var entries []Entry
+	const toolsPerLocale = 2 // the benchmark and the calculator
+	entries := make([]Entry, 0, toolsPerLocale*len(toolLocales))
 	for _, locale := range toolLocales {
 		names := toolNames[locale]
 		entries = append(entries,

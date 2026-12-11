@@ -404,9 +404,13 @@ func TestCrawlInventoryKeepsConcurrencyWithinItsClamp(t *testing.T) {
 	}
 }
 
-// allowDeadEnd lists start in KnownOldSiteDeadEnds for the rest of the test.
-func allowDeadEnd(t *testing.T, start, final string) {
+// deadEndStart is the old-site path the dead-end tests start their chains from.
+const deadEndStart = "/old"
+
+// allowDeadEnd lists deadEndStart in KnownOldSiteDeadEnds, ending at final, for the rest of the test.
+func allowDeadEnd(t *testing.T, final string) {
 	t.Helper()
+	start := deadEndStart
 	KnownOldSiteDeadEnds[start] = final
 	t.Cleanup(func() { delete(KnownOldSiteDeadEnds, start) })
 }
@@ -424,7 +428,7 @@ func deadEndSite() (Inventory, *crawlSite) {
 //nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddress(t *testing.T) {
 	inv, site := deadEndSite()
-	allowDeadEnd(t, "/old", "/legacy/dead")
+	allowDeadEnd(t, "/legacy/dead")
 
 	report := CrawlInventory(inv, site.fetch, 1)
 
@@ -436,7 +440,7 @@ func TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddre
 //nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress(t *testing.T) {
 	inv, site := deadEndSite()
-	allowDeadEnd(t, "/old", "/legacy/other")
+	allowDeadEnd(t, "/legacy/other")
 
 	report := CrawlInventory(inv, site.fetch, 1)
 
@@ -453,7 +457,7 @@ func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress(t *t
 func TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale(t *testing.T) {
 	inv, site := deadEndSite()
 	site.replies["/legacy/dead"] = crawlReply{status: http.StatusOK}
-	allowDeadEnd(t, "/old", "/legacy/dead")
+	allowDeadEnd(t, "/legacy/dead")
 
 	report := CrawlInventory(inv, site.fetch, 1)
 
@@ -466,7 +470,7 @@ func TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale(t *testing.T
 func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEnds500(t *testing.T) {
 	inv, site := deadEndSite()
 	site.replies["/legacy/dead"] = crawlReply{status: http.StatusInternalServerError}
-	allowDeadEnd(t, "/old", "/legacy/dead")
+	allowDeadEnd(t, "/legacy/dead")
 
 	report := CrawlInventory(inv, site.fetch, 1)
 
@@ -490,7 +494,7 @@ func TestCrawlInventoryFailsANonAllowlistedRedirectStartThatEnds404(t *testing.T
 func TestCrawlInventoryFailsAnAllowlistedStartWhoseFirstHopIsWrong(t *testing.T) {
 	inv, site := deadEndSite()
 	site.replies["/old"] = permanent("/elsewhere")
-	allowDeadEnd(t, "/old", "/elsewhere")
+	allowDeadEnd(t, "/elsewhere")
 
 	report := CrawlInventory(inv, site.fetch, 1)
 

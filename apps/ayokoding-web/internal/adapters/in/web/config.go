@@ -38,13 +38,13 @@ type Config struct {
 	SiteURL string
 }
 
-// errInvalidPort reports a malformed listener override.
-type errInvalidPort struct {
+// invalidPortError reports a malformed listener override.
+type invalidPortError struct {
 	source string
 	value  string
 }
 
-func (e *errInvalidPort) Error() string {
+func (e *invalidPortError) Error() string {
 	return fmt.Sprintf("invalid %s %q: want integer 1-65535", e.source, e.value)
 }
 
@@ -52,18 +52,18 @@ func (e *errInvalidPort) Error() string {
 func parsePort(source, value string) (int, error) {
 	port, err := strconv.Atoi(strings.TrimSpace(value))
 	if err != nil || port < 1 || port > 65535 {
-		return 0, &errInvalidPort{source: source, value: value}
+		return 0, &invalidPortError{source: source, value: value}
 	}
 	return port, nil
 }
 
-// errInvalidSiteURL reports a site origin that is not an absolute http or https origin.
-type errInvalidSiteURL struct {
+// invalidSiteURLError reports a site origin that is not an absolute http or https origin.
+type invalidSiteURLError struct {
 	source string
 	value  string
 }
 
-func (e *errInvalidSiteURL) Error() string {
+func (e *invalidSiteURLError) Error() string {
 	return fmt.Sprintf("invalid %s %q: want an absolute http or https origin with no path, query, fragment, or user information", e.source, e.value)
 }
 
@@ -73,7 +73,7 @@ func parseSiteURL(source, value string) (string, error) {
 	parsed, err := url.Parse(trimmed)
 	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" ||
 		parsed.User != nil || parsed.Path != "" || parsed.RawQuery != "" || parsed.ForceQuery || parsed.Fragment != "" {
-		return "", &errInvalidSiteURL{source: source, value: value}
+		return "", &invalidSiteURLError{source: source, value: value}
 	}
 	return trimmed, nil
 }

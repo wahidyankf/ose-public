@@ -150,7 +150,7 @@ func renderMathDisplay(writer util.BufWriter, source []byte, node ast.Node, ente
 	block := node.(*mathBlock) //nolint:errcheck,forcetypeassert // goldmark calls this renderer only for the node kind it registered
 	_, _ = writer.WriteString(`<div class="math-display">`)
 	lines := block.Lines()
-	for index := 0; index < lines.Len(); index++ {
+	for index := range lines.Len() {
 		segment := lines.At(index)
 		_, _ = writer.Write(util.EscapeHTML(segment.Value(source)))
 	}

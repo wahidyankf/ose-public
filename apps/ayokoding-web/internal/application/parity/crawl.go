@@ -121,7 +121,7 @@ func newCrawlReport(checked int, failures []CrawlFailure) CrawlReport {
 // inventoryStarts lists each address the inventory names, once. The redirect
 // starts come first, so a URL that is also a redirect source keeps the expectation.
 func inventoryStarts(inv Inventory) []crawlStart {
-	var starts []crawlStart
+	starts := make([]crawlStart, 0, len(inv.Redirects)+len(inv.URLs))
 	for _, redirect := range inv.Redirects {
 		starts = append(starts, redirectStarts(redirect, inv.URLs)...)
 	}
@@ -153,8 +153,10 @@ func redirectStarts(redirect Redirect, urls []string) []crawlStart {
 	}
 	from := strings.TrimSuffix(redirect.Source, patternSuffix)
 	to := strings.TrimSuffix(redirect.Location, patternSuffix)
-	starts := []crawlStart{{url: from, kind: redirectStart, expect: to}}
-	return append(starts, sampleStarts(from, to, urls)...)
+	samples := sampleStarts(from, to, urls)
+	starts := make([]crawlStart, 0, 1+len(samples))
+	starts = append(starts, crawlStart{url: from, kind: redirectStart, expect: to})
+	return append(starts, samples...)
 }
 
 // sampleStarts picks up to sampleSubPaths inventory URLs under the destination
@@ -220,7 +222,7 @@ func checkStart(start crawlStart, fetch redirect.ChainFetch) (CrawlFailure, bool
 		reason = trace.direct(start.url)
 	case redirectStart:
 		reason = trace.redirect(start.url, start.expect)
-	default:
+	case chainStart:
 		reason = trace.chain(start.url)
 	}
 	reason = deadEndVerdict(start, trace, reason)

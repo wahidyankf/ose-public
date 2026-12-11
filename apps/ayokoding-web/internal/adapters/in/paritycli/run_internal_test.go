@@ -23,9 +23,22 @@ func repoFiles() fstest.MapFS {
 	}
 }
 
+// fakeRig is a fake Host with the buffers its output goes to and the files it wrote.
+type fakeRig struct {
+	host           Host
+	stdout, stderr *bytes.Buffer
+	written        map[string]string
+}
+
 // fakeHost returns a Host whose files live in files, whose probes answer from
 // replies, and whose output goes to the returned buffers.
 func fakeHost(files map[string]string, replies map[string]parity.Reply) (Host, *bytes.Buffer, *bytes.Buffer, map[string]string) {
+	rig := newFakeRig(files, replies)
+	return rig.host, rig.stdout, rig.stderr, rig.written
+}
+
+// newFakeRig builds the fake Host and its buffers.
+func newFakeRig(files map[string]string, replies map[string]parity.Reply) fakeRig {
 	stdout, stderr := &bytes.Buffer{}, &bytes.Buffer{}
 	written := map[string]string{}
 	host := Host{
@@ -52,7 +65,7 @@ func fakeHost(files map[string]string, replies map[string]parity.Reply) (Host, *
 		Stdout: stdout,
 		Stderr: stderr,
 	}
-	return host, stdout, stderr, written
+	return fakeRig{host: host, stdout: stdout, stderr: stderr, written: written}
 }
 
 // failingWriter refuses every write, so a test can reach the write-error branch.
@@ -181,7 +194,7 @@ func TestRunReportsUsageAndIOErrorsWithANonZeroCode(t *testing.T) {
 
 func TestRunHelpExitsZero(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(nil, nil)
+	host := newFakeRig(nil, nil).host
 	if code := Run([]string{"inventory", "-h"}, host); code != 0 {
 		t.Fatalf("exit %d for -h, want 0", code)
 	}
@@ -267,7 +280,7 @@ func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
 
 func TestRunGapReportReportsAnOutsideRepositoryOrAMissingInventory(t *testing.T) {
 	t.Parallel()
-	outside, _, _, _ := fakeHost(map[string]string{"/elsewhere/inventory.json": `{"urls":[]}`}, nil)
+	outside := newFakeRig(map[string]string{"/elsewhere/inventory.json": `{"urls":[]}`}, nil).host
 	outside.Working = "/elsewhere"
 	outside.Sub = func(string) fs.FS { return fstest.MapFS{} }
 	if code := Run([]string{"gap-report", "--inventory", "/elsewhere/inventory.json", "--base-url", "http://x"}, outside); code != 1 {

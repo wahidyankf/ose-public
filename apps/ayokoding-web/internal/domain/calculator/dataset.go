@@ -180,53 +180,53 @@ func LoadDataset(costOfLivingData, fxData []byte) (Dataset, RoleMatrix, error) {
 		Countries:    file.Countries,
 		Cities:       file.Cities,
 	}
-	if err := dataset.buildIndexes(); err != nil {
+	if err := buildIndexes(&dataset); err != nil {
 		return Dataset{}, RoleMatrix{}, err
 	}
 	return dataset, file.RoleMatrix, nil
 }
 
 // buildIndexes validates the decoded dataset without reordering it.
-func (d *Dataset) buildIndexes() error {
-	if d.SnapshotDate == "" {
+func buildIndexes(dataset *Dataset) error {
+	if dataset.SnapshotDate == "" {
 		return errNoSnapshotDate
 	}
-	if len(d.Countries) == 0 {
+	if len(dataset.Countries) == 0 {
 		return errNoCountries
 	}
-	if len(d.Cities) == 0 {
+	if len(dataset.Cities) == 0 {
 		return errNoCities
 	}
-	if d.Fx.SnapshotDate == "" {
+	if dataset.Fx.SnapshotDate == "" {
 		return errNoFxSnapshotDate
 	}
-	if len(d.Fx.RatesUSDPerUnit) == 0 {
+	if len(dataset.Fx.RatesUSDPerUnit) == 0 {
 		return errNoFxRates
 	}
-	d.byCity = make(map[string]*City, len(d.Cities))
-	for index := range d.Cities {
-		city := &d.Cities[index]
+	dataset.byCity = make(map[string]*City, len(dataset.Cities))
+	for index := range dataset.Cities {
+		city := &dataset.Cities[index]
 		if city.ID == "" || city.CountryID == "" || city.Currency == "" || city.Region == "" {
 			return errIncompleteCity
 		}
-		if _, ok := d.Fx.RatesUSDPerUnit[city.Currency]; !ok {
+		if _, ok := dataset.Fx.RatesUSDPerUnit[city.Currency]; !ok {
 			return errCityUnknownCurrency
 		}
-		d.byCity[city.ID] = city
+		dataset.byCity[city.ID] = city
 	}
-	d.byCountry = make(map[string]*Country, len(d.Countries))
-	for index := range d.Countries {
-		country := &d.Countries[index]
+	dataset.byCountry = make(map[string]*Country, len(dataset.Countries))
+	for index := range dataset.Countries {
+		country := &dataset.Countries[index]
 		if country.ID == "" {
 			return errCountryWithoutID
 		}
 		if len(country.EffectiveRate) == 0 {
 			return errCountryWithoutRate
 		}
-		d.byCountry[country.ID] = country
+		dataset.byCountry[country.ID] = country
 	}
-	for _, city := range d.Cities {
-		if _, ok := d.byCountry[city.CountryID]; !ok {
+	for _, city := range dataset.Cities {
+		if _, ok := dataset.byCountry[city.CountryID]; !ok {
 			return errCityUnknownCountry
 		}
 	}

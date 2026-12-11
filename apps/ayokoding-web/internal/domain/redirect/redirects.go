@@ -1,6 +1,9 @@
 package redirect
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // Ordered redirect sources mirror the legacy redirect list and
 // next.config.ts redirects() order: localeEntry, contentNamespace,
@@ -117,7 +120,7 @@ func localeEntryRules() []redirectRule {
 		{source: "/Id/:path*", destination: "/id/:path*", permanent: true},
 		{source: "/iD/:path*", destination: "/id/:path*", permanent: true},
 	}
-	return append(exact, wildcards...)
+	return slices.Concat(exact, wildcards)
 }
 
 // contentNamespaceRules strips the retired /c/ namespace.
@@ -159,7 +162,7 @@ func learnReorgRules() []redirectRule {
 // courseRehomeRules moves the 37 re-homed courses and the three retired
 // browse roots to the course library.
 func courseRehomeRules() []redirectRule {
-	var rules []redirectRule
+	rules := make([]redirectRule, 0, len(RehomedCourseSlugs))
 	for _, slug := range RehomedCourseSlugs {
 		rules = append(rules, redirectRule{
 			source:      "/en/learn/fundamentally-strong/software-engineer/" + slug + "/:path*",
@@ -183,7 +186,8 @@ func learnHomeRules() []redirectRule {
 // learnThreeBucketRules moves the six relocated domains under legacy with an
 // exact bare rule followed by its wildcard to keep single-hop behavior.
 func learnThreeBucketRules() []redirectRule {
-	var rules []redirectRule
+	const rulesPerDomain = 2 // the domain root and its subtree
+	rules := make([]redirectRule, 0, rulesPerDomain*len(RelocatedDomains))
 	for _, domain := range RelocatedDomains {
 		rules = append(rules,
 			redirectRule{source: "/en/learn/" + domain, destination: "/en/learn/legacy/" + domain, permanent: true},
@@ -195,14 +199,14 @@ func learnThreeBucketRules() []redirectRule {
 
 // orderedRules returns every redirect in next.config.ts evaluation order.
 func orderedRules() []redirectRule {
-	var rules []redirectRule
-	rules = append(rules, localeEntryRules()...)
-	rules = append(rules, contentNamespaceRules()...)
-	rules = append(rules, learnReorgRules()...)
-	rules = append(rules, courseRehomeRules()...)
-	rules = append(rules, learnHomeRules()...)
-	rules = append(rules, learnThreeBucketRules()...)
-	return rules
+	return slices.Concat(
+		localeEntryRules(),
+		contentNamespaceRules(),
+		learnReorgRules(),
+		courseRehomeRules(),
+		learnHomeRules(),
+		learnThreeBucketRules(),
+	)
 }
 
 // ResolveOrderedRedirect applies the Next.js redirect order to a request path

@@ -61,7 +61,7 @@ func realStageCorpus(files map[string]string) (string, func(), error) {
 	cleanup := func() { _ = os.RemoveAll(root) } //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
 	for rel, body := range files {
 		full := filepath.Join(root, filepath.FromSlash(rel))
-		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(full), 0o750); err != nil {
 			cleanup()
 			return "", nil, err
 		}
@@ -75,8 +75,10 @@ func realStageCorpus(files map[string]string) (string, func(), error) {
 
 // realSharedFiles lists the read-only corpus files the rewrite consumes.
 func realSharedFiles() []string {
-	_, file, _, _ := runtime.Caller(0)
-	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	appRoot, err := appRootDir()
+	if err != nil {
+		return nil
+	}
 	roots := []string{
 		filepath.Join(appRoot, "content"),
 		filepath.Join(appRoot, "manifests"),
@@ -85,7 +87,7 @@ func realSharedFiles() []string {
 	for _, root := range roots {
 		_ = filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one
 			if err != nil || entry.IsDir() {
-				return nil
+				return nil //nolint:nilerr // an unreadable entry is skipped; the callback never stops the walk
 			}
 			files = append(files, path)
 			return nil
@@ -129,7 +131,7 @@ func realStubListener(port int) (func(), error) {
 	if err != nil {
 		return nil, fail("external port %d is busy; refusing to reuse another process", port)
 	}
-	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
+	server := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
 		writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = writer.Write([]byte("<html><body>external</body></html>"))
 	})}
@@ -332,8 +334,10 @@ func probe(ctx context.Context, host, url string) bool {
 // BuildBinary compiles the app server for drivers that bind real listeners.
 func BuildBinary(t *testing.T) (string, error) {
 	t.Helper()
-	_, file, _, _ := runtime.Caller(0)
-	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	appRoot, err := appRootDir()
+	if err != nil {
+		return "", err
+	}
 	binary := filepath.Join(t.TempDir(), "ayokoding-web-test")
 	cmd := exec.CommandContext(context.Background(), "go", "build", "-trimpath", "-o", binary, "./cmd/ayokoding-web")
 	cmd.Dir = appRoot
@@ -426,8 +430,10 @@ func realRepoFS() fs.FS {
 // realPreviousSiteInventory reads the committed inventory of the previous site, the file the crawl scenarios walk.
 // The path is resolved from this file the way realSharedFiles resolves the corpus.
 func realPreviousSiteInventory() ([]byte, error) {
-	_, file, _, _ := runtime.Caller(0)
-	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
+	appRoot, err := appRootDir()
+	if err != nil {
+		return nil, err
+	}
 	return os.ReadFile(filepath.Join(appRoot, "..", "ayokoding-web-be-e2e", "fixtures", "www-url-inventory.json"))
 }
 
@@ -451,4 +457,13 @@ func realCrawlFetch(base string) redirect.ChainFetch {
 		}
 		return response.StatusCode, response.Header.Get("Location"), nil
 	}
+}
+
+// appRootDir is the app's root directory, found from this source file's location.
+func appRootDir() (string, error) {
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		return "", fail("runtime.Caller cannot locate the glue sources")
+	}
+	return filepath.Join(filepath.Dir(file), "..", "..", ".."), nil
 }

@@ -18,7 +18,7 @@ var notFoundLandmarkPattern = regexp.MustCompile(`<(header|nav|main|aside|footer
 func TestNotFoundLandmarks(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
+	body := request(t, handler, "/en/learn/courses/not-a-real-parity-page").Body.String()
 	var exposed []string
 	for _, tag := range notFoundLandmarkPattern.FindAllString(body, -1) {
 		if !strings.Contains(tag, `aria-label="Mobile navigation"`) {
@@ -36,7 +36,7 @@ func TestNotFoundPageKeepsTheContentSidebar(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 
-	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page")
+	recorder := request(t, handler, "/en/learn/courses/not-a-real-parity-page")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404", recorder.Code)
 	}
@@ -61,7 +61,7 @@ var notFoundHeadingPattern = regexp.MustCompile(`<(h[1-6])[\s>][^>]*`)
 func TestNotFoundHeadings(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
+	body := request(t, handler, "/en/learn/courses/not-a-real-parity-page").Body.String()
 	var outline []string
 	for _, tag := range notFoundHeadingPattern.FindAllString(body, -1) {
 		if strings.Contains(tag, "data-nav-title") || strings.Contains(tag, "data-search-title") {
@@ -80,7 +80,7 @@ func TestNotFoundPageIsLocalisedInIndonesian(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 
-	recorder := request(t, handler, http.MethodGet, "/id/learn/courses/not-a-real-parity-page")
+	recorder := request(t, handler, "/id/learn/courses/not-a-real-parity-page")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404", recorder.Code)
 	}
@@ -94,7 +94,7 @@ func TestNotFoundPageExplainsInBothLocales(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
-		body := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/not-a-real-parity-page").Body.String()
+		body := request(t, handler, "/"+locale+"/learn/courses/not-a-real-parity-page").Body.String()
 		if !strings.Contains(body, "<p>The page you are looking for does not exist or has been moved.</p>") {
 			t.Fatalf("%s: not-found page lacks the explanatory sentence", locale)
 		}

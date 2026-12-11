@@ -198,8 +198,9 @@ func (s *Server) landingSections(locale string) []sectionEntry {
 
 // browseSections lists every top-level section of a locale in tree order, each with the locale's fallback blurb.
 func (s *Server) browseSections(locale string) []sectionEntry {
-	var entries []sectionEntry
-	for _, node := range s.topLevelSections(locale) {
+	sections := s.topLevelSections(locale)
+	entries := make([]sectionEntry, 0, len(sections))
+	for _, node := range sections {
 		entries = append(entries, sectionEntry{
 			Slug: node.Path,
 			Card: entryCard{Href: "/" + locale + "/" + node.Path, Title: node.Title, Description: entryCopies[locale].BlurbFallback},

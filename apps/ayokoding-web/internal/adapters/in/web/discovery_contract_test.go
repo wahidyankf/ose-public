@@ -28,7 +28,7 @@ func configuredHandler() http.Handler {
 // the configured origin.
 func TestSitemapListsEveryRouteClassUnderConfiguredOrigin(t *testing.T) {
 	t.Parallel()
-	recorder := request(t, configuredHandler(), http.MethodGet, "/sitemap.xml")
+	recorder := request(t, configuredHandler(), "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("sitemap status = %d, want 200", recorder.Code)
 	}
@@ -52,7 +52,7 @@ func TestSitemapListsEveryRouteClassUnderConfiguredOrigin(t *testing.T) {
 // entry is weekly, and a page is 0.6.
 func TestSitemapEntriesCarryDateAndSitemapPriority(t *testing.T) {
 	t.Parallel()
-	body := request(t, configuredHandler(), http.MethodGet, "/sitemap.xml").Body.String()
+	body := request(t, configuredHandler(), "/sitemap.xml").Body.String()
 	want := "<loc>" + discoveryOrigin + "/en/learn/courses/go-basics/learning/hello-world</loc>" +
 		"<lastmod>2025-03-16T00:20:00Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>"
 	if !strings.Contains(body, want) {
@@ -75,7 +75,7 @@ func TestSitemapFailsLoudlyOverProtocolLimit(t *testing.T) {
 	}
 	deps.Content = content.NewFakeStore(pages)
 	handler := web.NewServer(web.Config{Port: 3102, SiteURL: discoveryOrigin}, deps).Handler()
-	recorder := request(t, handler, http.MethodGet, "/sitemap.xml")
+	recorder := request(t, handler, "/sitemap.xml")
 	if recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("oversized sitemap status = %d, want 500 (fail loudly, never an invalid file)", recorder.Code)
 	}
@@ -88,7 +88,7 @@ func TestSitemapFailsLoudlyOverProtocolLimit(t *testing.T) {
 // each entry's link under the origin, CDATA titles, and the lesson's pubDate from its frontmatter date.
 func TestFeedLinksUseConfiguredOriginAndCarryDates(t *testing.T) {
 	t.Parallel()
-	body := request(t, configuredHandler(), http.MethodGet, "/feed.xml").Body.String()
+	body := request(t, configuredHandler(), "/feed.xml").Body.String()
 	for _, marker := range []string{
 		`<atom:link href="` + discoveryOrigin + `/feed.xml" rel="self"`,
 		"<link>" + discoveryOrigin + "/en</link>",
@@ -110,7 +110,7 @@ func TestFeedLinksUseConfiguredOriginAndCarryDates(t *testing.T) {
 // the configured origin, on a line of its own.
 func TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin(t *testing.T) {
 	t.Parallel()
-	body := request(t, configuredHandler(), http.MethodGet, "/robots.txt").Body.String()
+	body := request(t, configuredHandler(), "/robots.txt").Body.String()
 	found := false
 	for line := range strings.SplitSeq(body, "\n") {
 		if line == "Sitemap: "+discoveryOrigin+"/sitemap.xml" {
@@ -126,7 +126,7 @@ func TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin(t *testing.T) {
 // alternate link to the other locale are built from the configured origin.
 func TestCanonicalAndAlternateLinksUseConfiguredOrigin(t *testing.T) {
 	t.Parallel()
-	body := request(t, configuredHandler(), http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
+	body := request(t, configuredHandler(), "/en/learn/courses/go-basics/learning/hello-world").Body.String()
 	for _, marker := range []string{
 		`<link rel="canonical" href="` + discoveryOrigin + `/en/learn/courses/go-basics/learning/hello-world" />`,
 		`hreflang="id" href="` + discoveryOrigin + `/id"`,
@@ -141,7 +141,7 @@ func TestCanonicalAndAlternateLinksUseConfiguredOrigin(t *testing.T) {
 func TestDefaultOriginWhenNoneConfigured(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/robots.txt").Body.String()
+	body := request(t, handler, "/robots.txt").Body.String()
 	if !strings.Contains(body, "Sitemap: https://www.ayokoding.com/sitemap.xml") {
 		t.Fatalf("robots with no configured origin misses the public sitemap line; body %q", body)
 	}
@@ -156,10 +156,10 @@ func TestSitemapAndFeedReadTheContentTree(t *testing.T) {
 		{Locale: "en", Path: "about", Title: "About", Description: "Off catalog", BodyHTML: "<p>About.</p>"},
 	})
 	handler := web.NewServer(web.Config{Port: 3102, SiteURL: discoveryOrigin}, deps).Handler()
-	if body := request(t, handler, http.MethodGet, "/sitemap.xml").Body.String(); !strings.Contains(body, "<loc>"+discoveryOrigin+"/en/about</loc>") {
+	if body := request(t, handler, "/sitemap.xml").Body.String(); !strings.Contains(body, "<loc>"+discoveryOrigin+"/en/about</loc>") {
 		t.Fatal("sitemap misses a page that only the content tree holds")
 	}
-	if body := request(t, handler, http.MethodGet, "/feed.xml").Body.String(); !strings.Contains(body, "<link>"+discoveryOrigin+"/en/about</link>") {
+	if body := request(t, handler, "/feed.xml").Body.String(); !strings.Contains(body, "<link>"+discoveryOrigin+"/en/about</link>") {
 		t.Fatal("feed misses a page that only the content tree holds")
 	}
 }
@@ -173,7 +173,7 @@ func TestSitemapFailsLoudlyOverByteLimit(t *testing.T) {
 		{Locale: "en", Course: "bulk", Slug: strings.Repeat("s", 50<<20), Title: "Huge", Description: "Synthetic", Section: "bulk", SectionTitle: "Bulk", BodyHTML: "<p>Synthetic.</p>"},
 	})
 	handler := web.NewServer(web.Config{Port: 3102, SiteURL: discoveryOrigin}, deps).Handler()
-	recorder := request(t, handler, http.MethodGet, "/sitemap.xml")
+	recorder := request(t, handler, "/sitemap.xml")
 	if recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("oversized sitemap status = %d, want 500 (fail loudly, never an oversized file)", recorder.Code)
 	}
@@ -186,7 +186,7 @@ func TestSitemapWithoutCourseCatalogStillListsContentTree(t *testing.T) {
 	deps := fixtureDeps()
 	deps.Paths = nil
 	handler := web.NewServer(web.Config{Port: 3102, SiteURL: discoveryOrigin}, deps).Handler()
-	recorder := request(t, handler, http.MethodGet, "/sitemap.xml")
+	recorder := request(t, handler, "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("sitemap without a course catalog status = %d, want 200", recorder.Code)
 	}

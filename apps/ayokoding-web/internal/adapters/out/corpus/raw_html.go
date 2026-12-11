@@ -33,7 +33,7 @@ func renderRawHTMLBlock(writer util.BufWriter, source []byte, node ast.Node, ent
 		_, _ = writer.WriteString("<!-- raw HTML omitted -->\n")
 		return ast.WalkSkipChildren, nil
 	}
-	for index := 0; index < lines.Len(); index++ {
+	for index := range lines.Len() {
 		segment := lines.At(index)
 		_, _ = writer.Write(segment.Value(source))
 	}

@@ -25,7 +25,7 @@ func TestProductionPackagesFollowTheLayers(t *testing.T) {
 	}
 	appRoot := filepath.Dir(filepath.Dir(filepath.Dir(thisFile)))
 	packages := productionImports(t, appRoot)
-	populated := map[architecture.Layer]bool{}
+	populated := make(map[architecture.Layer]bool)
 	rels := make([]string, 0, len(packages))
 	for rel := range packages {
 		rels = append(rels, rel)

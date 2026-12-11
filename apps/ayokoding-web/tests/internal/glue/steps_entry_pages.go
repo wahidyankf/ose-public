@@ -163,8 +163,8 @@ func (w *World) entryCareerPaths() ([]entryPath, error) {
 			PathID string `json:"pathId"`
 			Title  string `json:"title"`
 		}
-		if err := json.Unmarshal(raw, &manifest); err != nil {
-			return fmt.Errorf("manifest %s: %w", name, err)
+		if decodeErr := json.Unmarshal(raw, &manifest); decodeErr != nil {
+			return fmt.Errorf("manifest %s: %w", name, decodeErr)
 		}
 		if strings.HasPrefix(manifest.PathID, "careers/") {
 			paths = append(paths, entryPath{id: manifest.PathID, title: manifest.Title})
@@ -218,8 +218,8 @@ func (w *World) StepEntryThenCardForEachSectionAndPath() error {
 		return fail("the corpus holds no English top-level section")
 	}
 	for _, section := range sections {
-		if err := w.mustContain(fmt.Sprintf("data-landing-section=%q", section.slug)); err != nil {
-			return err
+		if checkErr := w.mustContain(fmt.Sprintf("data-landing-section=%q", section.slug)); checkErr != nil {
+			return checkErr
 		}
 	}
 	paths, err := w.entryExpectedPaths()

@@ -16,7 +16,7 @@ import (
 func TestSearchFragmentSuccess(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=hello")
+	recorder := request(t, handler, "/htmx/search?q=hello")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("fragment status = %d, want 200", recorder.Code)
 	}
@@ -42,7 +42,7 @@ func TestSearchFragmentSuccess(t *testing.T) {
 func TestSearchFragmentClearsOnWhitespace(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=%20%20")
+	recorder := request(t, handler, "/htmx/search?q=%20%20")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("whitespace fragment status = %d, want 200", recorder.Code)
 	}
@@ -72,7 +72,7 @@ func TestSearchFragmentRejectsInvalid(t *testing.T) {
 		"/htmx/search?q=hello&unexpected=1",
 		"/htmx/search?q=%12&limit=999",
 	} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusOK {
 			t.Fatalf("GET %s status = %d, want 200 with inline invalid state", target, recorder.Code)
 		}
@@ -92,7 +92,7 @@ func TestSearchFragmentRejectsInvalid(t *testing.T) {
 func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=hello")
+	recorder := request(t, handler, "/htmx/search?q=hello")
 	if strings.Contains(recorder.Body.String(), "/id/") {
 		t.Fatal("default fragment must stay in the English locale")
 	}
@@ -152,11 +152,11 @@ func TestSearchFragmentRejectsMalformedEncoding(t *testing.T) {
 func TestSearchFragmentFirstValueWins(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=hello&q=benchmark")
+	recorder := request(t, handler, "/htmx/search?q=hello&q=benchmark")
 	if !strings.Contains(recorder.Body.String(), "Hello World") {
 		t.Fatal("repeated q must honor the first value")
 	}
-	limited := request(t, handler, http.MethodGet, "/htmx/search?q=hello&limit=1&limit=50")
+	limited := request(t, handler, "/htmx/search?q=hello&limit=1&limit=50")
 	if count(limited.Body.String(), "data-result=") != 1 {
 		t.Fatal("repeated limit must honor the first value")
 	}

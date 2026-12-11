@@ -23,7 +23,7 @@ func listedKeysAfter(t *testing.T, page, body, marker string) []string {
 		t.Fatalf("%s: no data-lessons after %q", page, marker)
 	}
 	rest = rest[at+len(attr):]
-	return strings.Fields(rest[:strings.Index(rest, `"`)])
+	return strings.Fields(upTo(rest, `"`))
 }
 
 // TestPathRowAndLessonListTheCourseLandingsPageKeys proves that the course landing, the path row, and the lesson context

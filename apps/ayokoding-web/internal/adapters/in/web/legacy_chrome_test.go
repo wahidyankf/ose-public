@@ -24,7 +24,7 @@ func legacyChromeDeps() web.Deps {
 func TestLegacyPageShowsNoCourseProgressCard(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, legacyChromeDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/beta")
+	recorder := request(t, handler, "/en/learn/legacy/beta")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("legacy status = %d, want 200", recorder.Code)
 	}
@@ -44,7 +44,7 @@ func TestLegacyPageShowsNoCourseProgressCard(t *testing.T) {
 func TestLegacyPageNeighboursAreItsOwnLevel(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, legacyChromeDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/legacy/beta").Body.String()
+	body := request(t, handler, "/en/learn/legacy/beta").Body.String()
 	if !strings.Contains(body, `class="page-nav-prev" href="/en/learn/legacy/alpha"`) {
 		t.Fatal("legacy page must link its previous level neighbour")
 	}

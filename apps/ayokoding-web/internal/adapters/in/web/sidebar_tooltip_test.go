@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"regexp"
 	"strings"
 	"testing"
@@ -17,7 +16,7 @@ var sidebarLinkElement = regexp.MustCompile(`<a ([^>]*)>([^<]*)</a>`)
 func TestSidebarLinksCarryTheirFullLabelAsTooltip(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
+	body := request(t, handler, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
 	start := strings.Index(body, "<aside data-sidebar-nav")
 	if start < 0 {
 		t.Fatal("the lesson page has no sidebar")

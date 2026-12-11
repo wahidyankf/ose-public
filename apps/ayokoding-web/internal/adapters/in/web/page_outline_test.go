@@ -59,7 +59,7 @@ func landmarkOutline(body string) []string {
 func pageBody(t *testing.T, deps web.Deps, target string) string {
 	t.Helper()
 	handler := web.NewServer(web.Config{Port: 3102}, deps).Handler()
-	recorder := request(t, handler, http.MethodGet, target)
+	recorder := request(t, handler, target)
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET %s status = %d, want 200", target, recorder.Code)
 	}

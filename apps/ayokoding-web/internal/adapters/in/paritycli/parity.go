@@ -40,7 +40,7 @@ const usage = `usage: parity <inventory|gap-report|pixel-diff> [flags]
 // Usage errors exit 2; unreadable or malformed input exits 1.
 func Run(args []string, process Host) int {
 	if len(args) == 0 {
-		diagnose(process.Stderr, "%s\n", usage)
+		diagnosef(process.Stderr, "%s\n", usage)
 		return 2
 	}
 	switch args[0] {
@@ -51,7 +51,7 @@ func Run(args []string, process Host) int {
 	case "pixel-diff":
 		return runPixelDiff(args[1:], process)
 	default:
-		diagnose(process.Stderr, "parity: unknown subcommand %q\n%s\n", args[0], usage)
+		diagnosef(process.Stderr, "parity: unknown subcommand %q\n%s\n", args[0], usage)
 		return 2
 	}
 }
@@ -68,7 +68,7 @@ func runInventory(args []string, process Host) int {
 		return usageExit(err)
 	}
 	if *sitemap == "" || *revision == "" || *routes == "" {
-		diagnose(process.Stderr, "%s\n", "parity inventory: --sitemap, --source-revision and --routes are required")
+		diagnosef(process.Stderr, "%s\n", "parity inventory: --sitemap, --source-revision and --routes are required")
 		flags.Usage()
 		return 2
 	}
@@ -121,7 +121,7 @@ func expandRoutes(process Host, root, routes string) ([]string, error) {
 // encodeInventory renders the inventory as indented JSON with a final newline.
 // Inventory holds only strings and integers, so MarshalIndent cannot fail and its error is discarded.
 func encodeInventory(inventory parity.Inventory) []byte {
-	data, _ := json.MarshalIndent(inventory, "", "  ") //nolint:errcheck // Inventory holds only strings and integers, so MarshalIndent cannot fail
+	data, _ := json.MarshalIndent(inventory, "", "  ") //nolint:errcheck,errchkjson // Inventory holds only strings and integers, so MarshalIndent cannot fail
 	return append(data, '\n')
 }
 
@@ -146,7 +146,7 @@ func runGapReport(args []string, process Host) int {
 		return usageExit(err)
 	}
 	if *inventoryFile == "" || *baseURL == "" {
-		diagnose(process.Stderr, "%s\n", "parity gap-report: --inventory and --base-url are required")
+		diagnosef(process.Stderr, "%s\n", "parity gap-report: --inventory and --base-url are required")
 		flags.Usage()
 		return 2
 	}
@@ -190,7 +190,7 @@ func runPixelDiff(args []string, process Host) int {
 		args = flags.Args()[1:]
 	}
 	if len(images) != 2 || *tolerance < 0 || *tolerance > 255 {
-		diagnose(process.Stderr, "%s\n", "parity pixel-diff: two image paths and --tolerance 0 to 255 are required")
+		diagnosef(process.Stderr, "%s\n", "parity pixel-diff: two image paths and --tolerance 0 to 255 are required")
 		flags.Usage()
 		return 2
 	}
@@ -208,7 +208,7 @@ func runPixelDiff(args []string, process Host) int {
 	}
 	report, err := parity.PixelDiff(first, second, *tolerance)
 	if errors.Is(err, parity.ErrWidthMismatch) {
-		diagnose(process.Stderr, "parity pixel-diff: %v\n", err)
+		diagnosef(process.Stderr, "parity pixel-diff: %v\n", err)
 		return 2
 	}
 	if err != nil {
@@ -232,7 +232,7 @@ func usageExit(err error) int {
 }
 
 func reportError(process Host, err error) int {
-	diagnose(process.Stderr, "parity: %v\n", err)
+	diagnosef(process.Stderr, "parity: %v\n", err)
 	return 1
 }
 
@@ -261,7 +261,7 @@ func resolve(root, name string) string {
 	return filepath.Join(root, name)
 }
 
-// diagnose writes one diagnostic line to stderr. Stderr is the command's last channel, so the write error is dropped here, once.
-func diagnose(stderr io.Writer, format string, args ...any) {
+// diagnosef writes one diagnostic line to stderr. Stderr is the command's last channel, so the write error is dropped here, once.
+func diagnosef(stderr io.Writer, format string, args ...any) {
 	_, _ = fmt.Fprintf(stderr, format, args...) //nolint:errcheck // stderr is the last channel; a failed diagnostic has nowhere left to go
 }

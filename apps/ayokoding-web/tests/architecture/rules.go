@@ -140,6 +140,9 @@ func internalBreach(layer Layer, rel, target string) string {
 		LayerOutbound:    {LayerDomain, LayerApplication},
 		LayerWiring:      {LayerDomain, LayerApplication, LayerInbound, LayerOutbound, LayerWiring},
 		LayerMain:        {LayerInbound, LayerWiring},
+		// Unlayered packages and test support import nothing the layer rule admits.
+		LayerNone:        nil,
+		LayerTestSupport: nil,
 	}[layer]
 	if slices.Contains(allowed, targetLayer) {
 		return ""

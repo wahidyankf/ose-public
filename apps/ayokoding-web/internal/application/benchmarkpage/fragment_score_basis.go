@@ -16,7 +16,8 @@ import (
 // basisOptions lists the score basis choices: the consensus tiers, then each
 // benchmark by its name.
 func basisOptions(dataset *benchmark.Dataset, locale string) []benchmark.Option {
-	options := []benchmark.Option{{Value: "", Label: Copy(locale, keyAiBenchScoreBasisConsensus)}}
+	options := make([]benchmark.Option, 0, 1+len(dataset.Config.Specs))
+	options = append(options, benchmark.Option{Value: "", Label: Copy(locale, keyAiBenchScoreBasisConsensus)})
 	for _, spec := range dataset.Config.Specs {
 		options = append(options, benchmark.Option{Value: spec.ID, Label: spec.Name})
 	}

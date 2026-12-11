@@ -25,7 +25,7 @@ func TestReadinessHelperProcess(t *testing.T) {
 		return
 	case "dies":
 		fmt.Fprintln(os.Stderr, "ayokoding-web: listen: address already in use") //nolint:errcheck // the fake child's last words; it exits next
-		os.Exit(3)
+		os.Exit(3)                                                               //nolint:forbidigo // the fake child process exits as a real server that cannot listen would
 	case "idle":
 		time.Sleep(time.Hour)
 	}
@@ -61,7 +61,7 @@ func serveAt(t *testing.T, address string) {
 	if err != nil {
 		t.Fatalf("listen %s: %v", address, err)
 	}
-	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
+	server := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
 		writer.WriteHeader(http.StatusInternalServerError)
 	})}
 	go func() {

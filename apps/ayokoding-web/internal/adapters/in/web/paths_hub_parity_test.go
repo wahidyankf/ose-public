@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -14,7 +13,7 @@ import (
 func TestPathsHubCategoryHeadingIsTheOldEyebrow(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	block := cssBlock(t, css, "section.paths-category > h2")
 	for _, want := range []string{
@@ -32,7 +31,7 @@ func TestPathsHubCategoryHeadingIsTheOldEyebrow(t *testing.T) {
 func TestPathsHubStraplineIsScreenReaderOnly(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/paths").Body.String()
+	body := request(t, handler, "/en/learn/paths").Body.String()
 
 	if !strings.Contains(body, `<p class="paths-strapline ayk-sr-only">`) {
 		t.Fatalf("hub category straplines must be screen-reader only, as the old hub's are")
@@ -45,7 +44,7 @@ func TestPathsHubStraplineIsScreenReaderOnly(t *testing.T) {
 func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	label := cssBlock(t, css, ".paths-category .arc-group > h3")
 	for _, want := range []string{"font-size: 0.75rem;", "font-weight: 500;", "margin: 1.5rem 0 0;"} {
@@ -66,7 +65,7 @@ func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
 func TestPathsHubCategoryStartsUnderTheIntro(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	block := cssBlock(t, css, ".paths-category")
 	if strings.Contains(block, "margin-top: 2.5rem;") || !strings.Contains(block, "margin-top: 0;") {
@@ -81,7 +80,7 @@ func TestPathsHubCategoryStartsUnderTheIntro(t *testing.T) {
 func TestPathsHubArcGridIsThreeColumnsFromLg(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	lg := cssBlock(t, css, "@media (min-width: 64rem) {\n  section.paths-category .arc-group .card-grid")
 	if !strings.Contains(lg, "repeat(3, minmax(0, 1fr))") {
@@ -95,7 +94,7 @@ func TestPathsHubArcGridIsThreeColumnsFromLg(t *testing.T) {
 func TestPathsHubSkillsListKeepsItsTwoColumns(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	if strings.Contains(css, "section.paths-category .card-grid {\n    grid-template-columns: repeat(3") ||
 		strings.Contains(css, "section.paths-category .card-grid {\n  grid-template-columns: repeat(3") {
@@ -121,7 +120,7 @@ func TestPathsHubEndsWithItsBrowseLinkAndNoLearningNavigation(t *testing.T) {
 func TestPathsHubBrowseLinkAndSkillsListKeepTheOldSpacing(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	browse := cssBlock(t, css, ".paths-browse")
 	for _, want := range []string{"margin-top: 1.5rem;", "line-height: 1.25rem;"} {

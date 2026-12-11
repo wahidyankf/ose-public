@@ -119,7 +119,7 @@ func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
 	if got := page.BodyHTML; got == "" || !strings.Contains(got, "Served from disk.") {
 		t.Fatalf("file body = %q, want rendered disk content", got)
 	}
-	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); ok {
+	if _, found := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); found {
 		t.Fatal("draft must stay hidden without AYOKODING_WEB_SHOW_DRAFTS=true")
 	}
 	path, ok := deps.Paths.Path("careers/backend")
@@ -197,10 +197,10 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	if len(floatCourse.Prerequisites) != 1 || floatCourse.Prerequisites[0] != "a" {
 		t.Fatalf("prerequisites = %+v, want non-strings skipped", floatCourse.Prerequisites)
 	}
-	if _, ok := deps.Paths.Course("bare-course"); ok {
+	if _, found := deps.Paths.Course("bare-course"); found {
 		t.Fatal("course without _index must not compose")
 	}
-	if _, ok := deps.Paths.Course("broken-course"); ok {
+	if _, found := deps.Paths.Course("broken-course"); found {
 		t.Fatal("course with invalid _index must not compose")
 	}
 	diagnostics := deps.Paths.Diagnostics()

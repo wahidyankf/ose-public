@@ -57,7 +57,7 @@ func englishOnlyCourseDeps() web.Deps {
 // startHrefOf returns the course landing's start link target, or the empty string when the landing has no start link.
 func startHrefOf(t *testing.T, deps web.Deps, target string) string {
 	t.Helper()
-	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler(), http.MethodGet, target)
+	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler(), target)
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET %s = %d, want 200", target, recorder.Code)
 	}
@@ -68,7 +68,7 @@ func startHrefOf(t *testing.T, deps web.Deps, target string) string {
 		return ""
 	}
 	rest := after
-	return rest[:strings.Index(rest, `"`)]
+	return upTo(rest, `"`)
 }
 
 // TestCourseStartOpensTheLearningOverview proves the Start link opens the learning overview when it is a real page. The
@@ -185,7 +185,7 @@ func TestLessonContextCountsFromTheStartPage(t *testing.T) {
 		lessonNode("beta", 1),
 		lessonNode("gamma", 2),
 	)
-	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler(), http.MethodGet, "/en/learn/courses/"+startCourse+"/learning/beta")
+	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler(), "/en/learn/courses/"+startCourse+"/learning/beta")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("lesson status = %d, want 200", recorder.Code)
 	}

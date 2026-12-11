@@ -14,7 +14,7 @@ import (
 func TestCalculatorBreadcrumbMarksTheCurrentPage(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator")
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
@@ -32,7 +32,7 @@ func TestCalculatorBreadcrumbMarksTheCurrentPage(t *testing.T) {
 func TestCalculatorDropsNewOnlyGuidanceText(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator")
 	body := page.Body.String()
 	for _, banned := range []string{"data-estimate-guidance", "data-codec-note", "Select a city to see your"} {
 		if strings.Contains(body, banned) {
@@ -46,7 +46,7 @@ func TestCalculatorDropsNewOnlyGuidanceText(t *testing.T) {
 func TestCalculatorLastUpdatedSitsBeforeResults(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator")
 	body := page.Body.String()
 	updated := strings.Index(body, `class="calc-updated" data-last-updated`)
 	results := strings.Index(body, `class="calc-cost"`)
@@ -64,7 +64,7 @@ func TestCalculatorLastUpdatedSitsBeforeResults(t *testing.T) {
 func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
 	body := page.Body.String()
 	const rowOpen = `<div class="calc-baseline-row">`
 	first := strings.Index(body, rowOpen)
@@ -72,7 +72,7 @@ func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
 		t.Fatal("the minimum-role baseline must group its inputs into calc-baseline-row blocks")
 	}
 	firstRow := body[first:]
-	firstRow = firstRow[:strings.Index(firstRow, "</div>")]
+	firstRow = upTo(firstRow, "</div>")
 	if !strings.Contains(firstRow, `name="target"`) || !strings.Contains(firstRow, `name="targetcur"`) {
 		t.Fatalf("the first baseline row must hold the savings target and its currency, got %q", firstRow)
 	}
@@ -82,7 +82,7 @@ func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
 		t.Fatal("the display currency must have its own calc-baseline-row, as on the old page")
 	}
 	secondRow := rest[second:]
-	secondRow = secondRow[:strings.Index(secondRow, "</div>")]
+	secondRow = upTo(secondRow, "</div>")
 	if !strings.Contains(secondRow, `name="displaycur"`) || strings.Contains(secondRow, `name="target"`) {
 		t.Fatalf("the second baseline row must hold only the display currency, got %q", secondRow)
 	}
@@ -94,7 +94,7 @@ func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
 func TestCalculatorMinRoleSectionsFollowTheOldOrder(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
 	body := page.Body.String()
 	baseline := strings.Index(body, `data-baseline-section`)
 	notes := strings.Index(body, `data-rank-basis-note`)
@@ -110,7 +110,7 @@ func TestCalculatorMinRoleSectionsFollowTheOldOrder(t *testing.T) {
 		t.Fatalf("the filters must come before the last-updated line, as on the old page; got geo=%d updated=%d", geo, updated)
 	}
 	section := body[baseline:]
-	section = section[:strings.Index(section, "</section>")]
+	section = upTo(section, "</section>")
 	if strings.Count(section, `class="calc-segment-option"`) < 3 {
 		t.Fatalf("the baseline source must be a segmented control with three options, got %q", section)
 	}

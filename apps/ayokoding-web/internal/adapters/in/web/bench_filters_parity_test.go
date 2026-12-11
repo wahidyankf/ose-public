@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -15,8 +14,8 @@ import (
 func TestBenchFilterPanelStacksLikeTheOldFilterPanel(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
-	page := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
+	page := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 
 	start := strings.Index(page, `class="bench-filters"`)
 	if start < 0 {

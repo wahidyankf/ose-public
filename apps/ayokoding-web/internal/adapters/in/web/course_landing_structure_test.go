@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -18,8 +17,8 @@ import (
 func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, courseLandingDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
-	page := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
+	page := request(t, handler, "/en/learn/courses/go-basics").Body.String()
 
 	if strings.Contains(page, `data-course-lessons`) {
 		t.Fatalf("the course landing must not render a separate lesson list; the old landing lists its contents only in the body")

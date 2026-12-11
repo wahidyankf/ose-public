@@ -213,8 +213,8 @@ func TestActivePathContextRejectsUnsafeIdentifiers(t *testing.T) {
 	}
 }
 
-func manifestWith(phase, extra string) string {
-	return `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "phases": [` + phase + `]}` + extra
+func manifestWith(phase string) string {
+	return `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "phases": [` + phase + `]}`
 }
 
 func TestParseManifestRejectsInvalidFiles(t *testing.T) {
@@ -231,15 +231,15 @@ func TestParseManifestRejectsInvalidFiles(t *testing.T) {
 		"bad assumes":           `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "assumes": ["BAD"], "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
 		"bad goals":             `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "goals": ["a/b"], "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
 		"no phases":             `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "phases": []}`,
-		"bad phase id":          manifestWith(`{"id": "BAD", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}`, ""),
-		"phase without title":   manifestWith(`{"id": "p", "title": "", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}`, ""),
-		"bad phase kind":        manifestWith(`{"id": "p", "title": "P", "kind": "other", "courses": ["c"]}`, ""),
-		"outcome without can":   manifestWith(`{"id": "p", "title": "P", "kind": "core", "outcome": {}, "courses": ["c"]}`, ""),
-		"phase without courses": manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": []}`, ""),
-		"bad course string":     manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": ["BAD"]}`, ""),
-		"numeric course ref":    manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [42]}`, ""),
-		"course unknown field":  manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [{"id": "c", "bogus": 1}]}`, ""),
-		"framed bad id":         manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [{"id": "BAD"}]}`, ""),
+		"bad phase id":          manifestWith(`{"id": "BAD", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}`),
+		"phase without title":   manifestWith(`{"id": "p", "title": "", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}`),
+		"bad phase kind":        manifestWith(`{"id": "p", "title": "P", "kind": "other", "courses": ["c"]}`),
+		"outcome without can":   manifestWith(`{"id": "p", "title": "P", "kind": "core", "outcome": {}, "courses": ["c"]}`),
+		"phase without courses": manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": []}`),
+		"bad course string":     manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": ["BAD"]}`),
+		"numeric course ref":    manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [42]}`),
+		"course unknown field":  manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [{"id": "c", "bogus": 1}]}`),
+		"framed bad id":         manifestWith(`{"id": "p", "title": "P", "kind": "extension", "courses": [{"id": "BAD"}]}`),
 	}
 	for name, raw := range cases {
 		if _, err := coursepaths.ParseManifest([]byte(raw)); err == nil {

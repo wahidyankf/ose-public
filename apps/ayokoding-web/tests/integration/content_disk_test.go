@@ -16,7 +16,7 @@ func writeContentTree(t *testing.T, dir string, files map[string]string) {
 	t.Helper()
 	for name, body := range files {
 		full := filepath.Join(dir, filepath.FromSlash(name))
-		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(full), 0o750); err != nil {
 			t.Fatalf("mkdir fixture: %v", err)
 		}
 		if err := os.WriteFile(full, []byte(body), 0o600); err != nil {
@@ -73,7 +73,10 @@ func TestContentMissingDiskRootFails(t *testing.T) {
 // contentRealRoot resolves the checked-in content tree.
 func contentRealRoot(t *testing.T) string {
 	t.Helper()
-	_, file, _, _ := runtime.Caller(0)
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("runtime.Caller cannot locate this test file")
+	}
 	root := filepath.Join(filepath.Dir(file), "..", "..", "content")
 	if _, err := os.Stat(filepath.Join(root, "en", "learn", "courses")); err != nil {
 		t.Fatalf("real corpus unavailable: %v", err)

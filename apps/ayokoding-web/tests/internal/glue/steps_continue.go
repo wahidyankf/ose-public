@@ -115,7 +115,7 @@ func (w *World) StepReaderCompletedFirstPageOfEnglishOnlyCourse() error {
 		return err
 	}
 	w.progress = newProgressDouble()
-	keys, err := w.fetchKeys("/en/learn/courses/"+englishOnlyCourse, "data-course-progress")
+	keys, err := w.fetchKeys("/en/learn/courses/" + englishOnlyCourse)
 	if err != nil {
 		return err
 	}
@@ -139,11 +139,11 @@ func (w *World) StepContinueCardNamesEnglishOnlyCourse() error {
 	if err != nil {
 		return err
 	}
-	title, _, _, _, err := courseCatalogHook(body, englishOnlyCourse)
+	entry, err := courseCatalogHook(body, englishOnlyCourse)
 	if err != nil {
 		return err
 	}
-	if title == "" {
+	if entry.title == "" {
 		return fail("the Continue card entry for %s has no title", englishOnlyCourse)
 	}
 	return nil
@@ -156,7 +156,8 @@ func (w *World) StepContinueCardLinksEnglishOnlyNextPage() error {
 	if err != nil {
 		return err
 	}
-	_, landing, keys, hrefs, err := courseCatalogHook(body, englishOnlyCourse)
+	entry, err := courseCatalogHook(body, englishOnlyCourse)
+	landing, keys, hrefs := entry.landing, entry.keys, entry.hrefs
 	if err != nil {
 		return err
 	}
@@ -214,30 +215,34 @@ func nextUnfinishedHref(record progressRecord, course string, keys, hrefs []stri
 
 // courseCatalogHook reads one course's catalog entry from the Learn home: its title, its landing, its page keys, and the
 // link of each page in the same order.
-func courseCatalogHook(body, course string) (string, string, []string, []string, error) {
-	var title, landing string
-	var keys, hrefs []string
+// catalogEntry is one course's Continue catalog entry on the Learn home.
+type catalogEntry struct {
+	title, landing string
+	keys, hrefs    []string
+}
+
+func courseCatalogHook(body, course string) (catalogEntry, error) {
 	marker := `data-continue-course="` + course + `"`
 	title, okTitle := tagAttr(body, marker, "data-continue-title")
 	landing, okLanding := tagAttr(body, marker, "data-continue-href")
 	rawKeys, okKeys := tagAttr(body, marker, "data-continue-keys")
 	rawHrefs, okHrefs := tagAttr(body, marker, "data-continue-hrefs")
 	if !okTitle || !okLanding || !okKeys || !okHrefs || rawKeys == "" {
-		return "", "", nil, nil, fail("the Learn home has no Continue card entry for %s", course)
+		return catalogEntry{}, fail("the Learn home has no Continue card entry for %s", course)
 	}
-	keys = strings.Fields(rawKeys)
-	hrefs = strings.Fields(rawHrefs)
+	keys := strings.Fields(rawKeys)
+	hrefs := strings.Fields(rawHrefs)
 	if len(hrefs) != len(keys) {
-		return "", "", nil, nil, fail("the Continue card lists %d page keys and %d links for %s", len(keys), len(hrefs), course)
+		return catalogEntry{}, fail("the Continue card lists %d page keys and %d links for %s", len(keys), len(hrefs), course)
 	}
-	return title, landing, keys, hrefs, nil
+	return catalogEntry{title: title, landing: landing, keys: keys, hrefs: hrefs}, nil
 }
 
 // StepReaderCompletedFirstPageOfCourse stores the first page of the fixture course as completed and the course as the
 // last one visited.
 func (w *World) StepReaderCompletedFirstPageOfCourse() error {
 	w.progress = newProgressDouble()
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -270,7 +275,7 @@ func (w *World) StepReaderCompletedEveryCoreCourseOfPath() error {
 	}
 	courses := strings.Fields(core)
 	for _, course := range courses {
-		keys, err := w.fetchKeys("/en/learn/courses/"+course, "data-course-progress")
+		keys, err := w.fetchKeys("/en/learn/courses/" + course)
 		if err != nil {
 			return err
 		}
@@ -297,11 +302,11 @@ func (w *World) StepContinueCardNamesCourse() error {
 	if err != nil {
 		return err
 	}
-	title, _, _, _, err := courseCatalogHook(body, continueCourse)
+	entry, err := courseCatalogHook(body, continueCourse)
 	if err != nil {
 		return err
 	}
-	if title == "" {
+	if entry.title == "" {
 		return fail("the Continue card entry for %s has no title", continueCourse)
 	}
 	return nil
@@ -314,7 +319,8 @@ func (w *World) StepContinueCardLinksNextUnfinishedPage() error {
 	if err != nil {
 		return err
 	}
-	_, landing, keys, hrefs, err := courseCatalogHook(body, continueCourse)
+	entry, err := courseCatalogHook(body, continueCourse)
+	landing, keys, hrefs := entry.landing, entry.keys, entry.hrefs
 	if err != nil {
 		return err
 	}
@@ -390,7 +396,7 @@ func (w *World) StepContinueCardSaysCoreFinished() error {
 	}
 	record := w.progress.load()
 	for course := range strings.FieldsSeq(core) {
-		keys, err := w.fetchKeys("/en/learn/courses/"+course, "data-course-progress")
+		keys, err := w.fetchKeys("/en/learn/courses/" + course)
 		if err != nil {
 			return err
 		}
@@ -467,7 +473,7 @@ func (w *World) StepCourseStartNamesNextUnfinishedPage(expected string) error {
 	if label, ok := tagAttr(body, "data-course-start", "data-continue-label"); !ok || label != expected {
 		return fail("the start control continue label is %q, want %q", label, expected)
 	}
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -487,7 +493,7 @@ func (w *World) StepCourseStartLinksNextPage() error {
 	if err != nil {
 		return err
 	}
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}

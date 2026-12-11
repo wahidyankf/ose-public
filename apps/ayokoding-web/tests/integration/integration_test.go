@@ -21,7 +21,10 @@ import (
 
 func fixturePath(t *testing.T, name string) string {
 	t.Helper()
-	_, file, _, _ := runtime.Caller(0)
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("runtime.Caller cannot locate this test file")
+	}
 	return filepath.Join(filepath.Dir(file), "..", "fixtures", name)
 }
 
@@ -48,7 +51,8 @@ func TestLiveHomeServesLocale(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GET /%s: %v", locale, err)
 		}
-		body := readBody(t, response)
+		body := readAll(t, response)
+		closeBody(t, response)
 		if response.StatusCode != http.StatusOK {
 			t.Fatalf("/%s status = %d, want 200", locale, response.StatusCode)
 		}
@@ -118,7 +122,8 @@ func TestLiveLessonAndDraft(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GET lesson: %v", err)
 	}
-	body := readBody(t, response)
+	body := readAll(t, response)
+	closeBody(t, response)
 	if response.StatusCode != http.StatusOK || !strings.Contains(body, "Hello World") {
 		t.Fatalf("lesson = %d, want 200 with title", response.StatusCode)
 	}
@@ -126,7 +131,7 @@ func TestLiveLessonAndDraft(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GET draft: %v", err)
 	}
-	_ = readBody(t, draft)
+	closeBody(t, draft)
 	if draft.StatusCode != http.StatusNotFound {
 		t.Fatalf("draft status = %d, want 404", draft.StatusCode)
 	}
@@ -148,8 +153,8 @@ func TestFixtureVectorsDecode(t *testing.T) {
 		Count int  `json:"count"`
 		Empty bool `json:"empty"`
 	}
-	if err := json.Unmarshal(benchRaw, &benchVectors); err != nil {
-		t.Fatalf("decode benchmark fixture: %v", err)
+	if decodeErr := json.Unmarshal(benchRaw, &benchVectors); decodeErr != nil {
+		t.Fatalf("decode benchmark fixture: %v", decodeErr)
 	}
 	benchVector, ok := benchVectors["harness=command-code-pro&tier=planning"]
 	if !ok || len(benchVector.Models) != 5 || benchVector.Count != 5 || benchVector.Empty {

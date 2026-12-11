@@ -15,7 +15,7 @@ func letterWord(n int) string {
 	word := ""
 	var wordSb14 strings.Builder
 	for _, digit := range strconv.Itoa(n) {
-		wordSb14.WriteString(string(rune('a' + digit - '0')))
+		wordSb14.WriteRune('a' + digit - '0')
 	}
 	word += wordSb14.String()
 	return "word" + word

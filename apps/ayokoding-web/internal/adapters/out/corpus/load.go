@@ -90,8 +90,8 @@ func (l *loader) loadLocale(locale string) error {
 			if !entry.IsDir() {
 				continue
 			}
-			if err := l.loadCourse(learnDir, locale, entry.Name()); err != nil {
-				return err
+			if courseErr := l.loadCourse(learnDir, locale, entry.Name()); courseErr != nil {
+				return courseErr
 			}
 		}
 	} else if !errors.Is(err, fs.ErrNotExist) {

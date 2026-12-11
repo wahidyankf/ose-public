@@ -144,5 +144,5 @@ func (s *Server) redirect(writer http.ResponseWriter, request *http.Request, des
 		class = cacheRedirect
 	}
 	s.setPolicy(writer, class)
-	http.Redirect(writer, request, destination, status)
+	http.Redirect(writer, request, destination, status) //nolint:gosec // destination is a path from the redirect table; only the request's own query is appended
 }

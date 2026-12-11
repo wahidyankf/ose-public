@@ -62,7 +62,8 @@ type pixelDiffIntegration struct {
 	tallRun  pixelRunResult
 }
 
-func registerPixelDiffSteps(ctx *godog.ScenarioContext, t *testing.T) {
+func registerPixelDiffSteps(t *testing.T, ctx *godog.ScenarioContext) {
+	t.Helper()
 	w := &pixelDiffIntegration{t: t, dir: t.TempDir()}
 	ctx.Given(`^a pair of screenshots in which one block differs$`, w.aPairWithOneBlockDiffering)
 	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, w.aPairDifferingByNoise)
@@ -77,7 +78,11 @@ func registerPixelDiffSteps(ctx *godog.ScenarioContext, t *testing.T) {
 }
 
 // writePage encodes a width by height page, with each pixel set by paint, as a PNG file in the scenario directory.
-func (w *pixelDiffIntegration) writePage(name string, width, height int, paint func(x, y int) color.RGBA) error {
+// pixelPageWidth is the width of every page the scenarios write.
+const pixelPageWidth = 40
+
+func (w *pixelDiffIntegration) writePage(name string, height int, paint func(x, y int) color.RGBA) error {
+	width := pixelPageWidth
 	img := image.NewRGBA(image.Rect(0, 0, width, height))
 	for y := range height {
 		for x := range width {
@@ -92,10 +97,10 @@ func (w *pixelDiffIntegration) writePage(name string, width, height int, paint f
 }
 
 func (w *pixelDiffIntegration) aPairWithOneBlockDiffering() error {
-	if err := w.writePage("block-a.png", 40, 30, func(int, int) color.RGBA { return pixelWhite }); err != nil {
+	if err := w.writePage("block-a.png", 30, func(int, int) color.RGBA { return pixelWhite }); err != nil {
 		return err
 	}
-	return w.writePage("block-b.png", 40, 30, func(x, y int) color.RGBA {
+	return w.writePage("block-b.png", 30, func(x, y int) color.RGBA {
 		b := pixelBlockBox
 		if b.X <= x && x < b.X+b.Width && b.Y <= y && y < b.Y+b.Height {
 			return pixelBlack
@@ -109,11 +114,11 @@ func (w *pixelDiffIntegration) aPairDifferingByNoise(maxDiff string) error {
 	if err != nil {
 		return err
 	}
-	if err := w.writePage("noise-a.png", 40, 30, func(int, int) color.RGBA { return pixelWhite }); err != nil {
+	if err := w.writePage("noise-a.png", 30, func(int, int) color.RGBA { return pixelWhite }); err != nil {
 		return err
 	}
-	noisy := uint8(255 - n)
-	return w.writePage("noise-b.png", 40, 30, func(x, y int) color.RGBA {
+	noisy := uint8(255 - n) //nolint:gosec // n is a channel difference between 0 and 255
+	return w.writePage("noise-b.png", 30, func(x, y int) color.RGBA {
 		if (x+y)%2 == 0 {
 			return color.RGBA{noisy, noisy, noisy, 255}
 		}
@@ -128,10 +133,10 @@ func (w *pixelDiffIntegration) comparesBothPairs(tolerance string) error {
 }
 
 func (w *pixelDiffIntegration) aPairWhereTheSecondIsTaller() error {
-	if err := w.writePage("tall-a.png", 40, pixelSharedRows, func(int, int) color.RGBA { return pixelWhite }); err != nil {
+	if err := w.writePage("tall-a.png", pixelSharedRows, func(int, int) color.RGBA { return pixelWhite }); err != nil {
 		return err
 	}
-	return w.writePage("tall-b.png", 40, pixelSharedRows+pixelExtraRows, func(_, y int) color.RGBA {
+	return w.writePage("tall-b.png", pixelSharedRows+pixelExtraRows, func(_, y int) color.RGBA {
 		if y >= pixelSharedRows {
 			return pixelBlack
 		}

@@ -13,7 +13,7 @@ import (
 func TestShellScriptIsLoadedDeferredAndServed(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
+	body := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 	if !strings.Contains(body, `<script src="/assets/js/shell.js`) {
 		t.Fatal("layout does not load shell.js")
 	}
@@ -21,7 +21,7 @@ func TestShellScriptIsLoadedDeferredAndServed(t *testing.T) {
 	if !strings.Contains(tag, " defer") {
 		t.Fatalf("shell.js tag %q is not deferred", tag)
 	}
-	script := request(t, handler, http.MethodGet, "/assets/js/shell.js")
+	script := request(t, handler, "/assets/js/shell.js")
 	if script.Code != http.StatusOK {
 		t.Fatalf("GET /assets/js/shell.js = %d, want 200", script.Code)
 	}
@@ -35,7 +35,7 @@ func TestShellScriptIsLoadedDeferredAndServed(t *testing.T) {
 func TestThemeScriptBlocksBeforeTheStylesheet(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	body := request(t, handler, "/en").Body.String()
 	theme := strings.Index(body, "localStorage")
 	sheet := strings.Index(body, "/assets/css/site.css")
 	if theme < 0 || sheet < 0 {
@@ -63,7 +63,7 @@ func TestPhoneSheetIsALabelledModalDialog(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Navigation menu", "id": "Menu navigasi"} {
-		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
+		body := request(t, handler, "/"+locale).Body.String()
 		tag := openingTag(t, body, `id="mobile-nav"`)
 		for _, want := range []string{`role="dialog"`, `aria-modal="true"`, `aria-label="` + name + `"`} {
 			if !strings.Contains(tag, want) {
@@ -79,7 +79,7 @@ func TestSearchOpenerHasAnAccessibleName(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Search...", "id": "Cari..."} {
-		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
+		body := request(t, handler, "/"+locale).Body.String()
 		tag := openingTag(t, body, "data-search-opener")
 		if !strings.Contains(tag, `aria-label="`+name+`"`) {
 			t.Fatalf("%s: search opener tag %q lacks aria-label %q", locale, tag, name)
@@ -94,7 +94,7 @@ func TestLanguageControlNamesAreTheOldEnglishNameInBothLocales(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Switch language", "id": "Switch language"} {
-		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
+		body := request(t, handler, "/"+locale).Body.String()
 		if !strings.Contains(openingTag(t, body, "data-locale-trigger"), `aria-label="`+name+`"`) {
 			t.Fatalf("%s: language trigger is not named %q", locale, name)
 		}
@@ -109,7 +109,7 @@ func TestLanguageControlNamesAreTheOldEnglishNameInBothLocales(t *testing.T) {
 func TestSkipLinkTargetsTheContentColumnOnSidebarPages(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
+	body := request(t, handler, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
 	for _, want := range []string{`href="#main"`, `<main id="main" tabindex="-1"`, `<div class="content-column" id="content" tabindex="-1">`} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("lesson page lacks %s", want)

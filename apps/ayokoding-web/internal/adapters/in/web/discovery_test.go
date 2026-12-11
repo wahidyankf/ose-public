@@ -14,7 +14,7 @@ import (
 func TestSitemapListsOnlyPublished(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/sitemap.xml")
+	recorder := request(t, handler, "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("sitemap status = %d, want 200", recorder.Code)
 	}
@@ -40,7 +40,7 @@ func TestSitemapListsOnlyPublished(t *testing.T) {
 func TestFeedExposesEligibleEntries(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/feed.xml")
+	recorder := request(t, handler, "/feed.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("feed status = %d, want 200", recorder.Code)
 	}
@@ -63,12 +63,12 @@ func TestFeedExposesEligibleEntries(t *testing.T) {
 func TestDraftPathIndexPagesAreNotListed(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, draftPathDeps()).Handler()
-	sitemap := request(t, handler, http.MethodGet, "/sitemap.xml")
+	sitemap := request(t, handler, "/sitemap.xml")
 	if sitemap.Code != http.StatusOK || !strings.Contains(sitemap.Body.String(), "/en/learn/paths/skills/ramp-go") {
 		t.Fatalf("sitemap must answer 200 and list the published skills path (status %d)", sitemap.Code)
 	}
 	for _, document := range []string{"/sitemap.xml", "/feed.xml"} {
-		body := request(t, handler, http.MethodGet, document).Body.String()
+		body := request(t, handler, document).Body.String()
 		for _, draft := range []string{"e2e-fixture-alpha", "e2e-fixture-beta"} {
 			if strings.Contains(body, draft) {
 				t.Fatalf("%s lists the draft %s", document, draft)
@@ -85,7 +85,7 @@ func TestDiscoveryUnavailableCatalogIsGeneric(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
 	for _, target := range []string{"/sitemap.xml", "/feed.xml"} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusInternalServerError {
 			t.Fatalf("GET %s status = %d, want 500 for unavailable catalog", target, recorder.Code)
 		}
@@ -114,7 +114,7 @@ func TestContentUnavailableCatalogIsGeneric(t *testing.T) {
 		"/en/search?q=hello",
 		"/htmx/search?q=hello",
 	} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusInternalServerError {
 			t.Fatalf("GET %s status = %d, want 500 for unavailable catalog", target, recorder.Code)
 		}
@@ -127,7 +127,7 @@ func TestContentUnavailableCatalogIsGeneric(t *testing.T) {
 func TestRobotsContractAndUnknownText(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/robots.txt")
+	recorder := request(t, handler, "/robots.txt")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("robots status = %d, want 200", recorder.Code)
 	}
@@ -139,7 +139,7 @@ func TestRobotsContractAndUnknownText(t *testing.T) {
 			t.Fatalf("robots misses %q", marker)
 		}
 	}
-	unknown := request(t, handler, http.MethodGet, "/other.txt")
+	unknown := request(t, handler, "/other.txt")
 	if unknown.Code != http.StatusNotFound {
 		t.Fatalf("unknown text path status = %d, want 404", unknown.Code)
 	}

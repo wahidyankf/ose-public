@@ -19,7 +19,7 @@ func TestLandingPathCardHeadingAndHueBar(t *testing.T) {
 	}
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), []coursepaths.LearningPath{backend, ai})).Handler()
 
-	recorder := request(t, handler, http.MethodGet, "/en")
+	recorder := request(t, handler, "/en")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("en landing status = %d, want 200", recorder.Code)
 	}

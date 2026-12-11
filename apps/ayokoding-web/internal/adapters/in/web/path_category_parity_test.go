@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -28,7 +27,7 @@ func TestPopulatedPathCategoryHasNoSeparateLearningNavigation(t *testing.T) {
 func TestPathCardTextKeepsTheOldLineHeights(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	cases := []struct {
 		selector string
@@ -69,7 +68,7 @@ func TestPathCardMeterSitsInsideTheProgressLine(t *testing.T) {
 func TestPathCategoryGroupHeadingAndStraplineKeepTheOldSpacing(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	heading := cssBlock(t, css, ".paths-category .arc-group > h2")
 	for _, want := range []string{"margin: 2rem 0 1rem;", "font-size: 1.5rem;", "line-height: 2rem;"} {
@@ -89,7 +88,7 @@ func TestPathCategoryGroupHeadingAndStraplineKeepTheOldSpacing(t *testing.T) {
 func TestPathCardProgressWrapsLikeTheOldRow(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	progress := cssBlock(t, css, ".path-card-progress")
 	for _, want := range []string{"display: flex;", "flex-wrap: wrap;", "column-gap: 0.5rem;", "row-gap: 0.25rem;", "min-height: 1.25rem;"} {
@@ -128,7 +127,7 @@ func TestPathCategoryShowsItsOwnDescriptionUnderTheHeading(t *testing.T) {
 func TestPathCardStatusKeepsTheOldIconWidth(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	status := cssBlock(t, css, ".path-card-progress [data-path-status]")
 	for _, want := range []string{"display: inline-flex;", "align-items: center;", "gap: 0.25rem;"} {
@@ -151,7 +150,7 @@ func TestPathCardStatusKeepsTheOldIconWidth(t *testing.T) {
 func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	nav := cssBlock(t, css, "  [data-sidebar-nav] nav")
 	if !strings.Contains(nav, "overflow-y: visible;") {

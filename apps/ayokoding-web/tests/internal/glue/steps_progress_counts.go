@@ -59,7 +59,8 @@ func completedOf(record progressRecord, course string, keys []string) int {
 }
 
 // fetchKeys loads one page and returns the keys its course-progress hook lists.
-func (w *World) fetchKeys(target, marker string) ([]string, error) {
+func (w *World) fetchKeys(target string) ([]string, error) {
+	const marker = "data-course-progress"
 	if err := w.get(target); err != nil {
 		return nil, err
 	}
@@ -76,7 +77,7 @@ func (w *World) fetchKeys(target, marker string) ([]string, error) {
 // StepReaderCompletedEveryPageOfCourse stores every page the course landing lists as completed.
 func (w *World) StepReaderCompletedEveryPageOfCourse() error {
 	w.progress = newProgressDouble()
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -94,7 +95,7 @@ func (w *World) StepReaderAlsoCompletedPageOutsideSequence() error {
 
 // StepCourseLandingReadsCourseTotalAsPagesDone checks every listed page is completed and the landing's total is the list.
 func (w *World) StepCourseLandingReadsCourseTotalAsPagesDone() error {
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -112,11 +113,11 @@ func (w *World) StepReaderOpensLessonOfCourse() error {
 // StepLessonCountMatchesStoredRecord checks the lesson context bar and the course landing list one page-key set, and that
 // the completed count of that set never passes its total.
 func (w *World) StepLessonCountMatchesStoredRecord() error {
-	lessonKeys, err := w.fetchKeys(progressLessonPath, "data-course-progress")
+	lessonKeys, err := w.fetchKeys(progressLessonPath)
 	if err != nil {
 		return err
 	}
-	courseKeys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	courseKeys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -174,7 +175,7 @@ func (w *World) StepReaderCompletedTwoLearningPagesOfCourse() error {
 
 // StepCourseHeaderCountsTwoPagesDone checks the landing lists its pages and the stored record holds exactly two of them.
 func (w *World) StepCourseHeaderCountsTwoPagesDone() error {
-	keys, err := w.fetchKeys(progressCoursePath, "data-course-progress")
+	keys, err := w.fetchKeys(progressCoursePath)
 	if err != nil {
 		return err
 	}
@@ -187,7 +188,7 @@ func (w *World) StepCourseHeaderCountsTwoPagesDone() error {
 // StepEachCompletedContentsLinkCarriesOneMark checks the contents hooks give every listed page exactly one route, so the
 // browser marks each completed link once.
 func (w *World) StepEachCompletedContentsLinkCarriesOneMark() error {
-	if _, err := w.fetchKeys(progressCoursePath, "data-course-progress"); err != nil {
+	if _, err := w.fetchKeys(progressCoursePath); err != nil {
 		return err
 	}
 	return requireMarkup(w, "contents marks", `data-lesson-paths="`)

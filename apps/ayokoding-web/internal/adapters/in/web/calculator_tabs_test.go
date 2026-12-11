@@ -14,7 +14,7 @@ import (
 func TestCalculatorTabLinksKeepTheSharedInputs(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural")
+	page := request(t, handler, "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural")
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
@@ -29,8 +29,8 @@ func TestCalculatorTabLinksKeepTheSharedInputs(t *testing.T) {
 			t.Fatalf("calculator page must render the tab link %s", link)
 		}
 	}
-	nav := body[strings.Index(body, `<nav class="calc-tabs"`):]
-	nav = nav[:strings.Index(nav, "</nav>")]
+	nav := startingAt(body, `<nav class="calc-tabs"`)
+	nav = upTo(nav, "</nav>")
 	if strings.Contains(nav, `href="?tab=`) {
 		t.Fatal("the tab navigation must not hold bare ?tab= queries that drop the shared inputs")
 	}
@@ -50,7 +50,7 @@ func TestCalculatorWideTablesAreFocusableLabelledRegions(t *testing.T) {
 		{"tab=savings&gross=5000", "Savings table"},
 		{"tab=min-role&target=3000", "Minimum role table"},
 	} {
-		body := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?"+route.query).Body.String()
+		body := request(t, handler, "/en/tools/cost-of-living-calculator?"+route.query).Body.String()
 		if !strings.Contains(body, `class="calc-cost-desktop"`) {
 			t.Fatalf("%s: page has no wide-table scroll region", route.query)
 		}
@@ -60,7 +60,7 @@ func TestCalculatorWideTablesAreFocusableLabelledRegions(t *testing.T) {
 			}
 		}
 	}
-	idBody := request(t, handler, http.MethodGet, "/id/tools/cost-of-living-calculator?tab=savings&gross=5000").Body.String()
+	idBody := request(t, handler, "/id/tools/cost-of-living-calculator?tab=savings&gross=5000").Body.String()
 	if !strings.Contains(idBody, `aria-label="Tabel tabungan"`) {
 		t.Fatal("id: savings scroll region lacks its Indonesian label")
 	}
@@ -70,7 +70,7 @@ func TestCalculatorDrillLinksKeepTheSharedInputs(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	const shared = "adults=2&amp;schoolkids=1&amp;schooltype=private&amp;area=rural"
-	table := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=asean&adults=2&schoolkids=1&schooltype=private&area=rural")
+	table := request(t, handler, "/en/tools/cost-of-living-calculator?region=asean&adults=2&schoolkids=1&schooltype=private&area=rural")
 	if table.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", table.Code)
 	}
@@ -88,7 +88,7 @@ func TestCalculatorDrillLinksKeepTheSharedInputs(t *testing.T) {
 			t.Fatalf("the drill links must not hold the bare query %s", bare)
 		}
 	}
-	detail := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=asean&country=id&city=jakarta&adults=2&schoolkids=1&schooltype=private&area=rural")
+	detail := request(t, handler, "/en/tools/cost-of-living-calculator?region=asean&country=id&city=jakarta&adults=2&schoolkids=1&schooltype=private&area=rural")
 	if detail.Code != http.StatusOK {
 		t.Fatalf("city detail status = %d, want 200", detail.Code)
 	}

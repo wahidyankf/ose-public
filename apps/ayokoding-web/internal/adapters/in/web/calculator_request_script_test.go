@@ -13,11 +13,11 @@ import (
 func TestCalculatorRequestScriptIsLoadedAndServed(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator").Body.String()
+	body := request(t, handler, "/en/tools/cost-of-living-calculator").Body.String()
 	if !strings.Contains(body, "/assets/js/calculator-request.js") {
 		t.Fatal("layout does not load calculator-request.js")
 	}
-	script := request(t, handler, http.MethodGet, "/assets/js/calculator-request.js")
+	script := request(t, handler, "/assets/js/calculator-request.js")
 	if script.Code != http.StatusOK {
 		t.Fatalf("GET /assets/js/calculator-request.js = %d, want 200", script.Code)
 	}

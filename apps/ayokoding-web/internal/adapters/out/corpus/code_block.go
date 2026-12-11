@@ -140,7 +140,7 @@ func tokenSpans(lexer chroma.Lexer, text string) (string, error) {
 func blockText(source []byte, block *ast.FencedCodeBlock) string {
 	var text bytes.Buffer
 	lines := block.Lines()
-	for index := 0; index < lines.Len(); index++ {
+	for index := range lines.Len() {
 		segment := lines.At(index)
 		text.Write(segment.Value(source))
 	}
@@ -150,7 +150,7 @@ func blockText(source []byte, block *ast.FencedCodeBlock) string {
 // writeCodeLines writes the block's source lines, HTML-escaped and byte-for-byte.
 func writeCodeLines(writer util.BufWriter, source []byte, block *ast.FencedCodeBlock) {
 	lines := block.Lines()
-	for index := 0; index < lines.Len(); index++ {
+	for index := range lines.Len() {
 		segment := lines.At(index)
 		_, _ = writer.Write(util.EscapeHTML(segment.Value(source)))
 	}

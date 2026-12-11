@@ -75,7 +75,7 @@ func TestRunPixelDiffExitsTwoForAUsageError(t *testing.T) {
 
 func TestRunPixelDiffHelpExitsZero(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(pixelFiles(t), nil)
+	host := newFakeRig(pixelFiles(t), nil).host
 	if code := Run([]string{"pixel-diff", "-h"}, host); code != 0 {
 		t.Fatalf("exit %d for -h, want 0", code)
 	}
@@ -109,7 +109,7 @@ func TestRunPixelDiffExitsOneForAnImageThatIsNotPNG(t *testing.T) {
 
 func TestRunPixelDiffExitsOneWhenTheReportCannotBeWritten(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(pixelFiles(t), nil)
+	host := newFakeRig(pixelFiles(t), nil).host
 	host.Stdout = failingWriter{}
 	if code := Run([]string{"pixel-diff", "before.png", "after.png"}, host); code != 1 {
 		t.Fatalf("exit %d, want 1 when stdout refuses the report", code)
@@ -118,7 +118,7 @@ func TestRunPixelDiffExitsOneWhenTheReportCannotBeWritten(t *testing.T) {
 
 func TestRunPixelDiffExitsOneOutsideARepository(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(pixelFiles(t), nil)
+	host := newFakeRig(pixelFiles(t), nil).host
 	host.Sub = func(string) fs.FS { return fstest.MapFS{} }
 	if code := Run([]string{"pixel-diff", "before.png", "after.png"}, host); code != 1 {
 		t.Fatalf("exit %d, want 1 with no repository root", code)

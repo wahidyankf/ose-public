@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -15,7 +14,7 @@ import (
 func TestBrowseCardsTakeTheOldCardHeights(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	card := cssBlock(t, css, ".entry-cards .card")
 	if !strings.Contains(card, "gap: 0.375rem;") {

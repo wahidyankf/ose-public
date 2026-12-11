@@ -165,7 +165,7 @@ func (w *World) resolve() error {
 	if err != nil {
 		w.startErr = err
 		w.listenerStarted = false
-		return nil
+		return nil //nolint:nilerr // the start error is recorded for the scenario's Then step to assert
 	}
 	// The seed reads the source-root and draft variables through the scenario
 	// sources, so it serves the configured fixture.
@@ -173,7 +173,7 @@ func (w *World) resolve() error {
 	if err != nil {
 		w.startErr = err
 		w.listenerStarted = false
-		return nil
+		return nil //nolint:nilerr // the start error is recorded for the scenario's Then step to assert
 	}
 	w.cfg = cfg
 	w.resolvedPort = cfg.Port
@@ -189,7 +189,7 @@ func (w *World) launch() error {
 		return err
 	}
 	if w.startErr != nil {
-		return nil
+		return nil //nolint:nilerr // the start error is recorded for the scenario's Then step to assert
 	}
 	if w.adapter == "unit" {
 		return nil

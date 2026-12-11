@@ -23,7 +23,7 @@ func TestLandingPathBadgeCarriesTierHue(t *testing.T) {
 	}
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), []coursepaths.LearningPath{backend, ai})).Handler()
 
-	recorder := request(t, handler, http.MethodGet, "/en")
+	recorder := request(t, handler, "/en")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("en landing status = %d, want 200", recorder.Code)
 	}
@@ -41,7 +41,7 @@ func TestLandingPathBadgeCarriesTierHue(t *testing.T) {
 func TestBenchmarkResetIsDisabledUntilAFilterIsSet(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	bare := request(t, handler, http.MethodGet, "/htmx/benchmark?locale=en")
+	bare := request(t, handler, "/htmx/benchmark?locale=en")
 	if bare.Code != http.StatusOK {
 		t.Fatalf("bare benchmark fragment status = %d, want 200", bare.Code)
 	}
@@ -49,7 +49,7 @@ func TestBenchmarkResetIsDisabledUntilAFilterIsSet(t *testing.T) {
 	if !disabled.MatchString(bare.Body.String()) {
 		t.Fatal("the reset control must be a disabled span while no filter is set")
 	}
-	filtered := request(t, handler, http.MethodGet, "/htmx/benchmark?locale=en&tier=ultra")
+	filtered := request(t, handler, "/htmx/benchmark?locale=en&tier=ultra")
 	live := regexp.MustCompile(`<a\s+class="bench-reset"\s+href="/en/tools/ai-benchmark"\s+data-filter-reset`)
 	if !live.MatchString(filtered.Body.String()) {
 		t.Fatal("the reset control must be a live link once a filter is set")
@@ -61,7 +61,7 @@ func TestBenchmarkResetIsDisabledUntilAFilterIsSet(t *testing.T) {
 func TestBenchmarkTierHeadingsAndLimitedChipsCarryTheOldMarkup(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark")
+	recorder := request(t, handler, "/en/tools/ai-benchmark")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("benchmark status = %d, want 200", recorder.Code)
 	}

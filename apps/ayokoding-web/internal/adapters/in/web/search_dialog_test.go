@@ -34,7 +34,7 @@ func TestSearchDialogAnnouncesResultsPolitely(t *testing.T) {
 		},
 	}
 	for path, markers := range cases {
-		body := request(t, handler, http.MethodGet, path).Body.String()
+		body := request(t, handler, path).Body.String()
 		for _, marker := range markers {
 			if !strings.Contains(body, marker) {
 				t.Fatalf("%s search dialog misses %q", path, marker)
@@ -48,7 +48,7 @@ func TestSearchDialogAnnouncesResultsPolitely(t *testing.T) {
 func TestSearchDialogScriptIsServedFromItsOwnAsset(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	body := request(t, handler, "/en").Body.String()
 	if !strings.Contains(body, "/assets/js/search-dialog.js") {
 		t.Fatal("layout does not reference search-dialog.js")
 	}
@@ -58,7 +58,7 @@ func TestSearchDialogScriptIsServedFromItsOwnAsset(t *testing.T) {
 	if !strings.Contains(body, `id="mobile-nav"`) {
 		t.Fatal("layout lost the mobile navigation sheet the inline script still drives")
 	}
-	script := request(t, handler, http.MethodGet, "/assets/js/search-dialog.js")
+	script := request(t, handler, "/assets/js/search-dialog.js")
 	if script.Code != http.StatusOK {
 		t.Fatalf("GET /assets/js/search-dialog.js = %d, want 200", script.Code)
 	}

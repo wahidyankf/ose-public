@@ -15,7 +15,7 @@ import (
 func TestCalculatorGeographyControlsSendOwnTrigger(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
+	recorder := request(t, handler, "/en/tools/cost-of-living-calculator")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", recorder.Code)
 	}

@@ -1,6 +1,7 @@
 package search
 
 import (
+	"slices"
 	"strings"
 )
 
@@ -76,7 +77,7 @@ func (x *Index) Search(query, locale string, limit int) []Entry {
 		case matchNone:
 		}
 	}
-	merged := append(titles, bodies...)
+	merged := slices.Concat(titles, bodies)
 	if len(merged) > limit {
 		merged = merged[:limit]
 	}

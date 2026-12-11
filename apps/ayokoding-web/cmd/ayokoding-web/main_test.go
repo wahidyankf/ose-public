@@ -5,7 +5,7 @@ import (
 	"context"
 	"errors"
 	"io/fs"
-	"net"
+	"net" //nolint:depguard // listener and address types for the fakes; this test opens no socket
 	"net/http"
 	"os"
 	"path/filepath"

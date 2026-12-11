@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -17,7 +16,7 @@ import (
 func TestBenchTableWrapsItsNameHarnessAndScoreCellsLikeTheOldTable(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	model := cssBlock(t, css, ".bench-table-section th.bench-model")
 	if !strings.Contains(model, "white-space: normal;") || !strings.Contains(model, "min-width: 9rem;") {
@@ -37,7 +36,7 @@ func TestBenchTableWrapsItsNameHarnessAndScoreCellsLikeTheOldTable(t *testing.T)
 		t.Fatalf("model note must wrap at the old 12 rem mobile measure; rule: %s", note)
 	}
 
-	page := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
+	page := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 	for _, class := range []string{`class="bench-model"`, `class="bench-harnesses"`, `class="bench-score-link"`} {
 		if !strings.Contains(page, class) {
 			t.Fatalf("benchmark table must carry %s on its cells", class)
@@ -52,7 +51,7 @@ func TestBenchTableWrapsItsNameHarnessAndScoreCellsLikeTheOldTable(t *testing.T)
 func TestBenchTableCellsAreBorderBoxLikeTheOldTable(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	cells := cssBlock(t, css, ".bench-table-section th,\n.bench-table-section td")
 	if !strings.Contains(cells, "box-sizing: border-box;") {
@@ -67,7 +66,7 @@ func TestBenchTableCellsAreBorderBoxLikeTheOldTable(t *testing.T) {
 func TestBenchTableMutedTextIsTextXsLikeTheOldTable(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	muted := cssBlock(t, css, ".bench-table-section .bench-muted")
 	if !strings.Contains(muted, "font-size: 0.75rem;") || !strings.Contains(muted, "line-height: 1rem;") {
@@ -83,7 +82,7 @@ func TestBenchTableMutedTextIsTextXsLikeTheOldTable(t *testing.T) {
 func TestBenchSpacingAndSizesMatchTheOldPage(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	checks := []struct{ selector, declaration string }{
 		{"[data-tool-results] > * + *", "margin-top: 1.5rem;"},
@@ -116,7 +115,7 @@ func TestBenchSpacingAndSizesMatchTheOldPage(t *testing.T) {
 func TestBenchFinderAndFilterPanelMatchTheOldPanels(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	checks := []struct{ selector, declaration string }{
 		{".bench-finder", "border: 1px solid var(--ayk-border);"},
@@ -161,7 +160,7 @@ func TestBenchFinderAndFilterPanelMatchTheOldPanels(t *testing.T) {
 func TestBenchDisclosuresAndPageGapsMatchTheOldPage(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	checks := []struct{ selector, declaration string }{
 		{".bench-disclosure > summary h2", "font-size: 1.25rem;"},
@@ -178,7 +177,7 @@ func TestBenchDisclosuresAndPageGapsMatchTheOldPage(t *testing.T) {
 		}
 	}
 
-	page := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
+	page := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 	if !strings.Contains(page, "<p data-codec-note hidden>") {
 		t.Error("the codec note must stay out of the visible page, as the old page has no such line")
 	}
@@ -190,8 +189,8 @@ func TestBenchDisclosuresAndPageGapsMatchTheOldPage(t *testing.T) {
 func TestBenchPriceSourcesKeepTheOldTapTargetRows(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
-	page := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
+	page := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 
 	if !strings.Contains(page, `<ul class="bench-price-sources">`) {
 		t.Fatal("the price sources list must carry the bench-price-sources class")

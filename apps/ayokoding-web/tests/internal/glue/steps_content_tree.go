@@ -143,7 +143,7 @@ func readTreeSource(fsys fs.FS, name string) (treeSource, bool, error) {
 	front, _ := content.SplitFrontmatter(string(raw))
 	meta, err := corpus.ParseFrontmatter(front)
 	if err != nil {
-		return treeSource{}, false, nil
+		return treeSource{}, false, nil //nolint:nilerr // a source whose front matter does not parse is not a tree source
 	}
 	if draft, _ := meta["draft"].(bool); draft { //nolint:errcheck // a missing or non-boolean draft flag reads as published
 		return treeSource{}, false, nil

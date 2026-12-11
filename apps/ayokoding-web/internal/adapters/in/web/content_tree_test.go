@@ -71,7 +71,7 @@ func TestGenericRouteServesEveryKindAtItsCanonicalPath(t *testing.T) {
 		{"/en/rants/2023/post", "en", "Body of A Post."},
 		{"/id/belajar/ikhtisar", "id", "Body of Ikhtisar."},
 	} {
-		recorder := request(t, handler, http.MethodGet, tc.target)
+		recorder := request(t, handler, tc.target)
 		if recorder.Code != http.StatusOK {
 			t.Errorf("GET %s status = %d, want 200", tc.target, recorder.Code)
 			continue
@@ -90,7 +90,7 @@ func TestGenericRouteServesEveryKindAtItsCanonicalPath(t *testing.T) {
 func TestSectionPageListsItsChildrenByWeightThenTitle(t *testing.T) {
 	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
-	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning")
+	recorder := request(t, handler, "/en/learn/courses/go-basics/learning")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET section status = %d, want 200", recorder.Code)
 	}
@@ -118,10 +118,10 @@ func TestSectionPageListsItsChildrenByWeightThenTitle(t *testing.T) {
 func TestNestedLessonAnswersOnlyAtItsFullPath(t *testing.T) {
 	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
-	if recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/project"); recorder.Code != http.StatusNotFound {
+	if recorder := request(t, handler, "/en/learn/courses/go-basics/learning/project"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("collapsed nested lesson status = %d, want 404", recorder.Code)
 	}
-	if recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/capstone/project"); recorder.Code != http.StatusOK {
+	if recorder := request(t, handler, "/en/learn/courses/go-basics/learning/capstone/project"); recorder.Code != http.StatusOK {
 		t.Fatalf("full nested lesson status = %d, want 200", recorder.Code)
 	}
 }
@@ -141,7 +141,7 @@ func TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot(t *testing.T) {
 		"/en/learn/courses/go-basics/learning/a%00b",
 		"/fr%2Fabout-ayokoding",
 	} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusNotFound {
 			t.Errorf("GET %s status = %d, want 404", target, recorder.Code)
 		}
@@ -158,14 +158,14 @@ func TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot(t *testing.T) {
 func TestSpecificRouteWinsOverTheGenericRoute(t *testing.T) {
 	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
-	recorder := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark")
+	recorder := request(t, handler, "/en/tools/ai-benchmark")
 	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `data-tool="benchmark"`) {
 		t.Fatalf("specific tool route status = %d, want the tool page", recorder.Code)
 	}
 	if strings.Contains(recorder.Body.String(), "Staged Content") {
 		t.Fatal("the content page answered at the address of a specific route")
 	}
-	guide := request(t, handler, http.MethodGet, "/en/tools/guide")
+	guide := request(t, handler, "/en/tools/guide")
 	if guide.Code != http.StatusOK || !strings.Contains(guide.Body.String(), "Body of Tools Guide.") {
 		t.Fatalf("GET /en/tools/guide status = %d, want the generic route to serve the page", guide.Code)
 	}
@@ -176,7 +176,7 @@ func TestSpecificRouteWinsOverTheGenericRoute(t *testing.T) {
 func TestGenericPageRendersNoProgressControl(t *testing.T) {
 	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
-	recorder := request(t, handler, http.MethodGet, "/en/tools/guide")
+	recorder := request(t, handler, "/en/tools/guide")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET /en/tools/guide status = %d, want 200", recorder.Code)
 	}
@@ -191,7 +191,7 @@ func TestGenericPageRendersNoProgressControl(t *testing.T) {
 func TestNestedLessonRendersItsCourseAndSlugInProgressKeys(t *testing.T) {
 	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
-	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/capstone/project")
+	recorder := request(t, handler, "/en/learn/courses/go-basics/learning/capstone/project")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET nested lesson status = %d, want 200", recorder.Code)
 	}

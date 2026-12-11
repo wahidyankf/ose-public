@@ -40,7 +40,8 @@ type parityIntegration struct {
 	base   string
 }
 
-func registerParityToolsSteps(ctx *godog.ScenarioContext, t *testing.T) {
+func registerParityToolsSteps(t *testing.T, ctx *godog.ScenarioContext) {
+	t.Helper()
 	w := &parityIntegration{t: t, dir: t.TempDir()}
 	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, w.sitemapHasAnEntryTwice)
 	ctx.When(`^the URL inventory command runs over the sitemap$`, w.runInventory)
@@ -61,19 +62,19 @@ func (w *parityIntegration) host() paritycli.Host {
 	return host
 }
 
-func (w *parityIntegration) write(name, content string) (string, error) {
+func (w *parityIntegration) write(name, content string) error {
 	path := filepath.Join(w.dir, name)
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		return "", err
+	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+		return err
 	}
-	return path, os.WriteFile(path, []byte(content), 0o644)
+	return os.WriteFile(path, []byte(content), 0o644)
 }
 
 func (w *parityIntegration) sitemapHasAnEntryTwice() error {
-	if _, err := w.write("routes/[locale]/page.tsx", ""); err != nil {
+	if err := w.write("routes/[locale]/page.tsx", ""); err != nil {
 		return err
 	}
-	_, err := w.write("sitemap.xml", integrationSitemap)
+	err := w.write("sitemap.xml", integrationSitemap)
 	return err
 }
 
@@ -136,7 +137,7 @@ func (w *parityIntegration) inventoryListsTwoPages() error {
 	}))
 	w.t.Cleanup(server.Close)
 	w.base = server.URL
-	_, err := w.write("inventory.json", `{"sourceRevision":"fixture-rev","urls":["/en","/en/does-not-exist"],"redirects":[]}`)
+	err := w.write("inventory.json", `{"sourceRevision":"fixture-rev","urls":["/en","/en/does-not-exist"],"redirects":[]}`)
 	return err
 }
 

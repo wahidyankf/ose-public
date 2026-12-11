@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -15,7 +14,7 @@ func TestBrowseSectionTitlesAreLevelThreeHeadings(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
 	for _, locale := range []string{"en", "id"} {
-		body := request(t, handler, http.MethodGet, "/"+locale+"/browse").Body.String()
+		body := request(t, handler, "/"+locale+"/browse").Body.String()
 		sections := strings.Count(body, "data-browse-section=")
 		titles := strings.Count(body, `<h3 class="card-title">`)
 		if sections == 0 || titles != sections {

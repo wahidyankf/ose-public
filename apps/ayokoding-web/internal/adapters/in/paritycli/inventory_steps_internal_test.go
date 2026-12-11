@@ -20,7 +20,7 @@ func (failingFS) Open(string) (fs.File, error) { return nil, fs.ErrPermission }
 func TestReadInventoryInputsReadsBothFilesThroughTheHost(t *testing.T) {
 	t.Parallel()
 	files := map[string]string{"/repo/sitemap.xml": "<urlset/>", "/repo/export.json": "[]"}
-	host, _, _, _ := fakeHost(files, nil)
+	host := newFakeRig(files, nil).host
 	inputs, err := readInventoryInputs(host, "/repo", "sitemap.xml", "export.json")
 	if err != nil {
 		t.Fatalf("readInventoryInputs: %v", err)
@@ -33,7 +33,7 @@ func TestReadInventoryInputsReadsBothFilesThroughTheHost(t *testing.T) {
 func TestReadInventoryInputsKeepsAbsolutePaths(t *testing.T) {
 	t.Parallel()
 	files := map[string]string{"/elsewhere/sitemap.xml": "<urlset/>", "/elsewhere/export.json": "[]"}
-	host, _, _, _ := fakeHost(files, nil)
+	host := newFakeRig(files, nil).host
 	inputs, err := readInventoryInputs(host, "/repo", "/elsewhere/sitemap.xml", "/elsewhere/export.json")
 	if err != nil {
 		t.Fatalf("readInventoryInputs with absolute paths: %v", err)
@@ -45,11 +45,11 @@ func TestReadInventoryInputsKeepsAbsolutePaths(t *testing.T) {
 
 func TestReadInventoryInputsNamesEachMissingFile(t *testing.T) {
 	t.Parallel()
-	onlyExport, _, _, _ := fakeHost(map[string]string{"/repo/export.json": "[]"}, nil)
+	onlyExport := newFakeRig(map[string]string{"/repo/export.json": "[]"}, nil).host
 	if _, err := readInventoryInputs(onlyExport, "/repo", "sitemap.xml", "export.json"); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("missing sitemap: err = %v, want fs.ErrNotExist", err)
 	}
-	onlySitemap, _, _, _ := fakeHost(map[string]string{"/repo/sitemap.xml": "<urlset/>"}, nil)
+	onlySitemap := newFakeRig(map[string]string{"/repo/sitemap.xml": "<urlset/>"}, nil).host
 	if _, err := readInventoryInputs(onlySitemap, "/repo", "sitemap.xml", "export.json"); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("missing export: err = %v, want fs.ErrNotExist", err)
 	}
@@ -57,7 +57,7 @@ func TestReadInventoryInputsNamesEachMissingFile(t *testing.T) {
 
 func TestExpandRoutesListsThePatternsOfTheRouteTree(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(nil, nil)
+	host := newFakeRig(nil, nil).host
 	patterns, err := expandRoutes(host, "/repo", "routes")
 	if err != nil {
 		t.Fatalf("expandRoutes: %v", err)
@@ -71,7 +71,7 @@ func TestExpandRoutesListsThePatternsOfTheRouteTree(t *testing.T) {
 
 func TestExpandRoutesReportsAnUnreadableRouteTree(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(nil, nil)
+	host := newFakeRig(nil, nil).host
 	host.Sub = func(string) fs.FS { return failingFS{} }
 	if _, err := expandRoutes(host, "/repo", "routes"); err == nil {
 		t.Fatal("unreadable route tree returned no error")
@@ -124,7 +124,7 @@ func TestEmitInventoryWritesToStdoutWithoutAnOutFile(t *testing.T) {
 
 func TestEmitInventoryReportsAFailedStdoutWrite(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(nil, nil)
+	host := newFakeRig(nil, nil).host
 	host.Stdout = failingWriter{}
 	if err := emitInventory(host, "/repo", "", []byte("{}\n")); err == nil {
 		t.Fatal("failed stdout write returned no error")
@@ -155,7 +155,7 @@ func TestEmitInventoryKeepsAnAbsoluteOutPath(t *testing.T) {
 
 func TestEmitInventoryReportsAFailedFileWrite(t *testing.T) {
 	t.Parallel()
-	host, _, _, _ := fakeHost(nil, nil)
+	host := newFakeRig(nil, nil).host
 	host.WriteFile = func(string, []byte, fs.FileMode) error { return errors.New("disk full") }
 	if err := emitInventory(host, "/repo", "inventory.json", []byte("{}\n")); err == nil {
 		t.Fatal("failed file write returned no error")

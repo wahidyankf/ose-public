@@ -3,7 +3,7 @@
 package benchmarkpage
 
 // idNotes maps each English dataset note to its Indonesian text. A note without an entry reads in English.
-var idNotes = map[string]string{
+var idNotes = map[string]string{ //nolint:gosec // dataset note translations, not credentials
 	"Fast mode: $3 / $15.": "Mode Fast: US$3 / US$15.",
 	"Cursor only (app, CLI, and SDK); Composer 2 now runs as 2.5.":        "Hanya di Cursor (aplikasi, CLI, dan SDK); Composer 2 kini dijalankan sebagai 2.5.",
 	"Invitation only (Project Glasswing).":                                "Hanya lewat undangan (Project Glasswing).",

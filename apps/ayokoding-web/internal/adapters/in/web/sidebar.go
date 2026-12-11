@@ -71,8 +71,9 @@ func mobileNavTree(store *content.FakeStore, courses *coursepaths.FakeStore, loc
 }
 
 func sidebarLevel(store *content.FakeStore, courses *coursepaths.FakeStore, locale, parent, current string) []sidebarItem {
-	items := []sidebarItem{}
-	for _, node := range store.Children(locale, parent) {
+	children := store.Children(locale, parent)
+	items := make([]sidebarItem, 0, len(children))
+	for _, node := range children {
 		items = append(items, sidebarItemFor(store, courses, locale, node, current))
 	}
 	return items

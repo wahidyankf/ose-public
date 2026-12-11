@@ -85,18 +85,17 @@ func (d *progressDouble) save(record progressRecord) {
 }
 
 // mark idempotently completes one page.
-func (d *progressDouble) mark(page string) progressRecord {
+func (d *progressDouble) mark(page string) {
 	record := d.load()
 	if slices.Contains(record.Completed, page) {
-		return record
+		return
 	}
 	record.Completed = append(record.Completed, page)
 	d.save(record)
-	return record
 }
 
 // unmark removes one page from the completed set.
-func (d *progressDouble) unmark(page string) progressRecord {
+func (d *progressDouble) unmark(page string) {
 	record := d.load()
 	kept := record.Completed[:0]
 	for _, done := range record.Completed {
@@ -106,7 +105,6 @@ func (d *progressDouble) unmark(page string) progressRecord {
 	}
 	record.Completed = kept
 	d.save(record)
-	return record
 }
 
 // clear removes only the progress key.

@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"net/http"
 	"strings"
 	"testing"
 
@@ -17,7 +16,7 @@ func cssBlock(t *testing.T, css, selector string) string {
 		t.Fatalf("stylesheet has no rule %q", selector)
 	}
 	block := css[start+1:]
-	return block[:strings.Index(block, "\n}")]
+	return upTo(block, "\n}")
 }
 
 // TestCourseHeaderLinksKeepTheirOwnColours proves the course header's start button and its path pills are not painted
@@ -27,7 +26,7 @@ func cssBlock(t *testing.T, css, selector string) string {
 func TestCourseHeaderLinksKeepTheirOwnColours(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	recorder := request(t, handler, "/assets/css/site.css")
 	css := recorder.Body.String()
 
 	start := cssBlock(t, css, "article.article-body a.course-start-link")
@@ -50,7 +49,7 @@ func TestCourseHeaderLinksKeepTheirOwnColours(t *testing.T) {
 func TestCourseHeaderPathListHasNoBullets(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	list := cssBlock(t, css, "article.article-body .course-paths ul")
 	for _, want := range []string{"list-style: none;", "padding: 0;"} {
@@ -66,7 +65,7 @@ func TestCourseHeaderPathListHasNoBullets(t *testing.T) {
 func TestCourseHeaderPathsLabelIsTheOldMutedLabel(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	block := cssBlock(t, css, "article.article-body .course-paths")
 	for _, want := range []string{"margin-top: 2rem;", "font-size: 0.875rem;"} {
@@ -95,7 +94,7 @@ func TestCourseHeaderPathsLabelIsTheOldMutedLabel(t *testing.T) {
 func TestCourseProgressBlockIsTheOldSummaryBox(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
+	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	block := cssBlock(t, css, "article.article-body section.course-progress")
 	for _, want := range []string{"margin-top: 1rem;", "display: flex;", "height: 4rem;", "border: 1px solid var(--ayk-border);"} {

@@ -432,7 +432,7 @@ func RosterScope(dataset *Dataset, locale string) (string, string, string) {
 		conjunction = "dan"
 	}
 	catalogs = strings.Join(catalogsList, " "+conjunction+" ")
-	var lines []string
+	lines := make([]string, 0, len(dataset.Config.HarnessInHouseLines))
 	for _, line := range dataset.Config.HarnessInHouseLines {
 		lines = append(lines, line.Vendor+" "+line.Line)
 	}

@@ -48,7 +48,7 @@ func treeCorpus() fstest.MapFS {
 
 // itoa renders a small non-negative integer for frontmatter.
 func itoa(value int) string {
-	return string(rune('0' + value))
+	return string(rune('0' + value)) //nolint:gosec // the trees under test number their children with single digits
 }
 
 // loadTree loads the in-memory corpus, optionally with one extra source.

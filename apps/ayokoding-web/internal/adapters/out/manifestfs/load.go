@@ -61,7 +61,7 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 	// The callback swallows every walk error and never returns one, so WalkDir cannot fail and its result is discarded.
 	_ = fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one
 		if err != nil || entry.IsDir() {
-			return nil
+			return nil //nolint:nilerr // an unreadable entry is skipped; the manifests that do load are validated
 		}
 		if path.Ext(name) != ".json" {
 			return nil

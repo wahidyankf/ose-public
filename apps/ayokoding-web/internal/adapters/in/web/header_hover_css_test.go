@@ -13,7 +13,7 @@ import (
 func siteStylesheet(t *testing.T) string {
 	t.Helper()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	sheet := request(t, handler, http.MethodGet, "/assets/css/site.css")
+	sheet := request(t, handler, "/assets/css/site.css")
 	if sheet.Code != http.StatusOK {
 		t.Fatalf("GET /assets/css/site.css = %d, want 200", sheet.Code)
 	}

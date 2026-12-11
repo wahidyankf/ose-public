@@ -122,7 +122,7 @@ func (w *parityWorld) aPairDifferingByNoise(maxDiff int) error {
 	if err != nil {
 		return err
 	}
-	noisy := uint8(255 - maxDiff)
+	noisy := uint8(255 - maxDiff) //nolint:gosec // maxDiff is a channel difference between 0 and 255
 	after, err := pixelPage(func(x, y int) color.RGBA {
 		if (x+y)%2 == 0 {
 			return color.RGBA{noisy, noisy, noisy, 255}

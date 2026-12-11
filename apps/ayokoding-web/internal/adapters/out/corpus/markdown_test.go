@@ -71,7 +71,7 @@ func TestTransformShortcodesNeverEmitsTemplateDirectives(t *testing.T) {
 	rendered := corpus.RenderMarkdown("{{.Shell}}")
 	page := template.Must(template.New("page").Parse(`<article>{{.Body}}</article>`))
 	var output strings.Builder
-	if err := page.Execute(&output, map[string]any{"Body": template.HTML(rendered)}); err != nil {
+	if err := page.Execute(&output, map[string]any{"Body": template.HTML(rendered)}); err != nil { //nolint:gosec // the rendered body is the sanitized output under test
 		t.Fatalf("outer template: %v", err)
 	}
 	if !strings.Contains(output.String(), "{{.Shell}}") {

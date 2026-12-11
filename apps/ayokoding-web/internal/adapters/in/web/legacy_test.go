@@ -42,7 +42,7 @@ func TestSafePathRejectsTraversal(t *testing.T) {
 func TestLegacyPageServesLikeLesson(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, legacyDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/software-engineering/testing/tools/vitest/by-example/intermediate")
+	recorder := request(t, handler, "/en/learn/legacy/software-engineering/testing/tools/vitest/by-example/intermediate")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("legacy status = %d, want 200", recorder.Code)
 	}
@@ -58,7 +58,7 @@ func TestLegacyPageServesLikeLesson(t *testing.T) {
 func TestLegacyMissingPageIsLocalizedNotFound(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, legacyDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/no/such/page")
+	recorder := request(t, handler, "/en/learn/legacy/no/such/page")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("missing legacy status = %d, want 404", recorder.Code)
 	}
@@ -71,7 +71,7 @@ func TestLegacyUnavailableCatalogIsServerError(t *testing.T) {
 	t.Parallel()
 	deps := web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)
 	handler := web.NewServer(web.Config{Port: 3102}, deps).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/software-engineering/testing")
+	recorder := request(t, handler, "/en/learn/legacy/software-engineering/testing")
 	if recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable legacy status = %d, want 500", recorder.Code)
 	}
@@ -80,7 +80,7 @@ func TestLegacyUnavailableCatalogIsServerError(t *testing.T) {
 func TestUnsafeLessonSlugIsNotFound(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/has%20space")
+	recorder := request(t, handler, "/en/learn/courses/go-basics/learning/has%20space")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsafe lesson status = %d, want 404", recorder.Code)
 	}
@@ -90,19 +90,19 @@ func TestUnsafeLegacyRestIsNotFound(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, legacyDeps()).Handler()
 	for _, target := range []string{"/en/learn/legacy/has%20space", "/en/learn/legacy/no/such/page"} {
-		recorder := request(t, handler, http.MethodGet, target)
+		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusNotFound {
 			t.Fatalf("%s status = %d, want 404", target, recorder.Code)
 		}
 	}
-	bare := request(t, handler, http.MethodGet, "/en/learn/legacy/")
+	bare := request(t, handler, "/en/learn/legacy/")
 	if bare.Code != http.StatusPermanentRedirect {
 		t.Fatalf("/en/learn/legacy/ status = %d, want 308 to the canonical path", bare.Code)
 	}
 	if location := bare.Header().Get("Location"); location != "/en/learn/legacy" {
 		t.Fatalf("/en/learn/legacy/ Location = %q, want canonical path", location)
 	}
-	canonical := request(t, handler, http.MethodGet, "/en/learn/legacy")
+	canonical := request(t, handler, "/en/learn/legacy")
 	if canonical.Code != http.StatusNotFound {
 		t.Fatalf("/en/learn/legacy status = %d, want 404", canonical.Code)
 	}

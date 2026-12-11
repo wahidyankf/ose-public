@@ -71,6 +71,8 @@ func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 			continue
 		}
 		switch tok.Type {
+		case html.ErrorToken, html.CommentToken, html.DoctypeToken:
+			// Nothing in the breadcrumb markup to check.
 		case html.TextToken:
 			if stackTop(stack) == "ol" && strings.TrimSpace(tok.Data) != "" {
 				t.Errorf("text %q sits directly in <ol>, want only <li> children", tok.Data)

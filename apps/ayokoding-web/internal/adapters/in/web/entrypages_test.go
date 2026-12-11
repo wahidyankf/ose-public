@@ -59,7 +59,7 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
 
-	en := request(t, handler, http.MethodGet, "/en/browse")
+	en := request(t, handler, "/en/browse")
 	if en.Code != http.StatusOK {
 		t.Fatalf("en browse status = %d, want 200", en.Code)
 	}
@@ -76,7 +76,7 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 		}
 	}
 
-	id := request(t, handler, http.MethodGet, "/id/browse")
+	id := request(t, handler, "/id/browse")
 	if id.Code != http.StatusOK {
 		t.Fatalf("id browse status = %d, want 200", id.Code)
 	}
@@ -98,7 +98,7 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 func TestBrowseRejectsAnUnsupportedLocale(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
-	if recorder := request(t, handler, http.MethodGet, "/fr/browse"); recorder.Code != http.StatusNotFound {
+	if recorder := request(t, handler, "/fr/browse"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale browse status = %d, want 404", recorder.Code)
 	}
 }
@@ -108,7 +108,7 @@ func TestBrowseRejectsAnUnsupportedLocale(t *testing.T) {
 func TestBrowseUnavailableCatalogIsGeneric(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)).Handler()
-	if recorder := request(t, handler, http.MethodGet, "/en/browse"); recorder.Code != http.StatusInternalServerError {
+	if recorder := request(t, handler, "/en/browse"); recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable catalog browse status = %d, want 500", recorder.Code)
 	}
 }
@@ -119,7 +119,7 @@ func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 
-	en := request(t, handler, http.MethodGet, "/en/tools")
+	en := request(t, handler, "/en/tools")
 	if en.Code != http.StatusOK {
 		t.Fatalf("en tools status = %d, want 200", en.Code)
 	}
@@ -132,7 +132,7 @@ func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
 		t.Fatal("en tools index must not show Indonesian link text")
 	}
 
-	id := request(t, handler, http.MethodGet, "/id/tools")
+	id := request(t, handler, "/id/tools")
 	if id.Code != http.StatusOK {
 		t.Fatalf("id tools status = %d, want 200", id.Code)
 	}
@@ -150,7 +150,7 @@ func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
 func TestToolsIndexRejectsAnUnsupportedLocale(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	if recorder := request(t, handler, http.MethodGet, "/fr/tools"); recorder.Code != http.StatusNotFound {
+	if recorder := request(t, handler, "/fr/tools"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale tools status = %d, want 404", recorder.Code)
 	}
 }
@@ -166,7 +166,7 @@ func TestLandingListsSectionsAndCareerPaths(t *testing.T) {
 	}
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), paths)).Handler()
 
-	recorder := request(t, handler, http.MethodGet, "/en")
+	recorder := request(t, handler, "/en")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("en landing status = %d, want 200", recorder.Code)
 	}
@@ -203,7 +203,7 @@ func TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb(t *testing.T) {
 		{Locale: "id", Path: "celoteh", Title: "Celoteh", IsSection: true, Weight: 6},
 	}
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(pages, nil)).Handler()
-	recorder := request(t, handler, http.MethodGet, "/id")
+	recorder := request(t, handler, "/id")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("id landing status = %d, want 200", recorder.Code)
 	}
@@ -227,7 +227,7 @@ func TestLandingShowsAtMostFourCareerCards(t *testing.T) {
 		paths = append(paths, careerPath(id, fmt.Sprintf("Path %d", index)))
 	}
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), paths)).Handler()
-	body := request(t, handler, http.MethodGet, "/en").Body.String()
+	body := request(t, handler, "/en").Body.String()
 	if got := strings.Count(body, "data-landing-path="); got != 4 {
 		t.Fatalf("landing shows %d career cards, want 4", got)
 	}
@@ -237,11 +237,11 @@ func TestLandingShowsAtMostFourCareerCards(t *testing.T) {
 func TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
-	if recorder := request(t, handler, http.MethodGet, "/fr"); recorder.Code != http.StatusNotFound {
+	if recorder := request(t, handler, "/fr"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale landing status = %d, want 404", recorder.Code)
 	}
 	unavailable := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)).Handler()
-	if recorder := request(t, unavailable, http.MethodGet, "/en"); recorder.Code != http.StatusInternalServerError {
+	if recorder := request(t, unavailable, "/en"); recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable catalog landing status = %d, want 500", recorder.Code)
 	}
 }
@@ -262,10 +262,10 @@ func TestLandingPathCardsShowTheArcTitleCourseCountAndStart(t *testing.T) {
 	}
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), []coursepaths.LearningPath{path})).Handler()
 
-	en := request(t, handler, http.MethodGet, "/en")
+	en := request(t, handler, "/en")
 	indexes(t, en.Body.String(),
 		`data-landing-path="software-engineer"`, "Software Engineer", "Fundamentally Strong", "~3 courses", "Start")
 
-	id := request(t, handler, http.MethodGet, "/id")
+	id := request(t, handler, "/id")
 	indexes(t, id.Body.String(), `data-landing-path="software-engineer"`, "Fundamentally Strong", "~3 courses", "Mulai")
 }

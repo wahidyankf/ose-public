@@ -163,7 +163,7 @@ func routePatterns(file string) []string {
 
 // extend appends each part to each existing pattern, as one more path segment.
 func extend(patterns []string, parts ...string) []string {
-	var extended []string
+	extended := make([]string, 0, len(patterns)*len(parts))
 	for _, pattern := range patterns {
 		for _, part := range parts {
 			extended = append(extended, pattern+"/"+part)

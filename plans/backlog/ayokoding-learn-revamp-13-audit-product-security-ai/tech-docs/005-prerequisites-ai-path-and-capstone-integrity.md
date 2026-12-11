@@ -142,7 +142,7 @@ first.
 
 Every prerequisite or format edit runs these tests before the course commit, with `UNIT-NODE` on each file:
 
-| Test file (under `apps/ayokoding-www/`)                                               | What it proves                                                                                                                     |
+| Test file (under `apps/ayokoding-web/`)                                               | What it proves                                                                                                                     |
 | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/unit/features/course-paths/manifests/path-model-integrity.unit.test.ts`        | Plan 02's rules R1 to R10 over the real manifests (resolve, unique, closure, no outline in core, goals, exact `assumes`, ordering) |
 | `tests/unit/features/course-paths/manifests/manifest-membership.unit.test.ts`         | Each path's course set equals the frozen set in `legacy-membership.ts`; this plan changes no membership                            |
@@ -304,10 +304,10 @@ neither has one today). The duty falls here:
 2. **If none remains**, the commit of the last of the two capstones (wave 11, `capstone-first-working-software`)
    records an exemption for the E2E binding, as plan 08 did for the second case: the scenario text and its Unit
    binding (fixture trees for all three shapes) do not change, the integration exemption's alternative proof moves to
-   `ayokoding-www:test:unit`, an `@e2e-exempt` tag with the reason "no course lacks a learning folder once every
+   `ayokoding-web:test:quick`, an `@e2e-exempt` tag with the reason "no course lacks a learning folder once every
    capstone has one, and the browser-test server substitutes manifests only, so the shape cannot be supplied at that
    boundary" is added, and the step bound to `capstone-first-working-software` is removed from
-   `apps/ayokoding-www-fe-e2e/tests/e2e/steps/course-landing-header.steps.ts`.
+   the retired Next.js app's course-landing-header steps.
 3. Before the edit, Phase 0 confirms the merged Unit binding is fixture-based; if it is not, a fixture-based proof is
    added first (RED, GREEN).
 4. The manual check in Phase 10 opens Start on both capstones and confirms it lands on `learning/overview`.

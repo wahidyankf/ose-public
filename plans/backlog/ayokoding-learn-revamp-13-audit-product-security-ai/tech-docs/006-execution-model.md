@@ -18,8 +18,8 @@ stays free.
   stay in the wave.
 - **Job.** One background agent run. A course passes through these jobs in its slot, one at a time:
   1. an **audit job** (CP-1): the mode checker over the course folder;
-  2. one or more **packet jobs** (CP-2): `apps-ayokoding-www-by-example-maker` or
-     `apps-ayokoding-www-annotated-concept-maker` for authoring gaps, `swe-developer` for units, `run.yaml`, expected
+  2. one or more **packet jobs** (CP-2): `apps-ayokoding-web-by-example-maker` or
+     `apps-ayokoding-web-annotated-concept-maker` for authoring gaps, `swe-developer` for units, `run.yaml`, expected
      files, determinism, and fixtures, and `tutorial-by-example-fixer` or `tutorial-annotated-concept-fixer` for
      findings;
   3. per gate cycle, a **checker job** and, if it finds blocking rows, a **fixer job** (the gate workflows define
@@ -189,7 +189,7 @@ For the two interview courses whose `format` is corrected (decision D3), the pro
    correction of two interview courses (decision D3). A course that does not fit its mode after 2 cycles is BLOCKED and
    the question goes to the user.
 2. **No loosened check.** Never retry, sleep, widen, loosen, skip, or quarantine to get green. A flaky unit is fixed at
-   its root cause. A harness defect is fixed in `apps/ayokoding-cli` with a regression test first (plan 05's M11), as
+   its root cause. A harness defect is fixed in the retired example-harness CLI with a regression test first (plan 05's M11), as
    its own commit, and the CLI is rebuilt before the course continues.
 3. **Gate fixers touch the course folder only.** If a fixer's change breaks a unit, CP-5 catches it; the repair cycle
    goes to a `swe-developer` packet.
@@ -212,7 +212,7 @@ Every packet prompt contains the same fields, so a packet can be run cold:
 | Course and mode      | The slug, the mode, the wave and slot, the harness mode (`real`, or `static` with its reason), and the size class                                                                                                                         |
 | Inputs               | The brief path in the plan, the definition of done (A1 to A10), the harness design (003), and the paths of the finished prerequisite courses; for an AI course also 011, for a security course also 012                                   |
 | Task                 | The defect classes and units this packet owns (from the brief's checklist and the size class)                                                                                                                                             |
-| Write set            | Files inside `apps/ayokoding-www/content/en/learn/courses/<slug>/` only; never any `_index.md` frontmatter, never `content/id/**`. An AI course's `FakeModel` kit and recorded responses live inside the course's code root               |
+| Write set            | Files inside `apps/ayokoding-web/content/en/learn/courses/<slug>/` only; never any `_index.md` frontmatter, never `content/id/**`. An AI course's `FakeModel` kit and recorded responses live inside the course's code root               |
 | Fixtures and sources | AI courses: policy AI1 to AI7, with the dated primary source for each fast-moving claim recorded in the return. Security courses: rules S1 to S7 and SL1 to SL4, with the safety scan output in the return. Other courses: not applicable |
 | Commands             | The `EX-*` commands, the formatter order, and the HIPPO tier for each                                                                                                                                                                     |
 | Forbidden            | Staging, committing, pushing; weakening a check; a new mode, slug, or topic; a real network call, a real model call, a real credential, or a real target; a link into `local-tmp/` or `plans/`                                            |
@@ -286,16 +286,16 @@ A new session, or the same session after its context was compacted, resumes like
 ## Commits and Checkpoint Pushes
 
 - **Course commits.** One commit per DONE course, made by the coordinator after CP-6, with the header
-  `fix(ayokoding-www): audit <slug> course`. It stages explicit paths only: the course folder, the course's `_index.md`
+  `fix(ayokoding-web): audit <slug> course`. It stages explicit paths only: the course folder, the course's `_index.md`
   (for `prerequisites`, `estimatedHours`, and `format`), the completion-test registry row, any capstone `learning/overview.md`
   whose relies-on row was corrected, and, for the six courses the filler baseline lists, the baseline entry and its cap.
   A BLOCKED course is never in a commit. Plan 07 commits once per wave; this plan commits once per course because every
   course is independent, already shipping, and may be BLOCKED or deferred on its own, so a per-course commit keeps each
   one revertible (decision D6).
 - **Harness commits.** A harness or workflow change (the ladder's rungs 2b and 3, a CLI shard rule, an M11 fix) is its
-  own commit, `fix(ayokoding-cli): ...` or `ci(ayokoding-www): ...`, with its regression test.
+  own commit, `fix(ayokoding-web): ...` or `ci(ayokoding-web): ...`, with its regression test.
 - **Test-support commits.** The new safety scenarios with their scan helper, and the tenth completion scenario, are test
-  code; each is its own commit, `test(ayokoding-www): ...`, with its failing run recorded first, before the first course
+  code; each is its own commit, `test(ayokoding-web): ...`, with its failing run recorded first, before the first course
   that uses it.
 - **Checkpoint pushes.** After waves 3, 6, 9, 12, and 15 the branch is pushed. The first push opens a **draft** pull
   request. Each push first passes the per-commit push leak review. The current head's CI must be green before the next
@@ -348,5 +348,5 @@ flowchart TD
   environment image per lockfile, the recording of one unit's expected files, the ledger, and the course commit.
 - **What the coordinator checks between waves.** Every course in the wave is DONE or BLOCKED with a ledger row; `EX-CHECK`
   still exits 0 for every DONE course of the wave; `rtk git status --short` shows only the wave's course folders and
-  shared files; `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with
-  `rtk git checkout -- apps/ayokoding-www/content/id` if not); the quick suite runs at each checkpoint push.
+  shared files; `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with
+  `rtk git checkout -- apps/ayokoding-web/content/id` if not); the quick suite runs at each checkpoint push.

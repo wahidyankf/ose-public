@@ -75,7 +75,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class L** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 18,915 (the larger of the word gap and the drilling shortfall), new unit folders 87.
 - **Estimated effort** (size, not time): class L; agent packets: authoring split by learning page (one packet per page), then one packet per remaining defect group.
-- **Wave 8**, slot 3. Makers and fixers for this course: `apps-ayokoding-www-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 8**, slot 3. Makers and fixers for this course: `apps-ayokoding-web-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -95,12 +95,12 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - [ ] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `detection-engineering-and-siem-operations` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `detection-engineering-and-siem-operations`.
-- [ ] CP-6 The registry row for `detection-engineering-and-siem-operations` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit detection-engineering-and-siem-operations course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] CP-7 Capstone relies-on: `rtk git grep -n "detection-engineering-and-siem-operations" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] CP-6 The registry row for `detection-engineering-and-siem-operations` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit detection-engineering-and-siem-operations course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] CP-7 Capstone relies-on: `rtk git grep -n "detection-engineering-and-siem-operations" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/detection-engineering-and-siem-operations/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/detection-engineering-and-siem-operations/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

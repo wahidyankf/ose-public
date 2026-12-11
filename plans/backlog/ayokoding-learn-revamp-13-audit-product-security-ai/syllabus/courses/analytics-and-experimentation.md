@@ -73,7 +73,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class XL** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 22,382 (the larger of the word gap and the drilling shortfall), new unit folders 83.
 - **Estimated effort** (size, not time): class XL; agent packets: authoring split by learning page and again by blocks of at most 15 examples, then one packet per remaining defect group; the course folder is committed only when every unit exists.
-- **Wave 12**, slot 1. Makers and fixers for this course: `apps-ayokoding-www-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 12**, slot 1. Makers and fixers for this course: `apps-ayokoding-web-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -92,12 +92,12 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - [ ] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `analytics-and-experimentation` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `analytics-and-experimentation`.
-- [ ] CP-6 The registry row for `analytics-and-experimentation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit analytics-and-experimentation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] CP-7 Capstone relies-on: `rtk git grep -n "analytics-and-experimentation" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] CP-6 The registry row for `analytics-and-experimentation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit analytics-and-experimentation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] CP-7 Capstone relies-on: `rtk git grep -n "analytics-and-experimentation" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/analytics-and-experimentation/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/analytics-and-experimentation/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

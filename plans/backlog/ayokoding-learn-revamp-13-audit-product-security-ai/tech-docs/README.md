@@ -49,7 +49,7 @@ a junior engineer to carry out its part.
    four-scenario content-safety feature keeps AI examples offline and security examples in process, behind a stated
    boundary, and inside the reserved addresses; six courses leave plan 09's filler baseline, which ends empty. Four
    small rules (AF1, AF2, SF1, SF2) outlive the plan.
-8. **End state.** All 45 courses meet the definition of done, `ayokoding-www:examples:check` exits 0, and the coverage
+8. **End state.** All 45 courses meet the definition of done, every code unit's author check is recorded as passing, and the coverage
    report shows 37 of 37 applicable courses covered and 8 not applicable, with a green
    full run on the same commit (decision 40, the last share before plan 14).
 
@@ -64,7 +64,7 @@ Phase 0 records the merged names and the rest of the plan uses them.
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Plan 02 | The prerequisite rubric (T1 to T4, L1, C1), the revised `prerequisites` of the 45 courses as listed in 005, closure and integrity rules R1 to R10 in `path-model-integrity.unit.test.ts`, `manifest-membership.unit.test.ts` with `legacy-membership.ts`, and `course-frontmatter.unit.test.ts`                                                                                                                                                                                                | Compare each course's merged frontmatter with the table in 005; `rtk git grep` for each test file; record differences                               |
 | Plan 03 | Frontmatter keys `format`, `category`, `description`, `estimatedHours`; the formula and the drift test in `tests/unit/be-steps/course-metadata.steps.ts` that prints "Expected estimatedHours for every non-outline course"; a category taxonomy that gives these 45 courses; the `course-landing-header.feature` Start-button cases, including "Start falls back to the course overview"                                                                                                      | `rtk git grep` for the schema keys and the scenario title; read the category tables; read the Start-button feature and its three bindings           |
-| Plan 05 | `apps/ayokoding-cli` with `examples validate`, `sync`, `run --record`, `check --course`, `coverage` with `--min-percent`, and `affected`; the Nx target `ayokoding-www:examples:check`; `ayokoding.run/v1`; the catalog ids in 004; the "Adding a Toolchain" procedure; the `examples-plan` job's shard rule and the `since` and `all` timeouts (60 and 300); `--shard K/N` by sorted slug; the closed set of static reasons                                                                   | `CLI-BUILD`, `TC-LIST`, and `EX-VALIDATE backend-essentials`; read the workflow and the selection code                                              |
+| Plan 05 | The code harness, delivered and since retired; this plan assumes no harness capability.                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Plan 06 | The accounting convention this plan reuses: the five exact drilling `##` sections, the 5,000-word drilling floor, the Annotated Concept code-bearing share (27 of 45) and 10-diagram floor, and the completion-test pattern with exemptions                                                                                                                                                                                                                                                    | `rtk git grep` for `accounting-course-completion.feature`; read the targets as merged                                                               |
 | Plan 07 | The execution ledger file already holds headings for earlier plans; the Blocked procedure and checkpoint-push strategy this plan adapts                                                                                                                                                                                                                                                                                                                                                        | Read `local-tmp/ayokoding-learn/execution-ledger.md` if it exists; append this plan's heading                                                       |
 | Plan 08 | The AI Engineer path (goal `capstone-build-your-own-coding-agent`, a 12-course core, four `assumes`, 28 courses); `careers-ai-manifest.unit.test.ts` and `career-goals.unit.test.ts`; the capstone contract (CC1 to CC7, CL1 to CL4) and its step file `capstone-course-completion.steps.ts` with a constant of eight slugs and a general rule over `capstone-*`; the six capstones' `## What this course relies on` tables; the shape-2 Start-button exemption; the CI ladder possibly merged | Read the AI manifest and its test; read the capstone step file; search the capstones for this plan's slugs; read the merged `examples-plan` rule    |
@@ -74,23 +74,17 @@ Phase 0 records the merged names and the rest of the plan uses them.
 | Plan 12 | The ninth scenario; its six filler entries removed (the cap at 6, the six remaining entries tagged `plan-13`); rules AU1 to AU3; rungs 2t and 2d if its Phase 1 took them; service ids for its database courses (not used here)                                                                                                                                                                                                                                                                | Read the merged step file and baseline; read the merged selection code; record which rungs exist                                                    |
 | Plan 14 | Not started. It requires an empty filler baseline and harness coverage of 100 percent; this plan removes its six entries, proves its share, and the final report names what plan 14 inherits                                                                                                                                                                                                                                                                                                   | None at start                                                                                                                                       |
 
-## Vercel MCP Capability
+## Release Capability
 
-- **In scope:** yes. `apps/ayokoding-www/vercel.json` covers every app path this plan changes.
-- **Planning-time probe (2026-10-10, authoring session):** the authoring agent had no Vercel MCP tools available, so
-  the server is treated as **absent**.
-- **What follows:** the plan uses no Vercel tool. Production builds only from the `prod-ayokoding-www` branch. After
-  merge, the workflow `.github/workflows/ayokoding-www-test-local-deploy-prod.yml` (scheduled, or dispatched) moves
-  `main` to that branch; the plan dispatches it and checks the live site with Playwright. No step needs billing, usage,
-  firewall, domain, or project settings.
-- **Phase 0 re-probe:** the executor re-checks Vercel MCP availability and records the result. If the server is
-  present, the plan still uses no Vercel tool. No Vercel identifiers are recorded.
+- **In scope:** yes. The ayokoding-web release moves `main` to the VM through the release pipeline; this plan changes no deploy step.
+- **What follows:** the plan needs no hosting-provider tool. Scheduled releases (or a dispatched run) move `main` to the VM, and `/_release` shows the deployed commit. No deploy branch exists.
+- **Phase 0 check:** the executor records the commit that `/_release` shows before the first change.
 
 ## Corpus Disposition
 
 `archive-with-plan`. The `syllabus/` corpus (45 course briefs, their index, and the path note) moves to `plans/done/`
-with this plan. The durable products are the course pages under `apps/ayokoding-www/content/en/learn/courses/`, the
-completion and content-safety tests under `apps/ayokoding-www/tests/unit/be-steps/`, and the four rules in the skill
+with this plan. The durable products are the course pages under `apps/ayokoding-web/content/en/learn/courses/`, the
+completion and content-safety tests under the retired Next.js app's unit tests, and the four rules in the skill
 modules; no checker, Nx target, build step, or shipped content reads the syllabus files. The packet owners read them
 during execution only, as a plan input.
 

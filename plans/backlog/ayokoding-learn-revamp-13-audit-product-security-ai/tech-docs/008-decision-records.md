@@ -141,7 +141,7 @@ in decision 42 for live execution.
   Android Gradle and SDK); all start as NO-GO with a fallback, and C2 needs no catalog change at all (a wheel in the
   course lock). Known gaps stay gaps: Clang, Groovy, a stronger Android validator, and WinUI 3 compilation.
 - **Alternatives:** (a) add the four now for the most real units; (b) add none and never revisit.
-- **Prior art:** plan 05 puts any change under `apps/ayokoding-cli/toolchains/` in FULL mode; plan 11's D9 and plan 12's
+- **Prior art:** plan 05 puts any change under the retired example-harness CLI in FULL mode; plan 11's D9 and plan 12's
   budget rule are the same.
 - **Trade-offs:** real units teach better than models, but FULL mode on every push of a 2,831-unit PR is the largest CI
   cost of the series, and the fallbacks are honest.
@@ -252,7 +252,7 @@ in decision 42 for live execution.
 ## D17 — Planning Figures Are Not Estimates; Measure and Fix the Root
 
 - **Selected:** every CI figure in this plan is a planning figure for sizing, replaced by Phase 0 and 1 measurements; no
-  time estimate appears for people or agents. A defect found in the harness is fixed in `apps/ayokoding-cli` with a
+  time estimate appears for people or agents. A defect found in the harness is fixed in the retired example-harness CLI with a
   regression test first (plan 05's M11); a course check is never loosened. Every ladder decision is taken on the measured
   numbers and re-taken before every push.
 - **Alternatives:** (a) estimate durations and rely on them; (b) work around harness defects in the courses.

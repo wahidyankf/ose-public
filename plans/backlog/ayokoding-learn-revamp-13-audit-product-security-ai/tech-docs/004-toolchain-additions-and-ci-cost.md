@@ -84,14 +84,14 @@ a stronger Android validator (the same row as C4), and WinUI 3 compilation, whic
 
 **How each candidate would be added.** Plan 05's "Adding a Toolchain" procedure has three steps, and any GO follows it:
 
-1. **A catalog entry and its files.** A derived `Dockerfile` under `apps/ayokoding-cli/toolchains/<id>/` whose downloads
+1. **A catalog entry and its files.** A derived `Dockerfile` under the retired example-harness CLI whose downloads
    are checked with `sha256sum -c`, Debian packages from a fixed `snapshot.debian.org` date, and a catalog line with the
    id, kind, pin, and install argv. For C1 this is a pinned Chromium build plus one bundled font, so layout is
    byte-identical; for C2 no entry is needed (a wheel in the course lock); for C3 a GUI toolkit with a virtual
    framebuffer; for C4 the Android SDK command-line tools, Gradle, and a pinned platform.
 2. **A fixture unit and a smoke row.** The CLI's own fixture course gets one unit for the id, and the smoke table gets a
    row, so `toolchains build <id>` and the double run are tested without a real course.
-3. **`ayokoding-cli toolchains build <id>`.** Run once per id in Phase 1 and recorded with the build time and image size.
+3. **`the retired example-harness CLI toolchains build <id>`.** Run once per id in Phase 1 and recorded with the build time and image size.
 
 **What each would cost, and why only C2 is free.**
 
@@ -117,7 +117,7 @@ and a weighted split.
 
 ## Why an Addition Is Expensive
 
-- **Any change under `apps/ayokoding-cli/toolchains/` puts the PR's examples check in FULL mode** (plan 05), unless
+- **Any change under the retired example-harness CLI puts the PR's examples check in FULL mode** (plan 05), unless
   plan 12's toolchain-aware selection (rung 2t) is merged: with it, the change selects only the courses that declare
   the changed id. Phase 0 reads the merged selection code to learn which case applies.
 - **FULL mode in a pull request still runs as `selection: since`.** The reusable workflow gives `since` a 60-minute
@@ -149,7 +149,7 @@ course changes at once, and the ledger records it.
 
 ## The CI Budget
 
-**What the check does today.** Plan 05's `examples-plan` job runs `ayokoding-cli examples affected` and emits the shard
+**What the check does today.** Plan 05's `examples-plan` job runs `the retired example-harness CLI examples affected` and emits the shard
 list; the reusable workflow runs each shard with `--shard K/N`, which splits the selected courses by sorted slug (shard
 K keeps every N-th course starting at K). Plans 08, 11, and 12 may have changed the rule to count units, to scale
 the shard count up to 8, to split by weight, and to raise the `since` timeout to 120; Phase 0 reads the merged workflow

@@ -8,7 +8,7 @@ folder would hide the decision) and so that an executor can see where each cours
 
 Positions are the flattened positions of the manifests as plan 02 specifies them for the three software-engineer paths
 and as plan 08 specifies them for the AI Engineer path (read 2026-10-09), in the form `position / length`. Phase 0
-re-reads the merged manifests under `apps/ayokoding-www/src/features/course-paths/manifests/` and records any
+re-reads the merged manifests under `apps/ayokoding-web/manifests/` and records any
 difference. Every one of the 45 courses is in at least one of the four career paths.
 
 | Course                                                                                                             | Paths (position / length)                                                                                                                                                                                                                     |

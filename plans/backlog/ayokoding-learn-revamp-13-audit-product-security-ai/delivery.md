@@ -101,11 +101,11 @@ flowchart TD
 - **At most 3 background agents at any time** (N = 3):
   - Phases 2–6: per course, a mode checker for CP-1 (`tutorial-by-example-checker` or
     `tutorial-annotated-concept-checker`), the maker named in each course block
-    (`apps-ayokoding-www-by-example-maker` or `apps-ayokoding-www-annotated-concept-maker`) for authoring gaps,
+    (`apps-ayokoding-web-by-example-maker` or `apps-ayokoding-web-annotated-concept-maker`) for authoring gaps,
     `swe-developer` for units, `run.yaml`, expected files, fixtures, and determinism, and the mode's fixer
     (`tutorial-by-example-fixer` or `tutorial-annotated-concept-fixer`) for gate findings. The gates run the
     checker and fixer agents their workflows name, then `content-checker` and `content-fixer`. Each agent writes
-    only inside `apps/ayokoding-www/content/en/learn/courses/<slug>/`.
+    only inside `apps/ayokoding-web/content/en/learn/courses/<slug>/`.
   - Phase 1: `swe-developer` for the content-safety test, the scanner, the spikes, and any ladder change (Go and
     workflow); `specs-maker` for the Gherkin.
   - Phase 8: `rules-maker`, then `docs-fixer` and `readme-fixer`.
@@ -120,18 +120,15 @@ flowchart TD
   [tech-docs/006](./tech-docs/006-execution-model.md#the-execution-ledger). Other scratch (raw output, spike
   units, the saved partial work of BLOCKED courses) lives in `local-tmp/ayokoding-learn/plan-13/` and
   `local-tmp/ayokoding-learn/blocked/` (gitignored).
-- **No ad-hoc scripts (series decision 37).** Checks run through the app's tests and `ayokoding-cli`.
+- **No ad-hoc scripts (series decision 37).** Checks run through the app's tests and the author's own check of each code unit.
   Read-only inspection with `rtk git grep`, `rtk git diff`, `rtk git ls-tree`, and `rtk wc -w` is fine.
 - **Evidence hygiene:** evidence files contain repository-relative paths only. Never paste an
   absolute home-directory path, a hostname, a token, or `.env*` content.
-- **Never commit** `apps/ayokoding-www/next-env.d.ts` (the dev server rewrites it) or
-  `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
+- **Never commit** `.serena/project.yml`. Before every commit run `rtk git status --short` and restore the file with
   `rtk git checkout -- <file>` if it shows as modified.
-- **Indonesian content stays untouched (decision 35).** `GEN-INDEXES` and `DEV` regenerate indexes for
-  both locales. After each run, `rtk git status --short -- apps/ayokoding-www/content/id` must be
-  empty; if not, run `rtk git checkout -- apps/ayokoding-www/content/id`.
-- **Never touch** `.env.prod` or `.env.stag`. If the dev server needs a variable, copy the key from
-  `apps/ayokoding-www/.env.example` into an uncommitted `apps/ayokoding-www/.env.local`.
+- **Indonesian content stays untouched (decision 35).** Any edit can touch both locales. After each run, `rtk git status --short -- apps/ayokoding-web/content/id` must be
+  empty; if not, run `rtk git checkout -- apps/ayokoding-web/content/id`.
+- **Never touch** `.env.prod` or `.env.stag`.
 - **No git identity changes.** Never run `git config user.*`. Never use a bare `git stash`.
 - **No real network, model, credential, or target.** A packet never calls a hosted model, never reads a credential,
   and never touches a real host. AI units use the scripted model of
@@ -145,8 +142,7 @@ flowchart TD
   until the user decides. A safety finding in a security course is never waived by the cap.
 - **Failure handling:** on any unexpected failure, save the output to the phase evidence file, fix the
   root cause (never skip, retry-until-green, loosen, widen, quarantine, or delete a test), rerun the same
-  command, and note the fix. A harness defect is fixed in `apps/ayokoding-cli` with a regression test
-  (plan 05's M11), never by weakening a course check.
+  command, and note the fix. A defect found in a check is fixed with a regression test, never by weakening a course check.
 - **Planning figures are not estimates.** Every CI minute in this plan is a planning figure with invented
   per-invocation seconds. Phase 1 replaces them with measurements, and every ladder decision is taken on the
   measured numbers.
@@ -159,59 +155,30 @@ flowchart TD
 
 Run every command from the execution worktree root. Expected results are stated at each use.
 
-| Name                               | Command                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UNIT-FE <file>`                   | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit-fe <file>`                                                                                                                                                                                                                                                                                                    |
-| `UNIT-NODE <files>`                | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit <files>`                                                                                                                                                                                                                                                                                                      |
-| `COMPLETION`                       | `UNIT-NODE tests/unit/be-steps/audited-course-completion.steps.ts`                                                                                                                                                                                                                                                                                                                                                                                |
-| `COMPLETION-PROBE <slug> <format>` | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- env AUDIT_PROBE=<slug>:<format> npx vitest run --project unit tests/unit/be-steps/audited-course-completion.steps.ts` (adds one probe row for this run only)                                                                                                                                                                                |
-| `SAFETY`                           | `UNIT-NODE tests/unit/be-steps/course-content-safety.steps.ts tests/unit/be-steps/course-safety-scan.unit.test.ts` (the four safety scenarios and the scanner's helper test)                                                                                                                                                                                                                                                                      |
-| `SAFETY-PROBE <slug> <format>`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- env AUDIT_PROBE=<slug>:<format> npx vitest run --project unit tests/unit/be-steps/course-content-safety.steps.ts` (adds one probe row for this run only)                                                                                                                                                                                    |
-| `CAPSTONE-SHAPE`                   | `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` (plan 08's capstone content-shape test; use the merged name recorded in Phase 0)                                                                                                                                                                                                                                                                                              |
-| `LANDING-HEADER`                   | `UNIT-FE tests/unit/fe-steps/course-landing-header.steps.tsx` (the Unit binding of the Start-button cases)                                                                                                                                                                                                                                                                                                                                        |
-| `FILLER`                           | `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts` (plan 09's guard; the verbose reporter prints the metrics table for every course)                                                                                                                                                                                                                                                                                                          |
-| `PATH-TESTS`                       | `UNIT-NODE tests/unit/features/course-paths/manifests/path-model-integrity.unit.test.ts tests/unit/features/course-paths/manifests/manifest-membership.unit.test.ts tests/unit/features/course-paths/manifests/careers/careers-ai-manifest.unit.test.ts tests/unit/features/course-paths/manifests/careers/career-goals.unit.test.ts tests/unit/features/content/course-frontmatter.unit.test.ts` (use the merged file names recorded in Phase 0) |
-| `META`                             | `UNIT-NODE tests/unit/be-steps/course-metadata.steps.ts` (plan 03's drift test; prints the expected `estimatedHours` and checks `format` values)                                                                                                                                                                                                                                                                                                  |
-| `QUICK`                            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:quick`                                                                                                                                                                                                                                                                                                                         |
-| `INTEGRATION`                      | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:test:integration`                                                                                                                                                                                                                                                                                                                      |
-| `BEHAVIOUR`                        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:coverage:behaviour`                                                                                                                                                                                                                                                                                                            |
-| `E2E-BEHAVIOUR`                    | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:coverage:behaviour`                                                                                                                                                                                                                                                                                                     |
-| `BE-E2E-BEHAVIOUR`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:coverage:behaviour`                                                                                                                                                                                                                                                                                                     |
-| `E2E-QUICK`                        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:quick`                                                                                                                                                                                                                                                                                                                  |
-| `E2E`                              | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e`                                                                                                                                                                                                                                                                                                                       |
-| `BUILD`                            | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:build`                                                                                                                                                                                                                                                                                                                                 |
-| `GEN-INDEXES`                      | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes`                                                                                                                                                                                                                                                                                                               |
-| `VALIDATE-INDEXES`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:validate-indexes`                                                                                                                                                                                                                                                                                                                   |
-| `DEV`                              | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-www` (serves `http://localhost:3101`)                                                                                                                                                                                                                                                                                                     |
-| `LINT-MD`                          | `rtk npm run lint:md`                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `CLI-BUILD`                        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:build`                                                                                                                                                                                                                                                                                                                              |
-| `CLI-QUICK`                        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:test:quick`                                                                                                                                                                                                                                                                                                                         |
-| `CLI-E2E`                          | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-cli:test:e2e`                                                                                                                                                                                                                                                                                                                              |
-| `CLI <args>`                       | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli <args>`                                                                                                                                                                                                                                                                                                                           |
-| `FIXTURE <args>`                   | `CLI --content apps/ayokoding-cli/tests/testdata/courses <args>`                                                                                                                                                                                                                                                                                                                                                                                  |
-| `SMOKE`                            | `CLI --content apps/ayokoding-cli/tests/testdata/toolchain-smoke examples check --all`                                                                                                                                                                                                                                                                                                                                                            |
-| `TC-LIST`                          | `CLI toolchains list`                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `TC-BUILD <id>`                    | `CLI toolchains build <id>`                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `EX-VALIDATE <slug>`               | `CLI examples validate --course <slug>`                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `EX-SYNC <slug>`                   | `CLI examples sync --course <slug>`                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `EX-SYNC-WRITE <slug>`             | `CLI examples sync --course <slug> --write` (repairs anchored fences from their files)                                                                                                                                                                                                                                                                                                                                                            |
-| `EX-RECORD <slug>`                 | `CLI examples run --course <slug> --record` (writes only missing expected files)                                                                                                                                                                                                                                                                                                                                                                  |
-| `EX-CHECK <slug>`                  | `CLI examples check --course <slug>`                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `EX-COVERAGE`                      | `CLI --output json examples coverage`                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `COVERAGE-COURSE <slug>`           | `CLI examples coverage --course <slug> --min-percent 100` (if the merged CLI has no `--course` on `coverage`, read the course's entry in the `EX-COVERAGE` JSON instead and record the difference)                                                                                                                                                                                                                                                |
-| `COVERAGE-ALL`                     | `CLI examples coverage --min-percent 100`                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `EXAMPLES`                         | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:examples:check` (add `--configuration=full` for a full run)                                                                                                                                                                                                                                                                            |
-| `RUFF <files>`                     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ruff format --no-cache <files>`                                                                                                                                                                                                                                                                                                                                      |
-| `FORMAT <lang> <files>`            | The repository formatter for the language, as the commit hook runs it (`ruff`, `shfmt`, `csharpier`, Prettier), through `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- <formatter> <files>`; Phase 0 records the exact invocation for each language, and records that Kotlin, Swift, and Dart have none                                                                                                             |
-| `UV-LOCK <slug>`                   | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- uv pip compile --generate-hashes apps/ayokoding-www/content/en/learn/courses/<slug>/learning/code/requirements.in -o apps/ayokoding-www/content/en/learn/courses/<slug>/learning/code/requirements.lock`                                                                                                                                                         |
-| `NPM-LOCK <slug>`                  | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . --cwd apps/ayokoding-www/content/en/learn/courses/<slug>/learning/code -- npm install --package-lock-only` (Phase 1's SP1 records the exact form for the jsdom stack)                                                                                                                                                                                               |
-| `ADAPTERS-GEN`                     | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino harness adapters generate`                                                                                                                                                                                                                                                                                                                               |
-| `ADAPTERS-VALIDATE`                | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ./rhino harness adapters validate`                                                                                                                                                                                                                                                                                                                                   |
+| Name                    | Command                                                                                                                                                                                                                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LANDING-HEADER`        | `UNIT-FE tests/unit/fe-steps/course-landing-header.steps.tsx` (the Unit binding of the Start-button cases)                                                                                                                                                                                                                            |
+| `QUICK`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick`                                                                                                                                                                                                             |
+| `INTEGRATION`           | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration`                                                                                                                                                                                                          |
+| `BEHAVIOUR`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:behaviour:coverage`                                                                                                                                                                                                |
+| `E2E-BEHAVIOUR`         | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:behaviour:coverage`                                                                                                                                                                                         |
+| `BE-E2E-BEHAVIOUR`      | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:behaviour:coverage`                                                                                                                                                                                         |
+| `E2E-QUICK`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:quick`                                                                                                                                                                                                      |
+| `E2E`                   | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`                                                                                                                                                                                                           |
+| `BUILD`                 | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:build`                                                                                                                                                                                                                     |
+| `DEV`                   | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-web`                                                                                                                                                                                                                          |
+| `LINT-MD`               | `rtk npm run lint:md`                                                                                                                                                                                                                                                                                                                 |
+| `RUFF <files>`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ruff format --no-cache <files>`                                                                                                                                                                                                                          |
+| `FORMAT <lang> <files>` | The repository formatter for the language, as the commit hook runs it (`ruff`, `shfmt`, `csharpier`, Prettier), through `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- <formatter> <files>`; Phase 0 records the exact invocation for each language, and records that Kotlin, Swift, and Dart have none |
+| `UV-LOCK <slug>`        | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- uv pip compile --generate-hashes apps/ayokoding-web/content/en/learn/courses/<slug>/learning/code/requirements.in -o apps/ayokoding-web/content/en/learn/courses/<slug>/learning/code/requirements.lock`                                             |
+| `NPM-LOCK <slug>`       | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . --cwd apps/ayokoding-web/content/en/learn/courses/<slug>/learning/code -- npm install --package-lock-only` (Phase 1's SP1 records the exact form for the jsdom stack)                                                                                   |
+| `ADAPTERS-GEN`          | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino harness adapters generate`                                                                                                                                                                                                                   |
+| `ADAPTERS-VALIDATE`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ./rhino harness adapters validate`                                                                                                                                                                                                                       |
 
 `UNIT-FE` runs files under `tests/unit/fe-steps/` and `tests/unit/features/**/*.test.{ts,tsx}`;
 `UNIT-NODE` runs `*.unit.test.ts` files and `tests/unit/be-steps/`. Paths after these commands are
-relative to `apps/ayokoding-www/`. `CLI` uses the default content root
-`apps/ayokoding-www/content/en/learn/courses`; build it with `CLI-BUILD` after any CLI or catalog
+relative to `apps/ayokoding-web/`. `CLI` uses the default content root
+`apps/ayokoding-web/content/en/learn/courses`; build it with `CLI-BUILD` after any CLI or catalog
 change (the catalog is embedded). Every `EX-*` command accepts more than one `--course`. Lockfile commands for
 Python, Node, and Dart (`requirements.lock`, `package-lock.json`, `pubspec.lock`) are recorded in the Phase 1
 spike evidence and used by the packets. If Phase 0 records different merged names for any target or command, use the
@@ -223,7 +190,7 @@ merged names everywhere below.
       change set; do not extend a commit beyond it.
 - [ ] [AI] Use the fewest build-valid, independently reviewable and revertible commits, one coherent
       purpose each: one for the content-safety test and scanner, **one per DONE course**
-      (`fix(ayokoding-www): audit <slug> course`), one each for a harness or workflow ladder change, the
+      (`fix(ayokoding-web): audit <slug> course`), one each for a harness or workflow ladder change, the
       tenth completion scenario, and the rules and docs, then evidence and the archival move.
 - [ ] [AI] Follow Conventional Commits: `<type>(<scope>): <description>`, imperative, no period.
 - [ ] [AI] Keep each change with its tests, specs, regenerated indexes, docs, and generated harness
@@ -321,8 +288,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       catalog lists the ids in [tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-cost.md#what-the-catalog-gives);
       the help text shows `--min-percent` and whether `--course` is accepted. A missing name with no replacement stops
       the plan.
-- [ ] [AI] **Plan 09's filler baseline:** open `apps/ayokoding-www/src/features/content/core/course-filler-baseline.ts`
-      on `origin/main`. Acceptance: record the number of entries and the cap (expected 6 and 6 after plan 12), and that
+- [ ] [AI] **Plan 09's filler baseline:** open the filler baseline of the retired Next.js app on `origin/main`. Acceptance: record the number of entries and the cap (expected 6 and 6 after plan 12), and that
       these six slugs are listed with owner `plan-13`: `agent-permissions-and-sandboxing`, `android-app-development`,
       `build-your-own-reactive-ui`, `information-architecture-and-seo`, `linux-app-development`,
       `windows-app-development`, each with the rules in
@@ -342,7 +308,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       `careers/immediately-effective/ai-engineer.json` and its test. Acceptance: record the goal, the 12-course core,
       the four `assumes`, and that eight courses of this plan are core courses (positions 2, 5, 6, 7, 8, 9, 10, and 11).
       Read `capstone-course-completion.steps.ts`. Acceptance: record the constant's name and shape, or that the list is
-      derived from folder names. Run `rtk git grep -n "What this course relies on" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'`
+      derived from folder names. Run `rtk git grep -n "What this course relies on" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'`
       and read each row that names a course of this plan (the 14 courses of
       [tech-docs/005](./tech-docs/005-prerequisites-ai-path-and-capstone-integrity.md#capstone-relies-on-rows-cp-7)).
       Read the Start-button feature and its three bindings, and confirm the Unit binding of "Start falls back to the
@@ -359,7 +325,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       the smoke fixtures for `java` and `kotlin` pass. If an image fails to build or its smoke fixture fails, stop and
       report: `android-app-development` cannot start, and no course is weakened to fit.
 - [ ] [AI] **Drift check — the 45 courses:** run
-      `rtk git diff --stat bb7f90137 origin/main -- <the 45 course folders under apps/ayokoding-www/content/en/learn/courses>`
+      `rtk git diff --stat bb7f90137 origin/main -- <the 45 course folders under apps/ayokoding-web/content/en/learn/courses>`
       (the slugs are in [syllabus/courses/README.md](./syllabus/courses/README.md)). For every listed file,
       open its diff and name the plan that made it. Acceptance: every change comes from plans 01 to 12 (for
       example title-prefix removal, `category`, `description`, `format`, `prerequisites`, a capstone relies-on row), and
@@ -401,11 +367,11 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       the drilling page of `agent-tools-and-mcp`, and `/id`. Acceptance: screenshots
       `<plan>/evidence/phase-0-before-<page>-<locale>-<bp>px.png` exist; record what each shows. Run the catalog tRPC
       procedure recorded in the name map (the batch URL form of
-      `apps/ayokoding-www-fe-e2e/tests/e2e/steps/backend-helpers.ts`). Acceptance: status 200; record the number
+      the retired Next.js app's backend helper). Acceptance: status 200; record the number
       of `outlineCourseIds` (the baseline B), the `estimatedHours` of `frontend-essentials`, `agent-tools-and-mcp`,
       and `offensive-security`, and the `format` of `behavioral-and-leadership-interviews` and
       `system-design-interview`. Stop `DEV`; then confirm
-      `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore if not).
+      `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore if not).
 - [ ] [AI] Create the ledger section `## Plan 13 — audit product, security, and AI` with one `PENDING` row per
       course, ordered by wave as in [tech-docs/006](./tech-docs/006-execution-model.md#waves-in-prerequisite-order),
       an empty second section for CI figures, and an empty third section for `needs-decision` rows.
@@ -454,7 +420,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 
 ### AC-1.2 — RED then GREEN: the scanner, the step file, and the scope
 
-- [ ] [AI] Write the helper test first: `apps/ayokoding-www/tests/unit/be-steps/course-safety-scan.unit.test.ts` over an
+- [ ] [AI] Write the scanner's helper test first (the retired Next.js app's safety scanner test; no surviving file yet) over an
       in-memory course tree, covering a tree with a `socket` import, an `openai` import, a public IPv4 address, and a
       missing `## Safety boundary` section (each must be reported), a clean tree (must pass), and the exceptions list
       (each entry names a file that exists, a pattern that still occurs in it, and a reason of at least 10 characters).
@@ -470,16 +436,11 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       and `SAFETY-PROBE agentic-ai by-example`. Acceptance: record which scenarios fail for each, so the step file is
       shown to tell courses apart; scenario 1 must fail for the two security courses (neither has the section today).
 - [ ] [AI] Run `BEHAVIOUR`, `E2E-BEHAVIOUR`, `BE-E2E-BEHAVIOUR`, and `QUICK`. Acceptance: each exits 0. Commit
-      `test(ayokoding-www): add course content safety test`.
+      `test(ayokoding-web): add course content safety test`.
 
 ### AC-1.3 — Spikes
 
-Each spike is a throwaway unit under `local-tmp/ayokoding-learn/plan-13/probe/<spike>/`, run through the real
-harness twice with `CLI --content local-tmp/ayokoding-learn/plan-13/probe examples run --course <probe> --record`
-and then without `--record`. A spike that tests a toolchain candidate (SP2, SP7, SP9, and SP13) adds the candidate to a
-scratch copy of the catalog in the worktree, builds it with `TC-BUILD <id>`, measures it, and then discards the catalog
-change with `rtk git restore -- apps/ayokoding-cli/toolchains`; a catalog change is committed only on a GO below.
-A failed spike does not stop the plan: it selects the fallback named in its entry, and the briefs of the
+Each spike is a throwaway unit under `local-tmp/ayokoding-learn/plan-13/probe/<spike>/`, built and run by the author with the toolchain it names, twice, and the two outputs compared. A failed spike does not stop the plan: it selects the fallback named in its entry, and the briefs of the
 affected courses already describe it.
 
 - [ ] [AI] **SP1 · Locked jsdom test stack:** Does a hash-locked `package-lock.json` (jsdom, a test runner, and the DOM testing library) install from `dependencies.lockfile` with the network off under `typescript` and give byte-identical output on two runs for five DOM shapes (click events, form submit, focus order, an async state update, an accessibility-tree query)? Acceptance: the result `pass` or `fail`, the measured seconds, and the course(s) it serves (`advanced-frontend`, `build-your-own-reactive-ui`, `capstone-full-stack-app`, `frontend-essentials`) are in `<plan>/evidence/phase-1-spikes.md`. On `pass`: DOM-semantic examples run for real in jsdom; no catalog change. On `fail`, the fallback is selected: The DOM examples become Node models of the DOM subset they teach, labelled as models, and the browser launch lines are illustrations.
@@ -498,12 +459,7 @@ affected courses already describe it.
 
 ### AC-1.4 — Markdown formatter round trip
 
-- [ ] [AI] In a probe course add a lesson with anchored `python`, `typescript`, and `shell` fences and their files.
-      Run `CLI --content local-tmp/ayokoding-learn/plan-13/probe examples sync --course <probe> --write`, then
-      `rtk npx prettier --write` on the lesson, then the same sync without `--write`. Acceptance: exit 0, which
-      proves the commit hook's formatter leaves anchored code fences byte-identical. If it fails, fix the
-      formatter configuration for `apps/ayokoding-www/content/**/*.md` code fences at the root, with a regression
-      check, and record the fix. Delete the probe course (scratch only).
+- [ ] [AI] In a probe course add a lesson with `python`, `typescript`, and `shell` fences and their code files. Run `rtk npx prettier --write` on the lesson, then confirm that the code inside each fence is still byte-identical to its code file. Acceptance: the fences match. If they do not, fix the formatter configuration for `apps/ayokoding-web/content/**/*.md` code fences at the root, record the fix, and delete the probe course (scratch only).
 
 ### AC-1.5 — Measure and decide the CI ladder
 
@@ -525,27 +481,6 @@ affected courses already describe it.
       120). Record which rungs plans 11 and 12 already merged (Phase 0). If the projection still exceeds the rule
       after rung 3, record that the heaviest course will be marked BLOCKED with the cause "does not fit the CI budget"
       and report it to the user before any wave starts.
-- [ ] [AI] **Conditional — rungs 2b, 2c, 2t, and 2d (Go change, test first).** Only for a rung decided above and not
-      already merged. Write the scenarios of that rung from
-      [prd.md](./prd.md#conditional-cli-selection-scenarios) into plan 05's CLI selection feature as merged; write the
-      Go tests first. Acceptance (RED): the failing case of the rung's row in
-      [tech-docs/007](./tech-docs/007-testing-strategy.md#conditional-harness-tests) fails. Make the change where
-      Phase 0 found the rule (the workflow step or the CLI's `affected` output). Acceptance (GREEN): the rung's
-      GREEN case passes. Run `CLI-QUICK` and `CLI-E2E`. Update `apps/ayokoding-cli/README.md` if it states the shard
-      or selection rule. Commit `fix(ayokoding-cli): scale examples shards with the number of units` (or the message
-      that fits the rung).
-- [ ] [AI] **Conditional — rung 3.** Only if decided above and not already merged. In the reusable examples workflow
-      raise `timeout-minutes` for `selection: since` from 60 to 120 and record the reason in the workflow comment.
-      Acceptance: the workflow file changes only that value and its comment; the draft PR's own run at push 1
-      finishes inside the new timeout. Commit `ci(ayokoding-www): allow 120 minutes for the changed-course examples check`.
-- [ ] [AI] **Toolchain decisions.** For each of the four candidates (C1 `chromium`, C2 a Python type checker, C3 a
-      headless GUI toolkit, C4 the Android Gradle and SDK) apply the
-      [budget rule](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-toolchain-budget-rule) to the measured
-      figures and record GO or NO-GO (default NO-GO; an unmeasured item is a no). C2 as a wheel in a course lock is not
-      an addition and needs no GO. Acceptance: four rows in the evidence. On any GO, land all GO entries together in
-      one early commit (`feat(ayokoding-cli): add <ids> toolchains`) with the fixture units, smoke rows, and
-      `TC-BUILD` proof, and tell the user that every later push of this PR runs the full examples check unless rung 2t is
-      merged. Update the affected briefs in this branch.
 - [ ] [AI] **Scripted-model kit design (SP12).** Record the kit's file name, line count (under 150), the three code
       roots that receive an identical copy, and the shapes that need a second fixture, in
       `<plan>/evidence/phase-1-spikes.md`. Acceptance: the AI packets receive this record as input.
@@ -581,7 +516,7 @@ it runs after CP-5 and before the commit of CP-6.
 | **CP-3**   | The mode gate — [Tutorial By Example](../../../repo-governance/workflows/quality/tutorial-by-example-quality-gate.md) or [Annotated Concept](../../../repo-governance/workflows/quality/tutorial-annotated-concept-quality-gate.md) — runs with `subject` = the course folder, `mode: normal`, `max-cycles: 2`. Verdict `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row. Otherwise BLOCKED at "mode gate".                                                                                                                                                                                                                                                                                                                                                                        |
 | **CP-4**   | The [Content Quality Gate](../../../repo-governance/workflows/quality/content-quality-gate.md) runs with `subject` = the course's Markdown pages, `mode: normal`, `max-cycles: 2`. Same verdict rule. For an AI course the checker reads tech-docs/011; for a security course it reads tech-docs/012, and an open safety finding is never accepted. Otherwise BLOCKED at "content gate".                                                                                                                                                                                                                                                                                                                                                                                                           |
 | **CP-5**   | The coordinator runs `EX-CHECK <slug>` and `EX-COVERAGE` after the gates' fixers. Exit 0 and `covered: true`; for a no-code course `EX-VALIDATE` reports it not applicable. A failure goes back to the course's `swe-developer` packet with the output, at most 2 repair cycles, each followed by `EX-CHECK`. Otherwise BLOCKED at "harness".                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **CP-6**   | `estimatedHours` recomputed and set; any `prerequisites` change made with the path tests green (and `format` for the two corrected courses); the registry row added and `COMPLETION` green; `SAFETY` green for a course in its scope; for the six filler-baseline courses the entry removed and the cap lowered; for the three capstones the slug added to plan 08's constant; the ledger row complete, including the sources checked; one commit `fix(ayokoding-www): audit <slug> course` with explicit paths only. A BLOCKED course follows [Blocked Courses](./tech-docs/006-execution-model.md#blocked-courses): saved, restored, recorded, reported, and left out of every commit.                                                                                                           |
+| **CP-6**   | `estimatedHours` recomputed and set; any `prerequisites` change made with the path tests green (and `format` for the two corrected courses); the registry row added and `COMPLETION` green; `SAFETY` green for a course in its scope; for the six filler-baseline courses the entry removed and the cap lowered; for the three capstones the slug added to plan 08's constant; the ledger row complete, including the sources checked; one commit `fix(ayokoding-web): audit <slug> course` with explicit paths only. A BLOCKED course follows [Blocked Courses](./tech-docs/006-execution-model.md#blocked-courses): saved, restored, recorded, reported, and left out of every commit.                                                                                                           |
 | **CP-7**   | Every capstone that lists the course ([tech-docs/005](./tech-docs/005-prerequisites-ai-path-and-capstone-integrity.md#capstone-relies-on-rows-cp-7)) has an honest `## What this course relies on` row after the course's last text change; a stale row is corrected in the same commit; plan 08's content-shape test is green.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 Per wave, the coordinator starts at most 3 courses at once. After every course of a wave is DONE or BLOCKED it
@@ -621,8 +556,8 @@ Courses: `backend-essentials` (slot 1), `frontend-essentials` (slot 2), `coding-
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `backend-essentials` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `backend-essentials`.
-- [ ] [AI] CP-6 The registry row for `backend-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit backend-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "backend-essentials" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `backend-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit backend-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "backend-essentials" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W1.2 · `frontend-essentials` — By Example, size S
 
@@ -639,8 +574,8 @@ Courses: `backend-essentials` (slot 1), `frontend-essentials` (slot 2), `coding-
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `frontend-essentials` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `frontend-essentials`.
-- [ ] [AI] CP-6 The registry row for `frontend-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit frontend-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "frontend-essentials" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `frontend-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit frontend-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "frontend-essentials" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W1.3 · `coding-interview` — By Example, size XL
 
@@ -655,18 +590,18 @@ Courses: `backend-essentials` (slot 1), `frontend-essentials` (slot 2), `coding-
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `coding-interview` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `coding-interview`.
-- [ ] [AI] CP-6 The registry row for `coding-interview` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit coding-interview course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "coding-interview" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `coding-interview` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit coding-interview course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "coding-interview" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 1 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course backend-essentials --course frontend-essentials --course coding-interview` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION` and `FILLER` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 2
 
@@ -689,8 +624,8 @@ Courses: `api-design` (slot 1), `security-essentials` (slot 2), `advanced-fronte
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `api-design` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `api-design`.
-- [ ] [AI] CP-6 The registry row for `api-design` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit api-design course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "api-design" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `api-design` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit api-design course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "api-design" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W2.2 · `security-essentials` — By Example, size S
 
@@ -706,8 +641,8 @@ Courses: `api-design` (slot 1), `security-essentials` (slot 2), `advanced-fronte
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `security-essentials` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `security-essentials`.
-- [ ] [AI] CP-6 The registry row for `security-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit security-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "security-essentials" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `security-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit security-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "security-essentials" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W2.3 · `advanced-frontend` — By Example, size S
 
@@ -722,18 +657,18 @@ Courses: `api-design` (slot 1), `security-essentials` (slot 2), `advanced-fronte
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `advanced-frontend` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `advanced-frontend`.
-- [ ] [AI] CP-6 The registry row for `advanced-frontend` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit advanced-frontend course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "advanced-frontend" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `advanced-frontend` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit advanced-frontend course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "advanced-frontend" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 2 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course api-design --course security-essentials --course advanced-frontend` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 3
 
@@ -756,8 +691,8 @@ Courses: `creating-ai-powered-apps` (slot 1), `backend-at-scale` (slot 2), `beha
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `creating-ai-powered-apps` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `creating-ai-powered-apps`.
-- [ ] [AI] CP-6 The registry row for `creating-ai-powered-apps` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit creating-ai-powered-apps course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "creating-ai-powered-apps" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-data-pipeline`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `creating-ai-powered-apps` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit creating-ai-powered-apps course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "creating-ai-powered-apps" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-data-pipeline`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W3.2 · `backend-at-scale` — By Example, size S
 
@@ -774,8 +709,8 @@ Courses: `creating-ai-powered-apps` (slot 1), `backend-at-scale` (slot 2), `beha
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `backend-at-scale` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `backend-at-scale`.
-- [ ] [AI] CP-6 The registry row for `backend-at-scale` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit backend-at-scale course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "backend-at-scale" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-data-pipeline`, `capstone-real-world-delivery`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `backend-at-scale` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit backend-at-scale course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "backend-at-scale" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-data-pipeline`, `capstone-real-world-delivery`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W3.3 · `behavioral-and-leadership-interviews` — Annotated Concept, no-code, size L
 
@@ -789,23 +724,23 @@ Courses: `creating-ai-powered-apps` (slot 1), `backend-at-scale` (slot 2), `beha
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `behavioral-and-leadership-interviews` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit behavioral-and-leadership-interviews course` with explicit paths only: the course folder with its `_index.md`, the registry row. Change `format` to `annotated-concept-no-code` in the course index and the registry row in this same commit.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "behavioral-and-leadership-interviews" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `behavioral-and-leadership-interviews` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit behavioral-and-leadership-interviews course` with explicit paths only: the course folder with its `_index.md`, the registry row. Change `format` to `annotated-concept-no-code` in the course index and the registry row in this same commit.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "behavioral-and-leadership-interviews" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 3 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course creating-ai-powered-apps --course backend-at-scale` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `behavioral-and-leadership-interviews`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Push 1 — Open the Draft PR
 
-- [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are
+- [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` is
       not staged or modified; restore them if they are.
 - [ ] [AI] Run `QUICK`, `BEHAVIOUR`, `E2E-BEHAVIOUR`, `BE-E2E-BEHAVIOUR`, `SAFETY`, and `EXAMPLES`. Acceptance: each
       exits 0.
@@ -815,7 +750,7 @@ Courses: `creating-ai-powered-apps` (slot 1), `backend-at-scale` (slot 2), `beha
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and open a **draft** PR against `main` with
-      `gh pr create --draft --base main --title "fix(ayokoding-www): audit 45 product, security, and AI courses" --body-file <file>`.
+      `gh pr create --draft --base main --title "fix(ayokoding-web): audit 45 product, security, and AI courses" --body-file <file>`.
       The body states scope, the ledger so far, the CI rungs taken, rollback (revert the merge), and the
       cost/benefit of new code (two test files, one scanner, one registry extension, four rules, and any CI change;
       tests exempt). Record the PR number and append the branch's PR to the Delivery Branch Inventory.
@@ -874,8 +809,8 @@ Courses: `agentic-ai` (slot 1), `evaluating-ai-output-essentials` (slot 2), `it-
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `agentic-ai` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `agentic-ai`.
-- [ ] [AI] CP-6 The registry row for `agentic-ai` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit agentic-ai course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agentic-ai" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `agentic-ai` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit agentic-ai course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agentic-ai" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W4.2 · `evaluating-ai-output-essentials` — Annotated Concept, size S
 
@@ -892,8 +827,8 @@ Courses: `agentic-ai` (slot 1), `evaluating-ai-output-essentials` (slot 2), `it-
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `evaluating-ai-output-essentials` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `evaluating-ai-output-essentials`.
-- [ ] [AI] CP-6 The registry row for `evaluating-ai-output-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit evaluating-ai-output-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "evaluating-ai-output-essentials" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `evaluating-ai-output-essentials` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit evaluating-ai-output-essentials course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "evaluating-ai-output-essentials" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W4.3 · `it-and-application-security` — Annotated Concept, size L
 
@@ -909,18 +844,18 @@ Courses: `agentic-ai` (slot 1), `evaluating-ai-output-essentials` (slot 2), `it-
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `it-and-application-security` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `it-and-application-security`.
-- [ ] [AI] CP-6 The registry row for `it-and-application-security` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit it-and-application-security course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "it-and-application-security" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-real-world-delivery`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `it-and-application-security` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit it-and-application-security course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "it-and-application-security" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-real-world-delivery`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### Wave 4 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course agentic-ai --course evaluating-ai-output-essentials --course it-and-application-security` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 5
 
@@ -943,8 +878,8 @@ Courses: `the-agent-loop` (slot 1), `statistics-for-evaluation` (slot 2), `syste
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `the-agent-loop` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `the-agent-loop`.
-- [ ] [AI] CP-6 The registry row for `the-agent-loop` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit the-agent-loop course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "the-agent-loop" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `the-agent-loop` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit the-agent-loop course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "the-agent-loop" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W5.2 · `statistics-for-evaluation` — Annotated Concept, size S
 
@@ -960,8 +895,8 @@ Courses: `the-agent-loop` (slot 1), `statistics-for-evaluation` (slot 2), `syste
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `statistics-for-evaluation` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `statistics-for-evaluation`.
-- [ ] [AI] CP-6 The registry row for `statistics-for-evaluation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit statistics-for-evaluation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "statistics-for-evaluation" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `statistics-for-evaluation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit statistics-for-evaluation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "statistics-for-evaluation" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W5.3 · `system-design-interview` — Annotated Concept, no-code, size M
 
@@ -975,19 +910,19 @@ Courses: `the-agent-loop` (slot 1), `statistics-for-evaluation` (slot 2), `syste
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `system-design-interview` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit system-design-interview course` with explicit paths only: the course folder with its `_index.md`, the registry row. Change `format` to `annotated-concept-no-code` in the course index and the registry row in this same commit.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "system-design-interview" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `system-design-interview` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit system-design-interview course` with explicit paths only: the course folder with its `_index.md`, the registry row. Change `format` to `annotated-concept-no-code` in the course index and the registry row in this same commit.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "system-design-interview" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 5 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course the-agent-loop --course statistics-for-evaluation` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `system-design-interview`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 6
 
@@ -1010,8 +945,8 @@ Courses: `agent-tools-and-mcp` (slot 1), `android-app-development` (slot 2), `pr
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `agent-tools-and-mcp` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `agent-tools-and-mcp`.
-- [ ] [AI] CP-6 The registry row for `agent-tools-and-mcp` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit agent-tools-and-mcp course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-tools-and-mcp" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `agent-tools-and-mcp` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit agent-tools-and-mcp course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-tools-and-mcp" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W6.2 · `android-app-development` — By Example, size M
 
@@ -1029,8 +964,8 @@ Courses: `agent-tools-and-mcp` (slot 1), `android-app-development` (slot 2), `pr
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `android-app-development` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `android-app-development`.
-- [ ] [AI] CP-6 The registry row for `android-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit android-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `android-app-development` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "android-app-development" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `android-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit android-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `android-app-development` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "android-app-development" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W6.3 · `project-management` — Annotated Concept, no-code, size S
 
@@ -1043,20 +978,20 @@ Courses: `agent-tools-and-mcp` (slot 1), `android-app-development` (slot 2), `pr
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `project-management` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit project-management course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "project-management" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `project-management` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit project-management course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "project-management" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 6 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course agent-tools-and-mcp --course android-app-development` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `project-management`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] Filler baseline: after `android-app-development` the cap reads 5 if the course is DONE; a BLOCKED course keeps its entry (record the number left).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Push 2
 
@@ -1107,8 +1042,8 @@ Courses: `take-home-and-live-coding` (slot 1), `inference-serving-and-model-depl
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `take-home-and-live-coding` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `take-home-and-live-coding`.
-- [ ] [AI] CP-6 The registry row for `take-home-and-live-coding` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit take-home-and-live-coding course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "take-home-and-live-coding" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `take-home-and-live-coding` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit take-home-and-live-coding course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "take-home-and-live-coding" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W7.2 · `inference-serving-and-model-deployment` — By Example, size S
 
@@ -1125,8 +1060,8 @@ Courses: `take-home-and-live-coding` (slot 1), `inference-serving-and-model-depl
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `inference-serving-and-model-deployment` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `inference-serving-and-model-deployment`.
-- [ ] [AI] CP-6 The registry row for `inference-serving-and-model-deployment` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit inference-serving-and-model-deployment course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "inference-serving-and-model-deployment" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `inference-serving-and-model-deployment` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit inference-serving-and-model-deployment course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "inference-serving-and-model-deployment" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W7.3 · `evaluating-ai-systems-in-depth` — By Example, size S
 
@@ -1143,18 +1078,18 @@ Courses: `take-home-and-live-coding` (slot 1), `inference-serving-and-model-depl
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `evaluating-ai-systems-in-depth` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `evaluating-ai-systems-in-depth`.
-- [ ] [AI] CP-6 The registry row for `evaluating-ai-systems-in-depth` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit evaluating-ai-systems-in-depth course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "evaluating-ai-systems-in-depth" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `evaluating-ai-systems-in-depth` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit evaluating-ai-systems-in-depth course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "evaluating-ai-systems-in-depth" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 7 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course take-home-and-live-coding --course inference-serving-and-model-deployment --course evaluating-ai-systems-in-depth` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 8
 
@@ -1177,8 +1112,8 @@ Courses: `agent-context-and-memory` (slot 1), `software-product-engineering` (sl
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `agent-context-and-memory` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `agent-context-and-memory`.
-- [ ] [AI] CP-6 The registry row for `agent-context-and-memory` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit agent-context-and-memory course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-context-and-memory" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `agent-context-and-memory` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit agent-context-and-memory course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-context-and-memory" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W8.2 · `software-product-engineering` — Annotated Concept, no-code, size S
 
@@ -1192,8 +1127,8 @@ Courses: `agent-context-and-memory` (slot 1), `software-product-engineering` (sl
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `software-product-engineering` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit software-product-engineering course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "software-product-engineering" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `software-product-engineering` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit software-product-engineering course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "software-product-engineering" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W8.3 · `detection-engineering-and-siem-operations` — By Example, size L
 
@@ -1209,19 +1144,19 @@ Courses: `agent-context-and-memory` (slot 1), `software-product-engineering` (sl
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `detection-engineering-and-siem-operations` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `detection-engineering-and-siem-operations`.
-- [ ] [AI] CP-6 The registry row for `detection-engineering-and-siem-operations` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit detection-engineering-and-siem-operations course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "detection-engineering-and-siem-operations" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `detection-engineering-and-siem-operations` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit detection-engineering-and-siem-operations course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "detection-engineering-and-siem-operations" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### Wave 8 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course agent-context-and-memory --course detection-engineering-and-siem-operations` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `software-product-engineering`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 9
 
@@ -1245,8 +1180,8 @@ Courses: `agent-permissions-and-sandboxing` (slot 1), `agent-orchestration-subag
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `agent-permissions-and-sandboxing` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `agent-permissions-and-sandboxing`.
-- [ ] [AI] CP-6 The registry row for `agent-permissions-and-sandboxing` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit agent-permissions-and-sandboxing course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `agent-permissions-and-sandboxing` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-permissions-and-sandboxing" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `agent-permissions-and-sandboxing` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit agent-permissions-and-sandboxing course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `agent-permissions-and-sandboxing` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-permissions-and-sandboxing" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W9.2 · `agent-orchestration-subagents-and-observability` — Annotated Concept, size L
 
@@ -1263,8 +1198,8 @@ Courses: `agent-permissions-and-sandboxing` (slot 1), `agent-orchestration-subag
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `agent-orchestration-subagents-and-observability` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `agent-orchestration-subagents-and-observability`.
-- [ ] [AI] CP-6 The registry row for `agent-orchestration-subagents-and-observability` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit agent-orchestration-subagents-and-observability course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-orchestration-subagents-and-observability" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `agent-orchestration-subagents-and-observability` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit agent-orchestration-subagents-and-observability course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agent-orchestration-subagents-and-observability" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`, `capstone-build-your-own-pentest-engine`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W9.3 · `ios-app-development` — By Example, size L
 
@@ -1281,19 +1216,19 @@ Courses: `agent-permissions-and-sandboxing` (slot 1), `agent-orchestration-subag
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `ios-app-development` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `ios-app-development`.
-- [ ] [AI] CP-6 The registry row for `ios-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit ios-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "ios-app-development" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `ios-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit ios-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "ios-app-development" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 9 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course agent-permissions-and-sandboxing --course agent-orchestration-subagents-and-observability --course ios-app-development` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] Filler baseline: after `agent-permissions-and-sandboxing` the cap reads 4 if the course is DONE; a BLOCKED course keeps its entry (record the number left).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Push 3
 
@@ -1344,8 +1279,8 @@ Courses: `offensive-security` (slot 1), `capstone-full-stack-app` (slot 2), `inf
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `offensive-security` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `offensive-security`.
-- [ ] [AI] CP-6 The registry row for `offensive-security` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit offensive-security course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "offensive-security" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`, `capstone-real-world-delivery`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `offensive-security` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit offensive-security course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "offensive-security" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-pentest-engine`, `capstone-real-world-delivery`, `capstone-secure-service`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W10.2 · `capstone-full-stack-app` — Capstone, size L
 
@@ -1360,8 +1295,8 @@ Courses: `offensive-security` (slot 1), `capstone-full-stack-app` (slot 2), `inf
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `capstone-full-stack-app` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `capstone-full-stack-app`.
-- [ ] [AI] CP-6 The registry row for `capstone-full-stack-app` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit capstone-full-stack-app course` with explicit paths only: the course folder with its `_index.md`, the registry row, the slug added to plan 08's capstone content-shape constant (after the probe is GREEN), and the byte-identity pair for `contract/openapi.json` in that step file (rule CC6; `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` stays green).
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "capstone-full-stack-app" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `capstone-full-stack-app` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit capstone-full-stack-app course` with explicit paths only: the course folder with its `_index.md`, the registry row, the slug added to plan 08's capstone content-shape constant (after the probe is GREEN), and the byte-identity pair for `contract/openapi.json` in that step file (rule CC6; `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` stays green).
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "capstone-full-stack-app" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W10.3 · `information-architecture-and-seo` — Annotated Concept, size L
 
@@ -1376,19 +1311,19 @@ Courses: `offensive-security` (slot 1), `capstone-full-stack-app` (slot 2), `inf
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `information-architecture-and-seo` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `information-architecture-and-seo`.
-- [ ] [AI] CP-6 The registry row for `information-architecture-and-seo` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit information-architecture-and-seo course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `information-architecture-and-seo` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "information-architecture-and-seo" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `information-architecture-and-seo` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit information-architecture-and-seo course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `information-architecture-and-seo` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "information-architecture-and-seo" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 10 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course offensive-security --course capstone-full-stack-app --course information-architecture-and-seo` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, `SAFETY`, and `CAPSTONE-SHAPE` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] Filler baseline: after `information-architecture-and-seo` the cap reads 3 if the course is DONE; a BLOCKED course keeps its entry (record the number left).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 11
 
@@ -1410,8 +1345,8 @@ Courses: `linux-app-development` (slot 1), `hybrid-app-development` (slot 2), `c
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `linux-app-development` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `linux-app-development`.
-- [ ] [AI] CP-6 The registry row for `linux-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit linux-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `linux-app-development` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "linux-app-development" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `linux-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit linux-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `linux-app-development` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "linux-app-development" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W11.2 · `hybrid-app-development` — By Example, size L
 
@@ -1426,8 +1361,8 @@ Courses: `linux-app-development` (slot 1), `hybrid-app-development` (slot 2), `c
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `hybrid-app-development` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `hybrid-app-development`.
-- [ ] [AI] CP-6 The registry row for `hybrid-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit hybrid-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "hybrid-app-development" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `hybrid-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit hybrid-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "hybrid-app-development" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W11.3 · `capstone-first-working-software` — Capstone, size L
 
@@ -1443,24 +1378,24 @@ Courses: `linux-app-development` (slot 1), `hybrid-app-development` (slot 2), `c
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `capstone-first-working-software` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `capstone-first-working-software`.
-- [ ] [AI] CP-6 The registry row for `capstone-first-working-software` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit capstone-first-working-software course` with explicit paths only: the course folder with its `_index.md`, the registry row, the slug added to plan 08's capstone content-shape constant (after the probe is GREEN; `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` stays green), and the shape-3 Start-button exemption (the `@e2e-exempt` tag and comment in `course-landing-header.feature`, and the removal of the E2E step bound to this course) because no course without a `learning/` folder remains; if Phase 0 or this wave finds another course without one, rebind the E2E step to it instead (tech-docs/005).
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "capstone-first-working-software" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `capstone-first-working-software` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit capstone-first-working-software course` with explicit paths only: the course folder with its `_index.md`, the registry row, the slug added to plan 08's capstone content-shape constant (after the probe is GREEN; `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` stays green), and the shape-3 Start-button exemption (the `@e2e-exempt` tag and comment in `course-landing-header.feature`, and the removal of the E2E step bound to this course) because no course without a `learning/` folder remains; if Phase 0 or this wave finds another course without one, rebind the E2E step to it instead (tech-docs/005).
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "capstone-first-working-software" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 - [ ] [AI] **Shape-3 Start-button case (part of this course's commit; [tech-docs/005](./tech-docs/005-prerequisites-ai-path-and-capstone-integrity.md#capstones-that-gain-a-learning-folder)).** `capstone-first-working-software` is the second and last course of this plan to gain a `learning/` folder.
-  - [ ] [AI] Re-run the Phase 0 listing: `rtk git ls-tree -d --name-only HEAD apps/ayokoding-www/content/en/learn/courses/<each course>/learning` (or the Phase 0 command) for every course. Acceptance: no course other than the ones already given a folder lacks one. If one remains, rebind the E2E step of "Start falls back to the course overview" to that course instead of exempting it, and record the course in the ledger.
-  - [ ] [AI] If none remains: in `specs/apps/ayokoding/www/behaviours/frontend/course-paths/course-landing-header.feature` add the `@e2e-exempt` tag and the `# Exemption(e2e)` comment with the reason of [prd.md](./prd.md#conditional-frontendcourse-pathscourse-landing-headerfeature-plan-03s-file), and move the integration exemption's alternative proof to `ayokoding-www:test:unit`; remove the step bound to `capstone-first-working-software` from `apps/ayokoding-www-fe-e2e/tests/e2e/steps/course-landing-header.steps.ts`. The scenario text and its Unit binding do not change.
+  - [ ] [AI] Re-run the Phase 0 listing: `rtk git ls-tree -d --name-only HEAD apps/ayokoding-web/content/en/learn/courses/<each course>/learning` (or the Phase 0 command) for every course. Acceptance: no course other than the ones already given a folder lacks one. If one remains, rebind the E2E step of "Start falls back to the course overview" to that course instead of exempting it, and record the course in the ledger.
+  - [ ] [AI] If none remains: in `specs/apps/ayokoding/www/behaviours/frontend/course-paths/course-landing-header.feature` add the `@e2e-exempt` tag and the `# Exemption(e2e)` comment with the reason of [prd.md](./prd.md#conditional-frontendcourse-pathscourse-landing-headerfeature-plan-03s-file), and move the integration exemption's alternative proof to `ayokoding-web:test:quick`; remove the step bound to `capstone-first-working-software` from the retired Next.js app's course-landing-header steps. The scenario text and its Unit binding do not change.
   - [ ] [AI] Run `LANDING-HEADER`, `BEHAVIOUR`, `E2E-BEHAVIOUR`, and `BE-E2E-BEHAVIOUR`. Acceptance: each exits 0 (the Unit proof still runs the fixture trees of all three shapes). Stage the feature file and the E2E steps file with this course's commit.
   - [ ] [AI] Tell the user in the next checkpoint report that one end-to-end binding was exempted, and why.
 
 #### Wave 11 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course linux-app-development --course hybrid-app-development --course capstone-first-working-software` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, `SAFETY`, and `CAPSTONE-SHAPE` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] Filler baseline: after `linux-app-development` the cap reads 2 if the course is DONE; a BLOCKED course keeps its entry (record the number left).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 12
 
@@ -1481,8 +1416,8 @@ Courses: `analytics-and-experimentation` (slot 1), `build-your-own-reactive-ui` 
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `analytics-and-experimentation` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `analytics-and-experimentation`.
-- [ ] [AI] CP-6 The registry row for `analytics-and-experimentation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit analytics-and-experimentation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "analytics-and-experimentation" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `analytics-and-experimentation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit analytics-and-experimentation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "analytics-and-experimentation" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W12.2 · `build-your-own-reactive-ui` — By Example, size M
 
@@ -1497,8 +1432,8 @@ Courses: `analytics-and-experimentation` (slot 1), `build-your-own-reactive-ui` 
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `build-your-own-reactive-ui` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `build-your-own-reactive-ui`.
-- [ ] [AI] CP-6 The registry row for `build-your-own-reactive-ui` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit build-your-own-reactive-ui course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `build-your-own-reactive-ui` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "build-your-own-reactive-ui" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `build-your-own-reactive-ui` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit build-your-own-reactive-ui course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `build-your-own-reactive-ui` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "build-your-own-reactive-ui" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W12.3 · `it-governance-grc` — Annotated Concept, no-code, size M
 
@@ -1511,20 +1446,20 @@ Courses: `analytics-and-experimentation` (slot 1), `build-your-own-reactive-ui` 
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `it-governance-grc` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit it-governance-grc course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "it-governance-grc" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `it-governance-grc` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit it-governance-grc course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "it-governance-grc" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 12 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course analytics-and-experimentation --course build-your-own-reactive-ui` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `it-governance-grc`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION` and `FILLER` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] Filler baseline: after `build-your-own-reactive-ui` the cap reads 1 if the course is DONE; a BLOCKED course keeps its entry (record the number left).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Push 4
 
@@ -1576,8 +1511,8 @@ Courses: `build-your-own-web-framework` (slot 1), `windows-app-development` (slo
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `build-your-own-web-framework` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `build-your-own-web-framework`.
-- [ ] [AI] CP-6 The registry row for `build-your-own-web-framework` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit build-your-own-web-framework course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "build-your-own-web-framework" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `build-your-own-web-framework` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit build-your-own-web-framework course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "build-your-own-web-framework" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W13.2 · `windows-app-development` — By Example, size S
 
@@ -1594,8 +1529,8 @@ Courses: `build-your-own-web-framework` (slot 1), `windows-app-development` (slo
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `windows-app-development` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `windows-app-development`.
-- [ ] [AI] CP-6 The registry row for `windows-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit windows-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `windows-app-development` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "windows-app-development" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `windows-app-development` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit windows-app-development course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `windows-app-development` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "windows-app-development" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W13.3 · `agentic-coding` — Annotated Concept, size M
 
@@ -1611,19 +1546,19 @@ Courses: `build-your-own-web-framework` (slot 1), `windows-app-development` (slo
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `agentic-coding` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `agentic-coding`.
-- [ ] [AI] CP-6 The registry row for `agentic-coding` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit agentic-coding course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agentic-coding" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `agentic-coding` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit agentic-coding course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "agentic-coding" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 13 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course build-your-own-web-framework --course windows-app-development --course agentic-coding` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] Filler baseline: after `windows-app-development` the cap reads 0 if the course is DONE; a BLOCKED course keeps its entry (record the number left).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 14
 
@@ -1644,8 +1579,8 @@ Courses: `capstone-interview-loop` (slot 1), `engineering-management` (slot 2), 
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `capstone-interview-loop` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `capstone-interview-loop`.
-- [ ] [AI] CP-6 The registry row for `capstone-interview-loop` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit capstone-interview-loop course` with explicit paths only: the course folder with its `_index.md`, the registry row, and the slug added to plan 08's capstone content-shape constant (after the probe is GREEN; `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` stays green).
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "capstone-interview-loop" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `capstone-interview-loop` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit capstone-interview-loop course` with explicit paths only: the course folder with its `_index.md`, the registry row, and the slug added to plan 08's capstone content-shape constant (after the probe is GREEN; `UNIT-NODE tests/unit/be-steps/capstone-course-completion.steps.ts` stays green).
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "capstone-interview-loop" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W14.2 · `engineering-management` — Annotated Concept, no-code, size S
 
@@ -1658,8 +1593,8 @@ Courses: `capstone-interview-loop` (slot 1), `engineering-management` (slot 2), 
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `engineering-management` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit engineering-management course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "engineering-management" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-lead-at-altitude`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `engineering-management` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit engineering-management course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "engineering-management" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-lead-at-altitude`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### W14.3 · `product-patterns-for-probabilistic-systems` — Annotated Concept, no-code, size S
 
@@ -1673,19 +1608,19 @@ Courses: `capstone-interview-loop` (slot 1), `engineering-management` (slot 2), 
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `product-patterns-for-probabilistic-systems` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit product-patterns-for-probabilistic-systems course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "product-patterns-for-probabilistic-systems" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `product-patterns-for-probabilistic-systems` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit product-patterns-for-probabilistic-systems course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "product-patterns-for-probabilistic-systems" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### Wave 14 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course capstone-interview-loop` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `engineering-management`, `product-patterns-for-probabilistic-systems`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `CAPSTONE-SHAPE` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Wave 15
 
@@ -1704,8 +1639,8 @@ Courses: `technical-communication` (slot 1), `fine-tuning-and-adaptation` (slot 
 - [ ] [AI] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] [AI] CP-6 The registry row for `technical-communication` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit technical-communication course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "technical-communication" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `technical-communication` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit technical-communication course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "technical-communication" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W15.2 · `fine-tuning-and-adaptation` — By Example, size S
 
@@ -1722,8 +1657,8 @@ Courses: `technical-communication` (slot 1), `fine-tuning-and-adaptation` (slot 
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `fine-tuning-and-adaptation` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `fine-tuning-and-adaptation`.
-- [ ] [AI] CP-6 The registry row for `fine-tuning-and-adaptation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit fine-tuning-and-adaptation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "fine-tuning-and-adaptation" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] [AI] CP-6 The registry row for `fine-tuning-and-adaptation` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit fine-tuning-and-adaptation course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "fine-tuning-and-adaptation" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 #### W15.3 · `async-python-and-fastapi-services` — By Example, size S
 
@@ -1739,19 +1674,19 @@ Courses: `technical-communication` (slot 1), `fine-tuning-and-adaptation` (slot 
 - [ ] [AI] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] [AI] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] [AI] CP-5 `EX-CHECK` for `async-python-and-fastapi-services` exits 0 (at most 2 repair cycles); `EX-COVERAGE` shows `covered: true` for `async-python-and-fastapi-services`.
-- [ ] [AI] CP-6 The registry row for `async-python-and-fastapi-services` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit async-python-and-fastapi-services course` with explicit paths only: the course folder with its `_index.md`, the registry row.
-- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "async-python-and-fastapi-services" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
+- [ ] [AI] CP-6 The registry row for `async-python-and-fastapi-services` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit async-python-and-fastapi-services course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] [AI] CP-7 Capstone relies-on: `rtk git grep -n "async-python-and-fastapi-services" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` lists `capstone-build-your-own-coding-agent`; read each `## What this course relies on` row for this course and confirm the audited course still teaches the named concepts at definition level; edit the row and the capstone paragraph that restates it in the same commit if not. The content-shape test (CL1, CL4) must stay green.
 
 #### Wave 15 gate
 
 - [ ] [AI] Every course of the wave is DONE (committed) or BLOCKED (restored, reported, ledger row complete).
-- [ ] [AI] `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); `VALIDATE-INDEXES` exits 0.
+- [ ] [AI] Confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not).
 - [ ] [AI] `CLI examples check --course fine-tuning-and-adaptation --course async-python-and-fastapi-services` (only the DONE courses) exits 0, and `EX-COVERAGE` shows `covered: true` for each of them.
 - [ ] [AI] `technical-communication`: `EX-VALIDATE` reports the course as not applicable (no code), and `EX-COVERAGE` lists it under not applicable.
 - [ ] [AI] `COMPLETION`, `FILLER`, and `SAFETY` exit 0.
 - [ ] [AI] If any course of the wave changed `prerequisites` or `format`, `PATH-TESTS` exits 0 (the course commit already ran it; this is the wave-level repeat).
 - [ ] [AI] The ledger shows the measured minutes of each DONE course. If the measured projection of the longest shard for the next push is above 75 percent of the applicable timeout, apply the next rung of the [response ladder](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder) now, with its regression test, and record it.
-- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are not modified.
+- [ ] [AI] `rtk git status --short` shows only this wave's course folders, shared files the coordinator edited, and `<plan>/`; `.serena/project.yml` is not modified.
 
 ### Push 5
 
@@ -1834,10 +1769,10 @@ plan closes.
 - [ ] [AI] Bind it in the step file with the 45 slugs and their planned formats (27 `by-example`, 7 `annotated-concept`,
       8 `annotated-concept-no-code`, 3 `capstone`), `AUDITED_COURSES`, and `DEFERRED_BY_USER`. Temporarily delete one row
       from `audited-courses.ts`, run `COMPLETION`, and save the failing output (exit 1, the slug named); restore with
-      `rtk git checkout -- apps/ayokoding-www/tests/unit/be-steps/audited-courses.ts`, rerun, and save the passing
+      the registry file (the retired Next.js app's audited-course list) from git, rerun, and save the passing
       output (exit 0).
 - [ ] [AI] Run `BEHAVIOUR`, `E2E-BEHAVIOUR`, `BE-E2E-BEHAVIOUR`, and `QUICK`. Acceptance: each exits 0. Commit
-      `test(ayokoding-www): require every course audited by plan 13 in the completion registry`.
+      `test(ayokoding-web): require every course audited by plan 13 in the completion registry`.
 
 ### Automatic Rule-Impact Coverage — repository `ose-public`, action: create rules AF1, AF2, SF1, and SF2
 
@@ -1858,12 +1793,12 @@ plan closes.
       [Placement](../../../repo-governance/workflows/quality/rules-propagation/002-placement.md), confirm the
       homes in tech-docs/010 under the merged module names recorded in Phase 0 (AF1 and AF2 in
       `code-example-harness.md`; SF1 and SF2 in `course-quality-guards.md`; if a module is absent, create
-      `.agents/skills/apps-ayokoding-www-developing-content/reference/audited-courses.md` for all four rules and link
+      `.agents/skills/apps-ayokoding-web-developing-content/reference/audited-courses.md` for all four rules and link
       it from `SKILL.md` and `reference/README.md`). Acceptance: the record names the home and the reach of each rule.
 - [ ] [AI] **Canonical edits:** add AF1 and AF2 to `code-example-harness.md` and SF1 and SF2 to
       `course-quality-guards.md` in the rule form the skill already uses (statement, reason, violating and conforming
       example, enforcement line), with the exact text of tech-docs/010 and no link into `plans/`; extend the two
-      pointer sentences in `repo-governance/development/quality/gate-adapters/ayokoding-www.md` by one clause each. If
+      pointer sentences in `repo-governance/development/quality/gate-adapters/ayokoding-web.md` by one clause each. If
       the merged TC2 text states a count of registered courses, replace the count with the words "the courses in the
       registry". Acceptance: the skill and the adapter stay within their word budgets.
 - [ ] [AI] **Enforcement disposition:** AF1, SF1, and SF2 → **Gated** by `course-content-safety.feature`; AF2 →
@@ -1900,7 +1835,7 @@ plan closes.
 - [ ] [AI] Run [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md) for the
       branch's change, covering at least the files in
       [tech-docs/010 Docs Propagation](./tech-docs/010-rule-and-docs-impact.md#docs-propagation). Search `docs/`
-      and `apps/ayokoding-www/README.md` for statements about the number of audited courses, harness coverage,
+      and `apps/ayokoding-web/README.md` for statements about the number of audited courses, harness coverage,
       the number of toolchains, the CI shard count, and the timeout, and `docs/reference/` for the words "AI examples",
       "safe lab", and "reserved addresses". Acceptance: every stale normative statement fixed; `status` recorded;
       `LINT-MD` exits 0.
@@ -1908,11 +1843,11 @@ plan closes.
 ### Architecture (C4) Reconciliation
 
 - [ ] [AI] Read `specs/apps/ayokoding/www/architecture.md` and any C4 document plan 05 added for
-      `ayokoding-cli` against the as-built change. Acceptance: record "no change" with the reason in
+      the retired example-harness CLI against the as-built change. Acceptance: record "no change" with the reason in
       [tech-docs/009](./tech-docs/009-file-impact.md#architecture-documents) (no new container, component
       responsibility, relationship, or boundary; test-support files; at most a shard count and a timeout in
       existing workflow and CLI code). If a document is stale, edit it and record the edit.
-- [ ] [AI] Commit `docs(ayokoding-www): add offline AI and safe lab rules`.
+- [ ] [AI] Commit `docs(ayokoding-web): add offline AI and safe lab rules`.
 
 ### Phase 8 Gate
 
@@ -1953,7 +1888,7 @@ plan closes.
       budget (274 in all).
 - [ ] [AI] **Filler baseline — this plan's share, and the series end.** Run `FILLER`. Acceptance: exit 0 with the
       verbose table showing no fired rule for any of the 45 slugs. Then run
-      `rtk git grep -n "plan-13" -- apps/ayokoding-www/src/features/content/core/course-filler-baseline.ts`.
+      `rtk git grep -n "plan-13"` on the retired Next.js app's filler baseline.
       Acceptance: no output (no entry carries the owner tag `plan-13`). Open the file: none of the six slugs
       (`android-app-development`, `agent-permissions-and-sandboxing`, `information-architecture-and-seo`, `linux-app-development`, `build-your-own-reactive-ui`, `windows-app-development`) is listed, `FILLER_BASELINE` is empty, `FILLER_BASELINE_CAP` is 0, and no slug is in both
       `FILLER_BASELINE` and `REWRITTEN_FILLER_COURSES`. A deferred course that is one of the six keeps its entry; record
@@ -1961,8 +1896,8 @@ plan closes.
 - [ ] [AI] Run `PATH-TESTS` and `META`. Acceptance: pass with zero problems; `estimatedHours` of every audited course
       equals the expected value, and `format` of `behavioral-and-leadership-interviews` and `system-design-interview`
       is `annotated-concept-no-code` in the course index and the registry.
-- [ ] [AI] Run `rtk git diff --stat origin/main -- apps/ayokoding-www/src/features/course-paths/manifests` and
-      `rtk git status --short -- apps/ayokoding-www/content/id`. Acceptance: no manifest changed (except an AI
+- [ ] [AI] Run `rtk git diff --stat origin/main -- apps/ayokoding-web/manifests` and
+      `rtk git status --short -- apps/ayokoding-web/content/id`. Acceptance: no manifest changed (except an AI
       manifest edit the user approved in Phase 7), and `content/id` is empty.
 
 ### The series harness coverage gate
@@ -2067,9 +2002,8 @@ it on the finished series. Run it on one commit and record `rtk git rev-parse HE
 
 ### Manual UI Verification (Playwright MCP)
 
-- [ ] [AI] Confirm the locale set: `SUPPORTED_LOCALES` in
-      `apps/ayokoding-www/src/features/i18n/core/config.ts` is `["en", "id"]`.
-- [ ] [AI] Start `DEV` (port 3101). For every page below use `browser_resize` to 375×800 and 1280×800, check
+- [ ] [AI] Confirm the locale set: The supported locales of `apps/ayokoding-web` are `["en", "id"]`.
+- [ ] [AI] Start `DEV`. For every page below use `browser_resize` to 375×800 and 1280×800, check
       `browser_snapshot` for `html[lang]` matching the locale, read `browser_console_messages` (zero errors;
       hydration warnings count as errors), and take one screenshot per breakpoint.
 - [ ] [AI] The landing, a learning page, and the drilling page of `frontend-essentials` (application development),
@@ -2093,13 +2027,13 @@ it on the finished series. Run it on one commit and record `rtk git rev-parse HE
 - [ ] [AI] One course path that holds audited courses (for example a software-engineer path) and the AI Engineer path
       page. Acceptance: membership and order are unchanged from the Phase 0 record.
 - [ ] [AI] Indonesian: `/id` and the Phase 0 Indonesian pages. Acceptance: the same as the Phase 0 baseline;
-      `html[lang="id"]`; zero console errors; `rtk git status --short -- apps/ayokoding-www/content/id` empty.
+      `html[lang="id"]`; zero console errors; `rtk git status --short -- apps/ayokoding-web/content/id` empty.
 - [ ] [AI] Reference every screenshot in `<plan>/evidence/phase-10-manual.md` with a relative Markdown image
       link and alt text.
 
 ### Manual API Wire Verification (tRPC over HTTP)
 
-The commands use the batch URL format of `apps/ayokoding-www-fe-e2e/tests/e2e/steps/backend-helpers.ts`.
+The commands use the batch URL format of the retired Next.js app's backend helper.
 
 - [ ] [AI] With `DEV` running, call the catalog procedure recorded in the Phase 0 name map, with
       `rtk curl -sS -D local-tmp/ayokoding-learn/plan-13/trpc-en.headers -o local-tmp/ayokoding-learn/plan-13/trpc-en.json '<batch url>'`.
@@ -2235,8 +2169,7 @@ Phases 2 to 6.)
 
 ### Final Push and PR
 
-- [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and
-      `.serena/project.yml` are not staged or modified; restore them if they are.
+- [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` is not staged or modified; restore it if it is.
 - [ ] [AI] Run the push leak review for the outgoing range per
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding.
@@ -2264,9 +2197,7 @@ Phases 2 to 6.)
       (exact-head CI green, leak-review pass, surface gates done). Record the merge commit and the
       reviewed 40-character head SHA in the Delivery Branch Inventory (`delivered`).
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
-- [ ] [AI] Deploy: run `rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main` (or
-      wait for the next scheduled run) and poll it until it succeeds; it moves `main` to
-      `prod-ayokoding-www` for Vercel.
+- [ ] [AI] Release: the ayokoding-web release moves `main` to the VM through the release pipeline. Wait for the next scheduled release (or dispatch the pipeline's release run), poll it until it succeeds, and check that `/_release` shows the merge commit.
 - [ ] [AI] Live production check with Playwright MCP at 375 and 1280 px:
       `https://www.ayokoding.com/en/learn/courses/frontend-essentials`,
       `https://www.ayokoding.com/en/learn/courses/agent-tools-and-mcp`,

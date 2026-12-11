@@ -61,7 +61,7 @@ func main() {
 func osHost() host {
 	working, _ := os.Getwd() //nolint:errcheck // osHost snapshots the process as it is; an unreadable working directory stays empty
 	return host{
-		environment: web.OSEnvironment(),
+		environment: wiring.OSEnvironment(),
 		root:        os.DirFS,
 		working:     working,
 		listen: func(address string) (net.Listener, error) {

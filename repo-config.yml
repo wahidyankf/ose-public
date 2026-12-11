@@ -1258,7 +1258,7 @@ environment:
         - apps/ose-www/src/env.ts
     - language: go
       paths:
-        - apps/ayokoding-web/internal/adapters/in/web/config.go
+        - apps/ayokoding-web/internal/wiring/environment.go
 
 toolchains:
   entries:

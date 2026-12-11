@@ -29,7 +29,7 @@ var discoveryTemplates = template.Must(template.New("discovery").Funcs(template.
 // xmlText escapes character data for an XML element or attribute value.
 func xmlText(value string) string {
 	var escaped strings.Builder
-	_ = xml.EscapeText(&escaped, []byte(value)) // a strings.Builder writer never fails
+	_ = xml.EscapeText(&escaped, []byte(value)) //nolint:errcheck // a strings.Builder writer never fails
 	return escaped.String()
 }
 
@@ -96,7 +96,7 @@ func (s *Server) renderSitemap(entries []sitemapEntry) (string, bool) {
 		return "", false
 	}
 	var document bytes.Buffer
-	_ = discoveryTemplates.ExecuteTemplate(&document, "sitemap", map[string]any{"URLs": entries})
+	_ = discoveryTemplates.ExecuteTemplate(&document, "sitemap", map[string]any{"URLs": entries}) //nolint:errcheck // a fixed template over plain strings into a buffer; its tests render every field
 	if document.Len() > sitemapMaxBytes {
 		return "", false
 	}
@@ -141,7 +141,7 @@ func (s *Server) handleFeed(writer http.ResponseWriter, request *http.Request) {
 		entries = append(entries, entry)
 	}
 	var document bytes.Buffer
-	_ = discoveryTemplates.ExecuteTemplate(&document, "feed", map[string]any{"Origin": origin, "Entries": entries})
+	_ = discoveryTemplates.ExecuteTemplate(&document, "feed", map[string]any{"Origin": origin, "Entries": entries}) //nolint:errcheck // a fixed template over plain strings into a buffer; its tests render every field
 	if s.revalidate(writer, request) {
 		return
 	}
@@ -154,5 +154,5 @@ func (s *Server) handleRobots(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 	writer.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	_ = discoveryTemplates.ExecuteTemplate(writer, "robots", s.cfg.SiteURL)
+	_ = discoveryTemplates.ExecuteTemplate(writer, "robots", s.cfg.SiteURL) //nolint:errcheck // a fixed template; a write error means the client has gone
 }

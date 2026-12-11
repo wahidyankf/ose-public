@@ -93,11 +93,10 @@ func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), n
 
 // refuseShutdown is the shutdown double for tests that exit through a
 // canceled context without asserting shutdown semantics: it closes the
-// listener the way a real Shutdown does so Serve returns, and reports success
-// so run keeps exiting clean. Only the shutdown tests wire their own probe.
+// listener the way a real Shutdown does so Serve returns, and returns what Close
+// returns, which is success, so run keeps exiting clean. Only the shutdown tests wire their own probe.
 func refuseShutdown(server *http.Server, _ context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
-	_ = server.Close()
-	return nil
+	return server.Close()
 }
 
 func TestRunRejectsInvalidFlag(t *testing.T) {
@@ -318,7 +317,9 @@ func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) e
 	}
 	close(probe.called)
 	<-probe.release
-	_ = server.Close()
+	if err := server.Close(); err != nil {
+		return err
+	}
 	return probe.err
 }
 

@@ -39,7 +39,7 @@ func (c *highlightCache) get(full string) (string, bool) {
 		return "", false
 	}
 	c.order.MoveToFront(element)
-	return element.Value.(highlightEntry).html, true
+	return element.Value.(highlightEntry).html, true //nolint:errcheck,forcetypeassert // the list holds only highlightEntry values
 }
 
 // put caches a body for a source, evicting the least recently used entries beyond highlightLimit. A body already cached
@@ -55,7 +55,7 @@ func (c *highlightCache) put(full, html string) {
 	for c.order.Len() > highlightLimit {
 		oldest := c.order.Back()
 		c.order.Remove(oldest)
-		delete(c.entries, oldest.Value.(highlightEntry).full)
+		delete(c.entries, oldest.Value.(highlightEntry).full) //nolint:errcheck,forcetypeassert // the list holds only highlightEntry values
 	}
 }
 

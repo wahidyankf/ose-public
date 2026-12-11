@@ -65,11 +65,14 @@ func TestLiveRootRedirectsWithoutLoop(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GET /: %v", err)
 	}
-	_ = response.Body.Close()
+	closeBody(t, response)
 	if response.StatusCode != http.StatusPermanentRedirect {
 		t.Fatalf("root status = %d, want 308", response.StatusCode)
 	}
-	location, _ := response.Location()
+	location, err := response.Location()
+	if err != nil {
+		t.Fatalf("root Location: %v", err)
+	}
 	if location == nil || location.Path != "/en" {
 		t.Fatalf("root Location = %v, want /en", location)
 	}
@@ -94,11 +97,14 @@ func TestLiveInventoryRedirects(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GET %s: %v", old, err)
 		}
-		_ = response.Body.Close()
+		closeBody(t, response)
 		if response.StatusCode != http.StatusPermanentRedirect {
 			t.Fatalf("%s status = %d, want 308", old, response.StatusCode)
 		}
-		location, _ := response.Location()
+		location, err := response.Location()
+		if err != nil {
+			t.Fatalf("%s Location: %v", old, err)
+		}
 		if location == nil || location.Path != canonical || location.Query().Get("from") != "local" {
 			t.Fatalf("%s Location = %v, want %s?from=local", old, location, canonical)
 		}

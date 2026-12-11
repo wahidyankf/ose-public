@@ -187,7 +187,7 @@ func listMarkdownFiles(fsys fs.FS, root string) []string {
 	for len(stack) > 0 {
 		dir := stack[len(stack)-1]
 		stack = stack[:len(stack)-1]
-		entries, _ := fs.ReadDir(fsys, dir)
+		entries, _ := fs.ReadDir(fsys, dir) //nolint:errcheck // an unreadable subtree contributes nothing; callers surface the gap
 		for _, entry := range entries {
 			full := path.Join(dir, entry.Name())
 			if entry.IsDir() {
@@ -265,7 +265,7 @@ func (l *loader) readSource(locale, full, display string) (content.Page, bool) {
 
 // frontString coerces optional frontmatter text.
 func frontString(value any) string {
-	text, _ := value.(string)
+	text, _ := value.(string) //nolint:errcheck // a non-string value reads as empty
 	return strings.TrimSpace(text)
 }
 
@@ -304,6 +304,6 @@ func frontDate(value any) time.Time {
 
 // frontBool coerces the optional draft flag.
 func frontBool(value any) bool {
-	flag, _ := value.(bool)
+	flag, _ := value.(bool) //nolint:errcheck // a non-boolean value reads as false
 	return flag
 }

@@ -150,11 +150,11 @@ func composeCourse(fsys fs.FS, locale, id string) (coursepaths.Course, bool) {
 	if err != nil {
 		return coursepaths.Course{}, false
 	}
-	title, _ := meta["title"].(string)
+	title, _ := meta["title"].(string) //nolint:errcheck // a missing or non-string title reads as empty
 	if strings.TrimSpace(title) == "" {
 		return coursepaths.Course{}, false
 	}
-	if draft, _ := meta["draft"].(bool); draft {
+	if draft, _ := meta["draft"].(bool); draft { //nolint:errcheck // a missing or non-boolean draft flag reads as published
 		return coursepaths.Course{}, false
 	}
 	prerequisites, ok := frontStrings(meta["prerequisites"])
@@ -197,7 +197,7 @@ func frontStrings(value any) ([]string, bool) {
 
 // firstString coerces optional manifest text.
 func firstString(value any) string {
-	text, _ := value.(string)
+	text, _ := value.(string) //nolint:errcheck // a non-string value reads as empty
 	return text
 }
 

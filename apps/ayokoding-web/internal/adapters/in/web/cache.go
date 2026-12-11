@@ -86,7 +86,7 @@ var assetVersions sync.Map
 // assetVersion returns the content hash that fingerprints one embedded file, or "" when no such file is embedded.
 func assetVersion(embedded string) string {
 	if known, ok := assetVersions.Load(embedded); ok {
-		return known.(string)
+		return known.(string) //nolint:errcheck,forcetypeassert // the map stores only strings
 	}
 	body, err := staticAssets.ReadFile(embedded)
 	if err != nil {

@@ -84,13 +84,13 @@ func (s *Server) handleSearchFragment(writer http.ResponseWriter, request *http.
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if !ok {
-		_ = s.pages.ExecuteTemplate(writer, "search-invalid", map[string]any{"Query": ""})
+		_ = s.pages.ExecuteTemplate(writer, "search-invalid", map[string]any{"Query": ""}) //nolint:errcheck // a fixed template; a write error means the client has gone
 		return
 	}
 	if strings.TrimSpace(query) == "" {
-		_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": nil, "Query": query, "Lang": fragmentLocale(request)})
+		_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": nil, "Query": query, "Lang": fragmentLocale(request)}) //nolint:errcheck // a fixed template; a write error means the client has gone
 		return
 	}
 	results := s.deps.Index.Search(query, fragmentLocale(request), limit)
-	_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": results, "Query": query, "Lang": fragmentLocale(request)})
+	_ = s.pages.ExecuteTemplate(writer, "search", map[string]any{"Results": results, "Query": query, "Lang": fragmentLocale(request)}) //nolint:errcheck // a fixed template; a write error means the client has gone
 }

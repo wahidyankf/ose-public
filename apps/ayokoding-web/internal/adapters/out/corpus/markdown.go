@@ -28,7 +28,7 @@ func RenderMarkdown(source string) string {
 	converter := newConverter(true)
 	var output strings.Builder
 	// Every node renderer writes to the in-memory builder and returns no error, so Convert cannot fail here.
-	_ = converter.Convert([]byte(source), &output)
+	_ = converter.Convert([]byte(source), &output) //nolint:errcheck // renderers write to an in-memory builder and return no error
 	return output.String()
 }
 

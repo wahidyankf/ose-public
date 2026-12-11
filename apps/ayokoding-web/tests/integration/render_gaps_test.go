@@ -42,7 +42,7 @@ func renderGapPage(t *testing.T, server *httptest.Server, path string) (int, str
 	if err != nil {
 		t.Fatalf("GET %s: %v", path, err)
 	}
-	defer func() { _ = response.Body.Close() }()
+	defer closeBody(t, response)
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
 		t.Fatalf("read %s: %v", path, err)

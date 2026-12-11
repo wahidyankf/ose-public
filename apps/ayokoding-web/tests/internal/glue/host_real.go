@@ -39,8 +39,11 @@ func realFreePort() (int, error) {
 	if err != nil {
 		return 0, fmt.Errorf("bdd: free port: %w", err)
 	}
-	defer func() { _ = listener.Close() }()
-	return listener.Addr().(*net.TCPAddr).Port, nil
+	port := listener.Addr().(*net.TCPAddr).Port //nolint:errcheck,forcetypeassert // a TCP listener's address is a *net.TCPAddr
+	if err := listener.Close(); err != nil {
+		return 0, fmt.Errorf("bdd: free port: %w", err)
+	}
+	return port, nil
 }
 
 // realRootFS opens a configured source root on disk for the real server.
@@ -55,7 +58,7 @@ func realStageCorpus(files map[string]string) (string, func(), error) {
 	if err != nil {
 		return "", nil, err
 	}
-	cleanup := func() { _ = os.RemoveAll(root) }
+	cleanup := func() { _ = os.RemoveAll(root) } //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
 	for rel, body := range files {
 		full := filepath.Join(root, filepath.FromSlash(rel))
 		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
@@ -80,7 +83,7 @@ func realSharedFiles() []string {
 	}
 	var files []string
 	for _, root := range roots {
-		_ = filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		_ = filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one
 			if err != nil || entry.IsDir() {
 				return nil
 			}
@@ -128,10 +131,10 @@ func realStubListener(port int) (func(), error) {
 	}
 	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
 		writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = fmt.Fprint(writer, "<html><body>external</body></html>")
+		_, _ = writer.Write([]byte("<html><body>external</body></html>"))
 	})}
-	go func() { _ = server.Serve(listener) }()
-	return func() { _ = server.Close() }, nil
+	go func() { _ = server.Serve(listener) }() //nolint:errcheck // Serve returns http.ErrServerClosed once the cleanup closes it
+	return func() { _ = server.Close() }, nil  //nolint:errcheck // best-effort cleanup at the end of the scenario
 }
 
 // callRemote performs one request, carrying the given headers, against a live test server.
@@ -149,10 +152,13 @@ func (w *World) callRemote(base, method, target string, headers http.Header) err
 	if err != nil {
 		return fmt.Errorf("bdd: do request: %w", err)
 	}
-	defer func() { _ = response.Body.Close() }()
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
+		_ = response.Body.Close() //nolint:errcheck // the read error is the one to report
 		return fmt.Errorf("bdd: read body: %w", err)
+	}
+	if err := response.Body.Close(); err != nil {
+		return fmt.Errorf("bdd: close body: %w", err)
 	}
 	w.status = response.StatusCode
 	w.header = response.Header
@@ -244,7 +250,7 @@ func StartBinary(binary string, args []string, env map[string]string) (*Process,
 
 // Stop kills the process and waits for it to be reaped. It is safe to call after the process exited.
 func (p *Process) Stop() {
-	_ = p.cmd.Process.Kill()
+	_ = p.cmd.Process.Kill() //nolint:errcheck // Stop is safe after exit, when Kill reports the process already finished
 	<-p.done
 }
 
@@ -309,7 +315,7 @@ func probe(ctx context.Context, host, url string) bool {
 	if err != nil {
 		return false
 	}
-	_ = conn.Close()
+	_ = conn.Close() //nolint:errcheck // the dial only proves the port is open
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return false
@@ -318,8 +324,8 @@ func probe(ctx context.Context, host, url string) bool {
 	if err != nil {
 		return false
 	}
-	_, _ = io.Copy(io.Discard, response.Body)
-	_ = response.Body.Close()
+	_, _ = io.Copy(io.Discard, response.Body) //nolint:errcheck // a readiness probe needs only the status
+	_ = response.Body.Close()                 //nolint:errcheck // a readiness probe needs only the status
 	return true
 }
 
@@ -378,8 +384,8 @@ func realUnreadableDir() (string, func(), error) {
 		return "", nil, err
 	}
 	cleanup := func() {
-		_ = os.Chmod(dir, 0o755)
-		_ = os.RemoveAll(dir)
+		_ = os.Chmod(dir, 0o755) //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
+		_ = os.RemoveAll(dir)    //nolint:errcheck // best-effort cleanup of the scenario's scratch tree
 	}
 	if err := os.Chmod(dir, 0); err != nil {
 		cleanup()
@@ -440,7 +446,9 @@ func realCrawlFetch(base string) redirect.ChainFetch {
 		if err != nil {
 			return 0, "", fmt.Errorf("bdd: GET %s: %w", path, err)
 		}
-		_ = response.Body.Close()
+		if err := response.Body.Close(); err != nil {
+			return 0, "", fmt.Errorf("bdd: GET %s: %w", path, err)
+		}
 		return response.StatusCode, response.Header.Get("Location"), nil
 	}
 }

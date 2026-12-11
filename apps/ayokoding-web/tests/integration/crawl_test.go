@@ -52,7 +52,9 @@ func crawlServer(t *testing.T) (*httptest.Server, redirect.ChainFetch) {
 		if err != nil {
 			return 0, "", err
 		}
-		_ = response.Body.Close()
+		if err := response.Body.Close(); err != nil {
+			return 0, "", err
+		}
 		return response.StatusCode, response.Header.Get("Location"), nil
 	}
 	return server, fetch
@@ -109,7 +111,7 @@ func TestSitemapEntriesAnswerDirectly(t *testing.T) {
 		t.Fatalf("GET /sitemap.xml: %v", err)
 	}
 	raw, err := io.ReadAll(response.Body)
-	_ = response.Body.Close()
+	closeBody(t, response)
 	if err != nil {
 		t.Fatalf("read /sitemap.xml: %v", err)
 	}

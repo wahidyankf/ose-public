@@ -53,7 +53,7 @@ func fetchBody(t *testing.T, server *httptest.Server, route string) (int, string
 	if err != nil {
 		t.Fatalf("GET %s: %v", route, err)
 	}
-	defer func() { _ = response.Body.Close() }()
+	defer closeBody(t, response)
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
 		t.Fatalf("read %s: %v", route, err)

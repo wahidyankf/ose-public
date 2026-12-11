@@ -4,6 +4,7 @@ package tooldata
 
 import (
 	"fmt"
+	"io"
 	"os"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
@@ -18,12 +19,12 @@ import (
 func LoadBenchmark(read func() ([]byte, error)) *benchmark.Dataset {
 	raw, err := read()
 	if err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: embedded benchmark data unreadable: %v\n", err)
+		diagnose(os.Stderr, "ayokoding-web: embedded benchmark data unreadable: %v\n", err)
 		return &benchmark.Dataset{}
 	}
 	dataset, err := benchmark.LoadDataset(raw)
 	if err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: shared benchmark data invalid: %v\n", err)
+		diagnose(os.Stderr, "ayokoding-web: shared benchmark data invalid: %v\n", err)
 		return &benchmark.Dataset{}
 	}
 	return dataset
@@ -36,13 +37,18 @@ func LoadCalculator(readCost, readFx func() ([]byte, error)) (calculator.Dataset
 	costRaw, costErr := readCost()
 	fxRaw, fxErr := readFx()
 	if costErr != nil || fxErr != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: embedded calculator data unreadable: %v %v\n", costErr, fxErr)
+		diagnose(os.Stderr, "ayokoding-web: embedded calculator data unreadable: %v %v\n", costErr, fxErr)
 		return calculator.Dataset{}, calculator.RoleMatrix{}
 	}
 	dataset, matrix, err := calculator.LoadDataset(costRaw, fxRaw)
 	if err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "ayokoding-web: shared calculator data invalid: %v\n", err)
+		diagnose(os.Stderr, "ayokoding-web: shared calculator data invalid: %v\n", err)
 		return calculator.Dataset{}, calculator.RoleMatrix{}
 	}
 	return dataset, matrix
+}
+
+// diagnose writes one diagnostic line to stderr. Stderr is the last channel a dataset failure has, so the write error is dropped here, once.
+func diagnose(stderr io.Writer, format string, args ...any) {
+	_, _ = fmt.Fprintf(stderr, format, args...) //nolint:errcheck // stderr is the last channel; a failed diagnostic has nowhere left to go
 }

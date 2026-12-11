@@ -53,7 +53,7 @@ func main() {
 // osHost wires the launcher to the real process, snapshotting the honored
 // launcher variables once at the boundary into the Environment seam.
 func osHost() host {
-	working, _ := os.Getwd()
+	working, _ := os.Getwd() //nolint:errcheck // osHost snapshots the process as it is; an unreadable working directory stays empty
 	return host{
 		environment: web.OSEnvironment(),
 		root:        os.DirFS,
@@ -73,7 +73,7 @@ func osHost() host {
 func run(args []string, process host) int {
 	cfg, err := web.ResolveConfig(args, process.environment)
 	if err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
+		diagnose(process.stderr, "ayokoding-web: %v\n", err)
 		return 1
 	}
 	ctx, stop := process.notify(context.Background())
@@ -82,20 +82,20 @@ func run(args []string, process host) int {
 	if cfg.Fixture == "" {
 		corpus, err := web.ResolveCorpus(sources)
 		if err != nil {
-			_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
+			diagnose(process.stderr, "ayokoding-web: %v\n", err)
 			return 1
 		}
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serving the real corpus: content %s, manifests %s\n", corpus.ContentDir, corpus.ManifestsDir)
+		diagnose(process.stderr, "ayokoding-web: serving the real corpus: content %s, manifests %s\n", corpus.ContentDir, corpus.ManifestsDir)
 	}
 	deps, err := wiring.SeedDeps(cfg, sources)
 	if err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
+		diagnose(process.stderr, "ayokoding-web: %v\n", err)
 		return 1
 	}
 	server := web.NewServer(cfg, deps)
 	listener, err := process.listen("127.0.0.1:" + strconv.Itoa(cfg.Port))
 	if err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: listen: %v\n", err)
+		diagnose(process.stderr, "ayokoding-web: listen: %v\n", err)
 		return 1
 	}
 	httpServer := &http.Server{Handler: server.Handler()}
@@ -107,14 +107,19 @@ func run(args []string, process host) int {
 		shutdownErr <- process.shutdown(httpServer, timeout)
 	}()
 	if err := httpServer.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serve: %v\n", err)
+		diagnose(process.stderr, "ayokoding-web: serve: %v\n", err)
 		return 1
 	}
 	// A failed drain fails the release loudly instead of exiting clean while
 	// connections were cut.
 	if err := <-shutdownErr; err != nil {
-		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: shutdown: %v\n", err)
+		diagnose(process.stderr, "ayokoding-web: shutdown: %v\n", err)
 		return 1
 	}
 	return 0
+}
+
+// diagnose writes one diagnostic line to stderr. Stderr is the launcher's last channel, so the write error is dropped here, once.
+func diagnose(stderr io.Writer, format string, args ...any) {
+	_, _ = fmt.Fprintf(stderr, format, args...) //nolint:errcheck // stderr is the last channel; a failed diagnostic has nowhere left to go
 }

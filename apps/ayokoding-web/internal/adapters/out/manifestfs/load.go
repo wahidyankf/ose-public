@@ -60,7 +60,7 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 	var malformed []string
 	var documents []string
 	// The callback swallows every walk error and never returns one, so WalkDir cannot fail and its result is discarded.
-	_ = fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error {
+	_ = fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one
 		if err != nil || entry.IsDir() {
 			return nil
 		}

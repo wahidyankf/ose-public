@@ -50,7 +50,7 @@ func renderBody(source string, context RenderContext, highlight bool) RenderedBo
 	)
 	var output strings.Builder
 	// As in RenderMarkdown, every renderer writes to the in-memory builder and returns no error, so Convert cannot fail.
-	_ = converter.Convert([]byte(content.TransformShortcodes(source)), &output)
+	_ = converter.Convert([]byte(content.TransformShortcodes(source)), &output) //nolint:errcheck // renderers write to an in-memory builder and return no error
 	return RenderedBody{HTML: pagePolicy().Sanitize(output.String()), TOC: toc}
 }
 
@@ -64,7 +64,7 @@ type outlineBuilder struct {
 func (builder outlineBuilder) Transform(document *ast.Document, reader text.Reader, _ parser.Context) {
 	source := reader.Source()
 	var headings []*ast.Heading
-	_ = ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+	_ = ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) { //nolint:errcheck // the walker returns no error
 		if heading, ok := node.(*ast.Heading); ok && entering {
 			headings = append(headings, heading)
 		}
@@ -96,7 +96,7 @@ func (builder outlineBuilder) Transform(document *ast.Document, reader text.Read
 // spans contribute their text, so the table of contents reads the way the heading reads.
 func headingText(heading *ast.Heading, source []byte) string {
 	var builder strings.Builder
-	_ = ast.Walk(heading, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+	_ = ast.Walk(heading, func(node ast.Node, entering bool) (ast.WalkStatus, error) { //nolint:errcheck // the walker returns no error
 		if text, ok := node.(*ast.Text); ok && entering {
 			builder.Write(text.Segment.Value(source))
 		}
@@ -121,7 +121,7 @@ type linkRewriter struct {
 
 // Transform rewrites each link destination with ResolveContentHref, leaving absolute and asset links unchanged.
 func (rewriter linkRewriter) Transform(document *ast.Document, _ text.Reader, _ parser.Context) {
-	_ = ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+	_ = ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) { //nolint:errcheck // the walker returns no error
 		if link, ok := node.(*ast.Link); ok && entering {
 			link.Destination = []byte(content.ResolveContentHref(string(link.Destination), rewriter.context))
 		}

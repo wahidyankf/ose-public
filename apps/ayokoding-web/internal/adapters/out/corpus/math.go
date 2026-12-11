@@ -132,7 +132,7 @@ func renderMathInline(writer util.BufWriter, _ []byte, node ast.Node, entering b
 	if !entering {
 		return ast.WalkContinue, nil
 	}
-	inline := node.(*mathInline)
+	inline := node.(*mathInline) //nolint:errcheck,forcetypeassert // goldmark calls this renderer only for the node kind it registered
 	class := "math-inline"
 	if inline.Display {
 		class = "math-display"
@@ -147,7 +147,7 @@ func renderMathDisplay(writer util.BufWriter, source []byte, node ast.Node, ente
 	if !entering {
 		return ast.WalkContinue, nil
 	}
-	block := node.(*mathBlock)
+	block := node.(*mathBlock) //nolint:errcheck,forcetypeassert // goldmark calls this renderer only for the node kind it registered
 	_, _ = writer.WriteString(`<div class="math-display">`)
 	lines := block.Lines()
 	for index := 0; index < lines.Len(); index++ {

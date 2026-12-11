@@ -26,9 +26,8 @@ func TestParityHostFailsLoudlyWithoutAWorkingDirectory(t *testing.T) {
 func didPanic(run func()) bool {
 	panicked := true
 	func() {
-		defer func() { _ = recover() }()
+		defer func() { panicked = recover() != nil }()
 		run()
-		panicked = false
 	}()
 	return panicked
 }

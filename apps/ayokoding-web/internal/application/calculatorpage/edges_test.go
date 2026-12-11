@@ -211,7 +211,10 @@ func TestToDisplayCurrenciesConvertsBothSides(t *testing.T) {
 	if usd != 1000 {
 		t.Fatalf("usd = %v, want 1000", usd)
 	}
-	rate, _ := calculator.FxToUSD(dataset.Fx, "IDR")
+	rate, rateErr := calculator.FxToUSD(dataset.Fx, "IDR")
+	if rateErr != nil {
+		t.Fatalf("FxToUSD(IDR): %v", rateErr)
+	}
 	if local != 1000/rate || display != 1000/rate {
 		t.Fatalf("local/display = %v/%v, want %v", local, display, 1000/rate)
 	}

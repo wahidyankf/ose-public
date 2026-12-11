@@ -54,7 +54,7 @@ func (codeBlock codeBlockRenderer) renderFencedCode(writer util.BufWriter, sourc
 	if !entering {
 		return ast.WalkContinue, nil
 	}
-	block := node.(*ast.FencedCodeBlock)
+	block := node.(*ast.FencedCodeBlock) //nolint:errcheck,forcetypeassert // goldmark calls this renderer only for the node kind it registered
 	rawLanguage := string(block.Language(source))
 	language := string(util.EscapeHTML([]byte(rawLanguage)))
 	if language == "mermaid" {
@@ -131,7 +131,7 @@ func tokenSpans(lexer chroma.Lexer, text string) (string, error) {
 	)
 	// The writer is an in-memory buffer, whose writes cannot fail, so the formatter error is nil by construction.
 	var highlighted bytes.Buffer
-	_ = formatter.Format(&highlighted, styles.Fallback, iterator)
+	_ = formatter.Format(&highlighted, styles.Fallback, iterator) //nolint:errcheck // writes go to an in-memory buffer, so Format cannot fail
 	return highlighted.String(), nil
 }
 

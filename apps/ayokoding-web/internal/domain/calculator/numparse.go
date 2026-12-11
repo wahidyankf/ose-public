@@ -64,7 +64,7 @@ func tsParseFloat(s string) (float64, bool) {
 	// The scanner above admits only the decimal grammar, so ParseFloat can fail only by range. That means the old
 	// runtime saw an infinity (parseFloat("1e999") is Infinity), which stays engaged downstream instead of collapsing
 	// to zero, and the value ParseFloat returns with it is already the infinity.
-	value, _ := strconv.ParseFloat(s[start:index], 64)
+	value, _ := strconv.ParseFloat(s[start:index], 64) //nolint:errcheck // only a range error is possible, and its value is the infinity the old runtime kept
 	if negative {
 		value = -value
 	}

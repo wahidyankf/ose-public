@@ -37,7 +37,7 @@ func realCorpusGet(t *testing.T, path string) string {
 	if err != nil {
 		t.Fatalf("GET %s: %v", path, err)
 	}
-	defer func() { _ = response.Body.Close() }()
+	defer closeBody(t, response)
 	if response.StatusCode != http.StatusOK {
 		t.Fatalf("GET %s = %d, want 200", path, response.StatusCode)
 	}

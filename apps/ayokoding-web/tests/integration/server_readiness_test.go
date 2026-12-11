@@ -1,6 +1,7 @@
 package integration_test
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -23,7 +24,7 @@ func TestReadinessHelperProcess(t *testing.T) {
 	case "":
 		return
 	case "dies":
-		fmt.Fprintln(os.Stderr, "ayokoding-web: listen: address already in use")
+		fmt.Fprintln(os.Stderr, "ayokoding-web: listen: address already in use") //nolint:errcheck // the fake child's last words; it exits next
 		os.Exit(3)
 	case "idle":
 		time.Sleep(time.Hour)
@@ -63,8 +64,16 @@ func serveAt(t *testing.T, address string) {
 	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
 		writer.WriteHeader(http.StatusInternalServerError)
 	})}
-	go func() { _ = server.Serve(listener) }()
-	t.Cleanup(func() { _ = server.Close() })
+	go func() {
+		if err := server.Serve(listener); !errors.Is(err, http.ErrServerClosed) {
+			t.Errorf("serve: %v", err)
+		}
+	}()
+	t.Cleanup(func() {
+		if err := server.Close(); err != nil {
+			t.Errorf("close server: %v", err)
+		}
+	})
 }
 
 // TestWaitReadyReportsAServerThatDiedBeforeListening pins the defect behind the CI flake: a server that exits before it

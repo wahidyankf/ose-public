@@ -145,10 +145,10 @@ func readTreeSource(fsys fs.FS, name string) (treeSource, bool, error) {
 	if err != nil {
 		return treeSource{}, false, nil
 	}
-	if draft, _ := meta["draft"].(bool); draft {
+	if draft, _ := meta["draft"].(bool); draft { //nolint:errcheck // a missing or non-boolean draft flag reads as published
 		return treeSource{}, false, nil
 	}
-	title, _ := meta["title"].(string)
+	title, _ := meta["title"].(string) //nolint:errcheck // a missing or non-string title reads as empty
 	title = strings.TrimSpace(title)
 	if title == "" {
 		return treeSource{}, false, nil
@@ -158,7 +158,7 @@ func readTreeSource(fsys fs.FS, name string) (treeSource, bool, error) {
 	case int:
 		weight = value
 	case string:
-		weight, _ = strconv.Atoi(strings.TrimSpace(value))
+		weight, _ = strconv.Atoi(strings.TrimSpace(value)) //nolint:errcheck // a non-numeric weight sorts as zero
 	}
 	return treeSource{title: title, weight: weight}, true, nil
 }

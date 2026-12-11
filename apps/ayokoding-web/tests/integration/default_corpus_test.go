@@ -42,7 +42,7 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GET %s: %v", path, err)
 		}
-		_ = response.Body.Close()
+		closeBody(t, response)
 		if response.StatusCode != want {
 			t.Fatalf("GET %s = %d, want %d", path, response.StatusCode, want)
 		}
@@ -74,7 +74,7 @@ func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GET lesson: %v", err)
 	}
-	t.Cleanup(func() { _ = response.Body.Close() })
+	t.Cleanup(func() { closeBody(t, response) })
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
 		t.Fatalf("read lesson: %v", err)

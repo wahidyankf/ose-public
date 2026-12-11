@@ -27,7 +27,7 @@ func renderRawHTMLBlock(writer util.BufWriter, source []byte, node ast.Node, ent
 	if !entering {
 		return ast.WalkContinue, nil
 	}
-	lines := node.(*ast.HTMLBlock).Lines()
+	lines := node.(*ast.HTMLBlock).Lines() //nolint:errcheck,forcetypeassert // goldmark calls this renderer only for the node kind it registered
 	first := lines.At(0)
 	if !allowedRawBlock.Match(first.Value(source)) {
 		_, _ = writer.WriteString("<!-- raw HTML omitted -->\n")

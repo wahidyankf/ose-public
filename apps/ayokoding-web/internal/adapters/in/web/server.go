@@ -931,7 +931,7 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	writer.WriteHeader(http.StatusNotFound)
 	page := s.baseShell(locale, localisedLabel(locale, "Not Found", "Tidak ditemukan"), "Missing page", "/"+locale)
-	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{
+	_ = s.pages.ExecuteTemplate(writer, "notfound", map[string]any{ //nolint:errcheck // the 404 status is already sent; a body error cannot change the answer
 		"Shell":   page,
 		"Sidebar": sidebarFor(s.deps.Content, s.deps.Paths, locale, content.Node{}, page.ResizeLabel),
 	})

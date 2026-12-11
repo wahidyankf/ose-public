@@ -10,7 +10,7 @@ summary: >-
 showtoc: true
 ---
 
-This update picks up from the previous [Open Sharia Enterprise (OSE) website update](/updates/2026-09-09-week-42-five-repositories-two-tools-two-backends/),
+This update picks up from the previous [Open Sharia Enterprise (OSE) website update](/updates/2026-09-09-week-42-five-repositories-two-tools-two-backends),
 published September 9, 2026 at 19:17 Western Indonesian Time (WIB), and covers through October 17
 at 21:30 WIB. Since that
 website baseline, the repository set grew from five to seven, several early product foundations were

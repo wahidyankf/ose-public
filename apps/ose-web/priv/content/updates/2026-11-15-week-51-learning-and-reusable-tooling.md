@@ -10,7 +10,7 @@ summary: >-
 showtoc: true
 ---
 
-This update follows our [October 17 website update](/updates/2026-10-17-week-47-learning-paths-and-product-readiness/)
+This update follows our [October 17 website update](/updates/2026-10-17-week-47-learning-paths-and-product-readiness)
 and covers our work through November 15, 2026 at 20:55 Western Indonesian Time. During that
 period, we experimented with distributing work across machines and found it practical to run
 multiple coding agents that way. AyoKoding, BeaverNest, FinRegTech, and our developer tools also

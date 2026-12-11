@@ -35,7 +35,7 @@ jobs:
       - name: Run complete non-product quick gates serially
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:quick
-          --projects=fsharp-env-loader,ts-env-loader,web-ui,web-ui-token,ayokoding-cli,ose-web,ose-web-be-e2e,ose-web-fe-e2e
+          --projects=fsharp-env-loader,ts-env-loader,web-ui,web-ui-token,ose-web,ose-web-be-e2e,ose-web-fe-e2e
           --parallel=1
 
   integration:
@@ -53,7 +53,7 @@ jobs:
       - name: Run every applicable non-product Integration target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:integration
-          --projects=fsharp-env-loader,ts-env-loader,ayokoding-cli,ose-web,ose-web-be-e2e,ose-web-fe-e2e
+          --projects=fsharp-env-loader,ts-env-loader,ose-web,ose-web-be-e2e,ose-web-fe-e2e
           --parallel=1
 
   e2e:
@@ -73,5 +73,5 @@ jobs:
       - name: Run every applicable non-product E2E target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:e2e
-          --projects=ts-env-loader,web-ui,ayokoding-cli,ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e,ose-web-be-e2e,ose-web-fe-e2e
+          --projects=ts-env-loader,web-ui,ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e,ose-web-be-e2e,ose-web-fe-e2e
           --parallel=1

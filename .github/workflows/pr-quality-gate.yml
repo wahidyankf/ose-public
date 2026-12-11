@@ -26,7 +26,6 @@ jobs:
       has-go: ${{ steps.detect.outputs.has-go }}
       has-elixir: ${{ steps.detect.outputs.has-elixir }}
       has-python: ${{ steps.detect.outputs.has-python }}
-      has-ayokoding-examples: ${{ steps.detect.outputs.has-ayokoding-examples }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -43,7 +42,6 @@ jobs:
             echo "has-go=false"
             echo "has-elixir=false"
             echo "has-python=false"
-            echo "has-ayokoding-examples=false"
           } >> "$GITHUB_OUTPUT"
 
           # Fail closed for Python only: when the affected set cannot be determined, the Python gate
@@ -52,10 +50,6 @@ jobs:
 
           affected=$(./hippo run --class ephemeral --resource-tier light --disk-path . -- npx nx show projects --affected)
           for project in $affected; do
-            case "$project" in
-              ayokoding-www) echo "has-ayokoding-examples=true" >> "$GITHUB_OUTPUT" ;;
-              ayokoding-cli) echo "has-ayokoding-examples=true" >> "$GITHUB_OUTPUT" ;;
-            esac
             tags=$(./hippo run --class ephemeral --resource-tier light --disk-path . -- npx nx show project "$project" --json | jq -r '.tags[]?')
             for tag in $tags; do
               case "$tag" in
@@ -394,86 +388,6 @@ jobs:
           --exclude='tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
 
-  # The examples chain. The reusable-workflow call job cannot carry step conditions, so it stays behind a job-level
-  # condition and is skipped when no examples are affected. examples-result always runs and gives the aggregate
-  # a success, so the aggregate never depends on a skipped job.
-  examples-plan:
-    name: Plan AyoKoding examples check
-    needs: detect
-    runs-on: ubuntu-latest
-    outputs:
-      shards: ${{ steps.plan.outputs.shards }}
-      shard-total: ${{ steps.plan.outputs.shard-total }}
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        if: needs.detect.outputs.has-ayokoding-examples == 'true'
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-        if: needs.detect.outputs.has-ayokoding-examples == 'true'
-      - uses: ./.github/actions/setup-go
-        if: needs.detect.outputs.has-ayokoding-examples == 'true'
-      - name: Build the CLI
-        if: needs.detect.outputs.has-ayokoding-examples == 'true'
-        run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx run ayokoding-cli:build
-      - id: plan
-        if: needs.detect.outputs.has-ayokoding-examples == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          plan="$(apps/ayokoding-cli/dist/ayokoding-cli examples affected --since "$NX_BASE" --output json)"
-          mode="$(printf '%s' "$plan" | jq -r '.mode')"
-          count="$(printf '%s' "$plan" | jq -r '.courses | length')"
-          if [ "$mode" = "affected" ] && [ "$count" -le 8 ]; then
-            echo 'shards=[1]' >> "$GITHUB_OUTPUT"
-            echo 'shard-total=1' >> "$GITHUB_OUTPUT"
-          else
-            echo 'shards=[1,2,3,4]' >> "$GITHUB_OUTPUT"
-            echo 'shard-total=4' >> "$GITHUB_OUTPUT"
-          fi
-
-  examples:
-    name: AyoKoding examples check
-    needs: [detect, examples-plan]
-    if: needs.detect.outputs.has-ayokoding-examples == 'true'
-    uses: ./.github/workflows/_reusable-ayokoding-www-examples-check.yml
-    with:
-      selection: since
-      base: origin/${{ github.base_ref }}
-      shards: ${{ needs.examples-plan.outputs.shards }}
-      shard-total: ${{ needs.examples-plan.outputs.shard-total }}
-
-  examples-result:
-    name: AyoKoding examples result
-    needs: [detect, examples-plan, examples]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require the examples chain when AyoKoding examples are affected
-        env:
-          DETECT_RESULT: ${{ needs.detect.result }}
-          EXAMPLES_AFFECTED: ${{ needs.detect.outputs.has-ayokoding-examples }}
-          PLAN_RESULT: ${{ needs.examples-plan.result }}
-          EXAMPLES_RESULT: ${{ needs.examples.result }}
-        shell: bash
-        run: |
-          set -uo pipefail
-          if [ "$DETECT_RESULT" != "success" ]; then
-            echo "Detect affected languages finished $DETECT_RESULT, so the examples result cannot be proven" >&2
-            exit 1
-          fi
-          if [ "$EXAMPLES_AFFECTED" != "true" ]; then
-            echo "No AyoKoding examples are affected; the examples chain is not required"
-            exit 0
-          fi
-          if [ "$PLAN_RESULT" != "success" ] || [ "$EXAMPLES_RESULT" != "success" ]; then
-            echo "AyoKoding examples finished plan=$PLAN_RESULT examples=$EXAMPLES_RESULT" >&2
-            exit 1
-          fi
-          echo "AyoKoding examples check passed"
-
   quality-gate:
     name: Quality gate
     needs:
@@ -489,7 +403,6 @@ jobs:
         go-integration,
         python,
         python-integration,
-        examples-result,
       ]
     # always() lets this job read every result, including a skipped or failed one. It passes only when each
     # needed job finished success: skipped, cancelled, and failure all fail it (contract C8).
@@ -509,7 +422,6 @@ jobs:
           NEEDS_GO_INTEGRATION: ${{ needs.go-integration.result }}
           NEEDS_PYTHON: ${{ needs.python.result }}
           NEEDS_PYTHON_INTEGRATION: ${{ needs.python-integration.result }}
-          NEEDS_EXAMPLES_RESULT: ${{ needs.examples-result.result }}
         shell: bash
         run: |
           set -uo pipefail
@@ -533,7 +445,6 @@ jobs:
           require_success go-integration "$NEEDS_GO_INTEGRATION"
           require_success python "$NEEDS_PYTHON"
           require_success python-integration "$NEEDS_PYTHON_INTEGRATION"
-          require_success examples-result "$NEEDS_EXAMPLES_RESULT"
           if [ "$status" -ne 0 ]; then
             echo "One or more quality gate jobs did not finish success" >&2
             exit 1

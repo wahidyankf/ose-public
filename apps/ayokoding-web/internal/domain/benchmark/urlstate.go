@@ -63,22 +63,20 @@ func DecodeState(query url.Values, dataset *Dataset) (URLState, Validity) {
 		}
 	}
 	var state URLState
-	if raw, ok := firstValue(query, ParamHarness); ok && dataset.IsKnownHarness(raw) {
-		state.Harness = raw
-	}
-	if raw, ok := firstValue(query, ParamTier); ok && dataset.IsKnownTier(raw) {
-		state.Tier = raw
-	}
-	if raw, ok := firstValue(query, ParamBenchmark); ok && dataset.IsKnownBenchmark(raw) {
-		state.Benchmark = raw
-	}
-	if raw, ok := firstValue(query, ParamSub); ok && knownSub(dataset, raw) {
-		state.Sub = raw
-	}
-	if raw, ok := firstValue(query, ParamSubHarness); ok && dataset.IsSubstituteHarness(raw) {
-		state.SubHarness = raw
-	}
+	state.Harness = knownValue(query, ParamHarness, dataset.IsKnownHarness)
+	state.Tier = knownValue(query, ParamTier, dataset.IsKnownTier)
+	state.Benchmark = knownValue(query, ParamBenchmark, dataset.IsKnownBenchmark)
+	state.Sub = knownValue(query, ParamSub, func(raw string) bool { return knownSub(dataset, raw) })
+	state.SubHarness = knownValue(query, ParamSubHarness, dataset.IsSubstituteHarness)
 	return state, Valid
+}
+
+// knownValue gives the first value of a query parameter when known accepts it, and empty otherwise.
+func knownValue(query url.Values, name string, known func(string) bool) string {
+	if raw, ok := firstValue(query, name); ok && known(raw) {
+		return raw
+	}
+	return ""
 }
 
 // EncodeState serializes filter state into shareable query state with

@@ -21,78 +21,81 @@ const decimalBase = 10
 // longest valid decimal prefix. Reports false when no digits precede the
 // longest valid prefix.
 func tsParseFloat(text string) (float64, bool) {
-	index := skipJSWhiteSpace(text, 0)
-	negative := false
-	if index < len(text) && (text[index] == '+' || text[index] == '-') {
-		negative = text[index] == '-'
-		index++
-	}
-	if strings.HasPrefix(text[index:], "Infinity") {
+	start, negative := scanSign(text, skipJSWhiteSpace(text, 0))
+	if strings.HasPrefix(text[start:], "Infinity") {
 		if negative {
 			return math.Inf(-1), true
 		}
 		return math.Inf(1), true
 	}
-	start := index
-	for index < len(text) && isASCIIDigit(text[index]) {
-		index++
-	}
-	hasInt := index > start
-	if index < len(text) && text[index] == '.' {
-		index++
-		fracStart := index
-		for index < len(text) && isASCIIDigit(text[index]) {
-			index++
-		}
-		if !hasInt && index == fracStart {
-			return 0, false
-		}
-	} else if !hasInt {
+	end, ok := scanMantissa(text, start)
+	if !ok {
 		return 0, false
 	}
-	if index < len(text) && (text[index] == 'e' || text[index] == 'E') {
-		save := index
-		index++
-		if index < len(text) && (text[index] == '+' || text[index] == '-') {
-			index++
-		}
-		expStart := index
-		for index < len(text) && isASCIIDigit(text[index]) {
-			index++
-		}
-		if index == expStart {
-			index = save
-		}
-	}
+	end = scanExponent(text, end)
 	// The scanner above admits only the decimal grammar, so ParseFloat can fail only by range. That means the old
 	// runtime saw an infinity (parseFloat("1e999") is Infinity), which stays engaged downstream instead of collapsing
 	// to zero, and the value ParseFloat returns with it is already the infinity.
-	value, _ := strconv.ParseFloat(text[start:index], 64) //nolint:errcheck // only a range error is possible, and its value is the infinity the old runtime kept
+	value, _ := strconv.ParseFloat(text[start:end], 64) //nolint:errcheck // only a range error is possible, and its value is the infinity the old runtime kept
 	if negative {
 		value = -value
 	}
 	return value, true
 }
 
+// scanSign consumes an optional sign at index, and reports whether it was a minus.
+func scanSign(text string, index int) (int, bool) {
+	if index < len(text) && (text[index] == '+' || text[index] == '-') {
+		return index + 1, text[index] == '-'
+	}
+	return index, false
+}
+
+// scanDigits consumes the run of ASCII digits at index.
+func scanDigits(text string, index int) int {
+	for index < len(text) && isASCIIDigit(text[index]) {
+		index++
+	}
+	return index
+}
+
+// scanMantissa consumes the integer digits and an optional fraction from start. It reports false when neither part
+// has a digit.
+func scanMantissa(text string, start int) (int, bool) {
+	index := scanDigits(text, start)
+	hasInt := index > start
+	if index < len(text) && text[index] == '.' {
+		fracStart := index + 1
+		index = scanDigits(text, fracStart)
+		return index, hasInt || index > fracStart
+	}
+	return index, hasInt
+}
+
+// scanExponent consumes an exponent at index when one with at least one digit is there, and otherwise consumes nothing.
+func scanExponent(text string, index int) int {
+	if index >= len(text) || (text[index] != 'e' && text[index] != 'E') {
+		return index
+	}
+	expStart, _ := scanSign(text, index+1)
+	end := scanDigits(text, expStart)
+	if end == expStart {
+		return index
+	}
+	return end
+}
+
 // tsParseInt parses with JavaScript parseInt semantics at radix 10:
 // leading whitespace, an optional sign, then the longest digit run.
 // Reports false when no digit follows.
 func tsParseInt(text string) (float64, bool) {
-	index := skipJSWhiteSpace(text, 0)
-	negative := false
-	if index < len(text) && (text[index] == '+' || text[index] == '-') {
-		negative = text[index] == '-'
-		index++
-	}
-	start := index
-	for index < len(text) && isASCIIDigit(text[index]) {
-		index++
-	}
-	if index == start {
+	start, negative := scanSign(text, skipJSWhiteSpace(text, 0))
+	end := scanDigits(text, start)
+	if end == start {
 		return 0, false
 	}
 	var value float64
-	for _, digit := range text[start:index] {
+	for _, digit := range text[start:end] {
 		value = value*decimalBase + float64(digit-'0')
 	}
 	if negative {

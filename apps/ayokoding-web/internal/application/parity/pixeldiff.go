@@ -114,29 +114,34 @@ func regions(differs []bool, width, height int) []Box {
 		if !differs[start] || seen[start] {
 			continue
 		}
-		minX, minY := start%width, start/width
-		maxX, maxY := minX, minY
-		seen[start] = true
-		stack := []int{start}
-		for len(stack) > 0 {
-			i := stack[len(stack)-1]
-			stack = stack[:len(stack)-1]
-			x, y := i%width, i/width
-			minX, maxX = min(minX, x), max(maxX, x)
-			minY, maxY = min(minY, y), max(maxY, y)
-			for _, step := range [4][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}} {
-				nx, ny := x+step[0], y+step[1]
-				if nx < 0 || ny < 0 || nx >= width || ny >= height {
-					continue
-				}
-				j := ny*width + nx
-				if differs[j] && !seen[j] {
-					seen[j] = true
-					stack = append(stack, j)
-				}
-			}
-		}
-		boxes = append(boxes, Box{X: minX, Y: minY, Width: maxX - minX + 1, Height: maxY - minY + 1})
+		boxes = append(boxes, floodBox(differs, seen, start, width, height))
 	}
 	return boxes
+}
+
+// floodBox marks the 4-connected run of differing pixels that holds start as seen, and returns its bounding box.
+func floodBox(differs, seen []bool, start, width, height int) Box {
+	minX, minY := start%width, start/width
+	maxX, maxY := minX, minY
+	seen[start] = true
+	stack := []int{start}
+	for len(stack) > 0 {
+		i := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+		x, y := i%width, i/width
+		minX, maxX = min(minX, x), max(maxX, x)
+		minY, maxY = min(minY, y), max(maxY, y)
+		for _, step := range [4][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}} {
+			nx, ny := x+step[0], y+step[1]
+			if nx < 0 || ny < 0 || nx >= width || ny >= height {
+				continue
+			}
+			j := ny*width + nx
+			if differs[j] && !seen[j] {
+				seen[j] = true
+				stack = append(stack, j)
+			}
+		}
+	}
+	return Box{X: minX, Y: minY, Width: maxX - minX + 1, Height: maxY - minY + 1}
 }

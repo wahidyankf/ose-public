@@ -124,84 +124,101 @@ func OSEnvironment() Environment {
 // fixtures; with neither set, no fixture is selected and the real corpus serves.
 // The environment is injected so the resolution reads no process state under test.
 func ResolveConfig(args []string, environment Environment) (Config, error) {
+	flags, err := parseLauncherFlags(args)
+	if err != nil {
+		return Config{}, err
+	}
 	cfg := Config{Port: DefaultPort, SiteURL: DefaultSiteURL}
-	flagPort := ""
-	flagFixture := ""
-	flagSite := ""
-	siteFlagSet := false
+	if cfg.Port, err = resolvePort(flags, environment); err != nil {
+		return Config{}, err
+	}
+	if cfg.SiteURL, err = resolveSiteURL(flags, environment); err != nil {
+		return Config{}, err
+	}
+	if cfg.Fixture, err = resolveFixture(flags, environment); err != nil {
+		return Config{}, err
+	}
+	return cfg, nil
+}
+
+// launcherFlags are the values the command line gave. siteSet records an explicit --site-url, even an empty one.
+type launcherFlags struct {
+	port, fixture, site string
+	siteSet             bool
+}
+
+// slot is where the value of a known flag goes, and nil for an unknown flag.
+func (f *launcherFlags) slot(name string) *string {
+	switch name {
+	case "--port":
+		return &f.port
+	case "--fixture":
+		return &f.fixture
+	case "--site-url":
+		f.siteSet = true
+		return &f.site
+	}
+	return nil
+}
+
+// parseLauncherFlags reads each flag as --name=value or as --name followed by its value.
+func parseLauncherFlags(args []string) (launcherFlags, error) {
+	var flags launcherFlags
 	for index := 0; index < len(args); index++ {
 		argument := args[index]
 		name, value, hasValue := strings.Cut(argument, "=")
-		takeNext := func() (string, error) {
-			if hasValue {
-				return value, nil
-			}
+		target := flags.slot(name)
+		if target == nil {
+			return launcherFlags{}, fmt.Errorf("%w %q", errUnknownFlag, argument)
+		}
+		if !hasValue {
 			index++
 			if index >= len(args) {
-				return "", fmt.Errorf("flag %s %w", name, errFlagNeedsValue)
+				return launcherFlags{}, fmt.Errorf("flag %s %w", name, errFlagNeedsValue)
 			}
-			return args[index], nil
+			value = args[index]
 		}
-		var err error
-		switch name {
-		case "--port":
-			if flagPort, err = takeNext(); err != nil {
-				return Config{}, err
-			}
-		case "--fixture":
-			if flagFixture, err = takeNext(); err != nil {
-				return Config{}, err
-			}
-		case "--site-url":
-			if flagSite, err = takeNext(); err != nil {
-				return Config{}, err
-			}
-			siteFlagSet = true
-		default:
-			return Config{}, fmt.Errorf("%w %q", errUnknownFlag, argument)
-		}
+		*target = value
 	}
-	if flagPort != "" {
-		port, err := parsePort("--port", flagPort)
-		if err != nil {
-			return Config{}, err
-		}
-		cfg.Port = port
-	} else if value, ok := environment("AYOKODING_WEB_PORT"); ok {
-		port, err := parsePort("AYOKODING_WEB_PORT", value)
-		if err != nil {
-			return Config{}, err
-		}
-		cfg.Port = port
+	return flags, nil
+}
+
+// resolvePort takes --port, then AYOKODING_WEB_PORT, then the default port.
+func resolvePort(flags launcherFlags, environment Environment) (int, error) {
+	if flags.port != "" {
+		return parsePort("--port", flags.port)
 	}
-	if siteFlagSet {
-		site, err := parseSiteURL("--site-url", flagSite)
-		if err != nil {
-			return Config{}, err
-		}
-		cfg.SiteURL = site
-	} else if value, ok := environment("AYOKODING_WEB_SITE_URL"); ok {
-		site, err := parseSiteURL("AYOKODING_WEB_SITE_URL", value)
-		if err != nil {
-			return Config{}, err
-		}
-		cfg.SiteURL = site
+	if value, ok := environment("AYOKODING_WEB_PORT"); ok {
+		return parsePort("AYOKODING_WEB_PORT", value)
 	}
-	fixture := flagFixture
+	return DefaultPort, nil
+}
+
+// resolveSiteURL takes --site-url, then AYOKODING_WEB_SITE_URL, then the default origin.
+func resolveSiteURL(flags launcherFlags, environment Environment) (string, error) {
+	if flags.siteSet {
+		return parseSiteURL("--site-url", flags.site)
+	}
+	if value, ok := environment("AYOKODING_WEB_SITE_URL"); ok {
+		return parseSiteURL("AYOKODING_WEB_SITE_URL", value)
+	}
+	return DefaultSiteURL, nil
+}
+
+// resolveFixture takes --fixture, then AYOKODING_WEB_FIXTURE. No fixture serves the real corpus.
+func resolveFixture(flags launcherFlags, environment Environment) (string, error) {
+	fixture := flags.fixture
 	if fixture == "" {
 		if value, ok := environment("AYOKODING_WEB_FIXTURE"); ok {
 			fixture = value
 		}
 	}
-	if fixture != "" {
-		switch fixture {
-		case FixtureParity, FixtureUnavailableCatalog:
-			cfg.Fixture = fixture
-		default:
-			return Config{}, fmt.Errorf("%w %q: want parity or unavailable-catalog", errUnknownFixture, fixture)
-		}
+	switch fixture {
+	case "", FixtureParity, FixtureUnavailableCatalog:
+		return fixture, nil
+	default:
+		return "", fmt.Errorf("%w %q: want parity or unavailable-catalog", errUnknownFixture, fixture)
 	}
-	return cfg, nil
 }
 
 // IsSupportedLocale reports whether locale has translated routes.

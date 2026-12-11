@@ -34,15 +34,16 @@ func SafeSlug(s string) bool {
 		return false
 	}
 	for _, r := range s {
-		if r > unicode.MaxASCII {
+		if !isASCIIAlnum(r) && r != '-' && r != '_' {
 			return false
 		}
-		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '_' {
-			continue
-		}
-		return false
 	}
 	return true
+}
+
+// isASCIIAlnum reports whether r is an ASCII letter or digit.
+func isASCIIAlnum(r rune) bool {
+	return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9'
 }
 
 // SafePath validates a slash-joined rest path (legacy content addresses).
@@ -54,19 +55,21 @@ func SafePath(path string) bool {
 		return false
 	}
 	for segment := range strings.SplitSeq(path, "/") {
-		if segment == "" || segment == "." || segment == ".." {
+		if !safeSegment(segment) {
 			return false
 		}
-		if strings.ContainsAny(segment, "\\ \t\n\r") {
-			return false
-		}
-		for _, r := range segment {
-			if r == '.' || r == '-' || r == '_' {
-				continue
-			}
-			if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' {
-				continue
-			}
+	}
+	return true
+}
+
+// safeSegment reports whether one path segment is a name of ASCII letters, digits, dots, dashes, and underscores
+// that is neither empty nor "." nor "..".
+func safeSegment(segment string) bool {
+	if segment == "" || segment == "." || segment == ".." {
+		return false
+	}
+	for _, r := range segment {
+		if !isASCIIAlnum(r) && r != '.' && r != '-' && r != '_' {
 			return false
 		}
 	}

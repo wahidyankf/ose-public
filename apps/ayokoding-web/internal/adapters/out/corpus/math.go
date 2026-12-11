@@ -57,29 +57,39 @@ func (mathInlineParser) Parse(_ ast.Node, reader text.Reader, _ parser.Context) 
 		return nil
 	}
 	if line[1] == '$' {
-		end := bytes.Index(line[2:], []byte(displayDelimiter))
-		if end <= 0 || isSpace(line[2]) || isSpace(line[2+end-1]) {
-			return nil
-		}
-		tex := append([]byte(nil), line[2:2+end]...)
-		reader.Advance(len(displayDelimiter) + end + len(displayDelimiter))
-		return &mathInline{Display: true, TeX: tex}
+		return parseDisplayInline(line, reader)
 	}
 	if isSpace(line[1]) {
 		return nil
 	}
 	for index := 2; index < len(line); index++ {
-		if line[index] != '$' || isSpace(line[index-1]) || line[index-1] == '\\' {
-			continue
+		if closesInline(line, index) {
+			tex := append([]byte(nil), line[1:index]...)
+			reader.Advance(index + 1)
+			return &mathInline{TeX: tex}
 		}
-		if index+1 < len(line) && line[index+1] >= '0' && line[index+1] <= '9' {
-			continue
-		}
-		tex := append([]byte(nil), line[1:index]...)
-		reader.Advance(index + 1)
-		return &mathInline{TeX: tex}
 	}
 	return nil
+}
+
+// parseDisplayInline reads $$...$$ inside a line as display math, or nothing when the span is empty or padded.
+func parseDisplayInline(line []byte, reader text.Reader) ast.Node {
+	end := bytes.Index(line[2:], []byte(displayDelimiter))
+	if end <= 0 || isSpace(line[2]) || isSpace(line[2+end-1]) {
+		return nil
+	}
+	tex := append([]byte(nil), line[2:2+end]...)
+	reader.Advance(len(displayDelimiter) + end + len(displayDelimiter))
+	return &mathInline{Display: true, TeX: tex}
+}
+
+// closesInline reports whether the dollar at index closes inline math: it follows neither a space nor a backslash,
+// and no digit follows it, so a price such as $5 stays text.
+func closesInline(line []byte, index int) bool {
+	if line[index] != '$' || isSpace(line[index-1]) || line[index-1] == '\\' {
+		return false
+	}
+	return index+1 >= len(line) || line[index+1] < '0' || line[index+1] > '9'
 }
 
 func isSpace(character byte) bool {

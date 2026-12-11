@@ -25,7 +25,6 @@ var errUnavailableCatalog = errors.New("ayokoding-web: content catalog unavailab
 // old codecs implement it. Only q and limit are accepted; a missing query,
 // an out-of-range limit, an unexpected field, or a malformed encoding fails.
 func parseFragmentQuery(raw string) (string, int, bool) {
-	var limit int
 	values, err := url.ParseQuery(raw)
 	if err != nil {
 		return "", 0, false
@@ -39,15 +38,24 @@ func parseFragmentQuery(raw string) (string, int, bool) {
 	if !present || len(queries) == 0 {
 		return "", 0, false
 	}
-	limit = defaultSearchLimit
-	if raws, present := values["limit"]; present && len(raws) > 0 {
-		parsed, err := strconv.Atoi(strings.TrimSpace(raws[0]))
-		if err != nil || parsed < 1 || parsed > maxSearchLimit {
-			return "", 0, false
-		}
-		limit = parsed
+	limit, ok := parseSearchLimit(values)
+	if !ok {
+		return "", 0, false
 	}
 	return queries[0], limit, true
+}
+
+// parseSearchLimit reads the limit field, which defaults when absent and must otherwise be a whole number in range.
+func parseSearchLimit(values url.Values) (int, bool) {
+	raws, present := values["limit"]
+	if !present || len(raws) == 0 {
+		return defaultSearchLimit, true
+	}
+	parsed, err := strconv.Atoi(strings.TrimSpace(raws[0]))
+	if err != nil || parsed < 1 || parsed > maxSearchLimit {
+		return 0, false
+	}
+	return parsed, true
 }
 
 // fragmentLocale derives the fragment locale from the mounted page route:

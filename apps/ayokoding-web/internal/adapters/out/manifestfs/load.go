@@ -57,6 +57,20 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 	}
 	var paths []coursepaths.LearningPath
 	var malformed []string
+	for _, rel := range manifestDocuments(fsys) {
+		learningPath, problem := loadManifest(fsys, rel)
+		if problem != "" {
+			malformed = append(malformed, problem)
+			continue
+		}
+		paths = append(paths, learningPath)
+	}
+	// The store keeps a repeated identifier at its first position with its last manifest, as the walk order implies.
+	return coursepaths.NewFakeStore(paths, nil, malformed), nil
+}
+
+// manifestDocuments lists the JSON documents under the root in sorted order.
+func manifestDocuments(fsys fs.FS) []string {
 	var documents []string
 	// The callback swallows every walk error and never returns one, so WalkDir cannot fail and its result is discarded.
 	_ = fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one
@@ -70,66 +84,79 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 		return nil
 	})
 	sort.Strings(documents)
-	for _, rel := range documents {
-		raw, err := fs.ReadFile(fsys, rel)
-		if err != nil {
-			malformed = append(malformed, "coursepaths: skipping unreadable manifest "+rel)
-			continue
-		}
-		manifest := manifestPath{}
-		if err := json.Unmarshal(raw, &manifest); err != nil {
-			malformed = append(malformed, "coursepaths: skipping "+rel+": invalid JSON")
-			continue
-		}
-		pathID := manifest.PathID
-		if pathID == "" {
-			pathID = manifest.ID
-		}
-		if pathID == "" {
-			pathID = strings.TrimSuffix(path.Base(rel), ".json")
-			if pathID == "" {
-				malformed = append(malformed, "coursepaths: skipping "+rel+": missing path identifier")
-				continue
-			}
-		}
-		if len(manifest.Phases) == 0 {
-			malformed = append(malformed, "coursepaths: skipping "+rel+": missing phases")
-			continue
-		}
-		learningPath := coursepaths.LearningPath{
-			ID:          pathID,
-			Title:       manifest.Title,
-			Description: manifest.Description,
-			Goals:       manifest.Goals,
-			Assumes:     manifest.Assumes,
-		}
-		if learningPath.Title == "" {
-			learningPath.Title = pathID
-		}
-		if slash := strings.Index(pathID, "/"); slash >= 0 {
-			learningPath.Category = pathID[:slash]
-		}
-		if parts := strings.Split(pathID, "/"); len(parts) == 3 && parts[0] == coursepaths.CategoryCareers {
-			learningPath.Arc = parts[1]
-		}
-		for _, phase := range manifest.Phases {
-			name := phase.Title
-			if name == "" {
-				name = phase.Name
-			}
-			if name == "" {
-				name = phase.ID
-			}
-			learningPath.Phases = append(learningPath.Phases, coursepaths.Phase{
-				Name:             name,
-				Kind:             phase.Kind,
-				Courses:          phase.Courses,
-				OutcomeCan:       phase.Outcome.Can,
-				OutcomeCannotYet: phase.Outcome.CannotYet,
-			})
-		}
-		paths = append(paths, learningPath)
+	return documents
+}
+
+// loadManifest reads one manifest as a learning path, or gives the diagnostic that says why it is skipped.
+func loadManifest(fsys fs.FS, rel string) (coursepaths.LearningPath, string) {
+	raw, err := fs.ReadFile(fsys, rel)
+	if err != nil {
+		return coursepaths.LearningPath{}, "coursepaths: skipping unreadable manifest " + rel
 	}
-	// The store keeps a repeated identifier at its first position with its last manifest, as the walk order implies.
-	return coursepaths.NewFakeStore(paths, nil, malformed), nil
+	manifest := manifestPath{}
+	if err := json.Unmarshal(raw, &manifest); err != nil {
+		return coursepaths.LearningPath{}, "coursepaths: skipping " + rel + ": invalid JSON"
+	}
+	pathID := manifestPathID(manifest, rel)
+	if pathID == "" {
+		return coursepaths.LearningPath{}, "coursepaths: skipping " + rel + ": missing path identifier"
+	}
+	if len(manifest.Phases) == 0 {
+		return coursepaths.LearningPath{}, "coursepaths: skipping " + rel + ": missing phases"
+	}
+	return learningPathOf(manifest, pathID), ""
+}
+
+// manifestPathID is the manifest's pathId, then its id, then its file name without the extension.
+func manifestPathID(manifest manifestPath, rel string) string {
+	if manifest.PathID != "" {
+		return manifest.PathID
+	}
+	if manifest.ID != "" {
+		return manifest.ID
+	}
+	return strings.TrimSuffix(path.Base(rel), ".json")
+}
+
+// learningPathOf builds the learning path a manifest describes. The title falls back to the identifier, the category
+// is the identifier's first segment, and a three-segment careers identifier names its arc.
+func learningPathOf(manifest manifestPath, pathID string) coursepaths.LearningPath {
+	learningPath := coursepaths.LearningPath{
+		ID:          pathID,
+		Title:       manifest.Title,
+		Description: manifest.Description,
+		Goals:       manifest.Goals,
+		Assumes:     manifest.Assumes,
+	}
+	if learningPath.Title == "" {
+		learningPath.Title = pathID
+	}
+	if category, _, found := strings.Cut(pathID, "/"); found {
+		learningPath.Category = category
+	}
+	if parts := strings.Split(pathID, "/"); len(parts) == 3 && parts[0] == coursepaths.CategoryCareers {
+		learningPath.Arc = parts[1]
+	}
+	for _, phase := range manifest.Phases {
+		learningPath.Phases = append(learningPath.Phases, coursepaths.Phase{
+			Name:             phaseName(phase),
+			Kind:             phase.Kind,
+			Courses:          phase.Courses,
+			OutcomeCan:       phase.Outcome.Can,
+			OutcomeCannotYet: phase.Outcome.CannotYet,
+		})
+	}
+	return learningPath
+}
+
+// phaseName is the phase's title, then its name, then its id.
+func phaseName(phase manifestPhase) string {
+	name := phase.Title
+	if name == "" {
+		name = phase.Name
+	}
+	if name == "" {
+		name = phase.ID
+	}
+	return name
 }

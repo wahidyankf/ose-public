@@ -74,30 +74,20 @@ func restructureAllowlist() map[string]string {
 // isKebabSegment reports whether s is one lowercase alphanumeric segment
 // joined by single internal hyphens.
 func isKebabSegment(segment string) bool {
-	if segment == "" {
+	if segment == "" || strings.HasPrefix(segment, "-") || strings.HasSuffix(segment, "-") || strings.Contains(segment, "--") {
 		return false
 	}
-	leadingHyphen := segment[0] == '-'
-	trailingHyphen := segment[len(segment)-1] == '-'
-	if leadingHyphen || trailingHyphen {
-		return false
-	}
-	previousHyphen := false
-	for i := range len(segment) {
-		c := segment[i]
-		switch {
-		case c >= 'a' && c <= 'z', c >= '0' && c <= '9':
-			previousHyphen = false
-		case c == '-':
-			if previousHyphen {
-				return false
-			}
-			previousHyphen = true
-		default:
+	for index := range len(segment) {
+		if !isKebabChar(segment[index]) {
 			return false
 		}
 	}
 	return true
+}
+
+// isKebabChar reports whether c may appear in a kebab segment: a lowercase ASCII letter, a digit, or a hyphen.
+func isKebabChar(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-'
 }
 
 // isUnsafeID reports whether id carries traversal, separator, or control
@@ -219,41 +209,10 @@ func ParseManifest(raw []byte) (Manifest, error) {
 	if err := decoder.Decode(&file); err != nil {
 		return Manifest{}, fmt.Errorf("invalid manifest JSON: %w", err)
 	}
-	if err := ValidatePathID(file.PathID); err != nil {
+	if err := validateManifestHeader(file); err != nil {
 		return Manifest{}, err
 	}
-	if file.Arc == "" {
-		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errNoArc)
-	}
-	if file.Title == "" || file.Description == "" {
-		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errNoTitleOrDescription)
-	}
-	if file.RestructurePendingIn != "" && file.RestructurePendingIn != pendingAccountingRestructure && file.RestructurePendingIn != pendingERPRestructure {
-		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errUnknownRestructure)
-	}
 	marked := file.RestructurePendingIn != ""
-	if marked {
-		want, ok := restructureAllowlist()[file.PathID]
-		if !ok || want != file.RestructurePendingIn {
-			return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errRestructureNotAllowed)
-		}
-		if !isMarkedShape(file) {
-			return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errMustKeepAllCourses)
-		}
-	}
-	for _, id := range file.Assumes {
-		if err := validateCourseID(id); err != nil {
-			return Manifest{}, fmt.Errorf("path %q assumes an invalid course: %w", file.PathID, err)
-		}
-	}
-	for _, id := range file.Goals {
-		if err := validateCourseID(id); err != nil {
-			return Manifest{}, fmt.Errorf("path %q goals an invalid course: %w", file.PathID, err)
-		}
-	}
-	if len(file.Phases) == 0 {
-		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errNoPhases)
-	}
 	manifest := Manifest{
 		PathID:               file.PathID,
 		Arc:                  file.Arc,
@@ -277,6 +236,65 @@ func ParseManifest(raw []byte) (Manifest, error) {
 	return manifest, nil
 }
 
+// validateManifestHeader checks everything in a manifest outside its phases, in the order the errors are reported:
+// the path id, the arc, the title and description, the restructure marker, the course lists, and that phases exist.
+func validateManifestHeader(file fileManifest) error {
+	if err := ValidatePathID(file.PathID); err != nil {
+		return err
+	}
+	if file.Arc == "" {
+		return fmt.Errorf("path %q %w", file.PathID, errNoArc)
+	}
+	if file.Title == "" || file.Description == "" {
+		return fmt.Errorf("path %q %w", file.PathID, errNoTitleOrDescription)
+	}
+	if err := validateRestructure(file); err != nil {
+		return err
+	}
+	if err := validateCourseLists(file); err != nil {
+		return err
+	}
+	if len(file.Phases) == 0 {
+		return fmt.Errorf("path %q %w", file.PathID, errNoPhases)
+	}
+	return nil
+}
+
+// validateRestructure checks a restructure marker: it names a known plan, the allowlist pairs it with this path, and
+// the manifest keeps the marked shape.
+func validateRestructure(file fileManifest) error {
+	pending := file.RestructurePendingIn
+	if pending == "" {
+		return nil
+	}
+	if pending != pendingAccountingRestructure && pending != pendingERPRestructure {
+		return fmt.Errorf("path %q %w", file.PathID, errUnknownRestructure)
+	}
+	want, ok := restructureAllowlist()[file.PathID]
+	if !ok || want != pending {
+		return fmt.Errorf("path %q %w", file.PathID, errRestructureNotAllowed)
+	}
+	if !isMarkedShape(file) {
+		return fmt.Errorf("path %q %w", file.PathID, errMustKeepAllCourses)
+	}
+	return nil
+}
+
+// validateCourseLists checks every course the path assumes, then every course it has as a goal.
+func validateCourseLists(file fileManifest) error {
+	for _, courseID := range file.Assumes {
+		if err := validateCourseID(courseID); err != nil {
+			return fmt.Errorf("path %q assumes an invalid course: %w", file.PathID, err)
+		}
+	}
+	for _, courseID := range file.Goals {
+		if err := validateCourseID(courseID); err != nil {
+			return fmt.Errorf("path %q goals an invalid course: %w", file.PathID, err)
+		}
+	}
+	return nil
+}
+
 // parsePhase validates one syllabus phase, preserving manifest order.
 func parsePhase(pathID string, phase filePhase, marked bool) (ManifestPhase, error) {
 	if !isKebabSegment(phase.ID) {
@@ -288,16 +306,9 @@ func parsePhase(pathID string, phase filePhase, marked bool) (ManifestPhase, err
 	if phase.Kind != PhaseKindCore && phase.Kind != PhaseKindExtension {
 		return ManifestPhase{}, fmt.Errorf("path %q %w %q, want core or extension", pathID, errPhaseKind, phase.Kind)
 	}
-	parsed := ManifestPhase{ID: phase.ID, Title: phase.Title, Kind: phase.Kind}
-	if phase.Outcome != nil {
-		if phase.Outcome.Can == "" {
-			return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errOutcomeNoCan)
-		}
-		parsed.HasOutcome = true
-		parsed.OutcomeCan = phase.Outcome.Can
-		parsed.OutcomeCannotYet = phase.Outcome.CannotYet
-	} else if phase.Kind == PhaseKindCore && !marked {
-		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errCoreNoOutcome)
+	parsed, err := withOutcome(pathID, phase, marked, ManifestPhase{ID: phase.ID, Title: phase.Title, Kind: phase.Kind})
+	if err != nil {
+		return ManifestPhase{}, err
 	}
 	if len(phase.Courses) == 0 {
 		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errPhaseNoCourses)
@@ -309,6 +320,24 @@ func parsePhase(pathID string, phase filePhase, marked bool) (ManifestPhase, err
 		}
 		parsed.Courses = append(parsed.Courses, ref)
 	}
+	return parsed, nil
+}
+
+// withOutcome adds a phase's outcome to parsed. An outcome must say what the reader can do; a core phase needs one
+// unless the manifest is marked for restructuring.
+func withOutcome(pathID string, phase filePhase, marked bool, parsed ManifestPhase) (ManifestPhase, error) {
+	if phase.Outcome == nil {
+		if phase.Kind == PhaseKindCore && !marked {
+			return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errCoreNoOutcome)
+		}
+		return parsed, nil
+	}
+	if phase.Outcome.Can == "" {
+		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errOutcomeNoCan)
+	}
+	parsed.HasOutcome = true
+	parsed.OutcomeCan = phase.Outcome.Can
+	parsed.OutcomeCannotYet = phase.Outcome.CannotYet
 	return parsed, nil
 }
 

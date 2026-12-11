@@ -101,6 +101,21 @@ type FragmentData struct {
 // baseline. Until a baseline engages the bar is unreachable so nothing
 // clears; an engaged baseline nothing clears is the empty state.
 func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, state calculator.State, locale string) FragmentData {
+	fragment := formFragment(dataset, matrix, state, locale)
+	if city, ok := dataset.CityByID(state.CityID); ok {
+		addCityEstimate(&fragment, dataset, state, city)
+	}
+	cleared := state
+	cleared.Region, cleared.CountryID, cleared.CityID = "", "", ""
+	fragment.ClearRegionQuery = calculator.EncodeState(cleared)
+	scope := calculator.ScopedCities(dataset, state.Region, state.CountryID, state.CityID)
+	addTabTables(&fragment, dataset, matrix, state, scope, locale)
+	addMinRole(&fragment, dataset, matrix, state, scope, locale)
+	return fragment
+}
+
+// formFragment fills the form half of a fragment: its copy, encoded state, and every select's options.
+func formFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, state calculator.State, locale string) FragmentData {
 	fragment := FragmentData{
 		Locale:            locale,
 		Copy:              formCopy(locale),
@@ -133,34 +148,37 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 		fragment.SalaryCurrencyOptions = []calculator.Option{{Value: "local", Label: salaryCity.Currency}, {Value: "usd", Label: calculator.CurrencyUSD}}
 	}
 	fragment.ShowForeignerNote = state.Household.SchoolKids > 0 && state.SchoolType == calculator.SchoolTypePublic
-	if city, ok := dataset.CityByID(state.CityID); ok {
-		// The country's lookup succeeds here by construction: the loader
-		// rejects any city with an unknown country. The explicit scan
-		// keeps the lookup guarded for the nil checker without adding an
-		// unreachable error branch.
-		var country calculator.Country
-		for _, candidate := range dataset.Countries {
-			if candidate.ID == city.CountryID {
-				country = candidate
-				break
-			}
-		}
-		essentials := calculator.EssentialsLocal(&city, &country, state.Household, state.SchoolType, state.Area)
-		fragment.CostText = calculator.FmtCurrency(essentials, city.Currency)
-		fragment.CostCurrency = city.Currency
-		if state.Gross > 0 {
-			if row, err := calculator.SavingsRowFor(state.Gross, &city, &country, dataset.Fx, state.Household, state.SchoolType, state.Area); err == nil {
-				if _, local, display, err := calculator.ToDisplayCurrencies(dataset.Fx, row.EssentialSavings, city.Currency, state.MinRole.DisplayCurrency); err == nil {
-					_ = local
-					fragment.SavingsText = calculator.FmtCurrencyTrailing(display, state.MinRole.DisplayCurrency)
-				}
-			}
+	return fragment
+}
+
+// addCityEstimate states the chosen city's essential costs, and with a gross salary also its savings.
+func addCityEstimate(fragment *FragmentData, dataset calculator.Dataset, state calculator.State, city calculator.City) {
+	// The country's lookup succeeds here by construction: the loader
+	// rejects any city with an unknown country. The explicit scan
+	// keeps the lookup guarded for the nil checker without adding an
+	// unreachable error branch.
+	var country calculator.Country
+	for _, candidate := range dataset.Countries {
+		if candidate.ID == city.CountryID {
+			country = candidate
+			break
 		}
 	}
-	cleared := state
-	cleared.Region, cleared.CountryID, cleared.CityID = "", "", ""
-	fragment.ClearRegionQuery = calculator.EncodeState(cleared)
-	scope := calculator.ScopedCities(dataset, state.Region, state.CountryID, state.CityID)
+	essentials := calculator.EssentialsLocal(&city, &country, state.Household, state.SchoolType, state.Area)
+	fragment.CostText = calculator.FmtCurrency(essentials, city.Currency)
+	fragment.CostCurrency = city.Currency
+	if state.Gross <= 0 {
+		return
+	}
+	if row, err := calculator.SavingsRowFor(state.Gross, &city, &country, dataset.Fx, state.Household, state.SchoolType, state.Area); err == nil {
+		if _, _, display, err := calculator.ToDisplayCurrencies(dataset.Fx, row.EssentialSavings, city.Currency, state.MinRole.DisplayCurrency); err == nil {
+			fragment.SavingsText = calculator.FmtCurrencyTrailing(display, state.MinRole.DisplayCurrency)
+		}
+	}
+}
+
+// addTabTables builds the cost tab's city detail or table, and the savings tab's table, for the tab that is open.
+func addTabTables(fragment *FragmentData, dataset calculator.Dataset, matrix calculator.RoleMatrix, state calculator.State, scope []calculator.City, locale string) {
 	fragment.ShowCost = state.Tab == calculator.TabCost
 	if fragment.ShowCost {
 		if city, ok := dataset.CityByID(state.CityID); ok {
@@ -178,6 +196,11 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 		ApplySavingsSort(&fragment.SavingsTable, state.Sort == calculator.SortAscending)
 		fragment.SavingsTable.ToggleQuery = calculator.EncodeState(sortToggled(state))
 	}
+}
+
+// addMinRole counts the city-role entries that clear the engaged baseline, builds the minimum-role table when its
+// tab is open, and names the minimum qualifying role once a baseline engages.
+func addMinRole(fragment *FragmentData, dataset calculator.Dataset, matrix calculator.RoleMatrix, state calculator.State, scope []calculator.City, locale string) {
 	baseline, ready := calculator.ResolveFragmentBaseline(state, dataset, matrix)
 	fragment.Ready = ready
 	bar := math.Inf(1)
@@ -196,22 +219,21 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 	if fragment.ShowMinRole {
 		fragment.MinRoleTable = BuildMinRoleTable(state, matrix, dataset.Fx, entries, ready, baseline, locale)
 	}
-	if ready {
-		minRank := calculator.MinimumQualifyingRank(entries)
-		for _, rung := range matrix.Ladder {
-			if rung.Rank == minRank {
-				fragment.MinRoleID = rung.Role
-				if locale == "id" {
-					fragment.MinRole = rung.Label.ID
-				} else {
-					fragment.MinRole = rung.Label.En
-				}
-				break
-			}
-		}
-		fragment.Empty = fragment.MinRoleID == ""
+	if !ready {
+		return
 	}
-	return fragment
+	minRank := calculator.MinimumQualifyingRank(entries)
+	for _, rung := range matrix.Ladder {
+		if rung.Rank == minRank {
+			fragment.MinRoleID = rung.Role
+			fragment.MinRole = rung.Label.En
+			if locale == "id" {
+				fragment.MinRole = rung.Label.ID
+			}
+			break
+		}
+	}
+	fragment.Empty = fragment.MinRoleID == ""
 }
 
 // DecodeFragment decodes one fragment query into its rendered fragment:

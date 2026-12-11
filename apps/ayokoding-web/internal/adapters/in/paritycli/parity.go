@@ -185,31 +185,16 @@ func runPixelDiff(args []string, process Host) int {
 	flags := flag.NewFlagSet("pixel-diff", flag.ContinueOnError)
 	flags.SetOutput(process.Stderr)
 	tolerance := flags.Int("tolerance", 0, "the largest per-channel difference, 0 to 255, that still counts as the same pixel")
-	var images []string
-	for {
-		if err := flags.Parse(args); err != nil {
-			return usageExit(err)
-		}
-		if flags.NArg() == 0 {
-			break
-		}
-		images = append(images, flags.Arg(0))
-		args = flags.Args()[1:]
+	images, err := pixelDiffImages(flags, args)
+	if err != nil {
+		return usageExit(err)
 	}
 	if len(images) != 2 || *tolerance < 0 || *tolerance > 255 {
 		diagnosef(process.Stderr, "%s\n", "parity pixel-diff: two image paths and --tolerance 0 to 255 are required")
 		flags.Usage()
 		return exitUsage
 	}
-	root, err := repoRoot(process)
-	if err != nil {
-		return reportError(process, err)
-	}
-	first, err := process.ReadFile(resolve(root, images[0]))
-	if err != nil {
-		return reportError(process, err)
-	}
-	second, err := process.ReadFile(resolve(root, images[1]))
+	first, second, err := readImagePair(process, images)
 	if err != nil {
 		return reportError(process, err)
 	}
@@ -227,6 +212,38 @@ func runPixelDiff(args []string, process Host) int {
 		return reportError(process, err)
 	}
 	return 0
+}
+
+// pixelDiffImages parses the flags around each image path, and returns the image paths in order.
+func pixelDiffImages(flags *flag.FlagSet, args []string) ([]string, error) {
+	var images []string
+	for {
+		if err := flags.Parse(args); err != nil {
+			return nil, err //nolint:wrapcheck // the flag package has already printed the problem; usageExit reads it as is
+		}
+		if flags.NArg() == 0 {
+			return images, nil
+		}
+		images = append(images, flags.Arg(0))
+		args = flags.Args()[1:]
+	}
+}
+
+// readImagePair reads the two images from the repository.
+func readImagePair(process Host, images []string) ([]byte, []byte, error) {
+	root, err := repoRoot(process)
+	if err != nil {
+		return nil, nil, err
+	}
+	first, err := process.ReadFile(resolve(root, images[0]))
+	if err != nil {
+		return nil, nil, err
+	}
+	second, err := process.ReadFile(resolve(root, images[1]))
+	if err != nil {
+		return nil, nil, err
+	}
+	return first, second, nil
 }
 
 // usageExit maps a flag-parsing failure to its exit code. The flag package has

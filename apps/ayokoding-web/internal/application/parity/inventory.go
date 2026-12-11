@@ -140,6 +140,18 @@ func routePatterns(file string) []string {
 	if base != "page.tsx" && base != "route.ts" {
 		return nil
 	}
+	patterns := dirPatterns(dir)
+	for index := range patterns {
+		if patterns[index] == "" {
+			patterns[index] = "/"
+		}
+	}
+	return patterns
+}
+
+// dirPatterns returns the URL patterns of a route directory, with the root as the empty pattern, or none for an API
+// route or a dynamic segment other than the locale. Route groups add no segment.
+func dirPatterns(dir string) []string {
 	patterns := []string{""}
 	for segment := range strings.SplitSeq(strings.Trim(dir, "/"), "/") {
 		switch {
@@ -151,11 +163,6 @@ func routePatterns(file string) []string {
 			return nil
 		default:
 			patterns = extend(patterns, segment)
-		}
-	}
-	for index := range patterns {
-		if patterns[index] == "" {
-			patterns[index] = "/"
 		}
 	}
 	return patterns

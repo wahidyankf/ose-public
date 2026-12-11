@@ -77,25 +77,7 @@ type catalogCard struct {
 // A course with no category falls into the other-courses group, shown last. Each group sorts its cards by title.
 func (s *Server) catalogGroups(locale string) []catalogGroup {
 	indonesian := locale == "id"
-	byCategory := map[string][]catalogCard{}
-	var unknown []string
-	here := s.publishedCourses(locale)
-	fallback := map[string]bool{}
-	if locale != fallbackLocale {
-		fallback = s.publishedCourses(fallbackLocale)
-	}
-	for _, course := range s.deps.Paths.Courses() {
-		category := course.Category
-		if category == "" {
-			category = "other-courses"
-		} else if !knownCatalogCategory(category) {
-			if _, seen := byCategory[category]; !seen {
-				unknown = append(unknown, category)
-			}
-		}
-		byCategory[category] = append(byCategory[category], s.catalogCardFor(locale, course, here, fallback))
-	}
-
+	byCategory, unknown := s.cardsByCategory(locale)
 	var groups []catalogGroup
 	for _, category := range courseCategories() {
 		cards := byCategory[category.ID]
@@ -119,6 +101,30 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 		groups = append(groups, catalogGroup{ID: "other-courses", Label: label, Courses: sortedCards(cards)})
 	}
 	return groups
+}
+
+// cardsByCategory builds every course's card, grouped by category, with a course without one under other-courses. It
+// also lists the categories outside the taxonomy, in first-seen order.
+func (s *Server) cardsByCategory(locale string) (map[string][]catalogCard, []string) {
+	byCategory := map[string][]catalogCard{}
+	var unknown []string
+	here := s.publishedCourses(locale)
+	fallback := map[string]bool{}
+	if locale != fallbackLocale {
+		fallback = s.publishedCourses(fallbackLocale)
+	}
+	for _, course := range s.deps.Paths.Courses() {
+		category := course.Category
+		if category == "" {
+			category = "other-courses"
+		} else if !knownCatalogCategory(category) {
+			if _, seen := byCategory[category]; !seen {
+				unknown = append(unknown, category)
+			}
+		}
+		byCategory[category] = append(byCategory[category], s.catalogCardFor(locale, course, here, fallback))
+	}
+	return byCategory, unknown
 }
 
 // catalogCardFor builds one course's card: its link, description, format or outline badge, estimate, and path count.

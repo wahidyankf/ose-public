@@ -78,24 +78,9 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 		built := syllabusPhase{Name: phase.Name}
 		for _, courseID := range phase.Courses {
 			position++
-			row := syllabusCourse{
-				Position: position,
-				ID:       courseID,
-				Title:    courseID,
-				Href:     courseLandingHref(locale, here, fallback, courseID),
-				Status:   localisedLabel(locale, "Not started", "Belum dimulai"),
-				Keys:     pageKeysOf(s.lessonSequenceOrFallback(locale, courseID)),
-				Labels:   progressStatusLabels(indonesian),
-			}
-			if course, ok := s.deps.Paths.Course(courseID); ok {
-				row.Title = course.Title
-				row.Format = courseFormatLabel(indonesian, course.Format)
-				row.Estimate = courseEstimate(indonesian, course)
-				row.Outline = course.Outline
-				row.OutlineText = outlineBadge(indonesian)
-				if phase.Kind != coursepaths.PhaseKindExtension && !course.Outline {
-					coreHours += course.Hours
-				}
+			row, hours := s.syllabusRow(locale, here, fallback, courseID, position)
+			if phase.Kind != coursepaths.PhaseKindExtension {
+				coreHours += hours
 			}
 			built.Courses = append(built.Courses, row)
 		}
@@ -122,6 +107,33 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 		view.StartLabel = localisedLabel(locale, "Start: ", "Mulai: ") + view.Start.Title
 	}
 	return view
+}
+
+// syllabusRow builds one course's syllabus row at its position, and gives the hours it adds to the core estimate:
+// its declared hours, or none for an outline course or one the catalog lacks.
+func (s *Server) syllabusRow(locale string, here, fallback map[string]bool, courseID string, position int) (syllabusCourse, float64) {
+	indonesian := locale == "id"
+	row := syllabusCourse{
+		Position: position,
+		ID:       courseID,
+		Title:    courseID,
+		Href:     courseLandingHref(locale, here, fallback, courseID),
+		Status:   localisedLabel(locale, "Not started", "Belum dimulai"),
+		Keys:     pageKeysOf(s.lessonSequenceOrFallback(locale, courseID)),
+		Labels:   progressStatusLabels(indonesian),
+	}
+	var hours float64
+	if course, ok := s.deps.Paths.Course(courseID); ok {
+		row.Title = course.Title
+		row.Format = courseFormatLabel(indonesian, course.Format)
+		row.Estimate = courseEstimate(indonesian, course)
+		row.Outline = course.Outline
+		row.OutlineText = outlineBadge(indonesian)
+		if !course.Outline {
+			hours = course.Hours
+		}
+	}
+	return row, hours
 }
 
 // progressStatusLabels are the three row states in the locale, as the progress script reads them from the row.

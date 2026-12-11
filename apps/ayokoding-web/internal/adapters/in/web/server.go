@@ -450,18 +450,7 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	}
 	canonical := "/" + locale + "/" + target
 	if node.IsSection {
-		page := s.baseShell(locale, node.Title, node.Description, canonical)
-		bodyHTML := s.deps.Content.DisplayHTML(node)
-		data := map[string]any{
-			"Shell":    page,
-			"Title":    node.Title,
-			"BodyHTML": template.HTML(bodyHTML), //nolint:gosec // DisplayHTML is sanitized by the page pipeline
-			"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), bodyHTML),
-			"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
-			"Crumbs":   breadcrumbTrail(locale, node.Path),
-		}
-		data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
-		s.render(writer, request, "section", data)
+		s.renderSection(writer, request, locale, target, node, canonical)
 		return
 	}
 	pathID := request.URL.Query().Get("path")
@@ -494,6 +483,22 @@ func (s *Server) handleTree(writer http.ResponseWriter, request *http.Request) {
 	data["CourseLesson"] = isCourseLesson(node)
 	data["Chrome"] = s.lessonChromeFor(locale, node, pathID, pathActive, next)
 	s.render(writer, request, "lesson", data)
+}
+
+// renderSection renders a section page: its authored body and a card for each child page.
+func (s *Server) renderSection(writer http.ResponseWriter, request *http.Request, locale, target string, node content.Page, canonical string) {
+	page := s.baseShell(locale, node.Title, node.Description, canonical)
+	bodyHTML := s.deps.Content.DisplayHTML(node)
+	data := map[string]any{
+		"Shell":    page,
+		"Title":    node.Title,
+		"BodyHTML": template.HTML(bodyHTML), //nolint:gosec // DisplayHTML is sanitized by the page pipeline
+		"Cards":    sectionCards(locale, s.deps.Content.Children(locale, target), bodyHTML),
+		"Sidebar":  sidebarFor(s.deps.Content, s.deps.Paths, locale, node, page.ResizeLabel),
+		"Crumbs":   breadcrumbTrail(locale, node.Path),
+	}
+	data["LastUpdated"], data["LastUpdatedInstant"] = lastUpdated(locale, node.Date)
+	s.render(writer, request, "section", data)
 }
 
 // pageLink is a previous or next control: the destination URL and the title the control shows.
@@ -770,40 +775,10 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		return
 	}
 	if path, ok := s.deps.Paths.Path(pathOrCategory); ok {
-		syllabus := s.syllabusFor(locale, path)
-		body := template.HTML("") // sanitized by the page pipeline
-		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+pathOrCategory)
-		if found {
-			body = template.HTML(s.deps.Content.DisplayHTML(node)) //nolint:gosec // DisplayHTML is sanitized by the page pipeline
-		} else {
-			node = content.Page{Path: "learn/paths/" + pathOrCategory, Slug: pathOrCategory[strings.LastIndex(pathOrCategory, "/")+1:]}
-		}
-		shell := s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+pathOrCategory)
-		data := map[string]any{
-			"Shell":             shell,
-			"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
-			"Path":              path,
-			"Goal":              s.learnGoal(locale == "id", path.Goals),
-			"Body":              body,
-			"Core":              syllabus.Core,
-			"Extensions":        syllabus.Extensions,
-			"Start":             syllabus.Start,
-			"StartLabel":        syllabus.StartLabel,
-			"CoreHeading":       syllabus.CoreHeading,
-			"CoreProgress":      syllabus.CoreProgress,
-			"CorePattern":       syllabus.CorePattern,
-			"ExtensionsHeading": localisedLabel(locale, "Optional extensions", "Pendalaman opsional"),
-			"ExtensionsNote": localisedLabel(locale,
-				"Take these after the core, in any order, or when a topic interests you.",
-				"Ambil setelah bagian inti, dalam urutan apa pun, atau saat topiknya menarik bagi Anda."),
-			"Assumes":        s.assumedCourses(locale, path),
-			"AssumesHeading": assumesHeading(locale == "id"),
-			"AssumesIntro":   assumesIntro(locale == "id"),
-		}
-		s.render(writer, request, "path", data)
+		s.renderPathLanding(writer, request, locale, pathOrCategory, path)
 		return
 	}
-	if arc, ok := strings.CutPrefix(pathOrCategory, "careers/"); ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
+	if arc, ok := s.careersArc(locale, pathOrCategory); ok {
 		s.renderArcLanding(writer, request, locale, arc)
 		return
 	}
@@ -812,6 +787,51 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		return
 	}
 	s.notFound(writer, request, locale)
+}
+
+// careersArc is the arc a careers/<arc> identifier names, when the arc has roles in the locale.
+func (s *Server) careersArc(locale, pathOrCategory string) (string, bool) {
+	arc, ok := strings.CutPrefix(pathOrCategory, "careers/")
+	if ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
+		return arc, true
+	}
+	return "", false
+}
+
+// renderPathLanding renders one learning path's landing: its syllabus, its authored body when the corpus has one, and
+// the courses it assumes.
+func (s *Server) renderPathLanding(writer http.ResponseWriter, request *http.Request, locale, pathOrCategory string, path coursepaths.LearningPath) {
+	syllabus := s.syllabusFor(locale, path)
+	body := template.HTML("") // sanitized by the page pipeline
+	node, found := s.deps.Content.Lookup(locale, "learn/paths/"+pathOrCategory)
+	if found {
+		body = template.HTML(s.deps.Content.DisplayHTML(node)) //nolint:gosec // DisplayHTML is sanitized by the page pipeline
+	} else {
+		node = content.Page{Path: "learn/paths/" + pathOrCategory, Slug: pathOrCategory[strings.LastIndex(pathOrCategory, "/")+1:]}
+	}
+	shell := s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+pathOrCategory)
+	data := map[string]any{
+		"Shell":             shell,
+		"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
+		"Path":              path,
+		"Goal":              s.learnGoal(locale == "id", path.Goals),
+		"Body":              body,
+		"Core":              syllabus.Core,
+		"Extensions":        syllabus.Extensions,
+		"Start":             syllabus.Start,
+		"StartLabel":        syllabus.StartLabel,
+		"CoreHeading":       syllabus.CoreHeading,
+		"CoreProgress":      syllabus.CoreProgress,
+		"CorePattern":       syllabus.CorePattern,
+		"ExtensionsHeading": localisedLabel(locale, "Optional extensions", "Pendalaman opsional"),
+		"ExtensionsNote": localisedLabel(locale,
+			"Take these after the core, in any order, or when a topic interests you.",
+			"Ambil setelah bagian inti, dalam urutan apa pun, atau saat topiknya menarik bagi Anda."),
+		"Assumes":        s.assumedCourses(locale, path),
+		"AssumesHeading": assumesHeading(locale == "id"),
+		"AssumesIntro":   assumesIntro(locale == "id"),
+	}
+	s.render(writer, request, "path", data)
 }
 
 func (s *Server) handleSearch(writer http.ResponseWriter, request *http.Request) {

@@ -104,7 +104,6 @@ func costCopy(locale string) map[string]string {
 // shown school figure is the private one when public schooling is not open to
 // foreign residents.
 func costRow(dataset calculator.Dataset, city *calculator.City, household calculator.Household, schoolType, area, locale string) CostRow {
-	expenses := city.Expenses
 	var country calculator.Country
 	hasCountry := false
 	// The scan keeps each lookup a plain value for the nil checker, as the fragment does.
@@ -122,18 +121,7 @@ func costRow(dataset calculator.Dataset, city *calculator.City, household calcul
 		CountryID:  city.CountryID,
 		HasCountry: hasCountry,
 	}
-	housing := calculator.ScaleAmount(expenses.Housing.Amount, "housing", household, area)
-	food := calculator.ScaleAmount(expenses.Food.Amount, "food", household, area)
-	transport := calculator.ScaleAmount(expenses.Transport.Amount, "transport", household, area)
-	utilities := calculator.ScaleAmount(expenses.Utilities.Amount, "utilities", household, area)
-	healthcare := calculator.ScaleAmount(expenses.Healthcare.Amount, calculator.CategoryHealthcare, household, area)
-	childcare := calculator.ChildcareLocal(city, household)
-	school := calculator.SchoolLocal(city, &country, household, schoolType)
-	lifestyle := expenses.Lifestyle.Amount
-	essentials := calculator.EssentialsLocal(city, &country, household, schoolType, area)
-	total := calculator.ExpensesLocal(city, &country, household, schoolType, area)
-	relocation := calculator.RelocationSunkLocal(city)
-	liquidity := calculator.LiquidityReserveLocal(city)
+	amounts := amountsFor(city, &country, household, schoolType, area)
 	if hasCountry {
 		row.CountryName = calculator.LocalizedName(country.Name, locale)
 		row.HealthcareHue = healthcareHue(country.HealthcareModelType)
@@ -141,29 +129,54 @@ func costRow(dataset calculator.Dataset, city *calculator.City, household calcul
 		row.ForeignerFlag = schoolType == calculator.SchoolTypePublic && household.SchoolKids > 0 && country.ForeignerPublicSchool.Access != "open"
 	}
 	money := func(amount float64) string { return calculator.FmtDualCurrency(amount, city.Currency, amount*fxRate) }
-	row.Total = money(total)
-	row.Essentials = money(essentials)
-	row.Housing = money(housing)
-	row.Food = money(food)
-	row.Transport = money(transport)
-	row.Utilities = money(utilities)
-	row.Healthcare = money(healthcare)
-	row.Childcare = money(childcare)
-	row.School = money(school)
-	row.Lifestyle = money(lifestyle)
-	row.Relocation = money(relocation)
-	row.Liquidity = money(liquidity)
+	row.Total = money(amounts.total)
+	row.Essentials = money(amounts.essentials)
+	row.Housing = money(amounts.housing)
+	row.Food = money(amounts.food)
+	row.Transport = money(amounts.transport)
+	row.Utilities = money(amounts.utilities)
+	row.Healthcare = money(amounts.healthcare)
+	row.Childcare = money(amounts.childcare)
+	row.School = money(amounts.school)
+	row.Lifestyle = money(amounts.lifestyle)
+	row.Relocation = money(amounts.relocation)
+	row.Liquidity = money(amounts.liquidity)
 	row.Raw = RawCosts{
-		Essentials: formatRaw(essentials),
-		Housing:    formatRaw(housing),
-		Food:       formatRaw(food),
-		Utilities:  formatRaw(utilities),
-		Healthcare: formatRaw(healthcare),
-		Childcare:  formatRaw(childcare),
-		School:     formatRaw(school),
-		Lifestyle:  formatRaw(lifestyle),
+		Essentials: formatRaw(amounts.essentials),
+		Housing:    formatRaw(amounts.housing),
+		Food:       formatRaw(amounts.food),
+		Utilities:  formatRaw(amounts.utilities),
+		Healthcare: formatRaw(amounts.healthcare),
+		Childcare:  formatRaw(amounts.childcare),
+		School:     formatRaw(amounts.school),
+		Lifestyle:  formatRaw(amounts.lifestyle),
 	}
 	return row
+}
+
+// costAmounts are one city's monthly amounts in its local currency, scaled for the household.
+type costAmounts struct {
+	housing, food, transport, utilities, healthcare, childcare, school, lifestyle float64
+	essentials, total, relocation, liquidity                                      float64
+}
+
+// amountsFor scales each expense of a city for the household, school type, and area.
+func amountsFor(city *calculator.City, country *calculator.Country, household calculator.Household, schoolType, area string) costAmounts {
+	expenses := city.Expenses
+	return costAmounts{
+		housing:    calculator.ScaleAmount(expenses.Housing.Amount, "housing", household, area),
+		food:       calculator.ScaleAmount(expenses.Food.Amount, "food", household, area),
+		transport:  calculator.ScaleAmount(expenses.Transport.Amount, "transport", household, area),
+		utilities:  calculator.ScaleAmount(expenses.Utilities.Amount, "utilities", household, area),
+		healthcare: calculator.ScaleAmount(expenses.Healthcare.Amount, calculator.CategoryHealthcare, household, area),
+		childcare:  calculator.ChildcareLocal(city, household),
+		school:     calculator.SchoolLocal(city, country, household, schoolType),
+		lifestyle:  expenses.Lifestyle.Amount,
+		essentials: calculator.EssentialsLocal(city, country, household, schoolType, area),
+		total:      calculator.ExpensesLocal(city, country, household, schoolType, area),
+		relocation: calculator.RelocationSunkLocal(city),
+		liquidity:  calculator.LiquidityReserveLocal(city),
+	}
 }
 
 // usdRate is the USD value of one unit of a currency, or zero for an unknown currency.

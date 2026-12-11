@@ -105,9 +105,14 @@ func causeOf(page string, redirectSources map[string]bool) (string, string) {
 	case "robots.txt", "sitemap.xml", "feed.xml":
 		return "discovery document", "P5-Discovery"
 	case "en", "id":
+		return localeCause(segments)
 	default:
 		return "other", "owner triage"
 	}
+}
+
+// localeCause names the group and unit of a failing URL under a locale, from its path segments.
+func localeCause(segments []string) (string, string) {
 	second := ""
 	if len(segments) > 1 {
 		second = segments[1]

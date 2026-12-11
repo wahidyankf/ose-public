@@ -11,6 +11,7 @@ package calculator
 import (
 	"math"
 	"net/url"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -191,11 +192,7 @@ func DecodeState(query url.Values, dataset Dataset) (State, Validity) {
 		}
 	}
 	state := DefaultState()
-	if raw, ok := FirstParam(query, ParamTab); ok {
-		if validTabs()[raw] {
-			state.Tab = raw
-		}
-	}
+	state.Tab = choiceParam(query, ParamTab, validTabs(), state.Tab)
 	rawCity, _ := FirstParam(query, ParamCity)
 	rawCountry, _ := FirstParam(query, ParamCountry)
 	rawRegion, _ := FirstParam(query, ParamRegion)
@@ -205,20 +202,10 @@ func DecodeState(query url.Values, dataset Dataset) (State, Validity) {
 		PreschoolKids: parseBoundedCount(query, ParamPreschool),
 		SchoolKids:    parseBoundedCount(query, ParamSchoolKids),
 	}
-	if raw, ok := FirstParam(query, ParamSchoolType); ok {
-		if validSchoolTypes()[raw] {
-			state.SchoolType = raw
-		}
-	}
-	if raw, ok := FirstParam(query, ParamArea); ok {
-		if validAreas()[raw] {
-			state.Area = raw
-		}
-	}
+	state.SchoolType = choiceParam(query, ParamSchoolType, validSchoolTypes(), state.SchoolType)
+	state.Area = choiceParam(query, ParamArea, validAreas(), state.Area)
 	state.Gross = parseNonNegNumber(query, ParamGross)
-	if raw, ok := FirstParam(query, ParamSort); ok && validSorts()[raw] {
-		state.Sort = raw
-	}
+	state.Sort = choiceParam(query, ParamSort, validSorts(), state.Sort)
 	state.MinRole = MinRoleInputs{
 		BaselineSource:  parseBaselineSource(query),
 		TargetRaw:       parseTargetRaw(query),
@@ -233,73 +220,72 @@ func DecodeState(query url.Values, dataset Dataset) (State, Validity) {
 	return state, Valid
 }
 
+// choiceParam gives the first value of a query parameter when it is one of the valid choices, and fallback otherwise.
+func choiceParam(query url.Values, name string, valid map[string]bool, fallback string) string {
+	if raw, ok := FirstParam(query, name); ok && valid[raw] {
+		return raw
+	}
+	return fallback
+}
+
 // EncodeState serializes calculator state with defaults omitted and keys
 // in codec order.
 func EncodeState(state State) string {
 	defaults := DefaultState()
+	params := slices.Concat(geoHouseholdParams(state, defaults), minRoleParams(state.MinRole, defaults.MinRole))
 	var parts []string
-	if state.Tab != defaults.Tab {
-		parts = encodeCalculatorPair(parts, ParamTab, state.Tab)
-	}
-	if state.Region != defaults.Region && state.Region != "" {
-		parts = encodeCalculatorPair(parts, ParamRegion, state.Region)
-	}
-	if state.CountryID != defaults.CountryID && state.CountryID != "" {
-		parts = encodeCalculatorPair(parts, ParamCountry, state.CountryID)
-	}
-	if state.CityID != defaults.CityID && state.CityID != "" {
-		parts = encodeCalculatorPair(parts, ParamCity, state.CityID)
-	}
-	if state.Household.Adults != defaults.Household.Adults {
-		parts = encodeCalculatorPair(parts, ParamAdults, formatCount(state.Household.Adults))
-	}
-	if state.Household.PreschoolKids != defaults.Household.PreschoolKids {
-		parts = encodeCalculatorPair(parts, ParamPreschool, formatCount(state.Household.PreschoolKids))
-	}
-	if state.Household.SchoolKids != defaults.Household.SchoolKids {
-		parts = encodeCalculatorPair(parts, ParamSchoolKids, formatCount(state.Household.SchoolKids))
-	}
-	if state.SchoolType != defaults.SchoolType {
-		parts = encodeCalculatorPair(parts, ParamSchoolType, state.SchoolType)
-	}
-	if state.Area != defaults.Area {
-		parts = encodeCalculatorPair(parts, ParamArea, state.Area)
-	}
-	if state.Gross != defaults.Gross {
-		parts = encodeCalculatorPair(parts, ParamGross, formatNumber(state.Gross))
-	}
-	if state.Sort != defaults.Sort && state.Sort != "" {
-		parts = encodeCalculatorPair(parts, ParamSort, state.Sort)
-	}
-	minRole, fallback := state.MinRole, defaults.MinRole
-	if minRole.BaselineSource != fallback.BaselineSource {
-		parts = encodeCalculatorPair(parts, ParamBaseline, minRole.BaselineSource)
-	}
-	if minRole.TargetRaw != fallback.TargetRaw {
-		parts = encodeCalculatorPair(parts, ParamTarget, minRole.TargetRaw)
-	}
-	if minRole.TargetCurrency != fallback.TargetCurrency {
-		parts = encodeCalculatorPair(parts, ParamTargetCur, minRole.TargetCurrency)
-	}
-	if minRole.RefCityID != fallback.RefCityID && minRole.RefCityID != "" {
-		parts = encodeCalculatorPair(parts, ParamRefCity, minRole.RefCityID)
-	}
-	if minRole.RefRole != fallback.RefRole {
-		parts = encodeCalculatorPair(parts, ParamRefRole, minRole.RefRole)
-	}
-	if minRole.MyGrossMonthly != fallback.MyGrossMonthly {
-		parts = encodeCalculatorPair(parts, ParamMyGross, formatNumber(minRole.MyGrossMonthly))
-	}
-	if minRole.MySalaryCityID != fallback.MySalaryCityID && minRole.MySalaryCityID != "" {
-		parts = encodeCalculatorPair(parts, ParamMySalaryCity, minRole.MySalaryCityID)
-	}
-	if minRole.MyGrossCurrency != fallback.MyGrossCurrency {
-		parts = encodeCalculatorPair(parts, ParamMyGrossCur, minRole.MyGrossCurrency)
-	}
-	if minRole.DisplayCurrency != fallback.DisplayCurrency {
-		parts = encodeCalculatorPair(parts, ParamDisplayCur, minRole.DisplayCurrency)
+	for _, param := range params {
+		if param.changed {
+			parts = encodeCalculatorPair(parts, param.name, param.value)
+		}
 	}
 	return strings.Join(parts, "&")
+}
+
+// stateParam is one query parameter of an encoded state. EncodeState keeps it only when changed: its value differs from
+// the default, and for the optional ids is also set.
+type stateParam struct {
+	name    string
+	value   string
+	changed bool
+}
+
+// setAndChanged reports whether an optional value is set and differs from its default.
+func setAndChanged(value, fallback string) bool {
+	return value != fallback && value != ""
+}
+
+// geoHouseholdParams lists the tab, geography, household, and table parameters of a state, in codec order.
+func geoHouseholdParams(state, defaults State) []stateParam {
+	household, fallback := state.Household, defaults.Household
+	return []stateParam{
+		{name: ParamTab, value: state.Tab, changed: state.Tab != defaults.Tab},
+		{name: ParamRegion, value: state.Region, changed: setAndChanged(state.Region, defaults.Region)},
+		{name: ParamCountry, value: state.CountryID, changed: setAndChanged(state.CountryID, defaults.CountryID)},
+		{name: ParamCity, value: state.CityID, changed: setAndChanged(state.CityID, defaults.CityID)},
+		{name: ParamAdults, value: formatCount(household.Adults), changed: household.Adults != fallback.Adults},
+		{name: ParamPreschool, value: formatCount(household.PreschoolKids), changed: household.PreschoolKids != fallback.PreschoolKids},
+		{name: ParamSchoolKids, value: formatCount(household.SchoolKids), changed: household.SchoolKids != fallback.SchoolKids},
+		{name: ParamSchoolType, value: state.SchoolType, changed: state.SchoolType != defaults.SchoolType},
+		{name: ParamArea, value: state.Area, changed: state.Area != defaults.Area},
+		{name: ParamGross, value: formatNumber(state.Gross), changed: state.Gross != defaults.Gross},
+		{name: ParamSort, value: state.Sort, changed: setAndChanged(state.Sort, defaults.Sort)},
+	}
+}
+
+// minRoleParams lists the minimum-role parameters of a state, in codec order.
+func minRoleParams(minRole, fallback MinRoleInputs) []stateParam {
+	return []stateParam{
+		{name: ParamBaseline, value: minRole.BaselineSource, changed: minRole.BaselineSource != fallback.BaselineSource},
+		{name: ParamTarget, value: minRole.TargetRaw, changed: minRole.TargetRaw != fallback.TargetRaw},
+		{name: ParamTargetCur, value: minRole.TargetCurrency, changed: minRole.TargetCurrency != fallback.TargetCurrency},
+		{name: ParamRefCity, value: minRole.RefCityID, changed: setAndChanged(minRole.RefCityID, fallback.RefCityID)},
+		{name: ParamRefRole, value: minRole.RefRole, changed: minRole.RefRole != fallback.RefRole},
+		{name: ParamMyGross, value: formatNumber(minRole.MyGrossMonthly), changed: minRole.MyGrossMonthly != fallback.MyGrossMonthly},
+		{name: ParamMySalaryCity, value: minRole.MySalaryCityID, changed: setAndChanged(minRole.MySalaryCityID, fallback.MySalaryCityID)},
+		{name: ParamMyGrossCur, value: minRole.MyGrossCurrency, changed: minRole.MyGrossCurrency != fallback.MyGrossCurrency},
+		{name: ParamDisplayCur, value: minRole.DisplayCurrency, changed: minRole.DisplayCurrency != fallback.DisplayCurrency},
+	}
 }
 
 // SanitizeState validates and reconciles a state against the dataset with
@@ -316,49 +302,70 @@ func SanitizeState(state State, dataset Dataset) State {
 	if !validAreas()[state.Area] {
 		state.Area = defaults.Area
 	}
-	if state.Household.Adults != 1 && state.Household.Adults != 2 {
-		state.Household.Adults = defaults.Household.Adults
-	}
-	if state.Household.PreschoolKids < 0 || state.Household.PreschoolKids > 3 {
-		state.Household.PreschoolKids = defaults.Household.PreschoolKids
-	}
-	if state.Household.SchoolKids < 0 || state.Household.SchoolKids > 3 {
-		state.Household.SchoolKids = defaults.Household.SchoolKids
-	}
+	state.Household = sanitizeHousehold(state.Household, defaults.Household)
 	state.CityID, state.CountryID, state.Region = reconcileRawGeo(state.CityID, state.CountryID, state.Region, dataset)
-	if math.IsNaN(state.Gross) || math.IsInf(state.Gross, 0) || state.Gross < 0 {
+	if invalidAmount(state.Gross) {
 		state.Gross = defaults.Gross
 	}
 	if !validSorts()[state.Sort] {
 		state.Sort = defaults.Sort
 	}
-	minRole := state.MinRole
-	if !validBaselines()[minRole.BaselineSource] {
-		minRole.BaselineSource = defaults.MinRole.BaselineSource
-	}
-	if _, ok := dataset.CityByID(minRole.RefCityID); minRole.RefCityID != "" && !ok {
-		minRole.RefCityID = defaults.MinRole.RefCityID
-	}
-	if strings.TrimSpace(minRole.RefRole) == "" {
-		minRole.RefRole = defaults.MinRole.RefRole
-	}
-	if math.IsNaN(minRole.MyGrossMonthly) || math.IsInf(minRole.MyGrossMonthly, 0) || minRole.MyGrossMonthly < 0 {
-		minRole.MyGrossMonthly = defaults.MinRole.MyGrossMonthly
-	}
-	if _, ok := dataset.CityByID(minRole.MySalaryCityID); minRole.MySalaryCityID != "" && !ok {
-		minRole.MySalaryCityID = defaults.MinRole.MySalaryCityID
-	}
-	if !validGrossCurrencies()[minRole.MyGrossCurrency] {
-		minRole.MyGrossCurrency = defaults.MinRole.MyGrossCurrency
-	}
-	if strings.TrimSpace(minRole.TargetCurrency) == "" {
-		minRole.TargetCurrency = defaults.MinRole.TargetCurrency
-	}
-	if strings.TrimSpace(minRole.DisplayCurrency) == "" {
-		minRole.DisplayCurrency = defaults.MinRole.DisplayCurrency
-	}
-	state.MinRole = minRole
+	state.MinRole = sanitizeMinRole(state.MinRole, defaults.MinRole, dataset)
 	return state
+}
+
+// sanitizeHousehold resets each household count outside its range to its default.
+func sanitizeHousehold(household, fallback Household) Household {
+	if household.Adults != 1 && household.Adults != 2 {
+		household.Adults = fallback.Adults
+	}
+	if household.PreschoolKids < 0 || household.PreschoolKids > 3 {
+		household.PreschoolKids = fallback.PreschoolKids
+	}
+	if household.SchoolKids < 0 || household.SchoolKids > 3 {
+		household.SchoolKids = fallback.SchoolKids
+	}
+	return household
+}
+
+// sanitizeMinRole resets each minimum-role field that is unknown, blank, or not a usable amount to its default.
+func sanitizeMinRole(minRole, fallback MinRoleInputs, dataset Dataset) MinRoleInputs {
+	if !validBaselines()[minRole.BaselineSource] {
+		minRole.BaselineSource = fallback.BaselineSource
+	}
+	minRole.RefCityID = knownCityOr(dataset, minRole.RefCityID, fallback.RefCityID)
+	minRole.RefRole = nonBlankOr(minRole.RefRole, fallback.RefRole)
+	if invalidAmount(minRole.MyGrossMonthly) {
+		minRole.MyGrossMonthly = fallback.MyGrossMonthly
+	}
+	minRole.MySalaryCityID = knownCityOr(dataset, minRole.MySalaryCityID, fallback.MySalaryCityID)
+	if !validGrossCurrencies()[minRole.MyGrossCurrency] {
+		minRole.MyGrossCurrency = fallback.MyGrossCurrency
+	}
+	minRole.TargetCurrency = nonBlankOr(minRole.TargetCurrency, fallback.TargetCurrency)
+	minRole.DisplayCurrency = nonBlankOr(minRole.DisplayCurrency, fallback.DisplayCurrency)
+	return minRole
+}
+
+// invalidAmount reports whether an amount is not a finite, non-negative number.
+func invalidAmount(amount float64) bool {
+	return math.IsNaN(amount) || math.IsInf(amount, 0) || amount < 0
+}
+
+// knownCityOr keeps cityID when it is empty or names a dataset city, and gives fallback otherwise.
+func knownCityOr(dataset Dataset, cityID, fallback string) string {
+	if _, ok := dataset.CityByID(cityID); cityID != "" && !ok {
+		return fallback
+	}
+	return cityID
+}
+
+// nonBlankOr keeps value unless it is blank, and gives fallback then.
+func nonBlankOr(value, fallback string) string {
+	if strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	return value
 }
 
 // ReconcileGeo applies narrower-wins with backfill over the three geo
@@ -462,36 +469,33 @@ func ApplyCityChange(state State, cityID string, dataset Dataset) State {
 // ScopedCities lists the cities in scope for the cascading filters with
 // narrower geography winning. Empty filters mean no filtering.
 func ScopedCities(dataset Dataset, region, countryID, cityID string) []City {
-	if cityID != "" {
+	switch {
+	case cityID != "":
 		for _, city := range dataset.Cities {
 			if city.ID == cityID {
 				return []City{city}
 			}
 		}
 		return nil
-	}
-	if countryID != "" {
-		var out []City
-		for _, city := range dataset.Cities {
-			if city.CountryID != countryID {
-				continue
-			}
-			if region == "" || city.Region == region {
-				out = append(out, city)
-			}
-		}
-		return out
-	}
-	if region != "" {
-		var out []City
-		for _, city := range dataset.Cities {
-			if city.Region == region {
-				out = append(out, city)
-			}
-		}
-		return out
+	case countryID != "":
+		return citiesWhere(dataset, func(city City) bool {
+			return city.CountryID == countryID && (region == "" || city.Region == region)
+		})
+	case region != "":
+		return citiesWhere(dataset, func(city City) bool { return city.Region == region })
 	}
 	return dataset.Cities
+}
+
+// citiesWhere lists the dataset cities keep accepts, in dataset order, and nil when it accepts none.
+func citiesWhere(dataset Dataset, keep func(City) bool) []City {
+	var out []City
+	for _, city := range dataset.Cities {
+		if keep(city) {
+			out = append(out, city)
+		}
+	}
+	return out
 }
 
 // parseAdults decodes the adults count with the codec default.

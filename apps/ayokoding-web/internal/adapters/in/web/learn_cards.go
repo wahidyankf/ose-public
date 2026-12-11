@@ -47,11 +47,8 @@ type learnArc struct {
 	Cards []learnCard
 }
 
-// learnCardFor builds one path's card. A skills path that has no phase split lists its courses instead of its phases,
-// which is the flat rule the earlier TypeScript site applies to the skills paths still waiting for their restructure. Hours total the
-// counted courses that declare an estimate; the others are named as outline courses.
-func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) learnCard {
-	flat := path.Category == coursepaths.CategorySkills && len(path.Phases) == 1
+// phaseCounts counts a path's core and extension phases.
+func phaseCounts(path coursepaths.LearningPath) (int, int) {
 	var cores, extensions int
 	for _, phase := range path.Phases {
 		switch phase.Kind {
@@ -61,8 +58,12 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 			extensions++
 		}
 	}
-	everyCourse, counted := pathCourseIDs(path)
+	return cores, extensions
+}
 
+// learnHoursText totals the hours of the counted courses that declare an estimate, and names how many are outline
+// courses without one. It is empty when no course declares hours.
+func (s *Server) learnHoursText(inIndonesian bool, counted []string) string {
 	var hours float64
 	withoutEstimate := 0
 	for _, courseID := range counted {
@@ -73,9 +74,6 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 		}
 		hours += course.Hours
 	}
-
-	inIndonesian := locale == "id"
-	size := learnSize(inIndonesian, flat, cores, extensions, len(everyCourse))
 	hoursText := ""
 	if hours > 0 {
 		hoursText = learnAbout(inIndonesian, strconv.FormatFloat(hours, 'f', -1, 64))
@@ -83,6 +81,19 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 			hoursText += learnOutlineNote(inIndonesian, withoutEstimate)
 		}
 	}
+	return hoursText
+}
+
+// learnCardFor builds one path's card. A skills path that has no phase split lists its courses instead of its phases,
+// which is the flat rule the earlier TypeScript site applies to the skills paths still waiting for their restructure. Hours total the
+// counted courses that declare an estimate; the others are named as outline courses.
+func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) learnCard {
+	flat := path.Category == coursepaths.CategorySkills && len(path.Phases) == 1
+	cores, extensions := phaseCounts(path)
+	everyCourse, counted := pathCourseIDs(path)
+	inIndonesian := locale == "id"
+	size := learnSize(inIndonesian, flat, cores, extensions, len(everyCourse))
+	hoursText := s.learnHoursText(inIndonesian, counted)
 	action := "View path"
 	if inIndonesian {
 		action = "Lihat jalur"

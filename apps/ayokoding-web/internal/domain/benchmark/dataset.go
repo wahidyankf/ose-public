@@ -164,20 +164,8 @@ func LoadDataset(data []byte) (*Dataset, error) {
 
 // buildIndexes validates the decoded dataset without reordering it.
 func (d *Dataset) buildIndexes() error {
-	if d.LastUpdated == "" {
-		return errNoLastUpdated
-	}
-	if len(d.Models) == 0 {
-		return errNoModels
-	}
-	if len(d.Config.Specs) == 0 {
-		return errNoSpecs
-	}
-	if len(d.Config.Tiers) == 0 {
-		return errNoTiers
-	}
-	if d.Config.MinScoredBenchmarks < 1 {
-		return errNoMinScored
+	if err := d.requireParts(); err != nil {
+		return err
 	}
 	d.specByID = make(map[string]BenchSpec, len(d.Config.Specs))
 	for _, spec := range d.Config.Specs {
@@ -193,18 +181,9 @@ func (d *Dataset) buildIndexes() error {
 	if len(d.harnessSet) == 0 {
 		return errNoHarnessNames
 	}
-	d.tierSet = make(map[string]bool, len(d.Config.Tiers))
-	for _, tier := range d.Config.Tiers {
-		d.tierSet[tier] = true
-	}
-	d.substituteSet = make(map[string]bool, len(d.Config.SubstituteHarnesses))
-	for _, harness := range d.Config.SubstituteHarnesses {
-		d.substituteSet[harness] = true
-	}
-	d.frontierSet = make(map[string]bool, len(d.Config.FrontierVendors))
-	for _, vendor := range d.Config.FrontierVendors {
-		d.frontierSet[vendor] = true
-	}
+	d.tierSet = setOf(d.Config.Tiers)
+	d.substituteSet = setOf(d.Config.SubstituteHarnesses)
+	d.frontierSet = setOf(d.Config.FrontierVendors)
 	d.byID = make(map[string]*Model, len(d.Models))
 	for index := range d.Models {
 		model := &d.Models[index]
@@ -214,4 +193,30 @@ func (d *Dataset) buildIndexes() error {
 		d.byID[model.ID] = model
 	}
 	return nil
+}
+
+// requireParts checks that the dataset has its update date, models, benchmark specs, tiers, and scoring floor.
+func (d *Dataset) requireParts() error {
+	switch {
+	case d.LastUpdated == "":
+		return errNoLastUpdated
+	case len(d.Models) == 0:
+		return errNoModels
+	case len(d.Config.Specs) == 0:
+		return errNoSpecs
+	case len(d.Config.Tiers) == 0:
+		return errNoTiers
+	case d.Config.MinScoredBenchmarks < 1:
+		return errNoMinScored
+	}
+	return nil
+}
+
+// setOf is the set of the given values.
+func setOf(values []string) map[string]bool {
+	set := make(map[string]bool, len(values))
+	for _, value := range values {
+		set[value] = true
+	}
+	return set
 }

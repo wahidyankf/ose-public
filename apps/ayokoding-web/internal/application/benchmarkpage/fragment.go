@@ -472,13 +472,24 @@ func buildFinder(dataset *benchmark.Dataset, state benchmark.URLState, locale st
 		view.TargetText = Copy(locale, keyAiBenchFinderInsufficient, "model", target.Name)
 		return view
 	}
+	rows, anyCheaper := finderRows(dataset, result.Models, target, locale)
+	view.Rows = append(view.Rows, rows...)
+	if len(result.Models) > 0 && !anyCheaper && target.Price != nil {
+		view.NoneCheaper = Copy(locale, keyAiBenchFinderNoneCheaper, "model", target.Name)
+	}
+	return view
+}
+
+// finderRows lists each substitute with its price compared to the target's, and reports whether any is cheaper.
+func finderRows(dataset *benchmark.Dataset, models []benchmark.ScoredModel, target *benchmark.Model, locale string) ([]FinderRow, bool) {
+	rows := make([]FinderRow, 0, len(models))
 	anyCheaper := false
-	for _, entry := range result.Models {
+	for _, entry := range models {
 		compare, cheaper := priceCompare(dataset, &entry.Model, target, locale)
 		if cheaper {
 			anyCheaper = true
 		}
-		view.Rows = append(view.Rows, FinderRow{
+		rows = append(rows, FinderRow{
 			Name:      entry.Model.Name,
 			Vendor:    entry.Model.Vendor,
 			Tier:      tierLabel(locale, entry.Tier),
@@ -487,10 +498,7 @@ func buildFinder(dataset *benchmark.Dataset, state benchmark.URLState, locale st
 			Compare:   compare,
 		})
 	}
-	if len(result.Models) > 0 && !anyCheaper && target.Price != nil {
-		view.NoneCheaper = Copy(locale, keyAiBenchFinderNoneCheaper, "model", target.Name)
-	}
-	return view
+	return rows, anyCheaper
 }
 
 // findModel is the roster model with the id, or nil for an unknown or empty id.

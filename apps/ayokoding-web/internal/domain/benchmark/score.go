@@ -393,25 +393,11 @@ func FilterModels(models []Model, state URLState, full *Dataset) []Model {
 // compared, like one with insufficient data.
 func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResult {
 	scored := ScoreModels(full.Models, full)
-	var targetTier string
-	for _, entry := range scored {
-		if entry.Model.ID == target.ID {
-			targetTier = entry.Tier
-			break
-		}
-	}
-	if targetTier == "" || targetTier == TierInsufficient || targetTier == TierNoConsensus {
+	targetTier := tierOf(scored, target.ID)
+	if targetTier == "" || unrated(targetTier) {
 		return SubstituteResult{Kind: SubstituteInsufficient}
 	}
-	var rated []ScoredModel
-	for _, entry := range scored {
-		if entry.Model.ID == target.ID || entry.Tier == TierInsufficient || entry.Tier == TierNoConsensus {
-			continue
-		}
-		if slices.Contains(entry.Model.Harnesses, harness) {
-			rated = append(rated, entry)
-		}
-	}
+	rated := ratedOn(scored, target.ID, harness)
 	var matches []ScoredModel
 	for _, entry := range rated {
 		if ConsensusRank(entry.Tier) >= ConsensusRank(targetTier) {
@@ -427,6 +413,35 @@ func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResu
 		rated = rated[:full.Config.NearestOptionCount]
 	}
 	return SubstituteResult{Kind: SubstituteNearest, Models: rated}
+}
+
+// tierOf is the tier of the scored model with the given id, and empty when none has it.
+func tierOf(scored []ScoredModel, modelID string) string {
+	for _, entry := range scored {
+		if entry.Model.ID == modelID {
+			return entry.Tier
+		}
+	}
+	return ""
+}
+
+// unrated reports whether a tier carries no rating: the benchmarks disagree, or too few scored the model.
+func unrated(tier string) bool {
+	return tier == TierInsufficient || tier == TierNoConsensus
+}
+
+// ratedOn lists the rated models other than the target that run on the harness, in scored order.
+func ratedOn(scored []ScoredModel, targetID, harness string) []ScoredModel {
+	var rated []ScoredModel
+	for _, entry := range scored {
+		if entry.Model.ID == targetID || unrated(entry.Tier) {
+			continue
+		}
+		if slices.Contains(entry.Model.Harnesses, harness) {
+			rated = append(rated, entry)
+		}
+	}
+	return rated
 }
 
 // RosterScope renders the methodology roster sentence parameters from the

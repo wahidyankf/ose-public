@@ -55,23 +55,37 @@ func NewIndex(entries []Entry) *Index {
 // Search returns locale-scoped forward-prefix matches, titles before bodies,
 // de-duplicated, capped to limit (default 20, hard cap 50).
 func (x *Index) Search(query, locale string, limit int) []Entry {
-	if limit <= 0 {
-		limit = 20
-	}
-	if limit > resultLimit {
-		limit = resultLimit
-	}
 	terms := tokenize(query)
 	if len(terms) == 0 {
 		return nil
 	}
+	merged := x.matching(terms, locale)
+	if limit = clampLimit(limit); len(merged) > limit {
+		merged = merged[:limit]
+	}
+	for index := range merged {
+		merged[index].Excerpt = queryExcerpt(merged[index], query)
+	}
+	return merged
+}
+
+// defaultResultLimit is how many results a search without a limit returns.
+const defaultResultLimit = 20
+
+// clampLimit applies the default limit to a limit that is not positive, and the hard cap to one above it.
+func clampLimit(limit int) int {
+	if limit <= 0 {
+		return defaultResultLimit
+	}
+	return min(limit, resultLimit)
+}
+
+// matching lists the locale's entries the terms match, each address once: title matches first, then body matches.
+func (x *Index) matching(terms []string, locale string) []Entry {
 	var titles, bodies []Entry
 	seen := map[string]bool{}
 	for _, item := range x.entries {
-		if item.entry.Locale != locale {
-			continue
-		}
-		if seen[item.entry.URL] {
+		if item.entry.Locale != locale || seen[item.entry.URL] {
 			continue
 		}
 		switch matchEntry(item, terms) {
@@ -84,14 +98,7 @@ func (x *Index) Search(query, locale string, limit int) []Entry {
 		case matchNone:
 		}
 	}
-	merged := slices.Concat(titles, bodies)
-	if len(merged) > limit {
-		merged = merged[:limit]
-	}
-	for index := range merged {
-		merged[index].Excerpt = queryExcerpt(merged[index], query)
-	}
-	return merged
+	return slices.Concat(titles, bodies)
 }
 
 // queryExcerpt is the text around the first match of the query in the entry's body, 60 characters either side, with an

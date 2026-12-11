@@ -100,13 +100,19 @@ func assetVersion(embedded string) string {
 	return version
 }
 
+// servedAssets is the shared script and style allowlist, built once on first use, so a page render does not rebuild it
+// per asset link. Each server keeps its own copy from staticFiles; this one is only read.
+//
+//nolint:gochecknoglobals // a read-only table built once and never written after; a plain function would rebuild it per lookup
+var servedAssets = sync.OnceValue(staticFiles)
+
 // embeddedFor maps a served asset URL to the embedded file that answers it, and reports false for a name the server does
 // not serve.
 func embeddedFor(urlPath string) (string, bool) {
 	if rest, ok := strings.CutPrefix(urlPath, "/assets/vendor/"); ok {
 		return "assets/vendor/" + rest, true
 	}
-	embedded, ok := staticFiles()[path.Base(urlPath)]
+	embedded, ok := servedAssets()[path.Base(urlPath)]
 	return embedded, ok
 }
 

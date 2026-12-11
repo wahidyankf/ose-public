@@ -2,6 +2,13 @@
 
 package benchmarkpage
 
+import "sync"
+
+// idNoteTable is the translation table, built once on first use, so a page render does not rebuild it per note.
+//
+//nolint:gochecknoglobals // a read-only table built once and never written after; a plain function would rebuild it per note
+var idNoteTable = sync.OnceValue(idNotes)
+
 // idNotes maps each English dataset note to its Indonesian text. A note without an entry reads in English.
 func idNotes() map[string]string {
 	return map[string]string{ //nolint:gosec // dataset note translations, not credentials
@@ -53,7 +60,7 @@ func idNotes() map[string]string {
 // NoteText returns the note in the reader's language. Indonesian uses the translation table; English is unchanged.
 func NoteText(note, locale string) string {
 	if locale == "id" {
-		if translated, ok := idNotes()[note]; ok {
+		if translated, ok := idNoteTable()[note]; ok {
 			return translated
 		}
 	}

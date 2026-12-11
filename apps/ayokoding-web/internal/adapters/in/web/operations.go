@@ -31,8 +31,10 @@ func securityHeaders() [][2]string {
 // handler answers, so pages, discovery documents, assets, redirects, and the
 // operational endpoints all carry them.
 func securityHeadersMiddleware(next http.Handler) http.Handler {
+	// The header list is built once per server here, not once per request.
+	headers := securityHeaders()
 	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
-		for _, header := range securityHeaders() {
+		for _, header := range headers {
 			writer.Header().Set(header[0], header[1])
 		}
 		next.ServeHTTP(writer, request)

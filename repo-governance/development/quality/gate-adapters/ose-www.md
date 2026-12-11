@@ -41,4 +41,4 @@ reach these pages. Front matter, internal links, and asset paths reach no declar
 ## Related Documentation
 
 - [Gate Adapters](README.md) — every adapter in this repository.
-- [AyoKoding WWW Gate Adapter](ayokoding-www.md) — the contrasting site's rules.
+- [AyoKoding Web Gate Adapter](ayokoding-web.md) — the contrasting site's rules.

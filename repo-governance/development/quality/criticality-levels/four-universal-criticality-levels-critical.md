@@ -32,7 +32,7 @@ when_to_use: "Use when classifying a finding as CRITICAL."
 - Agent `name` field doesn't match filename (breaks agent discovery)
 - Broken internal link to non-existent file in documentation
 
-**Next.js Content (ayokoding-www/ose-www)**:
+**Content (ayokoding-web/ose-www)**:
 
 - Missing required `title` field (content validation fails)
 - Invalid frontmatter syntax (YAML parsing error)

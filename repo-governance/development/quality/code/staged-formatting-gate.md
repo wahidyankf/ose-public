@@ -8,7 +8,7 @@ when_to_use: "Use when configuring or debugging staged-file formatting."
 **Purpose**: Format only the files being committed (not the entire codebase).
 
 **Configuration**: the `format-staged` entry in the [`repo-config.yml`](../../../../repo-config.yml)
-gate registry, a `mutation` gate whose `files` input is bound to the staged index at `pre-commit`
+gate registry, a `mutation` gate whose `regular-files` input is bound to the staged index at `pre-commit`
 and to the pull request's changed range on the `pull-request` surface. It calls
 `scripts/format-staged`, which picks each path's formatter by extension — see
 [Formatting and File-Type Linting](../../infra/nx-targets/formatting-and-file-type-linting.md)
@@ -18,7 +18,7 @@ for the table. The legacy `package.json` `lint-staged` block was retired on 2026
 
 1. `git commit` runs `.husky/pre-commit`, which calls `./rhino gate run --surface pre-commit`
 2. Rhino hands `format-staged` the staged paths from an index snapshot
-3. The script runs the matching formatter on each path and skips deleted paths
+3. The script runs the matching formatter on each path; the gate declares `regular-files`, so Rhino lists only existing files and no deleted path reaches the script
 4. Rhino applies the formatted bytes to the index (its `mutation` block sets `local: apply-index`)
 5. The commit proceeds if every later gate also passes
 

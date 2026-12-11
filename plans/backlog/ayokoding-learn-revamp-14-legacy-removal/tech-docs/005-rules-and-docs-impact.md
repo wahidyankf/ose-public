@@ -16,15 +16,15 @@ records its as-merged text before any change below is applied.
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | RC1 | `repo-governance/conventions/writing/fp-variant-multi-language/scope-and-tabbed-format.md`                                                                                                                                     | Rescope from the four deleted folders to "any FP-variant by-example page under `learn/`"                                   | Unenforced by decision (scope statement, unchanged)  |
 | RC2 | `.../fp-variant-multi-language/references.md`, its index line, and two index annotations                                                                                                                                       | Remove the "In-FP-by-example overview pages" section (four links) and the words that announce it                           | Covered (link validator fails on a dead target)      |
-| RC3 | `repo-governance/development/quality/gate-adapters/ayokoding-www.md` ("Tree shape" bullet, after plan 06)                                                                                                                      | Remove the sentence that keeps the legacy tree's shape                                                                     | Unenforced by decision (judged by the content gate)  |
-| RC4 | `.agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md` (after 06)                                                                                                                    | Remove the "Legacy tree" diagram, its three-track rules, and the "Current top-level domains" list                          | Unenforced by decision (judged by the content gate)  |
+| RC3 | `repo-governance/development/quality/gate-adapters/ayokoding-web.md` ("Tree shape" bullet, after plan 06)                                                                                                                      | Remove the sentence that keeps the legacy tree's shape                                                                     | Unenforced by decision (judged by the content gate)  |
+| RC4 | `.agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md` (after 06)                                                                                                                    | Remove the "Legacy tree" diagram, its three-track rules, and the "Current top-level domains" list                          | Unenforced by decision (judged by the content gate)  |
 | RC5 | `repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md` (line 98)                                                                                                                         | Reword one example so it does not cite `legacy/<path>`                                                                     | Unenforced by decision (template example)            |
 | RC6 | `repo-governance/workflows/quality/docs-software-engineering-separation-quality-gate.md` (question 4) and `.agents/skills/docs-validating-software-engineering-separation/reference/what-to-validate-and-workflow.md` (item 4) | Replace "learning path with `by-example/` and `in-the-field/` tracks" by "a complete course in the as-merged course shape" | Unenforced by decision (judged), table paths Covered |
 
 Surfaces searched and found to need **no change**: `AGENTS.md`, `CLAUDE.md`, every `README.md` under
 `repo-governance/` other than the index annotations named in RC2, `docs/reference/`, `docs/how-to/` other
 than the one link in the 94-file repoint, `specs/apps/ayokoding/www/architecture.md` (see
-[C4 reconciliation](#c4-reconciliation)), and `apps/ayokoding-www/README.md`.
+[C4 reconciliation](#c4-reconciliation)), and the retired Next.js app.
 
 ## Rule changes
 
@@ -37,7 +37,7 @@ files do.
 **Why.** The convention's scope is "all FP-variant by-example tutorial files" under four folders of the
 legacy tree. Those folders are deleted by this plan. A scope that names paths which do not exist governs
 nothing and misleads a maker who reads it. Measured 2026-10-10: no page outside the legacy tree uses the
-`F#,Clojure` tab pair (`rtk git grep -l "F#,Clojure" -- apps/ayokoding-www/content/en/learn/courses`
+`F#,Clojure` tab pair (`rtk git grep -l "F#,Clojure" -- apps/ayokoding-web/content/en/learn/courses`
 prints nothing), so after the deletion the convention has no existing page to govern. It still states how
 the first such page must look, so it is rescoped rather than deleted. Whether to keep the convention at
 all is a user choice, flagged in [../README.md](../README.md#flags-for-the-user).
@@ -45,12 +45,12 @@ all is a user choice, flagged in [../README.md](../README.md#flags-for-the-user)
 Line 12 today:
 
 > - All FP-variant by-example tutorial files in
->   `apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/*/in-fp-by-example/` —
+>   `apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/*/in-fp-by-example/` —
 >   specifically `beginner.md`, `intermediate.md`, and `advanced.md` level pages.
 
 Line 12 after:
 
-> - Every FP-variant by-example tutorial page under `apps/ayokoding-www/content/en/learn/`: a page whose examples
+> - Every FP-variant by-example tutorial page under `apps/ayokoding-web/content/en/learn/`: a page whose examples
 >   show each concept in an F# tab followed by a Clojure tab. Its level pages (`beginner.md`, `intermediate.md`,
 >   `advanced.md`) are the usual case. No such page exists on `main` after the legacy tree is removed, so this
 >   convention binds the first one that is written.
@@ -124,9 +124,9 @@ Removed, from the as-merged file:
 - the "Current top-level domains (as of 2026-05-22)" list with its six domains and file counts.
 
 Kept: the course layout and its rules, and the "Redirect map" sentence (any URL rename is added to
-`apps/ayokoding-www/src/redirects/learn-reorg.ts`), which stays true.
+the retired Next.js app source), which stays true.
 
-Acceptance: `rtk git grep -n -i -E "legacy|<domain>|<area>|top-level domains" -- .agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md`
+Acceptance: `rtk git grep -n -i -E "legacy|<domain>|<area>|top-level domains" -- .agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md`
 prints nothing. If another plan already removed the content, record `Not triggered`.
 
 ### RC5: one template example stops citing `legacy/<path>`
@@ -174,9 +174,9 @@ After:
 >
 > **For each AyoKoding path in the table**:
 >
-> - Check the path is a course directory under `apps/ayokoding-www/content/en/learn/courses/`
+> - Check the path is a course directory under `apps/ayokoding-web/content/en/learn/courses/`
 > - Check it holds the files and folders that `canonical-content-tree-shape.md` (skill
->   `apps-ayokoding-www-developing-content`) requires for a course
+>   `apps-ayokoding-web-developing-content`) requires for a course
 > - Check its `_index.md` does not carry `status: outline`
 
 **Falsifiability.** Violating: a table row whose path is a course directory with no `overview.md`, or one
@@ -250,7 +250,7 @@ runs after the rule edits. Its inputs and outputs for this plan:
 | `docs/explanation/software-engineering/software-design-reference.md`                         | Reworded in Batch C (lines 120, 133 to 139, 158, and the Specific Prerequisites row) so no sentence promises `by-example` and `in-the-field` tracks                             | `docs-fixer`        |
 | `specs/apps/ayokoding/www/behaviours/frontend/navigation/README.md` and `frontend/README.md` | Index entries: remove `architecture-cases-routes.feature`, add `learn-legacy-removal.feature`, fix scenario counts ([004](./004-code-spec-and-test-migration.md))               | `readme-fixer`      |
 | `specs/apps/ayokoding/www/behaviours/backend/**` READMEs                                     | Re-read: the search feature keeps its name and its scenario count; the mapping-completeness feature (plan 10) leaves with its step file, so its index line goes too             | `readme-fixer`      |
-| `apps/ayokoding-www/README.md` and the two e2e project READMEs                               | Re-read for a statement about redirects, the legacy bucket, or the renamed step files; edit only if one is found                                                                | `readme-fixer`      |
+| the retired Next.js app and the two e2e project READMEs                                      | Re-read for a statement about redirects, the legacy bucket, or the renamed step files; edit only if one is found                                                                | `readme-fixer`      |
 
 Acceptance for the whole propagation: `LINT-MD` exits 0, `./rhino md internal-link validate` exits 0, and
 `rtk git grep -n -i -E "learn/legacy|legacy bucket|learn-three-bucket|isLegacySlug" -- . ':!plans' ':!local-tmp'`
@@ -272,8 +272,8 @@ this plan lists them and does not edit them (series decision: scope is the legac
 
 1. **Older example paths in conventions and skills.** About 13 files and 60 lines under `repo-governance/`
    and `.agents/` show a pre-IA path such as
-   `apps/ayokoding-www/content/en/learn/software-engineering/programming-languages/...` as an example of
-   a path shape. Command: `rtk git grep -n -E "ayokoding-www/content/en/learn/(software-engineering|information-security|artificial-intelligence)" -- repo-governance .agents`.
+   `apps/ayokoding-web/content/en/learn/software-engineering/programming-languages/...` as an example of
+   a path shape. Command: `rtk git grep -n -E "apps/ayokoding-web/content/en/learn/(software-engineering|information-security|artificial-intelligence)" -- repo-governance .agents`.
    They pre-date the legacy bucket. After this plan each such address answers with one 308 to a course
    root, so a reader who follows one still arrives somewhere useful.
 2. **Absolute `ayokoding.com` examples.** The separation convention's templates
@@ -291,8 +291,8 @@ as-merged tree and records any new hit, because plans 01 to 13 may have added a 
 `## Lineage` line, a rule, a README):
 
 ```text
-rtk git grep -n -i -E "learn/legacy|legacy bucket|legacy-bucket|legacy tree|three-bucket|isLegacySlug|homeLegacyPrompt" -- . ':!plans' ':!apps/ayokoding-www/content/en/learn/legacy' ':!local-tmp'
-rtk git grep -n -E "legacy/" -- repo-governance .agents AGENTS.md docs/reference docs/how-to apps/ayokoding-www/content/en/learn/courses apps/ayokoding-www/content/en/learn/paths
+rtk git grep -n -i -E "learn/legacy|legacy bucket|legacy-bucket|legacy tree|three-bucket|isLegacySlug|homeLegacyPrompt" -- . ':!plans' ':!apps/ayokoding-web/content/en/learn/legacy' ':!local-tmp'
+rtk git grep -n -E "legacy/" -- repo-governance .agents AGENTS.md docs/reference docs/how-to apps/ayokoding-web/content/en/learn/courses apps/ayokoding-web/content/en/learn/paths
 ```
 
 A hit that is not in the lists above is classified before work starts: an edit this plan owns (added to the

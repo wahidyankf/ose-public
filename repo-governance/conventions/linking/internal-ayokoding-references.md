@@ -1,11 +1,11 @@
 ---
-description: Standards for linking from docs/ to apps/ayokoding-www/ content using relative paths instead of public web URLs
-when_to_use: Use when linking from docs/ to educational content in apps/ayokoding-www/ and unsure whether to use a relative path or a public URL.
+description: Standards for linking from docs/ to apps/ayokoding-web/ content using relative paths instead of public web URLs
+when_to_use: Use when linking from docs/ to educational content in apps/ayokoding-web/ and unsure whether to use a relative path or a public URL.
 ---
 
 # Internal AyoKoding Reference Links Convention
 
-This document defines standards for linking from documentation in `docs/` to educational content in `apps/ayokoding-www/` using repository-relative paths instead of public web URLs. This ensures links work during local development, testing, and remain portable across environments.
+This document defines standards for linking from documentation in `docs/` to educational content in `apps/ayokoding-web/` using repository-relative paths instead of public web URLs. This ensures links work during local development, testing, and remain portable across environments.
 
 ## In This Convention
 
@@ -24,7 +24,7 @@ Before committing documentation with AyoKoding references:
 - [ ] All AyoKoding links use relative paths (no `https://ayokoding.com/...`)
 - [ ] Path depth matches file location in docs/ hierarchy
 - [ ] Paths use `/en/` language directory (not `/id/`)
-- [ ] Paths point to existing directories in apps/ayokoding-www/content/
+- [ ] Paths point to existing directories in apps/ayokoding-web/content/
 - [ ] Link text is descriptive and context-appropriate
 - [ ] Links tested locally (navigate in file explorer or markdown preview)
 

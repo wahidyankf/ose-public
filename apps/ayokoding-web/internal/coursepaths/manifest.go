@@ -12,7 +12,7 @@ import (
 // Manifest parsing and validation for P2-Courses (AC-06).
 //
 // The file-backed manifest set mirrors the merged transitional source under
-// apps/ayokoding-www/src/features/course-paths/manifests: variable-depth
+// apps/ayokoding-web/manifests: variable-depth
 // careers/... and skills/... IDs, phase order with core/extension kinds,
 // string-or-framed course refs, and the temporary plan-06/plan-07
 // restructure markers on the four allowlisted skills paths. Malformed files

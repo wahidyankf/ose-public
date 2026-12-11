@@ -38,8 +38,7 @@ is invisible to Vercel unless it is explicitly added to `buildCommand`.
 ## Why This Matters
 
 Nx `dependsOn` is an orchestration instruction for the Nx task runner. When you run `nx build
-ayokoding-www` locally, Nx resolves the dependency graph and runs `generate-indexes` and
-`generate-search-data` first, then `next build`.
+ose-www` locally, Nx resolves the dependency graph and runs `generate-search-data` first, then `next build`.
 
 Vercel bypasses Nx entirely. It calls `next build` (or the configured `buildCommand`) in the app
 directory. No Nx, no dependency graph, no `dependsOn` resolution.
@@ -59,7 +58,7 @@ runs in a constrained serverless environment where it may exceed function timeou
     "command": "next build",
     "cwd": "{projectRoot}"
   },
-  "dependsOn": ["generate-indexes", "generate-search-data"]
+  "dependsOn": ["generate-search-data"]
 }
 ```
 
@@ -67,7 +66,7 @@ runs in a constrained serverless environment where it may exceed function timeou
 
 ```json
 {
-  "buildCommand": "npx tsx src/scripts/generate-indexes.ts && npx tsx src/scripts/generate-search-data.ts && next build"
+  "buildCommand": "npx tsx src/scripts/generate-search-data.ts && next build"
 }
 ```
 

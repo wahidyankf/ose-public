@@ -14,11 +14,9 @@ Each app's `globals.css` uses a specific set of Tailwind v4 directives. Use only
 @import "tailwindcss";
 
 /* Content scan path — required when files live outside the default scan root */
-/* ayokoding-www uses this because source lives in a non-default location */
 @source "../../src/**/*.{ts,tsx}";
 
 /* Tailwind plugins */
-/* ayokoding-www uses @tailwindcss/typography for prose content */
 @plugin "@tailwindcss/typography";
 
 /* Dark mode variant — class-based (.dark), not media-query-based */
@@ -43,7 +41,7 @@ Each app's `globals.css` uses a specific set of Tailwind v4 directives. Use only
 }
 ```
 
-See `apps/ose-www/src/app/globals.css` and `apps/ayokoding-www/src/app/globals.css` for the full reference implementations.
+See `apps/ose-www/src/app/globals.css` for the full reference implementation.
 
 ## Utility-First Approach
 

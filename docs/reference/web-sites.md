@@ -15,8 +15,7 @@ created: 2026-08-14
 | ---------------- | ----------------------------------------------------- | ---- | ----------------------- |
 | ose-www          | [www.oseplatform.com](https://www.oseplatform.com/)   | 3100 | `prod-ose-www`          |
 | ose-web          | TBD (local Elixir + LiveView rewrite, in progress)    | 3210 | —                       |
-| ayokoding-www    | [www.ayokoding.com](https://www.ayokoding.com/)       | 3101 | `prod-ayokoding-www`    |
-| ayokoding-web    | TBD (local Go + htmx rewrite, in progress)            | 3102 | —                       |
+| ayokoding-web    | [www.ayokoding.com](https://www.ayokoding.com/)       | 3102 | —                       |
 | organiclever-www | [www.organiclever.com](https://www.organiclever.com/) | 3200 | `prod-organiclever-www` |
 
 ## Overriding a port
@@ -29,7 +28,6 @@ than falling back silently.
 | ---------------- | ----------------------- |
 | ose-www          | `OSE_WWW_PORT`          |
 | ose-web          | `OSE_WEB_PORT`          |
-| ayokoding-www    | `AYOKODING_WWW_PORT`    |
 | ayokoding-web    | `AYOKODING_WEB_PORT`    |
 | organiclever-www | `ORGANICLEVER_WWW_PORT` |
 

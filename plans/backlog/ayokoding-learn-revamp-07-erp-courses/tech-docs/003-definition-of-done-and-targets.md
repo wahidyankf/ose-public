@@ -23,7 +23,7 @@ course is **done** only when all ten hold. The execution ledger records the proo
 | DoD-6  | `status: outline` is gone; `category: erp-systems`, `description`, `format`, and `estimatedHours` are set and valid                                                                                                                                                          | `CORPUS-GUARD` (plan 03's metadata drift test) names no row for the course                                                      |
 | DoD-7  | The course ends with a clean `## References` section (series decision 24): every external claim has a source with an access date, no `## Accuracy notes` heading, no inline confidence label, and every stated standard is the one in force or has its effective date stated | The Content Quality Gate's factual check; `grep -c '^## References'` over the course pages is at least 1                        |
 | DoD-8  | The three Sharia courses also follow plan 06's Sharia content rules (SC1 to SC8) and pass the [course checks](./005-sharia-policy-and-source-register.md#course-checks)                                                                                                      | The four checks SH1 to SH4, the ERP gate scenarios, the Content Quality Gate                                                    |
-| DoD-9  | Generated `_index.md` files are up to date                                                                                                                                                                                                                                   | `VALIDATE-INDEXES` exits 0 after `GEN-INDEXES`                                                                                  |
+| DoD-9  | Generated `_index.md` files are up to date                                                                                                                                                                                                                                   | exits 0 after                                                                                                                   |
 | DoD-10 | The course renders on the dev server at its URL, and its path pages show it without an "Outline" badge                                                                                                                                                                       | The manual matrix in [the testing file](./008-testing-and-verification.md#manual-verification-matrix), run once at the end gate |
 
 A course that cannot meet DoD-3, DoD-4, or DoD-5 within 2 cycles is **BLOCKED**. It is recorded in the execution
@@ -62,7 +62,7 @@ countable without judgement.
 
 | Number                                                                  | Source                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| By Example: 75 to 85 examples, 30 to 50 diagrams, density 1.0 to 2.25   | The AyoKoding gate adapter, `repo-governance/development/quality/gate-adapters/ayokoding-www/tutorial-kinds.md` (a count below the floor is a HIGH-confidence finding)                                                                                                                                                                                                                                       |
+| By Example: 75 to 85 examples, 30 to 50 diagrams, density 1.0 to 2.25   | The AyoKoding gate adapter, `repo-governance/development/quality/gate-adapters/ayokoding-web/tutorial-kinds.md` (a count below the floor is a HIGH-confidence finding)                                                                                                                                                                                                                                       |
 | Annotated-Concept: floor 45, density band only on code-bearing examples | The same file; the gate treats 45 as a floor, never a cap                                                                                                                                                                                                                                                                                                                                                    |
 | 78 and 48 planned examples                                              | Plan choice: 78 gives By Example a margin of 3 above the floor of 75 and splits 8 / 9 / 8, 9 / 10 / 9, and 8 / 9 / 8 over three levels of three clusters; 48 gives Annotated-Concept a margin of 3 above 45 and splits 5 / 5 / 5, 6 / 6 / 6, and 5 / 5 / 5 over nine themes                                                                                                                                  |
 | Nine theme pages (Annotated-Concept)                                    | Plan choice, a deviation from plan 06's five theme pages of about nine examples. Each ERP course has nine concept clusters, and a page of five or six examples reads as one idea. The adapter requires per-theme clusters and a floor of 45, and nine pages satisfy both ([D19](./009-decision-records.md#d19--nine-theme-pages-for-annotated-concept-courses))                                              |
@@ -77,7 +77,7 @@ the maker to fix with real content, never a reason to pad.
 
 ## Layout of a Finished Course
 
-Paths are relative to `apps/ayokoding-www/content/en/learn/courses/<slug>/`. The skeleton has `_index.md`,
+Paths are relative to `apps/ayokoding-web/content/en/learn/courses/<slug>/`. The skeleton has `_index.md`,
 `overview.md`, `learning/overview.md`, `learning/capstone/`, and `drilling/overview.md`; the rest are new.
 
 ```text
@@ -172,7 +172,7 @@ counts.
 ## Measuring
 
 Run these from the execution worktree root, with `<dir>` the course folder
-(`apps/ayokoding-www/content/en/learn/courses/<slug>`). They are the commands the per-course checklists name. The
+(`apps/ayokoding-web/content/en/learn/courses/<slug>`). They are the commands the per-course checklists name. The
 content-shape test is the authoritative count for words and drilling sections; these commands give the maker the
 same numbers earlier.
 

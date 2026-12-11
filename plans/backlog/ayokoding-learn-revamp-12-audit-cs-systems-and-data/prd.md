@@ -42,13 +42,13 @@
 | FR4  | Every example that models a store, a network, a cluster, or a CPU, or that is a static check or an illustration, says so in one plain sentence beside its fence (rule TC1), and the illustration count stays within the course's budget.       | US4      |
 | FR5  | Every course that teaches a store runs it as a service where the store passes the admission test (AU2), and as a labelled model where it does not; no course is BLOCKED for a failed admission.                                                | US5      |
 | FR6  | Anchored lesson fences equal their files; every `Output` block is anchored to an expected file; `examples sync` exits 0 for each course.                                                                                                       | US2      |
-| FR7  | `ayokoding-cli examples check --course <slug>` exits 0 for every course, and `examples coverage` reports `covered: true` for all 34 courses; `windows-os` is covered in static mode.                                                           | US2      |
+| FR7  | The author runs each code unit's documented command for every course, and the progress log records the exit codes for all 34 courses.                                                                                                          | US2      |
 | FR8  | Each course passes its mode quality gate and the Content Quality Gate (`PASS` or `PASS_WITH_FINDINGS`, no open `needs-decision` row) within 2 cycles each, or is recorded BLOCKED and reported.                                                | US1, US9 |
 | FR9  | The six courses tagged `plan-12` leave `FILLER_BASELINE` in the same commit that fixes them, the cap falls by six, to 6, and the filler guard passes for all 34 courses.                                                                       | US7      |
 | FR10 | Plan 11's content-shape test holds 34 more registry rows, enforces FR1, FR3, and the code-unit rule of FR2 for every registered course, and a ninth scenario requires all 34 slugs to be registered at the end.                                | US6      |
 | FR11 | Every course's `estimatedHours` equals the drift test's value after its last edit; `prerequisites` follow plan 02's rubric; the integrity tests stay green; the AI Engineer core is unchanged unless the user chose otherwise.                 | US8      |
 | FR12 | The CI examples check passes on every checkpoint push and on the final head within the timeout that applies, using only the ladder rungs of [tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-budget.md#the-response-ladder).         | US9      |
-| FR13 | Each finished course is one commit, `fix(ayokoding-www): audit <slug> course` (or the filler or capstone header), and the execution summary lists every course with its status, cycles, verdicts, and harness result.                          | US9      |
+| FR13 | Each finished course is one commit, `fix(ayokoding-web): audit <slug> course` (or the filler or capstone header), and the execution summary lists every course with its status, cycles, verdicts, and harness result.                          | US9      |
 | FR14 | Each added toolchain or service id passes its spike and the budget rule, or is not added and its units become labelled models; the additions land in one early commit.                                                                         | US5      |
 | FR15 | Concurrency, distributed, database-internals, and similar units follow the simulation convention S1 to S9: virtual clock, seeds 1 to 64, invariants after every step, the summary line, and `AYOKODING_SEED` replay.                           | US2, US4 |
 | FR16 | Networking examples never reach a real host (rule AU3), and no output depends on the processor count (rule AU1).                                                                                                                               | US2, US4 |
@@ -82,8 +82,8 @@ courses against those seven scenarios without changing them, and adds one scenar
 Phase 0 copies the merged wording of the scenarios and step names, and the text below follows them.
 
 ```gherkin
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The registry lists every course audited by plan 12
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / The registry lists every course audited by plan 12
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:unit / The registry lists every course audited by plan 12
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:unit / The registry lists every course audited by plan 12
   @integration-exempt @e2e-exempt
   Scenario: The registry lists every course audited by plan 12
     Given the 34 course slugs audited by plan 12
@@ -103,13 +103,13 @@ list is empty unless the user decides in writing to ship the PR without a BLOCKE
 These scenarios are written and bound only if Phase 1 builds the response ladder's rung 2t or rung 2d
 ([tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-budget.md#the-response-ladder)). They go into plan 05's CLI
 selection feature as merged (Phase 1 finds its name and the step file), with the exemptions that feature already uses,
-and are bound by Go tests in `apps/ayokoding-cli`, written first (RED). Rungs 2b and 2c reuse plan 11's scenarios if
+and are bound by Go tests in the retired example-harness CLI; the plan owner re-scopes this rung before execution. Rungs 2b and 2c reuse plan 11's scenarios if
 they merged there; otherwise this plan writes them from plan 11's text.
 
 ```gherkin
   Scenario: A toolchain change selects only the courses that declare it
     Given ten opted-in courses, two of which declare the "valkey" service in a run specification
-    When the only changed paths are under "apps/ayokoding-cli/toolchains/valkey"
+    When the only changed paths are under "the retired toolchain catalog"
     Then the selection holds exactly the two courses that declare "valkey"
     And the selection is not full mode
 

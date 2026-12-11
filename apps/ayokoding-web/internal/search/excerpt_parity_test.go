@@ -8,7 +8,7 @@ import (
 )
 
 // TestSearchExcerptWindowsAroundTheMatch proves a result's excerpt is the text around the first match of the query, 60
-// characters either side, with an ellipsis on each cut side, as the old app's excerpt does. AYB-036 asks for a matching
+// characters either side, with an ellipsis on each cut side, as the earlier TypeScript site's excerpt does. AYB-036 asks for a matching
 // excerpt; the static description the index carried did not match the query (D43).
 func TestSearchExcerptWindowsAroundTheMatch(t *testing.T) {
 	body := strings.Repeat("alpha ", 20) + "the matching go term sits here" + strings.Repeat(" omega", 20)

@@ -45,6 +45,15 @@ for path in "$@"; do
   [[ -f "$path" ]] || continue
 
   case "$path" in
+    # Course example sources are the programs the lessons mirror byte for byte, so the corpus keeps
+    # every non-Markdown file under its content tree as authored; only lesson Markdown is formatted.
+    # Two legacy lessons carry trailing spaces inside their fences, which prettier would strip; the corpus
+    # move must keep their bytes, so they are exempt by exact path. Remove this exemption when those
+    # spaces are fixed in the lessons.
+    apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ai-powered-apps/by-example/advanced.md | \
+      apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ai-powered-apps/by-example/intermediate.md) ;;
+    apps/ayokoding-web/content/*.md) prettier_paths+=("$path") ;;
+    apps/ayokoding-web/content/*) ;;
     *.md | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.json | *.yml | *.yaml | *.css | *.scss | *.html | *.sql | *.java)
       prettier_paths+=("$path")
       ;;
@@ -85,7 +94,7 @@ if (( ${#prettier_paths[@]} > 0 )); then
   other_paths=()
   for path in "${prettier_paths[@]}"; do
     case "$path" in
-      apps/ayokoding-www/content/*.md) lesson_paths+=("$path") ;;
+      apps/ayokoding-web/content/*.md) lesson_paths+=("$path") ;;
       *) other_paths+=("$path") ;;
     esac
   done

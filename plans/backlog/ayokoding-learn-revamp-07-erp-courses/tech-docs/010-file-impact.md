@@ -10,8 +10,7 @@ already deleted is marked "already done" in the Phase 0 removal baseline.
 
 ```text
 apps/
-├── ayokoding-cli/                                                       (no change; plan 05 owns it, plan 06 added `psql`)
-├── ayokoding-www/
+├── ayokoding-web/
 │   ├── README.md                                                        [E] docs propagation: the marker no longer exists; the ERP paths are phase-structured
 │   ├── content/en/learn/
 │   │   ├── courses/<each of the 30 ERP slugs>/
@@ -67,11 +66,11 @@ apps/
 │       │   ├── manifests/skills-order.unit.test.ts, legacy-skills-order.ts  [D]
 │       │   └── shell/path-landing.test.tsx, path-rail.test.tsx, path-roadmap tests, roadmap-progress-card and learn-path-card tests  [E] flat cases deleted
 │       └── unit/<outline-example tests found by the Phase 1 search>     [E] re-pointed to a course that stays an outline
-├── ayokoding-www-fe-e2e/
+├── ayokoding-web-fe-e2e/
 │   ├── fixtures/manifests/README.md                                     [E] no marker wording
 │   ├── fixtures/manifests/skills/<pending fixture>.json                 [D] only if plan 04 or plan 02 added one that carries the marker
 │   └── tests/e2e/steps/<steps that use an ERP course as an outline>     [E] re-pointed (Phase 1)
-└── ayokoding-www-be-e2e/tests/e2e/steps/<steps that use an ERP course as an outline>  [E] re-pointed (Phase 1), if any
+└── ayokoding-web-be-e2e/tests/e2e/steps/<steps that use an ERP course as an outline>  [E] re-pointed (Phase 1), if any
 specs/apps/ayokoding/www/behaviours/
 ├── backend/content/erp-course-completion.feature                        [N] 7 scenarios
 ├── backend/content/README.md                                            [E] list the new feature
@@ -83,7 +82,7 @@ specs/apps/ayokoding/www/behaviours/
 ├── frontend/course-paths/README.md                                      [E] list the new feature
 └── README.md files above                                                [E] as listed
 specs/apps/ayokoding/www/architecture.md                                 [E] only if the as-built document describes the marker (C4 reconciliation expects no change)
-.agents/skills/apps-ayokoding-www-developing-content/
+.agents/skills/apps-ayokoding-web-developing-content/
 └── reference/course-status-and-path-model.md                            [E] rule PM2: the parenthetical about the skills restructure marker removed
 <generated harness routes for the skill above>                           [G] `HARNESS-GENERATE`
 plans/
@@ -112,13 +111,11 @@ the mitigations are the checkpoint pushes and the gate reports.
 
 ## Not Touched
 
-- `apps/ayokoding-www/content/id/**` (series decision 35).
+- `apps/ayokoding-web/content/id/**` (series decision 35).
 - The 24 accounting courses and the two accounting manifests (plan 06), the eight capstone courses (plan 08), and
   the career manifests.
-- `apps/ayokoding-cli/**` (plan 05's, with plan 06's `psql` entry). A defect found in the harness is fixed at its
-  root there with a regression test only if it blocks this plan (M11 of plan 05's migration contract); otherwise
-  it is reported as a follow-up.
-- `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml`: never committed; restored if the dev server or a
+- The retired example-harness CLI is not in the repository, so no fix to it is made here; a defect in a code unit is reported as a follow-up unless it blocks this plan.
+- `.serena/project.yml`: never committed; restored if the dev server or a
   tool rewrites them.
 - `.env.prod`, `.env.stag`, and every other `.env*` file.
 - Plan 06's rule module `sharia-content.md`: read, not edited (an edit is a change request routed to plan 06's
@@ -130,4 +127,4 @@ the mitigations are the checkpoint pushes and the gate reports.
 no container, component responsibility, relationship, or boundary: it changes content and data, and removes
 code. The C4 reconciliation in [the delivery](../delivery.md#phase-6-rule-impact-and-docs-propagation) therefore
 records "no change" with this reason, after reading the as-built document and any C4 document plan 05 added for
-`ayokoding-cli`, and edits the file only if it describes the marker mechanism this plan deletes.
+the retired example-harness CLI, and edits the file only if it describes the marker mechanism this plan deletes.

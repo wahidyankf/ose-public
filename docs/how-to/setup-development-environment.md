@@ -24,7 +24,7 @@ tests relevant to the project you are changing.
 ## Overview
 
 The monorepo contains projects in TypeScript, F#, and Python, plus course-example content in
-several more languages under `apps/ayokoding-www/content/` (C#, Java, Go, Rust, Elixir, Dart, Lua,
+several more languages under `apps/ayokoding-web/content/` (C#, Java, Go, Rust, Elixir, Dart, Lua,
 C, shell, and OpenTofu among them). Each language has its own runtime, but they all share the same Nx
 build system and git hooks. Repository tooling is not an in-tree project: `./rhino` and `./hippo`
 are wrappers that install and verify independently released executables pinned in `rhino.lock`
@@ -220,7 +220,7 @@ dotnet --version
 ```
 
 **Editing AyoKoding's Rust course content?** Install Rust separately — no app or lib needs it;
-the pre-commit `rustfmt` step over `.rs` files under `apps/ayokoding-www/content/` does, and
+the pre-commit `rustfmt` step over `.rs` files under `apps/ayokoding-web/content/` does, and
 doctor reports `rustfmt` when it is missing:
 
 ```bash

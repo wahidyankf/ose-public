@@ -6,7 +6,6 @@
 
 This repository has **environment-specific branches** for deployment:
 
-- `prod-ayokoding-www` - Production deployment for ayokoding.com
 - `prod-ose-www` - Production deployment for oseplatform.com
 
 ### Critical Rules
@@ -35,7 +34,6 @@ Developer commits to main → CI/CD tests → CI/CD deploys to environment branc
 
 **Examples**:
 
-- `prod-ayokoding-www`
 - `prod-ose-www`
 
 **Rationale**: Clear, explicit, unambiguous naming prevents accidental commits.

@@ -36,7 +36,7 @@ var highlightLanguages = map[string]string{
 // tokenClassPrefix namespaces the highlighter's token classes, so the sanitiser and the stylesheet match one family.
 const tokenClassPrefix = "tok-"
 
-// codeBlockRenderer renders a fenced block the way the ayokoding-www page does:
+// codeBlockRenderer renders a fenced block the way the earlier TypeScript page does:
 // a wrapper carrying a language label, a pre with data-language, and a copy control whose clipboard text is the
 // verbatim source. A bundled language gets token spans; Mermaid becomes a div.mermaid hook that holds its source as the
 // fallback; the browser diagram renderer replaces that source with the SVG.

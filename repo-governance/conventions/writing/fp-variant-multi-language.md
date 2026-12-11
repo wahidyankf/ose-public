@@ -1,11 +1,11 @@
 ---
-description: Bidirectional idiomatic-language rule requiring F# AND Clojure tabs in FP-variant by-example tutorials in ayokoding-www, with each language kept idiomatically native rather than mechanically translated from the other
-when_to_use: Use when writing or reviewing an FP-variant by-example tutorial page in ayokoding-www that presents F# and Clojure code side by side.
+description: Bidirectional idiomatic-language rule requiring F# AND Clojure tabs in FP-variant by-example tutorials in ayokoding-web, with each language kept idiomatically native rather than mechanically translated from the other
+when_to_use: Use when writing or reviewing an FP-variant by-example tutorial page in ayokoding-web that presents F# and Clojure code side by side.
 ---
 
 # FP-Variant Multi-Language Convention
 
-FP-variant by-example tutorials in ayokoding-www teach functional programming concepts through architecture examples. Without a normative language rule, authors may present only one language, mechanically translate idioms across languages, or present non-idiomatic code that misleads learners. This convention establishes the bidirectional idiomatic-language rule: every FP-variant by-example page presents code in F# AND Clojure using tabbed format, and each language stays idiomatic to its own community and runtime rather than being forced into the shape of the other.
+FP-variant by-example tutorials in ayokoding-web teach functional programming concepts through architecture examples. Without a normative language rule, authors may present only one language, mechanically translate idioms across languages, or present non-idiomatic code that misleads learners. This convention establishes the bidirectional idiomatic-language rule: every FP-variant by-example page presents code in F# AND Clojure using tabbed format, and each language stays idiomatic to its own community and runtime rather than being forced into the shape of the other.
 
 ## Contents
 

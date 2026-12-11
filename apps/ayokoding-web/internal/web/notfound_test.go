@@ -29,7 +29,7 @@ func TestNotFoundLandmarks(t *testing.T) {
 	}
 }
 
-// TestNotFoundPageKeepsTheContentSidebar locks the 404 page of a content route in the old app's shape: the content
+// TestNotFoundPageKeepsTheContentSidebar locks the 404 page of a content route in the earlier TypeScript site's shape: the content
 // frame with its sidebar, the English heading and sentence, and the usable navigation the not-found contract names.
 func TestNotFoundPageKeepsTheContentSidebar(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
@@ -55,7 +55,7 @@ var notFoundHeadingPattern = regexp.MustCompile(`<(h[1-6])[\s>][^>]*`)
 // TestNotFoundHeadings proves the not-found page has the old page's heading outline (P6G-03): the page's own heading and
 // the four footer column headings, all at level two, as the old not-found page renders them (its h2 and the footer's
 // four h2s). The hidden phone drawer's title and the hidden search dialog's title are not exposed, so they are not
-// counted; the old app mounts its dialog title only when the dialog opens.
+// counted; the earlier TypeScript site mounts its dialog title only when the dialog opens.
 func TestNotFoundHeadings(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
@@ -72,7 +72,7 @@ func TestNotFoundHeadings(t *testing.T) {
 	}
 }
 
-// TestNotFoundPageIsLocalisedInIndonesian keeps the Indonesian heading; the old app's English copy is not copied.
+// TestNotFoundPageIsLocalisedInIndonesian keeps the Indonesian heading; the earlier TypeScript site's English copy is not copied.
 func TestNotFoundPageIsLocalisedInIndonesian(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 

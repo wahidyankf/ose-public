@@ -23,7 +23,11 @@ Technology stack summary, quality tools, and future architecture considerations 
 - **React**: 19
 - **Styling**: TailwindCSS + Radix UI / shadcn-ui
 - **Deployment**: Vercel
-- **Applications**: ose-www, organiclever-www, ayokoding-www (with tRPC backend)
+- **Applications**: ose-www, organiclever-www (with tRPC backend)
+
+**Go Web Application** (VM-hosted, not Vercel):
+
+- **ayokoding-web**: Go (`net/http`, `html/template`) with htmx, released from `main` to a VM by the independent `ose-private` release pipeline (no release workflow lives in this repository)
 
 ### CLI Tools
 

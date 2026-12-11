@@ -12,18 +12,18 @@ This plan changes four kinds of thing, and each is proven a different way:
 ## Layers
 
 The app's BDD contract binds every Gherkin scenario in `specs/apps/ayokoding/www/behaviours/` to the adapters
-declared in `apps/ayokoding-www/behaviour-coverage.json`:
+declared in the behaviour-coverage check (`ayokoding-web:test:behaviour:coverage`):
 
 | Adapter     | Bindings folder                        | In `test:quick`? |
 | ----------- | -------------------------------------- | ---------------- |
-| Unit        | `apps/ayokoding-www/tests/unit`        | Yes              |
-| Integration | `apps/ayokoding-www/tests/integration` | No (CI)          |
-| E2E         | `apps/ayokoding-www-fe-e2e/tests/e2e`  | No (CI)          |
+| Unit        | `apps/ayokoding-web/tests/unit`        | Yes              |
+| Integration | `apps/ayokoding-web/tests/integration` | No (CI)          |
+| E2E         | `apps/ayokoding-web-fe-e2e/tests/e2e`  | No (CI)          |
 
 A scenario needs exactly one binding per adapter, or an exemption tag with an
 `# Exemption(<adapter>): <reason>; alternative-proof: <target> / <scenario>` comment, as the existing features
-do. `test:coverage:behaviour` checks this statically. The backend corpus is also bound by
-`apps/ayokoding-www-be-e2e`, so a new backend feature needs an E2E binding there or an E2E exemption. Steps use
+do. `test:behaviour:coverage` checks this statically. The backend corpus is also bound by
+`apps/ayokoding-web-be-e2e`, so a new backend feature needs an E2E binding there or an E2E exemption. Steps use
 `@amiceli/vitest-cucumber`, and the unit project enforces 99% line coverage over `src/**`, so every line of the
 new modules is exercised ([Coverage](#coverage)).
 
@@ -34,19 +34,18 @@ scan scenarios, and the baseline-ratchet scenarios. The text, with the exemption
 [../prd.md](../prd.md#new-backendcontentcourse-filler-guardfeature). Every scenario carries
 `@integration-exempt @e2e-exempt`.
 
-- **Unit binding:** `apps/ayokoding-www/tests/unit/be-steps/course-filler.steps.ts`. Rule scenarios build
+- **Unit binding:** `apps/ayokoding-web/tests/unit/be-steps/course-filler.steps.ts`. Rule scenarios build
   `CourseSample` values in memory and call `evaluateCourse`; scan scenarios write a temporary course tree and call
   `scanCourseFiller`; the ratchet scenarios call `scanCourseFiller` on the real course tree and compare the result
   with `FILLER_BASELINE`.
-- **Why a test and not a script:** series decision 37 keeps checks inside the app's tested TypeScript or
-  `ayokoding-cli`, never ad-hoc scripts. A test also keeps guarding after the plan archives: a later edit that
+- **Why a test and not a script:** series decision 37 keeps checks inside the app's tests, never ad-hoc scripts. A test also keeps guarding after the plan archives: a later edit that
   adds a templated course, or breaks a rewritten one, fails `test:quick`.
 - **What it does not check:** meaning, correctness, and prose quality (the quality gates), whether code runs
   (the harness), and floors and layout (the completion test).
 
 ### Supporting unit tests (not bound to Gherkin)
 
-| File (under `apps/ayokoding-www/tests/unit/`)                                                                     | What it proves                                                                                                                                                                                                                                                                                                            |
+| File (under `apps/ayokoding-web/tests/unit/`)                                                                     | What it proves                                                                                                                                                                                                                                                                                                            |
 | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `features/content/core/course-filler.test.ts`                                                                     | Each rule fires exactly at its threshold and not one step before; samples below the minimum are not judged; empty and tiny samples; shingle edge cases (fewer than four tokens); normalization of digits, strings, and comments by extension; the cluster computation on chains and on two separate pairs                 |
 | `features/content/core/course-filler-baseline.test.ts`                                                            | The baseline is sorted by slug, has unique slugs, uses the closed owner set, has a non-empty reason, and its length equals its cap or is below it                                                                                                                                                                         |
@@ -63,7 +62,7 @@ rules in that order.
 The text is in [../prd.md](../prd.md#new-backendcontentfiller-course-completionfeature). Every scenario carries
 `@integration-exempt @e2e-exempt`.
 
-- **Unit binding:** `apps/ayokoding-www/tests/unit/be-steps/filler-course-completion.steps.ts`. It reads
+- **Unit binding:** `apps/ayokoding-web/tests/unit/be-steps/filler-course-completion.steps.ts`. It reads
   `REWRITTEN_FILLER_COURSES` for the course list, so the test follows the list and not a hard-coded set; it parses
   each `_index.md` with gray-matter and reads the course's Markdown and code files. The three scenarios that
   name one course (Git, the security courses, the primer) check a course only once it is listed; for an unlisted
@@ -103,19 +102,13 @@ reviewer may run by hand: `FILLER_BASELINE.length` is zero.
 - `test:unit` enforces 99% line coverage over `src/**`. The new `core` module is pure, and every branch has a
   boundary test; the `shell` module has temp-folder tests for each file-type branch. Phase 1 runs the unit
   project with coverage and records the new files' numbers.
-- `test:coverage:behaviour` checks every scenario has its binding or exemption. Phase 1 and the end-state phase
+- `test:behaviour:coverage` checks every scenario has its binding or exemption. Phase 1 and the end-state phase
   both run it.
-- The two toolchain changes carry their proofs in `apps/ayokoding-cli` (Go): a fixture course with one unit per
-  new toolchain, run through `SMOKE` ([../delivery.md](../delivery.md#command-reference)). The `clojure`
-  fixture prints a sorted map; the `java` fixture installs two locked jars from a local file and compiles a
-  class against them. Both are RED first (no catalog entry, so validation fails), then GREEN.
+- The two toolchain changes are void with Phase 2, so no toolchain proof is produced.
 
 ## The Harness and the Gates
 
-- `ayokoding-www:examples:check` (plan 05) runs in the PR gate for every affected opted-in course. A change under
-  `apps/ayokoding-cli/toolchains/` (the new `clojure` entry and the `java` recipe) puts it in full mode for the
-  PR, so the whole opted-in library runs once. The PR's full run is the proof that the `java` entry change did
-  not disturb existing Java courses.
+- The author's own code-unit check replaces the retired example-harness gate: each affected unit's documented command is run and its output compared with the lesson's Output block.
 - The mode gate and the Content Quality Gate judge each course; their reports are the proof for the judged parts
   of the definition of done.
 - Plan 03's metadata drift test runs with each course (CP-6) and in the end-state phase.
@@ -139,7 +132,7 @@ reviewer may run by hand: `FILLER_BASELINE.length` is zero.
 
 ## Manual Checks
 
-Run on the dev server (port 3101) with Playwright MCP at 375, 768, and 1280 px, with zero console errors
+Run on the dev server with Playwright MCP at 375, 768, and 1280 px, with zero console errors
 (hydration warnings count as errors). The exact steps are in [../delivery.md](../delivery.md).
 
 | Page                                                                                                                      | What must be true                                                                                                 |

@@ -4,9 +4,9 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-tools/awk` (7 files, 20,972 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-tools/sed` (7 files, 16,970 words)
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/automation-tools/jq` (7 files, 16,513 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-tools/awk` (7 files, 20,972 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-tools/sed` (7 files, 16,970 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-tools/jq` (7 files, 16,513 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches the three tools as a single toolbox for line-oriented and JSON text processing. It excludes general shell scripting, covered by `just-enough-bash` and `advanced-shell-scripting-in-depth`.

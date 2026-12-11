@@ -51,31 +51,7 @@ invalidated and `nx affected` flags the project.
 
 ## Visual Dependency Graph
 
-**CLI ecosystem:**
-
-Content sites declare no `implicitDependencies` on any CLI — `ayokoding-www` and `ose-www`
-dropped theirs when the per-domain link-checkers were retired. The one exception is task-level:
-`ayokoding-www:examples:check` declares `dependsOn` on `ayokoding-cli:build`, so the harness
-binary builds before the check runs. RHINO, the repository validator behind `./rhino`, is a
-pinned external executable, not an Nx project, so it has no node here.
-
-```mermaid
-graph TD
-  accTitle: Visual Dependency Graph
-  accDescr: ayokoding-www examples-check depends on ayokoding-cli build.
-  AC[ayokoding-cli]
-  AYO[ayokoding-www]
-
-  AYO -.->|dependsOn build| AC
-
-  classDef lib fill:#029E73,stroke:#000000,color:#000000
-  classDef cli fill:#DE8F05,stroke:#000000,color:#000000
-  classDef site fill:#CC78BC,stroke:#000000,color:#000000
-
-  class AC cli
-  class AYO site
-  classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
-```
+RHINO, the repository validator behind `./rhino`, is a pinned external executable, not an Nx project, so it has no node here.
 
 **OrganicLever product stack:**
 
@@ -111,8 +87,6 @@ graph TD
 **Legend**:
 
 - Green: Libraries
-- Orange: CLI tools
-- Purple: Web sites
 - Brown: OrganicLever product apps
 - Blue: E2E tests
 
@@ -122,10 +96,10 @@ graph TD
 
 ### Content Platforms
 
-| Project       | Dependencies                                                 | Spec Inputs |
-| ------------- | ------------------------------------------------------------ | ----------- |
-| ayokoding-www | ayokoding-cli (`examples:check` task-level `dependsOn` only) | (none)      |
-| ose-www       | (none)                                                       | (none)      |
+| Project       | Dependencies | Spec Inputs |
+| ------------- | ------------ | ----------- |
+| ayokoding-web | (none)       | (none)      |
+| ose-www       | (none)       | (none)      |
 
 ### OrganicLever
 
@@ -133,12 +107,6 @@ graph TD
 | ----------------------- | -------------------- | -------------------------------------- |
 | organiclever-www        | web-ui, web-ui-token | organiclever-www/\* (test:integration) |
 | organiclever-www-fe-e2e | organiclever-www     | organiclever-www/\* (test:e2e)         |
-
-### CLI Tools
-
-| Project       | Dependencies | Spec Inputs                                             |
-| ------------- | ------------ | ------------------------------------------------------- |
-| ayokoding-cli | (none)       | ayokoding/cli/\*\* (test:unit, test:behaviour:coverage) |
 
 ## Spec Directory Mapping
 
@@ -148,7 +116,7 @@ All Gherkin specs and API contracts live under `specs/` and are consumed via
 | Spec Directory             | Consumed By      | Targets                                 |
 | -------------------------- | ---------------- | --------------------------------------- |
 | `specs/apps/organiclever/` | organiclever-www | test:integration, typecheck, test:quick |
-| `specs/apps/ayokoding/`    | ayokoding-www    | test:integration                        |
+| `specs/apps/ayokoding/`    | ayokoding-web    | test:integration                        |
 | `specs/apps/ose/`          | ose-www          | test:integration                        |
 
 ## Related Documentation

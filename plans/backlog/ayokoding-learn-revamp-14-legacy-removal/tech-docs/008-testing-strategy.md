@@ -24,13 +24,13 @@ For this plan:
 
 ## Which project runs which feature
 
-| Project                     | Runs                                                                                                                          | Notes                                                                                                        |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `ayokoding-www` unit (node) | `tests/unit/be-steps/**/*.steps.ts` and `*.unit.test.ts`                                                                      | Binds backend features; 99% line threshold on `test:unit`                                                    |
-| `ayokoding-www` unit-fe     | `tests/unit/fe-steps/**/*.steps.tsx` and component tests (jsdom)                                                              | Binds frontend features with a simulator, not a server                                                       |
-| `ayokoding-www` integration | `tests/integration/{fe-steps,be-steps}`; depends on `build`                                                                   | Real content directory and real build output                                                                 |
-| `ayokoding-www-fe-e2e`      | every `frontend/**/*.feature`, three browsers; `tags: "not @e2e-exempt"`                                                      | Browser steps and raw-HTTP steps                                                                             |
-| `ayokoding-www-be-e2e`      | every `backend/**/*.feature` plus the one listed frontend feature (`learn-legacy-removal.feature`); `tags: "not @e2e-exempt"` | HTTP and browser steps; no three-browser matrix. The crawl lives here because only this project runs it once |
+| Project                      | Runs                                                                                                                          | Notes                                                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `ayokoding-web` unit         | `internal/**/*_test.go` and `tests/bdd` (Go)                                                                                  | Binds backend features; 99% line threshold on `test:unit`                                                    |
+| `ayokoding-web` unit:browser | `assets/js` tests run with vitest (`test:unit:browser`)                                                                       | Binds frontend features with a simulator, not a server                                                       |
+| `ayokoding-web` integration  | `tests/integration` (Go); depends on `build`                                                                                  | Real content directory and real build output                                                                 |
+| `ayokoding-web-fe-e2e`       | every `frontend/**/*.feature`, three browsers; `tags: "not @e2e-exempt"`                                                      | Browser steps and raw-HTTP steps                                                                             |
+| `ayokoding-web-be-e2e`       | every `backend/**/*.feature` plus the one listed frontend feature (`learn-legacy-removal.feature`); `tags: "not @e2e-exempt"` | HTTP and browser steps; no three-browser matrix. The crawl lives here because only this project runs it once |
 
 ## Scenario-to-test map: `learn-legacy-removal.feature` (frontend, 13 scenarios)
 

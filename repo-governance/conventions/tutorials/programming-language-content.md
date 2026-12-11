@@ -1,13 +1,13 @@
 ---
-description: "Universal content architecture for programming language education on ayokoding-www with mandatory structure, coverage model, and quality benchmarks"
-when_to_use: "Use before creating or reviewing any programming language tutorial content on ayokoding-www, to confirm the mandatory Full Set Tutorial Package structure, coverage levels, and quality benchmarks it must follow."
+description: "Universal content architecture for programming language education on ayokoding-web with mandatory structure, coverage model, and quality benchmarks"
+when_to_use: "Use before creating or reviewing any programming language tutorial content on ayokoding-web, to confirm the mandatory Full Set Tutorial Package structure, coverage levels, and quality benchmarks it must follow."
 ---
 
 # Programming Language Content Standard
 
-**Defines the universal content architecture for programming language education on ayokoding-www.**
+**Defines the universal content architecture for programming language education on ayokoding-web.**
 
-All programming language content on ayokoding-www follows a standardized **Full Set Tutorial Package** architecture: 5 mandatory components (foundational tutorials, by-concept track, by-example track, cookbook, plus supporting documentation) providing complete language education from 0% to 95% coverage through multiple learning modalities.
+All programming language content on ayokoding-web follows a standardized **Full Set Tutorial Package** architecture: 5 mandatory components (foundational tutorials, by-concept track, by-example track, cookbook, plus supporting documentation) providing complete language education from 0% to 95% coverage through multiple learning modalities.
 
 ## Contents
 

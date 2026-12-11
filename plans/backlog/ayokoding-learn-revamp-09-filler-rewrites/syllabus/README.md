@@ -53,4 +53,4 @@ course prerequisites, and fixes each course's learning objectives, example list,
 ## Source of Truth
 
 During execution, the course files in this corpus are the target. After merge, the course pages under
-`apps/ayokoding-www/content/en/learn/courses/` are the source of truth, and this corpus is history.
+`apps/ayokoding-web/content/en/learn/courses/` are the source of truth, and this corpus is history.

@@ -1,12 +1,12 @@
 // Computed styles of the items the old pages draw, read in the browser at 1280 px (and 375 px where a mobile card is named),
 // in the light theme (P8T-18: DWT-005 course-count badges, DWT-006 calculator, DWT-007 AI benchmark). Each expected value is
-// the old page's computed value, measured on the old app under `next dev`. Colours are compared as sRGB triples read through
+// the design's fixed computed value. Colours are compared as sRGB triples read through
 // a canvas, so an oklch() value and the old lab() value of the same colour compare equal, within one 8-bit step per channel
 // (see expectSameColour). Behaviour: AYB-091 to AYB-094.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { setStoredValue, THEME_KEY } from "./support/storage";
 
-// The old app's measured sRGB values (light theme).
+// The design's fixed sRGB values (light theme).
 const PRIMARY = "37, 99, 235";
 const PRIMARY_FG = "248, 250, 252";
 const WHITE = "255, 255, 255";
@@ -317,14 +317,13 @@ test.describe("AI benchmark controls (DWT-007)", () => {
   });
 });
 
-// P8T-23 (AYB-111 to AYB-116): the header hover, the landing hover fills, the catalog title, and the Mermaid box, each
-// checked against the old app's computed values (apps/ayokoding-www measured under next dev).
-test.describe("P8T-23 design fidelity (AYB-111 to AYB-116)", () => {
+// P8T-23 (AYB-111 to AYB-115): the header hover, the landing hover fills, and the catalog title, each checked against
+// the design's fixed computed values. The Mermaid box (AYB-116) is covered by content-rendering.feature.
+test.describe("P8T-23 design fidelity (AYB-111 to AYB-115)", () => {
   const home = "/en";
   const catalog = "/en/learn/courses";
-  const mermaidPage = "/en/learn/legacy/information-security/tools/gobuster/beginner";
 
-  // The old hovered header link colour and the old hovered landing card fill, as the old app computes them.
+  // The design's fixed hovered header link colour and hovered landing card fill.
   const OLD_NAV_HOVER = "lab(5.26078 1.68304 3.85763)";
   const OLD_CARD_HOVER_FILL = "lab(93.8639 11.7722 7.83559)";
 
@@ -358,20 +357,5 @@ test.describe("P8T-23 design fidelity (AYB-111 to AYB-116)", () => {
     expect(computed["font-weight"]).toBe("600");
     expect(computed["line-height"]).toBe("16px");
     expect(computed["letter-spacing"]).toBe("-0.4px");
-  });
-
-  test("a Mermaid diagram is drawn at the old box size on the gobuster page", async ({ page }) => {
-    await openLight(page, mermaidPage);
-    const block = page.locator(".mermaid[data-rendered]").first();
-    await expect(block.locator(".mermaid-fit > svg")).toBeVisible({ timeout: 30000 });
-    const pre = await block.locator("pre").first().boundingBox();
-    const svg = await block.locator(".mermaid-fit > svg").boundingBox();
-    expect(pre, "the reserved source box").not.toBeNull();
-    expect(svg, "the drawn diagram").not.toBeNull();
-    // The old app's source box is 841.09 px tall and its diagram 809 px tall (the box less its 16 px padding), 499 px wide.
-    expect(Math.abs((pre?.height ?? 0) - 841.09), "source box height").toBeLessThanOrEqual(2);
-    expect(Math.abs((svg?.height ?? 0) - 809), "diagram height").toBeLessThanOrEqual(2);
-    expect(Math.abs((svg?.width ?? 0) - 499), "diagram width").toBeLessThanOrEqual(2);
-    expect((await style(block.locator("pre").first(), ["visibility"]))["visibility"]).toBe("hidden");
   });
 });

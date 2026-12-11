@@ -8,15 +8,7 @@ shown, and records any difference.
 
 ```text
 apps/
-├── ayokoding-cli/
-│   ├── toolchains/catalog.yaml                                              [E] add the `clojure` entry (D6); give `java` an `install` recipe and a `build` (D5)
-│   ├── toolchains/clojure/Dockerfile                                        [N] derived image: Temurin 25 plus three jars, SHA-256-checked downloads, wrapper
-│   ├── toolchains/java/Dockerfile                                           [N] derived image: Temurin 25 plus the embedded JarFetch tool
-│   ├── toolchains/java/JarFetch.java                                        [N] about sixty lines: read the lock, download, verify SHA-256
-│   └── tests/
-│       ├── testdata/toolchain-smoke/<clojure and java smoke courses>/       [N] one unit each: a sorted-map print; two locked jars compiled against
-│       └── <toolchain smoke table, as named by plan 05>                     [E] two rows
-├── ayokoding-www/
+├── ayokoding-web/
 │   ├── content/en/learn/courses/<each of the 8 slugs>/
 │   │   ├── _index.md                                                        [E] frontmatter (prerequisites, estimatedHours; format, category, description only if plan 03 differs); body [G]
 │   │   ├── overview.md                                                      [E] rewritten (the two security courses keep `## Legacy relation`)
@@ -56,12 +48,12 @@ specs/apps/ayokoding/www/behaviours/backend/content/
 ├── course-filler-guard.feature                                              [N]
 ├── filler-course-completion.feature                                         [N]
 └── README.md                                                                [E] list the two new features
-.agents/skills/apps-ayokoding-www-developing-content/
+.agents/skills/apps-ayokoding-web-developing-content/
 ├── SKILL.md                                                                 [E] link the new reference
 ├── reference/README.md                                                      [E] index entry
 └── reference/course-quality-guards.md                                       [N] rules FILL1, FILL2, SEC1 (D1, D3)
 <generated harness routes for the skill above>                               [G] from `./rhino harness adapters generate`
-repo-governance/development/quality/gate-adapters/ayokoding-www.md           [E] pointer to the guard reference
+repo-governance/development/quality/gate-adapters/ayokoding-web.md           [E] pointer to the guard reference
 plans/
 ├── backlog/README.md, in-progress/README.md, done/README.md                 [E] promotion and archival only
 └── in-progress/ayokoding-learn-revamp-09-filler-rewrites/
@@ -89,22 +81,19 @@ plans/
 
 ## Not Touched
 
-- `apps/ayokoding-www/content/id/**` (series decision 35).
+- `apps/ayokoding-web/content/id/**` (series decision 35).
 - The career manifests, the skills and AI manifests, the path pages, and the routing code. The three
   software-engineer manifests keep the eight courses where they are (D8).
 - Every course outside the eight, including the 17 courses that stay in the baseline for plans 11 to 13.
-- Plan 05's harness code (`apps/ayokoding-cli/internal/**`), except if a harness defect blocks a course
-  (plan 05's M11): then the fix and its regression test are added in this PR and listed in the ledger.
-- `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` (never committed; restored if the dev server or a
-  tool rewrites them).
-- `.env.prod`, `.env.stag`, and every other `.env*` file except an uncommitted `.env.local` if the dev server
-  needs one.
+- Plan 05's harness code (retired and no longer in the repository), except a defect in a code unit that blocks a course: then the fix and its regression test are added in this PR and listed in the ledger.
+- `.serena/project.yml` (never committed; restored if a tool rewrites it).
+- `.env.prod`, `.env.stag`, and every other `.env*` file.
 
 ## Architecture Documents
 
 `specs/apps/ayokoding/www/architecture.md` describes one `web` container and six bounded contexts; the
 `content` context is "Markdown parsing, syntax highlighting, `content.getBySlug`, `listChildren`". The guard is
 a test-time check over the same files; it adds no runtime responsibility, no container, no relationship, and no
-boundary. Course content changes are data. The two toolchain entries are data inside `ayokoding-cli`, not new
+boundary. Course content changes are data. The two toolchain entries are void (Phase 2), so only data changes remain, not new
 elements. The C4 reconciliation in [../delivery.md](../delivery.md) therefore records "no change" with this
-reason, after reading the as-built document and any C4 document plan 05 added for `ayokoding-cli`.
+reason, after reading the as-built document and any C4 document plan 05 added for the retired example-harness CLI.

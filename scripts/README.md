@@ -54,9 +54,9 @@ copy from a resolved full `main` commit; its history-aware range screen was port
 At pre-commit Rhino applies the formatted bytes to the index; on the pull-request surface it
 replays `format-staged` and fails on any change, so no separate verify gate exists.
 
-The Elixir wrapper serves `apps/ayokoding-www/content/**`, where the kata corpora are written —
-Go, Elixir, and the other teaching languages ship as course content rather than as built
-projects, and their formatters run so that content stays consistently formatted. `*.java` needs
+Under `apps/ayokoding-web/content/**` only Markdown is formatted: the course's example sources (Go, Elixir, Java,
+and the other teaching languages) are the programs lessons mirror byte for byte, so `format-staged` never hands them to
+a formatter. Two legacy lessons are the exception, exempt by exact path until the trailing spaces in their fences are fixed, because Prettier would strip those spaces. `*.java` needs
 no wrapper: `format-staged` routes it through the shared Prettier call with `prettier-plugin-java`,
 which formats any path given to it. `.prettierrc.json` loads that plugin only for
 `*.java` through an `overrides` entry, because a plugin loaded everywhere would also reformat the

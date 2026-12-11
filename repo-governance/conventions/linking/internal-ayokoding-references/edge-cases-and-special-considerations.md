@@ -21,7 +21,7 @@ Use public `https://ayokoding.com/` URLs **only when:**
 If referencing **Indonesian content** specifically (rare from English docs):
 
 ```markdown
-[Konten Bahasa Indonesia](../../../../../apps/ayokoding-www/content/id/learn/...)
+[Konten Bahasa Indonesia](../../../../../apps/ayokoding-web/content/id/learn/...)
 ```
 
 **But:** Prefer English (`/en/`) for consistency when linking from English documentation.

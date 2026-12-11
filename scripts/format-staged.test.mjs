@@ -341,11 +341,11 @@ function lessonWorkspace() {
   return root;
 }
 
-test("leaves a ts fence in a lesson under apps/ayokoding-www/content byte-for-byte untouched", () => {
+test("leaves a ts fence in a lesson under apps/ayokoding-web/content byte-for-byte untouched", () => {
   const root = lessonWorkspace();
   const lesson = join(
     "apps",
-    "ayokoding-www",
+    "ayokoding-web",
     "content",
     "en",
     "learn",
@@ -355,7 +355,7 @@ test("leaves a ts fence in a lesson under apps/ayokoding-www/content byte-for-by
     "lesson.md",
   );
   try {
-    mkdirSync(join(root, "apps", "ayokoding-www", "content", "en", "learn", "courses", "green-python", "learning"), {
+    mkdirSync(join(root, "apps", "ayokoding-web", "content", "en", "learn", "courses", "green-python", "learning"), {
       recursive: true,
     });
     writeFileSync(join(root, lesson), lessonMarkdownWithTsFence);
@@ -368,7 +368,7 @@ test("leaves a ts fence in a lesson under apps/ayokoding-www/content byte-for-by
   }
 });
 
-test("still formats a ts fence in Markdown outside apps/ayokoding-www/content", () => {
+test("still formats a ts fence in Markdown outside apps/ayokoding-web/content", () => {
   const root = lessonWorkspace();
   try {
     mkdirSync(join(root, "docs"), { recursive: true });
@@ -378,6 +378,115 @@ test("still formats a ts fence in Markdown outside apps/ayokoding-www/content", 
 
     assert.notEqual(readFileSync(join(root, "docs", "notes.md"), "utf8"), lessonMarkdownWithTsFence);
     assert.match(readFileSync(join(root, "docs", "notes.md"), "utf8"), /const greeting = "hello";/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Two legacy lessons carry trailing spaces inside their fences, which prettier would strip, and the corpus
+// move must keep their bytes. Each is exempt by its exact path, so the same text at any other path under
+// the content tree is still formatted, including a sibling in the same directory.
+const legacyByExample = join(
+  "apps",
+  "ayokoding-web",
+  "content",
+  "en",
+  "learn",
+  "legacy",
+  "software-engineering",
+  "platforms",
+  "web",
+  "tools",
+  "ai-powered-apps",
+  "by-example",
+);
+const legacyFenceWithTrailingSpaces = [
+  "# Lesson",
+  "",
+  "```ts",
+  'const greeting = "hello";   ',
+  "console.log(greeting);",
+  "```",
+  "",
+].join("\n");
+const legacyFenceFormatted = [
+  "# Lesson",
+  "",
+  "```ts",
+  'const greeting = "hello";',
+  "console.log(greeting);",
+  "```",
+  "",
+].join("\n");
+
+for (const name of ["advanced.md", "intermediate.md"]) {
+  test(`leaves the trailing spaces in the fence of legacy lesson ${name} byte-for-byte untouched`, () => {
+    const root = lessonWorkspace();
+    const lesson = join(legacyByExample, name);
+    try {
+      mkdirSync(join(root, legacyByExample), { recursive: true });
+      writeFileSync(join(root, lesson), legacyFenceWithTrailingSpaces);
+
+      execFileSync(formatStaged, [lesson], { cwd: root, stdio: "pipe", env: javaEnvironment });
+
+      assert.equal(readFileSync(join(root, lesson), "utf8"), legacyFenceWithTrailingSpaces);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
+test("still formats the trailing spaces in a fence of a Markdown file beside the legacy lessons", () => {
+  const root = lessonWorkspace();
+  const sibling = join(legacyByExample, "beginner.md");
+  try {
+    mkdirSync(join(root, legacyByExample), { recursive: true });
+    writeFileSync(join(root, sibling), legacyFenceWithTrailingSpaces);
+
+    execFileSync(formatStaged, [sibling], { cwd: root, stdio: "pipe", env: javaEnvironment });
+
+    assert.equal(readFileSync(join(root, sibling), "utf8"), legacyFenceFormatted);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Course example sources are the programs the lessons mirror byte for byte, so the corpus keeps every
+// non-Markdown file under the content tree as authored: no formatter may ever touch one of them.
+const unformattedShell = "if true;then echo hi;fi\n";
+const formattedShell = "if true; then echo hi; fi\n";
+const unformattedTs = 'const greeting="hello";\n';
+const formattedTs = 'const greeting = "hello";\n';
+const courseFileCases = [
+  { name: "Greeter.java", unformatted: unformattedJava, formatted: formattedJava },
+  { name: "run.sh", unformatted: unformattedShell, formatted: formattedShell },
+  { name: "data.json", unformatted: unformattedJson, formatted: formattedJson },
+  { name: "query.sql", unformatted: unformattedSql, formatted: formattedSql },
+  { name: "greeter.ts", unformatted: unformattedTs, formatted: formattedTs },
+];
+
+test("leaves every non-Markdown file under apps/ayokoding-web/content byte-for-byte untouched", () => {
+  const { root, project } = javaWorkspace();
+  const course = join("apps", "ayokoding-web", "content", "en", "learn", "courses", "green-python", "learning", "code");
+  try {
+    mkdirSync(join(root, course), { recursive: true });
+    const selected = [];
+    for (const { name, unformatted } of courseFileCases) {
+      writeFileSync(join(root, course, name), unformatted);
+      writeFileSync(join(project, name), unformatted);
+      selected.push(join(course, name), join("apps", "project", name));
+    }
+
+    execFileSync(formatStaged, selected, { cwd: root, stdio: "pipe", env: javaEnvironment });
+
+    for (const { name, unformatted, formatted } of courseFileCases) {
+      assert.equal(readFileSync(join(root, course, name), "utf8"), unformatted, `course ${name} was reformatted`);
+      assert.equal(
+        readFileSync(join(project, name), "utf8"),
+        formatted,
+        `${name} outside the course was not formatted`,
+      );
+    }
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

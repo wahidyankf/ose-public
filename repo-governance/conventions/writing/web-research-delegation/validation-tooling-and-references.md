@@ -37,7 +37,7 @@ To validate an agent complies with this convention:
 - `docs-checker`, `docs-tutorial-checker`, `content-checker`, `plan-checker` — validation agents that delegate to `web-researcher` above the threshold
 - `docs-maker`, `docs-tutorial-maker`, `plan-maker` — authoring agents that commission research before writing
 - `docs-fixer`, `content-fixer` — fixer agents invoking Exception 2 (same-context re-validation)
-- `docs-link-checker`, `apps-ayokoding-www-link-checker`, `apps-ayokoding-www-link-fixer` — link-reachability agents invoking Exception 3
+- `docs-link-checker`, `apps-ayokoding-web-link-checker`, `apps-ayokoding-web-link-fixer` — link-reachability agents invoking Exception 3
 
 **Agent skills:**
 

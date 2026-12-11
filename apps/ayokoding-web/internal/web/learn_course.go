@@ -58,7 +58,7 @@ func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, start
 	return view
 }
 
-// courseFormatLabel is the course's format in the locale, or the empty string for a format the old app does not label.
+// courseFormatLabel is the course's format in the locale, or the empty string for a format the earlier TypeScript site does not label.
 func courseFormatLabel(id bool, format string) string {
 	label, ok := catalogFormats[format]
 	if !ok {

@@ -41,7 +41,7 @@ framework → production flows. Color-blind palette compliance. Appropriate for 
 
 ## 7. ayokoding-web Compliance
 
-Per `apps-ayokoding-www-developing-content`: bilingual content (id/en), content structure and
+Per `apps-ayokoding-web-developing-content`: bilingual content (id/en), content structure and
 metadata, linking conventions.
 
 ## Step-by-Step Validation Order

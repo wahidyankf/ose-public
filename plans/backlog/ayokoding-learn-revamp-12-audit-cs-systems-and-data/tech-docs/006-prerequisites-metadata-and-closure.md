@@ -176,7 +176,7 @@ the briefs while it runs.
 
 Every prerequisite edit runs these tests before the course commit, with `UNIT-NODE` on each file:
 
-| Test file (under `apps/ayokoding-www/`)                                               | What it proves                                                                                                                     |
+| Test file (under the retired Next.js app)                                             | What it proves                                                                                                                     |
 | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/unit/features/course-paths/manifests/path-model-integrity.unit.test.ts`        | Plan 02's rules R1 to R10 over the real manifests (resolve, unique, closure, no outline in core, goals, exact `assumes`, ordering) |
 | `tests/unit/features/course-paths/manifests/manifest-membership.unit.test.ts`         | Each path's course set equals the frozen set; this plan changes no membership                                                      |

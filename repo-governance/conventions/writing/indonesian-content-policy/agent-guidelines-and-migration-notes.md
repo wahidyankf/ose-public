@@ -1,6 +1,6 @@
 ---
 description: How content-creation and validation agents apply the English-first policy, and the 2026-02-07 removal of mirror-translated tutorials that established this policy.
-when_to_use: Use when an ayokoding-www content or validation agent needs its default language behaviour, or to see the history behind this policy's establishment.
+when_to_use: Use when an ayokoding-web content or validation agent needs its default language behaviour, or to see the history behind this policy's establishment.
 ---
 
 # Agent Guidelines and Migration Notes
@@ -9,7 +9,7 @@ when_to_use: Use when an ayokoding-www content or validation agent needs its def
 
 ### Content Creation Agents
 
-**apps-ayokoding-www-general-maker**, **apps-ayokoding-www-by-example-maker**, **apps-ayokoding-www-in-the-field-maker**:
+**apps-ayokoding-web-general-maker**, **apps-ayokoding-web-by-example-maker**, **apps-ayokoding-web-in-the-field-maker**:
 
 - **Default behaviour**: Create technical tutorials in English under `/en/learn/`
 - **Do NOT automatically mirror** to Indonesian (`/id/belajar/`)

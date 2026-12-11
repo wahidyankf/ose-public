@@ -1,5 +1,5 @@
 ---
-description: Validation focus and implementing agent per content type (docs/, ayokoding-www, ose-www, plans/, README files), plus links to related quality standards and development practices.
+description: Validation focus and implementing agent per content type (docs/, ayokoding-web, ose-www, plans/, README files), plus links to related quality standards and development practices.
 when_to_use: Use when determining which validation focus and agent applies to a specific content type, or looking up related quality/validation documentation.
 ---
 
@@ -19,7 +19,7 @@ when_to_use: Use when determining which validation focus and agent applies to a 
 
 **Agent:** `docs-checker`, `docs-fixer`
 
-### Educational Content (ayokoding-www)
+### Educational Content (ayokoding-web)
 
 **Validation Focus:**
 
@@ -67,7 +67,7 @@ when_to_use: Use when determining which validation focus and agent applies to a 
 **Implementation Agents:**
 
 - `docs-checker.md` - Documentation factual accuracy validator (implements this convention for `docs/`)
-- `content-checker.md` - Educational content factual validator (implements this convention for ayokoding-www)
+- `content-checker.md` - Educational content factual validator (implements this convention for ayokoding-web)
 - `plan-checker.md` - Plan accuracy validator (implements portions of this convention)
 
 **Quality Standards:**

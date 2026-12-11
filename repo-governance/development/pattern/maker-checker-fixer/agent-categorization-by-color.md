@@ -9,7 +9,7 @@ The maker-checker-fixer pattern aligns with the agent color categorization syste
 
 | Color         | Role     | Stage   | Tool Pattern                                 | Examples                                                                            |
 | ------------- | -------- | ------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 🟦 **Blue**   | Writers  | Maker   | Has `Write` (creates new files)              | apps-ayokoding-www-general-maker, apps-ayokoding-www-by-example-maker, readme-maker |
+| 🟦 **Blue**   | Writers  | Maker   | Has `Write` (creates new files)              | apps-ayokoding-web-general-maker, apps-ayokoding-web-by-example-maker, readme-maker |
 | 🟩 **Green**  | Checkers | Checker | Has `Write`, `Bash` (no `Edit`)              | content-checker, tutorial-by-example-checker, readme-checker                        |
 | 🟨 **Yellow** | Fixers   | Fixer   | Has `Edit` + `Write` (for report generation) | repo-workflow-fixer                                                                 |
 

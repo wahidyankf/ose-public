@@ -11,22 +11,22 @@ when_to_use: Use when looking up related conventions, the agents implementing th
 - [Content Quality Principles](../quality.md) — universal markdown quality standards (active voice, heading nesting, accessibility) that apply to all content including FP-variant by-example pages.
 - [Why It Matters Content Convention](../why-it-matters-content.md) — prohibits fabricated scenarios and unsourced claims in `**Why It Matters**:` sections; applies to both tabs in FP-variant examples.
 - [Programming Language Content Standard](../../tutorials/programming-language-content.md) — Full Set Tutorial Package architecture; FP-variant by-example is Component 3 (code-first priority track).
-- [Programming Language Documentation Separation](../../structure/programming-language-docs-separation.md) — scope boundary between ayokoding-www tutorial content and docs/explanation/ language reference material.
+- [Programming Language Documentation Separation](../../structure/programming-language-docs-separation.md) — scope boundary between ayokoding-web tutorial content and docs/explanation/ language reference material.
 
 **Agents:**
 
-- [`apps-ayokoding-www-by-example-maker`](../../../../agents/apps-ayokoding-www-by-example-maker.md) — creates FP-variant by-example content following this convention
+- [`apps-ayokoding-web-by-example-maker`](../../../../agents/apps-ayokoding-web-by-example-maker.md) — creates FP-variant by-example content following this convention
 - [`tutorial-by-example-checker`](../../../../agents/tutorial-by-example-checker.md) — validates compliance
 - [`tutorial-by-example-fixer`](../../../../agents/tutorial-by-example-fixer.md) — fixes violations
 
 **In-FP-by-example overview pages:**
 
-- [Architecture by-example: FP overview](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/patterns-and-principles/in-fp-by-example/overview.md)
-- [DDD: FP by-example overview](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-fp-by-example/overview.md)
-- [Hexagonal Architecture: FP by-example overview](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)
-- [FSM: FP by-example overview](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/in-fp-by-example/overview.md)
+- [Architecture by-example: FP overview](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/patterns-and-principles/in-fp-by-example/overview.md)
+- [DDD: FP by-example overview](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/in-fp-by-example/overview.md)
+- [Hexagonal Architecture: FP by-example overview](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)
+- [FSM: FP by-example overview](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/in-fp-by-example/overview.md)
 
 **Repository Architecture:**
 
-- [Repository Governance Architecture](../../../repository-governance-architecture.md) — six-layer hierarchy. This convention is Layer 2 (Conventions), governing Layer 4 agents (`apps-ayokoding-www-by-example-*`) consumed at runtime by Layer 5 workflows (ayokoding-web by-example quality gate).
+- [Repository Governance Architecture](../../../repository-governance-architecture.md) — six-layer hierarchy. This convention is Layer 2 (Conventions), governing Layer 4 agents (`apps-ayokoding-web-by-example-*`) consumed at runtime by Layer 5 workflows (ayokoding-web by-example quality gate).
 - [Diátaxis Framework](../../structure/diataxis-framework.md) — FP-variant by-example tutorials are the Tutorial quadrant of Diátaxis (learning-oriented, hands-on, step-by-step).

@@ -74,8 +74,8 @@ func realSharedFiles() []string {
 	_, file, _, _ := runtime.Caller(0)
 	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
 	roots := []string{
-		filepath.Join(appRoot, "..", "ayokoding-www", "content"),
-		filepath.Join(appRoot, "..", "ayokoding-www", "src", "features", "course-paths", "manifests"),
+		filepath.Join(appRoot, "content"),
+		filepath.Join(appRoot, "manifests"),
 	}
 	var files []string
 	for _, root := range roots {

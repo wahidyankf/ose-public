@@ -6,9 +6,9 @@ here; a record cites them where they bind.
 
 ## D1 — The Filler Guard Is a TypeScript Unit Test
 
-- **Selected:** the guard is a pure TypeScript module plus a file scanner in `apps/ayokoding-www/src/features/content/`,
-  bound by Gherkin and run in `ayokoding-www:test:quick`. Details in [003](./003-filler-guard.md).
-- **Alternatives:** (a) an `ayokoding-cli` subcommand in Go (`ayokoding-cli examples filler` or a sibling); (b) an
+- **Selected:** the guard is a pure TypeScript module plus a file scanner in `apps/ayokoding-web/src/features/content/`,
+  bound by Gherkin and run in `ayokoding-web:test:quick`. Details in [003](./003-filler-guard.md).
+- **Alternatives:** (a) a subcommand of the retired example-harness CLI in Go; (b) an
   ad-hoc script or the prototype used for calibration.
 - **Prior art:** plan 03's `course-corpus-check` and plan 06's completion test are app-side tests; the CLI
   holds the harness, which runs containers and reads `run.yaml`. Series decision 37 says checks run in tested

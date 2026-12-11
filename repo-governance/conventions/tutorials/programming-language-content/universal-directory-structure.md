@@ -1,5 +1,5 @@
 ---
-description: "The mandatory directory tree every programming language must follow on ayokoding-www."
+description: "The mandatory directory tree every programming language must follow on ayokoding-web."
 when_to_use: "Use when scaffolding or auditing a language's content folder/file layout."
 ---
 

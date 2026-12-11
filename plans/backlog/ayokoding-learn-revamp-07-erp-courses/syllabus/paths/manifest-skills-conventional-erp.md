@@ -1,6 +1,6 @@
 # Manifest — `skills/conventional-erp`
 
-**Path title**: Conventional ERP · **Arc**: `immediately-effective` · **File**: `apps/ayokoding-www/src/features/course-paths/manifests/skills/conventional-erp.json` · **Courses before and after**: 27
+**Path title**: Conventional ERP · **Arc**: `immediately-effective` · **File**: `apps/ayokoding-web/src/features/course-paths/manifests/skills/conventional-erp.json` · **Courses before and after**: 27
 
 This file holds the exact manifest body this plan writes, the page copy that goes with it, and the closure derivation that makes the `assumes` list exact. Phase 3 of the delivery applies it after every course in the path is filled. Plan 02's drafted version is the starting point; this version differs from it only by adding `just-enough-python` to `assumes` (rubric rule L1: every finished ERP example is written in Python 3.14). Apply this version unless Phase 0 finds that a merged prerequisite changed (see [Recompute rule](#recompute-rule)).
 
@@ -157,7 +157,7 @@ Every in-path prerequisite of every course appears earlier in the order, so R4 a
 
 ## Page Copy
 
-The path page `apps/ayokoding-www/content/en/learn/paths/skills/conventional-erp/_index.md` keeps its `date` and `weight` and gets the frontmatter and body below. The body states the audience, the route, and why the path starts where it does. It contains none of the words "Dangerous", "OI-2", "append", "manifest", or "from scratch", which the path-copy test forbids.
+The path page `apps/ayokoding-web/content/en/learn/paths/skills/conventional-erp/_index.md` keeps its `date` and `weight` and gets the frontmatter and body below. The body states the audience, the route, and why the path starts where it does. It contains none of the words "Dangerous", "OI-2", "append", "manifest", or "from scratch", which the path-copy test forbids.
 
 ```markdown
 ---

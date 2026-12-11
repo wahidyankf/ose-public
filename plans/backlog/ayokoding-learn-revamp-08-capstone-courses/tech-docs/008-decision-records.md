@@ -151,7 +151,7 @@ re-decided here; a record cites them where they bind.
   forbids. The ladder keeps the courses whole and puts the fix in the harness, where it belongs, with a
   regression test.
 - **Consequences:** a conditional packet in the delivery plan; a likely small change in
-  `apps/ayokoding-cli` and the CI planning step (shard count by units).
+  the retired example-harness CLI and the CI planning step (shard count by units).
 - **Revisit when:** plan 05's CI changes its shard rule or limits.
 
 ## D9 — Security Courses Teach in a Self-Owned, Offline Lab

@@ -55,7 +55,7 @@ In-the-field prioritizes:
 
 **Target range**: 20-40 production implementation guides per language or framework
 
-**Actual production counts** (ayokoding-www Java in-the-field):
+**Actual production counts** (ayokoding-web Java in-the-field):
 
 - Current: 31 guides (authentication, security, TDD, BDD, build tools, CI/CD, Docker/K8s, SQL, NoSQL, messaging, caching, performance, logging, DDD, DI, web services, API integration, configuration, concurrency, reactive, resilience patterns, cloud-native patterns, design principles, best practices, anti-patterns, finite state machines, functional programming, type safety, CLI apps, linting/formatting)
 

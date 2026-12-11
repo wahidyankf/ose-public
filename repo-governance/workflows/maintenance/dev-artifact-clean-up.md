@@ -58,7 +58,7 @@ the only copies, and nothing there is removable except regenerable build output.
 
 ## Why the Containers Come Down First
 
-The dev stacks build from the worktree — `infra/dev/ayokoding-www`, `infra/dev/organiclever-www`,
+The dev stacks build from the worktree — `infra/dev/ayokoding-web`, `infra/dev/organiclever-www`,
 and `infra/dev/ose-www`. A stack left running holds references into the directory the next step removes, which
 is exactly the idleness condition the pre-removal checks test for. The other order leaves a
 container running from a path that no longer exists.

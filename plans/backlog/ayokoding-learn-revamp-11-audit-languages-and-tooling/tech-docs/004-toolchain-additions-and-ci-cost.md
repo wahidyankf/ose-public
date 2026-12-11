@@ -119,10 +119,10 @@ harness builds an environment image from the lockfile (plan 05's `dependencies.l
 ## Why an Addition Is Expensive
 
 Plan 05's procedure to add a toolchain is three steps: a catalog entry with a derived Dockerfile and
-SHA256-checked downloads, a fixture unit with a smoke-table row, and `ayokoding-cli toolchains build <id>`.
+SHA256-checked downloads, a fixture unit with a smoke-table row, and the author's own build of the toolchain, recorded in the progress log.
 The code is small. The cost is in CI:
 
-- **Any change under `apps/ayokoding-cli/toolchains/` puts the PR's examples check in FULL mode.** The check
+- **Any change to a toolchain of the retired example-harness CLI would have put the PR's examples check in FULL mode.** The check
   then runs every opted-in course in the repository, not the changed ones.
 - **FULL mode in a pull request still runs as `selection: since`.** The `examples-plan` job emits four
   shards for it and the reusable workflow gives `since` a 60-minute timeout. Only the monthly run uses the
@@ -156,7 +156,7 @@ ledger records it.
 
 ## The CI Budget
 
-**What the check does today.** Plan 05's `examples-plan` job runs `ayokoding-cli examples affected` and emits
+**What the check did.** Plan 05's `examples-plan` job ran the retired example-harness CLI's affected-course selection and emitted
 the shard list: `[1]` when at most 8 courses are selected, otherwise `[1,2,3,4]`. The reusable workflow
 runs each shard with `--shard K/N`, which splits the selected courses by sorted slug (shard 2 of 2 of five
 courses gets the second and fourth). `since` has `timeout-minutes: 60`. Plan 08 changes the rule to count

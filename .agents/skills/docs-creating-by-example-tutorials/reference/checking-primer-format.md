@@ -48,7 +48,7 @@ capstone as scope creep — it belongs in a By Example tutorial instead.
 
 ## 8. ayokoding-web Compliance
 
-Per `apps-ayokoding-www-developing-content`: bilingual content (id/en), content structure and
+Per `apps-ayokoding-web-developing-content`: bilingual content (id/en), content structure and
 metadata, linking conventions.
 
 ## 9. Diagram Count

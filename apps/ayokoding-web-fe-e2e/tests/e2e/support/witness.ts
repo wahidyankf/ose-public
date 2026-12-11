@@ -1,13 +1,13 @@
-// Real-corpus witnesses for the browser boundary. Each finder reads the content of apps/ayokoding-www by a rule, so
+// Real-corpus witnesses for the browser boundary. Each finder reads the content of apps/ayokoding-web by a rule, so
 // no step copies a course, lesson, or path title from the fixture. The finders sort their candidates, so a Given and
 // its When always resolve the same page.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
-const wwwRoot = path.resolve(__dirname, "../../../../ayokoding-www");
-const contentRoot = path.join(wwwRoot, "content");
+const appRoot = path.resolve(__dirname, "../../../../ayokoding-web");
+const contentRoot = path.join(appRoot, "content");
 const coursesRoot = path.join(contentRoot, "en/learn/courses");
-const manifestRoot = path.join(wwwRoot, "src/features/course-paths/manifests");
+const manifestRoot = path.join(appRoot, "manifests");
 
 export type CourseIndex = {
   slug: string;

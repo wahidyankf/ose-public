@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/data/analytics` (5 files, 33,893 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/data/analytics` (5 files, 33,893 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches exploring, cleaning, aggregating, and visualizing tabular data as a standalone analytical skill. It excludes building a rerunning pipeline, already in `data-engineering`.

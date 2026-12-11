@@ -26,13 +26,13 @@ For a gate family the read-only `<family>-checker` writes a frozen ledger and th
 
 Create and link-check ayokoding-web content; the content and tutorial gates judge it.
 
-- [apps-ayokoding-www-annotated-concept-maker](apps-ayokoding-www-annotated-concept-maker.md) — writes Annotated-concept tutorials
-- [apps-ayokoding-www-by-example-maker](apps-ayokoding-www-by-example-maker.md) — writes By Example tutorials
-- [apps-ayokoding-www-general-maker](apps-ayokoding-www-general-maker.md) — writes general content
-- [apps-ayokoding-www-in-the-field-maker](apps-ayokoding-www-in-the-field-maker.md) — writes In-the-Field guides
-- [apps-ayokoding-www-link-checker](apps-ayokoding-www-link-checker.md) — audits content links
-- [apps-ayokoding-www-link-fixer](apps-ayokoding-www-link-fixer.md) — repairs link findings
-- [apps-ayokoding-www-primer-maker](apps-ayokoding-www-primer-maker.md) — writes Primer tutorials
+- [apps-ayokoding-web-annotated-concept-maker](apps-ayokoding-web-annotated-concept-maker.md) — writes Annotated-concept tutorials
+- [apps-ayokoding-web-by-example-maker](apps-ayokoding-web-by-example-maker.md) — writes By Example tutorials
+- [apps-ayokoding-web-general-maker](apps-ayokoding-web-general-maker.md) — writes general content
+- [apps-ayokoding-web-in-the-field-maker](apps-ayokoding-web-in-the-field-maker.md) — writes In-the-Field guides
+- [apps-ayokoding-web-link-checker](apps-ayokoding-web-link-checker.md) — audits content links
+- [apps-ayokoding-web-link-fixer](apps-ayokoding-web-link-fixer.md) — repairs link findings
+- [apps-ayokoding-web-primer-maker](apps-ayokoding-web-primer-maker.md) — writes Primer tutorials
 
 ## OSE-Web Content
 

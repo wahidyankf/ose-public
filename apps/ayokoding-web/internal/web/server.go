@@ -290,7 +290,7 @@ func markLabel(locale string, mark bool) string {
 const siteName = "AyoKoding"
 
 // documentTitle builds the <title> text: the page's own title followed by the site name, or the bare site name for the
-// home page, as the old app's root layout sets it.
+// home page, as the earlier TypeScript site's root layout sets it.
 func documentTitle(title string) string {
 	if title == "" || title == siteName {
 		return siteName
@@ -491,7 +491,7 @@ type pageLink struct {
 
 // neighbors resolves the previous and next controls. A course lesson takes them from the course's lesson sequence,
 // which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
-// neighbours among the non-section pages of its own level, as the old app's computePrevNext does, and a section has none.
+// neighbours among the non-section pages of its own level, as the earlier TypeScript site's computePrevNext does, and a section has none.
 func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
 	if !isCourseLesson(page) {
 		return s.levelNeighbors(locale, page)
@@ -631,7 +631,7 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 	}
 	pathID := request.URL.Query().Get("path")
 	pathActive := pathID != "" && s.deps.Paths.PathContains(pathID, courseID)
-	// The landing counts the lesson sequence the old app uses, from the start page the Start course link opens.
+	// The landing counts the lesson sequence the earlier TypeScript site uses, from the start page the Start course link opens.
 	lessons := s.lessonSequence(locale, courseID)
 	countPattern := "{done} of {total} pages done"
 	if locale == "id" {
@@ -931,7 +931,7 @@ func (s *Server) notFound(writer http.ResponseWriter, request *http.Request, loc
 	})
 }
 
-// serverUnavailableHTML is the generic failure page. It copies the old app's error boundary copy and its Try again
+// serverUnavailableHTML is the generic failure page. It copies the earlier TypeScript site's error boundary copy and its Try again
 // control, which reloads the same URL (P6P-04, D28). It names no source path, listener, environment value, or
 // browser state.
 const serverUnavailableHTML = `<!doctype html>` +

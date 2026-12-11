@@ -64,7 +64,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class M** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 9,480 (the larger of the word gap and the drilling shortfall), new unit folders 0.
 - **Estimated effort** (size, not time): class M; agent packets: one packet per defect group plus one authoring packet for the word gap.
-- **Wave 5**, slot 3. Makers and fixers for this course: `apps-ayokoding-www-annotated-concept-maker` for authoring gaps and `tutorial-annotated-concept-fixer` for gate findings; no `swe-developer` packet is needed because the course has no code.
+- **Wave 5**, slot 3. Makers and fixers for this course: `apps-ayokoding-web-annotated-concept-maker` for authoring gaps and `tutorial-annotated-concept-fixer` for gate findings; no `swe-developer` packet is needed because the course has no code.
 - **Dependents in this plan**: `capstone-interview-loop` (each is audited in a later wave, so this course is final first).
 
 ## Prerequisite re-check
@@ -82,12 +82,12 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - [ ] CP-3 `tutorial-annotated-concept-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-VALIDATE` for the slug reports the course as not applicable (no code folder with files, no non-prose fence); `EX-COVERAGE` lists it under not applicable.
-- [ ] CP-6 The registry row for `system-design-interview` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit system-design-interview course` with explicit paths only: the course folder with its `_index.md`, the registry row. Change `format` to `annotated-concept-no-code` in the course index and the registry row in this same commit.
-- [ ] CP-7 Capstone relies-on: `rtk git grep -n "system-design-interview" -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
+- [ ] CP-6 The registry row for `system-design-interview` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit system-design-interview course` with explicit paths only: the course folder with its `_index.md`, the registry row. Change `format` to `annotated-concept-no-code` in the course index and the registry row in this same commit.
+- [ ] CP-7 Capstone relies-on: `rtk git grep -n "system-design-interview" -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md'` shows no capstone row for this course today; if the search finds one at execution time, handle it as in the other courses and note it in the ledger.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/system-design-interview/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/system-design-interview/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

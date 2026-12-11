@@ -85,10 +85,10 @@ Feature: Shared tool dataset validation
     When each country's effective-rate band is read
     Then the mid band is at least the low band and the high band is at least the mid band
 
-  # Exemption(e2e): the library and the site's decode cross no process or network boundary; the JSON is read in-process from checked-in files; alternative-proof: ayokoding-www:test:unit / carries the same models in the same order
+  # Exemption(e2e): the library and the site's build cross no process or network boundary; the copy list is read in-process from checked-in files; alternative-proof: ayokoding-data:test:unit / The site embeds exactly the dataset files the library publishes
   @e2e-exempt
   # Behaviour: ADA-015
-  Scenario: The site decodes the same dataset values the library publishes
+  Scenario: The site embeds exactly the dataset files the library publishes
     Given the neutral dataset files the library publishes
-    When the site reads its benchmark and cost-of-living data from those files
-    Then the models, countries, cities, and rates it shows equal the library's values
+    When the site's build copies its shared datasets
+    Then the site embeds data/ai-benchmark.json, data/cost-of-living.json, and data/fx.json and no other dataset file

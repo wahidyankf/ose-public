@@ -9,7 +9,7 @@ clear group headers.
 
 ## 6. ayokoding-web Compliance
 
-Per `apps-ayokoding-www-developing-content`: bilingual content (id/en), content structure and
+Per `apps-ayokoding-web-developing-content`: bilingual content (id/en), content structure and
 metadata, linking conventions.
 
 ## 7. Diagram Count

@@ -211,11 +211,10 @@ func IsSupportedLocale(locale string) bool {
 const repoMarker = "repo-config.yml"
 
 // contentCandidates and manifestsCandidates list the default roots relative to
-// the repository root. The first existing candidate wins, so a move of the
-// content into apps/ayokoding-web needs no code change.
+// the repository root. The first existing candidate wins.
 var (
-	contentCandidates   = []string{"apps/ayokoding-web/content", "apps/ayokoding-www/content"}
-	manifestsCandidates = []string{"apps/ayokoding-web/manifests", "apps/ayokoding-www/src/features/course-paths/manifests"}
+	contentCandidates   = []string{"apps/ayokoding-web/content"}
+	manifestsCandidates = []string{"apps/ayokoding-web/manifests"}
 )
 
 // Corpus names the two source roots a default start reads.

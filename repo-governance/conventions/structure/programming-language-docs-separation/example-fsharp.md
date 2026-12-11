@@ -1,11 +1,11 @@
 ---
-description: A worked example contrasting an ayokoding-www Option-for-null-safety lesson with the corresponding docs/explanation/ OSE Platform mandatory-Option-usage rule
+description: A worked example contrasting an ayokoding-web Option-for-null-safety lesson with the corresponding docs/explanation/ OSE Platform mandatory-Option-usage rule
 when_to_use: Read this when you need a concrete F#-based illustration of how educational and repository-specific content should be split.
 ---
 
 # Example 3: F# - Correct Separation
 
-**ayokoding-www** (an F# By Example intermediate lesson):
+**ayokoding-web** (an F# By Example intermediate lesson):
 
 ````markdown
 # F# By Example - Intermediate
@@ -41,7 +41,7 @@ Key takeaway: use `Option<'T>` to represent absence explicitly, never return nul
 ```markdown
 # F# Type Safety - OSE Platform Standards
 
-**Prerequisite**: Complete the ayokoding-www F# By Example tutorial.
+**Prerequisite**: Complete the ayokoding-web F# By Example tutorial.
 
 ## Mandatory Option Usage
 
@@ -83,8 +83,8 @@ let findById (id: Guid) : ZakatPayment option =
 
 **Why this works**:
 
-- **Separation**: ayokoding-www teaches the `Option<'T>` API (generic), docs/explanation/ mandates OSE Platform usage
-- **Prerequisite**: docs/explanation/ explicitly links to ayokoding-www
-- **No duplication**: generic `Option` usage in ayokoding-www, mandatory patterns in docs/explanation/
-- **Clear scope**: ayokoding-www = F# `Option` education, docs/explanation/ = OSE Platform enforcement
+- **Separation**: ayokoding-web teaches the `Option<'T>` API (generic), docs/explanation/ mandates OSE Platform usage
+- **Prerequisite**: docs/explanation/ explicitly links to ayokoding-web
+- **No duplication**: generic `Option` usage in ayokoding-web, mandatory patterns in docs/explanation/
+- **Clear scope**: ayokoding-web = F# `Option` education, docs/explanation/ = OSE Platform enforcement
 ```

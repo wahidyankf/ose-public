@@ -1,6 +1,6 @@
 ---
 description: Five natural-fit cases for a branch — code review, spikes, external contributors, compliance, environment branches.
-when_to_use: Use when deciding whether a situation warrants a branch, or why prod-ayokoding-www is TBD-compliant.
+when_to_use: Use when deciding whether a situation warrants a branch.
 ---
 
 # When Branches Are Appropriate
@@ -57,26 +57,5 @@ Environment branches serve deployment purposes, not feature isolation:
 - PASS: **Environment-specific configuration**: Different settings per environment
 
 **Key distinction**: Environment branches reflect deployment state, not development work.
-
-**Example in this repository: `prod-ayokoding-www`**
-
-The `apps/ayokoding-www/` project uses a production deployment branch:
-
-- **Branch**: `prod-ayokoding-www`
-- **Purpose**: Triggers automatic deployment to ayokoding.com via Vercel
-- **Location**: Deploys `apps/ayokoding-www/` (Next.js 16 application)
-- **Workflow** (automated):
-  1. All development happens in `main`
-  2. The `ayokoding-www-test-local-deploy-prod.yml` GitHub Actions workflow runs at 6 AM and 6 PM WIB, detects changes in `apps/ayokoding-www/`, builds, then force-pushes `main` to `prod-ayokoding-www`
-  3. Push to `prod-ayokoding-www` triggers production deployment via Vercel
-- **Important**: Never commit directly to `prod-ayokoding-www` outside the CI automation
-
-**Why this is TBD-compliant**:
-
-- Development still happens on `main` (trunk)
-- No feature isolation in branches
-- `prod-ayokoding-www` is a deployment trigger, not a development workspace
-- Changes flow from `main` to `prod-ayokoding-www`, never the reverse
-- Consistent with TBD principles: environment branches are for release management, not feature development
 
 **Reference**: [TrunkBasedDevelopment.com - Branch for Release](https://trunkbaseddevelopment.com/branch-for-release/) explicitly describes release branches as acceptable in TBD.

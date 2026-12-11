@@ -32,21 +32,21 @@
 
 ## Functional Requirements
 
-| Id   | Requirement                                                                                                                                                                                                                                         | Story    |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| FR1  | Each of the 32 courses meets the floors of its mode in [tech-docs/002](./tech-docs/002-definition-of-done-and-targets.md#targets-by-mode): words, example count and numbering, diagrams, "Why It Matters" length, and annotation density.           | US1      |
-| FR2  | Every example, kata, and capstone with code is a harness unit with a deterministic `run.yaml`; its lesson shows the unit's code and its recorded output from the files.                                                                             | US2      |
-| FR3  | Every course has a drilling page of at least 5,000 words with the five exact sections, and the kata units of its mode (at least 8 for By Example and Primer, at least 5 for Annotated Concept and the capstone; five design exercises for no-code). | US3      |
-| FR4  | Every example that models a tool, validates configuration without applying it, or shows an illustration says so in one plain sentence beside its fence (rule TC1), and the illustration count stays within the course's budget.                     | US4, US5 |
-| FR5  | `static` units use only reasons plan 05 allows; `opentofu` units use `cloud`, `kubeconform` units use `cluster`, and `swift-parse` uses `ios`.                                                                                                      | US5      |
-| FR6  | Anchored lesson fences equal their files; every `Output` block is anchored to an expected file; `examples sync` exits 0 for each course.                                                                                                            | US2      |
-| FR7  | `ayokoding-cli examples check --course <slug>` exits 0 for every course with code, and `examples coverage` reports `covered: true` for 31 courses and "not applicable" for the no-code course.                                                      | US2      |
-| FR8  | Each course passes its mode quality gate and the Content Quality Gate (`PASS` or `PASS_WITH_FINDINGS`, no open `needs-decision` row) within 2 cycles each, or is recorded BLOCKED and reported.                                                     | US1, US9 |
-| FR9  | The five courses tagged `plan-11` leave `FILLER_BASELINE` in the same commit that fixes them, the cap falls by five, and the filler guard passes for all 32 courses.                                                                                | US7      |
-| FR10 | A new content-shape test with a registry of audited courses enforces FR1, FR3, and the code-unit rule of FR2 for every registered course, and the registry holds all 32 courses at the end.                                                         | US6      |
-| FR11 | Every course's `estimatedHours` equals the drift test's value after its last edit; `prerequisites` follow plan 02's rubric; the integrity tests stay green; the AI Engineer core is unchanged unless the user chose otherwise.                      | US8      |
-| FR12 | The CI examples check passes on every checkpoint push and on the final head within the timeout that applies, using only the ladder rungs of [tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder).                | US9      |
-| FR13 | Each finished course is one commit, `fix(ayokoding-www): audit <slug> course`, and the execution summary lists every course with its status, cycles, verdicts, and harness result.                                                                  | US9      |
+| Id   | Requirement                                                                                                                                                                                                                                                   | Story    |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| FR1  | Each of the 32 courses meets the floors of its mode in [tech-docs/002](./tech-docs/002-definition-of-done-and-targets.md#targets-by-mode): words, example count and numbering, diagrams, "Why It Matters" length, and annotation density.                     | US1      |
+| FR2  | Every example, kata, and capstone with code is a harness unit with a deterministic `run.yaml`; its lesson shows the unit's code and its recorded output from the files.                                                                                       | US2      |
+| FR3  | Every course has a drilling page of at least 5,000 words with the five exact sections, and the kata units of its mode (at least 8 for By Example and Primer, at least 5 for Annotated Concept and the capstone; five design exercises for no-code).           | US3      |
+| FR4  | Every example that models a tool, validates configuration without applying it, or shows an illustration says so in one plain sentence beside its fence (rule TC1), and the illustration count stays within the course's budget.                               | US4, US5 |
+| FR5  | `static` units use only reasons plan 05 allows; `opentofu` units use `cloud`, `kubeconform` units use `cluster`, and `swift-parse` uses `ios`.                                                                                                                | US5      |
+| FR6  | Anchored lesson fences equal their files; every `Output` block is anchored to an expected file; `examples sync` exits 0 for each course.                                                                                                                      | US2      |
+| FR7  | for every course with code, the author runs each code unit's documented command from its folder, compares the output with the lesson's Output block, and records the command and exit code; 31 courses are recorded and the no-code course is not applicable. | US2      |
+| FR8  | Each course passes its mode quality gate and the Content Quality Gate (`PASS` or `PASS_WITH_FINDINGS`, no open `needs-decision` row) within 2 cycles each, or is recorded BLOCKED and reported.                                                               | US1, US9 |
+| FR9  | The five courses tagged `plan-11` are fixed in their own commits, and the author checks by hand that all 32 courses fire no filler rule.                                                                                                                      | US7      |
+| FR10 | The author checks FR1, FR3, and the code-unit rule of FR2 for each of the 32 audited courses by hand; no Go test covers these rules, so the check is manual.                                                                                                  | US6      |
+| FR11 | Every course's `estimatedHours` equals the drift test's value after its last edit; `prerequisites` follow plan 02's rubric; the integrity tests stay green; the AI Engineer core is unchanged unless the user chose otherwise.                                | US8      |
+| FR12 | The CI examples check passes on every checkpoint push and on the final head within the timeout that applies, using only the ladder rungs of [tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder).                          | US9      |
+| FR13 | Each finished course is one commit, `fix(ayokoding-web): audit <slug> course`, and the execution summary lists every course with its status, cycles, verdicts, and harness result.                                                                            | US9      |
 
 ## Non-Functional Requirements
 
@@ -78,8 +78,8 @@ Feature: Audited courses stay complete
   I want every audited course to be a finished course
   So that no step of my path is thin or untested
 
-  # Exemption(integration): the scenarios read committed course files only and have no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
+  # Exemption(integration): the scenarios read committed course files only and have no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
   @integration-exempt @e2e-exempt
   Scenario: No audited course is an outline and each declares its mode
     Given the audited-course registry
@@ -164,7 +164,7 @@ decides in writing to ship the PR without a BLOCKED course.
 These scenarios are written and bound only if Phase 1 finds that the response ladder's rung 2b or 2c is needed
 ([tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder)). They go into plan 05's
 CLI selection feature as merged (Phase 1 finds its name and the step file), with the exemptions that feature
-already uses, and are bound by Go tests in `apps/ayokoding-cli` or workflow-plan tests, written first (RED).
+already uses, and are bound by workflow-plan tests, written first (RED); the retired example-harness CLI's Go tests are not carried over, so the author checks those bindings by hand.
 
 ```gherkin
   Scenario Outline: The shard count follows the number of selected units
@@ -199,7 +199,7 @@ page, route, style, or copy outside the 32 courses' own pages, which render thro
 pipeline. Plans 01 and 04 own navigation, display, and the learning experience.
 
 The rendered pages are still checked: [Phase 9](./delivery.md#phase-9-manual-verification) opens one course per
-family on the dev server (port 3101) at 375 and 1280 px, checks the catalog, the wire data, and the Indonesian
+family on the local dev server at 375 and 1280 px, checks the catalog, the wire data, and the Indonesian
 pages, and runs the UI Web Quality Gate on three rendered course pages. The tester triad is not run, because
 no interactive surface changes.
 

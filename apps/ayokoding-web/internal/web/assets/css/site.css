@@ -1,13 +1,13 @@
 /*
- * AyoKoding shell stylesheet. Plain CSS, served as-is. Every value is copied by name from the old app (the source of
+ * AyoKoding shell stylesheet. Plain CSS, served as-is. Every value is copied by name from the earlier TypeScript site (the source of
  * each value is named beside it):
- * - colour tokens (--ayk-*): libs/web-ui-token/src/ayokoding.css and apps/ayokoding-www/src/app/globals.css
+ * - colour tokens (--ayk-*): libs/web-ui-token/src/ayokoding.css and the earlier TypeScript site's globals.css
  *   (the @theme and .dark blocks), mapped to their old names as listed below.
  * - type, spacing, and the article body: Tailwind v4 defaults (node_modules/tailwindcss/theme.css and preflight.css)
  *   and the @tailwindcss/typography DEFAULT and base modifiers and the prose-neutral palette
  *   (node_modules/@tailwindcss/typography/src/styles.js), with the prose modifiers of
- *   apps/ayokoding-www/src/features/content/shell/markdown-renderer.tsx.
- * - header, footer, and mobile sheet: apps/ayokoding-www/src/features/app-shell/shell/{header,footer}.tsx and the
+ *   the earlier TypeScript site's markdown renderer.
+ * - header, footer, and mobile sheet: the earlier TypeScript site's shell header and footer, and the
  *   sheet primitive in libs/web-ui/src/primitives/sheet/sheet.tsx.
  */
 
@@ -864,7 +864,7 @@ form[data-search-page-form] > button[type="submit"]:hover {
   background: var(--ayk-accent);
 }
 
-/* The region's Clear control is the old app's small underlined text button with no box (text-xs, muted, underlined). As an
+/* The region's Clear control is the earlier TypeScript site's small underlined text button with no box (text-xs, muted, underlined). As an
    outline button it was wider than the old text, and at tablet width the City field wrapped onto a second row (AYB-102). */
 [data-clear-region] {
   padding: 0;
@@ -1370,7 +1370,7 @@ article.article-body strong {
 
 /* The prose link rule (primary, underlined) belongs to authored links. The chrome inside the article element (the
    breadcrumb trail, the course title of the progress card, and the lesson and page navigation) keeps its own style, as
-   the old app's chrome links do, so those containers are excluded. */
+   the earlier TypeScript site's chrome links do, so those containers are excluded. */
 article.article-body a:not(nav[data-breadcrumbs] a, .lesson-context a, .lesson-nav a, .page-nav a) {
   color: var(--ayk-primary);
   text-decoration: underline;
@@ -1680,7 +1680,7 @@ article.article-body .mermaid pre {
   color: inherit;
 }
 
-/* An authored YouTube embed keeps a 16:9 frame, as the old site's aspect-video wrapper does. */
+/* An authored YouTube embed keeps a 16:9 frame, as the previous site's aspect-video wrapper does. */
 article.article-body [data-youtube-embed] {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1795,7 +1795,7 @@ p[data-search-invalid] {
   background: var(--ayk-muted);
 }
 
-/* Search dialog: the command palette as the old app draws it (CommandDialog over DialogOverlay): a full-viewport
+/* Search dialog: the command palette as the earlier TypeScript site draws it (CommandDialog over DialogOverlay): a full-viewport
    overlay at bg-black/50 and z-50, and a centred card with border, rounded-lg, shadow-lg, and max-w-lg from sm. */
 div[data-search-dialog] {
   position: fixed;
@@ -2006,7 +2006,7 @@ ul[data-search-results] li p {
 }
 
 /* Lesson chrome: the context bar above the heading, the reserved storage-notice line, the last-updated line, and the
-   action row below the body. Sizes follow the old app's learning-progress shell, so the lesson keeps its geometry. */
+   action row below the body. Sizes follow the earlier TypeScript site's learning-progress shell, so the lesson keeps its geometry. */
 article.article-body .lesson-context {
   box-sizing: border-box;
   display: flex;
@@ -2125,7 +2125,7 @@ article.article-body .lesson-nav-primary {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  /* rounded-md of the old app's theme, 12 px (--radius-md in libs/web-ui-token/src/ayokoding.css). */
+  /* rounded-md of the earlier TypeScript site's theme, 12 px (--radius-md in libs/web-ui-token/src/ayokoding.css). */
   border-radius: 0.75rem;
   padding: 0 1rem;
   font-size: 0.875rem;
@@ -2178,9 +2178,9 @@ article.article-body .lesson-nav-primary-sub {
   }
 }
 
-/* Page navigation: the previous and next pages of a plain page, the old app's PrevNext (mt-12, border-t, pt-6, a column
+/* Page navigation: the previous and next pages of a plain page, the earlier TypeScript site's PrevNext (mt-12, border-t, pt-6, a column
    of two links that becomes a row from 40rem with the links pushed apart). An empty slot keeps the row's place when one
-   neighbour is missing, as the old app's empty div does. The article's paragraph and link rules are scoped out here. */
+   neighbour is missing, as the earlier TypeScript site's empty div does. The article's paragraph and link rules are scoped out here. */
 article.article-body .page-nav {
   box-sizing: border-box;
   display: flex;
@@ -3346,7 +3346,7 @@ section.paths-category > .card-grid {
   margin: 0;
 }
 
-/* Tools index (P6-Pages): the old tools page, apps/ayokoding-www/src/app/[locale]/tools/page.tsx. Its wrapper is
+/* Tools index (P6-Pages): the earlier TypeScript tools page. Its wrapper is
  * mx-auto max-w-6xl space-y-4 px-4 py-6, its heading text-2xl font-bold tracking-tight, and each tool a link (text-primary
  * underline) with a text-sm muted description beneath it, in a space-y-2 list. */
 .tools-index {

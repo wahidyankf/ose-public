@@ -80,10 +80,6 @@ Brand tokens express each app's visual identity. Apps define these in their own 
 --accent-foreground: ...;
 ```
 
-**App-specific extensions**
-
-- `ayokoding-www`: sidebar tokens `--sidebar-background`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border`, `--sidebar-ring`
-
 ## Naming Convention
 
 The monorepo uses two token levels for Tailwind v4 integration.

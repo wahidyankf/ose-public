@@ -31,4 +31,4 @@ Part of the [Learning-Plan `syllabus/` Folder Convention](../learning-plan-sylla
   documented, runnable `grep` recipe stands in until one exists (tracked as a two-pager idea, not
   built here)
 - **`docs/`, `apps/`, or `libs/` content** — this convention governs `plans/` artifacts only; shipped
-  course content under `apps/ayokoding-www/content/` is out of scope
+  course content under `apps/ayokoding-web/content/` is out of scope

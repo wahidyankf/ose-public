@@ -13,10 +13,6 @@ its reason. Stack IDs per project live in the inventory in `repo-config.yml`.
 
 ## Projects With a README
 
-- [ayokoding-www](../../../../../apps/ayokoding-www/README.md)
-- [ayokoding-www-be-e2e](../../../../../apps/ayokoding-www-be-e2e/README.md)
-- [ayokoding-www-fe-e2e](../../../../../apps/ayokoding-www-fe-e2e/README.md)
-- [ayokoding-cli](../../../../../apps/ayokoding-cli/README.md)
 - [ayokoding-web](../../../../../apps/ayokoding-web/README.md)
 - [ayokoding-web-be-e2e](../../../../../apps/ayokoding-web-be-e2e/README.md)
 - [ayokoding-web-fe-e2e](../../../../../apps/ayokoding-web-fe-e2e/README.md)
@@ -54,5 +50,5 @@ its reason. Stack IDs per project live in the inventory in `repo-config.yml`.
 - `nx`: the root `package.json`
 - `fsharp`, `aspnet-core`, `giraffe`: each project's `.fsproj` (target framework and package references), and its
   `global.json` (SDK version) where present
-- `golang`: `apps/ayokoding-cli/go.mod` and `apps/ayokoding-web/go.mod` (`go` directive and `toolchain` line)
+- `golang`: `apps/ayokoding-web/go.mod` (`go` directive and `toolchain` line)
 - `shell`: the host Bash; no tracked file pins it

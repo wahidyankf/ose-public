@@ -86,14 +86,9 @@ Flat structure - all apps at the same level, no subdirectories.
 - `ose-web` - OSE Platform public website rewrite (Elixir Phoenix LiveView + GraphQL, port 3210)
 - `ose-web-be-e2e` - Playwright GraphQL-boundary E2E tests for ose-web
 - `ose-web-fe-e2e` - Playwright browser-boundary E2E tests for ose-web LiveView pages
-- `ayokoding-www` - AyoKoding educational platform (Next.js 16 fullstack content platform, port 3101)
-- `ayokoding-www-be-e2e` - Playwright BE E2E tests for ayokoding-www tRPC API
-- `ayokoding-www-fe-e2e` - Playwright FE E2E tests for ayokoding-www UI
 - `ayokoding-web` - AyoKoding learning website rewrite (Go standard library + htmx, port 3102; in progress)
 - `ayokoding-web-be-e2e` - Playwright HTTP-boundary E2E tests for ayokoding-web (fixture and real-corpus configs; request-only)
 - `ayokoding-web-fe-e2e` - Playwright browser-boundary E2E tests for ayokoding-web (real-corpus config, plus a fixture config for the `@fixture` scenarios; three browsers)
-- `ayokoding-cli` - AyoKoding course code-example harness (Go + Cobra CLI; validates, syncs,
-  runs, and covers course examples in pinned containers)
 - `organiclever-www` - OrganicLever marketing website (Next.js 16, port 3200)
 - `organiclever-www-fe-e2e` - Playwright FE E2E tests for organiclever-www
 

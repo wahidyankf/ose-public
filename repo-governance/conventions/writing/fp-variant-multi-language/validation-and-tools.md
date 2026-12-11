@@ -20,6 +20,6 @@ The following checks determine whether an FP-variant by-example page complies wi
 
 ## Tools and Automation
 
-- **`apps-ayokoding-www-by-example-maker`** — creates FP-variant by-example content; responsible for applying this convention when generating or updating F# + Clojure tabs.
+- **`apps-ayokoding-web-by-example-maker`** — creates FP-variant by-example content; responsible for applying this convention when generating or updating F# + Clojure tabs.
 - **`tutorial-by-example-checker`** — validates tabs format, annotation density, and cross-paradigm annotation presence.
 - **`tutorial-by-example-fixer`** — applies fixes to non-compliant pages (adds missing tabs, adds missing annotations, adjusts annotation density).

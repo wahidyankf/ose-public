@@ -47,5 +47,5 @@ diagram-count floor applies; a diagram may itself be a worked example's medium.
 
 ## 8. ayokoding-web Compliance
 
-Per `apps-ayokoding-www-developing-content`: bilingual content (id/en), content structure and
+Per `apps-ayokoding-web-developing-content`: bilingual content (id/en), content structure and
 metadata, linking conventions.

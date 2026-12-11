@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io/fs"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -46,7 +47,7 @@ func TestReadInventoryInputsNamesEachMissingFile(t *testing.T) {
 
 func TestExpandRoutesListsThePatternsOfTheRouteTree(t *testing.T) {
 	host, _, _, _ := fakeHost(nil, nil)
-	patterns, err := expandRoutes(host, "/repo", "apps/ayokoding-www/src/app")
+	patterns, err := expandRoutes(host, "/repo", "routes")
 	if err != nil {
 		t.Fatalf("expandRoutes: %v", err)
 	}
@@ -60,8 +61,18 @@ func TestExpandRoutesListsThePatternsOfTheRouteTree(t *testing.T) {
 func TestExpandRoutesReportsAnUnreadableRouteTree(t *testing.T) {
 	host, _, _, _ := fakeHost(nil, nil)
 	host.Sub = func(string) fs.FS { return failingFS{} }
-	if _, err := expandRoutes(host, "/repo", "apps/ayokoding-www/src/app"); err == nil {
+	if _, err := expandRoutes(host, "/repo", "routes"); err == nil {
 		t.Fatal("unreadable route tree returned no error")
+	}
+}
+
+func TestRunInventoryRefusesAMissingRouteTree(t *testing.T) {
+	host, _, stderr, _ := fakeHost(nil, nil)
+	if code := runInventory([]string{"--sitemap", "sitemap.xml", "--source-revision", "abc123"}, host); code != 2 {
+		t.Fatalf("exit = %d, want 2 when --routes is missing", code)
+	}
+	if !strings.Contains(stderr.String(), "--routes") {
+		t.Fatalf("stderr = %q, want the missing --routes named", stderr.String())
 	}
 }
 

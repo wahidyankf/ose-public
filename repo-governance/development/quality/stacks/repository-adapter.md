@@ -58,7 +58,7 @@ Each label below is the exact Adopter Decision label in the adopted `swe-*` agen
 | `swe-reviewer`  | Reviewer output            | report file under `local-tmp/swe-reviewer/`, per [Mandatory Report Generation](../../infra/temporary-files/mandatory-report-generation.md); the copy adds `repository-write` and holds `no-edit` |
 | `swe-reviewer`  | Specification completeness | checked                                                                                                                                                                                          |
 | `swe-reviewer`  | Test boundary              | default, the catalog's Test Boundaries and Gates                                                                                                                                                 |
-| `swe-releaser`  | Deploy targets             | `ayokoding-www`, `organiclever-www`, `ose-www`, and `web-ui-storybook`, per [Deploy Targets](repository-adapter/deploy-targets.md)                                                               |
+| `swe-releaser`  | Deploy targets             | `organiclever-www`, `ose-www`, and `web-ui-storybook`, per [Deploy Targets](repository-adapter/deploy-targets.md)                                                                                |
 
 ## Skill Names
 

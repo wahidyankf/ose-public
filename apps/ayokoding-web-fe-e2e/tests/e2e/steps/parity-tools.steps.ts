@@ -3,7 +3,7 @@
 // from the repository root, against checked-in fixtures and, for the gap
 // report, the real-corpus server that the Playwright webServer owns on 3191.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createBdd } from "playwright-bdd";
@@ -80,12 +80,18 @@ Given("the old site's sitemap has three entries, one of them a repeat of another
 When("the URL inventory command runs over the sitemap", async () => {
   scratchDir = mkdtempSync(path.join(os.tmpdir(), "parity-inventory-"));
   writtenInventory = path.join(scratchDir, "inventory.json");
+  // The inventory requires a route tree; a scratch one holds a single locale page.
+  const routes = path.join(scratchDir, "routes");
+  mkdirSync(path.join(routes, "[locale]"), { recursive: true });
+  writeFileSync(path.join(routes, "[locale]", "page.tsx"), "");
   lastRun = await runParity([
     "inventory",
     "--sitemap",
     `${fixtures}/sitemap.xml`,
     "--source-revision",
     "fixture-rev",
+    "--routes",
+    routes,
     "--out",
     writtenInventory,
   ]);

@@ -12,30 +12,28 @@ its proof is therefore not a new test. It changes nine kinds of thing, and each 
 | Capstone relies-on rows, and the contract of three capstones                        | Plan 08's capstone content-shape test, with the three slugs added to its constant                                                                                                                                              |
 | Offline and safe content (AI and security courses)                                  | A new feature, `course-content-safety.feature`, four scenarios (boundary, banned APIs, reserved addresses, hosted-model calls), and a tested exceptions list                                                                   |
 | The shape-3 Start-button case                                                       | The edited Gherkin exemption with its Unit proof, once the last course without a `learning/` folder gains one                                                                                                                  |
-| Series harness coverage                                                             | `ayokoding-cli examples coverage`, per course and repository-wide, and a green full run on the same commit                                                                                                                     |
-| CI shard count and timeout (rungs 2b, 2c, 2t, 2d, 3), only if triggered             | Go unit tests in `apps/ayokoding-cli`, regression test first, and the workflow's own run on the draft PR                                                                                                                       |
 
 ## Layers
 
 The app's BDD contract binds every Gherkin scenario in `specs/apps/ayokoding/www/behaviours/` to the adapters declared
-in `apps/ayokoding-www/behaviour-coverage.json`:
+in the `ayokoding-web:test:behaviour:coverage` report:
 
 | Adapter     | Bindings folder                        | In `test:quick`? |
 | ----------- | -------------------------------------- | ---------------- |
-| Unit        | `apps/ayokoding-www/tests/unit`        | Yes              |
-| Integration | `apps/ayokoding-www/tests/integration` | No (CI)          |
-| E2E         | `apps/ayokoding-www-fe-e2e/tests/e2e`  | No (CI)          |
+| Unit        | the retired Next.js app's unit tests   | Yes              |
+| Integration | `apps/ayokoding-web/tests/integration` | No (CI)          |
+| E2E         | `apps/ayokoding-web-fe-e2e/tests/e2e`  | No (CI)          |
 
 A scenario needs exactly one binding per adapter, or an exemption tag with an
 `# Exemption(<adapter>): <reason>; alternative-proof: <target> / <scenario>` comment, as the existing features do.
-`test:coverage:behaviour` checks this statically. The backend corpus is also bound by `apps/ayokoding-www-be-e2e`, so a
+`test:coverage:behaviour` checks this statically. The backend corpus is also bound by `apps/ayokoding-web-be-e2e`, so a
 backend feature needs an E2E binding there or an E2E exemption.
 
 ## Extending the Audited Course Completion Feature
 
 Plan 11 creates `specs/apps/ayokoding/www/behaviours/backend/content/audited-course-completion.feature`, its step file
-`apps/ayokoding-www/tests/unit/be-steps/audited-course-completion.steps.ts`, and the registry
-`apps/ayokoding-www/tests/unit/be-steps/audited-courses.ts` that exports `AUDITED_COURSES` (rows of `{ slug, format }`)
+the retired Next.js app's completion steps, and the registry
+the retired Next.js app's audited-course registry that exports `AUDITED_COURSES` (rows of `{ slug, format }`)
 and `DEFERRED_BY_USER`. Plan 12 adds a ninth scenario for its own courses and says plan 13 adds a tenth. This plan
 follows that. It creates no second completion feature file.
 
@@ -80,7 +78,7 @@ follows that. It creates no second completion feature file.
   justification, accuracy, and prose quality belong to the quality gates. Whether the code runs and its output is
   stable belongs to `examples check`.
 - **Why a test and not a script.** Series decision 37 keeps checks in the app's tested TypeScript or in
-  `ayokoding-cli`, never ad-hoc scripts. A test also keeps guarding these courses after the plan archives: a later edit
+  the retired example-harness CLI, never ad-hoc scripts. A test also keeps guarding these courses after the plan archives: a later edit
   that thins a course fails `test:quick`.
 
 ### Test-First for Content
@@ -97,8 +95,8 @@ exemption comments in [../prd.md](../prd.md#new-backendcontentcourse-content-saf
 check into checks, in the style of plan 08's CC5 scenario. Every scenario carries `@integration-exempt @e2e-exempt`,
 because it reads committed course files only.
 
-- **Unit binding:** `apps/ayokoding-www/tests/unit/be-steps/course-content-safety.steps.ts`, with its scanner and scope
-  lists in `apps/ayokoding-www/tests/unit/be-steps/course-safety-scan.ts` (test support code, not product code).
+- **Unit binding:** the retired Next.js app's content-safety steps, with its scanner and scope
+  lists in the retired Next.js app's safety scanner (test support code, not product code).
 - **Scope = a constant list intersected with the registry.** The step file holds two constants: the six safety-scanned courses
   (`security-essentials`, `it-and-application-security`, `offensive-security`,
   `detection-engineering-and-siem-operations`, `agent-permissions-and-sandboxing`, and `capstone-first-working-software`)
@@ -121,7 +119,7 @@ because it reads committed course files only.
   13 AI courses and reports a hosted-model SDK import, a credential variable read, a model download call, and a network
   module ([011](./011-ai-fixtures-and-sourcing-policy.md#ai1-to-ai7)).
 - **The scanner and its exceptions are themselves tested.** The step file's first commit carries a helper test
-  (`apps/ayokoding-www/tests/unit/be-steps/course-safety-scan.unit.test.ts`) over an in-memory course tree: a tree with a
+  (the retired Next.js app's safety scanner test) over an in-memory course tree: a tree with a
   `socket` import, an `openai` import, and a public address each makes the matching scenario fail (RED); the clean tree
   passes (GREEN). The same helper test checks the exceptions list: each entry names a file that exists, a pattern that
   still occurs in it, and a reason of at least 10 characters, so an exception cannot outlive the code that needed it and
@@ -227,7 +225,7 @@ and is not baselined by this plan.
 ## The Series Harness Coverage Gate
 
 Decision 40 ends the series with every course that has code covered by the harness. Plan 05 gave the harness a
-coverage report, `ayokoding-cli examples coverage`, and a floor flag, `--min-percent`. This plan is the last audit plan,
+coverage report, `the retired example-harness CLI examples coverage`, and a floor flag, `--min-percent`. This plan is the last audit plan,
 so its end-state gate proves the series gate. It builds no new gate code (decision D18); it runs the existing command in
 the way that makes the claim checkable, and plan 14 repeats it.
 
@@ -347,7 +345,6 @@ Other tests this plan relies on, all existing:
 | `UNIT-NODE tests/unit/be-steps/course-metadata.steps.ts` (plan 03)                                                                | CP-6, to read the expected `estimatedHours` and `format`                               |
 | The path integrity tests in [005](./005-prerequisites-ai-path-and-capstone-integrity.md#the-integrity-tests-that-must-stay-green) | CP-6 when `prerequisites` or `format` changed                                          |
 | Plan 08's capstone content-shape test (`capstone-course-completion.steps.ts`)                                                     | CP-6 for the three capstones, and CP-7 for any capstone whose relies-on row was edited |
-| `ayokoding-www:examples:check` (plan 05)                                                                                          | CP-5 per course; the PR gate on every push                                             |
 | `QUICK`, `BEHAVIOUR`, `E2E-BEHAVIOUR`, `BE-E2E-BEHAVIOUR`                                                                         | Each checkpoint push and the end-state gate                                            |
 | `INTEGRATION`, `E2E-QUICK`, `E2E`                                                                                                 | The end-state gate (regression only; this plan changes no UI)                          |
 
@@ -363,7 +360,7 @@ covered automatically.
 
 ## Conditional Harness Tests
 
-These are Go tests in `apps/ayokoding-cli` (`CLI-QUICK`) or workflow-plan tests, written before the change they cover,
+These are workflow-plan tests, written before the change they cover,
 in the place Phase 1 finds them (expected: `internal/selection/` and the CLI's selection feature file). They carry plan
 05's selection scenarios; the Gherkin scenarios of rungs 2b, 2c, 2t, and 2d, copied from plans 11 and 12, are in the text of
 [../prd.md](../prd.md#conditional-cli-selection-scenarios) and are built only for a rung that is not merged.
@@ -402,5 +399,5 @@ browser and on the wire. Each check names its expected observation in
 - **Harness.** Run `EX-CHECK` directly for three sampled courses (one AI, one static, one capstone) and read the
   coverage report: 37 of 37 applicable courses covered, 8 not applicable, and this
   plan's share of the series total recorded for plan 14.
-- **Indonesian locale.** `rtk git status --short -- apps/ayokoding-www/content/id` is empty after every index
+- **Indonesian locale.** `rtk git status --short -- apps/ayokoding-web/content/id` is empty after every change
   generation; the `/id` landing pages are unchanged.

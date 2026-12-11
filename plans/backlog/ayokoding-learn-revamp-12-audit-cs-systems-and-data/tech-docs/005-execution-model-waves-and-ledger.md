@@ -16,8 +16,8 @@ orchestrates and stays free.
   its whole stay in the wave. Wave 12 holds one course; its three slots work on three packets of that course.
 - **Job.** One background agent run. A course passes through these jobs in its slot, one at a time:
   1. an **audit job** (CP-1): the mode checker over the course folder;
-  2. one or more **packet jobs** (CP-2): `apps-ayokoding-www-by-example-maker` or
-     `apps-ayokoding-www-annotated-concept-maker` for authoring gaps, `swe-developer` for units, `run.yaml`,
+  2. one or more **packet jobs** (CP-2): `apps-ayokoding-web-by-example-maker` or
+     `apps-ayokoding-web-annotated-concept-maker` for authoring gaps, `swe-developer` for units, `run.yaml`,
      expected files, determinism, and the simulation kit, and `tutorial-by-example-fixer` or
      `tutorial-annotated-concept-fixer` for findings;
   3. per gate cycle, a **checker job** and, if it finds blocking rows, a **fixer job** (the gate workflows define
@@ -179,7 +179,7 @@ merged step files and uses their merged names for the registry, the probe variab
 1. **No new mode.** A maker may not switch a course's mode. A course that does not fit its mode after 2 cycles is
    BLOCKED and the question goes to the user (decision D11 keeps `advanced-networking` in Annotated Concept).
 2. **No loosened check.** Never retry, sleep, widen, loosen, skip, or quarantine to get green. A flaky unit is fixed at
-   its root cause. A harness defect is fixed in `apps/ayokoding-cli` with a regression test first (plan 05's M11), as
+   its root cause. A harness defect is fixed in the retired example-harness CLI with a regression test first (plan 05's M11), as
    its own commit, and the CLI is rebuilt before the course continues.
 3. **Gate fixers touch the course folder only.** If a fixer's change breaks a unit, CP-5 catches it; the repair
    cycle goes to a `swe-developer` packet.
@@ -207,7 +207,7 @@ Every packet prompt contains the same fields, so a packet can be run cold:
 | Course and mode | The slug, the mode, the wave and slot                                                                                                             |
 | Inputs          | The brief path in the plan, the definition of done (C1 to C11), the harness design (003), and the paths of the finished prerequisite courses      |
 | Task            | The defect classes and units this packet owns (from the brief's checklist and the size class), including the seeds and invariants for simulations |
-| Write set       | Files inside `apps/ayokoding-www/content/en/learn/courses/<slug>/` only; never any `_index.md` frontmatter, never `content/id/**`                 |
+| Write set       | Files inside `apps/ayokoding-web/content/en/learn/courses/<slug>/` only; never any `_index.md` frontmatter, never `content/id/**`                 |
 | Commands        | The `EX-*` commands, the formatter order, and the HIPPO tier for each                                                                             |
 | Forbidden       | Staging, committing, pushing; weakening a check; a new mode, slug, or topic; a link into `local-tmp/` or `plans/`; a real network address         |
 | Return          | The files written, the findings left open, the `EX-*` exit codes, and the measured seconds of the slowest unit                                    |
@@ -282,17 +282,17 @@ A new session, or the same session after its context was compacted, resumes like
 ## Commits and Checkpoint Pushes
 
 - **Course commits.** One commit per DONE course, made by the coordinator after CP-7, with the header
-  `fix(ayokoding-www): audit <slug> course`. It stages explicit paths only: the course folder, the course's
+  `fix(ayokoding-web): audit <slug> course`. It stages explicit paths only: the course folder, the course's
   `_index.md` (for `prerequisites` and `estimatedHours`), the completion-test registry row, and any other metadata file
   CP-6 changed (a prerequisite edge or the AI manifest). A BLOCKED course is never in a commit. Plan 07 commits once
   per wave; this plan commits once per course because every course is independent, already shipping, and may be
   BLOCKED or deferred on its own, so a per-course commit keeps each one revertible (decision D2).
-  - **The six filler-baseline courses** use the header `fix(ayokoding-www): rewrite <slug> course and leave the filler baseline`
+  - **The six filler-baseline courses** use the header `fix(ayokoding-web): rewrite <slug> course and leave the filler baseline`
     and also stage the baseline edit (the entry and the cap).
-  - **`capstone-solid-core`** uses the header `feat(ayokoding-www): restructure capstone-solid-core to the capstone contract`.
+  - **`capstone-solid-core`** uses the header `feat(ayokoding-web): restructure capstone-solid-core to the capstone contract`.
 - **Harness commits.** A harness or workflow change (the ladder's rungs 2t, 2b, 2c, 3, 2d, or an M11 fix) is its own
-  commit, `fix(ayokoding-cli): ...` or `ci(ayokoding-www): ...`, with its regression test. The toolchain additions
-  are one commit, `feat(ayokoding-cli): add NoSQL, Gremlin, and GDS toolchains`, made in Phase 1 before the first
+  commit, `fix(example-harness): ...` or `ci(ayokoding-web): ...`, with its regression test. The toolchain additions
+  are one commit, `feat(example-harness): add NoSQL, Gremlin, and GDS toolchains`, made in Phase 1 before the first
   push.
 - **Checkpoint pushes.** After waves 3, 6, 9, and 12 the branch is pushed. The first push opens a **draft** pull
   request. Each push first passes the per-commit push leak review. The current head's CI must be green before the
@@ -347,5 +347,5 @@ flowchart TD
   ledger, and the course commit.
 - **What the coordinator checks between waves.** Every course in the wave is DONE or BLOCKED with a ledger row;
   `EX-CHECK` still exits 0 for every DONE course of the wave; `rtk git status --short` shows only the wave's course
-  folders and shared files; `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore with
-  `rtk git checkout -- apps/ayokoding-www/content/id` if not); the quick suite runs at each checkpoint push.
+  folders and shared files; `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore with
+  `rtk git checkout -- apps/ayokoding-web/content/id` if not); the quick suite runs at each checkpoint push.

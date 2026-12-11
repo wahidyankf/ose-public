@@ -7,24 +7,24 @@ This plan changes four kinds of thing, and each is proven a different way:
 | 8 courses (prose, code, drilling)                         | Per course: the mode quality gate and the Content Quality Gate (judgement), and the code harness (execution). For all 8 together: a new content-shape test |
 | One manifest, the membership list, the path page          | Plan 02's integrity tests over the real manifest, plus the edited manifest test and a new "every career path has a goal" test                              |
 | Start-fallback scenario (shape 2) and the outline anchors | Edited Gherkin exemptions with Unit proof; no E2E binding left that needs a course that no longer exists                                                   |
-| The reader's view (no new screen or component)            | Manual browser checks on port 3101                                                                                                                         |
+| The reader's view (no new screen or component)            | Manual browser checks on the local dev port                                                                                                                |
 
 ## Layers
 
 The app's BDD contract binds every Gherkin scenario in `specs/apps/ayokoding/www/behaviours/` to the
-adapters declared in `apps/ayokoding-www/behaviour-coverage.json`:
+adapters declared in the behaviour-coverage check (`ayokoding-web:test:behaviour:coverage`):
 
 | Adapter     | Bindings folder                        | In `test:quick`? |
 | ----------- | -------------------------------------- | ---------------- |
-| Unit        | `apps/ayokoding-www/tests/unit`        | Yes              |
-| Integration | `apps/ayokoding-www/tests/integration` | No (CI)          |
-| E2E         | `apps/ayokoding-www-fe-e2e/tests/e2e`  | No (CI)          |
+| Unit        | `apps/ayokoding-web/tests/unit`        | Yes              |
+| Integration | `apps/ayokoding-web/tests/integration` | No (CI)          |
+| E2E         | `apps/ayokoding-web-fe-e2e/tests/e2e`  | No (CI)          |
 
 A scenario needs exactly one binding per adapter, or an exemption tag with an
 `# Exemption(<adapter>): <reason>; alternative-proof: <target> / <scenario>` comment immediately above the
 tag. The reason is about the layer boundary, not about difficulty or cost, and Unit must still prove the
 scenario. `test:coverage:behaviour` checks this statically. The backend corpus is also bound by
-`apps/ayokoding-www-be-e2e`, so a new backend feature needs an E2E binding there or an E2E exemption.
+`apps/ayokoding-web-be-e2e`, so a new backend feature needs an E2E binding there or an E2E exemption.
 
 ## New Feature: Capstone Course Completion
 
@@ -32,7 +32,7 @@ scenario. `test:coverage:behaviour` checks this statically. The backend corpus i
 scenarios (the text, with the exemption comments, is in [../prd.md](../prd.md#new-backendcontentcapstone-course-completionfeature)).
 Every scenario carries `@integration-exempt @e2e-exempt`, because it reads committed course files only.
 
-- **Unit binding:** `apps/ayokoding-www/tests/unit/be-steps/capstone-course-completion.steps.ts`. It
+- **Unit binding:** `apps/ayokoding-web/tests/unit/be-steps/capstone-course-completion.steps.ts`. It
   lists the eight rewritten slugs in one constant (they are this plan's subject), plus the general rule
   over every `capstone-*` course. It parses each `_index.md` with gray-matter and reads the Markdown
   files of each course from `content/en/learn/courses/<slug>/`.
@@ -40,12 +40,11 @@ Every scenario carries `@integration-exempt @e2e-exempt`, because it reads commi
   frontmatter removed, code blocks included, and any file under a `code/` folder excluded (code
   folders hold unit READMEs, not course pages). This is the rule plan 02's outline guard uses, written as
   a small helper in the step file (test code, not product code).
-- **Why a test and not a script:** series decision 37 keeps checks inside the app's tested TypeScript
-  or `ayokoding-cli`, never ad-hoc scripts. A test also keeps guarding these courses after the plan
+- **Why a test and not a script:** series decision 37 keeps checks inside the app's tests, never ad-hoc scripts. A test also keeps guarding these courses after the plan
   archives: a later edit that empties a capstone, drops a heading, or adds a network call fails
   `test:quick`.
 - **What it does not check:** example counts, annotation density, diagram counts, and prose quality
-  belong to the quality gates; whether code runs belongs to `ayokoding-www:examples:check`.
+  belong to the quality gates; whether code runs belongs to the author's own check (run each unit's documented command and compare its output with the lesson).
 
 What each scenario reads:
 
@@ -86,16 +85,16 @@ with its own reason. None remains, so this plan records the exemption.
 The edit, to the merged feature file (the scenario text and the Unit binding do not change):
 
 ```gherkin
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Start falls back to the first learning page
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Start falls back to the first learning page
   @integration-exempt
-  # Exemption(e2e): the browser-test server serves the published course tree, in which no course has a learning folder without an overview page once every capstone has one, and it substitutes manifests only, so the shape cannot be supplied at that boundary; alternative-proof: ayokoding-www:test:unit / Start falls back to the first learning page
+  # Exemption(e2e): the browser-test server serves the published course tree, in which no course has a learning folder without an overview page once every capstone has one, and it substitutes manifests only, so the shape cannot be supplied at that boundary; alternative-proof: ayokoding-web:test:quick / Start falls back to the first learning page
   @e2e-exempt
   Scenario: Start falls back to the first learning page
 ```
 
 - The integration exemption's alternative proof moves from the E2E target to the Unit target, because
   the E2E binding goes away.
-- In `apps/ayokoding-www-fe-e2e/tests/e2e/steps/course-landing-header.steps.ts` the step bound to this
+- In `apps/ayokoding-web-fe-e2e/tests/e2e/steps/course-landing-header.steps.ts` the step bound to this
   scenario (and its `capstone-data-pipeline` navigation) is removed. The other steps in the file stay.
 - The Unit binding in `tests/unit/fe-steps/course-landing-header.steps.tsx` already uses fixture trees for
   all three Start shapes, so it keeps proving the rule; Phase 0 confirms this before the edit. If the
@@ -134,7 +133,7 @@ The expected scenarios, to be confirmed by Phase 0's search of the merged `origi
 3. Add the exemption pair to the scenario in the exact grammar, with the reason:
    "the browser-test server serves the published course tree, in which no course carries the outline
    status by series decision 40, and it substitutes manifests only, so an outline course cannot be
-   supplied at that boundary; alternative-proof: ayokoding-www:test:unit / `<scenario title>`".
+   supplied at that boundary; alternative-proof: ayokoding-web:test:quick / `<scenario title>`".
 4. Keep the product code. The outline status, the schema key, the badge component, and the integrity
    rule R5 stay: they are how a future course would be marked as unfinished. Only the real-content
    proof moves to fixtures.
@@ -150,7 +149,7 @@ count against real content, and updates each to the new value (zero). Synthetic 
 
 ## Unit Tests That Change (Not Bound to Gherkin)
 
-| File (under `apps/ayokoding-www/`)                                                    | Change                                                                                                      |
+| File (under `apps/ayokoding-web/`)                                                    | Change                                                                                                      |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `tests/unit/features/course-paths/manifests/careers/careers-ai-manifest.unit.test.ts` | Goal, core size and order, `assumes`, phase ids (see [005](./005-ai-path-goal-and-closure.md#test-changes)) |
 | `tests/unit/features/course-paths/manifests/legacy-membership.ts`                     | AI array gains two IDs, with the reason in a comment                                                        |
@@ -178,18 +177,16 @@ count against real content, and updates each to the new value (zero). Synthetic 
 
 ## The Harness and the Gates
 
-- `ayokoding-www:examples:check` (plan 05) runs in the PR gate for every affected opted-in course. With
+- The retired example-harness gate (plan 05) ran in the PR gate for every affected opted-in course. With
   seven new opted-in courses it runs in `since` mode over 7 courses and 358 units; the time risk and its
   response ladder are in [004](./004-code-harness-and-determinism-design.md#run-time-budget).
-- If the shard-count fix is needed (in `apps/ayokoding-cli` and, if the count is made there, the CI
-  planning step), it is proven RED then GREEN with a regression test in the CLI's unit suite, per plan
-  05's migration step M11.
+- The shard-count rule of the retired harness is not changed in this plan; a defect in a course's code unit is fixed in the unit, never by weakening its check.
 - The mode gate and the Content Quality Gate judge each course; their reports are the proof for the
   judged parts of the definition of done.
 
 ## Manual Checks
 
-Run on the dev server (port 3101) with Playwright MCP at 375, 768, and 1280 px, with zero console errors
+Run on the dev server with Playwright MCP at 375, 768, and 1280 px, with zero console errors
 (hydration warnings count as errors). The exact steps are in [../delivery.md](../delivery.md).
 
 | Page                                                                         | What must be true                                                                                                                                            |

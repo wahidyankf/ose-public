@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-// Redirect is one redirect source the old site serves, with the status it
+// Redirect is one redirect source the previous site serves, with the status it
 // answers and the location it names. Sources may hold the ":path*" pattern.
 type Redirect struct {
 	Source   string `json:"source"`
@@ -19,7 +19,7 @@ type Redirect struct {
 	Location string `json:"location"`
 }
 
-// Inventory is the committed list of old-site URLs and redirect sources.
+// Inventory is the committed list of previous-site URLs and redirect sources.
 // It holds no host: every URL is a path.
 type Inventory struct {
 	SourceRevision string     `json:"sourceRevision"`
@@ -27,7 +27,7 @@ type Inventory struct {
 	Redirects      []Redirect `json:"redirects"`
 }
 
-// BuildInventory assembles the inventory from the old sitemap, the redirect
+// BuildInventory assembles the inventory from the previous sitemap, the redirect
 // export, and the route patterns, all passed in as values. Every URL is a path,
 // listed once and sorted; every redirect keeps the status its permanence sets.
 func BuildInventory(sitemap []byte, export []byte, routes []string, sourceRevision string) (Inventory, error) {
@@ -107,7 +107,7 @@ func parseExport(export []byte) ([]Redirect, error) {
 	return redirects, nil
 }
 
-// RoutePatterns lists the page and route patterns the old app serves from its
+// RoutePatterns lists the page and route patterns the earlier TypeScript site serves from its
 // route tree. A locale segment expands to en and id. The tRPC transport (api)
 // is not a page, and a dynamic segment such as the content catch-all is covered
 // by the sitemap, so neither is listed here.

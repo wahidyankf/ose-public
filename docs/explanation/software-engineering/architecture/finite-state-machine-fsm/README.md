@@ -55,13 +55,13 @@ These are **OSE Platform-specific FSM standards**, not an introduction to state 
 
 **You MUST understand FSM fundamentals before using these standards:**
 
-- **[Finite State Machine Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/)** - Educational foundation for FSM concepts
-- **[Finite State Machine Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/overview.md)** - Core FSM concepts (States, Transitions, Events, Guards, Actions)
-- **[Finite State Machine By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/)** - Practical FSM implementation examples
+- **[Finite State Machine Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/)** - Educational foundation for FSM concepts
+- **[Finite State Machine Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/overview.md)** - Core FSM concepts (States, Transitions, Events, Guards, Actions)
+- **[Finite State Machine By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/finite-state-machine-fsm/)** - Practical FSM implementation examples
 
 **What this documentation covers**: OSE Platform-specific FSM patterns, Procure-to-Pay state machines (PurchaseOrder lifecycle, Invoice three-way matching, Supplier approval), framework choices (Spring State Machine, XState), integration with DDD aggregates, repository-specific FSM conventions.
 
-**What this documentation does NOT cover**: FSM fundamentals, basic state/transition concepts, generic FSM theory (those are in ayokoding-www).
+**What this documentation does NOT cover**: FSM fundamentals, basic state/transition concepts, generic FSM theory (those are in ayokoding-web).
 
 **See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 

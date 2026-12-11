@@ -1,5 +1,5 @@
 ---
-description: The Beginner/Intermediate/Advanced coverage-level definitions for security by-example content and which ayokoding-www tracks this convention governs.
+description: The Beginner/Intermediate/Advanced coverage-level definitions for security by-example content and which ayokoding-web tracks this convention governs.
 when_to_use: Use when assigning an example to a coverage level or checking whether a security content track falls under this convention.
 ---
 
@@ -39,7 +39,7 @@ when_to_use: Use when assigning an example to a coverage level or checking wheth
 
 ## Applies To
 
-This convention governs security by-example content in ayokoding-www:
+This convention governs security by-example content in ayokoding-web:
 
 - `information-security/foundations/by-example/` — IT security foundations track
 - `information-security/roles/red-team/by-example/` — Red Team offensive track

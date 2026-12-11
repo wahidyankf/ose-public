@@ -79,7 +79,7 @@ func (w *World) chainFetch() web.ChainFetch {
 const maxListedFailures = 20
 
 // unitPreviousSiteInventory is the synthetic inventory the unit adapter crawls:
-// three URLs its fake corpus serves, and the old site's root and tree redirects.
+// three URLs its fake corpus serves, and the previous site's root and tree redirects.
 func unitPreviousSiteInventory() parity.Inventory {
 	return parity.Inventory{
 		SourceRevision: "unit",

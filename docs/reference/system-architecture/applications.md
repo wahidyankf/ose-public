@@ -30,20 +30,6 @@ The platform consists of the following applications across its technology stacks
 - **Dev Port**: 3100
 - **Location**: `apps/ose-www/`
 
-#### ayokoding-www
-
-- **Purpose**: Educational platform for programming, AI, and security
-- **URL**: <https://www.ayokoding.com>
-- **Technology**: Next.js 16 (App Router) + TypeScript + tRPC
-- **Languages**: Bilingual (default English)
-- **Deployment**: Vercel (via `prod-ayokoding-www` branch)
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ayokoding-www`
-- **Dev Preflight**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- node ../../scripts/next-with-port.mjs dev --env AYOKODING_WWW_PORT --default 3101`
-- **Dev Port**: 3101
-- **Location**: `apps/ayokoding-www/`
-- **Content**: Co-located at `apps/ayokoding-www/content/`
-
 #### organiclever-www
 
 - **Purpose**: Marketing website for the OrganicLever productivity platform
@@ -55,15 +41,20 @@ The platform consists of the following applications across its technology stacks
 - **Dev Port**: 3200
 - **Location**: `apps/organiclever-www/`
 
-### CLI Tools
+### Go Web Applications
 
-#### ayokoding-cli
+#### ayokoding-web
 
-- **Purpose**: Example harness for AyoKoding courses — validates, syncs, runs, and covers
-  course code examples in pinned containers
-- **Technology**: Go + Cobra
-- **Run Command**: `./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run ayokoding-www:examples:check`
-- **Location**: `apps/ayokoding-cli/`
+- **Purpose**: Educational content platform for programming, AI, and security
+- **URL**: <https://www.ayokoding.com>
+- **Technology**: Go (`net/http`, `html/template`) + htmx
+- **Languages**: Bilingual (default English)
+- **Deployment**: VM, released from `main` by the independent `ose-private` release pipeline, not by this repository (see [Deployment](./deployment.md))
+- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ayokoding-web`
+- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-web`
+- **Dev Port**: 3102
+- **Location**: `apps/ayokoding-web/`
+- **Content**: Co-located at `apps/ayokoding-web/content/`
 
 ### E2E Test Suites (Playwright)
 
@@ -81,19 +72,19 @@ The platform consists of the following applications across its technology stacks
 - **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-www-be-e2e:test:e2e`
 - **Location**: `apps/ose-www-be-e2e/`
 
-#### ayokoding-www-fe-e2e
+#### ayokoding-web-fe-e2e
 
-- **Purpose**: Frontend E2E tests for ayokoding-www UI
+- **Purpose**: Browser E2E tests for the ayokoding-web UI
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e`
-- **Location**: `apps/ayokoding-www-fe-e2e/`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`
+- **Location**: `apps/ayokoding-web-fe-e2e/`
 
-#### ayokoding-www-be-e2e
+#### ayokoding-web-be-e2e
 
-- **Purpose**: Backend E2E tests for ayokoding-www tRPC API
+- **Purpose**: HTTP-level E2E tests for the ayokoding-web server, request by request
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:e2e`
-- **Location**: `apps/ayokoding-www-be-e2e/`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:e2e`
+- **Location**: `apps/ayokoding-web-be-e2e/`
 
 #### organiclever-www-fe-e2e
 
@@ -116,10 +107,10 @@ and per-platform digests.
 ```mermaid
 graph LR
     accTitle: C4 Level 2: Container Diagram
-    accDescr: The Nx Workspace build orchestration manages the ose-www and ayokoding-www Next.js apps.
+    accDescr: The Nx Workspace build orchestration manages the ose-www Next.js app and the ayokoding-web Go app.
     subgraph "Marketing & Education"
         OSE[ose-www<br/>Next.js App]
-        AYO[ayokoding-www<br/>Next.js App]
+        AYO[ayokoding-web<br/>Go + htmx App]
     end
 
     subgraph "Shared Infrastructure"
@@ -172,7 +163,7 @@ graph LR
 Marketing & Education Sites:
 
 - ose-www: Next.js 16 content platform
-- ayokoding-www: Next.js fullstack content platform
+- ayokoding-web: Go and htmx content platform, served from a VM
 
 Repository Tooling:
 
@@ -188,5 +179,5 @@ Repository Tooling:
 **Link Validation Pipeline:**
 
 `./rhino md internal-link validate` checks internal Markdown links across the whole repository.
-`repo-config.yml` excludes the `ose-www` and `ayokoding-www` content trees from its sources; that
-content is co-located at `apps/<site>/content/` and served by the Next.js application.
+`repo-config.yml` excludes the `ose-www` and `ayokoding-web` content trees from its sources; that
+content is co-located at `apps/<site>/content/` and served by each site's application.

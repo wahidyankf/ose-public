@@ -11,7 +11,7 @@ when_to_use: "Use when labeling a finding with both dimensions."
 - `docs-tutorial-checker` - Verification labels
 - `content-checker` - Verification labels
 - `docs-link-checker` - Status labels ([OK], [BROKEN], [REDIRECT])
-- `apps-ayokoding-www-link-checker` - Status labels
+- `apps-ayokoding-web-link-checker` - Status labels
 
 **Format for dual-label findings**:
 

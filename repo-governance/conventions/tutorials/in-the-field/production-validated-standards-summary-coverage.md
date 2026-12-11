@@ -5,7 +5,7 @@ when_to_use: Use when checking a guide set's coverage or diagram density against
 
 # Production-Validated Standards Summary: Coverage
 
-This convention reflects standards validated by production in-the-field content on ayokoding-www, enhanced with comprehensive examples matching swe-by-example.md quality standards:
+This convention reflects standards validated by production in-the-field content on ayokoding-web, enhanced with comprehensive examples matching swe-by-example.md quality standards:
 
 **Guide Count**: 20-40 production guides (currently 31 for Java)
 

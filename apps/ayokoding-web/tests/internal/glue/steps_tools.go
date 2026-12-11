@@ -6,7 +6,7 @@ import (
 )
 
 // Current-codec tool journey URLs. Query keys follow the old-app codecs
-// (apps/ayokoding-www ai-benchmark/core/url-state.ts and
+// (the earlier TypeScript site's ai-benchmark url-state module and
 // cost-of-living-calculator/core/url-state.ts) and the plan 004 fragment
 // packets: scalar-only filters, first-value duplicate rule, unknown scalars
 // recovering to unset, and nested or unexpected fields yielding the inline

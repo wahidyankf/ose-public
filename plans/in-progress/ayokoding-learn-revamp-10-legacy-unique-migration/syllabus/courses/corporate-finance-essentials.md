@@ -4,8 +4,8 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/business/corporate-finance.md` (1 files, 7,154 words)
-- `apps/ayokoding-www/content/en/learn/legacy/business/overview.md` (1 files, 229 words)
+- `apps/ayokoding-web/content/en/learn/legacy/business/corporate-finance.md` (1 files, 7,154 words)
+- `apps/ayokoding-web/content/en/learn/legacy/business/overview.md` (1 files, 229 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches time value of money, financial-statement analysis, ratios, capital budgeting, cost of capital, capital structure, and basic valuation. It excludes bookkeeping mechanics, already in `accounting-foundations`.

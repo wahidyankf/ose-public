@@ -9,7 +9,7 @@ when_to_use: "Use when setting up Dart/Flutter under full scope."
 
 Required for: the `format-staged` gate, which runs `dart format` over staged `*.dart` files. No Nx
 project in this workspace is a Dart project today — the Dart sources are AyoKoding course corpora
-under `apps/ayokoding-www/content/`. `./rhino toolchain validate` checks `dart`, so it must be on
+under `apps/ayokoding-web/content/`. `./rhino toolchain validate` checks `dart`, so it must be on
 `PATH` for a clean doctor run.
 
 ## 10.1 Install Flutter (includes Dart)

@@ -1,5 +1,5 @@
 ---
-description: Pre-publish checklists for both docs/explanation/ style guides and ayokoding-www educational content, plus related-convention and platform-documentation references
+description: Pre-publish checklists for both docs/explanation/ style guides and ayokoding-web educational content, plus related-convention and platform-documentation references
 when_to_use: Read this when doing a final check before publishing programming-language documentation, or looking up a related convention or reference.
 ---
 
@@ -11,14 +11,14 @@ Before publishing programming language documentation:
 
 ### For docs/explanation/ Style Guides
 
-- [ ] README.md includes explicit prerequisite statement linking to ayokoding-www
+- [ ] README.md includes explicit prerequisite statement linking to ayokoding-web
 - [ ] Content focuses on OSE Platform-specific conventions, not language fundamentals
-- [ ] No duplication of educational content from ayokoding-www
+- [ ] No duplication of educational content from ayokoding-web
 - [ ] Alignment section links to [Software Engineering Principles](../../../principles/software-engineering/README.md)
-- [ ] Cross-references to ayokoding-www for language learning
-- [ ] Clear scope: "This is NOT a tutorial, see ayokoding-www"
+- [ ] Cross-references to ayokoding-web for language learning
+- [ ] Clear scope: "This is NOT a tutorial, see ayokoding-web"
 
-### For ayokoding-www Educational Content
+### For ayokoding-web Educational Content
 
 - [ ] Content covers language fundamentals and generic patterns (0-95% coverage)
 - [ ] No OSE Platform-specific conventions (framework choices, naming standards)
@@ -37,7 +37,7 @@ Before publishing programming language documentation:
 
 **Tutorial Standards**:
 
-- [Programming Language Content Standard](../../tutorials/programming-language-content.md) — Full Set Tutorial Package for programming languages (ayokoding-www follows this)
+- [Programming Language Content Standard](../../tutorials/programming-language-content.md) — Full Set Tutorial Package for programming languages (ayokoding-web follows this)
 - [By Example Tutorial](../../tutorials/swe-by-example.md) — Code-first tutorial standards (Component 3 of Full Set)
 - [Tutorial Naming](../../tutorials/naming.md) — Tutorial type standards and naming patterns
 
@@ -58,7 +58,7 @@ Before publishing programming language documentation:
 **Platform Documentation**:
 
 - [Software Design Index](../../../../docs/explanation/software-engineering/README.md) — Parent documentation for programming language style guides
-- [ayokoding-www](../../../../apps/ayokoding-www/README.md) — Educational programming content platform
+- [ayokoding-web](../../../../apps/ayokoding-web/README.md) — Educational programming content platform
 
 **Repository Architecture**:
 

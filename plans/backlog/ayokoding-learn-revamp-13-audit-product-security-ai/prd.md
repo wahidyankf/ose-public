@@ -55,7 +55,7 @@
 | FR7  | The three mobile and desktop courses split by import: code that imports no platform framework runs for real, and the rest is `mode: static` under the closed reasons `android`, `ios`, and `windows`, with a sentence beside each static fence that says what the run proves.                                                                                                                                                                | US6       |
 | FR8  | Every example that models a tool, validates configuration without applying it, uses a scripted model, or shows an illustration says so in one plain sentence beside its fence (rule TC1), and the illustration count stays within the course's budget.                                                                                                                                                                                       | US3, US6  |
 | FR9  | Anchored lesson fences equal their files; every `Output` block is anchored to an expected file; `examples sync` exits 0 for each course.                                                                                                                                                                                                                                                                                                     | US2       |
-| FR10 | `ayokoding-cli examples check --course <slug>` exits 0 for every course with code, and `examples coverage` reports `covered: true` for the 37 courses with code and "not applicable" for the 8 courses without, per course and repository-wide at `--min-percent 100`, on the same commit as a green full run.                                                                                                                               | US2, US9  |
+| FR10 | the author runs each code unit of every course with code from its folder with the toolchain its lesson names, compares the output with the lesson's Output block, and records the command and exit code in the progress log; the 8 courses without code are "not applicable".                                                                                                                                                                | US2, US9  |
 | FR11 | Each course passes its mode quality gate and the Content Quality Gate (`PASS` or `PASS_WITH_FINDINGS`, no open `needs-decision` row) within 2 cycles each, or is recorded BLOCKED and reported. A safety finding is never waived by the cap.                                                                                                                                                                                                 | US1, US14 |
 | FR12 | The six courses tagged `plan-13` leave `FILLER_BASELINE` in the same commit that fixes them, the cap falls by one each time, and the baseline ends empty with a cap of 0.                                                                                                                                                                                                                                                                    | US10      |
 | FR13 | The audited-course completion test enforces FR1, FR3, and the code-unit rule of FR2 for every registered course, and its registry holds all 45 courses at the end (tenth scenario).                                                                                                                                                                                                                                                          | US9       |
@@ -63,7 +63,7 @@
 | FR15 | Every course's `estimatedHours` equals the drift test's value after its last edit; `prerequisites` follow plan 02's rubric; the integrity tests stay green; the AI Engineer core is unchanged unless the user chose otherwise; two interview courses change `format` to `annotated-concept-no-code`.                                                                                                                                         | US13      |
 | FR16 | `capstone-first-working-software`, `capstone-full-stack-app`, and `capstone-interview-loop` meet plan 08's capstone contract; the first two gain a `learning/` folder and a drilling page; the Start button case that depends on a course without a `learning/` folder is rebound or exempted with a reason; every capstone `## What this course relies on` row that names a course of this plan is re-read and corrected where it is stale. | US12      |
 | FR17 | The CI examples check passes on every checkpoint push and on the final head within the timeout that applies, using only the ladder rungs of [tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder).                                                                                                                                                                                                         | US14      |
-| FR18 | Each finished course is one commit, `fix(ayokoding-www): audit <slug> course`, and the execution summary lists every course with its status, cycles, verdicts, sources checked, and harness result.                                                                                                                                                                                                                                          | US14      |
+| FR18 | Each finished course is one commit, `fix(ayokoding-web): audit <slug> course`, and the execution summary lists every course with its status, cycles, verdicts, sources checked, and harness result.                                                                                                                                                                                                                                          | US14      |
 
 ## Non-Functional Requirements
 
@@ -99,8 +99,8 @@ one scenario, in the same file, after the ninth. Phase 0 copies the merged wordi
 the text below follows them.
 
 ```gherkin
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The registry lists every course audited by plan 13
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / The registry lists every course audited by plan 13
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / The registry lists every course audited by plan 13
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / The registry lists every course audited by plan 13
   @integration-exempt @e2e-exempt
   Scenario: The registry lists every course audited by plan 13
     Given the 45 course slugs audited by plan 13
@@ -129,8 +129,8 @@ Feature: Course content stays offline and safe
   I want AI examples to run offline on a scripted model and security examples to stay in process
   So that no lesson needs a key, reaches a real system, or teaches me to aim at one
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Safety-scanned courses state their safety boundary
-  # Exemption(e2e): the safety boundary is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Safety-scanned courses state their safety boundary
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Safety-scanned courses state their safety boundary
+  # Exemption(e2e): the safety boundary is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Safety-scanned courses state their safety boundary
   @integration-exempt @e2e-exempt
   Scenario: Safety-scanned courses state their safety boundary
     Given the six safety-scanned courses that are in the audited-course registry
@@ -138,8 +138,8 @@ Feature: Course content stays offline and safe
     Then it has a section headed "Safety boundary"
     And that section has at least 60 words
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Safety-scanned course code opens no socket, resolves no name, or runs no shell
-  # Exemption(e2e): the absence of network and shell calls is a property of committed code, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Safety-scanned course code opens no socket, resolves no name, or runs no shell
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Safety-scanned course code opens no socket, resolves no name, or runs no shell
+  # Exemption(e2e): the absence of network and shell calls is a property of committed code, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Safety-scanned course code opens no socket, resolves no name, or runs no shell
   @integration-exempt @e2e-exempt
   Scenario: Safety-scanned course code opens no socket, resolves no name, or runs no shell
     Given the six safety-scanned courses that are in the audited-course registry
@@ -147,8 +147,8 @@ Feature: Course content stays offline and safe
     Then no file uses a socket, name-resolution, network-client, process, or shell API
     And a scanner hit passes only if the exceptions list names its file and pattern and gives a reason
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Safety-scanned course pages and code use only reserved addresses
-  # Exemption(e2e): the addresses in course files are a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Safety-scanned course pages and code use only reserved addresses
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Safety-scanned course pages and code use only reserved addresses
+  # Exemption(e2e): the addresses in course files are a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Safety-scanned course pages and code use only reserved addresses
   @integration-exempt @e2e-exempt
   Scenario: Safety-scanned course pages and code use only reserved addresses
     Given the six safety-scanned courses that are in the audited-course registry
@@ -156,8 +156,8 @@ Feature: Course content stays offline and safe
     Then every IPv4 address is in the loopback, private, or RFC 5737 documentation ranges
     And every IPv6 address is in 2001:db8::/32 or is ::1
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / AI course code calls no hosted model and reads no credential
-  # Exemption(e2e): offline examples are a property of committed code, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / AI course code calls no hosted model and reads no credential
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / AI course code calls no hosted model and reads no credential
+  # Exemption(e2e): offline examples are a property of committed code, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / AI course code calls no hosted model and reads no credential
   @integration-exempt @e2e-exempt
   Scenario: AI course code calls no hosted model and reads no credential
     Given the 13 AI engineering courses with code that are in the audited-course registry
@@ -178,7 +178,7 @@ These scenarios are written and bound only for a rung of the response ladder tha
 did not already merge: rung 2b or 2c (plan 11's) and rung 2t or 2d (plan 12's)
 ([tech-docs/004](./tech-docs/004-toolchain-additions-and-ci-cost.md#the-response-ladder)). They go into plan 05's CLI
 selection feature as merged (Phase 1 finds its name and the step file), with the exemptions that feature already uses,
-and are bound by Go tests in `apps/ayokoding-cli` or workflow-plan tests, written first (RED). If a rung is merged,
+and are bound by workflow-plan tests, written first (RED). If a rung is merged,
 Phase 0 records it and its tests run as regression tests; Phase 0 also copies the merged wording, and the text below
 follows plans 11 and 12.
 
@@ -200,18 +200,6 @@ follows plans 11 and 12.
     Then every course appears in exactly one shard
     And the heaviest shard holds no more units than the largest-first assignment gives
 
-  Scenario: A toolchain change selects only the courses that declare it
-    Given ten opted-in courses, two of which declare the "swift" toolchain in a run specification
-    When the only changed paths are under "apps/ayokoding-cli/toolchains/swift"
-    Then the selection holds exactly the two courses that declare "swift"
-    And the selection is not full mode
-
-  Scenario: A change to a shared toolchain file selects every opted-in course
-    Given ten opted-in courses
-    When the changed paths include the toolchain catalog schema
-    Then the selection holds all ten courses
-    And the selection is full mode
-
   Scenario: The units of one heavy course are divided across shards
     Given an examples selection of one course with 99 units and eight other courses
     When the shard list is computed with 8 shards
@@ -228,9 +216,9 @@ The scenario text and its Unit binding (fixture trees for all three shapes) do n
 and the exemption comments are written to match the merged file:
 
 ```gherkin
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Start falls back to the course overview
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Start falls back to the course overview
   @integration-exempt
-  # Exemption(e2e): no course lacks a learning folder once every capstone has one, and the browser-test server substitutes manifests only, so the shape cannot be supplied at that boundary; alternative-proof: ayokoding-www:test:unit / Start falls back to the course overview
+  # Exemption(e2e): no course lacks a learning folder once every capstone has one, and the browser-test server substitutes manifests only, so the shape cannot be supplied at that boundary; alternative-proof: ayokoding-web:test:quick / Start falls back to the course overview
   @e2e-exempt
   Scenario: Start falls back to the course overview
 ```

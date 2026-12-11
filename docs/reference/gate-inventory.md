@@ -76,7 +76,6 @@ needed job finished `success`. It is the required check of the ruleset.
 | `dotnet-integration`     | affected projects | `nx affected -t test:integration`                             |
 | `go-integration`         | affected projects | `nx affected -t test:integration`                             |
 | `python-integration`     | affected projects | `nx affected -t test:integration`                             |
-| `examples-*`             | course examples   | the AyoKoding examples check                                  |
 | `quality-gate`           | aggregate         | requires every job above to be `success`                      |
 
 ## Scheduled and Deployment Workflows

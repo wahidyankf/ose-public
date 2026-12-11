@@ -51,7 +51,7 @@ This creates `.env` files from all `.env.example` templates in `infra/dev/`. Use
 to overwrite existing files.
 
 **Success criteria**: Restored files appear in their original app directories (e.g.,
-`apps/ayokoding-www/.env.local`, `apps/ose-www/.env.local`).
+`apps/ayokoding-web/.env.local`, `apps/ose-www/.env.local`).
 
 **On failure**: If no backup exists, copy `.env.example` to `.env` in each app you plan to
 work on and fill in the required values.

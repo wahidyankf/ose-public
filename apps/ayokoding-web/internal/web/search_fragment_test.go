@@ -157,7 +157,7 @@ func TestSearchFragmentFirstValueWins(t *testing.T) {
 }
 
 // TestSearchFragmentEmptyStateFollowsLocale locks the empty copy of the dialog's no-hit state to the mounted locale:
-// the old app's translations give "No results found" for en and "Tidak ada hasil" for id (noResults).
+// the earlier TypeScript site's translations give "No results found" for en and "Tidak ada hasil" for id (noResults).
 func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	cases := []struct {

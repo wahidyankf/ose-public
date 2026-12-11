@@ -2,7 +2,7 @@ package web
 
 import "strings"
 
-// Ordered redirect sources mirror apps/ayokoding-www/src/redirects/*.ts and
+// Ordered redirect sources mirror the legacy redirect list and
 // next.config.ts redirects() order: localeEntry, contentNamespace,
 // learnReorg, courseRehome, learnHome, learnThreeBucket. Permanent rules use
 // 308, temporary (permanent:false) rules use 307. Query strings are preserved

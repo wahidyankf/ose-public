@@ -9,7 +9,7 @@ Continues [Report File Naming Standard — Fixer Reports (Universal Pattern)](./
 
 ## Content Validation Reports
 
-**Agents**: content-checker, tutorial-by-example-checker, content-checker, tutorial-in-the-field-checker, apps-ayokoding-www-link-checker, content-checker
+**Agents**: content-checker, tutorial-by-example-checker, content-checker, tutorial-in-the-field-checker, apps-ayokoding-web-link-checker, content-checker
 **Pattern**: `{site}__{uuid-chain}__{YYYY-MM-DD--HH-MM}__audit.md`
 
 **Examples**:

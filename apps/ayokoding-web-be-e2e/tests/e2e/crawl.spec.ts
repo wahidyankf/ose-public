@@ -355,7 +355,7 @@ test("the sitemap check fails a 308 entry and a 404 entry, and does not follow t
   }
 });
 
-// The two known old-site dead ends are bare roots of `/:path*` rows. Each chain takes a correct first hop, then ends 404
+// The two known previous-site dead ends are bare roots of `/:path*` rows. Each chain takes a correct first hop, then ends 404
 // at the address the allowlist records.
 const conceptsRoot = "/en/learn/software-engineering/infrastructure/concepts";
 const conceptsTarget = "/en/learn/software-engineering/infrastructure/by-concept";

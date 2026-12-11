@@ -26,7 +26,7 @@ See [How to Add a Programming Language](../../../../docs/how-to/add-programming-
 
 ### Golang (Reference Implementation)
 
-**Location:** `apps/ayokoding-www/content/en/learn/swe/programming-languages/golang/`
+**Location:** `apps/ayokoding-web/content/en/learn/swe/programming-languages/golang/`
 
 **Characteristics:**
 
@@ -40,7 +40,7 @@ See [How to Add a Programming Language](../../../../docs/how-to/add-programming-
 
 ### Python (Reference Implementation)
 
-**Location:** `apps/ayokoding-www/content/en/learn/swe/programming-languages/python/`
+**Location:** `apps/ayokoding-web/content/en/learn/swe/programming-languages/python/`
 
 **Characteristics:**
 
@@ -54,7 +54,7 @@ See [How to Add a Programming Language](../../../../docs/how-to/add-programming-
 
 ### Java (Reference Implementation)
 
-**Location:** `apps/ayokoding-www/content/en/learn/swe/programming-languages/java/`
+**Location:** `apps/ayokoding-web/content/en/learn/swe/programming-languages/java/`
 
 **Characteristics:**
 

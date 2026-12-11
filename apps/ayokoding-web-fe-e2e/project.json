@@ -49,7 +49,7 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-web/content/**/*.feature",
         "{workspaceRoot}/apps/*/tests/**/*",
         "{workspaceRoot}/apps/*-e2e/steps/**/*",
         "{workspaceRoot}/apps/*-e2e/src/**/*",
@@ -62,15 +62,6 @@
         "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts",
         "cwd": "apps/ayokoding-web-fe-e2e"
       },
-      "dependsOn": [{ "target": "build", "projects": "ayokoding-web" }]
-    },
-    "test:e2e:design-parity": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "npx playwright test --config=playwright.design-parity.config.ts",
-        "cwd": "apps/ayokoding-web-fe-e2e"
-      },
-      "cache": false,
       "dependsOn": [{ "target": "build", "projects": "ayokoding-web" }]
     },
     "test:e2e:ui": {
@@ -105,7 +96,7 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-web/content/**/*.feature",
         "{workspaceRoot}/apps/*/tests/**/*",
         "{workspaceRoot}/apps/*-e2e/steps/**/*",
         "{workspaceRoot}/apps/*-e2e/src/**/*",

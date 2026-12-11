@@ -1,4 +1,4 @@
-// Command parity builds the old-site URL inventory and reports the new app's
+// Command parity builds the previous-site URL inventory and reports the new app's
 // gaps against it. It is a thin entry: the behaviour lives in internal/parity.
 package main
 

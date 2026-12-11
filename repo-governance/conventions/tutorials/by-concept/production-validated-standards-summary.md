@@ -1,11 +1,11 @@
 ---
-description: "Summarizes the section-count, diagram-density, and annotation-density targets validated against ayokoding-www production content."
+description: "Summarizes the section-count, diagram-density, and annotation-density targets validated against ayokoding-web production content."
 when_to_use: "Read for a condensed summary of the numeric targets a By-Concept tutorial must hit, with current production gaps noted."
 ---
 
 # Production-Validated Standards Summary
 
-This convention reflects standards that should be achieved by by-concept tutorials on ayokoding-www:
+This convention reflects standards that should be achieved by by-concept tutorials on ayokoding-web:
 
 **Section Count**: 40-60 total
 
@@ -39,7 +39,7 @@ This convention reflects standards that should be achieved by by-concept tutoria
 5. Key takeaway (1-2 sentences)
 6. Why it matters (50-100 words)
 
-**Current state** (ayokoding-www as of 2026-01-30):
+**Current state** (ayokoding-web as of 2026-01-30):
 
 - Section counts: ✅ 42-60 sections (within target)
 - Diagram counts: ❌ 8-15 diagrams (needs enhancement to 30-50)

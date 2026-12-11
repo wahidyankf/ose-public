@@ -15,16 +15,16 @@ import (
 // MaxCrawlConcurrency is the most addresses a crawl keeps in flight at once.
 const MaxCrawlConcurrency = 8
 
-// KnownOldSiteDeadEnds is the allowlist of redirect starts the old site also
+// KnownOldSiteDeadEnds is the allowlist of redirect starts the previous site also
 // never served. Each start maps to the exact final address its chain ends on.
 // A listed start may end 404 at that address, and only when its first hop is
 // correct. Any other outcome still fails, and an entry whose start now ends 200
 // fails as stale, so the list cannot rot.
 var KnownOldSiteDeadEnds = map[string]string{
-	// The old app answers this chain with 404 at the same final address
+	// The earlier TypeScript site answers this chain with 404 at the same final address
 	// (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
 	"/en/learn/software-engineering/infrastructure/concepts": "/en/learn/legacy/software-engineering/infrastructure/by-concept",
-	// The old app answers this chain with 404 at the same final address
+	// The earlier TypeScript site answers this chain with 404 at the same final address
 	// (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
 	"/en/learn/software-engineering/infrastructure/concepts/how-to": "/en/learn/legacy/software-engineering/infrastructure/by-example",
 }

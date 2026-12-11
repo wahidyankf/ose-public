@@ -39,7 +39,7 @@ func TestLegacyPageShowsNoCourseProgressCard(t *testing.T) {
 }
 
 // TestLegacyPageNeighboursAreItsOwnLevel proves a legacy page's previous and next controls are its level neighbours, as
-// the old app's page navigation does, and never the course fallback.
+// the earlier TypeScript site's page navigation does, and never the course fallback.
 func TestLegacyPageNeighboursAreItsOwnLevel(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, legacyChromeDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/legacy/beta").Body.String()

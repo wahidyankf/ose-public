@@ -36,6 +36,6 @@ This convention exists to:
 ### What This Convention Does NOT Cover
 
 - **Internal repository lookups** — `Read`, `Grep`, `Glob` against local files. This convention is about the public web, not the local checkout.
-- **Link reachability checks** (HTTP status, redirect chains) — covered by `docs-link-checker`, `apps-ayokoding-www-link-checker`, and their fixer counterparts. Their domain is URL liveness, not content research.
+- **Link reachability checks** (HTTP status, redirect chains) — covered by `docs-link-checker`, `apps-ayokoding-web-link-checker`, and their fixer counterparts. Their domain is URL liveness, not content research.
 - **Content authorship and writing style** — see [Content Quality Principles](../quality.md) and [Convention Writing Convention](../conventions.md).
 - **Verification methodology itself** — the confidence classifications, source priority tiers, and validation patterns live in [Factual Validation Convention](../factual-validation.md). This convention governs _who does the research_, not _how verification is classified_.

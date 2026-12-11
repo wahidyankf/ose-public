@@ -1,7 +1,7 @@
 package benchmark
 
-// Page copy of the AI benchmark, keyed by the old app's aiBench* translation
-// keys (apps/ayokoding-www/src/features/i18n/core/translations.ts), so the
+// Page copy of the AI benchmark, keyed by the earlier TypeScript site's aiBench* translation
+// keys (the earlier TypeScript site's translation module), so the
 // port reads the same words as the old page, including the consensus-tier rule,
 // the no-consensus and insufficient-data disclosures, and the methodology lines.
 

@@ -1,7 +1,7 @@
 package calculator
 
-// Page copy of the cost-of-living calculator, keyed by the old app's
-// calculator translation keys (apps/ayokoding-www/src/features/i18n/core/translations.ts).
+// Page copy of the cost-of-living calculator, keyed by the earlier TypeScript site's
+// calculator translation keys (the earlier TypeScript site's translation module).
 
 var pageCopy = map[string]map[string]string{
 	"en": {

@@ -44,7 +44,6 @@ const specFiles = [
   "lesson-breadcrumb.spec.ts",
   "lesson-chrome.spec.ts",
   "lesson-sequence.spec.ts",
-  "page-height.spec.ts",
   "section-children.spec.ts",
   "theme-contrast.spec.ts",
   "playwright-owned-server.spec.ts",

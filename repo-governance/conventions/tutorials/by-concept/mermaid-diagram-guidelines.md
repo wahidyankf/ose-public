@@ -27,13 +27,13 @@ when_to_use: "Read when deciding whether a concept section needs a diagram and w
 
 **Guideline**: 30-50 total diagrams per language (same as by-example)
 
-**Production standards** (ayokoding-www enhanced target):
+**Production standards** (ayokoding-web enhanced target):
 
 - **Beginner level**: 10-15 diagrams (50-40% of 15-25 sections)
 - **Intermediate level**: 10-15 diagrams (60-75% of 12-20 sections)
 - **Advanced level**: 10-15 diagrams (60-75% of 10-20 sections)
 
-**Current production state** (ayokoding-www, needs enhancement):
+**Current production state** (ayokoding-web, needs enhancement):
 
 - Most languages: 8-15 diagrams total (below target)
 - Dart: 46 diagrams (above target, good reference)

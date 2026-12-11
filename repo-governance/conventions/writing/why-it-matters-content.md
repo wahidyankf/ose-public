@@ -1,12 +1,12 @@
 ---
-description: Rule prohibiting corporate case studies and fabricated platform scenarios in Why It Matters sections of ayokoding-www tutorials; requires theoretical explanations only
-when_to_use: Read this before writing or reviewing a Why It Matters section in an ayokoding-www tutorial.
+description: Rule prohibiting corporate case studies and fabricated platform scenarios in Why It Matters sections of ayokoding-web tutorials; requires theoretical explanations only
+when_to_use: Read this before writing or reviewing a Why It Matters section in an ayokoding-web tutorial.
 ---
 
 # Why It Matters Content Convention
 
 This convention defines the content rules for `**Why It Matters**:` sections in
-ayokoding-www tutorials. These sections must use theoretical explanations only.
+ayokoding-web tutorials. These sections must use theoretical explanations only.
 Corporate case studies, anecdotal company events, and fabricated platform scenarios
 are prohibited regardless of how plausible they appear.
 

@@ -7,7 +7,7 @@ Every new course's `_index.md` frontmatter carries: `category` (one of the 14 `C
 `annotated-concept` for every course in this plan), `estimatedHours` (an integer 1 to 200, taken only
 from the drift test's own message, formula
 `max(1, round((proseWords/200 + max(inlineCodeLines, codeFileLines)/10)/60))`), and no `status: outline`.
-The real-corpus guard `<wtests>/unit/be-steps/course-metadata.steps.ts` (`checkCourseCorpus`) runs over the
+The real-corpus guard the author's manual check of `course-metadata.steps.ts` (retired TypeScript step) (`checkCourseCorpus`) runs over the
 finished corpus and must pass for all 230 courses, not only the 48 new ones.
 
 ## Category totals after this plan

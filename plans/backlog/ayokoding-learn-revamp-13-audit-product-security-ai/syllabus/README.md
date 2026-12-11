@@ -52,6 +52,5 @@ course content, adds lessons and drilling, and may revise a course's prerequisit
 ## Source of Truth
 
 During execution, the briefs in this corpus are the target. After merge, the course pages under
-`apps/ayokoding-www/content/en/learn/courses/`, the completion and content-safety tests under
-`apps/ayokoding-www/tests/unit/be-steps/`, and the four rules in the skill modules are the source of truth, and this
+`apps/ayokoding-web/content/en/learn/courses/`, the completion and content-safety requirements (the retired Next.js app's unit tests; no surviving test file yet), and the four rules in the skill modules are the source of truth, and this
 corpus is history.

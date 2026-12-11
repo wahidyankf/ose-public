@@ -82,7 +82,7 @@ Plan 08 built the `relies-on` rows for the two security courses from the concept
 courses showed at definition level: **a detection rule, a log source, a severity rating, and a finding**.
 Its handoff table gives this plan one duty:
 
-> Before merge, search `apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md` for the
+> Before merge, search `apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md` for the
 > course slug; for each hit, read the `relies-on` row and confirm the new course still teaches the named
 > concepts. If not, edit the row and the capstone paragraph that restates it, in the same PR.
 

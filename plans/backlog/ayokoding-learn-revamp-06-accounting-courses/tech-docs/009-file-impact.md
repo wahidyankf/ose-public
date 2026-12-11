@@ -8,12 +8,7 @@ hand). Plans 02, 03, and 05 create some of the edited files; Phase 0 confirms ea
 
 ```text
 apps/
-├── ayokoding-cli/
-│   ├── toolchains/catalog.yaml                                        [E] add the `psql` language entry (D14)
-│   └── tests/
-│       ├── testdata/courses/<psql-fixture-course>/learning/code/ex-01-<slug>/  [N] fixture unit: main.sql, run.yaml, expected output
-│       └── <toolchain smoke table, as named by plan 05>               [E] one row for `psql`
-├── ayokoding-www/
+├── ayokoding-web/
 │   ├── content/en/learn/
 │   │   ├── courses/<each of the 24 accounting slugs>/
 │   │   │   ├── _index.md                                              [E] frontmatter (status removed, format, estimatedHours, prerequisites, weight for two courses); body [G]
@@ -60,7 +55,7 @@ apps/
 │       │   ├── shell/category-landing.test.tsx                        [E]
 │       │   └── shell/ramp-milestone-strip.test.tsx                    [D]
 │       └── integration/fe-steps/skills-path-composition.steps.ts     [E]
-└── ayokoding-www-fe-e2e/tests/e2e/steps/
+└── ayokoding-web-fe-e2e/tests/e2e/steps/
     ├── course-paths.steps.ts                                          [E] statement step; no-strip step
     └── <steps that use an accounting course as a real outline>        [E] re-pointed (D16; found in Phase 0)
 specs/apps/ayokoding/www/behaviours/
@@ -70,13 +65,13 @@ specs/apps/ayokoding/www/behaviours/
 ├── frontend/course-paths/skills-path-composition.feature              [E]
 ├── frontend/course-paths/path-copy.feature                            [E] (plan 02's file)
 └── frontend/course-paths/README.md                                    [E] feature list and the ramp wording
-.agents/skills/apps-ayokoding-www-developing-content/
+.agents/skills/apps-ayokoding-web-developing-content/
 ├── SKILL.md                                                           [E] link the Sharia module; tree-shape summary
 ├── reference/README.md                                                [E] index entry
 ├── reference/sharia-content.md                                        [N] rules SC1–SC8 (D9)
 └── reference/canonical-content-tree-shape.md                          [E] course layout (D15)
 <generated harness routes for the skill above>                         [G] from `./rhino harness adapters generate`
-repo-governance/development/quality/gate-adapters/ayokoding-www.md     [E] tree-shape bullet (D15); pointer to the Sharia module
+repo-governance/development/quality/gate-adapters/ayokoding-web.md     [E] tree-shape bullet (D15); pointer to the Sharia module
 plans/
 ├── backlog/README.md, in-progress/README.md, done/README.md           [E] promotion and archival only
 └── in-progress/ayokoding-learn-revamp-06-accounting-courses/
@@ -89,19 +84,17 @@ plans/
 
 ## Not Touched
 
-- `apps/ayokoding-www/content/id/**` (series decision 35).
+- `apps/ayokoding-web/content/id/**` (series decision 35).
 - The ERP and capstone courses, the ERP manifests, and the career manifests.
 - Plan 04's roadmap code (the flat branch for marked paths stays for the ERP paths).
-- `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` (never committed; restored if the dev
+- `.serena/project.yml` (never committed; restored if the dev
   server or a tool rewrites them).
-- `.env.prod`, `.env.stag`, and every other `.env*` file except an uncommitted `.env.local` if the dev
-  server needs one.
+- `.env.prod`, `.env.stag`, and every other `.env*` file.
 
 ## Architecture Documents
 
 `specs/apps/ayokoding/www/architecture.md` describes one `web` container and six bounded contexts.
 This plan adds no container, component responsibility, relationship, or boundary: it changes content
-and data, removes one presentational component, and adds one toolchain entry to the harness catalog
-(data inside `ayokoding-cli`, not a new element). The C4 reconciliation in [../delivery.md](../delivery.md)
+and data and removes one presentational component. The C4 reconciliation in [../delivery.md](../delivery.md)
 therefore records "no change" with this reason, after reading the as-built document and any C4
-document plan 05 added for `ayokoding-cli`.
+document plan 05 added for the retired example-harness CLI.

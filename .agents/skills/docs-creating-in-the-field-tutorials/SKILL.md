@@ -88,7 +88,7 @@ See [Checking In-the-Field Format](./reference/checking-in-the-field-format.md) 
 
 **Related Skills**:
 
-- `apps-ayokoding-www-developing-content` - ayokoding-web specific patterns
+- `apps-ayokoding-web-developing-content` - ayokoding-web specific patterns
 - `docs-creating-accessible-diagrams` - Accessible diagram creation
 
 ---

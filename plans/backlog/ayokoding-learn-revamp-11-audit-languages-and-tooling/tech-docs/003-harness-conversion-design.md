@@ -5,7 +5,7 @@ courses meet it. This page says how a course that has code files, inline program
 becomes a set of deterministic units, which spikes prove the hard cases first, and where a lesson may show
 code that does not run. It does not restate the contract: plan 05's `run.yaml` field guide, anchor grammar,
 fence classes, and simulation convention (rules S1 to S9) apply unchanged, and any defect in the harness is
-fixed in `apps/ayokoding-cli` with a regression test (plan 05's migration step M11), never by weakening a
+fixed in the retired example-harness CLI with a regression test (plan 05's migration step M11), never by weakening a
 course check (decision D16).
 
 ## Starting Points
@@ -339,7 +339,7 @@ anchor, `path#Lx-Ly`); a line that is marked an illustration only to avoid recor
 
 Each brief carries a budget. The budgets add up to 252 illustration fences against
 1,368 unanchored code fences today. `examples coverage` reports the count per course; the Content
-Quality Gate judges whether each one is justified, and the completion test does not count them (a count in a
+Quality Gate judges whether each one is justified, and the completion check does not count them (a count in a
 test would fix the budget, and the briefs may change after the first audit).
 
 | Course                                                                                            | Illustration budget (fences that may stay unanchored)                                              |

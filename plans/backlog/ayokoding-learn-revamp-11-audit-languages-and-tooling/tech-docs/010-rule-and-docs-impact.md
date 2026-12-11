@@ -15,7 +15,7 @@ Each rule is one obligation, stated so a reviewer can tell when it is followed a
 
 | Id  | Rule (one obligation each)                                                                                                                                                                                                                                                                                                                      | Scope                                                               | Disposition                                                                                                                                                                     |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TC1 | A lesson example whose unit models a tool, or checks configuration statically, says so in one plain sentence beside its fence; it never describes the model as the real tool                                                                                                                                                                    | `apps/ayokoding-www/content/en/learn/courses/**` with harness units | **Unenforced by decision**: telling a model from a real run needs reading the unit and the sentence; judged by the Content Quality Gate, which the adapter points at the module |
+| TC1 | A lesson example whose unit models a tool, or checks configuration statically, says so in one plain sentence beside its fence; it never describes the model as the real tool                                                                                                                                                                    | `apps/ayokoding-web/content/en/learn/courses/**` with harness units | **Unenforced by decision**: telling a model from a real run needs reading the unit and the sentence; judged by the Content Quality Gate, which the adapter points at the module |
 | TC2 | A course that has been audited to the definition of done is listed in the audited-course registry, and a listed course keeps its mode's floors: not an outline, its declared `format`, the word floor, the example count and numbering, the diagram rule, the "Why It Matters" band, the full drilling page, and units with a run specification | The courses in the registry (32 after this plan)                    | **Gated**: `audited-course-completion.feature`, eight scenarios. A course not in the registry is not bound; plans 12 and 13 add theirs                                          |
 
 Obligations in this plan that are **not** rules:
@@ -57,9 +57,9 @@ row in the floors table fails with the course and the unknown format named.
 
 | Rule     | Canonical home                                                                                                                                                                                  | Reach                                                                                                          |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| TC1      | `.agents/skills/apps-ayokoding-www-developing-content/reference/code-example-harness.md` (plan 05's module), one section beside the illustration rule                                           | Every AyoKoding content maker and fixer loads the skill; plans 12 and 13 cite it                               |
-| TC2      | `.agents/skills/apps-ayokoding-www-developing-content/reference/course-quality-guards.md` (plan 09's module), one section beside FILL1 and FILL2                                                | Same                                                                                                           |
-| TC1, TC2 | The existing pointer sentences in `repo-governance/development/quality/gate-adapters/ayokoding-www.md` (plan 05's "Example Harness" section and plan 09's pointer), each extended by one clause | The content and tutorial gates read the adapter, so the judged rule and the gated rule both reach the checkers |
+| TC1      | `.agents/skills/apps-ayokoding-web-developing-content/reference/code-example-harness.md` (plan 05's module), one section beside the illustration rule                                           | Every AyoKoding content maker and fixer loads the skill; plans 12 and 13 cite it                               |
+| TC2      | `.agents/skills/apps-ayokoding-web-developing-content/reference/course-quality-guards.md` (plan 09's module), one section beside FILL1 and FILL2                                                | Same                                                                                                           |
+| TC1, TC2 | The existing pointer sentences in `repo-governance/development/quality/gate-adapters/ayokoding-web.md` (plan 05's "Example Harness" section and plan 09's pointer), each extended by one clause | The content and tutorial gates read the adapter, so the judged rule and the gated rule both reach the checkers |
 
 If Phase 0 finds that either module is absent under that name (plan 05 or 09 named it differently), the rule
 goes into the module's merged name; if no module exists, a new module `audited-courses.md` holds both rules,
@@ -81,7 +81,7 @@ violating and a conforming example, and an enforcement line.
 ### Rule TC2 (in `course-quality-guards.md`)
 
 > **Audited courses stay audited.** A course audited to the definition of done is listed in
-> `tests/unit/be-steps/audited-courses.ts` with its `format`. Listed courses keep their mode's word floor,
+> the author's manual check of `audited-courses.ts` (retired TypeScript step) with its `format`. Listed courses keep their mode's word floor,
 > example count and numbering, diagram rule, "Why It Matters" band, five-section drilling page, and
 > `run.yaml` in every code unit. A change that would break one of them either keeps the floor or removes the
 > course from the list with a reason in the commit. Enforcement:
@@ -122,13 +122,13 @@ the working tree on a course already in the registry, run, then undone with `rtk
 the outputs are saved as evidence. A break that does not turn the command red is a defect in the step, fixed
 before the plan goes on.
 
-| Rule | Break                                                                             | Command                                                            | Expected  |
-| ---- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------- |
-| TC2  | Rename `## Code katas` to `## Katas` in one registered course's drilling page     | `UNIT-NODE tests/unit/be-steps/audited-course-completion.steps.ts` | 1, then 0 |
-| TC2  | Change `### Example 12:` to `### Example 13:` in one registered By Example course | Same                                                               | 1, then 0 |
-| TC2  | Delete one `run.yaml` of a registered code course                                 | Same                                                               | 1, then 0 |
-| TC2  | Shorten one "Why It Matters" block to 20 words                                    | Same                                                               | 1, then 0 |
-| TC2  | Remove one row from `audited-courses.ts` (the registry-complete scenario)         | Same                                                               | 1, then 0 |
+| Rule | Break                                                                             | Command                                                                                     | Expected  |
+| ---- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------- |
+| TC2  | Rename `## Code katas` to `## Katas` in one registered course's drilling page     | the author's manual check of `audited-course-completion.steps.ts` (retired TypeScript step) | 1, then 0 |
+| TC2  | Change `### Example 12:` to `### Example 13:` in one registered By Example course | Same                                                                                        | 1, then 0 |
+| TC2  | Delete one `run.yaml` of a registered code course                                 | Same                                                                                        | 1, then 0 |
+| TC2  | Shorten one "Why It Matters" block to 20 words                                    | Same                                                                                        | 1, then 0 |
+| TC2  | Remove one row from `audited-courses.ts` (the registry-complete scenario)         | Same                                                                                        | 1, then 0 |
 
 TC1 is judged: its proof is a negative run of the Content Quality Gate on one modelled example whose sentence
 was removed, which must report a finding, recorded as evidence.
@@ -142,5 +142,4 @@ No change. See [009](./009-file-impact.md#architecture-documents).
 | File                                                            | Change                                                                                                                                             |
 | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `specs/apps/ayokoding/www/behaviours/backend/content/README.md` | List `audited-course-completion.feature`                                                                                                           |
-| `apps/ayokoding-cli/README.md` (plan 05's)                      | The shard-count rule and the `since` timeout, only if rung 2b, 2c, or 3 of the CI ladder changes them                                              |
-| `docs/` and `apps/ayokoding-www/README.md`                      | Searched for statements about the number of audited courses, the harness coverage, and the CI shard count; each stale normative statement is fixed |
+| `docs/` and `apps/ayokoding-web/README.md`                      | Searched for statements about the number of audited courses, the harness coverage, and the CI shard count; each stale normative statement is fixed |

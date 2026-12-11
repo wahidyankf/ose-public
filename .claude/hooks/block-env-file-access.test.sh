@@ -132,24 +132,24 @@ assert_deny "Bash git add libs/-path .env.stag (ALLOW_PATTERN bypass regression)
 # Course fixtures named <word>.env under apps/<app>/content/** are curriculum
 # material, never real secrets; allowed under both the old and new policy.
 assert_allow "Bash cat apps/<app>/content/**/kata.env" \
-	'{"tool_name":"Bash","tool_input":{"command":"cat /r/apps/ayokoding-www/content/en/c/kata.env"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"cat /r/apps/ayokoding-web/content/en/c/kata.env"}}'
 
 assert_allow "Bash cat worktree apps/<app>/content/**/app.env" \
-	'{"tool_name":"Bash","tool_input":{"command":"cat /r/worktrees/wt/apps/ayokoding-www/content/en/c/app.env"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"cat /r/worktrees/wt/apps/ayokoding-web/content/en/c/app.env"}}'
 
 assert_allow "Bash redirect into apps/<app>/content/**/kata.env" \
-	'{"tool_name":"Bash","tool_input":{"command":"echo FOO=bar > /r/apps/ayokoding-www/content/en/c/kata.env"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"echo FOO=bar > /r/apps/ayokoding-web/content/en/c/kata.env"}}'
 
 assert_allow "Read apps/<app>/content/**/kata.env" \
-	'{"tool_name":"Read","tool_input":{"file_path":"/r/apps/ayokoding-www/content/en/c/kata.env"}}'
+	'{"tool_name":"Read","tool_input":{"file_path":"/r/apps/ayokoding-web/content/en/c/kata.env"}}'
 
 # Formerly-denied dotfile/near-.env cases — now allowed too, since only
 # .env.prod / .env.stag are restricted anywhere under the named-file rule.
 assert_allow "Bash cat apps/<app>/content/**/.env (dotfile)" \
-	'{"tool_name":"Bash","tool_input":{"command":"cat /r/apps/ayokoding-www/content/en/c/.env"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"cat /r/apps/ayokoding-web/content/en/c/.env"}}'
 
 assert_allow "Read apps/<app>/content/**/.env.local (dotfile)" \
-	'{"tool_name":"Read","tool_input":{"file_path":"/r/apps/ayokoding-www/content/en/c/.env.local"}}'
+	'{"tool_name":"Read","tool_input":{"file_path":"/r/apps/ayokoding-web/content/en/c/.env.local"}}'
 
 assert_allow "Bash cat apps/<app>/src/secrets.env (not a restricted tier)" \
 	'{"tool_name":"Bash","tool_input":{"command":"cat /r/apps/example-be/src/secrets.env"}}'

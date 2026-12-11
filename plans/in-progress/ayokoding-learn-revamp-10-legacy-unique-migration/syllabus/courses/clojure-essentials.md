@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/clojure` (13 files, 57,091 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/clojure` (13 files, 57,091 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Clojure itself in depth, beyond the `lisp` primer: idioms, the standard library, error handling, testing, and tooling a working Clojure developer needs day to day. It excludes any specialized angle already owned by another course (noted in Why this exists).
@@ -38,7 +38,7 @@ After this course you can:
 Provenance to cite in the course `## References` section. The maker re-verifies each item and the Content Quality Gate checks it; no inline confidence label is used.
 
 - Clojure's own official documentation and standard-library reference, read and dated at writing time, since standard-library APIs change between versions.
-- The pinned toolchain version in `apps/ayokoding-cli` is the single source of truth for any version-specific syntax or API; no example claims a behaviour the pinned version does not have.
+- The pinned toolchain version named in the lesson is the single source of truth for any version-specific syntax or API; no example claims a behaviour the pinned version does not have.
 
 ## Concepts
 
@@ -116,7 +116,7 @@ Build a small, idiomatic Clojure command-line tool (reads input, transforms it, 
 
 ## Course-specific checks
 
-Every example's pinned Clojure toolchain version is the one declared in `apps/ayokoding-cli`; a change to that pinned version, or to the `install` recipe, triggers the full examples run (plan 05's toolchain-change rule). Every library the course uses is named in `jars.lock` with a SHA-256; no example fetches a dependency at run time.
+Every example's pinned Clojure toolchain version is the one the lesson names; a change to that pinned version, or to the `install` recipe, means the author re-runs each affected example and compares its output with the lesson's Output block. Every library the course uses is named in `jars.lock` with a SHA-256; no example fetches a dependency at run time.
 
 ## Lineage
 

@@ -1,7 +1,7 @@
 package benchmark
 
 // Pure benchmark calculations ported from the current TypeScript core
-// (apps/ayokoding-www ai-benchmark/core): consensus tiers across independently
+// (the earlier TypeScript site's ai-benchmark core): consensus tiers across independently
 // run benchmarks, per-benchmark tiers against raw operator anchors, roster
 // filtering, API price arithmetic, the substitute finder, and the methodology
 // roster sentence. No composite or average score is computed. List order and

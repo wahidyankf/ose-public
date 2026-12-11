@@ -87,7 +87,7 @@ func (x *Index) Search(query, locale string, limit int) []Entry {
 }
 
 // queryExcerpt is the text around the first match of the query in the entry's body, 60 characters either side, with an
-// ellipsis on each cut side, as the old app's excerpt does. An entry whose body lacks the query's text (a prefix-only
+// ellipsis on each cut side, as the earlier TypeScript site's excerpt does. An entry whose body lacks the query's text (a prefix-only
 // match) shows the body's first 150 characters. An entry without a body keeps its own excerpt.
 func queryExcerpt(entry Entry, query string) string {
 	if entry.Body == "" {

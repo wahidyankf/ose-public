@@ -7,7 +7,7 @@ import (
 )
 
 // courseStartPath is the route path of the page a course's Start course link opens, and of the first page its lesson
-// sequence counts from. It follows the old app's rule (resolveCourseStartSlug): the learning overview when it is a real
+// sequence counts from. It follows the earlier TypeScript site's rule (resolveCourseStartSlug): the learning overview when it is a real
 // page; otherwise the first leaf page of the learning track, walked depth first; otherwise the course's top-level
 // overview. It is the empty string when none exists, and the landing then offers no Start link. A folder with no index
 // page is never a target, because its pages are not listed under the track.

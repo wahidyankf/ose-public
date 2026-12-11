@@ -1,21 +1,14 @@
 # Applications
 
-`apps/` contains the products, services, command-line tools, and end-to-end test projects that can be built and run from this workspace. Start with the product or capability you need; each app README has its local requirements and commands.
+`apps/` contains the products, services, and end-to-end test projects that can be built and run from this workspace. Start with the product or capability you need; each app README has its local requirements and commands.
 
 ## Product map
 
-| If you are working on               | Start here                                       | Purpose                                                                  |
-| ----------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
-| OSE's public presence               | [ose-www](./ose-www/README.md)                   | Public website for Open Sharia Enterprise and its updates.               |
-| AyoKoding                           | [ayokoding-www](./ayokoding-www/README.md)       | Educational content platform.                                            |
-| AyoKoding (Go rewrite, in progress) | [ayokoding-web](./ayokoding-web/README.md)       | Server-rendered Go + htmx sibling of the content platform.               |
-| OrganicLever's public presence      | [organiclever-www](./organiclever-www/README.md) | Static coming-soon placeholder while the OrganicLever product is paused. |
-
-## Tools
-
-| Tool                                       | Purpose                                                    |
-| ------------------------------------------ | ---------------------------------------------------------- |
-| [ayokoding-cli](./ayokoding-cli/README.md) | Check AyoKoding course code examples in pinned containers. |
+| If you are working on          | Start here                                       | Purpose                                                                  |
+| ------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------ |
+| OSE's public presence          | [ose-www](./ose-www/README.md)                   | Public website for Open Sharia Enterprise and its updates.               |
+| AyoKoding                      | [ayokoding-web](./ayokoding-web/README.md)       | Educational content platform: a server-rendered Go + htmx site.          |
+| OrganicLever's public presence | [organiclever-www](./organiclever-www/README.md) | Static coming-soon placeholder while the OrganicLever product is paused. |
 
 ## End-to-end tests
 
@@ -24,8 +17,7 @@ End-to-end projects keep browser and API behaviour separate from the application
 | Product or service          | Browser tests                                                  | API tests                                                |
 | --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------- |
 | OSE public website          | [ose-www-fe-e2e](./ose-www-fe-e2e/)                            | [ose-www-be-e2e](./ose-www-be-e2e/)                      |
-| AyoKoding                   | [ayokoding-www-fe-e2e](./ayokoding-www-fe-e2e/)                | [ayokoding-www-be-e2e](./ayokoding-www-be-e2e/)          |
-| AyoKoding (Go rewrite)      | [ayokoding-web-fe-e2e](./ayokoding-web-fe-e2e/README.md)       | [ayokoding-web-be-e2e](./ayokoding-web-be-e2e/README.md) |
+| AyoKoding                   | [ayokoding-web-fe-e2e](./ayokoding-web-fe-e2e/README.md)       | [ayokoding-web-be-e2e](./ayokoding-web-be-e2e/README.md) |
 | OrganicLever public website | [organiclever-www-fe-e2e](./organiclever-www-fe-e2e/README.md) | Not applicable; the site has no backend public boundary  |
 
 ## Work with an app

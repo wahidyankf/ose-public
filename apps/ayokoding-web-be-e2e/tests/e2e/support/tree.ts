@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const contentRoot = path.resolve(__dirname, "../../../../ayokoding-www/content");
+const contentRoot = path.resolve(__dirname, "../../../../ayokoding-web/content");
 
 // TreeSource is one published Markdown source: its locale, its path below the locale with .md, and its frontmatter.
 export type TreeSource = {

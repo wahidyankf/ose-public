@@ -61,7 +61,7 @@ ALL \*-checker agents must implement progressive writing:
 2. content-checker
 3. tutorial-by-example-checker
 4. content-checker
-5. apps-ayokoding-www-link-checker
+5. apps-ayokoding-web-link-checker
 6. content-checker
 7. docs-checker
 8. docs-link-checker

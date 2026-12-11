@@ -12,7 +12,7 @@ If a language is missing components (created before Full Set requirement), follo
 **Step 1: Audit current state**
 
 ```bash
-cd apps/ayokoding-www/content/en/learn/software-engineering/programming-language/[language]/tutorials/
+cd apps/ayokoding-web/content/en/learn/software-engineering/programming-language/[language]/tutorials/
 ls -la  # Check what exists
 ```
 

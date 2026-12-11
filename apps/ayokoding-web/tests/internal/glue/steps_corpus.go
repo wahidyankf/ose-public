@@ -22,16 +22,16 @@ const (
 // root, and one path manifest of the real manifests root.
 var unitRealRepoFiles = map[string]string{
 	"repo-config.yml": "# unit repository marker\n",
-	"apps/ayokoding-www/content/en/learn/courses/just-enough-python/_index.md":            "---\ntitle: Just Enough Python\ndescription: Python basics\ncategory: fundamentals\nformat: course\nestimatedHours: 19\n---\n\nCourse index.\n",
-	"apps/ayokoding-www/content/en/learn/courses/just-enough-python/learning/beginner.md": "---\ntitle: Beginner\ndescription: First steps\nweight: 1\n---\n\n# Beginner\n\nServed from the real corpus.\n",
-	"apps/ayokoding-www/src/features/course-paths/manifests/careers/interview-ready/backend.json": `{
+	"apps/ayokoding-web/content/en/learn/courses/just-enough-python/_index.md":            "---\ntitle: Just Enough Python\ndescription: Python basics\ncategory: fundamentals\nformat: course\nestimatedHours: 19\n---\n\nCourse index.\n",
+	"apps/ayokoding-web/content/en/learn/courses/just-enough-python/learning/beginner.md": "---\ntitle: Beginner\ndescription: First steps\nweight: 1\n---\n\n# Beginner\n\nServed from the real corpus.\n",
+	"apps/ayokoding-web/manifests/careers/interview-ready/backend.json": `{
   "pathId": "careers/interview-ready/backend",
   "title": "Backend",
   "arc": "interview-ready",
   "description": "For backend engineers.",
   "phases": [{"id": "fundamentals", "title": "Fundamentals", "kind": "core", "courses": ["just-enough-python"]}]
 }`,
-	"apps/ayokoding-www/src/features/course-paths/manifests/skills/ramp-go.json": `{
+	"apps/ayokoding-web/manifests/skills/ramp-go.json": `{
   "pathId": "skills/ramp-go",
   "title": "Ramp Go",
   "description": "Ramp into Go.",

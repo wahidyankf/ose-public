@@ -8,7 +8,7 @@ when_to_use: "Use when setting up Python under full scope."
 **Condition**: `{input.scope} == full`
 
 Required for formatting the `*.py` files: AyoKoding course corpora under
-`apps/ayokoding-www/content/**` plus a few harness helper scripts, formatted by `ruff format` through
+`apps/ayokoding-web/content/**` plus a few harness helper scripts, formatted by `ruff format` through
 `scripts/format-staged` at pre-commit. `./rhino toolchain validate` checks `ruff` on `PATH`, the binary
 that pre-commit formatting calls; it does not check Python or uv.
 

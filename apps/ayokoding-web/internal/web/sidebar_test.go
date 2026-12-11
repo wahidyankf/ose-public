@@ -69,7 +69,7 @@ func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
 	}
 }
 
-// TestSidebarGroupsCoursesByCategory locks the old app's course groups (CourseCategoryGroups): one group per category in
+// TestSidebarGroupsCoursesByCategory locks the earlier TypeScript site's course groups (CourseCategoryGroups): one group per category in
 // the taxonomy's order, a group reports its course count, and only the group holding the current page lists its courses.
 func TestSidebarGroupsCoursesByCategory(t *testing.T) {
 	courses := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0].Children[0]

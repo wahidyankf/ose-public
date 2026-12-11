@@ -65,7 +65,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class S** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 0 (the larger of the word gap and the drilling shortfall), new unit folders 0.
 - **Agent packets**: one packet per defect group (mechanical fixes, then prose fixes); no page split.
-- **Wave 5**, slot 3. Makers and fixers for this course: `apps-ayokoding-www-primer-maker` for authoring gaps, `tutorial-primer-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 5**, slot 3. Makers and fixers for this course: `apps-ayokoding-web-primer-maker` for authoring gaps, `tutorial-primer-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: `capstone-forge-ready`, `extending-neovim` (each is audited in a later wave, so this course is final first).
 
 ## Prerequisite re-check
@@ -78,17 +78,17 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - [ ] CP-1 Audit: `EX-VALIDATE` and `EX-SYNC` for `just-enough-lua` (plan 05 step M1) with the finding counts saved in the ledger; `tutorial-primer-checker` over the course folder; compare its findings with the expected classes above and edit this brief if they differ materially.
 - [ ] CP-2 Fix (S): one packet per defect group (mechanical fixes, then prose fixes); no page split. Classes: X1, X3, X8, X9, X18.
-- [ ] Filler guard: `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts` prints no fired rule (FG1 to FG6) in the row for `just-enough-lua`; a course that fires is fixed, never baselined.
+- [ ] Filler guard: the author checks by hand that `just-enough-lua` fires no filler rule (FG1 to FG6); a course that fires is fixed, never baselined. No Go test covers this rule, so the check is manual.
 - [ ] Units: 84 example units, 8 kata units, 1 capstone unit (create 0, convert 93); author workflow: edit, format, `EX-SYNC-WRITE`, `EX-RECORD`, read every recorded file.
 - [ ] Illustration budget kept: at most 2 fences.
 - [ ] CP-3 `tutorial-primer-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `just-enough-lua` exits 0 (at most 2 repair cycles).
-- [ ] CP-6 The registry row for `just-enough-lua` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit just-enough-lua course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] CP-6 The checklist row for `just-enough-lua` is checked by hand; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit just-enough-lua course` with explicit paths only: the course folder with its `_index.md`, the registry row.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/just-enough-lua/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/just-enough-lua/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

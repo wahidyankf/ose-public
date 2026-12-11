@@ -19,7 +19,7 @@ non-destructively, and a **fixer** applies only validated, high-confidence fixes
 - [Stage 3: Fixer — Responsibilities and Workflow](./maker-checker-fixer/stage-3-fixer-responsibilities-and-workflow.md) — The fixer's responsibilities and priority-based execution. Use when determining fix priority.
 - [Common Workflows](./maker-checker-fixer/common-workflows.md) — The three common maker-checker-fixer workflows. Use when choosing a workflow for a task.
 - [Agent Categorization by Color](./maker-checker-fixer/agent-categorization-by-color.md) — How the three stages map to agent colors. Use when verifying an agent's color.
-- [Agent Families — repo-rules and ayokoding-www](./maker-checker-fixer/agent-families-repo-rules-and-ayokoding-www.md) — Two agent families using this pattern. Use for repo-wide rules or ayokoding-www content.
+- [Agent Families — repo-rules and ayokoding-web](./maker-checker-fixer/agent-families-repo-rules-and-ayokoding-web.md) — Two agent families using this pattern. Use for repo-wide rules or ayokoding-web content.
 - [Agent Families — docs-tutorial, ose-www-content, and readme](./maker-checker-fixer/agent-families-docs-tutorial-ose-www-content-and-readme.md) — Three agent families using this pattern. Use for tutorials, ose-www content, or READMEs.
 - [Agent Families — docs and plan](./maker-checker-fixer/agent-families-docs-and-plan.md) — Two agent families using this pattern. Use for documentation accuracy or plan completeness.
 - [Agent Families — se-separation and repo-workflow](./maker-checker-fixer/agent-families-se-separation-and-repo-workflow.md) — The remaining two agent families using this pattern. Use for SE-doc separation or workflow docs.

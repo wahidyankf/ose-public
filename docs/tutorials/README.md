@@ -23,7 +23,7 @@ a specific question.
 ## Looking for learning content?
 
 General software-engineering learning content lives with the
-[AyoKoding website](../../apps/ayokoding-www/content/en/learn/). These OSE tutorials stay here
+[AyoKoding website](../../apps/ayokoding-web/content/en/learn/). These OSE tutorials stay here
 because they explain how to work with this repository and its products.
 
 ## Next steps

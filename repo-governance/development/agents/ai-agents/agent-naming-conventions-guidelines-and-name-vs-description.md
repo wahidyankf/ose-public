@@ -29,6 +29,6 @@ description: Expert documentation writer specializing in GitHub-compatible markd
 Example - App-scoped agent:
 
 ```yaml
-name: apps-ayokoding-www-general-maker # Includes scope prefix
-description: Expert at creating general Next.js content for ayokoding-www. Use when creating or updating general content pages for the AyoKoding website. # Detailed usage guidance
+name: apps-ayokoding-web-general-maker # Includes scope prefix
+description: Expert at creating general content for ayokoding-web. Use when creating or updating general content pages for the AyoKoding website. # Detailed usage guidance
 ```

@@ -86,7 +86,7 @@ validation order.
 
 **Primary Convention**: [By Example Tutorial Convention](../../../repo-governance/conventions/tutorials/swe-by-example.md)
 
-**Related Skills**: `apps-ayokoding-www-developing-content`, `docs-creating-accessible-diagrams`
+**Related Skills**: `apps-ayokoding-web-developing-content`, `docs-creating-accessible-diagrams`
 
 ---
 

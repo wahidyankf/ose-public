@@ -128,7 +128,7 @@ re-decided here; a record cites them where they bind.
 ## D9 — A Durable Home for the Sharia Rules
 
 - **Selected:** a new reference module
-  `.agents/skills/apps-ayokoding-www-developing-content/reference/sharia-content.md`, linked from the
+  `.agents/skills/apps-ayokoding-web-developing-content/reference/sharia-content.md`, linked from the
   skill and from the AyoKoding gate adapter, with the content-shape test gating the checkable parts.
 - **Alternatives:** (a) keep the rules only in this plan (archived after merge); (b) put them in the
   gate adapter only.
@@ -171,7 +171,7 @@ re-decided here; a record cites them where they bind.
 ## D12 — A Content-Shape Test in the App's Test Suite
 
 - **Selected:** `accounting-course-completion.feature` bound by a Unit step file over the real content.
-- **Alternatives:** (a) an `ayokoding-cli` subcommand; (b) a one-time measurement recorded as
+- **Alternatives:** (a) a subcommand of the retired example-harness CLI; (b) a one-time measurement recorded as
   evidence only.
 - **Prior art:** plan 02's outline guard and plan 03's metadata drift test both read real content in
   the Unit suite; series decision 37 forbids ad-hoc scripts.

@@ -14,7 +14,7 @@ import (
 // landingPathCardCap is the most career path cards the landing shows. The old landing's hero shows at most four.
 const landingPathCardCap = 4
 
-// careersArcHue and skillsSubjectHue are the old app's accent mapping (path-hue.ts, DD-50). Each careers arc and each
+// careersArcHue and skillsSubjectHue are the earlier TypeScript site's accent mapping (path-hue.ts, DD-50). Each careers arc and each
 // skills subject carries one of the six hues; the hue is decorative and sits beside the path's name.
 var careersArcHue = map[string]string{
 	"interview-ready":       "honey",
@@ -42,7 +42,7 @@ func pathHue(pathID, arc string) string {
 	return ""
 }
 
-// entryCopy is the locale text of the entry pages, taken from the old site's translations (features/i18n/core).
+// entryCopy is the locale text of the entry pages, taken from the previous site's translations (features/i18n/core).
 type entryCopy struct {
 	HeroHeading    string
 	HeroIntro      string

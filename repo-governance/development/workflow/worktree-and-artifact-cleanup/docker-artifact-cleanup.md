@@ -9,7 +9,7 @@ Bring down only the Podman artifacts **this session started or built**: the Comp
 brought up, the containers, networks, and anonymous volumes those projects created, and the images
 it built locally for them. Inventory before removal, as for every other class.
 
-Run this **before** the worktree is removed. The dev stacks (`infra/dev/ayokoding-www`,
+Run this **before** the worktree is removed. The dev stacks (`infra/dev/ayokoding-web`,
 `infra/dev/organiclever-www`, `infra/dev/ose-www`) build from worktree paths, so a running stack
 holds references into the directory the next step deletes.
 

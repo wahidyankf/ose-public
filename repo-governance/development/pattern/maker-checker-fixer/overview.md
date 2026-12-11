@@ -37,7 +37,7 @@ Each role is implemented as a separate agent with specific responsibilities and 
 This pattern is used across multiple agent families. See [AI Agents Index](../../../../agents/README.md) for the complete list of agent families using this pattern. Key families include:
 
 1. **repo-rules-\*** - Repository-wide consistency
-2. **apps-ayokoding-www-\*** - Next.js 16 content for ayokoding-www
+2. **apps-ayokoding-web-\*** - content for ayokoding-web
 3. **docs-tutorial-\*** - Tutorial quality validation
 4. **apps-ose-www-content-\*** - Next.js 16 content for ose-www
 5. **readme-\*** - README quality standards

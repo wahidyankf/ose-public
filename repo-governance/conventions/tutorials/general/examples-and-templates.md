@@ -7,7 +7,7 @@ when_to_use: "Read when you need a starting template or a worked example to copy
 
 ## Exemplary Tutorial: Quick Start Structure
 
-See existing tutorials in `apps/ayokoding-www/content/` as examples. Future tutorials should exemplify:
+See existing tutorials in `apps/ayokoding-web/content/` as examples. Future tutorials should exemplify:
 
 **These exemplify**: - Clear structure with all required sections - Progressive scaffolding from simple to complex - Visual completeness with diagrams and formulas - Hands-on practice exercises and challenges - Narrative flow with teacher voice - Real-world relevance throughout
 

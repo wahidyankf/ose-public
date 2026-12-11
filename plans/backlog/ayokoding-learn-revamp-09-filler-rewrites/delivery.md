@@ -99,9 +99,9 @@ flowchart TD
 - **Main thread (coordinator):** owns the execution ledger, every gate, every commit, index
   generation, and every shared file. It keeps itself free and fills background slots first.
 - **At most 3 background agents at any time** (N = 3):
-  - Phases 3–5: one maker per course — `apps-ayokoding-www-by-example-maker` (seven courses) or
-    `apps-ayokoding-www-primer-maker` (`just-enough-fsharp`). Each writes only inside
-    `apps/ayokoding-www/content/en/learn/courses/<slug>/`, never the `_index.md` frontmatter.
+  - Phases 3–5: one maker per course — `apps-ayokoding-web-by-example-maker` (seven courses) or
+    `apps-ayokoding-web-primer-maker` (`just-enough-fsharp`). Each writes only inside
+    `apps/ayokoding-web/content/en/learn/courses/<slug>/`, never the `_index.md` frontmatter.
   - The gates run the checker and fixer agents the gate workflows name, inside that course's slot.
   - Phase 1: `specs-maker` (Gherkin), then one `swe-developer` (tests and code), in sequence because
     they share step files.
@@ -123,19 +123,17 @@ flowchart TD
   [tech-docs/006](./tech-docs/006-execution-model.md#the-execution-ledger). Other scratch (raw output,
   curl bodies, probe courses, patches of BLOCKED courses) lives in `local-tmp/ayokoding-learn/plan-09/`
   (gitignored).
-- **No ad-hoc scripts (series decision 37).** Checks run through the app's tests and `ayokoding-cli`.
+- **No ad-hoc scripts (series decision 37).** Checks run through the app's tests and the author's own code-unit check.
   Read-only inspection with `rtk git grep`, `rtk git diff`, `rtk git ls-tree`, `rtk jq`, and `rtk wc -w`
   is fine.
 - **Evidence hygiene:** evidence files contain repository-relative paths only. Never paste an
   absolute home-directory path, a hostname, a token, or `.env*` content.
-- **Never commit** `apps/ayokoding-www/next-env.d.ts` (the dev server rewrites it) or
-  `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
+- **Never commit** `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
   `rtk git checkout -- <file>` if it shows as modified.
-- **Indonesian content stays untouched (decision 35).** `GEN-INDEXES` and `DEV` regenerate indexes for
-  both locales. After each run, `rtk git status --short -- apps/ayokoding-www/content/id` must be
-  empty; if not, run `rtk git checkout -- apps/ayokoding-www/content/id`.
-- **Never touch** `.env.prod` or `.env.stag`. If the dev server needs a variable, copy the key from
-  `apps/ayokoding-www/.env.example` into an uncommitted `apps/ayokoding-www/.env.local`.
+- **Indonesian content stays untouched (decision 35).** and `DEV` regenerate indexes for
+  both locales. After each run, `rtk git status --short -- apps/ayokoding-web/content/id` must be
+  empty; if not, run `rtk git checkout -- apps/ayokoding-web/content/id`.
+- **Never touch** `.env.prod` or `.env.stag`.
 - **No git identity changes.** Never run `git config user.*`. Never use a bare `git stash`.
 - **Bounded loops (user, 2026-10-09: "semua jadi 2 aja"):** every quality gate runs with
   `max-cycles: 2`, and every maker→checker loop runs at most 2 cycles. A course still failing after
@@ -144,8 +142,7 @@ flowchart TD
   until the user decides. Only the user's words change a cap.
 - **Failure handling:** on any unexpected failure, save the output to the phase evidence file, fix the
   root cause (never skip, retry-until-green, loosen, widen, or delete a test), rerun the same command,
-  and note the fix. A harness defect is fixed in `apps/ayokoding-cli` with a regression test (plan 05's
-  M11), never by weakening a course check. A flaky run is a defect at its root (a clock, a seed, a
+  and note the fix. A defect in a code unit is fixed in the unit, never by weakening a course check. A flaky run is a defect at its root (a clock, a seed, a
   thread order, a CPU count), never a reason to retry.
 - **Facts are probes (rule A3).** Every version, default, count, and policy in a brief is fetched again
   at execution, recorded with its value, source, and access date, and the brief is corrected when the
@@ -159,52 +156,36 @@ flowchart TD
 
 Run every command from the execution worktree root. Expected results are stated at each use.
 
-| Name                 | Command                                                                                                                                                                                                                                                                                   |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UNIT-FE <file>`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit-fe <file>`                                                                                                                                            |
-| `UNIT-NODE <file>`   | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit <file>`                                                                                                                                               |
-| `QUICK`              | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:quick`                                                                                                                                                                 |
-| `INTEGRATION`        | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:test:integration`                                                                                                                                                              |
-| `BEHAVIOUR`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:coverage:behaviour`                                                                                                                                                    |
-| `E2E-BEHAVIOUR`      | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:coverage:behaviour`                                                                                                                                             |
-| `BE-E2E-BEHAVIOUR`   | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:coverage:behaviour`                                                                                                                                             |
-| `E2E-QUICK`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:quick`                                                                                                                                                          |
-| `E2E`                | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e`                                                                                                                                                               |
-| `BUILD`              | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:build`                                                                                                                                                                         |
-| `GEN-INDEXES`        | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes`                                                                                                                                                       |
-| `VALIDATE-INDEXES`   | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:validate-indexes`                                                                                                                                                           |
-| `DEV`                | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-www` (serves `http://localhost:3101`)                                                                                                                                             |
-| `LINT-MD`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm run lint:md`                                                                                                                                                                                             |
-| `CLI-BUILD`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:build`                                                                                                                                                                      |
-| `CLI-QUICK`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:test:quick`                                                                                                                                                                 |
-| `CLI-E2E`            | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-cli:test:e2e`                                                                                                                                                                      |
-| `CLI <args>`         | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli <args>`                                                                                                                                                                   |
-| `FIXTURE <args>`     | `CLI --content apps/ayokoding-cli/tests/testdata/courses <args>`                                                                                                                                                                                                                          |
-| `SMOKE`              | `CLI --content apps/ayokoding-cli/tests/testdata/toolchain-smoke examples check --all`                                                                                                                                                                                                    |
-| `EX-VALIDATE <slug>` | `CLI examples validate --course <slug>`                                                                                                                                                                                                                                                   |
-| `EX-SYNC <slug>`     | `CLI examples sync --course <slug>` (add `--write` to repair anchored fences)                                                                                                                                                                                                             |
-| `EX-RECORD <slug>`   | `CLI examples run --course <slug> --record` (writes only missing expected files)                                                                                                                                                                                                          |
-| `EX-CHECK <slug>`    | `CLI examples check --course <slug>`                                                                                                                                                                                                                                                      |
-| `EX-COVERAGE`        | `CLI --output json examples coverage`                                                                                                                                                                                                                                                     |
-| `EXAMPLES`           | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:examples:check` (add `--configuration=full` for a full run)                                                                                                                    |
-| `RUFF <files>`       | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ruff format --no-cache <files>`                                                                                                                                                                              |
-| `UV-LOCK <slug>`     | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- uv pip compile --generate-hashes apps/ayokoding-www/content/en/learn/courses/<slug>/learning/code/requirements.in -o apps/ayokoding-www/content/en/learn/courses/<slug>/learning/code/requirements.lock` |
+| Name               | Command                                                                                                                                                                                                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `QUICK`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick`                                                                                                                                                                 |
+| `INTEGRATION`      | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration`                                                                                                                                                              |
+| `BEHAVIOUR`        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:behaviour:coverage:behaviour`                                                                                                                                          |
+| `E2E-BEHAVIOUR`    | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:behaviour:coverage`                                                                                                                                             |
+| `BE-E2E-BEHAVIOUR` | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:behaviour:coverage`                                                                                                                                             |
+| `E2E-QUICK`        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:quick`                                                                                                                                                          |
+| `E2E`              | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`                                                                                                                                                               |
+| `BUILD`            | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:build`                                                                                                                                                                         |
+| `DEV`              | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:dev`                                                                                                                                                                          |
+| `LINT-MD`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm run lint:md`                                                                                                                                                                                             |
+| `RUFF <files>`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ruff format --no-cache <files>`                                                                                                                                                                              |
+| `UV-LOCK <slug>`   | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- uv pip compile --generate-hashes apps/ayokoding-web/content/en/learn/courses/<slug>/learning/code/requirements.in -o apps/ayokoding-web/content/en/learn/courses/<slug>/learning/code/requirements.lock` |
 
-Four names are new in this plan. Each is a shorthand over `UNIT-NODE`, and Phase 0 replaces a file name
+Four names are new in this plan. Each is a shorthand over `QUICK`, and Phase 0 replaces a file name
 with the merged one where plans 03 or 06 renamed it:
 
-| Name         | Command                                                                                                                                                     |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GUARD`      | `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts --reporter=verbose` (prints the guard's metrics table for every course through `console.info`)        |
-| `COMPLETION` | `UNIT-NODE tests/unit/be-steps/filler-course-completion.steps.ts`                                                                                           |
-| `DRIFT`      | `UNIT-NODE tests/unit/be-steps/course-metadata.steps.ts` (plan 03's metadata drift test; it prints "Expected estimatedHours for every non-outline course:") |
-| `INTEGRITY`  | `UNIT-NODE tests/unit/features/course-paths/manifests/path-model-integrity.unit.test.ts` (plan 02's integrity rules)                                        |
+| Name         | Command                                                                                                    |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| `GUARD`      | `QUICK` (prints the guard's metrics table for every course through `console.info`)                         |
+| `COMPLETION` | `QUICK`                                                                                                    |
+| `DRIFT`      | `QUICK` (plan 03's metadata drift test; it prints "Expected estimatedHours for every non-outline course:") |
+| `INTEGRITY`  | `QUICK` (plan 02's integrity rules)                                                                        |
 
-`UNIT-FE` runs files under `tests/unit/fe-steps/` and `tests/unit/features/**/*.test.{ts,tsx}`; `UNIT-NODE`
+`QUICK` runs files under `tests/unit/fe-steps/` and `tests/unit/features/**/*.test.{ts,tsx}`; `QUICK`
 runs `*.unit.test.ts` files and `tests/unit/be-steps/`. Paths after these two commands are relative to
-`apps/ayokoding-www/`. The guard's pure tests (`tests/unit/features/content/core/*.test.ts`) run with
-`UNIT-FE`; the scanner test and every step file run with `UNIT-NODE`. `CLI` uses the default content root
-`apps/ayokoding-www/content/en/learn/courses`; build it with `CLI-BUILD` after any CLI or catalog change
+`apps/ayokoding-web/`. The guard's pure tests (`tests/unit/features/content/core/*.test.ts`) run with
+`QUICK`; the scanner test and every step file run with `QUICK`. `CLI` uses the default content root
+`apps/ayokoding-web/content/en/learn/courses`; build it with after any CLI or catalog change
 (the catalog is embedded). Every `EX-*` command accepts more than one `--course`. If Phase 0 records
 different merged names for any target or command, use the merged names everywhere below.
 
@@ -214,7 +195,7 @@ different merged names for any target or command, use the merged names everywher
       change set; do not extend a commit beyond it.
 - [ ] [AI] Use the fewest build-valid, independently reviewable and revertible commits, one coherent
       purpose each: one for the guard (Phase 1), one for the toolchain changes (Phase 2), **one per DONE
-      course** (`feat(ayokoding-www): rewrite <slug> course`), one each for the end-state scenario, the
+      course** (`feat(ayokoding-web): rewrite <slug> course`), one each for the end-state scenario, the
       rules and docs, then evidence and the archival move.
 - [ ] [AI] Follow Conventional Commits: `<type>(<scope>): <description>`, imperative, no period.
 - [ ] [AI] Keep each change with its tests, specs, regenerated indexes, docs, and generated harness
@@ -304,15 +285,12 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       `rtk git grep -n "<name>" origin/main -- apps specs repo-governance .agents` and record the merged file and
       spelling in a name map in the baseline evidence: `estimatedHours`,
       `Expected estimatedHours for every non-outline course`, `course-corpus-check`, `outlineCourseIds`,
-      `checkPathModelIntegrity`, `accounting-course-completion.steps.ts`, `behaviour-coverage.json`,
-      `examples:check`, `Adding a Toolchain`, `course-rehome-redirects.steps.tsx`. Then open the vitest
-      configuration of `apps/ayokoding-www` and record the include globs of the `unit` and `unit-fe`
-      projects. Acceptance: every name is found (or its merged replacement is recorded), and the globs
+      `checkPathModelIntegrity`, `accounting-course-completion.steps.ts`. Acceptance: every name is found (or its merged replacement is recorded), and the globs
       cover the new test files named in [tech-docs/007](./tech-docs/007-testing-strategy.md); if a new file
       would fall under neither project, fix the glob or the file name before Phase 1. A missing name with
       no replacement stops the plan. Replace the shorthand names in the Command Reference with the merged
       names.
-- [ ] [AI] **Harness and catalog:** run `CLI-BUILD`, then `CLI toolchains list`. Acceptance: the catalog
+- [ ] [AI] **Harness and catalog:** run then `CLI toolchains list`. Acceptance: the catalog
       lists `python`, `shell`, `dotnet`, `typescript`, `ocaml`, `rust`, `racket`, and `java`; record each
       version and image digest. Record whether `clojure` is **absent** (Phase 2 adds it) and whether the
       `java` entry has an install recipe (Phase 2 adds one if not). If either was added by an earlier
@@ -323,7 +301,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       example anchors or a page-title rule). A convention that changes what a course page must contain
       is applied to the brief of each affected course before Phase 3, in the plan folder, and recorded.
 - [ ] [AI] **Manifest location and placement:** find the three software-engineer manifests on the merged
-      tree (`rtk git ls-tree -r --name-only origin/main apps/ayokoding-www/src/features/course-paths/manifests`).
+      tree (`rtk git ls-tree -r --name-only origin/main apps/ayokoding-web/src/features/course-paths/manifests`).
       Open each and record, for each of the eight courses, its phase and position. Fill in the table
       "Observed in the Merged Manifests" in [syllabus/paths/README.md](./syllabus/paths/README.md#observed-in-the-merged-manifests).
       Acceptance: every course sits in an extension phase as the table above it says, and no other
@@ -331,7 +309,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       edge below fails.
 - [ ] [AI] **Dependency search (series decision 40):** run the search in
       [syllabus/paths/README.md](./syllabus/paths/README.md#where-the-eight-courses-sit) with
-      `rtk git grep -l -E "<the eight slugs and lisp, separated by |>" origin/main -- apps/ayokoding-www/content apps/ayokoding-www/src apps/ayokoding-www/tests specs/apps/ayokoding`.
+      `rtk git grep -l -E "<the eight slugs and lisp, separated by |>" origin/main -- apps/ayokoding-web/content apps/ayokoding-web/src apps/ayokoding-web/tests specs/apps/ayokoding`.
       Classify every hit outside the eight course folders: manifest, a course page that names one of the
       eight as a prerequisite or in a link, a plan 08 capstone, a legacy "Superseded by" line, or the
       redirect test. Acceptance: all hits are of those kinds and depend only on a slug or URL; any other
@@ -348,18 +326,18 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       knowledge in its overview instead. Then restore the three files with `rtk git checkout -- <files>`
       (each course's real edit happens at its CP-6) and record the result per edge.
 - [ ] [AI] **Plan 08 dependents:** run
-      `rtk git grep -n -E "defensive-security|vulnerability-management-and-assessment" origin/main -- 'apps/ayokoding-www/content/en/learn/courses/capstone-*'`.
+      `rtk git grep -n -E "defensive-security|vulnerability-management-and-assessment" origin/main -- 'apps/ayokoding-web/content/en/learn/courses/capstone-*'`.
       Acceptance: record each capstone, its `## What this course relies on` row, and the concepts it
       names; compare with the table in [tech-docs/005](./tech-docs/005-security-content-and-accuracy.md#capstone-handoff)
       (`capstone-secure-service`, `capstone-real-world-delivery`, `capstone-build-your-own-pentest-engine`
       on 2026-10-09). A row that names a concept outside the four (detection rule, log source, severity
       rating, finding) is recorded and added to the brief of the course it names.
 - [ ] [AI] **Plan 06 and 07 completion tests:** confirm
-      `apps/ayokoding-www/tests/unit/be-steps/accounting-course-completion.steps.ts` (and plan 07's ERP
+      `apps/ayokoding-web/tests/unit/be-steps/accounting-course-completion.steps.ts` (and plan 07's ERP
       equivalent) exist on `origin/main`. Acceptance: both found, as the pattern this plan's
       `filler-course-completion.steps.ts` follows.
 - [ ] [AI] **Drift check — the eight courses:** run
-      `rtk git diff --stat bb7f90137 origin/main -- apps/ayokoding-www/content/en/learn/courses/build-your-own-git apps/ayokoding-www/content/en/learn/courses/compilers-parsers-and-transpilers apps/ayokoding-www/content/en/learn/courses/type-systems apps/ayokoding-www/content/en/learn/courses/just-enough-fsharp apps/ayokoding-www/content/en/learn/courses/lisp apps/ayokoding-www/content/en/learn/courses/enterprise-java-and-the-jvm apps/ayokoding-www/content/en/learn/courses/defensive-security apps/ayokoding-www/content/en/learn/courses/vulnerability-management-and-assessment`.
+      `rtk git diff --stat bb7f90137 origin/main -- apps/ayokoding-web/content/en/learn/courses/build-your-own-git apps/ayokoding-web/content/en/learn/courses/compilers-parsers-and-transpilers apps/ayokoding-web/content/en/learn/courses/type-systems apps/ayokoding-web/content/en/learn/courses/just-enough-fsharp apps/ayokoding-web/content/en/learn/courses/lisp apps/ayokoding-web/content/en/learn/courses/enterprise-java-and-the-jvm apps/ayokoding-web/content/en/learn/courses/defensive-security apps/ayokoding-web/content/en/learn/courses/vulnerability-management-and-assessment`.
       For every listed file, open its diff and name the plan that made it. Acceptance: every change comes
       from plans 01 to 05 (for example plan 01's title-prefix removal and plan 03's `category`, `description`,
       `format`, and `estimatedHours`), and none adds teaching content; record the list. Otherwise stop
@@ -370,10 +348,10 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       [tech-docs/003](./tech-docs/003-filler-guard.md#owners). Acceptance: record "no change" or the
       re-tagged courses; Phase 1 uses the recorded tags.
 - [ ] [AI] **Skill reference and adapter:** run
-      `rtk git ls-tree --name-only origin/main .agents/skills/apps-ayokoding-www-developing-content/reference/`.
+      `rtk git ls-tree --name-only origin/main .agents/skills/apps-ayokoding-web-developing-content/reference/`.
       Acceptance: record whether `course-quality-guards.md` exists; if another plan created it, Phase 8
       reconciles instead of creating. Record the current pointer sentences in
-      `repo-governance/development/quality/gate-adapters/ayokoding-www.md`.
+      `repo-governance/development/quality/gate-adapters/ayokoding-web.md`.
 - [ ] [AI] **`uv` available:** run `rtk uv --version`. Acceptance: a version prints. If not, run the
       toolchain provision command above and record it.
 - [ ] [AI] **Vercel MCP re-probe:** check this session's available tools for a Vercel MCP server and
@@ -385,7 +363,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       course ("no units" is expected). Run `rtk wc -w` over each course's Markdown and record the counts
       against [tech-docs/001](./tech-docs/001-current-state.md#the-eight-courses-today).
 - [ ] [AI] Run `QUICK`, `BEHAVIOUR`, `E2E-BEHAVIOUR`, `BE-E2E-BEHAVIOUR`, `INTEGRATION`,
-      `VALIDATE-INDEXES`, `EXAMPLES`, `E2E-QUICK`, and `E2E`. Acceptance: each exits 0; record the
+      `E2E-QUICK`, and `E2E`. Acceptance: each exits 0; record the
       counts. If anything fails before any change, fix the root cause first.
 - [ ] [AI] Start `DEV` in the background. With Playwright MCP at 375×800 and 1280×800 open
       `/en/learn/courses`, `/en/learn/courses/build-your-own-git`,
@@ -399,7 +377,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       `trpc-en-before.*`. Acceptance: status 200; record the number of `outlineCourseIds` (the baseline B)
       and keep the `manifests` subtree of the response (`rtk jq -S '.[0].result.data.json.manifests'`) in
       `local-tmp/ayokoding-learn/plan-09/` for the Phase 10 comparison. Stop `DEV`; then confirm
-      `rtk git status --short -- apps/ayokoding-www/content/id` is empty (restore if not).
+      `rtk git status --short -- apps/ayokoding-web/content/id` is empty (restore if not).
 - [ ] [AI] Create the ledger section `## Plan 09 — filler rewrites` with one `PENDING` row per course,
       ordered by wave as in [tech-docs/006](./tech-docs/006-execution-model.md#waves-in-prerequisite-order).
 
@@ -410,7 +388,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 - [ ] [AI] The plan quality gate verdict line is recorded in this file's header, with verdict `PASS`
       or `PASS_WITH_FINDINGS` after at most 2 cycles.
 - [ ] [AI] `Provisioning status: provisioned` with identity and inventory recorded.
-- [ ] [AI] `<plan>/evidence/phase-0-baseline.md` records: the completed declared predecessors and current merged-source revision, the name map and vitest globs, the catalog result, the plan 01 and 04 conventions, the manifest
+- [ ] [AI] `<plan>/evidence/phase-0-baseline.md` records: the completed declared predecessors and current merged-source revision, the name map, the catalog result, the plan 01 and 04 conventions, the manifest
       placement, the dependency search with its classification, the prerequisite-edge result, the plan 08
       dependents, the drift check, the owner tags, the skill-module result, the Vercel probe, the M1 counts,
       every baseline exit code, and B.
@@ -450,7 +428,7 @@ write the least code that passes (GREEN), then clean (REFACTOR).
 
 ### AC-1.2 — RED: the rules on synthetic samples
 
-- [ ] [AI] Create `apps/ayokoding-www/src/features/content/core/course-filler.ts` with only the interface of
+- [ ] [AI] Create `apps/ayokoding-web/src/features/content/core/course-filler.ts` with only the interface of
       [tech-docs/003](./tech-docs/003-filler-guard.md#files-and-interfaces): `FILLER_RULES`, the types,
       the six threshold constants (each with the flagged extreme, the threshold, and the healthy extreme
       from the calibration table in a comment), and an `evaluateCourse` that returns every rule with
@@ -464,7 +442,7 @@ write the least code that passes (GREEN), then clean (REFACTOR).
       that end in the same 30-word paragraph fire at 90 other words and do not at 91), the minimum-sample
       rule, and the normalizers (digits, strings, and comments by extension, including an unknown
       extension). Bind the same cases in `tests/unit/be-steps/course-filler.steps.ts` for the scenario
-      outlines. Run `UNIT-FE tests/unit/features/content/core/course-filler.test.ts`. Acceptance: every
+      outlines. Run `QUICK`. Acceptance: every
       test fails on its assertion, not on an import or type error; save the output.
 
 ### AC-1.3 — GREEN: the rules
@@ -482,7 +460,7 @@ write the least code that passes (GREEN), then clean (REFACTOR).
       varied course, an outline course (skipped), a flat `ex-NN` file as a unit, a comment-heavy unit, an
       unknown extension, an `obj/` folder (ignored), and a unit folder four levels deep. Bind the scan
       scenarios in the steps file. Create `shell/course-filler-scan.ts` with the two exported signatures
-      only. Run `UNIT-NODE` on both files. Acceptance: every test fails on its assertion.
+      only. Run `QUICK` on both files. Acceptance: every test fails on its assertion.
 - [ ] [AI] **GREEN:** implement `scanCourseFiller(coursesDir)` (read `_index.md` frontmatter for
       `status: outline`, pages without a `code` path segment, units as `ex-NN-*` and `kata-NN-*` folders and
       flat files, the skip lists of the normalization table) and `formatFillerReport(reports)`. Rerun.
@@ -543,7 +521,7 @@ write the least code that passes (GREEN), then clean (REFACTOR).
 - [ ] [AI] Tidy names and move shared fixtures into the support folder. Run `QUICK` and record the
       unit coverage of the three new modules (the unit project enforces 99% of lines). Run `BEHAVIOUR`,
       `E2E-BEHAVIOUR`, and `BE-E2E-BEHAVIOUR`. Acceptance: all exit 0. Commit
-      `feat(ayokoding-www): add course filler guard, baseline, and completion checks`.
+      `feat(ayokoding-web): add course filler guard, baseline, and completion checks`.
 
 ### Phase 1 Gate
 
@@ -564,133 +542,7 @@ write the least code that passes (GREEN), then clean (REFACTOR).
 
 ## Phase 2: Toolchains and Probes
 
-- **Input:** [tech-docs/004](./tech-docs/004-code-harness-and-determinism.md#two-toolchain-changes) (the two
-  toolchain changes) and its [Phase 2 Probes](./tech-docs/004-code-harness-and-determinism.md#phase-2-probes);
-  decisions D4, D5, D6, and D10; plan 05's "Adding a Toolchain" procedure; the Phase 0 catalog result.
-- **Outcome:** the `clojure` catalog entry and the `java` hash-locked jar recipe exist, each with a fixture
-  unit, a smoke-table row, and a successful `toolchains build`; probes P1 to P11 are recorded; every design
-  question they decide is answered before any course is written.
-- **Proof:** `<plan>/evidence/phase-2-toolchains.md` and `<plan>/evidence/phase-2-probes.md`.
-- _Suggested executor: `swe-developer`._
-
-If Phase 0 found `clojure` or a `java` install recipe already in the catalog, skip the matching AC-2.1 or
-AC-2.2, record the existing entry, and run only its probe.
-
-### AC-2.1 — The `clojure` entry
-
-- [ ] [AI] **RED:** add a smoke course under `apps/ayokoding-cli/tests/testdata/toolchain-smoke/`, in plan
-      05's layout, with one unit `ex-01-sorted-map/` (a `main.clj` that prints a sorted map, a `run.yaml`
-      with toolchain `clojure`, and `expected/main.stdout.txt`), and add its row to plan 05's toolchain smoke
-      table. Run `CLI-BUILD`, then
-      `CLI --content apps/ayokoding-cli/tests/testdata/toolchain-smoke examples validate --course <the smoke course>`.
-      Acceptance: it fails with the harness's unknown-toolchain finding for `clojure`; save the output.
-- [ ] [AI] **GREEN:** re-read the Maven Central pages for `org.clojure:clojure:1.12.6`, `spec.alpha`, and
-      `core.specs.alpha` and record the versions, the SHA-256 of each jar, and the access date (rule A3).
-      Add `toolchains/clojure/Dockerfile` as
-      [tech-docs/004](./tech-docs/004-code-harness-and-determinism.md#the-clojure-entry) describes: the base
-      image of the existing `java` entry pinned by the same digest, three jars downloaded by exact
-      coordinates and checked with `sha256sum -c` against values written in the file, and a `clojure`
-      wrapper on `PATH`. Add the catalog entry (`kind: language`, `version: "1.12.6"`, no install recipe).
-      Run `CLI-BUILD`, then `CLI toolchains build clojure`. Acceptance: exit 0. Rerun the validate command
-      (exit 0), then `FIXTURE`-style `examples run` on the smoke course (two executions agree), `SMOKE`, and
-      `CLI-E2E`. Acceptance: all exit 0 and the `clojure` row passes.
-- [ ] [AI] **REFACTOR:** comment the entry with the source and access date; add `clojure` to
-      `apps/ayokoding-cli/README.md` if it lists entries. Run `CLI-QUICK`. Acceptance: exit 0.
-
-### AC-2.2 — The `java` install recipe
-
-- [ ] [AI] **RED:** add a second smoke course with one `java` unit that declares
-      `dependencies.lockfile: jars.lock`, a `jars.lock` of two small jars (two current jars from Maven
-      Central; the executor downloads them once and computes their SHA-256), and a class that compiles against
-      both and prints a fixed line. Add its row to the smoke table. Run `CLI-BUILD` and the validate command
-      for that course. Acceptance: it fails with the harness's missing-install-recipe finding for `java`;
-      save the output.
-- [ ] [AI] **GREEN:** add `toolchains/java/Dockerfile` (the existing base image by the same digest, plus
-      `COPY JarFetch.java /opt/tools/JarFetch.java`), the single-file `JarFetch.java` of about sixty lines
-      ([tech-docs/004](./tech-docs/004-code-harness-and-determinism.md#the-java-install-recipe): download
-      each lock line from Maven Central with `java.net.http`, check SHA-256, fail on any difference or any
-      missing line), and the catalog `install` block (lockfile `jars.lock`, argv
-      `java /opt/tools/JarFetch.java /deps/lock/jars.lock /deps/java`, run-time variable `JARS=/deps/java`).
-      Run `CLI-BUILD`, then `CLI toolchains build java`. Acceptance: exit 0. Run the smoke unit twice
-      (agreeing outputs) and `SMOKE`.
-- [ ] [AI] **Negative case:** edit one hash of the smoke course's lock in a scratch copy and rebuild its
-      environment. Acceptance: the build fails with a hash-mismatch message and never starts the unit; save
-      the output and discard the copy.
-- [ ] [AI] **Existing Java units unaffected:** run `EXAMPLES --configuration=full`. Acceptance: exit 0
-      (a change under `toolchains/` forces a full run; this is the proof that earlier Java courses still
-      pass).
-- [ ] [AI] **REFACTOR:** comment the recipe; add it to the CLI README if that lists recipes; run
-      `CLI-QUICK` and `CLI-E2E`. Acceptance: exit 0. Commit
-      `feat(ayokoding-cli): add clojure toolchain and a hash-locked jar recipe for java`.
-
-### AC-2.3 — Probes P1 to P11
-
-Each probe is a throwaway unit in `local-tmp/ayokoding-learn/plan-09/probe/<probe-course>/learning/code/ex-NN-<probe>/`
-run through the real harness: `CLI --content local-tmp/ayokoding-learn/plan-09/probe examples run --course <probe-course> --record`,
-then the same command without `--record` (every run executes twice by design). Record each result and the
-decision it forces in `<plan>/evidence/phase-2-probes.md`. P1 to P8 and P11 may run beside AC-2.1 and AC-2.2;
-P9 and P10 run after the builds.
-
-- [ ] [AI] **P1** `dotnet fsi --exec` runs a script under the harness isolation. Record start-up time, the
-      `DOTNET_*` variables it needs, and the FS0025 diagnostic text. If it needs variables, add them to each
-      run's `env`; if all runs need them, add them to the catalog entry with the fixture. If it cannot run,
-      `just-enough-fsharp` and `compilers-parsers-and-transpilers` are BLOCKED.
-- [ ] [AI] **P2** A `dotnet build` of an F# console project works offline. If not, the two F# capstones stay
-      `dotnet fsi` scripts with `#load`; edit the two briefs.
-- [ ] [AI] **P3** TypeScript: the exit code and output of `tsc --noEmit --pretty false` on a file with an
-      error; whether `node main.ts` prints a warning; `erasableSyntaxOnly` works. Pin what is seen.
-- [ ] [AI] **P4** OCaml: `ocaml` and `ocamlc` are on `PATH`; `ocamlc -i` and warning 8 print as designed. If
-      not, fix `PATH` in the catalog entry with a fixture (plan 05's M11).
-- [ ] [AI] **P5** Rust: `bash run.sh` with `rustc -o /tmp/main` runs; the E0004, E0277, E0382, and E0117
-      diagnostics print with `--color never`. If not, switch to `cargo` with `CARGO_TARGET_DIR=/tmp/target` and
-      `--offline`.
-- [ ] [AI] **P6** Racket: `racket/base`, the `r5rs` language, `racket/match`, `syntax/parse`, and `rackunit`
-      load. Drop whatever is missing from the designs that use it.
-- [ ] [AI] **P7** A shared file under a code root is readable as `../<name>` from a unit, including a long hex
-      file, and the layout check does not flag it. If not, put the file inside each unit that needs it and let
-      a unit-local copy check keep the copies equal.
-- [ ] [AI] **P8** The `shell` image has `git`, `diff`, `sort -V`, and `perl` or `basenc`. Record the Git
-      version (never printed in a course). A missing tool is added to the `shell` entry with a fixture; an old
-      Git version moves the SHA-256 examples to illustrations.
-- [ ] [AI] **P10** `toolchains build clojure` succeeded in AC-2.1; now `clojure main.clj` prints,
-      `*warn-on-reflection*` prints the expected text, and start-up time is recorded. If it fails, fix the
-      Dockerfile; `lisp` is BLOCKED only if no fix exists.
-- [ ] [AI] **P11** `UV-LOCK`-style `uv pip compile --generate-hashes` produces a lock for PyYAML and for
-      `mypy` that installs for both `linux/amd64` and `linux/arm64` (resolve the same input for both
-      `--python-platform` targets and compare). Pin versions that have wheels for both; never hand-edit a hash.
-
-### AC-2.4 — P9: Spring Boot under the harness (the riskiest probe)
-
-- [ ] [AI] Build a probe course for the `java` toolchain. Write a `pom.xml` with the Spring Boot 4.1.1
-      parent and the dependencies the course needs (a Boot 4 test starter for MockMvc, JPA, H2, validation, and
-      JUnit; read the Boot 4.1 reference for the artifact names rather than reusing Boot 3 names, and record
-      the access date). Resolve its closure with Maven in a throwaway container with network, compute each
-      jar's SHA-256, and write `jars.lock` with a header that records the Boot version and the direct
-      dependencies.
-- [ ] [AI] Write four probe units: a context that starts with no web server; a MockMvc request against a
-      controller (no port, not even on localhost); a JPA repository on H2; and a JUnit run through the console
-      launcher. Use the explicit flags of
-      [tech-docs/004](./tech-docs/004-code-harness-and-determinism.md#determinism-rules-this-plan-adds)
-      (`-XX:+UseSerialGC`, `-XX:ActiveProcessorCount=N` where a count prints, log pattern `%msg%n`, banner
-      off). Run them. Acceptance: all four pass with the jars installed by `JarFetch`, no network at run time,
-      and byte-equal output on both executions. Record start-up time, memory, and the flags that were needed.
-- [ ] [AI] If P9 cannot be made to pass at the root (a harness or recipe defect is fixed first, per M11),
-      mark `enterprise-java-and-the-jvm` **BLOCKED at Phase 2** in the ledger, record the findings, and
-      continue: Phase 6 is the `[HUMAN]` stop where the user chooses (for example a Boot-free Java design, or
-      more time). No other course waits for it.
-
-### Phase 2 Gate
-
-> All checks below must pass before starting Phase 3.
-
-- [ ] [AI] `CLI-QUICK`, `SMOKE`, `CLI-E2E`, and `EXAMPLES --configuration=full` exit 0.
-- [ ] [AI] `<plan>/evidence/phase-2-probes.md` has eleven results, each with its decision; every brief that a
-      result changes has been edited in the plan folder and the edit recorded.
-- [ ] [AI] `rtk git status --short` lists only the catalog, the two Dockerfiles, `JarFetch.java`, the
-      fixtures, the smoke rows, the CLI README (if changed), and `<plan>/`.
-
-> **Pause Safety**: the harness can run Clojure and locked Java jars; no course changed. Safe to stop. To
-> resume: `CLI-BUILD`, then `SMOKE`.
+> **Void.** This phase added toolchain entries and probes to the catalog of the retired example-harness CLI, which no longer exists. The plan owner re-scopes it before execution starts. Course code units use the author's own check: run each unit's documented command from its folder with the toolchain the lesson names, compare the output with the lesson's Output block, and record the command and exit code in the progress log.
 
 ---
 
@@ -708,7 +560,7 @@ Each course block below repeats the same checkpoints. They follow
 | **CP-3**   | Lessons synced: `EX-SYNC <slug>` has no finding; `learning/overview.md` has `## Examples by Level` and the concept list; the example, level, `[D]`, kata, and concept counts match the brief (or the ledger says why they differ); the old flat code files, the code `README.md`, and the side pages named in [tech-docs/001](./tech-docs/001-current-state.md) are gone.                                                                                                                                                                                                                                           |
 | **CP-4**   | The mode gate — [Tutorial By Example Quality Gate](../../../repo-governance/workflows/quality/tutorial-by-example-quality-gate.md) or [Tutorial Primer Quality Gate](../../../repo-governance/workflows/quality/tutorial-primer-quality-gate.md) — runs with `subject` = the course folder, `mode: normal`, `max-cycles: 2`; then the [Content Quality Gate](../../../repo-governance/workflows/quality/content-quality-gate.md) with the same inputs. Each ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row; the reports are saved. Otherwise BLOCKED at "mode gate" or "content gate".       |
 | **CP-5**   | After the gates' fixers, the coordinator runs `EX-CHECK <slug>` (exit 0) and reads the course's row from `GUARD` (no rule fired). A failure goes back to the course's maker with the output, at most 2 repair cycles, each followed by both checks. A fired rule is a content defect, usually a repeated paragraph a fixer pasted. Otherwise BLOCKED at "harness" or "guard".                                                                                                                                                                                                                                       |
-| **CP-6**   | Closed by the wave closing procedure below: ledger row complete, `estimatedHours` and `prerequisites` edited, the baseline entry removed with the cap lowered and the slug added to `REWRITTEN_FILLER_COURSES`, indexes regenerated, and one commit `feat(ayokoding-www): rewrite <slug> course`. A BLOCKED course changes nothing on the branch.                                                                                                                                                                                                                                                                   |
+| **CP-6**   | Closed by the wave closing procedure below: ledger row complete, `estimatedHours` and `prerequisites` edited, the baseline entry removed with the cap lowered and the slug added to `REWRITTEN_FILLER_COURSES`, indexes regenerated, and one commit `feat(ayokoding-web): rewrite <slug> course`. A BLOCKED course changes nothing on the branch.                                                                                                                                                                                                                                                                   |
 | **CP-7**   | Only for `defensive-security` and `vulnerability-management-and-assessment`: the capstones' `relies-on` rows are searched and compared with the finished course ([tech-docs/005](./tech-docs/005-security-content-and-accuracy.md#capstone-handoff)); any edit goes in the same commit as the course.                                                                                                                                                                                                                                                                                                               |
 
 Per wave, the coordinator starts at most 3 courses at once; a slot that frees takes the next ready course.
@@ -721,8 +573,8 @@ When every course of the wave is DONE-pending-CP-6 or BLOCKED, it runs the **wav
       `rtk git clean -fd -- <folder>`. Acceptance: `rtk git status --short -- <folder>` prints nothing, and
       the course stays in `FILLER_BASELINE`. Report the course to the user in one short message (course, step,
       top findings).
-- [ ] [AI] Run `GEN-INDEXES`, then confirm `rtk git status --short -- apps/ayokoding-www/content/id` is empty
-      (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not), then `VALIDATE-INDEXES`
+- [ ] [AI] Run then confirm `rtk git status --short -- apps/ayokoding-web/content/id` is empty
+      (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not), then
       (exit 0).
 - [ ] [AI] Run `DRIFT`. Acceptance: it fails and prints "Expected estimatedHours for every non-outline
       course:" with a value for each DONE course; save the list. Set each DONE course's `estimatedHours` to
@@ -735,11 +587,11 @@ When every course of the wave is DONE-pending-CP-6 or BLOCKED, it runs the **wav
       `EX-CHECK` with one `--course` for every course DONE so far (earlier waves included). Acceptance: all
       exit 0, and `GUARD` shows every DONE course clean and every remaining baseline course still firing.
 - [ ] [AI] **Commit one course at a time.** Restore the baseline module to the branch state
-      (`rtk git checkout -- apps/ayokoding-www/src/features/content/core/course-filler-baseline.ts`). Then,
+      (`rtk git checkout -- apps/ayokoding-web/src/features/content/core/course-filler-baseline.ts`). Then,
       for each DONE course in ledger order: apply that course's three baseline edits (entry removed, cap
       lowered by one, slug added), stage explicit paths only (the course folder, the `_index.md` files that
       belong to it, any capstone file edited at CP-7, and the baseline module), and commit
-      `feat(ayokoding-www): rewrite <slug> course`.
+      `feat(ayokoding-web): rewrite <slug> course`.
       After the last commit the baseline module must equal the saved copy. Each commit moves one course
       with its metadata and its baseline entry together, so no commit leaves a rewritten course in the
       baseline or an unlisted filler course out of it.
@@ -779,7 +631,7 @@ six examples are `[S]` shell units; example 6 shows the NUL trap and its fix; no
 two-character backslash-and-zero header; the Git version is never printed.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker`; record the agent ID and the re-verified
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker`; record the agent ID and the re-verified
       facts (Git object format, `gitformat-pack`, SHA-256 repositories, the Git 3.0 default-hash status).
 - [ ] [AI] CP-2 Maker result within 2 attempts; every object id in the course equals its vector, and the
       oracle shell unit exits 0.
@@ -795,7 +647,7 @@ probe P2 passed; the overview has a `Scope` heading that names `compilers-parser
 capstone is a light RPN calculator; `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`; no `System.Random` output.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-primer-maker`; record the agent ID and the re-verified facts
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-primer-maker`; record the agent ID and the re-verified facts
       (the .NET SDK and F# version of the catalog entry, FS0025 text).
 - [ ] [AI] CP-2 Maker result within 2 attempts (Primer shape: scope statement, light capstone).
 - [ ] [AI] CP-3 Lessons synced; 78 examples (26 / 26 / 26), 32 `[D]`, 8 katas, 30 concepts.
@@ -812,7 +664,7 @@ handoff examples do not move (detection rule 14 to 17, log source 2, 3, and 8, s
 re-verified.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker`; record the agent ID and the re-verified
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker`; record the agent ID and the re-verified
       facts (ATT&CK version and tactics, Sigma specification version, NIST SP 800-61 Rev. 3, CSF 2.0).
 - [ ] [AI] CP-2 Maker result within 2 attempts; `requirements.lock` exists and has hashes.
 - [ ] [AI] CP-3 Lessons synced; 78 examples (26 / 26 / 26), 36 `[D]`, 8 katas, 34 concepts.
@@ -831,7 +683,7 @@ re-verified.
 > All checks below must pass before starting Phase 4.
 
 - [ ] [AI] Each of the three courses is DONE (committed) or BLOCKED (patch saved, folder restored, reported).
-- [ ] [AI] `GUARD`, `COMPLETION`, `VALIDATE-INDEXES`, and `EX-CHECK` for every DONE course exit 0.
+- [ ] [AI] `GUARD`, `COMPLETION`, and `EX-CHECK` for every DONE course exit 0.
 - [ ] [AI] `<plan>/evidence/phase-3-courses.md` lists the three courses.
 
 > **Pause Safety**: every DONE course is committed; BLOCKED courses changed nothing. Safe to stop. To
@@ -854,7 +706,7 @@ versions and the lessons name them; the capstone is the `minityper` inferencer i
 joins the prerequisites unless Phase 0 dropped the edge.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker`; record the agent ID and the re-verified
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker`; record the agent ID and the re-verified
       facts (TypeScript, OCaml, and Rust versions and diagnostic texts).
 - [ ] [AI] CP-2 Maker result within 2 attempts.
 - [ ] [AI] CP-3 Lessons synced; 78 examples (26 / 26 / 26), 36 `[D]`, 8 katas, 30 concepts.
@@ -870,7 +722,7 @@ an illustration (`[I]`) of Common Lisp, marked `<!-- harness: illustration -->` 
 the capstone is `mini-lisp` in Racket plus a Clojure `gensym` unit.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker`; record the agent ID and the re-verified
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker`; record the agent ID and the re-verified
       facts (Racket 9.3 and Clojure 1.12.6 behaviour, R7RS-small semantics).
 - [ ] [AI] CP-2 Maker result within 2 attempts.
 - [ ] [AI] CP-3 Lessons synced; 78 examples (26 / 26 / 26), 34 `[D]`, 8 katas, 30 concepts, one `[I]`.
@@ -886,7 +738,7 @@ JVM-behaviour examples assert invariants, never a duration; the `ex-NN-pom-and-l
 `pom.xml` and `jars.lock` equal; the runs request the `heavy` tier.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker` (skip and record BLOCKED if P9 failed);
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker` (skip and record BLOCKED if P9 failed);
       record the agent ID and the re-verified facts (the current Spring Boot and JDK releases, the Boot 4
       starter names, the garbage-collector defaults).
 - [ ] [AI] CP-2 Maker result within 2 attempts; `jars.lock` exists with a SHA-256 per jar and the
@@ -902,7 +754,7 @@ JVM-behaviour examples assert invariants, never a duration; the `ex-NN-pom-and-l
 > All checks below must pass before starting Phase 5.
 
 - [ ] [AI] Each of the three courses is DONE or BLOCKED with a ledger row.
-- [ ] [AI] `GUARD`, `COMPLETION`, `VALIDATE-INDEXES`, and `EX-CHECK` for every DONE course exit 0.
+- [ ] [AI] `GUARD`, `COMPLETION`, and `EX-CHECK` for every DONE course exit 0.
 - [ ] [AI] `<plan>/evidence/phase-4-courses.md` lists the three courses.
 
 > **Pause Safety**: as Phase 3. To resume: read the ledger, then [Recovery](#recovery).
@@ -923,7 +775,7 @@ Notes: toolchain `dotnet`; no NuGet package (hand-written parser combinators ins
 re-teaches no F# and no typing rule; the capstone is a "Tiny" pipeline in F#.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker`; record the agent ID and the re-verified
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker`; record the agent ID and the re-verified
       facts (the .NET SDK and F# version, any compiler reference the lessons cite).
 - [ ] [AI] CP-2 Maker result within 2 attempts.
 - [ ] [AI] CP-3 Lessons synced; 78 examples (26 / 26 / 26), 32 `[D]`, 8 katas, 30 concepts.
@@ -941,7 +793,7 @@ the handoff examples do not move (severity 10 to 15, finding 50 to 52 and 57); t
 section stays unchanged.
 
 - [ ] [AI] CP-0 Baseline row recorded.
-- [ ] [AI] CP-1 Dispatch `apps-ayokoding-www-by-example-maker`; record the agent ID and the re-verified
+- [ ] [AI] CP-1 Dispatch `apps-ayokoding-web-by-example-maker`; record the agent ID and the re-verified
       facts (the NVD enrichment policy of 15 April 2026, the CVSS version, the EPSS model version, KEV fields,
       CWE and CycloneDX and SPDX releases).
 - [ ] [AI] CP-2 Maker result within 2 attempts; `requirements.lock` exists and has hashes.
@@ -961,7 +813,7 @@ section stays unchanged.
 > All checks below must pass before starting Phase 6.
 
 - [ ] [AI] Each of the two courses is DONE or BLOCKED with a ledger row.
-- [ ] [AI] `QUICK`, `GUARD`, `COMPLETION`, `VALIDATE-INDEXES`, and `EXAMPLES` exit 0, and `EX-CHECK` for
+- [ ] [AI] `QUICK`, `GUARD`, `COMPLETION` exit 0, and `EX-CHECK` for
       every DONE course exits 0.
 - [ ] [AI] `<plan>/evidence/phase-5-courses.md` lists the two courses.
 
@@ -1030,7 +882,7 @@ merge with a BLOCKED course unless the user says so in words.
       course's entry back to `FILLER_BASELINE` with the cap raised by one (exit 1), and restore it
       (exit 0) with `rtk git checkout -- <file>` each time.
 - [ ] [AI] Run `QUICK`, `BEHAVIOUR`, `E2E-BEHAVIOUR`, and `BE-E2E-BEHAVIOUR`. Acceptance: all exit 0. Commit
-      `test(ayokoding-www): require all eight filler courses to be rewritten`.
+      `test(ayokoding-web): require all eight filler courses to be rewritten`.
 
 ### AC-7.2 — The capstone handoff, final check
 
@@ -1042,17 +894,17 @@ merge with a BLOCKED course unless the user says so in words.
       row and its result.
 - [ ] [AI] If any capstone file changed, run the capstone's content-shape test and `EX-CHECK` for it (use
       the merged capstone names from Phase 0). Acceptance: exit 0. A row edit made now (a row missed at
-      CP-7) goes in a new commit `docs(ayokoding-www): align capstone relies-on rows with the security courses`.
+      CP-7) goes in a new commit `docs(ayokoding-web): align capstone relies-on rows with the security courses`.
 
 ### AC-7.3 — The dependency search, repeated
 
 - [ ] [AI] Run the Phase 0 dependency search against the working tree
-      (`rtk git grep -l -E "<the same pattern>" -- apps/ayokoding-www/content apps/ayokoding-www/src apps/ayokoding-www/tests specs/apps/ayokoding`)
+      (`rtk git grep -l -E "<the same pattern>" -- apps/ayokoding-web/content apps/ayokoding-web/src apps/ayokoding-web/tests specs/apps/ayokoding`)
       and compare the hits outside the eight course folders with Phase 0. Acceptance: no new kind of
       dependency; each page that states what one of the eight teaches (for example
       `detection-engineering-and-siem-operations` and `it-governance-grc`) still matches the finished
       `defensive-security`, or its passage was edited and the edit recorded.
-- [ ] [AI] Run `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/src/features/course-paths apps/ayokoding-www/content/en/learn/paths apps/ayokoding-www/content/id`
+- [ ] [AI] Run `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/src/features/course-paths apps/ayokoding-web/content/en/learn/paths apps/ayokoding-web/content/id`
       (the three-dot form compares with the branch's fork point, so a later merge to `main` does not
       appear). Acceptance: it prints nothing (series decision 40: no path or catalog datum depends on the
       eight courses; decision D8: no manifest change).
@@ -1096,8 +948,8 @@ merge with a BLOCKED course unless the user says so in words.
 - [ ] [AI] **Placement:** per
       [Placement](../../../repo-governance/workflows/quality/rules-propagation/002-placement.md),
       confirm or replace the home
-      `.agents/skills/apps-ayokoding-www-developing-content/reference/course-quality-guards.md` plus one
-      pointer sentence in `repo-governance/development/quality/gate-adapters/ayokoding-www.md`. Acceptance:
+      `.agents/skills/apps-ayokoding-web-developing-content/reference/course-quality-guards.md` plus one
+      pointer sentence in `repo-governance/development/quality/gate-adapters/ayokoding-web.md`. Acceptance:
       the record names the home and the reach of each rule.
 - [ ] [AI] **Canonical edits:** create the module with the five parts of the outline in
       [tech-docs/010](./tech-docs/010-rule-and-docs-impact.md#module-outline) (why this exists; FILL1 with the
@@ -1141,20 +993,19 @@ merge with a BLOCKED course unless the user says so in words.
       the branch's change, covering at least the files in
       [tech-docs/010 Docs Propagation](./tech-docs/010-rule-and-docs-impact.md#docs-propagation): confirm
       `specs/apps/ayokoding/www/behaviours/backend/content/README.md` lists both new features (added in
-      Phase 1); add the `clojure` toolchain and the `java` install recipe to `apps/ayokoding-cli/README.md`
-      if it lists catalog entries; search `docs/` and `apps/ayokoding-www/README.md` for "filler",
+      Phase 1); search `docs/` and `apps/ayokoding-web/README.md` for "filler",
       "templated", "outline", and the eight slugs. Leave the security by-example convention unedited.
       Acceptance: every stale normative statement fixed; `status` recorded; `LINT-MD` exits 0.
 
 ### Architecture (C4) Reconciliation
 
 - [ ] [AI] Read `specs/apps/ayokoding/www/architecture.md` and any C4 document plan 05 added for
-      `ayokoding-cli` against the as-built change. Acceptance: record "no change" with the reason in
+      the retired example-harness CLI against the as-built change. Acceptance: record "no change" with the reason in
       [tech-docs/009](./tech-docs/009-file-impact.md#architecture-documents) (a test-time check over the
       same files; no new container, component responsibility, relationship, or boundary; two toolchain
-      entries are data inside `ayokoding-cli`). If a document names something this plan changed, edit it
+      entries are data inside the retired example-harness CLI). If a document names something this plan changed, edit it
       and record the edit.
-- [ ] [AI] Commit `docs(ayokoding-www): add course quality guard rules`.
+- [ ] [AI] Commit `docs(ayokoding-web): add course quality guard rules`.
 
 ### Phase 8 Gate
 
@@ -1187,11 +1038,11 @@ merge with a BLOCKED course unless the user says so in words.
 - [ ] [AI] Run `DRIFT` and `INTEGRITY`. Acceptance: both pass, with zero problems for every manifest.
 - [ ] [AI] Run `EX-COVERAGE` and save the JSON. Acceptance: each of the eight courses has `covered: true`
       (plan 05's M10).
-- [ ] [AI] Run `EXAMPLES --configuration=full`. Acceptance: exit 0 (every opted-in course, including the
+- [ ] [AI] Run . Acceptance: exit 0 (every opted-in course, including the
       eight, green on two executions each).
 - [ ] [AI] Run `QUICK`, `INTEGRATION`, `BEHAVIOUR`, `E2E-BEHAVIOUR`, `BE-E2E-BEHAVIOUR`,
-      `VALIDATE-INDEXES`, `BUILD`, and `E2E`. Acceptance: each exits 0.
-- [ ] [AI] Run `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/src/features/course-paths apps/ayokoding-www/content/en/learn/paths apps/ayokoding-www/content/id`.
+      `BUILD`, and `E2E`. Acceptance: each exits 0.
+- [ ] [AI] Run `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/src/features/course-paths apps/ayokoding-web/content/en/learn/paths apps/ayokoding-web/content/id`.
       Acceptance: it prints nothing.
 - [ ] [AI] Copy the ledger table (without scratch paths) to `<plan>/evidence/execution-summary.md`.
       Acceptance: eight rows, each DONE (or BLOCKED with the user's recorded decision), each with agent IDs,
@@ -1223,8 +1074,8 @@ merge with a BLOCKED course unless the user says so in words.
 ### Manual UI Verification (Playwright MCP) — all locales × all breakpoints
 
 - [ ] [AI] Confirm the locale set: `SUPPORTED_LOCALES` in
-      `apps/ayokoding-www/src/features/i18n/core/config.ts` is `["en", "id"]`.
-- [ ] [AI] Start `DEV` (port 3101). For every page below use `browser_resize` to 375×800, 768×800, and
+      `apps/ayokoding-web/src/features/i18n/core/config.ts` is `["en", "id"]`.
+- [ ] [AI] Start `DEV`. For every page below use `browser_resize` to 375×800, 768×800, and
       1280×800, check `browser_snapshot` for `html[lang]` matching the locale, read
       `browser_console_messages` (zero errors; hydration warnings count as errors), and take one
       screenshot per breakpoint.
@@ -1246,10 +1097,9 @@ merge with a BLOCKED course unless the user says so in words.
       courses where the Phase 0 screenshots showed them; order and phases are unchanged; no course shows an
       Outline badge.
 - [ ] [AI] Indonesian: `/id` and `/id/learn/courses`. Acceptance: the same as the Phase 0 baseline;
-      `html[lang="id"]`; zero console errors; `rtk git status --short -- apps/ayokoding-www/content/id`
+      `html[lang="id"]`; zero console errors; `rtk git status --short -- apps/ayokoding-web/content/id`
       empty.
-- [ ] [AI] Rendered production sign-off: stop `DEV`; run `BUILD`, then
-      `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:start`;
+- [ ] [AI] Rendered production sign-off: stop `DEV`; run `BUILD`, then serve the built app locally with the app's own run command (the retired Next.js start target no longer exists);
       repeat the catalog, the Git beginner page, and one security level page at 375 and 1280.
       Acceptance: they match the dev server; screenshots `phase-10-prodbuild-<page>-en-<bp>px.png`. Stop the
       server.
@@ -1258,10 +1108,10 @@ merge with a BLOCKED course unless the user says so in words.
 
 ### Manual API Wire Verification (tRPC over HTTP)
 
-The commands use the batch URL format of `apps/ayokoding-www-fe-e2e/tests/e2e/steps/backend-helpers.ts`.
+The commands use the batch URL format of `apps/ayokoding-web-fe-e2e/tests/e2e/steps/backend-helpers.ts`.
 
 - [ ] [AI] With `DEV` running, run the success command:
-      `rtk curl -sS -D local-tmp/ayokoding-learn/plan-09/trpc-en.headers -o local-tmp/ayokoding-learn/plan-09/trpc-en.json 'http://localhost:3101/api/trpc/coursePaths.getRouteData?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%22en%22%7D%7D'`.
+      `rtk curl -sS -D local-tmp/ayokoding-learn/plan-09/trpc-en.headers -o local-tmp/ayokoding-learn/plan-09/trpc-en.json '<local dev origin>/api/trpc/coursePaths.getRouteData?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%22en%22%7D%7D'`.
       Acceptance: status `200`; `content-type: application/json`; the `manifests` subtree
       (`rtk jq -S '.[0].result.data.json.manifests'`) equals the Phase 0 snapshot (compare the two files with
       `rtk diff`); `outlineCourseIds` has B entries.
@@ -1357,7 +1207,7 @@ This is the only phase that pushes, opens the PR, and merges.
 - [ ] [AI] Run affected spec coverage:
       `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:coverage:behaviour`.
       Acceptance: exit 0.
-- [ ] [AI] Run `INTEGRATION`, `E2E`, `VALIDATE-INDEXES`, `CLI-QUICK`, and `EXAMPLES --configuration=full`
+- [ ] [AI] Run `INTEGRATION`, `E2E`
       once more. Acceptance: exit 0.
 - [ ] [AI] Run `LINT-MD`. Acceptance: exit 0.
 - [ ] [AI] Fix ALL failures found, including preexisting ones, and rerun until every check above exits 0.
@@ -1395,13 +1245,12 @@ This is the only phase that pushes, opens the PR, and merges.
 
 ### Push and PR
 
-- [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and
-      `.serena/project.yml` are not staged or modified; restore them if they are.
+- [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` is not staged or modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and open a PR against `main` with
-      `gh pr create --base main --title "feat(ayokoding-www): rewrite eight filler courses and add the filler guard" --body-file <file>`.
+      `gh pr create --base main --title "feat(ayokoding-web): rewrite eight filler courses and add the filler guard" --body-file <file>`.
       The body states scope (eight courses, the guard with its baseline moving from 25 to 17, the completion
       test, the `clojure` toolchain and the `java` jar recipe, the skill reference), decision 40, the execution
       summary (including any BLOCKED course and the user's decision), rollback (revert the merge), and the
@@ -1413,7 +1262,7 @@ This is the only phase that pushes, opens the PR, and merges.
 
 - [ ] [AI] Poll the PR checks every 2 minutes with `rtk gh pr checks <number>` (never `gh run watch`).
       Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is green for the exact
-      current head and base, including the full `examples:check` run the catalog change triggers. On
+      current head and base, including the checks the gate runs for the changed course folders. On
       failure, fix the root cause, commit, rerun the push leak review, push, and poll again.
 - [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the
       exact current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful
@@ -1426,9 +1275,7 @@ This is the only phase that pushes, opens the PR, and merges.
       (exact-head CI green, leak-review pass, surface gates done). Record the merge commit and the
       reviewed 40-character head SHA in the Delivery Branch Inventory (`delivered`).
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
-- [ ] [AI] Deploy: run `rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main` (or
-      wait for the next scheduled run) and poll it until it succeeds; it moves `main` to
-      `prod-ayokoding-www` for Vercel.
+- [ ] [AI] Release: the release pipeline moves `main` to the VM at the next scheduled release (or a dispatched release); poll it until it succeeds, then confirm that `/_release` shows the merged commit.
 - [ ] [AI] Live production check with Playwright MCP at 375 and 1280 px:
       `https://www.ayokoding.com/en/learn/courses`,
       `https://www.ayokoding.com/en/learn/courses/build-your-own-git/learning/beginner`,

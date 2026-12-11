@@ -54,8 +54,8 @@ whose thresholds live in `repo-config.yml` and are checked by `./rhino governanc
 - docs-tutorial-checker (tutorial quality validation)
 - docs-file-manager (file organization, relative path calculation, link updates)
 - agent-maker (agent creation automation)
-- apps-ayokoding-www-general-maker (general Next.js content creation for ayokoding-www)
-- apps-ayokoding-www-by-example-maker (by-example tutorial creation)
+- apps-ayokoding-web-general-maker (general content creation for ayokoding-web)
+- apps-ayokoding-web-by-example-maker (by-example tutorial creation)
 - apps-ose-www-content-maker (Next.js content creation for ose-www)
 
 **When to use this tier**:

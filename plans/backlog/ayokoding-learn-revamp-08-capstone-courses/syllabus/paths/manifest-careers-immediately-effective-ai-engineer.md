@@ -1,7 +1,7 @@
 # Manifest — `careers/immediately-effective/ai-engineer` (after plan 08)
 
 **Path title**: Immediately Effective AI Engineer · **Arc**: `immediately-effective` · **File**:
-`apps/ayokoding-www/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json`
+`apps/ayokoding-web/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json`
 · **Courses before and after**: 26 before, 28 after
 
 This file specifies the target manifest. The JSON below is the exact file body the path phase writes. It
@@ -105,7 +105,7 @@ they remain outside prerequisites of some extension courses.
 
 ## Page Copy
 
-The path page `apps/ayokoding-www/content/en/learn/paths/careers/immediately-effective/ai-engineer/_index.md`
+The path page `apps/ayokoding-web/content/en/learn/paths/careers/immediately-effective/ai-engineer/_index.md`
 keeps its other frontmatter keys. Its `description` equals the manifest description. The body becomes:
 
 > This path is for developers who already write software. The "Before you start" list shows the

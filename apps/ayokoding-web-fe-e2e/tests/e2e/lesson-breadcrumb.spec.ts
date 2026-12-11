@@ -1,4 +1,4 @@
-// Breadcrumb geometry of a lesson: the trail is one 20px row with no list margin, as the old app's breadcrumb is
+// Breadcrumb geometry of a lesson: the trail is one 20px row with no list margin, as the design's breadcrumb is
 // (mb-4 text-sm, one non-wrapping row). The prose list margins of the article must not reach the trail's list.
 import { expect, test } from "@playwright/test";
 import { gotoPage } from "./support/http";

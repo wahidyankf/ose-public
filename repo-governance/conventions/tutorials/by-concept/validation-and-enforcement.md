@@ -18,7 +18,7 @@ The **content-checker** agent validates:
 - **Section structure**: Intro, narrative, code, takeaway, why it matters present
 - **Frontmatter completeness**: Title, date, weight, description, tags present
 
-**Production validation targets** (ayokoding-www needs enhancement to match by-example quality):
+**Production validation targets** (ayokoding-web needs enhancement to match by-example quality):
 
 - Current: 40-60 sections, 8-15 diagrams, minimal annotation
 - Target: 40-60 sections, 30-50 diagrams, 1.0-2.25 annotation density
@@ -27,7 +27,7 @@ The **content-checker** agent validates:
 
 The **by-concept-quality-gate** workflow orchestrates:
 
-1. **apps-ayokoding-www-general-maker**: Creates/updates sections
+1. **apps-ayokoding-web-general-maker**: Creates/updates sections
 2. **content-checker**: Validates against standards
 3. **User review**: Reviews audit report
 4. **content-fixer**: Applies validated fixes

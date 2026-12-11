@@ -9,7 +9,7 @@ when_to_use: Use when writing a new token's globals.css declaration, or adding d
 
 Production apps declare complete values directly.
 
-**Direct value** (`ayokoding-www`):
+**Direct value**:
 
 ```css
 /* globals.css */

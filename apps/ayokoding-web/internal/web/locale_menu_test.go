@@ -13,7 +13,7 @@ var menuItemEnd = regexp.MustCompile(`</a\s*>`)
 
 // TestLocaleMenuLabelsMatchTheOldSwitcher pins the language names in the locale menu and on the trigger to the old
 // switcher's LOCALE_LABELS: "English" and "Bahasa Indonesia". The Indonesian name is the widest item, so its width sets
-// the menu box the design-parity crop measures (P6-Fix-Shell, P6S-02).
+// the width of the menu box (P6-Fix-Shell, P6S-02).
 func TestLocaleMenuLabelsMatchTheOldSwitcher(t *testing.T) {
 	deps := outlineDeps(t)
 	cases := []struct {

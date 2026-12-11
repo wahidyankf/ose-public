@@ -15,7 +15,7 @@ type crumb struct {
 	Current bool
 }
 
-// breadcrumbPathTrail is the trail of a lesson opened with a learning path in context (?path=). As the old app's
+// breadcrumbPathTrail is the trail of a lesson opened with a learning path in context (?path=). As the earlier TypeScript site's
 // resolveEffectiveSegments does, it replaces Browse and the folders with Learn and the path title, and it keeps the
 // current page as the last crumb, rendered as a non-link (showCurrent). Learn is the locale's navLearn label.
 func breadcrumbPathTrail(locale, pathID, pathTitle, pageTitle string) []crumb {
@@ -49,7 +49,7 @@ func browseTrail(locale string) []crumb {
 }
 
 // breadcrumbTrail is the trail of a content page at slug, without the current page, which the title already shows.
-// It is Home, Browse, and then each folder of the slug, labelled from the folder name as the old app labels it.
+// It is Home, Browse, and then each folder of the slug, labelled from the folder name as the earlier TypeScript site labels it.
 func breadcrumbTrail(locale, slug string) []crumb {
 	home, browse := "Home", "Browse"
 	if locale == "id" {

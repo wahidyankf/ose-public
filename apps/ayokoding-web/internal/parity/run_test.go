@@ -86,7 +86,7 @@ func TestRunInventoryWritesTheInventoryToTheOutFile(t *testing.T) {
 		"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
 	}
 	host, _, stderr, written := fakeHost(files, nil)
-	args := []string{"inventory", "--sitemap", "evidence/sitemap.xml", "--source-revision", "abc123", "--out", "/repo/inventory.json"}
+	args := []string{"inventory", "--sitemap", "evidence/sitemap.xml", "--routes", "routes", "--source-revision", "abc123", "--out", "/repo/inventory.json"}
 	if code := Run(args, host); code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
 	}
@@ -110,7 +110,7 @@ func TestRunInventoryPrintsTheInventoryToStdoutWithoutAnOutFile(t *testing.T) {
 		"/repo/apps/ayokoding-web/internal/web/testdata/www-redirects.json": "[]",
 	}
 	host, stdout, stderr, _ := fakeHost(files, nil)
-	args := []string{"inventory", "--sitemap", "sitemap.xml", "--source-revision", "abc123"}
+	args := []string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123"}
 	if code := Run(args, host); code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
 	}
@@ -149,7 +149,7 @@ func TestRunReportsUsageAndIOErrorsWithANonZeroCode(t *testing.T) {
 		file string
 	}{
 		{name: "inventory without a sitemap", args: []string{"inventory"}},
-		{name: "inventory with an unreadable sitemap", args: []string{"inventory", "--sitemap", "missing.xml", "--source-revision", "abc123"}},
+		{name: "inventory with an unreadable sitemap", args: []string{"inventory", "--sitemap", "missing.xml", "--routes", "routes", "--source-revision", "abc123"}},
 		{name: "inventory with an unknown flag", args: []string{"inventory", "--nope"}},
 		{name: "gap report without a base URL", args: []string{"gap-report", "--inventory", "inventory.json"}},
 		{name: "gap report with an unknown flag", args: []string{"gap-report", "--nope"}},
@@ -181,7 +181,7 @@ func TestRunRefusesAWorkingDirectoryOutsideTheRepository(t *testing.T) {
 	host, _, stderr, _ := fakeHost(map[string]string{"/elsewhere/sitemap.xml": runSitemap}, nil)
 	host.Working = "/elsewhere"
 	host.Sub = func(string) fs.FS { return fstest.MapFS{} }
-	args := []string{"inventory", "--sitemap", "/elsewhere/sitemap.xml", "--source-revision", "abc123"}
+	args := []string{"inventory", "--sitemap", "/elsewhere/sitemap.xml", "--routes", "routes", "--source-revision", "abc123"}
 	if code := Run(args, host); code != 1 {
 		t.Fatalf("exit %d, want 1; stderr %q", code, stderr.String())
 	}
@@ -198,13 +198,13 @@ func TestRunReportsWriteFailuresWithExitOne(t *testing.T) {
 	}
 	host, _, stderr, _ := fakeHost(files, nil)
 	host.WriteFile = func(string, []byte, fs.FileMode) error { return errors.New("disk full") }
-	args := []string{"inventory", "--sitemap", "sitemap.xml", "--source-revision", "abc123", "--out", "inventory.json"}
+	args := []string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123", "--out", "inventory.json"}
 	if code := Run(args, host); code != 1 {
 		t.Fatalf("exit %d, want 1; stderr %q", code, stderr.String())
 	}
 	host, _, stderr, _ = fakeHost(files, map[string]Reply{"http://base/en": {Status: 200}})
 	host.Stdout = failingWriter{}
-	if code := Run([]string{"inventory", "--sitemap", "sitemap.xml", "--source-revision", "abc123"}, host); code != 1 {
+	if code := Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123"}, host); code != 1 {
 		t.Fatalf("inventory stdout failure: exit %d, want 1; stderr %q", code, stderr.String())
 	}
 	if code := Run([]string{"gap-report", "--inventory", "inventory.json", "--base-url", "http://base"}, host); code != 1 {
@@ -216,7 +216,7 @@ func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
 	routesFail := func(h *Host) {
 		routesDir := h.Sub
 		h.Sub = func(dir string) fs.FS {
-			if strings.HasSuffix(dir, "/app") {
+			if strings.HasSuffix(dir, "/routes") {
 				return failingFS{}
 			}
 			return routesDir(dir)
@@ -243,7 +243,7 @@ func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
 			if tt.mutate != nil {
 				tt.mutate(&host)
 			}
-			args := []string{"inventory", "--sitemap", "sitemap.xml", "--source-revision", "abc123"}
+			args := []string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123"}
 			if code := Run(args, host); code != 1 {
 				t.Fatalf("exit %d, want 1; stderr %q", code, stderr.String())
 			}

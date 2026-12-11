@@ -27,7 +27,6 @@ const PACKAGE_SCRIPTS = JSON.parse(readFileSync(join(REPO, "package.json"), "utf
 // runs its Compose call through scripts/container-compose inside that supervised command, so the preflight and the
 // provider are admitted with the workload.
 const PACKAGE_STACKS = {
-  "dev:ayokoding-www": "service",
   "dev:ose-www": "service",
 };
 

@@ -24,7 +24,7 @@ All markdown files outside the website app directories:
 
 Content files under the following app directories that render in the UI may keep their dates because human readers see "last updated" in the browser and it communicates content freshness directly:
 
-- `apps/ayokoding-www/` — educational platform content
+- `apps/ayokoding-web/` — educational platform content
 - `apps/ose-www/` — platform marketing content
 - `apps/organiclever-www/` — OrganicLever marketing site content
 

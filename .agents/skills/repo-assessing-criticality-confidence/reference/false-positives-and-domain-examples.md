@@ -40,7 +40,7 @@
 - Suggest adding related links
 - Consider alternative organization
 
-### ayokoding-web Content (Next.js)
+### ayokoding-web Content (Go)
 
 **CRITICAL**:
 

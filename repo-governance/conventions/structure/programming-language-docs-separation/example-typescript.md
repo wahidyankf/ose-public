@@ -1,11 +1,11 @@
 ---
-description: A worked example contrasting an ayokoding-www generic error-handling lesson with the corresponding docs/explanation/ OSE Platform domain error hierarchy
+description: A worked example contrasting an ayokoding-web generic error-handling lesson with the corresponding docs/explanation/ OSE Platform domain error hierarchy
 when_to_use: Read this when you need a concrete TypeScript-based illustration of how educational and repository-specific content should be split.
 ---
 
 # Example 2: TypeScript - Correct Separation
 
-**ayokoding-www** (a TypeScript in-practice error-handling lesson):
+**ayokoding-web** (a TypeScript in-practice error-handling lesson):
 
 ````markdown
 # Error Handling in TypeScript
@@ -40,7 +40,7 @@ Key takeaway: a caught value is `unknown` — narrow it before use, and always h
 ```markdown
 # TypeScript Error Handling - OSE Platform Standards
 
-**Prerequisite**: Complete the ayokoding-www TypeScript error-handling lesson.
+**Prerequisite**: Complete the ayokoding-web TypeScript error-handling lesson.
 
 ## OSE Platform Error Hierarchy
 
@@ -77,8 +77,8 @@ export function validateTransaction(tx: Transaction): void {
 
 **Why this works**:
 
-- **Separation**: ayokoding-www teaches TypeScript try/catch (generic), docs/explanation/ defines OSE Platform domain errors
-- **Prerequisite**: docs/explanation/ explicitly links to ayokoding-www
-- **No duplication**: generic try/catch in ayokoding-www, domain hierarchy in docs/explanation/
-- **Clear scope**: ayokoding-www = TypeScript fundamentals, docs/explanation/ = Shariah compliance patterns
+- **Separation**: ayokoding-web teaches TypeScript try/catch (generic), docs/explanation/ defines OSE Platform domain errors
+- **Prerequisite**: docs/explanation/ explicitly links to ayokoding-web
+- **No duplication**: generic try/catch in ayokoding-web, domain hierarchy in docs/explanation/
+- **Clear scope**: ayokoding-web = TypeScript fundamentals, docs/explanation/ = Shariah compliance patterns
 ```

@@ -1,34 +1,34 @@
 ---
 description: Rule 4 and Rule 5 of content separation — the decision tree for avoiding duplication between platforms, and the required cross-referencing link patterns
-when_to_use: Read this when checking whether content duplicates ayokoding-www, or when adding the required cross-reference links between docs/explanation/ and ayokoding-www.
+when_to_use: Read this when checking whether content duplicates ayokoding-web, or when adding the required cross-reference links between docs/explanation/ and ayokoding-web.
 ---
 
 # Content Separation Rules: No Duplication and Cross-Referencing
 
 ## Rule 4: No Duplication Between Platforms
 
-**CRITICAL**: Content covered in ayokoding-www MUST NOT be duplicated in docs/explanation/.
+**CRITICAL**: Content covered in ayokoding-web MUST NOT be duplicated in docs/explanation/.
 
 **Decision tree**:
 
 ```mermaid
 flowchart TD
     accTitle: Rule 4: No Duplication Between Platforms
-    accDescr: Generic language content? leads to ayokoding-www: education via Yes; Generic language content? leads to OSE Platform- specific? via No; OSE Platform- specific? leads to docs/explanation/ style guide via Yes; and 1 more links.
+    accDescr: Generic language content? leads to ayokoding-web: education via Yes; Generic language content? leads to OSE Platform- specific? via No; OSE Platform- specific? leads to docs/explanation/ style guide via Yes; and 1 more links.
     Q1{"Generic language<br/>content?"}
-    Q1 -->|Yes| A["ayokoding-www:<br/>education"]
+    Q1 -->|Yes| A["ayokoding-web:<br/>education"]
     Q1 -->|No| Q2{"OSE Platform-<br/>specific?"}
     Q2 -->|Yes| D["docs/explanation/<br/>style guide"]
     Q2 -->|No| A
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
 ```
 
-Examples for `ayokoding-www`: syntax, by-example code, generic error patterns, DDD in Rust. Examples for
+Examples for `ayokoding-web`: syntax, by-example code, generic error patterns, DDD in Rust. Examples for
 `docs/explanation/`: "We use Axum for HTTP", "Name bindings like this in OSE Platform".
 
 **Example - Error Handling**:
 
-**ayokoding-www** (a Rust in-practice error-handling lesson):
+**ayokoding-web** (a Rust in-practice error-handling lesson):
 
 ````markdown
 # Error Handling in Rust
@@ -56,7 +56,7 @@ Use `thiserror` to define error enums, `?` to propagate them...
 ```markdown
 # Rust Error Handling - OSE Platform Standards
 
-**Prerequisite**: Complete the ayokoding-www Rust error-handling lesson first.
+**Prerequisite**: Complete the ayokoding-web Rust error-handling lesson first.
 
 ## OSE Platform Error Standards
 
@@ -83,27 +83,27 @@ let total = calculate_zakat(&input).map_err(|err| {
 
 **Key differences**:
 
-- **ayokoding-www**: Generic Rust error patterns (what `Result` is, how to define an error enum)
+- **ayokoding-web**: Generic Rust error patterns (what `Result` is, how to define an error enum)
 - **docs/explanation/**: OSE Platform-specific error conventions (structured logging, error codes, audit requirements)
 
 ## Rule 5: Cross-Referencing Pattern
 
 **Required linking between platforms**:
 
-**From docs/explanation/ → ayokoding-www**:
+**From docs/explanation/ → ayokoding-web**:
 
 ```markdown
 ## Prerequisite Knowledge
 
-**This documentation assumes you have completed the ayokoding-www {LANGUAGE} learning path**:
+**This documentation assumes you have completed the ayokoding-web {LANGUAGE} learning path**:
 
-- [ayokoding-www {LANGUAGE} Overview](https://ayokoding.com/en/learn/.../programming-languages/{language}/)
+- [ayokoding-web {LANGUAGE} Overview](https://ayokoding.com/en/learn/.../programming-languages/{language}/)
 - [By Example Tutorial](https://ayokoding.com/en/learn/.../programming-languages/{language}/by-example/)
 
-If you're new to {LANGUAGE}, **start with ayokoding-www first**.
+If you're new to {LANGUAGE}, **start with ayokoding-web first**.
 ````
 
-**From ayokoding-www → docs/explanation/** (optional, when relevant):
+**From ayokoding-web → docs/explanation/** (optional, when relevant):
 
 ```markdown
 ## Repository-Specific Guides
@@ -115,7 +115,7 @@ For OSE Platform-specific {LANGUAGE} conventions, see:
 
 **Linking rules**:
 
-- docs/explanation/ README.md MUST link to ayokoding-www (prerequisite)
-- ayokoding-www MAY link to docs/explanation/ (optional, for contributors)
-- Use absolute URLs for ayokoding-www (Next.js site)
+- docs/explanation/ README.md MUST link to ayokoding-web (prerequisite)
+- ayokoding-web MAY link to docs/explanation/ (optional, for contributors)
+- Use absolute URLs for ayokoding-web
 - Use relative paths for docs/explanation/ (GitHub markdown)

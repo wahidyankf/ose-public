@@ -209,3 +209,32 @@ test("CI installs every setup-lint-tools-owned format binary before the pull-req
     );
   }
 });
+
+// The pull-request surface hands a gate every changed path, deleted ones included, unless the gate declares
+// `regular-files`. format-staged, md-mermaid, shellcheck and hadolint act only on existing files, and a rename-heavy
+// change set can push the full list past the argument limit, so they take regular-files at no cost. actionlint is
+// triggered by workflow paths and takes regular-files as a decision: its cost is the deletion-only gap, where a change
+// that only deletes a workflow or local composite action no longer triggers it. repo-config.yml records that gap.
+function gateEntry(config, id) {
+  const lines = config.split("\n");
+  const start = lines.indexOf(`    - id: ${id}`);
+  assert.ok(start >= 0, `repo-config.yml declares no ${id} gate`);
+  let end = start + 1;
+  while (end < lines.length && !/^ {4}- id: |^\S/.test(lines[end])) end += 1;
+  return lines.slice(start, end).join("\n");
+}
+
+test("pull-request gates declare regular-files inputs, with the actionlint deletion-only gap recorded", () => {
+  const config = readFileSync("repo-config.yml", "utf8");
+  for (const id of ["format-staged", "md-mermaid", "shellcheck", "hadolint", "actionlint"]) {
+    assert.match(
+      gateEntry(config, id),
+      /^ {8}staged:\n {10}kind: regular-files$/m,
+      `${id} does not take regular-files`,
+    );
+  }
+  assert.ok(
+    config.includes("Known gap: regular-files drops deleted paths"),
+    "repo-config.yml no longer records the actionlint regular-files deletion-only gap",
+  );
+});

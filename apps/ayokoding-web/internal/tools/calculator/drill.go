@@ -1,7 +1,7 @@
 package calculator
 
 // Links that move the reader between geography levels on the cost tab (P8T-24). A country link and a city link merge
-// the shared state as the old app's country and city selects do (applyCountryChange and applyCityChange), so a drill
+// the shared state as the earlier TypeScript site's country and city selects do (applyCountryChange and applyCityChange), so a drill
 // never resets what the reader chose. The back link to all cities clears only the city.
 
 // pageHref is the canonical locale-prefixed calculator URL for one state, with defaults omitted, so every link on the

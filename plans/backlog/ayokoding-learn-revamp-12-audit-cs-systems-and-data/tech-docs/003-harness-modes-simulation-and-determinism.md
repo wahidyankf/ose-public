@@ -114,7 +114,7 @@ partitions, and system-design load models. The nine obligations are applied as f
 clock, and the event queue. Units read it as `../sim_kit.py`. The way a unit loads a shared file depends on the
 language (`PYTHONPATH=..` in `env` for Python, `go run main.go ../kit.go`, `elixir -r ../kit.exs main.exs`);
 each loading form is proved in the Phase 1 spike for its toolchain. The kit is teaching code that belongs to the
-course (decision 37), never to `ayokoding-cli`, and a lesson that uses it shows the kit's file once and then
+course (decision 37), never to the retired example-harness CLI, and a lesson that uses it shows the kit's file once and then
 refers to it.
 
 **Invariants and seeds per course** (abridged; the full lists are in the briefs):

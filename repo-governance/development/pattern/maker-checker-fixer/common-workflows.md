@@ -28,8 +28,8 @@ The maker creates the content together with all its dependencies.
 
 ```bash
 # Step 1: Create content
-User: "Create TypeScript generics tutorial for ayokoding-www"
-Agent: apps-ayokoding-www-general-maker (creates tutorial + navigation updates)
+User: "Create TypeScript generics tutorial for ayokoding-web"
+Agent: apps-ayokoding-web-general-maker (creates tutorial + navigation updates)
 
 # Step 2: Validate
 User: "Check the new tutorial"

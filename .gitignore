@@ -71,7 +71,6 @@ jest.config.js.bak
 # Playwright output
 playwright-report/
 test-results/
-apps/ayokoding-www-fe-e2e/.e2e-artifacts/
 
 # Runtime data
 pids/
@@ -132,7 +131,7 @@ secrets.json
 *.pfx
 
 # Java build artifacts, produced when the Maven and Gradle course examples under
-# apps/ayokoding-www/content run in place
+# apps/ayokoding-web/content run in place
 target/
 *.class
 *.jar

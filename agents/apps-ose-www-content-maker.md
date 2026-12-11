@@ -22,7 +22,7 @@ skills:
 
 **Model Selection Justification**: This agent uses `model: sonnet` because ose-web is a flat, English-only content platform with a simpler authoring profile than the bilingual AyoKoding makers:
 
-- English-only content removes the bilingual nuance that justifies opus for `apps-ayokoding-www-*-maker` agents
+- English-only content removes the bilingual nuance that justifies opus for `apps-ayokoding-web-*-maker` agents
 - The `apps-ose-www-developing-content` skill pins down landing page structure, date-prefixed filenames, frontmatter fields, and flat organization
 - Parity with peer agents: `content-checker` and `content-fixer` are both sonnet, and the three-agent trio should share a tier
 - Sonnet handles structured content generation with a quality rubric, matching the task profile

@@ -20,7 +20,7 @@ const (
 	KindLegacy   = "legacy"
 )
 
-// LoadFS reads the real ayokoding-www corpus rooted at fsys and returns the
+// LoadFS reads the real corpus rooted at fsys and returns the
 // content tree. Every markdown source under <locale>/ becomes a node at its
 // canonical path: the source path without .md, with a section (_index.md)
 // addressed by its directory. Course lessons and legacy pages also carry their

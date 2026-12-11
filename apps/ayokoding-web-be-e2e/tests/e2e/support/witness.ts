@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const contentRoot = path.resolve(__dirname, "../../../../ayokoding-www/content");
+const contentRoot = path.resolve(__dirname, "../../../../ayokoding-web/content");
 
 // lessonRoute is a published lesson of the real corpus. Lesson pages declare no description, so the
 // description witness is courseRoute, whose course index declares one.

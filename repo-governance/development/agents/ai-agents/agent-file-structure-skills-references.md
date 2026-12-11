@@ -83,8 +83,8 @@ Agents can reference multiple agent skills that work together:
 
 ```yaml
 ---
-name: apps-ayokoding-www-general-maker
-description: Expert at creating general Next.js content for ayokoding-www. Use when creating or updating general content pages for the AyoKoding website.
+name: apps-ayokoding-web-general-maker
+description: Expert at creating general content for ayokoding-web. Use when creating or updating general content pages for the AyoKoding website.
 when_to_use: >-
   Use when [scenario].
 tier: execution
@@ -92,7 +92,7 @@ capabilities:
   - repository-read
   - repository-write
 skills:
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - docs-creating-accessible-diagrams
   - docs-validating-factual-accuracy
 ---

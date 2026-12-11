@@ -8,7 +8,7 @@ when_to_use: "Use when setting up Elixir/Erlang under full scope."
 **Condition**: `{input.scope} == full`
 
 Required for: formatting only. This repository ships no Elixir application or library. The `*.ex`
-and `*.exs` files it tracks are AyoKoding course corpora under `apps/ayokoding-www/content/**`,
+and `*.exs` files it tracks are AyoKoding course corpora under `apps/ayokoding-web/content/**`,
 and the `format-staged` gate in `repo-config.yml` keeps them formatted through
 `scripts/format-elixir.sh`, which shells out to `mix format` from the nearest `mix.exs` ancestor.
 `./rhino toolchain validate` checks `mix` (its probe needs a working Erlang), so doctor reports a

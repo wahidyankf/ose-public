@@ -66,7 +66,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class L** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 4,341 (the larger of the word gap and the drilling shortfall), new unit folders 90.
 - **Agent packets**: authoring split by learning page (one packet per page), then one packet per remaining defect group.
-- **Wave 7**, slot 1. Makers and fixers for this course: `apps-ayokoding-www-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 7**, slot 1. Makers and fixers for this course: `apps-ayokoding-web-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: `bare-metal-virtualization`, `cicd-and-release-engineering`, `cloud-and-iac`, `platform-engineering-and-devex`, `self-managed-kubernetes-and-gitops`, `site-reliability-engineering` (each is audited in a later wave, so this course is final first).
 
 ## Prerequisite re-check
@@ -80,17 +80,17 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - [ ] CP-1 Audit: `EX-VALIDATE` and `EX-SYNC` for `containers-and-orchestration` (plan 05 step M1) with the finding counts saved in the ledger; `tutorial-by-example-checker` over the course folder; compare its findings with the expected classes above and edit this brief if they differ materially.
 - [ ] CP-2 Fix (L): authoring split by learning page (one packet per page), then one packet per remaining defect group. Classes: X11, X17, X19.
-- [ ] Filler guard: `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts` prints no fired rule (FG1 to FG6) in the row for `containers-and-orchestration`; a course that fires is fixed, never baselined.
+- [ ] Filler guard: the author checks by hand that `containers-and-orchestration` fires no filler rule (FG1 to FG6); a course that fires is fixed, never baselined. No Go test covers this rule, so the check is manual.
 - [ ] Units: 83 example units, 8 kata units, 1 capstone unit (create 90, convert 2); author workflow: edit, format, `EX-SYNC-WRITE`, `EX-RECORD`, read every recorded file.
 - [ ] Illustration budget kept: at most 40 fences (28 percent of 144); the course teaches the cli, so the share is high by design.
 - [ ] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `containers-and-orchestration` exits 0 (at most 2 repair cycles).
-- [ ] CP-6 The registry row for `containers-and-orchestration` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit containers-and-orchestration course` with explicit paths only: the course folder with its `_index.md`, the registry row.
+- [ ] CP-6 The checklist row for `containers-and-orchestration` is checked by hand; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit containers-and-orchestration course` with explicit paths only: the course folder with its `_index.md`, the registry row.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

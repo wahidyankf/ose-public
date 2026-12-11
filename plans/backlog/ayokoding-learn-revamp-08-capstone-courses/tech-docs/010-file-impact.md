@@ -8,7 +8,7 @@ hand). Plans 02, 03, 04, and 05 create some of the edited files; Phase 0 confirm
 
 ```text
 apps/
-├── ayokoding-www/
+├── ayokoding-web/
 │   ├── content/en/learn/
 │   │   ├── courses/<each of the 8 capstone slugs>/
 │   │   │   ├── _index.md                                              [E] frontmatter (status removed, format, estimatedHours, prerequisites); body [G]
@@ -40,15 +40,13 @@ apps/
 │           └── careers/
 │               ├── careers-ai-manifest.unit.test.ts                   [E] goal, core size and order, assumes, phase ids
 │               └── career-goals.unit.test.ts                          [N] every career manifest has a goal
-├── ayokoding-www-fe-e2e/tests/e2e/steps/
+├── ayokoding-web-fe-e2e/tests/e2e/steps/
 │   ├── course-landing-header.steps.ts                                 [E] remove the Start-fallback step bound to capstone-data-pipeline
 │   └── <steps that open a real outline course>                        [E] removed or re-pointed (found in Phase 0; plans 02–04)
-└── ayokoding-cli/                                                      (only if the CI ladder reaches rung 2; see 004)
     ├── internal/domain/selection/<shard-count rule and its test>      [E] count units, not courses
     └── README.md                                                      [E] the shard-count rule
 .github/workflows/
 ├── pr-quality-gate.yml                                                [E] only for rung 2, if the count is made in the workflow step
-└── _reusable-ayokoding-www-examples-check.yml                         [E] only for rung 3: `since` timeout 60 → 120, with a comment
 specs/apps/ayokoding/www/behaviours/
 ├── backend/content/capstone-course-completion.feature                 [N] 9 scenarios, all @integration-exempt @e2e-exempt
 ├── backend/content/README.md                                          [E] list the new feature
@@ -56,15 +54,15 @@ specs/apps/ayokoding/www/behaviours/
 ├── frontend/course-paths/course-landing-header.feature                [E] plan 03's file: the E2E exemption on "Start falls back to the first learning page"
 ├── frontend/course-paths/<features with outline-anchored scenarios>  [E] an exemption pair each (plans 02–04; found in Phase 0)
 └── frontend/course-paths/README.md                                    [E] list the new feature and the exemptions
-.agents/skills/apps-ayokoding-www-developing-content/
+.agents/skills/apps-ayokoding-web-developing-content/
 ├── SKILL.md                                                           [E] link the capstone module
 ├── reference/README.md                                                [E] index entry
 └── reference/capstone-courses.md                                      [N] rules CC1–CC7 (and CG1 if plan 02's module is absent)
-.agents/skills/apps-ayokoding-www-authoring-annotated-concept/          [E] two reference files: the capstone declaration clause
+.agents/skills/apps-ayokoding-web-authoring-annotated-concept/          [E] two reference files: the capstone declaration clause
 <generated harness routes for the skills above>                        [G] from `./rhino harness adapters generate`
 repo-governance/development/quality/gate-adapters/
-├── ayokoding-www.md                                                   [E] one "Capstone courses" bullet
-└── ayokoding-www/tutorial-kinds.md                                    [E] one sentence in the Annotated Concept Mode bullet
+├── ayokoding-web.md                                                   [E] one "Capstone courses" bullet
+└── ayokoding-web/tutorial-kinds.md                                    [E] one sentence in the Annotated Concept Mode bullet
 plans/
 ├── backlog/README.md, in-progress/README.md, done/README.md           [E] promotion and archival only
 └── in-progress/ayokoding-learn-revamp-08-capstone-courses/
@@ -81,7 +79,7 @@ The unit counts per course are in [004](./004-code-harness-and-determinism-desig
 
 ## Not Touched
 
-- `apps/ayokoding-www/content/id/**` (series decision 35).
+- `apps/ayokoding-web/content/id/**` (series decision 35).
 - The five capstones that are not skeletons: `capstone-first-working-software`, `capstone-forge-ready`,
   `capstone-full-stack-app`, `capstone-interview-loop`, and `capstone-solid-core`. Plans 11–13 own them.
   Their `format: capstone` backfill (plan 03) is already in place.
@@ -92,10 +90,9 @@ The unit counts per course are in [004](./004-code-harness-and-determinism-desig
 - The product code for the outline status, the Outline badge, plan 02's integrity rules, and plan 03's
   Start-button logic. Only their real-content proofs move (see
   [006](./006-e2e-rebinding-and-testing-strategy.md)).
-- `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` (never committed; restored if the dev
+- `.serena/project.yml` (never committed; restored if the dev
   server or a tool rewrites them).
-- `.env.prod`, `.env.stag`, and every other `.env*` file except an uncommitted `.env.local` if the dev
-  server needs one.
+- `.env.prod`, `.env.stag`, and every other `.env*` file.
 - `local-tmp/ayokoding-learn/execution-ledger.md` and the gate reports under `generated-reports/` are
   working files and are not committed; the committed record is `evidence/execution-summary.md`.
 
@@ -105,5 +102,4 @@ The unit counts per course are in [004](./004-code-harness-and-determinism-desig
 plan adds no container, component responsibility, relationship, or boundary: it adds course content and
 code units, changes one manifest, edits path-page copy, and adds test files. The C4 reconciliation in
 [../delivery.md](../delivery.md) therefore records "no change" with this reason, after reading the
-as-built document and any C4 document plan 05 added for `ayokoding-cli`. If rung 2 changes the CLI's shard
-rule, that is a change inside an existing element, not a new one.
+as-built document and any C4 document plan 05 added for the retired example-harness CLI. Any change to its shard rule would be inside an existing element, not a new one.

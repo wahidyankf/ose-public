@@ -57,7 +57,7 @@ because the damage lands quietly inside a pre-commit hook rather than at a faili
   2-5 physical lines and adds a magic trailing comma that makes the multi-line form sticky even at a
   wider width) and sets `line-length = 220`, chosen generously above the longest measured annotated
   line so the formatter stays a verified no-op.
-  [programming-paradigms/ruff.toml](../../../apps/ayokoding-www/content/en/learn/courses/programming-paradigms/ruff.toml)
+  `programming-paradigms/ruff.toml` (under the former `apps/ayokoding-www/content`)
 - **The other 21 tracked course-scoped `ruff.toml` files** — the same guard applied across courses
   including `backend-essentials`, `object-oriented-design-and-patterns`, `data-engineering`, and
   `concurrency-and-parallelism`. Most sit at the course root; `async-python-and-fastapi-services` and
@@ -67,7 +67,7 @@ because the damage lands quietly inside a pre-commit hook rather than at a faili
   tool config at the course root (`typeCheckingMode: strict`, `pythonVersion: 3.13`, scoped to
   `learning/code`, `learning/capstone/code`, `drilling/code`). Precedent that per-course tool config
   at this exact path is normal and resolves correctly.
-  [database-internals pyrightconfig.json](../../../apps/ayokoding-www/content/en/learn/courses/database-internals-and-storage-engines/pyrightconfig.json)
+  `database-internals-and-storage-engines/pyrightconfig.json` (under the former `apps/ayokoding-www/content`)
 - **The staged-formatter table** — the governance record of `ruff format` as the repo's Python
   formatter hook, alongside every other language's in-place formatter.
   [Formatting and File-Type Linting](../../../repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md),

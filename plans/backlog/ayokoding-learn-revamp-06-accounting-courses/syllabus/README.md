@@ -47,6 +47,6 @@ titled phases with per-phase outcomes.
 ## Source of Truth
 
 During execution, the course files and the path JSON blocks in this corpus are the target. After
-merge, the course pages under `apps/ayokoding-www/content/en/learn/courses/` and the manifests under
-`apps/ayokoding-www/src/features/course-paths/manifests/skills/` are the source of truth, and this
+merge, the course pages under `apps/ayokoding-web/content/en/learn/courses/` and the manifests under
+`apps/ayokoding-web/src/features/course-paths/manifests/skills/` are the source of truth, and this
 corpus is history.

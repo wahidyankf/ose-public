@@ -1,5 +1,5 @@
 // Integration bindings: the same pure checks as the unit suite, run on the checked-in files. ADA-015 is bound
-// here too: it imports the site's data adapters to prove they decode the same checked-in files.
+// here too: it reads the site's build:assets target to prove the site embeds exactly the published dataset files.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
@@ -12,6 +12,7 @@ import {
   checkCalculatorVectors,
   checkCityResolution,
   checkEffectiveRates,
+  checkEmbedCopies,
   checkInventory,
   checkProvenanceDates,
   checkRateHome,
@@ -27,12 +28,6 @@ import {
   type LivingDataset,
   type UrlStateVector,
 } from "../../src/dataset-checks";
-import { dataset as siteBenchmarkDataset } from "../../../../apps/ayokoding-www/src/features/ai-benchmark/core/data/models";
-import {
-  cities as siteCities,
-  countries as siteCountries,
-} from "../../../../apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/cities";
-import { fx as siteFx } from "../../../../apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/fx";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, "..", "..");
@@ -50,6 +45,15 @@ function vectors(name: string): unknown {
   const file = path.join(vectorsDir, name);
   expect(existsSync(file), `missing vector file: ${file}`).toBe(true);
   return JSON.parse(readFileSync(file, "utf8")) as unknown;
+}
+
+const siteProjectPath = path.resolve(ROOT, "..", "..", "apps", "ayokoding-web", "project.json");
+
+function siteBuildCommand(): string {
+  const project = JSON.parse(readFileSync(siteProjectPath, "utf8")) as {
+    targets: { "build:assets": { options: { command: string } } };
+  };
+  return project.targets["build:assets"].options.command;
 }
 
 function provenance(): string {
@@ -333,33 +337,28 @@ describeFeature(
       });
     });
 
-    // @scenario specs/libs/ayokoding-data/behaviours/validation/dataset-validation.feature: The site decodes the same dataset values the library publishes
-    Scenario("The site decodes the same dataset values the library publishes", ({ Given, When, Then }) => {
-      let library: { models: unknown; countries: unknown; cities: unknown; rates: unknown } | undefined;
-      let shown: { models: unknown; countries: unknown; cities: unknown; rates: unknown } | undefined;
+    // @scenario specs/libs/ayokoding-data/behaviours/validation/dataset-validation.feature: The site embeds exactly the dataset files the library publishes
+    Scenario("The site embeds exactly the dataset files the library publishes", ({ Given, When, Then }) => {
+      let datasetFiles: string[] = [];
+      let findings: string[] = [];
 
       Given("the neutral dataset files the library publishes", () => {
-        library = {
-          models: benchmarkData().dataset.models,
-          countries: livingData().countries,
-          cities: livingData().cities,
-          rates: fxData().ratesUsdPerUnit,
-        };
+        datasetFiles = readdirSync(dataDir)
+          .filter((name) => name.endsWith(".json"))
+          .toSorted();
+        expect(datasetFiles).not.toHaveLength(0);
       });
 
-      When("the site reads its benchmark and cost-of-living data from those files", () => {
-        shown = {
-          models: siteBenchmarkDataset.models,
-          countries: siteCountries,
-          cities: siteCities,
-          rates: siteFx.ratesUsdPerUnit,
-        };
+      When("the site's build copies its shared datasets", () => {
+        findings = checkEmbedCopies(siteBuildCommand(), datasetFiles);
       });
 
-      Then("the models, countries, cities, and rates it shows equal the library's values", () => {
-        expect(shown).toBeDefined();
-        expect(shown).toEqual(library);
-      });
+      Then(
+        "the site embeds data/ai-benchmark.json, data/cost-of-living.json, and data/fx.json and no other dataset file",
+        () => {
+          expect(findings).toEqual([]);
+        },
+      );
     });
   },
   { excludeTags: ["integration-exempt"] },

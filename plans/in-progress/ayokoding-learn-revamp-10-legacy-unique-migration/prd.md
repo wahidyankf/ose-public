@@ -33,19 +33,19 @@
 
 ## Functional Requirements
 
-| Id   | Requirement                                                                                                                                                                                                                                                                                                                  | Story    |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| FR1  | [`syllabus/legacy-to-course-mapping.md`](./syllabus/legacy-to-course-mapping.md) has exactly one row per legacy topic, in the exact six-column row format its own header defines, and every one of the 1,150 real legacy files is matched by exactly one row.                                                                | US1, US4 |
-| FR2  | Each of the 48 new courses is written in its assigned mode (41 By Example, 7 Annotated-Concept) and meets that mode's targets and the definition of done in [tech-docs/002](./tech-docs/002-course-modes-and-definition-of-done.md).                                                                                         | US1, US2 |
-| FR3  | Each new course's `learning/capstone/overview.md` states a project brief of at least 800 words plus `learning/capstone/code/` with a `run.yaml`.                                                                                                                                                                             | US2      |
-| FR4  | Every code-bearing example, kata, and capstone across the 48 courses is a harness unit with a deterministic `run.yaml`; no unit performs a real network call or depends on wall-clock time.                                                                                                                                  | US2      |
-| FR5  | Each of the 4 AI coding-agent courses' `## References` section records, for every version-specific or current-behaviour claim, the exact version string, an access date, and a direct link; the Content Quality Gate checks the date is no more than 30 days before the course's last content commit.                        | US3      |
-| FR6  | Each new course's frontmatter has no `status: outline`, has the `format` this plan assigned, `category`, `description` (20 to 120 chars, ends with a period), and `estimatedHours` equal to plan 03's drift-test value.                                                                                                      | US2, US7 |
-| FR7  | The mapping table's Target column names, for every `covered` and `new` row, the exact course slug(s) plan 14 and plans 11 to 13 read mechanically; a stale or renamed slug is corrected in the same commit as the rename.                                                                                                    | US4, US5 |
-| FR8  | `course-categories.ts`'s per-category counts and any other hard-coded course-count assertion (including the 182-course and per-category corpus tests) are updated to the post-plan totals (230 total; the 7 affected categories' new counts).                                                                                | US7      |
-| FR9  | A content-shape test over the real content enforces FR2's word floors and capstone/drilling requirements for all 48 new courses, and a new mapping-validation test enforces FR1 (every legacy file matched, every row's Target slug resolves to a real course or `-`).                                                       | US6      |
-| FR10 | The WebAssembly toolchain addition and the install-recipe extensions of plan 09's merged `clojure` entry and of `kotlin` each follow plan 05's "Adding a Toolchain" procedure exactly, and the one resulting full `ayokoding-www:examples:check` run is green before any course depending on a changed entry is marked done. | US2      |
-| FR11 | No commit in this plan's branch changes any file under `apps/ayokoding-www/content/en/learn/legacy/`.                                                                                                                                                                                                                        | US8      |
+| Id   | Requirement                                                                                                                                                                                                                                                                                           | Story    |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| FR1  | [`syllabus/legacy-to-course-mapping.md`](./syllabus/legacy-to-course-mapping.md) has exactly one row per legacy topic, in the exact six-column row format its own header defines, and every one of the 1,150 real legacy files is matched by exactly one row.                                         | US1, US4 |
+| FR2  | Each of the 48 new courses is written in its assigned mode (41 By Example, 7 Annotated-Concept) and meets that mode's targets and the definition of done in [tech-docs/002](./tech-docs/002-course-modes-and-definition-of-done.md).                                                                  | US1, US2 |
+| FR3  | Each new course's `learning/capstone/overview.md` states a project brief of at least 800 words plus `learning/capstone/code/` with a `run.yaml`.                                                                                                                                                      | US2      |
+| FR4  | Every code-bearing example, kata, and capstone across the 48 courses is a harness unit with a deterministic `run.yaml`; no unit performs a real network call or depends on wall-clock time.                                                                                                           | US2      |
+| FR5  | Each of the 4 AI coding-agent courses' `## References` section records, for every version-specific or current-behaviour claim, the exact version string, an access date, and a direct link; the Content Quality Gate checks the date is no more than 30 days before the course's last content commit. | US3      |
+| FR6  | Each new course's frontmatter has no `status: outline`, has the `format` this plan assigned, `category`, `description` (20 to 120 chars, ends with a period), and `estimatedHours` equal to plan 03's drift-test value.                                                                               | US2, US7 |
+| FR7  | The mapping table's Target column names, for every `covered` and `new` row, the exact course slug(s) plan 14 and plans 11 to 13 read mechanically; a stale or renamed slug is corrected in the same commit as the rename.                                                                             | US4, US5 |
+| FR8  | `course-categories.ts`'s per-category counts and any other hard-coded course-count assertion (including the 182-course and per-category corpus tests) are updated to the post-plan totals (230 total; the 7 affected categories' new counts).                                                         | US7      |
+| FR9  | The author checks FR2's word floors and capstone/drilling requirements for all 48 new courses by hand, and checks FR1 (every legacy file matched, every row's Target slug resolves to a real course or `-`).                                                                                          | US6      |
+| FR10 | Removed: the WebAssembly toolchain addition and the install-recipe extensions of the `clojure` and `kotlin` entries belonged to the retired example-harness CLI and are not carried into this plan; the plan owner re-scopes them before execution.                                                   | US2      |
+| FR11 | No commit in this plan's branch changes any file under `apps/ayokoding-web/content/en/learn/legacy/`.                                                                                                                                                                                                 | US8      |
 
 ## Non-Functional Requirements
 
@@ -62,7 +62,7 @@
 - **Language.** All new course text is English; nothing under `content/id/**` changes.
 - **Reading level.** The audience is a junior bootcamp graduate: plain words, terms defined at first use,
   no unexplained acronyms.
-- **Boundary.** `apps/ayokoding-www/content/en/learn/legacy/` is read-only input to this plan; this
+- **Boundary.** `apps/ayokoding-web/content/en/learn/legacy/` is read-only input to this plan; this
   plan's own commits never write to it.
 
 ## Acceptance Criteria (Gherkin)
@@ -79,34 +79,34 @@ Feature: The legacy-to-course mapping is complete and mechanically checkable
   I want one table that resolves every legacy file's disposition and redirect destination
   So that I can delete learn/legacy and repoint its links without re-deriving the classification
 
-  # Exemption(integration): the scenario reads committed content and mapping files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every legacy file is matched by exactly one mapping row
+  # Exemption(integration): the scenario reads committed content and mapping files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every legacy file is matched by exactly one mapping row
   @integration-exempt
-  # Exemption(e2e): mapping completeness is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every legacy file is matched by exactly one mapping row
+  # Exemption(e2e): mapping completeness is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every legacy file is matched by exactly one mapping row
   @e2e-exempt
   Scenario: Every legacy file is matched by exactly one mapping row
-    Given every Markdown file under apps/ayokoding-www/content/en/learn/legacy
+    Given every Markdown file under apps/ayokoding-web/content/en/learn/legacy
     And every row of syllabus/legacy-to-course-mapping.md
     When each legacy file's path is matched against every row's Legacy path field
     Then every legacy file matches exactly one row
     And every row's Disposition is covered, new, or obsolete
 
-  # Exemption(integration): the scenario reads committed mapping and course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every mapping row's target resolves to a real course or a dash
+  # Exemption(integration): the scenario reads committed mapping and course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every mapping row's target resolves to a real course or a dash
   @integration-exempt
-  # Exemption(e2e): target resolution is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every mapping row's target resolves to a real course or a dash
+  # Exemption(e2e): target resolution is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every mapping row's target resolves to a real course or a dash
   @e2e-exempt
   Scenario: Every mapping row's target resolves to a real course or a dash
     Given every row of syllabus/legacy-to-course-mapping.md
     When a row's Disposition is covered or new
-    Then every slug in its Target field is a real course directory under apps/ayokoding-www/content/en/learn/courses
+    Then every slug in its Target field is a real course directory under apps/ayokoding-web/content/en/learn/courses
     And when a row's Disposition is obsolete its Target field is exactly a dash
 
-  # Exemption(integration): the scenario reads committed content files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / learn/legacy is untouched by this plan
+  # Exemption(integration): the scenario reads committed content files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / learn/legacy is untouched by this plan
   @integration-exempt
-  # Exemption(e2e): a file-tree diff is not observable at a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / learn/legacy is untouched by this plan
+  # Exemption(e2e): a file-tree diff is not observable at a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / learn/legacy is untouched by this plan
   @e2e-exempt
   Scenario: learn/legacy is untouched by this plan
     Given this plan's branch diffed against the recorded current origin/main commit
-    When the diff is filtered to apps/ayokoding-www/content/en/learn/legacy
+    When the diff is filtered to apps/ayokoding-web/content/en/learn/legacy
     Then the filtered diff is empty
 ```
 
@@ -119,9 +119,9 @@ Feature: Legacy-migrated courses are complete
   I want each of the 48 migrated courses to be a finished course
   So that I am not left with a thinner experience than the rest of the catalog
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / No migrated course is an outline
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / No migrated course is an outline
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / No migrated course is an outline
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / No migrated course is an outline
   @e2e-exempt
   Scenario: No migrated course is an outline
     Given the 48 course slugs this plan writes
@@ -129,9 +129,9 @@ Feature: Legacy-migrated courses are complete
     Then no course carries the outline status
     And each course declares the format this plan assigned it
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every migrated course reaches its mode's word floor and has a capstone and drilling
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every migrated course reaches its mode's word floor and has a capstone and drilling
   @integration-exempt
-  # Exemption(e2e): course size and structure are properties of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every migrated course reaches its mode's word floor and has a capstone and drilling
+  # Exemption(e2e): course size and structure are properties of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every migrated course reaches its mode's word floor and has a capstone and drilling
   @e2e-exempt
   Scenario: Every migrated course reaches its mode's word floor and has a capstone and drilling
     Given the 48 course slugs this plan writes
@@ -140,9 +140,9 @@ Feature: Legacy-migrated courses are complete
     And each course has a learning/capstone/overview.md of at least 800 words
     And each course has a drilling/overview.md with the five required sections
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every code-bearing example is a harness unit
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every code-bearing example is a harness unit
   @integration-exempt
-  # Exemption(e2e): harness opt-in is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every code-bearing example is a harness unit
+  # Exemption(e2e): harness opt-in is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every code-bearing example is a harness unit
   @e2e-exempt
   Scenario: Every code-bearing example is a harness unit
     Given the 48 course slugs this plan writes
@@ -150,9 +150,9 @@ Feature: Legacy-migrated courses are complete
     Then every code-bearing example, kata, and capstone has a run.yaml
     And no run.yaml performs a real network call
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / AI coding-agent courses date every version-specific claim
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / AI coding-agent courses date every version-specific claim
   @integration-exempt
-  # Exemption(e2e): reference dating is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / AI coding-agent courses date every version-specific claim
+  # Exemption(e2e): reference dating is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / AI coding-agent courses date every version-specific claim
   @e2e-exempt
   Scenario: AI coding-agent courses date every version-specific claim
     Given the claude-code-for-engineers, hermes-agent-for-engineers, openclaw-for-engineers, and pi-coding-agent-for-engineers courses
@@ -170,12 +170,12 @@ Feature: The catalog's course and category counts stay correct after migration
   I want the catalog's hard-coded counts to match the real course corpus after this plan
   So that the catalog's own tests do not silently drift out of date
 
-  # Exemption(integration): the scenario reads committed content and counts a real corpus, with no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The total course count and every per-category count match the real corpus
+  # Exemption(integration): the scenario reads committed content and counts a real corpus, with no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / The total course count and every per-category count match the real corpus
   @integration-exempt
-  # Exemption(e2e): a corpus count is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / The total course count and every per-category count match the real corpus
+  # Exemption(e2e): a corpus count is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / The total course count and every per-category count match the real corpus
   @e2e-exempt
   Scenario: The total course count and every per-category count match the real corpus
-    Given every course directory under apps/ayokoding-www/content/en/learn/courses
+    Given every course directory under apps/ayokoding-web/content/en/learn/courses
     When courses are counted in total and grouped by category
     Then the total is 230
     And each category's count matches the number of courses declaring that category
@@ -184,11 +184,10 @@ Feature: The catalog's course and category counts stay correct after migration
 ## UI Design Funnel
 
 **Not required.** This plan adds no screen, component, route, or interaction. It adds course content
-(Markdown), a mapping document (data), one new toolchain plus two install-recipe extensions inside `apps/ayokoding-cli` (which is a
-backend CLI, not a UI surface), and updates to hard-coded test counts. The catalog page already renders
+(Markdown), a mapping document (data), and updates to hard-coded test counts. The catalog page already renders
 any course that declares a `category` through plan 03's existing grouping logic, and a course with no path
 already renders with "no path chips" (plan 04's existing graceful-fallback behaviour), so 48 more courses
-need no new UI code. Manual browser verification (port 3101) is still done in
+need no new UI code. Manual browser verification is still done in
 [delivery.md](./delivery.md#manual-browser-verification) to confirm the catalog renders the new courses
 and counts correctly, not because new UI code was written.
 

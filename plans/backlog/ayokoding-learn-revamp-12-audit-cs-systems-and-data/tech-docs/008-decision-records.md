@@ -154,7 +154,7 @@ behalf, recorded so it can be reversed; none is an open question for the user.
 - **Alternatives:** (a) accept FULL mode and raise the timeout (the full run is about 1,315 planning minutes and
   cannot fit at eight shards); (b) add no toolchain at all, which is the fallback if rung 2t cannot be built.
 - **Prior art:** plan 08's rung ladder; plan 11's rungs 2b, 2c, and 3; plan 05's FULL-mode rule for any change under
-  `apps/ayokoding-cli/toolchains/`.
+  `the retired toolchain catalog`.
 - **Trade-offs:** rung 2t changes plan 05's selection code, with tests, for the sake of seven additions; without it,
   the toolchain additions would make every push of the series run the entire repository.
 - **Consequences:** if rung 2t cannot be built, no addition is made, every course still meets the definition of done,

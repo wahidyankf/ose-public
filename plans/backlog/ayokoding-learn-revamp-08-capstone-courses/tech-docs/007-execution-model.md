@@ -29,13 +29,13 @@ course is BLOCKED with cause "prerequisite not ready", not started).
   file (manifests, tests, features, rule files, the CLI), and every phase gate. It keeps its own context
   free and fills background slots first.
 - **At most 3 background agents at any time.** Each runs the pipeline below for exactly one course and
-  writes only inside that course's folder `apps/ayokoding-www/content/en/learn/courses/<slug>/`, and never
+  writes only inside that course's folder `apps/ayokoding-web/content/en/learn/courses/<slug>/`, and never
   in its `_index.md` frontmatter. Two agents never write the same file.
 - **Who writes what, per course.** The capstone unit (the reference solution, its tests, and its stage
   runs) is testable code, so the repository's SWE delegation rule applies: the coordinator dispatches
   `swe-developer` for it, test first (RED: the `tests` run fails against an empty package; GREEN: the
   stages pass). The lessons, the 45 example units, the katas, and the drilling page are teaching content
-  and are written by `apps-ayokoding-www-annotated-concept-maker`, which uses the finished capstone unit
+  and are written by `apps-ayokoding-web-annotated-concept-maker`, which uses the finished capstone unit
   as the truth the lessons teach. Both read the course brief and the contract in
   [002](./002-capstone-course-contract-and-modes.md).
 - **Compute.** Every command runs through `./hippo`, so concurrent harness runs (which start Docker
@@ -86,7 +86,7 @@ flowchart TD
 | ----------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | CP-0 Gate R             | The coordinator                                                                                 | The brief and the prerequisites' current state                                                                                                 | Checks R-1 to R-4 in [003](./003-prerequisites-readiness-and-ordering.md#gate-r-prerequisite-readiness) pass; the maker's first act in CP-2 is to build the `relies-on` table                                                                 | One run; a failure is BLOCKED                                                       |
 | CP-1 Reference solution | `swe-developer`; the no-code course has none                                                    | The brief's project, milestones, acceptance criteria, [004](./004-code-harness-and-determinism-design.md)                                      | The capstone unit exists with `run.yaml`; every stage run and `tests` exit 0 on the agent's own run; the unit has a test that fails when a stage is broken                                                                                    | 2 attempts; the second continues from the first's files                             |
-| CP-2 Make               | `apps-ayokoding-www-annotated-concept-maker`                                                    | The brief, [002](./002-capstone-course-contract-and-modes.md), [004](./004-code-harness-and-determinism-design.md), the finished capstone unit | Every page and every unit in the brief exists; `examples validate`, `sync`, and `check --course <slug>` exit 0 on the maker's own run; every recorded expected file was read; the prerequisite edits are made; the `relies-on` table is built | 2 attempts; a second attempt continues from the first's files and never starts over |
+| CP-2 Make               | `apps-ayokoding-web-annotated-concept-maker`                                                    | The brief, [002](./002-capstone-course-contract-and-modes.md), [004](./004-code-harness-and-determinism-design.md), the finished capstone unit | Every page and every unit in the brief exists; `examples validate`, `sync`, and `check --course <slug>` exit 0 on the maker's own run; every recorded expected file was read; the prerequisite edits are made; the `relies-on` table is built | 2 attempts; a second attempt continues from the first's files and never starts over |
 | CP-3 Mode gate          | The Tutorial Annotated Concept Quality Gate                                                     | `subject` = the course folder, `mode: normal`, `max-cycles: 2`                                                                                 | Verdict `PASS` or `PASS_WITH_FINDINGS`                                                                                                                                                                                                        | 2 cycles (the gate's own input)                                                     |
 | CP-4 Content gate       | The Content Quality Gate                                                                        | The same inputs, plus the safety boundary for the three security-flavoured courses                                                             | Verdict `PASS` or `PASS_WITH_FINDINGS`                                                                                                                                                                                                        | 2 cycles                                                                            |
 | CP-5 Harness green      | The coordinator runs `examples check --course <slug>`; a repair goes back to the course's maker | The course folder after the gates' fixers                                                                                                      | Exit 0; the safety search of [004](./004-code-harness-and-determinism-design.md#safety-checks-for-security-courses) is clean for the three; shared copies are identical                                                                       | 2 repair cycles                                                                     |
@@ -158,15 +158,15 @@ cleanup. Only this named ledger location is referred to; no plan document links 
 ## Commits
 
 One commit per DONE course, made by the coordinator after CP-6:
-`feat(ayokoding-www): write <slug> capstone course`. It stages only that course's folder, the course's
+`feat(ayokoding-web): write <slug> capstone course`. It stages only that course's folder, the course's
 `_index.md` `prerequisites` edit, and the regenerated `_index.md` files that belong to the course.
 Indexes are regenerated by the coordinator once per batch, never by a background agent, and the
 coordinator then confirms with `rtk git status --short` that nothing under
-`apps/ayokoding-www/content/id/` changed; if something did, it restores those files with
-`rtk git checkout -- apps/ayokoding-www/content/id` before committing. Other commits: one each for the
+`apps/ayokoding-web/content/id/` changed; if something did, it restores those files with
+`rtk git checkout -- apps/ayokoding-web/content/id` before committing. Other commits: one each for the
 CI shard rule (if needed), the metadata flip and completion test, the AI path, the E2E rebinding, the
 rules and docs, then evidence and the archival move. Stage explicit paths only; never
-`apps/ayokoding-www/next-env.d.ts` or `.serena/project.yml`.
+`.serena/project.yml`.
 
 ## What the Coordinator Checks Between Batches
 
@@ -174,7 +174,7 @@ rules and docs, then evidence and the archival move. Stage explicit paths only; 
 - `examples check` for every DONE course in the batch still exits 0 (a later fix must not break an
   earlier course).
 - Plan 02's integrity tests and the plan 03 metadata tests still pass after the batch's `prerequisites`
-  edits (`ayokoding-www:test:unit` for the named files).
+  edits (`ayokoding-web:test:quick` for the named files).
 - The CI projection is updated with the batch's measured minutes
   ([004](./004-code-harness-and-determinism-design.md#run-time-budget)) and the response-ladder rung is
   decided.

@@ -35,8 +35,8 @@ when_to_use: Read this to find which checker or fixer agent enforces this conven
 
 **Agents:**
 
-- `apps-ayokoding-www-by-example-maker` — Creates by-example tutorials; must follow this convention
-- `apps-ayokoding-www-in-the-field-maker` — Creates in-the-field guides; must follow this convention
+- `apps-ayokoding-web-by-example-maker` — Creates by-example tutorials; must follow this convention
+- `apps-ayokoding-web-in-the-field-maker` — Creates in-the-field guides; must follow this convention
 - `tutorial-by-example-checker` — Validates Why It Matters sections in by-example tutorials
 - `tutorial-in-the-field-checker` — Validates Why It Matters sections in in-the-field guides
 - `tutorial-by-example-fixer` — Fixes prohibited patterns in by-example tutorials

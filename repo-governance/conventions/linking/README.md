@@ -13,7 +13,7 @@ Linking conventions ensure consistent, maintainable internal references across t
 
 ## Conventions
 
-- [Internal AyoKoding Reference Links Convention](./internal-ayokoding-references.md) — Standards for linking from docs/ to apps/ayokoding-www/ content using relative paths instead of public web URLs. Use when linking from docs/ to educational content in apps/ayokoding-www/ and unsure whether to use a relative path or a public URL.
+- [Internal AyoKoding Reference Links Convention](./internal-ayokoding-references.md) — Standards for linking from docs/ to apps/ayokoding-web/ content using relative paths instead of public web URLs. Use when linking from docs/ to educational content in apps/ayokoding-web/ and unsure whether to use a relative path or a public URL.
 
 ## Principles Implemented/Respected
 

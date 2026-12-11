@@ -32,7 +32,7 @@ default taken on the user's behalf, recorded so it can be reversed; none is an o
   per mode; plan 06 chose its modes per course by the kind of material.
 - **Trade-offs:** a fixed mode can leave a course awkward (for example `software-engineering-practices` is
   Annotated Concept with 54 plain examples), but changing it changes the reader's contract and every floor.
-- **Consequences:** the mode checker and the gate use the declared mode; the completion test reads the same
+- **Consequences:** the mode checker and the gate use the declared mode; the completion check reads the same
   `format` from the registry.
 - **Revisit when:** a gate returns `needs-decision` that the mode itself caused.
 
@@ -122,7 +122,7 @@ default taken on the user's behalf, recorded so it can be reversed; none is an o
   `systemd-analyze`); all start as NO-GO with a fallback. The plan reuses plan 09's `java` jar recipe and
   `clojure` entry as merged and adds none of its own.
 - **Alternatives:** (a) add the four now for the most real units; (b) add none and never revisit.
-- **Prior art:** plan 05 puts any change under `apps/ayokoding-cli/toolchains/` in FULL mode; plan 08 treats CI
+- **Prior art:** plan 05 put any change to the retired example-harness CLI's toolchains in FULL mode; plan 08 treats CI
   time as a measured quantity with a ladder.
 - **Trade-offs:** real units teach better than models, but FULL mode on every push of a 2,571-unit PR is the
   largest CI cost of the series, and the fallbacks are honest.
@@ -183,7 +183,7 @@ default taken on the user's behalf, recorded so it can be reversed; none is an o
   added RED at CP-1 and committed GREEN at CP-6 ([007](./007-testing-strategy.md#test-first-for-content)).
 - **Alternatives:** (a) a test that follows a path manifest, as plan 06's does; (b) no test, relying on the
   gates and the harness.
-- **Prior art:** plan 06's and plan 07's completion tests; series decision 37 (checks in tested TypeScript).
+- **Prior art:** plan 06's and plan 07's completion checks; series decision 37 (checks in tested TypeScript).
 - **Trade-offs:** a registry is edited per course by the coordinator; the mechanical floors are guarded after
   the plan archives, while judged properties stay with the gates.
 - **Consequences:** plans 12 and 13 reuse the registry; the final scenario ("the registry lists every
@@ -221,7 +221,7 @@ default taken on the user's behalf, recorded so it can be reversed; none is an o
 
 - **Selected:** every CI figure in this plan is a planning figure for sizing, replaced by Phase 0 and 1
   measurements; no time estimate appears for people or agents. A defect found in the harness is fixed in
-  `apps/ayokoding-cli` with a regression test first (plan 05's M11); a course check is never loosened.
+  the retired example-harness CLI with a regression test first (plan 05's M11); a course check is never loosened.
 - **Alternatives:** (a) estimate durations and rely on them; (b) work around harness defects in the courses.
 - **Prior art:** the repository's "No Time Estimates" principle; plan 08's run-time budget with planning
   figures and a Phase 0 measurement.

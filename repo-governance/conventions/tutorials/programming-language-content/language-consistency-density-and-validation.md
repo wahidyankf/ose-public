@@ -60,7 +60,7 @@ From benchmark analysis:
 
 Content creators MUST:
 
-1. **Use apps-ayokoding-www-general-maker or apps-ayokoding-www-by-example-maker agent** for initial content creation
+1. **Use apps-ayokoding-web-general-maker or apps-ayokoding-web-by-example-maker agent** for initial content creation
 2. **Follow this standard exactly** (don't improvise structure)
 3. **Test all code examples** (ensure they run)
 4. **Verify factual accuracy** (check documentation, official sources)
@@ -72,7 +72,7 @@ Content MUST pass:
 
 1. **content-checker** or **tutorial-by-example-checker** validation (quality principles)
 2. **content-checker** verification (factual correctness)
-3. **apps-ayokoding-www-link-checker** validation (all links work)
+3. **apps-ayokoding-web-link-checker** validation (all links work)
 4. **Manual review** (pedagogical effectiveness, clarity)
 
 ### Post-Publishing

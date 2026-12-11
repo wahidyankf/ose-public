@@ -23,7 +23,6 @@
     "nx": "./hippo run --class transactional --resource-tier standard --disk-path . -- nx",
     "prepare": "husky && (bash scripts/generate-local-adapters.sh || true)",
     "postinstall": "npm run doctor || true",
-    "dev:ayokoding-www": "./hippo run --class service --resource-tier standard --disk-path . -- scripts/container-compose -f infra/dev/ayokoding-www/docker-compose.yml up --build",
     "dev:ose-www": "./hippo run --class service --resource-tier standard --disk-path . -- scripts/container-compose -f infra/dev/ose-www/docker-compose.yml up --build",
     "doctor": ".github/scripts/run-doctor.sh",
     "nx:show": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx show"

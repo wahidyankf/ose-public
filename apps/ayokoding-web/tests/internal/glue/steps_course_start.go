@@ -75,7 +75,7 @@ func (w *World) StepCourseIsOpenOnItsLandingPage(course string) error {
 		}
 		repo := strings.TrimPrefix(unitRepoRoot, "/")
 		for rel, body := range files {
-			w.unitTree[path.Join(repo, "apps/ayokoding-www/content", rel)] = &fstest.MapFile{Data: []byte(body)}
+			w.unitTree[path.Join(repo, "apps/ayokoding-web/content", rel)] = &fstest.MapFile{Data: []byte(body)}
 		}
 	}
 	if err := w.launch(); err != nil {

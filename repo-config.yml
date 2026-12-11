@@ -354,13 +354,13 @@ harness:
         identity: { name: name, description: description }
         agents:
           - agent-maker
-          - apps-ayokoding-www-annotated-concept-maker
-          - apps-ayokoding-www-by-example-maker
-          - apps-ayokoding-www-general-maker
-          - apps-ayokoding-www-in-the-field-maker
-          - apps-ayokoding-www-link-checker
-          - apps-ayokoding-www-link-fixer
-          - apps-ayokoding-www-primer-maker
+          - apps-ayokoding-web-annotated-concept-maker
+          - apps-ayokoding-web-by-example-maker
+          - apps-ayokoding-web-general-maker
+          - apps-ayokoding-web-in-the-field-maker
+          - apps-ayokoding-web-link-checker
+          - apps-ayokoding-web-link-fixer
+          - apps-ayokoding-web-primer-maker
           - apps-ose-www-content-maker
           - ci-checker
           - ci-fixer
@@ -732,13 +732,9 @@ policies:
         - glob: "LICENSING-NOTICE.md"
         - glob: "README.md"
         - glob: "SECURITY.md"
-        - glob: "apps/ayokoding-cli/README.md"
         - glob: "apps/ayokoding-web/README.md"
         - glob: "apps/ayokoding-web-be-e2e/README.md"
         - glob: "apps/ayokoding-web-fe-e2e/README.md"
-        - glob: "apps/ayokoding-www/README.md"
-        - glob: "apps/ayokoding-www-be-e2e/README.md"
-        - glob: "apps/ayokoding-www-fe-e2e/README.md"
         - glob: "apps/organiclever-www/README.md"
         - glob: "apps/organiclever-www-fe-e2e/README.md"
         - glob: "apps/ose-www/README.md"
@@ -749,13 +745,12 @@ policies:
         - glob: "libs/ts-env-loader/README.md"
         - glob: "libs/web-ui/README.md"
         - glob: "libs/web-ui-token/README.md"
-        - glob: "apps/ayokoding-www/docs/**"
       single-h1: true
       max-level-jump: 1
     internal-link:
       exclude-sources:
         - "plans/done/**"
-        - "apps/ayokoding-www/content/**"
+        - "apps/ayokoding-web/content/**"
         - "apps/ose-www/content/**"
         - "apps/ose-web/priv/content/**"
         - ".claude/skills/**"
@@ -1110,7 +1105,7 @@ policies:
           judge: swe-api-tester
           repairer: swe-developer
         - family: content
-          subject: apps/ayokoding-www/content
+          subject: apps/ayokoding-web/content
         - family: pdf-to-md
         - family: tutorial-by-example
         - family: tutorial-in-the-field
@@ -1147,10 +1142,9 @@ policies:
     fixtures:
       - specs/fixtures
       # Course sample code (feature files taught as examples), not specifications.
-      - apps/ayokoding-www/content
+      - apps/ayokoding-web/content
     levels:
       unit:
-        - apps/ayokoding-cli/tests/bdd/**/*_test.go
         - apps/ayokoding-web/tests/bdd/**/*_test.go
         - apps/*/test/unit/**/*_test.exs
         - apps/*/tests/unit/**/*.ts
@@ -1166,7 +1160,6 @@ policies:
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
-        - apps/ayokoding-cli/tests/bdd/**/*_test.go
         - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
         - apps/*/test/integration/**/*_test.exs
         - apps/*/tests/integration/**/*.ts
@@ -1176,7 +1169,6 @@ policies:
         # web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
         - libs/*/tests/e2e/**/*.ts
       e2e:
-        - apps/ayokoding-cli/tests/bdd/**/*_test.go
         - apps/ayokoding-web/tests/bdd/**/*_test.go
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
@@ -1185,7 +1177,6 @@ policies:
     # The test files of a runner that executes whole feature files (godog, playwright-bdd,
     # vitest-cucumber, pytest-bdd, TickSpec), so a `<feature>: *` reference covers the file (B05).
     whole-file:
-      - apps/ayokoding-cli/tests/bdd/**/*_test.go
       - apps/ayokoding-web/tests/bdd/**/*_test.go
       - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
       - apps/*-e2e/tests/e2e/**/*.ts
@@ -1203,7 +1194,6 @@ policies:
 environment:
   examples:
     - { source: apps/ayokoding-web/.env.example, target: apps/ayokoding-web/.env.local }
-    - { source: apps/ayokoding-www/.env.example, target: apps/ayokoding-www/.env.local }
     - { source: apps/organiclever-www/.env.example, target: apps/organiclever-www/.env.local }
     - { source: apps/ose-www/.env.example, target: apps/ose-www/.env.local }
     - { source: apps/ose-web/.env.example, target: apps/ose-web/.env.local }
@@ -1242,11 +1232,10 @@ environment:
       - .serena/project.yml
       - .serena/README.md
       - apps/ayokoding-web/.env.example
-      - apps/ayokoding-www/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
       - apps/organiclever-www/.env.example
       - apps/ose-www/.env.example
       - apps/ose-web/.env.example
@@ -1261,16 +1250,11 @@ environment:
           AYOKODING_WEB_SHOW_DRAFTS,
           AYOKODING_WEB_FIXTURE,
         ]
-    - path: apps/ayokoding-www/.env.example
-      keys:
-        [AYOKODING_WEB_CONTENT_DIR, AYOKODING_WEB_SHOW_DRAFTS, AYOKODING_WEB_MANIFESTS_DIR, AYOKODING_WWW_BUILD_WORKERS]
     - path: apps/ose-www/.env.example
       keys: [OSE_WEB_CONTENT_DIR, OSE_WEB_SEARCH_DATA_PATH, OSE_WEB_SHOW_DRAFTS]
   detectors:
     - language: type-script
       paths:
-        - apps/ayokoding-www/src/env.ts
-        - apps/ayokoding-www/src/build-workers.ts
         - apps/ose-www/src/env.ts
     - language: go
       paths:
@@ -1466,7 +1450,7 @@ gates:
       type: mutation
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       mutation:
         local: apply-index
         ci: verify-clean
@@ -1561,7 +1545,7 @@ gates:
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/validate-mermaid-files
         args:
@@ -1630,7 +1614,7 @@ gates:
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/lint-shell
         args:
@@ -1647,7 +1631,7 @@ gates:
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/lint-dockerfiles
         args:
@@ -1660,11 +1644,13 @@ gates:
             staged:
               source: explicit-range
               range: explicit
+    # Known gap: regular-files drops deleted paths, so a change that only DELETES a workflow or a local composite
+    # action no longer triggers actionlint. A change that adds or modifies one still does.
     - id: actionlint
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/lint-workflows
         args:
@@ -1738,22 +1724,6 @@ extensions:
         path: apps/ayokoding-web-fe-e2e
         kind: app
         stacks: [typescript]
-      ayokoding-www:
-        path: apps/ayokoding-www
-        kind: app
-        stacks: [typescript, react, nextjs]
-      ayokoding-www-be-e2e:
-        path: apps/ayokoding-www-be-e2e
-        kind: app
-        stacks: [typescript]
-      ayokoding-www-fe-e2e:
-        path: apps/ayokoding-www-fe-e2e
-        kind: app
-        stacks: [typescript]
-      ayokoding-cli:
-        path: apps/ayokoding-cli
-        kind: app
-        stacks: [golang]
       organiclever-www:
         path: apps/organiclever-www
         kind: app

@@ -80,9 +80,9 @@ Feature: Capstone courses are complete
   I want every capstone to be a finished project course
   So that I can prove, with something running, that I can join the ideas together
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / No capstone course is an outline
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / No capstone course is an outline
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / No capstone course is an outline
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / No capstone course is an outline
   @e2e-exempt
   Scenario: No capstone course is an outline
     Given every course whose identifier starts with capstone-
@@ -90,9 +90,9 @@ Feature: Capstone courses are complete
     Then no course carries the outline status
     And every course declares the format capstone
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every rewritten capstone reaches its word floor
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every rewritten capstone reaches its word floor
   @integration-exempt
-  # Exemption(e2e): course size is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every rewritten capstone reaches its word floor
+  # Exemption(e2e): course size is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every rewritten capstone reaches its word floor
   @e2e-exempt
   Scenario: Every rewritten capstone reaches its word floor
     Given the eight capstone courses rewritten from outlines
@@ -100,9 +100,9 @@ Feature: Capstone courses are complete
     Then each of the seven code capstones has at least 23000 words
     And the no-code capstone has at least 18000 words
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every rewritten capstone states its project contract
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every rewritten capstone states its project contract
   @integration-exempt
-  # Exemption(e2e): the project contract is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every rewritten capstone states its project contract
+  # Exemption(e2e): the project contract is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every rewritten capstone states its project contract
   @e2e-exempt
   Scenario: Every rewritten capstone states its project contract
     Given the eight capstone courses rewritten from outlines
@@ -113,9 +113,9 @@ Feature: Capstone courses are complete
     And the first sentence of How this course is organized states the course mode
     And the learning overview has a table of what the course relies on
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every rewritten capstone has the full drilling page
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every rewritten capstone has the full drilling page
   @integration-exempt
-  # Exemption(e2e): the drilling page is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every rewritten capstone has the full drilling page
+  # Exemption(e2e): the drilling page is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every rewritten capstone has the full drilling page
   @e2e-exempt
   Scenario: Every rewritten capstone has the full drilling page
     Given the eight capstone courses rewritten from outlines
@@ -124,9 +124,9 @@ Feature: Capstone courses are complete
     And its drilling overview has at least 5000 words
     And each of the seven code capstones has at least five kata folders
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every code capstone is a harness course
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every code capstone is a harness course
   @integration-exempt
-  # Exemption(e2e): harness opt-in is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every code capstone is a harness course
+  # Exemption(e2e): harness opt-in is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every code capstone is a harness course
   @e2e-exempt
   Scenario: Every code capstone is a harness course
     Given the seven code capstones and the no-code capstone
@@ -134,9 +134,9 @@ Feature: Capstone courses are complete
     Then each code capstone has a run.yaml under learning/code, under drilling/code, and under learning/capstone/code
     And the no-code capstone has no code folder and no run.yaml
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Capstone pages link prerequisites at course level only
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Capstone pages link prerequisites at course level only
   @integration-exempt
-  # Exemption(e2e): link form is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Capstone pages link prerequisites at course level only
+  # Exemption(e2e): link form is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Capstone pages link prerequisites at course level only
   @e2e-exempt
   Scenario: Capstone pages link prerequisites at course level only
     Given the eight capstone courses rewritten from outlines
@@ -145,9 +145,9 @@ Feature: Capstone courses are complete
     And every linked course is one of that capstone's own prerequisites
     And every prerequisite has a row in the relies-on table
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Security-flavoured capstones state their boundary and use no network or shell API
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Security-flavoured capstones state their boundary and use no network or shell API
   @integration-exempt
-  # Exemption(e2e): the safety boundary is a property of committed content and code, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Security-flavoured capstones state their boundary and use no network or shell API
+  # Exemption(e2e): the safety boundary is a property of committed content and code, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Security-flavoured capstones state their boundary and use no network or shell API
   @e2e-exempt
   Scenario: Security-flavoured capstones state their boundary and use no network or shell API
     Given the secure service, pentest engine, and real-world delivery capstones
@@ -156,9 +156,9 @@ Feature: Capstone courses are complete
     And no code or expected file uses a network, name-resolution, or shell API
     And every IPv4 address is a documentation range, the loopback address, or a private range used as data
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The lead capstone repeats the concurrency capstone's figures exactly
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / The lead capstone repeats the concurrency capstone's figures exactly
   @integration-exempt
-  # Exemption(e2e): figure agreement is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / The lead capstone repeats the concurrency capstone's figures exactly
+  # Exemption(e2e): figure agreement is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / The lead capstone repeats the concurrency capstone's figures exactly
   @e2e-exempt
   Scenario: The lead capstone repeats the concurrency capstone's figures exactly
     Given the expected-output files of the error budget, burn-rate table, and simulated outage examples in the concurrency and systems capstone
@@ -166,9 +166,9 @@ Feature: Capstone courses are complete
     Then every quoted figure appears in the source file
     And the lead capstone quotes the 43.2 minute budget and the 14.4, 6, and 1 burn rates exactly
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Shared copies are byte-identical
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Shared copies are byte-identical
   @integration-exempt
-  # Exemption(e2e): file identity is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Shared copies are byte-identical
+  # Exemption(e2e): file identity is a property of committed files, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Shared copies are byte-identical
   @e2e-exempt
   Scenario: Shared copies are byte-identical
     Given the vectors file in the showdown capstone unit and in its Elixir example unit
@@ -186,9 +186,9 @@ Feature: Career paths end in a goal
   I want every career path to name the course I will have built when I finish it
   So that the path is a route to something, not a reading list
 
-  # Exemption(integration): the scenario reads committed manifest files and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every career path declares at least one goal
+  # Exemption(integration): the scenario reads committed manifest files and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every career path declares at least one goal
   @integration-exempt
-  # Exemption(e2e): the browser-test server deliberately replaces production manifests with isolated route fixtures, so the published manifests are unavailable through that public test boundary; alternative-proof: ayokoding-www:test:unit / Every career path declares at least one goal
+  # Exemption(e2e): the browser-test server deliberately replaces production manifests with isolated route fixtures, so the published manifests are unavailable through that public test boundary; alternative-proof: ayokoding-web:test:quick / Every career path declares at least one goal
   @e2e-exempt
   Scenario: Every career path declares at least one goal
     Given the published career manifests
@@ -196,9 +196,9 @@ Feature: Career paths end in a goal
     Then each manifest declares at least one goal course
     And each goal course is in that manifest's core
 
-  # Exemption(integration): the scenario reads committed manifest files and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The AI Engineer path ends in the coding agent capstone
+  # Exemption(integration): the scenario reads committed manifest files and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / The AI Engineer path ends in the coding agent capstone
   @integration-exempt
-  # Exemption(e2e): the browser-test server deliberately replaces production manifests with isolated route fixtures, so the published AI manifest is unavailable through that public test boundary; alternative-proof: ayokoding-www:test:unit / The AI Engineer path ends in the coding agent capstone
+  # Exemption(e2e): the browser-test server deliberately replaces production manifests with isolated route fixtures, so the published AI manifest is unavailable through that public test boundary; alternative-proof: ayokoding-web:test:quick / The AI Engineer path ends in the coding agent capstone
   @e2e-exempt
   Scenario: The AI Engineer path ends in the coding agent capstone
     Given the published manifest for "careers/immediately-effective/ai-engineer"
@@ -216,9 +216,9 @@ comments are written to match the merged file (the text is in
 [tech-docs/006](./tech-docs/006-e2e-rebinding-and-testing-strategy.md#modified-feature-course-landing-headerfeature-plan-03)):
 
 ```gherkin
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Start falls back to the first learning page
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Start falls back to the first learning page
   @integration-exempt
-  # Exemption(e2e): the browser-test server serves the published course tree, in which no course has a learning folder without an overview page once every capstone has one, and it substitutes manifests only, so the shape cannot be supplied at that boundary; alternative-proof: ayokoding-www:test:unit / Start falls back to the first learning page
+  # Exemption(e2e): the browser-test server serves the published course tree, in which no course has a learning folder without an overview page once every capstone has one, and it substitutes manifests only, so the shape cannot be supplied at that boundary; alternative-proof: ayokoding-web:test:quick / Start falls back to the first learning page
   @e2e-exempt
   Scenario: Start falls back to the first learning page
 ```
@@ -230,7 +230,7 @@ on path pages, the catalog card, the course header, and the roadmap card). For e
 does not change; the browser or integration step that opens a real outline course is removed, and an
 exemption pair is added with the reason "the browser-test server serves the published course tree, in
 which no course carries the outline status by series decision 40, and it substitutes manifests only, so
-an outline course cannot be supplied at that boundary; alternative-proof: ayokoding-www:test:unit /
+an outline course cannot be supplied at that boundary; alternative-proof: ayokoding-web:test:quick /
 `<scenario title>`". Unit already proves each scenario with a fixture course; Phase 0 adds that proof
 first where it is missing.
 

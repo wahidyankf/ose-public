@@ -53,7 +53,7 @@ Examples prioritize:
 - **Intermediate**: 25-30 examples (40-75% coverage) - Production patterns
 - **Advanced**: 25-28 examples (75-95% coverage) - Expert mastery
 
-**Actual ranges observed in production** (ayokoding-www):
+**Actual ranges observed in production** (ayokoding-web):
 
 - Golang: 85 examples (30/30/25)
 - Python: 80 examples (27/27/26)

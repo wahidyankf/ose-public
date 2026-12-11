@@ -1,6 +1,6 @@
 ---
 name: docs-creating-annotated-concept-tutorials
-description: Format standards for Annotated-concept tutorials (concept-centric worked examples, standard and no-code sub-mode) shared by the ayokoding-www maker/checker/fixer family
+description: Format standards for Annotated-concept tutorials (concept-centric worked examples, standard and no-code sub-mode) shared by the ayokoding-web maker/checker/fixer family
 ---
 
 # Creating Annotated-Concept Tutorials
@@ -11,7 +11,7 @@ rather than language-syntax progression (that's By Example's job).
 
 ## When This Skill Loads
 
-Auto-loads for `apps-ayokoding-www-annotated-concept-maker`, `-checker`, and `-fixer`.
+Auto-loads for `apps-ayokoding-web-annotated-concept-maker`, `-checker`, and `-fixer`.
 
 ## Two Modes
 

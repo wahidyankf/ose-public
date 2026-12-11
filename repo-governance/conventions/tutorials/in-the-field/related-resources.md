@@ -17,7 +17,7 @@ when_to_use: Use when looking for the agent, workflow, or skill that creates or 
 
 ## Related Agents
 
-- [apps-ayokoding-www-in-the-field-maker](../../../../agents/apps-ayokoding-www-in-the-field-maker.md) — Creates in-the-field content
+- [apps-ayokoding-web-in-the-field-maker](../../../../agents/apps-ayokoding-web-in-the-field-maker.md) — Creates in-the-field content
 - [tutorial-in-the-field-checker](../../../../agents/tutorial-in-the-field-checker.md) — Validates in-the-field standards
 - [tutorial-in-the-field-fixer](../../../../agents/tutorial-in-the-field-fixer.md) — Applies validated fixes
 

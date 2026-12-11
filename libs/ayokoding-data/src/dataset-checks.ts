@@ -311,6 +311,26 @@ export function checkUrlStateKeys(vector: UrlStateVector): Finding[] {
   return findings;
 }
 
+// The site's build copies each shared dataset file it embeds from data/. The check compares that copy list
+// with the files the library publishes: every published file must be embedded, and no other file may be.
+const EMBED_SOURCE = /\.\.\/\.\.\/libs\/ayokoding-data\/data\/([\w.-]+\.json)/g;
+
+export function checkEmbedCopies(buildCommand: string, dataFiles: readonly string[]): Finding[] {
+  const copied = [...buildCommand.matchAll(EMBED_SOURCE)].map((match) => match[1] ?? "");
+  const findings: Finding[] = [];
+  for (const name of dataFiles) {
+    if (!copied.includes(name)) {
+      findings.push(`the site does not embed ${name}`);
+    }
+  }
+  for (const name of copied) {
+    if (!dataFiles.includes(name)) {
+      findings.push(`the site embeds ${name}, which the library does not publish`);
+    }
+  }
+  return findings;
+}
+
 // The checked-in inventory: every file the library publishes, by repository-relative path.
 export const REQUIRED_INVENTORY = [
   "data/ai-benchmark.json",

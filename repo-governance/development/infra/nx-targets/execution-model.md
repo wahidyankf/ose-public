@@ -16,8 +16,6 @@ head.
 For behaviour owners, `test:quick` composes typecheck where applicable, lint, Unit runtime, and
 `test:behaviour:coverage`. Dedicated E2E projects omit Unit runtime. The static check never executes
 tests; runtime code coverage belongs to its corresponding runtime target.
-The PR gate also runs `ayokoding-www:examples:check`, a content validation target that executes
-course examples, not a project test layer.
 
 ```mermaid
 flowchart TD

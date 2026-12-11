@@ -62,7 +62,7 @@ the last Go CLIs were ported to Rust. No
 `project.json` lint target invokes `golangci-lint run`, and the `setup-golang`
 composite action installs the binary only for the `oapi-codegen` toolchain, never
 to lint. The config was dead. The `golangci-lint` references that remain are in
-ayokoding-www **educational content** and a few stale READMEs — preexisting
+ayokoding-web **educational content** and a few stale READMEs — preexisting
 doc-drift, out of this dimension's scope.
 
 ### D7 — Shell lint (shellcheck)

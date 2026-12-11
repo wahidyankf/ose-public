@@ -5,7 +5,7 @@ when_to_use: Use when defining or reviewing the foundational tutorials or the by
 
 # The Full Set Tutorial Package Components: Foundational Tutorials and By-Example Track
 
-A complete programming language on ayokoding-www requires **all 5 mandatory components**:
+A complete programming language on ayokoding-web requires **all 5 mandatory components**:
 
 ## Component 1-2: Foundational Tutorials (Mandatory)
 

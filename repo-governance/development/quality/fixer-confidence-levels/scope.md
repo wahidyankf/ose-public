@@ -10,11 +10,11 @@ when_to_use: "Use when checking whether a fixer is in scope."
 All fixer agents implement this confidence level system:
 
 - **repo-workflow-fixer** - Repository workflow structural consistency fixes
-- **content-fixer** - ayokoding-www general content fixes
-- **tutorial-by-example-fixer** - ayokoding-www by-example tutorial fixes
-- **content-fixer** - ayokoding-www factual accuracy fixes
-- **tutorial-in-the-field-fixer** - ayokoding-www in-the-field tutorial fixes
-- **apps-ayokoding-www-link-fixer** - ayokoding-www link validation fixes
+- **content-fixer** - ayokoding-web general content fixes
+- **tutorial-by-example-fixer** - ayokoding-web by-example tutorial fixes
+- **content-fixer** - ayokoding-web factual accuracy fixes
+- **tutorial-in-the-field-fixer** - ayokoding-web in-the-field tutorial fixes
+- **apps-ayokoding-web-link-fixer** - ayokoding-web link validation fixes
 - **docs-tutorial-fixer** - Tutorial quality fixes
 - **content-fixer** - ose-www Next.js content fixes
 - **readme-fixer** - README quality fixes

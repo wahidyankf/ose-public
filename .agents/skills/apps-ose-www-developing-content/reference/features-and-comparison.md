@@ -58,11 +58,11 @@ params:
 
 | Aspect               | ose-web                          | ayokoding-web                                     |
 | -------------------- | -------------------------------- | ------------------------------------------------- |
-| **Theme**            | Next.js 16                       | Next.js 16 (App Router, tRPC)                     |
+| **Theme**            | Next.js 16                       | Go app (server-rendered HTML)                     |
 | **Languages**        | English only                     | Bilingual (Indonesian/English)                    |
 | **Structure**        | Flat (updates/, about.md)        | Deep hierarchy (learn/archived/crash-courses/...) |
-| **Archetypes**       | 1 (default)                      | N/A (Next.js App Router)                          |
-| **Weight Ordering**  | Optional (date-prefix for posts) | Managed by Next.js routing                        |
+| **Archetypes**       | 1 (default)                      | N/A (Go app)                                      |
+| **Weight Ordering**  | Optional (date-prefix for posts) | Managed by the Go app content tree                |
 | **Navigation**       | Breadcrumbs, archive             | Auto-sidebar, 3-layer nav                         |
 | **Author Field**     | Per-post (flexible)              | Site-level default (exceptions for rants/celoteh) |
 | **Complexity**       | Simple, minimal                  | Feature-rich, complex                             |

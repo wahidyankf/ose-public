@@ -64,8 +64,8 @@ A course that exhausts its cap at either gate is marked BLOCKED, not shipped wit
 **Commands:**
 
 ```bash
-rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:examples:check --courses=<the wave's 3 slugs>
-rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:quick
+# the author runs each code unit of the wave's 3 slugs from its folder and compares each output with the lesson's Output block
+rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick
 ```
 
 **Expected observation:** both commands exit 0 for every course in the wave that is not BLOCKED; the

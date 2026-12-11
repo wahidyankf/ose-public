@@ -5,7 +5,7 @@ when_to_use: "Read when you need a single complete worked example showing all fi
 
 # Complete Example Structure (Production Reference)
 
-Below is a complete example from ayokoding-www demonstrating all five parts in practice:
+Below is a complete example from ayokoding-web demonstrating all five parts in practice:
 
 ## Example 1: Hello World and Go Compilation (Golang)
 

@@ -52,13 +52,13 @@ These are **OSE Platform-specific DDD standards**, not an introduction to DDD. I
 
 **You MUST understand DDD fundamentals before using these standards:**
 
-- **[Domain-Driven Design Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/)** - Educational foundation for DDD concepts
-- **[Domain-Driven Design Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/overview.md)** - Core DDD principles (Ubiquitous Language, Bounded Contexts, Strategic/Tactical patterns)
-- **[Domain-Driven Design By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/)** - Practical DDD implementation examples
+- **[Domain-Driven Design Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/)** - Educational foundation for DDD concepts
+- **[Domain-Driven Design Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/overview.md)** - Core DDD principles (Ubiquitous Language, Bounded Contexts, Strategic/Tactical patterns)
+- **[Domain-Driven Design By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/domain-driven-design-ddd/)** - Practical DDD implementation examples
 
 **What this documentation covers**: OSE Platform-specific DDD patterns, Islamic finance domain modeling, aggregate boundaries, bounded context mapping in OSE Platform, integration with C4 and FSM, repository-specific tactical patterns.
 
-**What this documentation does NOT cover**: DDD fundamentals, basic aggregate/entity/value object concepts, generic strategic design (those are in ayokoding-www).
+**What this documentation does NOT cover**: DDD fundamentals, basic aggregate/entity/value object concepts, generic strategic design (those are in ayokoding-web).
 
 **See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 

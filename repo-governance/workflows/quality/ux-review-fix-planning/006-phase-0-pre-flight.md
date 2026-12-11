@@ -18,7 +18,7 @@ when_to_use: "Use when checking exactly what pre-flight verifies and compiles be
   fetched HTML, WebFetch, and curl inspection are useful baselines, but do not count as live-browser
   verification when a working browser integration exists.
 - Resolve `plan-mode`. For `new`, resolve `plan-identifier` (input, else derive from the target,
-  e.g. `ayokoding-www-calc-test-fixing`). For `merge`, require `target-plan-path` to point at an
+  e.g. `ayokoding-web-calc-test-fixing`). For `merge`, require `target-plan-path` to point at an
   existing folder under `plans/in-progress/`; abort if absent.
 - Resolve `breakpoints` and `locales` (defaults = testers' own standard coverage; `locales` defaults
   to ALL locales the target supports — discovered from the app's i18n config or locale-prefixed

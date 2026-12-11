@@ -22,7 +22,7 @@ This role-based categorization was chosen because it:
 **Link Checker Agents:**
 
 - **docs-link-checker** - Validates documentation links + manages external-links-status.yaml cache
-- **apps-ayokoding-www-link-checker** - Validates ayokoding-www content links + manages ayokoding-links-status.yaml cache
+- **apps-ayokoding-web-link-checker** - Validates ayokoding-web content links + manages ayokoding-links-status.yaml cache
 
 **Why green (not purple)?**
 
@@ -40,7 +40,7 @@ This role-based categorization was chosen because it:
 
 **Cache files are NOT temporary:**
 
-- Location: `docs/metadata/` (docs-link-checker) and `apps/ayokoding-www/` (apps-ayokoding-www-link-checker)
+- Location: `docs/metadata/` (docs-link-checker) and `apps/ayokoding-web/` (apps-ayokoding-web-link-checker)
 - Purpose: Long-term link status tracking (6-month expiry), shared across team
 - Committed to git: Yes (operational metadata)
 - Updated every run: Yes (including lastFullScan timestamp)

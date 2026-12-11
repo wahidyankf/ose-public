@@ -10,7 +10,7 @@ import path from "node:path";
 function workspaceRoot(): string {
   const candidates = [path.resolve(process.cwd(), "..", ".."), process.cwd()];
   for (const candidate of candidates) {
-    if (existsSync(path.join(candidate, "apps", "ayokoding-www", "content"))) return candidate;
+    if (existsSync(path.join(candidate, "apps", "ayokoding-web", "content"))) return candidate;
   }
   return candidates[0] as string;
 }
@@ -19,10 +19,7 @@ function workspaceRoot(): string {
 // consume, the same pair the godog local-development steps hash.
 export function sharedSourceRoots(): string[] {
   const root = workspaceRoot();
-  return [
-    path.join(root, "apps", "ayokoding-www", "content"),
-    path.join(root, "apps", "ayokoding-www", "src", "features", "course-paths", "manifests"),
-  ];
+  return [path.join(root, "apps", "ayokoding-web", "content"), path.join(root, "apps", "ayokoding-web", "manifests")];
 }
 
 // hashSources fingerprints every file under the shared roots.

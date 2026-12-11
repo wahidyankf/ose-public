@@ -26,12 +26,11 @@ on (series decisions 30 to 33, restated in [../brd.md](../brd.md#resolved-series
 - Lessons show code from the files: an anchor line (`**`learning/code/ex-07-.../main.py`**`) followed by a
   fence whose body equals the file; output blocks are anchored to expected files; a fence that is not
   meant to run is marked `<!-- harness: illustration -->`. `examples sync --write` repairs anchored fences.
-- A course is green when `ayokoding-cli examples check --course <slug>` exits 0: layout, sync, and every
-  run on both executions.
+- A course is green when the author's own check passes: each unit's documented command, run on both executions, prints its Output block.
 
 ## Toolchain per Course
 
-The catalog ids are those of plan 05's `apps/ayokoding-cli/toolchains/catalog.yaml` as recorded on
+The catalog ids were those of plan 05's retired example-harness catalog as recorded on
 2026-10-09; Phase 0 re-checks each against the merged catalog.
 
 | Course                                    | Units use (catalog id)                                                                   | New or changed catalog entry in this plan                         | Other dependency                                                         |
@@ -51,13 +50,13 @@ Every other need is met by a catalog toolchain that exists on 2026-10-09: `pytho
 
 ### If a Toolchain Is Missing
 
-| Case                                                             | What this plan does                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Clojure is not in the catalog                                    | Add it in this PR by plan 05's "Adding a Toolchain": the entry, a `Dockerfile` with SHA-256-checked downloads, a fixture unit under `apps/ayokoding-cli/tests/testdata/courses/`, a row in the toolchain smoke table, `toolchains build clojure`, and the full CI run that any change under `toolchains/` triggers (series decision 33). Phase 2 |
-| Java has no dependency install recipe                            | Extend the `java` entry with an `install` recipe and a derived image (below), through the same procedure. Phase 2                                                                                                                                                                                                                                |
-| Common Lisp is not in the catalog                                | Not added. The `lisp` course covers it in prose and comparison tables; any Common Lisp snippet is marked `<!-- harness: illustration -->` and says it is not run here. No example depends on a Common Lisp run                                                                                                                                   |
-| Haskell is not in the catalog                                    | Not added, and `type-systems` drops Haskell. TypeScript, OCaml, and Rust cover the same ideas with runnable code ([008](./008-decision-records.md#d4--type-systems-uses-typescript-ocaml-and-rust-not-haskell))                                                                                                                                  |
-| A probe in Phase 2 shows a catalog toolchain cannot run a design | The fix is a root-cause change to the catalog entry with a fixture and a smoke row (plan 05's M11), in this PR. If no fix exists, the affected courses are BLOCKED and the plan stops for the user at the Phase 6 human stop; no course weakens its code to fit                                                                                  |
+| Case                                                             | What this plan does                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clojure is not in the catalog                                    | Void: a toolchain addition for the retired example-harness catalog. The plan owner re-scopes it; clojure course units use the author's own check                                                                                                                |
+| Java has no dependency install recipe                            | Void with Phase 2 (toolchain additions); java course units use the author's own check                                                                                                                                                                           |
+| Common Lisp is not in the catalog                                | Not added. The `lisp` course covers it in prose and comparison tables; any Common Lisp snippet is marked `<!-- harness: illustration -->` and says it is not run here. No example depends on a Common Lisp run                                                  |
+| Haskell is not in the catalog                                    | Not added, and `type-systems` drops Haskell. TypeScript, OCaml, and Rust cover the same ideas with runnable code ([008](./008-decision-records.md#d4--type-systems-uses-typescript-ocaml-and-rust-not-haskell))                                                 |
+| A probe in Phase 2 shows a catalog toolchain cannot run a design | The fix is a root-cause change to the catalog entry with a fixture and a smoke row (plan 05's M11), in this PR. If no fix exists, the affected courses are BLOCKED and the plan stops for the user at the Phase 6 human stop; no course weakens its code to fit |
 
 ## Run Specs by Language
 
@@ -394,4 +393,4 @@ cite them as follows.
 | M8   | Not used: no course here needs `mode: static`                                                                                               |
 | M9   | CP-5: `examples check --course <slug>` exits 0, after both gates                                                                            |
 | M10  | Phase 9: `examples coverage` shows `covered: true` for all eight                                                                            |
-| M11  | A harness defect that blocks a course is fixed in `apps/ayokoding-cli` with a regression test in this PR; a course never weakens its check  |
+| M11  | A defect in a code unit that blocks a course is fixed in the unit, in this PR; a course never weakens its check                             |

@@ -8,6 +8,8 @@ Depends-on: [ayokoding-app-web]
 > the plan was written; it runs at the start of execution, as the first item of Phase 0 in
 > [delivery.md](./delivery.md#phase-0-worktree-environment-preconditions-and-baseline), with `max-cycles` 2.
 
+**Amendment (retirement unit, 2026-12-11).** The retired Next.js app, its example-harness command-line tool and the old end-to-end homes were removed from the repository. Read this plan with these changes. The content lives in `apps/ayokoding-web/content` and is served by the Go app `apps/ayokoding-web`; its checks are `ayokoding-web:test:quick`, `ayokoding-web:test:integration`, `ayokoding-web-fe-e2e:test:e2e` and `ayokoding-web-be-e2e:test:e2e`. The example harness no longer exists, so no step requires a `run.yaml`, a harness exit code, a harness coverage report or a toolchain catalog entry. Where a step still names a harness command (`EX-VALIDATE`, `EX-SYNC`, `EX-SYNC-WRITE`, `EX-RECORD`, `EX-CHECK`, `EX-COVERAGE`, `SMOKE` or the `CLI` runner), the author's own check replaces it: run the unit's documented command from its folder, compare the output with the lesson's Output block, and record the command and its exit code in the progress log. Where a command, path or sentence reads "the retired Next.js app", the code it named no longer exists, and the owner must rewrite that step against `apps/ayokoding-web` (Go) or drop it before execution. Work whose whole purpose was the harness (converting units to `run.yaml`, harness spikes, harness CI measurement, toolchain additions) is void and the plan owner must re-scope it before execution starts.
+
 AyoKoding has 34 courses on computer science, systems and networking, databases and data, and architecture and
 distributed systems that are real courses, already on learning paths, but that do not meet the series definition of
 done. On 2026-10-09 they held 1,544,294 words and 3,566 code files. 14 of them were short of their word floor, and
@@ -50,8 +52,8 @@ network calls cannot run in the sandbox. The rest of the courses are repairs. Th
   AI Engineer core, and a change that would alter that core is raised to the user, not made. See
   [tech-docs/006](./tech-docs/006-prerequisites-metadata-and-closure.md).
 - **Guard the end state** (decision 40): plan 11's completion test gains 34 rows and a ninth scenario, six courses leave
-  plan 09's filler baseline in the same commits that fix them, and `ayokoding-www:examples:check` keeps the code
-  green. Harness coverage is recorded: 34 of 34 courses covered.
+  plan 09's filler baseline in the same commits that fix them, and the author's check of each code unit keeps the code
+  green. Each unit's run is recorded in the progress log: 34 of 34 courses.
 
 ## Non-Goals
 
@@ -99,7 +101,7 @@ predecessors must complete, while plans without an edge may run in parallel afte
 | 02  | `path-model`                            | Phases, goals, `assumes`, outline marker, prerequisite revision, closure checks, career copy | 01               |
 | 03  | `catalog-and-metadata`                  | Course metadata schema and backfill, categories, catalog page, course landing header         | 01               |
 | 04  | `learning-experience`                   | Browser progress, phase roadmap page, context bar, mark complete, Learn home                 | 02, 03           |
-| 05  | `code-harness`                          | `ayokoding-cli`, `run.yaml` contract, runners, Nx target, CI, quality-gate propagation       | —                |
+| 05  | `code-harness`                          | Delivered and since retired                                                                  | —                |
 | 06  | `accounting-courses`                    | Write 24 accounting courses; restructure both accounting paths in the same PR                | 02, 03, 05       |
 | 07  | `erp-courses`                           | Write 30 ERP courses; restructure both ERP paths in the same PR                              | 06               |
 | 08  | `capstone-courses`                      | Rewrite 8 skeleton capstones                                                                 | 02, 03, 05       |

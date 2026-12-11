@@ -1,11 +1,11 @@
 ---
 description: "Dual-path tutorial organization pattern for programming language education with by-concept and by-example learning tracks"
-when_to_use: Use when creating, auditing, or restructuring a programming language's Full Set Tutorial Package directory structure on ayokoding-www.
+when_to_use: Use when creating, auditing, or restructuring a programming language's Full Set Tutorial Package directory structure on ayokoding-web.
 ---
 
 # Programming Language Tutorial Structure Convention
 
-**Defines the dual-path tutorial directory organization for programming language content on ayokoding-www.**
+**Defines the dual-path tutorial directory organization for programming language content on ayokoding-web.**
 
 This convention standardizes how programming language tutorials are organized as a **Full Set Tutorial Package** with 5 mandatory components: foundational tutorials (initial-setup, quick-start), two complementary learning tracks (narrative-driven by-concept and code-first by-example, both achieving 95% coverage), and practical cookbook for problem-solving. All 5 components are required for complete language content. The sections below have moved into [`programming-language-structure/`](./programming-language-structure/) — read them in order for the full convention.
 

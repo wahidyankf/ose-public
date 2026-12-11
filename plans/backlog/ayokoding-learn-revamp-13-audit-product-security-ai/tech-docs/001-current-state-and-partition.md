@@ -98,7 +98,7 @@ have no code folder, no code fence, and no program.
 
 ## How the Numbers Were Measured
 
-Every number is a stable repository fact read from `apps/ayokoding-www/content/en/learn/courses/<slug>/` with
+Every number is a stable repository fact read from `apps/ayokoding-web/content/en/learn/courses/<slug>/` with
 read-only scans on 2026-10-09. Phase 0 and CP-1 re-measure them with the repository's checkers; if a number
 differs, the brief is edited and the cause recorded.
 

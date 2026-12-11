@@ -13,7 +13,7 @@ The source is plan 02's drafted software-engineer manifests
 `manifest-careers-interview-ready-software-engineer.md`), read on 2026-10-09 in their draft form.
 `custodied-by:ayokoding-learn-revamp-02-path-model`. They are named, not linked, because plan 02 is archived before
 this plan runs. In Phase 0 the executor re-reads the merged manifests under
-`apps/ayokoding-www/content/en/learn/` and updates the table below with what it finds.
+`apps/ayokoding-web/content/en/learn/` and updates the table below with what it finds.
 
 ## Where the Eight Courses Sit
 
@@ -36,11 +36,11 @@ Within `more-computer-science` the draft order puts `just-enough-fsharp` before 
 `defensive-security` before `vulnerability-management-and-assessment`.
 
 No other path lists any of the eight courses. On 2026-10-09 the three manifests are the JSON files
-`apps/ayokoding-www/src/features/course-paths/manifests/careers/<career>/software-engineer.json`; plan 02 may
+`apps/ayokoding-web/src/features/course-paths/manifests/careers/<career>/software-engineer.json`; plan 02 may
 move them, so Phase 0 finds the merged location first. The Phase 0 search is, run from the repository root:
 
 ```bash
-grep -rln -E "build-your-own-git|compilers-parsers-and-transpilers|type-systems|just-enough-fsharp|enterprise-java-and-the-jvm|defensive-security|vulnerability-management-and-assessment|lisp" apps/ayokoding-www/content apps/ayokoding-www/src apps/ayokoding-www/tests specs/apps/ayokoding
+grep -rln -E "build-your-own-git|compilers-parsers-and-transpilers|type-systems|just-enough-fsharp|enterprise-java-and-the-jvm|defensive-security|vulnerability-management-and-assessment|lisp" apps/ayokoding-web/content apps/ayokoding-web/src apps/ayokoding-web/tests specs/apps/ayokoding
 ```
 
 The expected hits outside the eight course folders are:

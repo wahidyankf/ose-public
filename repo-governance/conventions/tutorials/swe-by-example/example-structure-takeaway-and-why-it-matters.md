@@ -38,13 +38,13 @@ when_to_use: "Read when writing the closing Key Takeaway or Why It Matters secti
 - **Contextual**: Specific to the concept, NOT generic statements
 - **Production-focused**: Reference real usage, companies, or measurable impacts
 
-**Production example from ayokoding-www** (Golang Example 1, 62 words):
+**Production example from ayokoding-web** (Golang Example 1, 62 words):
 
 ```markdown
 **Why It Matters**: Single-binary deployment makes Go ideal for containers and microservices, where `go build` produces a statically-linked executable with no runtime dependencies unlike Java (requires JVM) or Python (requires interpreter and packages). Docker containers for Go services are 5-10MB (vs 200MB+ for equivalent Java apps), enabling faster deployments, reduced attack surface, and simplified distribution as a single file that runs anywhere.
 ```
 
-**Production example from ayokoding-www** (Rust Example 2, 78 words):
+**Production example from ayokoding-web** (Rust Example 2, 78 words):
 
 ```markdown
 **Why It Matters**: Microsoft research shows that 70% of security vulnerabilities stem from memory safety issues, many caused by unexpected mutations in concurrent contexts. Rust's immutable-by-default design eliminates data races at compile time—bugs that cost companies millions in C++ codebases—while enabling aggressive compiler optimizations since immutable values can be safely cached and parallelized without locks.

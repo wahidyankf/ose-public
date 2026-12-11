@@ -4,7 +4,7 @@
 
 **Legacy source** (migrated by this plan; the legacy copy is not deleted — deletion is plan 14):
 
-- `apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/golang` (60 files, 174,633 words)
+- `apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/golang` (60 files, 174,633 words)
   See the [legacy-to-course mapping](../legacy-to-course-mapping.md) for the exact row(s).
 
 **Scope note**: Teaches Go itself in depth, beyond the `just-enough-go` primer: idioms, the standard library, error handling, testing, and tooling a working Go developer needs day to day. The legacy corpus also had dated 'release highlights' pages; those are judged obsolete by this plan (stale version-specific marketing content, not durable course material) and are not migrated. It excludes any specialized angle already owned by another course (noted in Why this exists).
@@ -38,7 +38,7 @@ After this course you can:
 Provenance to cite in the course `## References` section. The maker re-verifies each item and the Content Quality Gate checks it; no inline confidence label is used.
 
 - Go's own official documentation and standard-library reference, read and dated at writing time, since standard-library APIs change between versions.
-- The pinned toolchain version in `apps/ayokoding-cli` is the single source of truth for any version-specific syntax or API; no example claims a behaviour the pinned version does not have.
+- The pinned toolchain version named in the lesson is the single source of truth for any version-specific syntax or API; no example claims a behaviour the pinned version does not have.
 - The legacy 'release highlights' pages for Go are not migrated: they describe specific past releases and would go stale immediately; this is recorded as an explicit obsolete disposition in the mapping file, not silently dropped.
 
 ## Concepts
@@ -117,7 +117,7 @@ Build a small, idiomatic Go command-line tool (reads input, transforms it, write
 
 ## Course-specific checks
 
-Every example's pinned Go toolchain version is the one declared in `apps/ayokoding-cli`; a change to that pinned version triggers the full examples run (plan 05's toolchain-change rule).
+Every example's pinned Go toolchain version is the one the lesson names; a change to that pinned version means the author re-runs each affected example and compares its output with the lesson's Output block.
 
 ## Lineage
 

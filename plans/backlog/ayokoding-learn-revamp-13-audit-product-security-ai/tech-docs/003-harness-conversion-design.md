@@ -5,7 +5,7 @@ meet it. This page says how a course that has code files, inline programs, or no
 deterministic units, which spikes prove the hard cases first, where a lesson may show code that does not run, and what
 a static run proves for the mobile and desktop courses. It does not restate the contract: plan 05's `run.yaml` field
 guide, anchor grammar, fence classes, and simulation convention apply unchanged, and any defect in the harness is
-fixed in `apps/ayokoding-cli` with a regression test (plan 05's migration step M11), never by weakening a course check
+fixed in the retired example-harness CLI with a regression test (plan 05's migration step M11), never by weakening a course check
 (decision D12). Plan 11's conversion design (families, determinism rules, the authoring workflow) is the model; this
 page keeps what applies and adds what the AI, security, mobile, and web courses need.
 

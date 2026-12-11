@@ -1,6 +1,6 @@
 ---
-description: Rule 1 and Rule 2 of content separation — what belongs in docs/explanation/ repository-specific style guides versus ayokoding-www educational content
-when_to_use: Read this when deciding whether new programming-language content belongs in docs/explanation/ (repo-specific) or ayokoding-www (educational).
+description: Rule 1 and Rule 2 of content separation — what belongs in docs/explanation/ repository-specific style guides versus ayokoding-web educational content
+when_to_use: Read this when deciding whether new programming-language content belongs in docs/explanation/ (repo-specific) or ayokoding-web (educational).
 ---
 
 # Content Separation Rules: Style Guides vs. Educational Content
@@ -11,7 +11,7 @@ when_to_use: Read this when deciding whether new programming-language content be
 
 ```
 docs/explanation/software-engineering/programming-languages/rust/
-├── README.md                                        # Overview + links to ayokoding-www
+├── README.md                                        # Overview + links to ayokoding-web
 ├── coding-standards.md            # OSE Platform Rust conventions
 ├── code-quality-standards.md      # OSE Platform Rust code quality
 ├── error-handling-standards.md    # OSE Platform error patterns
@@ -28,9 +28,9 @@ docs/explanation/software-engineering/programming-languages/rust/
 - Repository-specific patterns (how we structure services, how we handle errors)
 - Platform-specific anti-patterns (mistakes to avoid in OSE Platform context)
 - Alignment with repo-governance/principles/software-engineering/ principles
-- References to ayokoding-www for language fundamentals
+- References to ayokoding-web for language fundamentals
 
-**FAIL: Educational content** (move to ayokoding-www):
+**FAIL: Educational content** (move to ayokoding-web):
 
 - ❌ Language syntax tutorials (variables, loops, functions)
 - ❌ By-example learning content (75-85 annotated examples)
@@ -38,12 +38,12 @@ docs/explanation/software-engineering/programming-languages/rust/
 - ❌ Beginner/intermediate/advanced learning paths
 - ❌ Comprehensive language coverage (0-95%)
 
-## Rule 2: ayokoding-www Focus - Educational Content (0-95% Coverage)
+## Rule 2: ayokoding-web Focus - Educational Content (0-95% Coverage)
 
 **PASS: Educational programming language content**:
 
 ```
-apps/ayokoding-www/content/en/learn/software-engineering/programming-languages/golang/
+apps/ayokoding-web/content/en/learn/software-engineering/programming-languages/golang/
 ├── _index.md                                   # Language overview
 ├── initial-setup.md                            # Installation, IDE setup
 ├── quick-start.md                              # First program, hello world

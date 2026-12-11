@@ -1,7 +1,7 @@
 # 003 — Code Harness and Determinism
 
 Every code block a reader sees in these courses must run, print what the lesson says it prints, and
-print the same thing every time. Plan 05 built the tool that proves this, `ayokoding-cli`. This page
+print the same thing every time. Plan 05 built the example-harness tool that proved this; that tool is retired, so the author's own run now proves it. This page
 explains how the accounting courses use it. The contract itself (plan 05's `run.yaml` contract,
 version `ayokoding.run/v1`) is restated here only as far as this plan needs it.
 
@@ -39,7 +39,7 @@ removes one.
 
 ## One Unit per Example, Kata, and Capstone
 
-Paths are relative to the course folder `apps/ayokoding-www/content/en/learn/courses/<slug>/`.
+Paths are relative to the course folder `apps/ayokoding-web/content/en/learn/courses/<slug>/`.
 
 | Unit kind | Folder                          | Files                                                                                                  |
 | --------- | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -165,7 +165,7 @@ runs:
   `ON_ERROR_STOP` stops a script, so the run has `expect.exit: 3` and
   `expect.stderr: expected/main.stderr.txt`, which holds the `ERROR:` line.
 - Course `.sql` files under `code/` are not reformatted by the commit hook (`.prettierignore` excludes
-  `apps/ayokoding-www/content/**/code/**/*.sql`), so psql meta-commands such as `\echo` are safe.
+  `apps/ayokoding-web/content/**/code/**/*.sql`), so psql meta-commands such as `\echo` are safe.
 
 ### Python Units That Use the Database
 
@@ -268,23 +268,20 @@ Such runs carry `simulation: true` in `run.yaml`.
   program that should run.
 - Tables, T-accounts, statements, and diagrams in Annotated-Concept examples use Markdown tables or
   fences tagged `text` or `mermaid`, which the sync check ignores.
-- Author workflow, in this order: edit the code file; format it (`ruff format --no-cache <files>`, the
-  same formatter the commit hook runs on `.py` files); run `ayokoding-cli examples sync --write --course
-<slug>`; record missing expected files with `examples run --course <slug> --record`; **read every
-  recorded file** and confirm it shows what the lesson claims; commit.
+- Author workflow, in this order: edit the code file; format it (`ruff format --no-cache <files>`, the same formatter the commit hook runs on `.py` files); run the unit's documented command from its folder and compare its output with the lesson's Output block; record the command and its exit code in the progress log; **read the output** and confirm it shows what the lesson claims; commit.
 
 ## How Plan 05's Migration Contract Applies
 
-| Plan 05 step        | In this plan                                                                                                                                  |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1 Baseline         | Each course has no code today, so the baseline is "no units"; the executor records `examples validate --course <slug>` output once per course |
-| M2 Layout           | Units are created in canonical folders from the start                                                                                         |
-| M3 Toolchain        | `python` everywhere; `psql` added in the harness phase of [../delivery.md](../delivery.md) before any database course                         |
-| M4 Dependencies     | Only the three database courses have a lockfile (pg8000 and its dependencies)                                                                 |
-| M5 Run specs        | One `run.yaml` per unit; expected files recorded, then read                                                                                   |
-| M6 Lessons          | Every fence anchored or marked; `examples sync --course <slug>` exits 0                                                                       |
-| M7 Determinism      | The rules on this page; the double run passes                                                                                                 |
-| M8 Static mode      | Not used: everything runs for real                                                                                                            |
-| M9 Green            | `examples check --course <slug>` exits 0, after the two quality gates; at most 2 repair cycles, then BLOCKED                                  |
-| M10 Coverage        | `examples coverage --output json` shows `covered: true` for all 24 courses at the end gate                                                    |
-| M11 Harness defects | Fixed at the root in `apps/ayokoding-cli` with a regression test, in this PR; never by weakening a course check                               |
+| Plan 05 step          | In this plan                                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1 Baseline           | Each course has no code today, so the baseline is "no units"; the executor records `examples validate --course <slug>` output once per course |
+| M2 Layout             | Units are created in canonical folders from the start                                                                                         |
+| M3 Toolchain          | `python` everywhere; `psql` added in the harness phase of [../delivery.md](../delivery.md) before any database course                         |
+| M4 Dependencies       | Only the three database courses have a lockfile (pg8000 and its dependencies)                                                                 |
+| M5 Run specs          | One `run.yaml` per unit; expected files recorded, then read                                                                                   |
+| M6 Lessons            | Every fence anchored or marked; `examples sync --course <slug>` exits 0                                                                       |
+| M7 Determinism        | The rules on this page; the double run passes                                                                                                 |
+| M8 Static mode        | Not used: everything runs for real                                                                                                            |
+| M9 Green              | `examples check --course <slug>` exits 0, after the two quality gates; at most 2 repair cycles, then BLOCKED                                  |
+| M10 Coverage          | `examples coverage --output json` shows `covered: true` for all 24 courses at the end gate                                                    |
+| M11 Code-unit defects | Fixed at the root in the unit, in this PR; never by weakening a course check                                                                  |

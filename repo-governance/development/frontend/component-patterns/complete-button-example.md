@@ -1,11 +1,11 @@
 ---
-description: The canonical ayokoding-www Button implementation combining React.ComponentProps, CVA variants, Slot.Root, and data-slot in one file
+description: The canonical Button implementation combining React.ComponentProps, CVA variants, Slot.Root, and data-slot in one file
 when_to_use: Use as the reference implementation when building a new component from scratch, or migrating an existing forwardRef-based component.
 ---
 
 # Complete Button Example
 
-The following is the canonical `ayokoding-www` implementation, which all new apps should follow.
+The following is the canonical implementation, which all new apps should follow.
 
 ```tsx
 // components/ui/button.tsx

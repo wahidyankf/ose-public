@@ -6,7 +6,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
 )
 
-// The expected values below are the old app's own results, recorded by running its functions in
+// The expected values below are the earlier TypeScript site's own results, recorded by running its functions in
 // plans/in-progress/ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.md. They are not hand arithmetic.
 
 // TestAnnualGross checks AnnualGross against the old grossMonthlyToAnnual, including a negative monthly value.

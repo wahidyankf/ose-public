@@ -9,7 +9,7 @@ Use these conventions when you are helping someone learn, rather than merely lis
 
 ## Purpose
 
-This directory contains standards for tutorial creation, structure, naming, and content that apply to **all tutorial content** across the repository (docs/, ayokoding-www, ose-www, anywhere). These conventions **build upon and extend** the universal [writing conventions](../writing/README.md).
+This directory contains standards for tutorial creation, structure, naming, and content that apply to **all tutorial content** across the repository (docs/, ayokoding-web, ose-www, anywhere). These conventions **build upon and extend** the universal [writing conventions](../writing/README.md).
 
 ## Documents
 
@@ -29,8 +29,8 @@ This directory contains standards for tutorial creation, structure, naming, and 
 
 ### Programming Language Tutorials
 
-- [Programming Language Content Standard](./programming-language-content.md) — Universal content architecture for programming language education on ayokoding-www with mandatory structure, coverage model, and quality benchmarks. Use before creating or reviewing any programming language tutorial content on ayokoding-www, to confirm the mandatory Full Set Tutorial Package structure, coverage levels, and quality benchmarks it must follow.
-- [Programming Language Tutorial Structure Convention](./programming-language-structure.md) — Dual-path tutorial organization pattern for programming language education with by-concept and by-example learning tracks. Use when creating, auditing, or restructuring a programming language's Full Set Tutorial Package directory structure on ayokoding-www.
+- [Programming Language Content Standard](./programming-language-content.md) — Universal content architecture for programming language education on ayokoding-web with mandatory structure, coverage model, and quality benchmarks. Use before creating or reviewing any programming language tutorial content on ayokoding-web, to confirm the mandatory Full Set Tutorial Package structure, coverage levels, and quality benchmarks it must follow.
+- [Programming Language Tutorial Structure Convention](./programming-language-structure.md) — Dual-path tutorial organization pattern for programming language education with by-concept and by-example learning tracks. Use when creating, auditing, or restructuring a programming language's Full Set Tutorial Package directory structure on ayokoding-web.
 
 ## Full Set Tutorial Package
 

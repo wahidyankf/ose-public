@@ -2,7 +2,7 @@ package benchmark
 
 // The score basis is the per-benchmark view of the roster: a named benchmark
 // ranks the models by their raw score on it, and each model sits in the
-// anchored tier it meets on that benchmark. The old app's tiers.ts and
+// anchored tier it meets on that benchmark. The earlier TypeScript site's tiers.ts and
 // filter.ts define the rule; anchors always come from the full roster, so
 // narrowing the shown roster never moves a model.
 

@@ -64,7 +64,7 @@ Mermaid template referenced by [Mermaid Best Practices](./reference/mermaid-best
 ## Related Skills
 
 - `repository-architecture` - Understanding how accessibility fits into governance layers
-- `apps-ayokoding-www-developing-content` - ayokoding-web diagram requirements
+- `apps-ayokoding-web-developing-content` - ayokoding-web diagram requirements
 - `factual-validation-methodology` (Phase 2) - Verifying color accessibility claims
 
 ---

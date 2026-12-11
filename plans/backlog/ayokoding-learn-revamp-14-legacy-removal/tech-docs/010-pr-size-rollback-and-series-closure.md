@@ -15,9 +15,9 @@ reviewer should try to read it that way. The one-plan-one-pull-request rule stay
 1. **Ordered, single-purpose commits**, each green on its own (list below). A reviewer reads them in order.
 2. **The deletion is one commit made of deletions.** Its 1,150 removed pages are not read; they are
    _counted_. The review recipe is two commands from the repository root:
-   `rtk git show --stat --format= <deletion-commit> -- apps/ayokoding-www/content/en/learn/legacy | tail -1`
+   `rtk git show --stat --format= <deletion-commit> -- apps/ayokoding-web/content/en/learn/legacy | tail -1`
    (expect `1150 files changed`) and
-   `rtk git show --stat --format= <deletion-commit> -- . ':!apps/ayokoding-www/content/en/learn/legacy'`
+   `rtk git show --stat --format= <deletion-commit> -- . ':!apps/ayokoding-web/content/en/learn/legacy'`
    (the small remainder, about 20 files, is what a person reads).
 3. **The review surface is small and named.** The files worth reading are the redirect table (104 rows), the
    inventory fixture (1,150 generated lines, read once against the rule), the new feature files, the step
@@ -34,17 +34,17 @@ reviewer should try to read it that way. The one-plan-one-pull-request rule stay
 
 | #   | Phase  | Message                                                                      | Content                                                                                                                                                                                         |
 | --- | ------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 1      | `test(ayokoding-www): move rendering and search checks off legacy pages`     | fixture page, rendering and Mermaid rebinds, the surviving search title, mock slugs, S3, sidebar order                                                                                          |
+| 1   | 1      | `test(ayokoding-web): move rendering and search checks off legacy pages`     | fixture page, rendering and Mermaid rebinds, the surviving search title, mock slugs, S3, sidebar order                                                                                          |
 | 2   | 1      | `test(specs): guard that the filler baseline stays empty`                    | N11 (only if not already present)                                                                                                                                                               |
-| 3   | 2      | `test(ayokoding-www): extract the redirect simulator`                        | N2 and its tests, with the wildcard fix                                                                                                                                                         |
-| 4   | 2      | `feat(ayokoding-www): redirect legacy and pre-IA addresses to their courses` | table, builder, aggregator, config, inventory fixture, features S2 and S10, N1 and N4 and N6 to N9 and N12 to N14, deletion of the old module, its tests and S6, S4 and S1 edits, be-e2e config |
-| 5   | 3      | `test(ayokoding-www): add the docs repoint verifier`                         | N5 with an empty `ACTIVE_GROUPS`, so the commit is green (the all-red run is a working-tree observation saved to the evidence)                                                                  |
+| 3   | 2      | `test(ayokoding-web): extract the redirect simulator`                        | N2 and its tests, with the wildcard fix                                                                                                                                                         |
+| 4   | 2      | `feat(ayokoding-web): redirect legacy and pre-IA addresses to their courses` | table, builder, aggregator, config, inventory fixture, features S2 and S10, N1 and N4 and N6 to N9 and N12 to N14, deletion of the old module, its tests and S6, S4 and S1 edits, be-e2e config |
+| 5   | 3      | `test(ayokoding-web): add the docs repoint verifier`                         | N5 with an empty `ACTIVE_GROUPS`, so the commit is green (the all-red run is a working-tree observation saved to the evidence)                                                                  |
 | 6   | 3      | `docs(software-engineering): repoint language prerequisites to courses`      | Batch A files and the `ACTIVE_GROUPS` edit                                                                                                                                                      |
 | 7   | 3      | `docs(software-engineering): repoint testing prerequisites to courses`       | Batch B files and the `ACTIVE_GROUPS` edit                                                                                                                                                      |
 | 8   | 3      | `docs(software-engineering): repoint architecture prerequisites to courses`  | Batch C files and the `ACTIVE_GROUPS` edit                                                                                                                                                      |
 | 9   | 4      | `docs(governance): retire legacy-tree wording from conventions and skills`   | RC1 to RC6, generated routes, spec README lines                                                                                                                                                 |
-| 10  | 5      | `feat(ayokoding-www): remove the legacy learn bucket`                        | the deletion commit ([below](#what-the-last-commit-removes))                                                                                                                                    |
-| 11  | 6 to 8 | `fix(ayokoding-www): <finding summary>` (zero or more)                       | one per verified defect, each with its regression test                                                                                                                                          |
+| 10  | 5      | `feat(ayokoding-web): remove the legacy learn bucket`                        | the deletion commit ([below](#what-the-last-commit-removes))                                                                                                                                    |
+| 11  | 6 to 8 | `fix(ayokoding-web): <finding summary>` (zero or more)                       | one per verified defect, each with its regression test                                                                                                                                          |
 | 12  | 8, 10  | `docs(plans): record ayokoding-learn-revamp-14 evidence`                     | evidence files of phases 0 to 8; a second commit with the same message records the Phase 10 gate evidence                                                                                       |
 | 13  | 9      | `docs(plans): record ayokoding-learn-revamp-14 learnings`                    | only if Knowledge Capture changed `learnings.md` or landed an inline edit                                                                                                                       |
 | 14  | end    | `chore(plans): move ayokoding-learn-revamp-14-legacy-removal to done`        | the archival move, after the gate passes                                                                                                                                                        |
@@ -60,7 +60,7 @@ files. Everything after it adds evidence, knowledge capture, or the archival mov
 
 | Removed                                                                                                                     | Count       | Why now, not earlier                                                                                          |
 | --------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| `apps/ayokoding-www/content/en/learn/legacy/`                                                                               | 1,150 files | every link and test that needed it has moved; the redirect rules already answer first                         |
+| `apps/ayokoding-web/content/en/learn/legacy/`                                                                               | 1,150 files | every link and test that needed it has moved; the redirect rules already answer first                         |
 | `tests/unit/redirects/legacy-removal-parity.unit.test.ts` (N4)                                                              | 1 file      | it needs the tree and the mapping; its job (writing the inventory and proving the table) is done and recorded |
 | `tests/unit/redirects/docs-repoint.unit.test.ts` and `fixtures/docs-repoint-map.tsv` (N5)                                   | 2 files     | scaffolding for the repoint; the validator and the destination census remain as the permanent proof           |
 | plan 10's `tests/unit/be-steps/legacy-mapping.steps.ts` and `backend/content/legacy-mapping-completeness.feature` (T17, S9) | 2 files     | they walk the real tree; the property they enforced is now carried by the inventory scenarios                 |
@@ -94,12 +94,12 @@ plan folder moves to `plans/done/` inside the same pull request, the revert also
 
 | Restored                                            | Proof (from the repository root)                                                                                                                |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| the 1,150 legacy pages                              | `find apps/ayokoding-www/content/en/learn/legacy -type f \| wc -l` prints `1150`                                                                |
+| the 1,150 legacy pages                              | `find apps/ayokoding-web/content/en/learn/legacy -type f \| wc -l` prints `1150`                                                                |
 | the old module with its 12 rules, and no new module | `legacy-removal.ts` and `redirects/index.ts` do not exist; `learn-three-bucket.ts` does; the redirect array has 86 rules (or 87 with plan 04's) |
 | the 94 docs links                                   | `rtk git grep -c "learn/legacy" -- docs` sums to 158 lines in 94 files                                                                          |
 | the old tests and features                          | `learn-three-bucket.feature` and its four bindings exist; `learn-legacy-removal.feature` does not                                               |
 | the rule wording (RC1 to RC6)                       | `rtk git grep -n "learn/legacy" -- repo-governance` finds the original lines                                                                    |
-| the Learn-home Legacy line and `isLegacySlug`       | `rtk git grep -n -E "homeLegacyPrompt\|isLegacySlug" -- apps/ayokoding-www/src` finds them                                                      |
+| the Learn-home Legacy line and `isLegacySlug`       | `rtk git grep -n -E "homeLegacyPrompt\|isLegacySlug" -- the retired Next.js app source` finds them                                              |
 | green checks                                        | `QUICK`, `E2E-QUICK`, `BE-E2E-QUICK`, and the link validator exit 0                                                                             |
 
 After the revert is deployed: `rtk curl -sS -o /dev/null -w "%{http_code}\n" https://www.ayokoding.com/en/learn/legacy/business/accounting`
@@ -145,9 +145,7 @@ the new head. If the gate fails, none of this happens ([006](./006-series-comple
    ([Before Merging](../../../../repo-governance/development/workflow/pr-merge-protocol/before-merging.md)).
    Record the merge commit.
 2. **Post-merge CI** on `origin/main` is green (polled every 2 minutes).
-3. **Deploy**: run the deploy workflow and poll it to success
-   (`rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main`; it moves `main` to
-   `prod-ayokoding-www`, which Vercel builds).
+3. **Release**: wait for the next scheduled release and poll it to success; `/_release` shows the deployed commit.
 4. **Live HTTP check**: the 14-case sample of [002](./002-redirect-mechanism-and-url-inventory.md#http-checks-on-a-real-server)
    with `curl` against `https://www.ayokoding.com`, then `BE-E2E` against production with `BASE_URL` set,
    restricted to the scenarios "Every inventoried legacy URL redirects permanently to its destination" and

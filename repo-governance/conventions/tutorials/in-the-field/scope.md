@@ -7,7 +7,7 @@ when_to_use: Use when you need to confirm whether a question about production gu
 
 **Universal Application**: This convention applies to **all in-the-field tutorial content** across the repository:
 
-- **apps/ayokoding-www/content/** - Canonical location for programming language in-the-field guides (Java, Golang, Python, etc.)
+- **apps/ayokoding-web/content/** - Canonical location for programming language in-the-field guides (Java, Golang, Python, etc.)
 - **apps/ose-www/content/** - Platform in-the-field guides
 - **Any other location** - In-the-field tutorials regardless of directory
 

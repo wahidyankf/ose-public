@@ -237,7 +237,7 @@ func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
 	}
 }
 
-// TestServerErrorPageCopiesTheOldErrorBoundary proves the 500 page carries the old app's error boundary copy and a
+// TestServerErrorPageCopiesTheOldErrorBoundary proves the 500 page carries the earlier TypeScript site's error boundary copy and a
 // Try again control that reloads the same URL (P6P-04, D28). The page still names no source path or catalog detail.
 func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()

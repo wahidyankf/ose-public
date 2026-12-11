@@ -41,7 +41,7 @@
 | FR4  | Every object id the Git course prints equals the id real Git computes (a shell unit proves it against a shared vectors file), and no Python file in the course writes `\\0` as the header terminator.                                                                                                                                              | US4          |
 | FR5  | The two security courses follow the safe-lab rules S1 to S7 in [tech-docs/005](./tech-docs/005-security-content-and-accuracy.md); every IPv4 literal is in a reserved range and every IPv6 literal is in `2001:db8::/32` or is `::1`.                                                                                                              | US5          |
 | FR6  | The security courses keep teaching a detection rule, a log source, a severity rating, and a finding at the example numbers fixed in the briefs; the `relies-on` rows of the capstones that name them are re-read before merge and edited in the same PR if needed.                                                                                 | US6          |
-| FR7  | A deterministic filler guard in `apps/ayokoding-www` applies six structural rules (FG1 to FG6) to every non-outline course, runs in `test:quick`, and reports each rule's value and limit. There is no per-course exemption.                                                                                                                       | US7, US8     |
+| FR7  | A deterministic filler guard in `apps/ayokoding-web` applies six structural rules (FG1 to FG6) to every non-outline course, runs in `test:quick`, and reports each rule's value and limit. There is no per-course exemption.                                                                                                                       | US7, US8     |
 | FR8  | A baseline lists the non-outline courses that fire a rule. It only shrinks: a new entry is forbidden, an entry leaves in the commit that fixes its course, and the cap falls in that same commit. The 25-at-start and 17-after figures are planning projections; execution records the current merged baseline and this plan's own eight removals. | US7          |
 | FR9  | A completion test reads the list of rewritten courses and checks, for each, the status, the word floor, the drilling page, the examples list, the harness files, the Git header, the reserved addresses, and the primer scope.                                                                                                                     | US1, US3–US5 |
 | FR10 | Every rewritten course has no `status: outline`, declares `format` (`by-example`, or `primer` for `just-enough-fsharp`), keeps plan 03's `category` and `description`, and has an `estimatedHours` equal to the drift test's expected value.                                                                                                       | US1          |
@@ -83,8 +83,8 @@ Feature: Course filler guard
   I want a deterministic check that tells a templated filler course from a written one
   So that no course that looks finished is secretly the same few sentences repeated
 
-  # Exemption(integration): the scenarios build in-memory samples, temporary course trees, or read committed course files and have no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
-  # Exemption(e2e): course structure is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
+  # Exemption(integration): the scenarios build in-memory samples, temporary course trees, or read committed course files and have no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
+  # Exemption(e2e): course structure is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
   @integration-exempt @e2e-exempt
   Scenario Outline: FG1 flags example text that repeats
     Given a course sample with <bodies> example bodies of which <distinct> are different
@@ -253,8 +253,8 @@ Feature: Filler courses are rewritten
   I want each of them to be a finished course
   So that every example teaches something and every claim is checked
 
-  # Exemption(integration): the scenarios read committed course files only and have no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
+  # Exemption(integration): the scenarios read committed course files only and have no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
   @integration-exempt @e2e-exempt
   Scenario: No rewritten course is an outline or fires a filler rule
     Given the courses listed as rewritten filler courses
@@ -334,6 +334,6 @@ copy outside the eight courses' own pages, which render through the existing con
 surface is therefore not redesigned here; plans 01 and 04 own navigation, display, and the learning experience.
 
 The rendered course pages are still checked by hand: Phase 10 opens the catalog, each course page, a level page of
-each course, and the career paths on the dev server (port 3101) at 375, 768, and 1280 px with zero console
+each course, and the career paths on the dev server at 375, 768, and 1280 px with zero console
 errors, and the UI and tester gates that apply to a content change run there
 ([tech-docs/007](./tech-docs/007-testing-strategy.md#manual-checks)).

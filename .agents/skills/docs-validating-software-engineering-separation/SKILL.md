@@ -1,12 +1,12 @@
 ---
 name: docs-validating-software-engineering-separation
-description: Validates software engineering documentation separation between OSE Platform style guides (docs/explanation/) and AyoKoding educational content (apps/ayokoding-www/). Ensures no duplication, proper prerequisite statements, and style guide focus on repository-specific conventions only.
+description: Validates software engineering documentation separation between OSE Platform style guides (docs/explanation/) and AyoKoding educational content (apps/ayokoding-web/content/). Ensures no duplication, proper prerequisite statements, and style guide focus on repository-specific conventions only.
 created: 2026-02-07
 ---
 
 # Validating Software Engineering Documentation Separation
 
-This Skill provides comprehensive guidance for validating the separation between repository-specific style guides (docs/explanation/software-engineering/) and educational content (apps/ayokoding-www/), as defined in the [Programming Language Documentation Separation Convention](../../../repo-governance/conventions/structure/programming-language-docs-separation.md).
+This Skill provides comprehensive guidance for validating the separation between repository-specific style guides (docs/explanation/software-engineering/) and educational content (apps/ayokoding-web/content/), as defined in the [Programming Language Documentation Separation Convention](../../../repo-governance/conventions/structure/programming-language-docs-separation.md).
 
 ## Purpose
 
@@ -101,11 +101,11 @@ and [Fixing Separation Violations — Workflow and Patterns](./reference/fixing-
 - repo-assessing-criticality-confidence
 - repo-applying-maker-checker-fixer
 - repo-generating-validation-reports
-- apps-ayokoding-www-developing-content
+- apps-ayokoding-web-developing-content
 
 ## Related Agents
 
 - docs-software-engineering-separation-checker - Validates explicit relationships
 - docs-software-engineering-separation-fixer - Fixes violations
 - docs-maker - Creates style guide content
-- apps-ayokoding-www-general-maker - Creates educational content
+- apps-ayokoding-web-general-maker - Creates educational content

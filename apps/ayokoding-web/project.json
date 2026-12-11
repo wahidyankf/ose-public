@@ -39,7 +39,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "go tool golangci-lint fmt --diff && go tool golangci-lint run && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js",
+        "command": "go tool golangci-lint fmt --diff ./cmd ./internal ./tests && go tool golangci-lint run ./cmd/... ./internal/... ./tests/... && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./cmd/... ./internal/... ./tests/... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js",
         "cwd": "apps/ayokoding-web"
       },
       "cache": true,
@@ -56,7 +56,7 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "go build ./... && go vet ./...",
+        "command": "go build ./cmd/... ./internal/... ./tests/... && go vet ./cmd/... ./internal/... ./tests/...",
         "cwd": "apps/ayokoding-web"
       },
       "cache": true,
@@ -103,7 +103,7 @@
         "{projectRoot}/internal/**/testdata/**/*",
         "{projectRoot}/internal/web/templates/**/*",
         "{projectRoot}/internal/web/assets/**/*",
-        "{workspaceRoot}/apps/ayokoding-www/src/redirects/**/*",
+        "{projectRoot}/internal/web/redirects.go",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature"
       ],
@@ -124,7 +124,7 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-web/content/**/*.feature",
         "{workspaceRoot}/apps/*/tests/**/*",
         "{workspaceRoot}/apps/*-e2e/steps/**/*",
         "{workspaceRoot}/apps/*-e2e/src/**/*",
@@ -193,7 +193,7 @@
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
         "{projectRoot}/internal/**/testdata/**/*",
-        "{workspaceRoot}/apps/ayokoding-www/src/redirects/**/*",
+        "{projectRoot}/internal/web/redirects.go",
         "{workspaceRoot}/scripts/container-runtime-check",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature",
         "{projectRoot}/assets/js/**/*",
@@ -201,7 +201,7 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-web/content/**/*.feature",
         "{workspaceRoot}/apps/*/tests/**/*",
         "{workspaceRoot}/apps/*-e2e/steps/**/*",
         "{workspaceRoot}/apps/*-e2e/src/**/*",

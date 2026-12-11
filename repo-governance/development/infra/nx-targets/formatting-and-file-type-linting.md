@@ -6,7 +6,7 @@ when_to_use: Use when deciding whether a new file-type check belongs in a staged
 # Formatting and File-Type Linting (Registry Gates, Not Nx Targets)
 
 Formatting and several file-type lint checks are **not** Nx targets. They run as
-[`repo-config.yml`](../../../../repo-config.yml) registry gates that take a `files` input — the
+[`repo-config.yml`](../../../../repo-config.yml) registry gates that take a `regular-files` input (existing paths only) — the
 staged paths at `pre-commit` and the pull request's changed paths on the `pull-request` surface.
 The membership rule: a check belongs in such a gate if and only if it is (a) file-type based
 (selected from the handed paths by extension or name) and (b) per-file isolated — its result does
@@ -46,7 +46,7 @@ Java has no wrapper and no build-tool formatter. `scripts/format-staged` sends e
 path through the same Prettier call as the other Prettier paths. `.prettierrc.json` loads
 `prettier-plugin-java` only for `*.java`, through an `overrides` entry, so the plugin does not also
 reformat the Java code fences in Markdown. The `.cs`, `.java`, and `.go` files this repository tracks are
-AyoKoding course content under `apps/ayokoding-www/content/`, so `csharpier`, `prettier-plugin-java`, and
+AyoKoding course content under `apps/ayokoding-web/content/`, so `csharpier`, `prettier-plugin-java`, and
 `gofmt` keep that content consistently formatted.
 
 **Tool linting** — file-scoped registry gates in `repo-config.yml`, **not** Nx targets:
@@ -60,3 +60,5 @@ AyoKoding course content under `apps/ayokoding-www/content/`, so `csharpier`, `p
 These are **not** Nx targets. Targets such as `shell:lint`, `dockerfiles:lint`, and `actions:lint`
 **must not exist** as Nx targets — the gates run over the changed paths on the pull-request surface, through `scripts/lint-shell`,
 `scripts/lint-dockerfiles`, and `scripts/lint-workflows`.
+
+`actionlint` takes `regular-files` too, so a change that only deletes a workflow or a local composite action no longer triggers it; a change that adds or modifies one still does. The gap is recorded in `repo-config.yml` next to the gate.

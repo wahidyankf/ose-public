@@ -21,7 +21,7 @@ The **tutorial-by-example-checker** agent validates:
 - **Five-part structure**: Brief explanation, diagram (when appropriate), annotated code, key takeaway, why it matters
 - **Frontmatter completeness**: Title, date, weight, description, tags present
 
-**Production validation results** (ayokoding-www languages):
+**Production validation results** (ayokoding-web languages):
 
 - Golang: ✅ 85 examples, 33 diagrams, 2.1 avg density
 - Python: ✅ 80 examples, 34 diagrams, 2.0 avg density
@@ -35,7 +35,7 @@ The **tutorial-by-example-checker** agent validates:
 
 The **by-example-quality-gate** workflow orchestrates:
 
-1. **apps-ayokoding-www-by-example-maker**: Creates/updates examples
+1. **apps-ayokoding-web-by-example-maker**: Creates/updates examples
 2. **tutorial-by-example-checker**: Validates against standards
 3. **User review**: Reviews audit report
 4. **tutorial-by-example-fixer**: Applies validated fixes

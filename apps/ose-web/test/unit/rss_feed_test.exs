@@ -54,4 +54,18 @@ defmodule OseWeb.RssFeedTest do
     assert entry =~ "<link>#{SiteMeta.site_url()}/updates/2026-02-06-phase-2</link>"
     assert entry =~ ~r/<description>.+<\/description>/
   end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids are bare URLs
+  test "feed item links and guids carry no trailing slash", %{source: source} do
+    xml = SiteMeta.feed_xml(source)
+
+    urls =
+      Regex.scan(~r/<(link|guid)>(.*?)<\/(link|guid)>/, xml, capture: :all_but_first)
+      |> Enum.map(&Enum.at(&1, 1))
+
+    item_urls = Enum.reject(urls, &(&1 == SiteMeta.site_url()))
+
+    assert length(item_urls) == 4
+    for url <- item_urls, do: refute(String.ends_with?(url, "/"))
+  end
 end

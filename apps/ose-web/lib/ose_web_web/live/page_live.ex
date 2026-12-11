@@ -124,9 +124,6 @@ defmodule OseWebWeb.PageLive do
     <article>
       <%= if @page do %>
         <h1>{@page.title}</h1>
-        <%= for heading <- @page.headings do %>
-          <h2>{heading}</h2>
-        <% end %>
         <div>{Phoenix.HTML.raw(@page.html)}</div>
       <% else %>
         <h1>About</h1>

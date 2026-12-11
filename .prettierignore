@@ -80,6 +80,9 @@ plans/**/raw/
 # exclusion and remain prettier-formatted.
 apps/ayokoding-www/content/**/code/**/*.sql
 
+# Vendored third-party bundle (mermaid, MIT): bytes must stay identical to the upstream npm file
+apps/ose-web/priv/static/js/mermaid.min.js
+
 # Command Code personal learning data
 .commandcode/taste/**
 

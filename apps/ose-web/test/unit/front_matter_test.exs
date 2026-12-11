@@ -29,6 +29,15 @@ defmodule OseWeb.FrontMatterTest do
   end
 
   test "renders markdown to html" do
-    assert FrontMatter.render_html("# Hi\n") =~ "<h1>"
+    assert FrontMatter.render_html("# Hi\n") =~ ~s(<h1 id="hi">Hi</h1>)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
+  test "rendered headings carry anchor ids derived from their text" do
+    html =
+      OseWeb.Content.Domain.FrontMatter.render_html("## Mission\n\nBody.\n\n### Two Words!\n")
+
+    assert html =~ ~s(<h2 id="mission">Mission</h2>)
+    assert html =~ ~s(<h3 id="two-words">Two Words!</h3>)
   end
 end

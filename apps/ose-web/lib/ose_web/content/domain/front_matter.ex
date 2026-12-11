@@ -28,8 +28,24 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   @spec render_html(String.t()) :: String.t()
   def render_html(body) do
     case Earmark.as_html(body) do
-      {_, html, _} -> html
+      {_, html, _} -> add_heading_ids(html)
     end
+  end
+
+  @doc "Gives every h1 to h6 element an id derived from its text, so a heading can be linked."
+  @spec add_heading_ids(String.t()) :: String.t()
+  def add_heading_ids(html) do
+    Regex.replace(~r/<h([1-6])>\s*(.*?)\s*<\/h\1>/s, html, fn _whole, level, inner ->
+      ~s(<h#{level} id="#{anchor(inner)}">#{inner}</h#{level}>)
+    end)
+  end
+
+  defp anchor(inner) do
+    inner
+    |> String.replace(~r/<[^>]*>/, "")
+    |> String.downcase()
+    |> String.replace(~r/[^a-z0-9]+/, "-")
+    |> String.trim("-")
   end
 
   @doc "Extracts `#`-style heading texts from a markdown body, in order."

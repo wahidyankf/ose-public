@@ -3,10 +3,14 @@ defmodule OseWeb.Application do
 
   use Application
 
-  use Boundary, top_level?: true, deps: [OseWebWeb]
+  use Boundary, top_level?: true, deps: [OseWebWeb, OseWeb.Content]
 
   @impl true
   def start(_type, _args) do
+    # Content is read once here (C-11); readiness reports 503 until it has an
+    # about page and at least one update.
+    OseWeb.Content.load_snapshot()
+
     children = [
       {Phoenix.PubSub, name: OseWeb.PubSub},
       OseWebWeb.Endpoint

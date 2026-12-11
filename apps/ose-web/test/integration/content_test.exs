@@ -134,4 +134,32 @@ defmodule OseWeb.ContentIntegrationTest do
       Application.put_env(:ose_web, :content_dir, dir)
     end
   end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
+  test "a section index file in updates is not listed or served", %{dir: dir} do
+    File.write!(
+      Path.join(dir, "updates/_index.md"),
+      "---\ntitle: Project Updates\n---\n# Project Updates\n"
+    )
+
+    {:ok, _view, html} = live(build_conn(), "/updates")
+    refute html =~ "Project Updates"
+    assert_raise OseWebWeb.NotFoundError, fn -> live(build_conn(), "/updates/_index") end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The About page shows each heading once
+  test "the about page shows each heading once" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert length(Regex.scan(~r/>Mission</, html)) == 1
+    assert length(Regex.scan(~r/>Principles</, html)) == 1
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
+  test "about headings carry anchor ids" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~ ~s(id="mission")
+    assert html =~ ~s(id="principles")
+  end
 end

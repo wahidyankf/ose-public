@@ -48,26 +48,26 @@ Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only.
 
 ## Layout
 
-Packages follow the [hexagonal layers](../../specs/apps/ayokoding/web/architecture.md#hexagonal-layers): domain,
-application, inbound and outbound adapters, wiring, and commands. `tests/architecture` holds the dependency rule and
-`tests/integration/architecture_test.go` enforces it; the [lint policy](../../specs/apps/ayokoding/web/architecture.md#lint-policy)
-runs every golangci-lint linter.
+Packages follow the [hexagonal layers](../../specs/apps/ayokoding/web/architecture.md#hexagonal-layers), which
+`tests/architecture` defines and an Integration test enforces. The
+[lint policy](../../specs/apps/ayokoding/web/architecture.md#lint-policy) runs every golangci-lint linter.
 
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
 - `cmd/parity` — parity tools entry (`inventory`, `gap-report`, `pixel-diff`).
-- `internal/application/parity` — the parity use cases (inventory, crawl, gap report, pixel diff); `internal/adapters/in/paritycli` parses the command line, `internal/adapters/out/httpfetch` makes the no-follow probe, and `internal/wiring` supplies the process surface.
-- `internal/domain/redirect` — the ordered redirect table (`redirects.go`), its drift test against `testdata/www-redirects.json`, and the redirect-chain walk (`redirect_chain.go`).
-- `internal/adapters/in/web` — router, config, templates, and the fixture `Deps` assembly (`FixtureDeps`). `sidebar.go` builds the content sidebar tree and `breadcrumbs.go` the breadcrumb trail; `templates/layout.html` defines the shared `sidebar`, `breadcrumb`, and search dialog partials. `cache.go` alone writes `Cache-Control` and `ETag`. Pages and discovery documents answer 304 when revalidated; see [Production caching](../../specs/apps/ayokoding/web/architecture.md#production-caching). Entry pages (locale landing, browse index, tools index) live in `entrypages.go` with the shared `templates/card.html` partial; their specific routes sit ahead of the generic `/{locale}/{slug...}` route. The server answers the redirect rules of `internal/domain/redirect`.
-- `internal/wiring` — composition root: `SeedDeps` and `SeedFixtureDeps` build the served `Deps` from the corpus, manifest, fixture, and tool-data adapters; `ParityHost` wires the parity tools.
-- `internal/adapters/out/fixture` — the canned pages, learning paths, and fixture redirect; `internal/adapters/out/tooldata` decodes the shared tool datasets.
-- The Learn pages render the earlier TypeScript site's Learn home, course catalog, course landing, paths hub, category, arc, and path landing. Files by page: home (`server.go`, `learn_cards.go`, `templates/learn.html`); catalog (`learn_catalog.go`, `templates/catalog.html`); course (`learn_course.go`, `templates/course.html`); paths hub and category (`learn_paths.go`, `templates/paths.html`); arc (`learn_arc.go`); path (`learn_path.go`, `templates/path.html`). `coursepaths` keeps each path's description, goals, arc, phase kinds, and outcome sentences, and each course's hours estimate, for these pages. Progress hooks (`data-progress-slot`, `data-progress-control`, `data-course-progress`, `data-lesson-marker`, `reset-control`, and the path landing's `data-path-progress`, `data-phase-progress`, `data-course-status`) are filled by `assets/js/progress.ts`.
-- `internal/domain/content` — the content catalog (pages, tree, drafts) and the pure path, slug, heading, shortcode and link rules; `internal/adapters/out/corpus` loads the markdown corpus from an `fs.FS`, renders it with goldmark, chroma and bluemonday, and highlights a page on display.
-- `internal/domain/coursepaths` — learning paths, courses, manifest parsing, ID validation and prerequisite order; `internal/adapters/out/manifestfs` reads the manifests from an `fs.FS`.
-- `internal/domain/benchmark` — the AI benchmark dataset, scoring, consensus tiers, score basis, and URL state; `internal/application/benchmarkpage` builds the page and fragment views from it.
-- `internal/domain/calculator` — figures (`calc.go`), the dataset, FX, roles, baselines, and the URL state codec (`urlstate.go`).
-- `internal/application/calculatorpage` — the page and fragment views: the form (`fragment.go`), the tables (`savings_table.go`, `cost_table.go`, `min_role_table.go`), and the page copy.
+- `internal/domain` — `content` (the catalog and page rules), `coursepaths` (paths and courses), `benchmark` and `calculator` (tool datasets, figures, URL state), `redirect` (the redirect table and chain walk), and `search` (the index).
+- `internal/application` — `benchmarkpage` and `calculatorpage` build the tool views; `parity` holds the parity use
+  cases.
+- `internal/adapters/out` — `corpus` renders the Markdown corpus;
+  `manifestfs`, `shareddata`, and `tooldata` read manifests and tool data; `httpfetch` makes the no-follow probe;
+  `fixture` holds the canned pages.
+- `internal/adapters/in/web` — router, config, and templates. `sidebar.go` and `breadcrumbs.go` build the
+  sidebar and the trail, and `cache.go` alone writes `Cache-Control` and `ETag` (see
+  [Production caching](../../specs/apps/ayokoding/web/architecture.md#production-caching)). Entry pages live in
+  `entrypages.go`; their routes sit ahead of the generic `/{locale}/{slug...}` route.
+- `internal/wiring` — composition root: `SeedDeps` and `SeedFixtureDeps` build the served `Deps`; `ParityHost` wires the
+  parity tools.
+- The Learn pages render the earlier TypeScript site's Learn home, course catalog, course landing, paths hub, category, arc, and path landing. Files by page: home (`server.go`, `learn_cards.go`, `templates/learn.html`); catalog (`learn_catalog.go`, `templates/catalog.html`); course (`learn_course.go`, `templates/course.html`); paths hub and category (`learn_paths.go`, `templates/paths.html`); arc (`learn_arc.go`); path (`learn_path.go`, `templates/path.html`). Progress hooks (`data-progress-slot`, `data-progress-control`, `data-course-progress`, `data-lesson-marker`, `reset-control`, and the path landing's `data-path-progress`, `data-phase-progress`, `data-course-status`) are filled by `assets/js/progress.ts`.
 - Shell (`layout.html`, `assets/js/shell.ts`, `assets/js/mobile-nav-width.ts`, `assets/js/search-dialog.ts`): the phone sheet, locale menu, skip target, and search dialog. A blocking script in `head` applies the theme.
-- `internal/domain/search` — locale-scoped index. `build.go` indexes the content tree with the tool pages in each locale; `search.go` answers queries.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.
 - `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.
 - `assets/js` — browser progress, copy, last-updated, shell, swap-focus, and search-dialog scripts, each unit-tested under Vitest (`test:unit:browser`).

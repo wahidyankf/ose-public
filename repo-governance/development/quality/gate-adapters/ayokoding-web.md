@@ -42,7 +42,7 @@ front-matter and heading surfaces and in the internal-link `exclude-sources`. Th
   skill; missing front matter is a HIGH-confidence repair. The `author` field appears only on rants (`celoteh`).
   Course roots also carry the catalog fields in that skill's [Course Metadata](../../../../.agents/skills/apps-ayokoding-web-developing-content/reference/course-metadata.md).
 - **Internal links.** Absolute paths with a language prefix (`/en/`, `/id/`), or relative `.md` paths, which
-  `ResolveContentHref` in `apps/ayokoding-web/internal/content/pipeline.go` resolves; either form must reach an existing page.
+  `ResolveContentHref` in `apps/ayokoding-web/internal/domain/content/pipeline.go` resolves; either form must reach an existing page.
 - **Site compliance.** Bilingual content, structure, metadata, and linking follow the
   `apps-ayokoding-web-developing-content` skill; each tutorial gate applies this rule to its own pages too.
 

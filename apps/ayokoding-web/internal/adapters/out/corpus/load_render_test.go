@@ -1,4 +1,4 @@
-package content_test
+package corpus_test
 
 import (
 	"fmt"
@@ -7,7 +7,9 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // TestLoadFSBodiesMatchAnInlineRender proves each displayed body equals a direct highlighted render of its own source.
@@ -27,7 +29,7 @@ func TestLoadFSBodiesMatchAnInlineRender(t *testing.T) {
 		sources[full] = raw
 		tree[full] = contentFile(raw)
 	}
-	store, err := content.LoadFS(tree)
+	store, err := corpus.LoadFS(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -39,7 +41,7 @@ func TestLoadFSBodiesMatchAnInlineRender(t *testing.T) {
 			t.Fatalf("the lesson %q is not published", path)
 		}
 		_, body := content.SplitFrontmatter(sources["en/"+path+".md"])
-		want := content.RenderPage(body, content.RenderContext{Locale: "en", Slug: path, IsSection: false})
+		want := corpus.RenderPage(body, corpus.RenderContext{Locale: "en", Slug: path, IsSection: false})
 		shown := store.DisplayHTML(page)
 		if shown != want.HTML {
 			t.Fatalf("the displayed body of %q differs from its inline highlighted render", path)

@@ -6,7 +6,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	corpusfs "github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
@@ -46,7 +47,7 @@ func treeRouteCorpus() fstest.MapFS {
 // treeRouteHandler serves the route table over the in-memory corpus, with the canned catalog for the other pages.
 func treeRouteHandler(t *testing.T, corpus fstest.MapFS) http.Handler {
 	t.Helper()
-	store, err := content.LoadFS(corpus)
+	store, err := corpusfs.LoadFS(corpus)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}

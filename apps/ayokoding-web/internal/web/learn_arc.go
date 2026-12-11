@@ -3,8 +3,8 @@ package web
 import (
 	"net/http"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // arcCourse is one course of a single-role arc's first phase, numbered from one in path order.

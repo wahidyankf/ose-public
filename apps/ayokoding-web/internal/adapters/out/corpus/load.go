@@ -1,4 +1,7 @@
-package content
+// Package corpus is the outbound adapter that reads the authored markdown corpus: it walks an fs.FS, decodes YAML
+// frontmatter, renders bodies with goldmark, chroma and bluemonday, and fills the domain content catalog. It also
+// renders a loaded page's highlighted body on display, behind the catalog's Highlighter port.
+package corpus
 
 import (
 	"errors"
@@ -9,15 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
-)
 
-// Corpus track names inside a course. Course overviews live at the course
-// root ("course"); legacy pages live outside courses ("legacy").
-const (
-	KindLearning = "learning"
-	KindDrilling = "drilling"
-	KindCourse   = "course"
-	KindLegacy   = "legacy"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // LoadFS reads the real corpus rooted at fsys and returns the
@@ -35,10 +31,16 @@ const (
 // frontmatter, unreadable sources, and missing titles are excluded per source
 // with a diagnostic. Drafts load but stay hidden unless drafts are shown.
 // Unreadable subtrees contribute nothing.
-func LoadFS(fsys fs.FS) (*FakeStore, error) {
+func LoadFS(fsys fs.FS) (*content.FakeStore, error) {
+	store, _, err := load(fsys)
+	return store, err
+}
+
+// load is LoadFS that also returns the highlighter it attached, so the package's own tests can inspect its cache.
+func load(fsys fs.FS) (*content.FakeStore, *highlighter, error) {
 	entries, err := fs.ReadDir(fsys, ".")
 	if err != nil {
-		return nil, fmt.Errorf("content: read content root: %w", err)
+		return nil, nil, fmt.Errorf("content: read content root: %w", err)
 	}
 	var locales []string
 	for _, entry := range entries {
@@ -47,47 +49,66 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 		}
 	}
 	sort.Strings(locales)
-	store := NewFakeStore(nil)
-	store.source = fsys
-	store.prerender(fsys, locales)
+	ld := &loader{fsys: fsys, consumed: map[string]bool{}, rendered: map[string]RenderedBody{}}
+	ld.prerender(locales)
 	for _, locale := range locales {
-		if err := loadLocale(store, fsys, locale); err != nil {
-			return nil, err
+		if err := ld.loadLocale(locale); err != nil {
+			return nil, nil, err
 		}
 	}
-	// The pre-pass bodies are now held by their pages, so the map that carried them is released.
-	store.rendered = nil
-	return store, nil
+	// The pre-pass bodies are now held by their pages, so the loader that carried them is dropped here.
+	store := content.NewFakeStore(ld.pages)
+	for _, diagnostic := range ld.diagnostics {
+		store.Report(diagnostic)
+	}
+	highlights := newHighlighter(fsys)
+	store.UseHighlighter(highlights)
+	return store, highlights, nil
+}
+
+// loader carries the state of one corpus load: the pages in load order, the skipped-source diagnostics, the sources a
+// course or legacy loader consumed, and the plain bodies the concurrent pre-pass rendered, by source path.
+type loader struct {
+	fsys        fs.FS
+	pages       []content.Page
+	diagnostics []string
+	consumed    map[string]bool
+	rendered    map[string]RenderedBody
+}
+
+// report records one skipped-source warning.
+func (l *loader) report(diagnostic string) {
+	l.diagnostics = append(l.diagnostics, diagnostic)
 }
 
 // loadLocale loads one locale tree: courses first, then legacy, then every
 // remaining source as a generic node.
-func loadLocale(store *FakeStore, fsys fs.FS, locale string) error {
+func (l *loader) loadLocale(locale string) error {
 	learnDir := path.Join(locale, "learn")
-	if courseEntries, err := fs.ReadDir(fsys, path.Join(learnDir, "courses")); err == nil {
+	if courseEntries, err := fs.ReadDir(l.fsys, path.Join(learnDir, "courses")); err == nil {
 		for _, entry := range courseEntries {
 			if !entry.IsDir() {
 				continue
 			}
-			if err := loadCourse(store, fsys, learnDir, locale, entry.Name()); err != nil {
+			if err := l.loadCourse(learnDir, locale, entry.Name()); err != nil {
 				return err
 			}
 		}
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return fmt.Errorf("content: read courses: %w", err)
 	}
-	loadLegacy(store, fsys, learnDir, locale)
-	loadRemaining(store, fsys, locale)
+	l.loadLegacy(learnDir, locale)
+	l.loadRemaining(locale)
 	return nil
 }
 
 // loadCourse maps one courses/<course>/ tree into pages. Lessons come from
 // learning/ and drilling/; course-root markdown (overview.md) maps to its
 // basename with Kind "course". Other files stay for the generic pass.
-func loadCourse(store *FakeStore, fsys fs.FS, learnDir, locale, course string) error {
+func (l *loader) loadCourse(learnDir, locale, course string) error {
 	courseDir := path.Join(learnDir, "courses", course)
 	seen := map[string]string{}
-	for _, full := range listMarkdownFiles(fsys, courseDir) {
+	for _, full := range listMarkdownFiles(l.fsys, courseDir) {
 		rel := strings.TrimPrefix(full, courseDir+"/")
 		display := "courses/" + course + "/" + rel
 		if path.Base(rel) == "_index.md" {
@@ -96,11 +117,11 @@ func loadCourse(store *FakeStore, fsys fs.FS, learnDir, locale, course string) e
 		var kind, slug string
 		switch {
 		case !strings.Contains(rel, "/"):
-			kind, slug = KindCourse, strings.TrimSuffix(rel, ".md")
-		case strings.HasPrefix(rel, KindLearning+"/"):
-			kind, slug = KindLearning, kindSlug(KindLearning, strings.TrimPrefix(rel, KindLearning+"/"))
-		case strings.HasPrefix(rel, KindDrilling+"/"):
-			kind, slug = KindDrilling, kindSlug(KindDrilling, strings.TrimPrefix(rel, KindDrilling+"/"))
+			kind, slug = content.KindCourse, strings.TrimSuffix(rel, ".md")
+		case strings.HasPrefix(rel, content.KindLearning+"/"):
+			kind, slug = content.KindLearning, kindSlug(content.KindLearning, strings.TrimPrefix(rel, content.KindLearning+"/"))
+		case strings.HasPrefix(rel, content.KindDrilling+"/"):
+			kind, slug = content.KindDrilling, kindSlug(content.KindDrilling, strings.TrimPrefix(rel, content.KindDrilling+"/"))
 		default:
 			continue
 		}
@@ -108,7 +129,7 @@ func loadCourse(store *FakeStore, fsys fs.FS, learnDir, locale, course string) e
 			return fmt.Errorf("content: slug collision in course %q: %q from learning/ and drilling/ (failing closed)", course, slug)
 		}
 		seen[slug] = kind
-		store.loadPage(fsys, locale, course, kind, slug, full, display)
+		l.loadPage(locale, course, kind, slug, full, display)
 	}
 	return nil
 }
@@ -126,35 +147,35 @@ func kindSlug(kind, rel string) string {
 
 // loadLegacy maps learn/legacy/**/*.md into Course "legacy" pages whose slug
 // joins the rest path; _index.md files load through the generic pass.
-func loadLegacy(store *FakeStore, fsys fs.FS, learnDir, locale string) {
+func (l *loader) loadLegacy(learnDir, locale string) {
 	legacyDir := path.Join(learnDir, "legacy")
-	for _, full := range listMarkdownFiles(fsys, legacyDir) {
+	for _, full := range listMarkdownFiles(l.fsys, legacyDir) {
 		rel := strings.TrimPrefix(full, legacyDir+"/")
 		if path.Base(rel) == "_index.md" {
 			continue
 		}
 		slug := strings.TrimSuffix(rel, ".md")
 		display := "legacy/" + rel
-		store.loadPage(fsys, locale, KindLegacy, KindLegacy, slug, full, display)
+		l.loadPage(locale, content.KindLegacy, content.KindLegacy, slug, full, display)
 	}
 }
 
 // loadRemaining adds every markdown source that no course or legacy loader
 // consumed: section metadata becomes a section node, and any other source a
 // generic page addressed by its path.
-func loadRemaining(store *FakeStore, fsys fs.FS, locale string) {
-	for _, full := range listMarkdownFiles(fsys, locale) {
-		if store.consumed[full] {
+func (l *loader) loadRemaining(locale string) {
+	for _, full := range listMarkdownFiles(l.fsys, locale) {
+		if l.consumed[full] {
 			continue
 		}
 		rel := strings.TrimPrefix(full, locale+"/")
-		page, ok := store.readSource(fsys, locale, full, rel)
+		page, ok := l.readSource(locale, full, rel)
 		if !ok {
 			continue
 		}
 		page.Slug = page.Path
 		page.IsSection = path.Base(full) == "_index.md"
-		store.pages = append(store.pages, page)
+		l.pages = append(l.pages, page)
 	}
 }
 
@@ -182,36 +203,36 @@ func listMarkdownFiles(fsys fs.FS, root string) []string {
 
 // loadPage parses one course or legacy source into a catalog page and marks it
 // consumed so the generic pass leaves it alone.
-func (s *FakeStore) loadPage(fsys fs.FS, locale, course, kind, slug, full, display string) {
-	s.consumed[full] = true
-	page, ok := s.readSource(fsys, locale, full, display)
+func (l *loader) loadPage(locale, course, kind, slug, full, display string) {
+	l.consumed[full] = true
+	page, ok := l.readSource(locale, full, display)
 	if !ok {
 		return
 	}
 	page.Course = course
 	page.Kind = kind
 	page.Slug = slug
-	s.pages = append(s.pages, page)
+	l.pages = append(l.pages, page)
 }
 
 // readSource parses one markdown source into a node with its canonical path. Unreadable sources, invalid
 // frontmatter, and missing titles are excluded with a diagnostic.
-func (s *FakeStore) readSource(fsys fs.FS, locale, full, display string) (Page, bool) {
-	raw, err := fs.ReadFile(fsys, full)
+func (l *loader) readSource(locale, full, display string) (content.Page, bool) {
+	raw, err := fs.ReadFile(l.fsys, full)
 	if err != nil {
-		s.Report(fmt.Sprintf("content: excluded %q: unreadable source", display))
-		return Page{}, false
+		l.report(fmt.Sprintf("content: excluded %q: unreadable source", display))
+		return content.Page{}, false
 	}
-	front, body := SplitFrontmatter(string(raw))
+	front, body := content.SplitFrontmatter(string(raw))
 	meta, err := ParseFrontmatter(front)
 	if err != nil {
-		s.Report(fmt.Sprintf("content: excluded %q: invalid frontmatter", display))
-		return Page{}, false
+		l.report(fmt.Sprintf("content: excluded %q: invalid frontmatter", display))
+		return content.Page{}, false
 	}
 	title := frontString(meta["title"])
 	if title == "" {
-		s.Report(fmt.Sprintf("content: excluded %q: missing title", display))
-		return Page{}, false
+		l.report(fmt.Sprintf("content: excluded %q: missing title", display))
+		return content.Page{}, false
 	}
 	// The render context is the locale-relative source path, so relative links resolve from the file's own directory.
 	source := strings.TrimSuffix(strings.TrimPrefix(full, locale+"/"), ".md")
@@ -223,11 +244,11 @@ func (s *FakeStore) readSource(fsys fs.FS, locale, full, display string) (Page, 
 			routePathOf = ""
 		}
 	}
-	rendered, cached := s.rendered[full]
+	rendered, cached := l.rendered[full]
 	if !cached {
 		rendered = renderSource(locale, full, body, false)
 	}
-	return Page{
+	return content.Page{
 		Locale:      locale,
 		Path:        routePathOf,
 		Title:       title,
@@ -238,7 +259,7 @@ func (s *FakeStore) readSource(fsys fs.FS, locale, full, display string) (Page, 
 		Weight:      frontInt(meta["weight"]),
 		Date:        frontDate(meta["date"]),
 		IsSection:   isSection,
-		source:      sourceRef{locale: locale, full: full},
+		Source:      full,
 	}, true
 }
 

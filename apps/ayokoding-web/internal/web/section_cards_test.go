@@ -3,7 +3,7 @@ package web
 import (
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 func TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards(t *testing.T) {

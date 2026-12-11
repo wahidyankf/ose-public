@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 )
 
 // writeContentTree materializes files under dir, the disk shape the operating
@@ -44,7 +44,7 @@ func contentDiskFixture(t *testing.T) string {
 }
 
 func TestContentLoadsDiskFixtureThroughOperatingSystemAdapter(t *testing.T) {
-	store, err := content.LoadFS(os.DirFS(contentDiskFixture(t)))
+	store, err := corpus.LoadFS(os.DirFS(contentDiskFixture(t)))
 	if err != nil {
 		t.Fatalf("LoadFS over disk: %v", err)
 	}
@@ -63,7 +63,7 @@ func TestContentLoadsDiskFixtureThroughOperatingSystemAdapter(t *testing.T) {
 }
 
 func TestContentMissingDiskRootFails(t *testing.T) {
-	if _, err := content.LoadFS(os.DirFS(filepath.Join(t.TempDir(), "no-such-root"))); err == nil {
+	if _, err := corpus.LoadFS(os.DirFS(filepath.Join(t.TempDir(), "no-such-root"))); err == nil {
 		t.Fatal("missing content root on disk must fail")
 	}
 }
@@ -80,7 +80,7 @@ func contentRealRoot(t *testing.T) string {
 }
 
 func TestContentLoadsRealCorpusFromDisk(t *testing.T) {
-	store, err := content.LoadFS(os.DirFS(contentRealRoot(t)))
+	store, err := corpus.LoadFS(os.DirFS(contentRealRoot(t)))
 	if err != nil {
 		t.Fatalf("real corpus must load without collisions: %v", err)
 	}

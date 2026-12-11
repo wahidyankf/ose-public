@@ -1,11 +1,11 @@
-package content_test
+package corpus_test
 
 import (
 	"testing"
 	"testing/fstest"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 )
 
 // TestLoadFSReadsFrontmatterDate locks the publication date the feed and sitemap read: each date form the corpus uses
@@ -28,7 +28,7 @@ func TestLoadFSReadsFrontmatterDate(t *testing.T) {
 			fsys := fstest.MapFS{
 				"en/learn/courses/go-basics/learning/hello-world.md": contentFile("---\ntitle: Hello\ndate: " + tc.date + "\n---\n\nBody.\n"),
 			}
-			store, err := content.LoadFS(fsys)
+			store, err := corpus.LoadFS(fsys)
 			if err != nil {
 				t.Fatalf("LoadFS: %v", err)
 			}
@@ -49,7 +49,7 @@ func TestLoadFSLeavesDateZeroWhenAbsent(t *testing.T) {
 	fsys := fstest.MapFS{
 		"en/learn/courses/go-basics/learning/hello-world.md": contentFile("---\ntitle: Hello\n---\n\nBody.\n"),
 	}
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}

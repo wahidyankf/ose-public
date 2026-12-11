@@ -1,10 +1,12 @@
-package content_test
+package corpus_test
 
 import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	corpusfs "github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // treeFile is one in-memory Markdown source with a title and a weight.
@@ -55,7 +57,7 @@ func loadTree(t *testing.T, extra fstest.MapFS) *content.FakeStore {
 	for name, file := range extra {
 		corpus[name] = file
 	}
-	store, err := content.LoadFS(corpus)
+	store, err := corpusfs.LoadFS(corpus)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}

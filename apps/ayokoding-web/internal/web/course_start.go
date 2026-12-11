@@ -3,7 +3,7 @@ package web
 import (
 	"sort"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // courseStartPath is the route path of the page a course's Start course link opens, and of the first page its lesson

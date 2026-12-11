@@ -1,16 +1,18 @@
 package content
 
 import (
-	"fmt"
-	"io/fs"
 	"sort"
 	"strings"
 	"time"
+)
 
-	"github.com/yuin/goldmark"
-	"github.com/yuin/goldmark/renderer"
-	"github.com/yuin/goldmark/util"
-	"gopkg.in/yaml.v3"
+// Corpus track names inside a course. Course overviews live at the course
+// root ("course"); legacy pages live outside courses ("legacy").
+const (
+	KindLearning = "learning"
+	KindDrilling = "drilling"
+	KindCourse   = "course"
+	KindLegacy   = "legacy"
 )
 
 // Page is one published content unit. P2 fills weight/title ordering,
@@ -37,25 +39,19 @@ type Page struct {
 	SectionTitle string
 	// IsSection marks a section (_index.md) source; sections list their children instead of rendering a lesson.
 	IsSection bool
-	// source names the markdown source a loaded page renders from, which DisplayHTML highlights on first read; a seeded
-	// page has none.
-	source sourceRef
+	// Source is the full path of the markdown source a loaded page renders from, which the catalog's Highlighter reads on
+	// first display; a seeded page has none.
+	Source string
 }
 
-// FakeStore is the content double and the tree of every authored source. The loader tracks consumed sources so
-// every markdown file lands in the tree or is reported as excluded.
+// FakeStore is the content catalog and the tree of every authored source: the in-memory double for seeded pages and
+// the store the corpus adapter fills from the real corpus.
 type FakeStore struct {
 	pages      []Page
 	diagnostic []string
 	showDrafts bool
-	consumed   map[string]bool
-	// rendered holds the plain bodies the concurrent pre-pass rendered, by source path; the loader releases it once
-	// every locale is loaded.
-	rendered map[string]RenderedBody
-	// source reads the corpus again when a reader opens a page, so its code blocks can be highlighted then.
-	source fs.FS
-	// highlights keeps the highlighted bodies readers recently opened, within highlightLimit.
-	highlights *highlightCache
+	// highlighter renders the highlighted body of a loaded page on display; a seeded catalog has none.
+	highlighter Highlighter
 }
 
 // NewFakeStore seeds the in-memory double. A seeded page without a Path takes the path its course, kind, and slug imply.
@@ -65,12 +61,7 @@ func NewFakeStore(pages []Page) *FakeStore {
 			pages[index].Path = routePath(pages[index])
 		}
 	}
-	return &FakeStore{
-		pages:      pages,
-		consumed:   map[string]bool{},
-		rendered:   map[string]RenderedBody{},
-		highlights: newHighlightCache(),
-	}
+	return &FakeStore{pages: pages}
 }
 
 // routePath derives the canonical path of a seeded page from its course, kind, and slug.
@@ -143,42 +134,26 @@ func SplitFrontmatter(source string) (front, body string) {
 	return "", source
 }
 
-// ParseFrontmatter decodes YAML frontmatter into metadata.
-func ParseFrontmatter(front string) (map[string]any, error) {
-	meta := map[string]any{}
-	if strings.TrimSpace(front) == "" {
-		return meta, nil
+// Highlighter renders the highlighted body a reader sees for a loaded page: its code blocks gain their token spans on the
+// first display. The corpus adapter implements it; it reports false when the page has no readable source.
+type Highlighter interface {
+	Highlight(page Page) (string, bool)
+}
+
+// UseHighlighter attaches the renderer DisplayHTML asks for a loaded page's highlighted body.
+func (s *FakeStore) UseHighlighter(highlighter Highlighter) {
+	s.highlighter = highlighter
+}
+
+// DisplayHTML returns the body HTML a reader sees. The loader keeps each page's body plain, which is what search reads
+// and carries the same text, so a loaded page's code blocks gain their token spans through the Highlighter. A seeded
+// page, or a page whose source can no longer be read, shows its BodyHTML.
+func (s *FakeStore) DisplayHTML(page Page) string {
+	if s.highlighter == nil {
+		return page.BodyHTML
 	}
-	if err := yaml.Unmarshal([]byte(front), &meta); err != nil {
-		return nil, fmt.Errorf("content: parse frontmatter: %w", err)
+	if html, ok := s.highlighter.Highlight(page); ok {
+		return html
 	}
-	return meta, nil
-}
-
-// RenderMarkdown converts GFM Markdown to HTML. P2 fills shortcodes, TOC,
-// and link rules; the base pipeline is real.
-func RenderMarkdown(source string) string {
-	converter := newConverter(true)
-	var output strings.Builder
-	// Every node renderer writes to the in-memory builder and returns no error, so Convert cannot fail here.
-	_ = converter.Convert([]byte(source), &output)
-	return output.String()
-}
-
-// SanitizeHTML removes executable markup while keeping authored content. The
-// fenced-code markup from codeBlockRenderer is allowed through by codeBlockPolicy.
-func SanitizeHTML(html string) string {
-	return codeBlockPolicy().Sanitize(html)
-}
-
-// codeBlockExtension installs codeBlockRenderer on the Markdown converter.
-type codeBlockExtension struct {
-	highlight bool
-}
-
-// Extend registers the fenced-code renderer in place of goldmark's default one.
-// goldmark registers node renderers from the highest priority down and keeps
-// the last registration, so the lowest value wins: 1 beats the HTML renderer's 1000.
-func (extension codeBlockExtension) Extend(m goldmark.Markdown) {
-	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(codeBlockRenderer(extension), 1)))
+	return page.BodyHTML
 }

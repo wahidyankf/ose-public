@@ -3,7 +3,7 @@ package web
 import (
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // continueCatalog is what the Learn home's Continue card resumes from in the browser. The browser fills the card from this

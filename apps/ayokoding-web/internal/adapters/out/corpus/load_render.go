@@ -1,4 +1,4 @@
-package content
+package corpus
 
 import (
 	"io/fs"
@@ -6,6 +6,8 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // sourceRef names one authored markdown source by its locale and its full fs path.
@@ -28,10 +30,10 @@ func renderSource(locale, full, body string, highlight bool) RenderedBody {
 // tracking, and diagnostics stay as they were. Unreadable sources are left out here and reported by the loaders.
 // Highlighting is not pre-rendered: it costs far more than the rest of the render and only a page a reader opens needs
 // it, so it runs on demand in DisplayHTML.
-func (s *FakeStore) prerender(fsys fs.FS, locales []string) {
+func (l *loader) prerender(locales []string) {
 	var refs []sourceRef
 	for _, locale := range locales {
-		for _, full := range listMarkdownFiles(fsys, locale) {
+		for _, full := range listMarkdownFiles(l.fsys, locale) {
 			refs = append(refs, sourceRef{locale: locale, full: full})
 		}
 	}
@@ -44,7 +46,7 @@ func (s *FakeStore) prerender(fsys fs.FS, locales []string) {
 		go func() {
 			defer workers.Done()
 			for index := range indexes {
-				bodies[index], readable[index] = renderFile(fsys, refs[index])
+				bodies[index], readable[index] = renderFile(l.fsys, refs[index])
 			}
 		}()
 	}
@@ -55,7 +57,7 @@ func (s *FakeStore) prerender(fsys fs.FS, locales []string) {
 	workers.Wait()
 	for index, ref := range refs {
 		if readable[index] {
-			s.rendered[ref.full] = bodies[index]
+			l.rendered[ref.full] = bodies[index]
 		}
 	}
 }
@@ -66,6 +68,6 @@ func renderFile(fsys fs.FS, ref sourceRef) (RenderedBody, bool) {
 	if err != nil {
 		return RenderedBody{}, false
 	}
-	_, body := SplitFrontmatter(string(raw))
+	_, body := content.SplitFrontmatter(string(raw))
 	return renderSource(ref.locale, ref.full, body, false), true
 }

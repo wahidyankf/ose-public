@@ -10,7 +10,9 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // treeContentRel is the default corpus root below the repository root. The unit adapter stages the same relative
@@ -139,7 +141,7 @@ func readTreeSource(fsys fs.FS, name string) (treeSource, bool, error) {
 		return treeSource{}, false, err
 	}
 	front, _ := content.SplitFrontmatter(string(raw))
-	meta, err := content.ParseFrontmatter(front)
+	meta, err := corpus.ParseFrontmatter(front)
 	if err != nil {
 		return treeSource{}, false, nil
 	}

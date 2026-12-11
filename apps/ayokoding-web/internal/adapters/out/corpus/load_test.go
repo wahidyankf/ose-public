@@ -1,4 +1,4 @@
-package content_test
+package corpus_test
 
 import (
 	"io/fs"
@@ -6,7 +6,9 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // brokenTree is an in-memory corpus whose listed files appear in directory
@@ -73,7 +75,7 @@ func loadFixture(t *testing.T) *content.FakeStore {
 	t.Helper()
 	tree := brokenTree{MapFS: realCorpusFixture(), broken: map[string]bool{ghostPath: true}}
 	tree.MapFS[ghostPath] = contentFile("")
-	store, err := content.LoadFS(tree)
+	store, err := corpus.LoadFS(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -169,7 +171,7 @@ func TestLoadFSKeepsDraftsHidden(t *testing.T) {
 }
 
 func TestLoadFSFailsClosedOnKindCollision(t *testing.T) {
-	store, err := content.LoadFS(fstest.MapFS{
+	store, err := corpus.LoadFS(fstest.MapFS{
 		"en/learn/courses/clash/learning/dup.md": contentFile("---\ntitle: A\n---\n\nA.\n"),
 		"en/learn/courses/clash/drilling/dup.md": contentFile("---\ntitle: B\n---\n\nB.\n"),
 	})
@@ -182,13 +184,13 @@ func TestLoadFSFailsClosedOnKindCollision(t *testing.T) {
 }
 
 func TestLoadFSMissingRootFails(t *testing.T) {
-	if _, err := content.LoadFS(unreadableFS{}); err == nil {
+	if _, err := corpus.LoadFS(unreadableFS{}); err == nil {
 		t.Fatal("missing content root must fail")
 	}
 }
 
 func TestLoadFSUnreadableCoursesFails(t *testing.T) {
-	store, err := content.LoadFS(fstest.MapFS{
+	store, err := corpus.LoadFS(fstest.MapFS{
 		"en/learn/_index.md": contentFile("---\ntitle: Learn\n---\n\nHub.\n"),
 		"en/learn/courses":   contentFile("a file, not a directory"),
 	})

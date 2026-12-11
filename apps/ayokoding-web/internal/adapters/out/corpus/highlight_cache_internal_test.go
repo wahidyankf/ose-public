@@ -1,4 +1,4 @@
-package content
+package corpus
 
 import (
 	"errors"
@@ -10,6 +10,8 @@ import (
 	"sync"
 	"testing"
 	"testing/fstest"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // tagPattern matches one markup tag, so a test can compare the text two bodies carry.
@@ -38,9 +40,16 @@ func lessonTree(count int) fstest.MapFS {
 }
 
 // loadedLesson loads the tree and returns the store with the page of lesson number.
-func loadedLesson(t *testing.T, tree fstest.MapFS, number int) (*FakeStore, Page) {
+func loadedLesson(t *testing.T, tree fstest.MapFS, number int) (*content.FakeStore, content.Page) {
 	t.Helper()
-	store, err := LoadFS(tree)
+	store, _, page := loadedLessonWithHighlighter(t, tree, number)
+	return store, page
+}
+
+// loadedLessonWithHighlighter is loadedLesson that also returns the highlighter the loader attached.
+func loadedLessonWithHighlighter(t *testing.T, tree fstest.MapFS, number int) (*content.FakeStore, *highlighter, content.Page) {
+	t.Helper()
+	store, hl, err := load(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -48,17 +57,17 @@ func loadedLesson(t *testing.T, tree fstest.MapFS, number int) (*FakeStore, Page
 	if !ok {
 		t.Fatalf("lesson %d is not published", number)
 	}
-	return store, page
+	return store, hl, page
 }
 
 // lookupPage returns the published en page at path.
-func lookupPage(store *FakeStore, path string) (Page, bool) {
+func lookupPage(store *content.FakeStore, path string) (content.Page, bool) {
 	for _, page := range store.Published("en") {
 		if page.Path == path {
 			return page, true
 		}
 	}
-	return Page{}, false
+	return content.Page{}, false
 }
 
 // textOf returns the text a body carries: its tags removed and its entities decoded.
@@ -84,13 +93,13 @@ func TestLoadedBodyIsPlainAndDisplayedBodyIsHighlighted(t *testing.T) {
 
 // TestDisplayHTMLServesTheCacheOnRepeatReads proves a second read of one page returns the first render from the cache.
 func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
-	store, page := loadedLesson(t, lessonTree(1), 0)
+	store, hl, page := loadedLessonWithHighlighter(t, lessonTree(1), 0)
 	first := store.DisplayHTML(page)
 	second := store.DisplayHTML(page)
 	if first != second {
 		t.Fatalf("a repeat read changed the body")
 	}
-	if _, ok := store.highlights.get(page.source.full); !ok {
+	if _, ok := hl.cache.get(page.Source); !ok {
 		t.Fatalf("the first read did not enter the cache")
 	}
 }
@@ -99,11 +108,11 @@ func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
 // that a read refreshes an entry, and that an evicted page renders again to the same body.
 func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
 	count := highlightLimit + 3
-	store, err := LoadFS(lessonTree(count))
+	store, hl, err := load(lessonTree(count))
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
-	pages := make([]Page, count)
+	pages := make([]content.Page, count)
 	for number := range pages {
 		page, ok := lookupPage(store, lessonPath(number))
 		if !ok {
@@ -120,13 +129,13 @@ func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
 	for number := highlightLimit; number < count; number++ {
 		store.DisplayHTML(pages[number])
 	}
-	if got := store.highlights.order.Len(); got != highlightLimit {
+	if got := hl.cache.order.Len(); got != highlightLimit {
 		t.Fatalf("the cache holds %d bodies, want the limit %d", got, highlightLimit)
 	}
-	if _, ok := store.highlights.get(pages[0].source.full); !ok {
+	if _, ok := hl.cache.get(pages[0].Source); !ok {
 		t.Fatalf("the refreshed lesson was evicted")
 	}
-	if _, ok := store.highlights.get(pages[1].source.full); ok {
+	if _, ok := hl.cache.get(pages[1].Source); ok {
 		t.Fatalf("the least recently used lesson was not evicted")
 	}
 	if again := store.DisplayHTML(pages[1]); again == "" || !strings.Contains(again, "tok-") {
@@ -146,7 +155,7 @@ func TestDisplayHTMLIsSafeForConcurrentReaders(t *testing.T) {
 		t.Fatalf("LoadFS: %v", err)
 	}
 	want := make([]string, count)
-	pages := make([]Page, count)
+	pages := make([]content.Page, count)
 	for number := range pages {
 		page, ok := lookupPage(store, lessonPath(number))
 		if !ok {
@@ -217,9 +226,18 @@ func TestDisplayHTMLFallsBackToThePlainBodyWhenSourceIsGone(t *testing.T) {
 
 // TestDisplayHTMLOfAPageWithoutSourceIsItsBody proves a seeded page, which has no source to highlight, shows BodyHTML.
 func TestDisplayHTMLOfAPageWithoutSourceIsItsBody(t *testing.T) {
-	store := NewFakeStore(nil)
-	page := Page{Title: "Seeded", BodyHTML: "<p>seeded body</p>"}
+	store := content.NewFakeStore(nil)
+	page := content.Page{Title: "Seeded", BodyHTML: "<p>seeded body</p>"}
 	if got := store.DisplayHTML(page); got != "<p>seeded body</p>" {
 		t.Fatalf("a seeded page must show its BodyHTML, got %q", got)
+	}
+}
+
+// TestHighlightOfAPageWithoutSourceDefersToTheBody proves the highlighter declines a seeded page, which has no source
+// to render, so the catalog shows that page's BodyHTML.
+func TestHighlightOfAPageWithoutSourceDefersToTheBody(t *testing.T) {
+	hl := newHighlighter(lessonTree(1))
+	if html, ok := hl.Highlight(content.Page{BodyHTML: "<p>seeded body</p>"}); ok || html != "" {
+		t.Fatalf("Highlight of a page without source = %q, %v; want no highlighted body", html, ok)
 	}
 }

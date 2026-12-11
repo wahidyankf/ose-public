@@ -10,7 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/internal/glue"
 )
@@ -172,7 +174,7 @@ func TestFixtureLessonFrontmatter(t *testing.T) {
 		t.Fatalf("read lesson fixture: %v", err)
 	}
 	front, body := content.SplitFrontmatter(string(raw))
-	meta, err := content.ParseFrontmatter(front)
+	meta, err := corpus.ParseFrontmatter(front)
 	if err != nil {
 		t.Fatalf("ParseFrontmatter: %v", err)
 	}

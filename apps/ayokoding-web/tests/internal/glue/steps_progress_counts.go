@@ -9,7 +9,9 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // The course-count steps (AYB-076 to AYB-079). The browser lane proves the rendered counts, the completed marks, and the
@@ -234,7 +236,7 @@ func (w *World) StepRealCorpusHasSubfolderLesson() error {
 // realSubfolderLesson applies the sub-folder rule: the first published learning lesson kept below its track, such as
 // learning/capstone/overview, in route order. Its key has three segments, which the progress record must still store.
 func realSubfolderLesson(fsys fs.FS) (learningWitness, error) {
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		return learningWitness{}, fmt.Errorf("bdd: load content: %w", err)
 	}

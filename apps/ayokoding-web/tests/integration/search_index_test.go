@@ -5,7 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
 )
 
@@ -15,7 +16,7 @@ const realOnlyPage = "/en/learn/legacy/software-engineering/programming-language
 // TestSearchIndexFindsARealCorpusTitleWordInItsLocale proves the index built from the checked-in corpus finds a title
 // word that exists only in the real corpus, and keeps an English word out of the Indonesian locale.
 func TestSearchIndexFindsARealCorpusTitleWordInItsLocale(t *testing.T) {
-	store, err := content.LoadFS(os.DirFS(contentRealRoot(t)))
+	store, err := corpus.LoadFS(os.DirFS(contentRealRoot(t)))
 	if err != nil {
 		t.Fatalf("load real corpus: %v", err)
 	}
@@ -36,7 +37,7 @@ func TestSearchIndexFindsARealCorpusTitleWordInItsLocale(t *testing.T) {
 // TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale proves an Indonesian title word returns Indonesian pages
 // only.
 func TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale(t *testing.T) {
-	store, err := content.LoadFS(os.DirFS(contentRealRoot(t)))
+	store, err := corpus.LoadFS(os.DirFS(contentRealRoot(t)))
 	if err != nil {
 		t.Fatalf("load real corpus: %v", err)
 	}

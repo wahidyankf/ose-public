@@ -14,7 +14,9 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // realLessonDoubleFiles is the unit adapter's in-memory course for the lesson scenario. Only its middle lesson has a
@@ -151,7 +153,7 @@ func lessonOrder(store *content.FakeStore, root string) []content.Node {
 // realLessonWitness applies the lesson rule to the English content the fsys holds: the first lesson, in course and
 // course order, with a body heading, a fenced code block, and a lesson before and after it.
 func realLessonWitness(fsys fs.FS) (lessonWitness, error) {
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		return lessonWitness{}, fmt.Errorf("bdd: load content: %w", err)
 	}
@@ -183,7 +185,7 @@ func realLessonWitness(fsys fs.FS) (lessonWitness, error) {
 
 // realLearningLesson applies the progress rule: the first published learning lesson, in route order.
 func realLearningLesson(fsys fs.FS) (learningWitness, error) {
-	store, err := content.LoadFS(fsys)
+	store, err := corpus.LoadFS(fsys)
 	if err != nil {
 		return learningWitness{}, fmt.Errorf("bdd: load content: %w", err)
 	}

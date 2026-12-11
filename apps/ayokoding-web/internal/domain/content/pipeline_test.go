@@ -1,11 +1,10 @@
 package content_test
 
 import (
-	"html/template"
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 func TestSafeSlugAcceptsIdentities(t *testing.T) {
@@ -127,33 +126,6 @@ func TestTransformShortcodes(t *testing.T) {
 	plain := "Just **markdown**, no shortcode."
 	if got := content.TransformShortcodes(plain); got != plain {
 		t.Fatalf("plain transform = %q, want unchanged", got)
-	}
-}
-
-func TestTransformShortcodesNeverEmitsTemplateDirectives(t *testing.T) {
-	for _, source := range []string{
-		"{{.Shell}}",
-		"{{< callout type=\"info\" >}}\n{{.X}}\n{{< /callout >}}",
-		"{{template \"x\"}} {{if .Y}}hi{{end}}",
-	} {
-		got := content.TransformShortcodes(source)
-		for _, directive := range []string{"{{define", "{{template", "{{if", "{{range", "{{end}}"} {
-			if strings.Contains(source, directive) {
-				continue
-			}
-			if strings.Contains(got, directive) {
-				t.Fatalf("transform of %q emits %q", source, directive)
-			}
-		}
-	}
-	rendered := content.RenderMarkdown("{{.Shell}}")
-	page := template.Must(template.New("page").Parse(`<article>{{.Body}}</article>`))
-	var output strings.Builder
-	if err := page.Execute(&output, map[string]any{"Body": template.HTML(rendered)}); err != nil {
-		t.Fatalf("outer template: %v", err)
-	}
-	if !strings.Contains(output.String(), "{{.Shell}}") {
-		t.Fatalf("markdown braces must survive as text, got %q", output.String())
 	}
 }
 

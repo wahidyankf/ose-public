@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 func fixturePages() []content.Page {
@@ -94,16 +94,6 @@ func TestSplitFrontmatterVariants(t *testing.T) {
 	}
 }
 
-func TestParseFrontmatterEmptyAndInvalid(t *testing.T) {
-	meta, err := content.ParseFrontmatter("")
-	if err != nil || len(meta) != 0 {
-		t.Fatalf("empty frontmatter = %v, %v; want empty map", meta, err)
-	}
-	if _, err := content.ParseFrontmatter(":\tbad"); err == nil {
-		t.Fatal("invalid YAML must fail")
-	}
-}
-
 func TestSplitFrontmatter(t *testing.T) {
 	front, body := content.SplitFrontmatter("+++\ntitle = \"Hi\"\n+++\n# Body\n")
 	if !strings.Contains(front, "title") {
@@ -111,32 +101,5 @@ func TestSplitFrontmatter(t *testing.T) {
 	}
 	if !strings.Contains(body, "# Body") {
 		t.Fatalf("body = %q, want markdown body", body)
-	}
-}
-
-func TestParseFrontmatter(t *testing.T) {
-	meta, err := content.ParseFrontmatter("title: Hello\nweight: 2\n")
-	if err != nil {
-		t.Fatalf("ParseFrontmatter: %v", err)
-	}
-	if meta["title"] != "Hello" {
-		t.Fatalf("title = %v, want Hello", meta["title"])
-	}
-}
-
-func TestRenderMarkdownKeepsStructure(t *testing.T) {
-	html := content.RenderMarkdown("# Title\n\nParagraph with **bold**.\n")
-	if !strings.Contains(html, "Paragraph") || !strings.Contains(html, "<strong>") {
-		t.Fatalf("rendered html = %q, want paragraph and bold", html)
-	}
-}
-
-func TestSanitizeRemovesEventHandlers(t *testing.T) {
-	clean := content.SanitizeHTML(`<p onclick="evil()">Hi</p><script>alert(1)</script>`)
-	if strings.Contains(clean, "onclick") || strings.Contains(clean, "<script>") {
-		t.Fatalf("sanitized html = %q, want handlers and scripts removed", clean)
-	}
-	if !strings.Contains(clean, "Hi") {
-		t.Fatalf("sanitized html = %q, want authored text kept", clean)
 	}
 }

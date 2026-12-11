@@ -13,8 +13,8 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"

@@ -1,4 +1,4 @@
-package content_test
+package corpus_test
 
 import (
 	"html"
@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 )
 
 // renderedBody renders Markdown the way the real page pipeline does: GFM, then the sanitizer.
 func renderedBody(source string) string {
-	return content.SanitizeHTML(content.RenderMarkdown(source))
+	return corpus.SanitizeHTML(corpus.RenderMarkdown(source))
 }
 
 func TestFencedCodeShowsLanguageLabelAndPreLanguage(t *testing.T) {
@@ -132,7 +132,7 @@ func TestUnlistedAndPlainLanguagesAreNotHighlighted(t *testing.T) {
 
 // AYB-088: the sanitizer keeps the highlighter's token class on a span and removes every inline style and other class.
 func TestSanitizerAllowsOnlyTokenSpanClasses(t *testing.T) {
-	got := content.SanitizeHTML(`<span class="tok-kn" style="color:red">package</span><span class="evil">x</span>`)
+	got := corpus.SanitizeHTML(`<span class="tok-kn" style="color:red">package</span><span class="evil">x</span>`)
 	if !strings.Contains(got, `<span class="tok-kn">package</span>`) {
 		t.Fatalf("token span lost its class or kept its style: %q", got)
 	}

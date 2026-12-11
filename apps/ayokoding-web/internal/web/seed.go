@@ -10,8 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
@@ -196,7 +198,7 @@ func overlayFiles(fallback Deps, sources Sources, contentDir, manifestsDir strin
 	if contentDir == "" {
 		return fallback, nil
 	}
-	store, err := content.LoadFS(sources.Root(contentDir))
+	store, err := corpus.LoadFS(sources.Root(contentDir))
 	if err != nil {
 		return Deps{}, fmt.Errorf("%s root %q cannot be read: %w", envContentDir, contentDir, err)
 	}
@@ -298,7 +300,7 @@ func composeCourse(fsys fs.FS, locale, id string) (coursepaths.Course, bool) {
 		return coursepaths.Course{}, false
 	}
 	front, _ := content.SplitFrontmatter(string(raw))
-	meta, err := content.ParseFrontmatter(front)
+	meta, err := corpus.ParseFrontmatter(front)
 	if err != nil {
 		return coursepaths.Course{}, false
 	}

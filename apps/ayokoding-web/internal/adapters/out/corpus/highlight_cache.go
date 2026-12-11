@@ -1,9 +1,11 @@
-package content
+package corpus
 
 import (
 	"container/list"
 	"io/fs"
 	"sync"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // highlightLimit bounds how many highlighted bodies the store keeps. Each entry is one page's reader HTML, so the cache
@@ -57,23 +59,34 @@ func (c *highlightCache) put(full, html string) {
 	}
 }
 
-// DisplayHTML returns the body HTML a reader sees. The loader keeps each page's body plain, which is what search reads
-// and carries the same text, so a loaded page's code blocks gain their token spans here: its source is rendered with
-// highlighting on the first read and the result joins a bounded cache. A seeded page has no source and shows its
-// BodyHTML. When the source can no longer be read, the page shows its plain body rather than nothing.
-func (s *FakeStore) DisplayHTML(page Page) string {
-	if page.source == (sourceRef{}) {
-		return page.BodyHTML
+// highlighter renders a loaded page's highlighted body on its first display and keeps the result in a bounded cache.
+// It reads the source again through the corpus root, so the plain body search reads and the highlighted body a reader
+// sees come from the same text.
+type highlighter struct {
+	source fs.FS
+	cache  *highlightCache
+}
+
+// newHighlighter returns the highlighter that reads sources under the corpus root.
+func newHighlighter(source fs.FS) *highlighter {
+	return &highlighter{source: source, cache: newHighlightCache()}
+}
+
+// Highlight renders the page's source with highlighting, from the cache after the first read. It reports false for a
+// page without a source, or whose source can no longer be read, so the catalog shows the plain body instead.
+func (h *highlighter) Highlight(page content.Page) (string, bool) {
+	if page.Source == "" {
+		return "", false
 	}
-	if html, ok := s.highlights.get(page.source.full); ok {
-		return html
+	if html, ok := h.cache.get(page.Source); ok {
+		return html, true
 	}
-	raw, err := fs.ReadFile(s.source, page.source.full)
+	raw, err := fs.ReadFile(h.source, page.Source)
 	if err != nil {
-		return page.BodyHTML
+		return "", false
 	}
-	_, body := SplitFrontmatter(string(raw))
-	html := renderSource(page.source.locale, page.source.full, body, true).HTML
-	s.highlights.put(page.source.full, html)
-	return html
+	_, body := content.SplitFrontmatter(string(raw))
+	html := renderSource(page.Locale, page.Source, body, true).HTML
+	h.cache.put(page.Source, html)
+	return html, true
 }

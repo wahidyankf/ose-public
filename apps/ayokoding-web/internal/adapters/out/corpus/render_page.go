@@ -1,9 +1,11 @@
-package content
+package corpus
 
 import (
 	"regexp"
 	"strings"
 	"sync"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 
 	"github.com/microcosm-cc/bluemonday"
 	"github.com/yuin/goldmark"
@@ -26,7 +28,7 @@ type RenderContext struct {
 // RenderedBody is the sanitized body HTML of one page and its table of contents.
 type RenderedBody struct {
 	HTML string
-	TOC  []Heading
+	TOC  []content.Heading
 }
 
 // RenderPage runs the real page pipeline over one Markdown body, with the bundled languages highlighted: the Hugo
@@ -39,8 +41,8 @@ func RenderPage(source string, context RenderContext) RenderedBody {
 // it every code block is escaped plain text. The text is the same either way, so the loader renders plain bodies and
 // the reader's highlighted body is rendered from the same source on first use.
 func renderBody(source string, context RenderContext, highlight bool) RenderedBody {
-	links := &LinkContext{Locale: context.Locale, Slug: context.Slug, IsSection: context.IsSection}
-	var toc []Heading
+	links := &content.LinkContext{Locale: context.Locale, Slug: context.Slug, IsSection: context.IsSection}
+	var toc []content.Heading
 	converter := newConverter(
 		highlight,
 		util.Prioritized(linkRewriter{context: links}, 100),
@@ -48,14 +50,14 @@ func renderBody(source string, context RenderContext, highlight bool) RenderedBo
 	)
 	var output strings.Builder
 	// As in RenderMarkdown, every renderer writes to the in-memory builder and returns no error, so Convert cannot fail.
-	_ = converter.Convert([]byte(TransformShortcodes(source)), &output)
+	_ = converter.Convert([]byte(content.TransformShortcodes(source)), &output)
 	return RenderedBody{HTML: pagePolicy().Sanitize(output.String()), TOC: toc}
 }
 
 // outlineBuilder normalizes the body's heading levels, gives each h2 to h4 heading the stable id that ExtractTOC
 // derives, and records the table of contents. The ids the page carries are the ids its table of contents links to.
 type outlineBuilder struct {
-	toc *[]Heading
+	toc *[]content.Heading
 }
 
 // Transform rewrites the heading levels and ids of the document and stores its table of contents.
@@ -74,14 +76,14 @@ func (builder outlineBuilder) Transform(document *ast.Document, reader text.Read
 		levels[index] = heading.Level
 		texts[index] = headingText(heading, source)
 	}
-	shifted := NormalizeHeadingLevels(levels)
+	shifted := content.NormalizeHeadingLevels(levels)
 	for index, heading := range headings {
 		heading.Level = shifted[index]
 	}
-	entries := ExtractTOC(shifted, texts)
+	entries := content.ExtractTOC(shifted, texts)
 	next := 0
 	for index, heading := range headings {
-		if shifted[index] < 2 || shifted[index] > 4 || SlugifyHeading(texts[index]) == "" {
+		if shifted[index] < 2 || shifted[index] > 4 || content.SlugifyHeading(texts[index]) == "" {
 			continue
 		}
 		heading.SetAttributeString("id", entries[next].ID)
@@ -114,14 +116,14 @@ func newConverter(highlight bool, transformers ...util.PrioritizedValue) goldmar
 
 // linkRewriter resolves every relative Markdown link in the body to its served route before rendering.
 type linkRewriter struct {
-	context *LinkContext
+	context *content.LinkContext
 }
 
 // Transform rewrites each link destination with ResolveContentHref, leaving absolute and asset links unchanged.
 func (rewriter linkRewriter) Transform(document *ast.Document, _ text.Reader, _ parser.Context) {
 	_ = ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if link, ok := node.(*ast.Link); ok && entering {
-			link.Destination = []byte(ResolveContentHref(string(link.Destination), rewriter.context))
+			link.Destination = []byte(content.ResolveContentHref(string(link.Destination), rewriter.context))
 		}
 		return ast.WalkContinue, nil
 	})

@@ -3,7 +3,7 @@ package web
 import (
 	"net/http"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // pathSection is one category section of the paths hub or of a category page. Careers lists its arcs, each a group of

@@ -3,7 +3,7 @@ package web
 import (
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // sectionCards returns the generated child cards of a section. The earlier TypeScript site lists a section's children only through

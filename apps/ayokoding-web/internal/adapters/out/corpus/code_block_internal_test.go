@@ -1,4 +1,4 @@
-package content
+package corpus
 
 import (
 	"bufio"

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 )
 
 func (w *World) StepPublishedMarkdownLessonExistsSharedCorpus() error {
@@ -418,7 +418,7 @@ func codeBlockOf(body, language string) (string, error) {
 // renderedFence renders one fenced block through the content pipeline, the renderer and the sanitiser the page uses. The
 // unit adapter serves seeded lesson HTML, so the fence's markup is judged on the renderer's own output.
 func renderedFence(source string) string {
-	return content.SanitizeHTML(content.RenderMarkdown(source))
+	return corpus.SanitizeHTML(corpus.RenderMarkdown(source))
 }
 
 // StepCodeBlockKeywordsStringsWrappedInTokenSpans checks a bundled-language fence renders keyword and string token spans

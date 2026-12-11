@@ -86,7 +86,7 @@ edge between capstones changes.
    the custodian).
 3. The edit to `_index.md` `prerequisites` goes into the course's own commit. Right after each such
    commit the executor runs plan 02's integrity unit tests (`path-model-integrity.unit.test.ts`,
-   `manifest-membership.unit.test.ts`) and the plan 03 metadata tests through `ayokoding-www:test:unit`
+   `manifest-membership.unit.test.ts`) and the plan 03 metadata tests through `ayokoding-web:test:quick`
    and reads the result; a failure is fixed before the next course starts.
 
 ### Effect on the four career paths
@@ -138,7 +138,7 @@ is missing).
 
 | Who                                                                                   | Duty                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Plan 09 (rewrites `defensive-security` and `vulnerability-management-and-assessment`) | Before merge, search `apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md` for the course slug; for each hit, read the `relies-on` row and confirm the new course still teaches the named concepts. If not, edit the row and the capstone paragraph that restates it, in the same PR.                           |
+| Plan 09 (rewrites `defensive-security` and `vulnerability-management-and-assessment`) | Before merge, search `apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md` for the course slug; for each hit, read the `relies-on` row and confirm the new course still teaches the named concepts. If not, edit the row and the capstone paragraph that restates it, in the same PR.                           |
 | Plans 10–13 (migration and audits)                                                    | The same duty for any course they rewrite or whose `prerequisites` they change. The AI path's closure test (rule R6) fails if a change alters the AI core; the plan that changes the edge updates the AI manifest in the same PR.                                                                                                       |
 | Plan 14 (end-state gate)                                                              | Runs the whole unit suite (the capstone content-shape test is part of it) and, for each capstone, re-reads the `relies-on` table against the prerequisite courses that changed since this plan merged (`rtk git diff --stat <this plan's merge>..HEAD -- <prerequisite folders>`). A concept that disappeared is a finding on the gate. |
 

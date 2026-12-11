@@ -50,6 +50,6 @@ and restructures a path's core.
 ## Source of Truth
 
 During execution, the course files and the path JSON block in this corpus are the target. After
-merge, the course pages under `apps/ayokoding-www/content/en/learn/courses/` and the manifest at
-`apps/ayokoding-www/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json`
+merge, the course pages under `apps/ayokoding-web/content/en/learn/courses/` and the manifest at
+`apps/ayokoding-web/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json`
 are the source of truth, and this corpus is history.

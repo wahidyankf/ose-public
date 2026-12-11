@@ -90,7 +90,7 @@ the rest (plan 05 states the gates judge what the harness cannot).
 
 ## Run-Time Budget
 
-The PR gate runs `ayokoding-www:examples:check` in `since` mode. Plan 05 gives it one shard when at
+The retired harness ran in `since` mode in the PR gate; plan 05 gave it one shard when at
 most 8 courses are selected and `timeout-minutes: 60`. This PR changes 7 code courses and 358 units,
 and every run executes twice. That is the largest harness load of the whole series, so the plan treats
 the budget as a measured quantity, not a hope.

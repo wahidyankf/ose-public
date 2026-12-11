@@ -108,7 +108,7 @@ The recomputation is a unit test, not a script (series decision 37). The path ph
 ## Membership Test
 
 Plan 02 freezes each path's course set in
-`apps/ayokoding-www/tests/unit/features/course-paths/manifests/legacy-membership.ts` and asserts, in
+`apps/ayokoding-web/tests/unit/features/course-paths/manifests/legacy-membership.ts` and asserts, in
 `manifest-membership.unit.test.ts`, that each real manifest's sorted course set equals its frozen set.
 That guard exists to catch an accidental addition or loss of courses during plan 02's rewrite. Plan 08
 changes the AI path's membership on purpose: it adds two courses.
@@ -127,7 +127,7 @@ which keeps the test useful. It is the one exception to "frozen" that this plan 
 
 ## Test Changes
 
-All paths are relative to `apps/ayokoding-www/`.
+All paths are relative to `apps/ayokoding-web/`.
 
 | File                                                                                        | Change                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -143,14 +143,14 @@ goal; the AI path ends in its goal) are bound to these unit tests.
 
 ## Content Changes
 
-- `apps/ayokoding-www/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json`:
+- `apps/ayokoding-web/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json`:
   the JSON in the manifest spec.
-- `apps/ayokoding-www/content/en/learn/paths/careers/immediately-effective/ai-engineer/_index.md`: the
+- `apps/ayokoding-web/content/en/learn/paths/careers/immediately-effective/ai-engineer/_index.md`: the
   `description` frontmatter value (equal to the manifest's) and the body in the manifest spec. Its other
   keys do not change. `content/id/**` is untouched.
 - Any other place that states the AI path's size or phases (a spec, a doc, an E2E fixture) is found by
   searching for `ai-engineer`, `AI Engineer`, and `25 courses` in `specs/`, `docs/`, and
-  `apps/ayokoding-www-fe-e2e/`, and updated if it makes a claim the new manifest breaks.
+  `apps/ayokoding-web-fe-e2e/`, and updated if it makes a claim the new manifest breaks.
 
 ## Order Inside the Plan
 

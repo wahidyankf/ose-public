@@ -4,7 +4,7 @@ This page designs the permanent, deterministic check that tells a templated fill
 written one. It says where the check lives and why, what it measures, how its thresholds were set, how
 false positives are handled, how the list of known filler courses can only shrink, and how plan 14
 calls it. The check is a new module in the app's tested TypeScript, bound by a Gherkin feature, and it
-runs in `ayokoding-www:test:quick`.
+runs in `ayokoding-web:test:quick`.
 
 ## Why a Guard
 
@@ -36,22 +36,22 @@ gates and the code harness judge what a counter cannot (see [Limits](#limits)).
 ## Where It Lives, and Why
 
 Decision D1 in [008](./008-decision-records.md#d1--the-filler-guard-is-a-typescript-unit-test): the guard is
-a unit test of the app's content code, not an `ayokoding-cli` subcommand.
+a unit test of the app's content code, not a subcommand of the retired example-harness CLI.
 
-| Reason                                                                                                    | Detail                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Series decision 37 says app checks stay in the app's tested TypeScript, and the CLI holds harness tooling | The guard reads course Markdown and code files and applies counting rules. It runs no container and reads no `run.yaml`. Plan 03's `course-corpus-check` and plan 06's completion test follow the same pattern |
-| One implementation                                                                                        | A CLI subcommand would be Go, and the app's content parsing (frontmatter, outline status) is TypeScript. The guard would need both or a second parser                                                          |
-| It runs in every pull request                                                                             | `test:quick` includes the unit project. The CLI needs Docker only for runs, so a CLI check would be a new CI step                                                                                              |
-| Plan 14 can call it with no new wiring                                                                    | Plan 14 already runs the whole unit suite; it imports the scan function and the baseline                                                                                                                       |
+| Reason                                                                                                               | Detail                                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Series decision 37 says app checks stay in the app's tests, and the retired example-harness CLI held harness tooling | The guard reads course Markdown and code files and applies counting rules. It runs no container and reads no `run.yaml`. Plan 03's `course-corpus-check` and plan 06's completion test follow the same pattern |
+| One implementation                                                                                                   | A CLI subcommand would be Go, and the app's content parsing (frontmatter, outline status) is TypeScript. The guard would need both or a second parser                                                          |
+| It runs in every pull request                                                                                        | `test:quick` includes the unit project. The CLI needs Docker only for runs, so a CLI check would be a new CI step                                                                                              |
+| Plan 14 can call it with no new wiring                                                                               | Plan 14 already runs the whole unit suite; it imports the scan function and the baseline                                                                                                                       |
 
 Revisit trigger: a consumer outside the app, such as a pre-commit hook for authors or a job that runs
-without Node, needs the report faster than a Vitest run. Then add a thin `ayokoding-cli` command that
+without Node, needs the report faster than a Vitest run. Then add a thin command that
 runs the same compiled module; do not reimplement the rules.
 
 ## What Counts as a Sample
 
-Everything below is measured on the English tree only: `apps/ayokoding-www/content/en/learn/courses/<slug>/`.
+Everything below is measured on the English tree only: `apps/ayokoding-web/content/en/learn/courses/<slug>/`.
 
 | Term         | Definition                                                                                                                                                                                                                                                                          |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -244,7 +244,7 @@ also reported before it is baselined.
 
 ## Files and Interfaces
 
-Root-relative to `apps/ayokoding-www/`. The full tree with markers is in [009](./009-file-impact.md).
+Root-relative to `apps/ayokoding-web/`. The full tree with markers is in [009](./009-file-impact.md).
 
 | File                                                                | Role                                                                                                                                             |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |

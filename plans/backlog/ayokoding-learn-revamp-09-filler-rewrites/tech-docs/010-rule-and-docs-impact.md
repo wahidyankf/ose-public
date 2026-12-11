@@ -10,7 +10,7 @@ inventory below, then the Rules Quality Gate (at most 2 cycles). Only one reposi
 
 | Id    | Rule (one obligation each)                                                                                                                                                                                                                                                        | Scope                                                                              | Disposition                                                                                                                                                                                                                                                                                                  |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| FILL1 | A course that is not an outline must not be templated filler: it passes the guard's six rules (FG1 to FG6) with the thresholds in `core/course-filler.ts`                                                                                                                         | `apps/ayokoding-www/content/en/learn/courses/**`                                   | **Gated**: `course-filler-guard.feature`, ratchet scenarios ("every non-outline course that fires a rule is in the baseline" and "every rewritten course passes"). After plan 14 empties the baseline, every non-outline course must pass with no list                                                       |
+| FILL1 | A course that is not an outline must not be templated filler: it passes the guard's six rules (FG1 to FG6) with the thresholds in `core/course-filler.ts`                                                                                                                         | `apps/ayokoding-web/content/en/learn/courses/**`                                   | **Gated**: `course-filler-guard.feature`, ratchet scenarios ("every non-outline course that fires a rule is in the baseline" and "every rewritten course passes"). After plan 14 empties the baseline, every non-outline course must pass with no list                                                       |
 | FILL2 | The list of known filler courses only shrinks: a new entry is forbidden, the cap is lowered in the commit that removes an entry, and a listed course that no longer fires must leave the list                                                                                     | Same                                                                               | **Gated**: the same feature, scenarios "the baseline never exceeds its cap", "every baseline course still fires", "no slug is in both lists"                                                                                                                                                                 |
 | SEC1  | Security course examples use only fictional addresses: private ranges, loopback, and the RFC 5737 and RFC 3849 documentation ranges. This is the existing rule of the security by-example convention, written out with the remaining RFC 1918, loopback, and documentation ranges | The two courses `defensive-security` and `vulnerability-management-and-assessment` | **Gated** for these two courses: `filler-course-completion.feature`, scenario "Security courses use only reserved addresses". The convention itself is unchanged; it governed the legacy tracks by name and nothing enforced it for the course library. Other security courses are plans 11 to 13's to audit |
 
@@ -44,8 +44,8 @@ The scenarios are written out in [../prd.md](../prd.md) and bound to Unit step f
 
 | Rule               | Canonical home                                                                                       | Reach                                                                                                                             |
 | ------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| FILL1, FILL2, SEC1 | New module `.agents/skills/apps-ayokoding-www-developing-content/reference/course-quality-guards.md` | Every AyoKoding content maker and fixer loads the skill; plans 11 to 13 cite it when they remove baseline entries                 |
-| FILL1, FILL2, SEC1 | One pointer sentence in `repo-governance/development/quality/gate-adapters/ayokoding-www.md`         | The content and tutorial gates read the adapter, so the judged rules (safe lab, accuracy) and the gated rules both reach checkers |
+| FILL1, FILL2, SEC1 | New module `.agents/skills/apps-ayokoding-web-developing-content/reference/course-quality-guards.md` | Every AyoKoding content maker and fixer loads the skill; plans 11 to 13 cite it when they remove baseline entries                 |
+| FILL1, FILL2, SEC1 | One pointer sentence in `repo-governance/development/quality/gate-adapters/ayokoding-web.md`         | The content and tutorial gates read the adapter, so the judged rules (safe lab, accuracy) and the gated rules both reach checkers |
 
 The module links to nothing under `plans/`, because plans are archived and the rule must outlive them. It does
 not copy the calibration tables; it points at `core/course-filler.ts`, whose constants carry their margins, and
@@ -70,14 +70,14 @@ already uses: statement, reason, violating and conforming example, enforcement l
 "1, then 0" means the command exits 1 with the break in place and 0 after it is undone. Each break is made in the
 working tree, run, then undone with `rtk git checkout -- <file>`, and the outputs are saved as evidence.
 
-| Rule  | Break                                                                          | Command                                                           | Expected  |
-| ----- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------- | --------- |
-| FILL1 | Replace twelve example bodies of a rewritten course with the same paragraph    | `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts`            | 1, then 0 |
-| FILL1 | Add an unlisted slug's templated fixture course to a temp tree (scan scenario) | Same                                                              | 1, then 0 |
-| FILL2 | Remove one baseline entry whose course still fires                             | Same                                                              | 1, then 0 |
-| FILL2 | Add an entry beyond the cap without raising it                                 | Same                                                              | 1, then 0 |
-| FILL2 | Fix a baseline course (in a temp copy) without deleting its entry              | Same                                                              | 1, then 0 |
-| SEC1  | Add a line containing `8.8.8.8` to a fixture of a security course              | `UNIT-NODE tests/unit/be-steps/filler-course-completion.steps.ts` | 1, then 0 |
+| Rule  | Break                                                                          | Command | Expected  |
+| ----- | ------------------------------------------------------------------------------ | ------- | --------- |
+| FILL1 | Replace twelve example bodies of a rewritten course with the same paragraph    | `QUICK` | 1, then 0 |
+| FILL1 | Add an unlisted slug's templated fixture course to a temp tree (scan scenario) | Same    | 1, then 0 |
+| FILL2 | Remove one baseline entry whose course still fires                             | Same    | 1, then 0 |
+| FILL2 | Add an entry beyond the cap without raising it                                 | Same    | 1, then 0 |
+| FILL2 | Fix a baseline course (in a temp copy) without deleting its entry              | Same    | 1, then 0 |
+| SEC1  | Add a line containing `8.8.8.8` to a fixture of a security course              | `QUICK` | 1, then 0 |
 
 ## C4
 
@@ -96,6 +96,5 @@ No change. See [009](./009-file-impact.md#architecture-documents).
 | File                                                            | Change                                                                                                        |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `specs/apps/ayokoding/www/behaviours/backend/content/README.md` | Lists `course-filler-guard.feature` and `filler-course-completion.feature`                                    |
-| `apps/ayokoding-cli/README.md` (plan 05's)                      | The `clojure` toolchain and the `java` install recipe, if the README lists catalog entries                    |
-| `docs/` and `apps/ayokoding-www/README.md`                      | Searched for "filler", "templated", "outline", and the eight slugs; each stale normative statement is fixed   |
+| `docs/` and `apps/ayokoding-web/README.md`                      | Searched for "filler", "templated", "outline", and the eight slugs; each stale normative statement is fixed   |
 | `repo-governance/conventions/tutorials/security-by-example/`    | Not edited. The convention's "Applies To" names the legacy tracks; the new reference module cites it for SEC1 |

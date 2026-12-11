@@ -9,6 +9,8 @@ Depends-on: [ayokoding-app-web]
 > Phase 0 in [delivery.md](./delivery.md#phase-0-worktree-environment-preconditions-and-baseline),
 > with `max-cycles` 2.
 
+**Amendment (retirement unit, 2026-12-11).** The retired Next.js app, its example-harness command-line tool and the old end-to-end homes were removed from the repository. Read this plan with these changes. The content lives in `apps/ayokoding-web/content` and is served by the Go app `apps/ayokoding-web`; its checks are `ayokoding-web:test:quick`, `ayokoding-web:test:integration`, `ayokoding-web-fe-e2e:test:e2e` and `ayokoding-web-be-e2e:test:e2e`. The example harness no longer exists, so no step requires a `run.yaml`, a harness exit code, a harness coverage report or a toolchain catalog entry. Where a step still names a harness command (`EX-VALIDATE`, `EX-SYNC`, `EX-RECORD`, `EX-CHECK`, `EX-COVERAGE` or the `CLI` runner), the author's own check replaces it: run the unit's documented command from its folder, compare the output with the lesson's Output block, and record the command and its exit code in the progress log. Where a command, path or sentence reads "the retired Next.js app", the code it named no longer exists, and the owner must rewrite that step against `apps/ayokoding-web` (Go) or drop it before execution. Work whose whole purpose was the harness (converting units to `run.yaml`, harness spikes, harness CI measurement, toolchain additions) is void and the plan owner must re-scope it before execution starts.
+
 Eight AyoKoding courses look finished and are not. Each has a full set of pages and about 80 examples,
 but the examples are the same few sentences with a different number or name swapped in, and the code
 repeats in the same way. On 2026-10-09 their unique-body ratios were between 0.01 and 0.06 (no other course scores below 1.00), and one of
@@ -72,22 +74,22 @@ This plan is row 09 of the 14-plan **AyoKoding Learn Revamp** series. Each plan 
 decision this plan relies on is copied into
 [brd.md](./brd.md#resolved-series-decisions-this-plan-relies-on).
 
-| NN  | Plan suffix                   | Scope                                                                                        | Series inputs    |
-| --- | ----------------------------- | -------------------------------------------------------------------------------------------- | ---------------- |
-| 01  | `navigation-and-display`      | Strip `NN ·` title prefixes; path position numbers; sidebar auto-scroll; render fixes        | —                |
-| 02  | `path-model`                  | Phases, goals, `assumes`, outline marker, prerequisite revision, closure checks, career copy | 01               |
-| 03  | `catalog-and-metadata`        | Course metadata schema and backfill, categories, catalog page, course landing header         | 01               |
-| 04  | `learning-experience`         | Browser progress, phase roadmap page, context bar, mark complete, Learn home                 | 02, 03           |
-| 05  | `code-harness`                | `ayokoding-cli`, `run.yaml` contract, runners, Nx target, CI, quality-gate propagation       | —                |
-| 06  | `accounting-courses`          | Write 24 accounting courses; restructure both accounting paths in the same PR                | 02, 03, 05       |
-| 07  | `erp-courses`                 | Write 30 ERP courses; restructure both ERP paths in the same PR                              | 06               |
-| 08  | `capstone-courses`            | Rewrite 8 skeleton capstones                                                                 | 02, 03, 05       |
-| 09  | `filler-rewrites` (this plan) | Rewrite 8 templated filler courses                                                           | 03, 05           |
-| 10  | `legacy-unique-migration`     | Build courses for legacy topics without an equivalent; record the legacy-to-course map       | 03, 05           |
-| 11  | `audit-languages-and-tooling` | Audit and fix language and tooling courses                                                   | 05               |
-| 12  | `audit-cs-systems-and-data`   | Audit and fix CS, systems, concurrency, distributed, database, and data courses              | 05               |
-| 13  | `audit-product-security-ai`   | Audit and fix web, backend, mobile, security, AI, testing, architecture, product courses     | 05               |
-| 14  | `legacy-removal`              | Delete `learn/legacy`, add 308 redirects, repoint `docs/` links, update specs and tests      | 10 (+11–13 done) |
+| NN  | Plan suffix                   | Scope                                                                                                                            | Series inputs                               |
+| --- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 01  | `navigation-and-display`      | Strip `NN ·` title prefixes; path position numbers; sidebar auto-scroll; render fixes                                            | —                                           |
+| 02  | `path-model`                  | Phases, goals, `assumes`, outline marker, prerequisite revision, closure checks, career copy                                     | 01                                          |
+| 03  | `catalog-and-metadata`        | Course metadata schema and backfill, categories, catalog page, course landing header                                             | 01                                          |
+| 04  | `learning-experience`         | Browser progress, phase roadmap page, context bar, mark complete, Learn home                                                     | 02, 03                                      |
+| 05  | `code-harness`                | Delivered and since retired: the example-harness tool, its `run.yaml` contract, runners, Nx target, CI, quality-gate propagation | —                                           |
+| 06  | `accounting-courses`          | Write 24 accounting courses; restructure both accounting paths in the same PR                                                    | 02, 03, 05 (05 delivered and since retired) |
+| 07  | `erp-courses`                 | Write 30 ERP courses; restructure both ERP paths in the same PR                                                                  | 06                                          |
+| 08  | `capstone-courses`            | Rewrite 8 skeleton capstones                                                                                                     | 02, 03, 05 (05 delivered and since retired) |
+| 09  | `filler-rewrites` (this plan) | Rewrite 8 templated filler courses                                                                                               | 03, 05 (05 delivered and since retired)     |
+| 10  | `legacy-unique-migration`     | Build courses for legacy topics without an equivalent; record the legacy-to-course map                                           | 03, 05 (05 delivered and since retired)     |
+| 11  | `audit-languages-and-tooling` | Audit and fix language and tooling courses                                                                                       | 05                                          |
+| 12  | `audit-cs-systems-and-data`   | Audit and fix CS, systems, concurrency, distributed, database, and data courses                                                  | 05                                          |
+| 13  | `audit-product-security-ai`   | Audit and fix web, backend, mobile, security, AI, testing, architecture, product courses                                         | 05                                          |
+| 14  | `legacy-removal`              | Delete `learn/legacy`, add 308 redirects, repoint `docs/` links, update specs and tests                                          | 10 (+11–13 done)                            |
 
 The "Depends on" column lists the plans a plan builds on most directly. Plan 09 also relies on plan 02
 (its integrity rules check the three prerequisite changes), plan 08 (the `relies-on` handoff for the

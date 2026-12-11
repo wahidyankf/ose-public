@@ -34,15 +34,15 @@ Each wave ends with a coordinator check (see [What the Coordinator Checks](#what
   phase gate. It keeps its own context free and fills background slots first.
 - **At most 3 background agents at any time** (the repository's N+1 model with N = 3). Each runs the pipeline
   below for exactly one course and writes only inside that course's folder
-  `apps/ayokoding-www/content/en/learn/courses/<slug>/`, and never the `_index.md` frontmatter (the coordinator
+  `apps/ayokoding-web/content/en/learn/courses/<slug>/`, and never the `_index.md` frontmatter (the coordinator
   edits `estimatedHours` and `prerequisites` itself, CP-6).
 - **Never shared:** two agents never write the same file. A maker that finds a harness defect reports it to
-  the coordinator; it does not fix `apps/ayokoding-cli`.
+  the coordinator; it does not fix the retired example-harness CLI.
 - **Compute.** Every command runs through `./hippo`, so concurrent harness runs (which start containers)
   wait for admission instead of overloading the machine. Wave 2 puts the JVM course next to two light ones on
   purpose; HIPPO's `heavy` tier is requested for the Java and .NET runs only.
-- **Makers:** `apps-ayokoding-www-by-example-maker` for the seven By Example courses and
-  `apps-ayokoding-www-primer-maker` for `just-enough-fsharp`.
+- **Makers:** `apps-ayokoding-web-by-example-maker` for the seven By Example courses and
+  `apps-ayokoding-web-primer-maker` for `just-enough-fsharp`.
 
 ## The Per-Course Pipeline
 
@@ -100,16 +100,16 @@ stops the batch.
 Each course has a checklist in [../delivery.md](../delivery.md) with these checkpoints. The coordinator ticks
 them; the ledger row records the evidence.
 
-| #    | Checkpoint                     | Proof                                                                                                                                                                                                                                                                                                                                                |
-| ---- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CP-0 | Baseline                       | The guard's row for the course (all six measures), the word count, `examples validate` and `sync` finding counts (plan 05's M1), the current `_index.md` frontmatter, and the brief's accuracy notes read                                                                                                                                            |
-| CP-1 | Facts re-verified (A3)         | Every fact in the brief's accuracy notes fetched again; value, source, and access date in the ledger; the brief corrected where the world differs                                                                                                                                                                                                    |
-| CP-2 | Units green on the maker's run | `ex-NN-*`, `kata-NN-*`, and `capstone/code/` exist as the brief lists; `EX-RECORD` has written only missing expected files and the maker has read every one; `EX-CHECK` exits 0 (both executions agree)                                                                                                                                              |
-| CP-3 | Lessons synced                 | Every fence anchored or marked as an illustration; `EX-SYNC` has no finding; `learning/overview.md` has `## Examples by Level` and the concept list; the completion test's counts hold                                                                                                                                                               |
-| CP-4 | Gates passed                   | Mode gate and Content Quality Gate reports saved under `generated-reports/`, each `PASS` or `PASS_WITH_FINDINGS`, or the course is BLOCKED                                                                                                                                                                                                           |
-| CP-5 | Harness and guard green        | `EX-CHECK` exits 0 after the gates; the guard's row shows no rule fired; the old flat code files, `README.md`, and side pages named in 001 are gone                                                                                                                                                                                                  |
-| CP-6 | Metadata and baseline moved    | In one commit: `estimatedHours` copied from the drift test; `prerequisites` edited per [001](./001-current-state.md#prerequisite-changes); the course's entry removed from `FILLER_BASELINE`, the cap lowered by one, and the slug added to `REWRITTEN_FILLER_COURSES`; indexes regenerated; `UNIT-NODE` for the guard and the completion test green |
-| CP-7 | Capstone `relies-on` re-read   | Only `defensive-security` and `vulnerability-management-and-assessment`: the capstones' rows searched and compared with the finished course ([005](./005-security-content-and-accuracy.md#capstone-handoff)); any edit made in the same commit                                                                                                       |
+| #    | Checkpoint                     | Proof                                                                                                                                                                                                                                                                                                                                            |
+| ---- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CP-0 | Baseline                       | The guard's row for the course (all six measures), the word count, `examples validate` and `sync` finding counts (plan 05's M1), the current `_index.md` frontmatter, and the brief's accuracy notes read                                                                                                                                        |
+| CP-1 | Facts re-verified (A3)         | Every fact in the brief's accuracy notes fetched again; value, source, and access date in the ledger; the brief corrected where the world differs                                                                                                                                                                                                |
+| CP-2 | Units green on the maker's run | `ex-NN-*`, `kata-NN-*`, and `capstone/code/` exist as the brief lists; `EX-RECORD` has written only missing expected files and the maker has read every one; `EX-CHECK` exits 0 (both executions agree)                                                                                                                                          |
+| CP-3 | Lessons synced                 | Every fence anchored or marked as an illustration; `EX-SYNC` has no finding; `learning/overview.md` has `## Examples by Level` and the concept list; the completion test's counts hold                                                                                                                                                           |
+| CP-4 | Gates passed                   | Mode gate and Content Quality Gate reports saved under `generated-reports/`, each `PASS` or `PASS_WITH_FINDINGS`, or the course is BLOCKED                                                                                                                                                                                                       |
+| CP-5 | Harness and guard green        | `EX-CHECK` exits 0 after the gates; the guard's row shows no rule fired; the old flat code files, `README.md`, and side pages named in 001 are gone                                                                                                                                                                                              |
+| CP-6 | Metadata and baseline moved    | In one commit: `estimatedHours` copied from the drift test; `prerequisites` edited per [001](./001-current-state.md#prerequisite-changes); the course's entry removed from `FILLER_BASELINE`, the cap lowered by one, and the slug added to `REWRITTEN_FILLER_COURSES`; indexes regenerated; `QUICK` for the guard and the completion test green |
+| CP-7 | Capstone `relies-on` re-read   | Only `defensive-security` and `vulnerability-management-and-assessment`: the capstones' rows searched and compared with the finished course ([005](./005-security-content-and-accuracy.md#capstone-handoff)); any edit made in the same commit                                                                                                   |
 
 ## Blocked Courses
 
@@ -176,11 +176,11 @@ which is committed, so the record survives the worktree's cleanup.
 ## Commits
 
 One commit per DONE course, made by the coordinator after step 6:
-`feat(ayokoding-www): rewrite <slug> course`. It stages only that course's folder, the regenerated `_index.md`
+`feat(ayokoding-web): rewrite <slug> course`. It stages only that course's folder, the regenerated `_index.md`
 files that belong to it, and the course's baseline and completion-test edits. Indexes are regenerated by the
 coordinator once per wave, never by a background agent; the coordinator then confirms with `rtk git status
---short` that nothing under `apps/ayokoding-www/content/id/` changed, and restores those files with
-`rtk git checkout -- apps/ayokoding-www/content/id` before committing if something did.
+--short` that nothing under `apps/ayokoding-web/content/id/` changed, and restores those files with
+`rtk git checkout -- apps/ayokoding-web/content/id` before committing if something did.
 
 Because the baseline ratchet requires a fixed course to leave the baseline in the same commit, no commit in the
 series is red. The first commits of Phase 1 (the guard) and Phase 2 (the toolchain) come before any course.

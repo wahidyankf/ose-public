@@ -1,12 +1,13 @@
 ---
-description: "Refreshes the AyoKoding AI benchmark data (roster, independent results, API prices), lands it on main through one PR, releases it to production, and tears down the work's artifacts."
+description: "Refreshes the AyoKoding AI benchmark data (roster, independent results, API prices), lands it on main through one PR that ends at the merge (the independent release pipeline releases), and tears down the work's artifacts."
 when_to_use: "Use when the AI benchmark data is stale, a model or price change must be published, or a scheduled dataset refresh is due."
 ---
 
 # AyoKoding Web AI Benchmark Refresh
 
 **Purpose**: Refresh the AyoKoding AI benchmark data (roster, independent results, API prices), land it
-on `main` through one PR, release it to production, and tear down the work's artifacts.
+on `main` through one PR that ends at the merge, and tear down the work's artifacts. The independent release
+pipeline, not this workflow, releases the merge.
 
 This is an execution workflow, not a quality gate: it carries one dataset update from research to a
 verified live page. It changes data only, never methodology. The sourcing rules stay in the
@@ -15,8 +16,8 @@ the steps follow and never restate.
 
 ## Goal and Termination
 
-**Goal**: The live AI benchmark page shows the refreshed dataset and its new last-updated date, and no
-artifact of the work remains.
+**Goal**: The refreshed dataset is merged on `main`; once the independent release pipeline has released it, the live AI
+benchmark page shows the new last-updated date; and no artifact of the work remains.
 
 **Termination**: PASS when clean-up passes and `final-status` is `deployed`, `no-change`, or
 `merged-not-deployed` after `deploy=false`, or while the release pipeline is not enabled. A methodology change the user wants ends the run as

@@ -13,7 +13,7 @@ Upkeep and delivery: what keeps the repository clean, lean, current, and integra
 ## Directory Map
 
 - [AyoKoding Web AI Benchmark Refresh](ayokoding-web-ai-benchmark-refresh.md) — refreshes the AyoKoding AI benchmark
-  data, lands it through one pull request, and releases it.
+  data and lands it through one pull request that ends at the merge; the independent release pipeline releases it.
 - [AyoKoding Web AI Benchmark Refresh Modules](ayokoding-web-ai-benchmark-refresh/README.md) — its ordered modules.
 - [Dependency Bump Planning](dependency-bump-planning.md) — surveys dependency manifests and produces a validated
   backlog plan, never editing a manifest itself.

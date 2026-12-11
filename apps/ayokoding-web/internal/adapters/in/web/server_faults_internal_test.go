@@ -8,9 +8,10 @@ import (
 )
 
 // statusFor runs one GET request through the server's full route table and returns the status it answers with.
-func statusFor(server *Server, target string) int {
+func statusFor(t *testing.T, server *Server, target string) int {
+	t.Helper()
 	recorder := httptest.NewRecorder()
-	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, target, nil))
+	server.Handler().ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil))
 	return recorder.Code
 }
 
@@ -22,7 +23,7 @@ func TestAllowlistedScriptMissingFromTheBundleAnswersServerError(t *testing.T) {
 	staticFiles["ghost.js"] = "assets/ghost.js"
 	t.Cleanup(func() { delete(staticFiles, "ghost.js") })
 	server := NewServer(Config{}, SeedFixtureDeps("", CannedSources))
-	if status := statusFor(server, "/assets/js/ghost.js"); status != http.StatusInternalServerError {
+	if status := statusFor(t, server, "/assets/js/ghost.js"); status != http.StatusInternalServerError {
 		t.Fatalf("status = %d, want 500 for an allowlisted script missing from the bundle", status)
 	}
 }
@@ -35,7 +36,7 @@ func TestFaviconMissingFromTheBundleAnswersServerError(t *testing.T) {
 	faviconAsset = "assets/missing.svg"
 	t.Cleanup(func() { faviconAsset = saved })
 	server := NewServer(Config{}, SeedFixtureDeps("", CannedSources))
-	if status := statusFor(server, "/favicon.ico"); status != http.StatusInternalServerError {
+	if status := statusFor(t, server, "/favicon.ico"); status != http.StatusInternalServerError {
 		t.Fatalf("status = %d, want 500 for an icon missing from the bundle", status)
 	}
 }
@@ -47,7 +48,7 @@ func TestFragmentTemplateFailureAnswersServerError(t *testing.T) {
 	server := NewServer(Config{}, SeedFixtureDeps("", CannedSources))
 	server.pages = template.Must(template.New("empty").Parse(""))
 	for _, target := range []string{"/htmx/benchmark", "/htmx/calculator"} {
-		if status := statusFor(server, target); status != http.StatusInternalServerError {
+		if status := statusFor(t, server, target); status != http.StatusInternalServerError {
 			t.Fatalf("%s status = %d, want 500 when its template cannot run", target, status)
 		}
 	}

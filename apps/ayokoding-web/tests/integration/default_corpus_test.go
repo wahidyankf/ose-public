@@ -38,7 +38,7 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 		"/en/learn/courses/just-enough-python/learning/beginner": http.StatusOK,
 		"/en/learn/courses/go-basics/learning/hello-world":       http.StatusNotFound,
 	} {
-		response, err := http.Get(server.URL + path)
+		response, err := httpGet(t, http.DefaultClient, server.URL+path)
 		if err != nil {
 			t.Fatalf("GET %s: %v", path, err)
 		}
@@ -70,7 +70,7 @@ func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
 	server := httptest.NewServer(web.NewServer(cfg, deps).Handler())
 	t.Cleanup(server.Close)
 
-	response, err := http.Get(server.URL + "/en/learn/courses/backend-essentials-with-go/learning/beginner")
+	response, err := httpGet(t, http.DefaultClient, server.URL+"/en/learn/courses/backend-essentials-with-go/learning/beginner")
 	if err != nil {
 		t.Fatalf("GET lesson: %v", err)
 	}

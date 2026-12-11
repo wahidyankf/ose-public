@@ -159,7 +159,7 @@ func TestSeedDepsDefaultDoesNotServeTheFixtureRedirect(t *testing.T) {
 		t.Fatalf("SeedDeps: %v", err)
 	}
 	recorder := httptest.NewRecorder()
-	request := httptest.NewRequest(http.MethodGet, "/en/old-guide?from=local", nil)
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/old-guide?from=local", nil)
 	web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler().ServeHTTP(recorder, request)
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("the default start answered the fixture-only address with %d, want 404", recorder.Code)

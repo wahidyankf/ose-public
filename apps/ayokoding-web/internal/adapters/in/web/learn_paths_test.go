@@ -50,7 +50,7 @@ func getPage(t *testing.T, deps web.Deps, target string) string {
 	t.Helper()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, target, nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("%s status = %d, want 200", target, recorder.Code)
 	}
@@ -130,7 +130,7 @@ func requireNotFound(t *testing.T, deps web.Deps, target string) {
 	t.Helper()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, target, nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil))
 	if recorder.Code != http.StatusNotFound {
 		t.Errorf("%s status = %d, want 404", target, recorder.Code)
 	}

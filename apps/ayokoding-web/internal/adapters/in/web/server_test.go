@@ -17,7 +17,7 @@ func fixtureDeps() web.Deps {
 func request(t *testing.T, handler http.Handler, method, target string) *httptest.ResponseRecorder {
 	t.Helper()
 	recorder := httptest.NewRecorder()
-	request := httptest.NewRequest(method, target, nil)
+	request := httptest.NewRequestWithContext(t.Context(), method, target, nil)
 	handler.ServeHTTP(recorder, request)
 	return recorder
 }
@@ -340,7 +340,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 		t.Fatalf("benchmark fragment Cache-Control = %q", cache)
 	}
 	localized := httptest.NewRecorder()
-	localizedRequest := httptest.NewRequest(http.MethodGet, "/htmx/benchmark?harness=command-code-pro&tier=planning", nil)
+	localizedRequest := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/benchmark?harness=command-code-pro&tier=planning", nil)
 	localizedRequest.Header.Set("Hx-Current-Url", "http://localhost:3102/id/tools/ai-benchmark")
 	handler.ServeHTTP(localized, localizedRequest)
 	if !strings.Contains(localized.Body.String(), `lang="id"`) {
@@ -494,7 +494,7 @@ func TestHtmxFragmentsPushLocaleAwareURL(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	localized := httptest.NewRecorder()
-	localizedRequest := httptest.NewRequest(http.MethodGet, "/htmx/benchmark?tier=ultra", nil)
+	localizedRequest := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/benchmark?tier=ultra", nil)
 	localizedRequest.Header.Set("Hx-Current-Url", "http://localhost:3102/id/tools/ai-benchmark")
 	handler.ServeHTTP(localized, localizedRequest)
 	if push := localized.Header().Get("Hx-Push-Url"); push != "/id/tools/ai-benchmark?tier=ultra" {

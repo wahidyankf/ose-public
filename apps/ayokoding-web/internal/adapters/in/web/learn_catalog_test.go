@@ -38,7 +38,7 @@ func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, catalogDeps()).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses", nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn/courses", nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", recorder.Code)
 	}

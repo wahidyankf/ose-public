@@ -30,7 +30,7 @@ func landingBody(t *testing.T, deps web.Deps) string {
 	t.Helper()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses/go-basics", nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn/courses/go-basics", nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", recorder.Code)
 	}

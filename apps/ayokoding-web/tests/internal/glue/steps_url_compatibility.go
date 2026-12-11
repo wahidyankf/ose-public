@@ -1,6 +1,7 @@
 package glue
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -132,7 +133,7 @@ func (w *World) crawlFetch() redirect.ChainFetch {
 		handler := w.handler
 		return func(path string) (int, string, error) {
 			recorder := httptest.NewRecorder()
-			handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+			handler.ServeHTTP(recorder, httptest.NewRequestWithContext(context.Background(), http.MethodGet, path, nil))
 			return recorder.Code, recorder.Header().Get("Location"), nil
 		}
 	}

@@ -48,7 +48,7 @@ func crawlServer(t *testing.T) (*httptest.Server, redirect.ChainFetch) {
 		return http.ErrUseLastResponse
 	}}
 	fetch := func(path string) (int, string, error) {
-		response, err := client.Get(server.URL + path)
+		response, err := httpGet(t, client, server.URL+path)
 		if err != nil {
 			return 0, "", err
 		}
@@ -106,7 +106,7 @@ func TestCrawlCommittedInventoryOverEveryURL(t *testing.T) {
 func TestSitemapEntriesAnswerDirectly(t *testing.T) {
 	t.Parallel()
 	server, fetch := crawlServer(t)
-	response, err := http.Get(server.URL + "/sitemap.xml")
+	response, err := httpGet(t, http.DefaultClient, server.URL+"/sitemap.xml")
 	if err != nil {
 		t.Fatalf("GET /sitemap.xml: %v", err)
 	}

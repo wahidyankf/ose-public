@@ -26,7 +26,7 @@ func TestLessonShowsItsLastUpdatedLine(t *testing.T) {
 	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	recorder := httptest.NewRecorder()
-	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world", nil))
+	server.Handler().ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world", nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("lesson status = %d, want 200", recorder.Code)
 	}
@@ -59,7 +59,7 @@ func TestLastUpdatedUsesTheUTCInstantAndDate(t *testing.T) {
 func getDocument(t *testing.T, server *Server, path string) string {
 	t.Helper()
 	recorder := httptest.NewRecorder()
-	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+	server.Handler().ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET %s status = %d, want 200", path, recorder.Code)
 	}

@@ -24,3 +24,13 @@ func closeBody(t *testing.T, response *http.Response) {
 		t.Errorf("close response body: %v", err)
 	}
 }
+
+// httpGet sends one GET through client, bound to the test's context.
+func httpGet(t *testing.T, client *http.Client, url string) (*http.Response, error) {
+	t.Helper()
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	return client.Do(request)
+}

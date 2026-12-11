@@ -11,7 +11,7 @@ import (
 func redirectTarget(t *testing.T, handler http.Handler, target string) (int, string) {
 	t.Helper()
 	recorder := httptest.NewRecorder()
-	request := httptest.NewRequest(http.MethodGet, target, nil)
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil)
 	handler.ServeHTTP(recorder, request)
 	return recorder.Code, recorder.Header().Get("Location")
 }

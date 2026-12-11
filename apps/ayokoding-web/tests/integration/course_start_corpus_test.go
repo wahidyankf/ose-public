@@ -49,7 +49,7 @@ func startRealCorpusServer(t *testing.T) *httptest.Server {
 // fetchBody GETs a route of the server and returns its status and body.
 func fetchBody(t *testing.T, server *httptest.Server, route string) (int, string) {
 	t.Helper()
-	response, err := http.Get(server.URL + route)
+	response, err := httpGet(t, http.DefaultClient, server.URL+route)
 	if err != nil {
 		t.Fatalf("GET %s: %v", route, err)
 	}

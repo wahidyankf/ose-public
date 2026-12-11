@@ -35,7 +35,7 @@ func RequestedAdapter() (adapter, binary string) {
 
 // realFreePort returns an available loopback port for override scenarios.
 func realFreePort() (int, error) {
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "tcp", "127.0.0.1:0")
 	if err != nil {
 		return 0, fmt.Errorf("bdd: free port: %w", err)
 	}
@@ -125,7 +125,7 @@ func realSharedDrift(recorded map[string]string) string {
 // realStubListener serves a stub responder on the loopback port for a
 // coexistence scenario and returns its stop function.
 func realStubListener(port int) (func(), error) {
-	listener, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port))
+	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "tcp", fmt.Sprintf("127.0.0.1:%d", port))
 	if err != nil {
 		return nil, fail("external port %d is busy; refusing to reuse another process", port)
 	}
@@ -143,7 +143,7 @@ func (w *World) callRemote(base, method, target string, headers http.Header) err
 	if strings.HasPrefix(target, "http") {
 		url = target
 	}
-	request, err := http.NewRequest(method, url, nil)
+	request, err := http.NewRequestWithContext(context.Background(), method, url, nil)
 	if err != nil {
 		return fmt.Errorf("bdd: build request: %w", err)
 	}
@@ -230,7 +230,7 @@ type Process struct {
 
 // StartBinary launches the server binary with the given arguments and environment.
 func StartBinary(binary string, args []string, env map[string]string) (*Process, error) {
-	cmd := exec.Command(binary, args...)
+	cmd := exec.CommandContext(context.Background(), binary, args...)
 	cmd.Env = os.Environ()
 	for key, value := range env {
 		cmd.Env = append(cmd.Env, key+"="+value)
@@ -335,7 +335,7 @@ func BuildBinary(t *testing.T) (string, error) {
 	_, file, _, _ := runtime.Caller(0)
 	appRoot := filepath.Join(filepath.Dir(file), "..", "..", "..")
 	binary := filepath.Join(t.TempDir(), "ayokoding-web-test")
-	cmd := exec.Command("go", "build", "-trimpath", "-o", binary, "./cmd/ayokoding-web")
+	cmd := exec.CommandContext(context.Background(), "go", "build", "-trimpath", "-o", binary, "./cmd/ayokoding-web")
 	cmd.Dir = appRoot
 	if output, err := cmd.CombinedOutput(); err != nil {
 		return "", fmt.Errorf("bdd: build binary: %w: %s", err, output)
@@ -438,7 +438,7 @@ func realCrawlFetch(base string) redirect.ChainFetch {
 		return http.ErrUseLastResponse
 	}}
 	return func(path string) (int, string, error) {
-		request, err := http.NewRequest(http.MethodGet, base+path, nil)
+		request, err := http.NewRequestWithContext(context.Background(), http.MethodGet, base+path, nil)
 		if err != nil {
 			return 0, "", fmt.Errorf("bdd: build request %s: %w", path, err)
 		}

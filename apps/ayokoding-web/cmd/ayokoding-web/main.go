@@ -59,7 +59,7 @@ func osHost() host {
 		root:        os.DirFS,
 		working:     working,
 		listen: func(address string) (net.Listener, error) {
-			return net.Listen("tcp", address)
+			return (&net.ListenConfig{}).Listen(context.Background(), "tcp", address)
 		},
 		notify: func(parent context.Context) (context.Context, context.CancelFunc) {
 			return signal.NotifyContext(parent, syscall.SIGINT, syscall.SIGTERM)

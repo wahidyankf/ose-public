@@ -1,6 +1,7 @@
 package glue
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -62,7 +63,7 @@ func (w *World) callWith(method, target string, headers http.Header) error {
 		return w.callRemote(w.baseURL, method, target, headers)
 	}
 	recorder := httptest.NewRecorder()
-	request := httptest.NewRequest(method, target, nil)
+	request := httptest.NewRequestWithContext(context.Background(), method, target, nil)
 	maps.Copy(request.Header, headers)
 	w.handler.ServeHTTP(recorder, request)
 	w.status = recorder.Code

@@ -33,7 +33,7 @@ func realCorpusGet(t *testing.T, path string) string {
 	server := httptest.NewServer(web.NewServer(cfg, deps).Handler())
 	t.Cleanup(server.Close)
 
-	response, err := http.Get(server.URL + path)
+	response, err := httpGet(t, http.DefaultClient, server.URL+path)
 	if err != nil {
 		t.Fatalf("GET %s: %v", path, err)
 	}

@@ -13,7 +13,7 @@ func lessonBody(t *testing.T, target string) string {
 	t.Helper()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	recorder := httptest.NewRecorder()
-	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, target, nil))
+	server.Handler().ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET %s status = %d, want 200", target, recorder.Code)
 	}

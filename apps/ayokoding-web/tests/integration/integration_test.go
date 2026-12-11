@@ -44,7 +44,7 @@ func TestLiveHomeServesLocale(t *testing.T) {
 	t.Parallel()
 	server := liveServer(t)
 	for _, locale := range []string{"en", "id"} {
-		response, err := http.Get(server.URL + "/" + locale) //nolint:gosec,noctx
+		response, err := httpGet(t, http.DefaultClient, server.URL+"/"+locale)
 		if err != nil {
 			t.Fatalf("GET /%s: %v", locale, err)
 		}
@@ -61,7 +61,7 @@ func TestLiveHomeServesLocale(t *testing.T) {
 func TestLiveRootRedirectsWithoutLoop(t *testing.T) {
 	t.Parallel()
 	server := liveServer(t)
-	response, err := noRedirectClient().Get(server.URL + "/") //nolint:gosec,noctx
+	response, err := httpGet(t, noRedirectClient(), server.URL+"/")
 	if err != nil {
 		t.Fatalf("GET /: %v", err)
 	}
@@ -93,7 +93,7 @@ func TestLiveInventoryRedirects(t *testing.T) {
 	}
 	server := liveServer(t)
 	for old, canonical := range inventory {
-		response, err := noRedirectClient().Get(server.URL + old + "?from=local") //nolint:gosec,noctx
+		response, err := httpGet(t, noRedirectClient(), server.URL+old+"?from=local")
 		if err != nil {
 			t.Fatalf("GET %s: %v", old, err)
 		}
@@ -114,7 +114,7 @@ func TestLiveInventoryRedirects(t *testing.T) {
 func TestLiveLessonAndDraft(t *testing.T) {
 	t.Parallel()
 	server := liveServer(t)
-	response, err := http.Get(server.URL + "/en/learn/courses/go-basics/learning/hello-world") //nolint:gosec,noctx
+	response, err := httpGet(t, http.DefaultClient, server.URL+"/en/learn/courses/go-basics/learning/hello-world")
 	if err != nil {
 		t.Fatalf("GET lesson: %v", err)
 	}
@@ -122,7 +122,7 @@ func TestLiveLessonAndDraft(t *testing.T) {
 	if response.StatusCode != http.StatusOK || !strings.Contains(body, "Hello World") {
 		t.Fatalf("lesson = %d, want 200 with title", response.StatusCode)
 	}
-	draft, err := http.Get(server.URL + "/en/learn/courses/go-basics/learning/draft-note") //nolint:gosec,noctx
+	draft, err := httpGet(t, http.DefaultClient, server.URL+"/en/learn/courses/go-basics/learning/draft-note")
 	if err != nil {
 		t.Fatalf("GET draft: %v", err)
 	}

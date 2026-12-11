@@ -49,7 +49,7 @@ func TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn", nil))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", recorder.Code)
 	}
@@ -83,7 +83,7 @@ func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn", nil))
 	body := recorder.Body.String()
 	for _, want := range []string{
 		`class="path-card-progress"`,
@@ -128,7 +128,7 @@ func TestLearnHomeResetControlCarriesItsLocalizedWording(t *testing.T) {
 	for _, tc := range cases {
 		handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 		recorder := httptest.NewRecorder()
-		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, tc.path, nil))
+		handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, tc.path, nil))
 		if recorder.Code != http.StatusOK {
 			t.Fatalf("%s status = %d, want 200", tc.path, recorder.Code)
 		}
@@ -151,7 +151,7 @@ func TestLearnHomeKeepsTheContentSidebar(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn", nil))
 	body := recorder.Body.String()
 	for _, want := range []string{`data-sidebar`, `class="content-layout"`, `data-sidebar-nav`} {
 		if !strings.Contains(body, want) {

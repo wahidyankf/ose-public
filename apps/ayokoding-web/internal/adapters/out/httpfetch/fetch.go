@@ -3,6 +3,7 @@
 package httpfetch
 
 import (
+	"context"
 	"net/http"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
@@ -13,7 +14,7 @@ import (
 // retries, and it never follows a redirect: NoFollow stops the client first.
 func New(client *http.Client) func(url string) (parity.Reply, error) {
 	return func(target string) (parity.Reply, error) {
-		request, err := http.NewRequest(http.MethodGet, target, nil)
+		request, err := http.NewRequestWithContext(context.Background(), http.MethodGet, target, nil)
 		if err != nil {
 			return parity.Reply{}, err
 		}

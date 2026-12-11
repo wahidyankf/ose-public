@@ -96,7 +96,7 @@ func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
 	if strings.Contains(recorder.Body.String(), "/id/") {
 		t.Fatal("default fragment must stay in the English locale")
 	}
-	mounted := httptest.NewRequest(http.MethodGet, "/htmx/search?q=halo", nil)
+	mounted := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/search?q=halo", nil)
 	mounted.Header.Set("Hx-Current-Url", "http://localhost:3102/id/learn/go-basics/hello-world")
 	response := httptest.NewRecorder()
 	handler.ServeHTTP(response, mounted)
@@ -110,14 +110,14 @@ func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
 	if strings.Contains(body, "Hello World") {
 		t.Fatal("mounted fragment must not leak the other locale")
 	}
-	referrer := httptest.NewRequest(http.MethodGet, "/htmx/search?q=halo", nil)
+	referrer := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/search?q=halo", nil)
 	referrer.Header.Set("Referer", "http://localhost:3102/id/learn/go-basics/hello-world")
 	referred := httptest.NewRecorder()
 	handler.ServeHTTP(referred, referrer)
 	if !strings.Contains(referred.Body.String(), "Halo Dunia") {
 		t.Fatal("referrer page route must also select the fragment locale")
 	}
-	broken := httptest.NewRequest(http.MethodGet, "/htmx/search?q=hello", nil)
+	broken := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/search?q=hello", nil)
 	broken.Header.Set("Hx-Current-Url", "\x7f")
 	fallback := httptest.NewRecorder()
 	handler.ServeHTTP(fallback, broken)
@@ -176,7 +176,7 @@ func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			req := httptest.NewRequest(http.MethodGet, "/htmx/search?q=zzznomatchzzz", nil)
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/search?q=zzznomatchzzz", nil)
 			req.Header.Set("Hx-Current-Url", tc.mountedURL)
 			recorder := httptest.NewRecorder()
 			handler.ServeHTTP(recorder, req)

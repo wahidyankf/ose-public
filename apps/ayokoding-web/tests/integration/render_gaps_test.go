@@ -38,7 +38,7 @@ func renderGapServer(t *testing.T) *httptest.Server {
 // renderGapPage fetches one real page and returns its status and body.
 func renderGapPage(t *testing.T, server *httptest.Server, path string) (int, string) {
 	t.Helper()
-	response, err := http.Get(server.URL + path)
+	response, err := httpGet(t, http.DefaultClient, server.URL+path)
 	if err != nil {
 		t.Fatalf("GET %s: %v", path, err)
 	}

@@ -12,7 +12,7 @@ import (
 // cacheExchange performs one GET against handler, carrying the given request headers.
 func cacheExchange(t *testing.T, handler http.Handler, target string, header http.Header) *httptest.ResponseRecorder {
 	t.Helper()
-	request := httptest.NewRequest(http.MethodGet, target, nil)
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil)
 	maps.Copy(request.Header, header)
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, request)
@@ -182,7 +182,7 @@ func TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored(t *testing.T) {
 	}
 	server := &Server{cfg: Config{Port: DefaultPort}, deps: SeedFixtureDeps(FixtureParity, CannedSources)}
 	recorder := httptest.NewRecorder()
-	server.redirect(recorder, httptest.NewRequest(http.MethodGet, "/en/tools", nil), "/en/browse", http.StatusTemporaryRedirect)
+	server.redirect(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/tools", nil), "/en/browse", http.StatusTemporaryRedirect)
 	if got := recorder.Header().Get("Cache-Control"); got != "no-store" {
 		t.Fatalf("307 Cache-Control = %q, want no-store", got)
 	}
@@ -194,7 +194,7 @@ func TestRenderFailureAnswersNoStoreWithoutAValidator(t *testing.T) {
 	t.Parallel()
 	server := &Server{cfg: Config{Port: DefaultPort}, pages: template.Must(template.New("pages").Parse(`{{template "absent"}}`))}
 	recorder := httptest.NewRecorder()
-	server.render(recorder, httptest.NewRequest(http.MethodGet, "/en/tools", nil), "absent", nil)
+	server.render(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/tools", nil), "absent", nil)
 	if recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("render failure status = %d, want 500", recorder.Code)
 	}

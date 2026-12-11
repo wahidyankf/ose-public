@@ -21,7 +21,9 @@ const (
 const DefaultSiteURL = "https://www.ayokoding.com"
 
 // Supported locales served under /{locale}.
-var supportedLocales = map[string]bool{"en": true, "id": true}
+func supportedLocales() map[string]bool {
+	return map[string]bool{"en": true, "id": true}
+}
 
 // Fixture modes accepted by the launcher.
 const (
@@ -204,7 +206,7 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 
 // IsSupportedLocale reports whether locale has translated routes.
 func IsSupportedLocale(locale string) bool {
-	return supportedLocales[locale]
+	return supportedLocales()[locale]
 }
 
 // repoMarker names the repository root: the nearest ancestor of the working
@@ -213,10 +215,13 @@ const repoMarker = "repo-config.yml"
 
 // contentCandidates and manifestsCandidates list the default roots relative to
 // the repository root. The first existing candidate wins.
-var (
-	contentCandidates   = []string{"apps/ayokoding-web/content"}
-	manifestsCandidates = []string{"apps/ayokoding-web/manifests"}
-)
+func contentCandidates() []string {
+	return []string{"apps/ayokoding-web/content"}
+}
+
+func manifestsCandidates() []string {
+	return []string{"apps/ayokoding-web/manifests"}
+}
 
 // Corpus names the two source roots a default start reads.
 type Corpus struct {
@@ -229,11 +234,11 @@ type Corpus struct {
 // under the nearest repository root. Either root must be readable, or startup
 // is refused.
 func ResolveCorpus(sources Sources) (Corpus, error) {
-	content, err := resolveSourceRoot(sources, EnvContentDir, contentCandidates)
+	content, err := resolveSourceRoot(sources, EnvContentDir, contentCandidates())
 	if err != nil {
 		return Corpus{}, err
 	}
-	manifests, err := resolveSourceRoot(sources, EnvManifestsDir, manifestsCandidates)
+	manifests, err := resolveSourceRoot(sources, EnvManifestsDir, manifestsCandidates())
 	if err != nil {
 		return Corpus{}, err
 	}

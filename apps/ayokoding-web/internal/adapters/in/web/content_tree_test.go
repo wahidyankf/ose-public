@@ -51,7 +51,7 @@ func treeRouteHandler(t *testing.T, corpus fstest.MapFS) http.Handler {
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = store
 	return web.NewServer(web.Config{Port: web.DefaultPort}, deps).Handler()
 }

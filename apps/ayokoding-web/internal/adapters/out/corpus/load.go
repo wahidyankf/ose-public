@@ -284,7 +284,9 @@ func frontInt(value any) int {
 
 // frontDateLayouts lists the date forms the corpus writes besides RFC 3339. RFC 3339 with an offset or fractional
 // seconds is parsed first; RFC 1123 names GMT; the plain and slash forms carry no time, so they mean midnight UTC.
-var frontDateLayouts = []string{time.RFC3339Nano, time.RFC1123, "2006-01-02", "2006/01/02"}
+func frontDateLayouts() []string {
+	return []string{time.RFC3339Nano, time.RFC1123, "2006-01-02", "2006/01/02"}
+}
 
 // frontDate coerces the optional publication date. A date that names no known form, or none at all, is the zero time,
 // so no pubDate or lastmod is invented for it.
@@ -293,7 +295,7 @@ func frontDate(value any) time.Time {
 	case time.Time:
 		return date
 	case string:
-		for _, layout := range frontDateLayouts {
+		for _, layout := range frontDateLayouts() {
 			if parsed, err := time.Parse(layout, strings.TrimSpace(date)); err == nil {
 				return parsed
 			}

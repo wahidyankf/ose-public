@@ -11,7 +11,7 @@ import (
 
 func lessonBody(t *testing.T, target string) string {
 	t.Helper()
-	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
 	recorder := httptest.NewRecorder()
 	server.Handler().ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, target, nil))
 	if recorder.Code != http.StatusOK {
@@ -56,7 +56,7 @@ func TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson(t *testing.T) {
 
 func TestLessonChromeFallsBackToEnglishForAnUnknownLocale(t *testing.T) {
 	t.Parallel()
-	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
 	chrome := server.lessonChromeFor("fr", content.Page{Course: "go-basics", Path: "learn/courses/go-basics/setup"}, "", false, pageLink{})
 	if chrome.ContextLabel != "Lesson location" || chrome.BackLabel != "Back to the course" {
 		t.Fatalf("chrome labels = %q, %q, want the English fallback", chrome.ContextLabel, chrome.BackLabel)

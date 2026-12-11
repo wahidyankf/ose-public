@@ -12,6 +12,8 @@ import (
 
 // exit and hostFor are the process seams main uses. The real process keeps
 // os.Exit and wiring.ParityHost; unit tests replace them with doubles.
+//
+//nolint:gochecknoglobals // process seams: a test reaches main only through them
 var (
 	exit    = os.Exit
 	hostFor = wiring.ParityHost

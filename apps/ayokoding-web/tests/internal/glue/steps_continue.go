@@ -89,8 +89,10 @@ const englishOnlyCourse = "just-enough-python"
 // englishOnlyCourseFiles is the unit adapter's stand-in for the English-only course's learning track: the no-fixture
 // double stages the course index and its first lesson but no track section, and the sequence walk needs the section.
 // The other adapters read the checked-in corpus, which has the section, so they stage nothing.
-var englishOnlyCourseFiles = map[string]string{
-	"en/learn/courses/just-enough-python/learning/_index.md": "---\ntitle: Learning\n---\n\nTrack index.\n",
+func englishOnlyCourseFiles() map[string]string {
+	return map[string]string{
+		"en/learn/courses/just-enough-python/learning/_index.md": "---\ntitle: Learning\n---\n\nTrack index.\n",
+	}
 }
 
 // stageEnglishOnlyCourseFiles adds the track section to the unit adapter's fake repository.
@@ -99,7 +101,7 @@ func (w *World) stageEnglishOnlyCourseFiles() {
 		return
 	}
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range englishOnlyCourseFiles {
+	for rel, body := range englishOnlyCourseFiles() {
 		w.unitTree[path.Join(repo, "apps/ayokoding-web/content", rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }

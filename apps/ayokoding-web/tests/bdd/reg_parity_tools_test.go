@@ -70,12 +70,17 @@ type pixelRun struct {
 }
 
 // pixelBlockBox is the changed block of the block pair, in a 40 by 30 page.
-var pixelBlockBox = parity.Box{X: 8, Y: 6, Width: 12, Height: 9}
+func pixelBlockBox() parity.Box {
+	return parity.Box{X: 8, Y: 6, Width: 12, Height: 9}
+}
 
-var (
-	pixelWhite = color.RGBA{255, 255, 255, 255}
-	pixelBlack = color.RGBA{0, 0, 0, 255}
-)
+func pixelWhite() color.RGBA {
+	return color.RGBA{255, 255, 255, 255}
+}
+
+func pixelBlack() color.RGBA {
+	return color.RGBA{0, 0, 0, 255}
+}
 
 // pixelPage encodes a 40 by 30 page, with each pixel set by paint, as PNG bytes.
 func pixelPage(paint func(x, y int) color.RGBA) (string, error) {
@@ -98,16 +103,16 @@ func pixelSized(width, height int, paint func(x, y int) color.RGBA) (string, err
 }
 
 func (w *parityWorld) aPairWithOneBlockDiffering() error {
-	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite })
+	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite() })
 	if err != nil {
 		return err
 	}
 	after, err := pixelPage(func(x, y int) color.RGBA {
-		b := pixelBlockBox
+		b := pixelBlockBox()
 		if b.X <= x && x < b.X+b.Width && b.Y <= y && y < b.Y+b.Height {
-			return pixelBlack
+			return pixelBlack()
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 	if err != nil {
 		return err
@@ -118,7 +123,7 @@ func (w *parityWorld) aPairWithOneBlockDiffering() error {
 }
 
 func (w *parityWorld) aPairDifferingByNoise(maxDiff int) error {
-	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite })
+	before, err := pixelPage(func(int, int) color.RGBA { return pixelWhite() })
 	if err != nil {
 		return err
 	}
@@ -127,7 +132,7 @@ func (w *parityWorld) aPairDifferingByNoise(maxDiff int) error {
 		if (x+y)%2 == 0 {
 			return color.RGBA{noisy, noisy, noisy, 255}
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 	if err != nil {
 		return err
@@ -172,7 +177,7 @@ func (w *parityWorld) firstPairReportsTheBlock() error {
 	if err != nil {
 		return err
 	}
-	want := []parity.Box{pixelBlockBox}
+	want := []parity.Box{pixelBlockBox()}
 	if !slices.Equal(regions, want) {
 		return fmt.Errorf("block pair regions = %+v, want %+v", regions, want)
 	}
@@ -203,15 +208,15 @@ type pixelReport struct {
 }
 
 func (w *parityWorld) aPairWhereTheSecondIsTaller() error {
-	short, err := pixelSized(40, tallSharedRows, func(int, int) color.RGBA { return pixelWhite })
+	short, err := pixelSized(40, tallSharedRows, func(int, int) color.RGBA { return pixelWhite() })
 	if err != nil {
 		return err
 	}
 	tall, err := pixelSized(40, tallSharedRows+tallExtraRows, func(_, y int) color.RGBA {
 		if y >= tallSharedRows {
-			return pixelBlack
+			return pixelBlack()
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 	if err != nil {
 		return err

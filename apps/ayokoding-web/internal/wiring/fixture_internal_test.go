@@ -12,8 +12,8 @@ import (
 func TestTheTestFixtureMatchesTheWiredFixture(t *testing.T) {
 	t.Parallel()
 	for _, name := range []string{"", web.FixtureParity, web.FixtureUnavailableCatalog} {
-		wired := SeedFixtureDeps(name, web.CannedSources)
-		canned := web.FixtureDeps(name, web.CannedSources, cannedData(name))
+		wired := SeedFixtureDeps(name, web.CannedSources())
+		canned := web.FixtureDeps(name, web.CannedSources(), cannedData(name))
 		if !reflect.DeepEqual(wired, canned) { //nolint:govet // both sides come from the same constructors, so equal errors are the same values
 			t.Fatalf("fixture %q: the wired Deps differ from the canned Deps", name)
 		}

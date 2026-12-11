@@ -23,9 +23,11 @@ var hiddenName = regexp.MustCompile(`(?:^|\s)hidden(?:\s|=|$)`)
 var ariaHiddenTrue = regexp.MustCompile(`\saria-hidden="true"`)
 
 // voidElements never have an end tag, so they never open a subtree.
-var voidElements = map[string]bool{
-	"area": true, "base": true, "br": true, "col": true, "embed": true, "hr": true, "img": true, "input": true,
-	"link": true, "meta": true, "param": true, "source": true, "track": true, "wbr": true,
+func voidElements() map[string]bool {
+	return map[string]bool{
+		"area": true, "base": true, "br": true, "col": true, "embed": true, "hr": true, "img": true, "input": true,
+		"link": true, "meta": true, "param": true, "source": true, "track": true, "wbr": true,
+	}
 }
 
 // openElement is one element whose end tag has not yet been seen. Hidden marks the element that opened a hidden subtree.
@@ -83,7 +85,7 @@ func exposedMarkup(body string) string {
 		if hiddenDepth == 0 && !hidden {
 			out.WriteString(tag)
 		}
-		if voidElements[name] || selfClosing {
+		if voidElements()[name] || selfClosing {
 			continue
 		}
 		if hidden && hiddenDepth == 0 {

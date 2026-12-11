@@ -22,11 +22,13 @@ const (
 )
 
 // scoreBasisIDs maps the benchmark names the feature uses to the codec values.
-var scoreBasisIDs = map[string]string{
-	"DeepSWE":         "deep-swe",
-	"Terminal-Bench":  "terminal-bench",
-	"SWE-Atlas":       "swe-atlas-qna",
-	"FrontierCode-AA": "frontiercode-aa",
+func scoreBasisIDs() map[string]string {
+	return map[string]string{
+		"DeepSWE":         "deep-swe",
+		"Terminal-Bench":  "terminal-bench",
+		"SWE-Atlas":       "swe-atlas-qna",
+		"FrontierCode-AA": "frontiercode-aa",
+	}
 }
 
 var (
@@ -58,7 +60,7 @@ func (w *World) withQuery(mutate func(url.Values)) error {
 
 // scoreBasisID resolves a benchmark name from the feature to its codec value.
 func scoreBasisID(name string) (string, error) {
-	id, ok := scoreBasisIDs[name]
+	id, ok := scoreBasisIDs()[name]
 	if !ok {
 		return "", fail("%q is not a benchmark in the score basis control", name)
 	}
@@ -114,7 +116,7 @@ func (w *World) StepScoreBasisControlShows(label string) error {
 // StepScoreBasisControlOffersFour checks the select lists the four benchmarks by name.
 func (w *World) StepScoreBasisControlOffersFour() error {
 	for _, name := range []string{"DeepSWE", "Terminal-Bench", "SWE-Atlas", "FrontierCode-AA"} {
-		if err := w.mustContain(`<option value="` + scoreBasisIDs[name] + `"`); err != nil {
+		if err := w.mustContain(`<option value="` + scoreBasisIDs()[name] + `"`); err != nil {
 			return err
 		}
 	}

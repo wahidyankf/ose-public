@@ -13,7 +13,7 @@ import (
 
 // courseLandingDeps is one course with two lessons, a path that includes it, and the course's category and estimate.
 func courseLandingDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn/courses/go-basics", Title: "Go Basics", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses/go-basics/learning", Title: "Learning", Course: "go-basics", Kind: "learning", IsSection: true, Weight: 2},

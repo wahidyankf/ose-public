@@ -7,6 +7,9 @@ package benchmarkpage
 
 import "strings"
 
+// pageCopy is the page copy by locale, then by key.
+//
+//nolint:gochecknoglobals // a read-only table read on every lookup; as a function it would be rebuilt per lookup
 var pageCopy = map[string]map[string]string{
 	"en": {
 		keyAiBenchTitle:                       "AI Model Benchmark",
@@ -232,10 +235,10 @@ func Copy(locale, key string, kv ...string) string {
 }
 
 // copyKeys lists every key the page reads, so tests can check both locales.
-var copyKeys = func() []string {
+func copyKeys() []string {
 	keys := make([]string, 0, len(pageCopy["en"]))
 	for key := range pageCopy["en"] {
 		keys = append(keys, key)
 	}
 	return keys
-}()
+}

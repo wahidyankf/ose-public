@@ -77,7 +77,9 @@ func (l refusingListener) Addr() net.Addr { return l.addr }
 
 // unitTestTime is the fixed wall time every test host reports, so deadline
 // assertions compare exact values instead of reading the wall clock.
-var unitTestTime = time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC)
+func unitTestTime() time.Time {
+	return time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC)
+}
 
 func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), notify func(context.Context) (context.Context, context.CancelFunc)) host {
 	return host{
@@ -86,7 +88,7 @@ func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), n
 		listen:      listen,
 		notify:      notify,
 		shutdown:    refuseShutdown,
-		now:         func() time.Time { return unitTestTime },
+		now:         unitTestTime,
 		stderr:      stderr,
 	}
 }
@@ -337,7 +339,7 @@ func TestRunShutsDownGracefully(t *testing.T) {
 	if calls := probe.calls.Load(); calls != 1 {
 		t.Fatalf("shutdown calls = %d, want exactly 1 graceful shutdown", calls)
 	}
-	if want := unitTestTime.Add(shutdownTimeout); !probe.deadline.Equal(want) {
+	if want := unitTestTime().Add(shutdownTimeout); !probe.deadline.Equal(want) {
 		t.Fatalf("shutdown deadline = %v, want exactly %v", probe.deadline, want)
 	}
 }

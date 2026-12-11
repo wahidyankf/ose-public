@@ -352,7 +352,7 @@ func BuildBinary(t *testing.T) (string, error) {
 // name (contract C13), so the Go driver leaves that one feature out.
 func IntegrationCorpus() ([]string, error) {
 	var paths []string
-	err := filepath.WalkDir(Corpus[0], func(path string, entry fs.DirEntry, err error) error {
+	err := filepath.WalkDir(Corpus()[0], func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}

@@ -49,7 +49,7 @@ func TestPageTitleEndsWithSiteName(t *testing.T) {
 // TestServerErrorPageTitleEndsWithSiteName keeps the generic 500 page's English title with the site-name suffix.
 func TestServerErrorPageTitleEndsWithSiteName(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources())).Handler()
 	body := request(t, handler, "/en/learn/courses").Body.String()
 	if !strings.Contains(body, "<title>Something went wrong | AyoKoding</title>") {
 		t.Fatal("500 page misses the suffixed title")

@@ -62,11 +62,13 @@ type OrderingViolation struct {
 // restructureAllowlist is the closed transitional set (plan-06 accounting,
 // plan-07 ERP): the only manifests that may carry a restructure marker, each
 // with exactly its owning plan.
-var restructureAllowlist = map[string]string{
-	"skills/conventional-accounting": pendingAccountingRestructure,
-	"skills/sharia-accounting":       pendingAccountingRestructure,
-	"skills/conventional-erp":        pendingERPRestructure,
-	"skills/sharia-erp":              pendingERPRestructure,
+func restructureAllowlist() map[string]string {
+	return map[string]string{
+		"skills/conventional-accounting": pendingAccountingRestructure,
+		"skills/sharia-accounting":       pendingAccountingRestructure,
+		"skills/conventional-erp":        pendingERPRestructure,
+		"skills/sharia-erp":              pendingERPRestructure,
+	}
 }
 
 // isKebabSegment reports whether s is one lowercase alphanumeric segment
@@ -231,7 +233,7 @@ func ParseManifest(raw []byte) (Manifest, error) {
 	}
 	marked := file.RestructurePendingIn != ""
 	if marked {
-		want, ok := restructureAllowlist[file.PathID]
+		want, ok := restructureAllowlist()[file.PathID]
 		if !ok || want != file.RestructurePendingIn {
 			return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errRestructureNotAllowed)
 		}

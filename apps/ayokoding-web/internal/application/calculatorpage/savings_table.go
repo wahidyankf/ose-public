@@ -56,10 +56,12 @@ type SavingsTable struct {
 }
 
 // savingsCopyKeys are the savings tab's copy keys, copied into the view for the template.
-var savingsCopyKeys = []string{
-	keyColCountry, keyColCity, keyColNet, keyColEssentials, keyColSavingsEssential, keyColSavingsLifestyle,
-	keyColNonSalaryComp, keyColTotalComp, keySubNationalIndicator, keySavingsEmptyStateMessage, keyNonSalaryCompNote,
-	keyAnnualGrossLabel, keySortBySavings, keySavingsTableLabel,
+func savingsCopyKeys() []string {
+	return []string{
+		keyColCountry, keyColCity, keyColNet, keyColEssentials, keyColSavingsEssential, keyColSavingsLifestyle,
+		keyColNonSalaryComp, keyColTotalComp, keySubNationalIndicator, keySavingsEmptyStateMessage, keyNonSalaryCompNote,
+		keyAnnualGrossLabel, keySortBySavings, keySavingsTableLabel,
+	}
 }
 
 // BuildSavingsTable computes the savings rows for the scoped cities. A city whose currency
@@ -160,8 +162,8 @@ func ApplySavingsSort(table *SavingsTable, ascending bool) {
 
 // savingsCopy copies the savings tab's copy keys for the locale.
 func savingsCopy(locale string) map[string]string {
-	out := make(map[string]string, len(savingsCopyKeys))
-	for _, key := range savingsCopyKeys {
+	out := make(map[string]string, len(savingsCopyKeys()))
+	for _, key := range savingsCopyKeys() {
 		out[key] = calcCopy(locale, key)
 	}
 	return out

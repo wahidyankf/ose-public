@@ -53,14 +53,16 @@ func Defaults() Inputs {
 
 // validOptions enumerates the P1H corpus values. P2 derives these sets from
 // the shared datasets instead of listing them here.
-var validOptions = map[string]map[string]bool{
-	"city": {"jakarta": true},
-	"role": {"mid": true},
-	"mode": {"standard": true},
+func validOptions() map[string]map[string]bool {
+	return map[string]map[string]bool{
+		"city": {"jakarta": true},
+		"role": {"mid": true},
+		"mode": {"standard": true},
+	}
 }
 
 func validOrDefault(kind, value, fallback string) string {
-	if validOptions[kind][value] {
+	if validOptions()[kind][value] {
 		return value
 	}
 	return fallback
@@ -97,5 +99,5 @@ func DecodeInputs(query url.Values) Inputs {
 
 // KnownCity reports whether the codec accepts a city selection.
 func KnownCity(city string) bool {
-	return validOptions["city"][city]
+	return validOptions()["city"][city]
 }

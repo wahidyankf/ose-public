@@ -62,9 +62,11 @@ const (
 )
 
 // Area multipliers by area id.
-var areaMultipliers = map[string]float64{
-	AreaCenter: AreaCenterMultiplier,
-	AreaRural:  AreaRuralMultiplier,
+func areaMultipliers() map[string]float64 {
+	return map[string]float64{
+		AreaCenter: AreaCenterMultiplier,
+		AreaRural:  AreaRuralMultiplier,
+	}
 }
 
 // EquivalisedSize applies the OECD modified equivalence scale: the first
@@ -123,7 +125,7 @@ func ScaleAmount(amount float64, category string, household Household, area stri
 	perCapita := PerCapita(household)
 	switch category {
 	case CategoryHousing:
-		return amount * sublinear * areaMultipliers[area]
+		return amount * sublinear * areaMultipliers()[area]
 	case CategoryFood:
 		return amount * perCapita
 	case CategoryTransport:

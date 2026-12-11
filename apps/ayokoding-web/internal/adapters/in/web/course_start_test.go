@@ -16,7 +16,7 @@ const startCourse = "start-me"
 // startCourseDeps serves one course whose pages are the given nodes. Every node carries the course, and a learning
 // page keeps the loader's key: a track overview has the key "learning", as the real corpus gives it.
 func startCourseDeps(paths []coursepaths.LearningPath, pages ...content.Page) web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore(append([]content.Page{
 		{Locale: "en", Course: startCourse, Path: "learn/courses/" + startCourse, Title: "Start Me", IsSection: true, Weight: 1},
 	}, pages...))
@@ -40,7 +40,7 @@ func lessonNode(slug string, weight int) content.Page {
 // Indonesian page: the fallback case of R2-01 and UWT-02. The backend-id path still holds go-basics, so the path
 // syllabus and the Continue card read the same course.
 func englishOnlyCourseDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},

@@ -60,7 +60,7 @@ func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, start
 
 // courseFormatLabel is the course's format in the locale, or the empty string for a format the earlier TypeScript site does not label.
 func courseFormatLabel(id bool, format string) string {
-	label, ok := catalogFormats[format]
+	label, ok := catalogFormats()[format]
 	if !ok {
 		return ""
 	}
@@ -82,7 +82,7 @@ func courseEstimate(id bool, course coursepaths.Course) string {
 // categoryLabel is the taxonomy label of the category in the locale, or the empty string when the taxonomy lists no
 // such category.
 func categoryLabel(id bool, category string) string {
-	for _, known := range courseCategories {
+	for _, known := range courseCategories() {
 		if known.ID == category {
 			if id {
 				return known.LabelID

@@ -11,7 +11,7 @@ import (
 )
 
 func fixtureDeps() web.Deps {
-	return web.SeedFixtureDeps("parity", web.CannedSources)
+	return web.SeedFixtureDeps("parity", web.CannedSources())
 }
 
 // request sends a GET for target to handler and returns what it recorded.
@@ -556,7 +556,7 @@ func TestIndonesianLessonOutline(t *testing.T) {
 
 func TestUnavailableCatalogFixture(t *testing.T) {
 	t.Parallel()
-	deps := web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)
+	deps := web.SeedFixtureDeps("unavailable-catalog", web.CannedSources())
 	if len(deps.Content.Published("en")) != 0 {
 		t.Fatal("unavailable-catalog fixture must hide the catalog")
 	}

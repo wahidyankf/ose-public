@@ -57,13 +57,15 @@ func Defaults() Filters {
 
 // validOptions enumerates the P1H corpus values. P2 derives these sets from
 // the shared datasets instead of listing them here.
-var validOptions = map[string]map[string]bool{
-	"use-case":   {"chat": true},
-	"price-band": {"mid": true, "ultra": true},
+func validOptions() map[string]map[string]bool {
+	return map[string]map[string]bool{
+		"use-case":   {"chat": true},
+		"price-band": {"mid": true, "ultra": true},
+	}
 }
 
 func validOrDefault(kind, value string) string {
-	if validOptions[kind][value] {
+	if validOptions()[kind][value] {
 		return value
 	}
 	if kind == "price-band" {

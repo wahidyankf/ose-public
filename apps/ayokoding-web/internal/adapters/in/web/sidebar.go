@@ -105,21 +105,23 @@ type courseCategoryLabel struct {
 }
 
 // courseCategoryLabels lists the taxonomy in its display order; a course group appears in this order.
-var courseCategoryLabels = []courseCategoryLabel{
-	{"tools-and-practices", "Tools and practices", "Alat dan praktik"},
-	{"programming-languages", "Programming languages", "Bahasa pemrograman"},
-	{"computer-science", "Computer science", "Ilmu komputer"},
-	{"application-development", "Application development", "Pengembangan aplikasi"},
-	{"data-and-databases", "Data and databases", "Data dan basis data"},
-	{"systems-and-networking", "Systems and networking", "Sistem dan jaringan"},
-	{"architecture-and-distributed-systems", "Architecture and distributed systems", "Arsitektur dan sistem terdistribusi"},
-	{"infrastructure-and-operations", "Infrastructure and operations", "Infrastruktur dan operasi"},
-	{"security", "Security", "Keamanan"},
-	{"ai-engineering", "AI engineering", "Rekayasa AI"},
-	{"product-and-leadership", "Product and leadership", "Produk dan kepemimpinan"},
-	{"interview-preparation", "Interview preparation", "Persiapan wawancara"},
-	{"accounting", "Accounting", "Akuntansi"},
-	{"erp-systems", "ERP systems", "Sistem ERP"},
+func courseCategoryLabels() []courseCategoryLabel {
+	return []courseCategoryLabel{
+		{"tools-and-practices", "Tools and practices", "Alat dan praktik"},
+		{"programming-languages", "Programming languages", "Bahasa pemrograman"},
+		{"computer-science", "Computer science", "Ilmu komputer"},
+		{"application-development", "Application development", "Pengembangan aplikasi"},
+		{"data-and-databases", "Data and databases", "Data dan basis data"},
+		{"systems-and-networking", "Systems and networking", "Sistem dan jaringan"},
+		{"architecture-and-distributed-systems", "Architecture and distributed systems", "Arsitektur dan sistem terdistribusi"},
+		{"infrastructure-and-operations", "Infrastructure and operations", "Infrastruktur dan operasi"},
+		{"security", "Security", "Keamanan"},
+		{"ai-engineering", "AI engineering", "Rekayasa AI"},
+		{"product-and-leadership", "Product and leadership", "Produk dan kepemimpinan"},
+		{"interview-preparation", "Interview preparation", "Persiapan wawancara"},
+		{"accounting", "Accounting", "Akuntansi"},
+		{"erp-systems", "ERP systems", "Sistem ERP"},
+	}
 }
 
 // courseGroups groups the courses of the courses section by category. A course with no category in the taxonomy falls
@@ -136,7 +138,7 @@ func courseGroups(store *content.FakeStore, courses *coursepaths.FakeStore, loca
 		}
 	}
 	groups := []sidebarItem{}
-	for _, category := range courseCategoryLabels {
+	for _, category := range courseCategoryLabels() {
 		if items := byCategory[category.id]; len(items) > 0 {
 			groups = append(groups, courseGroup(localisedLabel(locale, category.english, category.indonesia), items))
 		}
@@ -178,7 +180,7 @@ func courseCategoryOf(courses *coursepaths.FakeStore, node content.Node) string 
 
 // knownCourseCategory reports whether id is a category of the old taxonomy.
 func knownCourseCategory(id string) bool {
-	for _, category := range courseCategoryLabels {
+	for _, category := range courseCategoryLabels() {
 		if category.id == id {
 			return true
 		}

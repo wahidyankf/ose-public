@@ -15,12 +15,12 @@ import (
 // pixelFiles holds a block pair, the first image changed by a 12 by 9 block, at the repository root.
 func pixelFiles(t *testing.T) map[string]string {
 	t.Helper()
-	before := encodePNG(t, pageImage(40, 30, solid(white)))
+	before := encodePNG(t, pageImage(40, 30, solid(white())))
 	after := encodePNG(t, pageImage(40, 30, func(x, y int) color.RGBA {
 		if x >= 8 && x < 20 && y >= 6 && y < 15 {
 			return color.RGBA{0, 0, 0, 255}
 		}
-		return white
+		return white()
 	}))
 	return map[string]string{
 		"/repo/before.png": string(before),
@@ -128,7 +128,7 @@ func TestRunPixelDiffExitsOneOutsideARepository(t *testing.T) {
 func TestRunPixelDiffExitsTwoForImagesOfDifferentWidths(t *testing.T) {
 	t.Parallel()
 	files := map[string]string{
-		"/repo/wide.png":   string(encodePNG(t, pageImage(41, 30, solid(white)))),
+		"/repo/wide.png":   string(encodePNG(t, pageImage(41, 30, solid(white())))),
 		"/repo/before.png": pixelFiles(t)["/repo/before.png"],
 	}
 	host, _, stderr, _ := fakeHost(files, nil)
@@ -143,8 +143,8 @@ func TestRunPixelDiffExitsTwoForImagesOfDifferentWidths(t *testing.T) {
 func TestRunPixelDiffPrintsTheExtraHeightOfATallerImage(t *testing.T) {
 	t.Parallel()
 	files := map[string]string{
-		"/repo/short.png": string(encodePNG(t, pageImage(40, 30, solid(white)))),
-		"/repo/tall.png":  string(encodePNG(t, pageImage(40, 36, solid(white)))),
+		"/repo/short.png": string(encodePNG(t, pageImage(40, 30, solid(white())))),
+		"/repo/tall.png":  string(encodePNG(t, pageImage(40, 36, solid(white())))),
 	}
 	host, stdout, stderr, _ := fakeHost(files, nil)
 	if code := Run([]string{"pixel-diff", "short.png", "tall.png"}, host); code != 0 {

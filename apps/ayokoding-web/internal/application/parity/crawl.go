@@ -18,13 +18,15 @@ const MaxCrawlConcurrency = 8
 // A listed start may end 404 at that address, and only when its first hop is
 // correct. Any other outcome still fails, and an entry whose start now ends 200
 // fails as stale, so the list cannot rot.
-var KnownOldSiteDeadEnds = map[string]string{
-	// The earlier TypeScript site answers this chain with 404 at the same final address
-	// (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
-	"/en/learn/software-engineering/infrastructure/concepts": "/en/learn/legacy/software-engineering/infrastructure/by-concept",
-	// The earlier TypeScript site answers this chain with 404 at the same final address
-	// (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
-	"/en/learn/software-engineering/infrastructure/concepts/how-to": "/en/learn/legacy/software-engineering/infrastructure/by-example",
+func KnownOldSiteDeadEnds() map[string]string {
+	return map[string]string{
+		// The earlier TypeScript site answers this chain with 404 at the same final address
+		// (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
+		"/en/learn/software-engineering/infrastructure/concepts": "/en/learn/legacy/software-engineering/infrastructure/by-concept",
+		// The earlier TypeScript site answers this chain with 404 at the same final address
+		// (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
+		"/en/learn/software-engineering/infrastructure/concepts/how-to": "/en/learn/legacy/software-engineering/infrastructure/by-example",
+	}
 }
 
 // patternSuffix marks a redirect source or destination that holds a catch-all segment.
@@ -61,8 +63,13 @@ type CrawlReport struct {
 // listed in KnownOldSiteDeadEnds may instead end 404 at its recorded address. The
 // concurrency is clamped to 1 through MaxCrawlConcurrency.
 func CrawlInventory(inv Inventory, fetch redirect.ChainFetch, concurrency int) CrawlReport {
+	return crawlInventory(inv, fetch, concurrency, KnownOldSiteDeadEnds())
+}
+
+// crawlInventory is CrawlInventory with the dead-end allowlist given, so a test can name its own dead ends.
+func crawlInventory(inv Inventory, fetch redirect.ChainFetch, concurrency int, deadEnds map[string]string) CrawlReport {
 	starts := inventoryStarts(inv)
-	return newCrawlReport(len(starts), runStarts(starts, fetch, concurrency))
+	return newCrawlReport(len(starts), runStarts(starts, fetch, concurrency, deadEnds))
 }
 
 // CrawlSitemap requests each sitemap location once, with no redirect follow,
@@ -80,7 +87,7 @@ func CrawlSitemap(sitemap []byte, fetch redirect.ChainFetch, concurrency int) (C
 	for _, path := range paths {
 		starts = append(starts, crawlStart{url: path, kind: directStart})
 	}
-	return newCrawlReport(len(starts), runStarts(starts, fetch, concurrency)), nil
+	return newCrawlReport(len(starts), runStarts(starts, fetch, concurrency, KnownOldSiteDeadEnds())), nil
 }
 
 // ParseInventory decodes the committed inventory file. It is the one parser
@@ -183,7 +190,7 @@ func clampConcurrency(concurrency int) int {
 // runStarts checks each start on a pool of workers and returns the failures in
 // no particular order. The workers share only the queue of starts and the
 // channel their failures return on.
-func runStarts(starts []crawlStart, fetch redirect.ChainFetch, concurrency int) []CrawlFailure {
+func runStarts(starts []crawlStart, fetch redirect.ChainFetch, concurrency int, deadEnds map[string]string) []CrawlFailure {
 	queue := make(chan crawlStart, len(starts))
 	for _, start := range starts {
 		queue <- start
@@ -195,7 +202,7 @@ func runStarts(starts []crawlStart, fetch redirect.ChainFetch, concurrency int) 
 	for range clampConcurrency(concurrency) {
 		workers.Go(func() {
 			for start := range queue {
-				if failure, bad := checkStart(start, fetch); bad {
+				if failure, bad := checkStart(start, fetch, deadEnds); bad {
 					failed <- failure
 				}
 			}
@@ -214,7 +221,7 @@ func runStarts(starts []crawlStart, fetch redirect.ChainFetch, concurrency int) 
 }
 
 // checkStart requests one start and returns its failure, if its answer is not compatible.
-func checkStart(start crawlStart, fetch redirect.ChainFetch) (CrawlFailure, bool) {
+func checkStart(start crawlStart, fetch redirect.ChainFetch, deadEnds map[string]string) (CrawlFailure, bool) {
 	trace := &walk{fetch: fetch}
 	var reason string
 	switch start.kind {
@@ -225,18 +232,18 @@ func checkStart(start crawlStart, fetch redirect.ChainFetch) (CrawlFailure, bool
 	case chainStart:
 		reason = trace.chain(start.url)
 	}
-	reason = deadEndVerdict(start, trace, reason)
+	reason = deadEndVerdict(start, trace, reason, deadEnds)
 	if reason == "" {
 		return CrawlFailure{}, false
 	}
 	return trace.failure(start.url, reason), true
 }
 
-// deadEndVerdict applies KnownOldSiteDeadEnds to a start's reason. A listed start
+// deadEndVerdict applies the dead-end allowlist, KnownOldSiteDeadEnds outside tests, to a start's reason. A listed start
 // that reaches 200 is stale. A listed redirect start ending 404 at its recorded
 // address is accepted. Any other outcome keeps its reason.
-func deadEndVerdict(start crawlStart, trace *walk, reason string) string {
-	final, listed := KnownOldSiteDeadEnds[start.url]
+func deadEndVerdict(start crawlStart, trace *walk, reason string, deadEnds map[string]string) string {
+	final, listed := deadEnds[start.url]
 	switch {
 	case !listed:
 		return reason

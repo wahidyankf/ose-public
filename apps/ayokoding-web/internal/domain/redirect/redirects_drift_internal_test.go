@@ -18,10 +18,12 @@ var driftExport []byte
 // driftAllowlist names the only rules whose status may differ from the export.
 // The export keeps the three by-example parents temporary (307); the owner's
 // rule D14 requires the new app to answer them 308.
-var driftAllowlist = []string{
-	"/en/learn/software-engineering/software-architecture/by-example",
-	"/en/learn/software-engineering/system-design/by-example",
-	"/en/learn/information-security/by-example",
+func driftAllowlist() []string {
+	return []string{
+		"/en/learn/software-engineering/software-architecture/by-example",
+		"/en/learn/software-engineering/system-design/by-example",
+		"/en/learn/information-security/by-example",
+	}
 }
 
 // statusOfPermanence maps a permanent flag to the status the redirect answers.
@@ -55,12 +57,12 @@ func TestRedirectTableMatchesWwwExportRuleByRule(t *testing.T) {
 		if gotStatus == wantStatus {
 			continue
 		}
-		if !slices.Contains(driftAllowlist, want.Source) || wantStatus != http.StatusTemporaryRedirect || gotStatus != http.StatusPermanentRedirect {
+		if !slices.Contains(driftAllowlist(), want.Source) || wantStatus != http.StatusTemporaryRedirect || gotStatus != http.StatusPermanentRedirect {
 			t.Fatalf("rule %q status = %d, export has %d, and it is not an allowlisted by-example parent", want.Source, gotStatus, wantStatus)
 		}
 		differing[want.Source] = true
 	}
-	for _, source := range driftAllowlist {
+	for _, source := range driftAllowlist() {
 		if !differing[source] {
 			t.Fatalf("allowlisted rule %q no longer differs from the export; remove it from the allowlist", source)
 		}

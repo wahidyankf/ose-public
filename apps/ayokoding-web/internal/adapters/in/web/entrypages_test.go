@@ -13,7 +13,7 @@ import (
 
 // entryDeps replaces the canned content tree and path catalog with the given doubles, keeping the rest of the fixture.
 func entryDeps(pages []content.Page, paths []coursepaths.LearningPath) web.Deps {
-	deps := web.SeedFixtureDeps("parity", web.CannedSources)
+	deps := web.SeedFixtureDeps("parity", web.CannedSources())
 	deps.Content = content.NewFakeStore(pages)
 	deps.Paths = coursepaths.NewFakeStore(paths, nil, nil)
 	return deps
@@ -107,7 +107,7 @@ func TestBrowseRejectsAnUnsupportedLocale(t *testing.T) {
 // rather than an empty list that would hide the outage.
 func TestBrowseUnavailableCatalogIsGeneric(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources())).Handler()
 	if recorder := request(t, handler, "/en/browse"); recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable catalog browse status = %d, want 500", recorder.Code)
 	}
@@ -240,7 +240,7 @@ func TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog(t *testing.T) 
 	if recorder := request(t, handler, "/fr"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale landing status = %d, want 404", recorder.Code)
 	}
-	unavailable := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)).Handler()
+	unavailable := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources())).Handler()
 	if recorder := request(t, unavailable, "/en"); recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable catalog landing status = %d, want 500", recorder.Code)
 	}

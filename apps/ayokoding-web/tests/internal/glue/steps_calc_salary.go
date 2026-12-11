@@ -20,12 +20,16 @@ const (
 )
 
 var (
-	grossInputOpen    = `<input id="gross-salary-input" type="number" min="0" name="gross" value="`
 	grossPauseTrigger = regexp.MustCompile(`input\[target\.name=='gross'\] delay:300ms`)
 	encodedStateGross = regexp.MustCompile(`data-encoded-state="[^"]*gross=`)
 	annualGrossAmount = regexp.MustCompile(`data-annual-gross>[^<]*<span>([^<]*)</span>`)
-	calcScripts       = []string{"/assets/js/swap-focus.js", "/assets/js/calculator-request.js"}
 )
+
+const grossInputOpen = `<input id="gross-salary-input" type="number" min="0" name="gross" value="`
+
+func calcScripts() []string {
+	return []string{"/assets/js/swap-focus.js", "/assets/js/calculator-request.js"}
+}
 
 // StepReaderOpensCalculatorSavingsTabWithNoGrossSalary opens the Savings tab with no salary entered.
 func (w *World) StepReaderOpensCalculatorSavingsTabWithNoGrossSalary() error {
@@ -90,7 +94,7 @@ func (w *World) StepGrossSalaryInputKeepsFocusAndTypedValue() error {
 		return err
 	}
 	layout := w.body
-	for _, script := range calcScripts {
+	for _, script := range calcScripts() {
 		if !strings.Contains(layout, script) {
 			return fail("the layout does not load %s", script)
 		}

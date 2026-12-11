@@ -407,12 +407,11 @@ func TestCrawlInventoryKeepsConcurrencyWithinItsClamp(t *testing.T) {
 // deadEndStart is the old-site path the dead-end tests start their chains from.
 const deadEndStart = "/old"
 
-// allowDeadEnd lists deadEndStart in KnownOldSiteDeadEnds, ending at final, for the rest of the test.
-func allowDeadEnd(t *testing.T, final string) {
-	t.Helper()
-	start := deadEndStart
-	KnownOldSiteDeadEnds[start] = final
-	t.Cleanup(func() { delete(KnownOldSiteDeadEnds, start) })
+// deadEndsWith is KnownOldSiteDeadEnds with deadEndStart also listed, ending at final.
+func deadEndsWith(final string) map[string]string {
+	deadEnds := KnownOldSiteDeadEnds()
+	deadEnds[deadEndStart] = final
+	return deadEnds
 }
 
 // deadEndSite is a pattern row whose bare root answers 308 to /en, which answers
@@ -425,24 +424,22 @@ func deadEndSite() (Inventory, *crawlSite) {
 	return inv, site
 }
 
-//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddress(t *testing.T) {
+	t.Parallel()
 	inv, site := deadEndSite()
-	allowDeadEnd(t, "/legacy/dead")
 
-	report := CrawlInventory(inv, site.fetch, 1)
+	report := crawlInventory(inv, site.fetch, 1, deadEndsWith("/legacy/dead"))
 
 	if len(report.Failures) != 0 {
 		t.Fatalf("Failures = %+v, want none: the allowlisted dead end ends 404 at its recorded address", report.Failures)
 	}
 }
 
-//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress(t *testing.T) {
+	t.Parallel()
 	inv, site := deadEndSite()
-	allowDeadEnd(t, "/legacy/other")
 
-	report := CrawlInventory(inv, site.fetch, 1)
+	report := crawlInventory(inv, site.fetch, 1, deadEndsWith("/legacy/other"))
 
 	if len(report.Failures) != 1 {
 		t.Fatalf("Failures = %+v, want exactly one", report.Failures)
@@ -453,26 +450,24 @@ func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress(t *t
 	}
 }
 
-//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale(t *testing.T) {
+	t.Parallel()
 	inv, site := deadEndSite()
 	site.replies["/legacy/dead"] = crawlReply{status: http.StatusOK}
-	allowDeadEnd(t, "/legacy/dead")
 
-	report := CrawlInventory(inv, site.fetch, 1)
+	report := crawlInventory(inv, site.fetch, 1, deadEndsWith("/legacy/dead"))
 
 	if len(report.Failures) != 1 || !strings.Contains(report.Failures[0].Reason, "stale") {
 		t.Fatalf("Failures = %+v, want exactly one failure whose reason says the entry is stale", report.Failures)
 	}
 }
 
-//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEnds500(t *testing.T) {
+	t.Parallel()
 	inv, site := deadEndSite()
 	site.replies["/legacy/dead"] = crawlReply{status: http.StatusInternalServerError}
-	allowDeadEnd(t, "/legacy/dead")
 
-	report := CrawlInventory(inv, site.fetch, 1)
+	report := crawlInventory(inv, site.fetch, 1, deadEndsWith("/legacy/dead"))
 
 	if len(report.Failures) != 1 || report.Failures[0].Status != http.StatusInternalServerError {
 		t.Fatalf("Failures = %+v, want exactly one failure with the final status 500", report.Failures)
@@ -490,13 +485,12 @@ func TestCrawlInventoryFailsANonAllowlistedRedirectStartThatEnds404(t *testing.T
 	}
 }
 
-//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedStartWhoseFirstHopIsWrong(t *testing.T) {
+	t.Parallel()
 	inv, site := deadEndSite()
 	site.replies["/old"] = permanent("/elsewhere")
-	allowDeadEnd(t, "/elsewhere")
 
-	report := CrawlInventory(inv, site.fetch, 1)
+	report := crawlInventory(inv, site.fetch, 1, deadEndsWith("/elsewhere"))
 
 	if len(report.Failures) != 1 || !strings.Contains(report.Failures[0].Reason, "first hop") {
 		t.Fatalf("Failures = %+v, want the wrong first hop to fail even when allowlisted", report.Failures)
@@ -510,7 +504,7 @@ func TestKnownOldSiteDeadEndsListsTheTwoOldAppDeadEnds(t *testing.T) {
 		"/en/learn/software-engineering/infrastructure/concepts/how-to": "/en/learn/legacy/software-engineering/infrastructure/by-example",
 	}
 	for start, final := range want {
-		got, listed := KnownOldSiteDeadEnds[start]
+		got, listed := KnownOldSiteDeadEnds()[start]
 		if !listed || got != final {
 			t.Fatalf("KnownOldSiteDeadEnds[%q] = %q (listed %t), want %q", start, got, listed, final)
 		}

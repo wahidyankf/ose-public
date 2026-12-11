@@ -9,7 +9,7 @@ import (
 // a matching validator gets 304 with no body and the same policy.
 func TestDiscoveryDocumentsAnswerNotModifiedOnRevalidation(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	for _, target := range []string{"/sitemap.xml", "/feed.xml", "/robots.txt"} {
 		first := cacheExchange(t, handler, target, nil)
 		if first.Code != http.StatusOK {
@@ -30,7 +30,7 @@ func TestDiscoveryDocumentsAnswerNotModifiedOnRevalidation(t *testing.T) {
 // carry no fingerprint, revalidate with a validator and answer 304 to a match.
 func TestUnfingerprintedVendorAndFaviconAnswerNotModifiedOnRevalidation(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	for _, target := range []string{"/assets/vendor/mermaid/mermaid.min.js", "/favicon.ico"} {
 		first := cacheExchange(t, handler, target, nil)
 		if first.Code != http.StatusOK {

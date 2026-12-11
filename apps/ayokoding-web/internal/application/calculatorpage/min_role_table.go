@@ -62,12 +62,14 @@ type MinRoleTable struct {
 }
 
 // minRoleCopyKeys are the min-role results' copy keys, copied into the view for the template.
-var minRoleCopyKeys = []string{
-	keyRankBasisNote, keyNonSalaryRankNote, keyNoQualifierMessage, keyMinRoleEmptyStateMessage,
-	keySeRolesCaption, keyColRole, keyColTrack, keyColCity, keyColP25, keyColMedian, keyColP75,
-	keyColEssentialSavings, keyColNonSalaryCompInfo, keyColTotalComp, keyTooltipP25, keyTooltipMedian,
-	keyTooltipP75, keyTooltipNonSalaryComp, keyQualifyingDivider, keyMoreBelowBar, keyMinimumMarker,
-	keyTrackIc, keyTrackMgmt, keyMinRoleTableLabel,
+func minRoleCopyKeys() []string {
+	return []string{
+		keyRankBasisNote, keyNonSalaryRankNote, keyNoQualifierMessage, keyMinRoleEmptyStateMessage,
+		keySeRolesCaption, keyColRole, keyColTrack, keyColCity, keyColP25, keyColMedian, keyColP75,
+		keyColEssentialSavings, keyColNonSalaryCompInfo, keyColTotalComp, keyTooltipP25, keyTooltipMedian,
+		keyTooltipP75, keyTooltipNonSalaryComp, keyQualifyingDivider, keyMoreBelowBar, keyMinimumMarker,
+		keyTrackIc, keyTrackMgmt, keyMinRoleTableLabel,
+	}
 }
 
 // BuildMinRoleTable turns the enumerated role entries into the tab's view. Entries are only
@@ -187,8 +189,8 @@ func trackLabel(track string, labels map[string]string) string {
 
 // minRoleCopy copies the min-role copy keys for the locale.
 func minRoleCopy(locale string) map[string]string {
-	out := make(map[string]string, len(minRoleCopyKeys))
-	for _, key := range minRoleCopyKeys {
+	out := make(map[string]string, len(minRoleCopyKeys()))
+	for _, key := range minRoleCopyKeys() {
 		out[key] = calcCopy(locale, key)
 	}
 	return out

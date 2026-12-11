@@ -18,31 +18,35 @@ type catalogCategory struct {
 
 // courseCategories is the taxonomy the catalog groups by. Its order is the display order; a course whose category is not
 // listed here falls into the other-courses group, shown last.
-var courseCategories = []catalogCategory{
-	{"tools-and-practices", "Tools and practices", "Editors, Git, testing, debugging, and everyday engineering habits.", "Alat dan praktik", "Editor, Git, pengujian, debugging, dan kebiasaan kerja sehari-hari."},
-	{"programming-languages", "Programming languages", "Short primers that make you productive in one language.", "Bahasa pemrograman", "Primer singkat agar Anda produktif dalam satu bahasa."},
-	{"computer-science", "Computer science", "Algorithms, paradigms, type systems, compilers, and concurrency models.", "Ilmu komputer", "Algoritma, paradigma, sistem tipe, kompiler, dan model konkurensi."},
-	{"application-development", "Application development", "Build web, backend, mobile, and desktop applications.", "Pengembangan aplikasi", "Bangun aplikasi web, backend, mobile, dan desktop."},
-	{"data-and-databases", "Data and databases", "Store, query, search, and move data reliably.", "Data dan basis data", "Simpan, cari, dan pindahkan data dengan andal."},
-	{"systems-and-networking", "Systems and networking", "How hardware, operating systems, and networks run your code.", "Sistem dan jaringan", "Bagaimana perangkat keras, sistem operasi, dan jaringan menjalankan kode Anda."},
-	{"architecture-and-distributed-systems", "Architecture and distributed systems", "Design systems that stay easy to change and survive failure.", "Arsitektur dan sistem terdistribusi", "Rancang sistem yang mudah diubah dan tahan terhadap kegagalan."},
-	{"infrastructure-and-operations", "Infrastructure and operations", "Containers, cloud, delivery pipelines, and running services in production.", "Infrastruktur dan operasi", "Container, cloud, pipeline pengiriman, dan menjalankan layanan di produksi."},
-	{"security", "Security", "Find, fix, detect, and govern security problems.", "Keamanan", "Temukan, perbaiki, deteksi, dan kelola masalah keamanan."},
-	{"ai-engineering", "AI engineering", "Build, evaluate, and run software that uses AI models and agents.", "Rekayasa AI", "Bangun, evaluasi, dan jalankan perangkat lunak yang memakai model dan agen AI."},
-	{"product-and-leadership", "Product and leadership", "Product thinking, project management, communication, and leading teams.", "Produk dan kepemimpinan", "Pemikiran produk, manajemen proyek, komunikasi, dan memimpin tim."},
-	{"interview-preparation", "Interview preparation", "Prepare for coding, system design, and behavioral interviews.", "Persiapan wawancara", "Bersiap untuk wawancara coding, desain sistem, dan perilaku."},
-	{"accounting", "Accounting", "Conventional and Sharia accounting for engineers who build financial systems.", "Akuntansi", "Akuntansi konvensional dan syariah untuk engineer yang membangun sistem keuangan."},
-	{"erp-systems", "ERP systems", "Enterprise resource planning: how business systems record and connect operations.", "Sistem ERP", "Perencanaan sumber daya perusahaan: bagaimana sistem bisnis mencatat dan menghubungkan operasi."},
+func courseCategories() []catalogCategory {
+	return []catalogCategory{
+		{"tools-and-practices", "Tools and practices", "Editors, Git, testing, debugging, and everyday engineering habits.", "Alat dan praktik", "Editor, Git, pengujian, debugging, dan kebiasaan kerja sehari-hari."},
+		{"programming-languages", "Programming languages", "Short primers that make you productive in one language.", "Bahasa pemrograman", "Primer singkat agar Anda produktif dalam satu bahasa."},
+		{"computer-science", "Computer science", "Algorithms, paradigms, type systems, compilers, and concurrency models.", "Ilmu komputer", "Algoritma, paradigma, sistem tipe, kompiler, dan model konkurensi."},
+		{"application-development", "Application development", "Build web, backend, mobile, and desktop applications.", "Pengembangan aplikasi", "Bangun aplikasi web, backend, mobile, dan desktop."},
+		{"data-and-databases", "Data and databases", "Store, query, search, and move data reliably.", "Data dan basis data", "Simpan, cari, dan pindahkan data dengan andal."},
+		{"systems-and-networking", "Systems and networking", "How hardware, operating systems, and networks run your code.", "Sistem dan jaringan", "Bagaimana perangkat keras, sistem operasi, dan jaringan menjalankan kode Anda."},
+		{"architecture-and-distributed-systems", "Architecture and distributed systems", "Design systems that stay easy to change and survive failure.", "Arsitektur dan sistem terdistribusi", "Rancang sistem yang mudah diubah dan tahan terhadap kegagalan."},
+		{"infrastructure-and-operations", "Infrastructure and operations", "Containers, cloud, delivery pipelines, and running services in production.", "Infrastruktur dan operasi", "Container, cloud, pipeline pengiriman, dan menjalankan layanan di produksi."},
+		{"security", "Security", "Find, fix, detect, and govern security problems.", "Keamanan", "Temukan, perbaiki, deteksi, dan kelola masalah keamanan."},
+		{"ai-engineering", "AI engineering", "Build, evaluate, and run software that uses AI models and agents.", "Rekayasa AI", "Bangun, evaluasi, dan jalankan perangkat lunak yang memakai model dan agen AI."},
+		{"product-and-leadership", "Product and leadership", "Product thinking, project management, communication, and leading teams.", "Produk dan kepemimpinan", "Pemikiran produk, manajemen proyek, komunikasi, dan memimpin tim."},
+		{"interview-preparation", "Interview preparation", "Prepare for coding, system design, and behavioral interviews.", "Persiapan wawancara", "Bersiap untuk wawancara coding, desain sistem, dan perilaku."},
+		{"accounting", "Accounting", "Conventional and Sharia accounting for engineers who build financial systems.", "Akuntansi", "Akuntansi konvensional dan syariah untuk engineer yang membangun sistem keuangan."},
+		{"erp-systems", "ERP systems", "Enterprise resource planning: how business systems record and connect operations.", "Sistem ERP", "Perencanaan sumber daya perusahaan: bagaimana sistem bisnis mencatat dan menghubungkan operasi."},
+	}
 }
 
 // catalogFormats maps a course format to its label in each locale, as the old meta row does.
-var catalogFormats = map[string][2]string{
-	"by-example":                {"Code by example", "Belajar lewat contoh kode"},
-	"primer":                    {"Language primer", "Primer bahasa"},
-	"annotated-concept":         {"Concept walkthrough", "Penjelasan konsep"},
-	"annotated-concept-no-code": {"Concept walkthrough, no code", "Penjelasan konsep, tanpa kode"},
-	"in-the-field":              {"In the field", "Di lapangan"},
-	"capstone":                  {"Capstone project", "Proyek capstone"},
+func catalogFormats() map[string][2]string {
+	return map[string][2]string{
+		"by-example":                {"Code by example", "Belajar lewat contoh kode"},
+		"primer":                    {"Language primer", "Primer bahasa"},
+		"annotated-concept":         {"Concept walkthrough", "Penjelasan konsep"},
+		"annotated-concept-no-code": {"Concept walkthrough, no code", "Penjelasan konsep, tanpa kode"},
+		"in-the-field":              {"In the field", "Di lapangan"},
+		"capstone":                  {"Capstone project", "Proyek capstone"},
+	}
 }
 
 // catalogGroup is one category section of the course catalog.
@@ -93,7 +97,7 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 	}
 
 	var groups []catalogGroup
-	for _, category := range courseCategories {
+	for _, category := range courseCategories() {
 		cards := byCategory[category.ID]
 		if len(cards) == 0 {
 			continue
@@ -164,7 +168,7 @@ func pathHoldsCourse(path coursepaths.LearningPath, courseID string) bool {
 
 // knownCatalogCategory reports whether the taxonomy lists the category.
 func knownCatalogCategory(category string) bool {
-	for _, known := range courseCategories {
+	for _, known := range courseCategories() {
 		if known.ID == category {
 			return true
 		}

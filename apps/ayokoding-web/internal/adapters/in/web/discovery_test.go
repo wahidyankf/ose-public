@@ -83,7 +83,7 @@ func TestDraftPathIndexPagesAreNotListed(t *testing.T) {
 // location instead of masking the outage as an empty 200 page.
 func TestDiscoveryUnavailableCatalogIsGeneric(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources())).Handler()
 	for _, target := range []string{"/sitemap.xml", "/feed.xml"} {
 		recorder := request(t, handler, target)
 		if recorder.Code != http.StatusInternalServerError {
@@ -105,7 +105,7 @@ func TestDiscoveryUnavailableCatalogIsGeneric(t *testing.T) {
 // 200 empty page or a 404 miss.
 func TestContentUnavailableCatalogIsGeneric(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources())).Handler()
 	for _, target := range []string{
 		"/en/learn/courses/go-basics/learning/hello-world",
 		"/en/learn/courses/go-basics",

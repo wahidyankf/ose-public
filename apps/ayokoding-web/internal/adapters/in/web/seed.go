@@ -35,7 +35,9 @@ type Sources struct {
 
 // CannedSources reads nothing: no launcher variables and no source roots, so
 // the canned parity corpus serves.
-var CannedSources = Sources{Environment: noEnvironment}
+func CannedSources() Sources {
+	return Sources{Environment: noEnvironment}
+}
 
 // Canned is the data a fixture serves: the canned pages and learning paths, the fixture redirects, and the shared tool
 // datasets. The fixture and shared-data adapters supply it through wiring.
@@ -97,8 +99,8 @@ func CourseTitles(paths *coursepaths.FakeStore) map[string]string {
 
 // SupportedLocaleList lists the served locales in stable order.
 func SupportedLocaleList() []string {
-	locales := make([]string, 0, len(supportedLocales))
-	for locale := range supportedLocales {
+	locales := make([]string, 0, len(supportedLocales()))
+	for locale := range supportedLocales() {
 		locales = append(locales, locale)
 	}
 	sort.Strings(locales)

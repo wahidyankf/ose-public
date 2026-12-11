@@ -30,7 +30,7 @@ func fixturePath(t *testing.T, name string) string {
 
 func liveServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	server := httptest.NewServer(web.NewServer(web.Config{Port: 0}, wiring.SeedFixtureDeps("parity", web.CannedSources)).Handler())
+	server := httptest.NewServer(web.NewServer(web.Config{Port: 0}, wiring.SeedFixtureDeps("parity", web.CannedSources())).Handler())
 	t.Cleanup(server.Close)
 	return server
 }

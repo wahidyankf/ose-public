@@ -14,7 +14,7 @@ import (
 // course lesson with a table of contents, a root plain page with a sibling, and a section with no table of contents.
 func outlineDeps(t *testing.T) web.Deps {
 	t.Helper()
-	deps := web.SeedFixtureDeps("parity", web.CannedSources)
+	deps := web.SeedFixtureDeps("parity", web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/courses", Title: "Courses", IsSection: true, Weight: 1},

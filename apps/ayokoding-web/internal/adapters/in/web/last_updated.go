@@ -5,9 +5,11 @@ import (
 	"time"
 )
 
-var indonesianMonths = [...]string{
-	"Januari", "Februari", "Maret", "April", "Mei", "Juni",
-	"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+func indonesianMonths() [12]string {
+	return [...]string{
+		"Januari", "Februari", "Maret", "April", "Mei", "Juni",
+		"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+	}
 }
 
 // lastUpdatedDate formats a page's publication date the way the "Last updated" line of the earlier TypeScript site does: a long
@@ -17,7 +19,7 @@ func lastUpdatedDate(locale string, date time.Time) string {
 		return ""
 	}
 	if locale == "id" {
-		return fmt.Sprintf("%d %s %d", date.Day(), indonesianMonths[date.Month()-1], date.Year())
+		return fmt.Sprintf("%d %s %d", date.Day(), indonesianMonths()[date.Month()-1], date.Year())
 	}
 	return date.Format("January 2, 2006")
 }

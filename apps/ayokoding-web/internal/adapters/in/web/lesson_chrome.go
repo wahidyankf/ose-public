@@ -18,25 +18,27 @@ type lessonText struct {
 	markContinue string
 }
 
-var lessonTexts = map[string]lessonText{
-	"en": {
-		context:      "Lesson location",
-		pageOf:       "Page {position} of {total}",
-		pagesDone:    "{done} of {total} pages done",
-		previous:     "Previous:",
-		next:         "Next:",
-		back:         "Back to the course",
-		markContinue: "Mark complete & continue",
-	},
-	"id": {
-		context:      "Lokasi pelajaran",
-		pageOf:       "Halaman {position} dari {total}",
-		pagesDone:    "{done} dari {total} halaman selesai",
-		previous:     "Sebelumnya:",
-		next:         "Berikutnya:",
-		back:         "Kembali ke kursus",
-		markContinue: "Tandai selesai & lanjutkan",
-	},
+func lessonTexts() map[string]lessonText {
+	return map[string]lessonText{
+		"en": {
+			context:      "Lesson location",
+			pageOf:       "Page {position} of {total}",
+			pagesDone:    "{done} of {total} pages done",
+			previous:     "Previous:",
+			next:         "Next:",
+			back:         "Back to the course",
+			markContinue: "Mark complete & continue",
+		},
+		"id": {
+			context:      "Lokasi pelajaran",
+			pageOf:       "Halaman {position} dari {total}",
+			pagesDone:    "{done} dari {total} halaman selesai",
+			previous:     "Sebelumnya:",
+			next:         "Berikutnya:",
+			back:         "Kembali ke kursus",
+			markContinue: "Tandai selesai & lanjutkan",
+		},
+	}
 }
 
 // isCourseLesson reports whether a page belongs to a course. A legacy archive page carries the legacy track as its course,
@@ -66,9 +68,9 @@ type lessonChrome struct {
 // lessonChromeFor builds the chrome for one lesson. The previous and next lessons come from the course sequence; the
 // course link is the fallback previous target when the lesson is the first of the course.
 func (s *Server) lessonChromeFor(locale string, page content.Page, pathID string, pathActive bool, next pageLink) lessonChrome {
-	text, ok := lessonTexts[locale]
+	text, ok := lessonTexts()[locale]
 	if !ok {
-		text = lessonTexts["en"]
+		text = lessonTexts()["en"]
 	}
 	suffix := ""
 	if pathActive {

@@ -251,7 +251,7 @@ func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
 // Try again control that reloads the same URL (P6P-04, D28). The page still names no source path or catalog detail.
 func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources())).Handler()
 	body := request(t, handler, "/en/learn/courses").Body.String()
 	for _, marker := range []string{
 		"<h1>Something went wrong</h1>",
@@ -273,7 +273,7 @@ func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 // landmark, and the footer, as D28 requires, instead of as a bare document (P6P-04).
 func TestServerErrorPageSitsInsideTheShell(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources())).Handler()
 	body := request(t, handler, "/en/learn/courses").Body.String()
 	for _, marker := range []string{
 		`data-shell="header"`,

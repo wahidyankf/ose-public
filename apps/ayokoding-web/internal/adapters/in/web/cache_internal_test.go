@@ -21,7 +21,7 @@ func cacheExchange(t *testing.T, handler http.Handler, target string, header htt
 
 // cacheFixtureDeps builds the deps of one fixture mode, so the server under test is the one a fixture launch serves.
 func cacheFixtureServer(fixture string) http.Handler {
-	deps := SeedFixtureDeps(fixture, CannedSources)
+	deps := SeedFixtureDeps(fixture, CannedSources())
 	return NewServer(Config{Port: DefaultPort, Fixture: fixture}, deps).Handler()
 }
 
@@ -30,7 +30,7 @@ func cacheFixtureServer(fixture string) http.Handler {
 func TestFixtureModeAnswersNoStoreOnEveryResponse(t *testing.T) {
 	t.Parallel()
 	handler := cacheFixtureServer(FixtureParity)
-	versioned := "/assets/js/htmx.min.js?v=" + assetVersion(staticFiles["htmx.min.js"])
+	versioned := "/assets/js/htmx.min.js?v=" + assetVersion(staticFiles()["htmx.min.js"])
 	for _, target := range []string{
 		"/en", "/en/tools", "/en/browse", "/sitemap.xml", "/feed.xml", "/robots.txt",
 		"/htmx/search?q=go", "/en/not-a-real-page", versioned, "/favicon.ico",
@@ -49,7 +49,7 @@ func TestFixtureModeAnswersNoStoreOnEveryResponse(t *testing.T) {
 // TestDefaultModeRevalidatesPagesWithAStrongValidator locks the page rule of the production caching table.
 func TestDefaultModeRevalidatesPagesWithAStrongValidator(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	recorder := cacheExchange(t, handler, "/en/tools", nil)
 	if got := recorder.Header().Get("Cache-Control"); got != "public, max-age=0, must-revalidate" {
 		t.Fatalf("page Cache-Control = %q, want public, max-age=0, must-revalidate", got)
@@ -63,7 +63,7 @@ func TestDefaultModeRevalidatesPagesWithAStrongValidator(t *testing.T) {
 // TestDefaultModeFragmentAndMissingPageAreNoStore locks the no-store rule for fragments and the not-found page.
 func TestDefaultModeFragmentAndMissingPageAreNoStore(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	for _, target := range []string{"/htmx/search?q=go", "/en/not-a-real-page"} {
 		recorder := cacheExchange(t, handler, target, nil)
 		if got := recorder.Header().Get("Cache-Control"); got != "no-store" {
@@ -76,7 +76,7 @@ func TestDefaultModeFragmentAndMissingPageAreNoStore(t *testing.T) {
 // same Cache-Control and ETag as the original response.
 func TestRevalidationAnswersNotModifiedWithTheSameHeaders(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	first := cacheExchange(t, handler, "/en/tools", nil)
 	validator := first.Header().Get("ETag")
 	again := cacheExchange(t, handler, "/en/tools", http.Header{"If-None-Match": {validator}})
@@ -97,7 +97,7 @@ func TestRevalidationAnswersNotModifiedWithTheSameHeaders(t *testing.T) {
 // TestValidatorsDifferPerRouteAndStayStable proves two routes never share a validator and one route keeps its own.
 func TestValidatorsDifferPerRouteAndStayStable(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	browse := cacheExchange(t, handler, "/en/browse", nil).Header().Get("ETag")
 	tools := cacheExchange(t, handler, "/en/tools", nil).Header().Get("ETag")
 	if browse == "" || browse == tools {
@@ -112,7 +112,7 @@ func TestValidatorsDifferPerRouteAndStayStable(t *testing.T) {
 // the server is not in fixture mode.
 func TestCatalogFailureResponsesAreNoStoreInDefaultMode(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureUnavailableCatalog, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureUnavailableCatalog, CannedSources())).Handler()
 	for _, target := range []string{"/en", "/en/browse", "/en/learn/courses", "/sitemap.xml", "/feed.xml"} {
 		recorder := cacheExchange(t, handler, target, nil)
 		if recorder.Code != http.StatusInternalServerError {
@@ -142,8 +142,8 @@ func TestUnavailableCatalogFixtureResponsesAreNoStore(t *testing.T) {
 // version is immutable, and a request without it, or with a stale one, revalidates like a page.
 func TestFingerprintedAssetIsImmutableAndAPlainRequestRevalidates(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
-	current := assetVersion(staticFiles["htmx.min.js"])
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
+	current := assetVersion(staticFiles()["htmx.min.js"])
 	versioned := cacheExchange(t, handler, "/assets/js/htmx.min.js?v="+current, nil)
 	if got := versioned.Header().Get("Cache-Control"); got != "public, max-age=31536000, immutable" {
 		t.Fatalf("versioned asset Cache-Control = %q, want immutable for a year", got)
@@ -172,7 +172,7 @@ func TestFingerprintedAssetIsImmutableAndAPlainRequestRevalidates(t *testing.T) 
 // TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored proves the redirect rule by status.
 func TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored(t *testing.T) {
 	t.Parallel()
-	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources)).Handler()
+	handler := NewServer(Config{Port: DefaultPort}, SeedFixtureDeps(FixtureParity, CannedSources())).Handler()
 	permanent := cacheExchange(t, handler, "/en/learn/information-security/by-example", nil)
 	if permanent.Code != http.StatusPermanentRedirect {
 		t.Fatalf("permanent redirect status = %d, want 308", permanent.Code)
@@ -180,7 +180,7 @@ func TestPermanentRedirectIsCachedOneHourAndTemporaryIsNotStored(t *testing.T) {
 	if got := permanent.Header().Get("Cache-Control"); got != "public, max-age=3600" {
 		t.Fatalf("308 Cache-Control = %q, want public, max-age=3600", got)
 	}
-	server := &Server{cfg: Config{Port: DefaultPort}, deps: SeedFixtureDeps(FixtureParity, CannedSources)}
+	server := &Server{cfg: Config{Port: DefaultPort}, deps: SeedFixtureDeps(FixtureParity, CannedSources())}
 	recorder := httptest.NewRecorder()
 	server.redirect(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/tools", nil), "/en/browse", http.StatusTemporaryRedirect)
 	if got := recorder.Header().Get("Cache-Control"); got != "no-store" {
@@ -228,11 +228,11 @@ func TestIfNoneMatchReadsListsWeakValuesAndTheWildcard(t *testing.T) {
 // TestAssetVersionFingerprintsEmbeddedFilesOnly proves the version is a stable short hash and an absent file has none.
 func TestAssetVersionFingerprintsEmbeddedFilesOnly(t *testing.T) {
 	t.Parallel()
-	version := assetVersion(staticFiles["htmx.min.js"])
+	version := assetVersion(staticFiles()["htmx.min.js"])
 	if len(version) != 12 {
 		t.Fatalf("asset version %q has %d characters, want 12", version, len(version))
 	}
-	if again := assetVersion(staticFiles["htmx.min.js"]); again != version {
+	if again := assetVersion(staticFiles()["htmx.min.js"]); again != version {
 		t.Fatalf("asset version changed from %q to %q", version, again)
 	}
 	if absent := assetVersion("assets/not-embedded.js"); absent != "" {
@@ -248,7 +248,7 @@ func TestAssetQueryVersionsKnownAssetsAndRefusesUnknownOnes(t *testing.T) {
 	if err != nil {
 		t.Fatalf("known asset: %v", err)
 	}
-	if want := "?v=" + assetVersion(staticFiles["htmx.min.js"]); href != want {
+	if want := "?v=" + assetVersion(staticFiles()["htmx.min.js"]); href != want {
 		t.Fatalf("assetQuery = %q, want %q", href, want)
 	}
 	if _, err := assetQuery("/assets/js/unknown.js"); err == nil {

@@ -20,18 +20,20 @@ import (
 // highlightLanguages is the explicit bundled set: the fence languages the corpus uses most, with their common aliases,
 // each mapped to the chroma lookup name of its lexer. Any other language, including "text", renders as escaped plain
 // code with its label and copy control.
-var highlightLanguages = map[string]string{
-	"batch": "batch", "bash": "bash", "c": "c", "c++": "c++", "caddy": "caddy", "clj": "clojure", "clojure": "clojure",
-	"cmd": "cmd", "cpp": "cpp", "cs": "cs", "css": "css", "csharp": "csharp", "cucumber": "gherkin", "dart": "dart",
-	"diff": "diff", "docker": "docker", "dockerfile": "dockerfile", "elixir": "elixir", "ex": "elixir",
-	"fsharp": "fsharp", "gherkin": "gherkin", "go": "go", "golang": "go", "groovy": "groovy", "haskell": "haskell",
-	"hcl": "hcl", "hs": "haskell", "html": "html", "ini": "ini", "java": "java", "javascript": "javascript", "js": "js",
-	"json": "json", "json5": "json5", "jsonc": "jsonc", "kotlin": "kotlin", "kt": "kotlin", "lua": "lua",
-	"make": "make", "makefile": "makefile", "markdown": "markdown", "md": "md", "nginx": "nginx",
-	"powershell": "powershell", "properties": "properties", "ps1": "ps1", "py": "python", "python": "python",
-	"rs": "rust", "rust": "rust", "scheme": "scheme", "sh": "sh", "shell": "shell", "sql": "sql",
-	"terraform": "terraform", "toml": "toml", "ts": "ts", "tsx": "tsx", "typescript": "typescript", "wat": "wat",
-	"xml": "xml", "yaml": "yaml", "yml": "yml",
+func highlightLanguages() map[string]string {
+	return map[string]string{
+		"batch": "batch", "bash": "bash", "c": "c", "c++": "c++", "caddy": "caddy", "clj": "clojure", "clojure": "clojure",
+		"cmd": "cmd", "cpp": "cpp", "cs": "cs", "css": "css", "csharp": "csharp", "cucumber": "gherkin", "dart": "dart",
+		"diff": "diff", "docker": "docker", "dockerfile": "dockerfile", "elixir": "elixir", "ex": "elixir",
+		"fsharp": "fsharp", "gherkin": "gherkin", "go": "go", "golang": "go", "groovy": "groovy", "haskell": "haskell",
+		"hcl": "hcl", "hs": "haskell", "html": "html", "ini": "ini", "java": "java", "javascript": "javascript", "js": "js",
+		"json": "json", "json5": "json5", "jsonc": "jsonc", "kotlin": "kotlin", "kt": "kotlin", "lua": "lua",
+		"make": "make", "makefile": "makefile", "markdown": "markdown", "md": "md", "nginx": "nginx",
+		"powershell": "powershell", "properties": "properties", "ps1": "ps1", "py": "python", "python": "python",
+		"rs": "rust", "rust": "rust", "scheme": "scheme", "sh": "sh", "shell": "shell", "sql": "sql",
+		"terraform": "terraform", "toml": "toml", "ts": "ts", "tsx": "tsx", "typescript": "typescript", "wat": "wat",
+		"xml": "xml", "yaml": "yaml", "yml": "yml",
+	}
 }
 
 // tokenClassPrefix namespaces the highlighter's token classes, so the sanitiser and the stylesheet match one family.
@@ -86,7 +88,9 @@ func (codeBlock codeBlockRenderer) renderFencedCode(writer util.BufWriter, sourc
 // untyped run: chroma's shell lexers are line-oriented, so a single-line command tokenises to a lone Text token and the
 // block renders single-colour. The fish lexer names the command and its flags, which the old page colours distinctly;
 // the fence language, label, and copy control are unchanged, only the token spans.
-var shellFallbackLexer = map[string]string{"bash": "fish", "sh": "fish", "shell": "fish"}
+func shellFallbackLexer() map[string]string {
+	return map[string]string{"bash": "fish", "sh": "fish", "shell": "fish"}
+}
 
 // writeCodeBody writes the block's text: token spans when a bundled lexer is given, otherwise the escaped source lines.
 // A tokenising failure falls back to the escaped lines, so the source is never lost. A shell-family block the bundled
@@ -96,8 +100,8 @@ func writeCodeBody(writer util.BufWriter, source []byte, block *ast.FencedCodeBl
 	if lexer != nil {
 		text := blockText(source, block)
 		highlighted, err := tokenSpans(lexer, text)
-		if (err != nil || !strings.Contains(highlighted, "<span")) && shellFallbackLexer[strings.ToLower(string(block.Language(source)))] != "" {
-			if retry, ferr := tokenSpans(lexers.Get(shellFallbackLexer[strings.ToLower(string(block.Language(source)))]), text); ferr == nil && strings.Contains(retry, "<span") {
+		if (err != nil || !strings.Contains(highlighted, "<span")) && shellFallbackLexer()[strings.ToLower(string(block.Language(source)))] != "" {
+			if retry, ferr := tokenSpans(lexers.Get(shellFallbackLexer()[strings.ToLower(string(block.Language(source)))]), text); ferr == nil && strings.Contains(retry, "<span") {
 				highlighted, err = retry, nil
 			}
 		}
@@ -111,7 +115,7 @@ func writeCodeBody(writer util.BufWriter, source []byte, block *ast.FencedCodeBl
 
 // highlightLexer returns the bundled lexer for a fence language, or nil when the language is outside the bundled set.
 func highlightLexer(language string) chroma.Lexer {
-	name, ok := highlightLanguages[strings.ToLower(language)]
+	name, ok := highlightLanguages()[strings.ToLower(language)]
 	if !ok {
 		return nil
 	}
@@ -158,6 +162,8 @@ func writeCodeLines(writer util.BufWriter, source []byte, block *ast.FencedCodeB
 
 // sharedCodeBlockPolicy is the code-block policy, built once: its patterns are constant, and a policy built per page
 // compiled them again for every page of the load.
+//
+//nolint:gochecknoglobals // built once and shared, as the comment above explains
 var sharedCodeBlockPolicy = sync.OnceValue(newCodeBlockPolicy)
 
 // codeBlockPolicy returns the shared code-block policy. A built policy is only read by Sanitize, so readers share it.

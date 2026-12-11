@@ -137,7 +137,7 @@ func TestPrerequisiteLinkKeepsPathContextOnlyInsideTheActivePath(t *testing.T) {
 // the readout the phone layout shows (old www AYW-138).
 func TestPathReadoutStatesCoursePositionForPhones(t *testing.T) {
 	t.Parallel()
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	body := getPage(t, deps, "/en/learn/courses/go-web?path=backend-id")
 	requireAll(t, "path readout", body, []string{`data-path-readout`, "on path · course 2 of 3"})
 	if strings.Contains(getPage(t, deps, "/en/learn/courses/go-web"), "data-path-readout") {

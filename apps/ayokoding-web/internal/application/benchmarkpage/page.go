@@ -87,11 +87,13 @@ type SourceLink struct {
 }
 
 // methodDescriptionKeys maps each benchmark id to its description copy key.
-var methodDescriptionKeys = map[string]string{
-	"deep-swe":        keyAiBenchMethodBenchDeepSwe,
-	"terminal-bench":  keyAiBenchMethodBenchTerminal,
-	"swe-atlas-qna":   keyAiBenchMethodBenchQna,
-	"frontiercode-aa": keyAiBenchMethodBenchFrontier,
+func methodDescriptionKeys() map[string]string {
+	return map[string]string{
+		"deep-swe":        keyAiBenchMethodBenchDeepSwe,
+		"terminal-bench":  keyAiBenchMethodBenchTerminal,
+		"swe-atlas-qna":   keyAiBenchMethodBenchQna,
+		"frontiercode-aa": keyAiBenchMethodBenchFrontier,
+	}
 }
 
 // BuildPage renders the page view for one filter query, decoded as the fragment decodes it.
@@ -141,7 +143,7 @@ func buildMethodology(dataset *benchmark.Dataset, locale string) MethodologyView
 		view.Benchmarks = append(view.Benchmarks, MethodBenchmark{
 			Name:        spec.Name,
 			Line:        Copy(locale, keyAiBenchMethodVersion, "version", spec.Version),
-			Description: Copy(locale, methodDescriptionKeys[spec.ID]),
+			Description: Copy(locale, methodDescriptionKeys()[spec.ID]),
 			OrderIntro:  Copy(locale, keyAiBenchMethodSourceOrderIntro),
 			OrderNames:  joinArrow(names),
 		})
@@ -216,9 +218,11 @@ func buildSources(dataset *benchmark.Dataset, locale string) SourcesView {
 }
 
 // indonesianMonths are the Indonesian month names, January first.
-var indonesianMonths = []string{
-	"Januari", "Februari", "Maret", "April", "Mei", "Juni",
-	"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+func indonesianMonths() []string {
+	return []string{
+		"Januari", "Februari", "Maret", "April", "Mei", "Juni",
+		"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+	}
 }
 
 // FormatDate renders an ISO date as a long date in the locale, pinned to UTC
@@ -229,7 +233,7 @@ func FormatDate(iso, locale string) string {
 		return iso
 	}
 	if locale == "id" {
-		return strconv.Itoa(parsed.Day()) + " " + indonesianMonths[parsed.Month()-1] + " " + strconv.Itoa(parsed.Year())
+		return strconv.Itoa(parsed.Day()) + " " + indonesianMonths()[parsed.Month()-1] + " " + strconv.Itoa(parsed.Year())
 	}
 	return parsed.Format("January 2, 2006")
 }

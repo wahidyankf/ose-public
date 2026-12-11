@@ -42,17 +42,19 @@ var staticAssets embed.FS
 
 // staticFiles allowlists the servable scripts and styles by request name
 // and embedded path.
-var staticFiles = map[string]string{
-	"htmx.min.js":           "assets/vendor/htmx.min.js",
-	"progress.js":           "assets/dist/progress.js",
-	"copy.js":               "assets/dist/copy.js",
-	"last-updated.js":       "assets/dist/last-updated.js",
-	"mobile-nav-width.js":   "assets/dist/mobile-nav-width.js",
-	"search-dialog.js":      "assets/dist/search-dialog.js",
-	"swap-focus.js":         "assets/dist/swap-focus.js",
-	"calculator-request.js": "assets/dist/calculator-request.js",
-	"shell.js":              "assets/dist/shell.js",
-	"site.css":              "assets/css/site.css",
+func staticFiles() map[string]string {
+	return map[string]string{
+		"htmx.min.js":           "assets/vendor/htmx.min.js",
+		"progress.js":           "assets/dist/progress.js",
+		"copy.js":               "assets/dist/copy.js",
+		"last-updated.js":       "assets/dist/last-updated.js",
+		"mobile-nav-width.js":   "assets/dist/mobile-nav-width.js",
+		"search-dialog.js":      "assets/dist/search-dialog.js",
+		"swap-focus.js":         "assets/dist/swap-focus.js",
+		"calculator-request.js": "assets/dist/calculator-request.js",
+		"shell.js":              "assets/dist/shell.js",
+		"site.css":              "assets/css/site.css",
+	}
 }
 
 // Deps wires the in-memory doubles behind the router. P2 swaps each double
@@ -79,6 +81,10 @@ type Server struct {
 	pages *template.Template
 	// generation names this server's content snapshot; every strong validator it issues carries it.
 	generation string
+	// assets is this server's copy of the script and style allowlist, and favicon the embedded path of its icon. Each
+	// server holds its own, so a test can point one at a file the bundle lacks.
+	assets  map[string]string
+	favicon string
 }
 
 // NewServer builds the route table.
@@ -86,7 +92,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 	if cfg.SiteURL == "" {
 		cfg.SiteURL = DefaultSiteURL
 	}
-	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux(), generation: newGeneration()}
+	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux(), generation: newGeneration(), assets: staticFiles(), favicon: faviconAsset}
 	server.pages = template.Must(template.New("pages").Funcs(template.FuncMap{"assetQuery": assetQuery}).ParseFS(templates,
 		"templates/layout.html",
 		"templates/home.html",
@@ -174,7 +180,7 @@ func (s *Server) Handler() http.Handler {
 // traversal attempts — resolves to the locale-aware missing-page response, so
 // no filesystem location is ever disclosed.
 func (s *Server) handleAsset(writer http.ResponseWriter, request *http.Request) {
-	embedded, ok := staticFiles[request.PathValue("file")]
+	embedded, ok := s.assets[request.PathValue("file")]
 	if !ok {
 		s.notFound(writer, request, "en")
 		return
@@ -198,10 +204,12 @@ func (s *Server) handleAsset(writer http.ResponseWriter, request *http.Request) 
 // vendorContentTypes allowlists the vendored renderer library extensions.
 // Anything else — manifests, maps, or traversal targets — resolves to the
 // locale-aware missing-page response, so no source location is disclosed.
-var vendorContentTypes = map[string]string{
-	".js":    "application/javascript",
-	".css":   "text/css; charset=utf-8",
-	".woff2": "font/woff2",
+func vendorContentTypes() map[string]string {
+	return map[string]string{
+		".js":    "application/javascript",
+		".css":   "text/css; charset=utf-8",
+		".woff2": "font/woff2",
+	}
 }
 
 // handleVendor serves one vendored renderer library (mermaid, KaTeX)
@@ -209,7 +217,7 @@ var vendorContentTypes = map[string]string{
 // only; the allowlist keeps the embedded tree from becoming file disclosure.
 func (s *Server) handleVendor(writer http.ResponseWriter, request *http.Request) {
 	rest := request.PathValue("rest")
-	contentType, ok := vendorContentTypes[path.Ext(rest)]
+	contentType, ok := vendorContentTypes()[path.Ext(rest)]
 	if !ok {
 		s.notFound(writer, request, "en")
 		return
@@ -227,15 +235,14 @@ func (s *Server) handleVendor(writer http.ResponseWriter, request *http.Request)
 	_, _ = writer.Write(body) //nolint:gosec // body is an embedded static asset, served with its own content type
 }
 
-// faviconAsset is the embedded path of the site icon. It is a variable so a
-// test can point it at a missing file and prove the handler answers a 500.
-var faviconAsset = "assets/favicon.svg"
+// faviconAsset is the embedded path of the site icon.
+const faviconAsset = "assets/favicon.svg"
 
 // handleFavicon serves the site icon so clean page loads stay console-error
 // free. No locale or content negotiation applies; the icon is identical for
 // every page.
 func (s *Server) handleFavicon(writer http.ResponseWriter, request *http.Request) {
-	body, err := staticAssets.ReadFile(faviconAsset)
+	body, err := staticAssets.ReadFile(s.favicon)
 	if err != nil {
 		s.serverError(writer)
 		return

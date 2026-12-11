@@ -13,63 +13,69 @@ import (
 
 // RehomedCourseSlugs is the single source of truth for the 37 re-homed
 // course bundles, matching REHOMED_COURSE_SLUGS in course-rehome.ts.
-var RehomedCourseSlugs = []string{
-	"advanced-algorithms",
-	"advanced-networking",
-	"advanced-sql-and-query-performance",
-	"agentic-coding",
-	"backend-essentials",
-	"build-your-own-orm-and-query-builder",
-	"capstone-first-working-software",
-	"capstone-forge-ready",
-	"capstone-full-stack-app",
-	"capstone-solid-core",
-	"computer-architecture",
-	"computer-science-foundations",
-	"concurrency-and-parallelism",
-	"data-access-orms-and-query-builders",
-	"data-structures-and-algorithms-essentials",
-	"debugging-and-profiling",
-	"engineering-management",
-	"extending-neovim",
-	"frontend-essentials",
-	"functional-programming",
-	"just-enough-bash",
-	"just-enough-lua",
-	"just-enough-nvim",
-	"just-enough-python",
-	"just-enough-typescript",
-	"networking-essentials",
-	"object-oriented-design-and-patterns",
-	"object-oriented-programming-essentials",
-	"programming-paradigms",
-	"project-management",
-	"security-essentials",
-	"software-engineering-practices",
-	"software-product-engineering",
-	"software-testing",
-	"sql-essentials",
-	"technical-communication",
-	"version-control-and-git",
+func RehomedCourseSlugs() []string {
+	return []string{
+		"advanced-algorithms",
+		"advanced-networking",
+		"advanced-sql-and-query-performance",
+		"agentic-coding",
+		"backend-essentials",
+		"build-your-own-orm-and-query-builder",
+		"capstone-first-working-software",
+		"capstone-forge-ready",
+		"capstone-full-stack-app",
+		"capstone-solid-core",
+		"computer-architecture",
+		"computer-science-foundations",
+		"concurrency-and-parallelism",
+		"data-access-orms-and-query-builders",
+		"data-structures-and-algorithms-essentials",
+		"debugging-and-profiling",
+		"engineering-management",
+		"extending-neovim",
+		"frontend-essentials",
+		"functional-programming",
+		"just-enough-bash",
+		"just-enough-lua",
+		"just-enough-nvim",
+		"just-enough-python",
+		"just-enough-typescript",
+		"networking-essentials",
+		"object-oriented-design-and-patterns",
+		"object-oriented-programming-essentials",
+		"programming-paradigms",
+		"project-management",
+		"security-essentials",
+		"software-engineering-practices",
+		"software-product-engineering",
+		"software-testing",
+		"sql-essentials",
+		"technical-communication",
+		"version-control-and-git",
+	}
 }
 
 // RetiredFundamentallyStrongRoots maps the three deleted browse roots to the
 // course library landing, matching RETIRED_FUNDAMENTALLY_STRONG_ROOTS.
-var RetiredFundamentallyStrongRoots = []string{
-	"/en/learn/fundamentally-strong",
-	"/en/learn/fundamentally-strong/software-engineer",
-	"/en/learn/fundamentally-strong/software-engineer/overview",
+func RetiredFundamentallyStrongRoots() []string {
+	return []string{
+		"/en/learn/fundamentally-strong",
+		"/en/learn/fundamentally-strong/software-engineer",
+		"/en/learn/fundamentally-strong/software-engineer/overview",
+	}
 }
 
 // RelocatedDomains lists the six learn-section domains moved under legacy,
 // matching RELOCATED_DOMAINS in learn-three-bucket.ts.
-var RelocatedDomains = []string{
-	"software-engineering",
-	"artificial-intelligence",
-	"information-security",
-	"personal-development",
-	"it-governance",
-	"business",
+func RelocatedDomains() []string {
+	return []string{
+		"software-engineering",
+		"artificial-intelligence",
+		"information-security",
+		"personal-development",
+		"it-governance",
+		"business",
+	}
 }
 
 // redirectRule is one ordered redirect with Next.js :path* semantics.
@@ -162,15 +168,15 @@ func learnReorgRules() []redirectRule {
 // courseRehomeRules moves the 37 re-homed courses and the three retired
 // browse roots to the course library.
 func courseRehomeRules() []redirectRule {
-	rules := make([]redirectRule, 0, len(RehomedCourseSlugs))
-	for _, slug := range RehomedCourseSlugs {
+	rules := make([]redirectRule, 0, len(RehomedCourseSlugs()))
+	for _, slug := range RehomedCourseSlugs() {
 		rules = append(rules, redirectRule{
 			source:      "/en/learn/fundamentally-strong/software-engineer/" + slug + "/:path*",
 			destination: "/en/learn/courses/" + slug + "/:path*",
 			permanent:   true,
 		})
 	}
-	for _, root := range RetiredFundamentallyStrongRoots {
+	for _, root := range RetiredFundamentallyStrongRoots() {
 		rules = append(rules, redirectRule{source: root, destination: "/en/learn/courses", permanent: true})
 	}
 	return rules
@@ -187,8 +193,8 @@ func learnHomeRules() []redirectRule {
 // exact bare rule followed by its wildcard to keep single-hop behavior.
 func learnThreeBucketRules() []redirectRule {
 	const rulesPerDomain = 2 // the domain root and its subtree
-	rules := make([]redirectRule, 0, rulesPerDomain*len(RelocatedDomains))
-	for _, domain := range RelocatedDomains {
+	rules := make([]redirectRule, 0, rulesPerDomain*len(RelocatedDomains()))
+	for _, domain := range RelocatedDomains() {
 		rules = append(rules,
 			redirectRule{source: "/en/learn/" + domain, destination: "/en/learn/legacy/" + domain, permanent: true},
 			redirectRule{source: "/en/learn/" + domain + "/:path*", destination: "/en/learn/legacy/" + domain + "/:path*", permanent: true},

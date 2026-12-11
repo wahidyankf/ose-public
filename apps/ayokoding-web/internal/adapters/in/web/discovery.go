@@ -21,6 +21,8 @@ const feedDateLayout = "Mon, 02 Jan 2006 15:04:05 GMT"
 
 // discoveryTemplates holds the three discovery documents. They are text templates, not HTML templates, because the
 // documents are XML and plain text; every value is escaped by the function that writes it.
+//
+//nolint:gochecknoglobals // parsed once at start-up from constant sources; a parse per document would repeat it
 var discoveryTemplates = template.Must(template.New("discovery").Funcs(template.FuncMap{
 	"xmlText": xmlText,
 	"cdata":   cdata,
@@ -52,9 +54,11 @@ const (
 )
 
 // staticSitemapRoutes are the locale-scoped index and tool routes every locale serves.
-var staticSitemapRoutes = []string{
-	"", "/browse", "/tools", "/tools/ai-benchmark", "/tools/cost-of-living-calculator",
-	"/learn", "/learn/courses", "/learn/paths",
+func staticSitemapRoutes() []string {
+	return []string{
+		"", "/browse", "/tools", "/tools/ai-benchmark", "/tools/cost-of-living-calculator",
+		"/learn", "/learn/courses", "/learn/paths",
+	}
 }
 
 // sitemapEntries lists the canonical routes of the site under the configured origin: the index and tool routes, the
@@ -63,7 +67,7 @@ func (s *Server) sitemapEntries() []sitemapEntry {
 	origin := s.cfg.SiteURL
 	var entries []sitemapEntry
 	for _, locale := range []string{"en", "id"} {
-		for _, route := range staticSitemapRoutes {
+		for _, route := range staticSitemapRoutes() {
 			entries = append(entries, sitemapEntry{Loc: origin + "/" + locale + route, Priority: sitemapSectionPriority})
 		}
 		if s.deps.Paths != nil {

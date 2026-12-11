@@ -41,10 +41,14 @@ type Consensus struct {
 
 // ConsensusOrder is every consensus outcome in display order: the rated tiers,
 // then the models whose benchmarks do not agree, then the insufficient models.
-var ConsensusOrder = []string{TierUltra, TierPlanning, TierExecution, TierFast, TierNoConsensus, TierInsufficient}
+func ConsensusOrder() []string {
+	return []string{TierUltra, TierPlanning, TierExecution, TierFast, TierNoConsensus, TierInsufficient}
+}
 
 // consensusRank orders the consensus outcomes; higher is more capable.
-var consensusRank = rankDescending(ConsensusOrder)
+func consensusRank() map[string]int {
+	return rankDescending(ConsensusOrder())
+}
 
 // rankDescending ranks each tier by its place in order: the first gets the highest rank and the last gets 0.
 func rankDescending(order []string) map[string]int {
@@ -154,7 +158,7 @@ func (d *Dataset) ConsensusOf(model *Model) Consensus {
 	}
 	best, bestCount := "", -1
 	for tier, count := range counts {
-		if count > bestCount || (count == bestCount && consensusRank[tier] > consensusRank[best]) {
+		if count > bestCount || (count == bestCount && consensusRank()[tier] > consensusRank()[best]) {
 			best, bestCount = tier, count
 		}
 	}
@@ -183,7 +187,7 @@ func ScoreModels(shown []Model, full *Dataset) []ScoredModel {
 // ConsensusRank ranks a consensus outcome from highest to lowest; unknown
 // outcomes rank -1.
 func ConsensusRank(tier string) int {
-	if rank, ok := consensusRank[tier]; ok {
+	if rank, ok := consensusRank()[tier]; ok {
 		return rank
 	}
 	return -1
@@ -210,14 +214,14 @@ func SortConsensus(models []ScoredModel) {
 // ComputeTierGroups groups the shown models by consensus outcome in display
 // order, each group ordered by SortConsensus.
 func ComputeTierGroups(shown []Model, full *Dataset) TierGroups {
-	groups := make(TierGroups, len(ConsensusOrder))
-	for _, tier := range ConsensusOrder {
+	groups := make(TierGroups, len(ConsensusOrder()))
+	for _, tier := range ConsensusOrder() {
 		groups[tier] = []ScoredModel{}
 	}
 	for _, scored := range ScoreModels(shown, full) {
 		groups[scored.Tier] = append(groups[scored.Tier], scored)
 	}
-	for _, tier := range ConsensusOrder {
+	for _, tier := range ConsensusOrder() {
 		SortConsensus(groups[tier])
 	}
 	return groups

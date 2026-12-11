@@ -21,12 +21,14 @@ const (
 
 // entryUnitFiles stages, for the unit adapter, the top-level sections the landing and browse scenarios read: two
 // English sections and three Indonesian ones, the counts the real corpus holds.
-var entryUnitFiles = map[string]string{
-	"en/learn/_index.md":        "---\ntitle: Learn\nweight: 1\n---\n\nSection of learning.\n",
-	"en/rants/_index.md":        "---\ntitle: Rants\nweight: 2\n---\n\nSection of opinions.\n",
-	"id/belajar/_index.md":      "---\ntitle: Belajar\nweight: 1\n---\n\nBagian belajar.\n",
-	"id/celoteh/_index.md":      "---\ntitle: Celoteh\nweight: 2\n---\n\nBagian celoteh.\n",
-	"id/konten-video/_index.md": "---\ntitle: Konten Video\nweight: 3\n---\n\nBagian video.\n",
+func entryUnitFiles() map[string]string {
+	return map[string]string{
+		"en/learn/_index.md":        "---\ntitle: Learn\nweight: 1\n---\n\nSection of learning.\n",
+		"en/rants/_index.md":        "---\ntitle: Rants\nweight: 2\n---\n\nSection of opinions.\n",
+		"id/belajar/_index.md":      "---\ntitle: Belajar\nweight: 1\n---\n\nBagian belajar.\n",
+		"id/celoteh/_index.md":      "---\ntitle: Celoteh\nweight: 2\n---\n\nBagian celoteh.\n",
+		"id/konten-video/_index.md": "---\ntitle: Konten Video\nweight: 3\n---\n\nBagian video.\n",
+	}
 }
 
 // entryReply is the reply one index page gave in the current scenario.
@@ -60,19 +62,23 @@ type entryTool struct {
 }
 
 // entryTools is the tools index copy, taken from the previous site's translations (features/i18n/core/translations.ts).
-var entryTools = map[string][]entryTool{
-	"en": {
-		{slug: "cost-of-living-calculator", link: "Cost of Living Calculator", desc: "Compare monthly living costs, savings, and the minimum role needed across cities."},
-		{slug: "ai-benchmark", link: "AI Model Benchmark", desc: "Compare coding models by independently measured capability tier and API price, and find substitutes in Command Code or OpenCode Go."},
-	},
-	"id": {
-		{slug: "cost-of-living-calculator", link: "Kalkulator Biaya Hidup", desc: "Bandingkan biaya hidup bulanan, tabungan, dan jabatan minimum yang dibutuhkan di berbagai kota."},
-		{slug: "ai-benchmark", link: "Tolok Ukur Model AI", desc: "Bandingkan model koding berdasarkan tingkat kemampuan yang diukur independen dan harga API, serta cari pengganti di Command Code atau OpenCode Go."},
-	},
+func entryTools() map[string][]entryTool {
+	return map[string][]entryTool{
+		"en": {
+			{slug: "cost-of-living-calculator", link: "Cost of Living Calculator", desc: "Compare monthly living costs, savings, and the minimum role needed across cities."},
+			{slug: "ai-benchmark", link: "AI Model Benchmark", desc: "Compare coding models by independently measured capability tier and API price, and find substitutes in Command Code or OpenCode Go."},
+		},
+		"id": {
+			{slug: "cost-of-living-calculator", link: "Kalkulator Biaya Hidup", desc: "Bandingkan biaya hidup bulanan, tabungan, dan jabatan minimum yang dibutuhkan di berbagai kota."},
+			{slug: "ai-benchmark", link: "Tolok Ukur Model AI", desc: "Bandingkan model koding berdasarkan tingkat kemampuan yang diukur independen dan harga API, serta cari pengganti di Command Code atau OpenCode Go."},
+		},
+	}
 }
 
 // entryLocales lists the two served locales in the order the scenarios name them.
-var entryLocales = []string{"en", "id"}
+func entryLocales() []string {
+	return []string{"en", "id"}
+}
 
 // entryStage places the unit corpus of the entry-page scenarios in the fake repository. Only the unit adapter stages
 // files; the other adapters read the real corpus.
@@ -81,7 +87,7 @@ func (w *World) entryStage() {
 		return
 	}
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range entryUnitFiles {
+	for rel, body := range entryUnitFiles() {
 		w.unitTree[path.Join(repo, entryContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }
@@ -264,7 +270,7 @@ func (w *World) StepEntryGivenTwoAndThreeSections() error {
 		return err
 	}
 	counts := map[string]int{"en": 2, "id": 3}
-	for _, locale := range entryLocales {
+	for _, locale := range entryLocales() {
 		sections, err := w.entrySections(locale)
 		if err != nil {
 			return err
@@ -279,7 +285,7 @@ func (w *World) StepEntryGivenTwoAndThreeSections() error {
 // entryRequestEach requests one target per locale and keeps each reply for the Then step.
 func (w *World) entryRequestEach(target func(locale string) string) error {
 	w.entry = entryState{replies: map[string]entryReply{}}
-	for _, locale := range entryLocales {
+	for _, locale := range entryLocales() {
 		if err := w.get(target(locale)); err != nil {
 			return err
 		}
@@ -296,7 +302,7 @@ func (w *World) StepEntryWhenBrowseRequested() error {
 // StepEntryThenBrowseListsSections checks that each browse page lists exactly its locale's top-level sections, in tree
 // order, with links in that locale.
 func (w *World) StepEntryThenBrowseListsSections() error {
-	for _, locale := range entryLocales {
+	for _, locale := range entryLocales() {
 		reply := w.entry.replies[locale]
 		if reply.status != 200 {
 			return fail("%s browse status = %d, want 200", locale, reply.status)
@@ -332,19 +338,19 @@ func (w *World) StepEntryWhenToolsRequested() error {
 // StepEntryThenBothToolsAppear checks that each tools index names both tools with the locale's link text and
 // description, and none of the other locale's text.
 func (w *World) StepEntryThenBothToolsAppear() error {
-	for _, locale := range entryLocales {
+	for _, locale := range entryLocales() {
 		reply := w.entry.replies[locale]
 		if reply.status != 200 {
 			return fail("%s tools status = %d, want 200", locale, reply.status)
 		}
-		for _, tool := range entryTools[locale] {
+		for _, tool := range entryTools()[locale] {
 			for _, text := range []string{tool.link, tool.desc, fmt.Sprintf("href=%q", "/"+locale+"/tools/"+tool.slug)} {
 				if !strings.Contains(reply.body, text) {
 					return fail("%s tools misses %q", locale, text)
 				}
 			}
 		}
-		for _, tool := range entryTools[entryOtherLocale(locale)] {
+		for _, tool := range entryTools()[entryOtherLocale(locale)] {
 			if strings.Contains(reply.body, tool.link) {
 				return fail("%s tools shows the other locale's link text %q", locale, tool.link)
 			}
@@ -356,7 +362,7 @@ func (w *World) StepEntryThenBothToolsAppear() error {
 // StepEntryThenEachToolLinkOpens follows each tool link of each tools index and checks that it answers 200.
 func (w *World) StepEntryThenEachToolLinkOpens() error {
 	links := regexp.MustCompile(`href="(/(?:en|id)/tools/[^"]+)"`)
-	for _, locale := range entryLocales {
+	for _, locale := range entryLocales() {
 		seen := map[string]bool{}
 		var targets []string
 		for _, match := range links.FindAllStringSubmatch(w.entry.replies[locale].body, -1) {
@@ -365,8 +371,8 @@ func (w *World) StepEntryThenEachToolLinkOpens() error {
 				targets = append(targets, match[1])
 			}
 		}
-		if len(targets) != len(entryTools[locale]) {
-			return fail("%s tools index links %d tool pages, want %d", locale, len(targets), len(entryTools[locale]))
+		if len(targets) != len(entryTools()[locale]) {
+			return fail("%s tools index links %d tool pages, want %d", locale, len(targets), len(entryTools()[locale]))
 		}
 		for _, target := range targets {
 			if err := w.get(target); err != nil {

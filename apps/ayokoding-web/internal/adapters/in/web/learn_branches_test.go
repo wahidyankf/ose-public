@@ -12,7 +12,7 @@ import (
 // course that has no hours, a career arc with no content title, a flat skills path, a path goal that is not a course,
 // an uncategorised course, and an Indonesian copy of the course content.
 func learnBranchDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn", Title: "Learn", Description: "Learn by example.", IsSection: true, Weight: 1},
 		{Locale: "id", Path: "learn", Title: "Belajar", Description: "Belajar dengan contoh.", IsSection: true, Weight: 1},

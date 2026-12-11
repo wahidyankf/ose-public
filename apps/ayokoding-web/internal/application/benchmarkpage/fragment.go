@@ -158,15 +158,19 @@ type FinderView struct {
 }
 
 // tierKeys maps each rated tier to its label and use copy keys.
-var tierKeys = map[string][2]string{
-	benchmark.TierUltra:     {keyAiBenchTierUltra, keyAiBenchTierUltraUse},
-	benchmark.TierPlanning:  {keyAiBenchTierPlanning, keyAiBenchTierPlanningUse},
-	benchmark.TierExecution: {keyAiBenchTierExecution, keyAiBenchTierExecutionUse},
-	benchmark.TierFast:      {keyAiBenchTierFast, keyAiBenchTierFastUse},
+func tierKeys() map[string][2]string {
+	return map[string][2]string{
+		benchmark.TierUltra:     {keyAiBenchTierUltra, keyAiBenchTierUltraUse},
+		benchmark.TierPlanning:  {keyAiBenchTierPlanning, keyAiBenchTierPlanningUse},
+		benchmark.TierExecution: {keyAiBenchTierExecution, keyAiBenchTierExecutionUse},
+		benchmark.TierFast:      {keyAiBenchTierFast, keyAiBenchTierFastUse},
+	}
 }
 
 // ratedTiers is the tier-map order, highest first.
-var ratedTiers = []string{benchmark.TierUltra, benchmark.TierPlanning, benchmark.TierExecution, benchmark.TierFast}
+func ratedTiers() []string {
+	return []string{benchmark.TierUltra, benchmark.TierPlanning, benchmark.TierExecution, benchmark.TierFast}
+}
 
 // samePriceBand is the band around a price ratio of 1 that reads as about the same price.
 const samePriceBand = 0.05
@@ -182,7 +186,7 @@ func tierLabel(locale, tier string) string {
 	if tier == benchmark.TierNoConsensus {
 		return Copy(locale, keyAiBenchTierNoConsensus)
 	}
-	return Copy(locale, tierKeys[tier][0])
+	return Copy(locale, tierKeys()[tier][0])
 }
 
 // BuildFragment scores the filtered roster and renders every section of the
@@ -202,7 +206,7 @@ func BuildFragment(dataset *benchmark.Dataset, state benchmark.URLState, locale 
 		BasisOptions:      basisOptions(dataset, locale),
 		T:                 copyFor(locale),
 	}
-	for _, tier := range benchmark.ConsensusOrder {
+	for _, tier := range benchmark.ConsensusOrder() {
 		for _, scored := range groups[tier] {
 			fragment.Rows = append(fragment.Rows, FragmentRow{
 				ID:        scored.Model.ID,
@@ -241,8 +245,9 @@ func BuildFragment(dataset *benchmark.Dataset, state benchmark.URLState, locale 
 
 // copyFor returns every page copy key of a locale, filled with no arguments.
 func copyFor(locale string) map[string]string {
-	out := make(map[string]string, len(copyKeys))
-	for _, key := range copyKeys {
+	keys := copyKeys()
+	out := make(map[string]string, len(keys))
+	for _, key := range keys {
 		out[key] = Copy(locale, key)
 	}
 	return out
@@ -253,15 +258,15 @@ func copyFor(locale string) map[string]string {
 // text is the agreeing count, as the old page shows.
 func buildTierSections(dataset *benchmark.Dataset, groups benchmark.TierGroups, state benchmark.URLState, locale string) []TierSection {
 	var sections []TierSection
-	for _, tier := range ratedTiers {
+	for _, tier := range ratedTiers() {
 		if state.Tier != "" && state.Tier != tier {
 			continue
 		}
-		label := Copy(locale, tierKeys[tier][0])
+		label := Copy(locale, tierKeys()[tier][0])
 		section := TierSection{
 			Tier:  tier,
 			Label: label,
-			Use:   Copy(locale, tierKeys[tier][1]),
+			Use:   Copy(locale, tierKeys()[tier][1]),
 			Rule:  Copy(locale, keyAiBenchTierConsensusRule, "tier", label),
 		}
 		for _, scored := range groups[tier] {
@@ -336,7 +341,7 @@ func scoreSummary(dataset *benchmark.Dataset, model *benchmark.Model, locale str
 // its benchmark cells and prices.
 func buildTable(dataset *benchmark.Dataset, groups benchmark.TierGroups, locale string) []ModelRowView {
 	var rows []ModelRowView
-	for _, tier := range benchmark.ConsensusOrder {
+	for _, tier := range benchmark.ConsensusOrder() {
 		for _, scored := range groups[tier] {
 			rows = append(rows, modelRow(dataset, &scored.Model, scored.Tier, locale))
 		}

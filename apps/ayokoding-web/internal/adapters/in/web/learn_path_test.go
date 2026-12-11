@@ -12,7 +12,7 @@ import (
 // pathLandingDeps is one careers path with a description, a core phase pair, and an optional extension phase, and the
 // courses they use, with their formats and estimates.
 func pathLandingDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},
 		{

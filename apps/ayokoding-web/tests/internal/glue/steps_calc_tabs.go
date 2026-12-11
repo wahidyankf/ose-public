@@ -14,11 +14,12 @@ import (
 const calcSharedInputsURL = "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural"
 
 var (
-	savingsTabLink    = regexp.MustCompile(`(?s)<a\s+href="([^"]+)"\s+class="calc-tab[^"]*"[^>]*>\s*Savings\s*</a`)
-	encodedStateAttr  = regexp.MustCompile(`data-encoded-state="([^"]*)"`)
-	cityParameter     = regexp.MustCompile(`(^|&)city=`)
-	savingsKeptInputs = "tab=savings&region=europe&country=de&adults=2&schoolkids=1&schooltype=private&area=rural"
+	savingsTabLink   = regexp.MustCompile(`(?s)<a\s+href="([^"]+)"\s+class="calc-tab[^"]*"[^>]*>\s*Savings\s*</a`)
+	encodedStateAttr = regexp.MustCompile(`data-encoded-state="([^"]*)"`)
+	cityParameter    = regexp.MustCompile(`(^|&)city=`)
 )
+
+const savingsKeptInputs = "tab=savings&region=europe&country=de&adults=2&schoolkids=1&schooltype=private&area=rural"
 
 // calcEncodedState returns the canonical encoded state the rendered calculator fragment carries.
 func (w *World) calcEncodedState() (string, error) {

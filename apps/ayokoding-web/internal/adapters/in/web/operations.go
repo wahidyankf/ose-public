@@ -16,13 +16,15 @@ const (
 // X-XSS-Protection, which the cutover first dropped. The be-e2e header case and
 // the godog header scenario assert these exact values, so a capture change
 // fails the suite first.
-var securityHeaders = [][2]string{
-	{"Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com;"},
-	{"Referrer-Policy", "strict-origin-when-cross-origin"},
-	{"Strict-Transport-Security", "max-age=63072000"},
-	{"X-Content-Type-Options", "nosniff"},
-	{"X-Frame-Options", "SAMEORIGIN"},
-	{"X-XSS-Protection", "1; mode=block"},
+func securityHeaders() [][2]string {
+	return [][2]string{
+		{"Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com;"},
+		{"Referrer-Policy", "strict-origin-when-cross-origin"},
+		{"Strict-Transport-Security", "max-age=63072000"},
+		{"X-Content-Type-Options", "nosniff"},
+		{"X-Frame-Options", "SAMEORIGIN"},
+		{"X-XSS-Protection", "1; mode=block"},
+	}
 }
 
 // securityHeadersMiddleware sets the six DR-48 security headers before the wrapped
@@ -30,7 +32,7 @@ var securityHeaders = [][2]string{
 // operational endpoints all carry them.
 func securityHeadersMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
-		for _, header := range securityHeaders {
+		for _, header := range securityHeaders() {
 			writer.Header().Set(header[0], header[1])
 		}
 		next.ServeHTTP(writer, request)

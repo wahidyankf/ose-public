@@ -9,7 +9,9 @@ package benchmark
 import "sort"
 
 // RatedBenchmarkTiers are the per-benchmark rated tiers in display order.
-var RatedBenchmarkTiers = []string{TierUltra, TierPlanning, TierExecution, TierFast}
+func RatedBenchmarkTiers() []string {
+	return []string{TierUltra, TierPlanning, TierExecution, TierFast}
+}
 
 // Row is one model on the chosen benchmark: its raw score and its
 // per-benchmark tier.
@@ -38,8 +40,8 @@ func (d *Dataset) IsKnownBenchmark(value string) bool {
 // ComputeBenchmarkGroups groups the shown models by their tier on one
 // benchmark. Each group is ordered by descending raw score, then ascending id.
 func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) Groups {
-	groups := make(map[string][]Row, len(RatedBenchmarkTiers))
-	for _, tier := range RatedBenchmarkTiers {
+	groups := make(map[string][]Row, len(RatedBenchmarkTiers()))
+	for _, tier := range RatedBenchmarkTiers() {
 		groups[tier] = []Row{}
 	}
 	unranked := []Model{}
@@ -53,7 +55,7 @@ func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) Grou
 		}
 		groups[tier] = append(groups[tier], Row{Model: *model, Score: figure.Value, Tier: tier})
 	}
-	for _, tier := range RatedBenchmarkTiers {
+	for _, tier := range RatedBenchmarkTiers() {
 		sort.SliceStable(groups[tier], func(a, b int) bool {
 			return rowBefore(groups[tier][a], groups[tier][b])
 		})

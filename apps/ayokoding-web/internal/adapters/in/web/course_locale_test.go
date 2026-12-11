@@ -13,7 +13,7 @@ import (
 // English pages only; "go-basics" has Indonesian pages and keeps its landing.
 func TestCourseWithNoPageInTheLocaleAnswersTheLocalizedNotFound(t *testing.T) {
 	t.Parallel()
-	handler := web.NewServer(web.Config{Port: web.DefaultPort}, web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)).Handler()
+	handler := web.NewServer(web.Config{Port: web.DefaultPort}, web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())).Handler()
 
 	missing := request(t, handler, "/id/learn/courses/web")
 	if missing.Code != http.StatusNotFound {
@@ -39,7 +39,7 @@ func TestCourseWithNoPageInTheLocaleAnswersTheLocalizedNotFound(t *testing.T) {
 // the course has a published page there, and still lists the locale's Learn home, catalog, and paths.
 func TestSitemapListsOnlyCourseLandingsWithAPageInTheLocale(t *testing.T) {
 	t.Parallel()
-	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort, SiteURL: "https://example.test"}, web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)).Handler(), "/sitemap.xml")
+	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort, SiteURL: "https://example.test"}, web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())).Handler(), "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("sitemap status = %d, want 200", recorder.Code)
 	}

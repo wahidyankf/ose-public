@@ -72,7 +72,7 @@ func BuildPage(dataset calculator.Dataset, matrix calculator.RoleMatrix, query u
 			Active: tab.value == active,
 		})
 	}
-	for _, key := range disclaimerKeys {
+	for _, key := range disclaimerKeys() {
 		page.Disclaimers = append(page.Disclaimers, calcCopy(locale, key))
 	}
 	return page
@@ -90,9 +90,11 @@ func tabHref(state calculator.State, tab, locale string) string {
 }
 
 // indonesianMonths are the Indonesian month names, January first.
-var indonesianMonths = []string{
-	"Januari", "Februari", "Maret", "April", "Mei", "Juni",
-	"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+func indonesianMonths() []string {
+	return []string{
+		"Januari", "Februari", "Maret", "April", "Mei", "Juni",
+		"Juli", "Agustus", "September", "Oktober", "November", "Desember",
+	}
 }
 
 // FormatSnapshot renders the snapshot date as a long date in the locale, pinned
@@ -103,7 +105,7 @@ func FormatSnapshot(iso, locale string) string {
 		return iso
 	}
 	if locale == "id" {
-		return strconv.Itoa(parsed.Day()) + " " + indonesianMonths[parsed.Month()-1] + " " + strconv.Itoa(parsed.Year())
+		return strconv.Itoa(parsed.Day()) + " " + indonesianMonths()[parsed.Month()-1] + " " + strconv.Itoa(parsed.Year())
 	}
 	return parsed.Format("January 2, 2006")
 }

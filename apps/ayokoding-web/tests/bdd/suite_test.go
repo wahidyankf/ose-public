@@ -93,7 +93,7 @@ func TestContract(t *testing.T) {
 		},
 		Options: &godog.Options{
 			Format: "pretty",
-			Paths:  glue.Corpus,
+			Paths:  glue.Corpus(),
 			Strict: true,
 		},
 	}

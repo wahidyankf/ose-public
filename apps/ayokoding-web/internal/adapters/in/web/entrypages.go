@@ -16,28 +16,32 @@ const landingPathCardCap = 4
 
 // careersArcHue and skillsSubjectHue are the earlier TypeScript site's accent mapping (path-hue.ts, DD-50). Each careers arc and each
 // skills subject carries one of the six hues; the hue is decorative and sits beside the path's name.
-var careersArcHue = map[string]string{
-	"interview-ready":       "honey",
-	"immediately-effective": "teal",
-	"fundamentally-strong":  "sage",
+func careersArcHue() map[string]string {
+	return map[string]string{
+		"interview-ready":       "honey",
+		"immediately-effective": "teal",
+		"fundamentally-strong":  "sage",
+	}
 }
 
-var skillsSubjectHue = map[string]string{
-	"conventional-accounting": "terracotta",
-	"conventional-erp":        "terracotta",
-	"sharia-accounting":       "plum",
-	"sharia-erp":              "plum",
+func skillsSubjectHue() map[string]string {
+	return map[string]string{
+		"conventional-accounting": "terracotta",
+		"conventional-erp":        "terracotta",
+		"sharia-accounting":       "plum",
+		"sharia-erp":              "plum",
+	}
 }
 
 // pathHue resolves a path's accent hue from its id and arc. A path outside both mappings has no hue, and its card shows
 // no bar.
 func pathHue(pathID, arc string) string {
 	if strings.HasPrefix(pathID, "careers/") {
-		return careersArcHue[arc]
+		return careersArcHue()[arc]
 	}
 	if after, ok := strings.CutPrefix(pathID, "skills/"); ok {
 		subject, _, _ := strings.Cut(after, "/")
-		return skillsSubjectHue[subject]
+		return skillsSubjectHue()[subject]
 	}
 	return ""
 }
@@ -67,51 +71,53 @@ type entryCopy struct {
 }
 
 // entryCopies holds the copy of each served locale.
-var entryCopies = map[string]entryCopy{
-	"en": {
-		HeroHeading:    "Learn to build software, the clear way.",
-		HeroIntro:      "AyoKoding is an open, bilingual learning hub for software engineering — practical guides, worked examples, and free tools that grow with you.",
-		PathsHeading:   "Choose your path",
-		ExploreHeading: "Explore",
-		BlurbFallback:  "Explore this section.",
-		BrowseTitle:    labelBrowseEN,
-		BrowseIntro:    "Browse every AyoKoding section in one place.",
-		ToolsTitle:     labelToolsEN,
-		CalcLink:       "Cost of Living Calculator",
-		CalcDesc:       "Compare monthly living costs, savings, and the minimum role needed across cities.",
-		BenchLink:      "AI Model Benchmark",
-		BenchDesc:      "Compare coding models by independently measured capability tier and API price, and find substitutes in Command Code or OpenCode Go.",
-		TeaserKicker:   labelToolsEN,
-		TeaserTitle:    "Cost of Living Calculator",
-		TeaserDesc:     "Compare monthly living costs, savings, and the minimum role you need across cities.",
-		TeaserCTA:      "Open the calculator",
-		PathsStart:     "Start",
-		PathsCompare:   "Compare all paths",
-		PathsSkills:    "Explore skills paths",
-		PathsBrowse:    "Browse the full course library",
-	},
-	"id": {
-		HeroHeading:    "Belajar membangun perangkat lunak, dengan cara yang jelas.",
-		HeroIntro:      "AyoKoding adalah pusat belajar terbuka dwibahasa untuk rekayasa perangkat lunak — panduan praktis, contoh nyata, dan alat gratis yang tumbuh bersama Anda.",
-		PathsHeading:   "Pilih jalur Anda",
-		ExploreHeading: labelBrowseID,
-		BlurbFallback:  "Jelajahi bagian ini.",
-		BrowseTitle:    labelBrowseID,
-		BrowseIntro:    "Jelajahi seluruh bagian AyoKoding dalam satu tempat.",
-		ToolsTitle:     labelToolsID,
-		CalcLink:       "Kalkulator Biaya Hidup",
-		CalcDesc:       "Bandingkan biaya hidup bulanan, tabungan, dan jabatan minimum yang dibutuhkan di berbagai kota.",
-		BenchLink:      "Tolok Ukur Model AI",
-		BenchDesc:      "Bandingkan model koding berdasarkan tingkat kemampuan yang diukur independen dan harga API, serta cari pengganti di Command Code atau OpenCode Go.",
-		TeaserKicker:   labelToolsID,
-		TeaserTitle:    "Kalkulator Biaya Hidup",
-		TeaserDesc:     "Bandingkan biaya hidup bulanan, tabungan, dan peran minimum yang Anda butuhkan di berbagai kota.",
-		TeaserCTA:      "Buka kalkulator",
-		PathsStart:     "Mulai",
-		PathsCompare:   "Bandingkan semua jalur",
-		PathsSkills:    "Jelajahi jalur keterampilan",
-		PathsBrowse:    "Jelajahi seluruh pustaka kursus",
-	},
+func entryCopies() map[string]entryCopy {
+	return map[string]entryCopy{
+		"en": {
+			HeroHeading:    "Learn to build software, the clear way.",
+			HeroIntro:      "AyoKoding is an open, bilingual learning hub for software engineering — practical guides, worked examples, and free tools that grow with you.",
+			PathsHeading:   "Choose your path",
+			ExploreHeading: "Explore",
+			BlurbFallback:  "Explore this section.",
+			BrowseTitle:    labelBrowseEN,
+			BrowseIntro:    "Browse every AyoKoding section in one place.",
+			ToolsTitle:     labelToolsEN,
+			CalcLink:       "Cost of Living Calculator",
+			CalcDesc:       "Compare monthly living costs, savings, and the minimum role needed across cities.",
+			BenchLink:      "AI Model Benchmark",
+			BenchDesc:      "Compare coding models by independently measured capability tier and API price, and find substitutes in Command Code or OpenCode Go.",
+			TeaserKicker:   labelToolsEN,
+			TeaserTitle:    "Cost of Living Calculator",
+			TeaserDesc:     "Compare monthly living costs, savings, and the minimum role you need across cities.",
+			TeaserCTA:      "Open the calculator",
+			PathsStart:     "Start",
+			PathsCompare:   "Compare all paths",
+			PathsSkills:    "Explore skills paths",
+			PathsBrowse:    "Browse the full course library",
+		},
+		"id": {
+			HeroHeading:    "Belajar membangun perangkat lunak, dengan cara yang jelas.",
+			HeroIntro:      "AyoKoding adalah pusat belajar terbuka dwibahasa untuk rekayasa perangkat lunak — panduan praktis, contoh nyata, dan alat gratis yang tumbuh bersama Anda.",
+			PathsHeading:   "Pilih jalur Anda",
+			ExploreHeading: labelBrowseID,
+			BlurbFallback:  "Jelajahi bagian ini.",
+			BrowseTitle:    labelBrowseID,
+			BrowseIntro:    "Jelajahi seluruh bagian AyoKoding dalam satu tempat.",
+			ToolsTitle:     labelToolsID,
+			CalcLink:       "Kalkulator Biaya Hidup",
+			CalcDesc:       "Bandingkan biaya hidup bulanan, tabungan, dan jabatan minimum yang dibutuhkan di berbagai kota.",
+			BenchLink:      "Tolok Ukur Model AI",
+			BenchDesc:      "Bandingkan model koding berdasarkan tingkat kemampuan yang diukur independen dan harga API, serta cari pengganti di Command Code atau OpenCode Go.",
+			TeaserKicker:   labelToolsID,
+			TeaserTitle:    "Kalkulator Biaya Hidup",
+			TeaserDesc:     "Bandingkan biaya hidup bulanan, tabungan, dan peran minimum yang Anda butuhkan di berbagai kota.",
+			TeaserCTA:      "Buka kalkulator",
+			PathsStart:     "Mulai",
+			PathsCompare:   "Bandingkan semua jalur",
+			PathsSkills:    "Jelajahi jalur keterampilan",
+			PathsBrowse:    "Jelajahi seluruh pustaka kursus",
+		},
+	}
 }
 
 // entryCard is one link card: where it leads, its title, and an optional description. A landing path card also has a
@@ -138,15 +144,17 @@ const (
 )
 
 // landingOverrides is keyed by locale, then by the section's canonical slug.
-var landingOverrides = map[string]map[string]landingOverride{
-	"en": {
-		"learn": {order: landingOrderLearn, blurb: "Languages, architecture, system design — by example."},
-		"rants": {order: landingOrderRants, blurb: "Opinionated takes — a first-class section."},
-	},
-	"id": {
-		"belajar": {order: landingOrderLearn, blurb: "Bahasa, arsitektur, dan desain sistem — lewat contoh."},
-		"celoteh": {order: landingOrderRants, blurb: "Opini lugas — bagian kelas satu."},
-	},
+func landingOverrides() map[string]map[string]landingOverride {
+	return map[string]map[string]landingOverride{
+		"en": {
+			"learn": {order: landingOrderLearn, blurb: "Languages, architecture, system design — by example."},
+			"rants": {order: landingOrderRants, blurb: "Opinionated takes — a first-class section."},
+		},
+		"id": {
+			"belajar": {order: landingOrderLearn, blurb: "Bahasa, arsitektur, dan desain sistem — lewat contoh."},
+			"celoteh": {order: landingOrderRants, blurb: "Opini lugas — bagian kelas satu."},
+		},
+	}
 }
 
 // sectionEntry is one top-level section card of the landing or the browse page.
@@ -177,7 +185,7 @@ func (s *Server) topLevelSections(locale string) []content.Node {
 // landingSections lists the top-level sections of the landing: curated sections first in their order, then the rest in
 // tree order, each with its curated blurb or the locale's fallback.
 func (s *Server) landingSections(locale string) []sectionEntry {
-	overrides := landingOverrides[locale]
+	overrides := landingOverrides()[locale]
 	orderOf := func(slug string) int {
 		if override, ok := overrides[slug]; ok {
 			return override.order
@@ -190,7 +198,7 @@ func (s *Server) landingSections(locale string) []sectionEntry {
 	})
 	entries := make([]sectionEntry, 0, len(sections))
 	for _, node := range sections {
-		blurb := entryCopies[locale].BlurbFallback
+		blurb := entryCopies()[locale].BlurbFallback
 		if override, ok := overrides[node.Path]; ok {
 			blurb = override.blurb
 		}
@@ -209,7 +217,7 @@ func (s *Server) browseSections(locale string) []sectionEntry {
 	for _, node := range sections {
 		entries = append(entries, sectionEntry{
 			Slug: node.Path,
-			Card: entryCard{Href: "/" + locale + "/" + node.Path, Title: node.Title, Description: entryCopies[locale].BlurbFallback},
+			Card: entryCard{Href: "/" + locale + "/" + node.Path, Title: node.Title, Description: entryCopies()[locale].BlurbFallback},
 		})
 	}
 	return entries
@@ -233,7 +241,7 @@ func (s *Server) landingPaths(locale string) []sectionEntry {
 				Title:       learningPath.Title,
 				Description: s.arcTitle(locale, learningPath.Arc),
 				Meta:        "~" + strconv.Itoa(pathCourseCount(learningPath)) + " courses",
-				Action:      entryCopies[locale].PathsStart,
+				Action:      entryCopies()[locale].PathsStart,
 			},
 		})
 	}
@@ -269,7 +277,7 @@ func (s *Server) handleHome(writer http.ResponseWriter, request *http.Request) {
 	if s.unavailable(writer) {
 		return
 	}
-	text := entryCopies[locale]
+	text := entryCopies()[locale]
 	s.render(writer, request, "home", map[string]any{
 		"Shell":    s.baseShell(locale, "AyoKoding", text.HeroIntro, "/"+locale),
 		"Copy":     text,
@@ -288,7 +296,7 @@ func (s *Server) handleBrowse(writer http.ResponseWriter, request *http.Request)
 	if s.unavailable(writer) {
 		return
 	}
-	text := entryCopies[locale]
+	text := entryCopies()[locale]
 	page := s.baseShell(locale, text.BrowseTitle, text.BrowseIntro, "/"+locale+"/browse")
 	s.render(writer, request, "browse", map[string]any{
 		"Shell":    page,
@@ -306,7 +314,7 @@ func (s *Server) handleTools(writer http.ResponseWriter, request *http.Request) 
 		s.notFound(writer, request, "en")
 		return
 	}
-	text := entryCopies[locale]
+	text := entryCopies()[locale]
 	tools := []toolEntry{
 		{ID: "cost-of-living-calculator", Card: entryCard{Href: "/" + locale + "/tools/cost-of-living-calculator", Title: text.CalcLink, Description: text.CalcDesc}},
 		{ID: "ai-benchmark", Card: entryCard{Href: "/" + locale + "/tools/ai-benchmark", Title: text.BenchLink, Description: text.BenchDesc}},

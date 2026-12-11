@@ -202,11 +202,13 @@ func (w *World) StepCompletedMarkSitsApartFromLinkText() error {
 
 // subfolderLessonDoubleFiles is the unit adapter's in-memory course with one lesson kept in a sub-folder of its track, as
 // the real corpus keeps learning/capstone/overview.
-var subfolderLessonDoubleFiles = map[string]string{
-	"en/learn/courses/sub-folder-course/_index.md":                     "---\ntitle: Sub Folder Course\ndescription: One nested lesson\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
-	"en/learn/courses/sub-folder-course/learning/_index.md":            "---\ntitle: Learning\n---\n\nTrack index.\n",
-	"en/learn/courses/sub-folder-course/learning/capstone/_index.md":   "---\ntitle: Capstone\n---\n\nFolder index.\n",
-	"en/learn/courses/sub-folder-course/learning/capstone/overview.md": "---\ntitle: Capstone Overview\nweight: 1\n---\n\nBody of the capstone overview.\n",
+func subfolderLessonDoubleFiles() map[string]string {
+	return map[string]string{
+		"en/learn/courses/sub-folder-course/_index.md":                     "---\ntitle: Sub Folder Course\ndescription: One nested lesson\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
+		"en/learn/courses/sub-folder-course/learning/_index.md":            "---\ntitle: Learning\n---\n\nTrack index.\n",
+		"en/learn/courses/sub-folder-course/learning/capstone/_index.md":   "---\ntitle: Capstone\n---\n\nFolder index.\n",
+		"en/learn/courses/sub-folder-course/learning/capstone/overview.md": "---\ntitle: Capstone Overview\nweight: 1\n---\n\nBody of the capstone overview.\n",
+	}
 }
 
 // StepRealCorpusHasSubfolderLesson starts the default corpus and finds a published lesson kept in a sub-folder of its track.
@@ -217,7 +219,7 @@ func (w *World) StepRealCorpusHasSubfolderLesson() error {
 	}
 	if w.adapter == "unit" {
 		repo := strings.TrimPrefix(unitRepoRoot, "/")
-		for rel, body := range subfolderLessonDoubleFiles {
+		for rel, body := range subfolderLessonDoubleFiles() {
 			w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 		}
 	}

@@ -22,12 +22,14 @@ import (
 
 // realLessonDoubleFiles is the unit adapter's in-memory course for the lesson scenario. Only its middle lesson has a
 // body heading and a fenced code block, so the rule must choose it over its neighbours.
-var realLessonDoubleFiles = map[string]string{
-	"en/learn/courses/double-course/_index.md":               "---\ntitle: Double Course\ndescription: Two steps\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
-	"en/learn/courses/double-course/learning/_index.md":      "---\ntitle: Learning\n---\n\nTrack index.\n",
-	"en/learn/courses/double-course/learning/first-step.md":  "---\ntitle: First Step\nweight: 1\n---\n\nBody of the first step.\n",
-	"en/learn/courses/double-course/learning/second-step.md": "---\ntitle: Second Step\nweight: 2\n---\n\n## Setup\n\nInstall the tools.\n\n```go\nfmt.Println(\"hello\")\n```\n\n## Run\n\nthe program.\n",
-	"en/learn/courses/double-course/learning/third-step.md":  "---\ntitle: Third Step\nweight: 3\n---\n\nBody of the third step.\n",
+func realLessonDoubleFiles() map[string]string {
+	return map[string]string{
+		"en/learn/courses/double-course/_index.md":               "---\ntitle: Double Course\ndescription: Two steps\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
+		"en/learn/courses/double-course/learning/_index.md":      "---\ntitle: Learning\n---\n\nTrack index.\n",
+		"en/learn/courses/double-course/learning/first-step.md":  "---\ntitle: First Step\nweight: 1\n---\n\nBody of the first step.\n",
+		"en/learn/courses/double-course/learning/second-step.md": "---\ntitle: Second Step\nweight: 2\n---\n\n## Setup\n\nInstall the tools.\n\n```go\nfmt.Println(\"hello\")\n```\n\n## Run\n\nthe program.\n",
+		"en/learn/courses/double-course/learning/third-step.md":  "---\ntitle: Third Step\nweight: 3\n---\n\nBody of the third step.\n",
+	}
 }
 
 var (
@@ -76,7 +78,7 @@ type realCorpusState struct {
 // stageRealLessonDouble places the unit adapter's in-memory course under its fake repository.
 func (w *World) stageRealLessonDouble() {
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range realLessonDoubleFiles {
+	for rel, body := range realLessonDoubleFiles() {
 		w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }
@@ -370,9 +372,11 @@ func (w *World) StepThatLessonRemainsMarkedComplete() error {
 }
 
 // draftPathDoubleFiles is the unit adapter's in-memory pair of draft path index pages, the two the real corpus holds.
-var draftPathDoubleFiles = map[string]string{
-	"en/learn/paths/skills/e2e-fixture-alpha/_index.md": "---\ntitle: E2E Fixture Alpha\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
-	"en/learn/paths/skills/e2e-fixture-beta/_index.md":  "---\ntitle: E2E Fixture Beta\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+func draftPathDoubleFiles() map[string]string {
+	return map[string]string{
+		"en/learn/paths/skills/e2e-fixture-alpha/_index.md": "---\ntitle: E2E Fixture Alpha\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+		"en/learn/paths/skills/e2e-fixture-beta/_index.md":  "---\ntitle: E2E Fixture Beta\ndescription: Draft fixture path\ndraft: true\n---\n\nDraft index.\n",
+	}
 }
 
 // draftFrontmatter matches the draft flag set on a source's own line.
@@ -411,7 +415,7 @@ func realDraftPathRoutes(fsys fs.FS) ([]string, error) {
 // stageRealDraftDouble places the unit adapter's draft path index pages under its fake repository.
 func (w *World) stageRealDraftDouble() {
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
-	for rel, body := range draftPathDoubleFiles {
+	for rel, body := range draftPathDoubleFiles() {
 		w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }

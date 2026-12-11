@@ -57,14 +57,14 @@ func buildBenchmarkSections(dataset *benchmark.Dataset, groups benchmark.Groups,
 		}
 	}
 	var sections []TierSection
-	for _, tier := range benchmark.RatedBenchmarkTiers {
+	for _, tier := range benchmark.RatedBenchmarkTiers() {
 		if state.Tier != "" && state.Tier != tier {
 			continue
 		}
 		section := TierSection{
 			Tier:  tier,
-			Label: Copy(locale, tierKeys[tier][0]),
-			Use:   Copy(locale, tierKeys[tier][1]),
+			Label: Copy(locale, tierKeys()[tier][0]),
+			Use:   Copy(locale, tierKeys()[tier][1]),
 		}
 		if tier == benchmark.TierFast {
 			section.Floor = Copy(locale, keyAiBenchTierBenchmarkFastFloor, "benchmark", name)

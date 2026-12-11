@@ -8,30 +8,34 @@ import "github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calc
 // names stay as the codec expects them.
 
 // formCopyKeys are the filter copy keys, copied into the fragment for the form labels.
-var formCopyKeys = []string{
-	keyLabelRegion, keyLabelCountry, keyLabelCity, keyOptAllRegions, keyOptAllCountries, keyOptAllCities,
-	keyRegionAsean, keyRegionJapan, keyRegionEurope, keyRegionNordics, keyRegionAmericas, keyRegionMena,
-	keyRegionAsia, keyRegionOceania, keyRegionAfrica, keyLabelAdults, keyLabelPreschoolKids, keyLabelSchoolKids,
-	keyLabelSchoolType, keyOptPublic, keyOptPrivate, keyLabelArea, keyOptCenter, keyOptRural,
-	keyClearRegion, keyRegionAutoAdvisory, keyLabelBaselineSource, keyOptSavingsTarget, keyOptReferenceRole, keyOptMySalary,
-	keyHintSavingsTarget, keyHintReferenceRole, keyHintMySalary, keyLabelMonthlySavingsTarget, keyLabelTargetCurrency,
-	keyLabelRefCity, keyLabelRefRole, keyLabelMyGrossMonthly, keyLabelSalaryInputCurrency, keyLabelMySalaryCity, keyForeignerPublicSchoolNote,
-	keyLabelDisplayCurrency, keySortBySavings,
-	keySchoolTypeHint, keySchoolTypeDisabledTitle, keyGrossMonthlySalaryLabel, keySalaryCurrencyIndicator, keySalaryCurrencyExplanation,
+func formCopyKeys() []string {
+	return []string{
+		keyLabelRegion, keyLabelCountry, keyLabelCity, keyOptAllRegions, keyOptAllCountries, keyOptAllCities,
+		keyRegionAsean, keyRegionJapan, keyRegionEurope, keyRegionNordics, keyRegionAmericas, keyRegionMena,
+		keyRegionAsia, keyRegionOceania, keyRegionAfrica, keyLabelAdults, keyLabelPreschoolKids, keyLabelSchoolKids,
+		keyLabelSchoolType, keyOptPublic, keyOptPrivate, keyLabelArea, keyOptCenter, keyOptRural,
+		keyClearRegion, keyRegionAutoAdvisory, keyLabelBaselineSource, keyOptSavingsTarget, keyOptReferenceRole, keyOptMySalary,
+		keyHintSavingsTarget, keyHintReferenceRole, keyHintMySalary, keyLabelMonthlySavingsTarget, keyLabelTargetCurrency,
+		keyLabelRefCity, keyLabelRefRole, keyLabelMyGrossMonthly, keyLabelSalaryInputCurrency, keyLabelMySalaryCity, keyForeignerPublicSchoolNote,
+		keyLabelDisplayCurrency, keySortBySavings,
+		keySchoolTypeHint, keySchoolTypeDisabledTitle, keyGrossMonthlySalaryLabel, keySalaryCurrencyIndicator, keySalaryCurrencyExplanation,
+	}
 }
 
 // optionCopyKeys maps each closed option value that has copy to its copy key.
-var optionCopyKeys = map[string]string{
-	"asean": keyRegionAsean, "japan": keyRegionJapan, "europe": keyRegionEurope, "nordics": keyRegionNordics,
-	"americas": keyRegionAmericas, "mena": keyRegionMena, "asia": keyRegionAsia, "oceania": keyRegionOceania,
-	"africa": keyRegionAfrica, calculator.SchoolTypePublic: keyOptPublic, calculator.SchoolTypePrivate: keyOptPrivate, calculator.AreaCenter: keyOptCenter,
-	calculator.AreaRural: keyOptRural,
+func optionCopyKeys() map[string]string {
+	return map[string]string{
+		"asean": keyRegionAsean, "japan": keyRegionJapan, "europe": keyRegionEurope, "nordics": keyRegionNordics,
+		"americas": keyRegionAmericas, "mena": keyRegionMena, "asia": keyRegionAsia, "oceania": keyRegionOceania,
+		"africa": keyRegionAfrica, calculator.SchoolTypePublic: keyOptPublic, calculator.SchoolTypePrivate: keyOptPrivate, calculator.AreaCenter: keyOptCenter,
+		calculator.AreaRural: keyOptRural,
+	}
 }
 
 // formCopy copies the filter copy keys for the locale.
 func formCopy(locale string) map[string]string {
-	out := make(map[string]string, len(formCopyKeys))
-	for _, key := range formCopyKeys {
+	out := make(map[string]string, len(formCopyKeys()))
+	for _, key := range formCopyKeys() {
 		out[key] = calcCopy(locale, key)
 	}
 	return out
@@ -43,7 +47,7 @@ func localiseOptions(options []calculator.Option, locale string) []calculator.Op
 	out := make([]calculator.Option, len(options))
 	copy(out, options)
 	for index := range out {
-		if key, ok := optionCopyKeys[out[index].Value]; ok {
+		if key, ok := optionCopyKeys()[out[index].Value]; ok {
 			out[index].Label = calcCopy(locale, key)
 		}
 	}

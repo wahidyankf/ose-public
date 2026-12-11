@@ -86,7 +86,7 @@ func TestComposeCoursesMissingLocaleIsEmpty(t *testing.T) {
 // through the deps, so the handlers answer a generic 500 rather than an empty catalog.
 func TestSeedDepsUnavailableCatalogFixtureReportsTheOutage(t *testing.T) {
 	t.Parallel()
-	deps, err := wiring.SeedDeps(web.Config{Fixture: web.FixtureUnavailableCatalog}, web.CannedSources)
+	deps, err := wiring.SeedDeps(web.Config{Fixture: web.FixtureUnavailableCatalog}, web.CannedSources())
 	if err != nil {
 		t.Fatalf("SeedDeps(unavailable-catalog): %v", err)
 	}

@@ -60,12 +60,14 @@ type CostTable struct {
 }
 
 // costCopyKeys are the table's copy keys, copied into the view for the template.
-var costCopyKeys = []string{
-	keyColCountry, keyColCity, keyColHealthcareScheme, keyTooltipHealthcareScheme, keyColHousing, keyColFood,
-	keyColTransport, keyColUtilities, keyColHealthcareOOPPrefix, keyColChildcare, keyColSchool, keyColLifestyle,
-	keyColEssentials, keyColTotal, keyColRelocationSunk, keyColLiquidityReserve, keyTooltipRelocationSunk,
-	keyTooltipLiquidityReserve, keyOopLegend, keyHealthcareTaxFunded, keyHealthcareMandatoryPayroll,
-	keyHealthcareOutOfPocket, keyOptCenter, keyOptRural, keyPublicSchoolForeignerFlagBadge, keyCostTableLabel,
+func costCopyKeys() []string {
+	return []string{
+		keyColCountry, keyColCity, keyColHealthcareScheme, keyTooltipHealthcareScheme, keyColHousing, keyColFood,
+		keyColTransport, keyColUtilities, keyColHealthcareOOPPrefix, keyColChildcare, keyColSchool, keyColLifestyle,
+		keyColEssentials, keyColTotal, keyColRelocationSunk, keyColLiquidityReserve, keyTooltipRelocationSunk,
+		keyTooltipLiquidityReserve, keyOopLegend, keyHealthcareTaxFunded, keyHealthcareMandatoryPayroll,
+		keyHealthcareOutOfPocket, keyOptCenter, keyOptRural, keyPublicSchoolForeignerFlagBadge, keyCostTableLabel,
+	}
 }
 
 // BuildCostTable computes every scoped city's figures for the household, school type, and area.
@@ -91,8 +93,8 @@ func optionKey(area string) string {
 
 // costCopy copies the table's copy keys for the locale.
 func costCopy(locale string) map[string]string {
-	out := make(map[string]string, len(costCopyKeys))
-	for _, key := range costCopyKeys {
+	out := make(map[string]string, len(costCopyKeys()))
+	for _, key := range costCopyKeys() {
 		out[key] = calcCopy(locale, key)
 	}
 	return out

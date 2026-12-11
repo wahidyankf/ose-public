@@ -31,14 +31,18 @@ const (
 var savingsEssentialPattern = regexp.MustCompile(`data-col="savings-essential"\s+data-usd="([^"]*)"`)
 
 // baselineInputs names the inputs that only the chosen baseline shows.
-var baselineInputs = map[string][]string{
-	"savings_target": {`name="target"`, `name="targetcur"`},
-	"reference_role": {`name="refcity"`, `name="refrole"`},
-	"my_salary":      {`name="mygross"`, `name="mysalarycity"`},
+func baselineInputs() map[string][]string {
+	return map[string][]string{
+		"savings_target": {`name="target"`, `name="targetcur"`},
+		"reference_role": {`name="refcity"`, `name="refrole"`},
+		"my_salary":      {`name="mygross"`, `name="mysalarycity"`},
+	}
 }
 
 // baselineOrder is the order in which the segmented control lists the baselines.
-var baselineOrder = []string{"savings_target", "reference_role", "my_salary"}
+func baselineOrder() []string {
+	return []string{"savings_target", "reference_role", "my_salary"}
+}
 
 // followHxGet performs the request that the first element carrying the given attribute names in its hx-get. The
 // target is read from the rendered page, so the step sees what the control actually does.
@@ -118,23 +122,23 @@ func (w *World) StepReaderOpensMinimumRoleTab() error {
 
 // StepReaderChoosesEachBaselineInTurn runs the step "the reader chooses each baseline in turn".
 func (w *World) StepReaderChoosesEachBaselineInTurn() error {
-	for _, baseline := range baselineOrder {
+	for _, baseline := range baselineOrder() {
 		if err := w.get(calcMinRolePageURL + "&baseline=" + baseline); err != nil {
 			return err
 		}
 		if err := w.mustStatus(http.StatusOK); err != nil {
 			return err
 		}
-		for _, input := range baselineInputs[baseline] {
+		for _, input := range baselineInputs()[baseline] {
 			if err := w.mustContain(input); err != nil {
 				return fmt.Errorf("baseline %s: %w", baseline, err)
 			}
 		}
-		for _, other := range baselineOrder {
+		for _, other := range baselineOrder() {
 			if other == baseline {
 				continue
 			}
-			for _, input := range baselineInputs[other] {
+			for _, input := range baselineInputs()[other] {
 				if err := w.mustNotContain(input); err != nil {
 					return fmt.Errorf("baseline %s shows another baseline's input: %w", baseline, err)
 				}

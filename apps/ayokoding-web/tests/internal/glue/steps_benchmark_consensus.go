@@ -29,9 +29,12 @@ var (
 	countTextPattern   = regexp.MustCompile(`class="bench-score">\d+ of \d+ benchmarks</span>`)
 	insufficientItemRe = regexp.MustCompile(`<li data-model="claude-haiku-4-5">[\s\S]*?</li>`)
 	anyCountTextRe     = regexp.MustCompile(`\d+ of \d+ benchmarks`)
-	// ratedTierLabels are the English tier labels that carry a consensus rule line.
-	ratedTierLabels = []string{"Ultra", "Planning & orchestration", "Execution", "Fast"}
 )
+
+// ratedTierLabels are the English tier labels that carry a consensus rule line.
+func ratedTierLabels() []string {
+	return []string{"Ultra", "Planning & orchestration", "Execution", "Fast"}
+}
 
 // sectionOf returns the disclosure block that opens with openTag and closes at
 // the next details close tag, or false when it is not rendered.
@@ -75,7 +78,7 @@ func (w *World) StepReaderOpensAIBenchmarkPageWithoutFilters() error {
 // StepEveryRatedTierSectionStatesConsensusRule checks each rated tier section
 // carries its consensus rule line.
 func (w *World) StepEveryRatedTierSectionStatesConsensusRule() error {
-	for _, label := range ratedTierLabels {
+	for _, label := range ratedTierLabels() {
 		rule := fmt.Sprintf("Models here hold the %s tier on the most benchmarks.", label)
 		if err := w.mustContain(html.EscapeString(rule)); err != nil {
 			return err

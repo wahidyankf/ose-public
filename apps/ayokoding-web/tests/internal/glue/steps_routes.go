@@ -203,14 +203,19 @@ func (w *World) StepLegacyPageServesCanonicalContent() error {
 // learnPages maps the learn-entry page names to the route and to one entry
 // link the page lists. The learn home lists its sections as links (paths,
 // courses, legacy); the paths hub lists the canned learning path.
-var learnPages = map[string]struct{ route, entry string }{
-	"learn home": {route: "/learn", entry: "/learn/courses"},
-	"paths hub":  {route: "/learn/paths", entry: "/learn/paths/backend-id"},
+func learnPages() map[string]struct {
+	route string
+	entry string
+} {
+	return map[string]struct{ route, entry string }{
+		"learn home": {route: "/learn", entry: "/learn/courses"},
+		"paths hub":  {route: "/learn/paths", entry: "/learn/paths/backend-id"},
+	}
 }
 
 // StepReaderOpensPageInLocale requests a learn-entry page in the given locale.
 func (w *World) StepReaderOpensPageInLocale(page, locale string) error {
-	known, ok := learnPages[page]
+	known, ok := learnPages()[page]
 	if !ok {
 		return fail("unknown learn-entry page %q", page)
 	}
@@ -224,7 +229,7 @@ func (w *World) StepPageListsEntriesInLocale(locale string) error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	known, ok := learnPages[w.learnPage]
+	known, ok := learnPages()[w.learnPage]
 	if !ok {
 		return fail("no learn-entry page was opened")
 	}

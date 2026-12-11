@@ -25,12 +25,17 @@ import (
 // directory with image and image/png, so the repository holds no image files.
 
 // pixelBlockBox is the changed block of the block pair, in a 40 by 30 page.
-var pixelBlockBox = parity.Box{X: 8, Y: 6, Width: 12, Height: 9}
+func pixelBlockBox() parity.Box {
+	return parity.Box{X: 8, Y: 6, Width: 12, Height: 9}
+}
 
-var (
-	pixelWhite = color.RGBA{255, 255, 255, 255}
-	pixelBlack = color.RGBA{0, 0, 0, 255}
-)
+func pixelWhite() color.RGBA {
+	return color.RGBA{255, 255, 255, 255}
+}
+
+func pixelBlack() color.RGBA {
+	return color.RGBA{0, 0, 0, 255}
+}
 
 const (
 	// pixelSharedRows is the height of the shorter image of the tall pair.
@@ -97,15 +102,15 @@ func (w *pixelDiffIntegration) writePage(name string, height int, paint func(x, 
 }
 
 func (w *pixelDiffIntegration) aPairWithOneBlockDiffering() error {
-	if err := w.writePage("block-a.png", 30, func(int, int) color.RGBA { return pixelWhite }); err != nil {
+	if err := w.writePage("block-a.png", 30, func(int, int) color.RGBA { return pixelWhite() }); err != nil {
 		return err
 	}
 	return w.writePage("block-b.png", 30, func(x, y int) color.RGBA {
-		b := pixelBlockBox
+		b := pixelBlockBox()
 		if b.X <= x && x < b.X+b.Width && b.Y <= y && y < b.Y+b.Height {
-			return pixelBlack
+			return pixelBlack()
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 }
 
@@ -114,7 +119,7 @@ func (w *pixelDiffIntegration) aPairDifferingByNoise(maxDiff string) error {
 	if err != nil {
 		return err
 	}
-	if err := w.writePage("noise-a.png", 30, func(int, int) color.RGBA { return pixelWhite }); err != nil {
+	if err := w.writePage("noise-a.png", 30, func(int, int) color.RGBA { return pixelWhite() }); err != nil {
 		return err
 	}
 	noisy := uint8(255 - n) //nolint:gosec // n is a channel difference between 0 and 255
@@ -122,7 +127,7 @@ func (w *pixelDiffIntegration) aPairDifferingByNoise(maxDiff string) error {
 		if (x+y)%2 == 0 {
 			return color.RGBA{noisy, noisy, noisy, 255}
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 }
 
@@ -133,14 +138,14 @@ func (w *pixelDiffIntegration) comparesBothPairs(tolerance string) error {
 }
 
 func (w *pixelDiffIntegration) aPairWhereTheSecondIsTaller() error {
-	if err := w.writePage("tall-a.png", pixelSharedRows, func(int, int) color.RGBA { return pixelWhite }); err != nil {
+	if err := w.writePage("tall-a.png", pixelSharedRows, func(int, int) color.RGBA { return pixelWhite() }); err != nil {
 		return err
 	}
 	return w.writePage("tall-b.png", pixelSharedRows+pixelExtraRows, func(_, y int) color.RGBA {
 		if y >= pixelSharedRows {
-			return pixelBlack
+			return pixelBlack()
 		}
-		return pixelWhite
+		return pixelWhite()
 	})
 }
 
@@ -208,7 +213,7 @@ func (w *pixelDiffIntegration) firstPairReportsTheBlock() error {
 	if err != nil {
 		return err
 	}
-	want := []parity.Box{pixelBlockBox}
+	want := []parity.Box{pixelBlockBox()}
 	if !slices.Equal(report.Regions, want) {
 		return fmt.Errorf("block pair regions = %+v, want %+v", report.Regions, want)
 	}

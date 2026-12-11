@@ -25,9 +25,11 @@ const cachingPageRoute = "/en/tools"
 var fingerprintedAssetPattern = regexp.MustCompile(`/assets/js/htmx\.min\.js\?v=[^"]+`)
 
 // uncachedRoutes maps each case of the no-store outline to the request that answers it.
-var uncachedRoutes = map[string]string{
-	"search fragment": "/htmx/search?q=go",
-	"missing page":    "/en/not-a-real-page",
+func uncachedRoutes() map[string]string {
+	return map[string]string{
+		"search fragment": "/htmx/search?q=go",
+		"missing page":    "/en/not-a-real-page",
+	}
 }
 
 // mustHeader checks one response header equals want exactly.
@@ -97,7 +99,7 @@ func (w *World) StepCacheHeadersEqualOriginal() error {
 
 // StepReaderRequestsUncachedCase runs the step "a reader requests a (search fragment|missing page)".
 func (w *World) StepReaderRequestsUncachedCase(kind string) error {
-	return w.get(uncachedRoutes[kind])
+	return w.get(uncachedRoutes()[kind])
 }
 
 // StepResponseCarriesNoStore runs the step "the response carries Cache-Control no-store".
@@ -109,7 +111,7 @@ func (w *World) StepResponseCarriesNoStore() error {
 func (w *World) StepCatalogIsUnavailable() error {
 	cfg := w.cfg
 	cfg.Fixture = web.FixtureUnavailableCatalog
-	deps := wiring.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)
+	deps := wiring.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources())
 	w.handler = web.NewServer(cfg, deps).Handler()
 	return nil
 }

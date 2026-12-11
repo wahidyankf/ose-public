@@ -19,7 +19,9 @@ const excerptClip = 150
 
 // toolLocales are the locales the two tool pages are served in. The tool pages have no markdown source, so their
 // entries are static.
-var toolLocales = []string{"en", "id"}
+func toolLocales() []string {
+	return []string{"en", "id"}
+}
 
 var (
 	tagPattern   = regexp.MustCompile(`<[^>]*>`)
@@ -34,7 +36,7 @@ var (
 // workers goroutines; the caller sizes it, one per CPU in the server. Each worker writes the slots of its own pages,
 // which keeps the entries in the tree's order, so the index is the same for any worker count.
 func Build(pages []content.Page, courseTitles map[string]string, workers int) *Index {
-	entries := make([]Entry, len(pages), len(pages)+2*len(toolLocales))
+	entries := make([]Entry, len(pages), len(pages)+2*len(toolLocales()))
 	workers = min(max(workers, 1), len(pages))
 	var wait sync.WaitGroup
 	for worker := range workers {
@@ -77,17 +79,22 @@ func pageEntry(page content.Page, courseTitles map[string]string) Entry {
 // toolNames are the names each locale's tools index shows for the two tools. A tool is indexed under its displayed name,
 // so a reader's search for that name finds it (AYB-082). Each body keeps the keywords the earlier index used, so the old
 // queries still find the tool.
-var toolNames = map[string]struct{ benchmark, calculator string }{
-	"en": {benchmark: "AI Model Benchmark", calculator: "Cost of Living Calculator"},
-	"id": {benchmark: "Tolok Ukur Model AI", calculator: "Kalkulator Biaya Hidup"},
+func toolNames() map[string]struct {
+	benchmark  string
+	calculator string
+} {
+	return map[string]struct{ benchmark, calculator string }{
+		"en": {benchmark: "AI Model Benchmark", calculator: "Cost of Living Calculator"},
+		"id": {benchmark: "Tolok Ukur Model AI", calculator: "Kalkulator Biaya Hidup"},
+	}
 }
 
 // toolEntries are the two interactive tool pages, in every locale they are served in.
 func toolEntries() []Entry {
 	const toolsPerLocale = 2 // the benchmark and the calculator
-	entries := make([]Entry, 0, toolsPerLocale*len(toolLocales))
-	for _, locale := range toolLocales {
-		names := toolNames[locale]
+	entries := make([]Entry, 0, toolsPerLocale*len(toolLocales()))
+	for _, locale := range toolLocales() {
+		names := toolNames()[locale]
 		entries = append(entries,
 			Entry{Title: names.benchmark, Section: "Tools", Excerpt: "compare models", URL: "/" + locale + "/tools/ai-benchmark", Locale: locale, Kind: "tool", Body: "benchmark compare models"},
 			Entry{Title: names.calculator, Section: "Tools", Excerpt: "living costs", URL: "/" + locale + "/tools/cost-of-living-calculator", Locale: locale, Kind: "tool", Body: "calculator living costs savings"},

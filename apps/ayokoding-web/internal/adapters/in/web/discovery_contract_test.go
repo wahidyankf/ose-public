@@ -16,7 +16,9 @@ import (
 const discoveryOrigin = "http://localhost:3102"
 
 // lessonDate is the frontmatter date the canned hello-world lesson carries, in UTC.
-var lessonDate = time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC)
+func lessonDate() time.Time {
+	return time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC)
+}
 
 // configuredHandler serves the parity fixture under the placeholder origin.
 func configuredHandler() http.Handler {
@@ -95,7 +97,7 @@ func TestFeedLinksUseConfiguredOriginAndCarryDates(t *testing.T) {
 		"<link>" + discoveryOrigin + "/en/learn/courses/go-basics/learning/hello-world</link>",
 		"<title><![CDATA[Hello World]]></title>",
 		"<description><![CDATA[First program]]></description>",
-		"<pubDate>" + lessonDate.Format("Mon, 02 Jan 2006 15:04:05 GMT") + "</pubDate>",
+		"<pubDate>" + lessonDate().Format("Mon, 02 Jan 2006 15:04:05 GMT") + "</pubDate>",
 	} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("feed misses %q", marker)

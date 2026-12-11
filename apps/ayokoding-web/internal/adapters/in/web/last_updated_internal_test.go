@@ -24,7 +24,7 @@ func TestLastUpdatedDateUsesTheOldAppLocaleFormats(t *testing.T) {
 
 func TestLessonShowsItsLastUpdatedLine(t *testing.T) {
 	t.Parallel()
-	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
 	recorder := httptest.NewRecorder()
 	server.Handler().ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world", nil))
 	if recorder.Code != http.StatusOK {
@@ -69,7 +69,7 @@ func getDocument(t *testing.T, server *Server, path string) string {
 // The lesson's publication instant is 2025-03-16T00:20:00Z, so its UTC date is March 16.
 func TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
 	t.Parallel()
-	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
 	body := getDocument(t, server, "/en/learn/courses/go-basics/learning/hello-world")
 	if !strings.Contains(body, "data-last-updated") {
 		t.Fatal("the last-updated date has no client-zone hook: its <time> must carry data-last-updated so the browser script can format it in the reader's zone")
@@ -84,7 +84,7 @@ func TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
 // UTC date, March 16, not the March 17 of the authored offset, and the instant is the UTC one.
 func TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
 	t.Parallel()
-	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
 	body := getDocument(t, server, "/en/learn/courses/go-basics/learning")
 	if !strings.Contains(body, "data-last-updated") {
 		t.Fatal("the section last-updated date has no client-zone hook: its <time> must carry data-last-updated so the browser script can format it in the reader's zone")

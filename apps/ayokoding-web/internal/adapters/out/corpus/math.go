@@ -13,6 +13,8 @@ import (
 
 // Math nodes. The layout's KaTeX loader reads these hooks: an inline span with class math-inline, and a display
 // element with class math-display, each holding the authored TeX as its text. The browser typesets them.
+//
+//nolint:gochecknoglobals // goldmark node kinds are registered once per process; a kind made per call would match no node
 var (
 	kindMathInline  = ast.NewNodeKind("MathInline")
 	kindMathDisplay = ast.NewNodeKind("MathDisplay")

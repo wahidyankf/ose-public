@@ -14,19 +14,20 @@ const (
 
 // sitemapRouteClasses holds one URL of each canonical route class the parity fixture serves: both locale roots, the
 // browse and tools indexes with their tool pages, the course catalog, a course landing, a path landing, and a lesson.
-var sitemapRouteClasses = []string{
-	"/en", "/id",
-	"/en/browse", "/id/browse",
-	"/en/tools", "/id/tools",
-	"/en/tools/ai-benchmark", "/en/tools/cost-of-living-calculator",
-	"/en/learn/courses", "/en/learn/courses/go-basics", "/en/learn/paths/backend-id",
-	"/en/learn/courses/go-basics/learning/hello-world",
+func sitemapRouteClasses() []string {
+	return []string{
+		"/en", "/id",
+		"/en/browse", "/id/browse",
+		"/en/tools", "/id/tools",
+		"/en/tools/ai-benchmark", "/en/tools/cost-of-living-calculator",
+		"/en/learn/courses", "/en/learn/courses/go-basics", "/en/learn/paths/backend-id",
+		"/en/learn/courses/go-basics/learning/hello-world",
+	}
 }
 
-var (
-	feedLinkPattern = regexp.MustCompile(`<link>([^<]*)</link>`)
-	feedHelloWorld  = "/en/learn/courses/go-basics/learning/hello-world</link>"
-)
+var feedLinkPattern = regexp.MustCompile(`<link>([^<]*)</link>`)
+
+const feedHelloWorld = "/en/learn/courses/go-basics/learning/hello-world</link>"
 
 // configuredOrigin is the site origin the scenario's server answers under. The unit and integration suites run the
 // default origin, which the launcher configures when no setting names another.
@@ -110,7 +111,7 @@ func (w *World) StepSitemapListsCanonicalPublishedRoutes() error {
 // StepSitemapListsEveryCanonicalRouteClassUnderConfiguredOrigin runs the step "the sitemap lists every canonical
 // route class under the configured origin".
 func (w *World) StepSitemapListsEveryCanonicalRouteClassUnderConfiguredOrigin() error {
-	for _, route := range sitemapRouteClasses {
+	for _, route := range sitemapRouteClasses() {
 		if err := w.mustContain("<loc>" + w.configuredOrigin() + route + "</loc>"); err != nil {
 			return err
 		}

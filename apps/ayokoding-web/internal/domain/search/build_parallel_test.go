@@ -34,7 +34,7 @@ func TestBuildFindsEveryPageOfALargeTree(t *testing.T) {
 			Title: "Lesson " + letterWord(n), BodyHTML: "<p>body " + letterWord(n) + " text</p>",
 		})
 	}
-	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles, 8)
+	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles(), 8)
 	for n := range count {
 		want := fmt.Sprintf("/en/learn/courses/go-basics/learning/lesson-%03d", n)
 		results := index.Search(letterWord(n), "en", 5)
@@ -52,7 +52,7 @@ func TestBuildWithoutAWorkerCountStillIndexesEveryPage(t *testing.T) {
 		Locale: "en", Course: "go-basics", Kind: "learning", Slug: "lesson-one", Path: "learn/courses/go-basics/learning/lesson-one",
 		Title: "Lesson " + letterWord(1), BodyHTML: "<p>body " + letterWord(1) + " text</p>",
 	}}
-	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles, 0)
+	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles(), 0)
 	if results := index.Search(letterWord(1), "en", 5); len(results) == 0 {
 		t.Fatalf("query %q found nothing with a zero worker count", letterWord(1))
 	}

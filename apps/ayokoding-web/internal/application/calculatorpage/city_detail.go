@@ -34,11 +34,13 @@ type CityDetailView struct {
 }
 
 // detailCopyKeys are the detail view's copy keys, copied into the view for the template.
-var detailCopyKeys = []string{
-	keyBackToAllCities, keySectionMonthlyExpenses, keyLabelHousing, keyLabelFood, keyLabelTransport,
-	keyLabelUtilities, keyLabelHealthcareOOP, keyLabelChildcare, keyLabelSchool, keyLabelEssentialsSubtotal,
-	keyLabelMonthlyTotal, keySectionRelocationCosts, keyLabelRelocationSunkCost, keyLabelLiquidityReserve,
-	keyPublicSchoolForeignerFlagBadge, keyHealthcareOutOfPocket, keyHealthcareTaxFunded, keyHealthcareMandatoryPayroll,
+func detailCopyKeys() []string {
+	return []string{
+		keyBackToAllCities, keySectionMonthlyExpenses, keyLabelHousing, keyLabelFood, keyLabelTransport,
+		keyLabelUtilities, keyLabelHealthcareOOP, keyLabelChildcare, keyLabelSchool, keyLabelEssentialsSubtotal,
+		keyLabelMonthlyTotal, keySectionRelocationCosts, keyLabelRelocationSunkCost, keyLabelLiquidityReserve,
+		keyPublicSchoolForeignerFlagBadge, keyHealthcareOutOfPocket, keyHealthcareTaxFunded, keyHealthcareMandatoryPayroll,
+	}
 }
 
 // BuildCityDetail computes the detail view for one city, with the parent-scope back link.
@@ -123,8 +125,8 @@ func backHref(state calculator.State, scope calculator.NamedScope, locale string
 
 // detailCopy copies the detail view's copy keys for the locale.
 func detailCopy(locale string) map[string]string {
-	out := make(map[string]string, len(detailCopyKeys))
-	for _, key := range detailCopyKeys {
+	out := make(map[string]string, len(detailCopyKeys()))
+	for _, key := range detailCopyKeys() {
 		out[key] = calcCopy(locale, key)
 	}
 	return out

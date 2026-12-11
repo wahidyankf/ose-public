@@ -81,6 +81,8 @@ func ifNoneMatch(header, etag string) bool {
 }
 
 // assetVersions memoizes the content hash of each embedded file, so a page render does not hash a bundle again.
+//
+//nolint:gochecknoglobals // a process-wide memo of immutable embedded files; every server shares it
 var assetVersions sync.Map
 
 // assetVersion returns the content hash that fingerprints one embedded file, or "" when no such file is embedded.
@@ -104,7 +106,7 @@ func embeddedFor(urlPath string) (string, bool) {
 	if rest, ok := strings.CutPrefix(urlPath, "/assets/vendor/"); ok {
 		return "assets/vendor/" + rest, true
 	}
-	embedded, ok := staticFiles[path.Base(urlPath)]
+	embedded, ok := staticFiles()[path.Base(urlPath)]
 	return embedded, ok
 }
 

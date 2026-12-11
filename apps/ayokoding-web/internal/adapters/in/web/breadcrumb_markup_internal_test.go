@@ -131,7 +131,7 @@ func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 // shapes in the id locale. Each breadcrumb list must be well formed and list every crumb once, in order.
 func TestBreadcrumbNavIsWellFormedAndListsEachCrumbOnce(t *testing.T) {
 	t.Parallel()
-	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
+	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
 	cases := []struct {
 		name   string
 		target string

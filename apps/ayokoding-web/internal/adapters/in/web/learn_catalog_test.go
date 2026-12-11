@@ -13,7 +13,7 @@ import (
 // catalogDeps is the fixture with three courses: one in a known category, one outline course in another known category,
 // and one whose authored category is not in the taxonomy, which gets its own group.
 func catalogDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{
 			ID:       "careers/fundamentally-strong/software-engineer",

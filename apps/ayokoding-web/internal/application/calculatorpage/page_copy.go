@@ -3,6 +3,9 @@ package calculatorpage
 // Page copy of the cost-of-living calculator, keyed by the earlier TypeScript site's
 // calculator translation keys (the earlier TypeScript site's translation module).
 
+// pageCopy is the page copy by locale, then by key.
+//
+//nolint:gochecknoglobals // a read-only table read on every lookup; as a function it would be rebuilt per lookup
 var pageCopy = map[string]map[string]string{
 	"en": {
 		keyLabelRegion:                    "Region",
@@ -303,7 +306,9 @@ func calcCopy(locale, key string) string {
 }
 
 // disclaimerKeys lists the disclaimer copy keys in the old block's order.
-var disclaimerKeys = []string{
-	keyDisclaimerPension, keyDisclaimerClothing, keyDisclaimerFx, keyDisclaimerSnapshot, keyDisclaimerTax,
-	keyDisclaimerHealthcare, keyDisclaimerRelocation, keyDisclaimerRoleSalary, keyDisclaimerNonSalary,
+func disclaimerKeys() []string {
+	return []string{
+		keyDisclaimerPension, keyDisclaimerClothing, keyDisclaimerFx, keyDisclaimerSnapshot, keyDisclaimerTax,
+		keyDisclaimerHealthcare, keyDisclaimerRelocation, keyDisclaimerRoleSalary, keyDisclaimerNonSalary,
+	}
 }

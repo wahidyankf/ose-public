@@ -11,7 +11,7 @@ import (
 
 // legacyChromeDeps is two legacy siblings: a legacy page is not a course lesson, so it has no course sequence.
 func legacyChromeDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Course: content.KindLegacy, Kind: content.KindLegacy, Slug: "alpha", Title: "Alpha", Weight: 1, BodyHTML: "<p>Alpha body.</p>"},
 		{Locale: "en", Course: content.KindLegacy, Kind: content.KindLegacy, Slug: "beta", Title: "Beta", Weight: 2, BodyHTML: "<p>Beta body.</p>"},

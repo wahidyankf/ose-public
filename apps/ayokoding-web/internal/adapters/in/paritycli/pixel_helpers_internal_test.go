@@ -11,7 +11,9 @@ import (
 // The PNG builders the pixel-diff command tests feed through the host double; they mirror the ones beside the
 // pixel-diff use case in internal/application/parity.
 
-var white = color.RGBA{255, 255, 255, 255}
+func white() color.RGBA {
+	return color.RGBA{255, 255, 255, 255}
+}
 
 // encodePNG encodes an image as PNG bytes, the form PixelDiff reads.
 func encodePNG(t *testing.T, img image.Image) []byte {

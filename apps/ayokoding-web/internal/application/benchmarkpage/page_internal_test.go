@@ -10,7 +10,7 @@ import (
 // English and an Indonesian string, so no raw key leaks into the page.
 func TestEveryCopyKeyHasBothLocales(t *testing.T) {
 	t.Parallel()
-	for _, key := range copyKeys {
+	for _, key := range copyKeys() {
 		if pageCopy["en"][key] == "" {
 			t.Fatalf("English copy misses %q", key)
 		}

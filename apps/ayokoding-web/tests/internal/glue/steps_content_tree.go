@@ -56,23 +56,25 @@ type treeState struct {
 // treeUnitFiles is the in-memory corpus the unit adapter stages for every content-tree scenario. It holds one authored
 // page of each kind the tree serves, a section with three direct children, a nested lesson, and a tools address that a
 // specific route owns.
-var treeUnitFiles = map[string]string{
-	"en/about-ayokoding.md":                                   "---\ntitle: About\n---\n\nBody of About.\n",
-	"en/learn/courses/go-basics/_index.md":                    "---\ntitle: Go Basics\n---\n\nCourse index.\n",
-	"en/learn/courses/go-basics/overview.md":                  "---\ntitle: Course Overview\n---\n\nBody of the course overview.\n",
-	"en/learn/courses/go-basics/learning/_index.md":           "---\ntitle: Learning\n---\n\nTrack index.\n",
-	"en/learn/courses/go-basics/learning/beginner.md":         "---\ntitle: Beginner\nweight: 1\n---\n\nBody of Beginner.\n",
-	"en/learn/courses/go-basics/learning/alpha.md":            "---\ntitle: Alpha\nweight: 1\n---\n\nBody of Alpha.\n",
-	"en/learn/courses/go-basics/learning/setup.md":            "---\ntitle: Setup\nweight: 0\n---\n\nBody of Setup.\n",
-	"en/learn/courses/go-basics/learning/capstone/project.md": "---\ntitle: Capstone Project\n---\n\nBody of the capstone project.\n",
-	"en/learn/courses/go-basics/drilling/_index.md":           "---\ntitle: Drilling\n---\n\n- [Drill Alpha](/en/learn/courses/go-basics/drilling/drill-alpha)\n- [Drill Beta](/en/learn/courses/go-basics/drilling/drill-beta)\n",
-	"en/learn/courses/go-basics/drilling/drill-alpha.md":      "---\ntitle: Drill Alpha\nweight: 1\n---\n\nBody of Drill Alpha.\n",
-	"en/learn/courses/go-basics/drilling/drill-beta.md":       "---\ntitle: Drill Beta\nweight: 2\n---\n\nBody of Drill Beta.\n",
-	"en/learn/legacy/_index.md":                               "---\ntitle: Legacy\n---\n\nLegacy index.\n",
-	"en/learn/legacy/software-engineering/notes.md":           "---\ntitle: Notes\n---\n\nBody of Notes.\n",
-	"en/rants/2023/post.md":                                   "---\ntitle: A Post\n---\n\nBody of A Post.\n",
-	"en/tools/ai-benchmark.md":                                "---\ntitle: Staged Content\n---\n\nBody of Staged Content.\n",
-	"id/belajar/ikhtisar.md":                                  "---\ntitle: Ikhtisar\n---\n\nBody of Ikhtisar.\n",
+func treeUnitFiles() map[string]string {
+	return map[string]string{
+		"en/about-ayokoding.md":                                   "---\ntitle: About\n---\n\nBody of About.\n",
+		"en/learn/courses/go-basics/_index.md":                    "---\ntitle: Go Basics\n---\n\nCourse index.\n",
+		"en/learn/courses/go-basics/overview.md":                  "---\ntitle: Course Overview\n---\n\nBody of the course overview.\n",
+		"en/learn/courses/go-basics/learning/_index.md":           "---\ntitle: Learning\n---\n\nTrack index.\n",
+		"en/learn/courses/go-basics/learning/beginner.md":         "---\ntitle: Beginner\nweight: 1\n---\n\nBody of Beginner.\n",
+		"en/learn/courses/go-basics/learning/alpha.md":            "---\ntitle: Alpha\nweight: 1\n---\n\nBody of Alpha.\n",
+		"en/learn/courses/go-basics/learning/setup.md":            "---\ntitle: Setup\nweight: 0\n---\n\nBody of Setup.\n",
+		"en/learn/courses/go-basics/learning/capstone/project.md": "---\ntitle: Capstone Project\n---\n\nBody of the capstone project.\n",
+		"en/learn/courses/go-basics/drilling/_index.md":           "---\ntitle: Drilling\n---\n\n- [Drill Alpha](/en/learn/courses/go-basics/drilling/drill-alpha)\n- [Drill Beta](/en/learn/courses/go-basics/drilling/drill-beta)\n",
+		"en/learn/courses/go-basics/drilling/drill-alpha.md":      "---\ntitle: Drill Alpha\nweight: 1\n---\n\nBody of Drill Alpha.\n",
+		"en/learn/courses/go-basics/drilling/drill-beta.md":       "---\ntitle: Drill Beta\nweight: 2\n---\n\nBody of Drill Beta.\n",
+		"en/learn/legacy/_index.md":                               "---\ntitle: Legacy\n---\n\nLegacy index.\n",
+		"en/learn/legacy/software-engineering/notes.md":           "---\ntitle: Notes\n---\n\nBody of Notes.\n",
+		"en/rants/2023/post.md":                                   "---\ntitle: A Post\n---\n\nBody of A Post.\n",
+		"en/tools/ai-benchmark.md":                                "---\ntitle: Staged Content\n---\n\nBody of Staged Content.\n",
+		"id/belajar/ikhtisar.md":                                  "---\ntitle: Ikhtisar\n---\n\nBody of Ikhtisar.\n",
+	}
 }
 
 // treeFS is the content root the scenario reads: the staged unit corpus, or the real content tree.
@@ -95,7 +97,7 @@ func (w *World) treeLaunch() error {
 	}
 	if w.adapter == "unit" {
 		repo := strings.TrimPrefix(unitRepoRoot, "/")
-		for rel, body := range treeUnitFiles {
+		for rel, body := range treeUnitFiles() {
 			w.unitTree[path.Join(repo, treeContentRel, rel)] = &fstest.MapFile{Data: []byte(body)}
 		}
 	}

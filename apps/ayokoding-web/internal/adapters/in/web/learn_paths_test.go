@@ -13,7 +13,7 @@ import (
 
 // pathsDeps is one careers path in an arc, one skills path, and the two courses they use.
 func pathsDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn/paths/careers", Title: "Careers", Description: "Career-oriented learning paths — ordered routes through the course library toward a specific professional outcome.", IsSection: true, Weight: 10},
 		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},
@@ -185,7 +185,7 @@ func TestDraftPathIndexAnswersNotFound(t *testing.T) {
 // 200 with the intentional empty state, in both locales.
 func TestKnownCategoryWithoutPublishedPathsKeepsItsEmptyState(t *testing.T) {
 	t.Parallel()
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Paths = coursepaths.NewFakeStore(nil, nil, nil)
 	for _, target := range []string{"/en/learn/paths/careers", "/en/learn/paths/skills", "/id/learn/paths/careers", "/id/learn/paths/skills"} {
 		requireAll(t, target, getPage(t, deps, target), []string{"data-empty-state"})

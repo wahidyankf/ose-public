@@ -24,10 +24,12 @@ type committedRedirect struct {
 
 // temporaryRedirectSources are the three rules the www modules declare with
 // permanent: false. Every other rule is permanent and answers 308 in the new app.
-var temporaryRedirectSources = []string{
-	"/en/learn/information-security/by-example",
-	"/en/learn/software-engineering/software-architecture/by-example",
-	"/en/learn/software-engineering/system-design/by-example",
+func temporaryRedirectSources() []string {
+	return []string{
+		"/en/learn/information-security/by-example",
+		"/en/learn/software-engineering/software-architecture/by-example",
+		"/en/learn/software-engineering/system-design/by-example",
+	}
 }
 
 func TestCommittedRedirectExportMatchesTheWwwModules(t *testing.T) {
@@ -49,7 +51,7 @@ func TestCommittedRedirectExportMatchesTheWwwModules(t *testing.T) {
 		}
 	}
 	slices.Sort(temporary)
-	want := slices.Clone(temporaryRedirectSources)
+	want := slices.Clone(temporaryRedirectSources())
 	slices.Sort(want)
 	if !slices.Equal(temporary, want) {
 		t.Fatalf("temporary rules = %q, want %q", temporary, want)

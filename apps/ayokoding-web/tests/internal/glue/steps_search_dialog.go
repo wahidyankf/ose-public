@@ -16,9 +16,11 @@ const (
 )
 
 // searchStatusMessages are the localised result lines the polite status region carries as data attributes, per locale.
-var searchStatusMessages = map[string][]string{
-	"en": {`data-search-status-one="1 result"`, `data-search-status-many="{count} results"`},
-	"id": {`data-search-status-one="1 hasil"`, `data-search-status-many="{count} hasil"`},
+func searchStatusMessages() map[string][]string {
+	return map[string][]string{
+		"en": {`data-search-status-one="1 result"`, `data-search-status-many="{count} results"`},
+		"id": {`data-search-status-one="1 hasil"`, `data-search-status-many="{count} hasil"`},
+	}
 }
 
 // checkSearchDialogServed checks the shell carries the dialog's modal markup and its script, and that the script is served.
@@ -155,7 +157,7 @@ func (w *World) StepSearchDialogHasPoliteAtomicStatusRegion() error {
 
 // StepStatusRegionStatesResultCountInLocale checks the locale's page carries the localised one and many result lines.
 func (w *World) StepStatusRegionStatesResultCountInLocale(locale string) error {
-	markers, ok := searchStatusMessages[locale]
+	markers, ok := searchStatusMessages()[locale]
 	if !ok {
 		return fail("no status messages for locale %q", locale)
 	}

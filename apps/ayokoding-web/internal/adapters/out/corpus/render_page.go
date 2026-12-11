@@ -136,6 +136,8 @@ func (rewriter linkRewriter) Transform(document *ast.Document, _ text.Reader, _ 
 }
 
 // sharedPagePolicy is the page policy, built once for the same reason as sharedCodeBlockPolicy.
+//
+//nolint:gochecknoglobals // built once and shared, as sharedCodeBlockPolicy is
 var sharedPagePolicy = sync.OnceValue(newPagePolicy)
 
 // pagePolicy returns the shared page policy. A built policy is only read by Sanitize, so readers share it.

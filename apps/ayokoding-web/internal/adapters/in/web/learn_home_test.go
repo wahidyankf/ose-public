@@ -14,7 +14,7 @@ import (
 // learnHomeDeps is the fixture with one careers path in an arc, the arc's content title, and the course estimates
 // the Learn home totals. The path has two core phases and one optional phase; only the core courses count.
 func learnHomeDeps() web.Deps {
-	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
+	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources())
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn", Title: "Learn", Description: "Learn by example.", IsSection: true, Weight: 1},
 		{Locale: "en", Path: "learn/paths/careers/fundamentally-strong", Title: "Fundamentally Strong", IsSection: true, Weight: 1},

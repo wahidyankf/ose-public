@@ -132,29 +132,48 @@ func TrimParam(value string) string {
 	return strings.TrimSpace(value)
 }
 
-// Valid tabs, regions, school types, areas, baselines, and currencies.
-var (
-	validTabs    = map[string]bool{TabCost: true, TabSavings: true, TabMinRole: true}
-	validRegions = map[string]bool{
+// validTabs and the functions after it list the values the URL state accepts: tabs, regions, school types, areas,
+// baselines, gross currencies, and sort orders.
+func validTabs() map[string]bool {
+	return map[string]bool{TabCost: true, TabSavings: true, TabMinRole: true}
+}
+
+func validRegions() map[string]bool {
+	return map[string]bool{
 		"asean": true, "japan": true, "europe": true, "nordics": true,
 		"americas": true, "mena": true, "asia": true, "oceania": true, "africa": true,
 	}
-	validSchoolTypes     = map[string]bool{SchoolTypePublic: true, SchoolTypePrivate: true}
-	validAreas           = map[string]bool{AreaCenter: true, AreaRural: true}
-	validBaselines       = map[string]bool{"savings_target": true, "reference_role": true, "my_salary": true}
-	validGrossCurrencies = map[string]bool{"local": true, "usd": true}
-	validSorts           = map[string]bool{SortDescending: true, SortAscending: true}
-)
+}
+
+func validSchoolTypes() map[string]bool {
+	return map[string]bool{SchoolTypePublic: true, SchoolTypePrivate: true}
+}
+
+func validAreas() map[string]bool {
+	return map[string]bool{AreaCenter: true, AreaRural: true}
+}
+
+func validBaselines() map[string]bool {
+	return map[string]bool{"savings_target": true, "reference_role": true, "my_salary": true}
+}
+
+func validGrossCurrencies() map[string]bool {
+	return map[string]bool{"local": true, "usd": true}
+}
+
+func validSorts() map[string]bool {
+	return map[string]bool{SortDescending: true, SortAscending: true}
+}
 
 // IsRegion reports whether region is one of the known regions.
 func IsRegion(region string) bool {
-	return validRegions[region]
+	return validRegions()[region]
 }
 
 // Regions lists the known regions in sorted order.
 func Regions() []string {
-	regions := make([]string, 0, len(validRegions))
-	for region := range validRegions {
+	regions := make([]string, 0, len(validRegions()))
+	for region := range validRegions() {
 		regions = append(regions, region)
 	}
 	sort.Strings(regions)
@@ -173,7 +192,7 @@ func DecodeState(query url.Values, dataset Dataset) (State, Validity) {
 	}
 	state := DefaultState()
 	if raw, ok := FirstParam(query, ParamTab); ok {
-		if validTabs[raw] {
+		if validTabs()[raw] {
 			state.Tab = raw
 		}
 	}
@@ -187,17 +206,17 @@ func DecodeState(query url.Values, dataset Dataset) (State, Validity) {
 		SchoolKids:    parseBoundedCount(query, ParamSchoolKids),
 	}
 	if raw, ok := FirstParam(query, ParamSchoolType); ok {
-		if validSchoolTypes[raw] {
+		if validSchoolTypes()[raw] {
 			state.SchoolType = raw
 		}
 	}
 	if raw, ok := FirstParam(query, ParamArea); ok {
-		if validAreas[raw] {
+		if validAreas()[raw] {
 			state.Area = raw
 		}
 	}
 	state.Gross = parseNonNegNumber(query, ParamGross)
-	if raw, ok := FirstParam(query, ParamSort); ok && validSorts[raw] {
+	if raw, ok := FirstParam(query, ParamSort); ok && validSorts()[raw] {
 		state.Sort = raw
 	}
 	state.MinRole = MinRoleInputs{
@@ -288,13 +307,13 @@ func EncodeState(state State) string {
 // idempotent.
 func SanitizeState(state State, dataset Dataset) State {
 	defaults := DefaultState()
-	if !validTabs[state.Tab] {
+	if !validTabs()[state.Tab] {
 		state.Tab = defaults.Tab
 	}
-	if !validSchoolTypes[state.SchoolType] {
+	if !validSchoolTypes()[state.SchoolType] {
 		state.SchoolType = defaults.SchoolType
 	}
-	if !validAreas[state.Area] {
+	if !validAreas()[state.Area] {
 		state.Area = defaults.Area
 	}
 	if state.Household.Adults != 1 && state.Household.Adults != 2 {
@@ -310,11 +329,11 @@ func SanitizeState(state State, dataset Dataset) State {
 	if math.IsNaN(state.Gross) || math.IsInf(state.Gross, 0) || state.Gross < 0 {
 		state.Gross = defaults.Gross
 	}
-	if !validSorts[state.Sort] {
+	if !validSorts()[state.Sort] {
 		state.Sort = defaults.Sort
 	}
 	minRole := state.MinRole
-	if !validBaselines[minRole.BaselineSource] {
+	if !validBaselines()[minRole.BaselineSource] {
 		minRole.BaselineSource = defaults.MinRole.BaselineSource
 	}
 	if _, ok := dataset.CityByID(minRole.RefCityID); minRole.RefCityID != "" && !ok {
@@ -329,7 +348,7 @@ func SanitizeState(state State, dataset Dataset) State {
 	if _, ok := dataset.CityByID(minRole.MySalaryCityID); minRole.MySalaryCityID != "" && !ok {
 		minRole.MySalaryCityID = defaults.MinRole.MySalaryCityID
 	}
-	if !validGrossCurrencies[minRole.MyGrossCurrency] {
+	if !validGrossCurrencies()[minRole.MyGrossCurrency] {
 		minRole.MyGrossCurrency = defaults.MinRole.MyGrossCurrency
 	}
 	if strings.TrimSpace(minRole.TargetCurrency) == "" {
@@ -366,7 +385,7 @@ func reconcileRawGeo(cityID, countryID, region string, dataset Dataset) (string,
 			}
 		}
 	}
-	if validRegions[region] {
+	if validRegions()[region] {
 		return "", "", region
 	}
 	return "", "", ""
@@ -524,7 +543,7 @@ func parseNonNegNumber(query url.Values, key string) float64 {
 // parseBaselineSource decodes the baseline source with its default.
 func parseBaselineSource(query url.Values) string {
 	raw, ok := FirstParam(query, ParamBaseline)
-	if ok && validBaselines[raw] {
+	if ok && validBaselines()[raw] {
 		return raw
 	}
 	return DefaultState().MinRole.BaselineSource
@@ -561,7 +580,7 @@ func parseRefRole(query url.Values) string {
 // parseGrossCurrency decodes the salary currency with its default.
 func parseGrossCurrency(query url.Values) string {
 	raw, ok := FirstParam(query, ParamMyGrossCur)
-	if ok && validGrossCurrencies[raw] {
+	if ok && validGrossCurrencies()[raw] {
 		return raw
 	}
 	return DefaultState().MinRole.MyGrossCurrency

@@ -109,7 +109,7 @@ func NewWorld(adapter string) *World {
 		panic("glue: the empty launcher configuration must resolve: " + err.Error())
 	}
 	cfg.Port = web.DefaultPort
-	deps := wiring.SeedFixtureDeps("parity", web.CannedSources)
+	deps := wiring.SeedFixtureDeps("parity", web.CannedSources())
 	return &World{
 		unitTree:         fstest.MapFS{},
 		adapter:          adapter,

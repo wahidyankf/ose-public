@@ -58,14 +58,14 @@ func fixtureDataset(t *testing.T, roster ...map[string]any) *benchmark.Dataset {
 	}
 	models = append(models, roster...)
 	var specs []map[string]any
-	for _, id := range fixtureBenchmarks {
+	for _, id := range fixtureBenchmarks() {
 		specs = append(specs, map[string]any{"id": id, "name": id, "version": "1", "weight": 1, "operatorOrder": []string{"op"}, "url": ""})
 	}
 	anchor := func(ultra string) map[string]string {
 		return map[string]string{"ultra": ultra, "planning": "anchor-planning", "execution": "anchor-execution"}
 	}
 	anchors := map[string]map[string]string{}
-	for _, id := range fixtureBenchmarks {
+	for _, id := range fixtureBenchmarks() {
 		anchors[id] = anchor("anchor-ultra")
 	}
 	raw, err := json.Marshal(map[string]any{
@@ -98,7 +98,7 @@ func fixtureDataset(t *testing.T, roster ...map[string]any) *benchmark.Dataset {
 // fixtureModel builds one roster model with a scored figure on each named benchmark.
 func fixtureModel(id string, scores map[string]float64) map[string]any {
 	var figures []map[string]any
-	for _, benchmark := range fixtureBenchmarks {
+	for _, benchmark := range fixtureBenchmarks() {
 		value, ok := scores[benchmark]
 		if !ok {
 			continue
@@ -121,14 +121,18 @@ func scoresFor(tiers ...string) map[string]float64 {
 		if tier == "unranked" {
 			continue
 		}
-		scores[fixtureBenchmarks[index]] = tierScore[tier]
+		scores[fixtureBenchmarks()[index]] = tierScore()[tier]
 	}
 	return scores
 }
 
 // fixtureBenchmarks are the four benchmarks of the fixture roster.
-var fixtureBenchmarks = []string{"b1", "b2", "b3", "b4"}
+func fixtureBenchmarks() []string {
+	return []string{"b1", "b2", "b3", "b4"}
+}
 
 // tierScore is a raw score that lands a model in one per-benchmark tier against the fixture anchors (ultra 60, planning
 // 55, execution 45): above the ultra anchor, between planning and ultra, between execution and planning, or below execution.
-var tierScore = map[string]float64{"ultra": 61, "planning": 57, "execution": 46, "fast": 30}
+func tierScore() map[string]float64 {
+	return map[string]float64{"ultra": 61, "planning": 57, "execution": 46, "fast": 30}
+}

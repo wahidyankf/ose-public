@@ -87,7 +87,7 @@
     "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\\\\$?test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen && OSE_WEB_SHOW_DRAFTS=false OSE_WEB_CONTENT_DIR=\"$PWD/../ose-web/priv/content\" env -u WEB_BASE_URL -u BASE_URL npx playwright test",
+        "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\\\\$?test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen && OSE_WEB_SHOW_DRAFTS=false OSE_WEB_CONTENT_DIR=\"$PWD/../ose-web/tests/e2e-fixtures/content\" env -u WEB_BASE_URL -u BASE_URL npx playwright test",
         "cwd": "apps/ose-web-fe-e2e"
       },
       "cache": false
@@ -98,7 +98,7 @@
         "default",
         "{workspaceRoot}/specs/apps/ose/web/behaviours/frontend/**/*.feature",
         "{workspaceRoot}/specs/apps/ose/web/behaviours/backend/**/*.feature",
-        "{workspaceRoot}/apps/ose-web/priv/content/**/*"
+        "{workspaceRoot}/apps/ose-web/tests/e2e-fixtures/content/**/*"
       ],
       "options": {
         "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\\\\$?test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen && npx playwright test",

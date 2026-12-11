@@ -6,9 +6,16 @@ defmodule OseWeb.ErrorViewsTest do
 
   use ExUnit.Case, async: true
 
-  test "html errors render plain bodies" do
-    assert OseWebWeb.ErrorHTML.render("404.html", %{}) == "Not Found"
-    assert OseWebWeb.ErrorHTML.render("500.html", %{}) == "Internal Server Error"
+  defp html(template) do
+    template
+    |> then(&OseWebWeb.ErrorHTML.render(&1, %{}))
+    |> Phoenix.HTML.Safe.to_iodata()
+    |> IO.iodata_to_binary()
+  end
+
+  test "html errors render inside the site layout" do
+    assert html("404.html") =~ "Not Found"
+    assert html("500.html") =~ "Internal Server Error"
   end
 
   test "json errors render detail maps" do

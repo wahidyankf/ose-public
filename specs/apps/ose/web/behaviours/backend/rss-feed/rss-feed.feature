@@ -33,3 +33,14 @@ Feature: RSS Feed
     And the feed entry has a publication date
     And the feed entry has a link to the update page
     And the feed entry has a description
+
+  # Behaviour: OSE-WEB-005
+  Scenario: Feed item links and guids are bare URLs
+    Given the content repository contains update posts
+    When the RSS feed is generated
+    Then every feed item link and guid is a bare URL with no trailing slash
+
+  # Behaviour: OSE-WEB-005
+  Scenario: The feed response is cacheable
+    When a visitor requests the path "/feed.xml"
+    Then the path response has a max-age of at least 3600 seconds

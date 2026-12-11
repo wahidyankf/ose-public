@@ -78,6 +78,7 @@ defmodule OseWeb.Content.Adapters.FileStore do
       {:ok, names} ->
         names
         |> Enum.filter(&String.ends_with?(&1, ".md"))
+        |> Enum.reject(&String.starts_with?(&1, "_"))
         |> Enum.map(&Path.join(dir, &1))
         |> Enum.sort()
 

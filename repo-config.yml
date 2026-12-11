@@ -757,6 +757,7 @@ policies:
         - "plans/done/**"
         - "apps/ayokoding-www/content/**"
         - "apps/ose-www/content/**"
+        - "apps/ose-web/priv/content/**"
         - ".claude/skills/**"
     mermaid:
       authoring-rule: rendered

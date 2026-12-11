@@ -11,8 +11,12 @@ defmodule OseWebWeb.Endpoint do
     longpoll: [connect_info: [session: @session_options]]
   )
 
+  # Security headers first, so static files, redirects, and errors carry them too.
+  plug(OseWebWeb.SecurityHeaders)
+  plug(Plug.Static, OseWebWeb.StaticAssets.plug_options())
   plug(Plug.RequestId)
   plug(Plug.Telemetry, event_prefix: [:phoenix, :endpoint])
+  plug(OseWebWeb.TrailingSlash)
 
   plug(Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],

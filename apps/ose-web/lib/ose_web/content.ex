@@ -52,6 +52,19 @@ defmodule OseWeb.Content do
     List.wrap(about) ++ list_updates(store)
   end
 
+  @doc "Loads the configured content directory into the boot snapshot."
+  @spec load_snapshot() :: term()
+  def load_snapshot, do: OseWeb.Content.Adapters.SnapshotStore.load_configured()
+
+  @doc "The snapshot published at boot."
+  @spec snapshot() :: map()
+  def snapshot, do: OseWeb.Content.Adapters.SnapshotStore.current()
+
+  @doc "True when the snapshot (the published one by default) has the about page and an update."
+  @spec snapshot_ready?(map()) :: boolean()
+  def snapshot_ready?(snapshot \\ snapshot()),
+    do: OseWeb.Content.Adapters.SnapshotStore.ready?(snapshot)
+
   @doc "True when the `OSE_WEB_SHOW_DRAFTS` environment variable is `\"true\"`."
   @spec show_drafts?() :: boolean()
   def show_drafts?, do: System.get_env("OSE_WEB_SHOW_DRAFTS") == "true"

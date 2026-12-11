@@ -7,6 +7,7 @@ Feature: Search
     Given the API is running
 
   # Behaviour: OSE-WEB-004
+  @graphql
   Scenario: Search returns matching results
     Given the search index contains pages about "enterprise" and "compliance"
     When a search query "enterprise" is executed
@@ -14,12 +15,14 @@ Feature: Search
     And each result contains a title, slug, and excerpt
 
   # Behaviour: OSE-WEB-004
+  @graphql
   Scenario: Search with no matches returns empty results
     Given the search index contains pages about "enterprise" and "compliance"
     When a search query "nonexistent-term-xyz" is executed
     Then the results are empty
 
   # Behaviour: OSE-WEB-004
+  @graphql
   Scenario: Search results respect the limit parameter
     Given the search index contains 5 pages matching "phase"
     When a search query "phase" is executed with limit 2

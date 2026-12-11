@@ -136,6 +136,14 @@
         "{workspaceRoot}/specs/**/*",
         "{workspaceRoot}/apps/ose-web/test/**/*.exs"
       ]
+    },
+    "release": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=prod mix release --overwrite",
+        "cwd": "apps/ose-web"
+      },
+      "cache": false
     }
   },
   "tags": ["type:app", "platform:phoenix", "lang:elixir", "domain:ose"]

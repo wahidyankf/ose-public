@@ -21,3 +21,28 @@ Feature: SEO
     Then it allows all user agents
     And it references the sitemap URL
     And the sitemap URL is on the canonical host "www.oseplatform.com"
+
+  # Behaviour: OSE-WEB-017
+  Scenario: The sitemap lists the updates listing page
+    Given the content repository contains public pages
+    When the sitemap is generated
+    Then the sitemap contains a URL for the updates page
+
+  # Behaviour: OSE-WEB-017
+  Scenario: Sitemap update entries carry last-modified dates
+    Given the content repository contains public pages
+    When the sitemap is generated
+    Then each sitemap update entry has a last-modified date
+
+  # Behaviour: OSE-WEB-017
+  Scenario: Sitemap URLs have no trailing slash
+    Given the content repository contains public pages
+    When the sitemap is generated
+    Then no sitemap URL ends with a slash
+
+  # Behaviour: OSE-WEB-017
+  Scenario: The sitemap and robots responses are cacheable
+    When a visitor requests the path "/sitemap.xml"
+    Then the path response has a max-age of at least 3600 seconds
+    When a visitor requests the path "/robots.txt"
+    Then the path response has a max-age of at least 3600 seconds

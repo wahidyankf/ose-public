@@ -5,12 +5,16 @@ import { defineBddConfig } from "playwright-bdd";
 const workspaceRoot = path.resolve(__dirname, "../..");
 const externalBaseUrl = process.env.WEB_BASE_URL ?? process.env.BASE_URL;
 const localBaseUrl = "http://localhost:3220";
+// The fixture corpus the suite asserts against. Set here, before workers start,
+// so the step definitions read the same directory the webServer serves.
+process.env["OSE_WEB_CONTENT_DIR"] ??= path.join(workspaceRoot, "apps/ose-web/tests/e2e-fixtures/content");
 
 const testDir = defineBddConfig({
   featuresRoot: workspaceRoot,
   features: path.join(workspaceRoot, "specs/apps/ose/web/behaviours/backend/**/*.feature"),
   steps: "./src/steps/**/*.steps.ts",
-  tags: "not @e2e-exempt",
+  // The release gate (OSE_WEB_RELEASE_GATE=1) runs against a build without GraphQL.
+  tags: process.env["OSE_WEB_RELEASE_GATE"] ? "not @e2e-exempt and not @graphql" : "not @e2e-exempt",
 });
 
 export default defineConfig({
@@ -35,7 +39,7 @@ export default defineConfig({
         cwd: path.join(workspaceRoot, "apps/ose-web"),
         env: {
           OSE_WEB_SHOW_DRAFTS: "false",
-          OSE_WEB_CONTENT_DIR: path.join(workspaceRoot, "apps/ose-web/priv/content"),
+          OSE_WEB_CONTENT_DIR: path.join(workspaceRoot, "apps/ose-web/tests/e2e-fixtures/content"),
         },
       },
 });

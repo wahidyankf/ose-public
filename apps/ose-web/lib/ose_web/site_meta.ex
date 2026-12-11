@@ -37,8 +37,7 @@ defmodule OseWeb.SiteMeta do
   @doc "Sitemap XML covering the landing, about, and update pages."
   @spec sitemap_xml(PageSource.handle()) :: String.t()
   def sitemap_xml(source \\ %{adapter: adapter()}) do
-    slugs = source |> PageSource.all_updates() |> Enum.map(& &1.slug)
-    Seo.sitemap(slugs, site_url())
+    Seo.sitemap(PageSource.all_updates(source), site_url())
   end
 
   @doc "Robots text allowing all crawlers, pointing at the sitemap."

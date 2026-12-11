@@ -142,4 +142,18 @@ defmodule OseWeb.FileStoreTest do
 
     assert [%{slug: "2026-02-08-phase-0"}] = FileStore.list_updates(store)
   end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
+  test "section index files are not listed as updates" do
+    files = %{
+      "/c/updates/_index.md" => "---\ntitle: Project Updates\n---\n# Project Updates\n",
+      "/c/updates/2026-02-04-phase-1.md" =>
+        "---\ntitle: P1\ndate: 2026-02-04T00:00:00Z\n---\n# P1\n"
+    }
+
+    store = FileStore.new("/c", FakeFileSystem.io(files))
+
+    assert Enum.map(FileStore.list_updates(store), & &1.slug) == ["2026-02-04-phase-1"]
+    assert FileStore.get_page(store, "_index") == nil
+  end
 end

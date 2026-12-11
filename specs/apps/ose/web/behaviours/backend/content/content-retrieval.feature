@@ -7,6 +7,7 @@ Feature: Content Retrieval
     Given the API is running
 
   # Behaviour: OSE-WEB-001
+  @graphql
   Scenario: Retrieve a page by slug
     Given the content repository contains a page with slug "about"
     When the content service retrieves the page by slug "about"
@@ -15,18 +16,21 @@ Feature: Content Retrieval
     And the response contains extracted headings
 
   # Behaviour: OSE-WEB-001
+  @graphql
   Scenario: Updates are listed newest first
     Given the content repository contains multiple update posts
     When the content service lists all updates
     Then the updates are returned sorted by date descending
 
   # Behaviour: OSE-WEB-001
+  @graphql
   Scenario: Each update shows title, date, summary, and tags
     Given the content repository contains multiple update posts
     When the content service lists all updates
     Then each update contains title, date, summary, and tags
 
   # Behaviour: OSE-WEB-002
+  @graphql
   Scenario: Draft pages are excluded from listings
     Given the content repository contains a draft page
     And the OSE_WEB_SHOW_DRAFTS environment variable is not set
@@ -34,6 +38,7 @@ Feature: Content Retrieval
     Then the draft page is not included in the results
 
   # Behaviour: OSE-WEB-001
+  @graphql
   Scenario: Non-existent slug returns null
     Given the content repository contains no page with slug "nonexistent"
     When the content service retrieves the page by slug "nonexistent"
@@ -67,7 +72,34 @@ Feature: Content Retrieval
     Then the draft page is included in the results
 
   # Behaviour: OSE-WEB-003
+  @graphql
   Scenario: Content is read from the directory named by OSE_WEB_CONTENT_DIR
     Given the OSE_WEB_CONTENT_DIR environment variable names the content directory
     When the content service lists all updates
     Then every listed update is read from that directory
+
+  # Behaviour: OSE-WEB-011
+  Scenario: Section index files are not published as updates
+    Given the updates directory contains a section index file named "_index.md"
+    When a visitor opens the Updates page
+    Then no update title "Project Updates" is listed
+    When a visitor requests the path "/updates/_index"
+    Then the path response status is 404
+
+  # Exemption(e2e): the e2e homes start one server over a fixed content directory and cannot change files while it runs; alternative-proof: ose-web:test:integration (Content loaded at boot ignores later file changes)
+  @e2e-exempt
+  # Behaviour: OSE-WEB-012
+  Scenario: Content loaded at boot is served without re-reading the content directory
+    Given the content directory has been loaded at boot
+    When an update file is changed on disk after boot
+    Then a visitor opening the Updates page sees the content loaded at boot
+
+  # Behaviour: OSE-WEB-002
+  Scenario: The About page shows each heading once
+    When a visitor opens the About page
+    Then the heading "Mission" appears once in the page
+
+  # Behaviour: OSE-WEB-011
+  Scenario: Headings in a page carry anchor ids
+    When a visitor opens the About page
+    Then the heading "Mission" has the anchor id "mission"

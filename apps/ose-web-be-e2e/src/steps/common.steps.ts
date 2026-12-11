@@ -19,17 +19,16 @@ Given("the API is running", async ({ request }) => {
   expect(await response.json()).toMatchObject({ status: "ok" });
 });
 
+// Checked through the public pages, so the scenarios that use it also run against a build with no GraphQL route.
 Given("the content repository contains a page with slug {string}", async ({ request }, slug: string) => {
-  const data = await graphql(request, PAGE_QUERY, { slug });
-  const page = data["page"] as { slug?: string } | null;
-  expect(page).not.toBeNull();
-  expect(page?.slug).toBe(slug);
+  const response = await request.get(slug === "about" ? "/about" : `/updates/${slug}`);
+  expect(response.ok()).toBeTruthy();
+  expect(await response.text()).toContain("<h1>");
 });
 
 Given("the content repository contains multiple update posts", async ({ request }) => {
-  const data = await graphql(request, UPDATES_QUERY);
-  const updates = data["updates"] as unknown[];
-  expect(updates.length).toBeGreaterThan(1);
+  const html = await (await request.get("/updates")).text();
+  expect([...html.matchAll(/href="\/updates\/[^"]+"/g)].length).toBeGreaterThan(1);
 });
 
 Given("the content repository contains a draft page", async ({ request }) => {

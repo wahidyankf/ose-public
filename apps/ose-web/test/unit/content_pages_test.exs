@@ -40,8 +40,9 @@ defmodule OseWeb.ContentPagesTest do
     html = %{live_action: :about, page: page} |> PageLive.render() |> rendered_to_string()
 
     assert html =~ "<h1>About OSE Platform</h1>"
-    assert html =~ "<h2>Mission</h2>"
-    assert html =~ "<h2>Principles</h2>"
+    assert html =~ "Mission body."
+    refute html =~ "<h2>Mission</h2>"
+    refute html =~ "<h2>Principles</h2>"
   end
 
   # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first

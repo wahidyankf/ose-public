@@ -36,4 +36,30 @@ defmodule OseWeb.SeoTest do
     assert robots =~ "Allow: /"
     assert robots =~ "Sitemap: #{SiteMeta.site_url()}/sitemap.xml"
   end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The sitemap lists the updates listing page
+  test "the sitemap lists the updates listing page", %{source: source} do
+    assert SiteMeta.sitemap_xml(source) =~ "<loc>#{SiteMeta.site_url()}/updates</loc>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap update entries carry last-modified dates
+  test "each sitemap update entry carries its last-modified date", %{source: source} do
+    xml = SiteMeta.sitemap_xml(source)
+
+    assert xml =~
+             "<loc>#{SiteMeta.site_url()}/updates/2026-02-06-phase-2</loc><lastmod>2026-02-06</lastmod>"
+
+    assert xml =~
+             "<loc>#{SiteMeta.site_url()}/updates/2026-02-04-phase-1</loc><lastmod>2026-02-04</lastmod>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap URLs have no trailing slash
+  test "no sitemap url ends with a slash", %{source: source} do
+    locs =
+      Regex.scan(~r{<loc>(.*?)</loc>}, SiteMeta.sitemap_xml(source), capture: :all_but_first)
+      |> List.flatten()
+
+    assert length(locs) == 5
+    for loc <- locs, do: refute(String.ends_with?(loc, "/"))
+  end
 end

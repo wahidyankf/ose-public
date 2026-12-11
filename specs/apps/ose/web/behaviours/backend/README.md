@@ -13,13 +13,17 @@ Organized per bounded context (one folder per BC).
 
 ## Coverage
 
-| Bounded Context | Folder      | Feature             | Behaviour IDs                         |
-| --------------- | ----------- | ------------------- | ------------------------------------- |
-| content         | `content/`  | `content-retrieval` | OSE-WEB-001, OSE-WEB-002, OSE-WEB-003 |
-| search          | `search/`   | `search`            | OSE-WEB-004                           |
-| rss-feed        | `rss-feed/` | `rss-feed`          | OSE-WEB-005                           |
-| seo             | `seo/`      | `seo`               | OSE-WEB-006                           |
-| health          | `health/`   | `health`            | OSE-WEB-007                           |
+| Bounded Context | Folder           | Feature             | Behaviour IDs                                                   |
+| --------------- | ---------------- | ------------------- | --------------------------------------------------------------- |
+| content         | `content/`       | `content-retrieval` | OSE-WEB-001, OSE-WEB-002, OSE-WEB-003, OSE-WEB-011, OSE-WEB-012 |
+| search          | `search/`        | `search`            | OSE-WEB-004                                                     |
+| rss-feed        | `rss-feed/`      | `rss-feed`          | OSE-WEB-005                                                     |
+| seo             | `seo/`           | `seo`               | OSE-WEB-006, OSE-WEB-017                                        |
+| health          | `health/`        | `health`            | OSE-WEB-007, OSE-WEB-016                                        |
+| static assets   | `static-assets/` | `static-assets`     | OSE-WEB-013                                                     |
+| security        | `security/`      | `security-headers`  | OSE-WEB-014                                                     |
+| routing         | `routing/`       | `routing`           | OSE-WEB-015                                                     |
+| operations      | `operations/`    | `operations`        | OSE-WEB-018                                                     |
 
 ## File naming
 
@@ -42,6 +46,10 @@ HTTP paths (`/feed.xml`, `/sitemap.xml`, `/robots.txt`, `/health`).
 - **web perspective counterpart**: [`../../web/gherkin/`](../frontend/README.md)
 - [content](./content/) — platform-be Gherkin Domain
 - [health](./health/) — platform-be Gherkin Domain
+- [operations](./operations/) — platform-be Gherkin Domain
+- [routing](./routing/) — platform-be Gherkin Domain
 - [rss-feed](./rss-feed/) — platform-be Gherkin Domain
 - [search](./search/) — platform-be Gherkin Domain
+- [security](./security/) — platform-be Gherkin Domain
 - [seo](./seo/) — platform-be Gherkin Domain
+- [static-assets](./static-assets/) — platform-be Gherkin Domain

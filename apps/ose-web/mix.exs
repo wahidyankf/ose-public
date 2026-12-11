@@ -37,7 +37,15 @@ defmodule OseWeb.MixProject do
           check: [apps: []]
         ]
       ],
-      listeners: [Phoenix.CodeReloader]
+      listeners: [Phoenix.CodeReloader],
+      # The production artifact: `MIX_ENV=prod mix release` writes
+      # _build/prod/rel/ose_web, which bin/ose_web starts with `start` or `daemon`.
+      releases: [
+        ose_web: [
+          include_executables_for: [:unix],
+          applications: [runtime_tools: :permanent]
+        ]
+      ]
     ]
   end
 

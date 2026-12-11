@@ -89,12 +89,13 @@ func isStandard(imported string) bool {
 }
 
 // standardBreach refuses the effectful standard packages in the domain and application layers. The rest of the
-// standard library is pure computation; io/fs is the read-only file-system port, net/url only parses values.
+// standard library is pure computation, and net/url only parses values. io/fs is the read-only file-system port: an
+// application use case may read through it, the domain may not read at all.
 func standardBreach(layer Layer, imported string) string {
 	if layer != LayerDomain && layer != LayerApplication {
 		return ""
 	}
-	if effectful(imported) {
+	if effectful(imported) || (layer == LayerDomain && imported == "io/fs") {
 		return string(layer) + " code does no I/O, so it may not import this standard package"
 	}
 	return ""

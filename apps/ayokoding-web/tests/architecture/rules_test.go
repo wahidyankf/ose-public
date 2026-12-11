@@ -41,6 +41,7 @@ func TestViolationsReportSyntheticBreaches(t *testing.T) {
 		{"domain reads the disk", "internal/domain/content", []string{"os"}, "os"},
 		{"domain serves http", "internal/domain/search", []string{"net/http"}, "net/http"},
 		{"domain walks file paths", "internal/domain/search", []string{"path/filepath"}, "path/filepath"},
+		{"domain reads through the file-system port", "internal/domain/coursepaths", []string{"io/fs"}, "io/fs"},
 		{"domain uses a third-party module", "internal/domain/content", []string{"github.com/yuin/goldmark"}, "goldmark"},
 		{"domain imports application", "internal/domain/content", []string{module + "/internal/application/parity"}, "application/parity"},
 		{"domain imports an adapter", "internal/domain/content", []string{module + "/internal/adapters/out/markdown"}, "adapters/out/markdown"},
@@ -78,9 +79,11 @@ func TestViolationsAllowTheDependencyRule(t *testing.T) {
 		imports []string
 	}{
 		{"domain uses pure std and another domain package", "internal/domain/search",
-			[]string{"strings", "sort", "time", "net/url", "encoding/json", "io/fs", module + "/internal/domain/content"}},
+			[]string{"strings", "sort", "time", "net/url", "encoding/json", module + "/internal/domain/content"}},
 		{"application uses domain", "internal/application/calculatorpage",
 			[]string{"fmt", module + "/internal/domain/calculator"}},
+		{"application reads through the file-system port", "internal/application/parity",
+			[]string{"io/fs", module + "/internal/domain/redirect"}},
 		{"application uses another application package", "internal/application/parity",
 			[]string{module + "/internal/application/calculatorpage"}},
 		{"in-adapter uses application, domain and a library", "internal/adapters/in/web",

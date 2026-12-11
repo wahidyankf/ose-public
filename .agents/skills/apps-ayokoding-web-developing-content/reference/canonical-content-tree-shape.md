@@ -29,4 +29,4 @@ learn/<domain>/<area>/<topic>/
 - `business/` — 4+ files
 - `personal-development/` — 50+ files (formerly `human/`), area: `tools/`
 
-**Redirect map**: any new URL renames must be added to the `learnReorg` rules in `apps/ayokoding-web/internal/web/redirects.go`.
+**Redirect map**: any new URL renames must be added to the `learnReorg` rules in `apps/ayokoding-web/internal/domain/redirect/redirects.go`.

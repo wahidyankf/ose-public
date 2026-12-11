@@ -3,7 +3,7 @@ package integration_test
 import (
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 // TestScoreBasisOnTheSharedRosterRanksEveryBenchmarkByRawScore runs the per-benchmark view over the shared roster for

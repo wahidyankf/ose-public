@@ -35,9 +35,9 @@ type Consensus struct {
 	Considered int
 }
 
-// consensusOrder is every consensus outcome in display order: the rated tiers,
+// ConsensusOrder is every consensus outcome in display order: the rated tiers,
 // then the models whose benchmarks do not agree, then the insufficient models.
-var consensusOrder = []string{"ultra", "planning", "execution", "fast", "no-consensus", "insufficient"}
+var ConsensusOrder = []string{"ultra", "planning", "execution", "fast", "no-consensus", "insufficient"}
 
 // consensusRank orders the consensus outcomes; higher is more capable.
 var consensusRank = map[string]int{
@@ -199,14 +199,14 @@ func SortConsensus(models []ScoredModel) {
 // ComputeTierGroups groups the shown models by consensus outcome in display
 // order, each group ordered by SortConsensus.
 func ComputeTierGroups(shown []Model, full *Dataset) TierGroups {
-	groups := make(TierGroups, len(consensusOrder))
-	for _, tier := range consensusOrder {
+	groups := make(TierGroups, len(ConsensusOrder))
+	for _, tier := range ConsensusOrder {
 		groups[tier] = []ScoredModel{}
 	}
 	for _, scored := range ScoreModels(shown, full) {
 		groups[scored.Tier] = append(groups[scored.Tier], scored)
 	}
-	for _, tier := range consensusOrder {
+	for _, tier := range ConsensusOrder {
 		SortConsensus(groups[tier])
 	}
 	return groups

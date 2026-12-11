@@ -1,11 +1,13 @@
-package benchmark_test
+package benchmarkpage_test
 
 import (
 	"net/url"
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 // TestBuildPageCarriesTheMethodologyAndSources checks the static parts of the
@@ -14,7 +16,7 @@ import (
 func TestBuildPageCarriesTheMethodologyAndSources(t *testing.T) {
 	dataset := loadDataset(t)
 	for _, locale := range []string{"en", "id"} {
-		page := benchmark.BuildPage(dataset, url.Values{}, locale)
+		page := benchmarkpage.BuildPage(dataset, url.Values{}, locale)
 		if page.Title == "" || page.Subtitle == "" || page.IndependentOnly == "" || page.JumpLabel == "" {
 			t.Fatalf("%s: the header copy is missing", locale)
 		}
@@ -45,11 +47,11 @@ func TestBuildPageCarriesTheMethodologyAndSources(t *testing.T) {
 // on one codec: an invalid query yields the invalid fragment in both.
 func TestBuildPageDecodesTheQueryAsTheFragmentDoes(t *testing.T) {
 	dataset := loadDataset(t)
-	page := benchmark.BuildPage(dataset, mustParseBenchmarkQuery(t, "harness[cursor]=1"), "en")
+	page := benchmarkpage.BuildPage(dataset, mustParseBenchmarkQuery(t, "harness[cursor]=1"), "en")
 	if !page.Fragment.Invalid {
 		t.Fatal("an invalid query must yield the invalid fragment")
 	}
-	valid := benchmark.BuildPage(dataset, mustParseBenchmarkQuery(t, "harness=cursor"), "en")
+	valid := benchmarkpage.BuildPage(dataset, mustParseBenchmarkQuery(t, "harness=cursor"), "en")
 	if valid.Fragment.Invalid || valid.Fragment.Count == 0 {
 		t.Fatal("a valid harness query must render its rows")
 	}
@@ -60,7 +62,7 @@ func TestBuildPageDecodesTheQueryAsTheFragmentDoes(t *testing.T) {
 // and one table row per shown model.
 func TestFragmentSectionsCoverTheRatedTiersAndTheTable(t *testing.T) {
 	dataset := loadDataset(t)
-	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "en")
 	if len(fragment.Tiers) != 4 {
 		t.Fatalf("tier map has %d sections, want 4", len(fragment.Tiers))
 	}
@@ -81,7 +83,7 @@ func TestFragmentSectionsCoverTheRatedTiersAndTheTable(t *testing.T) {
 // TestTierFilterKeepsOneSection checks that a tier filter leaves only that tier's section.
 func TestTierFilterKeepsOneSection(t *testing.T) {
 	dataset := loadDataset(t)
-	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{Tier: "ultra"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "ultra"}, "en")
 	if len(fragment.Tiers) != 1 || fragment.Tiers[0].Tier != "ultra" {
 		t.Fatalf("tier filter must keep only the ultra section, got %+v", fragment.Tiers)
 	}
@@ -97,7 +99,7 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 		for _, target := range dataset.SubstituteTargetOptions() {
 			for _, harness := range dataset.SubstituteHarnessOptions() {
 				state := benchmark.UrlState{Sub: target.Value, SubHarness: harness.Value}
-				finder := benchmark.BuildFragment(dataset, state, locale).Finder
+				finder := benchmarkpage.BuildFragment(dataset, state, locale).Finder
 				if finder.Kind == "" {
 					t.Fatalf("a chosen target must yield a finder outcome, target %s", target.Value)
 				}
@@ -131,7 +133,7 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 // execution models, so the finder offers the best-rated options instead.
 func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
 	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
-	finder := benchmark.BuildFragment(dataset, benchmark.UrlState{Sub: "target", SubHarness: "h1"}, "en").Finder
+	finder := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Sub: "target", SubHarness: "h1"}, "en").Finder
 	if finder.Kind != benchmark.SubstituteNearest {
 		t.Fatalf("finder kind = %q, want nearest", finder.Kind)
 	}
@@ -148,7 +150,7 @@ func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
 func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
 	dataset := loadDataset(t)
 	for _, state := range []benchmark.UrlState{{}, {Sub: "no-such-model"}} {
-		finder := benchmark.BuildFragment(dataset, state, "id").Finder
+		finder := benchmarkpage.BuildFragment(dataset, state, "id").Finder
 		if finder.Kind != "" || finder.TargetText != "" || len(finder.Rows) != 0 {
 			t.Fatalf("no known target must show no outcome, got %+v", finder)
 		}
@@ -162,7 +164,7 @@ func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
 // and that a row for a model without a price shows dashes.
 func TestTableRowsCarryPricesAndScores(t *testing.T) {
 	dataset := loadDataset(t)
-	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "en")
 	for _, row := range fragment.Table {
 		if row.TierLabel == "" || len(row.Scores) != len(dataset.Config.Specs) {
 			t.Fatalf("table row misses its tier or scores: %+v", row)
@@ -173,7 +175,7 @@ func TestTableRowsCarryPricesAndScores(t *testing.T) {
 			}
 		}
 	}
-	fragmentID := benchmark.BuildFragment(dataset, benchmark.UrlState{}, "id")
+	fragmentID := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "id")
 	if len(fragmentID.Table) == 0 || fragmentID.Table[0].TierLabel == "" {
 		t.Fatal("the Indonesian table must render too")
 	}
@@ -194,8 +196,8 @@ func TestMethodologyNamesTheFiveScoreBasisOptions(t *testing.T) {
 		t.Fatalf("score basis lists %d benchmarks, want 4", len(names))
 	}
 	for _, locale := range []string{"en", "id"} {
-		page := benchmark.BuildPage(dataset, url.Values{}, locale)
-		options := "(" + benchmark.Copy(locale, "aiBenchScoreBasisConsensus") + ", " + strings.Join(names, ", ") + ")"
+		page := benchmarkpage.BuildPage(dataset, url.Values{}, locale)
+		options := "(" + benchmarkpage.Copy(locale, "aiBenchScoreBasisConsensus") + ", " + strings.Join(names, ", ") + ")"
 		if !strings.Contains(page.Method.ScoreBasis, options) {
 			t.Fatalf("%s: score basis paragraph %q must name the five options %s", locale, page.Method.ScoreBasis, options)
 		}
@@ -208,10 +210,10 @@ func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
 	dataset := loadDataset(t)
 	const english = "Limited rollout in Codex; check your plan."
 	const indonesian = "Dirilis terbatas di Codex; cek paket Anda."
-	if got := benchmark.NoteText(english, "en"); got != english {
+	if got := benchmarkpage.NoteText(english, "en"); got != english {
 		t.Fatalf("English note changed: %q", got)
 	}
-	page := benchmark.BuildPage(dataset, url.Values{}, "id")
+	page := benchmarkpage.BuildPage(dataset, url.Values{}, "id")
 	found := false
 	for _, row := range page.Fragment.Table {
 		for _, note := range row.Notes {
@@ -232,7 +234,7 @@ func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
 // no-average line (raw scores, unranked, benchmark tiers) and its benchmark anchor list, in both locales.
 func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
 	dataset := loadDataset(t)
-	page := benchmark.BuildPage(dataset, url.Values{}, "en")
+	page := benchmarkpage.BuildPage(dataset, url.Values{}, "en")
 	if page.Method.RawScores != "A per-benchmark view shows raw operator figures with no normalization or weighting." {
 		t.Fatalf("raw scores paragraph = %q", page.Method.RawScores)
 	}
@@ -254,7 +256,7 @@ func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
 		}
 	}
 	for _, locale := range []string{"en", "id"} {
-		localized := benchmark.BuildPage(dataset, url.Values{}, locale)
+		localized := benchmarkpage.BuildPage(dataset, url.Values{}, locale)
 		if localized.Method.RawScores == "" || localized.Method.Unranked == "" || localized.Method.BenchmarkTiers == "" || localized.Method.AnchorsIntro == "" {
 			t.Fatalf("%s: a methodology paragraph is missing", locale)
 		}
@@ -266,7 +268,7 @@ func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
 func TestMethodologyLeavesOutABenchmarkWithNoAnchorScore(t *testing.T) {
 	dataset := loadDataset(t)
 	dataset.Config.Specs = append(dataset.Config.Specs, benchmark.BenchSpec{ID: "unanchored", Name: "Unanchored"})
-	page := benchmark.BuildPage(dataset, url.Values{}, "en")
+	page := benchmarkpage.BuildPage(dataset, url.Values{}, "en")
 	if len(page.Method.Anchors) == 0 {
 		t.Fatal("the anchored benchmarks must stay in the methodology")
 	}

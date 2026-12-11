@@ -20,7 +20,6 @@ import (
 func migrating() map[string]string {
 	return map[string]string{
 		"cmd/ayokoding-web":         "step 9: main imports wiring and the web adapter",
-		"internal/tools/benchmark":  "step 7: domain/benchmark, application/benchmarkpage",
 		"internal/tools/shareddata": "step 8: adapters/out/shareddata",
 		"internal/web":              "step 9: adapters/in/web, wiring, adapters/out/fixture",
 	}

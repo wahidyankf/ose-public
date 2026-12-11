@@ -1,4 +1,4 @@
-package benchmark
+package benchmarkpage
 
 // Presentation formatting ported from the old benchmark shell. Symbols
 // are formatting, never data: values arrive from the dataset and core.

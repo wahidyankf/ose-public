@@ -1,4 +1,4 @@
-package benchmark_test
+package benchmarkpage_test
 
 // The score basis ports the earlier TypeScript site's per-benchmark view (its tiers module, and
 // core/filter.ts): a named benchmark ranks the models by their raw score on it, places each on that benchmark's own
@@ -8,7 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 // scoreBasisIDs returns the model ids in order.
@@ -92,7 +94,7 @@ func TestScoreBasisFragmentRanksTiersStatesFloorsAndListsUnranked(t *testing.T) 
 		fixtureModel("high", map[string]float64{"b1": 80}),
 		fixtureModel("blank", map[string]float64{"b2": 90}),
 	)
-	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1"}, "en")
 
 	if len(fragment.BasisOptions) != 1+len(dataset.Config.Specs) || fragment.BasisOptions[0].Label != "Consensus tiers" {
 		t.Fatalf("score basis options = %+v, want consensus tiers then the %d benchmarks", fragment.BasisOptions, len(dataset.Config.Specs))
@@ -121,7 +123,7 @@ func TestScoreBasisFragmentRanksTiersStatesFloorsAndListsUnranked(t *testing.T) 
 }
 
 // tierSectionNamed returns the fragment's tier section for a tier, failing the test when it is missing.
-func tierSectionNamed(t *testing.T, fragment benchmark.Fragment, tier string) benchmark.TierSection {
+func tierSectionNamed(t *testing.T, fragment benchmarkpage.Fragment, tier string) benchmarkpage.TierSection {
 	t.Helper()
 	for _, section := range fragment.Tiers {
 		if section.Tier == tier {
@@ -129,7 +131,7 @@ func tierSectionNamed(t *testing.T, fragment benchmark.Fragment, tier string) be
 		}
 	}
 	t.Fatalf("tier section %q is missing from the fragment", tier)
-	return benchmark.TierSection{}
+	return benchmarkpage.TierSection{}
 }
 
 // TestScoreBasisTierSectionsHonourTheTierFilter proves a tier filter under a score basis keeps only the chosen tier's
@@ -139,7 +141,7 @@ func TestScoreBasisTierSectionsHonourTheTierFilter(t *testing.T) {
 		fixtureModel("fast-b1", scoresFor("fast")),
 		fixtureModel("ultra-b1", scoresFor("ultra")),
 	)
-	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1", Tier: "fast"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1", Tier: "fast"}, "en")
 	if len(fragment.Tiers) != 1 || fragment.Tiers[0].Tier != "fast" {
 		t.Fatalf("tier sections = %+v, want only the fast section", fragment.Tiers)
 	}

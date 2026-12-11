@@ -1,6 +1,6 @@
 // Code generated from the earlier TypeScript site's note translations; the English text is the dataset's own note.
 
-package benchmark
+package benchmarkpage
 
 // idNotes maps each English dataset note to its Indonesian text. A note without an entry reads in English.
 var idNotes = map[string]string{

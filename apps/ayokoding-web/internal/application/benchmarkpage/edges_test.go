@@ -1,10 +1,12 @@
-package benchmark_test
+package benchmarkpage_test
 
 import (
 	"encoding/json"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
 )
 
@@ -366,7 +368,7 @@ func TestBenchmarkTierRejectsUnknownBenchmark(t *testing.T) {
 	if got := benchmark.ConsensusRank("no-such-tier"); got != -1 {
 		t.Fatalf("unknown consensus rank = %d", got)
 	}
-	if got := benchmark.FormatIndex(-2.5, "en"); got != "-2.5" {
+	if got := benchmarkpage.FormatIndex(-2.5, "en"); got != "-2.5" {
 		t.Fatalf("negative index = %q", got)
 	}
 }

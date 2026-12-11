@@ -11,15 +11,17 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/calculatorpage"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 )
 
 // templates embeds pages, fragments, and discovery documents. P2 grows this
@@ -840,7 +842,7 @@ func (s *Server) handleBenchmark(writer http.ResponseWriter, request *http.Reque
 		s.notFound(writer, request, "en")
 		return
 	}
-	page := benchmark.BuildPage(s.deps.Benchmark, request.URL.Query(), locale)
+	page := benchmarkpage.BuildPage(s.deps.Benchmark, request.URL.Query(), locale)
 	data := map[string]any{
 		"Shell": s.baseShell(locale, page.Title, page.Subtitle, "/"+locale+"/tools/ai-benchmark"),
 		"Page":  page,
@@ -864,7 +866,7 @@ func (s *Server) handleBenchmarkFragment(writer http.ResponseWriter, request *ht
 	locale := fragmentLocale(request)
 	query := request.URL.Query()
 	query.Del("locale")
-	fragment := benchmark.DecodeFragment(query, s.deps.Benchmark, locale)
+	fragment := benchmarkpage.DecodeFragment(query, s.deps.Benchmark, locale)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/ai-benchmark", fragment.Encoded, fragment.Invalid))

@@ -8,8 +8,8 @@ package benchmark
 
 import "sort"
 
-// ratedBenchmarkTiers are the per-benchmark rated tiers in display order.
-var ratedBenchmarkTiers = []string{"ultra", "planning", "execution", "fast"}
+// RatedBenchmarkTiers are the per-benchmark rated tiers in display order.
+var RatedBenchmarkTiers = []string{"ultra", "planning", "execution", "fast"}
 
 // BenchmarkRow is one model on the chosen benchmark: its raw score and its
 // per-benchmark tier.
@@ -38,8 +38,8 @@ func (d *Dataset) IsKnownBenchmark(value string) bool {
 // ComputeBenchmarkGroups groups the shown models by their tier on one
 // benchmark. Each group is ordered by descending raw score, then ascending id.
 func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) BenchmarkGroups {
-	groups := make(map[string][]BenchmarkRow, len(ratedBenchmarkTiers))
-	for _, tier := range ratedBenchmarkTiers {
+	groups := make(map[string][]BenchmarkRow, len(RatedBenchmarkTiers))
+	for _, tier := range RatedBenchmarkTiers {
 		groups[tier] = []BenchmarkRow{}
 	}
 	unranked := []Model{}
@@ -53,12 +53,12 @@ func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) Benc
 		}
 		groups[tier] = append(groups[tier], BenchmarkRow{Model: *model, Score: figure.Value, Tier: tier})
 	}
-	for _, tier := range ratedBenchmarkTiers {
+	for _, tier := range RatedBenchmarkTiers {
 		sort.SliceStable(groups[tier], func(a, b int) bool {
 			return rowBefore(groups[tier][a], groups[tier][b])
 		})
 	}
-	return BenchmarkGroups{Groups: groups, Unranked: unranked, Anchors: benchmarkAnchors(full, benchmark)}
+	return BenchmarkGroups{Groups: groups, Unranked: unranked, Anchors: BenchmarkAnchors(full, benchmark)}
 }
 
 // rowBefore orders two rows by descending raw score, then ascending id.
@@ -69,8 +69,8 @@ func rowBefore(a, b BenchmarkRow) bool {
 	return a.Model.ID < b.Model.ID
 }
 
-// benchmarkAnchors is each anchored tier's anchor on one benchmark, scored.
-func benchmarkAnchors(full *Dataset, benchmark string) map[string]*BenchmarkRow {
+// BenchmarkAnchors is each anchored tier's anchor on one benchmark, scored.
+func BenchmarkAnchors(full *Dataset, benchmark string) map[string]*BenchmarkRow {
 	anchors := make(map[string]*BenchmarkRow, len(full.Config.AnchoredTiers))
 	ids := full.Config.BenchmarkTierAnchors[benchmark]
 	for _, tier := range full.Config.AnchoredTiers {

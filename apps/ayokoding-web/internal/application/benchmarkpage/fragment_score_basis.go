@@ -1,4 +1,4 @@
-package benchmark
+package benchmarkpage
 
 // The score basis view of the comparison fragment: the per-benchmark tier
 // map with each tier's anchor and floor, the closed unranked list, and the
@@ -9,20 +9,22 @@ package benchmark
 import (
 	"sort"
 	"strconv"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 // basisOptions lists the score basis choices: the consensus tiers, then each
 // benchmark by its name.
-func basisOptions(dataset *Dataset, locale string) []Option {
-	options := []Option{{Value: "", Label: Copy(locale, "aiBenchScoreBasisConsensus")}}
+func basisOptions(dataset *benchmark.Dataset, locale string) []benchmark.Option {
+	options := []benchmark.Option{{Value: "", Label: Copy(locale, "aiBenchScoreBasisConsensus")}}
 	for _, spec := range dataset.Config.Specs {
-		options = append(options, Option{Value: spec.ID, Label: spec.Name})
+		options = append(options, benchmark.Option{Value: spec.ID, Label: spec.Name})
 	}
 	return options
 }
 
 // benchmarkName is a benchmark's display name, or its id when it has no spec.
-func benchmarkName(dataset *Dataset, id string) string {
+func benchmarkName(dataset *benchmark.Dataset, id string) string {
 	if spec, ok := dataset.Spec(id); ok {
 		return spec.Name
 	}
@@ -31,9 +33,9 @@ func benchmarkName(dataset *Dataset, id string) string {
 
 // scoreBasisSections fills the score basis view of the fragment and returns it.
 // The consensus disclosures are left empty: the unranked list replaces them.
-func scoreBasisSections(dataset *Dataset, shown []Model, state UrlState, locale string, fragment Fragment) Fragment {
+func scoreBasisSections(dataset *benchmark.Dataset, shown []benchmark.Model, state benchmark.UrlState, locale string, fragment Fragment) Fragment {
 	name := benchmarkName(dataset, state.Benchmark)
-	groups := ComputeBenchmarkGroups(shown, state.Benchmark, dataset)
+	groups := benchmark.ComputeBenchmarkGroups(shown, state.Benchmark, dataset)
 	fragment.TierHeading = Copy(locale, "aiBenchRankListHeading", "benchmark", name)
 	fragment.Tiers = buildBenchmarkSections(dataset, groups, state, locale)
 	fragment.Unranked = buildBenchmarkUnranked(dataset, groups.Unranked, state.Benchmark, locale)
@@ -45,7 +47,7 @@ func scoreBasisSections(dataset *Dataset, shown []Model, state UrlState, locale 
 // buildBenchmarkSections draws the per-benchmark rated tiers, highest first,
 // honouring the tier filter. Each row's bar is its raw score on the benchmark,
 // and each anchored tier states its anchor and floor on that benchmark.
-func buildBenchmarkSections(dataset *Dataset, groups BenchmarkGroups, state UrlState, locale string) []TierSection {
+func buildBenchmarkSections(dataset *benchmark.Dataset, groups benchmark.BenchmarkGroups, state benchmark.UrlState, locale string) []TierSection {
 	name := benchmarkName(dataset, state.Benchmark)
 	anchored := make(map[string]bool, len(groups.Anchors))
 	for _, anchor := range groups.Anchors {
@@ -54,7 +56,7 @@ func buildBenchmarkSections(dataset *Dataset, groups BenchmarkGroups, state UrlS
 		}
 	}
 	var sections []TierSection
-	for _, tier := range ratedBenchmarkTiers {
+	for _, tier := range benchmark.RatedBenchmarkTiers {
 		if state.Tier != "" && state.Tier != tier {
 			continue
 		}
@@ -88,11 +90,11 @@ func buildBenchmarkSections(dataset *Dataset, groups BenchmarkGroups, state UrlS
 
 // buildBenchmarkUnranked is the closed list of models with no scored figure on
 // the benchmark, sorted by name.
-func buildBenchmarkUnranked(dataset *Dataset, models []Model, benchmark, locale string) ListView {
-	name := benchmarkName(dataset, benchmark)
-	scored := make([]ScoredModel, 0, len(models))
+func buildBenchmarkUnranked(dataset *benchmark.Dataset, models []benchmark.Model, benchmarkID, locale string) ListView {
+	name := benchmarkName(dataset, benchmarkID)
+	scored := make([]benchmark.ScoredModel, 0, len(models))
 	for _, model := range models {
-		scored = append(scored, ScoredModel{Model: model, Tier: "unranked"})
+		scored = append(scored, benchmark.ScoredModel{Model: model, Tier: "unranked"})
 	}
 	return buildDisclosure(dataset, scored, locale,
 		Copy(locale, "aiBenchUnrankedHeading", "benchmark", name, "count", strconv.Itoa(len(models))),
@@ -105,12 +107,12 @@ func activeRank(tier string) int {
 	if tier == "unranked" {
 		return -1
 	}
-	return ConsensusRank(tier)
+	return benchmark.ConsensusRank(tier)
 }
 
 // tableEntry is one model of the benchmark table with its tier on the chosen benchmark.
 type tableEntry struct {
-	scored ScoredModel
+	scored benchmark.ScoredModel
 	tier   string
 }
 
@@ -131,12 +133,12 @@ func tableBefore(a, b tableEntry) bool {
 
 // buildBenchmarkTable lists every shown model with its tier on the chosen
 // benchmark, in the order tableBefore sets.
-func buildBenchmarkTable(dataset *Dataset, shown []Model, benchmark, locale string) []ModelRowView {
-	scored := ScoreModels(shown, dataset)
+func buildBenchmarkTable(dataset *benchmark.Dataset, shown []benchmark.Model, benchmarkID, locale string) []ModelRowView {
+	scored := benchmark.ScoreModels(shown, dataset)
 	entries := make([]tableEntry, 0, len(scored))
 	for index := range scored {
 		model := scored[index].Model
-		entries = append(entries, tableEntry{scored: scored[index], tier: dataset.BenchmarkTier(&model, benchmark)})
+		entries = append(entries, tableEntry{scored: scored[index], tier: dataset.BenchmarkTier(&model, benchmarkID)})
 	}
 	sort.SliceStable(entries, func(i, j int) bool { return tableBefore(entries[i], entries[j]) })
 	rows := make([]ModelRowView, 0, len(entries))

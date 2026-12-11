@@ -3,7 +3,7 @@ package benchmark_test
 import (
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 func TestBenchmarkURLRoundTripPreservesState(t *testing.T) {

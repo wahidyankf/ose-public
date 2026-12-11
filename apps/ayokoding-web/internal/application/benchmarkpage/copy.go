@@ -1,4 +1,4 @@
-package benchmark
+package benchmarkpage
 
 // Page copy of the AI benchmark, keyed by the earlier TypeScript site's aiBench* translation
 // keys (the earlier TypeScript site's translation module), so the

@@ -1,4 +1,4 @@
-package benchmark
+package benchmarkpage
 
 // Page view of the AI benchmark: the static header, the methodology, and the
 // sources around the filter-driven fragment. The methodology and sources are
@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 // PageView is everything the full benchmark page renders.
@@ -93,7 +95,7 @@ var methodDescriptionKeys = map[string]string{
 }
 
 // BuildPage renders the page view for one filter query, decoded as the fragment decodes it.
-func BuildPage(dataset *Dataset, query url.Values, locale string) PageView {
+func BuildPage(dataset *benchmark.Dataset, query url.Values, locale string) PageView {
 	return PageView{
 		Locale:           locale,
 		Title:            Copy(locale, "aiBenchTitle"),
@@ -111,8 +113,8 @@ func BuildPage(dataset *Dataset, query url.Values, locale string) PageView {
 
 // buildMethodology reads each rule, version, operator order, and roster scope
 // from the shared dataset.
-func buildMethodology(dataset *Dataset, locale string) MethodologyView {
-	frontier, catalogs, inHouse := RosterScope(dataset, locale)
+func buildMethodology(dataset *benchmark.Dataset, locale string) MethodologyView {
+	frontier, catalogs, inHouse := benchmark.RosterScope(dataset, locale)
 	view := MethodologyView{
 		Heading:        Copy(locale, "aiBenchMethodHeading"),
 		Intro:          Copy(locale, "aiBenchMethodBenchmarksIntro"),
@@ -134,7 +136,7 @@ func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 	for _, spec := range dataset.Config.Specs {
 		names := make([]string, 0, len(spec.OperatorOrder))
 		for _, id := range spec.OperatorOrder {
-			names = append(names, dataset.operatorShortName(id))
+			names = append(names, dataset.OperatorShortName(id))
 		}
 		view.Benchmarks = append(view.Benchmarks, MethodBenchmark{
 			Name:        spec.Name,
@@ -149,10 +151,10 @@ func buildMethodology(dataset *Dataset, locale string) MethodologyView {
 }
 
 // methodAnchors lists each benchmark's tier anchors with their scores, in spec order, as the old list does; a benchmark with no anchor score is left out.
-func methodAnchors(dataset *Dataset, locale string) []MethodAnchor {
+func methodAnchors(dataset *benchmark.Dataset, locale string) []MethodAnchor {
 	var lines []MethodAnchor
 	for _, spec := range dataset.Config.Specs {
-		anchors := benchmarkAnchors(dataset, spec.ID)
+		anchors := benchmark.BenchmarkAnchors(dataset, spec.ID)
 		var parts []string
 		for _, tier := range dataset.Config.AnchoredTiers {
 			anchor := anchors[tier]
@@ -170,7 +172,7 @@ func methodAnchors(dataset *Dataset, locale string) []MethodAnchor {
 }
 
 // scoreBasisNames lists the benchmark names the score basis control offers, in spec order.
-func scoreBasisNames(dataset *Dataset) []string {
+func scoreBasisNames(dataset *benchmark.Dataset) []string {
 	names := make([]string, 0, len(dataset.Config.Specs))
 	for _, spec := range dataset.Config.Specs {
 		names = append(names, spec.Name)
@@ -184,7 +186,7 @@ func joinArrow(names []string) string {
 }
 
 // buildSources lists the benchmark operators and price pages with their checked dates.
-func buildSources(dataset *Dataset, locale string) SourcesView {
+func buildSources(dataset *benchmark.Dataset, locale string) SourcesView {
 	view := SourcesView{
 		Heading:           Copy(locale, "aiBenchSourcesHeading"),
 		BenchmarksHeading: Copy(locale, "aiBenchSourcesBenchmarks"),

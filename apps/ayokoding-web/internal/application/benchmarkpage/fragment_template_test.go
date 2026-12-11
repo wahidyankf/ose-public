@@ -1,4 +1,4 @@
-package benchmark_test
+package benchmarkpage_test
 
 import (
 	"html/template"
@@ -6,7 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
 // fragmentTemplate parses the coordinated htmx fragment template. The
@@ -22,7 +24,7 @@ func fragmentTemplate(t *testing.T) *template.Template {
 	return parsed
 }
 
-func renderFragment(t *testing.T, parsed *template.Template, fragment benchmark.Fragment) string {
+func renderFragment(t *testing.T, parsed *template.Template, fragment benchmarkpage.Fragment) string {
 	t.Helper()
 	var out strings.Builder
 	if err := parsed.ExecuteTemplate(&out, "benchmark-fragment", fragment); err != nil {
@@ -33,7 +35,7 @@ func renderFragment(t *testing.T, parsed *template.Template, fragment benchmark.
 
 func TestBenchmarkFragmentTemplateRendersRows(t *testing.T) {
 	dataset := loadDataset(t)
-	fragment := benchmark.DecodeFragment(mustParseBenchmarkQuery(t, "harness=cursor"), dataset, "en")
+	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, "harness=cursor"), dataset, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
 	for _, marker := range []string{
 		`data-fragment="benchmark"`, `data-tool-filters`, `data-encoded-state="harness=cursor"`,
@@ -51,7 +53,7 @@ func TestBenchmarkFragmentTemplateRendersRows(t *testing.T) {
 
 func TestBenchmarkFragmentTemplateRendersEmptyState(t *testing.T) {
 	dataset := loadDataset(t)
-	fragment := benchmark.BuildFragment(dataset, benchmark.UrlState{Tier: "no-such-tier"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "no-such-tier"}, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
 	if !strings.Contains(body, "data-empty-state") {
 		t.Fatal("empty fragment must show the empty state")
@@ -63,7 +65,7 @@ func TestBenchmarkFragmentTemplateRendersEmptyState(t *testing.T) {
 
 func TestBenchmarkFragmentTemplateRendersInvalidFilters(t *testing.T) {
 	dataset := loadDataset(t)
-	fragment := benchmark.DecodeFragment(mustParseBenchmarkQuery(t, "harness[cursor]=1"), dataset, "en")
+	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, "harness[cursor]=1"), dataset, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
 	if !strings.Contains(body, "data-invalid-filters") || !strings.Contains(body, "invalid_filters") {
 		t.Fatal("invalid fragment must name the invalid_filters state")

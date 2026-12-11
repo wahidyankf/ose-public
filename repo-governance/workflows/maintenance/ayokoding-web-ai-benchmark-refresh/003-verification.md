@@ -37,7 +37,7 @@ The schema check runs in `ayokoding-web:test:integration`: `TestLoadDatasetPrese
 `libs/ayokoding-data/data/ai-benchmark.json` through `LoadDataset`, which rejects a defective file, and
 `TestEmbeddedMatchesSource` (in `shareddata_drift_test.go`) fails when the embedded copy drifts from it. The defect
 cases run in `ayokoding-web:test:quick` as `TestDatasetValidationRejectsEachDefect` in
-`internal/tools/benchmark/edges_test.go`.
+`internal/application/benchmarkpage/edges_test.go`.
 
 No `ayokoding-web` target generates or validates `docs/reference/ai-model-benchmarks.md`: its generator lived in the
 Next.js app, which is deleted in the PR that retired it. The page is now a frozen snapshot, so this workflow neither

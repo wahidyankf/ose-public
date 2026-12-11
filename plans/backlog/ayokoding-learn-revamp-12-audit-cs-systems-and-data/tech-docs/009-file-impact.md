@@ -8,7 +8,7 @@ edited files; Phase 0 confirms each exists on `origin/main` under the name shown
 
 ```text
 apps/
-├── ayokoding-www/
+├── ayokoding-web/
 │   ├── content/en/learn/courses/<each of the 34 slugs>/
 │   │   ├── _index.md                                                      [E] frontmatter only: prerequisites (if CP-1 changes them), estimatedHours
 │   │   ├── overview.md                                                    [E] scope sentence, honest boundaries
@@ -30,10 +30,9 @@ apps/
 │       ├── audited-courses.ts                                             [E] 34 rows (plan 11's registry), one per course, in the course's commit
 │       ├── audited-course-completion.steps.ts                             [E] the ninth scenario's step and the 34-slug constant; a `capstone` floors row if missing
 │       └── <plan 08's capstone content-shape step file, as merged>        [C] a CC6 shared-copy row, or the slug in a by-name list (006)
-├── ayokoding-www/src/features/course-paths/manifests/careers/immediately-effective/ai-engineer.json   [C] only on the AI-core exception (006)
-├── ayokoding-www/content/en/learn/paths/careers/immediately-effective/ai-engineer/_index.md            [C] same trigger
-├── ayokoding-www/tests/unit/features/course-paths/manifests/careers/careers-ai-manifest.unit.test.ts   [C] same trigger
-└── ayokoding-cli/
+├── manifests/careers/   [C] the AI-engineer path manifest, only on the AI-core exception (006)
+├── apps/ayokoding-web/content/en/learn/paths/careers/immediately-effective/ai-engineer/_index.md            [C] same trigger
+└── the retired example-harness CLI/
     ├── toolchains/
     │   ├── <catalog file, as merged>                                      [E] seven entries (valkey, mongodb, cassandra, dynamodb-local, timescaledb, gremlin, neo4j-gds), each only if its spike passes
     │   ├── gremlin/Dockerfile, neo4j-gds/Dockerfile                       [N] derived images; downloads checked by SHA-256
@@ -47,11 +46,11 @@ specs/apps/ayokoding/www/behaviours/backend/content/
 specs/apps/ayokoding/cli/<plan 05's selection feature, as merged>          [C] two scenarios if rung 2t or 2d is built (see the PRD)
 .github/workflows/
 ├── pr-quality-gate.yml                                                    [C] the `examples-plan` job's shard rule (rung 2b), if not merged by plan 11
-└── _reusable-ayokoding-www-examples-check.yml                             [C] `since` timeout 60 to 120 (rung 3), if not merged by plan 11
-.agents/skills/apps-ayokoding-www-developing-content/reference/
+└── the retired examples-check workflow                             [C] `since` timeout 60 to 120 (rung 3), if not merged by plan 11
+.agents/skills/apps-ayokoding-web-developing-content/reference/
 └── code-example-harness.md                                                [E] rules AU1, AU2, AU3 beside plan 05's determinism and service sections
 <generated harness routes for the skill above>                             [G] from `./rhino harness adapters generate`, if any change
-repo-governance/development/quality/gate-adapters/ayokoding-www.md        [E] extend the existing "Example Harness" pointer by one clause for AU1 to AU3
+repo-governance/development/quality/gate-adapters/ayokoding-web.md        [E] extend the existing "Example Harness" pointer by one clause for AU1 to AU3
 plans/
 ├── backlog/README.md, in-progress/README.md, done/README.md               [E] promotion and archival only
 └── in-progress/ayokoding-learn-revamp-12-audit-cs-systems-and-data/
@@ -69,26 +68,26 @@ page today). The count of changed files is a planning estimate of 9,000 to 11,00
 
 ## What Each Course Commit Contains
 
-| Path                                                                     | Always?                            | Why                                                                         |
-| ------------------------------------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------- |
-| `apps/ayokoding-www/content/en/learn/courses/<slug>/**`                  | yes                                | The audited course                                                          |
-| `apps/ayokoding-www/content/en/learn/courses/<slug>/_index.md`           | yes                                | `estimatedHours`, and `prerequisites` if CP-1 changed them                  |
-| `apps/ayokoding-www/tests/unit/be-steps/audited-courses.ts`              | yes                                | The course's registry row, committed GREEN                                  |
-| `apps/ayokoding-www/src/features/content/core/course-filler-baseline.ts` | six courses                        | Remove the entry and lower the cap (plan 09's ratchet)                      |
-| The AI manifest and its test                                             | only on the AI-1 exception         | The closure changed and the user chose to update the manifest (006)         |
-| Plan 08's capstone step file                                             | `capstone-solid-core`, if needed   | A CC6 row, or the slug in a by-name list                                    |
-| Regenerated `_index.md` files that belong to the course                  | when index generation changes them | Indexes are regenerated by the coordinator once per wave, never by an agent |
+| Path                                                           | Always?                            | Why                                                                         |
+| -------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------- |
+| `apps/ayokoding-web/content/en/learn/courses/<slug>/**`        | yes                                | The audited course                                                          |
+| `apps/ayokoding-web/content/en/learn/courses/<slug>/_index.md` | yes                                | `estimatedHours`, and `prerequisites` if CP-1 changed them                  |
+| the retired TypeScript tests                                   | yes                                | The course's registry row, committed GREEN                                  |
+| the retired Next.js app source                                 | six courses                        | Remove the entry and lower the cap (plan 09's ratchet)                      |
+| The AI manifest and its test                                   | only on the AI-1 exception         | The closure changed and the user chose to update the manifest (006)         |
+| Plan 08's capstone step file                                   | `capstone-solid-core`, if needed   | A CC6 row, or the slug in a by-name list                                    |
+| Regenerated `_index.md` files that belong to the course        | when index generation changes them | Indexes are regenerated by the coordinator once per wave, never by an agent |
 
-The toolchain additions (`apps/ayokoding-cli/toolchains/`) are one early commit of their own, and each rung of the CI
+The toolchain additions (`the retired toolchain catalog`) are one early commit of their own, and each rung of the CI
 ladder is one commit of its own with its test; none is part of a course commit.
 
 ## Not Touched
 
-- `apps/ayokoding-www/content/id/**` (series decision 35).
+- `apps/ayokoding-web/content/id/**` (series decision 35).
 - The courses that other plans own: plan 11's 32, plan 13's courses, the accounting and ERP courses, the eight
   capstones of plan 08, and the courses plans 09 and 10 write.
 - Every path manifest and path page, except the AI exception above.
-- `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` (never committed; restored if the dev server or a tool
+- `.serena/project.yml` (never committed; restored if the dev server or a tool
   rewrites them).
 - `.env.prod`, `.env.stag`, and every other `.env*` file except an uncommitted `.env.local` if the dev server needs
   one.
@@ -101,6 +100,6 @@ ladder is one commit of its own with its test; none is part of a course commit.
 container, component responsibility, relationship, or boundary: it changes content and data, adds catalog entries
 (data) and two selection behaviours to the CLI's existing selection component, and edits test-support code. The C4
 reconciliation in [../delivery.md](../delivery.md) therefore records "no change" with this reason, after reading the
-as-built document and any C4 document plan 05 added for `ayokoding-cli`. If rung 2t changes how the CLI's
+as-built document and any C4 document plan 05 added for the retired example-harness CLI. If rung 2t changes how the CLI's
 `examples affected` component decides what to run in a way that document describes, the sentence in the document is
 updated in the same commit and the reconciliation records that instead.

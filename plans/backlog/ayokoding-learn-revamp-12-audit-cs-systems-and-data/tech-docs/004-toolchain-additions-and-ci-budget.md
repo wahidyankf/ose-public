@@ -96,11 +96,11 @@ the value floor of the budget rule.
 
 1. **A catalog entry and its files.** A service entry gives the image reference **with a digest**, a `ready` argv, a
    `readyTimeout`, and the `resources` the service needs. A derived entry also gets a Dockerfile under
-   `apps/ayokoding-cli/toolchains/<id>/` whose downloads are checked by SHA-256 (`gremlin`, `neo4j-gds`). Phase 0
+   `the retired toolchain catalog` whose downloads are checked by SHA-256 (`gremlin`, `neo4j-gds`). Phase 0
    records the merged field names; this page uses plan 05's names as of 2026-10-09.
 2. **A fixture unit and a smoke row.** The CLI's own fixture course gets one unit for the id, and the smoke table
    gets a row, so `toolchains build <id>` and the double run are tested without a real course.
-3. **`ayokoding-cli toolchains build <id>`.** Run once per id in Phase 1 and recorded with the build time and image
+3. **the retired example-harness CLI.** Run once per id in Phase 1 and recorded with the build time and image
    size.
 
 **Fallback if a spike fails.** The id is not added. The units that needed it become labelled in-process models of the
@@ -122,7 +122,7 @@ fallback with the spike measurement.
 
 ## Why an Addition Is Expensive
 
-- **Any change under `apps/ayokoding-cli/toolchains/` puts the PR's examples check in FULL mode** (plan 05). The
+- **Any change under `the retired toolchain catalog` puts the PR's examples check in FULL mode** (plan 05). The
   check then runs every opted-in course in the repository, not the changed ones.
 - **FULL mode in a pull request still runs as `selection: since`.** The shard list for it is the same as for any
   `since` run, and the reusable workflow gives `since` a 60-minute timeout (plan 11 may have raised it; Phase 0
@@ -158,7 +158,7 @@ the evidence says otherwise.
 
 ## The CI Budget
 
-**What the check does today.** Plan 05's `examples-plan` job runs `ayokoding-cli examples affected` and emits the
+**What the check does today.** Plan 05's `examples-plan` job runs the retired example-harness CLI and emits the
 shard list; the reusable workflow runs each shard with `--shard K/N`, which splits the selected courses by sorted
 slug (shard K keeps every N-th course starting at K). Plan 11 adds the shard count by units (up to 8, rung 2b), a
 conditional weighted split (rung 2c), and a `since` timeout of 120 minutes (rung 3). Phase 0 reads the merged
@@ -287,7 +287,7 @@ again before every checkpoint push (on the measured `examples check` minutes of 
 2c, 3, and 4 are plan 11's names and meanings; rungs 2t and 2d are this plan's.
 
 - **Rung 2t. Toolchain-aware selection (this plan's; applied first).** A change under
-  `apps/ayokoding-cli/toolchains/` selects the courses that use the changed ids (the `toolchain` and `services` fields
+  `the retired toolchain catalog` selects the courses that use the changed ids (the `toolchain` and `services` fields
   of their `run.yaml`) instead of every opted-in course. The rule maps a changed path or catalog entry to the ids it
   affects: a folder or entry of one id affects that id; a shared file (the catalog schema, a base Dockerfile
   fragment) affects every id, so a real base bump still runs everything. A new id, with its folder, its catalog entry,
@@ -325,7 +325,7 @@ addition is made: the seven fall back as in the table above, `graph-databases` k
 already in the catalog, and the PR never enters FULL mode. This is the safe path, it still meets the definition of
 done for every course, and it is recorded in the ledger as a decision D4 and D6 outcome. It is not BLOCKED.
 
-**Tests for rungs 2t and 2d** (regression test first, in plan 05's `apps/ayokoding-cli` test layout, expected under
+**Tests for rungs 2t and 2d** (regression test first, in plan 05's the retired example-harness CLI test layout, expected under
 `internal/selection/` and the CLI's selection feature file; Phase 1 finds the merged paths):
 
 - **2t RED:** a changed-path set that adds `toolchains/valkey/**` and one catalog entry selects every opted-in course.

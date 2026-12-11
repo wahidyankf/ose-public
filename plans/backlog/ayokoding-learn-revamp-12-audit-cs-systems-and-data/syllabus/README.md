@@ -58,5 +58,4 @@ specification; the brief follows the merged state, and the ledger records the ca
 ## Source of Truth
 
 During execution, the briefs in this corpus are the target. After merge, the course pages under
-`apps/ayokoding-www/content/en/learn/courses/`, the completion test under `apps/ayokoding-www/tests/unit/be-steps/`, and
-the catalog entries under `apps/ayokoding-cli/toolchains/` are the source of truth, and this corpus is history.
+`apps/ayokoding-web/content/en/learn/courses/`, and the completion check in the app's Go test suite are the source of truth, and this corpus is history.

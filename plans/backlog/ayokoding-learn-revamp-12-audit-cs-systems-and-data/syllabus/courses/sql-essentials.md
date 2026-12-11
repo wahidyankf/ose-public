@@ -76,7 +76,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - **Size class M** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-audit-method.md#size-class-rule): words to write 0 (class S), units authored from scratch 0 (class S), reading edits 51 (class M).
 - **Agent packets**: one packet per defect group (anchors and sync, annotation and density, drilling and katas).
 - **CI weight**: about 7.3 CI shard-minutes per full run of this course (a planning figure; SP12 replaces it with a measurement).
-- **Wave 1**, slot 1. Maker: `apps-ayokoding-www-by-example-maker` for authoring gaps; fixer: `tutorial-by-example-fixer` for gate findings; `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 1**, slot 1. Maker: `apps-ayokoding-web-by-example-maker` for authoring gaps; fixer: `tutorial-by-example-fixer` for gate findings; `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: `advanced-sql-and-query-performance` (wave 2), `database-internals-and-storage-engines` (wave 5), `data-access-orms-and-query-builders` (wave 7), `search-and-information-retrieval` (wave 7), `build-your-own-orm-and-query-builder` (wave 8), `build-your-own-database` (wave 9), `nosql-databases` (wave 10), `graph-databases` (wave 11), `data-engineering` (wave 11).
 
 ## Prerequisite re-check
@@ -97,14 +97,14 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `sql-essentials` exits 0 (at most 2 repair cycles).
 - [ ] CP-6 Registry, guard, metadata, and closure: `FILLER` shows no fired rule for the course; `estimatedHours` recomputed from plan 03's drift test; `prerequisites` re-derived; the row `sql-essentials` (`by-example`) added to `AUDITED_COURSES` and `COMPLETION` green; plan 02's integrity tests (`PATH-TESTS`) green.
-- [ ] CP-7 Ledger row complete in `local-tmp/ayokoding-learn/execution-ledger.md`; one commit `fix(ayokoding-www): audit sql-essentials course` with only this course folder, its `_index.md`, and its `AUDITED_COURSES` row, and any other metadata file CP-6 changed (a prerequisite edge or the AI manifest).
+- [ ] CP-7 Ledger row complete in `local-tmp/ayokoding-learn/execution-ledger.md`; one commit `fix(ayokoding-web): audit sql-essentials course` with only this course folder, its `_index.md`, and its `AUDITED_COURSES` row, and any other metadata file CP-6 changed (a prerequisite edge or the AI manifest).
 - [ ] C11 Course-specific obligation: Exemplar guard: the counts that pass today (80 examples, 80 Why It Matters blocks, 80 takeaways, 5 exact drilling sections, 8 katas) are floors that no edit may lower.
 
 ## Accuracy notes
 
 - The overview names SQLite 3.53.3 (2026-06-26) as current; the image ships another version. Phase 0 re-reads sqlite.org and the lesson says which version each output came from.
 - Python's bundled SQLite varies by build; the version-printing unit is the single source for that statement.
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/sql-essentials/` (stable repository facts; Phase 0 and CP-1 re-measure). Scan hits for determinism and environment are approximate and are read, not trusted, in CP-1.
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/sql-essentials/` (stable repository facts; Phase 0 and CP-1 re-measure). Scan hits for determinism and environment are approximate and are read, not trusted, in CP-1.
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; SP12 replaces them.

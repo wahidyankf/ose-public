@@ -76,7 +76,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - **Size class L** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-audit-method.md#size-class-rule): words to write 19,800 (class L), units authored from scratch 51 (class L), reading edits 4 (class S).
 - **Agent packets**: authoring split by learning page (one packet per page), then one packet per remaining defect group.
 - **CI weight**: about 5.8 CI shard-minutes per full run of this course (a planning figure; SP12 replaces it with a measurement).
-- **Wave 7**, slot 1. Maker: `apps-ayokoding-www-annotated-concept-maker` for authoring gaps; fixer: `tutorial-annotated-concept-fixer` for gate findings; `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 7**, slot 1. Maker: `apps-ayokoding-web-annotated-concept-maker` for authoring gaps; fixer: `tutorial-annotated-concept-fixer` for gate findings; `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -86,7 +86,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - Prerequisites outside this plan (unchanged here): `engineering-management`, `capstone-first-working-software`, `software-engineering-practices`, `software-product-engineering`.
 - CP-1 re-reads the first ten examples and the overview against the list (plan 02's rubric rules T1 and L1). A needed addition or a superfluous edge is a frontmatter `prerequisites` change, made together with plan 02's closure checks (R4, R7, R10) and, for an AI-path course, the AI manifest and its tests.
 - Plan 08's capstone contract adds the `relies-on` table: `computer-science-foundations`, `object-oriented-design-and-patterns`, `programming-paradigms`, `functional-programming`, `concurrency-and-parallelism`, `advanced-algorithms`, `advanced-sql-and-query-performance` are re-read in CP-1 (rule CL4) against the audited text of each.
-- Dependent outside this plan: `capstone-real-world-delivery` (plan 08) relies on this course for the service shape (rule C1) and ships its own copy of it. CP-1 searches `apps/ayokoding-www/content/en/learn/courses/capstone-*/learning/overview.md` for `capstone-solid-core` and reads each `relies-on` row that names it; CP-6 confirms the restructured course still teaches every concept named there (plan 08's handoff duty for plans 10 to 13), and edits the row and the paragraph that restates it in the same commit if it does not.
+- Dependent outside this plan: `capstone-real-world-delivery` (plan 08) relies on this course for the service shape (rule C1) and ships its own copy of it. CP-1 searches `apps/ayokoding-web/content/en/learn/courses/capstone-*/learning/overview.md` for `capstone-solid-core` and reads each `relies-on` row that names it; CP-6 confirms the restructured course still teaches every concept named there (plan 08's handoff duty for plans 10 to 13), and edits the row and the paragraph that restates it in the same commit if it does not.
 
 ## Per-course checklist
 
@@ -99,13 +99,13 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `capstone-solid-core` exits 0 (at most 2 repair cycles).
 - [ ] CP-6 Registry, guard, metadata, and closure: `FILLER` shows no fired rule for the course; `estimatedHours` recomputed from plan 03's drift test; `prerequisites` re-derived; the row `capstone-solid-core` (`capstone`) added to `AUDITED_COURSES` and `COMPLETION` green; plan 02's integrity tests (`PATH-TESTS`) green; the `relies-on` table re-read and the six capstone sections present (plan 08's contract tests).
-- [ ] CP-7 Ledger row complete in `local-tmp/ayokoding-learn/execution-ledger.md`; one commit `feat(ayokoding-www): restructure capstone-solid-core to the capstone contract` with only this course folder, its `_index.md`, and its `AUDITED_COURSES` row, and any other metadata file CP-6 changed (a prerequisite edge or the AI manifest).
+- [ ] CP-7 Ledger row complete in `local-tmp/ayokoding-learn/execution-ledger.md`; one commit `feat(ayokoding-web): restructure capstone-solid-core to the capstone contract` with only this course folder, its `_index.md`, and its `AUDITED_COURSES` row, and any other metadata file CP-6 changed (a prerequisite edge or the AI manifest).
 - [ ] C11 Course-specific obligation: The six required capstone sections exist, the `relies-on` table names only concepts present in the current text of the prerequisite courses, and the course has no top-level `code/` folder.
 
 ## Accuracy notes
 
 - FastAPI, Pydantic, argon2-cffi, pytest, hypothesis, ruff, and coverage versions are re-resolved into the hash-locked lock on the execution date and checked for known vulnerabilities (`pip-audit` runs at lock time, never in the harness).
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/capstone-solid-core/` (stable repository facts; Phase 0 and CP-1 re-measure). Scan hits for determinism and environment are approximate and are read, not trusted, in CP-1.
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/capstone-solid-core/` (stable repository facts; Phase 0 and CP-1 re-measure). Scan hits for determinism and environment are approximate and are read, not trusted, in CP-1.
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; SP12 replaces them.

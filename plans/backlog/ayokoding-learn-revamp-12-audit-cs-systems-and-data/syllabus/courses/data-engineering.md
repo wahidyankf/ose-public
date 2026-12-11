@@ -86,7 +86,7 @@ Plan 05's simulation convention (rules S1 to S9: single-threaded event loop, vir
 - **Size class S** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-audit-method.md#size-class-rule): words to write 46 (class S), units authored from scratch 5 (class S), reading edits 0 (class S).
 - **Agent packets**: one packet for the whole course.
 - **CI weight**: about 6.1 CI shard-minutes per full run of this course (a planning figure; SP12 replaces it with a measurement).
-- **Wave 11**, slot 3. Maker: `apps-ayokoding-www-annotated-concept-maker` for authoring gaps; fixer: `tutorial-annotated-concept-fixer` for gate findings; `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 11**, slot 3. Maker: `apps-ayokoding-web-annotated-concept-maker` for authoring gaps; fixer: `tutorial-annotated-concept-fixer` for gate findings; `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -108,13 +108,13 @@ Plan 05's simulation convention (rules S1 to S9: single-threaded event loop, vir
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `data-engineering` exits 0 (at most 2 repair cycles).
 - [ ] CP-6 Registry, guard, metadata, and closure: `FILLER` shows no fired rule for the course; `estimatedHours` recomputed from plan 03's drift test; `prerequisites` re-derived; the row `data-engineering` (`annotated-concept`) added to `AUDITED_COURSES` and `COMPLETION` green; plan 02's integrity tests (`PATH-TESTS`) green; the AI manifest and its tests updated together if a prerequisite change alters its closure (rule R6).
-- [ ] CP-7 Ledger row complete in `local-tmp/ayokoding-learn/execution-ledger.md`; one commit `fix(ayokoding-www): audit data-engineering course` with only this course folder, its `_index.md`, and its `AUDITED_COURSES` row, and any other metadata file CP-6 changed (a prerequisite edge or the AI manifest).
+- [ ] CP-7 Ledger row complete in `local-tmp/ayokoding-learn/execution-ledger.md`; one commit `fix(ayokoding-web): audit data-engineering course` with only this course folder, its `_index.md`, and its `AUDITED_COURSES` row, and any other metadata file CP-6 changed (a prerequisite edge or the AI manifest).
 - [ ] C11 Course-specific obligation: Every idempotence claim is proved by running the step twice in one unit and comparing the target.
 
 ## Accuracy notes
 
 - DuckDB 1.5.x, Parquet, and Delta/Iceberg statements are re-read on their sites; the lessons name the locked version.
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/data-engineering/` (stable repository facts; Phase 0 and CP-1 re-measure). Scan hits for determinism and environment are approximate and are read, not trusted, in CP-1.
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/data-engineering/` (stable repository facts; Phase 0 and CP-1 re-measure). Scan hits for determinism and environment are approximate and are read, not trusted, in CP-1.
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; SP12 replaces them.

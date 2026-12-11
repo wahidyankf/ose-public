@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 )
 
 // letterWord spells a number with letters, so each page has one word the search tokenizer keeps and no other page shares.
@@ -29,12 +29,25 @@ func TestBuildFindsEveryPageOfALargeTree(t *testing.T) {
 			Title: "Lesson " + letterWord(n), BodyHTML: "<p>body " + letterWord(n) + " text</p>",
 		})
 	}
-	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles, 8)
 	for n := range count {
 		want := fmt.Sprintf("/en/learn/courses/go-basics/learning/lesson-%03d", n)
 		results := index.Search(letterWord(n), "en", 5)
 		if len(results) == 0 || results[0].URL != want {
 			t.Fatalf("query %q results = %+v, want first result %s", letterWord(n), results, want)
 		}
+	}
+}
+
+// TestBuildWithoutAWorkerCountStillIndexesEveryPage proves a worker count below one builds with one worker, so a caller
+// that sizes the build at zero still gets every page indexed.
+func TestBuildWithoutAWorkerCountStillIndexesEveryPage(t *testing.T) {
+	pages := []content.Page{{
+		Locale: "en", Course: "go-basics", Kind: "learning", Slug: "lesson-one", Path: "learn/courses/go-basics/learning/lesson-one",
+		Title: "Lesson " + letterWord(1), BodyHTML: "<p>body " + letterWord(1) + " text</p>",
+	}}
+	index := search.Build(content.NewFakeStore(pages).Searchable(), courseTitles, 0)
+	if results := index.Search(letterWord(1), "en", 5); len(results) == 0 {
+		t.Fatalf("query %q found nothing with a zero worker count", letterWord(1))
 	}
 }

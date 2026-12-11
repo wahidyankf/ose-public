@@ -3,7 +3,6 @@ package search
 import (
 	"html"
 	"regexp"
-	"runtime"
 	"strings"
 	"sync"
 	"unicode/utf8"
@@ -31,11 +30,12 @@ var (
 // section path is its course title, looked up in courseTitles, or else the page's section title. A page's body is its
 // plain text, clipped to its opening characters. The excerpt is the page description, or else its opening text.
 //
-// Each page's entry depends only on that page and the read-only course titles, so the entries are built by one worker
-// per CPU. Each worker writes the slots of its own pages, which keeps the entries in the tree's order.
-func Build(pages []content.Page, courseTitles map[string]string) *Index {
+// Each page's entry depends only on that page and the read-only course titles, so the entries are built by up to
+// workers goroutines; the caller sizes it, one per CPU in the server. Each worker writes the slots of its own pages,
+// which keeps the entries in the tree's order, so the index is the same for any worker count.
+func Build(pages []content.Page, courseTitles map[string]string, workers int) *Index {
 	entries := make([]Entry, len(pages), len(pages)+2*len(toolLocales))
-	workers := min(runtime.GOMAXPROCS(0), len(pages))
+	workers = min(max(workers, 1), len(pages))
 	var wait sync.WaitGroup
 	for worker := range workers {
 		wait.Go(func() {

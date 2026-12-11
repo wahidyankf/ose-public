@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path"
+	"runtime"
 	"sort"
 	"strconv"
 	"strings"
@@ -16,7 +17,7 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/shareddata"
@@ -108,7 +109,7 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 	calculatorDataset, calculatorMatrix := sharedCalculator(shareddata.CostOfLiving, shareddata.Fx)
 	deps.Calculator = calculatorDataset
 	deps.Matrix = calculatorMatrix
-	deps.Index = search.Build(canned.Searchable(), courseTitles(deps.Paths))
+	deps.Index = search.Build(canned.Searchable(), courseTitles(deps.Paths), runtime.GOMAXPROCS(0))
 	if empty {
 		deps.CatalogErr = errUnavailableCatalog
 		return deps
@@ -219,7 +220,7 @@ func overlayFiles(fallback Deps, sources Sources, contentDir, manifestsDir strin
 	}
 	diagnostics := append(manifests.Diagnostics(), malformed...)
 	fallback.Paths = coursepaths.NewFakeStore(manifests.Paths(), courses, diagnostics)
-	fallback.Index = search.Build(store.Searchable(), courseTitles(fallback.Paths))
+	fallback.Index = search.Build(store.Searchable(), courseTitles(fallback.Paths), runtime.GOMAXPROCS(0))
 	return fallback, nil
 }
 

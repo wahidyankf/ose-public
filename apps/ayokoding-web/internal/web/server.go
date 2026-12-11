@@ -15,7 +15,7 @@ import (
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
 )

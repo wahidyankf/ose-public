@@ -2,12 +2,13 @@ package integration_test
 
 import (
 	"os"
+	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 )
 
 // realOnlyPage is the English page whose title word absinthe occurs in no fixture and no Indonesian page.
@@ -20,7 +21,7 @@ func TestSearchIndexFindsARealCorpusTitleWordInItsLocale(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load real corpus: %v", err)
 	}
-	index := search.Build(store.Searchable(), nil)
+	index := search.Build(store.Searchable(), nil, runtime.GOMAXPROCS(0))
 
 	found := false
 	for _, entry := range index.Search("absinthe", "en", 20) {
@@ -41,7 +42,7 @@ func TestSearchIndexKeepsIndonesianResultsInTheIndonesianLocale(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load real corpus: %v", err)
 	}
-	results := search.Build(store.Searchable(), nil).Search("gelombang", "id", 20)
+	results := search.Build(store.Searchable(), nil, runtime.GOMAXPROCS(0)).Search("gelombang", "id", 20)
 	if len(results) == 0 {
 		t.Fatal("the Indonesian title word must find its real-corpus page")
 	}

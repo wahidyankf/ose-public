@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 )
 
 // treeOfBothLocales is an in-memory tree: an English lesson and its Indonesian twin under one course, a section index,
@@ -25,7 +25,7 @@ var courseTitles = map[string]string{"go-basics": "Go Basics"}
 
 // TestBuildIndexesEachLocaleInItsOwnLanguage proves a page of the tree is found under its own locale only.
 func TestBuildIndexesEachLocaleInItsOwnLanguage(t *testing.T) {
-	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	english := index.Search("hello", "en", 20)
 	if len(english) != 1 || english[0].URL != "/en/learn/courses/go-basics/learning/hello-world" {
 		t.Fatalf("English query results = %+v, want the English lesson only", english)
@@ -41,7 +41,7 @@ func TestBuildIndexesEachLocaleInItsOwnLanguage(t *testing.T) {
 
 // TestBuildLeavesOutSectionsAndDrafts proves a section index and an unpublished draft are not searchable.
 func TestBuildLeavesOutSectionsAndDrafts(t *testing.T) {
-	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	if got := index.Search("hello", "en", 20); len(got) != 1 {
 		t.Fatalf("the visible lesson must be indexed, got %d results", len(got))
 	}
@@ -54,7 +54,7 @@ func TestBuildLeavesOutSectionsAndDrafts(t *testing.T) {
 
 // TestBuildNamesALessonByItsCourseTitle proves the section path of a course lesson is its course title.
 func TestBuildNamesALessonByItsCourseTitle(t *testing.T) {
-	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	results := index.Search("hello", "en", 20)
 	if len(results) != 1 || results[0].Section != "Go Basics" {
 		t.Fatalf("lesson section = %+v, want the course title Go Basics", results)
@@ -63,7 +63,7 @@ func TestBuildNamesALessonByItsCourseTitle(t *testing.T) {
 
 // TestBuildNamesAPageOutsideCoursesBySectionTitle proves a generic page without a course keeps its section title.
 func TestBuildNamesAPageOutsideCoursesBySectionTitle(t *testing.T) {
-	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	results := index.Search("about", "en", 20)
 	if len(results) != 1 || results[0].Section != "Start" || results[0].URL != "/en/about-ayokoding" {
 		t.Fatalf("generic page = %+v, want URL /en/about-ayokoding in section Start", results)
@@ -74,7 +74,7 @@ func TestBuildNamesAPageOutsideCoursesBySectionTitle(t *testing.T) {
 // match, and the opening words of the page when the body lacks the query's text (D43, AYB-036). The static description
 // is no longer the excerpt of a search result.
 func TestBuildExcerptIsTheTextAroundTheMatchOrTheLeadingText(t *testing.T) {
-	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	if results := index.Search("hello", "en", 20); len(results) != 1 || results[0].Excerpt != "Print hello & greet." {
 		t.Fatalf("match excerpt = %+v, want Print hello & greet.", results)
 	}
@@ -91,7 +91,7 @@ func TestBuildBodyIsPlainTextClippedToItsOpeningWords(t *testing.T) {
 		Path: "learn/courses/go-basics/learning/clipped", Title: "Clipped",
 		BodyHTML: "<p>Opening <b>marker</b> words " + strings.Repeat("filler ", 400) + "zeppelin</p>",
 	}
-	index := search.Build(content.NewFakeStore([]content.Page{long}).Searchable(), courseTitles)
+	index := search.Build(content.NewFakeStore([]content.Page{long}).Searchable(), courseTitles, 4)
 	if got := index.Search("marker", "en", 20); len(got) != 1 {
 		t.Fatalf("opening body word results = %d, want 1", len(got))
 	}
@@ -102,7 +102,7 @@ func TestBuildBodyIsPlainTextClippedToItsOpeningWords(t *testing.T) {
 
 // TestBuildKeepsToolEntriesInEveryLocale proves the two tool pages are searchable in both locales, with no tree at all.
 func TestBuildKeepsToolEntriesInEveryLocale(t *testing.T) {
-	index := search.Build(nil, nil)
+	index := search.Build(nil, nil, 4)
 	english := index.Search("benchmark", "en", 20)
 	if len(english) != 1 || english[0].Kind != "tool" || english[0].URL != "/en/tools/ai-benchmark" {
 		t.Fatalf("English tool results = %+v, want the benchmark tool", english)
@@ -116,7 +116,7 @@ func TestBuildKeepsToolEntriesInEveryLocale(t *testing.T) {
 // TestToolEntriesAreFoundByTheirDisplayedNames proves each tool answers to the name its locale's tools index shows, and to
 // the keywords the earlier index used, so existing queries keep working (AYB-082, P8T-03, EWT-03, UWT-020).
 func TestToolEntriesAreFoundByTheirDisplayedNames(t *testing.T) {
-	index := search.Build(nil, nil)
+	index := search.Build(nil, nil, 4)
 	cases := []struct{ locale, query, url string }{
 		{"en", "cost of living", "/en/tools/cost-of-living-calculator"},
 		{"en", "Cost of Living Calculator", "/en/tools/cost-of-living-calculator"},

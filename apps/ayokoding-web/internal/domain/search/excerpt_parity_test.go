@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 )
 
 // TestSearchExcerptWindowsAroundTheMatch proves a result's excerpt is the text around the first match of the query, 60

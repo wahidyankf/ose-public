@@ -3,7 +3,7 @@ package search_test
 import (
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 )
 
 // TestEntryPathReadsLikeTheOldDialog proves a result's section path matches the old search dialog's formatSectionPath

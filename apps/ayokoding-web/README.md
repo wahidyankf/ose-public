@@ -59,7 +59,7 @@ Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only.
 - `internal/tools/benchmark` — domain doubles.
 - `internal/tools/calculator` — figures (`calc.go`), the savings sort (`savings_table.go`, `urlstate.go`), and the form (`fragment.go`).
 - Shell (`layout.html`, `assets/js/shell.ts`, `assets/js/mobile-nav-width.ts`, `assets/js/search-dialog.ts`): the phone sheet, locale menu, skip target, and search dialog. A blocking script in `head` applies the theme.
-- `internal/search` — locale-scoped index. `build.go` indexes the content tree with the tool pages in each locale; `search.go` answers queries.
+- `internal/domain/search` — locale-scoped index. `build.go` indexes the content tree with the tool pages in each locale; `search.go` answers queries.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.
 - `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.
 - `assets/js` — browser progress, copy, last-updated, shell, swap-focus, and search-dialog scripts, each unit-tested under Vitest (`test:unit:browser`).

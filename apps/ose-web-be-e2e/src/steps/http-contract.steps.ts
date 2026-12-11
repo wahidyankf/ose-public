@@ -6,6 +6,12 @@ import { createBdd } from "playwright-bdd";
 // Shared HTTP contract steps: each visit records the status, headers, and body
 // of one public request, and the assertions read that record.
 
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Each page title ends with the site name
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The home page meta description describes the platform
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The about page meta description comes from its summary
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The updates listing has its own meta description
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: An update page meta description comes from its summary
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: A page without its own description uses the site description
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The About page shows each heading once
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
@@ -105,7 +111,7 @@ Then("the path response body contains the canonical link {string}", async ({}, h
 });
 
 Then("the path response body contains the site navigation", async ({}) => {
-  expect(recorded().body).toContain("<nav>");
+  expect(recorded().body).toContain('<nav aria-label="Main navigation">');
 });
 
 Then("the path response body contains {string}", async ({}, text: string) => {
@@ -155,4 +161,13 @@ Then("every feed item link and guid is a bare URL with no trailing slash", async
   for (const url of urls) {
     expect(url.endsWith("/"), url).toBe(false);
   }
+});
+
+Then("the path response has the title {string}", async ({}, title: string) => {
+  expect(recorded().body).toContain(`<title>${title}</title>`);
+});
+
+Then("the path response has the meta description {string}", async ({}, description: string) => {
+  const match = /<meta name="description" content="([^"]*)"/.exec(recorded().body);
+  expect(match?.[1]).toBe(description);
 });

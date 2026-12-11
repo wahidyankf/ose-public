@@ -54,7 +54,7 @@ defmodule OseWebWeb.RoutingTest do
       |> IO.iodata_to_binary()
 
     assert html =~ "Not Found"
-    assert html =~ "<nav>"
+    assert html =~ ~s(<nav aria-label="Main navigation">)
     assert html =~ "OSE Platform"
   end
 end

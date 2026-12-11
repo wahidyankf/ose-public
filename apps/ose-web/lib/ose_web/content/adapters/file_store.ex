@@ -99,6 +99,7 @@ defmodule OseWeb.Content.Adapters.FileStore do
         title: meta["title"] || slug,
         date: parse_date(meta["date"]),
         summary: meta["summary"],
+        description: meta["description"],
         tags: List.wrap(meta["tags"]),
         draft: meta["draft"] == true,
         html: FrontMatter.render_html(body),

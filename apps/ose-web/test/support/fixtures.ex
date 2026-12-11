@@ -13,7 +13,8 @@ defmodule OseWeb.Test.Fixtures do
       slug: "about",
       title: "About OSE Platform",
       date: nil,
-      summary: "What the OSE Platform is.",
+      summary:
+        "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform",
       tags: [],
       draft: false,
       html: "<h1>About OSE Platform</h1><p>Mission body.</p>",

@@ -21,7 +21,7 @@ Given("the API is running", async ({ request }) => {
 
 Given("the app is running", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1").first()).toContainText("OSE Platform");
+  await expect(page.locator("header").getByRole("link", { name: "OSE Platform", exact: true })).toBeVisible();
 });
 
 Given("the content repository contains a page with slug {string}", async ({ request }, slug: string) => {

@@ -1,5 +1,6 @@
 ---
 title: "About OSE Platform"
+summary: "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform"
 ---
 
 # About OSE Platform

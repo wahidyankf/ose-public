@@ -53,6 +53,25 @@ defmodule OseWeb.FrontMatterTest do
     assert FrontMatter.render_html("## Title #\n") =~ ~s(<h2 id="title">Title</h2>)
   end
 
+  test "repeated heading texts get distinct anchor ids" do
+    html = FrontMatter.render_html("## A\n\n## A-2\n\n## A\n\n## A\n")
+
+    assert html =~ ~s(<h2 id="a">A</h2>)
+    assert html =~ ~s(<h2 id="a-2">A-2</h2>)
+    assert html =~ ~s(<h2 id="a-1">A</h2>)
+    assert html =~ ~s(<h2 id="a-3">A</h2>)
+  end
+
+  test "a heading after a closed fence keeps its hash" do
+    html = FrontMatter.render_html("```\ncode\n```\n\n## Language C#\n")
+
+    assert html =~ ~s(<h2 id="language-c">Language C#</h2>)
+  end
+
+  test "heading markup and entities give a plain anchor" do
+    assert FrontMatter.render_html("## Tom & Jerry `code`\n") =~ ~s(id="tom--jerry-code")
+  end
+
   test "hashes inside fenced code are left as written" do
     html = FrontMatter.render_html("```\n## C#\n```\n")
 

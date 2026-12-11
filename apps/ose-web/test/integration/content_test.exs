@@ -185,4 +185,49 @@ defmodule OseWeb.ContentIntegrationTest do
     assert html =~ "What&#39;s Next"
     refute html =~ "’"
   end
+
+  defp page_html(path), do: build_conn() |> get(path) |> html_response(200)
+
+  defp title_of(html) do
+    [title] = Regex.run(~r/<title>([^<]*)<\/title>/, html, capture: :all_but_first)
+    title
+  end
+
+  defp description_of(html) do
+    [description] =
+      Regex.run(~r/<meta name="description" content="([^"]*)"/, html, capture: :all_but_first)
+
+    description
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Each page title ends with the site name
+  test "page titles end with the site name" do
+    assert title_of(page_html("/about")) == "About OSE Platform | OSE Platform"
+    assert title_of(page_html("/updates")) == "Updates | OSE Platform"
+    assert title_of(page_html("/updates/2026-02-06-phase-2")) == "Phase 2 End | OSE Platform"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The about page meta description comes from its summary
+  test "about page description comes from its summary" do
+    assert description_of(page_html("/about")) ==
+             "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The updates listing has its own meta description
+  test "updates listing has its own description" do
+    assert description_of(page_html("/updates")) ==
+             "Weekly and monthly updates on OSE Platform development"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: An update page meta description comes from its summary
+  test "update page description comes from its summary" do
+    assert description_of(page_html("/updates/2026-02-06-phase-2")) ==
+             "Phase two closes with the enterprise search milestone."
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: A page without its own description uses the site description
+  test "search page uses the site description" do
+    assert description_of(page_html("/search")) ==
+             "Open-source platform for Sharia-compliant enterprise solutions. Starting with Indonesian regulations, expanding to ERP, fintech, and global markets."
+  end
 end

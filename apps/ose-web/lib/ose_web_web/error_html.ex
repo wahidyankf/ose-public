@@ -17,6 +17,6 @@ defmodule OseWebWeb.ErrorHTML do
     inner = Phoenix.HTML.raw(~s(<section><h1>#{title}</h1><p>#{message}</p></section>))
 
     # The rendered layout is safe markup; a plain binary would be escaped.
-    Layouts.root(%{inner_content: inner, page_title: "#{title} | OSE Platform"})
+    Layouts.root(%{inner_content: inner, page_title: OseWeb.SiteMeta.page_title(title)})
   end
 end

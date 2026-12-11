@@ -13,13 +13,13 @@ truth.
 
 Each row links to the specification index first, then to the implementation it describes.
 
-| Product or library   | Specification                                                                                          | Implementation                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| AyoKoding            | [Application specs](./apps/ayokoding/README.md), [planned Phoenix web](./apps/ayokoding/web/README.md) | [website](../apps/ayokoding-www/README.md); Phoenix implementation is planned |
-| OrganicLever         | [Application specs](./apps/organiclever/README.md)                                                     | [public website](../apps/organiclever-www/README.md)                          |
-| OSE                  | [Product-family specs](./apps/ose/README.md)                                                           | [public website](../apps/ose-www/README.md)                                   |
-| Shared web UI        | [Library specs](./libs/web-ui/README.md)                                                               | [web-ui](../libs/web-ui/README.md)                                            |
-| Shared design tokens | [Library specs](./libs/web-ui-token/README.md)                                                         | [web-ui-token](../libs/web-ui-token/README.md)                                |
+| Product or library   | Specification                                                                                | Implementation                                       |
+| -------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| AyoKoding            | [Application specs](./apps/ayokoding/README.md), [web specs](./apps/ayokoding/web/README.md) | [website](../apps/ayokoding-web/README.md)           |
+| OrganicLever         | [Application specs](./apps/organiclever/README.md)                                           | [public website](../apps/organiclever-www/README.md) |
+| OSE                  | [Product-family specs](./apps/ose/README.md)                                                 | [public website](../apps/ose-www/README.md)          |
+| Shared web UI        | [Library specs](./libs/web-ui/README.md)                                                     | [web-ui](../libs/web-ui/README.md)                   |
+| Shared design tokens | [Library specs](./libs/web-ui-token/README.md)                                               | [web-ui-token](../libs/web-ui-token/README.md)       |
 
 ## Read a specification from the outside in
 

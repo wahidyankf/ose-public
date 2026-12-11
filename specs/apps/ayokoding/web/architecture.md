@@ -13,19 +13,15 @@
 with bluemonday sanitization, course paths resolve through manifest adapters, shared tool data
 reads neutral JSON directly, and browser-only progress never leaves the browser.
 
-The working educational site is still
-[`apps/ayokoding-www`](../../../../apps/ayokoding-www/README.md), with its implemented
-[architecture](../www/architecture.md) and [behavior corpus](../www/behaviours/README.md).
-Its Markdown, manifests, and public assets remain in their current locations. The rewrite
-reads those sources in place and does not claim ownership of them or stop existing content work.
+The earlier Next.js site is removed. The app reads its Markdown, manifests and public assets from
+`apps/ayokoding-web/content` and `apps/ayokoding-web/manifests`, inside its own module.
 
 ### Parity tools
 
 `cmd/parity` is the entry and `internal/parity` holds the logic, both in `apps/ayokoding-web`. They
 build the inventory of old-site URLs from a saved sitemap, the committed redirect export, and the old
 route tree, and they request each inventory URL from the new app once to report its gaps. Only the
-owner's command line runs them; the design-parity harness of the fe home is the only other caller, and it runs the pixel diff
-(`pixel-diff`) by a spawn. The pixel diff compares the rows two screenshots share and reports a taller image's extra rows as
+owner's command line runs them. The pixel diff compares the rows two screenshots share and reports a taller image's extra rows as
 one full-width region; images of different widths are refused. Every file read, tree, write, and HTTP request goes through
 `parity.Host`, and `OSHost` is the only operating-system wiring. Their behaviour is bound at Unit,
 Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-tools/README.md).
@@ -109,4 +105,3 @@ this corpus while deployment remains outside the rewrite's scope.
 ## Related
 
 - [Owner index](./README.md) — status, scope, and proof ownership.
-- [Current site architecture](../www/architecture.md) — implemented reference system.

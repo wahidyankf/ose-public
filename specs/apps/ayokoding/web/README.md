@@ -10,8 +10,7 @@
 
 **Implemented and bound to tests.** The implementation lives in
 `apps/ayokoding-web`: a Go standard-library server with `html/template` pages and htmx fragment
-endpoints. The existing Next.js implementation remains in
-[`apps/ayokoding-www`](../../../../apps/ayokoding-www/README.md).
+endpoints. It replaced the earlier Next.js implementation, which has been removed from the repository.
 
 The [rewrite plan](../../../../plans/done/2026-12-07__ayokoding-app-web/README.md) owns the proposed
 architecture, implementation checklist, complete source-scenario inventory, and parity evidence.
@@ -24,16 +23,15 @@ its test bindings, or a successful runtime check already exists.
   replace this status record with the implemented architecture.
 - [Behaviours](./behaviours/README.md) — learner and local-development contracts grouped by domain.
 
-## Relationship to the current site
+## Relationship to the earlier site
 
-The [`www` corpus](../www/README.md) remains authoritative for the current implementation. Every
-existing user-facing behavior remains a rewrite parity obligation, including behavior not repeated
-in this initial corpus. The plan must map every source scenario to a retained, adapted, or explicitly
-superseded rewrite scenario before accepting the relevant implementation slice. Framework-specific
-Next.js artifacts do not become Go requirements; their observable purpose does.
+This corpus is the only specification of the site. The earlier Next.js site and its specification
+corpus were removed after every behaviour was mapped to a scenario here (the rewrite plan records
+the mapping). Framework-specific Next.js artifacts did not become Go requirements; their observable
+purpose did.
 
-The rewrite reads the same Markdown, course manifests, and public assets in place. Existing content
-plans may continue independently. Course counts, available legacy pages, and transitional manifest
+The Markdown and course manifests live inside the app, in `apps/ayokoding-web/content` and
+`apps/ayokoding-web/manifests`. Existing content plans may continue independently. Course counts, available legacy pages, and transitional manifest
 fields follow the shared corpus already merged into `main`; they are not frozen by this document.
 
 ## Proof ownership

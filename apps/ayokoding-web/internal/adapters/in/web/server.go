@@ -498,7 +498,8 @@ type pageLink struct {
 // neighbors resolves the previous and next controls. A course lesson takes them from the course's lesson sequence,
 // which crosses every section of the course and keeps valid path context in its URLs. Any other page takes its
 // neighbours among the non-section pages of its own level, as the earlier TypeScript site's computePrevNext does, and a section has none.
-func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (prev, next pageLink) {
+func (s *Server) neighbors(locale string, page content.Page, pathID string, pathActive bool) (pageLink, pageLink) {
+	var prev, next pageLink
 	if !isCourseLesson(page) {
 		return s.levelNeighbors(locale, page)
 	}
@@ -523,7 +524,8 @@ func (s *Server) neighbors(locale string, page content.Page, pathID string, path
 
 // levelNeighbors returns the non-section pages before and after a page among the pages of its own level, in the order
 // the tree lists them. A section is never a neighbour. Sections do not reach this path: they render without a pager.
-func (s *Server) levelNeighbors(locale string, page content.Page) (prev, next pageLink) {
+func (s *Server) levelNeighbors(locale string, page content.Page) (pageLink, pageLink) {
+	var prev, next pageLink
 	level := []content.Page{}
 	index := -1
 	for _, sibling := range s.deps.Content.Children(locale, levelParent(page.Path)) {

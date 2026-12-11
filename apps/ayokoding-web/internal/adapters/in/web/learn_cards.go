@@ -116,7 +116,8 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 
 // pathCourseIDs lists a path's courses in phase order, and the courses the path counts: its core courses, or every course
 // when the path is a flat skills path. The Learn home's cards and the Continue card both count from this list.
-func pathCourseIDs(path coursepaths.LearningPath) (everyCourse, counted []string) {
+func pathCourseIDs(path coursepaths.LearningPath) ([]string, []string) {
+	var everyCourse []string
 	var coreCourses []string
 	for _, phase := range path.Phases {
 		everyCourse = append(everyCourse, phase.Courses...)

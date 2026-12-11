@@ -120,7 +120,7 @@ func (s *FakeStore) Report(diagnostic string) {
 // SplitFrontmatter separates leading +++ or --- frontmatter from the body.
 // A missing fence yields empty frontmatter and the whole source as body.
 // strings.Split always yields at least one line, so no empty guard is needed.
-func SplitFrontmatter(source string) (front, body string) {
+func SplitFrontmatter(source string) (string, string) {
 	lines := strings.Split(source, "\n")
 	fence := strings.TrimSpace(lines[0])
 	if fence != "+++" && fence != "---" {

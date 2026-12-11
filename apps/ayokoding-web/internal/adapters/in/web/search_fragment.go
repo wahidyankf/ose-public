@@ -24,7 +24,8 @@ var errUnavailableCatalog = errors.New("ayokoding-web: content catalog unavailab
 // semantics: repeated fields honor their first occurrence, exactly as the
 // old codecs implement it. Only q and limit are accepted; a missing query,
 // an out-of-range limit, an unexpected field, or a malformed encoding fails.
-func parseFragmentQuery(raw string) (query string, limit int, ok bool) {
+func parseFragmentQuery(raw string) (string, int, bool) {
+	var limit int
 	values, err := url.ParseQuery(raw)
 	if err != nil {
 		return "", 0, false

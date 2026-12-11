@@ -29,7 +29,7 @@ import (
 
 // RequestedAdapter reports the BDD adapter and e2e binary the environment
 // names. An empty adapter means the unit adapter.
-func RequestedAdapter() (adapter, binary string) {
+func RequestedAdapter() (string, string) {
 	return os.Getenv("AYOKODING_BDD_ADAPTER"), os.Getenv("AYOKODING_BIN")
 }
 

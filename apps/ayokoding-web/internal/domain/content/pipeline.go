@@ -213,7 +213,7 @@ func ResolveContentHref(href string, context *LinkContext) string {
 }
 
 // splitHash separates one href into its path and its heading fragment.
-func splitHash(href string) (pathPart, hash string) {
+func splitHash(href string) (string, string) {
 	if index := strings.IndexByte(href, '#'); index >= 0 {
 		return href[:index], href[index:]
 	}

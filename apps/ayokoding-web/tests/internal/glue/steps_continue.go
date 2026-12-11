@@ -214,7 +214,9 @@ func nextUnfinishedHref(record progressRecord, course string, keys, hrefs []stri
 
 // courseCatalogHook reads one course's catalog entry from the Learn home: its title, its landing, its page keys, and the
 // link of each page in the same order.
-func courseCatalogHook(body, course string) (title, landing string, keys, hrefs []string, err error) {
+func courseCatalogHook(body, course string) (string, string, []string, []string, error) {
+	var title, landing string
+	var keys, hrefs []string
 	marker := `data-continue-course="` + course + `"`
 	title, okTitle := tagAttr(body, marker, "data-continue-title")
 	landing, okLanding := tagAttr(body, marker, "data-continue-href")

@@ -15,7 +15,9 @@ import (
 // the intentional empty state with one diagnostic, never an error, so the
 // path category page renders its empty state and the rest of navigation
 // stays usable.
-func LoadManifestFS(fsys fs.FS) (paths []coursepaths.Manifest, diagnostics []string) {
+func LoadManifestFS(fsys fs.FS) ([]coursepaths.Manifest, []string) {
+	var paths []coursepaths.Manifest
+	var diagnostics []string
 	entries, err := collectManifestFiles(fsys)
 	if err != nil {
 		return nil, []string{"manifests: no manifest root: showing the empty state"}

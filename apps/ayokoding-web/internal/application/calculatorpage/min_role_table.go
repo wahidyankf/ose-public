@@ -104,7 +104,8 @@ func BuildMinRoleTable(state calculator.State, matrix calculator.RoleMatrix, fx 
 }
 
 // splitRoleEntries splits the entries by the bar, each group sorted by essential savings, highest first.
-func splitRoleEntries(entries []calculator.CityRoleEntry) (qualifying, nonQualifying []calculator.CityRoleEntry) {
+func splitRoleEntries(entries []calculator.CityRoleEntry) ([]calculator.CityRoleEntry, []calculator.CityRoleEntry) {
+	var qualifying, nonQualifying []calculator.CityRoleEntry
 	for _, entry := range entries {
 		if entry.Clears {
 			qualifying = append(qualifying, entry)

@@ -344,14 +344,14 @@ func SanitizeState(state State, dataset Dataset) State {
 
 // ReconcileGeo applies narrower-wins with backfill over the three geo
 // fields. Empty means unset on both sides.
-func ReconcileGeo(cityID, countryID, region string, dataset Dataset) (city, country, geoRegion string) {
+func ReconcileGeo(cityID, countryID, region string, dataset Dataset) (string, string, string) {
 	return reconcileRawGeo(cityID, countryID, region, dataset)
 }
 
 // reconcileRawGeo reconciles raw geo values: the city wins and backfills
 // the country and region, else the country wins and backfills the region,
 // else the region stands alone. Unknown ids clear that level.
-func reconcileRawGeo(cityID, countryID, region string, dataset Dataset) (city, country, geoRegion string) {
+func reconcileRawGeo(cityID, countryID, region string, dataset Dataset) (string, string, string) {
 	if cityID != "" {
 		if found, ok := dataset.CityByID(cityID); ok {
 			return cityID, found.CountryID, found.Region

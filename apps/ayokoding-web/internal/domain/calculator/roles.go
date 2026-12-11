@@ -75,7 +75,7 @@ func RoleMedianGrossUSD(fx FxTable, matrix RoleMatrix, city *City, role string) 
 }
 
 // RoleSalaryDistributionUSD converts p25, median, and p75 to USD.
-func RoleSalaryDistributionUSD(fx FxTable, matrix RoleMatrix, city *City, role string) (p25, median, p75 float64) {
+func RoleSalaryDistributionUSD(fx FxTable, matrix RoleMatrix, city *City, role string) (float64, float64, float64) {
 	distribution := matrix.Salaries[city.CountryID][role]
 	rate, err := FxToUSD(fx, city.Currency)
 	if err != nil {
@@ -322,7 +322,8 @@ func OrderForDisplay(ladder []LadderEntry, minRole string) []LadderEntry {
 
 // ToDisplayCurrencies converts a USD savings figure to USD, local city
 // currency, and the chosen display currency.
-func ToDisplayCurrencies(fx FxTable, savingsUSD float64, cityCurrency, displayCurrency string) (usd, localAmount, display float64, err error) {
+func ToDisplayCurrencies(fx FxTable, savingsUSD float64, cityCurrency, displayCurrency string) (float64, float64, float64, error) {
+	var err error
 	cityRate, err := FxToUSD(fx, cityCurrency)
 	if err != nil {
 		return 0, 0, 0, err

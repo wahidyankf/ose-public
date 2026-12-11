@@ -418,7 +418,8 @@ func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResu
 // RosterScope renders the methodology roster sentence parameters from the
 // shared dataset: the frontier vendors, the catalog harness display names
 // joined with the locale's conjunction, and the in-house lines.
-func RosterScope(dataset *Dataset, locale string) (frontier, catalogs, inHouse string) {
+func RosterScope(dataset *Dataset, locale string) (string, string, string) {
+	var frontier, catalogs, inHouse string
 	frontier = strings.Join(dataset.Config.FrontierVendors, ", ")
 	var catalogsList []string
 	for _, harness := range dataset.Config.RosterCatalogHarnesses {

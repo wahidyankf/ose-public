@@ -16,7 +16,7 @@ const NoRating = "—"
 
 // localeSeparators returns the grouping and decimal separators for the two
 // supported locales.
-func localeSeparators(locale string) (group, decimal string) {
+func localeSeparators(locale string) (string, string) {
 	if locale == "id" {
 		return ".", ","
 	}

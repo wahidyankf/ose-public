@@ -7,7 +7,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 )
 
-func decodeCalculatorState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.CalculatorState, calculator.Validity) {
+func decodeCalculatorState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.State, calculator.Validity) {
 	t.Helper()
 	return calculator.DecodeState(mustParseCalculatorQuery(t, encoded), dataset)
 }

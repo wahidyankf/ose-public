@@ -75,7 +75,7 @@ func TestContract(t *testing.T) {
 			registerCommonSteps(ctx, world)
 			registerShellSteps(ctx, world)
 			registerRoutesSteps(ctx, world)
-			registerUrlCompatibilitySteps(ctx, world)
+			registerURLCompatibilitySteps(ctx, world)
 			registerContentSteps(ctx, world)
 			registerLastUpdatedSteps(ctx, world)
 			registerContentTreeSteps(ctx, world)

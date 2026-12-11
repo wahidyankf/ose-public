@@ -401,7 +401,7 @@ func TestDecodeCalculatorURLVectors(t *testing.T) {
 		if validity != calculator.Valid {
 			t.Fatalf("query %q must decode valid", vector.Query)
 		}
-		want := calculator.CalculatorState{
+		want := calculator.State{
 			Tab:        vector.State.Tab,
 			Region:     deref(vector.State.Region),
 			CountryID:  deref(vector.State.CountryID),
@@ -430,7 +430,7 @@ func TestDecodeCalculatorURLVectors(t *testing.T) {
 	}
 }
 
-func calculatorDecodeState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.CalculatorState, calculator.Validity) {
+func calculatorDecodeState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.State, calculator.Validity) {
 	t.Helper()
 	return calculator.DecodeState(calculatorQuery(t, encoded), dataset)
 }

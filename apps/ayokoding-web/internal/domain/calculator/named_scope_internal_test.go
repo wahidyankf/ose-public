@@ -12,13 +12,13 @@ func TestQueryNamedScopeCountsOnlyAScopeTheQueryNamed(t *testing.T) {
 	cases := []struct {
 		name  string
 		query url.Values
-		state CalculatorState
+		state State
 		want  NamedScope
 	}{
-		{"named country and region", url.Values{"region": {"asean"}, "country": {"id"}}, CalculatorState{Region: "asean", CountryID: "id"}, NamedScope{Country: true, Region: true}},
-		{"city only names neither", url.Values{"city": {"london"}}, CalculatorState{CityID: "london", CountryID: "gb", Region: "europe"}, NamedScope{}},
-		{"blank values name nothing", url.Values{"region": {" "}, "country": {""}}, CalculatorState{CountryID: "gb"}, NamedScope{}},
-		{"a country the city overrides does not count", url.Values{"country": {"id"}, "city": {"singapore"}}, CalculatorState{CountryID: "sg"}, NamedScope{}},
+		{"named country and region", url.Values{"region": {"asean"}, "country": {"id"}}, State{Region: "asean", CountryID: "id"}, NamedScope{Country: true, Region: true}},
+		{"city only names neither", url.Values{"city": {"london"}}, State{CityID: "london", CountryID: "gb", Region: "europe"}, NamedScope{}},
+		{"blank values name nothing", url.Values{"region": {" "}, "country": {""}}, State{CountryID: "gb"}, NamedScope{}},
+		{"a country the city overrides does not count", url.Values{"country": {"id"}, "city": {"singapore"}}, State{CountryID: "sg"}, NamedScope{}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

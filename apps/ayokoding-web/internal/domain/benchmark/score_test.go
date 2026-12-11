@@ -10,7 +10,7 @@ import (
 func pricedModel(id string, input, output float64) *benchmark.Model {
 	return &benchmark.Model{
 		ID:    id,
-		Price: &benchmark.ApiPrice{Input: input, Output: output},
+		Price: &benchmark.APIPrice{Input: input, Output: output},
 	}
 }
 

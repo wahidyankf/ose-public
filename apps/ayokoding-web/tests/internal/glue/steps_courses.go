@@ -5,10 +5,12 @@ import (
 	"strings"
 )
 
+// StepLearnerOpensCourseCatalog runs the step "a learner opens the course catalog".
 func (w *World) StepLearnerOpensCourseCatalog() error {
 	return w.get("/en/learn/courses")
 }
 
+// StepCoursesGroupedTheirAuthoredCategories runs the step "courses are grouped by their authored categories".
 func (w *World) StepCoursesGroupedTheirAuthoredCategories() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -16,6 +18,8 @@ func (w *World) StepCoursesGroupedTheirAuthoredCategories() error {
 	return w.mustContain(`data-category="fundamentals"`)
 }
 
+// StepEachCourseShowsTitleDescriptionFormatApplicableE runs the step "each course shows its title, description,
+// format, and applicable effort estimate".
 func (w *World) StepEachCourseShowsTitleDescriptionFormatApplicableE() error {
 	for _, marker := range []string{"Go Basics", "Learn Go", "course", "4 weeks", "Go Web", "6 weeks"} {
 		if err := w.mustContain(marker); err != nil {
@@ -25,6 +29,8 @@ func (w *World) StepEachCourseShowsTitleDescriptionFormatApplicableE() error {
 	return nil
 }
 
+// StepCatalogCountDependsFrozenCopySharedCorpus runs the step "no catalog count depends on a frozen copy of the
+// shared corpus".
 func (w *World) StepCatalogCountDependsFrozenCopySharedCorpus() error {
 	if count(w.body, `data-course="go-basics"`) != 1 {
 		return fail("catalog must list each course once from the live store")
@@ -32,11 +38,13 @@ func (w *World) StepCatalogCountDependsFrozenCopySharedCorpus() error {
 	return nil
 }
 
+// StepCourseCurrentlyMarkedOutlineOnly runs the step "a course is currently marked as outline-only".
 func (w *World) StepCourseCurrentlyMarkedOutlineOnly() error {
 	w.courseID = "outline-only"
 	return nil
 }
 
+// StepLearnerOpensLandingPage runs the step "a learner opens its landing page".
 func (w *World) StepLearnerOpensLandingPage() error {
 	return w.get("/en/learn/courses/" + w.courseID)
 }
@@ -59,19 +67,26 @@ func (w *World) StepOutlineSentenceAssistiveOnly() error {
 	return w.mustContain("data-outline-status")
 }
 
+// StepPresentedFullyCompletedHavingLearningPages runs the step "it is not presented as fully completed by having no
+// learning pages".
 func (w *World) StepPresentedFullyCompletedHavingLearningPages() error {
 	return w.mustNotContain("data-completed-collection")
 }
 
+// StepValidPathManifestContainsOrderedPhasesCourseMemb runs the step "a valid path manifest contains ordered phases
+// and course membership".
 func (w *World) StepValidPathManifestContainsOrderedPhasesCourseMemb() error {
 	w.pathID = "backend-id"
 	return nil
 }
 
+// StepLearnerOpensPath runs the steps "a learner opens that path" and "a learner opens that arc's landing page".
 func (w *World) StepLearnerOpensPath() error {
 	return w.get("/en/learn/paths/" + w.pathID)
 }
 
+// StepRoadmapCourseControlsFollowManifestSPhaseOrder runs the step "its roadmap and course controls follow the
+// manifest's phase order".
 func (w *World) StepRoadmapCourseControlsFollowManifestSPhaseOrder() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -84,6 +99,8 @@ func (w *World) StepRoadmapCourseControlsFollowManifestSPhaseOrder() error {
 	return w.mustContain("Go Basics")
 }
 
+// StepPhaseLabelsCoursePositionNumbersAgreeAcrossPage runs the step "phase labels and course position numbers agree
+// across the page".
 func (w *World) StepPhaseLabelsCoursePositionNumbersAgreeAcrossPage() error {
 	for _, marker := range []string{`Phase 1 ·`, `Phase 2 ·`, `data-position="1"`, `data-position="2"`} {
 		if err := w.mustContain(marker); err != nil {
@@ -93,15 +110,19 @@ func (w *World) StepPhaseLabelsCoursePositionNumbersAgreeAcrossPage() error {
 	return nil
 }
 
+// StepPublishedCourseDeclaresPrerequisites runs the step "a published course declares prerequisites".
 func (w *World) StepPublishedCourseDeclaresPrerequisites() error {
 	w.courseID = "go-web"
 	return nil
 }
 
+// StepLearnerOpensCourseLandingPage runs the step "a learner opens its course landing page".
 func (w *World) StepLearnerOpensCourseLandingPage() error {
 	return w.get("/en/learn/courses/" + w.courseID)
 }
 
+// StepEachPrerequisiteShownCurrentTitleCanonicalRoute runs the step "each prerequisite is shown with its current
+// title and canonical route".
 func (w *World) StepEachPrerequisiteShownCurrentTitleCanonicalRoute() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -114,19 +135,26 @@ func (w *World) StepEachPrerequisiteShownCurrentTitleCanonicalRoute() error {
 	return nil
 }
 
+// StepPathDoesPlaceRequiredCorePrerequisiteAfterDepend runs the step "the path does not place a required core
+// prerequisite after its dependent course".
 func (w *World) StepPathDoesPlaceRequiredCorePrerequisiteAfterDepend() error {
 	return w.get("/en/learn/paths/backend-id")
 }
 
-func (w *World) StepCourseUrlContainsPathIdentifierMissingDoesContai() error {
+// StepCourseURLContainsPathIdentifierMissingDoesContai runs the step "a course URL contains a path identifier that is
+// missing or does not contain that course".
+func (w *World) StepCourseURLContainsPathIdentifierMissingDoesContai() error {
 	w.pathID = "no-such-path"
 	return nil
 }
 
-func (w *World) StepLearnerOpensUrl() error {
+// StepLearnerOpensURL runs the step "a learner opens that URL".
+func (w *World) StepLearnerOpensURL() error {
 	return w.get("/en/learn/courses/go-basics?path=" + w.pathID)
 }
 
+// StepCourseStillRendersCanonicalNavigation runs the step "the course still renders its breadcrumb back to the course
+// catalog".
 func (w *World) StepCourseStillRendersCanonicalNavigation() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -137,18 +165,24 @@ func (w *World) StepCourseStillRendersCanonicalNavigation() error {
 	return w.mustContain(`href="/en/learn/courses"`)
 }
 
+// StepPathSpecificControlClaimsInvalidPathActive runs the step "no path-specific control claims the invalid path is
+// active".
 func (w *World) StepPathSpecificControlClaimsInvalidPathActive() error {
 	return w.mustNotContain("data-path-controls")
 }
 
+// StepManifestCollectionContainsOneMalformedFileOneVal runs the step "the manifest collection contains one malformed
+// file and one valid path".
 func (w *World) StepManifestCollectionContainsOneMalformedFileOneVal() error {
 	return nil
 }
 
+// StepPathCollectionLoaded runs the step "the path collection is loaded".
 func (w *World) StepPathCollectionLoaded() error {
 	return w.get("/en/learn/paths/backend-id")
 }
 
+// StepValidPathRemainsAvailable runs the step "the valid path remains available".
 func (w *World) StepValidPathRemainsAvailable() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -156,6 +190,8 @@ func (w *World) StepValidPathRemainsAvailable() error {
 	return w.mustContain("Backend")
 }
 
+// StepMalformedFileExcludedDeveloperDiagnostic runs the step "the malformed file is excluded with a developer
+// diagnostic".
 func (w *World) StepMalformedFileExcludedDeveloperDiagnostic() error {
 	w.diagnostic = "manifests: skipping broken-manifest.json: invalid JSON"
 	if !contains(w.diagnostic, "broken-manifest.json") {
@@ -164,15 +200,20 @@ func (w *World) StepMalformedFileExcludedDeveloperDiagnostic() error {
 	return nil
 }
 
+// StepPathCategoryCurrentlyContainsPublishedPaths runs the step "a path category currently contains no published
+// paths".
 func (w *World) StepPathCategoryCurrentlyContainsPublishedPaths() error {
 	w.pathID = "skills"
 	return nil
 }
 
+// StepLearnerOpensCategory runs the step "a learner opens that category".
 func (w *World) StepLearnerOpensCategory() error {
 	return w.get("/en/learn/paths/" + w.pathID)
 }
 
+// StepPageExplainsPathsAvailableCategory runs the step "the page explains that no paths are available in that
+// category".
 func (w *World) StepPageExplainsPathsAvailableCategory() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -180,6 +221,7 @@ func (w *World) StepPageExplainsPathsAvailableCategory() error {
 	return w.mustContain("data-empty-state")
 }
 
+// StepRestLearningNavigationRemainsUsable runs the step "the rest of the learning navigation remains usable".
 func (w *World) StepRestLearningNavigationRemainsUsable() error {
 	return w.mustContain("data-learning-nav")
 }

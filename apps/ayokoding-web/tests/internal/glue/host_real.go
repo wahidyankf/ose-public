@@ -126,7 +126,7 @@ func realStubListener(port int) (func(), error) {
 	if err != nil {
 		return nil, fail("external port %d is busy; refusing to reuse another process", port)
 	}
-	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+	server := &http.Server{Handler: http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
 		writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = fmt.Fprint(writer, "<html><body>external</body></html>")
 	})}

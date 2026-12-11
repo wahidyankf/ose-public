@@ -215,7 +215,7 @@ func ComputeTierGroups(shown []Model, full *Dataset) TierGroups {
 
 // BlendedPrice is the USD price per 1M tokens for the configured
 // input:output mix.
-func BlendedPrice(price *ApiPrice, inputShare, outputShare float64) (float64, bool) {
+func BlendedPrice(price *APIPrice, inputShare, outputShare float64) (float64, bool) {
 	if price == nil {
 		return 0, false
 	}
@@ -355,7 +355,7 @@ func FrontierModels(models []Model, dataset *Dataset) []Model {
 
 // FilterModels keeps models satisfying both filter axes. Tiers are judged
 // against full's anchors so narrowing the shown roster never moves a tier.
-func FilterModels(models []Model, state UrlState, full *Dataset) []Model {
+func FilterModels(models []Model, state URLState, full *Dataset) []Model {
 	var out []Model
 	for index := range models {
 		model := &models[index]

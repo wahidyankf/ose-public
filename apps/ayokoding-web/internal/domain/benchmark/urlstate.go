@@ -32,8 +32,8 @@ const (
 	InvalidFilters
 )
 
-// UrlState carries the comparable benchmark options. Empty means unset.
-type UrlState struct {
+// URLState carries the comparable benchmark options. Empty means unset.
+type URLState struct {
 	Harness    string
 	Tier       string
 	Benchmark  string
@@ -56,13 +56,13 @@ func firstValue(query url.Values, key string) (string, bool) {
 // whole state invalid-filters. Sub targets are valid only for frontier
 // models present in the dataset. Duplicated parameters resolve to their
 // first value, mirroring URLSearchParams.get in the old codec.
-func DecodeState(query url.Values, dataset *Dataset) (UrlState, Validity) {
+func DecodeState(query url.Values, dataset *Dataset) (URLState, Validity) {
 	for key := range query {
 		if invalidKey(key) {
-			return UrlState{}, InvalidFilters
+			return URLState{}, InvalidFilters
 		}
 	}
-	var state UrlState
+	var state URLState
 	if raw, ok := firstValue(query, ParamHarness); ok && dataset.IsKnownHarness(raw) {
 		state.Harness = raw
 	}
@@ -83,7 +83,7 @@ func DecodeState(query url.Values, dataset *Dataset) (UrlState, Validity) {
 
 // EncodeState serializes filter state into shareable query state with
 // defaults omitted and keys in codec order.
-func EncodeState(state UrlState, defaultSubHarness string) string {
+func EncodeState(state URLState, defaultSubHarness string) string {
 	var parts []string
 	if state.Harness != "" {
 		parts = encodePair(parts, ParamHarness, state.Harness)

@@ -19,7 +19,7 @@ var lastUpdatedTime = regexp.MustCompile(`<time datetime="([^"]+)" data-last-upd
 
 // StepPublishedPageHasPublicationInstant is the fixture's dated page of the named kind. The When that opens the page
 // looks it up in the route table, so this Given records nothing.
-func (w *World) StepPublishedPageHasPublicationInstant(kind string) error {
+func (w *World) StepPublishedPageHasPublicationInstant(_ string) error {
 	return nil
 }
 

@@ -66,8 +66,8 @@ type MinRoleInputs struct {
 	DisplayCurrency string
 }
 
-// CalculatorState carries every calculator input with codec defaults.
-type CalculatorState struct {
+// State carries every calculator input with codec defaults.
+type State struct {
 	Tab        string
 	Region     string
 	CountryID  string
@@ -82,8 +82,8 @@ type CalculatorState struct {
 }
 
 // DefaultState returns the calculator defaults from the current codec.
-func DefaultState() CalculatorState {
-	return CalculatorState{
+func DefaultState() State {
+	return State{
 		Tab:        TabCost,
 		Household:  Household{Adults: 1},
 		SchoolType: SchoolTypePublic,
@@ -165,10 +165,10 @@ func Regions() []string {
 // accepted recovery, or invalid-filters for nested/structured values and
 // unexpected fields. Duplicated parameters resolve to their first value,
 // mirroring URLSearchParams.get in the old codec.
-func DecodeState(query url.Values, dataset Dataset) (CalculatorState, Validity) {
+func DecodeState(query url.Values, dataset Dataset) (State, Validity) {
 	for key := range query {
 		if invalidParam(key) {
-			return CalculatorState{}, InvalidFilters
+			return State{}, InvalidFilters
 		}
 	}
 	state := DefaultState()
@@ -216,7 +216,7 @@ func DecodeState(query url.Values, dataset Dataset) (CalculatorState, Validity) 
 
 // EncodeState serializes calculator state with defaults omitted and keys
 // in codec order.
-func EncodeState(state CalculatorState) string {
+func EncodeState(state State) string {
 	defaults := DefaultState()
 	var parts []string
 	if state.Tab != defaults.Tab {
@@ -286,7 +286,7 @@ func EncodeState(state CalculatorState) string {
 // SanitizeState validates and reconciles a state against the dataset with
 // narrower geography winning and backfill applied. Sanitizing twice is
 // idempotent.
-func SanitizeState(state CalculatorState, dataset Dataset) CalculatorState {
+func SanitizeState(state State, dataset Dataset) State {
 	defaults := DefaultState()
 	if !validTabs[state.Tab] {
 		state.Tab = defaults.Tab
@@ -386,7 +386,7 @@ func countryRegion(dataset Dataset, countryID string) string {
 // ApplyRegionChange cascade-clears geography for a region change: a null
 // region clears everything, a city still in the region keeps its country,
 // else the country keeps only when still in the region.
-func ApplyRegionChange(state CalculatorState, region string, dataset Dataset) CalculatorState {
+func ApplyRegionChange(state State, region string, dataset Dataset) State {
 	if region == "" {
 		state.Region, state.CountryID, state.CityID = "", "", ""
 		return state
@@ -408,7 +408,7 @@ func ApplyRegionChange(state CalculatorState, region string, dataset Dataset) Ca
 // ApplyCountryChange cascade-clears and backfills for a country change: a
 // null country clears the city, else the region backfills from the country
 // and a foreign city clears.
-func ApplyCountryChange(state CalculatorState, countryID string, dataset Dataset) CalculatorState {
+func ApplyCountryChange(state State, countryID string, dataset Dataset) State {
 	if countryID == "" {
 		state.CountryID, state.CityID = "", ""
 		return state
@@ -425,7 +425,7 @@ func ApplyCountryChange(state CalculatorState, countryID string, dataset Dataset
 
 // ApplyCityChange backfills broader geography for a city change: the
 // country and region follow the city, and a null city clears only itself.
-func ApplyCityChange(state CalculatorState, cityID string, dataset Dataset) CalculatorState {
+func ApplyCityChange(state State, cityID string, dataset Dataset) State {
 	if cityID == "" {
 		state.CityID = ""
 		return state
@@ -643,7 +643,7 @@ type NamedScope struct {
 }
 
 // QueryNamedScope reports which of the country and region the query named, as opposed to the ones a city implies.
-func QueryNamedScope(query url.Values, state CalculatorState) NamedScope {
+func QueryNamedScope(query url.Values, state State) NamedScope {
 	rawCountry, _ := FirstParam(query, ParamCountry)
 	rawRegion, _ := FirstParam(query, ParamRegion)
 	return NamedScope{

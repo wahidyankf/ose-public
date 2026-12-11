@@ -81,7 +81,7 @@ func BuildPage(dataset calculator.Dataset, matrix calculator.RoleMatrix, query u
 // tabHref is the canonical locale-prefixed page URL that opens one tab with the full shared state. It encodes the state in
 // codec order with defaults omitted, so the link reads as the page URL codec produces. Leaving the cost tab clears the
 // city, as the old tab change does; the cost tab keeps it.
-func tabHref(state calculator.CalculatorState, tab, locale string) string {
+func tabHref(state calculator.State, tab, locale string) string {
 	state.Tab = tab
 	if tab != calculator.TabCost {
 		state.CityID = ""

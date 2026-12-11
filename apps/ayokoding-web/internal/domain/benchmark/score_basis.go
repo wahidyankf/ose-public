@@ -11,22 +11,22 @@ import "sort"
 // RatedBenchmarkTiers are the per-benchmark rated tiers in display order.
 var RatedBenchmarkTiers = []string{TierUltra, TierPlanning, TierExecution, TierFast}
 
-// BenchmarkRow is one model on the chosen benchmark: its raw score and its
+// Row is one model on the chosen benchmark: its raw score and its
 // per-benchmark tier.
-type BenchmarkRow struct {
+type Row struct {
 	Model Model
 	Score float64
 	Tier  string
 }
 
-// BenchmarkGroups is the per-benchmark view of the shown roster: the rated
+// Groups is the per-benchmark view of the shown roster: the rated
 // tiers ordered by raw score, the models with no scored figure on the
 // benchmark, and each anchored tier's anchor (nil when the anchor is missing
 // or unscored there).
-type BenchmarkGroups struct {
-	Groups   map[string][]BenchmarkRow
+type Groups struct {
+	Groups   map[string][]Row
 	Unranked []Model
-	Anchors  map[string]*BenchmarkRow
+	Anchors  map[string]*Row
 }
 
 // IsKnownBenchmark reports whether a value names a benchmark in the spec list.
@@ -37,10 +37,10 @@ func (d *Dataset) IsKnownBenchmark(value string) bool {
 
 // ComputeBenchmarkGroups groups the shown models by their tier on one
 // benchmark. Each group is ordered by descending raw score, then ascending id.
-func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) BenchmarkGroups {
-	groups := make(map[string][]BenchmarkRow, len(RatedBenchmarkTiers))
+func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) Groups {
+	groups := make(map[string][]Row, len(RatedBenchmarkTiers))
 	for _, tier := range RatedBenchmarkTiers {
-		groups[tier] = []BenchmarkRow{}
+		groups[tier] = []Row{}
 	}
 	unranked := []Model{}
 	for index := range shown {
@@ -51,27 +51,27 @@ func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) Benc
 			unranked = append(unranked, *model)
 			continue
 		}
-		groups[tier] = append(groups[tier], BenchmarkRow{Model: *model, Score: figure.Value, Tier: tier})
+		groups[tier] = append(groups[tier], Row{Model: *model, Score: figure.Value, Tier: tier})
 	}
 	for _, tier := range RatedBenchmarkTiers {
 		sort.SliceStable(groups[tier], func(a, b int) bool {
 			return rowBefore(groups[tier][a], groups[tier][b])
 		})
 	}
-	return BenchmarkGroups{Groups: groups, Unranked: unranked, Anchors: BenchmarkAnchors(full, benchmark)}
+	return Groups{Groups: groups, Unranked: unranked, Anchors: Anchors(full, benchmark)}
 }
 
 // rowBefore orders two rows by descending raw score, then ascending id.
-func rowBefore(a, b BenchmarkRow) bool {
+func rowBefore(a, b Row) bool {
 	if a.Score != b.Score {
 		return a.Score > b.Score
 	}
 	return a.Model.ID < b.Model.ID
 }
 
-// BenchmarkAnchors is each anchored tier's anchor on one benchmark, scored.
-func BenchmarkAnchors(full *Dataset, benchmark string) map[string]*BenchmarkRow {
-	anchors := make(map[string]*BenchmarkRow, len(full.Config.AnchoredTiers))
+// Anchors is each anchored tier's anchor on one benchmark, scored.
+func Anchors(full *Dataset, benchmark string) map[string]*Row {
+	anchors := make(map[string]*Row, len(full.Config.AnchoredTiers))
 	ids := full.Config.BenchmarkTierAnchors[benchmark]
 	for _, tier := range full.Config.AnchoredTiers {
 		anchors[tier] = nil
@@ -83,7 +83,7 @@ func BenchmarkAnchors(full *Dataset, benchmark string) map[string]*BenchmarkRow 
 		if figure == nil {
 			continue
 		}
-		anchors[tier] = &BenchmarkRow{Model: *anchor, Score: figure.Value, Tier: tier}
+		anchors[tier] = &Row{Model: *anchor, Score: figure.Value, Tier: tier}
 	}
 	return anchors
 }
@@ -91,7 +91,7 @@ func BenchmarkAnchors(full *Dataset, benchmark string) map[string]*BenchmarkRow 
 // tierForFilter is the tier a model answers to in the active view. With no
 // score basis that is the consensus tier. With one, it is the benchmark's tier,
 // where an unranked model is the menu's insufficient option.
-func tierForFilter(full *Dataset, model *Model, state UrlState) string {
+func tierForFilter(full *Dataset, model *Model, state URLState) string {
 	if state.Benchmark == "" {
 		return full.ConsensusOf(model).Tier
 	}

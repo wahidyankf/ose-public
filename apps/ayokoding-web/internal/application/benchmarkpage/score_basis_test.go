@@ -43,7 +43,7 @@ func TestDecodeStateKeepsAKnownScoreBasisAndDropsAnUnknownOne(t *testing.T) {
 
 func TestEncodeStateWritesTheScoreBasisAfterTheTier(t *testing.T) {
 	t.Parallel()
-	got := benchmark.EncodeState(benchmark.UrlState{Harness: "cursor", Tier: "ultra", Benchmark: "b2"}, "default")
+	got := benchmark.EncodeState(benchmark.URLState{Harness: "cursor", Tier: "ultra", Benchmark: "b2"}, "default")
 	if got != "harness=cursor&tier=ultra&benchmark=b2" {
 		t.Fatalf("EncodeState = %q, want harness, tier, then benchmark", got)
 	}
@@ -56,11 +56,11 @@ func TestTierFilterUnderAScoreBasisUsesThatBenchmarksTier(t *testing.T) {
 		fixtureModel("planning-b1", scoresFor("planning")),
 		fixtureModel("unranked-b1", scoresFor("unranked", "ultra")),
 	)
-	ultra := scoreBasisIDs(benchmark.FilterModels(dataset.Models, benchmark.UrlState{Benchmark: "b1", Tier: "ultra"}, dataset))
+	ultra := scoreBasisIDs(benchmark.FilterModels(dataset.Models, benchmark.URLState{Benchmark: "b1", Tier: "ultra"}, dataset))
 	if !containsID(ultra, "ultra-b1") || containsID(ultra, "planning-b1") || containsID(ultra, "unranked-b1") {
 		t.Fatalf("ultra on b1 = %v, want ultra-b1 and not the planning or unranked model", ultra)
 	}
-	insufficient := scoreBasisIDs(benchmark.FilterModels(dataset.Models, benchmark.UrlState{Benchmark: "b1", Tier: "insufficient"}, dataset))
+	insufficient := scoreBasisIDs(benchmark.FilterModels(dataset.Models, benchmark.URLState{Benchmark: "b1", Tier: "insufficient"}, dataset))
 	if !containsID(insufficient, "unranked-b1") || containsID(insufficient, "ultra-b1") {
 		t.Fatalf("insufficient on b1 = %v, want the unranked model (the menu's insufficient option)", insufficient)
 	}
@@ -95,7 +95,7 @@ func TestScoreBasisFragmentRanksTiersStatesFloorsAndListsUnranked(t *testing.T) 
 		fixtureModel("high", map[string]float64{"b1": 80}),
 		fixtureModel("blank", map[string]float64{"b2": 90}),
 	)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{Benchmark: "b1"}, "en")
 
 	if len(fragment.BasisOptions) != 1+len(dataset.Config.Specs) || fragment.BasisOptions[0].Label != "Consensus tiers" {
 		t.Fatalf("score basis options = %+v, want consensus tiers then the %d benchmarks", fragment.BasisOptions, len(dataset.Config.Specs))
@@ -143,7 +143,7 @@ func TestScoreBasisTierSectionsHonourTheTierFilter(t *testing.T) {
 		fixtureModel("fast-b1", scoresFor("fast")),
 		fixtureModel("ultra-b1", scoresFor("ultra")),
 	)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Benchmark: "b1", Tier: "fast"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{Benchmark: "b1", Tier: "fast"}, "en")
 	if len(fragment.Tiers) != 1 || fragment.Tiers[0].Tier != "fast" {
 		t.Fatalf("tier sections = %+v, want only the fast section", fragment.Tiers)
 	}

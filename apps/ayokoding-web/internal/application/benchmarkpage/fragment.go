@@ -34,7 +34,7 @@ type FragmentRow struct {
 // Fragment is the rendered comparison for one filter state.
 type Fragment struct {
 	Locale  string
-	State   benchmark.UrlState
+	State   benchmark.URLState
 	Encoded string
 	Invalid bool
 	Empty   bool
@@ -187,7 +187,7 @@ func tierLabel(locale, tier string) string {
 
 // BuildFragment scores the filtered roster and renders every section of the
 // page for one filter state. The locale selects copy and formatting.
-func BuildFragment(dataset *benchmark.Dataset, state benchmark.UrlState, locale string) Fragment {
+func BuildFragment(dataset *benchmark.Dataset, state benchmark.URLState, locale string) Fragment {
 	encoded := benchmark.EncodeState(state, dataset.Config.DefaultSubstituteHarness)
 	shown := benchmark.FilterModels(dataset.Models, state, dataset)
 	groups := benchmark.ComputeTierGroups(shown, dataset)
@@ -251,7 +251,7 @@ func copyFor(locale string) map[string]string {
 // buildTierSections draws the rated tiers, highest first, honouring the tier
 // filter. Each model's bar is its agreeing share of the benchmarks, and its
 // text is the agreeing count, as the old page shows.
-func buildTierSections(dataset *benchmark.Dataset, groups benchmark.TierGroups, state benchmark.UrlState, locale string) []TierSection {
+func buildTierSections(dataset *benchmark.Dataset, groups benchmark.TierGroups, state benchmark.URLState, locale string) []TierSection {
 	var sections []TierSection
 	for _, tier := range ratedTiers {
 		if state.Tier != "" && state.Tier != tier {
@@ -418,7 +418,7 @@ func harnessNames(dataset *benchmark.Dataset, model *benchmark.Model) string {
 
 // listedRate is the label for a price a harness lists in place of the vendor's
 // own, or empty for a vendor rate.
-func listedRate(price *benchmark.ApiPrice, locale string) string {
+func listedRate(price *benchmark.APIPrice, locale string) string {
 	if price == nil {
 		return ""
 	}
@@ -441,7 +441,7 @@ func notePrice(model *benchmark.Model) string {
 
 // buildFinder renders the substitute finder for the chosen frontier target and
 // harness. Without a target it shows the heading and intro only.
-func buildFinder(dataset *benchmark.Dataset, state benchmark.UrlState, locale string) FinderView {
+func buildFinder(dataset *benchmark.Dataset, state benchmark.URLState, locale string) FinderView {
 	harness := state.SubHarness
 	if harness == "" {
 		harness = dataset.Config.DefaultSubstituteHarness

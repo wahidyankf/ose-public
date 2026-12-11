@@ -23,8 +23,8 @@ type Figure struct {
 	Source    string  `json:"source"`
 }
 
-// ApiPrice is the standard API price per 1M tokens, USD.
-type ApiPrice struct {
+// APIPrice is the standard API price per 1M tokens, USD.
+type APIPrice struct {
 	Input    float64 `json:"input"`
 	Output   float64 `json:"output"`
 	Source   string  `json:"source"`
@@ -49,7 +49,7 @@ type Model struct {
 	Access      string       `json:"access"`
 	Harnesses   []string     `json:"harnesses"`
 	Figures     []Figure     `json:"figures"`
-	Price       *ApiPrice    `json:"price"`
+	Price       *APIPrice    `json:"price"`
 	CostPerTask *CostPerTask `json:"costPerTask"`
 	Note        string       `json:"note"`
 }

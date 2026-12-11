@@ -9,7 +9,7 @@ import (
 // tool does: a blank savings target stays disengaged while an explicit
 // zero engages; the reference role needs its city; the salary baseline
 // needs a positive gross and its city. Errors disengage the baseline.
-func ResolveFragmentBaseline(state CalculatorState, dataset Dataset, matrix RoleMatrix) (baselineUSD float64, ready bool) {
+func ResolveFragmentBaseline(state State, dataset Dataset, matrix RoleMatrix) (baselineUSD float64, ready bool) {
 	household := state.Household
 	minRole := state.MinRole
 	switch minRole.BaselineSource {

@@ -30,11 +30,13 @@ func (w *World) StepChainGivenOldAddress() error {
 	return w.StepRewriteStartsWithNoFixture()
 }
 
+// StepChainWhenFollowed runs the step "a reader follows that chain from the old address".
 func (w *World) StepChainWhenFollowed() error {
 	w.chainResult, w.chainErr = redirect.FollowRedirectChain(w.chainFetch(), w.chainStart)
 	return nil
 }
 
+// StepChainThenPageAnswers200 runs the step "the reader reaches a page that answers 200".
 func (w *World) StepChainThenPageAnswers200() error {
 	if w.chainErr != nil {
 		return fail("the chain did not reach a page: %v", w.chainErr)
@@ -45,6 +47,7 @@ func (w *World) StepChainThenPageAnswers200() error {
 	return nil
 }
 
+// StepChainThenFiveHopsAtMost runs the step "the chain takes no more than five hops".
 func (w *World) StepChainThenFiveHopsAtMost() error {
 	if w.chainErr != nil {
 		return fail("the chain did not reach a page: %v", w.chainErr)

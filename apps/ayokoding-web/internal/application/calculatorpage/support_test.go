@@ -63,7 +63,7 @@ func defaultHousehold() calculator.Household {
 	return calculator.Household{Adults: 1}
 }
 
-func decodeCalculatorState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.CalculatorState, calculator.Validity) {
+func decodeCalculatorState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.State, calculator.Validity) {
 	t.Helper()
 	return calculator.DecodeState(mustParseCalculatorQuery(t, encoded), dataset)
 }

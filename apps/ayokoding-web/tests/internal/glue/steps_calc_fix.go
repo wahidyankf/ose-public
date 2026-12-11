@@ -71,6 +71,8 @@ func (w *World) savingsEssentialValues() ([]float64, error) {
 	return values, nil
 }
 
+// StepReaderHasEnteredMonthlySalaryOnSavingsTab runs the step "a reader has entered a monthly salary on the savings
+// tab".
 func (w *World) StepReaderHasEnteredMonthlySalaryOnSavingsTab() error {
 	if err := w.get(calcSavingsPageURL); err != nil {
 		return err
@@ -78,10 +80,13 @@ func (w *World) StepReaderHasEnteredMonthlySalaryOnSavingsTab() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderActivatesSavingsSortControl runs the step "the reader activates the savings sort control".
 func (w *World) StepReaderActivatesSavingsSortControl() error {
 	return w.followHxGet("data-sort-toggle")
 }
 
+// StepTableListsCitiesOppositeOrderEssentialSavings runs the step "the table lists the cities in the opposite order
+// of essential savings".
 func (w *World) StepTableListsCitiesOppositeOrderEssentialSavings() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -98,10 +103,12 @@ func (w *World) StepTableListsCitiesOppositeOrderEssentialSavings() error {
 	return nil
 }
 
+// StepSortControlReportsDirectionShowing runs the step "the sort control reports the direction that is showing".
 func (w *World) StepSortControlReportsDirectionShowing() error {
 	return w.mustContain(`aria-sort="ascending"`)
 }
 
+// StepReaderOpensMinimumRoleTab runs the step "a reader opens the minimum-role tab".
 func (w *World) StepReaderOpensMinimumRoleTab() error {
 	if err := w.get(calcMinRolePageURL); err != nil {
 		return err
@@ -109,6 +116,7 @@ func (w *World) StepReaderOpensMinimumRoleTab() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderChoosesEachBaselineInTurn runs the step "the reader chooses each baseline in turn".
 func (w *World) StepReaderChoosesEachBaselineInTurn() error {
 	for _, baseline := range baselineOrder {
 		if err := w.get(calcMinRolePageURL + "&baseline=" + baseline); err != nil {
@@ -136,6 +144,8 @@ func (w *World) StepReaderChoosesEachBaselineInTurn() error {
 	return nil
 }
 
+// StepTabShowsInputsAndHintOfBaseline runs the step "the tab shows the inputs and the hint that belong to that
+// baseline".
 func (w *World) StepTabShowsInputsAndHintOfBaseline() error {
 	if err := w.mustContain(`data-baseline-source-hint`); err != nil {
 		return err
@@ -143,6 +153,7 @@ func (w *World) StepTabShowsInputsAndHintOfBaseline() error {
 	return w.mustContain(`role="radiogroup"`)
 }
 
+// StepReaderHasSelectedRegion runs the step "a reader has selected a region".
 func (w *World) StepReaderHasSelectedRegion() error {
 	if err := w.get(calcRegionPageURL); err != nil {
 		return err
@@ -150,10 +161,13 @@ func (w *World) StepReaderHasSelectedRegion() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderClearsRegionFilter runs the step "the reader clears the region filter".
 func (w *World) StepReaderClearsRegionFilter() error {
 	return w.followHxGet("data-clear-region")
 }
 
+// StepRegionCountryCityFiltersReturnToAllChoices runs the step "the region, country, and city filters return to all
+// choices".
 func (w *World) StepRegionCountryCityFiltersReturnToAllChoices() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -166,6 +180,7 @@ func (w *World) StepRegionCountryCityFiltersReturnToAllChoices() error {
 	return nil
 }
 
+// StepResultsMatchUnfilteredGeography runs the step "the results match the unfiltered geography".
 func (w *World) StepResultsMatchUnfilteredGeography() error {
 	if err := w.mustNotContain(`data-clear-region`); err != nil {
 		return err
@@ -173,6 +188,7 @@ func (w *World) StepResultsMatchUnfilteredGeography() error {
 	return w.mustContain("Tokyo")
 }
 
+// StepReaderHasNotChosenRegion runs the step "a reader has not chosen a region".
 func (w *World) StepReaderHasNotChosenRegion() error {
 	if err := w.get(calcPlainPageURL); err != nil {
 		return err
@@ -180,6 +196,7 @@ func (w *World) StepReaderHasNotChosenRegion() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepReaderSelectsCountry runs the step "the reader selects a country".
 func (w *World) StepReaderSelectsCountry() error {
 	headers := http.Header{
 		"Hx-Request":      {"true"},
@@ -191,6 +208,8 @@ func (w *World) StepReaderSelectsCountry() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepToolStatesRegionChangedToMatchCountry runs the step "the tool states that the region changed to match the
+// country".
 func (w *World) StepToolStatesRegionChangedToMatchCountry() error {
 	if err := w.mustContain(`data-region-advisory`); err != nil {
 		return err

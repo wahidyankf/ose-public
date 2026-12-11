@@ -27,15 +27,21 @@ const (
 	calcVectorKey   = "city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore"
 )
 
+// StepCurrentSharedBenchmarkDataEstablishedCalculation runs the step "the current shared benchmark data and an
+// established calculation vector".
 func (w *World) StepCurrentSharedBenchmarkDataEstablishedCalculation() error {
 	w.journey = "benchmark"
 	return nil
 }
 
+// StepReaderAppliesVectorSFiltersComparisonOptions runs the step "the reader applies that vector's filters and
+// comparison options".
 func (w *World) StepReaderAppliesVectorSFiltersComparisonOptions() error {
 	return w.get(benchVectorURL)
 }
 
+// StepDisplayedFiguresOrderingValueResultsMatchVector runs the step "the displayed figures, consensus ordering, and
+// value results match the vector".
 func (w *World) StepDisplayedFiguresOrderingValueResultsMatchVector() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -72,6 +78,7 @@ func (w *World) StepDisplayedFiguresOrderingValueResultsMatchVector() error {
 	return nil
 }
 
+// StepTypescriptElixirProduceSameAcceptedResults runs the step "TypeScript and Go produce the same accepted results".
 func (w *World) StepTypescriptElixirProduceSameAcceptedResults() error {
 	// The corpus names the pre-Go stack; the Go contract is that the served
 	// HANDLER body matches the checked-in test-vector JSON for the journey,
@@ -173,17 +180,21 @@ func loadCalculatorVectorFigures() (calculatorVector, error) {
 	return vector, nil
 }
 
-func (w *World) StepBenchmarkUrlEncodesSupportedComparisonOptions() error {
+// StepBenchmarkURLEncodesSupportedComparisonOptions runs the step "a benchmark URL encodes supported comparison
+// options".
+func (w *World) StepBenchmarkURLEncodesSupportedComparisonOptions() error {
 	return nil
 }
 
-func (w *World) StepReaderOpensUrl() error {
+// StepReaderOpensURL runs the step "a reader opens that URL".
+func (w *World) StepReaderOpensURL() error {
 	// The url-state.json benchmark vector carries every supported axis:
 	// harness, tier, frontier substitute target, and a non-default
 	// substitute harness.
 	return w.get(benchRestoreURL)
 }
 
+// StepEverySupportedOptionReflectsEncodedState runs the step "every supported option reflects the encoded state".
 func (w *World) StepEverySupportedOptionReflectsEncodedState() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -196,14 +207,20 @@ func (w *World) StepEverySupportedOptionReflectsEncodedState() error {
 	return nil
 }
 
-func (w *World) StepCopyingCurrentUrlPreservesStateNewVisit() error {
+// StepCopyingCurrentURLPreservesStateNewVisit runs the step "copying the current URL preserves that state for a new
+// visit".
+func (w *World) StepCopyingCurrentURLPreservesStateNewVisit() error {
 	return w.mustContain(`data-encoded-state`)
 }
 
-func (w *World) StepBenchmarkUrlContainsInvalidUnknownFilterValues() error {
+// StepBenchmarkURLContainsInvalidUnknownFilterValues runs the step "a benchmark URL contains invalid or unknown
+// filter values".
+func (w *World) StepBenchmarkURLContainsInvalidUnknownFilterValues() error {
 	return nil
 }
 
+// StepToolUsesExistingCodecSValidDefaultsThoseValues runs the step "the tool uses the existing codec's valid defaults
+// for those values".
 func (w *World) StepToolUsesExistingCodecSValidDefaultsThoseValues() error {
 	// Unknown scalars recover to unset under the current codec, so the
 	// comparison stays usable over the full shared roster.
@@ -216,18 +233,25 @@ func (w *World) StepToolUsesExistingCodecSValidDefaultsThoseValues() error {
 	return w.mustNotContain("data-invalid-filters")
 }
 
+// StepComparisonRemainsUsableWithoutError runs the step "the comparison remains usable without an error".
 func (w *World) StepComparisonRemainsUsableWithoutError() error {
 	return w.mustStatus(http.StatusOK)
 }
 
-func (w *World) StepBenchmarkDataHasBeenExtractedIntoSharedJson() error {
+// StepBenchmarkDataHasBeenExtractedIntoSharedJSON runs the step "the benchmark data has been extracted into shared
+// JSON".
+func (w *World) StepBenchmarkDataHasBeenExtractedIntoSharedJSON() error {
 	return nil
 }
 
+// StepEitherImplementationReadsDataGeneratesReferenceR runs the step "either implementation reads the data and
+// generates its reference results".
 func (w *World) StepEitherImplementationReadsDataGeneratesReferenceR() error {
 	return nil
 }
 
+// StepModelFiguresPricesOrderingPoliciesReferenceResul runs the step "model figures, prices, ordering policies, and
+// reference results remain unchanged".
 func (w *World) StepModelFiguresPricesOrderingPoliciesReferenceResul() error {
 	// The reference result is the shared-dataset fragment for the vector
 	// state: five models in index order with blended prices.
@@ -254,37 +278,49 @@ func (w *World) StepModelFiguresPricesOrderingPoliciesReferenceResul() error {
 	return nil
 }
 
+// StepSourceLinksSourceDatesNotesMethodologyRemainAvai runs the step "the source links, source dates, notes, and
+// methodology remain available".
 func (w *World) StepSourceLinksSourceDatesNotesMethodologyRemainAvai() error {
 	return w.get(benchVectorURL)
 }
 
+// StepSupportedFilterCombinationMatchesModel runs the step "a supported filter combination matches no model".
 func (w *World) StepSupportedFilterCombinationMatchesModel() error {
 	return nil
 }
 
+// StepReaderAppliesCombination runs the step "the reader applies that combination".
 func (w *World) StepReaderAppliesCombination() error {
 	// harness=codex-cli with tier=ultra is valid under the current codec
 	// and matches no model in the shared roster.
 	return w.get(benchEmptyURL)
 }
 
+// StepToolShowsIntentionalResultsState runs the step "the tool shows an intentional no-results state".
 func (w *World) StepToolShowsIntentionalResultsState() error {
 	return w.mustContain("data-empty-state")
 }
 
+// StepReaderCanChangeResetFilters runs the step "the reader can change or reset the filters".
 func (w *World) StepReaderCanChangeResetFilters() error {
 	return w.mustContain("data-tool-filters")
 }
 
+// StepCurrentSharedCityRoleForeignExchangeData runs the step "the current shared city, role, and foreign-exchange
+// data".
 func (w *World) StepCurrentSharedCityRoleForeignExchangeData() error {
 	w.journey = "calculator"
 	return nil
 }
 
+// StepReaderEntersEstablishedCalculatorVectorSInputs runs the step "a reader enters an established calculator
+// vector's inputs".
 func (w *World) StepReaderEntersEstablishedCalculatorVectorSInputs() error {
 	return w.get(calcVectorURL)
 }
 
+// StepDisplayedCostsSavingsMinimumQualifyingRoleMatchV checks that the displayed costs, savings, and minimum
+// qualifying role match the established calculator vector's figures.
 func (w *World) StepDisplayedCostsSavingsMinimumQualifyingRoleMatchV() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -301,10 +337,13 @@ func (w *World) StepDisplayedCostsSavingsMinimumQualifyingRoleMatchV() error {
 	return nil
 }
 
-func (w *World) StepCalculatorUrlEncodesSupportedGeographyHouseholdS() error {
+// StepCalculatorURLEncodesSupportedGeographyHouseholdS runs the step "a calculator URL encodes supported geography,
+// household, schooling, and income options".
+func (w *World) StepCalculatorURLEncodesSupportedGeographyHouseholdS() error {
 	return nil
 }
 
+// StepEverySupportedInputReflectsEncodedState runs the step "every supported input reflects the encoded state".
 func (w *World) StepEverySupportedInputReflectsEncodedState() error {
 	// The url-state.json calculator vector carries geography, household,
 	// schooling, and area inputs with narrower-wins backfill applied.
@@ -322,20 +361,27 @@ func (w *World) StepEverySupportedInputReflectsEncodedState() error {
 	return nil
 }
 
-func (w *World) StepCopyingCurrentUrlPreservesInputsNewVisit() error {
+// StepCopyingCurrentURLPreservesInputsNewVisit runs the step "copying the current URL preserves the inputs for a new
+// visit".
+func (w *World) StepCopyingCurrentURLPreservesInputsNewVisit() error {
 	return w.mustContain(`data-encoded-state`)
 }
 
+// StepReaderProvidesInvalidOutRangeCalculatorInput runs the step "a reader provides an invalid or out-of-range
+// calculator input".
 func (w *World) StepReaderProvidesInvalidOutRangeCalculatorInput() error {
 	return nil
 }
 
+// StepToolValidatesInput runs the step "the tool validates that input".
 func (w *World) StepToolValidatesInput() error {
 	// An out-of-range household count recovers through the codec while the
 	// valid city selection is kept.
 	return w.get(calcRecoveryURL)
 }
 
+// StepAppliesExistingInputCodecSAcceptedRecoveryValida runs the step "it applies the existing input codec's accepted
+// recovery or validation result".
 func (w *World) StepAppliesExistingInputCodecSAcceptedRecoveryValida() error {
 	for _, marker := range []string{`value="jakarta"`, `value="1"`} {
 		if err := w.mustContain(marker); err != nil {
@@ -345,6 +391,8 @@ func (w *World) StepAppliesExistingInputCodecSAcceptedRecoveryValida() error {
 	return nil
 }
 
+// StepToolDoesDisplayMisleadingFiniteEstimateFromInval runs the step "the tool does not display a misleading finite
+// estimate from invalid arithmetic".
 func (w *World) StepToolDoesDisplayMisleadingFiniteEstimateFromInval() error {
 	// Retired fake-engine fields are unexpected under the current codec, so
 	// the legacy vector yields invalid-filters and never an estimate.
@@ -357,32 +405,45 @@ func (w *World) StepToolDoesDisplayMisleadingFiniteEstimateFromInval() error {
 	return w.mustNotContain("data-tool-estimate")
 }
 
+// StepReaderHasSelectedCity runs the step "a reader has selected a city".
 func (w *World) StepReaderHasSelectedCity() error {
 	return nil
 }
 
+// StepReaderChangesGeographySoCityLongerEligible runs the step "the reader changes geography so that city is no
+// longer eligible".
 func (w *World) StepReaderChangesGeographySoCityLongerEligible() error {
 	// An unknown city clears under narrower-wins reconciliation while the
 	// engaged savings baseline stays reachable by nothing.
 	return w.get(calcFallbackURL)
 }
 
+// StepSelectionFollowsCurrentToolSFallbackBehavior runs the step "the selection follows the current tool's fallback
+// behavior".
 func (w *World) StepSelectionFollowsCurrentToolSFallbackBehavior() error {
 	return w.mustContain("data-fallback-state")
 }
 
+// StepVisibleResultsMatchResultingGeographyCitySelecti runs the step "the visible results match the resulting
+// geography and city selection".
 func (w *World) StepVisibleResultsMatchResultingGeographyCitySelecti() error {
 	return w.mustNotContain("data-tool-estimate")
 }
 
+// StepCitySalaryCurrencyDatasetsHaveTheirOwnSourceDate runs the step "the city, salary, and currency datasets have
+// their own source dates".
 func (w *World) StepCitySalaryCurrencyDatasetsHaveTheirOwnSourceDate() error {
 	return nil
 }
 
+// StepEitherImplementationCalculatesCurrencyConvertedE runs the step "either implementation calculates a
+// currency-converted estimate".
 func (w *World) StepEitherImplementationCalculatesCurrencyConvertedE() error {
 	return nil
 }
 
+// StepUsesSharedUsdPerUnitRatesWithoutRefreshingThem runs the step "it uses the shared USD-per-unit rates without
+// refreshing them".
 func (w *World) StepUsesSharedUsdPerUnitRatesWithoutRefreshingThem() error {
 	// The savings row for Singapore at 5000 USD gross converts through the
 	// shared USD-per-unit snapshot to the checked-in 846 USD figure.
@@ -392,6 +453,8 @@ func (w *World) StepUsesSharedUsdPerUnitRatesWithoutRefreshingThem() error {
 	return w.mustContain("846 USD")
 }
 
+// StepIndependentFxSnapshotDatePerCurrencyProvenanceRe runs the step "the independent FX snapshot date and
+// per-currency provenance remain available".
 func (w *World) StepIndependentFxSnapshotDatePerCurrencyProvenanceRe() error {
 	return w.get(calcVectorURL)
 }

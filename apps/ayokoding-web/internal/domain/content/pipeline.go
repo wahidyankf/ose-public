@@ -205,7 +205,7 @@ func ResolveContentHref(href string, context *LinkContext) string {
 	} else {
 		slug = strings.TrimSuffix(slug, "/_index")
 	}
-	url := ContentURL(context.Locale, slug)
+	url := URL(context.Locale, slug)
 	if hash != "" {
 		return url + hash
 	}
@@ -220,10 +220,10 @@ func splitHash(href string) (pathPart, hash string) {
 	return href, ""
 }
 
-// ContentURL maps an on-disk content slug to its public URL: the empty or
+// URL maps an on-disk content slug to its public URL: the empty or
 // "_index" slug is the locale home, anything else joins under the locale. An
 // optional path identifier appends the preserved path context.
-func ContentURL(locale, slug string, pathID ...string) string {
+func URL(locale, slug string, pathID ...string) string {
 	normalized := strings.Trim(strings.TrimSpace(slug), "/")
 	base := "/" + locale
 	if normalized != "" && normalized != "_index" {

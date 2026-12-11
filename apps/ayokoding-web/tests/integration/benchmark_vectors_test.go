@@ -195,7 +195,7 @@ func TestFilterCountsMatchSharedVectors(t *testing.T) {
 		if vector.State["tier"] != "" {
 			continue
 		}
-		state := benchmark.UrlState{
+		state := benchmark.URLState{
 			Harness: vector.State["harness"],
 			Tier:    vector.State["tier"],
 		}
@@ -232,7 +232,7 @@ func TestDecodeBenchmarkURLVectors(t *testing.T) {
 		if validity != benchmark.Valid {
 			t.Fatalf("query %q must decode valid", vector.Query)
 		}
-		want := benchmark.UrlState{
+		want := benchmark.URLState{
 			Harness:    vector.State["harness"],
 			Tier:       vector.State["tier"],
 			Sub:        vector.State["sub"],

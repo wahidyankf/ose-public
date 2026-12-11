@@ -7,7 +7,7 @@ import (
 )
 
 func registerRoutesSteps(ctx *godog.ScenarioContext, world *glue.World) {
-	ctx.When(`^a visitor requests the root URL$`, world.StepVisitorRequestsRootUrl)
+	ctx.When(`^a visitor requests the root URL$`, world.StepVisitorRequestsRootURL)
 	ctx.Then(`^the visitor is redirected to "/en"$`, world.StepVisitorRedirectedEn)
 	ctx.Step(`^the redirect does not loop$`, world.StepRedirectDoesLoop)
 	ctx.When(`^a visitor requests "([^"]*)"$`, world.StepVisitorRequests)
@@ -23,10 +23,10 @@ func registerRoutesSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Given(`^a reader opened a lesson through a valid learning path$`, world.StepReaderOpenedLessonThroughValidLearningPath)
 	ctx.When(`^the reader follows the next or previous lesson control$`, world.StepReaderFollowsNextPreviousLessonControl)
 	ctx.Then(`^the destination follows the path's current phase and course order$`, world.StepDestinationFollowsPathSCurrentPhaseCourseOrder)
-	ctx.Step(`^the path context remains in the destination URL$`, world.StepPathContextRemainsDestinationUrl)
+	ctx.Step(`^the path context remains in the destination URL$`, world.StepPathContextRemainsDestinationURL)
 	ctx.Given(`^a reader has followed an internal link to another content page$`, world.StepReaderHasFollowedInternalLinkAnotherContentPage)
 	ctx.When(`^the reader navigates back$`, world.StepReaderNavigatesBack)
-	ctx.Then(`^the previous content route and its URL state are restored$`, world.StepPreviousContentRouteUrlStateRestored)
+	ctx.Then(`^the previous content route and its URL state are restored$`, world.StepPreviousContentRouteURLStateRestored)
 	ctx.Step(`^navigation controls reflect the restored location$`, world.StepNavigationControlsReflectRestoredLocation)
 	ctx.When(`^a reader opens a legacy archived page$`, world.StepReaderOpensLegacyArchivedPage)
 	ctx.Then(`^the archived page shows its title and canonical body$`, world.StepLegacyPageServesCanonicalContent)

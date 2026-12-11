@@ -154,7 +154,7 @@ func buildMethodology(dataset *benchmark.Dataset, locale string) MethodologyView
 func methodAnchors(dataset *benchmark.Dataset, locale string) []MethodAnchor {
 	var lines []MethodAnchor
 	for _, spec := range dataset.Config.Specs {
-		anchors := benchmark.BenchmarkAnchors(dataset, spec.ID)
+		anchors := benchmark.Anchors(dataset, spec.ID)
 		var parts []string
 		for _, tier := range dataset.Config.AnchoredTiers {
 			anchor := anchors[tier]

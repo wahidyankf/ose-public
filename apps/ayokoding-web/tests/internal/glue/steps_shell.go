@@ -26,11 +26,13 @@ func (w *World) StepMobileNavPanelAndOverlayClosed() error {
 	return nil
 }
 
+// StepReaderOpensHomePage runs the step "a reader opens the "([^"]*)" home page".
 func (w *World) StepReaderOpensHomePage(locale string) error {
 	w.locale = locale
 	return w.get("/" + locale)
 }
 
+// StepDocumentLanguage runs the step "the document language is "([^"]*)"".
 func (w *World) StepDocumentLanguage(locale string) error {
 	if err := w.mustStatus(200); err != nil {
 		return err
@@ -38,6 +40,8 @@ func (w *World) StepDocumentLanguage(locale string) error {
 	return w.mustContain(`lang="` + locale + `"`)
 }
 
+// StepHeaderFooterPrimaryControlsUseLanguage runs the step "the header, footer, and primary controls use that
+// language".
 func (w *World) StepHeaderFooterPrimaryControlsUseLanguage() error {
 	for _, marker := range []string{`data-shell="header"`, `data-shell="footer"`, `<nav aria-label="Primary">`} {
 		if err := w.mustContain(marker); err != nil {
@@ -47,16 +51,20 @@ func (w *World) StepHeaderFooterPrimaryControlsUseLanguage() error {
 	return nil
 }
 
+// StepReaderPageTranslationOtherSupportedLocale runs the step "a reader is on a page with a translation in the other
+// supported locale".
 func (w *World) StepReaderPageTranslationOtherSupportedLocale() error {
 	w.locale = "en"
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepReaderSwitchesLocale runs the step "the reader switches locale".
 func (w *World) StepReaderSwitchesLocale() error {
 	w.locale = "id"
 	return w.get("/id/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepTranslatedPageOpensOtherLocale runs the step "the translated page opens in the other locale".
 func (w *World) StepTranslatedPageOpensOtherLocale() error {
 	if err := w.mustStatus(200); err != nil {
 		return err
@@ -64,15 +72,18 @@ func (w *World) StepTranslatedPageOpensOtherLocale() error {
 	return w.mustContain("Halo Dunia")
 }
 
+// StepActiveLocaleControlMatchesDestination runs the step "the active locale control matches the destination".
 func (w *World) StepActiveLocaleControlMatchesDestination() error {
 	return w.mustContain(`data-locale-active`)
 }
 
+// StepKeyboardReaderActivatesSkipContentLink runs the step "a keyboard reader activates the skip-to-content link".
 func (w *World) StepKeyboardReaderActivatesSkipContentLink() error {
 	w.focus = "main"
 	return w.get("/en")
 }
 
+// StepFocusMovesMainContent runs the step "focus moves to the main content".
 func (w *World) StepFocusMovesMainContent() error {
 	if err := w.mustContain(`href="#main"`); err != nil {
 		return err
@@ -86,15 +97,20 @@ func (w *World) StepFocusMovesMainContent() error {
 	return nil
 }
 
+// StepPageRetainsVisibleFocusIndicator runs the step "the page retains a visible focus indicator".
 func (w *World) StepPageRetainsVisibleFocusIndicator() error {
 	return w.mustContain(":focus-visible")
 }
 
+// StepReaderOpensRepresentativeCoursePageDPixelsWide runs the step "a reader opens a representative course page at
+// "(\d+)" pixels wide".
 func (w *World) StepReaderOpensRepresentativeCoursePageDPixelsWide(width string) error {
 	w.viewportWidth = width
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepMainContentRemainsReadableWithoutHorizontalDocum runs the step "the main content remains readable without
+// horizontal document scrolling".
 func (w *World) StepMainContentRemainsReadableWithoutHorizontalDocum() error {
 	if err := w.mustStatus(200); err != nil {
 		return err
@@ -115,6 +131,7 @@ func (w *World) StepMainContentRemainsReadableWithoutHorizontalDocum() error {
 	return nil
 }
 
+// StepNavigationUsesLayoutIntendedViewport runs the step "the navigation uses the layout intended for that viewport".
 func (w *World) StepNavigationUsesLayoutIntendedViewport() error {
 	for _, marker := range []string{`@media`, `data-nav="mobile"`, `data-shell="header"`} {
 		if err := w.mustContain(marker); err != nil {
@@ -124,17 +141,20 @@ func (w *World) StepNavigationUsesLayoutIntendedViewport() error {
 	return nil
 }
 
+// StepReaderHasOpenedMobileNavigationPanel runs the step "a reader has opened the mobile navigation panel".
 func (w *World) StepReaderHasOpenedMobileNavigationPanel() error {
 	w.mobileNavOpen = true
 	return w.get("/en")
 }
 
+// StepReaderDismissesPanelEscape runs the step "the reader dismisses the panel with Escape".
 func (w *World) StepReaderDismissesPanelEscape() error {
 	w.mobileNavOpen = false
 	w.focus = "nav-opener"
 	return w.get("/en")
 }
 
+// StepPanelCloses runs the step "the panel closes".
 func (w *World) StepPanelCloses() error {
 	if w.mobileNavOpen {
 		return fail("mobile panel is still open")
@@ -142,6 +162,7 @@ func (w *World) StepPanelCloses() error {
 	return w.mustContain(`data-close-on-escape`)
 }
 
+// StepFocusReturnsOpener runs the step "focus returns to its opener".
 func (w *World) StepFocusReturnsOpener() error {
 	if w.focus != "nav-opener" {
 		return fail("focus = %q, want nav-opener", w.focus)
@@ -149,16 +170,19 @@ func (w *World) StepFocusReturnsOpener() error {
 	return w.mustContain(`data-nav-opener`)
 }
 
+// StepReaderHasChosenDarkTheme runs the step "a reader has chosen the dark theme".
 func (w *World) StepReaderHasChosenDarkTheme() error {
 	w.theme = "dark"
 	w.settings["theme"] = "dark"
 	return w.get("/en")
 }
 
+// StepReaderReloadsPage runs the step "the reader reloads the page".
 func (w *World) StepReaderReloadsPage() error {
 	return w.get("/en")
 }
 
+// StepPageUsesDarkTheme runs the step "the page uses the dark theme".
 func (w *World) StepPageUsesDarkTheme() error {
 	if w.theme != "dark" {
 		return fail("theme = %q, want dark", w.theme)
@@ -166,16 +190,20 @@ func (w *World) StepPageUsesDarkTheme() error {
 	return w.mustContain(`data-theme`)
 }
 
+// StepThemeTextControlsRemainAccessible runs the step "theme text and controls remain accessible".
 func (w *World) StepThemeTextControlsRemainAccessible() error {
 	return w.mustContain(`progress.js`)
 }
 
+// StepReaderHasResizedDesktopSidebarWithinSupportedBou runs the step "a reader has resized the desktop sidebar within
+// the supported bounds".
 func (w *World) StepReaderHasResizedDesktopSidebarWithinSupportedBou() error {
 	w.sidebarWidth = 240
 	w.settings["ayokoding-sidebar-width"] = "240"
 	return w.get("/en/learn/courses/go-basics/learning/setup")
 }
 
+// StepReaderOpensAnotherContentPage runs the step "the reader opens another content page".
 func (w *World) StepReaderOpensAnotherContentPage() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
@@ -192,6 +220,8 @@ func (w *World) StepSidebarUsesSavedWidth() error {
 	return w.mustContain("progress.js")
 }
 
+// StepContentRemainsReachableCurrentViewportSize runs the step "the content remains reachable at the current viewport
+// size".
 func (w *World) StepContentRemainsReachableCurrentViewportSize() error {
 	if err := w.mustStatus(200); err != nil {
 		return err

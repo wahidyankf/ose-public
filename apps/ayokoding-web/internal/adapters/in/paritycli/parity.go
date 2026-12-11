@@ -1,7 +1,7 @@
-// Package parity builds the inventory of URLs the old ayokoding site serves and
-// reports which of them the new app answers. It is the owner's parity tooling,
-// run through cmd/parity. Every file and network read goes through a Host, so
-// the logic runs over in-memory doubles in unit tests.
+// Package paritycli is the inbound adapter of the owner's parity tooling, run through cmd/parity.
+// It parses the inventory, gap-report, and pixel-diff subcommands and drives the parity checks.
+// Every file and network read goes through a Host, so the commands run over in-memory doubles in
+// unit tests.
 package paritycli
 
 import (

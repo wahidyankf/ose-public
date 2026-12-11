@@ -68,10 +68,13 @@ func calcRadio(group, value string) string {
 	return ""
 }
 
+// StepReaderOpensCostOfLivingCalculatorWithNoSchoolageChildren runs the step "a reader opens the cost-of-living
+// calculator with no school-age children".
 func (w *World) StepReaderOpensCostOfLivingCalculatorWithNoSchoolageChildren() error {
 	return w.calcOpenPage(calcCostPlainURL)
 }
 
+// StepSchoolTypeSegmentedControlIsDisabled runs the step "the school-type segmented control is disabled".
 func (w *World) StepSchoolTypeSegmentedControlIsDisabled() error {
 	group, err := w.calcSchoolTypeGroup()
 	if err != nil {
@@ -89,6 +92,8 @@ func (w *World) StepSchoolTypeSegmentedControlIsDisabled() error {
 	return nil
 }
 
+// StepHintExplainsSchoolageChildrenMustBeAddedToChoose runs the step "a hint explains that school-age children must
+// be added to choose".
 func (w *World) StepHintExplainsSchoolageChildrenMustBeAddedToChoose() error {
 	if !schoolTypeHint.MatchString(w.body) {
 		return fail("the school-type hint does not say school-age children must be added to choose")
@@ -96,10 +101,14 @@ func (w *World) StepHintExplainsSchoolageChildrenMustBeAddedToChoose() error {
 	return nil
 }
 
+// StepReaderOpensCostOfLivingCalculatorWithOneSchoolageChild runs the step "a reader opens the cost-of-living
+// calculator with one school-age child".
 func (w *World) StepReaderOpensCostOfLivingCalculatorWithOneSchoolageChild() error {
 	return w.calcOpenPage(calcCostOneChildURL)
 }
 
+// StepSchoolTypeSegmentedControlOffersPublicAndPrivateOptions runs the step "the school-type segmented control offers
+// the Public and Private options".
 func (w *World) StepSchoolTypeSegmentedControlOffersPublicAndPrivateOptions() error {
 	group, err := w.calcSchoolTypeGroup()
 	if err != nil {
@@ -117,6 +126,7 @@ func (w *World) StepSchoolTypeSegmentedControlOffersPublicAndPrivateOptions() er
 	return nil
 }
 
+// StepPublicOptionIsSelectedByDefault runs the step "the Public option is selected by default".
 func (w *World) StepPublicOptionIsSelectedByDefault() error {
 	group, err := w.calcSchoolTypeGroup()
 	if err != nil {
@@ -129,6 +139,8 @@ func (w *World) StepPublicOptionIsSelectedByDefault() error {
 	return nil
 }
 
+// StepReaderOpensCostOfLivingCalculator runs the steps "a reader opens the cost-of-living calculator" and "a reader
+// opens the cost-of-living calculator with the results held".
 func (w *World) StepReaderOpensCostOfLivingCalculator() error {
 	return w.calcOpenPage(calcCostPlainURL)
 }
@@ -154,10 +166,13 @@ func (w *World) StepRuralAreaOptionIsSelected() error {
 	return w.StepReaderFocusesCityCenterAreaOptionPressesRightArrowKey()
 }
 
+// StepReaderOpensCostOfLivingCalculatorOnCostTab runs the step "a reader opens the cost-of-living calculator on the
+// Cost tab".
 func (w *World) StepReaderOpensCostOfLivingCalculatorOnCostTab() error {
 	return w.calcOpenPage(calcCostPlainURL)
 }
 
+// StepNoGrossSalaryInputIsShown runs the step "no gross salary input is shown".
 func (w *World) StepNoGrossSalaryInputIsShown() error {
 	if grossNumberInput.MatchString(w.body) {
 		return fail("a gross salary input is shown on the cost tab")
@@ -165,10 +180,13 @@ func (w *World) StepNoGrossSalaryInputIsShown() error {
 	return nil
 }
 
+// StepReaderOpensSavingsTab runs the step "the reader opens the Savings tab".
 func (w *World) StepReaderOpensSavingsTab() error {
 	return w.calcOpenPage(calcCostSavingsURL)
 }
 
+// StepLabelledGrossMonthlySalaryInputShowsUSDCurrencyIndicator runs the step "a labelled gross monthly salary input
+// shows the USD currency indicator".
 func (w *World) StepLabelledGrossMonthlySalaryInputShowsUSDCurrencyIndicator() error {
 	if !grossLabel.MatchString(w.body) {
 		return fail("no labelled gross monthly salary input")
@@ -179,10 +197,14 @@ func (w *World) StepLabelledGrossMonthlySalaryInputShowsUSDCurrencyIndicator() e
 	return nil
 }
 
+// StepReaderOpensMinimumRoleTabWithMySalaryBaselineInSingapore runs the step "a reader opens the minimum-role tab
+// with my salary as the baseline in Singapore".
 func (w *World) StepReaderOpensMinimumRoleTabWithMySalaryBaselineInSingapore() error {
 	return w.calcOpenPage(calcMinRoleSGURL)
 }
 
+// StepSegmentedSalaryCurrencyControlOffersSGDAndUSDOptions runs the step "a segmented salary currency control offers
+// the SGD and USD options".
 func (w *World) StepSegmentedSalaryCurrencyControlOffersSGDAndUSDOptions() error {
 	group := salaryCurrencyGroup.FindString(w.body)
 	if group == "" {
@@ -194,10 +216,14 @@ func (w *World) StepSegmentedSalaryCurrencyControlOffersSGDAndUSDOptions() error
 	return nil
 }
 
+// StepReaderOpensMinimumRoleTabWithMySalaryBaselineAndGrossSalaryButNoSalaryCity runs the step "a reader opens the
+// minimum-role tab with my salary as the baseline and a gross salary but no salary city".
 func (w *World) StepReaderOpensMinimumRoleTabWithMySalaryBaselineAndGrossSalaryButNoSalaryCity() error {
 	return w.calcOpenPage(calcMinRoleNoCityURL)
 }
 
+// StepMinimumRoleResultsTableIsShownWithoutEmptyState runs the step "the minimum-role results table is shown without
+// an empty state".
 func (w *World) StepMinimumRoleResultsTableIsShownWithoutEmptyState() error {
 	if !minRoleTableMarker.MatchString(w.body) {
 		return fail("the minimum-role results table is not shown")
@@ -208,10 +234,14 @@ func (w *World) StepMinimumRoleResultsTableIsShownWithoutEmptyState() error {
 	return nil
 }
 
+// StepReaderOpensCostOfLivingCalculatorWithOneSchoolageChildAndPublicSchoolingChosen runs the step "a reader opens
+// the cost-of-living calculator with one school-age child and public schooling chosen".
 func (w *World) StepReaderOpensCostOfLivingCalculatorWithOneSchoolageChildAndPublicSchoolingChosen() error {
 	return w.calcOpenPage(calcCostPublicURL)
 }
 
+// StepNoteSaysPublicSchoolingIsNotOpenToForeignResidentsEverywhere runs the step "a note says public schooling is not
+// open to foreign residents everywhere".
 func (w *World) StepNoteSaysPublicSchoolingIsNotOpenToForeignResidentsEverywhere() error {
 	if !foreignerPublicNote.MatchString(w.body) {
 		return fail("no public-schooling foreigner note on the page")

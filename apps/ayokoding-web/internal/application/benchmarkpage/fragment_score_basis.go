@@ -33,7 +33,7 @@ func benchmarkName(dataset *benchmark.Dataset, id string) string {
 
 // scoreBasisSections fills the score basis view of the fragment and returns it.
 // The consensus disclosures are left empty: the unranked list replaces them.
-func scoreBasisSections(dataset *benchmark.Dataset, shown []benchmark.Model, state benchmark.UrlState, locale string, fragment Fragment) Fragment {
+func scoreBasisSections(dataset *benchmark.Dataset, shown []benchmark.Model, state benchmark.URLState, locale string, fragment Fragment) Fragment {
 	name := benchmarkName(dataset, state.Benchmark)
 	groups := benchmark.ComputeBenchmarkGroups(shown, state.Benchmark, dataset)
 	fragment.TierHeading = Copy(locale, keyAiBenchRankListHeading, "benchmark", name)
@@ -47,7 +47,7 @@ func scoreBasisSections(dataset *benchmark.Dataset, shown []benchmark.Model, sta
 // buildBenchmarkSections draws the per-benchmark rated tiers, highest first,
 // honouring the tier filter. Each row's bar is its raw score on the benchmark,
 // and each anchored tier states its anchor and floor on that benchmark.
-func buildBenchmarkSections(dataset *benchmark.Dataset, groups benchmark.BenchmarkGroups, state benchmark.UrlState, locale string) []TierSection {
+func buildBenchmarkSections(dataset *benchmark.Dataset, groups benchmark.Groups, state benchmark.URLState, locale string) []TierSection {
 	name := benchmarkName(dataset, state.Benchmark)
 	anchored := make(map[string]bool, len(groups.Anchors))
 	for _, anchor := range groups.Anchors {

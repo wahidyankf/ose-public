@@ -66,7 +66,7 @@ func TestSchoolTypeCollapsesForForeigners(t *testing.T) {
 func TestSanitizeStateIsIdempotentRecovery(t *testing.T) {
 	t.Parallel()
 	dataset, _ := loadData(t)
-	dirty := calculator.CalculatorState{
+	dirty := calculator.State{
 		Tab:        "nope",
 		Region:     "nope",
 		CountryID:  "nope",
@@ -625,23 +625,23 @@ func TestBestCityUnknownRoleAndBadScope(t *testing.T) {
 func TestResolveFragmentBaselineErrorPaths(t *testing.T) {
 	t.Parallel()
 	dataset, matrix := loadData(t)
-	reference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role", RefCityID: "nope"}}
+	reference := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role", RefCityID: "nope"}}
 	if _, ready := calculator.ResolveFragmentBaseline(reference, dataset, matrix); ready {
 		t.Fatal("unknown reference city disengages")
 	}
-	unsetReference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
+	unsetReference := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
 	if _, ready := calculator.ResolveFragmentBaseline(unsetReference, dataset, matrix); !ready {
 		t.Fatal("unset reference city resolves to the first city, as the old page does")
 	}
-	display := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "savings_target", TargetRaw: "100", DisplayCurrency: "XXX"}}
+	display := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: "savings_target", TargetRaw: "100", DisplayCurrency: "XXX"}}
 	if _, ready := calculator.ResolveFragmentBaseline(display, dataset, matrix); ready {
 		t.Fatal("unknown display currency disengages")
 	}
-	salary := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "my_salary", MyGrossMonthly: 100, MySalaryCityID: "nope"}}
+	salary := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: "my_salary", MyGrossMonthly: 100, MySalaryCityID: "nope"}}
 	if _, ready := calculator.ResolveFragmentBaseline(salary, dataset, matrix); ready {
 		t.Fatal("unknown salary city disengages")
 	}
-	unknown := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "nope"}}
+	unknown := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: "nope"}}
 	if _, ready := calculator.ResolveFragmentBaseline(unknown, dataset, matrix); ready {
 		t.Fatal("unknown baseline source disengages")
 	}
@@ -672,7 +672,7 @@ func TestCalculatorFragmentBaselineAmounts(t *testing.T) {
 	if fragment := calculatorpage.BuildFragment(dataset, matrix, negative, "en"); fragment.Ready {
 		t.Fatal("negative target disengages")
 	}
-	localSalary := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{
+	localSalary := calculator.State{MinRole: calculator.MinRoleInputs{
 		BaselineSource: "my_salary", MyGrossMonthly: 5000000, MySalaryCityID: "jakarta",
 	}}
 	if _, ready := calculator.ResolveFragmentBaseline(localSalary, dataset, matrix); !ready {
@@ -735,7 +735,7 @@ func TestCalculatorCodecRemainingBranches(t *testing.T) {
 func TestResolveFragmentBaselineWithoutCitiesDisengages(t *testing.T) {
 	t.Parallel()
 	_, matrix := loadData(t)
-	reference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
+	reference := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
 	if _, ready := calculator.ResolveFragmentBaseline(reference, calculator.Dataset{}, matrix); ready {
 		t.Fatal("a reference-role baseline with no city to resolve must disengage")
 	}
@@ -745,7 +745,7 @@ func TestResolveFragmentBaselineWithoutCitiesDisengages(t *testing.T) {
 func TestSalaryBaselineNeedsAPositiveGross(t *testing.T) {
 	t.Parallel()
 	dataset, matrix := loadData(t)
-	unpaid := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{
+	unpaid := calculator.State{MinRole: calculator.MinRoleInputs{
 		BaselineSource: "my_salary", MyGrossMonthly: 0, MySalaryCityID: "jakarta",
 	}}
 	if _, ready := calculator.ResolveFragmentBaseline(unpaid, dataset, matrix); ready {

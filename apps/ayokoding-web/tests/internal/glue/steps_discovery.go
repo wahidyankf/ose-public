@@ -44,11 +44,14 @@ func (w *World) mustContainLine(want string) error {
 	return fail("body has no line %q", want)
 }
 
+// StepReaderRequestsPublishedContentPage runs the step "a reader requests a published content page".
 func (w *World) StepReaderRequestsPublishedContentPage() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
-func (w *World) StepHtmlContainsCurrentTitleDescriptionCanonicalUrl() error {
+// StepHTMLContainsCurrentTitleDescriptionCanonicalURL runs the step "its HTML contains the current title,
+// description, and canonical URL".
+func (w *World) StepHTMLContainsCurrentTitleDescriptionCanonicalURL() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
@@ -60,10 +63,13 @@ func (w *World) StepHtmlContainsCurrentTitleDescriptionCanonicalUrl() error {
 	return nil
 }
 
+// StepCanonicalLinkUsesConfiguredOrigin runs the step "its canonical link uses the configured origin".
 func (w *World) StepCanonicalLinkUsesConfiguredOrigin() error {
 	return w.mustContain(`rel="canonical" href="` + w.configuredOrigin() + "/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepAlternateLanguageLinksIdentifyOnlyAvailableTrans runs the step "alternate-language links identify only
+// available translations".
 func (w *World) StepAlternateLanguageLinksIdentifyOnlyAvailableTrans() error {
 	if err := w.mustContain(`hreflang="id"`); err != nil {
 		return err
@@ -74,15 +80,19 @@ func (w *World) StepAlternateLanguageLinksIdentifyOnlyAvailableTrans() error {
 	return w.mustNotContain(`hreflang="xx"`)
 }
 
+// StepCorpusContainsPublishedPagesDraftPagesRemovedPag runs the step "the corpus contains published pages, draft
+// pages, and a removed page".
 func (w *World) StepCorpusContainsPublishedPagesDraftPagesRemovedPag() error {
 	return nil
 }
 
+// StepCrawlerRequestsSitemap runs the step "a crawler requests the sitemap".
 func (w *World) StepCrawlerRequestsSitemap() error {
 	return w.get("/sitemap.xml")
 }
 
-func (w *World) StepReceivesSuccessfulXmlSitemapResponse() error {
+// StepReceivesSuccessfulXMLSitemapResponse runs the step "it receives a successful XML sitemap response".
+func (w *World) StepReceivesSuccessfulXMLSitemapResponse() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
@@ -92,10 +102,13 @@ func (w *World) StepReceivesSuccessfulXmlSitemapResponse() error {
 	return w.mustContain("<urlset")
 }
 
+// StepSitemapListsCanonicalPublishedRoutes runs the step "the sitemap lists canonical published routes".
 func (w *World) StepSitemapListsCanonicalPublishedRoutes() error {
 	return w.mustContain("/en/learn/courses/go-basics/learning/hello-world")
 }
 
+// StepSitemapListsEveryCanonicalRouteClassUnderConfiguredOrigin runs the step "the sitemap lists every canonical
+// route class under the configured origin".
 func (w *World) StepSitemapListsEveryCanonicalRouteClassUnderConfiguredOrigin() error {
 	for _, route := range sitemapRouteClasses {
 		if err := w.mustContain("<loc>" + w.configuredOrigin() + route + "</loc>"); err != nil {
@@ -105,6 +118,7 @@ func (w *World) StepSitemapListsEveryCanonicalRouteClassUnderConfiguredOrigin() 
 	return nil
 }
 
+// StepSitemapListsNoMoreThan50000Urls runs the step "the sitemap lists no more than 50000 URLs".
 func (w *World) StepSitemapListsNoMoreThan50000Urls() error {
 	count := strings.Count(w.body, "<loc>")
 	if count == 0 {
@@ -116,6 +130,7 @@ func (w *World) StepSitemapListsNoMoreThan50000Urls() error {
 	return nil
 }
 
+// StepSitemapStaysWithin50MB runs the step "the sitemap stays within 50 MB".
 func (w *World) StepSitemapStaysWithin50MB() error {
 	if len(w.body) > sitemapMaxBytes {
 		return fail("sitemap is %d bytes, the protocol allows %d", len(w.body), sitemapMaxBytes)
@@ -123,6 +138,7 @@ func (w *World) StepSitemapStaysWithin50MB() error {
 	return nil
 }
 
+// StepDraftRemovedRoutesAbsent runs the step "draft and removed routes are absent".
 func (w *World) StepDraftRemovedRoutesAbsent() error {
 	for _, marker := range []string{"draft-note", "removed-page"} {
 		if err := w.mustNotContain(marker); err != nil {
@@ -132,17 +148,21 @@ func (w *World) StepDraftRemovedRoutesAbsent() error {
 	return nil
 }
 
+// StepReaderRequestsRssFeed runs the step "a reader requests the RSS feed".
 func (w *World) StepReaderRequestsRssFeed() error {
 	return w.get("/feed.xml")
 }
 
-func (w *World) StepReceivesSuccessfulXmlFeedResponse() error {
+// StepReceivesSuccessfulXMLFeedResponse runs the step "it receives a successful XML feed response".
+func (w *World) StepReceivesSuccessfulXMLFeedResponse() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
 	return w.mustContain("<rss")
 }
 
+// StepFeedEntriesHaveExistingOrderingMetadataCanonical runs the step "feed entries have the existing ordering,
+// metadata, and canonical destinations".
 func (w *World) StepFeedEntriesHaveExistingOrderingMetadataCanonical() error {
 	for _, marker := range []string{"<item>", "Hello World", w.configuredOrigin() + "/en/learn/"} {
 		if err := w.mustContain(marker); err != nil {
@@ -152,6 +172,7 @@ func (w *World) StepFeedEntriesHaveExistingOrderingMetadataCanonical() error {
 	return w.mustNotContain("Draft")
 }
 
+// StepEachFeedEntryLinksUnderConfiguredOrigin runs the step "each feed entry links under the configured origin".
 func (w *World) StepEachFeedEntryLinksUnderConfiguredOrigin() error {
 	if strings.Count(w.body, "<item>") == 0 {
 		return fail("feed has no entries")
@@ -164,6 +185,7 @@ func (w *World) StepEachFeedEntryLinksUnderConfiguredOrigin() error {
 	return nil
 }
 
+// StepEachDatedFeedEntryCarriesPubDate runs the step "each dated feed entry carries its publication date as pubDate".
 func (w *World) StepEachDatedFeedEntryCarriesPubDate() error {
 	for _, entry := range strings.Split(w.body, "<item>")[1:] {
 		if strings.Contains(entry, feedHelloWorld) {
@@ -176,14 +198,17 @@ func (w *World) StepEachDatedFeedEntryCarriesPubDate() error {
 	return fail("feed has no hello-world entry")
 }
 
+// StepDraftPagesAbsent runs the step "draft pages are absent".
 func (w *World) StepDraftPagesAbsent() error {
 	return w.mustNotContain("draft-note")
 }
 
+// StepCrawlerRequestsRobotsDocument runs the step "a crawler requests the robots document".
 func (w *World) StepCrawlerRequestsRobotsDocument() error {
 	return w.get("/robots.txt")
 }
 
+// StepReceivesSuccessfulPlainTextRobotsResponse runs the step "it receives a successful plain-text robots response".
 func (w *World) StepReceivesSuccessfulPlainTextRobotsResponse() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
@@ -194,6 +219,8 @@ func (w *World) StepReceivesSuccessfulPlainTextRobotsResponse() error {
 	return nil
 }
 
+// StepCrawlingDirectivesSitemapReferenceMatchCurrentSi runs the step "the crawling directives and sitemap reference
+// match the current site contract".
 func (w *World) StepCrawlingDirectivesSitemapReferenceMatchCurrentSi() error {
 	for _, marker := range []string{"User-agent: *", "Allow: /"} {
 		if err := w.mustContain(marker); err != nil {
@@ -203,6 +230,8 @@ func (w *World) StepCrawlingDirectivesSitemapReferenceMatchCurrentSi() error {
 	return nil
 }
 
+// StepSitemapReferenceAbsoluteUnderConfiguredOrigin runs the step "the sitemap reference is an absolute URL under the
+// configured origin".
 func (w *World) StepSitemapReferenceAbsoluteUnderConfiguredOrigin() error {
 	return w.mustContainLine("Sitemap: " + w.configuredOrigin() + "/sitemap.xml")
 }

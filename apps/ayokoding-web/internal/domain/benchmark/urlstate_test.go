@@ -9,7 +9,7 @@ import (
 func TestBenchmarkURLRoundTripPreservesState(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	original := benchmark.UrlState{Harness: "cursor", Tier: "planning", Sub: "gpt-5.6-terra", SubHarness: "command-code"}
+	original := benchmark.URLState{Harness: "cursor", Tier: "planning", Sub: "gpt-5.6-terra", SubHarness: "command-code"}
 	restored, validity := benchmark.DecodeState(mustParseBenchmarkQuery(t, benchmark.EncodeState(original, "command-code-pro")), dataset)
 	if validity != benchmark.Valid {
 		t.Fatal("round trip must decode valid")
@@ -21,17 +21,17 @@ func TestBenchmarkURLRoundTripPreservesState(t *testing.T) {
 
 func TestBenchmarkEncodeOmitsDefaults(t *testing.T) {
 	t.Parallel()
-	if got := benchmark.EncodeState(benchmark.UrlState{}, "command-code-pro"); got != "" {
+	if got := benchmark.EncodeState(benchmark.URLState{}, "command-code-pro"); got != "" {
 		t.Fatalf("empty state encodes to %q, want empty", got)
 	}
-	if got := benchmark.EncodeState(benchmark.UrlState{Harness: "cursor"}, "command-code-pro"); got != "harness=cursor" {
+	if got := benchmark.EncodeState(benchmark.URLState{Harness: "cursor"}, "command-code-pro"); got != "harness=cursor" {
 		t.Fatalf("single option encodes to %q", got)
 	}
-	state := benchmark.UrlState{SubHarness: "command-code-pro"}
+	state := benchmark.URLState{SubHarness: "command-code-pro"}
 	if got := benchmark.EncodeState(state, "command-code-pro"); got != "" {
 		t.Fatalf("default sub-harness encodes to %q, want empty", got)
 	}
-	full := benchmark.UrlState{Harness: "cursor", Tier: "planning", Sub: "gpt-5.6-terra", SubHarness: "command-code"}
+	full := benchmark.URLState{Harness: "cursor", Tier: "planning", Sub: "gpt-5.6-terra", SubHarness: "command-code"}
 	want := "harness=cursor&tier=planning&sub=gpt-5.6-terra&sub-harness=command-code"
 	if got := benchmark.EncodeState(full, "command-code-pro"); got != want {
 		t.Fatalf("full state encodes to %q, want %q", got, want)
@@ -57,7 +57,7 @@ func TestBenchmarkUnknownScalarRecoversToUnset(t *testing.T) {
 	if validity != benchmark.Valid {
 		t.Fatal("unknown scalars must decode valid with defaults")
 	}
-	if state != (benchmark.UrlState{}) {
+	if state != (benchmark.URLState{}) {
 		t.Fatalf("unknown scalars recover to %+v, want unset", state)
 	}
 }

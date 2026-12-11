@@ -86,14 +86,20 @@ func (w *World) calcStateNonEmpty(keys ...string) error {
 // householdSchoolArea is the shared input set the drill scenario chooses.
 var householdSchoolArea = url.Values{"adults": {"2"}, "schoolkids": {"1"}, "schooltype": {"private"}, "area": {"rural"}}
 
+// StepReaderHasChosenRegionHouseholdSchoolAreaOnCostTable runs the step "a reader has chosen a region, a household, a
+// school type, and an area on the cost table".
 func (w *World) StepReaderHasChosenRegionHouseholdSchoolAreaOnCostTable() error {
 	return w.calcOpenPage(calcRegionOnlyURL)
 }
 
+// StepReaderFollowsCityLinkOfFirstCostRow runs the step "the reader follows the city link of the first cost table
+// row".
 func (w *World) StepReaderFollowsCityLinkOfFirstCostRow() error {
 	return w.followFirstCostRowLink(1)
 }
 
+// StepReaderFollowsCountryLinkOfFirstCostRow runs the step "the reader follows the country link of the first cost
+// table row".
 func (w *World) StepReaderFollowsCountryLinkOfFirstCostRow() error {
 	return w.followFirstCostRowLink(0)
 }
@@ -111,6 +117,7 @@ func (w *World) StepCountryChosenWithRegion() error {
 	return w.mustStatus(http.StatusOK)
 }
 
+// StepHouseholdSchoolAreaStayChosen runs the step "the household, school type, and area stay chosen".
 func (w *World) StepHouseholdSchoolAreaStayChosen() error {
 	return w.calcStateHolds(householdSchoolArea)
 }

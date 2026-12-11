@@ -55,7 +55,7 @@ func TestBenchmarkFragmentTemplateRendersRows(t *testing.T) {
 func TestBenchmarkFragmentTemplateRendersEmptyState(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "no-such-tier"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{Tier: "no-such-tier"}, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
 	if !strings.Contains(body, "data-empty-state") {
 		t.Fatal("empty fragment must show the empty state")

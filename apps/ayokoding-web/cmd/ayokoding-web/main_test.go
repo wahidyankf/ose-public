@@ -95,7 +95,7 @@ func testHost(stderr *bytes.Buffer, listen func(string) (net.Listener, error), n
 // canceled context without asserting shutdown semantics: it closes the
 // listener the way a real Shutdown does so Serve returns, and reports success
 // so run keeps exiting clean. Only the shutdown tests wire their own probe.
-func refuseShutdown(server *http.Server, _ context.Context) error {
+func refuseShutdown(server *http.Server, _ context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
 	_ = server.Close()
 	return nil
 }
@@ -311,7 +311,7 @@ func newShutdownProbe() *shutdownProbe {
 // tell a waited-for shutdown apart from a path that never shut down.
 var errShutdownDrain = errors.New("drain failed")
 
-func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error {
+func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
 	probe.calls.Add(1)
 	if deadline, ok := ctx.Deadline(); ok {
 		probe.deadline = deadline

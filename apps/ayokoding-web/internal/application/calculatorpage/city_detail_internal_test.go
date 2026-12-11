@@ -33,7 +33,7 @@ func TestBackHrefWithoutAScopeIsTheBareCostTab(t *testing.T) {
 func TestCityDetailWithoutACountryShowsNoCountryData(t *testing.T) {
 	t.Parallel()
 	dataset := calculator.Dataset{Cities: []calculator.City{{ID: "x", Name: calculator.LocalizedString{En: "X", ID: ""}, CountryID: "missing", Currency: "XYZ"}}}
-	state := calculator.CalculatorState{Household: calculator.Household{Adults: 1, SchoolKids: 1}, SchoolType: "public", Area: "center"}
+	state := calculator.State{Household: calculator.Household{Adults: 1, SchoolKids: 1}, SchoolType: "public", Area: "center"}
 	detail := BuildCityDetail(dataset, &dataset.Cities[0], state, calculator.NamedScope{}, "en")
 	if detail.HasCountry || detail.CountryName != "" || detail.HealthcareText != "" || detail.SchoolFlag {
 		t.Fatalf("a city without a country must show no country data: %+v", detail)

@@ -65,7 +65,7 @@ func TestBuildPageDecodesTheQueryAsTheFragmentDoes(t *testing.T) {
 func TestFragmentSectionsCoverTheRatedTiersAndTheTable(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{}, "en")
 	if len(fragment.Tiers) != 4 {
 		t.Fatalf("tier map has %d sections, want 4", len(fragment.Tiers))
 	}
@@ -87,7 +87,7 @@ func TestFragmentSectionsCoverTheRatedTiersAndTheTable(t *testing.T) {
 func TestTierFilterKeepsOneSection(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "ultra"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{Tier: "ultra"}, "en")
 	if len(fragment.Tiers) != 1 || fragment.Tiers[0].Tier != "ultra" {
 		t.Fatalf("tier filter must keep only the ultra section, got %+v", fragment.Tiers)
 	}
@@ -103,7 +103,7 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 	for _, locale := range []string{"en", "id"} {
 		for _, target := range dataset.SubstituteTargetOptions() {
 			for _, harness := range dataset.SubstituteHarnessOptions() {
-				state := benchmark.UrlState{Sub: target.Value, SubHarness: harness.Value}
+				state := benchmark.URLState{Sub: target.Value, SubHarness: harness.Value}
 				finder := benchmarkpage.BuildFragment(dataset, state, locale).Finder
 				if finder.Kind == "" {
 					t.Fatalf("a chosen target must yield a finder outcome, target %s", target.Value)
@@ -139,7 +139,7 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
 	t.Parallel()
 	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
-	finder := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Sub: "target", SubHarness: "h1"}, "en").Finder
+	finder := benchmarkpage.BuildFragment(dataset, benchmark.URLState{Sub: "target", SubHarness: "h1"}, "en").Finder
 	if finder.Kind != benchmark.SubstituteNearest {
 		t.Fatalf("finder kind = %q, want nearest", finder.Kind)
 	}
@@ -156,7 +156,7 @@ func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
 func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	for _, state := range []benchmark.UrlState{{}, {Sub: "no-such-model"}} {
+	for _, state := range []benchmark.URLState{{}, {Sub: "no-such-model"}} {
 		finder := benchmarkpage.BuildFragment(dataset, state, "id").Finder
 		if finder.Kind != "" || finder.TargetText != "" || len(finder.Rows) != 0 {
 			t.Fatalf("no known target must show no outcome, got %+v", finder)
@@ -172,7 +172,7 @@ func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
 func TestTableRowsCarryPricesAndScores(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{}, "en")
 	for _, row := range fragment.Table {
 		if row.TierLabel == "" || len(row.Scores) != len(dataset.Config.Specs) {
 			t.Fatalf("table row misses its tier or scores: %+v", row)
@@ -183,7 +183,7 @@ func TestTableRowsCarryPricesAndScores(t *testing.T) {
 			}
 		}
 	}
-	fragmentID := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "id")
+	fragmentID := benchmarkpage.BuildFragment(dataset, benchmark.URLState{}, "id")
 	if len(fragmentID.Table) == 0 || fragmentID.Table[0].TierLabel == "" {
 		t.Fatal("the Indonesian table must render too")
 	}

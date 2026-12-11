@@ -81,7 +81,7 @@ func TestRoleRowViewFlagsProxyAndModerateConfidence(t *testing.T) {
 // leaves the results hidden.
 func TestBuildMinRoleTableWithoutAReadyBaselineShowsNoRows(t *testing.T) {
 	t.Parallel()
-	state := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: calculator.BaselineReferenceRole, DisplayCurrency: "USD"}}
+	state := calculator.State{MinRole: calculator.MinRoleInputs{BaselineSource: calculator.BaselineReferenceRole, DisplayCurrency: "USD"}}
 	table := BuildMinRoleTable(state, calculator.RoleMatrix{}, calculator.FxTable{}, nil, false, 0, "en")
 	if table.Ready || len(table.Rows) != 0 || table.NoQualifiers {
 		t.Fatalf("an unready baseline must show no results: %+v", table)

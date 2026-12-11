@@ -22,9 +22,9 @@ func internalDataset(t *testing.T) *Dataset {
 
 func TestRowBeforeBreaksScoreTiesByModelId(t *testing.T) {
 	t.Parallel()
-	high := BenchmarkRow{Model: Model{ID: "beta"}, Score: 80}
-	tieA := BenchmarkRow{Model: Model{ID: "alpha"}, Score: 50}
-	tieB := BenchmarkRow{Model: Model{ID: "beta"}, Score: 50}
+	high := Row{Model: Model{ID: "beta"}, Score: 80}
+	tieA := Row{Model: Model{ID: "alpha"}, Score: 50}
+	tieB := Row{Model: Model{ID: "beta"}, Score: 50}
 	if !rowBefore(high, tieA) {
 		t.Fatal("a higher score must come first")
 	}
@@ -42,12 +42,12 @@ func TestBenchmarkAnchorsLeavesATierOutWhenItsAnchorIsMissingOrUnscored(t *testi
 	tier := dataset.Config.AnchoredTiers[0]
 	anchorID := dataset.Models[0].ID
 
-	if anchors := BenchmarkAnchors(dataset, "unlisted"); anchors[tier] != nil {
+	if anchors := Anchors(dataset, "unlisted"); anchors[tier] != nil {
 		t.Fatalf("a benchmark with no anchor id must leave the tier empty, got %+v", anchors[tier])
 	}
 
 	dataset.Config.BenchmarkTierAnchors["unscored"] = map[string]string{tier: anchorID}
-	if anchors := BenchmarkAnchors(dataset, "unscored"); anchors[tier] != nil {
+	if anchors := Anchors(dataset, "unscored"); anchors[tier] != nil {
 		t.Fatalf("an anchor with no figure on the benchmark must leave the tier empty, got %+v", anchors[tier])
 	}
 }

@@ -73,13 +73,13 @@ func TestBarWidthIsTheAgreeingShareOfBenchmarks(t *testing.T) {
 // and that a vendor rate or no price has no label.
 func TestListedRateLabelsEachHarnessRate(t *testing.T) {
 	t.Parallel()
-	if listedRate(nil, "en") != "" || listedRate(&benchmark.ApiPrice{ListedBy: "vendor"}, "en") != "" {
+	if listedRate(nil, "en") != "" || listedRate(&benchmark.APIPrice{ListedBy: "vendor"}, "en") != "" {
 		t.Fatal("a vendor or absent rate has no harness label")
 	}
-	if got := listedRate(&benchmark.ApiPrice{ListedBy: "opencode"}, "en"); got != "OpenCode rate" {
+	if got := listedRate(&benchmark.APIPrice{ListedBy: "opencode"}, "en"); got != "OpenCode rate" {
 		t.Fatalf("OpenCode label %q", got)
 	}
-	if got := listedRate(&benchmark.ApiPrice{ListedBy: "commandcode"}, "id"); got != "tarif Command Code" {
+	if got := listedRate(&benchmark.APIPrice{ListedBy: "commandcode"}, "id"); got != "tarif Command Code" {
 		t.Fatalf("Command Code label %q", got)
 	}
 }
@@ -90,7 +90,7 @@ func TestNotePriceReadsTheModelPriceNote(t *testing.T) {
 	if notePrice(&benchmark.Model{}) != "" {
 		t.Fatal("a model without a price has no price note")
 	}
-	if got := notePrice(&benchmark.Model{Price: &benchmark.ApiPrice{Note: "rate note"}}); got != "rate note" {
+	if got := notePrice(&benchmark.Model{Price: &benchmark.APIPrice{Note: "rate note"}}); got != "rate note" {
 		t.Fatalf("price note %q", got)
 	}
 }
@@ -100,7 +100,7 @@ func TestNotePriceReadsTheModelPriceNote(t *testing.T) {
 func TestPriceCompareNamesEachOutcome(t *testing.T) {
 	t.Parallel()
 	dataset := &benchmark.Dataset{Config: benchmark.Config{BlendInputShare: 0.75, BlendOutputShare: 0.25}}
-	target := &benchmark.Model{Price: &benchmark.ApiPrice{Input: 4, Output: 4}}
+	target := &benchmark.Model{Price: &benchmark.APIPrice{Input: 4, Output: 4}}
 	cases := []struct {
 		name      string
 		candidate *benchmark.Model
@@ -108,9 +108,9 @@ func TestPriceCompareNamesEachOutcome(t *testing.T) {
 		cheaper   bool
 	}{
 		{"unknown", &benchmark.Model{}, "price not comparable", false},
-		{"same", &benchmark.Model{Price: &benchmark.ApiPrice{Input: 4, Output: 4}}, "about the same price per token", false},
-		{"cheaper", &benchmark.Model{Price: &benchmark.ApiPrice{Input: 1, Output: 1}}, "4.0× cheaper per token", true},
-		{"pricier", &benchmark.Model{Price: &benchmark.ApiPrice{Input: 8, Output: 8}}, "2.0× pricier per token", false},
+		{"same", &benchmark.Model{Price: &benchmark.APIPrice{Input: 4, Output: 4}}, "about the same price per token", false},
+		{"cheaper", &benchmark.Model{Price: &benchmark.APIPrice{Input: 1, Output: 1}}, "4.0× cheaper per token", true},
+		{"pricier", &benchmark.Model{Price: &benchmark.APIPrice{Input: 8, Output: 8}}, "2.0× pricier per token", false},
 	}
 	for _, tc := range cases {
 		got, cheaper := priceCompare(dataset, tc.candidate, target, "en")
@@ -127,11 +127,11 @@ func TestPriceTextNamesAbsentAndListedPrices(t *testing.T) {
 	if got := priceText(&benchmark.Model{}, "en"); got != "No public API price" {
 		t.Fatalf("no-price text %q", got)
 	}
-	listed := &benchmark.Model{Price: &benchmark.ApiPrice{Input: 1, Output: 2, ListedBy: "opencode"}}
+	listed := &benchmark.Model{Price: &benchmark.APIPrice{Input: 1, Output: 2, ListedBy: "opencode"}}
 	if got := priceText(listed, "en"); got != "$1.00 / $2.00 per 1M tokens (OpenCode rate)" {
 		t.Fatalf("listed price text %q", got)
 	}
-	vendor := &benchmark.Model{Price: &benchmark.ApiPrice{Input: 1, Output: 2, ListedBy: "vendor"}}
+	vendor := &benchmark.Model{Price: &benchmark.APIPrice{Input: 1, Output: 2, ListedBy: "vendor"}}
 	if got := priceText(vendor, "en"); got != "$1.00 / $2.00 per 1M tokens" {
 		t.Fatalf("vendor price text %q", got)
 	}

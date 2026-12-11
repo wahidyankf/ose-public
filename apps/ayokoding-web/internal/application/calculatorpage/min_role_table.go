@@ -72,7 +72,7 @@ var minRoleCopyKeys = []string{
 
 // BuildMinRoleTable turns the enumerated role entries into the tab's view. Entries are only
 // shown once the baseline is ready, and the empty state covers a blank savings target.
-func BuildMinRoleTable(state calculator.CalculatorState, matrix calculator.RoleMatrix, fx calculator.FxTable, entries []calculator.CityRoleEntry, ready bool, baselineUSD float64, locale string) MinRoleTable {
+func BuildMinRoleTable(state calculator.State, matrix calculator.RoleMatrix, fx calculator.FxTable, entries []calculator.CityRoleEntry, ready bool, baselineUSD float64, locale string) MinRoleTable {
 	table := MinRoleTable{
 		Ready:           ready,
 		DisplayCurrency: state.MinRole.DisplayCurrency,

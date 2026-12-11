@@ -30,7 +30,7 @@ type Driver interface {
 type UnitDriver struct{}
 
 // Setup implements Driver.
-func (UnitDriver) Setup(t *testing.T) (func(), error) { return func() {}, nil }
+func (UnitDriver) Setup(_ *testing.T) (func(), error) { return func() {}, nil }
 
 // BinaryDriver runs a real binary on 127.0.0.1 with a fixed test port.
 type BinaryDriver struct {

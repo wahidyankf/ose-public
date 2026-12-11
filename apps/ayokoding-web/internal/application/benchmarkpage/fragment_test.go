@@ -115,7 +115,7 @@ func TestBenchmarkFragmentRendersRowsOrEmpty(t *testing.T) {
 	harnesses := []string{"", "cursor", "opencode-go", "command-code-pro"}
 	for _, harness := range harnesses {
 		for _, tier := range tiers {
-			state := benchmark.UrlState{Harness: harness, Tier: tier}
+			state := benchmark.URLState{Harness: harness, Tier: tier}
 			built := benchmarkpage.BuildFragment(dataset, state, "en")
 			if built.Empty != (built.Count == 0) {
 				t.Fatalf("state %+v: empty=%v count=%d", state, built.Empty, built.Count)
@@ -139,7 +139,7 @@ func TestBenchmarkFragmentInvalidFilters(t *testing.T) {
 func TestBenchmarkFragmentEmptyState(t *testing.T) {
 	t.Parallel()
 	dataset := loadDataset(t)
-	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "no-such-tier"}, "en")
+	fragment := benchmarkpage.BuildFragment(dataset, benchmark.URLState{Tier: "no-such-tier"}, "en")
 	if !fragment.Empty || fragment.Count != 0 {
 		t.Fatalf("impossible tier must be empty, got %+v", fragment)
 	}

@@ -190,8 +190,8 @@ func TestContentURL(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-			if got := content.ContentURL(vector.locale, vector.slug, vector.path...); got != vector.want {
-				t.Fatalf("ContentURL = %q, want %q", got, vector.want)
+			if got := content.URL(vector.locale, vector.slug, vector.path...); got != vector.want {
+				t.Fatalf("URL = %q, want %q", got, vector.want)
 			}
 		})
 	}

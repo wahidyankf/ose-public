@@ -42,7 +42,7 @@ var detailCopyKeys = []string{
 }
 
 // BuildCityDetail computes the detail view for one city, with the parent-scope back link.
-func BuildCityDetail(dataset calculator.Dataset, city *calculator.City, state calculator.CalculatorState, scope calculator.NamedScope, locale string) CityDetailView {
+func BuildCityDetail(dataset calculator.Dataset, city *calculator.City, state calculator.State, scope calculator.NamedScope, locale string) CityDetailView {
 	household, schoolType, area := state.Household, state.SchoolType, state.Area
 	var country calculator.Country
 	hasCountry := false
@@ -108,7 +108,7 @@ func dualOrLocal(local float64, currency string, usd func() (float64, error)) st
 
 // backHref is the cost-tab link back to all cities: the shared state with the city cleared, so the region, the country,
 // and the household, school type, and area the reader chose all stay (P8T-24).
-func backHref(state calculator.CalculatorState, scope calculator.NamedScope, locale string) string {
+func backHref(state calculator.State, scope calculator.NamedScope, locale string) string {
 	state.CityID = ""
 	state.Tab = calculator.TabCost
 	// The city implies its country and region. Only a scope the query named stays on the link.

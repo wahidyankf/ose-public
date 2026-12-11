@@ -24,7 +24,7 @@ func TestResolveFragmentBaselineDisengagesWithoutAnFxRateForTheSalary(t *testing
 	t.Parallel()
 	dataset, matrix := loadData(t)
 	dataset.Fx = calculator.FxTable{}
-	salary := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{
+	salary := calculator.State{MinRole: calculator.MinRoleInputs{
 		BaselineSource:  calculator.BaselineMySalary,
 		MyGrossMonthly:  6000,
 		MyGrossCurrency: "usd",

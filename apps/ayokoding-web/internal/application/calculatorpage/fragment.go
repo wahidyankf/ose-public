@@ -27,7 +27,7 @@ type FragmentData struct {
 	UpdatedDate      string
 	UpdatedEstimates string
 	Locale           string
-	State            calculator.CalculatorState
+	State            calculator.State
 	Encoded          string
 	Invalid          bool
 	Ready            bool
@@ -94,7 +94,7 @@ type FragmentData struct {
 // the minimum qualifying role over the scoped cities for the engaged
 // baseline. Until a baseline engages the bar is unreachable so nothing
 // clears; an engaged baseline nothing clears is the empty state.
-func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, state calculator.CalculatorState, locale string) FragmentData {
+func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, state calculator.State, locale string) FragmentData {
 	fragment := FragmentData{
 		Locale:            locale,
 		Copy:              formCopy(locale),
@@ -236,7 +236,7 @@ func DecodeFragmentFor(query url.Values, dataset calculator.Dataset, matrix calc
 		}
 	}
 	rawRegion := validRegionOrEmpty(calculator.TrimParam(firstParamValue(query, calculator.ParamRegion)))
-	raw := calculator.CalculatorState{Region: rawRegion, CountryID: calculator.TrimParam(firstParamValue(query, calculator.ParamCountry)), CityID: calculator.TrimParam(firstParamValue(query, calculator.ParamCity))}
+	raw := calculator.State{Region: rawRegion, CountryID: calculator.TrimParam(firstParamValue(query, calculator.ParamCountry)), CityID: calculator.TrimParam(firstParamValue(query, calculator.ParamCity))}
 	advisory := false
 	switch trigger {
 	case "country":
@@ -277,7 +277,7 @@ func validRegionOrEmpty(region string) string {
 }
 
 // sortToggled returns the state with the savings sort direction flipped.
-func sortToggled(state calculator.CalculatorState) calculator.CalculatorState {
+func sortToggled(state calculator.State) calculator.State {
 	if state.Sort == calculator.SortAscending {
 		state.Sort = calculator.SortDescending
 	} else {

@@ -216,7 +216,7 @@ func MinimumQualifyingRank(entries []CityRoleEntry) int {
 	return minimum
 }
 
-// ResolveBaselineUsd resolves one baseline source to USD: the user's own
+// ResolveBaselineUSD resolves one baseline source to USD: the user's own
 // salary-city savings, the reference role's selected-city savings, or a
 // typed savings target converted through the FX table. Errors carry no
 // input values.

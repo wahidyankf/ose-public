@@ -5,8 +5,8 @@ when_to_use: "Use when starting a refresh or working out what the research and d
 
 # Research and Data Update
 
-Paths starting `core/` or `shell/` are relative to `apps/ayokoding-www/src/features/ai-benchmark/`. The
-[Data-Sourcing Prompt](../../../../apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md) names the
+Dataset paths below are repo-relative; the dataset itself is `libs/ayokoding-data/data/ai-benchmark.json`. The
+[Data-Sourcing Prompt](../../../../apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md) names the
 roster, the boards, the catalog harnesses, and the substitute harnesses; this page uses neutral terms for
 them.
 
@@ -45,15 +45,14 @@ compute runs through `./hippo run`, per
 
 ## 2. Methodology Checkpoint (Conditional, Human Checkpoint)
 
-A data refresh never changes methodology silently. Methodology means the pinned benchmark versions in
-`BENCHMARK_SPECS`, the per-benchmark tier anchors in `benchmarkTierAnchors`, and the tier rules in
-`core/tiers.ts`: a model's tier on one benchmark is set by that benchmark's anchors, and its overall
-tier is the consensus tier — the tier it holds on the most benchmarks, ties to the highest tied tier,
-from at least two tiered benchmarks, and only when at least half of its tiered benchmarks agree on
-that tier; a model below half has no consensus tier and is listed separately. The page computes no
-composite or average score. The shared JSON
-still carries `tierAnchors`, `weight`, and `compositeIndexMax` for the Go port; a www data refresh
-never removes them.
+A data refresh never changes methodology silently. Methodology means the pinned benchmark versions in `benchmarks.specs`, the per-benchmark tier anchors in
+`benchmarks.benchmarkTierAnchors` (both in `libs/ayokoding-data/data/ai-benchmark.json`), and the tier rules in
+`BenchmarkTier` and `ConsensusOf` of `apps/ayokoding-web/internal/tools/benchmark/score.go`: a model's tier on one
+benchmark is set by that benchmark's anchors, and its overall tier is the consensus tier — the tier it holds on the
+most benchmarks, ties to the highest tied tier, from at least two tiered benchmarks, and only when at least half of
+its tiered benchmarks agree on that tier; a model below half has no consensus tier and is listed separately. The
+page computes no composite or average score. The shared JSON still carries `tierAnchors`, `weight`, and
+`compositeIndexMax`; a data refresh never removes them.
 
 This workflow runs on demand only; no schedule triggers it.
 
@@ -77,7 +76,7 @@ models present only as vendor-reported scores, which the roster never records.
 ## 3. Apply Data (Procedure, Sequential)
 
 **Procedure**: Carry out steps 1-5 of
-[After you get the data](../../../../apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md#after-you-get-the-data);
+[After you get the data](../../../../apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md#after-you-get-the-data);
 its step 6 runs in Step 4 here.
 
 - **Depends on**: Step 1, and Step 2 when it triggered and the user kept the methodology

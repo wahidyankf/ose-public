@@ -8,12 +8,12 @@ when_to_use: "Use when deciding whether a refresh run is finished, or when a ste
 ## Termination Criteria
 
 - PASS: **Success**: clean-up passes and `final-status` is `deployed`, `no-change`, or
-  `merged-not-deployed` after `deploy=false` or a declined deploy
+  `merged-not-deployed` after `deploy=false`, or while the release pipeline is not enabled
 - **Partial**: `final-status` is `deploy-unverified`, or clean-up ended in RETAIN or failed; the report
-  names what is missing. `deployed` needs both the READY and the browser proofs of Step 6.
+  names what is missing. `deployed` needs both the `/_release` probe and the browser proofs of Step 6.
 - FAIL: **Failure**: `final-status` is `failed` because a gate cannot be made green at the root cause, or
-  the deploy reaches ERROR. Roll back by redeploying the previous `prod-ayokoding-www` commit through
-  `swe-releaser` (Deploy mode, `ayokoding-www` target), after the same per-instance force-push approval as Step 6.
+  the release probe reports the release as failed. This workflow reports a failed release and never rolls it
+  back; rolling back is outside this workflow.
 
 `halted` from Step 2 is a valid stop awaiting the user, not a failure.
 
@@ -22,8 +22,8 @@ when_to_use: "Use when deciding whether a refresh run is finished, or when a ste
 ```gherkin
 Scenario: Refresh lands and deploys
   Given research changed the dataset and no methodology trigger fired
-  When the PR merges and the user approves the force-push of the merged SHA
-  Then the Vercel deployment for that SHA is READY
+  When the PR merges and the scheduled release run for the merged SHA completes
+  Then the `/_release` probe reports the merged SHA as live
   And the en and id pages show the new last-updated date
   And clean-up leaves the primary checkout's main level with origin/main
 
@@ -51,23 +51,29 @@ Scenario: Verification fails
   Then final-status is failed
   And no PR merges
 
-Scenario: Deploy declined
-  Given deploy is false or the user declines the force-push
+Scenario: Release not requested
+  Given deploy is false
   When the PR has merged
   Then final-status is merged-not-deployed
   And clean-up still runs
 
-Scenario: Deploy cannot be verified
-  Given the force-push of the approved SHA ran
-  When READY or the live-page check cannot be confirmed
+Scenario: Release pipeline not enabled
+  Given the release pipeline `ayokoding-web-test-deploy-prod` is not enabled
+  When the PR has merged
+  Then final-status is merged-not-deployed
+  And clean-up still runs
+
+Scenario: Release cannot be verified
+  Given the PR has merged and the release run has not happened or the probe cannot confirm the merged SHA
+  When Step 6 checks the probe and the live pages
   Then final-status is deploy-unverified
   And the outcome is Partial
 
-Scenario: Production build fails
-  Given the Vercel deployment for the merged SHA reaches ERROR
-  When Step 6 reads the terminal state
+Scenario: Release fails
+  Given the release probe reports the merged SHA's release as failed
+  When Step 6 reads the probe
   Then final-status is failed
-  And the previous prod-ayokoding-www commit is redeployed after approval
+  And the failed release is reported, not rolled back by this workflow
 
 Scenario: Clean-up retains an artifact
   Given clean-up ends in RETAIN
@@ -78,10 +84,10 @@ Scenario: Clean-up retains an artifact
 
 ## Known Pitfalls
 
-- **Wrong working directory.** Cucumber step files resolve feature paths from `process.cwd()`. Fix: run the
-  `apps/ayokoding-www` vitest suites from `apps/ayokoding-www`.
-- **`curl` proves no content.** The page bails out to client-side rendering. Fix: verify content in a
-  browser.
+- **Wrong working directory.** The Go integration tests find `libs/ayokoding-data` by a path relative to
+  `apps/ayokoding-web`. Fix: run them through `ayokoding-web:test:integration`, whose `cwd` is that directory.
+- **A fetched page is not the rendered page.** A `curl` of the HTML shows the server output, not what a browser
+  shows after load. Fix: verify content in a browser.
 - **The apex redirect drops the query string.** `ayokoding.com` redirects to `www` without it. Fix: verify
   shared URLs on `www.ayokoding.com`.
 - **HIPPO sheds the `heavy` e2e run under host memory pressure.** Shedding is supervision, not a defect.
@@ -92,5 +98,3 @@ Scenario: Clean-up retains an artifact
 - **A plan page's prose understates its model list.** A plan-scoped harness takes its members from the
   plan page's own model list, not from the sentence naming which models need a higher plan. Fix: diff the
   catalog against that list and record every model it leaves out.
-- **The `convention-emoji` gate, run at `pull-request`, scans the gitignored, regenerable
-  `apps/ayokoding-www/generated/` when run locally.** Fix: delete it before running the check.

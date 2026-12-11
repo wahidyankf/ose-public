@@ -1,6 +1,6 @@
 ---
-description: "Child documents of the ayokoding-www-ai-benchmark-refresh workflow"
-when_to_use: "Read this index to find the right ayokoding-www-ai-benchmark-refresh child document."
+description: "Child documents of the ayokoding-web-ai-benchmark-refresh workflow"
+when_to_use: "Read this index to find the right ayokoding-web-ai-benchmark-refresh child document."
 ---
 
 # AyoKoding Web AI Benchmark Refresh

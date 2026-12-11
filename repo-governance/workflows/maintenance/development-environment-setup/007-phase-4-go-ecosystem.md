@@ -7,7 +7,7 @@ when_to_use: "Use when setting up or verifying the Go toolchain, or checking whe
 
 The two toolchains in this phase are no longer alike. **Go is a build-and-test dependency**:
 Go is needed to build, test, and lint any Go project, and to run `gofmt` over the `*.go` course
-corpus under `apps/ayokoding-www/content/**`. No first-party Go project exists today, so the
+corpus under `apps/ayokoding-web/content/**`. No first-party Go project exists today, so the
 course corpus is the only current `gofmt` input. **Lua is formatter-only**: no project is written
 in it, and `stylua` exists solely for the `*.lua` corpus.
 The `format-staged` gate in `repo-config.yml` runs both formatters at pre-commit and replays them

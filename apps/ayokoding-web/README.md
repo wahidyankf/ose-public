@@ -57,7 +57,8 @@ Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only.
 - `internal/domain/content` — the content catalog (pages, tree, drafts) and the pure path, slug, heading, shortcode and link rules; `internal/adapters/out/corpus` loads the markdown corpus from an `fs.FS`, renders it with goldmark, chroma and bluemonday, and highlights a page on display.
 - `internal/domain/coursepaths` — learning paths, courses, manifest parsing, ID validation and prerequisite order; `internal/adapters/out/manifestfs` reads the manifests from an `fs.FS`.
 - `internal/tools/benchmark` — domain doubles.
-- `internal/tools/calculator` — figures (`calc.go`), the savings sort (`savings_table.go`, `urlstate.go`), and the form (`fragment.go`).
+- `internal/domain/calculator` — figures (`calc.go`), the dataset, FX, roles, baselines, and the URL state codec (`urlstate.go`).
+- `internal/application/calculatorpage` — the page and fragment views: the form (`fragment.go`), the tables (`savings_table.go`, `cost_table.go`, `min_role_table.go`), and the page copy.
 - Shell (`layout.html`, `assets/js/shell.ts`, `assets/js/mobile-nav-width.ts`, `assets/js/search-dialog.ts`): the phone sheet, locale menu, skip target, and search dialog. A blocking script in `head` applies the theme.
 - `internal/domain/search` — locale-scoped index. `build.go` indexes the content tree with the tool pages in each locale; `search.go` answers queries.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.

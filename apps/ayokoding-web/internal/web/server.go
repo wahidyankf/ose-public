@@ -11,13 +11,15 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/calculatorpage"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/search"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
 )
 
 // templates embeds pages, fragments, and discovery documents. P2 grows this
@@ -891,7 +893,7 @@ func (s *Server) handleCalculator(writer http.ResponseWriter, request *http.Requ
 		s.notFound(writer, request, "en")
 		return
 	}
-	page := calculator.BuildPage(s.deps.Calculator, s.deps.Matrix, request.URL.Query(), locale)
+	page := calculatorpage.BuildPage(s.deps.Calculator, s.deps.Matrix, request.URL.Query(), locale)
 	data := map[string]any{
 		"Shell": s.baseShell(locale, page.Title, "Living costs", "/"+locale+"/tools/cost-of-living-calculator"),
 		"Page":  page,
@@ -912,7 +914,7 @@ func (s *Server) handleCalculatorFragment(writer http.ResponseWriter, request *h
 	query := request.URL.Query()
 	query.Del("locale")
 	// htmx names the control that sent the request, so a country change and a region change decode differently.
-	fragment := calculator.DecodeFragmentFor(query, s.deps.Calculator, s.deps.Matrix, locale, request.Header.Get("HX-Trigger-Name"))
+	fragment := calculatorpage.DecodeFragmentFor(query, s.deps.Calculator, s.deps.Matrix, locale, request.Header.Get("HX-Trigger-Name"))
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	s.setPolicy(writer, cacheNoStore)
 	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/cost-of-living-calculator", fragment.Encoded, fragment.Invalid))

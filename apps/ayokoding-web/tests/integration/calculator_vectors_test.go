@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 )
 
 func calculatorDataRoot(t *testing.T) string {

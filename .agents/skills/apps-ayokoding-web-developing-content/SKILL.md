@@ -56,7 +56,7 @@ See [Course Status and Path Model](./reference/course-status-and-path-model.md) 
 
 ## Course Metadata
 
-See [Course Metadata](./reference/course-metadata.md) for the per-course catalog fields, the estimated-hours rule, and the drift guard that enforces both.
+See [Course Metadata](./reference/course-metadata.md) for the per-course catalog fields and the estimated-hours rule. Both are unenforced: no check validates them.
 
 ## Code Examples
 
@@ -99,7 +99,7 @@ System.out.println(result);      // => Output: 10-transformed
 
 ## Deployment Workflow
 
-See [Deployment Workflow](./reference/deployment-workflow.md) for how a merge to `main` reaches production through the scheduled release, and how to check the deployed commit.
+See [Deployment Workflow](./reference/deployment-workflow.md) for who owns the release (the independent release pipeline, not this repository), and how to check the deployed commit.
 
 ## References
 

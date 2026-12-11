@@ -22,7 +22,7 @@ from these fields.
 `architecture-and-distributed-systems`, `infrastructure-and-operations`, `security`,
 `ai-engineering`, `product-and-leadership`, `interview-preparation`, `accounting`,
 `erp-systems`. Display order follows this list. A course with a missing or unknown category
-renders under "Other courses"; the guard below keeps that group empty on real content.
+renders under "Other courses"; no check keeps that group empty (see Drift guard below).
 
 ## The six formats
 
@@ -32,11 +32,11 @@ selects the no-code sub-mode; `annotated-concept` selects standard mode).
 
 ## Estimated hours
 
-`estimatedHours` equals `estimateCourseHours` for the course's current files: prose minutes
+`estimatedHours` is a stored whole number of hours for the course's current files, computed by hand: prose minutes
 (words / 200) plus code minutes (lines / 10); code shown both inline and in files counts once
-(the larger of the two); whole hours, minimum 1. After adding or removing material, recompute
-and store the new value.
+(the larger of the two); whole hours, minimum 1. No tool computes or checks it. After adding or removing material,
+recompute and store the new value.
 
 ## Drift guard
 
-No check in `apps/ayokoding-web` validates every course's metadata. The retired app's guard (scenario "Every course in the library carries valid metadata") has no equivalent, so this rule is unenforced. Runtime parsing is tolerant: a bad value does not stop a page from rendering, and nothing rejects it.
+No check in `apps/ayokoding-web` validates every course's metadata. The retired app's guard (scenario "Every course in the library carries valid metadata") has no equivalent, so every rule on this page is unenforced. Runtime parsing is tolerant: a bad value does not stop a page from rendering, and nothing rejects it.

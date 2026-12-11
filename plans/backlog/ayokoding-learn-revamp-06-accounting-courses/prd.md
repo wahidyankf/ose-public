@@ -72,8 +72,8 @@ Feature: Accounting courses are complete
   I want every course in the path to be a finished course
   So that no step of the path is an empty outline
 
-  # Exemption(integration): the scenarios read committed course files only and have no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / each scenario below
+  # Exemption(integration): the scenarios read committed course files only and have no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / each scenario below
   @integration-exempt @e2e-exempt
   Scenario: No accounting course is an outline
     Given the courses listed in the two accounting skills paths
@@ -136,7 +136,7 @@ Feature: Skills category landing statement
   I want the skills category landing to say plainly who its paths are for, with no chooser
   So that I know at once whether these paths fit me
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / The skills category landing says who its paths are for, once, with no chooser
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / The skills category landing says who its paths are for, once, with no chooser
   @integration-exempt
   Scenario: The skills category landing says who its paths are for, once, with no chooser
     Given a fixture skills manifest set is loaded
@@ -152,7 +152,7 @@ One scenario outline is added after the existing scenario. In the existing scena
 expected order swaps journal entries before financial statements.
 
 ```gherkin
-  # Exemption(e2e): the browser-test server deliberately replaces production manifests with isolated route fixtures, so published accounting manifests are unavailable through that public test boundary; alternative-proof: ayokoding-www:test:integration / Each accounting skills path is grouped into titled phases with outcomes
+  # Exemption(e2e): the browser-test server deliberately replaces production manifests with isolated route fixtures, so published accounting manifests are unavailable through that public test boundary; alternative-proof: ayokoding-web:test:integration / Each accounting skills path is grouped into titled phases with outcomes
   @e2e-exempt
   Scenario Outline: Each accounting skills path is grouped into titled phases with outcomes
     Given the published accounting manifest for "<path-id>"

@@ -171,5 +171,5 @@ The "Today" column above was measured on 2026-10-09, before plan 04; Phase 0 re-
 The tRPC route data (`coursePaths.getRouteData`) changes only in data, not in shape: the two
 accounting manifests arrive with six and seven phases, outcomes, `assumes`, and no
 `restructurePendingIn`; `outlineCourseIds` loses the 24 accounting IDs. The manual check in
-[../delivery.md](../delivery.md) asserts exactly this at the HTTP boundary on port 3101, plus the
+[../delivery.md](../delivery.md) asserts exactly this at the HTTP boundary on the local dev port, plus the
 existing failure case (an unknown locale returns HTTP 400 `BAD_REQUEST`).

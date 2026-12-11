@@ -45,24 +45,20 @@ plans beyond its declared Go rewrite prerequisite. Plan 07 remains blocked on pl
 landing as plan 04 left it. Phase 0 re-measures each assumption against `origin/main` and records
 differences for reconciliation.
 
-| From    | What this plan assumes                                                                                                                                                                                                                                                                                                                                    | Phase 0 check                                                                                   |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Plan 02 | `restructurePendingIn` with the closed allowlist module `core/skills-restructure-allowlist.ts` (4 entries), `isMarkedShape`, `checkPathModelIntegrity` (R1–R10), `status: outline` in course frontmatter, `outlineCourseIds` in the tRPC payload, the frozen `legacy-skills-order.ts`, and `path-copy.unit.test.ts`. Names may differ slightly as merged. | `rtk git grep` for each name on `origin/main`; record the merged names                          |
-| Plan 03 | Course metadata keys `category`, `description`, `format`, `estimatedHours`, with `format` required unless `status: outline`; the drift test in `tests/unit/be-steps/course-metadata.steps.ts` that prints "Expected estimatedHours for every non-outline course".                                                                                         | `rtk git grep` for the schema keys and the scenario title                                       |
-| Plan 05 | `apps/ayokoding-cli` with `examples validate`, `sync`, `run --record`, `check --course`, and `coverage`; the Nx target `ayokoding-www:examples:check`; the `run.yaml` contract `ayokoding.run/v1`; the `python` toolchain and `postgres` service in the catalog; the "Adding a Toolchain" procedure.                                                      | Build the CLI and run `toolchains list` and `examples validate --course accounting-foundations` |
-| Plan 04 | Merged before this plan. The skills landing uses `LearnPathCard` and still renders `RampMilestoneStrip` with the old statement (plan 04 decision D11); this plan changes the statement and deletes the strip, and leaves the card alone. Plan 04's flat roadmap branch for marked paths stays, because the ERP paths keep their marker until plan 07.     | `rtk git grep -n "RampMilestoneStrip\|LearnPathCard"` on `origin/main`                          |
-| Plan 07 | Not started; it starts only after this plan merges. Plan 07 removes the ERP marker, deletes the allowlist module, the `restructurePendingIn` field, and the flat-render branches, and consumes the Sharia content rule module this plan creates.                                                                                                          | `rtk git grep -n "plan-07"` shows the two ERP manifests still marked                            |
+| From    | What this plan assumes                                                                                                                                                                                                                                                                                                                                    | Phase 0 check                                                           |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Plan 02 | `restructurePendingIn` with the closed allowlist module `core/skills-restructure-allowlist.ts` (4 entries), `isMarkedShape`, `checkPathModelIntegrity` (R1–R10), `status: outline` in course frontmatter, `outlineCourseIds` in the tRPC payload, the frozen `legacy-skills-order.ts`, and `path-copy.unit.test.ts`. Names may differ slightly as merged. | `rtk git grep` for each name on `origin/main`; record the merged names  |
+| Plan 03 | Course metadata keys `category`, `description`, `format`, `estimatedHours`, with `format` required unless `status: outline`; the drift test in `tests/unit/be-steps/course-metadata.steps.ts` that prints "Expected estimatedHours for every non-outline course".                                                                                         | `rtk git grep` for the schema keys and the scenario title               |
+| Plan 05 | Delivered and since retired: the example-harness tool, its `run.yaml` contract `ayokoding.run/v1`, its Nx target, and the python and postgres catalog entries.                                                                                                                                                                                            | Not applicable: the tool is retired; the author's own check replaces it |
+| Plan 04 | Merged before this plan. The skills landing uses `LearnPathCard` and still renders `RampMilestoneStrip` with the old statement (plan 04 decision D11); this plan changes the statement and deletes the strip, and leaves the card alone. Plan 04's flat roadmap branch for marked paths stays, because the ERP paths keep their marker until plan 07.     | `rtk git grep -n "RampMilestoneStrip\|LearnPathCard"` on `origin/main`  |
+| Plan 07 | Not started; it starts only after this plan merges. Plan 07 removes the ERP marker, deletes the allowlist module, the `restructurePendingIn` field, and the flat-render branches, and consumes the Sharia content rule module this plan creates.                                                                                                          | `rtk git grep -n "plan-07"` shows the two ERP manifests still marked    |
 
 ## Vercel MCP Capability
 
-- **In scope:** yes. `apps/ayokoding-www/vercel.json` covers every app path this plan changes.
+- **In scope:** yes. `apps/ayokoding-web/vercel.json` covers every app path this plan changes.
 - **Planning-time probe (2026-10-09, authoring session):** the authoring agent had no Vercel MCP tools
   available, so the server is treated as **absent**.
-- **What follows:** the plan uses no Vercel tool. Production builds only from the
-  `prod-ayokoding-www` branch. After merge, the workflow
-  `.github/workflows/ayokoding-www-test-local-deploy-prod.yml` (scheduled, or dispatched) moves `main`
-  to that branch; the plan dispatches it and checks the live site with Playwright. No step needs
-  billing, usage, firewall, domain, or project settings.
+- **What follows:** the plan uses no Vercel tool. The release pipeline moves `main` to the VM at the next scheduled release (or a dispatched release), and `/_release` shows the deployed commit; the plan checks the live site with Playwright. No step needs billing, usage, firewall, domain, or project settings.
 - **Phase 0 re-probe:** the executor re-checks Vercel MCP availability and records the result. If the
   server is present, the plan still uses no Vercel tool. No Vercel identifiers are recorded.
 
@@ -70,8 +66,8 @@ differences for reconciliation.
 
 `archive-with-plan`. The `syllabus/` corpus (24 course specifications and 2 path specifications) moves
 to `plans/done/` with this plan. The durable products are the course pages under
-`apps/ayokoding-www/content/en/learn/courses/` and the manifests under
-`apps/ayokoding-www/src/features/course-paths/manifests/skills/`; no checker, Nx target, build step, or
+`apps/ayokoding-web/content/en/learn/courses/` and the manifests under
+`apps/ayokoding-web/src/features/course-paths/manifests/skills/`; no checker, Nx target, build step, or
 shipped content reads the syllabus files. The course makers read them during execution only, as a
 plan input.
 

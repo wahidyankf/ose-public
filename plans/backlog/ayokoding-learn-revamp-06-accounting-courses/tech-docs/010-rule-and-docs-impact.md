@@ -19,7 +19,7 @@ the inventory below, then the Rules Quality Gate (at most 2 cycles). Only one re
 | SC6 | Teach the standard in force on the access date; name a superseded standard only as history, in a paragraph that says it was replaced or superseded; teach an issued, not-yet-effective standard with its effective date | Same                                           | **Gated** for the superseded-standard part: scenario "Sharia accounting courses name superseded AAOIFI standards only as history". The in-force and effective-date parts are **Unenforced by decision**: whether a date is right needs the source; judged by the Content Quality Gate against the Source Register |
 | SC7 | An `aaoifi.com` link is used only after a person opened it in a browser and confirmed it is AAOIFI's page                                                                                                               | Same                                           | **Gated**: scenario "Every AAOIFI link in an accounting course was checked by a person" compares links with a verified list kept in the step file; adding a URL to the list needs the check                                                                                                                       |
 | SC8 | Jurisdiction values (zakah rate, nisab, calendar, method, thresholds) are configuration with a source and date, never constants in code                                                                                 | Same                                           | **Unenforced by decision**: telling a jurisdiction value from an ordinary constant needs reading; judged by the Content Quality Gate                                                                                                                                                                              |
-| TS1 | (edited) New courses follow `content/en/learn/courses/<slug>/` with `_index.md`, `overview.md`, `learning/`, and `drilling/`; the `<domain>/<area>/<topic>/` track shape applies to the legacy tree only                | `apps/ayokoding-www/content/en/learn/**`       | Unchanged from today: **Unenforced by decision** for the page layout (judged by the content gate); its code-unit half is gated by plan 05's `examples validate` (`ayokoding.layout.*`)                                                                                                                            |
+| TS1 | (edited) New courses follow `content/en/learn/courses/<slug>/` with `_index.md`, `overview.md`, `learning/`, and `drilling/`; the `<domain>/<area>/<topic>/` track shape applies to the legacy tree only                | `apps/ayokoding-web/content/en/learn/**`       | Unchanged from today: **Unenforced by decision** for the page layout (judged by the content gate); its code-unit half is gated by plan 05's `examples validate` (`ayokoding.layout.*`)                                                                                                                            |
 
 Course drilling and word floors stay plan-local targets (decision D4): they bind this plan's 24
 courses through the content-shape test, which also keeps guarding them after merge, but they are not
@@ -54,9 +54,9 @@ step file.
 
 | Rule    | Canonical home                                                                                                                                                                                  | Reach                                                                                         |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| SC1–SC8 | New module `.agents/skills/apps-ayokoding-www-developing-content/reference/sharia-content.md`                                                                                                   | Every AyoKoding content maker and fixer loads the skill; plan 07's Sharia ERP courses cite it |
-| SC1–SC8 | One pointer sentence in `repo-governance/development/quality/gate-adapters/ayokoding-www.md`                                                                                                    | The content and tutorial gates read the adapter, so the judged rules reach checkers           |
-| TS1     | `repo-governance/development/quality/gate-adapters/ayokoding-www.md` ("Tree shape" bullet) and `.agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md` | Both existing homes of the stale rule are corrected in the same edit                          |
+| SC1–SC8 | New module `.agents/skills/apps-ayokoding-web-developing-content/reference/sharia-content.md`                                                                                                   | Every AyoKoding content maker and fixer loads the skill; plan 07's Sharia ERP courses cite it |
+| SC1–SC8 | One pointer sentence in `repo-governance/development/quality/gate-adapters/ayokoding-web.md`                                                                                                    | The content and tutorial gates read the adapter, so the judged rules reach checkers           |
+| TS1     | `repo-governance/development/quality/gate-adapters/ayokoding-web.md` ("Tree shape" bullet) and `.agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md` | Both existing homes of the stale rule are corrected in the same edit                          |
 
 The module links to nothing under `plans/`, because plans are archived and the rule must outlive them.
 The module is written in the rule form the skill already uses (statement, reason, violating and
@@ -86,12 +86,12 @@ contradiction (if any) is fixed.
 
 ## Enforcement Proof (Both Ways)
 
-| Rule | Break                                                               | Command                                                               | Expected  |
-| ---- | ------------------------------------------------------------------- | --------------------------------------------------------------------- | --------- |
-| SC4  | Change one callout's type to `info` in a Sharia course              | `UNIT-NODE tests/unit/be-steps/accounting-course-completion.steps.ts` | 1, then 0 |
-| SC5  | Remove the disclaimer sentence from one Sharia `overview.md`        | Same                                                                  | 1, then 0 |
-| SC6  | Add "FAS 9 governs zakah reporting." as its own paragraph           | Same                                                                  | 1, then 0 |
-| SC7  | Add a link to an `aaoifi.com` page that is not in the verified list | Same                                                                  | 1, then 0 |
+| Rule | Break                                                               | Command | Expected  |
+| ---- | ------------------------------------------------------------------- | ------- | --------- |
+| SC4  | Change one callout's type to `info` in a Sharia course              | `QUICK` | 1, then 0 |
+| SC5  | Remove the disclaimer sentence from one Sharia `overview.md`        | Same    | 1, then 0 |
+| SC6  | Add "FAS 9 governs zakah reporting." as its own paragraph           | Same    | 1, then 0 |
+| SC7  | Add a link to an `aaoifi.com` page that is not in the verified list | Same    | 1, then 0 |
 
 "1, then 0" means the command exits 1 with the break in place and 0 after it is undone.
 
@@ -106,8 +106,7 @@ No change. See [009](./009-file-impact.md#architecture-documents).
 
 | File                                                                  | Change                                                                                                                      |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `apps/ayokoding-www/src/features/course-paths/manifests/README.md`    | The accounting paths now have phases and outcomes; the marker remains only on the two ERP paths (plan 07)                   |
+| `apps/ayokoding-web/src/features/course-paths/manifests/README.md`    | The accounting paths now have phases and outcomes; the marker remains only on the two ERP paths (plan 07)                   |
 | `specs/apps/ayokoding/www/behaviours/frontend/course-paths/README.md` | The reworded statement feature, the new composition scenario, and the path-copy scenario; "ramp" wording removed            |
 | `specs/apps/ayokoding/www/behaviours/backend/content/README.md`       | The new `accounting-course-completion.feature`                                                                              |
-| `apps/ayokoding-cli/README.md` (plan 05's)                            | The `psql` toolchain, if the README lists catalog entries                                                                   |
-| `docs/` and `apps/ayokoding-www/README.md`                            | Searched for "ramp", "Dangerous", "RampMilestoneStrip", and "restructurePendingIn"; each stale normative statement is fixed |
+| `docs/` and `apps/ayokoding-web/README.md`                            | Searched for "ramp", "Dangerous", "RampMilestoneStrip", and "restructurePendingIn"; each stale normative statement is fixed |

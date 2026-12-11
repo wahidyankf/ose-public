@@ -1,7 +1,7 @@
 # Manifest — `skills/conventional-accounting`
 
 **Path title**: Conventional Accounting · **Arc**: kept as on `main` (`immediately-effective` on
-2026-10-09) · **File**: `apps/ayokoding-www/src/features/course-paths/manifests/skills/conventional-accounting.json`
+2026-10-09) · **File**: `apps/ayokoding-web/src/features/course-paths/manifests/skills/conventional-accounting.json`
 · **Courses**: 19, all core.
 
 ## Summary
@@ -137,7 +137,7 @@ below is the value measured on 2026-10-09.
 
 ## Path Page Copy
 
-File: `apps/ayokoding-www/content/en/learn/paths/skills/conventional-accounting/_index.md`. Only
+File: `apps/ayokoding-web/content/en/learn/paths/skills/conventional-accounting/_index.md`. Only
 `description` changes in the frontmatter; `title`, `date`, `draft`, and `weight` stay. The body below
 replaces the whole current body.
 

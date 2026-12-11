@@ -6,23 +6,23 @@ This plan changes three kinds of thing, and each is proven a different way:
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 24 courses (prose, code, drilling)              | Per course: the mode quality gate and the Content Quality Gate (judgement), and the code harness (execution). For all 24 together: a new content-shape test |
 | Two manifests, prerequisites, marker, allowlist | Plan 02's integrity tests over the real manifests, plus the edited manifest tests below                                                                     |
-| The skills landing, hub strapline, path pages   | Unit tests with React Testing Library, the E2E suite, and manual browser checks on port 3101                                                                |
+| The skills landing, hub strapline, path pages   | Unit tests with React Testing Library, the E2E suite, and manual browser checks on the local dev port                                                       |
 
 ## Layers
 
 The app's BDD contract binds every Gherkin scenario in `specs/apps/ayokoding/www/behaviours/` to the
-adapters declared in `apps/ayokoding-www/behaviour-coverage.json`:
+adapters declared in the behaviour-coverage check (`ayokoding-web:test:behaviour:coverage`):
 
 | Adapter     | Bindings folder                        | In `test:quick`? |
 | ----------- | -------------------------------------- | ---------------- |
-| Unit        | `apps/ayokoding-www/tests/unit`        | Yes              |
-| Integration | `apps/ayokoding-www/tests/integration` | No (CI)          |
-| E2E         | `apps/ayokoding-www-fe-e2e/tests/e2e`  | No (CI)          |
+| Unit        | `apps/ayokoding-web/tests/unit`        | Yes              |
+| Integration | `apps/ayokoding-web/tests/integration` | No (CI)          |
+| E2E         | `apps/ayokoding-web-fe-e2e/tests/e2e`  | No (CI)          |
 
 A scenario needs exactly one binding per adapter, or an exemption tag with an
 `# Exemption(<adapter>): <reason>; alternative-proof: <target> / <scenario>` comment, as the existing
 features do. `test:coverage:behaviour` checks this statically. The backend corpus is also bound by
-`apps/ayokoding-www-be-e2e`, so a new backend feature needs an E2E binding there or an E2E exemption.
+`apps/ayokoding-web-be-e2e`, so a new backend feature needs an E2E binding there or an E2E exemption.
 
 ## New Feature: Accounting Course Completion
 
@@ -31,18 +31,17 @@ seven scenarios. Their text, with the exemption comments, is in
 [../prd.md](../prd.md#new-backendcontentaccounting-course-completionfeature). Every scenario carries
 `@integration-exempt @e2e-exempt`.
 
-- **Unit binding:** `apps/ayokoding-www/tests/unit/be-steps/accounting-course-completion.steps.ts`.
+- **Unit binding:** `apps/ayokoding-web/tests/unit/be-steps/accounting-course-completion.steps.ts`.
   It reads the two real manifests to get the course list (so the test follows the paths, not a
   hard-coded list), parses each `_index.md` with gray-matter, and reads the Markdown files of each
   course from `content/en/learn/courses/<slug>/`.
 - **Word count:** whitespace-separated tokens across every `.md` file in the course folder, with
   frontmatter removed and code blocks included. This is the same rule plan 02's outline guard uses,
   written as a small helper in the step file (test code, not product code).
-- **Why a test and not a script:** series decision 37 keeps checks inside the app's tested TypeScript
-  or `ayokoding-cli`, never ad-hoc scripts. A test also keeps guarding these courses after the plan
+- **Why a test and not a script:** series decision 37 keeps checks inside the app's tests, never ad-hoc scripts. A test also keeps guarding these courses after the plan
   archives: a later edit that empties a course fails `test:quick`.
 - **What it does not check:** example counts, diagram counts, annotation density, and prose quality
-  belong to the quality gates; whether code runs belongs to `ayokoding-www:examples:check`.
+  belong to the quality gates; whether code runs belongs to the author's own check (run each unit's documented command and compare its output with the lesson).
 - **The last two scenarios** enforce Sharia rules SC6 and SC7; how they match text is in
   [010](./010-rule-and-docs-impact.md#how-the-gated-rules-are-checked).
 
@@ -54,7 +53,7 @@ The one scenario is reworded, and the feature title and narrative follow; the te
 [../prd.md](../prd.md#modified-frontendcourse-pathsskills-fixed-arc-statementfeature).
 
 Bindings: `tests/unit/fe-steps/skills-fixed-arc-statement.steps.tsx` (Unit) and
-`apps/ayokoding-www-fe-e2e/tests/e2e/steps/course-paths.steps.ts` (E2E; today's step text "Get up and
+`apps/ayokoding-web-fe-e2e/tests/e2e/steps/course-paths.steps.ts` (E2E; today's step text "Get up and
 running fast on the ramp" is replaced). The file name stays, so no binding moves.
 
 ### `frontend/course-paths/skills-path-composition.feature`
@@ -77,7 +76,7 @@ E2E exemptions as plan 02's scenarios.
 
 ## Unit Tests That Change (Not Bound to Gherkin)
 
-| File (under `apps/ayokoding-www/`)                                                                | Change                                                                                                                              |
+| File (under `apps/ayokoding-web/`)                                                                | Change                                                                                                                              |
 | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/unit/features/course-paths/shell/category-landing.test.tsx`                                | The skills statement test expects the new text once; a new case asserts no "Dangerous", "Comfortable", or "Confident" label renders |
 | `tests/unit/features/course-paths/shell/ramp-milestone-strip.test.tsx`                            | Deleted with the component                                                                                                          |
@@ -103,12 +102,7 @@ fixtures needs no change.
 
 ## The Harness and the Gates
 
-- `ayokoding-www:examples:check` (plan 05) runs in the PR gate for every affected opted-in course. A
-  change under `apps/ayokoding-cli/toolchains/` (the new `psql` entry) puts it in full mode for the
-  PR.
-- The `psql` catalog entry gets a fixture unit under `apps/ayokoding-cli/tests/testdata/courses/` and
-  a row in the CLI's toolchain smoke table, following plan 05's "Adding a Toolchain"; it is proven
-  RED (no entry: the fixture fails validation) then GREEN.
+- The author's own code-unit check (run each unit's documented command, compare its output with the Output block, and record the exit code) replaces the retired example-harness gate for every affected course.
 - The mode gate and the Content Quality Gate judge each course; their reports are the proof for the
   judged parts of the definition of done.
 
@@ -129,7 +123,7 @@ fixtures needs no change.
 
 ## Manual Checks
 
-Run on the dev server (port 3101) with Playwright MCP at 375, 768, and 1280 px, with zero console
+Run on the dev server with Playwright MCP at 375, 768, and 1280 px, with zero console
 errors (hydration warnings count as errors). The exact steps are in [../delivery.md](../delivery.md).
 
 | Page                                                                                          | What must be true                                                                                                     |

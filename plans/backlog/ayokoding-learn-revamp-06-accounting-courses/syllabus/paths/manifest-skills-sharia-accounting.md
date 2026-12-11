@@ -1,7 +1,7 @@
 # Manifest — `skills/sharia-accounting`
 
 **Path title**: Sharia Accounting · **Arc**: kept as on `main` (`immediately-effective` on
-2026-10-09) · **File**: `apps/ayokoding-www/src/features/course-paths/manifests/skills/sharia-accounting.json`
+2026-10-09) · **File**: `apps/ayokoding-web/src/features/course-paths/manifests/skills/sharia-accounting.json`
 · **Courses**: 24, all core.
 
 ## Summary
@@ -156,7 +156,7 @@ them a source of Sharia rulings (series decision 19).
 
 ## Path Page Copy
 
-File: `apps/ayokoding-www/content/en/learn/paths/skills/sharia-accounting/_index.md`. Only
+File: `apps/ayokoding-web/content/en/learn/paths/skills/sharia-accounting/_index.md`. Only
 `description` changes in the frontmatter; the body below replaces the whole current body.
 
 - `description`: "For software engineers building accounting systems that follow Sharia standards such as

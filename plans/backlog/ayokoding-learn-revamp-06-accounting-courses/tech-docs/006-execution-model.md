@@ -37,7 +37,7 @@ course in the levels it needs is **DONE** or **BLOCKED** (see below).
   own context free and fills background slots first.
 - **At most 3 background agents at any time** (the repository's N+1 model with N = 3). Each one runs
   the pipeline below for exactly one course and writes only inside that course's folder
-  `apps/ayokoding-www/content/en/learn/courses/<slug>/`. When a level has more than three courses,
+  `apps/ayokoding-web/content/en/learn/courses/<slug>/`. When a level has more than three courses,
   the rest wait for a free slot; a level with one course uses one slot.
 - **Never shared:** two agents never write the same file. Shared files are touched only by the
   coordinator, in the non-course phases of [../delivery.md](../delivery.md).
@@ -77,7 +77,7 @@ flowchart TD
 
 | Step             | Who                                                                                                                    | Input                                                                                                                                                                                                                            | Done when                                                                                                                                                                         | Cap                                                                                     |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 1. Make          | `apps-ayokoding-www-by-example-maker` (By Example) or `apps-ayokoding-www-annotated-concept-maker` (Annotated Concept) | The course brief, [002](./002-course-modes-and-definition-of-done.md), [003](./003-code-harness-and-determinism.md), [004](./004-sharia-content-policy-and-sources.md) for Sharia courses, and the finished prerequisite courses | Every page and every code unit in the brief exists; `examples validate`, `sync`, and `check --course <slug>` exit 0 on the maker's own run; every recorded expected file was read | 2 attempts. A second attempt continues from the first one's files; it never starts over |
+| 1. Make          | `apps-ayokoding-web-by-example-maker` (By Example) or `apps-ayokoding-web-annotated-concept-maker` (Annotated Concept) | The course brief, [002](./002-course-modes-and-definition-of-done.md), [003](./003-code-harness-and-determinism.md), [004](./004-sharia-content-policy-and-sources.md) for Sharia courses, and the finished prerequisite courses | Every page and every code unit in the brief exists; `examples validate`, `sync`, and `check --course <slug>` exit 0 on the maker's own run; every recorded expected file was read | 2 attempts. A second attempt continues from the first one's files; it never starts over |
 | 2. Mode gate     | The Tutorial By Example or Tutorial Annotated Concept Quality Gate                                                     | `subject` = the course folder, `mode: normal`, `max-cycles: 2`                                                                                                                                                                   | Verdict `PASS` or `PASS_WITH_FINDINGS`                                                                                                                                            | 2 cycles (the gate's own input)                                                         |
 | 3. Content gate  | The Content Quality Gate                                                                                               | The same inputs                                                                                                                                                                                                                  | Verdict `PASS` or `PASS_WITH_FINDINGS`                                                                                                                                            | 2 cycles                                                                                |
 | 4. Harness green | The coordinator runs `examples check --course <slug>`; a repair, if needed, goes back to the course's maker            | The course folder after the gates' fixers                                                                                                                                                                                        | Exit 0                                                                                                                                                                            | 2 repair cycles                                                                         |
@@ -142,11 +142,11 @@ cleanup.
 ## Commits
 
 One commit per DONE course, made by the coordinator after step 5:
-`feat(ayokoding-www): rewrite <slug> course`. It stages only that course's folder (and the
+`feat(ayokoding-web): rewrite <slug> course`. It stages only that course's folder (and the
 regenerated `_index.md` files that belong to it). Indexes are regenerated by the coordinator once per
 batch, never by a background agent, and the coordinator then confirms with `rtk git status --short`
-that nothing under `apps/ayokoding-www/content/id/` changed; if something did, it restores those
-files with `rtk git checkout -- apps/ayokoding-www/content/id` before committing.
+that nothing under `apps/ayokoding-web/content/id/` changed; if something did, it restores those
+files with `rtk git checkout -- apps/ayokoding-web/content/id` before committing.
 
 ## What the Coordinator Checks Between Batches
 

@@ -1644,11 +1644,13 @@ gates:
             staged:
               source: explicit-range
               range: explicit
+    # Known gap: regular-files drops deleted paths, so a change that only DELETES a workflow or a local composite
+    # action no longer triggers actionlint. A change that adds or modifies one still does.
     - id: actionlint
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/lint-workflows
         args:

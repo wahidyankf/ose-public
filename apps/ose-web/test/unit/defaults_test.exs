@@ -70,7 +70,7 @@ defmodule OseWeb.DefaultsTest do
 
   test "search defaults run through the content-backed source" do
     assert Search.adapter() == Search.Adapters.ContentSource
-    assert [%{slug: "2026-02-06-phase-2"} | _] = Search.search("enterprise")
+    assert [%{slug: "about"}, %{slug: "2026-02-06-phase-2"}] = Search.search("enterprise")
   end
 
   test "site meta defaults render through the content-backed source" do
@@ -131,7 +131,12 @@ defmodule OseWeb.DefaultsTest do
     assert socket.assigns.post.title == "Phase 2 End"
 
     html =
-      %{live_action: :update, post: socket.assigns.post}
+      %{
+        live_action: :update,
+        post: socket.assigns.post,
+        previous_update: socket.assigns.previous_update,
+        next_update: socket.assigns.next_update
+      }
       |> PageLive.render()
       |> rendered_to_string()
 

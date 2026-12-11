@@ -93,16 +93,20 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp read_page(store, path, slug, update?) do
     with {:ok, text} <- io(store).read.(path),
-         {:ok, meta, body} <- FrontMatter.parse(text) do
+         {:ok, meta, body} <- FrontMatter.parse(text),
+         html = FrontMatter.render_html(body) do
       %Page{
         slug: slug,
         title: meta["title"] || slug,
         date: parse_date(meta["date"]),
         summary: meta["summary"],
+        description: meta["description"],
         tags: List.wrap(meta["tags"]),
         draft: meta["draft"] == true,
-        html: FrontMatter.render_html(body),
-        headings: FrontMatter.headings(body),
+        html: html,
+        headings: FrontMatter.heading_texts(html),
+        toc: FrontMatter.toc(html),
+        reading_time: FrontMatter.reading_time(body),
         update: update?
       }
     else

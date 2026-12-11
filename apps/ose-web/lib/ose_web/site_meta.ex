@@ -40,6 +40,14 @@ defmodule OseWeb.SiteMeta do
     Seo.sitemap(PageSource.all_updates(source), site_url())
   end
 
+  @doc "The browser title for a page named `name`, or the site name alone for the home page."
+  @spec page_title(String.t() | nil) :: String.t()
+  def page_title(name), do: Seo.page_title(name)
+
+  @doc "The description every page without its own description carries."
+  @spec site_description() :: String.t()
+  def site_description, do: Seo.site_description()
+
   @doc "Robots text allowing all crawlers, pointing at the sitemap."
   @spec robots_txt() :: String.t()
   def robots_txt, do: Seo.robots(site_url())

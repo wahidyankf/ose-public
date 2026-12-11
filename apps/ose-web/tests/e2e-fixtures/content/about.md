@@ -1,5 +1,6 @@
 ---
 title: "About OSE Platform"
+summary: "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform"
 ---
 
 # About OSE Platform
@@ -13,6 +14,14 @@ Build open enterprise software the halal way.
 ## Principles
 
 Open source first, compliance by construction.
+
+## Backend Languages: F# → Java → Rust → F#
+
+Typed services.
+
+## What's Next
+
+More soon.
 
 ## Diagram
 

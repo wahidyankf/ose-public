@@ -37,7 +37,7 @@ defmodule OseWebWeb.RoutingIntegrationTest do
     conn = get(build_conn(), "/no-such-page")
 
     assert conn.status == 404
-    assert conn.resp_body =~ "<nav>"
+    assert conn.resp_body =~ ~s(<nav aria-label="Main navigation">)
     assert conn.resp_body =~ "Not Found"
   end
 end

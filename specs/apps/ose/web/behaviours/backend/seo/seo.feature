@@ -46,3 +46,39 @@ Feature: SEO
     Then the path response has a max-age of at least 3600 seconds
     When a visitor requests the path "/robots.txt"
     Then the path response has a max-age of at least 3600 seconds
+
+  # Behaviour: OSE-WEB-006
+  Scenario: Each page title ends with the site name
+    When a visitor requests the path "/"
+    Then the path response has the title "OSE Platform"
+    When a visitor requests the path "/about"
+    Then the path response has the title "About OSE Platform | OSE Platform"
+    When a visitor requests the path "/updates"
+    Then the path response has the title "Updates | OSE Platform"
+    When a visitor requests the path "/updates/2026-02-06-phase-2"
+    Then the path response has the title "Phase 2 End | OSE Platform"
+
+  # Behaviour: OSE-WEB-006
+  Scenario: The home page meta description describes the platform
+    When a visitor requests the path "/"
+    Then the path response has the meta description "Open-source platform for Sharia-compliant enterprise solutions. Starting with Indonesian regulations, expanding to ERP, fintech, and global markets."
+
+  # Behaviour: OSE-WEB-006
+  Scenario: The about page meta description comes from its summary
+    When a visitor requests the path "/about"
+    Then the path response has the meta description "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform"
+
+  # Behaviour: OSE-WEB-006
+  Scenario: The updates listing has its own meta description
+    When a visitor requests the path "/updates"
+    Then the path response has the meta description "Weekly and monthly updates on OSE Platform development"
+
+  # Behaviour: OSE-WEB-006
+  Scenario: An update page meta description comes from its summary
+    When a visitor requests the path "/updates/2026-02-06-phase-2"
+    Then the path response has the meta description "Phase two closes with the enterprise search milestone."
+
+  # Behaviour: OSE-WEB-006
+  Scenario: A page without its own description uses the site description
+    When a visitor requests the path "/search"
+    Then the path response has the meta description "Open-source platform for Sharia-compliant enterprise solutions. Starting with Indonesian regulations, expanding to ERP, fintech, and global markets."

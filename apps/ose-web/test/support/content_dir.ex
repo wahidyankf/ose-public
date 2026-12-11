@@ -8,20 +8,24 @@ defmodule OseWeb.Test.ContentDir do
   @about """
   ---
   title: "About OSE Platform"
-  summary: "What the OSE Platform is."
+  summary: "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform"
   ---
   # About OSE Platform
   ## Mission
   Build open enterprise software.
   ## Principles
   Open source first.
+  ## Backend Languages: F# → Java → Rust → F#
+  Typed services.
+  ## What's Next
+  More soon.
   """
 
   @phase0 """
   ---
   title: "Phase 0 End"
   date: 2026-02-08T00:00:00Z
-  summary: "Phase zero closes the compliance bootcamp."
+  summary: "Phase zero closes the compliance bootcamp with a working foundation: shared tooling, a governed repository layout, and the first end-to-end checks that every later phase builds on."
   tags: ["phase", "compliance"]
   ---
   # Phase 0 End

@@ -5,7 +5,7 @@ LiveView UI-semantic scenarios for the OSE Web (Phoenix) landing page.
 ## Feature Files
 
 - **[landing-page.feature](./landing-page.feature)** — Landing page title, hero
-  block, and key links
+  block, header and footer links, and the open-source and pre-alpha notes
 
 ## Related
 

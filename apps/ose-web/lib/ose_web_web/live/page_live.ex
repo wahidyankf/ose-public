@@ -15,15 +15,56 @@ defmodule OseWebWeb.PageLive do
 
   use Phoenix.LiveView
 
+  alias OseWeb.SiteMeta
+
+  @updates_description "Weekly and monthly updates on OSE Platform development"
+
   @doc "The static landing content the hero renders."
   @spec home_data() :: %{title: String.t(), mission: String.t()}
   def home_data do
     %{
       title: "Open Sharia Enterprise Platform",
       mission:
-        "Open enterprise software the halal way: a Sharia-compliant monorepo for the community."
+        "Open-source (MIT) platform for Sharia-compliant enterprise solutions. Starting with individual productivity tools, expanding to MSME, then enterprise."
     }
   end
+
+  @doc """
+  The browser title and meta description of a page, from its live action and the
+  loaded page (nil when none was loaded). A page without its own description or
+  summary carries the site description.
+  """
+  @spec meta(atom(), OseWeb.Content.Domain.OseWeb.Content.Domain.Page.t() | nil) :: %{
+          title: String.t(),
+          description: String.t()
+        }
+  def meta(:home, _page),
+    do: %{title: SiteMeta.page_title(nil), description: SiteMeta.site_description()}
+
+  def meta(:about, page), do: named_meta(page, "About")
+
+  def meta(:updates, _page),
+    do: %{title: SiteMeta.page_title("Updates"), description: @updates_description}
+
+  def meta(:update, page), do: named_meta(page, "Update")
+
+  def meta(:search, _page),
+    do: %{title: SiteMeta.page_title("Search"), description: SiteMeta.site_description()}
+
+  defp named_meta(%{} = page, _fallback_name) do
+    %{title: SiteMeta.page_title(page.title), description: described(page)}
+  end
+
+  defp named_meta(nil, fallback_name) do
+    %{title: SiteMeta.page_title(fallback_name), description: SiteMeta.site_description()}
+  end
+
+  defp described(page) do
+    Enum.find_value([page.description, page.summary], SiteMeta.site_description(), &present/1)
+  end
+
+  defp present(text) when is_binary(text), do: if(String.trim(text) == "", do: nil, else: text)
+  defp present(_), do: nil
 
   @doc "The about page from `store`."
   @spec about_page(OseWeb.Content.Ports.Store.handle()) :: OseWeb.Content.Domain.Page.t() | nil
@@ -69,26 +110,39 @@ defmodule OseWebWeb.PageLive do
   end
 
   defp assign_action(:home, _params, socket) do
-    assign(socket, Map.to_list(home_data()) ++ [page_title: "OSE Platform"])
+    socket |> assign(Map.to_list(home_data())) |> assign_meta(:home, nil)
   end
 
   defp assign_action(:about, _params, socket) do
-    assign(socket, page: about_page(), page_title: "About — OSE Platform")
+    page = about_page()
+    socket |> assign(page: page) |> assign_meta(:about, page)
   end
 
   defp assign_action(:updates, _params, socket) do
-    assign(socket, updates: updates_list(), page_title: "Updates — OSE Platform")
+    socket |> assign(updates: updates_list()) |> assign_meta(:updates, nil)
   end
 
   defp assign_action(:update, %{"slug" => slug}, socket) do
     case update_page(slug) do
-      nil -> raise OseWebWeb.NotFoundError, "no such update: #{slug}"
-      post -> assign(socket, post: post, page_title: "#{post.title} — OSE Platform")
+      nil ->
+        raise OseWebWeb.NotFoundError, "no such update: #{slug}"
+
+      post ->
+        {previous, next} = OseWeb.Content.neighbours(slug)
+
+        socket
+        |> assign(post: post, previous_update: previous, next_update: next)
+        |> assign_meta(:update, post)
     end
   end
 
   defp assign_action(:search, _params, socket) do
-    assign(socket, query: "", results: [], page_title: "Search — OSE Platform")
+    socket |> assign(query: "", results: []) |> assign_meta(:search, nil)
+  end
+
+  defp assign_meta(socket, action, page) do
+    %{title: title, description: description} = meta(action, page)
+    assign(socket, page_title: title, meta_description: description)
   end
 
   @impl true
@@ -104,13 +158,20 @@ defmodule OseWebWeb.PageLive do
   def render(%{live_action: :home} = assigns) do
     ~H"""
     <section>
-      <h1>OSE Platform</h1>
-      <h2>{@title}</h2>
+      <h1>Open Sharia Enterprise Platform</h1>
+      <p><strong>Built in the Open · Sharia-Compliant · Enterprise-Ready</strong></p>
       <p>{@mission}</p>
       <p>
-        <a href="/about">Learn More</a>
-        <a href="https://github.com/wahidyankf/ose-public">GitHub</a>
+        <a href="/about">Learn More →</a>
+        <a href="https://github.com/wahidyankf/ose-public" target="_blank" rel="noopener noreferrer">GitHub →</a>
       </p>
+      <h2>Why Open Source?</h2>
+      <ul>
+        <li><strong>Transparency &amp; Trust</strong> — Full visibility into compliance implementation and security practices</li>
+        <li><strong>Accessible Code</strong> — Anyone can read, learn from, and self-host the platform</li>
+        <li><strong>Converts to MIT</strong> — Each release becomes fully open-source after 2 years</li>
+      </ul>
+      <p>Currently in pre-alpha development.</p>
       <p>
         <a href="https://github.com/wahidyankf/ose-public" aria-label="GitHub">GitHub</a>
         <a href="/feed.xml" aria-label="RSS feed">RSS</a>
@@ -123,7 +184,10 @@ defmodule OseWebWeb.PageLive do
     ~H"""
     <article>
       <%= if @page do %>
+        <.breadcrumb trail={[{"Home", "/"}]} />
         <h1>{@page.title}</h1>
+        <p>{@page.reading_time} min read</p>
+        <.table_of_contents entries={@page.toc} />
         <div>{Phoenix.HTML.raw(@page.html)}</div>
       <% else %>
         <h1>About</h1>
@@ -136,13 +200,15 @@ defmodule OseWebWeb.PageLive do
   def render(%{live_action: :updates} = assigns) do
     ~H"""
     <section>
-      <h1>Updates</h1>
+      <h1>Project Updates</h1>
+      <p>Stay informed about the latest developments in the Open Sharia Enterprise Platform.</p>
       <ul>
         <%= for update <- @updates do %>
           <li>
             <a href={"/updates/#{update.slug}"}>{update.title}</a>
-            <time>{update.date && DateTime.to_date(update.date)}</time>
+            <time :if={update.date} datetime={DateTime.to_iso8601(update.date)}>{OseWeb.Content.long_date(update.date)}</time>
             <p>{update.summary}</p>
+            <.tag_list tags={update.tags} />
           </li>
         <% end %>
       </ul>
@@ -153,9 +219,25 @@ defmodule OseWebWeb.PageLive do
   def render(%{live_action: :update} = assigns) do
     ~H"""
     <article>
+      <.breadcrumb trail={[{"Home", "/"}, {"Updates", "/updates"}]} />
       <h1>{@post.title}</h1>
-      <time>{@post.date && DateTime.to_date(@post.date)}</time>
+      <p>
+        <time :if={@post.date} datetime={DateTime.to_iso8601(@post.date)}>{OseWeb.Content.long_date(@post.date)}</time>
+        <span>{@post.reading_time} min read</span>
+      </p>
+      <.tag_list tags={@post.tags} />
+      <.table_of_contents entries={@post.toc} />
       <div>{Phoenix.HTML.raw(@post.html)}</div>
+      <nav aria-label="Previous and next updates">
+        <div :if={@previous_update}>
+          <span>Previous</span>
+          <a rel="prev" href={"/updates/#{@previous_update.slug}"}>{@previous_update.title}</a>
+        </div>
+        <div :if={@next_update}>
+          <span>Next</span>
+          <a rel="next" href={"/updates/#{@next_update.slug}"}>{@next_update.title}</a>
+        </div>
+      </nav>
     </article>
     """
   end
@@ -180,6 +262,43 @@ defmodule OseWebWeb.PageLive do
         <p>No results found.</p>
       <% end %>
     </section>
+    """
+  end
+
+  attr(:trail, :list, required: true)
+
+  defp breadcrumb(assigns) do
+    ~H"""
+    <nav aria-label="Breadcrumb">
+      <ol>
+        <li :for={{label, href} <- @trail}><a href={href}>{label}</a></li>
+      </ol>
+    </nav>
+    """
+  end
+
+  attr(:tags, :list, required: true)
+
+  defp tag_list(assigns) do
+    ~H"""
+    <ul :if={@tags != []} class="tags" aria-label="Tags">
+      <li :for={tag <- @tags}>{tag}</li>
+    </ul>
+    """
+  end
+
+  attr(:entries, :list, required: true)
+
+  defp table_of_contents(assigns) do
+    ~H"""
+    <aside :if={@entries != []} aria-label="Table of contents">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li :for={entry <- @entries} class={"toc-level-#{entry.level}"}>
+          <a href={"#" <> entry.id}>{entry.text}</a>
+        </li>
+      </ul>
+    </aside>
     """
   end
 

@@ -16,7 +16,7 @@ defmodule OseWebWeb.SiteMetaController do
   def call(conn, :feed) do
     conn
     |> Caching.public(3600)
-    |> put_resp_content_type("application/rss+xml")
+    |> put_resp_content_type("application/xml", nil)
     |> send_resp(200, OseWeb.SiteMeta.feed_xml())
   end
 

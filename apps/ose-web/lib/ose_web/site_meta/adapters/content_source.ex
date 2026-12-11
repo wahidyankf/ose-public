@@ -3,6 +3,9 @@ defmodule OseWeb.SiteMeta.Adapters.ContentSource do
   The update source backed by the Content facade: the feed and sitemap observe
   published updates, never drafts. Translates Content pages into plain feed
   entries (the adapter's anti-corruption duty) with stdlib text shaping only.
+  The entry's description is the update's full summary, as the reference feed
+  published it; an update without a summary falls back to a 160-character
+  excerpt of its body text.
   """
 
   @behaviour OseWeb.SiteMeta.Ports.PageSource
@@ -16,9 +19,7 @@ defmodule OseWeb.SiteMeta.Adapters.ContentSource do
     %{title: page.title, slug: page.slug, date: page.date, description: description_of(page)}
   end
 
-  defp description_of(%{summary: summary}) when is_binary(summary) and summary != "" do
-    String.slice(summary, 0, 160)
-  end
+  defp description_of(%{summary: summary}) when is_binary(summary) and summary != "", do: summary
 
   defp description_of(%{html: html}) when is_binary(html) do
     html |> strip_tags() |> String.slice(0, 160)

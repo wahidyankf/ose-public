@@ -52,13 +52,58 @@ defmodule OseWeb.SiteMetaIntegrationTest do
     :ok
   end
 
-  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed channel is titled OSE Platform Updates and links to the site
-  test "feed channel carries the title and site link over http" do
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed channel is titled OSE Platform Updates and links to the updates page
+  test "feed channel carries the title and the updates link over http" do
     conn = get(build_conn(), "/feed.xml")
 
     assert conn.status == 200
     assert conn.resp_body =~ "<title>OSE Platform Updates</title>"
-    assert conn.resp_body =~ "<link>https://www.oseplatform.com</link>"
+    assert conn.resp_body =~ "<link>https://www.oseplatform.com/updates/</link>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed describes its channel as the reference feed does
+  test "feed channel describes itself as the reference feed does over http" do
+    conn = get(build_conn(), "/feed.xml")
+
+    assert conn.resp_body =~
+             "<description>Updates on the Open Sharia Enterprise Platform development</description>"
+
+    assert conn.resp_body =~ "<language>en</language>"
+
+    assert conn.resp_body =~
+             ~s(<atom:link href="https://www.oseplatform.com/feed.xml" rel="self" type="application/rss+xml"/>)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids keep the trailing slash of the reference feed
+  test "feed item links and guids end with a slash over http" do
+    conn = get(build_conn(), "/feed.xml")
+    urls = Regex.scan(~r/<(link|guid)>(.*?)<\/\1>/, conn.resp_body, capture: :all_but_first)
+    item_urls = for [_, url] <- urls, url != "https://www.oseplatform.com/updates/", do: url
+
+    assert length(item_urls) == 6
+    for url <- item_urls, do: assert(String.ends_with?(url, "/"))
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item descriptions carry the full update summary
+  test "phase 0 entry carries the full summary over http" do
+    conn = get(build_conn(), "/feed.xml")
+
+    assert conn.resp_body =~
+             "<description><![CDATA[Phase zero closes the compliance bootcamp with a working foundation: shared tooling, a governed repository layout, and the first end-to-end checks that every later phase builds on.]]></description>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed dates use the reference GMT format
+  test "phase 2 entry uses the reference GMT date over http" do
+    conn = get(build_conn(), "/feed.xml")
+
+    assert conn.resp_body =~ "<pubDate>Fri, 06 Feb 2026 00:00:00 GMT</pubDate>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed is served as application/xml like the reference feed
+  test "feed is served as application/xml over http" do
+    conn = get(build_conn(), "/feed.xml")
+
+    assert Plug.Conn.get_resp_header(conn, "content-type") == ["application/xml"]
   end
 
   # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed lists an item for every update
@@ -87,10 +132,10 @@ defmodule OseWeb.SiteMetaIntegrationTest do
   # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: RSS feed entries contain required fields
   test "phase 0 entry carries title, date, link, and description" do
     conn = get(build_conn(), "/feed.xml")
-    [_, entry] = String.split(conn.resp_body, "<title>Phase 0 End</title>", parts: 2)
+    [_, entry] = String.split(conn.resp_body, "<title><![CDATA[Phase 0 End]]></title>", parts: 2)
 
     assert entry =~ ~r/<pubDate>.+<\/pubDate>/
-    assert entry =~ "<link>https://www.oseplatform.com/updates/2026-02-08-phase-0</link>"
+    assert entry =~ "<link>https://www.oseplatform.com/updates/2026-02-08-phase-0/</link>"
     assert entry =~ ~r/<description>.+<\/description>/
   end
 

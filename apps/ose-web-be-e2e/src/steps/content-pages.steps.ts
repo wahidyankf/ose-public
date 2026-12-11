@@ -5,6 +5,8 @@ import { state } from "./helpers";
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The About page renders at /about with its title and content
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Opening an unknown update URL returns 404
+// @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: A heading whose text ends in a hash keeps the hash
+// @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Apostrophes in page text stay ASCII as on the reference site
 
 const { When, Then } = createBdd();
 
@@ -49,4 +51,18 @@ When("a visitor opens the update page for the slug {string}", async ({ request }
 
 Then("the response status is {int}", async ({}, status: number) => {
   expect(state.lastStatus).toBe(status);
+});
+
+Then("the page has the heading text {string}", async ({ request }, text: string) => {
+  const html = await (await request.get("/about")).text();
+  const headings = [...html.matchAll(/<h([1-6])[^>]*>(.*?)<\/h\1>/gs)].map((match) =>
+    (match[2] as string)
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&"),
+  );
+  expect(headings).toContain(text);
 });

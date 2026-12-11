@@ -83,7 +83,12 @@ defmodule OseWeb.ContentPagesTest do
     assert socket.assigns.post.title == "Phase 2 End"
 
     html =
-      %{live_action: :update, post: socket.assigns.post}
+      %{
+        live_action: :update,
+        post: socket.assigns.post,
+        previous_update: socket.assigns.previous_update,
+        next_update: socket.assigns.next_update
+      }
       |> PageLive.render()
       |> rendered_to_string()
 

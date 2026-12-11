@@ -52,6 +52,16 @@ defmodule OseWeb.Content do
     List.wrap(about) ++ list_updates(store)
   end
 
+  @doc "The older and newer updates beside `slug` in listing order, as `{older, newer}`."
+  @spec neighbours(String.t(), Store.handle(), boolean()) :: {Page.t() | nil, Page.t() | nil}
+  def neighbours(slug, store \\ store(), show_drafts? \\ show_drafts?()) do
+    store |> list_updates(show_drafts?) |> Policy.neighbours(slug)
+  end
+
+  @doc "A date in long form, such as \"February 8, 2026\"; nil for no date."
+  @spec long_date(DateTime.t() | nil) :: String.t() | nil
+  def long_date(date), do: Page.long_date(date)
+
   @doc "Loads the configured content directory into the boot snapshot."
   @spec load_snapshot() :: term()
   def load_snapshot, do: OseWeb.Content.Adapters.SnapshotStore.load_configured()

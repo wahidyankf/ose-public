@@ -82,7 +82,7 @@ Feature: Content Retrieval
   Scenario: Section index files are not published as updates
     Given the updates directory contains a section index file named "_index.md"
     When a visitor opens the Updates page
-    Then no update title "Project Updates" is listed
+    Then no update title "Section Index Marker" is listed
     When a visitor requests the path "/updates/_index"
     Then the path response status is 404
 
@@ -103,3 +103,15 @@ Feature: Content Retrieval
   Scenario: Headings in a page carry anchor ids
     When a visitor opens the About page
     Then the heading "Mission" has the anchor id "mission"
+
+  # Behaviour: OSE-WEB-011
+  Scenario: A heading whose text ends in a hash keeps the hash
+    When a visitor opens the About page
+    Then the heading "Backend Languages: F# → Java → Rust → F#" appears once in the page
+    And the heading "Backend Languages: F# → Java → Rust → F#" has the anchor id "backend-languages-f--java--rust--f"
+    And the page has the heading text "Backend Languages: F# → Java → Rust → F#"
+
+  # Behaviour: OSE-WEB-002
+  Scenario: Apostrophes in page text stay ASCII as on the reference site
+    When a visitor opens the About page
+    Then the page has the heading text "What's Next"

@@ -6,6 +6,12 @@ import { createBdd } from "playwright-bdd";
 // Shared HTTP contract steps: each visit records the status, headers, and body
 // of one public request, and the assertions read that record.
 
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Each page title ends with the site name
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The home page meta description describes the platform
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The about page meta description comes from its summary
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The updates listing has its own meta description
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: An update page meta description comes from its summary
+// @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: A page without its own description uses the site description
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The About page shows each heading once
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
@@ -26,7 +32,8 @@ import { createBdd } from "playwright-bdd";
 // @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap update entries carry last-modified dates
 // @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap URLs have no trailing slash
 // @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The sitemap and robots responses are cacheable
-// @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids are bare URLs
+// @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids keep the trailing slash of the reference feed
+// @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed is served as application/xml like the reference feed
 // @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed response is cacheable
 
 type Recorded = { status: number; headers: Record<string, string>; body: string };
@@ -105,7 +112,7 @@ Then("the path response body contains the canonical link {string}", async ({}, h
 });
 
 Then("the path response body contains the site navigation", async ({}) => {
-  expect(recorded().body).toContain("<nav>");
+  expect(recorded().body).toContain('<nav aria-label="Main navigation">');
 });
 
 Then("the path response body contains {string}", async ({}, text: string) => {
@@ -146,13 +153,22 @@ Then("no sitemap URL ends with a slash", async ({ request }) => {
   }
 });
 
-Then("every feed item link and guid is a bare URL with no trailing slash", async ({ request }) => {
+Then("every feed item link and guid is an update URL with a trailing slash", async ({ request }) => {
   await visit(request, "/feed.xml");
   const urls = [...recorded().body.matchAll(/<(link|guid)>([^<]+)<\/\1>/g)]
     .map((match) => match[2] as string)
-    .filter((url) => url.includes("/updates/"));
+    .filter((url) => url.includes("/updates/") && url !== "https://www.oseplatform.com/updates/");
   expect(urls.length).toBeGreaterThan(0);
   for (const url of urls) {
-    expect(url.endsWith("/"), url).toBe(false);
+    expect(url.endsWith("/"), url).toBe(true);
   }
+});
+
+Then("the path response has the title {string}", async ({}, title: string) => {
+  expect(recorded().body).toContain(`<title>${title}</title>`);
+});
+
+Then("the path response has the meta description {string}", async ({}, description: string) => {
+  const match = /<meta name="description" content="([^"]*)"/.exec(recorded().body);
+  expect(match?.[1]).toBe(description);
 });

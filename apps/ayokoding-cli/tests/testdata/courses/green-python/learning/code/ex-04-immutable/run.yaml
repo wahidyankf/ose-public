@@ -1,8 +1,0 @@
-schema: ayokoding.run/v1
-toolchain: python
-runs:
-  - name: main
-    command: [python3, sticky.py]
-    expect:
-      exit: 0
-      stdout: expected/immutable.stdout.txt

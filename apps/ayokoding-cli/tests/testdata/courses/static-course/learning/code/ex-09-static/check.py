@@ -1,1 +1,0 @@
-print("static check placeholder")

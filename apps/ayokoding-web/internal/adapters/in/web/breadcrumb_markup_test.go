@@ -1,6 +1,7 @@
 package web
 
 import (
+	"errors"
 	"io"
 	"reflect"
 	"strings"
@@ -54,7 +55,7 @@ func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 	)
 	for {
 		if tokens.Next() == html.ErrorToken {
-			if tokens.Err() != io.EOF {
+			if !errors.Is(tokens.Err(), io.EOF) {
 				t.Fatalf("tokenizing the page: %v", tokens.Err())
 			}
 			break

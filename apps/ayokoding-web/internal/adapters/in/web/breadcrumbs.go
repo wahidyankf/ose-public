@@ -60,7 +60,7 @@ func breadcrumbTrail(locale, slug string) []crumb {
 		{Label: browse, Href: "/" + locale + "/browse"},
 	}
 	parts := strings.Split(slug, "/")
-	for index := 0; index < len(parts)-1; index++ {
+	for index := range len(parts) - 1 {
 		if parts[index] == "" {
 			continue
 		}

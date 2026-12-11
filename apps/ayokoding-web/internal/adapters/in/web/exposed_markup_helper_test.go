@@ -2,6 +2,7 @@ package web_test
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -53,8 +54,8 @@ func exposedMarkup(body string) string {
 		attrs := body[loc[6]:loc[7]]
 		if closing {
 			index := -1
-			for i := len(stack) - 1; i >= 0; i-- {
-				if stack[i].name == name {
+			for i, s := range slices.Backward(stack) {
+				if s.name == name {
 					index = i
 					break
 				}

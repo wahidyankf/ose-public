@@ -36,7 +36,7 @@ func (w *World) configuredOrigin() string {
 
 // mustContainLine checks that one whole line of the body equals want, so a prefix of a longer line never passes.
 func (w *World) mustContainLine(want string) error {
-	for _, line := range strings.Split(w.body, "\n") {
+	for line := range strings.SplitSeq(w.body, "\n") {
 		if strings.TrimRight(line, "\r") == want {
 			return nil
 		}

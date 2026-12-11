@@ -42,13 +42,11 @@ func (l *loader) prerender(locales []string) {
 	indexes := make(chan int)
 	var workers sync.WaitGroup
 	for worker := 0; worker < runtime.GOMAXPROCS(0); worker++ {
-		workers.Add(1)
-		go func() {
-			defer workers.Done()
+		workers.Go(func() {
 			for index := range indexes {
 				bodies[index], readable[index] = renderFile(l.fsys, refs[index])
 			}
-		}()
+		})
 	}
 	for index := range refs {
 		indexes <- index

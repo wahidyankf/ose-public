@@ -35,8 +35,8 @@ func pathHue(pathID, arc string) string {
 	if strings.HasPrefix(pathID, "careers/") {
 		return careersArcHue[arc]
 	}
-	if strings.HasPrefix(pathID, "skills/") {
-		subject, _, _ := strings.Cut(strings.TrimPrefix(pathID, "skills/"), "/")
+	if after, ok := strings.CutPrefix(pathID, "skills/"); ok {
+		subject, _, _ := strings.Cut(after, "/")
 		return skillsSubjectHue[subject]
 	}
 	return ""

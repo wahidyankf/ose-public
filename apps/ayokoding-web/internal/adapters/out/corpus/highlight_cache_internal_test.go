@@ -33,7 +33,7 @@ func lessonPath(number int) string {
 // lessonTree returns an in-memory corpus of count lessons, keyed by source path.
 func lessonTree(count int) fstest.MapFS {
 	tree := fstest.MapFS{}
-	for number := 0; number < count; number++ {
+	for number := range count {
 		tree[fmt.Sprintf("en/%s.md", lessonPath(number))] = &fstest.MapFile{Data: []byte(lessonFixture(number))}
 	}
 	return tree
@@ -165,16 +165,14 @@ func TestDisplayHTMLIsSafeForConcurrentReaders(t *testing.T) {
 		want[number] = store.DisplayHTML(page)
 	}
 	var readers sync.WaitGroup
-	for reader := 0; reader < 4; reader++ {
-		readers.Add(1)
-		go func() {
-			defer readers.Done()
+	for range 4 {
+		readers.Go(func() {
 			for number, page := range pages {
 				if store.DisplayHTML(page) != want[number] {
 					t.Errorf("a concurrent reader got a different body for lesson %d", number)
 				}
 			}
-		}()
+		})
 	}
 	readers.Wait()
 }
@@ -195,6 +193,7 @@ func TestHighlightCachePutKeepsAnExistingEntry(t *testing.T) {
 // unreadableAfterLoad is a corpus whose sources read normally until failing is set, as a removed source would.
 type unreadableAfterLoad struct {
 	fstest.MapFS
+
 	failing *bool
 }
 

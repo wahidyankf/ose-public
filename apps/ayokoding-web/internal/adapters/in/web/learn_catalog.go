@@ -1,6 +1,7 @@
 package web
 
 import (
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -154,10 +155,8 @@ func (s *Server) coursePathCountText(id bool, courseID string) string {
 // pathHoldsCourse reports whether any phase of the path names the course.
 func pathHoldsCourse(path coursepaths.LearningPath, courseID string) bool {
 	for _, phase := range path.Phases {
-		for _, member := range phase.Courses {
-			if member == courseID {
-				return true
-			}
+		if slices.Contains(phase.Courses, courseID) {
+			return true
 		}
 	}
 	return false

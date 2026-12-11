@@ -15,6 +15,7 @@ import (
 // listings but fail to read, as a dangling symlink does on disk.
 type brokenTree struct {
 	fstest.MapFS
+
 	broken map[string]bool
 }
 

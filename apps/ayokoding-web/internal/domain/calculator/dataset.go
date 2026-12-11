@@ -10,6 +10,7 @@ package calculator
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 )
 
@@ -189,28 +190,28 @@ func LoadDataset(costOfLivingData, fxData []byte) (Dataset, RoleMatrix, error) {
 // buildIndexes validates the decoded dataset without reordering it.
 func (d *Dataset) buildIndexes() error {
 	if d.SnapshotDate == "" {
-		return fmt.Errorf("calculator: dataset is missing snapshotDate")
+		return errors.New("calculator: dataset is missing snapshotDate")
 	}
 	if len(d.Countries) == 0 {
-		return fmt.Errorf("calculator: dataset holds no countries")
+		return errors.New("calculator: dataset holds no countries")
 	}
 	if len(d.Cities) == 0 {
-		return fmt.Errorf("calculator: dataset holds no cities")
+		return errors.New("calculator: dataset holds no cities")
 	}
 	if d.Fx.SnapshotDate == "" {
-		return fmt.Errorf("calculator: fx snapshot is missing fxSnapshotDate")
+		return errors.New("calculator: fx snapshot is missing fxSnapshotDate")
 	}
 	if len(d.Fx.RatesUSDPerUnit) == 0 {
-		return fmt.Errorf("calculator: fx snapshot holds no rates")
+		return errors.New("calculator: fx snapshot holds no rates")
 	}
 	d.byCity = make(map[string]*City, len(d.Cities))
 	for index := range d.Cities {
 		city := &d.Cities[index]
 		if city.ID == "" || city.CountryID == "" || city.Currency == "" || city.Region == "" {
-			return fmt.Errorf("calculator: dataset holds an incomplete city")
+			return errors.New("calculator: dataset holds an incomplete city")
 		}
 		if _, ok := d.Fx.RatesUSDPerUnit[city.Currency]; !ok {
-			return fmt.Errorf("calculator: dataset holds a city with an unknown currency")
+			return errors.New("calculator: dataset holds a city with an unknown currency")
 		}
 		d.byCity[city.ID] = city
 	}
@@ -218,16 +219,16 @@ func (d *Dataset) buildIndexes() error {
 	for index := range d.Countries {
 		country := &d.Countries[index]
 		if country.ID == "" {
-			return fmt.Errorf("calculator: dataset holds a country without an id")
+			return errors.New("calculator: dataset holds a country without an id")
 		}
 		if len(country.EffectiveRate) == 0 {
-			return fmt.Errorf("calculator: dataset holds a country without an effective rate")
+			return errors.New("calculator: dataset holds a country without an effective rate")
 		}
 		d.byCountry[country.ID] = country
 	}
 	for _, city := range d.Cities {
 		if _, ok := d.byCountry[city.CountryID]; !ok {
-			return fmt.Errorf("calculator: dataset holds a city with an unknown country")
+			return errors.New("calculator: dataset holds a city with an unknown country")
 		}
 	}
 	return nil

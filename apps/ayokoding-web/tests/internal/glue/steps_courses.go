@@ -193,7 +193,7 @@ func (w *World) StepLearnerOpensRoute(route string) error {
 // StepPageIsLocalizedNotFoundPage checks the not-found page in the locale of the route the scenario opened: its language,
 // its heading in that language, and its usable navigation.
 func (w *World) StepPageIsLocalizedNotFoundPage() error {
-	locale := strings.SplitN(strings.TrimPrefix(w.pathID, "/"), "/", 2)[0]
+	locale, _, _ := strings.Cut(strings.TrimPrefix(w.pathID, "/"), "/")
 	heading := "Page Not Found"
 	if locale == "id" {
 		heading = "Tidak ditemukan"

@@ -121,15 +121,19 @@ func TestCostTableFormatsEveryFigure(t *testing.T) {
 		t.Fatalf("the shared data must produce cost rows")
 	}
 	for _, row := range table.Rows {
-		figures := []string{row.Total, row.Essentials, row.Housing, row.Food, row.Transport, row.Utilities,
-			row.Healthcare, row.Childcare, row.School, row.Lifestyle, row.Relocation, row.Liquidity}
+		figures := []string{
+			row.Total, row.Essentials, row.Housing, row.Food, row.Transport, row.Utilities,
+			row.Healthcare, row.Childcare, row.School, row.Lifestyle, row.Relocation, row.Liquidity,
+		}
 		for _, figure := range figures {
 			if figure == "" {
 				t.Fatalf("row %q has an empty figure", row.CityID)
 			}
 		}
-		raw := []string{row.Raw.Essentials, row.Raw.Housing, row.Raw.Food, row.Raw.Utilities,
-			row.Raw.Healthcare, row.Raw.Childcare, row.Raw.School, row.Raw.Lifestyle}
+		raw := []string{
+			row.Raw.Essentials, row.Raw.Housing, row.Raw.Food, row.Raw.Utilities,
+			row.Raw.Healthcare, row.Raw.Childcare, row.Raw.School, row.Raw.Lifestyle,
+		}
 		for _, value := range raw {
 			if value == "" {
 				t.Fatalf("row %q has an empty raw figure", row.CityID)

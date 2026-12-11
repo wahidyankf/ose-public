@@ -14,7 +14,7 @@ import (
 // treeRouteCorpus holds one authored page of each kind the generic route serves, plus a page at a path no specific
 // route owns and a page at the address of the AI benchmark tool.
 func treeRouteCorpus() fstest.MapFS {
-	page := func(title string, weight string) *fstest.MapFile {
+	page := func(title, weight string) *fstest.MapFile {
 		return &fstest.MapFile{Data: []byte("---\ntitle: " + title + "\nweight: " + weight + "\n---\n\nBody of " + title + ".\n")}
 	}
 	section := func(title string) *fstest.MapFile {

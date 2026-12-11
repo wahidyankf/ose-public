@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"path"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing/fstest"
@@ -25,7 +26,7 @@ var realLessonDoubleFiles = map[string]string{
 	"en/learn/courses/double-course/_index.md":               "---\ntitle: Double Course\ndescription: Two steps\ncategory: fundamentals\nformat: course\n---\n\nCourse index.\n",
 	"en/learn/courses/double-course/learning/_index.md":      "---\ntitle: Learning\n---\n\nTrack index.\n",
 	"en/learn/courses/double-course/learning/first-step.md":  "---\ntitle: First Step\nweight: 1\n---\n\nBody of the first step.\n",
-	"en/learn/courses/double-course/learning/second-step.md": "---\ntitle: Second Step\nweight: 2\n---\n\n## Setup\n\nInstall the tools.\n\n```go\nfmt.Println(\"hello\")\n```\n\n## Run\n\nRun the program.\n",
+	"en/learn/courses/double-course/learning/second-step.md": "---\ntitle: Second Step\nweight: 2\n---\n\n## Setup\n\nInstall the tools.\n\n```go\nfmt.Println(\"hello\")\n```\n\n## Run\n\nthe program.\n",
 	"en/learn/courses/double-course/learning/third-step.md":  "---\ntitle: Third Step\nweight: 3\n---\n\nBody of the third step.\n",
 }
 
@@ -362,10 +363,8 @@ func (w *World) StepThatLessonRemainsMarkedComplete() error {
 	if err := w.mustStatus(http.StatusOK); err != nil {
 		return err
 	}
-	for _, done := range w.progress.load().Completed {
-		if done == w.real.learning.key {
-			return nil
-		}
+	if slices.Contains(w.progress.load().Completed, w.real.learning.key) {
+		return nil
 	}
 	return fail("completed pages do not hold %q after the reload", w.real.learning.key)
 }

@@ -150,7 +150,7 @@ func (w *parityIntegration) rowFor(url string) (string, error) {
 	if w.code != 0 {
 		return "", fmt.Errorf("gap report exited %d: %s", w.code, w.stderr.String())
 	}
-	for _, line := range strings.Split(w.stdout.String(), "\n") {
+	for line := range strings.SplitSeq(w.stdout.String(), "\n") {
 		if strings.Contains(line, "| "+url+" |") {
 			return line, nil
 		}

@@ -63,7 +63,7 @@ func TestSitemapEntriesCarryDateAndSitemapPriority(t *testing.T) {
 func TestSitemapFailsLoudlyOverProtocolLimit(t *testing.T) {
 	deps := fixtureDeps()
 	pages := make([]content.Page, 0, 50001)
-	for index := 0; index < 50001; index++ {
+	for index := range 50001 {
 		pages = append(pages, content.Page{
 			Locale: "en", Course: "bulk", Slug: fmt.Sprintf("page-%05d", index),
 			Title: fmt.Sprintf("Page %d", index), Description: "Synthetic", Section: "bulk", SectionTitle: "Bulk",
@@ -107,7 +107,7 @@ func TestFeedLinksUseConfiguredOriginAndCarryDates(t *testing.T) {
 func TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin(t *testing.T) {
 	body := request(t, configuredHandler(), http.MethodGet, "/robots.txt").Body.String()
 	found := false
-	for _, line := range strings.Split(body, "\n") {
+	for line := range strings.SplitSeq(body, "\n") {
 		if line == "Sitemap: "+discoveryOrigin+"/sitemap.xml" {
 			found = true
 		}

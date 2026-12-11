@@ -5,6 +5,7 @@ package benchmarkpage_test
 // anchored tier, lists the models without a scored figure as unranked, and makes the tier filter mean that tier.
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -24,12 +25,7 @@ func scoreBasisIDs(models []benchmark.Model) []string {
 
 // containsID reports whether an id is in the list.
 func containsID(ids []string, want string) bool {
-	for _, id := range ids {
-		if id == want {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(ids, want)
 }
 
 func TestDecodeStateKeepsAKnownScoreBasisAndDropsAnUnknownOne(t *testing.T) {

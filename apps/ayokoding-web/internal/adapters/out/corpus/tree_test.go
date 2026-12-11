@@ -1,6 +1,7 @@
 package corpus_test
 
 import (
+	"maps"
 	"testing"
 	"testing/fstest"
 
@@ -54,9 +55,7 @@ func itoa(value int) string {
 func loadTree(t *testing.T, extra fstest.MapFS) *content.FakeStore {
 	t.Helper()
 	corpus := treeCorpus()
-	for name, file := range extra {
-		corpus[name] = file
-	}
+	maps.Copy(corpus, extra)
 	store, err := corpusfs.LoadFS(corpus)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)

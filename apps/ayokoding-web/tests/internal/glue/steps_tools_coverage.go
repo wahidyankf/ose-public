@@ -275,7 +275,7 @@ func (w *World) StepBackLinkKeepsScopeDropsCity(scope string) error {
 
 // StepReaderViewsCalculatorTabAtWidth checks the width is a pixel count and opens the calculator. The touch-target
 // check reads the stylesheet the calculator links; the layout measurement is in the browser suite.
-func (w *World) StepReaderViewsCalculatorTabAtWidth(_ string, width string) error {
+func (w *World) StepReaderViewsCalculatorTabAtWidth(_, width string) error {
 	if _, err := strconv.Atoi(width); err != nil {
 		return fail("width %q is not a number", width)
 	}

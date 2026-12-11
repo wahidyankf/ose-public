@@ -1,6 +1,9 @@
 package coursepaths
 
-import "sort"
+import (
+	"slices"
+	"sort"
+)
 
 // Phase groups courses in manifest order. Kind is the manifest's phase kind, "core" or "extension".
 // P2 fills variable-depth ID handling and transitional allowances behind these fields.
@@ -123,10 +126,8 @@ func (s *FakeStore) PathContains(pathID, courseID string) bool {
 		return false
 	}
 	for _, phase := range path.Phases {
-		for _, id := range phase.Courses {
-			if id == courseID {
-				return true
-			}
+		if slices.Contains(phase.Courses, courseID) {
+			return true
 		}
 	}
 	return false

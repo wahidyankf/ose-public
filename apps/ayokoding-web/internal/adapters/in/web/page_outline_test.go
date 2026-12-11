@@ -37,8 +37,10 @@ func outlineDeps(t *testing.T) web.Deps {
 }
 
 // landmarkTag matches each landmark element in document order; the label is read from its attributes.
-var landmarkTag = regexp.MustCompile(`<(header|nav|main|aside|footer)\b([^>]*)>`)
-var ariaLabel = regexp.MustCompile(`aria-label="([^"]*)"`)
+var (
+	landmarkTag = regexp.MustCompile(`<(header|nav|main|aside|footer)\b([^>]*)>`)
+	ariaLabel   = regexp.MustCompile(`aria-label="([^"]*)"`)
+)
 
 // landmarkOutline lists each exposed landmark as its element name and, when it has one, its accessible label. A
 // landmark inside a hidden subtree, such as the closed phone sheet, is not exposed, so it is not listed.

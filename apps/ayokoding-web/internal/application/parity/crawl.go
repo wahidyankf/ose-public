@@ -192,15 +192,13 @@ func runStarts(starts []crawlStart, fetch redirect.ChainFetch, concurrency int) 
 	failed := make(chan CrawlFailure)
 	var workers sync.WaitGroup
 	for range clampConcurrency(concurrency) {
-		workers.Add(1)
-		go func() {
-			defer workers.Done()
+		workers.Go(func() {
 			for start := range queue {
 				if failure, bad := checkStart(start, fetch); bad {
 					failed <- failure
 				}
 			}
-		}()
+		})
 	}
 	go func() {
 		workers.Wait()

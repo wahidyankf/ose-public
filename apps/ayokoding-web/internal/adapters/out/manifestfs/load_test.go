@@ -13,6 +13,7 @@ import (
 // and chosen directories fail to list, as a permission denial does on disk.
 type faultyTree struct {
 	fstest.MapFS
+
 	unreadableFiles map[string]bool
 	unreadableDirs  map[string]bool
 }

@@ -71,7 +71,7 @@ func (s *Server) revalidate(writer http.ResponseWriter, request *http.Request) b
 // ifNoneMatch reports whether an If-None-Match header names the given strong validator. It reads a comma-separated list,
 // accepts the weak form of the same tag, and accepts the wildcard.
 func ifNoneMatch(header, etag string) bool {
-	for _, candidate := range strings.Split(header, ",") {
+	for candidate := range strings.SplitSeq(header, ",") {
 		candidate = strings.TrimPrefix(strings.TrimSpace(candidate), "W/")
 		if candidate == "*" || candidate == etag {
 			return true

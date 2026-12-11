@@ -118,8 +118,8 @@ func resultList(body string) string {
 		return ""
 	}
 	rest := body[start:]
-	if end := strings.Index(rest, "</ul>"); end >= 0 {
-		return rest[:end]
+	if before, _, ok := strings.Cut(rest, "</ul>"); ok {
+		return before
 	}
 	return rest
 }

@@ -190,7 +190,7 @@ var pageCopy = map[string]map[string]string{
 		"sectionRelocationCosts":         "Biaya relokasi",
 		"labelRelocationSunkCost":        "Biaya sunk relokasi sekali",
 		"labelLiquidityReserve":          "Cadangan likuiditas (dana cadangan — disimpan, tidak dibelanjakan)",
-		"rankBasisNote":                  "Kunci peringkat: tabungan kebutuhan pokok (perumahan + makanan + transportasi + utilitas + kesehatan + sekolah). Gaya hidup dikecualikan — variabel preferensi pribadi.",
+		"rankBasisNote":                  "Kunci peringkat: tabungan kebutuhan pokok (perumahan + makanan + transportasi + utilitas + kesehatan + sekolah). Gaya hidup dikecualikan — variable preferensi pribadi.",
 		"nonSalaryRankNote":              "Kompensasi non-gaji (RSU / ekuitas / bonus) hanya informasi — tidak digunakan dalam peringkat.",
 		"noQualifierMessage":             "Tidak ada jabatan yang mencapai target tabungan ini di kota manapun.",
 		"minRoleEmptyStateMessage":       "Masukkan target tabungan bulanan untuk melihat jabatan mana yang mencapainya di setiap kota.",

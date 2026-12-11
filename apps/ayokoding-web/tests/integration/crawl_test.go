@@ -118,7 +118,6 @@ func TestSitemapEntriesAnswerDirectly(t *testing.T) {
 	}
 
 	report, err := parity.CrawlSitemap(raw, fetch, 8)
-
 	if err != nil {
 		t.Fatalf("CrawlSitemap: %v", err)
 	}

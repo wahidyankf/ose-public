@@ -1,6 +1,7 @@
 package glue
 
 import (
+	"maps"
 	"path"
 	"strconv"
 	"strings"
@@ -45,9 +46,7 @@ var unitRealRepoFiles = map[string]string{
 // and launches with the environment it names.
 func (w *World) launchEnv() map[string]string {
 	env := make(map[string]string, len(w.env)+1)
-	for key, value := range w.env {
-		env[key] = value
-	}
+	maps.Copy(env, w.env)
 	if w.realCorpus || hasFixtureChoice(w.args, env) {
 		return env
 	}

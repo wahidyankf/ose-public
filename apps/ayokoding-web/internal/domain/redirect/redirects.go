@@ -81,8 +81,8 @@ type redirectRule struct {
 // hop; exact patterns match only the bare path.
 func matchRule(source, destination, path string) (string, bool) {
 	const wildcard = "/:path*"
-	if strings.HasSuffix(source, wildcard) {
-		root := strings.TrimSuffix(source, wildcard)
+	if before, ok := strings.CutSuffix(source, wildcard); ok {
+		root := before
 		destRoot := strings.TrimSuffix(destination, wildcard)
 		if path == root {
 			return destRoot, true

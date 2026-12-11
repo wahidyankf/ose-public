@@ -2,6 +2,7 @@ package glue
 
 import (
 	"encoding/json"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -67,10 +68,8 @@ func (d *progressDouble) load() progressRecord {
 	if record.Version != 1 {
 		return emptyProgressRecord()
 	}
-	for _, page := range record.Completed {
-		if page == "" {
-			return emptyProgressRecord()
-		}
+	if slices.Contains(record.Completed, "") {
+		return emptyProgressRecord()
 	}
 	return record
 }
@@ -88,10 +87,8 @@ func (d *progressDouble) save(record progressRecord) {
 // mark idempotently completes one page.
 func (d *progressDouble) mark(page string) progressRecord {
 	record := d.load()
-	for _, done := range record.Completed {
-		if done == page {
-			return record
-		}
+	if slices.Contains(record.Completed, page) {
+		return record
 	}
 	record.Completed = append(record.Completed, page)
 	d.save(record)

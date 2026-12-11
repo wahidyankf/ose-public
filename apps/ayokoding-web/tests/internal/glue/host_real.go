@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"net"
 	"net/http"
 	"os"
@@ -143,9 +144,7 @@ func (w *World) callRemote(base, method, target string, headers http.Header) err
 	if err != nil {
 		return fmt.Errorf("bdd: build request: %w", err)
 	}
-	for name, values := range headers {
-		request.Header[name] = values
-	}
+	maps.Copy(request.Header, headers)
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
 		return fmt.Errorf("bdd: do request: %w", err)
@@ -180,8 +179,7 @@ func realLaunchExpectExit(args []string, env map[string]string) (int, string, er
 		if ctx.Err() != nil {
 			return 124, stderr.String(), nil
 		}
-		var exit *exec.ExitError
-		if errors.As(err, &exit) {
+		if exit, ok := errors.AsType[*exec.ExitError](err); ok {
 			return exit.ExitCode(), stderr.String(), nil
 		}
 		return 0, stderr.String(), fmt.Errorf("bdd: run binary: %w", err)

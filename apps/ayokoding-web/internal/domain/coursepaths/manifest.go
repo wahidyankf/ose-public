@@ -81,7 +81,7 @@ func isKebabSegment(s string) bool {
 		return false
 	}
 	previousHyphen := false
-	for i := 0; i < len(s); i++ {
+	for i := range len(s) {
 		c := s[i]
 		switch {
 		case c >= 'a' && c <= 'z', c >= '0' && c <= '9':

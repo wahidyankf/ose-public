@@ -78,12 +78,12 @@ func (w *World) StepEachResultShowsTitleSectionPathMatchingExcerpt() error {
 		return fail("result misses its excerpt paragraph")
 	}
 	rest := w.body[start+len(open):]
-	end := strings.Index(rest, "</p>")
-	if end < 0 {
+	before, _, ok := strings.Cut(rest, "</p>")
+	if !ok {
 		return fail("result excerpt paragraph is not closed")
 	}
-	if !strings.Contains(strings.ToLower(rest[:end]), "hello") {
-		return fail("result excerpt %q does not contain the query term hello", rest[:end])
+	if !strings.Contains(strings.ToLower(before), "hello") {
+		return fail("result excerpt %q does not contain the query term hello", before)
 	}
 	return nil
 }
@@ -169,7 +169,7 @@ func (w *World) StepSearchDialogCloses() error {
 // locale. The fragment takes its locale from the current page URL, so the header names that page.
 func (w *World) StepReaderSearchesForInteractiveTool(query, locale string) error {
 	headers := http.Header{}
-	headers.Set("HX-Current-URL", "/"+locale+"/")
+	headers.Set("Hx-Current-Url", "/"+locale+"/")
 	return w.callWith(http.MethodGet, "/htmx/search?q="+url.QueryEscape(query), headers)
 }
 

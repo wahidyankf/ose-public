@@ -162,7 +162,7 @@ func hasPrefixToken(tokens []string, term string) bool {
 // tokenize lowercases words for prefix comparison.
 func tokenize(text string) []string {
 	var tokens []string
-	for _, token := range strings.Fields(strings.ToLower(text)) {
+	for token := range strings.FieldsSeq(strings.ToLower(text)) {
 		trimmed := strings.Trim(token, ".,;:!?()[]{}\"'")
 		if trimmed != "" {
 			tokens = append(tokens, trimmed)

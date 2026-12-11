@@ -39,7 +39,7 @@ func exposedHeadingLevels(body string) []string {
 }
 
 // requireSequence fails unless got equals want, naming the page in the failure.
-func requireSequence(t *testing.T, page string, what string, got, want []string) {
+func requireSequence(t *testing.T, page, what string, got, want []string) {
 	t.Helper()
 	if strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Fatalf("%s %s = %v, want %v (the old page's structure)", page, what, got, want)

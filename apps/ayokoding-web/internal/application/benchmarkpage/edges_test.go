@@ -2,6 +2,7 @@ package benchmarkpage_test
 
 import (
 	"encoding/json"
+	"maps"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
@@ -59,7 +60,7 @@ func TestFrontierModelsAreSortedFrontierOnly(t *testing.T) {
 
 func lowerName(name string) string {
 	lowered := make([]byte, len(name))
-	for index := 0; index < len(name); index++ {
+	for index := range len(name) {
 		char := name[index]
 		if char >= 'A' && char <= 'Z' {
 			char += 'a' - 'A'
@@ -135,9 +136,7 @@ func TestDatasetValidationRejectsEachDefect(t *testing.T) {
 			t.Fatalf("Marshal: %v", err)
 		}
 		out := make(map[string]json.RawMessage, len(file))
-		for key, value := range file {
-			out[key] = value
-		}
+		maps.Copy(out, file)
 		out["dataset"] = inner
 		encoded, err := json.Marshal(out)
 		if err != nil {
@@ -156,9 +155,7 @@ func TestDatasetValidationRejectsEachDefect(t *testing.T) {
 			t.Fatalf("Marshal: %v", err)
 		}
 		out := make(map[string]json.RawMessage, len(file))
-		for key, value := range file {
-			out[key] = value
-		}
+		maps.Copy(out, file)
 		out["benchmarks"] = inner
 		encoded, err := json.Marshal(out)
 		if err != nil {

@@ -9,6 +9,7 @@ package benchmark
 // first scored figure for a benchmark wins exactly as in the old runtime.
 
 import (
+	"slices"
 	"sort"
 	"strings"
 )
@@ -359,13 +360,7 @@ func FilterModels(models []Model, state UrlState, full *Dataset) []Model {
 	for index := range models {
 		model := &models[index]
 		if state.Harness != "" {
-			matched := false
-			for _, harness := range model.Harnesses {
-				if harness == state.Harness {
-					matched = true
-					break
-				}
-			}
+			matched := slices.Contains(model.Harnesses, state.Harness)
 			if !matched {
 				continue
 			}
@@ -399,11 +394,8 @@ func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResu
 		if entry.Model.ID == target.ID || entry.Tier == "insufficient" || entry.Tier == "no-consensus" {
 			continue
 		}
-		for _, id := range entry.Model.Harnesses {
-			if id == harness {
-				rated = append(rated, entry)
-				break
-			}
+		if slices.Contains(entry.Model.Harnesses, harness) {
+			rated = append(rated, entry)
 		}
 	}
 	var matches []ScoredModel

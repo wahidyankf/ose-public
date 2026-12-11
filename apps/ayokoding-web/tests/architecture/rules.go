@@ -3,6 +3,7 @@
 package architecture
 
 import (
+	"slices"
 	"strings"
 )
 
@@ -140,10 +141,8 @@ func internalBreach(layer Layer, rel, target string) string {
 		LayerWiring:      {LayerDomain, LayerApplication, LayerInbound, LayerOutbound, LayerWiring},
 		LayerMain:        {LayerInbound, LayerWiring},
 	}[layer]
-	for _, ok := range allowed {
-		if ok == targetLayer {
-			return ""
-		}
+	if slices.Contains(allowed, targetLayer) {
+		return ""
 	}
 	if target == rel {
 		return ""

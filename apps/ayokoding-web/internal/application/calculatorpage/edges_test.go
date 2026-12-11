@@ -2,6 +2,7 @@ package calculatorpage_test
 
 import (
 	"encoding/json"
+	"maps"
 	"math"
 	"testing"
 
@@ -371,9 +372,7 @@ func TestCalculatorDatasetValidationRejectsEachDefect(t *testing.T) {
 	}
 	cloneCol := func() map[string]json.RawMessage {
 		out := make(map[string]json.RawMessage, len(col))
-		for key, value := range col {
-			out[key] = value
-		}
+		maps.Copy(out, col)
 		return out
 	}
 	mutateCities := func(mutate func(cities []map[string]json.RawMessage)) []byte {

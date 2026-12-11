@@ -4,6 +4,7 @@ import (
 	"html"
 	"net/http"
 	"path"
+	"slices"
 	"strings"
 	"testing/fstest"
 )
@@ -33,16 +34,16 @@ func tagAttr(body, marker, attr string) (string, bool) {
 	}
 	tag := body[tagStart : start+tagEnd]
 	needle := attr + `="`
-	at := strings.Index(tag, needle)
-	if at < 0 {
+	_, after, ok := strings.Cut(tag, needle)
+	if !ok {
 		return "", false
 	}
-	rest := tag[at+len(needle):]
-	end := strings.Index(rest, `"`)
-	if end < 0 {
+	rest := after
+	before0, _, ok0 := strings.Cut(rest, `"`)
+	if !ok0 {
 		return "", false
 	}
-	return html.UnescapeString(rest[:end]), true
+	return html.UnescapeString(before0), true
 }
 
 // firstValueAfter returns the value of attr on the first tag that follows marker in the body.
@@ -53,26 +54,21 @@ func firstValueAfter(body, marker, attr string) (string, bool) {
 	}
 	rest := body[start:]
 	needle := attr + `="`
-	at := strings.Index(rest, needle)
-	if at < 0 {
+	_, after, ok := strings.Cut(rest, needle)
+	if !ok {
 		return "", false
 	}
-	tail := rest[at+len(needle):]
-	end := strings.Index(tail, `"`)
-	if end < 0 {
+	tail := after
+	before0, _, ok0 := strings.Cut(tail, `"`)
+	if !ok0 {
 		return "", false
 	}
-	return html.UnescapeString(tail[:end]), true
+	return html.UnescapeString(before0), true
 }
 
 // containsString reports whether the list holds the value.
 func containsString(list []string, value string) bool {
-	for _, item := range list {
-		if item == value {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(list, value)
 }
 
 // fetchLearnHome loads the Learn home, which holds the Continue card.
@@ -208,13 +204,7 @@ func nextUnfinishedHref(record progressRecord, course string, keys, hrefs []stri
 		return landing
 	}
 	for index, key := range keys {
-		done := false
-		for _, stored := range record.Completed {
-			if stored == course+"/"+key {
-				done = true
-				break
-			}
-		}
+		done := slices.Contains(record.Completed, course+"/"+key)
 		if !done {
 			return hrefs[index]
 		}
@@ -397,7 +387,7 @@ func (w *World) StepContinueCardSaysCoreFinished() error {
 		return fail("the Learn home lists no core courses for %s", continuePath)
 	}
 	record := w.progress.load()
-	for _, course := range strings.Fields(core) {
+	for course := range strings.FieldsSeq(core) {
 		keys, err := w.fetchKeys("/en/learn/courses/"+course, "data-course-progress")
 		if err != nil {
 			return err
@@ -539,13 +529,7 @@ func (w *World) StepCourseStartLinksFirstPage() error {
 // nextUnfinishedKey is the first listed page key the reader has not completed, or "" when every listed page is done.
 func nextUnfinishedKey(record progressRecord, course string, keys []string) string {
 	for _, key := range keys {
-		done := false
-		for _, stored := range record.Completed {
-			if stored == course+"/"+key {
-				done = true
-				break
-			}
-		}
+		done := slices.Contains(record.Completed, course+"/"+key)
 		if !done {
 			return key
 		}

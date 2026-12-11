@@ -1,5 +1,7 @@
 package glue
 
+import "slices"
+
 func (w *World) StepReaderHasSavedProgress() error {
 	w.progress = newProgressDouble()
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
@@ -14,10 +16,8 @@ func (w *World) StepReaderMarksLearningPageCompleteReloads() error {
 
 func (w *World) StepPageRemainsMarkedComplete() error {
 	record := w.progress.load()
-	for _, done := range record.Completed {
-		if done == "go-basics/hello-world" {
-			return nil
-		}
+	if slices.Contains(record.Completed, "go-basics/hello-world") {
+		return nil
 	}
 	return fail("completed pages = %q, want the marked page", record.Completed)
 }
@@ -91,10 +91,8 @@ func (w *World) StepReaderActivatesCompletionControlAgain() error {
 }
 
 func (w *World) StepPageBecomesIncomplete() error {
-	for _, done := range w.progress.load().Completed {
-		if done == w.progressPage {
-			return fail("page is still marked complete")
-		}
+	if slices.Contains(w.progress.load().Completed, w.progressPage) {
+		return fail("page is still marked complete")
 	}
 	return nil
 }
@@ -117,10 +115,8 @@ func (w *World) StepReaderMarksLearningPageComplete() error {
 }
 
 func (w *World) StepCompletionRemainsAvailableCurrentVisit() error {
-	for _, done := range w.progress.visitCompleted() {
-		if done == "go-basics/hello-world" {
-			return nil
-		}
+	if slices.Contains(w.progress.visitCompleted(), "go-basics/hello-world") {
+		return nil
 	}
 	return fail("visit progress is missing")
 }
@@ -156,10 +152,8 @@ func (w *World) StepInvalidRecordDoesPreventReadingCompletion() error {
 	if err := w.mustStatus(200); err != nil {
 		return err
 	}
-	for _, done := range w.progress.load().Completed {
-		if done == "go-basics/setup" {
-			return nil
-		}
+	if slices.Contains(w.progress.load().Completed, "go-basics/setup") {
+		return nil
 	}
 	return fail("completion blocked by the invalid record")
 }
@@ -257,10 +251,8 @@ func (w *World) StepReaderMarksLearningPageCompleteOneTab() error {
 
 func (w *World) StepOtherTabUpdatesProgressWithoutReloading() error {
 	otherTab := w.progress.load()
-	for _, done := range otherTab.Completed {
-		if done == w.progressPage {
-			return nil
-		}
+	if slices.Contains(otherTab.Completed, w.progressPage) {
+		return nil
 	}
 	return fail("other tab misses the completion")
 }
@@ -282,10 +274,8 @@ func (w *World) StepReaderOpensRewritePort3102() error {
 }
 
 func (w *World) StepRewriteDoesClaimHaveImportedOtherOriginSProgress() error {
-	for _, done := range w.progress.load().Completed {
-		if done == "legacy/page" {
-			return fail("rewrite claims the other origin's progress")
-		}
+	if slices.Contains(w.progress.load().Completed, "legacy/page") {
+		return fail("rewrite claims the other origin's progress")
 	}
 	return w.mustStatus(200)
 }
@@ -320,10 +310,8 @@ func (w *World) StepReaderOpensCourseLandingPage() error {
 }
 
 func (w *World) StepContentsLinkCompletedPageCarriesMark() error {
-	for _, key := range w.progress.load().Completed {
-		if key == "go-basics/setup" {
-			return nil
-		}
+	if slices.Contains(w.progress.load().Completed, "go-basics/setup") {
+		return nil
 	}
 	return fail("the completed contents page is not in the stored record")
 }

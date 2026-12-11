@@ -5,7 +5,7 @@ package calculator
 // stores its own rate.
 
 import (
-	"fmt"
+	"errors"
 	"math"
 	"strconv"
 	"strings"
@@ -17,7 +17,7 @@ import (
 func FxToUSD(fx FxTable, currency string) (float64, error) {
 	rate, ok := fx.RatesUSDPerUnit[currency]
 	if !ok {
-		return 0, fmt.Errorf("calculator: unknown currency")
+		return 0, errors.New("calculator: unknown currency")
 	}
 	return rate, nil
 }
@@ -57,7 +57,7 @@ func FmtNum(n float64) string {
 // groupDigits inserts a thousands separator between every group of three digits of a non-negative integer string.
 func groupDigits(digits string) string {
 	var out []byte
-	for index := 0; index < len(digits); index++ {
+	for index := range len(digits) {
 		if index > 0 && (len(digits)-index)%3 == 0 {
 			out = append(out, ',')
 		}

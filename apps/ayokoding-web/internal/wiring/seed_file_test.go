@@ -2,6 +2,7 @@ package wiring_test
 
 import (
 	"io/fs"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -198,13 +199,7 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	}
 	diagnostics := deps.Paths.Diagnostics()
 	for _, want := range []string{"bare-course/_index.md", "broken-course/_index.md"} {
-		found := false
-		for _, diagnostic := range diagnostics {
-			if diagnostic == want {
-				found = true
-				break
-			}
-		}
+		found := slices.Contains(diagnostics, want)
 		if !found {
 			t.Fatalf("diagnostics %q must record malformed %q", diagnostics, want)
 		}
@@ -238,13 +233,7 @@ func TestSeedFileDepsRecordsMalformedCourseDiagnostics(t *testing.T) {
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
 	diagnostics := deps.Paths.Diagnostics()
 	for _, want := range []string{"bare-course/_index.md", "broken-course/_index.md"} {
-		found := false
-		for _, diagnostic := range diagnostics {
-			if diagnostic == want {
-				found = true
-				break
-			}
-		}
+		found := slices.Contains(diagnostics, want)
 		if !found {
 			t.Fatalf("diagnostics %q must record malformed %q", diagnostics, want)
 		}

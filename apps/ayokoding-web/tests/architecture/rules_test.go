@@ -78,28 +78,54 @@ func TestViolationsAllowTheDependencyRule(t *testing.T) {
 		rel     string
 		imports []string
 	}{
-		{"domain uses pure std and another domain package", "internal/domain/search",
-			[]string{"strings", "sort", "time", "net/url", "encoding/json", module + "/internal/domain/content"}},
-		{"application uses domain", "internal/application/calculatorpage",
-			[]string{"fmt", module + "/internal/domain/calculator"}},
-		{"application reads through the file-system port", "internal/application/parity",
-			[]string{"io/fs", module + "/internal/domain/redirect"}},
-		{"application uses another application package", "internal/application/parity",
-			[]string{module + "/internal/application/calculatorpage"}},
-		{"in-adapter uses application, domain and a library", "internal/adapters/in/web",
-			[]string{"net/http", "html/template", module + "/internal/application/calculatorpage",
-				module + "/internal/domain/content"}},
-		{"out-adapter uses domain, application and libraries", "internal/adapters/out/markdown",
-			[]string{"os", "github.com/yuin/goldmark", module + "/internal/domain/content",
-				module + "/internal/application/parity"}},
-		{"wiring assembles adapters", "internal/wiring",
-			[]string{"os", module + "/internal/adapters/in/web", module + "/internal/adapters/out/contentfs",
-				module + "/internal/domain/content", module + "/internal/application/parity"}},
-		{"main uses wiring and an in-adapter", "cmd/ayokoding-web",
-			[]string{"os", "net/http", module + "/internal/wiring", module + "/internal/adapters/in/web"}},
-		{"test support may import anything", "tests/internal/glue",
-			[]string{"os/exec", "github.com/cucumber/godog", module + "/internal/wiring",
-				module + "/internal/adapters/out/contentfs"}},
+		{
+			"domain uses pure std and another domain package", "internal/domain/search",
+			[]string{"strings", "sort", "time", "net/url", "encoding/json", module + "/internal/domain/content"},
+		},
+		{
+			"application uses domain", "internal/application/calculatorpage",
+			[]string{"fmt", module + "/internal/domain/calculator"},
+		},
+		{
+			"application reads through the file-system port", "internal/application/parity",
+			[]string{"io/fs", module + "/internal/domain/redirect"},
+		},
+		{
+			"application uses another application package", "internal/application/parity",
+			[]string{module + "/internal/application/calculatorpage"},
+		},
+		{
+			"in-adapter uses application, domain and a library", "internal/adapters/in/web",
+			[]string{
+				"net/http", "html/template", module + "/internal/application/calculatorpage",
+				module + "/internal/domain/content",
+			},
+		},
+		{
+			"out-adapter uses domain, application and libraries", "internal/adapters/out/markdown",
+			[]string{
+				"os", "github.com/yuin/goldmark", module + "/internal/domain/content",
+				module + "/internal/application/parity",
+			},
+		},
+		{
+			"wiring assembles adapters", "internal/wiring",
+			[]string{
+				"os", module + "/internal/adapters/in/web", module + "/internal/adapters/out/contentfs",
+				module + "/internal/domain/content", module + "/internal/application/parity",
+			},
+		},
+		{
+			"main uses wiring and an in-adapter", "cmd/ayokoding-web",
+			[]string{"os", "net/http", module + "/internal/wiring", module + "/internal/adapters/in/web"},
+		},
+		{
+			"test support may import anything", "tests/internal/glue",
+			[]string{
+				"os/exec", "github.com/cucumber/godog", module + "/internal/wiring",
+				module + "/internal/adapters/out/contentfs",
+			},
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

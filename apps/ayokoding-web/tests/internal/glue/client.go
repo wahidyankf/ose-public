@@ -3,11 +3,14 @@ package glue
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"path"
+	"slices"
 	"strings"
 	"testing/fstest"
 
@@ -24,7 +27,7 @@ func sha256Hex(raw []byte) string {
 
 // errStepFailed marks every step-assertion failure; the text after it names
 // the mismatch.
-var errStepFailed = fmt.Errorf("step assertion failed")
+var errStepFailed = errors.New("step assertion failed")
 
 func fail(format string, args ...any) error {
 	return fmt.Errorf("%w: %s", errStepFailed, fmt.Sprintf(format, args...))
@@ -60,9 +63,7 @@ func (w *World) callWith(method, target string, headers http.Header) error {
 	}
 	recorder := httptest.NewRecorder()
 	request := httptest.NewRequest(method, target, nil)
-	for name, values := range headers {
-		request.Header[name] = values
-	}
+	maps.Copy(request.Header, headers)
 	w.handler.ServeHTTP(recorder, request)
 	w.status = recorder.Code
 	w.header = recorder.Header()
@@ -248,8 +249,8 @@ func (w *World) externalUp(port int) bool {
 
 // CloseScenario stops scenario-owned servers and stubs.
 func (w *World) CloseScenario() {
-	for index := len(w.stops) - 1; index >= 0; index-- {
-		w.stops[index]()
+	for _, v := range slices.Backward(w.stops) {
+		v()
 	}
 	w.stops = nil
 }

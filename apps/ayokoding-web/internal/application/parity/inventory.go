@@ -30,7 +30,7 @@ type Inventory struct {
 // BuildInventory assembles the inventory from the previous sitemap, the redirect
 // export, and the route patterns, all passed in as values. Every URL is a path,
 // listed once and sorted; every redirect keeps the status its permanence sets.
-func BuildInventory(sitemap []byte, export []byte, routes []string, sourceRevision string) (Inventory, error) {
+func BuildInventory(sitemap, export []byte, routes []string, sourceRevision string) (Inventory, error) {
 	locations, err := sitemapPaths(sitemap)
 	if err != nil {
 		return Inventory{}, err
@@ -141,7 +141,7 @@ func routePatterns(file string) []string {
 		return nil
 	}
 	patterns := []string{""}
-	for _, segment := range strings.Split(strings.Trim(dir, "/"), "/") {
+	for segment := range strings.SplitSeq(strings.Trim(dir, "/"), "/") {
 		switch {
 		case segment == "", strings.HasPrefix(segment, "("):
 			continue

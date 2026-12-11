@@ -55,7 +55,6 @@ func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
 	if !strings.Contains(grid, "margin-top: 0.5rem;") {
 		t.Fatalf("arc card list must take the old mt-2; rule: %s", grid)
 	}
-
 }
 
 // TestPathsHubCategoryStartsUnderTheIntro proves the hub's category sections take no extra top margin: the old hub's

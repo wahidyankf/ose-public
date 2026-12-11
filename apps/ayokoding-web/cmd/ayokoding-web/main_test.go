@@ -287,7 +287,7 @@ func (missingFS) Open(string) (fs.File, error) { return nil, fs.ErrNotExist }
 // server open until the test lets it finish. err is the drain result the
 // probe reports: nil for a clean drain, a sentinel for a failed one.
 type shutdownProbe struct {
-	calls    int32
+	calls    atomic.Int32
 	deadline time.Time
 	called   chan struct{}
 	release  chan struct{}
@@ -303,7 +303,7 @@ func newShutdownProbe() *shutdownProbe {
 var errShutdownDrain = errors.New("drain failed")
 
 func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error {
-	atomic.AddInt32(&probe.calls, 1)
+	probe.calls.Add(1)
 	if deadline, ok := ctx.Deadline(); ok {
 		probe.deadline = deadline
 	}
@@ -323,7 +323,7 @@ func TestRunShutsDownGracefully(t *testing.T) {
 	if status := run([]string{"--port", "3300", "--fixture", "parity"}, process); status != 0 {
 		t.Fatalf("status = %d, want 0 after a graceful shutdown; stderr %q", status, stderr.String())
 	}
-	if calls := atomic.LoadInt32(&probe.calls); calls != 1 {
+	if calls := probe.calls.Load(); calls != 1 {
 		t.Fatalf("shutdown calls = %d, want exactly 1 graceful shutdown", calls)
 	}
 	if want := unitTestTime.Add(shutdownTimeout); !probe.deadline.Equal(want) {

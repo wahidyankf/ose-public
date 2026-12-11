@@ -21,6 +21,7 @@ var (
 // mathInline is one $...$ span, or a one-line $$...$$ span rendered in display mode.
 type mathInline struct {
 	ast.BaseInline
+
 	Display bool
 	TeX     []byte
 }

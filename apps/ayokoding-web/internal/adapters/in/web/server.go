@@ -869,7 +869,7 @@ func (s *Server) handleBenchmarkFragment(writer http.ResponseWriter, request *ht
 	fragment := benchmarkpage.DecodeFragment(query, s.deps.Benchmark, locale)
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	s.setPolicy(writer, cacheNoStore)
-	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/ai-benchmark", fragment.Encoded, fragment.Invalid))
+	writer.Header().Set("Hx-Push-Url", pagePushURL("/"+locale+"/tools/ai-benchmark", fragment.Encoded, fragment.Invalid))
 	if err := s.pages.ExecuteTemplate(writer, "benchmark-fragment", fragment); err != nil {
 		s.serverError(writer)
 	}
@@ -916,10 +916,10 @@ func (s *Server) handleCalculatorFragment(writer http.ResponseWriter, request *h
 	query := request.URL.Query()
 	query.Del("locale")
 	// htmx names the control that sent the request, so a country change and a region change decode differently.
-	fragment := calculatorpage.DecodeFragmentFor(query, s.deps.Calculator, s.deps.Matrix, locale, request.Header.Get("HX-Trigger-Name"))
+	fragment := calculatorpage.DecodeFragmentFor(query, s.deps.Calculator, s.deps.Matrix, locale, request.Header.Get("Hx-Trigger-Name"))
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
 	s.setPolicy(writer, cacheNoStore)
-	writer.Header().Set("HX-Push-URL", pagePushURL("/"+locale+"/tools/cost-of-living-calculator", fragment.Encoded, fragment.Invalid))
+	writer.Header().Set("Hx-Push-Url", pagePushURL("/"+locale+"/tools/cost-of-living-calculator", fragment.Encoded, fragment.Invalid))
 	if err := s.pages.ExecuteTemplate(writer, "calculator-fragment", fragment); err != nil {
 		s.serverError(writer)
 	}

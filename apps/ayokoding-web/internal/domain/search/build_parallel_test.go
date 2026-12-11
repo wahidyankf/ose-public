@@ -2,6 +2,8 @@ package search_test
 
 import (
 	"fmt"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
@@ -11,9 +13,11 @@ import (
 // letterWord spells a number with letters, so each page has one word the search tokenizer keeps and no other page shares.
 func letterWord(n int) string {
 	word := ""
-	for _, digit := range fmt.Sprint(n) {
-		word += string(rune('a' + digit - '0'))
+	var wordSb14 strings.Builder
+	for _, digit := range strconv.Itoa(n) {
+		wordSb14.WriteString(string(rune('a' + digit - '0')))
 	}
+	word += wordSb14.String()
 	return "word" + word
 }
 

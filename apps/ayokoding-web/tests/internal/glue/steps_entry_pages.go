@@ -117,6 +117,7 @@ func (w *World) entrySections(locale string) ([]entrySection, error) {
 	}
 	type ordered struct {
 		entrySection
+
 		weight int
 	}
 	var found []ordered

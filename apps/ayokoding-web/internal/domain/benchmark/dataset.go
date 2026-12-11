@@ -9,6 +9,7 @@ package benchmark
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 )
 
@@ -134,6 +135,7 @@ type benchmarkFile struct {
 	} `json:"dataset"`
 	Benchmarks struct {
 		Config
+
 		HarnessDisplayNames HarnessDisplayNames `json:"harnessDisplayNames"`
 	} `json:"benchmarks"`
 	Operators    []Operator    `json:"operators"`
@@ -164,24 +166,24 @@ func LoadDataset(data []byte) (*Dataset, error) {
 // buildIndexes validates the decoded dataset without reordering it.
 func (d *Dataset) buildIndexes() error {
 	if d.LastUpdated == "" {
-		return fmt.Errorf("benchmark: dataset is missing lastUpdated")
+		return errors.New("benchmark: dataset is missing lastUpdated")
 	}
 	if len(d.Models) == 0 {
-		return fmt.Errorf("benchmark: dataset holds no models")
+		return errors.New("benchmark: dataset holds no models")
 	}
 	if len(d.Config.Specs) == 0 {
-		return fmt.Errorf("benchmark: dataset holds no benchmark specs")
+		return errors.New("benchmark: dataset holds no benchmark specs")
 	}
 	if len(d.Config.Tiers) == 0 {
-		return fmt.Errorf("benchmark: dataset holds no tiers")
+		return errors.New("benchmark: dataset holds no tiers")
 	}
 	if d.Config.MinScoredBenchmarks < 1 {
-		return fmt.Errorf("benchmark: dataset holds no minimum scored benchmark count")
+		return errors.New("benchmark: dataset holds no minimum scored benchmark count")
 	}
 	d.specByID = make(map[string]BenchSpec, len(d.Config.Specs))
 	for _, spec := range d.Config.Specs {
 		if spec.ID == "" || spec.Version == "" || spec.Weight <= 0 {
-			return fmt.Errorf("benchmark: dataset holds an incomplete benchmark spec")
+			return errors.New("benchmark: dataset holds an incomplete benchmark spec")
 		}
 		d.specByID[spec.ID] = spec
 	}
@@ -190,7 +192,7 @@ func (d *Dataset) buildIndexes() error {
 		d.harnessSet[id] = true
 	}
 	if len(d.harnessSet) == 0 {
-		return fmt.Errorf("benchmark: dataset holds no harness display names")
+		return errors.New("benchmark: dataset holds no harness display names")
 	}
 	d.tierSet = make(map[string]bool, len(d.Config.Tiers))
 	for _, tier := range d.Config.Tiers {
@@ -208,7 +210,7 @@ func (d *Dataset) buildIndexes() error {
 	for index := range d.Models {
 		model := &d.Models[index]
 		if model.ID == "" {
-			return fmt.Errorf("benchmark: dataset holds a model without an id")
+			return errors.New("benchmark: dataset holds a model without an id")
 		}
 		d.byID[model.ID] = model
 	}

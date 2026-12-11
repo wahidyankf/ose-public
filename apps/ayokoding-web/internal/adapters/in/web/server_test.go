@@ -324,7 +324,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 	}
 	localized := httptest.NewRecorder()
 	localizedRequest := httptest.NewRequest(http.MethodGet, "/htmx/benchmark?harness=command-code-pro&tier=planning", nil)
-	localizedRequest.Header.Set("HX-Current-URL", "http://localhost:3102/id/tools/ai-benchmark")
+	localizedRequest.Header.Set("Hx-Current-Url", "http://localhost:3102/id/tools/ai-benchmark")
 	handler.ServeHTTP(localized, localizedRequest)
 	if !strings.Contains(localized.Body.String(), `lang="id"`) {
 		t.Fatal("benchmark fragment must follow the HX-Current-URL locale")
@@ -447,12 +447,12 @@ func TestCalculatorWithoutCityShowsNoGuidance(t *testing.T) {
 func TestHtmxFragmentsPushCanonicalPageURL(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	benchmark := request(t, handler, http.MethodGet, "/htmx/benchmark?tier=ultra")
-	if push := benchmark.Header().Get("HX-Push-URL"); push != "/en/tools/ai-benchmark?tier=ultra" {
+	if push := benchmark.Header().Get("Hx-Push-Url"); push != "/en/tools/ai-benchmark?tier=ultra" {
 		t.Fatalf("benchmark HX-Push-URL = %q, want the shareable page URL", push)
 	}
 	calculator := request(t, handler, http.MethodGet, "/htmx/calculator?locale=en&city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore")
 	wantCalculator := "/en/tools/cost-of-living-calculator?region=asean&country=sg&city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore"
-	if push := calculator.Header().Get("HX-Push-URL"); push != wantCalculator {
+	if push := calculator.Header().Get("Hx-Push-Url"); push != wantCalculator {
 		t.Fatalf("calculator HX-Push-URL = %q, want %q", push, wantCalculator)
 	}
 	for _, pushed := range []string{"/en/tools/ai-benchmark?tier=ultra", wantCalculator} {
@@ -473,9 +473,9 @@ func TestHtmxFragmentsPushLocaleAwareURL(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	localized := httptest.NewRecorder()
 	localizedRequest := httptest.NewRequest(http.MethodGet, "/htmx/benchmark?tier=ultra", nil)
-	localizedRequest.Header.Set("HX-Current-URL", "http://localhost:3102/id/tools/ai-benchmark")
+	localizedRequest.Header.Set("Hx-Current-Url", "http://localhost:3102/id/tools/ai-benchmark")
 	handler.ServeHTTP(localized, localizedRequest)
-	if push := localized.Header().Get("HX-Push-URL"); push != "/id/tools/ai-benchmark?tier=ultra" {
+	if push := localized.Header().Get("Hx-Push-Url"); push != "/id/tools/ai-benchmark?tier=ultra" {
 		t.Fatalf("localized HX-Push-URL = %q, want the id page URL", push)
 	}
 	reload := request(t, handler, http.MethodGet, "/id/tools/ai-benchmark?tier=ultra")
@@ -487,15 +487,15 @@ func TestHtmxFragmentsPushLocaleAwareURL(t *testing.T) {
 func TestHtmxInvalidFragmentsSuppressPush(t *testing.T) {
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	benchmark := request(t, handler, http.MethodGet, "/htmx/benchmark?use-case=chat")
-	if push := benchmark.Header().Get("HX-Push-URL"); push != "false" {
+	if push := benchmark.Header().Get("Hx-Push-Url"); push != "false" {
 		t.Fatalf("invalid benchmark HX-Push-URL = %q, want push suppression", push)
 	}
 	calculator := request(t, handler, http.MethodGet, "/htmx/calculator?locale=en&city=jakarta&workers=abc")
-	if push := calculator.Header().Get("HX-Push-URL"); push != "false" {
+	if push := calculator.Header().Get("Hx-Push-Url"); push != "false" {
 		t.Fatalf("invalid calculator HX-Push-URL = %q, want push suppression", push)
 	}
 	defaults := request(t, handler, http.MethodGet, "/htmx/benchmark")
-	if push := defaults.Header().Get("HX-Push-URL"); push != "/en/tools/ai-benchmark" {
+	if push := defaults.Header().Get("Hx-Push-Url"); push != "/en/tools/ai-benchmark" {
 		t.Fatalf("default benchmark HX-Push-URL = %q, want the bare page URL", push)
 	}
 }

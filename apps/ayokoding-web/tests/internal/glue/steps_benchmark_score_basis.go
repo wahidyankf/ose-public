@@ -73,11 +73,11 @@ func sectionByTier(body, tier string) (string, bool) {
 		return "", false
 	}
 	rest := body[start:]
-	end := strings.Index(rest, "</section>")
-	if end < 0 {
+	before, _, ok := strings.Cut(rest, "</section>")
+	if !ok {
 		return "", false
 	}
-	return rest[:end], true
+	return before, true
 }
 
 // StepReaderChoosesScoreBasis is the When that picks a benchmark as the score basis.

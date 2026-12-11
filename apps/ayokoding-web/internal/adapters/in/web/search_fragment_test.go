@@ -93,7 +93,7 @@ func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
 		t.Fatal("default fragment must stay in the English locale")
 	}
 	mounted := httptest.NewRequest(http.MethodGet, "/htmx/search?q=halo", nil)
-	mounted.Header.Set("HX-Current-URL", "http://localhost:3102/id/learn/go-basics/hello-world")
+	mounted.Header.Set("Hx-Current-Url", "http://localhost:3102/id/learn/go-basics/hello-world")
 	response := httptest.NewRecorder()
 	handler.ServeHTTP(response, mounted)
 	if response.Code != http.StatusOK {
@@ -114,7 +114,7 @@ func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
 		t.Fatal("referrer page route must also select the fragment locale")
 	}
 	broken := httptest.NewRequest(http.MethodGet, "/htmx/search?q=hello", nil)
-	broken.Header.Set("HX-Current-URL", "\x7f")
+	broken.Header.Set("Hx-Current-Url", "\x7f")
 	fallback := httptest.NewRecorder()
 	handler.ServeHTTP(fallback, broken)
 	if fallback.Code != http.StatusOK || strings.Contains(fallback.Body.String(), "/id/") {
@@ -169,7 +169,7 @@ func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			req := httptest.NewRequest(http.MethodGet, "/htmx/search?q=zzznomatchzzz", nil)
-			req.Header.Set("HX-Current-URL", tc.mountedURL)
+			req.Header.Set("Hx-Current-Url", tc.mountedURL)
 			recorder := httptest.NewRecorder()
 			handler.ServeHTTP(recorder, req)
 			body := recorder.Body.String()

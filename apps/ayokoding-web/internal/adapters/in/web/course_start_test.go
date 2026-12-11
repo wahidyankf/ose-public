@@ -63,11 +63,11 @@ func startHrefOf(t *testing.T, deps web.Deps, target string) string {
 	}
 	body := recorder.Body.String()
 	const marker = `class="course-start-link" href="`
-	start := strings.Index(body, marker)
-	if start < 0 {
+	_, after, ok := strings.Cut(body, marker)
+	if !ok {
 		return ""
 	}
-	rest := body[start+len(marker):]
+	rest := after
 	return rest[:strings.Index(rest, `"`)]
 }
 

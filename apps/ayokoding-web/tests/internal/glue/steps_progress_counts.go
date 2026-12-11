@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"net/http"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 	"testing/fstest"
@@ -50,11 +51,8 @@ func listedKeys(body, marker string) ([]string, bool) {
 func completedOf(record progressRecord, course string, keys []string) int {
 	done := 0
 	for _, key := range keys {
-		for _, stored := range record.Completed {
-			if stored == course+"/"+key {
-				done++
-				break
-			}
+		if slices.Contains(record.Completed, course+"/"+key) {
+			done++
 		}
 	}
 	return done

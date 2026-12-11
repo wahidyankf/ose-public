@@ -510,7 +510,6 @@ func TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach(t *testing
 	site := newCrawlSite(okReplies(paths...))
 
 	report, err := CrawlSitemap(crawlSitemapOf(paths...), site.fetch, 2)
-
 	if err != nil {
 		t.Fatalf("CrawlSitemap: %v", err)
 	}
@@ -530,7 +529,6 @@ func TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt(t *testing.T) 
 	site.replies["/en/moved-to"] = crawlReply{status: http.StatusOK}
 
 	report, err := CrawlSitemap(crawlSitemapOf("/en", "/en/moved"), site.fetch, 2)
-
 	if err != nil {
 		t.Fatalf("CrawlSitemap: %v", err)
 	}
@@ -553,7 +551,6 @@ func TestCrawlSitemapFailsAnEntryThatAnswers404(t *testing.T) {
 	site := newCrawlSite(okReplies("/en"))
 
 	report, err := CrawlSitemap(crawlSitemapOf("/en", "/en/gone"), site.fetch, 2)
-
 	if err != nil {
 		t.Fatalf("CrawlSitemap: %v", err)
 	}

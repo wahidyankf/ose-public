@@ -4,6 +4,7 @@ package manifestfs
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
 	"path"
@@ -53,7 +54,7 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 		return nil, fmt.Errorf("coursepaths: read root: %w", err)
 	}
 	if !info.IsDir() {
-		return nil, fmt.Errorf("coursepaths: root is not a directory")
+		return nil, errors.New("coursepaths: root is not a directory")
 	}
 	var paths []coursepaths.LearningPath
 	var malformed []string

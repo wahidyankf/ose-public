@@ -50,7 +50,7 @@ func formatGrouped(value float64, fraction int, locale string) string {
 func groupDigits(n int64, separator string) string {
 	digits := strconv.FormatInt(n, 10)
 	var out []byte
-	for index := 0; index < len(digits); index++ {
+	for index := range len(digits) {
 		if index > 0 && (len(digits)-index)%3 == 0 {
 			out = append(out, separator...)
 		}

@@ -90,7 +90,7 @@ func TestRedirectOrderAndNoLoop(t *testing.T) {
 		t.Fatalf("redirect chain must terminate at content, got %d", landing.Code)
 	}
 	for _, target := range []string{"/ZZ/not-a-real-parity-page", "/en/not-a-real-parity-page"} {
-		for repeat := 0; repeat < 2; repeat++ {
+		for range 2 {
 			recorder := request(t, handler, http.MethodGet, target)
 			if recorder.Code != http.StatusNotFound {
 				t.Fatalf("GET %s status = %d, want repeatable 404", target, recorder.Code)

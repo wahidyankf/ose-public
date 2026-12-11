@@ -419,6 +419,7 @@ func TestDecodeCalculatorURLVectors(t *testing.T) {
 		}
 	}
 }
+
 func calculatorDecodeState(t *testing.T, dataset calculator.Dataset, encoded string) (calculator.CalculatorState, calculator.Validity) {
 	t.Helper()
 	return calculator.DecodeState(calculatorQuery(t, encoded), dataset)

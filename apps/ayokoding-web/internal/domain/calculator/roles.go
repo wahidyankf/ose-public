@@ -6,7 +6,7 @@ package calculator
 // non-salary comp never enters the savings math.
 
 import (
-	"fmt"
+	"errors"
 	"sort"
 )
 
@@ -151,7 +151,7 @@ func BestCityForRole(dataset Dataset, matrix RoleMatrix, role string, household 
 		}
 	}
 	if !found {
-		return City{}, 0, "", fmt.Errorf("calculator: no candidate city")
+		return City{}, 0, "", errors.New("calculator: no candidate city")
 	}
 	return best, bestSavings, bestConfidence, nil
 }
@@ -225,11 +225,11 @@ func ResolveBaselineUSD(source string, input BaselineInput, household Household,
 	case BaselineMySalary:
 		city, ok := dataset.CityByID(input.CityID)
 		if !ok {
-			return 0, fmt.Errorf("calculator: unknown salary city")
+			return 0, errors.New("calculator: unknown salary city")
 		}
 		country, ok := dataset.CountryByID(city.CountryID)
 		if !ok {
-			return 0, fmt.Errorf("calculator: unknown salary country")
+			return 0, errors.New("calculator: unknown salary country")
 		}
 		row, err := SavingsRowFor(input.GrossMonthlyUSD, &city, &country, dataset.Fx, household, schoolType, area)
 		if err != nil {
@@ -239,11 +239,11 @@ func ResolveBaselineUSD(source string, input BaselineInput, household Household,
 	case BaselineReferenceRole:
 		city, ok := dataset.CityByID(input.CityID)
 		if !ok {
-			return 0, fmt.Errorf("calculator: unknown reference city")
+			return 0, errors.New("calculator: unknown reference city")
 		}
 		country, ok := dataset.CountryByID(city.CountryID)
 		if !ok {
-			return 0, fmt.Errorf("calculator: unknown reference country")
+			return 0, errors.New("calculator: unknown reference country")
 		}
 		return CandidateEssentialSavingsUSD(dataset.Fx, matrix, &country, &city, input.Role, household, schoolType, area), nil
 	default:
@@ -329,7 +329,7 @@ func ToDisplayCurrencies(fx FxTable, savingsUSD float64, cityCurrency, displayCu
 		return 0, 0, 0, err
 	}
 	if cityRate == 0 {
-		return 0, 0, 0, fmt.Errorf("calculator: zero city rate")
+		return 0, 0, 0, errors.New("calculator: zero city rate")
 	}
 	displayValue, err := USDToDisplay(fx, savingsUSD, displayCurrency)
 	if err != nil {

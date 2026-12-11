@@ -19,7 +19,7 @@ func TestLoadFSBodiesMatchAnInlineRender(t *testing.T) {
 	const lessons = 40
 	tree := fstest.MapFS{}
 	sources := map[string]string{}
-	for index := 0; index < lessons; index++ {
+	for index := range lessons {
 		number := strconv.Itoa(index)
 		raw := "---\ntitle: Lesson " + number + "\nweight: 1\n---\n\n" +
 			"Intro " + number + ".\n\n```go\npackage main\n\nvar n = " + number + "\n```\n\n" +
@@ -33,7 +33,7 @@ func TestLoadFSBodiesMatchAnInlineRender(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
-	for index := 0; index < lessons; index++ {
+	for index := range lessons {
 		slug := fmt.Sprintf("lesson-%02d", index)
 		path := "learn/courses/go-basics/learning/" + slug
 		page, ok := pageAtPath(store.Published("en"), path)

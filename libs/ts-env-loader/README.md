@@ -27,7 +27,7 @@ loadTierEnv();
 
 ## Consumers
 
-`ayokoding-www`, `organiclever-www`, `ose-www`.
+`organiclever-www`, `ose-www`.
 
 ## BDD and Testing
 

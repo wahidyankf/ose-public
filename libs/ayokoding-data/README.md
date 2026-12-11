@@ -2,7 +2,7 @@
 
 Language-neutral shared datasets for the AyoKoding tools (AI benchmark and
 cost-of-living calculator). One JSON source of truth, read by the TypeScript
-adapters in `apps/ayokoding-www` today and by the Go port tomorrow.
+the Go site in `apps/ayokoding-web`, which embeds a copy at build time.
 
 ## Layout
 
@@ -24,11 +24,8 @@ adapters in `apps/ayokoding-www` today and by the Go port tomorrow.
 
 ## Consumers
 
-`apps/ayokoding-www/src/features/ai-benchmark/core/data/*.ts` and
-`apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/*.ts`
-are typed adapters over these files: same module paths, same named exports.
-`apps/ayokoding-www/project.json` pins the shared files as cache inputs so a
-data edit invalidates the app's proof.
+`apps/ayokoding-web` embeds the three dataset files at build time: its `build:assets` target copies them from
+`data/` into the binary. ADA-015 checks that the copy list names exactly the published files.
 
 ## Refresh policy
 
@@ -42,4 +39,4 @@ green: a value mismatch returns to extraction, never to an edited expectation.
 `test:behaviour:coverage` runs the shared check `./rhino behaviour coverage validate` over the
 `specs/libs/ayokoding-data/behaviours/` corpus. Unit bindings live in `tests/unit` and are enforced by
 `test:unit` (99% line coverage of `src`). Integration bindings live in `tests/integration` and run through
-`test:integration`. ADA-015 is bound only in `apps/ayokoding-www`, so this library's integration run excludes it.
+`test:integration`. ADA-015 is bound in both: it checks the site's build copy list, not the site's runtime.

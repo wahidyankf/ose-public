@@ -45,7 +45,7 @@ was re-sourced during the JSON migration.
   pinned operator order, minimum coverage of 2, anchored tiers (ultra →
   `claude-opus-5`, planning → `gpt-5.6-sol`, execution → `claude-sonnet-5`),
   blend ratio 3:1 input:output tokens.
-- **Re-sourcing:** `apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md`.
+- **Re-sourcing:** `apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md`.
 
 ## Cost of living — `data/cost-of-living.json`
 
@@ -62,7 +62,7 @@ was re-sourced during the JSON migration.
 - **Confidence tiers.** `high` = primary source, `moderate` = secondary or
   corroborated, `proxy` = derived.
 - **Scope.** Tech-hub cities worldwide excluding Israel.
-- **Re-sourcing:** `apps/ayokoding-www/docs/cost-of-living-calculator/data-sourcing-prompt.md`.
+- **Re-sourcing:** `apps/ayokoding-web/docs/cost-of-living-calculator/data-sourcing-prompt.md`.
 
 ## FX — `data/fx.json`
 
@@ -92,8 +92,6 @@ was re-sourced during the JSON migration.
 
 ## Consumers
 
-- TypeScript adapters (same module paths and named exports as before):
-  `apps/ayokoding-www/src/features/ai-benchmark/core/data/{models,benchmarks,operators}.ts`
-  and
-  `apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/{cities,roles,fx}.ts`.
-- Go readers (new app): `apps/ayokoding-web` decodes the same JSON directly.
+- Retired TypeScript adapters: the earlier TypeScript site imported these datasets through typed modules. Those
+  modules are removed; the JSON files are the only source.
+- Go readers: `apps/ayokoding-web` embeds the same JSON at build time and decodes it directly.

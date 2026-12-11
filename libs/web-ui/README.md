@@ -6,14 +6,14 @@ Shared React component library for the open-sharia-enterprise monorepo. Built on
 
 ### Base components
 
-| Component | Source                        | Pattern                                                  |
-| --------- | ----------------------------- | -------------------------------------------------------- |
-| Button    | ayokoding-www (reconciled)    | CVA variants, 6 + 2 OL variants, 8 + 1 OL sizes, asChild |
-| Alert     | ayokoding-www                 | CVA variants, 3 + 3 OL semantic variants, role="alert"   |
-| Dialog    | ayokoding-www                 | Radix Dialog, portal, overlay, close button              |
-| Input     | ayokoding-www                 | focus-visible, aria-invalid, 44 px OL touch target       |
-| Card      | organiclever-www (modernized) | Subcomponents with data-slot                             |
-| Label     | organiclever-www (modernized) | Radix Label                                              |
+| Component | Source                               | Pattern                                                  |
+| --------- | ------------------------------------ | -------------------------------------------------------- |
+| Button    | earlier TypeScript site (reconciled) | CVA variants, 6 + 2 OL variants, 8 + 1 OL sizes, asChild |
+| Alert     | earlier TypeScript site              | CVA variants, 3 + 3 OL semantic variants, role="alert"   |
+| Dialog    | earlier TypeScript site              | Radix Dialog, portal, overlay, close button              |
+| Input     | earlier TypeScript site              | focus-visible, aria-invalid, 44 px OL touch target       |
+| Card      | organiclever-www (modernized)        | Subcomponents with data-slot                             |
+| Label     | organiclever-www (modernized)        | Radix Label                                              |
 
 ### OrganicLever components
 

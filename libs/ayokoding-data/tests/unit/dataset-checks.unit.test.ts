@@ -9,6 +9,7 @@ import {
   checkCalculatorVectors,
   checkCityResolution,
   checkEffectiveRates,
+  checkEmbedCopies,
   checkInventory,
   checkProvenanceDates,
   checkRateHome,
@@ -264,5 +265,24 @@ describe("test vectors", () => {
       "unknown calculator state key unknownKey",
     ]);
     expect(checkUrlStateKeys({ benchmark: {} })).toEqual(["url-state must keep calculator"]);
+  });
+});
+
+// A build command that copies the named library data files, as the site's build:assets target does.
+const buildCommand = (names: string[]) =>
+  "mkdir -p internal/data && cp " +
+  names.map((name) => "../../libs/ayokoding-data/data/" + name).join(" ") +
+  " internal/data/ && node build.js";
+
+describe("site embedding", () => {
+  // @scenario specs/libs/ayokoding-data/behaviours/validation/dataset-validation.feature: The site embeds exactly the dataset files the library publishes
+  it("embeds every published dataset file and no other", () => {
+    const files = ["ai-benchmark.json", "cost-of-living.json", "fx.json"];
+    expect(checkEmbedCopies(buildCommand(files), files)).toEqual([]);
+
+    expect(checkEmbedCopies(buildCommand(files.slice(0, 2)), files)).toEqual(["the site does not embed fx.json"]);
+    expect(checkEmbedCopies(buildCommand([...files, "extra.json"]), files)).toEqual([
+      "the site embeds extra.json, which the library does not publish",
+    ]);
   });
 });

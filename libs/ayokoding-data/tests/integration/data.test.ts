@@ -350,14 +350,8 @@ describe("closed inventory", () => {
       "libs/ayokoding-data/data/cost-of-living.json",
       "libs/ayokoding-data/data/fx.json",
       "libs/ayokoding-data/provenance.md",
-      "apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md",
-      "apps/ayokoding-www/docs/cost-of-living-calculator/data-sourcing-prompt.md",
-      "apps/ayokoding-www/src/features/ai-benchmark/core/data/models.ts",
-      "apps/ayokoding-www/src/features/ai-benchmark/core/data/benchmarks.ts",
-      "apps/ayokoding-www/src/features/ai-benchmark/core/data/operators.ts",
-      "apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/cities.ts",
-      "apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/roles.ts",
-      "apps/ayokoding-www/src/features/cost-of-living-calculator/core/data/fx.ts",
+      "apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md",
+      "apps/ayokoding-web/docs/cost-of-living-calculator/data-sourcing-prompt.md",
       "apps/ayokoding-web",
     ];
     const provenance = readFileSync(provenancePath, "utf8");

@@ -1,7 +1,7 @@
 // Package bdd runs the web-contract corpus through the unit and e2e
 // drivers. The integration driver owns tests/bdd-integration, which runs the
 // corpus except browser-progress (bound by name in the Playwright home).
-package bdd
+package bdd_test
 
 import (
 	"context"

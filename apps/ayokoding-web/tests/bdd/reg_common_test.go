@@ -1,4 +1,4 @@
-package bdd
+package bdd_test
 
 import (
 	"github.com/cucumber/godog"

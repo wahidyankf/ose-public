@@ -2,7 +2,7 @@
 // integration driver against a real binary. browser-progress is not in this
 // driver's corpus: reg_progress_test.go runs its @real-corpus scenarios, and the
 // Playwright home binds it by name.
-package bddintegration
+package bddintegration_test
 
 import (
 	"context"

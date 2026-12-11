@@ -1,4 +1,4 @@
-package bddintegration
+package bddintegration_test
 
 import (
 	"bytes"

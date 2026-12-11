@@ -297,11 +297,12 @@ func (missingFS) Open(string) (fs.File, error) { return nil, fs.ErrNotExist }
 // server open until the test lets it finish. err is the drain result the
 // probe reports: nil for a clean drain, a sentinel for a failed one.
 type shutdownProbe struct {
-	calls    atomic.Int32
-	deadline time.Time
-	called   chan struct{}
-	release  chan struct{}
-	err      error
+	calls         atomic.Int32
+	deadline      time.Time
+	headerTimeout time.Duration
+	called        chan struct{}
+	release       chan struct{}
+	err           error
 }
 
 func newShutdownProbe() *shutdownProbe {
@@ -314,6 +315,7 @@ var errShutdownDrain = errors.New("drain failed")
 
 func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
 	probe.calls.Add(1)
+	probe.headerTimeout = server.ReadHeaderTimeout
 	if deadline, ok := ctx.Deadline(); ok {
 		probe.deadline = deadline
 	}
@@ -341,6 +343,24 @@ func TestRunShutsDownGracefully(t *testing.T) {
 	}
 	if want := unitTestTime().Add(shutdownTimeout); !probe.deadline.Equal(want) {
 		t.Fatalf("shutdown deadline = %v, want exactly %v", probe.deadline, want)
+	}
+}
+
+// TestRunBoundsTheRequestHeaderRead pins the slow-sender guard: the server run
+// starts must bound how long a client may take to send its request headers.
+func TestRunBoundsTheRequestHeaderRead(t *testing.T) {
+	t.Parallel()
+	var stderr bytes.Buffer
+	listener := newBlockingListener()
+	process := testHost(&stderr, func(string) (net.Listener, error) { return listener, nil }, immediateNotify)
+	probe := newShutdownProbe()
+	close(probe.release)
+	process.shutdown = probe.shutdown
+	if status := run([]string{"--port", "3302", "--fixture", "parity"}, process); status != 0 {
+		t.Fatalf("status = %d, want 0 after a graceful shutdown; stderr %q", status, stderr.String())
+	}
+	if probe.headerTimeout != readHeaderTimeout {
+		t.Fatalf("ReadHeaderTimeout = %v, want %v", probe.headerTimeout, readHeaderTimeout)
 	}
 }
 

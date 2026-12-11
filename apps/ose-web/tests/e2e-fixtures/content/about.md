@@ -14,6 +14,14 @@ Build open enterprise software the halal way.
 
 Open source first, compliance by construction.
 
+## Backend Languages: F# → Java → Rust → F#
+
+Typed services.
+
+## What's Next
+
+More soon.
+
 ## Diagram
 
 ```mermaid

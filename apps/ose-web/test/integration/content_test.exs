@@ -49,7 +49,14 @@ defmodule OseWeb.ContentIntegrationTest do
 
     assert page.title == "About OSE Platform"
     assert page.html =~ "About OSE Platform"
-    assert page.headings == ["About OSE Platform", "Mission", "Principles"]
+
+    assert page.headings == [
+             "About OSE Platform",
+             "Mission",
+             "Principles",
+             "Backend Languages: F# → Java → Rust → F#",
+             "What's Next"
+           ]
   end
 
   # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Updates are listed newest first
@@ -161,5 +168,21 @@ defmodule OseWeb.ContentIntegrationTest do
 
     assert html =~ ~s(id="mission")
     assert html =~ ~s(id="principles")
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: A heading whose text ends in a hash keeps the hash
+  test "about page keeps the hash of a heading that ends in one" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~
+             ~s(<h2 id="backend-languages-f--java--rust--f">Backend Languages: F# → Java → Rust → F#</h2>)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Apostrophes in page text stay ASCII as on the reference site
+  test "about page renders apostrophes as ASCII" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~ "What&#39;s Next"
+    refute html =~ "’"
   end
 end

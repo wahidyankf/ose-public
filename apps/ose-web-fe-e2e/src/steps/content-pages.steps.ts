@@ -4,6 +4,8 @@ import { createBdd } from "playwright-bdd";
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The About page renders at /about with its title and content
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Opening an unknown update URL returns 404
+// @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: A heading whose text ends in a hash keeps the hash
+// @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Apostrophes in page text stay ASCII as on the reference site
 
 const { When, Then } = createBdd();
 
@@ -40,4 +42,8 @@ When("a visitor opens the update page for the slug {string}", async ({ page }, s
 Then("the response status is {int}", async ({ page }, status: number) => {
   expect(page.url()).toContain("/updates/no-such-update");
   expect(status).toBe(404);
+});
+
+Then("the page has the heading text {string}", async ({ page }, text: string) => {
+  await expect(page.getByRole("heading", { name: text, exact: true })).toBeVisible();
 });

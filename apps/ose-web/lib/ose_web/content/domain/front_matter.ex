@@ -1,8 +1,17 @@
 defmodule OseWeb.Content.Domain.FrontMatter do
   @moduledoc """
   Splits a markdown document into its YAML front-matter map and body, and renders
-  body helpers (HTML, headings, excerpt). Pure: the caller supplies the text.
+  body helpers (HTML, heading ids, excerpt). Pure: the caller supplies the text.
   """
+
+  # Earmark reads a run of `#` at the end of an ATX heading as a closing sequence
+  # even when no space precedes it, so `F#` would lose its hash. CommonMark only
+  # treats a run after a space as closing. Such a run is swapped for this
+  # private-use placeholder before rendering and restored in the rendered output.
+  @hash_placeholder <<0xE000::utf8>>
+  @atx_closing_run ~r/^( {0,3}\#{1,6}[ \t]+.*[^\s#])(#+)[ \t]*$/
+  @fence_open ~r/^ {0,3}(`{3,}|~{3,})/
+  @heading ~r/<h([1-6])>(.*?)<\/h\1>/s
 
   @doc """
   Parses `---`-delimited front-matter. Returns `{:ok, meta, body}` with `meta` a
@@ -24,28 +33,116 @@ defmodule OseWeb.Content.Domain.FrontMatter do
 
   def parse(_), do: {:error, :no_front_matter}
 
-  @doc "Renders markdown body to HTML."
+  @doc """
+  Renders markdown body to HTML with the reference site's typography (no smart
+  quotes or dashes) and an id on every heading.
+  """
   @spec render_html(String.t()) :: String.t()
   def render_html(body) do
-    case Earmark.as_html(body) do
-      {_, html, _} -> add_heading_ids(html)
+    html =
+      case body
+           |> protect_closing_runs()
+           |> Earmark.as_html(%Earmark.Options{smartypants: false}) do
+        {_, html, _} -> html
+      end
+
+    html
+    |> String.replace(@hash_placeholder, "#")
+    |> add_heading_ids()
+  end
+
+  @doc "Gives every h1 to h6 element an id derived from its text, unique within the document."
+  @spec add_heading_ids(String.t()) :: String.t()
+  def add_heading_ids(html) do
+    {pieces, _seen} =
+      html
+      |> then(&Regex.split(@heading, &1, include_captures: true))
+      |> Enum.map_reduce(%{}, &identify_heading/2)
+
+    Enum.join(pieces)
+  end
+
+  defp identify_heading(piece, seen) do
+    case Regex.run(@heading, piece) do
+      [_whole, level, inner] ->
+        {id, seen} = unique_id(anchor(text_of(inner)), seen)
+        inner = String.trim(inner)
+        {~s(<h#{level} id="#{id}">#{inner}</h#{level}>), seen}
+
+      nil ->
+        {piece, seen}
     end
   end
 
-  @doc "Gives every h1 to h6 element an id derived from its text, so a heading can be linked."
-  @spec add_heading_ids(String.t()) :: String.t()
-  def add_heading_ids(html) do
-    Regex.replace(~r/<h([1-6])>\s*(.*?)\s*<\/h\1>/s, html, fn _whole, level, inner ->
-      ~s(<h#{level} id="#{anchor(inner)}">#{inner}</h#{level}>)
-    end)
+  # The anchor rule of GitHub and of the reference site's slugger: lowercase, drop
+  # every character that is not a letter, digit, mark, underscore, hyphen, or space,
+  # then turn each space into a hyphen.
+  defp anchor(text) do
+    text
+    |> String.downcase()
+    |> String.replace(~r/[^\p{L}\p{N}\p{M}_\- ]/u, "")
+    |> String.replace(" ", "-")
   end
 
-  defp anchor(inner) do
+  # A repeated anchor gets the next free "-n" suffix, as the reference site does.
+  defp unique_id(base, seen) do
+    case Map.fetch(seen, base) do
+      :error -> {base, Map.put(seen, base, 0)}
+      {:ok, count} -> next_free(base, count, seen)
+    end
+  end
+
+  defp next_free(base, count, seen) do
+    candidate = "#{base}-#{count + 1}"
+
+    if Map.has_key?(seen, candidate) do
+      next_free(base, count + 1, seen)
+    else
+      {candidate, seen |> Map.put(base, count + 1) |> Map.put(candidate, 0)}
+    end
+  end
+
+  defp text_of(inner) do
     inner
     |> String.replace(~r/<[^>]*>/, "")
-    |> String.downcase()
-    |> String.replace(~r/[^a-z0-9]+/, "-")
-    |> String.trim("-")
+    |> String.replace("&lt;", "<")
+    |> String.replace("&gt;", ">")
+    |> String.replace("&quot;", "\"")
+    |> String.replace("&#39;", "'")
+    |> String.replace("&amp;", "&")
+  end
+
+  # Fence-aware: a line inside a fenced code block is never a heading.
+  defp protect_closing_runs(body) do
+    body
+    |> String.split("\n")
+    |> Enum.map_reduce(nil, &protect_line/2)
+    |> elem(0)
+    |> Enum.join("\n")
+  end
+
+  defp protect_line(line, nil) do
+    case Regex.run(@fence_open, line) do
+      [_whole, fence] -> {line, fence}
+      nil -> {protect_heading(line), nil}
+    end
+  end
+
+  defp protect_line(line, fence) do
+    trimmed = String.trim(line)
+
+    closes? =
+      trimmed != "" and String.length(trimmed) >= String.length(fence) and
+        String.replace(trimmed, String.first(fence), "") == ""
+
+    {line, if(closes?, do: nil, else: fence)}
+  end
+
+  defp protect_heading(line) do
+    case Regex.run(@atx_closing_run, line) do
+      [_whole, head, run] -> head <> String.duplicate(@hash_placeholder, String.length(run))
+      nil -> line
+    end
   end
 
   @doc "Extracts `#`-style heading texts from a markdown body, in order."

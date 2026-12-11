@@ -15,6 +15,10 @@ defmodule OseWeb.Test.ContentDir do
   Build open enterprise software.
   ## Principles
   Open source first.
+  ## Backend Languages: F# → Java → Rust → F#
+  Typed services.
+  ## What's Next
+  More soon.
   """
 
   @phase0 """

@@ -1,1 +1,5 @@
----\ntitle: "Project Updates"\n---\n\nSection index: not an update post.\n
+---
+title: "Section Index Marker"
+---
+
+Section index: not an update post.

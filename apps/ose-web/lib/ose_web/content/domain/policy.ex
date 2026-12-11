@@ -18,4 +18,20 @@ defmodule OseWeb.Content.Domain.Policy do
 
   defp date_key(%Page{date: %DateTime{} = date}), do: DateTime.to_unix(date)
   defp date_key(%Page{}), do: -1
+
+  @doc """
+  The pages either side of `slug` in a listing: the older one (listed after it)
+  and the newer one (listed before it), each nil at an end or when absent.
+  """
+  @spec neighbours([Page.t()], String.t()) :: {Page.t() | nil, Page.t() | nil}
+  def neighbours(pages, slug) do
+    case Enum.find_index(pages, &(&1.slug == slug)) do
+      nil ->
+        {nil, nil}
+
+      index ->
+        newer = if index > 0, do: Enum.at(pages, index - 1)
+        {Enum.at(pages, index + 1), newer}
+    end
+  end
 end

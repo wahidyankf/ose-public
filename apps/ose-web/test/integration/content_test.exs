@@ -146,11 +146,11 @@ defmodule OseWeb.ContentIntegrationTest do
   test "a section index file in updates is not listed or served", %{dir: dir} do
     File.write!(
       Path.join(dir, "updates/_index.md"),
-      "---\ntitle: Project Updates\n---\n# Project Updates\n"
+      "---\ntitle: Section Index Marker\n---\n# Section Index Marker\n"
     )
 
     {:ok, _view, html} = live(build_conn(), "/updates")
-    refute html =~ "Project Updates"
+    refute html =~ "Section Index Marker"
     assert_raise OseWebWeb.NotFoundError, fn -> live(build_conn(), "/updates/_index") end
   end
 
@@ -158,8 +158,8 @@ defmodule OseWeb.ContentIntegrationTest do
   test "the about page shows each heading once" do
     {:ok, _view, html} = live(build_conn(), "/about")
 
-    assert length(Regex.scan(~r/>Mission</, html)) == 1
-    assert length(Regex.scan(~r/>Principles</, html)) == 1
+    assert length(Regex.scan(~r/<h2 id="mission">Mission<\/h2>/, html)) == 1
+    assert length(Regex.scan(~r/<h2 id="principles">Principles<\/h2>/, html)) == 1
   end
 
   # @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
@@ -229,5 +229,91 @@ defmodule OseWeb.ContentIntegrationTest do
   test "search page uses the site description" do
     assert description_of(page_html("/search")) ==
              "Open-source platform for Sharia-compliant enterprise solutions. Starting with Indonesian regulations, expanding to ERP, fintech, and global markets."
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: The about page shows a breadcrumb that starts at Home
+  test "about page breadcrumb starts at Home" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~ ~s(<li><a href="/">Home</a></li>)
+
+    [breadcrumb] = Regex.run(~r/<nav aria-label="Breadcrumb">.*?<\/nav>/s, html)
+    refute breadcrumb =~ "/updates"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: An update page shows a breadcrumb through Updates
+  test "update page breadcrumb runs through Updates" do
+    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+
+    assert html =~ ~s(<li><a href="/">Home</a></li><li><a href="/updates">Updates</a></li>)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: Pages show a reading time in whole minutes
+  test "about page shows its reading time" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~ "1 min read"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: An update page shows its date in long form
+  test "update page shows its date in long form" do
+    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+
+    assert html =~ ~s(datetime="2026-02-08T00:00:00Z">February 8, 2026</time>)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: An update page shows its tags as badges
+  test "update page shows its tags as badges" do
+    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+
+    assert html =~ ~s(<ul class="tags" aria-label="Tags">)
+    assert html =~ "<li>compliance</li>"
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: An update page links to the previous and next updates
+  test "update page links to the older and newer updates" do
+    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-06-phase-2")
+
+    assert html =~ ~s(rel="prev" href="/updates/2026-02-04-phase-1">Phase 1 End</a>)
+    assert html =~ ~s(rel="next" href="/updates/2026-02-08-phase-0">Phase 0 End</a>)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: The updates listing is titled Project Updates with an introduction
+  test "updates listing is titled Project Updates" do
+    {:ok, _view, html} = live(build_conn(), "/updates")
+
+    assert html =~ "<h1>Project Updates</h1>"
+
+    assert html =~
+             "Stay informed about the latest developments in the Open Sharia Enterprise Platform."
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: The table of contents lists the second to fourth level headings
+  test "about page table of contents lists its h2 headings" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+
+    assert html =~ "<h3>Table of Contents</h3>"
+    assert html =~ ~s(<a href="#mission">Mission</a>)
+    assert html =~ ~s(<a href="#principles">Principles</a>)
+    refute html =~ ~s(<a href="#about-ose-platform">)
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: Every table of contents link points to a heading anchor on the page
+  test "every about page table of contents link points to a heading anchor" do
+    {:ok, _view, html} = live(build_conn(), "/about")
+    anchors = Regex.scan(~r/<a href="#([^"]+)">/, html, capture: :all_but_first)
+
+    assert anchors != []
+
+    for [id] <- anchors do
+      assert length(Regex.scan(~r/id="#{id}"/, html)) == 1
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/content-pages/content-page-chrome.feature: A page without second to fourth level headings has no table of contents
+  test "update page without h2 to h4 headings has no table of contents" do
+    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+
+    refute html =~ "Table of Contents"
   end
 end

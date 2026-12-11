@@ -82,7 +82,7 @@ Feature: Content Retrieval
   Scenario: Section index files are not published as updates
     Given the updates directory contains a section index file named "_index.md"
     When a visitor opens the Updates page
-    Then no update title "Project Updates" is listed
+    Then no update title "Section Index Marker" is listed
     When a visitor requests the path "/updates/_index"
     Then the path response status is 404
 

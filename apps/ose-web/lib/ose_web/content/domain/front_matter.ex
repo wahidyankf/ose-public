@@ -12,6 +12,7 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   @atx_closing_run ~r/^( {0,3}\#{1,6}[ \t]+.*[^\s#])(#+)[ \t]*$/
   @fence_open ~r/^ {0,3}(`{3,}|~{3,})/
   @heading ~r/<h([1-6])>(.*?)<\/h\1>/s
+  @heading_entry ~r/<h([1-6]) id="([^"]*)">(.*?)<\/h\1>/s
 
   @doc """
   Parses `---`-delimited front-matter. Returns `{:ok, meta, body}` with `meta` a
@@ -145,16 +146,31 @@ defmodule OseWeb.Content.Domain.FrontMatter do
     end
   end
 
-  @doc "Extracts `#`-style heading texts from a markdown body, in order."
-  @spec headings(String.t()) :: [String.t()]
-  def headings(body) do
-    body
-    |> String.split("\n")
-    |> Enum.flat_map(fn line ->
-      case Regex.run(~r/^\s{0,3}\#{1,6}\s+(.+?)\s*$/, line) do
-        [_, text] -> [String.trim(text)]
-        _ -> []
-      end
+  @typedoc "One heading of rendered HTML: its level, its anchor id, and its plain text."
+  @type heading :: %{level: 1..6, id: String.t(), text: String.t()}
+
+  @doc "Every heading of rendered HTML, in document order."
+  @spec heading_entries(String.t()) :: [heading()]
+  def heading_entries(html) do
+    @heading_entry
+    |> Regex.scan(html, capture: :all_but_first)
+    |> Enum.map(fn [level, id, inner] ->
+      %{level: String.to_integer(level), id: id, text: text_of(inner)}
     end)
+  end
+
+  @doc "The plain text of every heading of rendered HTML, in order."
+  @spec heading_texts(String.t()) :: [String.t()]
+  def heading_texts(html), do: html |> heading_entries() |> Enum.map(& &1.text)
+
+  @doc "The table of contents: the second to fourth level headings of rendered HTML."
+  @spec toc(String.t()) :: [heading()]
+  def toc(html), do: html |> heading_entries() |> Enum.filter(&(&1.level in 2..4))
+
+  @doc "Whole minutes to read the body at 200 words a minute, and at least one."
+  @spec reading_time(String.t()) :: pos_integer()
+  def reading_time(body) do
+    words = body |> String.split(~r/\s+/, trim: true) |> length()
+    max(1, div(words + 199, 200))
   end
 end

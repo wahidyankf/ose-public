@@ -36,7 +36,7 @@ defmodule OseWebWeb.PageLiveRenderTest do
   test "the about page shows each heading once" do
     html = about_html()
 
-    assert length(Regex.scan(~r/>Mission</, html)) == 1
+    assert length(Regex.scan(~r/<h2 id="mission">Mission<\/h2>/, html)) == 1
     assert html =~ ~s(<h2 id="mission">Mission</h2>)
   end
 end

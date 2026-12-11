@@ -124,8 +124,15 @@ defmodule OseWebWeb.PageLive do
 
   defp assign_action(:update, %{"slug" => slug}, socket) do
     case update_page(slug) do
-      nil -> raise OseWebWeb.NotFoundError, "no such update: #{slug}"
-      post -> socket |> assign(post: post) |> assign_meta(:update, post)
+      nil ->
+        raise OseWebWeb.NotFoundError, "no such update: #{slug}"
+
+      post ->
+        {previous, next} = OseWeb.Content.neighbours(slug)
+
+        socket
+        |> assign(post: post, previous_update: previous, next_update: next)
+        |> assign_meta(:update, post)
     end
   end
 
@@ -177,7 +184,10 @@ defmodule OseWebWeb.PageLive do
     ~H"""
     <article>
       <%= if @page do %>
+        <.breadcrumb trail={[{"Home", "/"}]} />
         <h1>{@page.title}</h1>
+        <p>{@page.reading_time} min read</p>
+        <.table_of_contents entries={@page.toc} />
         <div>{Phoenix.HTML.raw(@page.html)}</div>
       <% else %>
         <h1>About</h1>
@@ -190,13 +200,15 @@ defmodule OseWebWeb.PageLive do
   def render(%{live_action: :updates} = assigns) do
     ~H"""
     <section>
-      <h1>Updates</h1>
+      <h1>Project Updates</h1>
+      <p>Stay informed about the latest developments in the Open Sharia Enterprise Platform.</p>
       <ul>
         <%= for update <- @updates do %>
           <li>
             <a href={"/updates/#{update.slug}"}>{update.title}</a>
-            <time>{update.date && DateTime.to_date(update.date)}</time>
+            <time :if={update.date} datetime={DateTime.to_iso8601(update.date)}>{OseWeb.Content.long_date(update.date)}</time>
             <p>{update.summary}</p>
+            <.tag_list tags={update.tags} />
           </li>
         <% end %>
       </ul>
@@ -207,9 +219,25 @@ defmodule OseWebWeb.PageLive do
   def render(%{live_action: :update} = assigns) do
     ~H"""
     <article>
+      <.breadcrumb trail={[{"Home", "/"}, {"Updates", "/updates"}]} />
       <h1>{@post.title}</h1>
-      <time>{@post.date && DateTime.to_date(@post.date)}</time>
+      <p>
+        <time :if={@post.date} datetime={DateTime.to_iso8601(@post.date)}>{OseWeb.Content.long_date(@post.date)}</time>
+        <span>{@post.reading_time} min read</span>
+      </p>
+      <.tag_list tags={@post.tags} />
+      <.table_of_contents entries={@post.toc} />
       <div>{Phoenix.HTML.raw(@post.html)}</div>
+      <nav aria-label="Previous and next updates">
+        <div :if={@previous_update}>
+          <span>Previous</span>
+          <a rel="prev" href={"/updates/#{@previous_update.slug}"}>{@previous_update.title}</a>
+        </div>
+        <div :if={@next_update}>
+          <span>Next</span>
+          <a rel="next" href={"/updates/#{@next_update.slug}"}>{@next_update.title}</a>
+        </div>
+      </nav>
     </article>
     """
   end
@@ -234,6 +262,43 @@ defmodule OseWebWeb.PageLive do
         <p>No results found.</p>
       <% end %>
     </section>
+    """
+  end
+
+  attr(:trail, :list, required: true)
+
+  defp breadcrumb(assigns) do
+    ~H"""
+    <nav aria-label="Breadcrumb">
+      <ol>
+        <li :for={{label, href} <- @trail}><a href={href}>{label}</a></li>
+      </ol>
+    </nav>
+    """
+  end
+
+  attr(:tags, :list, required: true)
+
+  defp tag_list(assigns) do
+    ~H"""
+    <ul :if={@tags != []} class="tags" aria-label="Tags">
+      <li :for={tag <- @tags}>{tag}</li>
+    </ul>
+    """
+  end
+
+  attr(:entries, :list, required: true)
+
+  defp table_of_contents(assigns) do
+    ~H"""
+    <aside :if={@entries != []} aria-label="Table of contents">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li :for={entry <- @entries} class={"toc-level-#{entry.level}"}>
+          <a href={"#" <> entry.id}>{entry.text}</a>
+        </li>
+      </ul>
+    </aside>
     """
   end
 

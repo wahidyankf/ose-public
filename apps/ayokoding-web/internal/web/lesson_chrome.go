@@ -7,7 +7,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/content"
 )
 
-// lessonText holds the lesson chrome's labels for one locale, as the old app's translations do.
+// lessonText holds the lesson chrome's labels for one locale, as the earlier TypeScript site's translations do.
 type lessonText struct {
 	context      string
 	pageOf       string

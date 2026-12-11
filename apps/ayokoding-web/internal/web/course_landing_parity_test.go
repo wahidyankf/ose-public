@@ -12,7 +12,7 @@ import (
 )
 
 // sequenceLandingDeps is a course with a root overview, a learning section (learning/overview and setup), and a dated
-// section node, the shape of the old app's accounting-foundations course.
+// section node, the shape of the earlier TypeScript site's accounting-foundations course.
 func sequenceLandingDeps() web.Deps {
 	deps := courseLandingDeps()
 	date := time.Date(2026, time.August, 15, 0, 0, 0, 0, time.UTC)
@@ -38,7 +38,7 @@ func landingBody(t *testing.T, deps web.Deps) string {
 }
 
 // TestCourseLandingCountsTheLessonSequenceFromItsStart proves the landing counts and starts the lesson sequence the
-// old app uses: the learning pages from learning/overview, not the root overview. The old landing shows "0 of 2 pages
+// earlier TypeScript site uses: the learning pages from learning/overview, not the root overview. The old landing shows "0 of 2 pages
 // done" and starts "Start course" at learning/overview (resolveCourseStartSlug).
 func TestCourseLandingCountsTheLessonSequenceFromItsStart(t *testing.T) {
 	body := landingBody(t, sequenceLandingDeps())

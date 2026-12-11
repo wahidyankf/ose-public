@@ -297,7 +297,7 @@ func DecodeFragment(query url.Values, dataset Dataset, matrix RoleMatrix, locale
 // htmx reports as the request's trigger: "country" or "region" for the geography selects, and "" for any other request
 // (a full page load, the tab, the salary, or a clear). A country change keeps the country and backfills the region
 // from it, clears a city outside that country, and sets RegionAdvisory when the region moved. A region change clears the
-// country and city outside the new region, as the old app does.
+// country and city outside the new region, as the earlier TypeScript site does.
 func DecodeFragmentFor(query url.Values, dataset Dataset, matrix RoleMatrix, locale, trigger string) FragmentData {
 	state, validity := DecodeState(query, dataset)
 	if validity != Valid {

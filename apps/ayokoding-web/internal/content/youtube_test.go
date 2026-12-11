@@ -10,7 +10,7 @@ import (
 // youtubeWitnessID is the video ID of the first Indonesian source with a youtube shortcode in the real corpus.
 const youtubeWitnessID = "9h4FwIq4DNE"
 
-// TestYouTubeShortcodeRendersAnAccessibleEmbed locks the embed the old site renders: a wrapper that keeps a 16:9 frame,
+// TestYouTubeShortcodeRendersAnAccessibleEmbed locks the embed the previous site renders: a wrapper that keeps a 16:9 frame,
 // and an iframe with a title, the allow list, full-screen permission, and lazy loading. The domain is the privacy
 // embed the lesson tests pin.
 func TestYouTubeShortcodeRendersAnAccessibleEmbed(t *testing.T) {

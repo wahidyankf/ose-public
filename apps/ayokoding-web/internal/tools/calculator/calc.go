@@ -258,7 +258,7 @@ func TotalComp(annualGross, nonSalaryUSD float64) float64 {
 
 // PercentOfNet returns the part over the whole as a whole-number percent string, as the old pct: the product rounds
 // half toward positive infinity (JavaScript's Math.round, floor of x plus one half), so a negative part rounds as the
-// old app rounds it. A whole that is zero or negative gives an em dash.
+// earlier TypeScript site rounds it. A whole that is zero or negative gives an em dash.
 func PercentOfNet(part, whole float64) string {
 	if whole <= 0 {
 		return "—"

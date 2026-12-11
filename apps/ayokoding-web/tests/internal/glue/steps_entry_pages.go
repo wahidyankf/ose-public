@@ -59,7 +59,7 @@ type entryTool struct {
 	desc string
 }
 
-// entryTools is the tools index copy, taken from the old site's translations (features/i18n/core/translations.ts).
+// entryTools is the tools index copy, taken from the previous site's translations (features/i18n/core/translations.ts).
 var entryTools = map[string][]entryTool{
 	"en": {
 		{slug: "cost-of-living-calculator", link: "Cost of Living Calculator", desc: "Compare monthly living costs, savings, and the minimum role needed across cities."},

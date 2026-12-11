@@ -180,7 +180,7 @@ func (w *World) StepReaderOpensAnotherContentPage() error {
 	return w.get("/en/learn/courses/go-basics/learning/hello-world")
 }
 
-// StepSidebarUsesSavedWidth checks what the server can prove: it renders the default sidebar width (the old app's
+// StepSidebarUsesSavedWidth checks what the server can prove: it renders the default sidebar width (the earlier TypeScript site's
 // DEFAULT_WIDTH, 250 pixels) and loads progress.js, which applies the reader's saved width on the next page.
 func (w *World) StepSidebarUsesSavedWidth() error {
 	if w.sidebarWidth != 240 {

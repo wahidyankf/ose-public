@@ -104,7 +104,7 @@ func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
 }
 
 // TestLearnHomeResetControlCarriesItsLocalizedWording proves the reset control hands the browser its confirmation and
-// status text in the reader's locale: the English wording in English, and the old app's Indonesian wording in id.
+// status text in the reader's locale: the English wording in English, and the earlier TypeScript site's Indonesian wording in id.
 func TestLearnHomeResetControlCarriesItsLocalizedWording(t *testing.T) {
 	cases := []struct {
 		path    string

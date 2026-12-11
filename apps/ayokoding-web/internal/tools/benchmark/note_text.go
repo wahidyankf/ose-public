@@ -1,4 +1,4 @@
-// Code generated from the old app's note translations; the English text is the dataset's own note.
+// Code generated from the earlier TypeScript site's note translations; the English text is the dataset's own note.
 
 package benchmark
 

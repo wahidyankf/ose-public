@@ -45,7 +45,7 @@ type sitemapEntry struct {
 	Priority string
 }
 
-// Sitemap priorities follow the old app's sitemap: index and landing routes at 0.8, authored pages at 0.6.
+// Sitemap priorities follow the earlier TypeScript site's sitemap: index and landing routes at 0.8, authored pages at 0.6.
 const (
 	sitemapSectionPriority = "0.8"
 	sitemapPagePriority    = "0.6"

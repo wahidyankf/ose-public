@@ -8,7 +8,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 )
 
-// coursesPath is the section whose children are courses. The sidebar groups them by course category, as the old app does.
+// coursesPath is the section whose children are courses. The sidebar groups them by course category, as the earlier TypeScript site does.
 const coursesPath = "learn/courses"
 
 // sidebarItem is one entry of the sidebar tree: a section or page of the locale, with its href. Children are listed

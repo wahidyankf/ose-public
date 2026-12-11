@@ -150,7 +150,7 @@ func readInventoryInputs(process Host, root, sitemap, export string) (inventoryI
 	return inventoryInputs{sitemap: sitemapData, export: exportData}, nil
 }
 
-// expandRoutes lists the route patterns of the old app's route tree.
+// expandRoutes lists the route patterns of the earlier TypeScript site's route tree.
 func expandRoutes(process Host, root, routes string) ([]string, error) {
 	return RoutePatterns(process.Sub(resolve(root, routes)))
 }

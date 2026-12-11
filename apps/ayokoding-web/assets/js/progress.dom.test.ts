@@ -468,7 +468,7 @@ describe("progress browser wiring", () => {
     expect(marks[0]?.classList.contains("course-contents-mark")).toBe(true);
   });
 
-  it("marks the lesson complete from its primary action, as the old app does", () => {
+  it("marks the lesson complete from its primary action, as the earlier TypeScript site does", () => {
     render(
       `<section data-progress-region>` +
         `<a href="#" data-progress-control="lesson-primary" data-page="learn/hello-world">Mark complete</a>` +

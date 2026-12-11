@@ -48,7 +48,7 @@ type learnArc struct {
 }
 
 // learnCardFor builds one path's card. A skills path that has no phase split lists its courses instead of its phases,
-// which is the flat rule the old app applies to the skills paths still waiting for their restructure. Hours total the
+// which is the flat rule the earlier TypeScript site applies to the skills paths still waiting for their restructure. Hours total the
 // counted courses that declare an estimate; the others are named as outline courses.
 func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) learnCard {
 	flat := path.Category == "skills" && len(path.Phases) == 1

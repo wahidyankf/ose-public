@@ -620,7 +620,7 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 		}
 	}
 	english := request(t, handler, http.MethodGet, "/en/learn/courses/web")
-	// The course has no learning section, so its lesson sequence is empty and the landing counts no pages, as the old app
+	// The course has no learning section, so its lesson sequence is empty and the landing counts no pages, as the earlier TypeScript site
 	// does. Its pages still resolve by URL (checked above).
 	for _, marker := range []string{"data-course-progress", `data-course="web"`, `data-total="0"`} {
 		if !strings.Contains(english.Body.String(), marker) {

@@ -2,7 +2,7 @@ package web
 
 import "testing"
 
-// TestPathHue locks the old app's accent mapping (apps/ayokoding-www/src/features/course-paths/core/path-hue.ts, the
+// TestPathHue locks the earlier TypeScript site's accent mapping (its path-hue module, the
 // DD-50 pairing): each careers arc and each skills subject has its documented hue, and a path outside the map has no
 // hue. One case per old hue, so the five mapped hues are each proven. The sixth hue (sky) is the skills section accent,
 // not a card hue, and is not tested here.

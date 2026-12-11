@@ -32,7 +32,7 @@ func draws(declarations string) bool {
 	return false
 }
 
-// TestRegionClearControlIsAnUnderlinedTextButton proves the region's Clear control is the old app's small underlined text
+// TestRegionClearControlIsAnUnderlinedTextButton proves the region's Clear control is the earlier TypeScript site's small underlined text
 // button with no box (AYB-102). A shared outline-button rule must not box it: a boxed control is wider than the old text,
 // and at tablet width the City field wrapped onto a second row, so the page grew 57 px (P8T-18, design-parity row
 // calculator filters at 768 px).

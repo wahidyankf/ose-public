@@ -21,7 +21,7 @@ const locales = ["en", "id"] as const;
 type Locale = (typeof locales)[number];
 const otherLocale: Record<Locale, Locale> = { en: "id", id: "en" };
 
-// tools is the tools index copy the old site's translations define for each locale.
+// tools is the tools index copy the previous site's translations define for each locale.
 const tools: Record<Locale, { slug: string; link: string; desc: string }[]> = {
   en: [
     {

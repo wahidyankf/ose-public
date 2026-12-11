@@ -8,7 +8,7 @@ export type Reply = { status: number; location: string };
 /** Performs exactly one GET of an address path, with redirects not followed. A rejection means no answer arrived. */
 export type FetchOnce = (path: string) => Promise<Reply>;
 
-/** One redirect row of the inventory: the old address, its status on the old site, and the first hop it names. */
+/** One redirect row of the inventory: the old address, its status on the previous site, and the first hop it names. */
 export type InventoryRedirect = { source: string; status: number; location: string };
 
 /** The committed inventory: the source revision, every URL of the previous site, and its redirect rows. */
@@ -45,16 +45,16 @@ export const maxCrawlConcurrency = 8;
 export const maxRedirectHops = 5;
 
 /**
- * The known old-site dead ends: each key is a redirect start the old site also never served, and its value is the exact
+ * The known previous-site dead ends: each key is a redirect start the previous site also never served, and its value is the exact
  * address that start's chain ends on. A listed start passes only when its first hop is correct and its chain ends 404
  * at that address. A listed start that ends 200 fails as a stale entry, and any other outcome still fails.
  */
 export const knownOldSiteDeadEnds: Record<string, string> = {
-  // The old app answers the identical chain with 404 at the same final address
+  // The earlier TypeScript site answers the identical chain with 404 at the same final address
   // (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
   "/en/learn/software-engineering/infrastructure/concepts":
     "/en/learn/legacy/software-engineering/infrastructure/by-concept",
-  // The old app answers the identical chain with 404 at the same final address
+  // The earlier TypeScript site answers the identical chain with 404 at the same final address
   // (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
   "/en/learn/software-engineering/infrastructure/concepts/how-to":
     "/en/learn/legacy/software-engineering/infrastructure/by-example",

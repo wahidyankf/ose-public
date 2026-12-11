@@ -199,7 +199,7 @@ func (w *World) StepToolStatesRegionChangedToMatchCountry() error {
 }
 
 // StepSavingsTabShowsAnnualGrossTotalCompPercent checks the figures of AYB-025 against the shared savings vector. The
-// vector is the old app's own result for the same URL.
+// vector is the earlier TypeScript site's own result for the same URL.
 func (w *World) StepSavingsTabShowsAnnualGrossTotalCompPercent() error {
 	if err := w.get(calcSavingsPageURL); err != nil {
 		return err

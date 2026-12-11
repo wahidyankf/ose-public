@@ -1,6 +1,6 @@
 package benchmark_test
 
-// The score basis ports the old app's per-benchmark view (apps/ayokoding-www ai-benchmark/core/tiers.ts and
+// The score basis ports the earlier TypeScript site's per-benchmark view (its tiers module, and
 // core/filter.ts): a named benchmark ranks the models by their raw score on it, places each on that benchmark's own
 // anchored tier, lists the models without a scored figure as unranked, and makes the tier filter mean that tier.
 

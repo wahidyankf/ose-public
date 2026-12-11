@@ -45,7 +45,7 @@ type Fragment struct {
 	TierOptions       []Option
 	SubOptions        []Option
 	SubHarnessOptions []Option
-	// T is the page copy of the locale, keyed by the old app's keys.
+	// T is the page copy of the locale, keyed by the earlier TypeScript site's keys.
 	T map[string]string
 	// ResultCount is the count line, and SpecHeads the benchmark column headers.
 	ResultCount string

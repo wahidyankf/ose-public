@@ -9,7 +9,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 )
 
-// The consensus rules here port the old app's tiers.ts (apps/ayokoding-www ai-benchmark/core/tiers.ts): a model's
+// The consensus rules here port the earlier TypeScript site's tiers.ts : a model's
 // consensus tier is the mode of its per-benchmark tiers, ties go to the highest tied tier, a mode below half of the
 // tiered benchmarks is no consensus, and a model tiered on fewer than the minimum benchmarks is insufficient.
 
@@ -103,7 +103,7 @@ func fixtureDataset(t *testing.T, roster ...map[string]any) *benchmark.Dataset {
 }
 
 // TestConsensusTierIsTheTierHeldOnTheMost proves a model's consensus tier is the tier it holds on the most benchmarks,
-// with the agreeing and considered counts, using the old app's examples.
+// with the agreeing and considered counts, using the earlier TypeScript site's examples.
 func TestConsensusTierIsTheTierHeldOnTheMost(t *testing.T) {
 	cases := []struct {
 		name                 string

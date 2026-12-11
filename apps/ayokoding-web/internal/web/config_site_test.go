@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// TestResolveConfigSiteURLDefaultsToPublicOrigin locks the default origin: the www host the old app's SITE_URL names.
+// TestResolveConfigSiteURLDefaultsToPublicOrigin locks the default origin: the www host the earlier TypeScript site's SITE_URL names.
 func TestResolveConfigSiteURLDefaultsToPublicOrigin(t *testing.T) {
 	cfg, err := resolve(nil, nil)
 	if err != nil {

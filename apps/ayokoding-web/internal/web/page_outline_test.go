@@ -10,7 +10,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
-// outlineDeps is the fixture deps with a small content tree of the three page kinds the old app's outline covers: a
+// outlineDeps is the fixture deps with a small content tree of the three page kinds the earlier TypeScript site's outline covers: a
 // course lesson with a table of contents, a root plain page with a sibling, and a section with no table of contents.
 func outlineDeps(t *testing.T) web.Deps {
 	t.Helper()
@@ -65,7 +65,7 @@ func pageBody(t *testing.T, deps web.Deps, target string) string {
 }
 
 // TestLandmarkOutlineMatchesTheOldAppForEachPageKind pins the landmark outline of the lesson, plain, and section
-// pages to the old app's order and labels (the harness Structure column). A page with no table of contents still has
+// pages to the earlier TypeScript site's order and labels (the harness Structure column). A page with no table of contents still has
 // its empty table-of-contents column, as the old page does, and the closed mobile menu adds no landmark.
 func TestLandmarkOutlineMatchesTheOldAppForEachPageKind(t *testing.T) {
 	deps := outlineDeps(t)
@@ -109,7 +109,7 @@ func TestLandmarkOutlineMatchesTheOldAppForEachPageKind(t *testing.T) {
 	}
 }
 
-// TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot follows the old app's computePrevNext: a root page links the
+// TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot follows the earlier TypeScript site's computePrevNext: a root page links the
 // neighbouring non-section pages of its level by weight, and a section has no previous or next link.
 func TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot(t *testing.T) {
 	deps := outlineDeps(t)
@@ -158,7 +158,7 @@ func TestFooterListsTheAboutPageAndTheOpenSourceLine(t *testing.T) {
 		t.Fatal("the footer About column must link About AyoKoding")
 	}
 	if !strings.Contains(body, `<nav aria-label="Footer">`) {
-		t.Fatal("the footer navigation must be labelled Footer, as the old app labels it")
+		t.Fatal("the footer navigation must be labelled Footer, as the earlier TypeScript site labels it")
 	}
 	if !strings.Contains(body, "Open-Source Project") {
 		t.Fatal("the footer copyright line must name the open-source project")

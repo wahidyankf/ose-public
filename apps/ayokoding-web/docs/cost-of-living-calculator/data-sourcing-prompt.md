@@ -155,6 +155,6 @@ Output one JSON object keyed by level, each = { p25, median, p75, nonSalaryComp 
 
 ## See also
 
-- Schema: the Go calculator types in [`dataset.go`](../../internal/tools/calculator/dataset.go), and the files
+- Schema: the Go calculator types in [`dataset.go`](../../internal/domain/calculator/dataset.go), and the files
   [`fx.json`](../../../../libs/ayokoding-data/data/fx.json) and
   [`cost-of-living.json`](../../../../libs/ayokoding-data/data/cost-of-living.json).

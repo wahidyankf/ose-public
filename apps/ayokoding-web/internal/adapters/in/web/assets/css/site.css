@@ -1511,7 +1511,7 @@ article.article-body pre code {
   font-weight: 400;
 }
 
-/* Syntax highlighting: the highlighter's token classes (tok-*, from internal/content/code_block.go) take the palette
+/* Syntax highlighting: the highlighter's token classes (tok-*, from internal/adapters/out/corpus/code_block.go) take the palette
    tokens set in :root and the dark theme. Each group names the Chroma token types it covers. */
 article.article-body pre :is(.tok-k, .tok-kc, .tok-kd, .tok-kn, .tok-kp, .tok-kr, .tok-ow) {
   color: var(--ayk-code-keyword);

@@ -164,7 +164,7 @@ own "last updated" date, and the benchmark version each score belongs to.
 
 ## See also
 
-- Schema: [`dataset.go`](../../internal/tools/benchmark/dataset.go).
+- Schema: [`dataset.go`](../../internal/domain/benchmark/dataset.go).
 - Scoring constants (benchmarks, versions, weights, anchors): the `benchmarks` object of
   [`ai-benchmark.json`](../../../../libs/ayokoding-data/data/ai-benchmark.json).
 - Sources and checked dates: `operators` and `priceSources` in the same file.

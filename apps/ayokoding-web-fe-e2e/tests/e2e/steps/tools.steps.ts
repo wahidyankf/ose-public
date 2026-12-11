@@ -1215,3 +1215,39 @@ Then("the {string} control is at least 44 pixels tall", async ({ page }, control
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   }
 });
+
+// Calculator rebuild steps (old www cost-of-living calculator: the invalid deep-link address rewrite, the city detail back
+// link, and the savings empty-state focus). The browser applies the canonical address and the focus on load.
+
+Given("a reader opens the cost-of-living calculator with the query {string}", async ({ page }, query: string) => {
+  await gotoPage(page, "/en/tools/cost-of-living-calculator?" + query);
+});
+
+Then("the page address no longer carries the {string} parameter", async ({ page }, param: string) => {
+  await expect.poll(() => new URL(page.url()).searchParams.has(param)).toBe(false);
+});
+
+Given("a reader opens the single-city detail with the query {string}", async ({ page }, query: string) => {
+  await gotoPage(page, "/en/tools/cost-of-living-calculator?" + query);
+});
+
+When("the reader reads the city detail back link", async ({ page }) => {
+  await expect(page.locator('[data-back-link="true"]')).toBeVisible();
+});
+
+Then("the back link points to {string}", async ({ page }, want: string) => {
+  await expect(page.locator('[data-back-link="true"]')).toHaveAttribute("href", want);
+});
+
+Then("the back link does not include {string}", async ({ page }, part: string) => {
+  const href = (await page.locator('[data-back-link="true"]').getAttribute("href")) ?? "";
+  expect(href, "the back link address").not.toContain(part);
+});
+
+Then("the savings empty-state prompt is shown", async ({ page }) => {
+  await expect(page.locator("[data-savings-empty-state]")).toBeVisible();
+});
+
+Then("the gross monthly salary input has keyboard focus", async ({ page }) => {
+  await expect(page.locator("#gross-salary-input")).toBeFocused();
+});

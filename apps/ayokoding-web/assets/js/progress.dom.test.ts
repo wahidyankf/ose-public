@@ -210,25 +210,71 @@ describe("progress browser wiring", () => {
     expect(document.querySelector("[aria-pressed]")).toBeNull();
   });
 
-  it("toggles the theme and labels it from the button data", () => {
+  it("applies each theme option and marks the chosen one", () => {
     render(
-      `<button data-theme-toggle data-light-label="Light mode" data-dark-label="Dark mode">` +
-        `<span data-theme-name>Light mode</span></button>`,
+      `<div data-theme-toggle>` +
+        `<button type="button" data-theme-option="light">Light</button>` +
+        `<button type="button" data-theme-option="dark">Dark</button>` +
+        `<button type="button" data-theme-option="system">System</button></div>`,
     );
-    const button = el<HTMLElement>("[data-theme-toggle]");
-    button.click();
+    const dark = el<HTMLElement>("[data-theme-option='dark']");
+    const light = el<HTMLElement>("[data-theme-option='light']");
+    dark.click();
     expect(document.documentElement.dataset["theme"]).toBe("dark");
-    expect(button.getAttribute("aria-pressed")).toBe("true");
-    expect(el("[data-theme-name]").textContent).toBe("Dark mode");
-    button.click();
+    expect(document.documentElement.dataset["themePreference"]).toBe("dark");
+    expect(dark.getAttribute("aria-pressed")).toBe("true");
+    expect(light.getAttribute("aria-pressed")).toBe("false");
+    light.click();
     expect(document.documentElement.dataset["theme"]).toBe("light");
-    expect(el("[data-theme-name]").textContent).toBe("Light mode");
+    expect(light.getAttribute("aria-pressed")).toBe("true");
+    expect(dark.getAttribute("aria-pressed")).toBe("false");
   });
 
-  it("falls back to default theme labels when the button carries none", () => {
-    render(`<button data-theme-toggle><span data-theme-name></span></button>`);
-    el<HTMLElement>("[data-theme-toggle]").click();
-    expect(el("[data-theme-name]").textContent).toBe("Dark");
+  describe("system theme preference", () => {
+    const listeners: Array<() => void> = [];
+    let systemMatches = false;
+
+    function stubSystemQuery(): void {
+      listeners.length = 0;
+      Object.defineProperty(window, "matchMedia", {
+        configurable: true,
+        value: (query: string) => ({
+          get matches() {
+            return query === "(prefers-color-scheme: dark)" && systemMatches;
+          },
+          addEventListener: (_type: string, listener: () => void) => {
+            listeners.push(listener);
+          },
+        }),
+      });
+    }
+
+    afterEach(() => {
+      Reflect.deleteProperty(window, "matchMedia");
+      systemMatches = false;
+    });
+
+    it("follows the operating setting while the system option is chosen", () => {
+      localStorage.setItem("theme", "system");
+      stubSystemQuery();
+      systemMatches = true;
+      render(`<div data-theme-toggle><button type="button" data-theme-option="system">System</button></div>`);
+      expect(document.documentElement.dataset["theme"]).toBe("dark");
+      expect(el<HTMLElement>("[data-theme-option='system']").getAttribute("aria-pressed")).toBe("true");
+      systemMatches = false;
+      for (const listener of listeners) listener();
+      expect(document.documentElement.dataset["theme"]).toBe("light");
+    });
+
+    it("ignores operating setting changes while an explicit theme is chosen", () => {
+      localStorage.setItem("theme", "light");
+      stubSystemQuery();
+      systemMatches = true;
+      render(`<div data-theme-toggle><button type="button" data-theme-option="light">Light</button></div>`);
+      expect(document.documentElement.dataset["theme"]).toBe("light");
+      for (const listener of listeners) listener();
+      expect(document.documentElement.dataset["theme"]).toBe("light");
+    });
   });
 
   it("clears the stored record on reset after confirmation", () => {
@@ -646,14 +692,6 @@ describe("progress storage edges", () => {
     store.write(PROGRESS_KEY, "x");
     store.remove(PROGRESS_KEY);
     expect(store.read(PROGRESS_KEY)).toBeNull();
-  });
-
-  it("toggles the theme without a name element", () => {
-    render(`<button data-theme-toggle></button>`);
-    const button = el<HTMLElement>("[data-theme-toggle]");
-    button.click();
-    expect(document.documentElement.dataset["theme"]).toBe("dark");
-    expect(button.getAttribute("aria-pressed")).toBe("true");
   });
 
   it("ignores completion triggers without a page", () => {

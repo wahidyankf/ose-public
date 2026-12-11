@@ -266,7 +266,7 @@ export const ACCEPTED_MASKS: readonly AcceptedMask[] = [
   {
     row: "P6S-05",
     name: "theme control",
-    selector: () => 'button[aria-label="Toggle theme"], button[data-theme-toggle]',
+    selector: () => 'button[aria-label="Toggle theme"], [data-theme-toggle]',
   },
   {
     row: "P6S-04",

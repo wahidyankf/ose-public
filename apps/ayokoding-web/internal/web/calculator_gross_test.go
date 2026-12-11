@@ -17,7 +17,7 @@ func TestCalculatorShowsAVeryLargeSalaryInFullDigits(t *testing.T) {
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
-	body := page.Body.String()
+	body := flatMarkup(page.Body.String())
 	for _, want := range []string{
 		`id="gross-salary-input" type="number" min="0" name="gross" value="100000000000000000000"`,
 		`1,200,000,000,000,000,000,000 USD`,
@@ -34,6 +34,12 @@ func TestCalculatorShowsAVeryLargeSalaryInFullDigits(t *testing.T) {
 	}
 }
 
+// flatMarkup folds every run of whitespace to one space. Prettier wraps a long tag's attributes across lines, and the
+// whitespace between attributes is not part of the markup contract, so the attribute checks compare the folded body.
+func flatMarkup(s string) string {
+	return strings.Join(strings.Fields(s), " ")
+}
+
 // TestCalculatorSavingsInputStartsEmptyWithoutASalary pins the rendered Savings tab for an unset salary (AYB-107, P8T-20):
 // the field is empty and the address carries no gross salary.
 func TestCalculatorSavingsInputStartsEmptyWithoutASalary(t *testing.T) {
@@ -42,7 +48,7 @@ func TestCalculatorSavingsInputStartsEmptyWithoutASalary(t *testing.T) {
 	if page.Code != http.StatusOK {
 		t.Fatalf("calculator status = %d, want 200", page.Code)
 	}
-	body := page.Body.String()
+	body := flatMarkup(page.Body.String())
 	if !strings.Contains(body, `id="gross-salary-input" type="number" min="0" name="gross" value=""`) {
 		t.Fatal("the Savings tab must render an empty gross salary input when no salary is entered")
 	}

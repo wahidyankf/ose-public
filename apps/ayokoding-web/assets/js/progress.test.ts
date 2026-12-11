@@ -30,9 +30,9 @@ import {
   markIncomplete,
   clampSidebarWidth,
   nextTabIndex,
-  nextTheme,
   parseSidebarWidth,
   parseTheme,
+  resolveTheme,
   refreshCourseDisplay,
   requestCarriesProgress,
   saveRecord,
@@ -52,6 +52,7 @@ import {
   type SidebarControl,
   type TabGroup,
   type ThemeControl,
+  type ThemePreference,
 } from "./progress";
 
 function memoryStorage(initial: Record<string, string> = {}) {
@@ -526,15 +527,14 @@ describe("theme toggle wiring (P3 E7)", () => {
   function themeHarness(saved: string | null) {
     const written = new Map<string, string>();
     if (saved !== null) written.set("theme", saved);
-    let applied: string = "light";
-    const toggles: Array<() => void> = [];
+    let applied: ThemePreference = "light";
+    const selections: Array<(preference: ThemePreference) => void> = [];
     const control: ThemeControl = {
-      getTheme: () => (applied === "dark" ? "dark" : "light"),
-      setTheme: (theme) => {
-        applied = theme;
+      setPreference: (preference) => {
+        applied = preference;
       },
-      onToggle: (handler) => {
-        toggles.push(handler);
+      onSelect: (handler) => {
+        selections.push(handler);
       },
     };
     const wired = wireThemeToggle(control, {
@@ -543,40 +543,48 @@ describe("theme toggle wiring (P3 E7)", () => {
         written.set(key, value);
       },
     });
-    return { wired, toggles, applied: () => applied, stored: () => written.get("theme") ?? null };
+    return { wired, selections, applied: () => applied, stored: () => written.get("theme") ?? null };
   }
 
-  it("restores the saved theme and toggles with persistence", () => {
-    const { wired, toggles, applied, stored } = themeHarness("dark");
+  it("restores the saved preference and applies each choice with persistence", () => {
+    const { wired, selections, applied, stored } = themeHarness("dark");
     expect(wired).toBe(true);
     expect(applied()).toBe("dark");
-    toggles[0]?.();
+    selections[0]?.("system");
+    expect(applied()).toBe("system");
+    expect(stored()).toBe("system");
+    selections[0]?.("light");
     expect(applied()).toBe("light");
     expect(stored()).toBe("light");
   });
 
-  it("defaults to light and cycles back to dark", () => {
+  it("defaults to light and keeps the system preference", () => {
     expect(parseTheme(null)).toBe("light");
     expect(parseTheme("dark")).toBe("dark");
-    expect(parseTheme("system")).toBe("light");
-    expect(nextTheme("light")).toBe("dark");
-    expect(nextTheme("dark")).toBe("light");
+    expect(parseTheme("system")).toBe("system");
+    expect(parseTheme("sepia")).toBe("light");
     const { applied } = themeHarness(null);
     expect(applied()).toBe("light");
   });
 
+  it("resolves the system preference from the operating system", () => {
+    expect(resolveTheme("system", true)).toBe("dark");
+    expect(resolveTheme("system", false)).toBe("light");
+    expect(resolveTheme("dark", false)).toBe("dark");
+    expect(resolveTheme("light", true)).toBe("light");
+  });
+
   it("survives blocked storage without throwing", () => {
-    let applied: string = "light";
-    const toggles: Array<() => void> = [];
+    let applied: ThemePreference = "light";
+    const selections: Array<(preference: ThemePreference) => void> = [];
     expect(
       wireThemeToggle(
         {
-          getTheme: () => "light",
-          setTheme: (theme) => {
-            applied = theme;
+          setPreference: (preference) => {
+            applied = preference;
           },
-          onToggle: (handler) => {
-            toggles.push(handler);
+          onSelect: (handler) => {
+            selections.push(handler);
           },
         },
         {
@@ -587,7 +595,7 @@ describe("theme toggle wiring (P3 E7)", () => {
         },
       ),
     ).toBe(true);
-    toggles[0]?.();
+    selections[0]?.("dark");
     expect(applied).toBe("dark");
   });
 

@@ -48,6 +48,9 @@ func registerShellSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the mobile navigation panel and its overlay are closed$`, world.StepMobileNavPanelAndOverlayClosed)
 	registerShellMenuSteps(ctx, world)
 	registerShellKeyboardSteps(ctx, world)
+	ctx.Given(`^a reader is on a content page$`, world.StepReaderIsOnContentPage)
+	ctx.When(`^the reader chooses the "([^"]*)" theme from the theme toggle$`, world.StepReaderChoosesThemeFromToggle)
+	ctx.Then(`^the page is set to the "([^"]*)" theme$`, world.StepPageIsSetToTheme)
 }
 
 func registerShellMenuSteps(ctx *godog.ScenarioContext, world *glue.World) {

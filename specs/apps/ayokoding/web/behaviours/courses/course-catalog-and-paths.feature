@@ -197,3 +197,57 @@ Feature: Course catalog and learning paths
     Given the real corpus has a career arc with published paths
     When a learner opens that arc's landing page
     Then each role card of the arc shows its title, its size, and its progress
+
+  # Old www: skills-fixed-arc-statement (AYW-117). Each skills path card carries the three ramp milestones as a compact strip.
+  @real-corpus
+  Scenario: Each skills path card shows the ramp milestone strip
+    Given the real corpus has skills paths in the paths hub
+    When a learner opens the skills category landing
+    Then each skills path card shows the ramp milestones "Dangerous", "Comfortable", and "Confident" in that order
+
+  # Old www: paths-hub-category-grouping (AYW-116). A path card says who the path is for, its size, its time, its progress, and links to it.
+  @real-corpus
+  Scenario: A path card shows who the path is for, its size, its estimated time, its progress in words, and a View path link
+    Given the real corpus has a path with a description, core phases, and estimated hours
+    When a learner opens the paths hub
+    Then that path card shows its description as who the path is for
+    And the card states its size in core phases and its estimated time
+    And the card states its progress in words
+    And the card ends with a "View path" link to that path
+
+  # Old www: paths-hub-category-grouping (AYW-119). A path with one core phase reads its phase count in the singular.
+  @fixture
+  Scenario: Path cards read singular for one core phase
+    Given a published path has one core phase
+    When a learner opens the paths hub
+    Then that path card reads "1 core phase" and never "1 core phases"
+
+  # Old www: skills-path-landing-body (AYW-131). An assumed course with no page in the locale shows its readable title.
+  @fixture
+  Scenario: An assumed course with no page in this locale shows a readable title, not a raw slug
+    Given a path assumes a course that has no page in Indonesian
+    When a reader opens that path's landing page in Indonesian
+    Then the "Before you start" note links to that course by its readable title
+    And no link in that note shows the raw course slug
+
+  # Old www: skills-path-landing-body (AYW-156). The paths hub and a path landing read in Indonesian under /id.
+  @fixture
+  Scenario: The paths hub and path landing read in Indonesian under /id
+    When a reader opens the paths hub at /id/learn/paths
+    Then the hub's course library link reads "Jelajahi seluruh pustaka kursus"
+    When a reader opens a path that assumes courses at /id
+    Then the "Before you start" heading reads "Sebelum memulai"
+
+  # Old www: prerequisite-display (AYW-142). A prerequisite link keeps the path context only when that course is in the active path.
+  @fixture
+  Scenario: A prerequisite link keeps the path context only when that course belongs to the active path
+    Given a course in an active path declares one prerequisite in that path and one outside it
+    When a learner opens that course in the path context
+    Then the link to the prerequisite in the path keeps the path context
+    And the link to the prerequisite outside the path opens its canonical course page without a path context
+
+  # Old www: path-order-nav (AYW-138). On a phone, the path readout states the course position as course k of N.
+  @fixture
+  Scenario: The path readout states the course position as course k of N on a phone
+    Given a reader on a phone opens the course "go-web" in the path "backend-id"
+    Then the path readout reads "course 2 of 3"

@@ -235,7 +235,7 @@ func BuildFragment(dataset Dataset, matrix RoleMatrix, state CalculatorState, lo
 	if fragment.ShowCost {
 		if city, ok := dataset.CityByID(state.CityID); ok {
 			fragment.ShowCityDetail = true
-			fragment.CityDetail = BuildCityDetail(dataset, &city, state, locale)
+			fragment.CityDetail = BuildCityDetail(dataset, &city, state, NamedScope{Country: true, Region: true}, locale)
 		} else {
 			fragment.CostTable = BuildCostTable(dataset, scope, state.Household, state.SchoolType, state.Area, locale)
 			linkCostRows(&fragment.CostTable, state, dataset, locale)
@@ -326,6 +326,11 @@ func DecodeFragmentFor(query url.Values, dataset Dataset, matrix RoleMatrix, loc
 		state.Region, state.CountryID, state.CityID = moved.Region, moved.CountryID, moved.CityID
 	}
 	fragment := BuildFragment(dataset, matrix, state, locale)
+	// The city detail's back link keeps only the country and region the query named (old www URL-006). BuildFragment sees
+	// the decoded state alone, so the decode layer narrows the link here, where the query is in hand.
+	if fragment.ShowCityDetail {
+		fragment.CityDetail.BackHref = backHref(state, QueryNamedScope(query, state), locale)
+	}
 	fragment.RegionAdvisory = advisory
 	if rawCity, ok := firstParam(query, ParamCity); ok && strings.TrimSpace(rawCity) != "" {
 		fragment.NeedsCity = false

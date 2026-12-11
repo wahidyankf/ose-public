@@ -19,7 +19,7 @@ func TestDualOrLocalShowsTheLocalAmountAlone(t *testing.T) {
 
 // TestBackHrefWithoutAScopeIsTheBareCostTab checks the bare back link: with no input chosen it is the calculator's cost tab.
 func TestBackHrefWithoutAScopeIsTheBareCostTab(t *testing.T) {
-	if got := backHref(DefaultState(), "en"); got != "/en/tools/cost-of-living-calculator" {
+	if got := backHref(DefaultState(), NamedScope{}, "en"); got != "/en/tools/cost-of-living-calculator" {
 		t.Fatalf("backHref = %q, want /en/tools/cost-of-living-calculator", got)
 	}
 }
@@ -29,7 +29,7 @@ func TestBackHrefWithoutAScopeIsTheBareCostTab(t *testing.T) {
 func TestCityDetailWithoutACountryShowsNoCountryData(t *testing.T) {
 	dataset := Dataset{Cities: []City{{ID: "x", Name: LocalizedString{En: "X"}, CountryID: "missing", Currency: "XYZ"}}}
 	state := CalculatorState{Household: Household{Adults: 1, SchoolKids: 1}, SchoolType: "public", Area: "center"}
-	detail := BuildCityDetail(dataset, &dataset.Cities[0], state, "en")
+	detail := BuildCityDetail(dataset, &dataset.Cities[0], state, NamedScope{}, "en")
 	if detail.HasCountry || detail.CountryName != "" || detail.HealthcareText != "" || detail.SchoolFlag {
 		t.Fatalf("a city without a country must show no country data: %+v", detail)
 	}

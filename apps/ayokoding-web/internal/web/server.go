@@ -259,6 +259,7 @@ type shell struct {
 	ThemeToggleLabel string
 	ThemeLightLabel  string
 	ThemeDarkLabel   string
+	ThemeSystemLabel string
 	ResizeLabel      string
 	// The phone navigation sheet: the locale's content tree, and the width control's copy.
 	NavTree         []sidebarItem
@@ -331,7 +332,7 @@ func (s *Server) baseShell(locale, title, description, canonical string) shell {
 		Canonical: s.cfg.SiteURL + canonical, Alternates: alternates,
 		OtherLocale: other, ThemeHook: true,
 		ThemeToggleLabel: labels["toggle"], ThemeLightLabel: labels["light"],
-		ThemeDarkLabel: labels["dark"], ResizeLabel: labels["resize"],
+		ThemeDarkLabel: labels["dark"], ThemeSystemLabel: localisedLabel(locale, "System", "Sistem"), ResizeLabel: labels["resize"],
 		NavTree:      mobileNavTree(s.deps.Content, s.deps.Paths, locale),
 		NavMenuLabel: nav["menu"], NavWidthLabel: nav["width"], NavWidthHint: nav["hint"],
 		NavWidthDefault: nav["default"], NavWidthWide: nav["wide"],
@@ -647,6 +648,8 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		"Kind":          "learning",
 		"CountPattern":  countPattern,
 		"Prerequisites": s.deps.Paths.Prerequisites(courseID),
+		"PrereqLinks":   s.prerequisiteLinks(locale, pathID, pathActive, courseID),
+		"Readout":       courseReadout(locale, s.deps.Paths, pathID, pathActive, courseID),
 		"Lessons":       lessons,
 		"PathID":        pathID,
 		"PathActive":    pathActive,
@@ -778,6 +781,9 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 			"ExtensionsNote": localisedLabel(locale,
 				"Take these after the core, in any order, or when a topic interests you.",
 				"Ambil setelah bagian inti, dalam urutan apa pun, atau saat topiknya menarik bagi Anda."),
+			"Assumes":        s.assumedCourses(locale, path),
+			"AssumesHeading": assumesHeading(locale == "id"),
+			"AssumesIntro":   assumesIntro(locale == "id"),
 		}
 		s.render(writer, request, "path", data)
 		return

@@ -182,4 +182,12 @@ func registerToolsSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the back link to all cities keeps "([^"]*)" and drops the city$`, world.StepBackLinkKeepsScopeDropsCity)
 	ctx.Given(`^a reader views the "([^"]*)" tab of the cost-of-living calculator at "(\d+)" pixels wide$`, world.StepReaderViewsCalculatorTabAtWidth)
 	ctx.Then(`^the "([^"]*)" control is at least 44 pixels tall$`, world.StepControlAtLeast44PixelsTall)
+	ctx.Given(`^a reader opens the cost-of-living calculator with the query "([^"]*)"$`, world.StepReaderOpensCalculatorWithQuery)
+	ctx.Then(`^the page address no longer carries the "([^"]*)" parameter$`, world.StepPageAddressNoLongerCarries)
+	ctx.Given(`^a reader opens the single-city detail with the query "([^"]*)"$`, world.StepReaderOpensSingleCityDetailWithQuery)
+	ctx.When(`^the reader reads the city detail back link$`, world.StepReaderReadsCityBackLink)
+	ctx.Then(`^the back link points to "([^"]*)"$`, world.StepBackLinkPointsTo)
+	ctx.Then(`^the back link does not include "([^"]*)"$`, world.StepBackLinkDoesNotInclude)
+	ctx.Then(`^the savings empty-state prompt is shown$`, world.StepSavingsEmptyStatePromptIsShown)
+	ctx.Then(`^the gross monthly salary input has keyboard focus$`, world.StepGrossSalaryInputHasKeyboardFocus)
 }

@@ -235,3 +235,15 @@ Feature: Bilingual accessible shell
       | locale | learn   | tools |
       | en     | Learn   | Tools |
       | id     | Belajar | Alat  |
+
+  # Old www: responsive (AYW-051). The theme toggle offers light, dark, and system, and sets the page to the chosen theme.
+  Scenario Outline: The theme toggle switches between light, dark, and system themes
+    Given a reader is on a content page
+    When the reader chooses the "<theme>" theme from the theme toggle
+    Then the page is set to the "<theme>" theme
+
+    Examples:
+      | theme  |
+      | light  |
+      | dark   |
+      | system |

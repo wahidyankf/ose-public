@@ -18,9 +18,17 @@
     <input type="hidden" name="tab" value="{{$state.Tab}}" />
     {{if eq $state.Tab "savings"}}
     <div class="calc-salary" data-salary-block>
+      {{$grossEmpty := eq .GrossValue ""}}
       <label class="calc-salary-label" for="gross-salary-input">{{index $copy "grossMonthlySalaryLabel"}}</label>
       <div class="calc-salary-row">
-        <input id="gross-salary-input" type="number" min="0" name="gross" value="{{.GrossValue}}" />
+        <input
+          id="gross-salary-input"
+          type="number"
+          min="0"
+          name="gross"
+          value="{{.GrossValue}}"
+          data-focus-when-empty="{{$grossEmpty}}"
+        />
         <span class="calc-salary-currency">{{index $copy "salaryCurrencyIndicator"}}</span>
       </div>
       <p class="calc-salary-explanation">{{index $copy "salaryCurrencyExplanation"}}</p>

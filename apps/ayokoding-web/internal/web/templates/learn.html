@@ -140,6 +140,12 @@
   <p class="path-card-description">{{.Description}}</p>
   {{end}} {{if .Goal}}
   <p class="path-card-goal">{{.Goal}}</p>
+  {{end}} {{if .Milestones}}
+  <ol class="path-ramp" data-ramp-strip>
+    {{range .Milestones}}
+    <li>{{.}}</li>
+    {{end}}
+  </ol>
   {{end}}
   <p class="path-card-meta">{{.Size}}{{if .Hours}} · {{.Hours}}{{end}}</p>
   <p class="path-card-progress">

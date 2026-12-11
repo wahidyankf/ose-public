@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
 import { bodyOf, gotoPage, statusOf } from "../support/http";
 import { storedValue, THEME_KEY } from "../support/storage";
 import { stateFor } from "../support/state";
-import { primaryPage } from "../support/witness";
+import { learningPages, nth, primaryPage } from "../support/witness";
 import { auditContrast, contrastFailures, settleStyles } from "../support/contrast";
 
 const { Given, When, Then } = createBdd();
@@ -191,7 +191,7 @@ Then("focus returns to its opener", async ({ page }) => {
 
 Given("a reader has chosen the dark theme", async ({ page }) => {
   await gotoPage(page, "/en");
-  await page.locator("[data-theme-toggle]").click();
+  await page.locator('[data-theme-option="dark"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   stateFor(page).theme = "dark";
 });
@@ -374,4 +374,23 @@ Then("that link changes its text colour and has no underline", async ({ page }) 
   await expect
     .poll(() => link.evaluate((element) => getComputedStyle(element).color), { message: "hovered link colour" })
     .toBe(full);
+});
+
+// Theme choice steps (old www responsive theme Outline). The toggle offers one option each for light, dark, and system; the
+// page records the choice on the document, and the system choice resolves through the operating setting.
+
+Given("a reader is on a content page", async ({ page }) => {
+  await gotoPage(page, nth(learningPages(), 0, "a learning page").route);
+});
+
+When("the reader chooses the {string} theme from the theme toggle", async ({ page }, theme: string) => {
+  await page.locator(`[data-theme-option="${theme}"]`).click();
+});
+
+Then("the page is set to the {string} theme", async ({ page }, theme: string) => {
+  const systemDark = await page.evaluate(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme;
+  await expect(page.locator("html")).toHaveAttribute("data-theme", resolved);
+  await expect(page.locator("html")).toHaveAttribute("data-theme-preference", theme);
+  await expect(page.locator(`[data-theme-option="${theme}"]`)).toHaveAttribute("aria-pressed", "true");
 });

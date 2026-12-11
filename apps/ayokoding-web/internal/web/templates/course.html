@@ -12,6 +12,9 @@
           <article class="article-body">
             {{template "breadcrumb" .Crumbs}}
             <h1>{{.Course.Title}}</h1>
+            {{if .Readout}}
+            <p class="path-readout" data-path-readout>{{.Readout}}</p>
+            {{end}}
             <header role="region" aria-label="{{.Header.Label}}" class="course-header">
               {{if .Header.Description}}
               <p class="course-lead">{{.Header.Description}}</p>
@@ -117,8 +120,8 @@
               <section data-prerequisites>
                 <h2>Prerequisites</h2>
                 <ul>
-                  {{range .Prerequisites}}
-                  <li><a href="/{{$.Shell.Lang}}/learn/courses/{{.ID}}">{{.Title}}</a></li>
+                  {{range .PrereqLinks}}
+                  <li><a href="{{.Href}}">{{.Title}}</a></li>
                   {{end}}
                 </ul>
               </section>

@@ -7,7 +7,7 @@ when_to_use: "Read when you need a worked reference for measuring annotation den
 
 ## Production Example and Required Annotations
 
-**Production example from ayokoding-www** (Golang Example 1):
+**Production example from ayokoding-web** (Golang Example 1):
 
 ```go
 package main // => Declares this is the main executable package

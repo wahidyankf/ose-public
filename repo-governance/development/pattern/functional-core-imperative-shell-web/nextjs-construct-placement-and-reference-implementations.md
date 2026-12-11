@@ -20,8 +20,7 @@ Next.js framework constructs are effects and belong in `shell/`:
 
 ## Reference Implementations
 
-All three Next.js content apps follow this pattern identically:
+The Next.js content app below follows this pattern:
 
 - `apps/ose-www/` — content/landing/search/seo/rss-feed features, each split into `core/` (parsers, schemas, builders)
   and `shell/` (fs repositories, tRPC routers, React components)
-- `apps/ayokoding-www/` — content/i18n/navigation/search features in the same split

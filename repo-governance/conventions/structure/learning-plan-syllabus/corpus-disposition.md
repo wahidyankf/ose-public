@@ -39,7 +39,7 @@ stateDiagram-v2
 **The default is `archive-with-plan`.** A syllabus corpus is the specification a deliverable was
 built from — the same role a hi-fi `.excalidraw.png` mockup plays for a UI screen — and, like that
 mockup, it archives with the plan unless a concrete outside consumer exists. The durable product is
-the shipped course body under `apps/ayokoding-www/content/`, not the syllabus that specified it.
+the shipped course body under `apps/ayokoding-web/content/`, not the syllabus that specified it.
 
 **The promotion trigger is falsifiable, not a vibe.** A corpus MUST switch to `promote-to:` the
 moment a **consumer outside `plans/`** reads it: a checker or agent, an Nx target, a build or

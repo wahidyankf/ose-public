@@ -25,7 +25,7 @@ Domain-specialized agents hallucinate less than generic orchestration because th
 - The action touches a specific app context (`apps/ose-www/...` → `apps-ose-www-content-maker` for content edits).
 - The action is a content/documentation change (`docs-maker`, `readme-maker`).
 - The action is repo-governance/repo-rules (`rules-maker`).
-- The action is a content-platform skill domain (`apps-ayokoding-www-by-example-maker`, `apps-ayokoding-www-in-the-field-maker`).
+- The action is a content-platform skill domain (`apps-ayokoding-web-by-example-maker`, `apps-ayokoding-web-in-the-field-maker`).
 
 **When to skip annotation** (default plan-execution Agent Selection suffices):
 

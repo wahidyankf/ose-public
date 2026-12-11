@@ -77,7 +77,7 @@ context: |
 
 ```
 docs-checker.md
-apps-ayokoding-www-general-maker.md
+apps-ayokoding-web-general-maker.md
 plan-execution-checker.md
 ```
 

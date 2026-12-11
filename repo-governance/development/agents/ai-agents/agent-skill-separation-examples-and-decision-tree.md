@@ -63,7 +63,7 @@ See `repo-assessing-criticality-confidence` Skill for level definitions.
 **Before Simplification** (1,100+ lines):
 
 ```markdown
-# apps-ayokoding-www-by-example-maker
+# apps-ayokoding-web-by-example-maker
 
 ## Weight System
 
@@ -91,15 +91,15 @@ See `repo-assessing-criticality-confidence` Skill for level definitions.
 ```markdown
 ---
 skills:
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - docs-creating-by-example-tutorials
 ---
 
-# apps-ayokoding-www-by-example-maker
+# apps-ayokoding-web-by-example-maker
 
 ## Content Patterns
 
-See `apps-ayokoding-www-developing-content` Skill for weight system, bilingual strategy.
+See `apps-ayokoding-web-developing-content` Skill for weight system, bilingual strategy.
 
 ## Example Structure
 

@@ -52,7 +52,7 @@ three separate level pages.
 ```
 
 The live FSM by-example tutorial at
-`apps/ayokoding-www/content/en/learn/software-engineering/software-architecture/finite-state-machine-fsm/by-example/overview.md`
+`apps/ayokoding-web/content/en/learn/software-engineering/software-architecture/finite-state-machine-fsm/by-example/overview.md`
 follows this exact pattern and can be used as a reference implementation.
 
 > **NOTE**: This section is automatically regenerable. If a heading on any level page changes,
@@ -69,7 +69,7 @@ follows this exact pattern and can be used as a reference implementation.
 - **Intermediate**: Examples 31-60 (40-75% coverage)
 - **Advanced**: Examples 61-85 (75-95% coverage)
 
-**Actual distributions in production** (ayokoding-www):
+**Actual distributions in production** (ayokoding-web):
 
 - Golang: 1-30 (beginner), 31-60 (intermediate), 61-85 (advanced)
 - Python: 1-27 (beginner), 28-54 (intermediate), 55-80 (advanced)

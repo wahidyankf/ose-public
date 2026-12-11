@@ -24,15 +24,15 @@ when_to_use: "Use for the second half of a worked feedback-loop example."
 
 ### Fixer Agents Using This Convention
 
-- [content-fixer.md](../../../agents/content-fixer.md) - ayokoding-www general Next.js content fixer
-- [tutorial-by-example-fixer.md](../../../agents/tutorial-by-example-fixer.md) - ayokoding-www by-example tutorial fixer
-- [content-fixer.md](../../../agents/content-fixer.md) - ayokoding-www factual accuracy fixer
+- [content-fixer.md](../../../agents/content-fixer.md) - ayokoding-web general content fixer
+- [tutorial-by-example-fixer.md](../../../agents/tutorial-by-example-fixer.md) - ayokoding-web by-example tutorial fixer
+- [content-fixer.md](../../../agents/content-fixer.md) - ayokoding-web factual accuracy fixer
 - [docs-tutorial-fixer.md](../../../agents/docs-tutorial-fixer.md) - Tutorial quality fixer
 - [content-fixer.md](../../../agents/content-fixer.md) - ose-www Next.js content fixer
 - [readme-fixer.md](../../../agents/readme-fixer.md) - README quality fixer
 - [docs-fixer.md](../../../agents/docs-fixer.md) - Documentation factual accuracy fixer
-- [tutorial-in-the-field-fixer.md](../../../agents/tutorial-in-the-field-fixer.md) - ayokoding-www in-the-field tutorial fixer
-- [apps-ayokoding-www-link-fixer.md](../../../agents/apps-ayokoding-www-link-fixer.md) - ayokoding-www link validation fixer
+- [tutorial-in-the-field-fixer.md](../../../agents/tutorial-in-the-field-fixer.md) - ayokoding-web in-the-field tutorial fixer
+- [apps-ayokoding-web-link-fixer.md](../../../agents/apps-ayokoding-web-link-fixer.md) - ayokoding-web link validation fixer
 - [docs-software-engineering-separation-fixer.md](../../../agents/docs-software-engineering-separation-fixer.md) - Software engineering documentation separation fixer
 - [repo-workflow-fixer.md](../../../agents/repo-workflow-fixer.md) - Repository workflow structural consistency fixer
 
@@ -48,7 +48,7 @@ when_to_use: "Use for the second half of a worked feedback-loop example."
 - [Tutorial Convention](../../conventions/tutorials/general.md)
 - [Content Quality Principles](../../conventions/writing/quality.md) - Universal content quality standards
 - [README Quality Convention](../../conventions/writing/readme-quality.md)
-- [Indonesian Content Policy](../../conventions/writing/indonesian-content-policy.md) - ayokoding-www bilingual content policy (English-first for technical tutorials)
+- [Indonesian Content Policy](../../conventions/writing/indonesian-content-policy.md) - ayokoding-web bilingual content policy (English-first for technical tutorials)
 
 **Infrastructure:**
 - [Temporary Files Convention](../infra/temporary-files.md) - Where to store fix reports (`local-tmp/<agent-family>/`)

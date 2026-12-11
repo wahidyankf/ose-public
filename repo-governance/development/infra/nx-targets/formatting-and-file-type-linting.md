@@ -46,7 +46,7 @@ Java has no wrapper and no build-tool formatter. `scripts/format-staged` sends e
 path through the same Prettier call as the other Prettier paths. `.prettierrc.json` loads
 `prettier-plugin-java` only for `*.java`, through an `overrides` entry, so the plugin does not also
 reformat the Java code fences in Markdown. The `.cs`, `.java`, and `.go` files this repository tracks are
-AyoKoding course content under `apps/ayokoding-www/content/`, so `csharpier`, `prettier-plugin-java`, and
+AyoKoding course content under `apps/ayokoding-web/content/`, so `csharpier`, `prettier-plugin-java`, and
 `gofmt` keep that content consistently formatted.
 
 **Tool linting** — file-scoped registry gates in `repo-config.yml`, **not** Nx targets:

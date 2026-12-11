@@ -26,11 +26,11 @@ when_to_use: "Use to find the doc backing this pattern."
 - `agents/rules-maker.md` - Example maker agent
 - `agents/rules-checker.md` - Example checker agent
 - `agents/repo-workflow-fixer.md` - Example fixer agent
-- `agents/apps-ayokoding-www-general-maker.md` - General Next.js content maker
-- `agents/apps-ayokoding-www-by-example-maker.md` - By-example tutorial maker
-- `agents/content-checker.md` - General Next.js content checker
+- `agents/apps-ayokoding-web-general-maker.md` - General content maker
+- `agents/apps-ayokoding-web-by-example-maker.md` - By-example tutorial maker
+- `agents/content-checker.md` - General content checker
 - `agents/tutorial-by-example-checker.md` - By-example tutorial checker
-- `agents/content-fixer.md` - General Next.js content fixer
+- `agents/content-fixer.md` - General content fixer
 - `agents/tutorial-by-example-fixer.md` - By-example tutorial fixer
 
 ---

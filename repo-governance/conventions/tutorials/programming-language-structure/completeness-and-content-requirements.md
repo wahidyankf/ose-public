@@ -44,8 +44,8 @@ tags: ["language-name", "tutorial-type", "skill-level"]
 
 **Rules:**
 
-- **No categories field**: Not used in ayokoding-www content
-- **No author field**: Not used in ayokoding-www content
+- **No categories field**: Not used in ayokoding-web content
+- **No author field**: Not used in ayokoding-web content
 - **Date format**: UTC+7 with ISO 8601 format
 - **Weight field**: MANDATORY - uses level-based system
 - **Tags**: JSON array format `["tag1", "tag2"]` (NOT dash-based YAML)

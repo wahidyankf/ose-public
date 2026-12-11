@@ -1,5 +1,5 @@
 ---
-description: Why ayokoding-www is English-first for technical tutorials, the principles this policy implements, and what language-selection topics are in vs. out of scope.
+description: Why ayokoding-web is English-first for technical tutorials, the principles this policy implements, and what language-selection topics are in vs. out of scope.
 when_to_use: Use when deciding whether a piece of content's language policy falls under this convention, or citing why English-first reduces maintenance burden.
 ---
 
@@ -17,7 +17,7 @@ This convention implements the following core principles:
 
 ## Purpose
 
-This convention establishes a clear content language policy for ayokoding-www to:
+This convention establishes a clear content language policy for ayokoding-web to:
 
 - Define the primary language for different content types
 - Prevent redundant translation effort for technical tutorials

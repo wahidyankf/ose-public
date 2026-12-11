@@ -28,7 +28,7 @@ when_to_use: "Read when deciding whether an example needs a diagram, which diagr
 
 **Guideline**: 30-50% of examples should include diagrams (30-50 total diagrams per language)
 
-**Actual diagram counts in production** (ayokoding-www):
+**Actual diagram counts in production** (ayokoding-web):
 
 - **Beginner level**: 7-11 diagrams (25-37% of 27-30 examples)
 - **Intermediate level**: 8-17 diagrams (30-60% of 20-30 examples)

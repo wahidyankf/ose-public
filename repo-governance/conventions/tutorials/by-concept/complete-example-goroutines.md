@@ -5,7 +5,7 @@ when_to_use: "Read when you need a worked reference example of a complete By-Con
 
 # Complete Section Example: Goroutines and Concurrency
 
-Below is a complete section from ayokoding-www demonstrating the recommended structure:
+Below is a complete section from ayokoding-web demonstrating the recommended structure:
 
 ## Goroutines and Concurrency (Golang Beginner)
 

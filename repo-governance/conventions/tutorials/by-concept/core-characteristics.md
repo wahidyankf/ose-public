@@ -53,7 +53,7 @@ Sections prioritize:
 - **Intermediate**: 12-20 sections (40-75% coverage) - Production patterns
 - **Advanced**: 10-20 sections (75-95% coverage) - Expert mastery
 
-**Actual ranges observed in production** (ayokoding-www):
+**Actual ranges observed in production** (ayokoding-web):
 
 - Golang: 60 sections (20/21/19)
 - Python: 42 sections (20/12/10)

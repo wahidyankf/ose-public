@@ -22,7 +22,6 @@ canonical set, organized by tier:
 | Filename                                      | Domain             | Deploys to              |
 | --------------------------------------------- | ------------------ | ----------------------- |
 | `ose-www-test-local-deploy-prod.yml`          | `ose-www`          | `prod-ose-www`          |
-| `ayokoding-www-test-local-deploy-prod.yml`    | `ayokoding-www`    | `prod-ayokoding-www`    |
 | `organiclever-www-test-local-deploy-prod.yml` | `organiclever-www` | `prod-organiclever-www` |
 
 ## Library deploy workflows

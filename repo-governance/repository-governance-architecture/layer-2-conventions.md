@@ -14,7 +14,7 @@ when_to_use: Use for Layer 2's scope and governance relationships.
 **Scope**:
 
 - **docs/** directory (all documentation)
-- **apps/** (ayokoding-www, ose-www content)
+- **apps/** (ayokoding-web, ose-www content)
 - **plans/** directory (project planning)
 - **README files** (repository root and project READMEs)
 

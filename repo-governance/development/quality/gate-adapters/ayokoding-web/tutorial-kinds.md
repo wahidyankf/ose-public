@@ -9,7 +9,7 @@ when_to_use: >-
 
 # AyoKoding Tutorial Kinds
 
-Part of the [AyoKoding WWW Gate Adapter](../ayokoding-www.md), whose shared tutorial rules (density band, "Why It
+Part of the [AyoKoding Web Gate Adapter](../ayokoding-web.md), whose shared tutorial rules (density band, "Why It
 Matters", annotation notation) and site compliance apply to every kind below. A count below its floor is a
 HIGH-confidence finding but needs authored content, so the propagation records it `needs-decision` rather than writing
 examples.

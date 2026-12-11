@@ -14,7 +14,7 @@ when_to_use: "Use when you need the closing notes on the weight system, or when 
 
 The rule connects them: folder at directory depth N uses weight range N, content inside uses weight range N+1.
 
-The level-based weight system above is the complete reference for ayokoding-www content navigation.
+The level-based weight system above is the complete reference for ayokoding-web content navigation.
 
 **Notes:**
 

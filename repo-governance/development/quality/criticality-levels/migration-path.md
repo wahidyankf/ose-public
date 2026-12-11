@@ -37,7 +37,7 @@ Existing agents using different terminology should migrate to this convention.
 - docs-tutorial-checker
 - docs-software-engineering-separation-checker
 - content-checker
-- apps-ayokoding-www-link-checker
+- apps-ayokoding-web-link-checker
 - docs-link-checker ([OK]/[BROKEN]/[REDIRECT] + CRITICAL/HIGH/MEDIUM/LOW)
 - rules-checker
 
@@ -56,7 +56,7 @@ Update all fixer agents to use priority-based execution:
 - tutorial-by-example-fixer
 - content-fixer
 - tutorial-in-the-field-fixer
-- apps-ayokoding-www-link-fixer
+- apps-ayokoding-web-link-fixer
 - docs-tutorial-fixer
 - docs-software-engineering-separation-fixer
 - content-fixer

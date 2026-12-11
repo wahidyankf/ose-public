@@ -64,7 +64,7 @@ When simplifying an agent:
 - `repo-generating-validation-reports` - Report generation, UUID chains, timestamps
 - `repo-assessing-criticality-confidence` - Criticality levels, confidence assessment
 - `repo-applying-maker-checker-fixer` - Three-stage workflow, mode handling
-- `apps-ayokoding-www-developing-content` - Next.js 16 content patterns for ayokoding-www, bilingual content strategy
+- `apps-ayokoding-web-developing-content` - content patterns for ayokoding-web, bilingual content strategy
 - `apps-ose-www-developing-content` - Next.js 16 content patterns for ose-www
 - `docs-creating-by-example-tutorials` - Annotation standards, five-part structure
 - `docs-creating-accessible-diagrams` - Color palettes, accessibility

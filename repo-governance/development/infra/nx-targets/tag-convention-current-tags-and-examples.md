@@ -9,10 +9,6 @@ when_to_use: Use when copying an existing project's tag set as a template or che
 
 | Project                   | Tags                                                                    |
 | ------------------------- | ----------------------------------------------------------------------- |
-| `ayokoding-cli`           | `["type:app", "platform:cli", "lang:go", "domain:ayokoding"]`           |
-| `ayokoding-www`           | `["type:app", "platform:nextjs", "lang:ts", "domain:ayokoding"]`        |
-| `ayokoding-www-be-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
-| `ayokoding-www-fe-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
 | `ayokoding-web`           | `["type:app", "platform:web", "lang:go", "domain:ayokoding"]`           |
 | `ayokoding-web-be-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
 | `ayokoding-web-fe-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
@@ -35,15 +31,6 @@ A Go backend app declares all four dimensions:
 {
   "name": "ayokoding-web",
   "tags": ["type:app", "platform:web", "lang:go", "domain:ayokoding"]
-}
-```
-
-A Go CLI owner follows the same four-dimension shape:
-
-```json
-{
-  "name": "ayokoding-cli",
-  "tags": ["type:app", "platform:cli", "lang:go", "domain:ayokoding"]
 }
 ```
 

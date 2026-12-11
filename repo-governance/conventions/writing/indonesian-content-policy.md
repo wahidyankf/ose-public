@@ -1,11 +1,11 @@
 ---
-description: Policy defining when and how to create Indonesian content in ayokoding-www bilingual platform
-when_to_use: Use when deciding what language to write new ayokoding-www content in, or whether an Indonesian translation of existing content is warranted.
+description: Policy defining when and how to create Indonesian content in ayokoding-web bilingual platform
+when_to_use: Use when deciding what language to write new ayokoding-web content in, or whether an Indonesian translation of existing content is warranted.
 ---
 
-# Indonesian Content Policy - ayokoding-www
+# Indonesian Content Policy - ayokoding-web
 
-This document defines the policy for Indonesian language content in ayokoding-www, establishing when Indonesian content should be created and what types of content are appropriate for Indonesian translation.
+This document defines the policy for Indonesian language content in ayokoding-web, establishing when Indonesian content should be created and what types of content are appropriate for Indonesian translation.
 
 ## Contents
 
@@ -19,7 +19,7 @@ This document defines the policy for Indonesian language content in ayokoding-ww
 
 ## Core Policy: English-First for Technical Tutorials
 
-**CRITICAL RULE**: ayokoding-www is **English-first** for technical tutorials and programming language content.
+**CRITICAL RULE**: ayokoding-web is **English-first** for technical tutorials and programming language content.
 
 **Rationale**:
 

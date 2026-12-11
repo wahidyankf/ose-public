@@ -39,14 +39,13 @@ never a cap. Without an adapter, only the generic rules apply.
 
 The checker reports none of these properties; the entry and exit checks run their owners.
 
-| Property                                     | Owned by                                                      | This repository runs                       |
-| -------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------ |
-| Markdown formatting and lint                 | the formatter and linter                                      | `format-staged`, `markdownlint`            |
-| File names                                   | the file-name validator                                       | `md-naming`                                |
-| Diagram rendering, label length, and palette | the diagram validator                                         | `md-mermaid`, `md-mermaid-repository`      |
-| Example execution and lesson-to-file match   | the product's example harness, where its adapter declares one | `ayokoding-www:examples:check` (AyoKoding) |
+| Property                                     | Owned by                 | This repository runs                  |
+| -------------------------------------------- | ------------------------ | ------------------------------------- |
+| Markdown formatting and lint                 | the formatter and linter | `format-staged`, `markdownlint`       |
+| File names                                   | the file-name validator  | `md-naming`                           |
+| Diagram rendering, label length, and palette | the diagram validator    | `md-mermaid`, `md-mermaid-repository` |
 
-A property no tool owns leaves the table and becomes judgeable. Where the product's gate adapter declares an example harness, that harness owns whether an opted-in example runs and whether its lesson block matches its file, and the checker reports neither; for any other page, whether an example runs is judgeable. Links and front matter in the content trees stay judgeable.
+A property no tool owns leaves the table and becomes judgeable: whether an example runs and whether its lesson block matches its file are judgeable. Links and front matter in the content trees stay judgeable.
 
 ## Cycle
 

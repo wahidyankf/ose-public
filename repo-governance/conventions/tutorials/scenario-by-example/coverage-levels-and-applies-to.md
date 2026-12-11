@@ -1,5 +1,5 @@
 ---
-description: The Beginner/Intermediate/Advanced coverage bands for scenario by-example content and which ayokoding-www tracks this convention governs.
+description: The Beginner/Intermediate/Advanced coverage bands for scenario by-example content and which ayokoding-web tracks this convention governs.
 when_to_use: Use when placing an example into a coverage level or confirming whether a given tutorial track is governed by this convention.
 ---
 
@@ -38,7 +38,7 @@ when_to_use: Use when placing an example into a coverage level or confirming whe
 
 ## Applies To
 
-This convention governs scenario by-example content in ayokoding-www:
+This convention governs scenario by-example content in ayokoding-web:
 
 - `information-security/roles/ciso/by-example/` — CISO security governance track
 

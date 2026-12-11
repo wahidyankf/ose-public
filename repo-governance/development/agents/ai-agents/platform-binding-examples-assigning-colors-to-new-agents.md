@@ -39,7 +39,7 @@ flowchart TD
   - Write tool needed for audit reports in `local-tmp/<agent-family>/`
   - Edit tool needed for cache file management (external-links-status.yaml updates)
   - Bash tool needed for UTC+7 timestamps
-  - Examples: docs-link-checker, apps-ayokoding-www-link-checker
+  - Examples: docs-link-checker, apps-ayokoding-web-link-checker
 - **Deployers with Bash only**: Use `purple` (Implementor)
   - Execute deployment orchestration (purple's "executes plans/orchestrates tasks")
   - Don't create or edit files, only run git/deployment commands

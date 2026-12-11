@@ -28,11 +28,11 @@ The **per-app prefix** is the app's Nx project name upcased with `_` separators:
 
 ## Runtime port contract
 
-Every port-binding app in this repository — the three Next.js sites and the Go backend alike —
+Every port-binding app in this repository — the two Next.js sites and the Go backend alike —
 resolves its listener port by one precedence rule:
 
 1. An explicit **`--port` flag** passed at start time.
-2. The app's **prefixed variable** (`OSE_WWW_PORT`, `AYOKODING_WWW_PORT`, `AYOKODING_WEB_PORT`, …),
+2. The app's **prefixed variable** (`OSE_WWW_PORT`, `AYOKODING_WEB_PORT`, …),
    formed by the per-app prefix rule above.
 3. The app's **compiled-in default**, which is also the value recorded in
    [web-sites.md](../../../../docs/reference/web-sites.md).

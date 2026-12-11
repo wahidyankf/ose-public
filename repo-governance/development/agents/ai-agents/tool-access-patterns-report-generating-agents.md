@@ -33,7 +33,7 @@ ALL checker agents MUST write their validation/audit reports to their own `local
 4. tutorial-by-example-checker
 5. tutorial-in-the-field-checker
 6. content-checker
-7. apps-ayokoding-www-link-checker
+7. apps-ayokoding-web-link-checker
 8. content-checker
 9. docs-checker
 10. docs-tutorial-checker

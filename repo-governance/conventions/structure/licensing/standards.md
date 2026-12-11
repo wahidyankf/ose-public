@@ -23,8 +23,7 @@ all use the same MIT text.
 | Directory                 | License | Notes |
 | ------------------------- | ------- | ----- |
 | `LICENSE` (root)          | MIT     |       |
-| `apps/ayokoding-cli/`     | MIT     |       |
-| `apps/ayokoding-www/`     | MIT     |       |
+| `apps/ayokoding-web/`     | MIT     |       |
 | `apps/organiclever-www/`  | MIT     |       |
 | `apps/ose-www/`           | MIT     |       |
 | `specs/`                  | MIT     |       |
@@ -41,7 +40,7 @@ The root `LICENSE` file is MIT. It covers any code or content not covered by a m
 per-directory LICENSE file, including:
 
 - E2E test suites (`apps/*-e2e/`) — the only directories currently without a per-directory
-  LICENSE file; every internal CLI tool (such as `apps/ayokoding-cli/`) carries one
+  LICENSE file; every internal CLI tool carries one
 - Documentation (`docs/`, `repo-governance/`, `plans/`)
 - AI agent configuration (`.claude/`, `.opencode/`)
 

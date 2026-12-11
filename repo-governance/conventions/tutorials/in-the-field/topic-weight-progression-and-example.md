@@ -36,7 +36,7 @@ When creating in-the-field content for a new domain:
 
 ## Example: Java Programming Language
 
-See actual implementation in `/apps/ayokoding-www/content/en/learn/software-engineering/programming-languages/java/in-the-field/`:
+See actual implementation in `/apps/ayokoding-web/content/en/learn/software-engineering/programming-languages/java/in-the-field/`:
 
 ```yaml
 # Foundation Layer (10000000-10000003)

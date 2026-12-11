@@ -6,7 +6,7 @@ when_to_use: Use when a course or teaching-material app needs to ship a worked-e
 # Content-Fixture Exclusion
 
 Course and teaching material sometimes ships an env file as a **worked example** — an
-ayokoding-www self-hosting kata that demonstrates a secret committed to a repo, for instance. Those
+ayokoding-web self-hosting kata that demonstrates a secret committed to a repo, for instance. Those
 files are published curriculum, not real environment files, and blocking them stops agents from
 authoring, linting, or even `git stash`-ing the course they belong to.
 

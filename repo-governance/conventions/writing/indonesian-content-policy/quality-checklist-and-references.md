@@ -31,7 +31,7 @@ Before creating Indonesian content, verify:
 
 **Agents**:
 
-- `apps-ayokoding-www-general-maker` - Creates ayokoding-www content following this policy
-- `apps-ayokoding-www-by-example-maker` - Creates by-example tutorials (English-first)
-- `apps-ayokoding-www-in-the-field-maker` - Creates in-the-field production guides (English-first)
+- `apps-ayokoding-web-general-maker` - Creates ayokoding-web content following this policy
+- `apps-ayokoding-web-by-example-maker` - Creates by-example tutorials (English-first)
+- `apps-ayokoding-web-in-the-field-maker` - Creates in-the-field production guides (English-first)
 - `content-checker` - Validates compliance with this policy

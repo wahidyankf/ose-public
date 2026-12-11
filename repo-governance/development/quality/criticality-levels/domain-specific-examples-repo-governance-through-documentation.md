@@ -1,5 +1,5 @@
 ---
-description: "Examples for repo-governance, ayokoding-www, ose-www, docs checkers."
+description: "Examples for repo-governance, ayokoding-web, ose-www, docs checkers."
 when_to_use: "Use for a domain example in these checkers."
 ---
 
@@ -33,7 +33,7 @@ when_to_use: "Use for a domain example in these checkers."
 - Consider alternative organization
 - Potential future sections
 
-### Next.js Content - ayokoding-www (general-checker, facts-checker, link-checker)
+### Content - ayokoding-web (general-checker, facts-checker, link-checker)
 
 **CRITICAL**:
 

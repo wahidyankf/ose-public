@@ -25,7 +25,7 @@ Where:
 - **`{feature}`** = feature file name in kebab-case
 
 The owner segment is already inside `specs/apps/<product>/`, so it carries the bare surface name:
-`ayokoding/cli/`, not `ayokoding/ayokoding-cli/`. A backend is always `be`, never `api`.
+`ayokoding/web/`, not `ayokoding/ayokoding-web/`. A backend is always `be`, never `api`.
 
 ### Domain Subdirectory Rules
 

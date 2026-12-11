@@ -23,7 +23,7 @@ The **content-checker** agent validates:
 
 The **in-the-field-quality-gate** workflow orchestrates:
 
-1. **apps-ayokoding-www-general-maker**: Creates/updates production guides
+1. **apps-ayokoding-web-general-maker**: Creates/updates production guides
 2. **content-checker**: Validates against standards
 3. **User review**: Reviews audit report
 4. **content-fixer**: Applies validated fixes

@@ -1,23 +1,22 @@
 ---
-description: "Worked spec-organization patterns for ayokoding-www and CLI apps."
+description: "Worked spec-organization patterns for ayokoding-web and CLI apps."
 when_to_use: "Use when structuring specs/ for a new app and want an existing pattern to follow."
 ---
 
 # Existing Patterns to Follow
 
-## ayokoding-www specs
+## ayokoding-web specs
 
-`specs/apps/ayokoding/www/` is a [logical owner corpus](../../../conventions/structure/specs-directory-structure/logical-owner-corpus.md) for the one site AyoKoding deploys:
+`specs/apps/ayokoding/web/` is a [logical owner corpus](../../../conventions/structure/specs-directory-structure/logical-owner-corpus.md) for the one site AyoKoding deploys:
 
-- `specs/apps/ayokoding/www/architecture.md` — the as-built C4 view, kept current with the App Router structure and the tRPC routers
-- `specs/apps/ayokoding/www/behaviours/backend/` — scenarios for tRPC procedures, consumed by `ayokoding-www-be-e2e`
-- `specs/apps/ayokoding/www/behaviours/frontend/` — scenarios for what a learner sees
+- `specs/apps/ayokoding/web/architecture.md` — the as-built C4 view, kept current with the app's structure
+- `specs/apps/ayokoding/web/behaviours/` — the Gherkin scenarios for what the app does and what a learner sees
 
-When a new tRPC router is added to `apps/ayokoding-www/`, `architecture.md` gains the component and `behaviours/backend/` gains the scenarios, in the same delivery unit.
+When a new backend route is added to `apps/ayokoding-web/`, `architecture.md` gains the component and `behaviours/` gains the scenarios, in the same delivery unit.
 
 ## CLI apps
 
-Executable tools (`Rhino`, `ayokoding-cli`) use the same project-local enforcement path:
+Executable tools such as `Rhino` use the same project-local enforcement path:
 
 - Each active scenario has exactly one mandatory Unit binding.
 - Applicable local-resource and public-process concerns have exactly one Integration or E2E

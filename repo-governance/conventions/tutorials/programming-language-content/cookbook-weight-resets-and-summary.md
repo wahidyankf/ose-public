@@ -33,4 +33,4 @@ reference/
 - **Level 5** (language folder): Language folder's `_index.md` at 10002
 - **Level 6** (content inside language folder): `overview.md` at 100000, category folders' `_index.md` at 100002, 100003, 100004...
 - **Level 7** (content inside category folders): 1000000, 1000001, 1000002... (resets per category parent)
-- Follows ayokoding-www's level-based system: folder at level N has `_index.md` at level N, content inside at level N+1
+- Follows ayokoding-web's level-based system: folder at level N has `_index.md` at level N, content inside at level N+1

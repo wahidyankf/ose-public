@@ -37,7 +37,8 @@ This convention establishes the pattern for nesting code fences when documenting
 This convention applies to markdown content in:
 
 - **docs/** - Documentation showing markdown examples
-- **Next.js sites** - Content demonstrating markdown structure (ayokoding-www, ose-www)
+- **Next.js sites** - Content demonstrating markdown structure (ose-www)
+- **ayokoding-web** - Educational content served by the VM-hosted Go app
 - **plans/** - Planning documents with markdown examples
 - **Repository root files** - README.md, CONTRIBUTING.md when documenting markdown
 

@@ -9,7 +9,7 @@ when_to_use: "Read when you need to confirm whether a topic falls inside this co
 
 **Universal Application**: This convention applies to **all by-example tutorial content** across the repository:
 
-- **apps/ayokoding-www/content/** - Canonical location for programming language tutorials (Java, Golang, Python, etc.)
+- **apps/ayokoding-web/content/** - Canonical location for programming language tutorials (Java, Golang, Python, etc.)
 - **apps/ose-www/content/** - Platform tutorials using by-example approach
 - **Any other location** - By-example tutorials regardless of directory
 
@@ -42,7 +42,7 @@ when_to_use: "Read when you need to confirm whether a topic falls inside this co
 
 ## Related Agents
 
-- [apps-ayokoding-www-by-example-maker](../../../../agents/apps-ayokoding-www-by-example-maker.md) — Creates by-example content
+- [apps-ayokoding-web-by-example-maker](../../../../agents/apps-ayokoding-web-by-example-maker.md) — Creates by-example content
 - [tutorial-by-example-checker](../../../../agents/tutorial-by-example-checker.md) — Validates by-example standards
 - [tutorial-by-example-fixer](../../../../agents/tutorial-by-example-fixer.md) — Applies validated fixes
 

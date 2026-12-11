@@ -14,4 +14,4 @@ This convention ensures documentation references to AyoKoding educational conten
 - Migrating domains or hosting infrastructure
 - Archiving or backing up documentation
 
-**Key insight**: Content in `apps/ayokoding-www/` is part of the **same repository**. References from `docs/` to AyoKoding content should use repository-internal linking (relative paths), not public web linking (external URLs).
+**Key insight**: Content in `apps/ayokoding-web/` is part of the **same repository**. References from `docs/` to AyoKoding content should use repository-internal linking (relative paths), not public web linking (external URLs).

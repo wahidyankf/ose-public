@@ -47,22 +47,22 @@ The pre-push hook does not run integration tests, E2E tests, or deployment workf
 ## PASS: Fixing a CI failure discovered during verification
 
 ```
-Agent: Pushed feat(ayokoding-www): rebuild search index in origin main.
+Agent: Pushed feat(ose-www): rebuild search index in origin main.
 
 Triggering CI:
-  gh workflow run ayokoding-www-test-local-deploy-prod.yml
+  gh workflow run ose-www-test-local-deploy-prod.yml
 
-Monitoring: run 12345679 failed — integration test failure in ayokoding-www.
+Monitoring: run 12345679 failed — integration test failure in ose-www.
 
 Root cause: Search seed fixture missing from integration test setup.
 
 Fix:
-  git add apps/ayokoding-www/tests/integration/fixtures/search-seed.json
-  git commit -m "fix(ayokoding-www): add missing search seed fixture for integration test"
+  git add apps/ose-www/tests/integration/fixtures/search-seed.json
+  git commit -m "fix(ayokoding-web): add missing search seed fixture for integration test"
   git push origin main
 
 Re-triggering CI:
-  gh workflow run ayokoding-www-test-local-deploy-prod.yml
+  gh workflow run ose-www-test-local-deploy-prod.yml
 
 Result: All steps passed. Work is complete.
 ```

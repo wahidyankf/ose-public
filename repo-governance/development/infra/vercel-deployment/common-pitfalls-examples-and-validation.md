@@ -17,7 +17,7 @@ absent at runtime.
 
 ### Pitfall 2: Assuming Nx orchestration applies to Vercel builds
 
-**Scenario**: A developer runs `nx build ayokoding-www` and confirms the full pipeline works, then
+**Scenario**: A developer runs `nx build ose-www` and confirms the full pipeline works, then
 assumes Vercel will do the same.
 
 **Fix**: `nx build` and Vercel's build are independent pipelines. `vercel.json`'s `buildCommand`
@@ -39,49 +39,49 @@ Vercel project settings).
 
 **Fix**: Confirm the Vercel project's root directory setting. Scripts in `buildCommand` run
 relative to that directory. In this monorepo, `buildCommand` runs from the app directory (e.g.,
-`apps/ayokoding-www/`).
+`apps/ose-www/`).
 
 ## Examples
 
-### PASS: `ayokoding-www` — `buildCommand` mirrors `dependsOn`
+### PASS: `ose-www` — `buildCommand` mirrors `dependsOn`
 
-`apps/ayokoding-www/project.json`:
+`apps/ose-www/project.json`:
 
 ```json
 "build": {
-  "dependsOn": ["generate-indexes", "generate-search-data"]
+  "dependsOn": ["generate-search-data"]
 }
 ```
 
-`apps/ayokoding-www/vercel.json`:
+`apps/ose-www/vercel.json`:
 
 ```json
 {
-  "buildCommand": "npx tsx src/scripts/generate-indexes.ts && npx tsx src/scripts/generate-search-data.ts && next build"
+  "buildCommand": "npx tsx src/scripts/generate-search-data.ts && next build"
 }
 ```
 
-Both entries are present and in the same order.
+The `generate-search-data` step runs in both places.
 
 ### FAIL: `dependsOn` target added but `vercel.json` not updated
 
-`apps/ayokoding-www/project.json`:
+`apps/ose-www/project.json`:
 
 ```json
 "build": {
-  "dependsOn": ["generate-indexes", "generate-search-data", "generate-sitemaps"]
+  "dependsOn": ["generate-search-data", "generate-sitemaps"]
 }
 ```
 
-`apps/ayokoding-www/vercel.json`:
+`apps/ose-www/vercel.json`:
 
 ```json
 {
-  "buildCommand": "npx tsx src/scripts/generate-indexes.ts && npx tsx src/scripts/generate-search-data.ts && next build"
+  "buildCommand": "npx tsx src/scripts/generate-search-data.ts && next build"
 }
 ```
 
-`generate-sitemaps` runs locally via Nx but is absent from `buildCommand`. Vercel deployments
+A `generate-sitemaps` target added to `dependsOn` runs locally via Nx but is absent from `buildCommand`. Vercel deployments
 produce an app without the generated sitemaps.
 
 ## Validation

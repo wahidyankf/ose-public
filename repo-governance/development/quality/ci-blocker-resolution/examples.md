@@ -9,13 +9,13 @@ when_to_use: "Use for a concrete example of a proper CI-blocker fix."
 
 ```
 Developer: I'm implementing a new feature in organiclever-www.
-           Running test:quick, I see that ayokoding-www has
-           a failing typecheck due to stale generated indexes.
+           Running test:quick, I see that ose-www has
+           a failing typecheck due to stale generated search data.
 
 Action:
-1. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes` to regenerate them
-2. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:typecheck` to confirm it passes
-3. Commit: "fix(ayokoding-www): regenerate indexes from updated content"
+1. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:generate-search-data` to regenerate them
+2. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:typecheck` to confirm it passes
+3. Commit: "fix(ose-www): regenerate search data from updated content"
 4. Continue with organiclever-www feature work
 ```
 
@@ -23,7 +23,7 @@ Action:
 
 ```
 Developer: I'm implementing a new feature in organiclever-www.
-           Running test:quick, I see that ayokoding-www has
+           Running test:quick, I see that ayokoding-web has
            a failing typecheck. That's not my project.
 
 Action: git push --no-verify

@@ -5,7 +5,7 @@ when_to_use: Use when assigning or auditing weight values for a language's tutor
 
 # Navigation Pattern: Weight Values
 
-Uses ayokoding-www's level-based weight system with powers of 10 ranges:
+Uses ayokoding-web's level-based weight system with powers of 10 ranges:
 
 **Path Calculation:**
 
@@ -67,4 +67,4 @@ tutorials/
 2. **Content INSIDE folder** is one level deeper → uses level N+1 base weight
 3. **Weights RESET per parent**: by-concept/ and by-example/ both start at 10000000 for overview.md (different parents, independent sequences)
 
-See the ayokoding-www developing content skill for complete level-based weight system details.
+See the ayokoding-web developing content skill for complete level-based weight system details.

@@ -11,7 +11,7 @@ Tutorials are **learning-oriented** documentation that guide learners through ac
 
 **Scope**: Applies to **all tutorial content in the repository**, including:
 
-- **apps/ayokoding-www/content/** - Canonical location for programming language and educational tutorials (Java, Golang, Python, etc.)
+- **apps/ayokoding-web/content/** - Canonical location for programming language and educational tutorials (Java, Golang, Python, etc.)
 - **apps/ose-www/content/** - Platform tutorials and guides
 - **Any other location** - Tutorial content regardless of directory
 

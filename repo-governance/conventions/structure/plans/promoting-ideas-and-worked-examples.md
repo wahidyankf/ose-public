@@ -40,5 +40,5 @@ routing matrix names `plans/ideas/` as one of its candidate durable homes.
 
 Two illustrative short-proposal artifacts already live in the repo's teaching content and are useful
 models for the two-pager's shape: a Shape Up pitch
-(`apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/software-product-engineering/learning/artifacts/ex-29-shape-up-pitch.md`)
+(`apps/ayokoding-web/content/en/learn/fundamentally-strong/software-engineer/software-product-engineering/learning/artifacts/ex-29-shape-up-pitch.md`)
 and a product brief (`…/ex-30-full-product-brief-consistency.md`).

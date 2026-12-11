@@ -1,6 +1,6 @@
 ---
 description: Three worked FAIL/PASS pairs showing the most common ways teams accidentally duplicate educational content, omit prerequisites, or misplace repository-specific content
-when_to_use: Read this when reviewing a docs/explanation/ or ayokoding-www draft for the most common content-separation mistakes before publishing.
+when_to_use: Read this when reviewing a docs/explanation/ or ayokoding-web draft for the most common content-separation mistakes before publishing.
 ---
 
 # Common Mistakes to Avoid
@@ -26,14 +26,14 @@ Use `let` for immutable bindings, `let mut` when you need mutation...
 
 ````
 
-**Why it fails**: This is educational content about Rust syntax. Belongs in ayokoding-www, not docs/explanation/.
+**Why it fails**: This is educational content about Rust syntax. Belongs in ayokoding-web, not docs/explanation/.
 
 **PASS: Repository-specific convention**:
 
 ```markdown
 # docs/explanation/.../rust/best-practices.md
 
-**Prerequisite**: Complete the ayokoding-www Rust By Example tutorial.
+**Prerequisite**: Complete the ayokoding-web Rust By Example tutorial.
 
 ## Naming in OSE Platform
 
@@ -46,7 +46,7 @@ OSE Platform Rust code follows these conventions:
 **Rationale**: Explicit domain terminology for Shariah compliance clarity.
 ````
 
-**Why it passes**: Focuses on OSE Platform-specific naming, links to ayokoding-www for fundamentals.
+**Why it passes**: Focuses on OSE Platform-specific naming, links to ayokoding-web for fundamentals.
 
 ## Mistake 2: Missing Prerequisite Statement
 
@@ -75,12 +75,12 @@ Enable `strict` in tsconfig...
 
 ## Prerequisite Knowledge
 
-**This documentation assumes you have completed the ayokoding-www TypeScript learning path**:
+**This documentation assumes you have completed the ayokoding-web TypeScript learning path**:
 
-- [ayokoding-www TypeScript Overview](https://ayokoding.com/en/learn/.../typescript/)
+- [ayokoding-web TypeScript Overview](https://ayokoding.com/en/learn/.../typescript/)
 - [By Example Tutorial](https://ayokoding.com/en/learn/.../typescript/by-example/)
 
-If you're new to TypeScript, **start with ayokoding-www first**.
+If you're new to TypeScript, **start with ayokoding-web first**.
 
 ## What This Documentation Covers
 
@@ -89,12 +89,12 @@ OSE Platform-specific TypeScript conventions...
 
 **Why it passes**: Explicit prerequisite statement, clear scope definition.
 
-## Mistake 3: Repository-Specific Content in ayokoding-www
+## Mistake 3: Repository-Specific Content in ayokoding-web
 
-**FAIL: OSE Platform patterns in ayokoding-www**:
+**FAIL: OSE Platform patterns in ayokoding-web**:
 
 ````markdown
-# an ayokoding-www Rust in-practice error-handling lesson
+# an ayokoding-web Rust in-practice error-handling lesson
 
 ## Error Handling
 
@@ -108,12 +108,12 @@ tracing::error!(request_id = %req_id, error_code = "ERRZAKAT001",
 
 ````
 
-**Why it fails**: This is OSE Platform-specific convention. Belongs in docs/explanation/, not ayokoding-www.
+**Why it fails**: This is OSE Platform-specific convention. Belongs in docs/explanation/, not ayokoding-web.
 
 **PASS: Generic Rust error patterns**:
 
 ```markdown
-# an ayokoding-www Rust in-practice error-handling lesson
+# an ayokoding-web Rust in-practice error-handling lesson
 
 ## Error Handling in Rust
 

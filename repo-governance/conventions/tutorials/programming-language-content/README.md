@@ -1,12 +1,12 @@
 ---
-description: "Universal content architecture for programming language education on ayokoding-www with mandatory structure, coverage model, and quality benchmarks"
+description: "Universal content architecture for programming language education on ayokoding-web with mandatory structure, coverage model, and quality benchmarks"
 when_to_use: "Read this index to find the right Programming Language Content Standard child document."
 ---
 
 # Programming Language Content Standard
 
 - [Principles, Purpose, and Scope](./principles-purpose-and-scope.md) — Explains the core principles behind the Programming Language Content Standard, why it exists, and exactly which content and locations it applies to. Use when you need to understand why this standard exists, what it guarantees, or whether a given piece of content falls inside its scope.
-- [Universal Directory Structure](./universal-directory-structure.md) — The mandatory directory tree every programming language must follow on ayokoding-www. Use when scaffolding or auditing a language's content folder/file layout.
+- [Universal Directory Structure](./universal-directory-structure.md) — The mandatory directory tree every programming language must follow on ayokoding-web. Use when scaffolding or auditing a language's content folder/file layout.
 - [Weight System Explanation](./weight-system-explanation.md) — How to compute Hugo navigation weights for programming language content, based on directory depth and per-parent weight ranges. Use when assigning or auditing the `weight` frontmatter value for a folder's `_index.md` or a content file in the programming-language content tree.
 - [Weight System Notes and Cookbook Relocation](./weight-system-notes-and-cookbook-relocation.md) — Wraps up the weight-system explanation and documents the cookbook's move from how-to/cookbook.md into the tutorials/cookbook/ folder. Use when you need the closing notes on the weight system, or when migrating a language's cookbook from the deprecated how-to/cookbook.md location.
 - [Cookbook Weight Resets and Summary](./cookbook-weight-resets-and-summary.md) — Shows how sibling category folders independently reset their child weights, and summarizes the full level-based weight system. Use when you need to confirm that two sibling files can safely share the same weight number, or want a one-glance summary of the weight system.

@@ -1,11 +1,11 @@
 ---
 description: Standards for building UI components with CVA variants, Radix primitives, and React patterns
-when_to_use: Use when creating or reviewing any UI component in ayokoding-www or ose-www.
+when_to_use: Use when creating or reviewing any UI component in ose-www or organiclever-www.
 ---
 
 # Component Patterns Convention
 
-Standards for building UI components in the open-sharia-enterprise monorepo. These rules govern how components are structured, composed, and styled across `ayokoding-www` and `ose-www`.
+Standards for building UI components in the open-sharia-enterprise monorepo. These rules govern how components are structured, composed, and styled across `ose-www` and `organiclever-www`.
 
 ## File Structure
 
@@ -26,7 +26,7 @@ Simple, single-variant components may colocate the variant definition inline in 
 - [Component Pattern](./component-patterns/component-pattern.md) — React.ComponentProps over forwardRef, the unified radix-ui import, data-slot, and cn().
 - [CVA Variants and Radix Composition](./component-patterns/cva-variants-and-radix-composition.md) — defining variants with cva(), and composing Radix sub-parts.
 - [Required States and the asChild Pattern](./component-patterns/required-states-and-aschild-pattern.md) — the full state-coverage table, and delegating rendering via Slot.Root.
-- [Complete Button Example](./component-patterns/complete-button-example.md) — the canonical ayokoding-www Button implementation.
+- [Complete Button Example](./component-patterns/complete-button-example.md) — the canonical Button implementation.
 
 ## Principles Implemented/Respected
 

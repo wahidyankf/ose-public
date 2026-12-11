@@ -30,7 +30,7 @@ currently participates: a backend with no client still participates once it has 
 `codegen` generates its server interface, so an operation added to the spec fails compilation
 until it is served.
 
-CLI tools and content-only web apps such as `ayokoding-www` and `ose-www` do not participate
+CLI tools and content-only web apps such as `ayokoding-web` and `ose-www` do not participate
 in contract-first codegen.
 
 ## Related

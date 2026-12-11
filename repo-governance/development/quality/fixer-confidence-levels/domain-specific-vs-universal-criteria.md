@@ -41,7 +41,7 @@ Each fixer agent has domain-specific validation checks:
 
 **content-fixer:**
 
-- Next.js/MDX frontmatter for ayokoding-www
+- Markdown frontmatter for ayokoding-web
 - Bilingual content validation (en/id)
 - Learning content specific rules (overview/ikhtisar, weight ordering)
 - Navigation link format (absolute paths with language prefix)

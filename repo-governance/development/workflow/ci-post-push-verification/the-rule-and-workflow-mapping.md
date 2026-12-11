@@ -16,7 +16,6 @@ After pushing app or library code — to the PR branch under `*-to-pr` modes, or
 
 | App(s) Changed                                              | Workflow to Trigger                           |
 | ----------------------------------------------------------- | --------------------------------------------- |
-| `apps/ayokoding-www/`                                       | `ayokoding-www-test-local-deploy-prod.yml`    |
 | `apps/ose-www/`                                             | `ose-www-test-local-deploy-prod.yml`          |
 | `apps/organiclever-www/`                                    | `organiclever-www-test-local-deploy-prod.yml` |
 | `libs/`, shared infrastructure, or cross-cutting governance | All workflows for apps in blast radius        |

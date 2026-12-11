@@ -25,7 +25,7 @@ live in [Gate Adapters](../quality/gate-adapters/README.md), never in a gate.
   `tutorial-primer`, and `tutorial-annotated-concept`.
 - **Local family:** `docs-software-engineering-separation`, whose default subject is
   `docs/explanation/software-engineering`.
-- **Content subjects:** `apps/ayokoding-www/content` by default and `apps/ose-www/content` when named, each judged
+- **Content subjects:** `apps/ayokoding-web/content` by default and `apps/ose-www/content` when named, each judged
   through its product adapter.
 
 ## Callers
@@ -75,7 +75,7 @@ states what it needs from each. Red, green, refactor resolves to
 
 ## Agents
 
-- **Retired:** the `apps-ayokoding-www-general-*` and `-facts-*` pairs and the `apps-ose-www-content-*` pair fold into
+- **Retired:** the `apps-ayokoding-web-general-*` and `-facts-*` pairs and the `apps-ose-www-content-*` pair fold into
   `content-checker` and `content-fixer`; the per-kind AyoKoding pairs fold into `tutorial-<kind>-checker` and
   `-fixer`; `harness-compatibility-*` becomes `harness-*`; and the `pr-review-*-maker` agents become the lens
   checkers, `pr-review-scout`, and `pr-review-checker`.

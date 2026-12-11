@@ -36,7 +36,7 @@ Use the format `Sev-N — Label` in the metadata table, e.g., `Sev-3 — Moderat
 - **Sev-1**: Production database migration gone wrong corrupts user records across all OrganicLever
   accounts; Vercel deployment serves a broken build to all visitors of `www.organiclever.com`.
 - **Sev-2**: GitHub Actions CI is blocked for all PRs due to a broken Nx Cloud integration;
-  multi-site Vercel outage takes `ayokoding.com` and `oseplatform.com` offline simultaneously.
+  multi-site Vercel outage takes `organiclever.com` and `oseplatform.com` offline simultaneously.
 - **Sev-3**: Prettier post-tool hook reformats generated `.amazonq/` binding files, breaking the
   cross-vendor parity guard on every `Edit` operation; coverage-threshold regression blocks
   `test:quick` for one app after a dependency bump.

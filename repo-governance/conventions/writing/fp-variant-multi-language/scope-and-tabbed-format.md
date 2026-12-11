@@ -9,7 +9,7 @@ when_to_use: Use when determining whether a file falls under this convention, or
 
 ### What This Convention Covers
 
-- All FP-variant by-example tutorial files in `apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/*/in-fp-by-example/` — specifically `beginner.md`, `intermediate.md`, and `advanced.md` level pages.
+- All FP-variant by-example tutorial files in `apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/*/in-fp-by-example/` — specifically `beginner.md`, `intermediate.md`, and `advanced.md` level pages.
 - Overview pages (`overview.md`) under those paths, for any code snippets they contain.
 - Both English and Indonesian variants of those files when they exist.
 

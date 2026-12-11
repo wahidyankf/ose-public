@@ -20,7 +20,7 @@ For hands-on TypeScript tutorials, see our [TypeScript learning path](https://ay
 ✅ **CORRECT:**
 
 ```markdown
-For hands-on TypeScript tutorials, see our [TypeScript learning path](../../../../../apps/ayokoding-www/content/en/learn/software-engineering/programming-languages/typescript/).
+For hands-on TypeScript tutorials, see our [TypeScript learning path](../../../../../apps/ayokoding-web/content/en/learn/software-engineering/programming-languages/typescript/).
 ```
 
 ## Example 2: React Reference
@@ -38,7 +38,7 @@ Learn React basics at [ayokoding.com](https://ayokoding.com/en/learn/software-en
 ✅ **CORRECT:**
 
 ```markdown
-Learn React basics in our [comprehensive React tutorial series](../../../../../../apps/ayokoding-www/content/en/learn/software-engineering/platforms/web/tools/fe-react/).
+Learn React basics in our [comprehensive React tutorial series](../../../../../../apps/ayokoding-web/content/en/learn/software-engineering/platforms/web/tools/fe-react/).
 ```
 
 ## Example 3: Next.js Deep Dive
@@ -56,7 +56,7 @@ Check out our [Next.js tutorials](https://ayokoding.com/en/learn/software-engine
 ✅ **CORRECT:**
 
 ```markdown
-Check out our [Next.js tutorials](../../../../../../apps/ayokoding-www/content/en/learn/software-engineering/platforms/web/tools/fe-nextjs/) for practical examples.
+Check out our [Next.js tutorials](../../../../../../apps/ayokoding-web/content/en/learn/software-engineering/platforms/web/tools/fe-nextjs/) for practical examples.
 ```
 
 ## Example 4: Multiple Cross-References in One Document
@@ -72,7 +72,7 @@ Check out our [Next.js tutorials](../../../../../../apps/ayokoding-www/content/e
 
 This documentation provides reference material for TypeScript in the open-sharia-enterprise project. For comprehensive learning content, explore:
 
-- **[TypeScript Fundamentals](../../../../../apps/ayokoding-www/content/en/learn/software-engineering/programming-languages/typescript/)** - Core language concepts, syntax, and basic programming
-- **[React](../../../../../apps/ayokoding-www/content/en/learn/software-engineering/platforms/web/tools/fe-react/)** - Component model, hooks, and state management
-- **[Next.js](../../../../../apps/ayokoding-www/content/en/learn/software-engineering/platforms/web/tools/fe-nextjs/)** - Routing, rendering, and data fetching on top of React
+- **[TypeScript Fundamentals](../../../../../apps/ayokoding-web/content/en/learn/software-engineering/programming-languages/typescript/)** - Core language concepts, syntax, and basic programming
+- **[React](../../../../../apps/ayokoding-web/content/en/learn/software-engineering/platforms/web/tools/fe-react/)** - Component model, hooks, and state management
+- **[Next.js](../../../../../apps/ayokoding-web/content/en/learn/software-engineering/platforms/web/tools/fe-nextjs/)** - Routing, rendering, and data fetching on top of React
 ```

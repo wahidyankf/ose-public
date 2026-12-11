@@ -28,7 +28,7 @@ When creating by-example tutorials for multiple languages:
 
 ## Production-Validated Standards Summary
 
-This convention reflects standards validated by **7 production languages** (75-85 examples each) on ayokoding-www:
+This convention reflects standards validated by **7 production languages** (75-85 examples each) on ayokoding-web:
 
 **Example Count**: 75-85 total (refined from initial 75-85 target)
 

@@ -1,6 +1,6 @@
 # 003 — Docs Repoint and Link Validation
 
-94 files under `docs/` link into `apps/ayokoding-www/content/en/learn/legacy/`. Once the tree is deleted
+94 files under `docs/` link into `apps/ayokoding-web/content/en/learn/legacy/`. Once the tree is deleted
 every one of those links is broken, and the repository's link validator fails the pull request. This
 page says how each link is repointed to the course that replaces its topic, how the sentence around the
 link keeps its meaning, how the software-engineering (SE) separation convention stays satisfied, and how
@@ -14,7 +14,7 @@ longest-prefix lookup of every link against plan 10's mapping rows.
 - **Changes**: the link target of every link into `learn/legacy/`, the visible link text when it names a
   page that no longer exists, and the one sentence or list item that carries the link.
 - **Does not change**: any other line of the 94 files, any docs file that has no legacy link, the
-  relative prefix in front of `apps/ayokoding-www/content/en/learn/` (the part that depends on the file's
+  relative prefix in front of `apps/ayokoding-web/content/en/learn/` (the part that depends on the file's
   depth, which already satisfies the
   [internal AyoKoding references convention](../../../../repo-governance/conventions/linking/internal-ayokoding-references.md)),
   and the `/en/` language directory.
@@ -32,7 +32,7 @@ longest-prefix lookup of every link against plan 10's mapping rows.
 | Files that hold two or more links with the same destination                                  | 25                                                                                                                                                                                                           | by reading the lookup output                                                                     |
 | Distinct destination courses                                                                 | 12                                                                                                                                                                                                           | by the lookup                                                                                    |
 | Existing links from `docs/` into `learn/courses/` or `learn/paths/`                          | 0                                                                                                                                                                                                            | `rtk git grep -n -E "content/en/learn/(courses\|paths)" -- docs`                                 |
-| Markdown links into the legacy tree from outside `docs/` and the tree itself                 | 2 files: `content/en/learn/_index.md` (regenerated), `repo-governance/conventions/writing/fp-variant-multi-language/references.md` (see [005](./005-rules-and-docs-impact.md)); no plan folder links into it | `rtk git grep -l -E "\]\([^)]*learn/legacy" -- . ':!apps/ayokoding-www/content/en/learn/legacy'` |
+| Markdown links into the legacy tree from outside `docs/` and the tree itself                 | 2 files: `content/en/learn/_index.md` (regenerated), `repo-governance/conventions/writing/fp-variant-multi-language/references.md` (see [005](./005-rules-and-docs-impact.md)); no plan folder links into it | `rtk git grep -l -E "\]\([^)]*learn/legacy" -- . ':!apps/ayokoding-web/content/en/learn/legacy'` |
 
 Every legacy link target is a directory (`.../rust/`) or a Markdown file (`.../by-example/beginner.md`).
 The link validator accepts a directory target when the directory exists, as it does today.
@@ -81,7 +81,7 @@ For each legacy link:
    single-file row matches only its own file. This is the same lookup the redirect inventory uses, so
    the destination of a docs link equals the destination the 308 would give for the same address (look
    the legacy URL up in `legacy-url-inventory.tsv`, [002](./002-redirect-mechanism-and-url-inventory.md#the-frozen-url-inventory)).
-3. The new target is `<same relative prefix>apps/ayokoding-www/content/en/learn/courses/<first-listed-slug>/`.
+3. The new target is `<same relative prefix>apps/ayokoding-web/content/en/learn/courses/<first-listed-slug>/`.
    Only the part after `learn/` changes.
 4. No fragment survives. The validator does not check anchors, so a leftover `#example-8-...` would pass
    and point nowhere.
@@ -109,7 +109,7 @@ educational foundation". This plan fixes the reach:
    item, keeping the first item's description. A claim folded in from the removed item must be true of the
    destination course.
 4. **Facts about the course** that the new text states (for instance "its TDD and BDD lessons") are checked
-   by `rtk git grep -n -i "<keyword>" -- apps/ayokoding-www/content/en/learn/courses/<slug>` against the
+   by `rtk git grep -n -i "<keyword>" -- apps/ayokoding-web/content/en/learn/courses/<slug>` against the
    as-merged course before they are written. If the course does not teach it, the claim is dropped and
    the destination course is still named.
 5. Nothing else in the file is touched. Unlinked wording such as "learning path" elsewhere stays; it
@@ -179,7 +179,7 @@ script; the map and the verifier are removed in the deletion commit and the deri
 
 1. **Derive and freeze the map.** A temporary node-project test reads the 94 files, extracts every
    legacy link, looks each up in the inventory fixture, and writes
-   `apps/ayokoding-www/tests/unit/redirects/fixtures/docs-repoint-map.tsv` through `toMatchFileSnapshot`
+   the retired TypeScript tests through `toMatchFileSnapshot`
    (run once with `-u`). One line per file: the file path and its sorted, comma-joined set of destination
    slugs. 94 lines. The deriving test is then deleted; the frozen file stays until cleanup. A person reads
    it once against the group table above and the per-slug file counts below.
@@ -220,7 +220,7 @@ cause (plans 01 to 13 may have edited `docs/`); an unexplained difference stops 
 ### Link validator and its negative control
 
 1. After each batch: `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ./rhino md internal-link validate`
-   exits 0 and reports no finding in any of the 94 files. (The validator treats `apps/ayokoding-www/content`
+   exits 0 and reports no finding in any of the 94 files. (The validator treats `apps/ayokoding-web/content`
    as an excluded **source** but still checks **targets** that docs files link to.)
 2. **Negative control**, run once after Batch C and before the deletion commit: in the working tree, change
    one repointed link to a nonexistent course slug (`courses/rust-in-depthh/`), run the validator, and see it

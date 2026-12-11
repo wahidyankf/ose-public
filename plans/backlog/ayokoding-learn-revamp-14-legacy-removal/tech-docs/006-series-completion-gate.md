@@ -53,14 +53,14 @@ with empty output is the pass.
 ### Group A: content end state (decision 40)
 
 **SC-01 Course count.**
-Command: `find apps/ayokoding-www/content/en/learn/courses -mindepth 2 -maxdepth 2 -name _index.md | wc -l`.
+Command: `find apps/ayokoding-web/content/en/learn/courses -mindepth 2 -maxdepth 2 -name _index.md | wc -l`.
 Threshold: exactly 229 (181 at authoring plus the 48 courses of plan 10).
 Expected: `229`. A different number passes only if a merged plan's ledger names the course added or removed
 and the catalog count test (plan 10's `CORPUS-GUARD`) was updated in that plan; otherwise it fails.
 Owner when failing: the plan that changed the count.
 
 **SC-02 Zero outline courses.**
-Command: `rtk git grep -l -E "^status:[[:space:]]*[\"']?outline" -- apps/ayokoding-www/content/en/learn`. It covers
+Command: `rtk git grep -l -E "^status:[[:space:]]*[\"']?outline" -- apps/ayokoding-web/content/en/learn`. It covers
 course pages and path pages together.
 Threshold: 0 files.
 Expected: empty output, exit 1. A match inside a page with `draft: true` is an end-to-end fixture, not a
@@ -95,7 +95,7 @@ owner, never retried (the repository's flaky-test rule).
 
 **SC-06 The audited share is complete.**
 Command: `UNIT-NODE tests/unit/be-steps/audited-course-completion.steps.ts` and
-`rtk git grep -c "slug:" -- apps/ayokoding-www/tests/unit/be-steps/audited-courses.ts` (the registry's row
+`rtk git grep -c "slug:" -- the retired TypeScript tests` (the registry's row
 count; the exact pattern follows the registry's real shape, recorded in Phase 0).
 Threshold: the registry lists all 111 audited courses; `DEFERRED_BY_USER` is empty.
 Expected: exit 0; 111 rows; an empty `DEFERRED_BY_USER`. If `DEFERRED_BY_USER` is not empty, each entry must
@@ -141,7 +141,7 @@ Owner when failing: plan 02 (the badge component) if SC-02 passed, otherwise the
 ### Group C: this plan's own result
 
 **SC-10 Every mapping row is resolved and every destination exists.**
-Commands: `wc -l apps/ayokoding-www/tests/unit/redirects/fixtures/legacy-url-inventory.tsv`,
+Commands: `wc -l the retired TypeScript tests`,
 `UNIT-NODE tests/unit/be-steps/legacy-url-redirect-inventory.steps.ts`, `UNIT-NODE tests/unit/redirects/legacy-removal.unit.test.ts`,
 and `INTEGRATION` (which binds the scenario "The compiled redirect rules equal the table" against the real
 build output).
@@ -171,9 +171,9 @@ Expected: empty output for the first command; 12 matching counts; exit 0.
 Owner when failing: this plan.
 
 **SC-13 No reference to the legacy tree remains outside the redirect machinery.**
-Commands: `rtk git grep -n -E "learn/legacy|learn-three-bucket|learnThreeBucket|isLegacySlug|homeLegacyPrompt" -- . ':!plans' ':!local-tmp' ':!apps/ayokoding-www/src/redirects' ':!apps/ayokoding-www/tests' ':!apps/ayokoding-www-fe-e2e/tests' ':!apps/ayokoding-www-be-e2e/tests' ':!specs'`,
-then the same pattern with `-l` over only `apps/ayokoding-www/src/redirects`, `apps/ayokoding-www/tests`,
-`apps/ayokoding-www-fe-e2e/tests`, `apps/ayokoding-www-be-e2e/tests`, and `specs`.
+Commands: `rtk git grep -n -E "learn/legacy|learn-three-bucket|learnThreeBucket|isLegacySlug|homeLegacyPrompt" -- . ':!plans' ':!local-tmp' ':!the retired Next.js app source' ':!the retired TypeScript tests' ':!apps/ayokoding-web-fe-e2e/tests' ':!apps/ayokoding-web-be-e2e/tests' ':!specs'`,
+then the same pattern with `-l` over only the retired Next.js app source, the retired TypeScript tests,
+`apps/ayokoding-web-fe-e2e/tests`, `apps/ayokoding-web-be-e2e/tests`, and `specs`.
 Threshold: the first command prints nothing; the second lists only files whose purpose is the redirect or the
 absence (the redirect module, the permanent unit test, the inventory fixture, the new feature and its step
 files, and the sitemap, robots, and navigation assertions), and every listed file is in the allowlist that
@@ -183,7 +183,7 @@ Owner when failing: this plan.
 
 **SC-14 Sitemap, feed, search data, and robots hold no legacy URL.**
 Commands: with `START` running, `rtk curl -sS http://localhost:3101/sitemap.xml`, `/feed.xml`, and
-`/robots.txt`; and `grep -c "learn/legacy" apps/ayokoding-www/generated/search-data.json` after
+`/robots.txt`; and `grep -c "learn/legacy" the retired Next.js app` after
 `generate-search-data` (the file is gitignored, so it is read, not searched through git; Phase 0 confirms its
 path).
 Threshold: 0 occurrences of `learn/legacy` in the sitemap, the feed, and the search data; `robots.txt` still
@@ -192,7 +192,7 @@ Expected: `0`, `0`, `0`; `robots.txt` as stated.
 Owner when failing: this plan.
 
 **SC-15 `id` is untouched.**
-Command: `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/content/id`.
+Command: `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/content/id`.
 Threshold: no changed file.
 Expected: empty output.
 Owner when failing: this plan.

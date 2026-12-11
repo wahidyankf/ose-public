@@ -37,7 +37,7 @@ them, because plans 01 to 13 change `main` before this plan runs.
 
 | Term                   | Meaning                                                                                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Legacy tree            | `apps/ayokoding-www/content/en/learn/legacy/`, 1,150 Markdown files that the site calls "kept for reference while the course library fills".              |
+| Legacy tree            | `apps/ayokoding-web/content/en/learn/legacy/`, 1,150 Markdown files that the site calls "kept for reference while the course library fills".              |
 | Pre-IA address         | The older `/en/learn/<domain>/...` address of a legacy page (six domains). It redirects to the legacy bucket today.                                       |
 | Mapping                | Plan 10's `syllabus/legacy-to-course-mapping.md`: 105 rows, each a topic with a disposition and target course; the only input for redirects and repoints. |
 | Disposition            | `Covered` (an existing course teaches it), `New course` (plan 10 wrote one), or `Obsolete` (no course, with a stated reason).                             |

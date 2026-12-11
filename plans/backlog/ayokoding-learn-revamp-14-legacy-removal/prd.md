@@ -49,7 +49,7 @@
 | FR5  | The chained cases (`/c/` bookmark, historical learn-reorg rename, mixed-case locale, trailing slash) reach the same destination in at most two hops.                                                                                                                                                                       | US3       |
 | FR6  | No new rule captures `/en/learn/courses/**`, `/en/learn/paths/**`, `/en/learn/fundamentally-strong/**`, `/en/learn`, `/en/learn/overview`, or anything under `/id`.                                                                                                                                                        | US5       |
 | FR7  | The redirect rules are a typed table proven equal to plan 10's mapping, with a frozen 1,150-line inventory that a permanent unit test and a permanent real-server crawl read, and a build-level check that the compiled rules equal the table.                                                                             | US4, US11 |
-| FR8  | `apps/ayokoding-www/content/en/learn/legacy/` (1,150 files) is deleted, only after FR1 to FR7 hold and every mapped destination course exists on `origin/main`. The Learn section then has exactly two structural buckets, `courses` and `paths`.                                                                          | US5       |
+| FR8  | `apps/ayokoding-web/content/en/learn/legacy/` (1,150 files) is deleted, only after FR1 to FR7 hold and every mapped destination course exists on `origin/main`. The Learn section then has exactly two structural buckets, `courses` and `paths`.                                                                          | US5       |
 | FR9  | The Learn home, the sidebar, the path rail, the browse index, the breadcrumb, the sitemap, the feed, and the search data show no legacy entry; `robots.txt` still allows `/`; `isLegacySlug` and the `noindex` branch are removed.                                                                                         | US4, US5  |
 | FR10 | The 94 `docs/` files that link into the legacy tree link to the course that replaces each topic; no `docs/` file mentions `learn/legacy`; no link carries a fragment; the link validator exits 0; the software-engineering separation convention is satisfied (its gate is updated to the as-merged course shape).         | US6       |
 | FR11 | The six links in the 2023 CliftonStrengths rant lose their targets and keep their text.                                                                                                                                                                                                                                    | US5       |
@@ -57,7 +57,7 @@
 | FR13 | Governance, convention, skill, and README text that describes the legacy tree is updated through the rules-propagation route (RC1 to RC6) and passes the Rules Quality Gate in at most 2 cycles; no new rule is created.                                                                                                   | US9       |
 | FR14 | The series-completion gate (SC-01 to SC-17) passes before the plan archives itself; on failure nothing is archived or merged.                                                                                                                                                                                              | US10      |
 | FR15 | After the merge, the deploy, and a live check, closure verifies plans 01 to 14 are archived with README entries and cleans the temporary artifacts; no new plan is created.                                                                                                                                                | US12      |
-| FR16 | `apps/ayokoding-www/content/id/**` is not changed.                                                                                                                                                                                                                                                                         | US5       |
+| FR16 | `apps/ayokoding-web/content/id/**` is not changed.                                                                                                                                                                                                                                                                         | US5       |
 
 ## Non-Functional Requirements
 
@@ -73,7 +73,7 @@
 - **Accessibility and responsive layout.** No new interface. The removed Learn-home line and sidebar entry must
   not leave a gap or a focus trap; verified in the browser at 375, 768, and 1280 px.
 - **Determinism.** No ad-hoc script: counts and checks come from the repository's commands and tests, and
-  deterministic tooling stays in `apps/ayokoding-cli` (series decision 37). Tests use no sleeps, retries, or
+  deterministic tooling stays in the retired example-harness CLI (series decision 37). Tests use no sleeps, retries, or
   loosened assertions.
 - **Resource use.** All local compute runs through HIPPO with a stated class and tier; no two heavy runs overlap.
 - **Security and privacy.** No secret enters the repository; evidence files hold repository-relative paths only;
@@ -105,7 +105,7 @@ Feature: Removed learn addresses redirect to the courses that replaced them
     Then its only structural buckets are paths and courses
     And no former subject domain remains as a direct child of the learn section
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A legacy topic URL redirects permanently to its course
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A legacy topic URL redirects permanently to its course
   @integration-exempt
   Scenario Outline: A legacy topic URL redirects permanently to its course
     When a raw HTTP GET is made to "<legacy-url>" with redirects disabled
@@ -118,7 +118,7 @@ Feature: Removed learn addresses redirect to the courses that replaced them
       | /en/learn/legacy/business/accounting                             | /en/learn/courses/accounting-foundations    |
       | /en/learn/legacy/software-engineering/programming-languages/rust | /en/learn/courses/rust-in-depth             |
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A deep legacy page, at either address, redirects to its course root
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A deep legacy page, at either address, redirects to its course root
   @integration-exempt
   Scenario Outline: A deep legacy page, at either address, redirects to its course root
     When a raw HTTP GET is made to "<deep-url>" with redirects disabled
@@ -130,7 +130,7 @@ Feature: Removed learn addresses redirect to the courses that replaced them
       | /en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner  |
       | /en/learn/software-engineering/programming-languages/rust/by-example/beginner         |
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A legacy URL with no course equivalent redirects to the catalog
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A legacy URL with no course equivalent redirects to the catalog
   @integration-exempt
   Scenario Outline: A legacy URL with no course equivalent redirects to the catalog
     When a raw HTTP GET is made to "<legacy-url>" with redirects disabled
@@ -145,7 +145,7 @@ Feature: Removed learn addresses redirect to the courses that replaced them
       | /en/learn/legacy                                                       |
       | /en/learn/legacy/does-not-exist-anywhere                               |
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A pre-IA domain URL redirects permanently to the catalog
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A pre-IA domain URL redirects permanently to the catalog
   @integration-exempt
   Scenario Outline: A pre-IA domain URL redirects permanently to the catalog
     When a raw HTTP GET is made to "/en/learn/<domain>/overview" with redirects disabled
@@ -161,7 +161,7 @@ Feature: Removed learn addresses redirect to the courses that replaced them
       | it-governance           |
       | business                |
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A stale /c-bookmarked legacy domain URL reaches the catalog in two hops
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A stale /c-bookmarked legacy domain URL reaches the catalog in two hops
   @integration-exempt
   Scenario Outline: A stale /c-bookmarked legacy domain URL reaches the catalog in two hops
     When a visitor navigates to "/en/c/learn/<domain>/overview"
@@ -177,32 +177,32 @@ Feature: Removed learn addresses redirect to the courses that replaced them
       | it-governance           |
       | business                |
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A historical learn-reorg source reaches the catalog in two hops
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A historical learn-reorg source reaches the catalog in two hops
   @integration-exempt
   Scenario: A historical learn-reorg source reaches the catalog in two hops
     When a visitor navigates to "/en/learn/human/overview"
     Then the current URL should contain "/en/learn/courses"
     And the response status should not be a client or server error
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A live course URL is not rewritten
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A live course URL is not rewritten
   @integration-exempt
   Scenario: A live course URL is not rewritten
     When a visitor navigates to "/en/learn/courses/just-enough-nvim"
     Then the current URL should not contain "/legacy/"
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A live paths URL is not rewritten
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A live paths URL is not rewritten
   @integration-exempt
   Scenario: A live paths URL is not rewritten
     When a visitor navigates to "/en/learn/paths/careers"
     Then the current URL should not contain "/legacy/"
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A re-homed fundamentally-strong course URL still reaches its course
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A re-homed fundamentally-strong course URL still reaches its course
   @integration-exempt
   Scenario: A re-homed fundamentally-strong course URL still reaches its course
     When a visitor navigates to "/en/learn/fundamentally-strong/software-engineer/just-enough-python"
     Then the current URL should contain "/en/learn/courses/just-enough-python"
 
-  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / A redirected legacy URL ends on a live page
+  # Exemption(integration): the scenario is observable at the public browser or HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / A redirected legacy URL ends on a live page
   @integration-exempt
   Scenario Outline: A redirected legacy URL ends on a live page
     When a visitor navigates to "<legacy-url>"
@@ -216,13 +216,13 @@ Feature: Removed learn addresses redirect to the courses that replaced them
       | /en/learn/legacy/personal-development/tools/cliftonstrengths/overview                | /en/learn/courses                           |
       | /en/learn/legacy                                                                     | /en/learn/courses                           |
 
-  # Exemption(integration): the scenario is observable at the public browser boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / The Learn home links to no legacy address
+  # Exemption(integration): the scenario is observable at the public browser boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / The Learn home links to no legacy address
   @integration-exempt
   Scenario: The Learn home links to no legacy address
     When a visitor navigates to "/en/learn"
     Then the page has no link to an address containing "/learn/legacy"
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-fe-e2e:test:e2e / The Indonesian locale gets no legacy redirect
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-fe-e2e:test:e2e / The Indonesian locale gets no legacy redirect
   @integration-exempt
   Scenario: The Indonesian locale gets no legacy redirect
     When a raw HTTP GET is made to "/id/learn/legacy/business/accounting" with redirects disabled
@@ -241,7 +241,7 @@ Feature: Every removed legacy URL has a permanent redirect
   Background:
     Given the legacy URL inventory is loaded
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-be-e2e:test:e2e / Every inventoried legacy URL redirects permanently to its destination
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-be-e2e:test:e2e / Every inventoried legacy URL redirects permanently to its destination
   @integration-exempt
   Scenario: Every inventoried legacy URL redirects permanently to its destination
     When each inventoried legacy URL is requested with redirects disabled
@@ -249,14 +249,14 @@ Feature: Every removed legacy URL has a permanent redirect
     And each Location header equals the destination the inventory records
     And each pre-IA twin of an inventoried URL answers the same way
 
-  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-www-be-e2e:test:e2e / Every redirect destination is a live page
+  # Exemption(integration): the scenario is observable at the public HTTP boundary and has no separate local resource boundary; alternative-proof: ayokoding-web-be-e2e:test:e2e / Every redirect destination is a live page
   @integration-exempt
   Scenario: Every redirect destination is a live page
     When each distinct destination in the inventory is requested
     Then each is the catalog or an existing course root
     And each answers with status 200
 
-  # Exemption(e2e): the compiled rule list is a build artifact that a running server does not expose; alternative-proof: ayokoding-www:test:integration / The compiled redirect rules equal the table
+  # Exemption(e2e): the compiled rule list is a build artifact that a running server does not expose; alternative-proof: ayokoding-web:test:integration / The compiled redirect rules equal the table
   @e2e-exempt
   Scenario: The compiled redirect rules equal the table
     When the redirect rules are compiled

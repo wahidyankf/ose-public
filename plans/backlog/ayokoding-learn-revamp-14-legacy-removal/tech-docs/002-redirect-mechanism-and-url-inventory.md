@@ -79,7 +79,7 @@ file is prose.
 
 ## The module
 
-New file `apps/ayokoding-www/src/redirects/legacy-removal.ts`. It replaces `learn-three-bucket.ts`, so
+New file the retired Next.js app source. It replaces `learn-three-bucket.ts`, so
 the "three-bucket" name and its stale header comment leave the codebase. Shape (a sketch; the delivery
 checklist writes the real file test-first):
 
@@ -209,7 +209,7 @@ own normalization); the real-server checks below cover that row.
 | `robots.txt`                              | Keeps `Allow: /` with no `Disallow`. A blocked URL cannot be crawled, so crawlers could never see its 308                                                                                                                                                    | new unit assertion that no rule disallows `/en/learn`                                          |
 | In-site links                             | None remain: the generated `_index.md` is regenerated, and the 2023 rant is unlinked                                                                                                                                                                         | `rtk git grep` (zero hits outside the redirect machinery)                                      |
 | `noindex` on legacy pages                 | The `isLegacySlug` branch is removed; there are no legacy pages to mark. The 308 itself tells crawlers to transfer the old URL                                                                                                                               | `page.unit.test.ts` loses the legacy test                                                      |
-| `/id/**`                                  | Unchanged, no rule                                                                                                                                                                                                                                           | `rtk git diff --stat origin/main -- apps/ayokoding-www/content/id` prints nothing              |
+| `/id/**`                                  | Unchanged, no rule                                                                                                                                                                                                                                           | `rtk git diff --stat origin/main -- apps/ayokoding-web/content/id` prints nothing              |
 
 ## The frozen URL inventory
 
@@ -219,7 +219,7 @@ frozen copy of the list, the guarantee would be tested once and then lost.
 
 **Design.** A committed text file records every legacy URL and the destination it must reach:
 
-`apps/ayokoding-www/tests/unit/redirects/fixtures/legacy-url-inventory.tsv`
+the retired TypeScript tests
 
 - One line per legacy file, 1,150 lines, sorted bytewise by the first column, `\n` line ends, no header.
 - Three tab-separated columns: the legacy URL (`/en/learn/legacy/...`), the destination the mapping
@@ -299,7 +299,7 @@ so the sample is not only the author's choices. The numbers 1,150 and 12 lines c
 check lists the line numbers it used.
 
 **Full list, in the be-e2e project** (permanent, automated). A new step in
-`apps/ayokoding-www-be-e2e` reads the same fixture and, for every line, requests the legacy URL with
+`apps/ayokoding-web-be-e2e` reads the same fixture and, for every line, requests the legacy URL with
 `maxRedirects: 0`, expects status `308` (not 301, 302, or 307) and a `Location` equal to the destination.
 It does the same for the 1,148 pre-IA twins, so that is 2,298 redirect requests. Each distinct destination (75: the
 74 courses and the catalog) is then requested once and must answer `200`.

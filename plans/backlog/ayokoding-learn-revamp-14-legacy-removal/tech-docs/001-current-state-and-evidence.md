@@ -9,17 +9,17 @@ the repository's command guard. `rtk` is the repository's token-saving command w
 
 ## The legacy tree
 
-`apps/ayokoding-www/content/en/learn/legacy/` is a section of the English learning site. Its own
+`apps/ayokoding-web/content/en/learn/legacy/` is a section of the English learning site. Its own
 `_index.md` and `overview.md` call it "kept for reference while the course library fills".
 
-| Fact                                                                    | Value                                                                                                                               | Command                                                                                                                                           |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Files under `learn/legacy/`                                             | 1,150, every one a `.md` file; there is no image, data file, or other asset                                                         | `find apps/ayokoding-www/content/en/learn/legacy -type f \| wc -l` and the same with `-name '*.md'`                                               |
-| Words                                                                   | about 6.65 million (plan 10's measurement; whitespace tokens, front matter excluded)                                                | recorded in plan 10's mapping; not re-measured here                                                                                               |
-| Public URLs                                                             | 1,150: one per file. `_index.md` is the directory URL, every other file is its path without `.md`                                   | `deriveSlug` in `src/features/content/shell/reader.ts` is the whole rule (no `slug:` override)                                                    |
-| Top-level domains inside it                                             | six: `software-engineering`, `information-security`, `artificial-intelligence`, `it-governance`, `business`, `personal-development` | `ls apps/ayokoding-www/content/en/learn/legacy`                                                                                                   |
-| Other children of `learn/`                                              | `courses/` (229 courses once plan 10 merges; 181 at authoring), `paths/` (8 path landings plus fixtures)                            | `ls apps/ayokoding-www/content/en/learn`                                                                                                          |
-| Static assets that point into it (`public/`, `vercel.json`, Dockerfile) | none                                                                                                                                | `rtk git grep -n "learn/legacy" -- apps/ayokoding-www/public apps/ayokoding-www/vercel.json apps/ayokoding-www/Dockerfile .github` prints nothing |
+| Fact                                                                    | Value                                                                                                                               | Command                                                                                                                            |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Files under `learn/legacy/`                                             | 1,150, every one a `.md` file; there is no image, data file, or other asset                                                         | `find apps/ayokoding-web/content/en/learn/legacy -type f \| wc -l` and the same with `-name '*.md'`                                |
+| Words                                                                   | about 6.65 million (plan 10's measurement; whitespace tokens, front matter excluded)                                                | recorded in plan 10's mapping; not re-measured here                                                                                |
+| Public URLs                                                             | 1,150: one per file. `_index.md` is the directory URL, every other file is its path without `.md`                                   | `deriveSlug` in `src/features/content/shell/reader.ts` is the whole rule (no `slug:` override)                                     |
+| Top-level domains inside it                                             | six: `software-engineering`, `information-security`, `artificial-intelligence`, `it-governance`, `business`, `personal-development` | `ls apps/ayokoding-web/content/en/learn/legacy`                                                                                    |
+| Other children of `learn/`                                              | `courses/` (229 courses once plan 10 merges; 181 at authoring), `paths/` (8 path landings plus fixtures)                            | `ls apps/ayokoding-web/content/en/learn`                                                                                           |
+| Static assets that point into it (`public/`, `vercel.json`, Dockerfile) | none                                                                                                                                | `rtk git grep -n "learn/legacy" -- the retired Next.js app the retired Next.js app the retired Next.js app .github` prints nothing |
 
 The `id` locale has no `learn` section. Its library is `content/id/belajar/` (125 files, 22 folders). It
 holds an Indonesian CliftonStrengths section at `belajar/manusia/peralatan/cliftonstrengths/`. Series
@@ -60,7 +60,7 @@ records which of the three still hold.
 
 ## How redirects work here
 
-Next.js applies the `redirects()` array of `apps/ayokoding-www/next.config.ts` before it looks at any
+Next.js applies the `redirects()` array of the retired Next.js app before it looks at any
 page or file. Terms used throughout this plan:
 
 - **Rule**: an object `{ source, destination, permanent }`. `permanent: true` makes Next.js answer
@@ -113,8 +113,8 @@ and this plan leaves those alone.
 Detection commands, all run from the repository root:
 
 ```text
-rtk git grep -n -E "learn/legacy|learn-three-bucket|learnThreeBucket|isLegacySlug|legacy bucket|legacy-bucket" -- . ':!plans' ':!apps/ayokoding-www/content/en/learn/legacy' ':!local-tmp'
-rtk git grep -n -E "structuralBuckets|\"legacy\"" -- apps/ayokoding-www apps/ayokoding-www-fe-e2e apps/ayokoding-www-be-e2e
+rtk git grep -n -E "learn/legacy|learn-three-bucket|learnThreeBucket|isLegacySlug|legacy bucket|legacy-bucket" -- . ':!plans' ':!apps/ayokoding-web/content/en/learn/legacy' ':!local-tmp'
+rtk git grep -n -E "structuralBuckets|\"legacy\"" -- the retired Next.js app apps/ayokoding-web-fe-e2e apps/ayokoding-web-be-e2e
 rtk git grep -l "learn/legacy" -- docs
 ```
 
@@ -152,12 +152,12 @@ removes it". Phase 0 locates the as-merged component and message files.
 | unit (node)   | `tests/unit/app/[locale]/(content)/[...slug]/page.unit.test.ts`                                                      | "noindexes a legacy-bucket slug" (lines 65 to 74)                                                                          | delete that test; keep the non-legacy one                                                 |
 | integration   | `tests/integration/fe-steps/learn-three-bucket.steps.ts`                                                             | reads the real `content/en/learn` directory and expects `["courses","legacy","paths"]`                                     | delete; its bucket scenario moves                                                         |
 | integration   | `tests/integration/fe-steps/ia-navigation-revamp.steps.ts`                                                           | expects the sitemap to contain `/en/learn/legacy/software-engineering` (line 49)                                           | flip to "sitemap lists no legacy URL"                                                     |
-| fe-e2e        | `apps/ayokoding-www-fe-e2e/tests/e2e/steps/learn-three-bucket.steps.ts`                                              | the same bucket check against the real directory                                                                           | delete                                                                                    |
+| fe-e2e        | `apps/ayokoding-web-fe-e2e/tests/e2e/steps/learn-three-bucket.steps.ts`                                              | the same bucket check against the real directory                                                                           | delete                                                                                    |
 | fe-e2e        | `.../steps/ia-navigation-revamp.steps.ts`                                                                            | opens a legacy page, expects the sitemap to hold a legacy URL (lines 46, 125 to 127)                                       | edit                                                                                      |
 | fe-e2e        | `.../steps/content-rendering.steps.ts`                                                                               | six scenarios open legacy pages for code highlighting, callout, tabs, steps, inline math, and block math (lines 62 to 183) | rebind to a fixture page ([004](./004-code-spec-and-test-migration.md#rendering-fixture)) |
 | fe-e2e        | `.../steps/code-block-copy.steps.ts`                                                                                 | the Mermaid copy-button scenario opens a legacy page (line 41)                                                             | rebind to the same fixture page                                                           |
-| be-e2e        | `apps/ayokoding-www-be-e2e/tests/e2e/steps/learn-three-bucket.steps.ts`                                              | the same bucket check plus the redirect steps                                                                              | delete; its redirect steps move to the new step file                                      |
-| be-e2e config | `apps/ayokoding-www-be-e2e/behaviour-coverage.json`, `project.json` (7 references), `playwright.config.ts` (line 22) | list `learn-three-bucket.feature` and its unit step file by name                                                           | edit: name the new feature and steps                                                      |
+| be-e2e        | `apps/ayokoding-web-be-e2e/tests/e2e/steps/learn-three-bucket.steps.ts`                                              | the same bucket check plus the redirect steps                                                                              | delete; its redirect steps move to the new step file                                      |
+| be-e2e config | `apps/ayokoding-web-be-e2e/behaviour-coverage.json`, `project.json` (7 references), `playwright.config.ts` (line 22) | list `learn-three-bucket.feature` and its unit step file by name                                                           | edit: name the new feature and steps                                                      |
 | spec          | `specs/.../frontend/navigation/learn-three-bucket.feature`                                                           | 87 lines, 10 scenarios                                                                                                     | delete; replaced by `learn-legacy-removal.feature`                                        |
 | spec          | `.../navigation/ia-navigation-revamp.feature`                                                                        | three scenarios use legacy URLs (lines 13, 75, 103)                                                                        | edit                                                                                      |
 | spec          | `.../navigation/learn-reorg-redirects.feature`                                                                       | one scenario ends at a legacy address (14 lines)                                                                           | edit                                                                                      |
@@ -195,7 +195,7 @@ appears on 79 course pages.
 
 `rtk git grep -l "learn/legacy" -- docs` lists 94 files and `rtk git grep -c "learn/legacy" -- docs`
 sums to 158 occurrences. Every link is a relative repository path of the form
-`../../../../../../apps/ayokoding-www/content/en/learn/legacy/...`, which is the form the linking
+`../../../../../../apps/ayokoding-web/content/en/learn/legacy/...`, which is the form the linking
 convention requires. They fall into the 16 groups of the mapping's repoint table, written out in
 [003](./003-docs-repoint-and-link-validation.md#the-sixteen-groups).
 
@@ -205,12 +205,12 @@ convention requires. They fall into the 16 groups of the mapping's repoint table
 | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `repo-governance/conventions/writing/fp-variant-multi-language/scope-and-tabbed-format.md` (line 12)                | scope is "all FP-variant by-example files under `.../learn/legacy/software-engineering/software-architecture/*/in-fp-by-example/`" (4 folders) | rescope                                                                             |
 | `repo-governance/conventions/writing/fp-variant-multi-language/references.md` (lines 24 to 27)                      | four links to those folders' overview pages                                                                                                    | remove the four links                                                               |
-| `repo-governance/development/quality/gate-adapters/ayokoding-www.md` ("Tree shape" bullet)                          | after plan 06's correction: a sentence keeping the legacy tree's `<domain>/<area>/<topic>/` shape                                              | remove the legacy sentence                                                          |
-| `.agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md`                    | after plan 06: the old four-layer diagram kept under a "Legacy tree" heading plus the "Current top-level domains" list                         | remove both                                                                         |
+| `repo-governance/development/quality/gate-adapters/ayokoding-web.md` ("Tree shape" bullet)                          | after plan 06's correction: a sentence keeping the legacy tree's `<domain>/<area>/<topic>/` shape                                              | remove the legacy sentence                                                          |
+| `.agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md`                    | after plan 06: the old four-layer diagram kept under a "Legacy tree" heading plus the "Current top-level domains" list                         | remove both                                                                         |
 | `repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md` (line 98)              | a lineage example that says "a prior narrative in `legacy/<path>`"                                                                             | reword the example                                                                  |
 | `repo-governance/conventions/linking/internal-ayokoding-references/*`, `.../programming-language-docs-separation/*` | many examples with the pre-IA address shape (`learn/software-engineering/programming-languages/...`) and absolute `ayokoding.com` URLs         | **reported, not edited** (they pre-date the legacy bucket and are not caused by it) |
 
-About 13 files and 60 lines of such older example paths exist (`rtk git grep -n -E "ayokoding-www/content/en/learn/(software-engineering|information-security|artificial-intelligence)" -- repo-governance .agents`).
+About 13 files and 60 lines of such older example paths exist (`rtk git grep -n -E "apps/ayokoding-web/content/en/learn/(software-engineering|information-security|artificial-intelligence)" -- repo-governance .agents`).
 They are stale before this plan and removing the legacy bucket does not change their correctness
 (they show the shape of a path, not a live link), so this plan lists them in its final report and does
 not edit them. See [005](./005-rules-and-docs-impact.md).

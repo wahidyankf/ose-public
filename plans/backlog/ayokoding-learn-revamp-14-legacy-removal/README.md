@@ -8,7 +8,9 @@ Depends-on: [ayokoding-app-web, ayokoding-learn-revamp-06-accounting-courses, ay
 > while the plan was written; it runs at the start of execution, as the first item of Phase 0 in
 > [delivery.md](./delivery.md#phase-0-groundwork-and-readiness), with `max-cycles` 2.
 
-`apps/ayokoding-www/content/en/learn/legacy/` holds 1,150 Markdown files, a leftover of the site's pre-revamp
+**Amendment (retirement unit, 2026-12-11).** The retired Next.js app, its example-harness command-line tool and the old end-to-end homes were removed from the repository. Read this plan with these changes. The content lives in `apps/ayokoding-web/content` and is served by the Go app `apps/ayokoding-web`; its checks are `ayokoding-web:test:quick`, `ayokoding-web:test:integration`, `ayokoding-web-fe-e2e:test:e2e` and `ayokoding-web-be-e2e:test:e2e`. The example harness no longer exists, so no step requires a `run.yaml`, a harness exit code, a harness coverage report or a toolchain catalog entry. Where a step still names a harness command (`EX-COVERAGE`), the author's own check replaces it: run the unit's documented command from its folder, compare the output with the lesson's Output block, and record the command and its exit code in the progress log. Where a command, path or sentence reads "the retired Next.js app", the code it named no longer exists, and the owner must rewrite that step against `apps/ayokoding-web` (Go) or drop it before execution. Work whose whole purpose was the harness (converting units to `run.yaml`, harness spikes, harness CI measurement, toolchain additions) is void and the plan owner must re-scope it before execution starts.
+
+`apps/ayokoding-web/content/en/learn/legacy/` holds 1,150 Markdown files, a leftover of the site's pre-revamp
 structure that the site itself describes as "kept for reference while the course library fills". By the time
 this plan runs, plans 01 to 13 have filled and audited the library (229 courses), and plan 10 has recorded, for
 every one of the 1,150 files, which course replaces its topic. This plan removes the tree and everything that
@@ -21,11 +23,11 @@ nothing is archived and nothing is merged.
 
 ## Scope
 
-- **Delete `apps/ayokoding-www/content/en/learn/legacy/`** (1,150 files) in one commit, only after every
+- **Delete `apps/ayokoding-web/content/en/learn/legacy/`** (1,150 files) in one commit, only after every
   mapping row is proven resolved and every destination course exists on `origin/main`.
 - **Add 308 redirects from every legacy URL** to its equivalent course root, with the catalog
   `/en/learn/courses` as the fallback, using plan 10's `syllabus/legacy-to-course-mapping.md` as the sole input.
-  The mechanism is a typed table in `apps/ayokoding-www/src/redirects/legacy-removal.ts` behind one ordered
+  The mechanism is a typed table in the retired Next.js app source behind one ordered
   aggregator (418 new rules, 12 removed, about 493 in total against the platform limit of 1,024). The older
   pre-IA address of each page (`/en/learn/<domain>/...`) gets the same destination in one hop. A frozen
   1,150-line inventory backs a permanent unit test (2,298 redirect assertions) and a permanent real-server crawl.
@@ -55,7 +57,7 @@ nothing is archived and nothing is merged.
   kasih perintah buat eksekusi ya"). Authoring this plan changes no content, course, doc, or app file.
 - Writing or rewriting a course, or fixing a course defect that the terminal gate finds. Those belong to the
   owning earlier plan; the gate reports them and the user decides ([tech-docs/006](./tech-docs/006-series-completion-gate.md#failure-policy)).
-- Any change under `apps/ayokoding-www/content/id/**` (series decision 35). The `id` locale has no learn tree and
+- Any change under `apps/ayokoding-web/content/id/**` (series decision 35). The `id` locale has no learn tree and
   gets no redirect.
 - Redirects at page granularity. The mapping works by topic, so every sub-page goes to its course root
   ([tech-docs/007 D3](./tech-docs/007-decision-records.md#d3-every-sub-page-redirects-to-the-course-root)).
@@ -148,7 +150,7 @@ every decision this plan relies on is copied into
 | 02  | `path-model`                  | Phases, goals, `assumes`, outline marker, prerequisite revision, closure checks, career copy                                 | 01            |
 | 03  | `catalog-and-metadata`        | Course metadata schema and backfill, categories, catalog page, course landing header                                         | 01            |
 | 04  | `learning-experience`         | Browser progress, phase roadmap page, context bar, mark complete, Learn home                                                 | 02, 03        |
-| 05  | `code-harness`                | `ayokoding-cli`, `run.yaml` contract, runners, Nx target, CI, quality-gate propagation                                       | —             |
+| 05  | `code-harness`                | the retired example-harness CLI, `run.yaml` contract, runners, Nx target, CI, quality-gate propagation                       | —             |
 | 06  | `accounting-courses`          | Write 24 accounting courses; restructure both accounting paths in the same PR                                                | 02, 03, 05    |
 | 07  | `erp-courses`                 | Write 30 ERP courses; restructure both ERP paths in the same PR                                                              | 06            |
 | 08  | `capstone-courses`            | Rewrite 8 skeleton capstones; give the AI Engineer path its goal                                                             | 02, 03, 05    |

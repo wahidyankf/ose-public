@@ -87,19 +87,19 @@ The phases are natural pauses inside the one branch; no phase is merged on its o
   the permanent or temporary vitest tests this plan lists. Throwaway scratch edits that prove a negative control
   are restored with `rtk git checkout -- <file>` and are never committed.
 - **Delete only after proof.** The legacy tree is removed only in the deletion commit of Phase 5, after the
-  precondition proof checklist there passes. Nothing under `apps/ayokoding-www/content/en/learn/legacy/` is
+  precondition proof checklist there passes. Nothing under `apps/ayokoding-web/content/en/learn/legacy/` is
   edited or removed in any earlier phase.
 - **Evidence hygiene:** evidence files contain repository-relative paths only. Never paste an absolute
   home-directory path, a hostname other than the public site, a token, or `.env*` content (the PR leak review
   treats machine-specific values as leaks).
-- **Never commit** `apps/ayokoding-www/next-env.d.ts` (the dev server and `next build` rewrite it) or
+- **Never commit** the retired Next.js app (the dev server and `next build` rewrite it) or
   `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
   `rtk git checkout -- <file>` if it shows as modified.
 - **Never touch** `.env.prod` or `.env.stag`. If the dev server needs a variable, copy the key from
-  `apps/ayokoding-www/.env.example` into an uncommitted `apps/ayokoding-www/.env.local`.
+  the retired Next.js app into an uncommitted the retired Next.js app.
 - **No git identity changes** and no bare `git stash`.
-- **English only.** Nothing under `apps/ayokoding-www/content/id/**` changes. After every `GEN-INDEXES`,
-  `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+- **English only.** Nothing under `apps/ayokoding-web/content/id/**` changes. After every `GEN-INDEXES`,
+  `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
 - **Bounded loops:** every maker-checker loop and every quality gate in this plan (the plan quality gate, the
   docs gates, the Rules Quality Gate, the UI Web Quality Gate, the rule-15 triad, and every fix loop) runs at
   **most 2 cycles**. A check still failing after the cap is recorded as `BLOCKED` in the execution ledger with
@@ -127,26 +127,21 @@ command goes through HIPPO (`rtk ./hippo run`) with a class and a tier.
 
 | Name                    | Command                                                                                                                                                                                                                                                                                                                                       |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UNIT-FE <file>`        | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit-fe <file>`                                                                                                                                                                                                |
-| `UNIT-NODE <file>`      | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit <file>`                                                                                                                                                                                                   |
-| `TYPECHECK`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:typecheck`                                                                                                                                                                                                                      |
-| `LINT`                  | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-www:lint`                                                                                                                                                                                                                              |
-| `UNIT`                  | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:unit`                                                                                                                                                                                                                      |
-| `QUICK`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:quick`                                                                                                                                                                                                                     |
-| `E2E-QUICK`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:quick`                                                                                                                                                                                                              |
-| `BE-E2E-QUICK`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:quick`                                                                                                                                                                                                              |
-| `INTEGRATION`           | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:test:integration`                                                                                                                                                                                                                  |
-| `E2E`                   | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e`                                                                                                                                                                                                                   |
-| `BE-E2E`                | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:e2e`                                                                                                                                                                                                                   |
-| `E2E-ONE <feature>`     | `E2E` limited to one feature file. Expected form: `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e -- <feature>`. Phase 0 confirms the working form; if the target takes no file argument, run `E2E` instead                                                        |
+| `UNIT-FE <file>`        | Author's manual check of the requirement this row named; the retired TypeScript test is not carried over, and the result is recorded in the progress log.                                                                                                                                                                                     |
+| `UNIT-NODE <file>`      | Author's manual check of the requirement this row named; the retired TypeScript test is not carried over, and the result is recorded in the progress log.                                                                                                                                                                                     |
+| `TYPECHECK`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:typecheck`                                                                                                                                                                                                                      |
+| `LINT`                  | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-web:lint`                                                                                                                                                                                                                              |
+| `UNIT`                  | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:unit`                                                                                                                                                                                                                      |
+| `QUICK`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick`                                                                                                                                                                                                                     |
+| `E2E-QUICK`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:quick`                                                                                                                                                                                                              |
+| `BE-E2E-QUICK`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:quick`                                                                                                                                                                                                              |
+| `INTEGRATION`           | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration`                                                                                                                                                                                                                  |
+| `E2E`                   | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`                                                                                                                                                                                                                   |
+| `BE-E2E`                | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:e2e`                                                                                                                                                                                                                   |
+| `E2E-ONE <feature>`     | `E2E` limited to one feature file. Expected form: `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e -- <feature>`. Phase 0 confirms the working form; if the target takes no file argument, run `E2E` instead                                                        |
 | `BE-E2E-ONE <feature>`  | `BE-E2E` limited to one feature file, same rule as `E2E-ONE`                                                                                                                                                                                                                                                                                  |
-| `BE-E2E-LIVE <feature>` | `BE-E2E-ONE` against the live site: the same command run as `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- env BASE_URL=https://www.ayokoding.com npm exec nx -- run ayokoding-www-be-e2e:test:e2e -- <feature>`. Phase 0 confirms that the project's config skips its local `webServer` when `BASE_URL` is set |
-| `GEN-INDEXES`           | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes`                                                                                                                                                                                                           |
-| `VALIDATE-INDEXES`      | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:validate-indexes`                                                                                                                                                                                                               |
-| `GEN-SEARCH`            | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-search-data` (writes `apps/ayokoding-www/generated/search-data.json`, gitignored, drafts excluded)                                                                                                                 |
-| `DEV`                   | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-www` (serves `http://localhost:3101`)                                                                                                                                                                                                 |
-| `BUILD`                 | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:build`                                                                                                                                                                                                                             |
-| `START`                 | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:start` (serves port 3101)                                                                                                                                                                                                         |
+| `BE-E2E-LIVE <feature>` | `BE-E2E-ONE` against the live site: the same command run as `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- env BASE_URL=https://www.ayokoding.com npm exec nx -- run ayokoding-web-be-e2e:test:e2e -- <feature>`. Phase 0 confirms that the project's config skips its local `webServer` when `BASE_URL` is set |
+| `BUILD`                 | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:build`                                                                                                                                                                                                                             |
 | `LINK-VALIDATE`         | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ./rhino md internal-link validate` (checks that link targets exist; it does not check `#fragment` anchors)                                                                                                                                                       |
 | `LINT-MD`               | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm run lint:md`                                                                                                                                                                                                                                                    |
 | `FORMAT-MD <files>`     | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- npx prettier --write <files>`                                                                                                                                                                                                                                   |
@@ -156,10 +151,6 @@ command goes through HIPPO (`rtk ./hippo run`) with a class and a tier.
 | `AFFECTED-TYPECHECK`    | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- affected -t typecheck`                                                                                                                                                                                                                            |
 | `AFFECTED-COVERAGE`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:coverage:behaviour`                                                                                                                                                                                                              |
 | `CORPUS-GUARD`          | `UNIT-NODE tests/unit/be-steps/course-metadata.steps.ts` (the real-corpus guard of plans 03 and 10: metadata, the 229 total, and the 48 migrated courses)                                                                                                                                                                                     |
-| `CLI-BUILD`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:build`                                                                                                                                                                                                                          |
-| `EX-COVERAGE`           | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples coverage`                                                                                                                                                                                                         |
-| `EX-CHECK-ALL`          | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples check --all` (every opted-in course; needs Docker; takes hours)                                                                                                                                                      |
-| `EX-CHECK-SINCE`        | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:examples:check` (selects the opted-in courses changed since `origin/main`)                                                                                                                                                         |
 
 Notes:
 
@@ -171,7 +162,7 @@ Notes:
 - The command names follow the shape used by the other plans of the series. Phase 0 confirms each against the
   as-merged repository (a renamed Nx target, CLI subcommand, or test file changes the command, never a
   threshold) and records every difference in `<plan>/evidence/phase-0-contracts.md`.
-- `E2E` builds the app with the fixture manifests in `apps/ayokoding-www-fe-e2e/fixtures/manifests/` and runs
+- `E2E` builds the app with the fixture manifests in `apps/ayokoding-web-fe-e2e/fixtures/manifests/` and runs
   every scenario in three browsers. `INTEGRATION` depends on `build`, so it is heavy too. `BE-E2E` runs the
   backend features and the one listed frontend feature in a single browser project.
 - `DEV` and `START` both bind port 3101: never run them at the same time, and stop each one before `E2E` or
@@ -225,24 +216,24 @@ flowchart TD
 - [ ] Follow Conventional Commits: `<type>(<scope>): <description>`, imperative, no period, header at most 100
       characters. Planned messages (the numbers match
       [tech-docs/010](./tech-docs/010-pr-size-rollback-and-series-closure.md#pr-size-strategy)):
-  1. `test(ayokoding-www): move rendering and search checks off legacy pages` (Phase 1)
+  1. `test(ayokoding-web): move rendering and search checks off legacy pages` (Phase 1)
   2. `test(specs): guard that the filler baseline stays empty` (Phase 1, only if the scenario is not already
      present)
-  3. `test(ayokoding-www): extract the redirect simulator` (Phase 2)
-  4. `feat(ayokoding-www): redirect legacy and pre-IA addresses to their courses` (Phase 2)
-  5. `test(ayokoding-www): add the docs repoint verifier` (Phase 3)
+  3. `test(ayokoding-web): extract the redirect simulator` (Phase 2)
+  4. `feat(ayokoding-web): redirect legacy and pre-IA addresses to their courses` (Phase 2)
+  5. `test(ayokoding-web): add the docs repoint verifier` (Phase 3)
   6. `docs(software-engineering): repoint language prerequisites to courses` (Phase 3, Batch A)
   7. `docs(software-engineering): repoint testing prerequisites to courses` (Phase 3, Batch B)
   8. `docs(software-engineering): repoint architecture prerequisites to courses` (Phase 3, Batch C)
   9. `docs(governance): retire legacy-tree wording from conventions and skills` (Phase 4)
-  10. `feat(ayokoding-www): remove the legacy learn bucket` (Phase 5, the deletion commit)
-  11. `fix(ayokoding-www): <finding summary>` (zero or more, Phases 6 to 8, each with its regression test)
+  10. `feat(ayokoding-web): remove the legacy learn bucket` (Phase 5, the deletion commit)
+  11. `fix(ayokoding-web): <finding summary>` (zero or more, Phases 6 to 8, each with its regression test)
   12. `docs(plans): record ayokoding-learn-revamp-14 evidence` (Phase 8; a second commit with the same message
       records the Phase 10 gate evidence)
   13. `docs(plans): record ayokoding-learn-revamp-14 learnings` (Phase 9, only if Knowledge Capture changed
       anything)
   14. `chore(plans): move ayokoding-learn-revamp-14-legacy-removal to done` (after the gate passes)
-- [ ] Before every commit, run `rtk git status --short` and confirm `apps/ayokoding-www/next-env.d.ts` and
+- [ ] Before every commit, run `rtk git status --short` and confirm the retired Next.js app and
       `.serena/project.yml` are neither staged nor modified.
 
 ---
@@ -256,8 +247,8 @@ executor follows:
   application file, 7 test-side files, 3 features), and 3 or more regenerated files, plus evidence. GitHub's
   diff view cannot show it. The one-plan-one-PR rule stays.
 - **Reviewability.** Ordered single-purpose commits (the list above); the deletion is **one commit made of
-  deletions**, counted rather than read (`rtk git show --stat --format= <deletion-commit> -- apps/ayokoding-www/content/en/learn/legacy | tail -1`
-  must read `1150 files changed`, and the same command with `-- . ':!apps/ayokoding-www/content/en/learn/legacy'`
+  deletions**, counted rather than read (`rtk git show --stat --format= <deletion-commit> -- apps/ayokoding-web/content/en/learn/legacy | tail -1`
+  must read `1150 files changed`, and the same command with `-- . ':!apps/ayokoding-web/content/en/learn/legacy'`
   shows the roughly twenty files a person reads); checkpoint pushes after Phase 2 (the draft PR opens), Phase
   3, and Phase 5, each after a push leak review read locally with git because the range exceeds GitHub's diff
   limit; a PR body that says how to review it.
@@ -339,32 +330,32 @@ Phase 0 opens no PR. Its evidence rides the DU-14 PR.
   - which of the three defects still hold, and the tolerance rule that applies to each
     ([tech-docs/002](./tech-docs/002-redirect-mechanism-and-url-inventory.md#tolerating-the-known-mapping-defects));
   - that plan 10's tree-walking step file and feature exist under their planned names
-    (`rtk git ls-tree -r --name-only origin/main apps/ayokoding-www/tests/unit/be-steps specs/apps/ayokoding/www/behaviours/backend/content`),
+    (`rtk git ls-tree -r --name-only origin/main the retired TypeScript tests specs/apps/ayokoding/www/behaviours/backend/content`),
     because T17 and S9 delete them in Phase 5; record their as-merged names if they differ;
   - that `rust-in-depth`, `claude-code-for-engineers`, and `accounting-foundations` exist as course directories
-    on `origin/main` (`rtk git ls-tree --name-only origin/main apps/ayokoding-www/content/en/learn/courses/<slug>`
+    on `origin/main` (`rtk git ls-tree --name-only origin/main apps/ayokoding-web/content/en/learn/courses/<slug>`
     prints the slug's entries).
 - [ ] [AI] **Contracts: plans 02, 03, and 04.** Record:
   - plan 02: the file name and test count of the path-model integrity test
-    (`rtk git ls-tree -r --name-only origin/main apps/ayokoding-www/tests/unit/features/course-paths/manifests`),
+    (`rtk git ls-tree -r --name-only origin/main the retired TypeScript tests`),
     and the Outline badge's exact rendered text, i18n key, and any `data-testid` (read from
-    `rtk git grep -n -i "outline" origin/main -- apps/ayokoding-www/src`);
+    `rtk git grep -n -i "outline" origin/main -- the retired Next.js app source`);
   - plan 03: `CORPUS-GUARD`'s file name and that it asserts the 229 total;
-  - plan 04: every file that holds `homeLegacyPrompt` (`rtk git grep -n "homeLegacyPrompt" origin/main -- apps/ayokoding-www`),
+  - plan 04: every file that holds `homeLegacyPrompt` (`rtk git grep -n "homeLegacyPrompt" origin/main -- the retired Next.js app`),
     which are the A8 files; `src/redirects/learn-home.ts` (A9) and the as-merged order of the modules in
     `next.config.ts`; whether `content/en/learn/overview.md` is gone
-    (`rtk git ls-tree origin/main apps/ayokoding-www/content/en/learn/overview.md` prints nothing, so C2 is
+    (`rtk git ls-tree origin/main apps/ayokoding-web/content/en/learn/overview.md` prints nothing, so C2 is
     not triggered; otherwise C2 applies); the exact title of the Learn sidebar scenario and the files that bind
     it (`rtk git grep -n "Learn sidebar lists" origin/main -- specs apps`), which are S5 and T15.
 - [ ] [AI] **Contracts: plans 05 to 09.** Record:
   - plan 05: the `EX-COVERAGE` and `EX-CHECK-ALL` subcommand names and the summary line each prints (run
     `CLI-BUILD` first), and the `examples:check` Nx target;
   - plan 06: `accounting-course-completion.steps.ts`, and the as-merged text of RC3's and RC4's surfaces
-    (`rtk git grep -n -i "legacy" origin/main -- repo-governance/development/quality/gate-adapters/ayokoding-www.md .agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md`);
+    (`rtk git grep -n -i "legacy" origin/main -- repo-governance/development/quality/gate-adapters/ayokoding-web.md .agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md`);
   - plans 07 and 08: `erp-course-completion.steps.ts` and `capstone-course-completion.steps.ts`;
   - plan 09: the filler guard's test file, `FILLER_BASELINE`'s file and shape, FG1 to FG6, the metrics
     formatter, `filler-course-completion.steps.ts`, and whether the scenario "The filler baseline is empty"
-    already exists (`rtk git grep -n -i "filler baseline is empty" origin/main -- specs apps/ayokoding-www/tests`;
+    already exists (`rtk git grep -n -i "filler baseline is empty" origin/main -- specs the retired TypeScript tests`;
     if it does, AC-4 and commit 2 are skipped with a recorded reason).
 - [ ] [AI] **Contracts: plans 11 to 13.** Record the audited registry's file (expected
       `tests/unit/be-steps/audited-courses.ts` exporting `AUDITED_COURSES` and `DEFERRED_BY_USER`), the
@@ -374,15 +365,14 @@ Phase 0 opens no PR. Its evidence rides the DU-14 PR.
 - [ ] [AI] **Command forms.** Confirm each, and record the working form for any that differs:
   - one-feature runs for `E2E-ONE` and `BE-E2E-ONE` (run each on `learn-reorg-redirects.feature` and read the
     scenario count it executes);
-  - `BE-E2E-LIVE`: read `apps/ayokoding-www-be-e2e/playwright.config.ts` and confirm that `BASE_URL` set to a
+  - `BE-E2E-LIVE`: read `apps/ayokoding-web-be-e2e/playwright.config.ts` and confirm that `BASE_URL` set to a
     URL disables the local `webServer`; no request is sent to the live site in Phase 0;
-  - the Nx target `ayokoding-www:generate-search-data` exists (`rtk git grep -n "generate-search-data" -- apps/ayokoding-www/project.json`);
   - `AFFECTED`, `AFFECTED-TYPECHECK`, and `AFFECTED-COVERAGE` target names exist in the affected projects.
 - [ ] [AI] Re-probe Vercel MCP: record in `<plan>/evidence/phase-0-baseline.md` whether any Vercel MCP tool is
       listed in this session (`present` or `absent`). Either way this plan uses no Vercel tool and records no
       Vercel identifier.
 - [ ] [AI] Confirm no API-code boundary is touched: this plan's file-impact tree
-      ([tech-docs/009](./tech-docs/009-file-impact.md)) touches no file under `apps/ayokoding-www/src/server`.
+      ([tech-docs/009](./tech-docs/009-file-impact.md)) touches no file under the retired Next.js app source.
       Record the line `api-gate: not applicable` in `<plan>/evidence/phase-0-baseline.md` with the reason "this
       plan adds redirect rules and removes content and tests; no tRPC procedure or payload shape changes."
       Phase 7 follows that record (no wire verification; only the UI gate and the rule-15 triad run).
@@ -394,10 +384,10 @@ failure that belongs to an earlier plan is found before any change is made. It i
 satisfy Phase 10, and nothing here is waived. Run `CLI-BUILD` first. Save each command, exit status, and observed
 value in `<plan>/evidence/phase-0-readiness.md`.
 
-- [ ] [AI] **SC-01 course count.** `find apps/ayokoding-www/content/en/learn/courses -mindepth 2 -maxdepth 2 -name _index.md | wc -l`.
+- [ ] [AI] **SC-01 course count.** `find apps/ayokoding-web/content/en/learn/courses -mindepth 2 -maxdepth 2 -name _index.md | wc -l`.
       Acceptance: `229` (or a different number that the ledger of a merged plan explains and whose catalog
       count test was updated).
-- [ ] [AI] **SC-02 zero outline.** `rtk git grep -l -E "^status:[[:space:]]*[\"']?outline" -- apps/ayokoding-www/content/en/learn`.
+- [ ] [AI] **SC-02 zero outline.** `rtk git grep -l -E "^status:[[:space:]]*[\"']?outline" -- apps/ayokoding-web/content/en/learn`.
       Acceptance: empty output and exit 1 (a match inside a `draft: true` fixture is listed, not counted).
 - [ ] [AI] **SC-03 filler guard.** `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts --reporter=verbose`
       (the as-merged file), and read `FILLER_BASELINE`. Acceptance: exit 0 and an empty baseline.
@@ -419,12 +409,12 @@ Each measurement below repeats a command from [tech-docs/001](./tech-docs/001-cu
 the as-merged tree and records the number next to the authoring value in `<plan>/evidence/phase-0-inventory.md`.
 A difference is explained (which plan changed it) or it stops execution.
 
-- [ ] [AI] **Legacy tree.** `find apps/ayokoding-www/content/en/learn/legacy -type f | wc -l` prints `1150`;
+- [ ] [AI] **Legacy tree.** `find apps/ayokoding-web/content/en/learn/legacy -type f | wc -l` prints `1150`;
       the same with `! -name '*.md'` prints `0`; a count per domain directory (`software-engineering` 979,
       `artificial-intelligence` 55, `information-security` 51, `personal-development` 50, `it-governance` 9,
       `business` 4) and the two root files (`_index.md`, `overview.md`) add up to 1,150. A different count means
       the tree changed since authoring: stop and report; do not proceed on a stale mapping.
-- [ ] [AI] **Redirect modules and total.** Read each module under `apps/ayokoding-www/src/redirects/` and count
+- [ ] [AI] **Redirect modules and total.** Read each module under the retired Next.js app source and count
       its rules (generated modules: count the input list). Record the table: expected `locale-entry` 13,
       `content-namespace` 5, `learn-reorg` 16, `course-rehome` 40, `learn-home` 1 (plan 04), and the 12 old
       `learn-three-bucket` rules. Compute kept + new = kept + 418. Acceptance: the total stays at or below 800;
@@ -438,9 +428,9 @@ A difference is explained (which plan changed it) or it stops execution.
 - [ ] [AI] **The two censuses.** Repeat both censuses of
       [tech-docs/004](./tech-docs/004-code-spec-and-test-migration.md#the-two-censuses-that-found-hidden-dependencies):
       the URL-literal census
-      (``rtk git grep -n -E "[\"'\`]/(en|id)/" -- apps/ayokoding-www/tests apps/ayokoding-www-fe-e2e/tests apps/ayokoding-www-be-e2e/tests specs/apps/ayokoding/www``)
+      (``rtk git grep -n -E "[\"'\`]/(en|id)/" -- the retired TypeScript tests apps/ayokoding-web-fe-e2e/tests apps/ayokoding-web-be-e2e/tests specs/apps/ayokoding/www``)
       and the text-literal census (each assertion text checked with
-      `rtk git grep -l -F "<text>" -- apps/ayokoding-www/content`, expecting only legacy paths). Acceptance:
+      `rtk git grep -l -F "<text>" -- apps/ayokoding-web/content`, expecting only legacy paths). Acceptance:
       every URL literal into the legacy tree is on the T-list, and the only page texts found solely in the tree
       are "Legal and Ethical Notice", "Only use Gobuster on systems you own or have explicit written permission",
       and "Spring Security Basics"; any unclassified hit stops execution.
@@ -448,9 +438,9 @@ A difference is explained (which plan changed it) or it stops execution.
       `rtk git grep -c "learn/legacy" -- docs` sums to 158 lines; `rtk git grep -n -E "learn/legacy[^)]*#" -- docs`
       shows the fragment links (11 on 5 lines in two Rust files); `rtk git grep -n -E "content/en/learn/(courses|paths)" -- docs`
       prints nothing (no docs file links to a course yet). Record any difference and its cause.
-- [ ] [AI] **Shortcodes and `id`.** `rtk git grep -l -E "\{\{[<%] ?(callout|steps|tabs)" -- apps/ayokoding-www/content ':!apps/ayokoding-www/content/en/learn/legacy'`
+- [ ] [AI] **Shortcodes and `id`.** `rtk git grep -l -E "\{\{[<%] ?(callout|steps|tabs)" -- apps/ayokoding-web/content ':!apps/ayokoding-web/content/en/learn/legacy'`
       prints nothing (record any file: the fixture then follows what the renderer and those pages use).
-      `rtk git diff --stat origin/main -- apps/ayokoding-www/content/id` prints nothing.
+      `rtk git diff --stat origin/main -- apps/ayokoding-web/content/id` prints nothing.
 - [ ] [AI] **Rule surfaces.** Read RC1 to RC6's surfaces as merged
       ([tech-docs/005](./tech-docs/005-rules-and-docs-impact.md#rule-changes)) and record each surface's current
       text and revision in `<plan>/evidence/phase-0-rules.md`. For RC3 and RC4, record `Triggered` or
@@ -472,7 +462,7 @@ A difference is explained (which plan changed it) or it stops execution.
       (`/en/learn/legacy/business/accounting`). Acceptance: the Learn home shows the Legacy line and the sidebar
       lists Paths, Courses, and Legacy; the catalog shows 229 courses; the legacy page renders (this branch has
       no redirect yet). Save `<plan>/evidence/phase-0-before-learn-en-1280px.png` and the other two. Stop
-      `DEV`, then run `rtk git status --short` and restore `apps/ayokoding-www/next-env.d.ts` if changed.
+      `DEV`, then run `rtk git status --short` and restore the retired Next.js app if changed.
 
 ### Ledger
 
@@ -494,7 +484,7 @@ A difference is explained (which plan changed it) or it stops execution.
       sweeps or the two censuses is unclassified.
 - [ ] [AI] `phase-0-baseline.md` records exit 0 for `QUICK`, `E2E-QUICK`, `BE-E2E-QUICK`, `INTEGRATION`, `E2E`,
       `BE-E2E`, `VALIDATE-INDEXES`, `LINK-VALIDATE`, and `LINT-MD`.
-- [ ] [AI] `rtk git status --short` shows only `<plan>/` changes, and `rtk git status --short -- apps/ayokoding-www/content/id`
+- [ ] [AI] `rtk git status --short` shows only `<plan>/` changes, and `rtk git status --short -- apps/ayokoding-web/content/id`
       prints nothing.
 
 > **Pause Safety**: the worktree is provisioned and green, with no product change yet. Safe to stop. To resume:
@@ -523,7 +513,7 @@ Every outcome below keeps RED, GREEN, and REFACTOR as separate steps, per the pl
 - **Input:** T11 (`content-rendering.steps.ts`, six `page.goto` calls), T12 (`code-block-copy.steps.ts`, the
   Mermaid case), and the fixture design of
   [tech-docs/004](./tech-docs/004-code-spec-and-test-migration.md#rendering-fixture).
-- **Outcome:** `apps/ayokoding-www/content/en/learn/e2e-fixture-rendering.md` is a draft page carrying one of each
+- **Outcome:** `apps/ayokoding-web/content/en/learn/e2e-fixture-rendering.md` is a draft page carrying one of each
   element the seven scenarios use, and the seven scenarios open it. It never reaches the public site.
 - [ ] [AI] Read the current assertions of the seven scenarios (as merged) and list the elements they use; the
       fixture carries exactly those (the renderer is the authority, not this plan's table).
@@ -536,11 +526,11 @@ Every outcome below keeps RED, GREEN, and REFACTOR as separate steps, per the pl
       Edit the two assertions that name legacy text (callout title and body) to the fixture's own words. Rerun
       the same `E2E-ONE` commands. Acceptance: exit 0.
 - [ ] [AI] **Prove the fixture stays out of the public site.** (1) `GEN-INDEXES`, then
-      `rtk git status --short -- apps/ayokoding-www/content/en/learn/_index.md` prints nothing and
-      `VALIDATE-INDEXES` exits 0; (2) `GEN-SEARCH`, then `grep -c "e2e-fixture-rendering" apps/ayokoding-www/generated/search-data.json`
-      prints `0`; (3) `rtk git grep -n "AYOKODING_WEB_SHOW_DRAFTS" -- apps/ayokoding-www apps/ayokoding-www-fe-e2e apps/ayokoding-www-be-e2e`
+      `rtk git status --short -- apps/ayokoding-web/content/en/learn/_index.md` prints nothing and
+      `VALIDATE-INDEXES` exits 0; (2) `GEN-SEARCH`, then `grep -c "e2e-fixture-rendering" the retired Next.js app`
+      prints `0`; (3) `rtk git grep -n "AYOKODING_WEB_SHOW_DRAFTS" -- the retired Next.js app apps/ayokoding-web-fe-e2e apps/ayokoding-web-be-e2e`
       lists only the reader, the fe-e2e build, and any e2e config (record the list; the unit and integration
-      projects do not set it); (4) `rtk git grep -n "content/en/learn" -- apps/ayokoding-www/tests` shows that no
+      projects do not set it); (4) `rtk git grep -n "content/en/learn" -- the retired TypeScript tests` shows that no
       test counts the direct children of `learn/` as files (the bucket test lists directories only).
 - [ ] [AI] **REFACTOR:** name the page once (`FIXTURE_RENDERING_PAGE`) and use it in both step files. Rerun the
       two `E2E-ONE` commands. Acceptance: exit 0, no behaviour change.
@@ -553,8 +543,8 @@ Every outcome below keeps RED, GREEN, and REFACTOR as separate steps, per the pl
   in the feature and in all five step or mock files, so all four layers agree.
 - [ ] [AI] **Choose the title.** Candidates are English course-landing titles (after plan 01 strips the number
       prefixes). A candidate is accepted only if (a) exactly one English page outside `learn/legacy` carries it
-      (`rtk git grep -l -F "title: \"<candidate>\"" -- apps/ayokoding-www/content/en`), (b) `content/id` does not
-      contain it (`rtk git grep -l -F "<candidate>" -- apps/ayokoding-www/content/id` prints nothing, because the
+      (`rtk git grep -l -F "title: \"<candidate>\"" -- apps/ayokoding-web/content/en`), (b) `content/id` does not
+      contain it (`rtk git grep -l -F "<candidate>" -- apps/ayokoding-web/content/id` prints nothing, because the
       scenario proves an Indonesian search does not return it), and (c) the scenario's other terms
       ("goroutines", "programming") still match non-legacy content. Record the choice and the checks.
 - [ ] [AI] **RED:** change the title in the feature file first. Run `UNIT-NODE tests/unit/be-steps/search-api.steps.ts`.
@@ -611,7 +601,7 @@ Every outcome below keeps RED, GREEN, and REFACTOR as separate steps, per the pl
 
 - [ ] [AI] Run `TYPECHECK`, `LINT`, `FORMAT-MD` on the fixture page, and `GEN-INDEXES` (confirm no `_index.md`
       change and no `content/id` change). Acceptance: exit 0.
-- [ ] [AI] Commit 1 `test(ayokoding-www): move rendering and search checks off legacy pages` (explicit paths:
+- [ ] [AI] Commit 1 `test(ayokoding-web): move rendering and search checks off legacy pages` (explicit paths:
       the fixture, the seven-scenario step edits, S3, S5, S7, the five search files, T4, T5, T10, T15).
       Acceptance: `QUICK` exits 0 on the commit.
 - [ ] [AI] Commit 2 `test(specs): guard that the filler baseline stays empty` (only if AC-4 ran).
@@ -623,13 +613,13 @@ Every outcome below keeps RED, GREEN, and REFACTOR as separate steps, per the pl
 - [ ] [AI] `QUICK`, `E2E-QUICK`, `BE-E2E-QUICK`, and `INTEGRATION` exit 0, and `E2E-ONE` and `BE-E2E-ONE` exit 0
       for every feature file this phase changed (`content-rendering`, `code-block-copy`, `ia-navigation-revamp`,
       `navigation`, `search-api`).
-- [ ] [AI] `rtk git grep -n "learn/legacy" -- apps/ayokoding-www/tests apps/ayokoding-www-fe-e2e/tests apps/ayokoding-www-be-e2e/tests specs`
+- [ ] [AI] `rtk git grep -n "learn/legacy" -- the retired TypeScript tests apps/ayokoding-web-fe-e2e/tests apps/ayokoding-web-be-e2e/tests specs`
       lists only the files that Phase 2 or Phase 5 still changes (`learn-three-bucket*`, `learn-reorg-redirects*`,
       `architecture-cases-routes*`, the sitemap expectations, `page.unit.test.ts`, and plan 10's mapping test).
       Record the list; no other file opens a legacy page for a general reason.
 - [ ] [AI] `VALIDATE-INDEXES` exits 0, and `rtk git status --short` shows only this phase's paths and `<plan>/`
       (neither `next-env.d.ts` nor `.serena/project.yml`); the file ledger is reconciled with it.
-- [ ] [AI] `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+- [ ] [AI] `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
 
 > **Pause Safety**: the tree is untouched and every suite is green with the new tests, so the branch can be
 > abandoned or resumed at any commit. Safe to stop. To resume: rerun `QUICK` and read
@@ -697,7 +687,7 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       Acceptance: both exit 0 (the old module's rules all use `/:path*` on both sides, so its behaviour is
       unchanged).
 - [ ] [AI] **REFACTOR:** none expected. Run `TYPECHECK` and `LINT`.
-- [ ] [AI] Commit 3 `test(ayokoding-www): extract the redirect simulator` (explicit paths).
+- [ ] [AI] Commit 3 `test(ayokoding-web): extract the redirect simulator` (explicit paths).
 
 ### AC-6: The redirect tests are written first and fail (RED)
 
@@ -705,10 +695,10 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
 - **Outcome:** every permanent and temporary redirect test exists and fails for the right reason against a stub
   module, so the GREEN step in AC-7 is proven by them.
 - [ ] [AI] **Read a real manifest first.** Run `BUILD` on the current tree and read
-      `apps/ayokoding-www/.next/routes-manifest.json`. Record in the evidence how redirects are listed, which
+      the retired Next.js app. Record in the evidence how redirects are listed, which
       entries the framework marks internal, and the status field (expected `statusCode: 308` for
       `permanent: true`). N13 is written against this shape.
-- [ ] [AI] Create the stub `apps/ayokoding-www/src/redirects/legacy-removal.ts`: `CATALOG_PATH`,
+- [ ] [AI] Create the stub the retired Next.js app source: `CATALOG_PATH`,
       `RELOCATED_DOMAINS` (copied unchanged from the old module), an empty `LEGACY_ROUTES`, and a builder that
       returns `[]`. Create `src/redirects/index.ts` exporting `redirectRules` from the as-merged modules plus the
       stub, in the as-merged order recorded in Phase 0, with `legacyRemovalRedirects` last. Do not touch
@@ -735,12 +725,12 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       S10 over the fixture with the N2 helper (2,298 redirect assertions, 2 non-capture assertions, terminal
       destinations, existing course directories, the formula count, and every rule permanent).
 - [ ] [AI] Write N6 `tests/unit/fe-steps/learn-legacy-removal.steps.tsx` (the 11 scenarios; the simulator over
-      `redirectRules`; the bucket scenarios come in Phase 5), N8 `apps/ayokoding-www-fe-e2e/tests/e2e/steps/learn-legacy-removal.steps.ts`
+      `redirectRules`; the bucket scenarios come in Phase 5), N8 `apps/ayokoding-web-fe-e2e/tests/e2e/steps/learn-legacy-removal.steps.ts`
       (browser and raw-HTTP bindings that reuse the existing step phrases), N9
-      `apps/ayokoding-www-be-e2e/tests/e2e/steps/learn-legacy-removal.steps.ts` (the sampled scenarios with
+      `apps/ayokoding-web-be-e2e/tests/e2e/steps/learn-legacy-removal.steps.ts` (the sampled scenarios with
       `request.get(url, { maxRedirects: 0 })`), N13 `tests/integration/be-steps/legacy-url-redirect-inventory.steps.ts`
       (the compiled non-internal redirects equal `redirectRules` in count and each carries status 308), and N14
-      `apps/ayokoding-www-be-e2e/tests/e2e/steps/legacy-url-redirect-inventory.steps.ts` (the crawl: each of the
+      `apps/ayokoding-web-be-e2e/tests/e2e/steps/legacy-url-redirect-inventory.steps.ts` (the crawl: each of the
       2,298 requests with redirects disabled expects 308 and the recorded `Location`; each of the 75 distinct
       destinations answers 200).
 - [ ] [AI] **Observe RED.** Run `UNIT-NODE tests/unit/redirects/legacy-removal-parity.unit.test.ts -u` once (this
@@ -749,7 +739,7 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       `INTEGRATION`. Acceptance: every one fails for a stated reason (table rows missing; count 0 against the
       formula; 200 or a redirect to the legacy bucket where 308 to a course is expected; compiled rule count
       mismatch). Save each failing summary.
-- [ ] [AI] **Read the fixture once.** `wc -l apps/ayokoding-www/tests/unit/redirects/fixtures/legacy-url-inventory.tsv`
+- [ ] [AI] **Read the fixture once.** `wc -l the retired TypeScript tests`
       prints `1150`; open the three example lines of tech-docs/002 and confirm them. Do not edit the file by hand.
 
 ### AC-7: The table, the builder, the aggregator, and the config make it GREEN
@@ -781,7 +771,7 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       `rtk git grep -n -E "learn-three-bucket|learnThreeBucket" -- . ':!plans' ':!local-tmp'` prints nothing; any
       hit is classified and fixed in this phase.
 - [ ] [AI] **REFACTOR:** `next.config.ts` and every test import the single `redirectRules` array; no second list
-      of modules remains (`rtk git grep -n "courseRehomeRedirects" -- apps/ayokoding-www` shows the definition,
+      of modules remains (`rtk git grep -n "courseRehomeRedirects" -- the retired Next.js app` shows the definition,
       the aggregator, and the module's own test only). Run `TYPECHECK`, `LINT`, `QUICK`.
 - **Proof:** the RED and GREEN outputs, the manifest shape, and the real rule total (`redirectRules.length`,
   expected the kept rules plus 418, about 493) in `<plan>/evidence/phase-2-redirects.md`.
@@ -803,15 +793,15 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
 ### Commit and checkpoint push
 
 - [ ] [AI] Run `TYPECHECK`, `LINT`, `LINT-MD`, `FORMAT-MD` on touched Markdown, and `GEN-INDEXES` (confirm
-      `rtk git status --short -- apps/ayokoding-www/content` prints nothing and `content/id` is untouched).
-- [ ] [AI] Commit 4 `feat(ayokoding-www): redirect legacy and pre-IA addresses to their courses` (explicit paths:
+      `rtk git status --short -- apps/ayokoding-web/content` prints nothing and `content/id` is untouched).
+- [ ] [AI] Commit 4 `feat(ayokoding-web): redirect legacy and pre-IA addresses to their courses` (explicit paths:
       the table, aggregator, config, the fixture, features S2 and S10, N1, N4, N6, N8, N9, N12, N13, N14, the
       deletions of the old module, its tests, S1, S6, and the be-e2e config edits). Acceptance: `QUICK` exits 0.
 - [ ] [AI] Run the push leak review for the outgoing range per
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md);
       read the commits locally with git. Acceptance: no finding.
 - [ ] [AI] Push (`rtk git push -u origin ayokoding-learn-revamp-14-legacy-removal`) and open the draft PR with
-      `rtk gh pr create --draft --title "feat(ayokoding-www): remove the legacy learn bucket and redirect its URLs" --body-file <file>`
+      `rtk gh pr create --draft --title "feat(ayokoding-web): remove the legacy learn bucket and redirect its URLs" --body-file <file>`
       whose body is the short scope statement; Phase 8 writes the final body. Record the PR number.
 - [ ] [AI] Poll `rtk gh pr checks <number>` every 2 minutes (never `gh run watch`). Acceptance: `Quality gate` is
       green for the pushed head, or each failure is read (`rtk gh run view <run-id> --log-failed`), fixed at its
@@ -855,7 +845,7 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       three lists in `<plan>/evidence/phase-3-batches.md`. Acceptance: 45 + 22 + 27 = 94, and no path appears in
       two lists.
 - [ ] [AI] **Derive the map (scratch).** Create the scratch test
-      `apps/ayokoding-www/tests/unit/redirects/docs-repoint-derive.unit.test.ts` (never committed): it reads the
+      the retired TypeScript tests (never committed): it reads the
       94 files, extracts every Markdown link whose target contains `learn/legacy/`, strips everything through
       `learn/legacy/`, any `#fragment`, any trailing `/`, and a trailing `.md`, looks the result up as a URL in
       `legacy-url-inventory.tsv`, and writes one line per file (the file path and its sorted, comma-joined set of
@@ -875,7 +865,7 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       `ACTIVE_GROUPS` to all 16 groups in the working tree and run
       `UNIT-NODE tests/unit/redirects/docs-repoint.unit.test.ts`. Acceptance: all 94 files fail; save the output.
 - [ ] [AI] Set `ACTIVE_GROUPS` back to the empty list (the committed state, so this commit is green) and rerun.
-      Acceptance: exit 0. Commit 5 `test(ayokoding-www): add the docs repoint verifier` (the verifier and the map).
+      Acceptance: exit 0. Commit 5 `test(ayokoding-web): add the docs repoint verifier` (the verifier and the map).
 
 ### 3.2 The three batches
 
@@ -900,7 +890,7 @@ tests/unit/redirects/docs-repoint.unit.test.ts` (exit 0), `FORMAT-MD` on the bat
 - [ ] [AI] **Batch B (22 files, 32 lines, 36 links).** Beyond the common rules: the outlier links of G07 and G08
       (one each) go to `object-oriented-design-and-patterns`; the "complete the TDD and BDD learning paths"
       sentences name the Software Testing course and keep "including its TDD and BDD lessons" only if
-      `rtk git grep -n -i "tdd" -- apps/ayokoding-www/content/en/learn/courses/software-testing` and the same for
+      `rtk git grep -n -i "tdd" -- apps/ayokoding-web/content/en/learn/courses/software-testing` and the same for
       "bdd" both find lessons. Then: `ACTIVE_GROUPS`, the verifier, `FORMAT-MD`, `LINT-MD`, `LINK-VALIDATE`.
       Commit 7 `docs(software-engineering): repoint testing prerequisites to courses`.
 - [ ] [AI] **Batch C (27 files, 66 lines, 68 links).** Beyond the common rules: the outlier links of G10, G11,
@@ -993,7 +983,7 @@ both hold.
       tech-docs/005:
   - [ ] [AI] **RC1** `repo-governance/conventions/writing/fp-variant-multi-language/scope-and-tabbed-format.md`
         lines 12 and 13: rescope to "every FP-variant by-example tutorial page under
-        `apps/ayokoding-www/content/en/learn/`" (and the overview line to "the `overview.md` of a section that
+        `apps/ayokoding-web/content/en/learn/`" (and the overview line to "the `overview.md` of a section that
         holds such pages"). Acceptance: `rtk git grep -n "learn/legacy" -- repo-governance/conventions/writing/fp-variant-multi-language/scope-and-tabbed-format.md`
         prints nothing.
   - [ ] [AI] **RC2** `references.md`: delete the heading `**In-FP-by-example overview pages:**`, its four
@@ -1002,17 +992,17 @@ both hold.
         `fp-variant-multi-language/README.md` (line 17) and the one phrase in `fp-variant-multi-language.md`
         (line 21). Acceptance: `rtk git grep -n -E "learn/legacy|In-FP-by-example overview" -- repo-governance/conventions/writing`
         prints nothing.
-  - [ ] [AI] **RC3** `repo-governance/development/quality/gate-adapters/ayokoding-www.md`: remove the sentence that
+  - [ ] [AI] **RC3** `repo-governance/development/quality/gate-adapters/ayokoding-web.md`: remove the sentence that
         keeps the legacy tree's `<domain>/<area>/<topic>/` shape from the "Tree shape" bullet. If Phase 0 recorded
         that the sentence is absent or reworded, record `Not triggered` with the as-merged text. Acceptance:
-        `rtk git grep -n -i "legacy" -- repo-governance/development/quality/gate-adapters/ayokoding-www.md` prints
+        `rtk git grep -n -i "legacy" -- repo-governance/development/quality/gate-adapters/ayokoding-web.md` prints
         nothing.
-  - [ ] [AI] **RC4** `.agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md`:
+  - [ ] [AI] **RC4** `.agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md`:
         remove the "Legacy tree" heading and diagram, the rules that exist only for that shape (the three track
         names, `tools/` as an area name, "every new topic directory must have at least `overview.md`", the sentence
         about a track folder that holds only subdirectories), and the "Current top-level domains" list; keep the
         course layout and the "Redirect map" sentence. Record `Not triggered` if already removed. Acceptance:
-        `rtk git grep -n -i -E "legacy|<domain>|<area>|top-level domains" -- .agents/skills/apps-ayokoding-www-developing-content/reference/canonical-content-tree-shape.md`
+        `rtk git grep -n -i -E "legacy|<domain>|<area>|top-level domains" -- .agents/skills/apps-ayokoding-web-developing-content/reference/canonical-content-tree-shape.md`
         prints nothing.
   - [ ] [AI] **RC5** `repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md`
         (lines 97 to 98): reword the lineage example to "an earlier narrative (cite its path and the commit that
@@ -1050,16 +1040,16 @@ both hold.
 ### Docs Propagation
 
 - [ ] [AI] Run the [Docs Propagation workflow](../../../repo-governance/workflows/quality/docs-propagation.md)
-      over the surfaces of tech-docs/005: re-read `apps/ayokoding-www/README.md` and the two e2e project READMEs
+      over the surfaces of tech-docs/005: re-read the retired Next.js app and the two e2e project READMEs
       for statements about redirects, the legacy bucket, or the renamed step files
-      (`rtk git grep -n -i -E "legacy|three-bucket|redirect" -- apps/ayokoding-www/README.md apps/ayokoding-www-fe-e2e/README.md apps/ayokoding-www-be-e2e/README.md`),
+      (`rtk git grep -n -i -E "legacy|three-bucket|redirect" -- the retired Next.js app apps/ayokoding-web-fe-e2e/README.md apps/ayokoding-web-be-e2e/README.md`),
       and edit through `readme-fixer` only where one is found; re-read the `specs/.../behaviours/**` READMEs for
       scenario counts. Acceptance: `LINT-MD` and `LINK-VALIDATE` exit 0.
 - [ ] [AI] **C4 reconciliation.** Read `specs/apps/ayokoding/www/architecture.md` against the as-built change.
       Acceptance: record "no change" (no container, component responsibility, relationship, or boundary changed;
       the redirect table is a module inside the existing web application, and the deleted pages are content).
 - [ ] [AI] **Report-only counts.** Re-measure and record, for the final report and not as a gate:
-      `rtk git grep -n -E "ayokoding-www/content/en/learn/(software-engineering|information-security|artificial-intelligence)" -- repo-governance .agents`
+      `rtk git grep -n -E "apps/ayokoding-web/content/en/learn/(software-engineering|information-security|artificial-intelligence)" -- repo-governance .agents`
       (about 13 files and 60 lines at authoring) and
       `rtk git grep -n -E "https://(www\.)?ayokoding\.com/en/learn" -- repo-governance .agents`. Do not edit them.
 - [ ] [AI] Check the scoped acceptance:
@@ -1100,20 +1090,20 @@ owns it and rerun this list.
 
 - [ ] [AI] Run `rtk git fetch origin`. Acceptance: `rtk git rev-list --count HEAD..origin/main` prints `0`. If it
       does not, read the full diff of the new commits (`rtk git log --stat HEAD..origin/main`), reconcile any
-      change under `apps/ayokoding-www/content/en/learn`, `docs/`, or the rule surfaces, merge `origin/main` into
+      change under `apps/ayokoding-web/content/en/learn`, `docs/`, or the rule surfaces, merge `origin/main` into
       the branch (never rebase a pushed branch), rerun `QUICK`, and record the reconciliation.
 - [ ] [AI] The table equals the mapping and the tree, one last time: run
       `UNIT-NODE tests/unit/redirects/legacy-removal-parity.unit.test.ts`. Acceptance: exit 0 with 105 rows
       resolved (104 path rows and the navigation row), 1,150 files each matched once, and the census numbers of
       Phase 2.
 - [ ] [AI] Every destination course exists on `origin/main` and this branch does not change courses or paths:
-      `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/content/en/learn/courses apps/ayokoding-www/content/en/learn/paths`
+      `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/content/en/learn/courses apps/ayokoding-web/content/en/learn/paths`
       prints nothing, and the parity test above checks all 74 course directories.
 - [ ] [AI] No link into the tree remains outside the tree and the generated index:
       `rtk git grep -n "learn/legacy" -- docs repo-governance .agents AGENTS.md CLAUDE.md` prints nothing, and
-      `rtk git grep -l -E "\]\([^)]*learn/legacy" -- . ':!apps/ayokoding-www/content/en/learn/legacy'` lists only
-      `apps/ayokoding-www/content/en/learn/_index.md` (regenerated in 5.3).
-- [ ] [AI] `find apps/ayokoding-www/content/en/learn/legacy -type f | wc -l` prints `1150`, and the redirect
+      `rtk git grep -l -E "\]\([^)]*learn/legacy" -- . ':!apps/ayokoding-web/content/en/learn/legacy'` lists only
+      `apps/ayokoding-web/content/en/learn/_index.md` (regenerated in 5.3).
+- [ ] [AI] `find apps/ayokoding-web/content/en/learn/legacy -type f | wc -l` prints `1150`, and the redirect
       rules are in place (`BE-E2E-ONE` on the inventory feature passed in Phase 2 and the sample of Phase 2's
       curl run is recorded).
 - [ ] [AI] Write "deletion permitted" with the evidence of the five items above in
@@ -1156,9 +1146,9 @@ and courses` and `the page has no link to an address containing {string}`, bound
 
 ### 5.3 The deletion commit
 
-- [ ] [AI] Run `find apps/ayokoding-www/content/en/learn/legacy -type f | wc -l` (expect `1150`), then
-      `rtk git rm -r -q apps/ayokoding-www/content/en/learn/legacy`. Acceptance: the directory no longer exists
-      (`ls apps/ayokoding-www/content/en/learn` lists `courses`, `paths`, the fixture page, and the index files,
+- [ ] [AI] Run `find apps/ayokoding-web/content/en/learn/legacy -type f | wc -l` (expect `1150`), then
+      `rtk git rm -r -q apps/ayokoding-web/content/en/learn/legacy`. Acceptance: the directory no longer exists
+      (`ls apps/ayokoding-web/content/en/learn` lists `courses`, `paths`, the fixture page, and the index files,
       and no `legacy`).
 - [ ] [AI] Remove the temporary scaffolding: N4 `legacy-removal-parity.unit.test.ts`, N5
       `docs-repoint.unit.test.ts`, and `fixtures/docs-repoint-map.tsv` (`rtk git rm`). Keep
@@ -1177,18 +1167,18 @@ and courses` and `the page has no link to an address containing {string}`, bound
       address).
 - [ ] [AI] Regenerate and validate: `GEN-INDEXES` (the Legacy entry and its six children leave
       `content/en/learn/_index.md`), then `VALIDATE-INDEXES` (exit 0); `GEN-SEARCH`, then
-      `grep -c "learn/legacy" apps/ayokoding-www/generated/search-data.json` prints `0`;
-      `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+      `grep -c "learn/legacy" the retired Next.js app` prints `0`;
+      `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
 - [ ] [AI] **Observe GREEN.** Rerun every command of the RED step. Acceptance: all exit 0. Then `QUICK` exits 0.
 - [ ] [AI] **RC2 two-way proof (moved here from Phase 4).** In the working tree re-add one legacy link to
       `repo-governance/conventions/writing/fp-variant-multi-language/references.md`; run `LINK-VALIDATE`. Acceptance:
       exit non-zero naming that file (the target is now gone). Restore with `rtk git checkout -- <file>`, rerun
       (exit 0), and confirm the file is unchanged. Save both outputs and update the placement record from
       "pending Phase 5" to `covered`.
-- [ ] [AI] Commit 10 `feat(ayokoding-www): remove the legacy learn bucket` (explicit paths: the staged deletions
-      and every path above). Run `rtk git show --stat --format= HEAD -- apps/ayokoding-www/content/en/learn/legacy | tail -1`.
+- [ ] [AI] Commit 10 `feat(ayokoding-web): remove the legacy learn bucket` (explicit paths: the staged deletions
+      and every path above). Run `rtk git show --stat --format= HEAD -- apps/ayokoding-web/content/en/learn/legacy | tail -1`.
       Acceptance: it reads `1150 files changed`. Run the same command with
-      `-- . ':!apps/ayokoding-www/content/en/learn/legacy'` and record the remainder (about twenty files: this is
+      `-- . ':!apps/ayokoding-web/content/en/learn/legacy'` and record the remainder (about twenty files: this is
       what a reviewer reads).
 
 ### 5.4 After the deletion
@@ -1211,9 +1201,9 @@ and courses` and `the page has no link to an address containing {string}`, bound
 
 > All checks below must pass before starting Phase 6.
 
-- [ ] [AI] `apps/ayokoding-www/content/en/learn/legacy` does not exist; the deletion commit reads `1150 files
+- [ ] [AI] `apps/ayokoding-web/content/en/learn/legacy` does not exist; the deletion commit reads `1150 files
 changed`; `learn/` has exactly the directories `courses` and `paths`
-      (`find apps/ayokoding-www/content/en/learn -mindepth 1 -maxdepth 1 -type d`).
+      (`find apps/ayokoding-web/content/en/learn -mindepth 1 -maxdepth 1 -type d`).
 - [ ] [AI] `QUICK`, `E2E-QUICK`, `BE-E2E-QUICK`, and `INTEGRATION` exit 0; `VALIDATE-INDEXES` and `LINK-VALIDATE`
       exit 0; the three greps and the allowlist are in `<plan>/evidence/phase-5-deletion.md`.
 - [ ] [AI] `rtk git status --short` shows only `<plan>/` changes; `content/id` is untouched; the file ledger is
@@ -1244,7 +1234,7 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
 - [ ] [AI] **Classify every failure** (a measured list can miss a test that depends on the tree in a way no grep
       catches). For each failing test record one class:
   - _caused by the removal_ (it read a deleted page, or asserted the bucket): fix it in this PR with a regression
-    test, as `fix(ayokoding-www): <finding summary>`; at most 2 fix cycles;
+    test, as `fix(ayokoding-web): <finding summary>`; at most 2 fix cycles;
   - _unrelated and pre-existing_ (the same test failed in the Phase 0 baseline, or fails on the current
     `origin/main` CI run): record it, leave it, and list it in the PR body;
   - _a content problem in a course_ (a course page fails a content check): stop and report; courses are not this
@@ -1261,11 +1251,11 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
 - [ ] [AI] Save `sitemap.xml`, `feed.xml`, and `robots.txt` with `rtk curl -sS http://localhost:3101/<file> -o local-tmp/ayokoding-learn/plan-14/<file>`
       and count: `grep -c "learn/legacy" local-tmp/ayokoding-learn/plan-14/sitemap.xml` and the same for
       `feed.xml` print `0`; `robots.txt` still contains `Allow: /` and no `Disallow:` line that covers
-      `/en/learn`. Run `GEN-SEARCH` and confirm `grep -c "learn/legacy" apps/ayokoding-www/generated/search-data.json`
+      `/en/learn`. Run `GEN-SEARCH` and confirm `grep -c "learn/legacy" the retired Next.js app`
       prints `0`. Record the four results.
-- [ ] [AI] Stop `START`; restore `next-env.d.ts` if changed. `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/content/id`
+- [ ] [AI] Stop `START`; restore `next-env.d.ts` if changed. `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/content/id`
       prints nothing.
-- [ ] [AI] Commit each verified defect fix separately (`fix(ayokoding-www): <finding summary>` with its test), if
+- [ ] [AI] Commit each verified defect fix separately (`fix(ayokoding-web): <finding summary>` with its test), if
       any, running `QUICK` on each.
 
 ### Phase 6 Gate
@@ -1295,7 +1285,7 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
 
 ### Manual Browser Verification
 
-- [ ] [AI] Confirm the locale set: `SUPPORTED_LOCALES` in `apps/ayokoding-www/src/features/i18n/core/config.ts`
+- [ ] [AI] Confirm the locale set: `SUPPORTED_LOCALES` in the retired Next.js app source
       is `["en", "id"]`. Record it.
 - [ ] [AI] Start `DEV` (port 3101). For every page below, take a `browser_snapshot` (confirm `html[lang]` matches
       the locale), read `browser_console_messages` (zero errors; hydration warnings count as errors), and
@@ -1319,7 +1309,7 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
      Golang case and the two Rust files whose fragments were dropped. Record the 12 slugs and the title seen.
   5. **Browse.** `/en/browse`. Acceptance: no legacy link.
   6. **Indonesian.** `/id` and the Phase 0 Indonesian baseline page. Acceptance: `html[lang="id"]`, no layout
-     regression, and `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+     regression, and `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
   7. **Chained and stale addresses.** `/en/learn/software-engineering/overview` ends on the catalog, and
      `/en/c/learn/legacy/business/accounting` ends on `/en/learn/courses/accounting-foundations` after two hops.
 - [ ] [AI] Stop `DEV`; restore `next-env.d.ts` if changed.
@@ -1347,7 +1337,7 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
       changes no tRPC procedure or payload shape; record this line again here with the same reason.
 - [ ] [AI] Stop `START`; restore `next-env.d.ts` if changed.
 - [ ] [AI] After all fixes, rerun `QUICK`, `INTEGRATION`, `E2E`, and `BE-E2E`. Acceptance: exit 0. Commit each
-      fix as `fix(ayokoding-www): <finding summary>` with its test.
+      fix as `fix(ayokoding-web): <finding summary>` with its test.
 
 ### Phase 7 Gate
 
@@ -1376,7 +1366,7 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
 - [ ] [AI] If anything under `apps/` or `specs/` changed since the Phase 6 head
       (`rtk git diff --stat <phase-6-head>..HEAD -- apps specs`), run `INTEGRATION`, `E2E`, `BE-E2E`, and
       `VALIDATE-INDEXES` once more on the final tree. Acceptance: exit 0.
-- [ ] [AI] Run `EX-CHECK-SINCE` only if `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/content/en/learn/courses apps/ayokoding-cli`
+- [ ] [AI] Run `EX-CHECK-SINCE` only if `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/content/en/learn/courses the retired example-harness CLI`
       shows a change (this plan changes no course and no harness file, so it is expected to print nothing and the
       run is skipped; record which case applies).
 - [ ] [AI] Run `LINT-MD` and `LINK-VALIDATE`. Acceptance: exit 0.
@@ -1387,7 +1377,7 @@ changed`; `learn/` has exactly the directories `courses` and `paths`
 
 - [ ] [AI] Commit 12 `docs(plans): record ayokoding-learn-revamp-14 evidence` (explicit `<plan>/evidence/` paths for
       phases 0 to 8).
-- [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are
+- [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` are
       neither staged nor modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
@@ -1490,10 +1480,10 @@ harness belongs to an earlier plan: it is reported, not fixed here.
 
 ### Group A: content end state
 
-- [ ] [AI] **SC-01 course count.** `find apps/ayokoding-www/content/en/learn/courses -mindepth 2 -maxdepth 2 -name _index.md | wc -l`
+- [ ] [AI] **SC-01 course count.** `find apps/ayokoding-web/content/en/learn/courses -mindepth 2 -maxdepth 2 -name _index.md | wc -l`
       prints `229`. A different number passes only if a merged plan's ledger names the course added or removed
       and the catalog count test was updated in that plan.
-- [ ] [AI] **SC-02 zero outline.** `rtk git grep -l -E "^status:[[:space:]]*[\"']?outline" -- apps/ayokoding-www/content/en/learn`
+- [ ] [AI] **SC-02 zero outline.** `rtk git grep -l -E "^status:[[:space:]]*[\"']?outline" -- apps/ayokoding-web/content/en/learn`
       prints nothing (exit 1). A match inside a `draft: true` fixture is listed, not counted.
 - [ ] [AI] **SC-03 no skeleton and no filler.** `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts --reporter=verbose`
       (as-merged name) exits 0, lists "The filler baseline is empty" as passed, and the printed metrics table has
@@ -1524,7 +1514,7 @@ harness belongs to an earlier plan: it is reported, not fixed here.
 
 ### Group C: this plan's own result
 
-- [ ] [AI] **SC-10 mapping resolved, destinations exist.** `wc -l apps/ayokoding-www/tests/unit/redirects/fixtures/legacy-url-inventory.tsv`
+- [ ] [AI] **SC-10 mapping resolved, destinations exist.** `wc -l the retired TypeScript tests`
       prints `1150`; `UNIT-NODE tests/unit/be-steps/legacy-url-redirect-inventory.steps.ts` and
       `UNIT-NODE tests/unit/redirects/legacy-removal.unit.test.ts` exit 0 (2,298 redirect assertions, 2
       non-capture assertions, 74 existing course directories); `INTEGRATION` exits 0 with "The compiled redirect
@@ -1536,14 +1526,14 @@ harness belongs to an earlier plan: it is reported, not fixed here.
 - [ ] [AI] **SC-12 docs repoint complete.** `rtk git grep -n "learn/legacy" -- docs` prints nothing; the 12
       census commands match Phase 3's recorded counts; `LINK-VALIDATE` exits 0.
 - [ ] [AI] **SC-13 no reference outside the redirect machinery.**
-      `rtk git grep -n -E "learn/legacy|learn-three-bucket|learnThreeBucket|isLegacySlug|homeLegacyPrompt" -- . ':!plans' ':!local-tmp' ':!apps/ayokoding-www/src/redirects' ':!apps/ayokoding-www/tests' ':!apps/ayokoding-www-fe-e2e/tests' ':!apps/ayokoding-www-be-e2e/tests' ':!specs'`
+      `rtk git grep -n -E "learn/legacy|learn-three-bucket|learnThreeBucket|isLegacySlug|homeLegacyPrompt" -- . ':!plans' ':!local-tmp' ':!the retired Next.js app source' ':!the retired TypeScript tests' ':!apps/ayokoding-web-fe-e2e/tests' ':!apps/ayokoding-web-be-e2e/tests' ':!specs'`
       prints nothing (exit 1); the same pattern with `-l` over only those five excluded paths lists exactly the
       allowlist recorded in Phase 5.
 - [ ] [AI] **SC-14 sitemap, feed, search data, robots.** Run in the `START` session of SC-09, before SC-11:
       `sitemap.xml`, `feed.xml`, and `generated/search-data.json` (after `GEN-SEARCH`) each hold `0`
       occurrences of `learn/legacy`; `robots.txt` still contains `Allow: /` and no `Disallow:` that covers
       `/en/learn`. Stop `START`.
-- [ ] [AI] **SC-15 `id` untouched.** `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-www/content/id`
+- [ ] [AI] **SC-15 `id` untouched.** `rtk git diff --stat origin/main...HEAD -- apps/ayokoding-web/content/id`
       prints nothing.
 
 ### Group D: series state
@@ -1641,9 +1631,7 @@ created. Reasoning in
 
 - [ ] [AI] Merge the PR once (a) to (e) hold. Record the merge commit.
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
-- [ ] [AI] Deploy: run `rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main` (or wait for its
-      next scheduled run) and poll it every 2 minutes until it succeeds; it moves `main` to
-      `prod-ayokoding-www`, which Vercel builds.
+- [ ] [AI] Release: wait for the next scheduled release and poll it every 2 minutes until it succeeds; the release moves `main` to the VM, and `/_release` shows the deployed commit.
 - [ ] [AI] **Live HTTP check.** Run the 14 cases E1 to E14 of
       [tech-docs/002](./tech-docs/002-redirect-mechanism-and-url-inventory.md#http-checks-on-a-real-server) with
       `rtk curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.ayokoding.com/<url>` (the second

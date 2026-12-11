@@ -59,7 +59,7 @@ defmodule OseWeb.SeoTest do
       Regex.scan(~r{<loc>(.*?)</loc>}, SiteMeta.sitemap_xml(source), capture: :all_but_first)
       |> List.flatten()
 
-    assert length(locs) == 5
+    assert length(locs) == 6
     for loc <- locs, do: refute(String.ends_with?(loc, "/"))
   end
 

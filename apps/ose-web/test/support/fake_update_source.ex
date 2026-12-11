@@ -17,6 +17,13 @@ defmodule OseWeb.Test.FakeUpdateSource do
       adapter: __MODULE__,
       pages: [
         %{
+          title: "Phase 0 End",
+          slug: "2026-02-08-phase-0",
+          date: ~U[2026-02-08 00:00:00Z],
+          description:
+            "Phase zero closes the compliance bootcamp with a working foundation: shared tooling, a governed repository layout, and the first end-to-end checks that every later phase builds on."
+        },
+        %{
           title: "Phase 2 End",
           slug: "2026-02-06-phase-2",
           date: ~U[2026-02-06 00:00:00Z],

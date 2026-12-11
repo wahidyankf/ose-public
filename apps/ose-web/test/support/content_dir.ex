@@ -25,7 +25,7 @@ defmodule OseWeb.Test.ContentDir do
   ---
   title: "Phase 0 End"
   date: 2026-02-08T00:00:00Z
-  summary: "Phase zero closes the compliance bootcamp."
+  summary: "Phase zero closes the compliance bootcamp with a working foundation: shared tooling, a governed repository layout, and the first end-to-end checks that every later phase builds on."
   tags: ["phase", "compliance"]
   ---
   # Phase 0 End

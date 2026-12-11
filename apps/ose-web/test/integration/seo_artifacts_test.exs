@@ -42,18 +42,6 @@ defmodule OseWebWeb.SeoArtifactsIntegrationTest do
     end
   end
 
-  # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids are bare URLs
-  test "feed item links and guids are bare urls" do
-    feed = get(build_conn(), "/feed.xml") |> Map.fetch!(:resp_body)
-
-    urls =
-      Regex.scan(~r{<(link|guid)>(.*?)</\1>}, feed, capture: :all_but_first)
-      |> Enum.map(&Enum.at(&1, 1))
-
-    assert Enum.any?(urls, &String.contains?(&1, "/updates/"))
-    for url <- urls, do: refute(String.ends_with?(url, "/"))
-  end
-
   # @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed response is cacheable
   test "the feed response carries a cache lifetime" do
     assert [cache] = Plug.Conn.get_resp_header(get(build_conn(), "/feed.xml"), "cache-control")

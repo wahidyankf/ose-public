@@ -32,7 +32,8 @@ import { createBdd } from "playwright-bdd";
 // @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap update entries carry last-modified dates
 // @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: Sitemap URLs have no trailing slash
 // @scenario specs/apps/ose/web/behaviours/backend/seo/seo.feature: The sitemap and robots responses are cacheable
-// @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids are bare URLs
+// @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: Feed item links and guids keep the trailing slash of the reference feed
+// @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed is served as application/xml like the reference feed
 // @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed response is cacheable
 
 type Recorded = { status: number; headers: Record<string, string>; body: string };
@@ -152,14 +153,14 @@ Then("no sitemap URL ends with a slash", async ({ request }) => {
   }
 });
 
-Then("every feed item link and guid is a bare URL with no trailing slash", async ({ request }) => {
+Then("every feed item link and guid is an update URL with a trailing slash", async ({ request }) => {
   await visit(request, "/feed.xml");
   const urls = [...recorded().body.matchAll(/<(link|guid)>([^<]+)<\/\1>/g)]
     .map((match) => match[2] as string)
-    .filter((url) => url.includes("/updates/"));
+    .filter((url) => url.includes("/updates/") && url !== "https://www.oseplatform.com/updates/");
   expect(urls.length).toBeGreaterThan(0);
   for (const url of urls) {
-    expect(url.endsWith("/"), url).toBe(false);
+    expect(url.endsWith("/"), url).toBe(true);
   }
 });
 

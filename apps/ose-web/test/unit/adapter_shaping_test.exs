@@ -80,7 +80,7 @@ defmodule OseWeb.AdapterShapingTest do
   test "feed shapes sparse entries without dates or summaries" do
     xml = OseWeb.SiteMeta.feed_xml()
 
-    assert xml =~ "<title>Bare</title>"
+    assert xml =~ "<title><![CDATA[Bare]]></title>"
     assert xml =~ "Bare body text."
   end
 

@@ -1,6 +1,6 @@
 ---
 title: "Cost-of-Living Calculator — Data-Sourcing Prompt"
-description: Copy-paste prompts for an external research tool (Perplexity, etc.) that return data matching the calculator's schema, ready to drop into the dataset modules.
+description: Copy-paste prompts for an external research tool (Perplexity, etc.) that return data matching the calculator's schema, ready to drop into the dataset files in `libs/ayokoding-data/data/`.
 category: how-to
 ---
 
@@ -8,16 +8,16 @@ category: how-to
 
 ## Purpose
 
-The calculator is driven by three hand-curated data modules. This page holds the prompts you paste
+The calculator is driven by hand-curated data in two shared JSON files. This page holds the prompts you paste
 into an external web-research tool (Perplexity, ChatGPT with browsing, etc.) to (re)source that data
 so the result drops straight into the schema. Run them when refreshing the snapshot or adding a
 city/country/role.
 
-| Output of the prompt                | Lands in                                                     |
-| ----------------------------------- | ------------------------------------------------------------ |
-| FX rates (USD per 1 unit)           | `src/features/cost-of-living-calculator/core/data/fx.ts`     |
-| City costs + country tax/healthcare | `src/features/cost-of-living-calculator/core/data/cities.ts` |
-| Role × country salary matrix        | `src/features/cost-of-living-calculator/core/data/roles.ts`  |
+| Output of the prompt                | Lands in                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| FX rates (USD per 1 unit)           | `libs/ayokoding-data/data/fx.json` (`ratesUsdPerUnit`, `fxSnapshotDate`) |
+| City costs + country tax/healthcare | `libs/ayokoding-data/data/cost-of-living.json` (`cities`, `countries`)   |
+| Role × country salary matrix        | `libs/ayokoding-data/data/cost-of-living.json` (`roleMatrix`)            |
 
 Because the full dataset is far larger than any tool's single response, the work is split into three
 prompts; run the city and salary prompts **one region (or one country) at a time**.
@@ -145,18 +145,16 @@ Output one JSON object keyed by level, each = { p25, median, p75, nonSalaryComp 
 
 ## After you get the data
 
-1. Translate the tool's JSON into the existing TypeScript literal shapes in `fx.ts` / `cities.ts` /
-   `roles.ts` (the `m(...)`, `sp(...)`, `dist(...)` helpers keep the literals terse).
-2. Update the `snapshotDate` / `fxSnapshotDate` at the top of each module.
-3. Run the dataset's own guards:
-   `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:unit` (the
-   `*.unit.test.ts` files beside each data module check structural invariants), then
-   `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:typecheck`.
+1. Translate the tool's JSON into the existing shapes of `fx.json` and `cost-of-living.json` (`cities`, `countries`, and
+   `roleMatrix` keep the field shapes already there).
+2. Update `fxSnapshotDate` in `fx.json`, and `snapshotDate` at the top level and in `roleMatrix` of `cost-of-living.json`.
+3. Run the dataset's own guards: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-data:test:unit`
+   (the structural invariants of the JSON files), then `... -- npm exec nx -- run ayokoding-web:test:unit` and
+   `... -- npm exec nx -- run ayokoding-web:typecheck` (the Go calculator tests and build checks).
 4. Spot-check a few cities in the running calculator before committing.
 
 ## See also
 
-- Schema source of truth: the `type` definitions at the top of
-  [`cities.ts`](../../src/features/cost-of-living-calculator/core/data/cities.ts),
-  [`fx.ts`](../../src/features/cost-of-living-calculator/core/data/fx.ts), and
-  [`roles.ts`](../../src/features/cost-of-living-calculator/core/data/roles.ts).
+- Schema: the Go calculator types in [`dataset.go`](../../internal/tools/calculator/dataset.go), and the files
+  [`fx.json`](../../../../libs/ayokoding-data/data/fx.json) and
+  [`cost-of-living.json`](../../../../libs/ayokoding-data/data/cost-of-living.json).

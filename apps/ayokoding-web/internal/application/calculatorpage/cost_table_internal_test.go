@@ -80,7 +80,7 @@ func TestFormatRawUsesTheShortestDecimal(t *testing.T) {
 // the dataset: the row keeps the country id and shows no healthcare label or flag.
 func TestCostRowWithoutACountryLeavesTheCountryBlank(t *testing.T) {
 	t.Parallel()
-	dataset := calculator.Dataset{Cities: []calculator.City{{ID: "orphan", Name: calculator.LocalizedString{En: "Orphan"}, CountryID: "missing", Currency: "XYZ"}}}
+	dataset := calculator.Dataset{Cities: []calculator.City{{ID: "orphan", Name: calculator.LocalizedString{En: "Orphan", ID: ""}, CountryID: "missing", Currency: "XYZ"}}}
 	table := BuildCostTable(dataset, dataset.Cities, calculator.Household{Adults: 1, SchoolKids: 1}, "public", "center", "en")
 	if len(table.Rows) != 1 {
 		t.Fatalf("rows = %d, want 1", len(table.Rows))

@@ -94,7 +94,7 @@ func buildBenchmarkUnranked(dataset *benchmark.Dataset, models []benchmark.Model
 	name := benchmarkName(dataset, benchmarkID)
 	scored := make([]benchmark.ScoredModel, 0, len(models))
 	for _, model := range models {
-		scored = append(scored, benchmark.ScoredModel{Model: model, Tier: "unranked"})
+		scored = append(scored, benchmark.ScoredModel{Model: model, Tier: "unranked", Agreeing: 0, Considered: 0})
 	}
 	return buildDisclosure(dataset, scored, locale,
 		Copy(locale, "aiBenchUnrankedHeading", "benchmark", name, "count", strconv.Itoa(len(models))),

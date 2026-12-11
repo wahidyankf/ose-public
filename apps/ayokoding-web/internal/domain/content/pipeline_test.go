@@ -139,7 +139,7 @@ func TestTransformShortcodes(t *testing.T) {
 func TestResolveContentHref(t *testing.T) {
 	t.Parallel()
 	section := &content.LinkContext{Locale: "en", Slug: "web", IsSection: true}
-	leaf := &content.LinkContext{Locale: "en", Slug: "learn/x/overview"}
+	leaf := &content.LinkContext{Locale: "en", Slug: "learn/x/overview", IsSection: false}
 	for name, vector := range map[string]struct {
 		href    string
 		context *content.LinkContext
@@ -157,10 +157,10 @@ func TestResolveContentHref(t *testing.T) {
 		"section child":                 {"leaf.md", section, "/en/web/leaf"},
 		"section child with fragment":   {"leaf.md#part", section, "/en/web/leaf#part"},
 		"section index target":          {"_index.md", section, "/en/web"},
-		"home index target":             {"_index.md", &content.LinkContext{Locale: "en"}, "/en"},
+		"home index target":             {"_index.md", &content.LinkContext{Locale: "en", Slug: "", IsSection: false}, "/en"},
 		"section parent section":        {"../other/_index.md", section, "/en/other"},
 		"current dir":                   {"./beginner.md", leaf, "/en/learn/x/beginner"},
-		"dotdot file":                   {"../../top.md", &content.LinkContext{Locale: "id", Slug: "a/b/c"}, "/id/top"},
+		"dotdot file":                   {"../../top.md", &content.LinkContext{Locale: "id", Slug: "a/b/c", IsSection: false}, "/id/top"},
 		"section dir itself":            {"./_index.md", section, "/en/web"},
 		"query only anchor passthrough": {"other.md?x=1", leaf, "other.md?x=1"},
 	} {

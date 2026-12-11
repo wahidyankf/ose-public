@@ -59,7 +59,7 @@ func TestTargetSentenceWithoutAPriceOmitsThePrice(t *testing.T) {
 func TestTableBeforeOrdersByTierThenAgreeingThenConsideredThenId(t *testing.T) {
 	t.Parallel()
 	row := func(tier string, agreeing, considered int, id string) tableEntry {
-		return tableEntry{tier: tier, scored: benchmark.ScoredModel{Model: benchmark.Model{ID: id}, Agreeing: agreeing, Considered: considered}}
+		return tableEntry{tier: tier, scored: benchmark.ScoredModel{Model: benchmark.Model{ID: id}, Agreeing: agreeing, Considered: considered, Tier: ""}}
 	}
 	cases := []struct {
 		name string

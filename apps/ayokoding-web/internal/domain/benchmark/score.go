@@ -136,7 +136,7 @@ func (d *Dataset) ConsensusOf(model *Model) Consensus {
 	}
 	considered := len(held)
 	if considered < d.Config.MinScoredBenchmarks {
-		return Consensus{Tier: "insufficient", Considered: considered}
+		return Consensus{Tier: "insufficient", Considered: considered, Agreeing: 0}
 	}
 	counts := map[string]int{}
 	for _, tier := range held {

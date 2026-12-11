@@ -18,7 +18,7 @@ func fixtureEngine() *benchmark.Engine {
 
 func TestScoreMatchesReferenceVector(t *testing.T) {
 	t.Parallel()
-	result := fixtureEngine().Score(benchmark.Filters{UseCase: "chat", PriceBand: "mid"})
+	result := fixtureEngine().Score(benchmark.Filters{UseCase: "chat", PriceBand: "mid", MinScore: 0})
 	if len(result.Models) != 2 {
 		t.Fatalf("models = %d, want 2", len(result.Models))
 	}
@@ -29,7 +29,7 @@ func TestScoreMatchesReferenceVector(t *testing.T) {
 
 func TestNoMatchShowsEmptyState(t *testing.T) {
 	t.Parallel()
-	result := fixtureEngine().Score(benchmark.Filters{UseCase: "unknown-combo", PriceBand: "none"})
+	result := fixtureEngine().Score(benchmark.Filters{UseCase: "unknown-combo", PriceBand: "none", MinScore: 0})
 	if !result.Empty || len(result.Models) != 0 {
 		t.Fatalf("no-match must be the empty state, got %+v", result)
 	}

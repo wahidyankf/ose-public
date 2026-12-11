@@ -83,8 +83,8 @@ func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
 		}
 	}
 	unlabeled := calculator.RoleMatrix{Ladder: []calculator.LadderRung{
-		{Role: "id-only", Rank: 1, Label: calculator.LocalizedString{ID: "Hanya ID"}},
-		{Role: "nameless", Rank: 2, Label: calculator.LocalizedString{}},
+		{Role: "id-only", Rank: 1, Label: calculator.LocalizedString{ID: "Hanya ID", En: ""}},
+		{Role: "nameless", Rank: 2, Label: calculator.LocalizedString{En: "", ID: ""}},
 	}}
 	english := unlabeled.RoleOptions("en")
 	if english[0].Label != "Hanya ID" {

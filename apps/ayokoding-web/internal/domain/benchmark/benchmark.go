@@ -87,6 +87,7 @@ func DecodeFilters(query url.Values) Filters {
 	filters := Filters{
 		UseCase:   validOrDefault("use-case", query.Get("use-case")),
 		PriceBand: validOrDefault("price-band", query.Get("price-band")),
+		MinScore:  0,
 	}
 	raw := query.Get("min-score")
 	if raw == "" {

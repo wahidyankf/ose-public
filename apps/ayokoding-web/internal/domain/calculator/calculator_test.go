@@ -9,7 +9,7 @@ import (
 
 func fixtureEngine() *calculator.Engine {
 	return calculator.NewFakeEngine(map[string]calculator.Estimate{
-		"jakarta|mid|standard|1": {MonthlyCostUSD: 900, MonthlySaving: 600, MinRole: "mid"},
+		"jakarta|mid|standard|1": {MonthlyCostUSD: 900, MonthlySaving: 600, MinRole: "mid", Empty: false},
 	})
 }
 
@@ -23,7 +23,7 @@ func TestComputeMatchesReferenceVector(t *testing.T) {
 
 func TestUnknownCityFallsBack(t *testing.T) {
 	t.Parallel()
-	got := fixtureEngine().Compute(calculator.Inputs{City: "atlantis", Role: "mid"})
+	got := fixtureEngine().Compute(calculator.Inputs{City: "atlantis", Role: "mid", Mode: "", Workers: 0})
 	if got.MonthlyCostUSD != 0 || !got.Empty {
 		t.Fatalf("incompatible geography must use the fallback state, got %+v", got)
 	}

@@ -43,7 +43,7 @@ func (e *Engine) Compute(in Inputs) Estimate {
 	if estimate, ok := e.vectors[key(in)]; ok {
 		return estimate
 	}
-	return Estimate{Empty: true}
+	return Estimate{Empty: true, MonthlyCostUSD: 0, MonthlySaving: 0, MinRole: ""}
 }
 
 // Defaults are the codec fallbacks for invalid inputs.
@@ -81,9 +81,10 @@ func EncodeInputs(in Inputs) string {
 func DecodeInputs(query url.Values) Inputs {
 	defs := Defaults()
 	inputs := Inputs{
-		City: validOrDefault("city", query.Get("city"), ""),
-		Role: validOrDefault("role", query.Get("role"), defs.Role),
-		Mode: validOrDefault("mode", query.Get("mode"), defs.Mode),
+		City:    validOrDefault("city", query.Get("city"), ""),
+		Role:    validOrDefault("role", query.Get("role"), defs.Role),
+		Mode:    validOrDefault("mode", query.Get("mode"), defs.Mode),
+		Workers: 0,
 	}
 	raw := query.Get("workers")
 	workers, err := strconv.Atoi(raw)

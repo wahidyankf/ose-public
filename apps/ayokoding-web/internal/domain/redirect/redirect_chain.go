@@ -37,7 +37,7 @@ func FollowRedirectChain(fetch ChainFetch, start string) (ChainResult, error) {
 	for {
 		status, location, err := fetch(current)
 		if err != nil {
-			return ChainResult{Hops: hops, Final: current}, err
+			return ChainResult{Hops: hops, Final: current, Status: 0}, err
 		}
 		switch status {
 		case statusOK:

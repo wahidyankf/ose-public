@@ -10,7 +10,7 @@ import (
 // for a role the ladder does not list.
 func TestRoleLabelUsesTheEnglishLadderLabelOrTheRoleID(t *testing.T) {
 	t.Parallel()
-	matrix := calculator.RoleMatrix{Ladder: []calculator.LadderRung{{Role: "senior_swe", Label: calculator.LocalizedString{En: "Senior software engineer"}}}}
+	matrix := calculator.RoleMatrix{Ladder: []calculator.LadderRung{{Role: "senior_swe", Label: calculator.LocalizedString{En: "Senior software engineer", ID: ""}}}}
 	if got := roleLabel(matrix, "senior_swe"); got != "Senior software engineer" {
 		t.Fatalf("roleLabel = %q", got)
 	}

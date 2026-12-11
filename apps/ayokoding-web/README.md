@@ -48,6 +48,11 @@ Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only.
 
 ## Layout
 
+Packages follow the [hexagonal layers](../../specs/apps/ayokoding/web/architecture.md#hexagonal-layers): domain,
+application, inbound and outbound adapters, wiring, and commands. `tests/architecture` holds the dependency rule and
+`tests/integration/architecture_test.go` enforces it; the [lint policy](../../specs/apps/ayokoding/web/architecture.md#lint-policy)
+runs every golangci-lint linter.
+
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
 - `cmd/parity` — parity tools entry (`inventory`, `gap-report`, `pixel-diff`).
 - `internal/application/parity` — the parity use cases (inventory, crawl, gap report, pixel diff); `internal/adapters/in/paritycli` parses the command line, `internal/adapters/out/httpfetch` makes the no-follow probe, and `internal/wiring` supplies the process surface.

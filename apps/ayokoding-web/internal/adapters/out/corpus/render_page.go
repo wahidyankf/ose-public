@@ -16,6 +16,12 @@ import (
 	"github.com/yuin/goldmark/util"
 )
 
+// The page transformers run in priority order, lowest first: links are rewritten before the outline is read.
+const (
+	linkRewriterPriority = 100
+	outlinePriority      = 200
+)
+
 // RenderContext names the page a body renders for: its locale, its
 // locale-relative content slug (the on-disk path without the .md extension),
 // and whether the body is a section, whose relative links resolve from its own directory.
@@ -45,8 +51,8 @@ func renderBody(source string, context RenderContext, highlight bool) RenderedBo
 	var toc []content.Heading
 	converter := newConverter(
 		highlight,
-		util.Prioritized(linkRewriter{context: links}, 100),
-		util.Prioritized(outlineBuilder{toc: &toc}, 200),
+		util.Prioritized(linkRewriter{context: links}, linkRewriterPriority),
+		util.Prioritized(outlineBuilder{toc: &toc}, outlinePriority),
 	)
 	var output strings.Builder
 	// As in RenderMarkdown, every renderer writes to the in-memory builder and returns no error, so Convert cannot fail.

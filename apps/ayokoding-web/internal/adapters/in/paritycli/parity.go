@@ -17,6 +17,13 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
 )
 
+const (
+	// exitUsage is the exit status for a command line the tool cannot use.
+	exitUsage = 2
+	// outputFileMode is the permission each written report file gets: readable by all, writable by the owner.
+	outputFileMode = 0o644
+)
+
 // Host is the process surface Run touches: the working directory, read-only
 // trees, file reads and writes, one HTTP probe, and the two output streams.
 // The composition root wires the operating system; unit tests supply doubles.
@@ -41,7 +48,7 @@ const usage = `usage: parity <inventory|gap-report|pixel-diff> [flags]
 func Run(args []string, process Host) int {
 	if len(args) == 0 {
 		diagnosef(process.Stderr, "%s\n", usage)
-		return 2
+		return exitUsage
 	}
 	switch args[0] {
 	case "inventory":
@@ -52,7 +59,7 @@ func Run(args []string, process Host) int {
 		return runPixelDiff(args[1:], process)
 	default:
 		diagnosef(process.Stderr, "parity: unknown subcommand %q\n%s\n", args[0], usage)
-		return 2
+		return exitUsage
 	}
 }
 
@@ -70,7 +77,7 @@ func runInventory(args []string, process Host) int {
 	if *sitemap == "" || *revision == "" || *routes == "" {
 		diagnosef(process.Stderr, "%s\n", "parity inventory: --sitemap, --source-revision and --routes are required")
 		flags.Usage()
-		return 2
+		return exitUsage
 	}
 	root, err := repoRoot(process)
 	if err != nil {
@@ -134,7 +141,7 @@ func emitInventory(process Host, root, out string, data []byte) error {
 		}
 		return nil
 	}
-	return process.WriteFile(resolve(root, out), data, 0o644)
+	return process.WriteFile(resolve(root, out), data, outputFileMode)
 }
 
 func runGapReport(args []string, process Host) int {
@@ -148,7 +155,7 @@ func runGapReport(args []string, process Host) int {
 	if *inventoryFile == "" || *baseURL == "" {
 		diagnosef(process.Stderr, "%s\n", "parity gap-report: --inventory and --base-url are required")
 		flags.Usage()
-		return 2
+		return exitUsage
 	}
 	root, err := repoRoot(process)
 	if err != nil {
@@ -192,7 +199,7 @@ func runPixelDiff(args []string, process Host) int {
 	if len(images) != 2 || *tolerance < 0 || *tolerance > 255 {
 		diagnosef(process.Stderr, "%s\n", "parity pixel-diff: two image paths and --tolerance 0 to 255 are required")
 		flags.Usage()
-		return 2
+		return exitUsage
 	}
 	root, err := repoRoot(process)
 	if err != nil {
@@ -209,7 +216,7 @@ func runPixelDiff(args []string, process Host) int {
 	report, err := parity.PixelDiff(first, second, *tolerance)
 	if errors.Is(err, parity.ErrWidthMismatch) {
 		diagnosef(process.Stderr, "parity pixel-diff: %v\n", err)
-		return 2
+		return exitUsage
 	}
 	if err != nil {
 		return reportError(process, err)
@@ -228,7 +235,7 @@ func usageExit(err error) int {
 	if errors.Is(err, flag.ErrHelp) {
 		return 0
 	}
-	return 2
+	return exitUsage
 }
 
 func reportError(process Host, err error) int {

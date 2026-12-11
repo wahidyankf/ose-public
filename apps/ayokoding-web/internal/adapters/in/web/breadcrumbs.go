@@ -6,6 +6,9 @@ import (
 	"unicode/utf8"
 )
 
+// maxOpenTrail is the longest trail shown in full; a longer trail marks its middle crumbs for collapsing.
+const maxOpenTrail = 3
+
 // crumb is one visible breadcrumb of a content page: its label, its href, and whether a phone collapses it (every
 // crumb between the first and the last is hidden below the sm breakpoint once the trail has more than three).
 type crumb struct {
@@ -69,7 +72,7 @@ func breadcrumbTrail(locale, slug string) []crumb {
 			Href:  "/" + locale + "/" + strings.Join(parts[:index+1], "/"),
 		})
 	}
-	if len(trail) > 3 {
+	if len(trail) > maxOpenTrail {
 		for index := 1; index < len(trail)-1; index++ {
 			trail[index].Middle = true
 		}

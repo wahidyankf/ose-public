@@ -5,6 +5,14 @@ import (
 	"strconv"
 )
 
+const (
+	monthsPerYear = 12
+	// percentScale turns a share into a percent.
+	percentScale = 100
+	// roundingHalf is added before the floor, so the result rounds half up as JavaScript's Math.round does.
+	roundingHalf = 0.5
+)
+
 // Pure cost-of-living calculations ported from the current TypeScript core.
 // Every USD conversion routes through FxToUSD; the OECD modified
 // equivalence scale drives per-category household scaling exactly as the
@@ -248,7 +256,7 @@ func SavingsRowFor(grossMonthlyUSD float64, city *City, country *Country, fx FxT
 
 // AnnualGross returns the annual gross for a monthly gross (monthly times 12), as the old grossMonthlyToAnnual.
 func AnnualGross(monthly float64) float64 {
-	return monthly * 12
+	return monthly * monthsPerYear
 }
 
 // TotalComp returns annual gross plus the reference role's non-salary comp in USD, as the old totalCompAnnual.
@@ -264,7 +272,7 @@ func PercentOfNet(part, whole float64) string {
 		return "—"
 	}
 	// mulRounded keeps the product as its own rounded value, so the add below cannot be fused with the multiply.
-	percent := math.Floor(mulRounded(part/whole, 100) + 0.5)
+	percent := math.Floor(mulRounded(part/whole, percentScale) + roundingHalf)
 	return strconv.FormatFloat(percent, 'f', 0, 64) + "%"
 }
 

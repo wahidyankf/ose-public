@@ -118,8 +118,9 @@ func isUnsafeID(id string) bool {
 // character so an ID can never escape its manifest directory or corrupt a
 // ?path= query round-trip.
 func ValidatePathID(id string) error {
+	const minSegments = 2 // a category and a name
 	segments := strings.Split(id, "/")
-	if len(segments) < 2 {
+	if len(segments) < minSegments {
 		return fmt.Errorf("path id %q %w and name a path", id, errPathPrefix)
 	}
 	if segments[0] != CategoryCareers && segments[0] != CategorySkills {

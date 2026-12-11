@@ -55,12 +55,12 @@ func (mathInlineParser) Parse(_ ast.Node, reader text.Reader, _ parser.Context) 
 		return nil
 	}
 	if line[1] == '$' {
-		end := bytes.Index(line[2:], []byte("$$"))
+		end := bytes.Index(line[2:], []byte(displayDelimiter))
 		if end <= 0 || isSpace(line[2]) || isSpace(line[2+end-1]) {
 			return nil
 		}
 		tex := append([]byte(nil), line[2:2+end]...)
-		reader.Advance(2 + end + 2)
+		reader.Advance(len(displayDelimiter) + end + len(displayDelimiter))
 		return &mathInline{Display: true, TeX: tex}
 	}
 	if isSpace(line[1]) {
@@ -159,13 +159,19 @@ func renderMathDisplay(writer util.BufWriter, source []byte, node ast.Node, ente
 }
 
 // mathExtension installs the $ inline and $$ block parsers and their renderers.
+// displayDelimiter opens and closes display math.
+const displayDelimiter = "$$"
+
+// mathPriority places the math parsers and renderer ahead of goldmark's defaults, which use larger numbers.
+const mathPriority = 500
+
 type mathExtension struct{}
 
 // Extend registers the math parsers and renderers on the converter.
 func (mathExtension) Extend(m goldmark.Markdown) {
 	m.Parser().AddOptions(
-		parser.WithInlineParsers(util.Prioritized(mathInlineParser{}, 500)),
-		parser.WithBlockParsers(util.Prioritized(mathBlockParser{}, 500)),
+		parser.WithInlineParsers(util.Prioritized(mathInlineParser{}, mathPriority)),
+		parser.WithBlockParsers(util.Prioritized(mathBlockParser{}, mathPriority)),
 	)
-	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(mathRenderer{}, 500)))
+	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(mathRenderer{}, mathPriority)))
 }

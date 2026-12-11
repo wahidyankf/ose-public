@@ -7,6 +7,12 @@ import (
 	"strings"
 )
 
+const (
+	// pageDepth is the segment count of a page directly under its course: locale, section, collection, course, page.
+	// A deeper URL is a nested lesson.
+	pageDepth = 4
+)
+
 // Reply is what one request to the new app answered: its status and, for a
 // redirect, the target it names. A redirect is recorded, never followed.
 type Reply struct {
@@ -79,9 +85,9 @@ func classify(page string, reply Reply, redirectSources map[string]bool) Result 
 // other status fails.
 func classOf(status int) string {
 	switch status {
-	case 200:
+	case statusOK:
 		return classPass
-	case 308:
+	case statusPermanentRedirect:
 		return "redirect"
 	default:
 		return classFail
@@ -113,7 +119,7 @@ func causeOf(page string, redirectSources map[string]bool) (string, string) {
 		return "missing browse or tools index", "P5-Surfaces"
 	case segments[0] == "id":
 		return "Indonesian tree", unitP4Tree
-	case len(segments) > 4:
+	case len(segments) > pageDepth:
 		return "nested lesson", unitP4Tree
 	default:
 		return "no tree route", unitP4Tree

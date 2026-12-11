@@ -100,10 +100,14 @@ func NormalizeHeadingLevels(levels []int) []int {
 	if len(levels) == 0 {
 		return []int{}
 	}
-	delta := 2 - levels[0]
+	const (
+		firstBodyLevel = 2 // h1 belongs to the page title
+		deepestLevel   = 6 // HTML has no h7
+	)
+	delta := firstBodyLevel - levels[0]
 	shifted := make([]int, len(levels))
 	for index, level := range levels {
-		shifted[index] = min(6, max(2, level+delta))
+		shifted[index] = min(deepestLevel, max(firstBodyLevel, level+delta))
 	}
 	return shifted
 }

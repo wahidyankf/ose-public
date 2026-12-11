@@ -90,7 +90,8 @@ func noEnvironment(string) (string, bool) { return "", false }
 // os.LookupEnv reads, then serves the snapshot through the Environment seam
 // so ResolveConfig and the seed keep reading injected values under test.
 func OSEnvironment() Environment {
-	values := make(map[string]string, 6)
+	const launcherVariables = 6 // the variables read below
+	values := make(map[string]string, launcherVariables)
 	if value, ok := os.LookupEnv("AYOKODING_WEB_PORT"); ok {
 		values["AYOKODING_WEB_PORT"] = value
 	}

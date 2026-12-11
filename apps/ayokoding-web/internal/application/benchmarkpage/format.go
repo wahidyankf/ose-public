@@ -11,6 +11,15 @@ import (
 	"strconv"
 )
 
+const (
+	// decimalBase is the base the formatted numbers are written in.
+	decimalBase = 10
+	// perMille scales a dollar amount to thousandths, the finest unit FormatUSD shows.
+	perMille = 1000
+	// wholeRatioFrom is the smallest price multiple FormatRatio shows without a decimal.
+	wholeRatioFrom = 10
+)
+
 // NoRating marks an unrated cell exactly as the old table does.
 const NoRating = "—"
 
@@ -28,9 +37,10 @@ func localeSeparators(locale string) (string, string) {
 func formatGrouped(value float64, fraction int, locale string) string {
 	negative := math.Signbit(value) && value != 0
 	magnitude := math.Abs(value)
-	rounded := math.Round(magnitude * math.Pow(10, float64(fraction)))
-	integer := int64(rounded / math.Pow(10, float64(fraction)))
-	fractional := int64(rounded - float64(integer)*math.Pow(10, float64(fraction)))
+	scale := math.Pow(decimalBase, float64(fraction))
+	rounded := math.Round(magnitude * scale)
+	integer := int64(rounded / scale)
+	fractional := int64(rounded - float64(integer)*scale)
 	group, decimal := localeSeparators(locale)
 	text := groupDigits(integer, group)
 	if fraction > 0 {
@@ -73,9 +83,9 @@ func FormatPercent(value float64, locale string) string {
 // FormatUSD renders USD with two to three decimals so sub-cent rates stay
 // exact: two decimals normally, a third only when it carries value.
 func FormatUSD(value float64, locale string) string {
-	thousandths := math.Round(value * 1000)
+	thousandths := math.Round(value * perMille)
 	fraction := 2
-	if math.Mod(math.Abs(thousandths), 10) != 0 {
+	if math.Mod(math.Abs(thousandths), decimalBase) != 0 {
 		fraction = 3
 	}
 	return "$" + formatGrouped(value, fraction, locale)
@@ -85,7 +95,7 @@ func FormatUSD(value float64, locale string) string {
 // numbers at 10 and above.
 func FormatRatio(value float64, locale string) string {
 	fraction := 1
-	if value >= 10 {
+	if value >= wholeRatioFrom {
 		fraction = 0
 	}
 	return formatGrouped(value, fraction, locale)

@@ -97,7 +97,8 @@ func pixelsDiffer(p, q color.Color, tolerance int) bool {
 
 // channelDiffers compares two 16-bit channel values after reducing each to 8 bits.
 func channelDiffers(p, q uint32, tolerance int) bool {
-	d := int(p>>8) - int(q>>8)
+	const toEightBits = 8 // shift that keeps the top byte of a 16-bit channel
+	d := int(p>>toEightBits) - int(q>>toEightBits)
 	if d < 0 {
 		d = -d
 	}

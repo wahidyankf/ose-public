@@ -14,6 +14,9 @@ import (
 	"strings"
 )
 
+// consensusShare is the share of the considered benchmarks that must agree on a tier for it to be the consensus.
+const consensusShare = 0.5
+
 // ScoredModel pairs a model with its consensus tier and the counts behind it.
 // Agreeing is the benchmarks holding the consensus tier and Considered is the
 // benchmarks that tier the model; both are zero-agreeing for an insufficient
@@ -41,8 +44,15 @@ type Consensus struct {
 var ConsensusOrder = []string{TierUltra, TierPlanning, TierExecution, TierFast, TierNoConsensus, TierInsufficient}
 
 // consensusRank orders the consensus outcomes; higher is more capable.
-var consensusRank = map[string]int{
-	TierUltra: 5, TierPlanning: 4, TierExecution: 3, TierFast: 2, TierNoConsensus: 1, TierInsufficient: 0,
+var consensusRank = rankDescending(ConsensusOrder)
+
+// rankDescending ranks each tier by its place in order: the first gets the highest rank and the last gets 0.
+func rankDescending(order []string) map[string]int {
+	ranks := make(map[string]int, len(order))
+	for index, tier := range order {
+		ranks[tier] = len(order) - 1 - index
+	}
+	return ranks
 }
 
 // SubstituteResult is the substitute finder outcome: models of the chosen
@@ -148,7 +158,7 @@ func (d *Dataset) ConsensusOf(model *Model) Consensus {
 			best, bestCount = tier, count
 		}
 	}
-	if float64(bestCount)/float64(considered) < 0.5 {
+	if float64(bestCount)/float64(considered) < consensusShare {
 		return Consensus{Tier: TierNoConsensus, Agreeing: bestCount, Considered: considered}
 	}
 	return Consensus{Tier: best, Agreeing: bestCount, Considered: considered}

@@ -18,6 +18,12 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calculator"
 )
 
+// The household sizes the calculator offers: one or two adults, and up to three children.
+const (
+	maxAdults = 2
+	maxKids   = 3
+)
+
 // FragmentData is the rendered calculator result for one input state.
 type FragmentData struct {
 	// Copy holds the filter labels and option text for the locale.
@@ -110,8 +116,8 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 		RegionOptions:     localiseOptions(regionOptions(), locale),
 		CountryOptions:    dataset.CountryOptions(state.Region, locale),
 		CityOptions:       cityOptions(calculator.ScopedCities(dataset, state.Region, state.CountryID, state.CityID), locale),
-		AdultOptions:      countOptions(1, 2),
-		KidOptions:        countOptions(0, 3),
+		AdultOptions:      countOptions(1, maxAdults),
+		KidOptions:        countOptions(0, maxKids),
 		SchoolTypeOptions: localiseOptions(calculator.ValueOptions([]string{calculator.SchoolTypePublic, calculator.SchoolTypePrivate}), locale),
 		AreaOptions:       localiseOptions(calculator.ValueOptions([]string{calculator.AreaCenter, calculator.AreaRural}), locale),
 		BaselineOptions:   localiseBaselineOptions(locale),

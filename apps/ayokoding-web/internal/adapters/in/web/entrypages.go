@@ -131,15 +131,21 @@ type landingOverride struct {
 	blurb string
 }
 
+// The landing order of the sections that have one; every other section follows them.
+const (
+	landingOrderLearn = iota + 1
+	landingOrderRants
+)
+
 // landingOverrides is keyed by locale, then by the section's canonical slug.
 var landingOverrides = map[string]map[string]landingOverride{
 	"en": {
-		"learn": {order: 1, blurb: "Languages, architecture, system design — by example."},
-		"rants": {order: 2, blurb: "Opinionated takes — a first-class section."},
+		"learn": {order: landingOrderLearn, blurb: "Languages, architecture, system design — by example."},
+		"rants": {order: landingOrderRants, blurb: "Opinionated takes — a first-class section."},
 	},
 	"id": {
-		"belajar": {order: 1, blurb: "Bahasa, arsitektur, dan desain sistem — lewat contoh."},
-		"celoteh": {order: 2, blurb: "Opini lugas — bagian kelas satu."},
+		"belajar": {order: landingOrderLearn, blurb: "Bahasa, arsitektur, dan desain sistem — lewat contoh."},
+		"celoteh": {order: landingOrderRants, blurb: "Opini lugas — bagian kelas satu."},
 	},
 }
 

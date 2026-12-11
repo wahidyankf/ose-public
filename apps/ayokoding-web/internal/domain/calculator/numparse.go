@@ -13,6 +13,9 @@ import (
 	"unicode/utf8"
 )
 
+// decimalBase is the base the parsed numbers are written in.
+const decimalBase = 10
+
 // tsParseFloat parses with JavaScript parseFloat semantics: leading
 // whitespace, an optional sign, an optional Infinity literal, then the
 // longest valid decimal prefix. Reports false when no digits precede the
@@ -90,7 +93,7 @@ func tsParseInt(s string) (float64, bool) {
 	}
 	var value float64
 	for _, digit := range s[start:index] {
-		value = value*10 + float64(digit-'0')
+		value = value*decimalBase + float64(digit-'0')
 	}
 	if negative {
 		value = -value

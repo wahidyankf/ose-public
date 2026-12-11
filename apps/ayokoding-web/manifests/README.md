@@ -6,7 +6,7 @@ example, `careers/interview-ready/software-engineer` lands at
 `manifests/careers/interview-ready/software-engineer.json`.
 
 Each manifest must validate against `PathManifestSchema` in
-[`../core/schemas.ts`](../core/schemas.ts).
+`core/schemas.ts` of the retired Next.js app.
 
 ## Shape
 
@@ -14,12 +14,12 @@ Each manifest must validate against `PathManifestSchema` in
   `extension`), and a `courses` list of course IDs. Every `core` phase also carries an `outcome`
   (`can`, plus optional `cannotYet`) naming what a reader can do after finishing it.
 - `goals`: the capstone course IDs whose prerequisite closure defines the core. The core is
-  computed with `computeCore` in [`../core/path-core.ts`](../core/path-core.ts), never listed
+  computed with `computeCore` in `core/path-core.ts` of the retired Next.js app, never listed
   by hand.
 - `assumes`: course IDs the reader is expected to know before starting. A core course's
   prerequisite must appear earlier in the path or in `assumes`, and `assumes` lists nothing else.
 - `restructurePendingIn`: a temporary marker, allowed only on the four skills paths listed in
-  [`../core/skills-restructure-allowlist.ts`](../core/skills-restructure-allowlist.ts). It
+  `core/skills-restructure-allowlist.ts` of the retired Next.js app. It
   exempts a marked manifest from the core rules until its restructure lands. Plan 06 removes the
   two accounting entries; plan 07 removes the two ERP entries and the allowlist module itself.
 - `courseOrder`: derived, never authored — the concatenation of every phase's `courses` in order.

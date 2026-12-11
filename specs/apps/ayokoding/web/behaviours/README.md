@@ -17,8 +17,8 @@ Two Playwright homes bind the corpus at E2E level, partitioned by feature file. 
 `ayokoding-web-be-e2e`, binds the nine HTTP-only feature files, and the browser home,
 `ayokoding-web-fe-e2e`, binds every other feature file.
 
-The plan carries the full source-scenario parity inventory. These domains supplement rather than
-silently reduce the existing [`www` behavior corpus](../../www/behaviours/README.md).
+The rewrite plan carries the full source-scenario parity inventory. The earlier Next.js site's
+behaviour corpus was retired once every scenario had a counterpart here.
 
 ## Domains
 

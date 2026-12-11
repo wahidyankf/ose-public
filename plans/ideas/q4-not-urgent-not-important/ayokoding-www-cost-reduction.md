@@ -64,7 +64,7 @@ rediscovering it under a CVE-driven rush after another year of caret-pin drift.
 - [`post-cutoff-dependency-migrations`](../q2-not-urgent-important/post-cutoff-dependency-migrations.md) — the standing brief
   for tracking deferred dependency bumps as their soak windows clear; the modernization stream here
   should be reconciled against it rather than duplicating it.
-- [`apps/ayokoding-www/README.md`](../../../apps/ayokoding-www/README.md) — the app's own source-layout
+- `apps/ayokoding-www/README.md` (retired with the app) — the app's own source-layout
   and feature documentation, one of the artifacts the quick-win stream corrects.
 
 ## Proposed direction (sketch)

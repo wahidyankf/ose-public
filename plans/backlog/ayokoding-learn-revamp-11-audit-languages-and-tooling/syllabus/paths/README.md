@@ -7,7 +7,7 @@ paths (an empty folder would hide the decision) and so that an executor can see 
 ## Baseline Membership
 
 Positions are the flattened positions at the 2026-10-09 baseline, read from the manifests under
-`apps/ayokoding-www/src/features/course-paths/manifests/`. Plans 02 to 08 change phases and, for the AI path,
+`apps/ayokoding-web/manifests/`. Plans 02 to 08 change phases and, for the AI path,
 the core; Phase 0 re-reads the merged manifests and records any difference. The courses of this plan are on
 many paths, mostly the three software-engineer paths.
 

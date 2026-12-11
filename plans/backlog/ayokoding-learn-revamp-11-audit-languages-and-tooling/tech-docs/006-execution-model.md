@@ -17,7 +17,7 @@ orchestrates and stays free.
   for its whole stay in the wave.
 - **Job.** One background agent run. A course passes through these jobs in its slot, one at a time:
   1. an **audit job** (CP-1): the mode checker over the course folder;
-  2. one or more **packet jobs** (CP-2): `apps-ayokoding-www-<mode>-maker` for authoring gaps,
+  2. one or more **packet jobs** (CP-2): `apps-ayokoding-web-<mode>-maker` for authoring gaps,
      `swe-developer` for units, `run.yaml`, expected files, and determinism, `tutorial-<mode>-fixer` for
      findings;
   3. per gate cycle, a **checker job** and, if it finds blocking rows, a **fixer job** (the gate workflows
@@ -106,14 +106,14 @@ flowchart TD
   class X purple
 ```
 
-| Step               | Who                                                                                                                                                       | Input                                                                                                                                      | Done when                                                                                                                                                                                                                     | Cap                                                                          |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| CP-1 Audit         | The coordinator runs `EX-VALIDATE` and `EX-SYNC`; the mode checker (`tutorial-by-example-checker`, `-primer-`, or `-annotated-concept-`) reads the course | The course folder, the brief, [002](./002-definition-of-done-and-targets.md), the completion test run with the course as a probe row (RED) | Finding counts are in the ledger; the brief's expected classes are confirmed or the brief is edited where they differ materially; the prerequisite re-check ([005](./005-prerequisites-ai-core-and-integrity.md)) is recorded | One audit; a second only if the first was interrupted                        |
-| CP-2 Fix           | Makers, `swe-developer`, and mode fixers, per the size class                                                                                              | The brief, 002, [003](./003-harness-conversion-design.md), and the finished prerequisite courses                                           | Every defect class of the brief is closed; `EX-VALIDATE`, `EX-SYNC`, and `EX-CHECK` exit 0 on the packet owner's own run; every recorded expected file was read                                                               | 2 attempts per packet. A second attempt continues from the first one's files |
-| CP-3 Mode gate     | The Tutorial By Example, Primer, or Annotated Concept Quality Gate                                                                                        | `subject` = the course folder, `mode: normal`, `max-cycles: 2`                                                                             | Verdict `PASS` or `PASS_WITH_FINDINGS`, with no open `needs-decision` row                                                                                                                                                     | 2 cycles (the gate's own input)                                              |
-| CP-4 Content gate  | The Content Quality Gate                                                                                                                                  | The same inputs                                                                                                                            | Verdict `PASS` or `PASS_WITH_FINDINGS`, with no open `needs-decision` row                                                                                                                                                     | 2 cycles                                                                     |
-| CP-5 Harness green | The coordinator runs `EX-CHECK <slug>`; a repair goes back to the course's `swe-developer` packet                                                         | The course folder after the gates' fixers                                                                                                  | `EX-CHECK` exits 0 (for the no-code course, `EX-VALIDATE` reports it not applicable)                                                                                                                                          | 2 repair cycles                                                              |
-| CP-6 Record        | The coordinator                                                                                                                                           | The reports and exit codes                                                                                                                 | `estimatedHours` recomputed; the course's registry row added and the completion test green; for the five filler-baseline courses the entry removed; a ledger row with every field below; one commit for the course            | -                                                                            |
+| Step               | Who                                                                                                                                                       | Input                                                                                                                                       | Done when                                                                                                                                                                                                                     | Cap                                                                          |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| CP-1 Audit         | The coordinator runs `EX-VALIDATE` and `EX-SYNC`; the mode checker (`tutorial-by-example-checker`, `-primer-`, or `-annotated-concept-`) reads the course | The course folder, the brief, [002](./002-definition-of-done-and-targets.md), the completion check run with the course as a probe row (RED) | Finding counts are in the ledger; the brief's expected classes are confirmed or the brief is edited where they differ materially; the prerequisite re-check ([005](./005-prerequisites-ai-core-and-integrity.md)) is recorded | One audit; a second only if the first was interrupted                        |
+| CP-2 Fix           | Makers, `swe-developer`, and mode fixers, per the size class                                                                                              | The brief, 002, [003](./003-harness-conversion-design.md), and the finished prerequisite courses                                            | Every defect class of the brief is closed; `EX-VALIDATE`, `EX-SYNC`, and `EX-CHECK` exit 0 on the packet owner's own run; every recorded expected file was read                                                               | 2 attempts per packet. A second attempt continues from the first one's files |
+| CP-3 Mode gate     | The Tutorial By Example, Primer, or Annotated Concept Quality Gate                                                                                        | `subject` = the course folder, `mode: normal`, `max-cycles: 2`                                                                              | Verdict `PASS` or `PASS_WITH_FINDINGS`, with no open `needs-decision` row                                                                                                                                                     | 2 cycles (the gate's own input)                                              |
+| CP-4 Content gate  | The Content Quality Gate                                                                                                                                  | The same inputs                                                                                                                             | Verdict `PASS` or `PASS_WITH_FINDINGS`, with no open `needs-decision` row                                                                                                                                                     | 2 cycles                                                                     |
+| CP-5 Harness green | The coordinator runs `EX-CHECK <slug>`; a repair goes back to the course's `swe-developer` packet                                                         | The course folder after the gates' fixers                                                                                                   | `EX-CHECK` exits 0 (for the no-code course, `EX-VALIDATE` reports it not applicable)                                                                                                                                          | 2 repair cycles                                                              |
+| CP-6 Record        | The coordinator                                                                                                                                           | The reports and exit codes                                                                                                                  | `estimatedHours` recomputed; the course's registry row added and the completion check green; for the five filler-baseline courses the entry removed; a ledger row with every field below; one commit for the course           | -                                                                            |
 
 The harness also runs inside CP-2, because a packet owner must hand over code that works. CP-5 still runs
 after the gates, because the gates' fixers may edit lessons or code; it is the step decision 27 names.
@@ -124,7 +124,7 @@ stops the wave.
 
 ### Completion Test First
 
-CP-1 runs the completion test ([007](./007-testing-strategy.md)) with the course as a **probe row**: an
+CP-1 runs the completion check ([007](./007-testing-strategy.md)) with the course as a **probe row**: an
 environment variable adds the course and its format to the registry for that run only, so nothing red is ever
 written to the working tree. The probe run is **RED** for every course that does not yet meet its shape, and
 the failing scenarios are recorded in the ledger. CP-2 to CP-5 make the probe **GREEN**. At CP-6 the coordinator
@@ -136,7 +136,7 @@ commit has a red test, and a BLOCKED course leaves no row behind. This is the TD
 1. **No new mode.** A maker may not switch a course's mode. A course that does not fit its mode after 2
    cycles is BLOCKED and the question goes to the user (decision D2).
 2. **No loosened check.** Never retry, sleep, widen, loosen, skip, or quarantine to get green. A flaky unit is
-   fixed at its root cause. A harness defect is fixed in `apps/ayokoding-cli` with a regression test first
+   fixed at its root cause. A harness defect is fixed in the retired example-harness CLI with a regression test first
    (plan 05's M11), as its own commit, and the CLI is rebuilt before the course continues.
 3. **Gate fixers touch the course folder only.** If a fixer's change breaks a unit, CP-5 catches it; the
    repair cycle goes to a `swe-developer` packet.
@@ -155,7 +155,7 @@ Every packet prompt contains the same fields, so a packet can be run cold:
 | Course and mode | The slug, the mode, the wave and slot                                                                                                        |
 | Inputs          | The brief path in the plan, the definition of done (A1 to A10), the harness design (003), and the paths of the finished prerequisite courses |
 | Task            | The defect classes and units this packet owns (from the brief's checklist and the size class)                                                |
-| Write set       | Files inside `apps/ayokoding-www/content/en/learn/courses/<slug>/` only; never any `_index.md` frontmatter, never `content/id/**`            |
+| Write set       | Files inside `apps/ayokoding-web/content/en/learn/courses/<slug>/` only; never any `_index.md` frontmatter, never `content/id/**`            |
 | Commands        | The `EX-*` commands, the formatter order, and the HIPPO tier for each                                                                        |
 | Forbidden       | Staging, committing, pushing; weakening a check; a new mode, slug, or topic; a link into `local-tmp/` or `plans/`                            |
 | Return          | The files written, the findings left open, the `EX-*` exit codes, and the measured seconds of the slowest unit                               |
@@ -213,7 +213,7 @@ A new session, or the same session after its context was compacted, resumes like
 1. Read the ledger and `rtk git status --short`; reconcile them (a `DONE` row must have its commit; an
    `IN-PROGRESS` row must have an uncommitted course folder).
 2. For each `IN-PROGRESS` row, read the packet owner's report if the agent ID is still readable; otherwise run
-   `EX-VALIDATE`, `EX-SYNC`, and `EX-CHECK` for the slug and the completion test to see how far the course
+   `EX-VALIDATE`, `EX-SYNC`, and `EX-CHECK` for the slug and the completion check to see how far the course
    got, and restart from the first step that fails.
 3. A course folder with an unfinished set of units is never committed: an opted-in course is all or nothing.
 4. Never reset a cycle count, and never start an attempt that would exceed 2.
@@ -221,14 +221,14 @@ A new session, or the same session after its context was compacted, resumes like
 ## Commits and Checkpoint Pushes
 
 - **Course commits.** One commit per DONE course, made by the coordinator after CP-6, with the header
-  `fix(ayokoding-www): audit <slug> course`. It stages explicit paths only: the course folder, the course's
-  `_index.md` (for `prerequisites` and `estimatedHours`), the completion-test registry row, and, for the five
+  `fix(ayokoding-web): audit <slug> course`. It stages explicit paths only: the course folder, the course's
+  `_index.md` (for `prerequisites` and `estimatedHours`), the completion-check registry row, and, for the five
   courses the filler baseline lists, the baseline entry and its cap. A BLOCKED course is never in a commit.
   Plan 07 commits once per wave; this plan commits once per course because every course is independent,
   already shipping, and may be BLOCKED or deferred on its own, so a per-course commit keeps each one
   revertible (decision D4).
 - **Harness commits.** A harness or workflow change (the ladder's rungs 2b and 3, an M11 fix) is its own
-  commit, `fix(ayokoding-cli): ...` or `ci(ayokoding-www): ...`, with its regression test.
+  commit, `ci(ayokoding-web): ...` or `fix(ayokoding-web): ...`, with its regression test.
 - **Checkpoint pushes.** After waves 3, 6, 9, and 11 the branch is pushed. The first push opens a **draft**
   pull request. Each push first passes the per-commit push leak review. The current head's CI must be green
   before the next wave starts, so a harness or lockfile problem on the CI runner (for example amd64 wheel
@@ -269,7 +269,7 @@ flowchart TD
 ```
 
 - **Never shared.** Two agents never write the same file. A slot writes only inside its course folder. The
-  coordinator alone edits shared files: each `_index.md`, the completion-test registry, the filler baseline,
+  coordinator alone edits shared files: each `_index.md`, the completion-check registry, the filler baseline,
   the harness workflow and CLI, the ledger, and every commit.
 - **Compute.** Every command runs through `rtk ./hippo run ...` with the tier in the Command Reference of
   [../delivery.md](../delivery.md). Independent compute from different slots overlaps only through HIPPO
@@ -278,6 +278,6 @@ flowchart TD
   ledger, and the course commit.
 - **What the coordinator checks between waves.** Every course in the wave is DONE or BLOCKED with a ledger
   row; `EX-CHECK` still exits 0 for every DONE course of the wave; `rtk git status --short` shows only the
-  wave's course folders and shared files; `rtk git status --short -- apps/ayokoding-www/content/id` is empty
-  (restore with `rtk git checkout -- apps/ayokoding-www/content/id` if not); the quick suite runs at each
+  wave's course folders and shared files; `rtk git status --short -- apps/ayokoding-web/content/id` is empty
+  (restore with `rtk git checkout -- apps/ayokoding-web/content/id` if not); the quick suite runs at each
   checkpoint push.

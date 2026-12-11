@@ -45,7 +45,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - **X11** Drilling is 413 words and the learning overview 89 words; 0 kata units.
 - **X17** Sanitizers: the overview recommends `-fsanitize=address,undefined`. LeakSanitizer needs `ptrace`, which `--cap-drop ALL` removes. Three units (ex-51, ex-68, capstone) use `cmake`, which the `gcc` image may lack.
 - **X13** Words 24,759, a gap of 3,241.
-- **Filler guard (plan 09, owner `plan-11`)**: fires FG3 and FG6 on 2026-10-09 (near-duplicate share 0.95; repeated-paragraph share 0.67). The course must stop firing every rule, and its entry leaves `FILLER_BASELINE` (and the cap falls by one) in the same commit as the course ([tech-docs/007](../../tech-docs/007-testing-strategy.md#the-filler-baseline-ratchet)).
+- **Filler guard (plan 09, owner `plan-11`)**: fires FG3 and FG6 on 2026-10-09 (near-duplicate share 0.95; repeated-paragraph share 0.67). The course must stop firing every rule, and its filler status is checked by hand.
 
 ## Fixes and design
 
@@ -67,7 +67,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class M** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 4,587 (the larger of the word gap and the drilling shortfall), new unit folders 9.
 - **Agent packets**: one packet per defect group plus one authoring packet for the word gap.
-- **Wave 7**, slot 3. Makers and fixers for this course: `apps-ayokoding-www-primer-maker` for authoring gaps, `tutorial-primer-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 7**, slot 3. Makers and fixers for this course: `apps-ayokoding-web-primer-maker` for authoring gaps, `tutorial-primer-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -80,17 +80,17 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - [ ] CP-1 Audit: `EX-VALIDATE` and `EX-SYNC` for `just-enough-cpp` (plan 05 step M1) with the finding counts saved in the ledger; `tutorial-primer-checker` over the course folder; compare its findings with the expected classes above and edit this brief if they differ materially.
 - [ ] CP-2 Fix (M): one packet per defect group plus one authoring packet for the word gap. Classes: X7, X11, X13, X14, X17.
-- [ ] Filler guard: `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts` prints no fired rule (FG1 to FG6) in the row for `just-enough-cpp`; a course that fires is fixed, never baselined.
+- [ ] Filler guard: the author checks by hand that `just-enough-cpp` fires no filler rule (FG1 to FG6); a course that fires is fixed, never baselined. No Go test covers this rule, so the check is manual.
 - [ ] Units: 75 example units, 8 kata units, 1 capstone unit (create 9, convert 75); author workflow: edit, format, `EX-SYNC-WRITE`, `EX-RECORD`, read every recorded file.
 - [ ] Illustration budget kept: at most 6 fences (cmake and install lines).
 - [ ] CP-3 `tutorial-primer-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `just-enough-cpp` exits 0 (at most 2 repair cycles).
-- [ ] CP-6 The registry row for `just-enough-cpp` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit just-enough-cpp course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `just-enough-cpp` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] CP-6 The checklist row for `just-enough-cpp` is checked by hand; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit just-enough-cpp course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `just-enough-cpp` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/just-enough-cpp/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/just-enough-cpp/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

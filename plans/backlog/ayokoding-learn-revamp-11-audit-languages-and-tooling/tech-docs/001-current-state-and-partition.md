@@ -84,7 +84,7 @@ will be covered; `platform-engineering-and-devex` has no code and is "not applic
 
 ## How the Numbers Were Measured
 
-Every number is a stable repository fact read from `apps/ayokoding-www/content/en/learn/courses/<slug>/` with
+Every number is a stable repository fact read from `apps/ayokoding-web/content/en/learn/courses/<slug>/` with
 read-only scans on 2026-10-09. Phase 0 and CP-1 re-measure them with the repository's checkers; if a number
 differs, the brief is edited and the cause recorded.
 
@@ -189,7 +189,7 @@ column counts the defect classes the brief expects (the classes are defined in
 - `sql-essentials` (By Example, 80 examples, 51,943 words) and `statistics-for-evaluation` (Annotated Concept,
   46 worked examples, 54,322 words) are the exemplars that the adapter and plan 06 measure against.
 - Plan 06 writes 24 accounting courses to the same definition of done and runs them through the same harness;
-  its completion test is the model for this plan's.
+  its completion check is the model for this plan's.
 - Plan 08 sets the CI budget method and the capstone contract; this plan reuses the budget method
   ([004](./004-toolchain-additions-and-ci-cost.md)) and applies the capstone contract to
   `capstone-forge-ready`, which plan 08 does not own.

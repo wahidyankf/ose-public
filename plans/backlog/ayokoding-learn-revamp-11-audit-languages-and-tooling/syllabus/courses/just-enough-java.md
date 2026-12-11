@@ -45,7 +45,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - **X11** Drilling is 361 words under six nonstandard headings (Recall Q&A, Calculation practice, Scenario judgment, Design exercise, Automaticity checklist, Why / why not prompts); 0 kata units.
 - **X13** Words 6,315, a gap of 21,685.
 - **X1** 84 files in 80 example folders and a capstone folder, no `run.yaml`; one `pom.xml`.
-- **Filler guard (plan 09, owner `plan-11`)**: fires FG2, FG3, and FG4 on 2026-10-09 (unique-code ratio 0.34 against the floor 0.5; near-duplicate share 1.00; stub share 0.95). The course must stop firing every rule, and its entry leaves `FILLER_BASELINE` (and the cap falls by one) in the same commit as the course ([tech-docs/007](../../tech-docs/007-testing-strategy.md#the-filler-baseline-ratchet)).
+- **Filler guard (plan 09, owner `plan-11`)**: fires FG2, FG3, and FG4 on 2026-10-09 (unique-code ratio 0.34 against the floor 0.5; near-duplicate share 1.00; stub share 0.95). The course must stop firing every rule, and its filler status is checked by hand.
 
 ## Fixes and design
 
@@ -65,7 +65,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class XL** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 21,685 (the larger of the word gap and the drilling shortfall), new unit folders 8.
 - **Agent packets**: authoring split by learning page and again by blocks of at most 15 examples, then one packet per remaining defect group; the course folder is committed only when every unit exists.
-- **Wave 3**, slot 2. Makers and fixers for this course: `apps-ayokoding-www-primer-maker` for authoring gaps, `tutorial-primer-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 3**, slot 2. Makers and fixers for this course: `apps-ayokoding-web-primer-maker` for authoring gaps, `tutorial-primer-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -78,17 +78,17 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - [ ] CP-1 Audit: `EX-VALIDATE` and `EX-SYNC` for `just-enough-java` (plan 05 step M1) with the finding counts saved in the ledger; `tutorial-primer-checker` over the course folder; compare its findings with the expected classes above and edit this brief if they differ materially.
 - [ ] CP-2 Fix (XL): authoring split by learning page and again by blocks of at most 15 examples, then one packet per remaining defect group; the course folder is committed only when every unit exists. Classes: X1, X5, X6, X11, X13.
-- [ ] Filler guard: `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts` prints no fired rule (FG1 to FG6) in the row for `just-enough-java`; a course that fires is fixed, never baselined.
+- [ ] Filler guard: the author checks by hand that `just-enough-java` fires no filler rule (FG1 to FG6); a course that fires is fixed, never baselined. No Go test covers this rule, so the check is manual.
 - [ ] Units: 80 example units, 8 kata units, 1 capstone unit (create 8, convert 81); author workflow: edit, format, `EX-SYNC-WRITE`, `EX-RECORD`, read every recorded file.
 - [ ] Illustration budget kept: at most 6 fences (maven and gradle lines).
 - [ ] CP-3 `tutorial-primer-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `just-enough-java` exits 0 (at most 2 repair cycles).
-- [ ] CP-6 The registry row for `just-enough-java` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit just-enough-java course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `just-enough-java` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] CP-6 The checklist row for `just-enough-java` is checked by hand; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit just-enough-java course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `just-enough-java` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/just-enough-java/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/just-enough-java/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

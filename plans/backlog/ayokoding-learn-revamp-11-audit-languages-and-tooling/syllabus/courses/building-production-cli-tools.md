@@ -47,7 +47,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 - **X16** Cobra (Go) and clap (Rust) need lockfiles with hashes (`go.sum`, `Cargo.lock`).
 - **X11** Drilling is 516 words; X13 words 10,764, a gap of 17,236.
 - **X20** No Mermaid diagram at all against the 30 to 50 band for By Example (0 of 78 examples).
-- **Filler guard (plan 09, owner `plan-11`)**: fires FG6 on 2026-10-09 (repeated-paragraph share 0.49 against the limit 0.25). The course must stop firing every rule, and its entry leaves `FILLER_BASELINE` (and the cap falls by one) in the same commit as the course ([tech-docs/007](../../tech-docs/007-testing-strategy.md#the-filler-baseline-ratchet)).
+- **Filler guard (plan 09, owner `plan-11`)**: fires FG6 on 2026-10-09 (repeated-paragraph share 0.49 against the limit 0.25). The course must stop firing every rule, and its filler status is checked by hand.
 
 ## Fixes and design
 
@@ -69,7 +69,7 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - **Size class L** by the rule in [tech-docs/002](../../tech-docs/002-definition-of-done-and-targets.md#size-class-rule): words to write 17,236 (the larger of the word gap and the drilling shortfall), new unit folders 8.
 - **Agent packets**: authoring split by learning page (one packet per page), then one packet per remaining defect group.
-- **Wave 6**, slot 3. Makers and fixers for this course: `apps-ayokoding-www-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
+- **Wave 6**, slot 3. Makers and fixers for this course: `apps-ayokoding-web-by-example-maker` for authoring gaps, `tutorial-by-example-fixer` for gate findings, `swe-developer` for units, `run.yaml`, and determinism.
 - **Dependents in this plan**: none.
 
 ## Prerequisite re-check
@@ -82,17 +82,17 @@ The class codes are defined in [tech-docs/002](../../tech-docs/002-definition-of
 
 - [ ] CP-1 Audit: `EX-VALIDATE` and `EX-SYNC` for `building-production-cli-tools` (plan 05 step M1) with the finding counts saved in the ledger; `tutorial-by-example-checker` over the course folder; compare its findings with the expected classes above and edit this brief if they differ materially.
 - [ ] CP-2 Fix (L): authoring split by learning page (one packet per page), then one packet per remaining defect group. Classes: X1, X3, X7, X9, X11, X16, X20.
-- [ ] Filler guard: `UNIT-NODE tests/unit/be-steps/course-filler.steps.ts` prints no fired rule (FG1 to FG6) in the row for `building-production-cli-tools`; a course that fires is fixed, never baselined.
+- [ ] Filler guard: the author checks by hand that `building-production-cli-tools` fires no filler rule (FG1 to FG6); a course that fires is fixed, never baselined. No Go test covers this rule, so the check is manual.
 - [ ] Units: 78 example units, 8 kata units, 1 capstone unit (create 8, convert 79); author workflow: edit, format, `EX-SYNC-WRITE`, `EX-RECORD`, read every recorded file.
 - [ ] Illustration budget kept: at most 6 fences (install and release commands).
 - [ ] CP-3 `tutorial-by-example-quality-gate` (`mode: normal`, `max-cycles: 2`) ends `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row.
 - [ ] CP-4 Content Quality Gate (`mode: normal`, `max-cycles: 2`), same rule.
 - [ ] CP-5 `EX-CHECK` for `building-production-cli-tools` exits 0 (at most 2 repair cycles).
-- [ ] CP-6 The registry row for `building-production-cli-tools` is green in the completion test; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-www): audit building-production-cli-tools course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `building-production-cli-tools` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
+- [ ] CP-6 The checklist row for `building-production-cli-tools` is checked by hand; `estimatedHours` recomputed after the last edit; ledger row complete; one commit `fix(ayokoding-web): audit building-production-cli-tools course` with explicit paths only: the course folder with its `_index.md`, the registry row. Delete the `building-production-cli-tools` entry from `FILLER_BASELINE` and lower `FILLER_BASELINE_CAP` by one in the same commit; `course-filler.steps.ts` stays green without the entry.
 
 ## Accuracy notes
 
-- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-www/content/en/learn/courses/building-production-cli-tools/` (stable repository facts; Phase 0 and CP-1 re-measure).
+- Every number in this file was measured on 2026-10-09 at `origin/main` `bb7f90137` by read-only scans of `apps/ayokoding-web/content/en/learn/courses/building-production-cli-tools/` (stable repository facts; Phase 0 and CP-1 re-measure).
 - Toolchain ids and versions are plan 05's catalog pins as read on 2026-10-09; Phase 0 re-reads the merged catalog and records any change.
 - The prerequisite list is plan 02's revised list as read on 2026-10-09; Phase 0 compares it with the merged frontmatter.
 - CI minutes are planning figures with invented per-invocation seconds, not measurements; Phase 1 replaces them.

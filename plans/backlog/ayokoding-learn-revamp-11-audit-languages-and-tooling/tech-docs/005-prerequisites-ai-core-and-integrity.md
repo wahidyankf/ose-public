@@ -114,16 +114,16 @@ edit.
 
 ## The Integrity Tests That Must Stay Green
 
-Every prerequisite edit runs these tests before the course commit, with `UNIT-NODE` on each file:
+Every prerequisite edit runs these tests before the course commit, with the author's manual check on each file:
 
-| Test file (under `apps/ayokoding-www/`)                                               | What it proves                                                                                                                     |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/unit/features/course-paths/manifests/path-model-integrity.unit.test.ts`        | Plan 02's rules R1 to R10 over the real manifests (resolve, unique, closure, no outline in core, goals, exact `assumes`, ordering) |
-| `tests/unit/features/course-paths/manifests/manifest-membership.unit.test.ts`         | Each path's course set equals the frozen set in `legacy-membership.ts`; this plan changes no membership                            |
-| `tests/unit/features/course-paths/manifests/careers/careers-ai-manifest.unit.test.ts` | The AI path's core, `assumes`, and phase names (plan 08)                                                                           |
-| `tests/unit/features/course-paths/manifests/careers/career-goals.unit.test.ts`        | Every career path declares a goal                                                                                                  |
-| `tests/unit/features/content/course-frontmatter.unit.test.ts` (plan 02)               | Every course's frontmatter validates, with `prerequisites` resolving to courses                                                    |
-| `tests/unit/be-steps/course-metadata.steps.ts` (plan 03)                              | The metadata scenarios and the real-corpus drift guard for `estimatedHours`                                                        |
+| Test file (under `apps/ayokoding-web/`)                                                     | What it proves                                                                                                                     |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| the retired TypeScript test (checked by hand)                                               | Plan 02's rules R1 to R10 over the real manifests (resolve, unique, closure, no outline in core, goals, exact `assumes`, ordering) |
+| the retired TypeScript test (checked by hand)                                               | Each path's course set equals the frozen set in `legacy-membership.ts`; this plan changes no membership                            |
+| the retired TypeScript test (checked by hand)                                               | The AI path's core, `assumes`, and phase names (plan 08)                                                                           |
+| the retired TypeScript test (checked by hand)                                               | Every career path declares a goal                                                                                                  |
+| the retired TypeScript test (checked by hand) (plan 02)                                     | Every course's frontmatter validates, with `prerequisites` resolving to courses                                                    |
+| the author's manual check of `course-metadata.steps.ts` (retired TypeScript step) (plan 03) | The metadata scenarios and the real-corpus drift guard for `estimatedHours`                                                        |
 
 Phase 0 records the merged names of these files (plan 08's handoff table says names may differ slightly as
 merged). This plan changes no path manifest, no phase, no `assumes`, and no membership, except through the

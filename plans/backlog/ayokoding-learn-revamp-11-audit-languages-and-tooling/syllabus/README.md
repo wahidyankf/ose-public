@@ -49,5 +49,4 @@ today (measured on 2026-10-09), and what the audit must change.
 ## Source of Truth
 
 During execution, the briefs in this corpus are the target. After merge, the course pages under
-`apps/ayokoding-www/content/en/learn/courses/` and the completion test under
-`apps/ayokoding-www/tests/unit/be-steps/` are the source of truth, and this corpus is history.
+`apps/ayokoding-web/content/en/learn/courses/` is the source of truth, and this corpus is history.

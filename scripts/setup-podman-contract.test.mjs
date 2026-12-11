@@ -219,7 +219,7 @@ test(`${NON_PRODUCT} installs Podman once in the e2e job before the test:e2e run
   assert.equal(
     e2e.filter((line) => line === PODMAN_STEP).length,
     1,
-    "the e2e job must install Podman through the setup action exactly once, so the ayokoding-cli adapter finds podman-compose",
+    "the e2e job must install Podman through the setup action exactly once, so the e2e container adapters find podman-compose",
   );
   const run = e2e.findIndex((line) => /nx run-many -t test:e2e\b/.test(line));
   assert.notEqual(run, -1, "the e2e job must run nx run-many -t test:e2e");

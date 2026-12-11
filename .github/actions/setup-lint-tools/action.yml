@@ -26,7 +26,7 @@ inputs:
     required: false
     default: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
   tofu-version:
-    description: "OpenTofu release used by the format gate's tofu fmt branch; stays equal to the opentofu entry in apps/ayokoding-cli/toolchains/catalog.yaml"
+    description: "OpenTofu release used by the format gate's tofu fmt branch; pinned in this action"
     required: false
     default: "v1.13.1"
   tofu-sha256:

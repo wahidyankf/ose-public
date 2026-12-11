@@ -10,10 +10,8 @@ const ROOT = resolve(import.meta.dirname, "..");
 const CONTAINER_FILES = [
   "infra/dev/ose-www/docker-compose.yml",
   "infra/dev/organiclever-www/docker-compose.yml",
-  "infra/dev/ayokoding-www/docker-compose.yml",
   "apps/ose-www/Dockerfile",
   "apps/organiclever-www/Dockerfile",
-  "apps/ayokoding-www/Dockerfile",
 ];
 const URL_PATTERN = /https?:\/\/[^\s"']+/g;
 

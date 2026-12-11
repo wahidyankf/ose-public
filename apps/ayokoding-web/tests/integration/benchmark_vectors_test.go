@@ -65,6 +65,20 @@ func benchmarkQuery(t *testing.T, encoded string) url.Values {
 	return query
 }
 
+// requireSpecVersions fails unless the dataset holds each spec at its version.
+func requireSpecVersions(t *testing.T, dataset *benchmark.Dataset, specs []benchmark.BenchSpec) {
+	t.Helper()
+	for _, want := range specs {
+		got, ok := dataset.Spec(want.ID)
+		if !ok {
+			t.Fatalf("spec %q is missing", want.ID)
+		}
+		if got.Version != want.Version {
+			t.Fatalf("spec %q version = %q, want %q", want.ID, got.Version, want.Version)
+		}
+	}
+}
+
 func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
 	t.Parallel()
 	dataset := benchmarkDataset(t)
@@ -83,21 +97,12 @@ func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
 		{ID: "swe-atlas-qna", Version: "QnA"},
 		{ID: "frontiercode-aa", Version: "2.0"},
 	}
-	for index, want := range specs {
-		got, ok := dataset.Spec(want.ID)
-		if !ok {
-			t.Fatalf("spec %q is missing", want.ID)
-		}
-		if got.Version != want.Version {
-			t.Fatalf("spec %q version = %q, want %q", want.ID, got.Version, want.Version)
-		}
-		_ = index
-	}
+	requireSpecVersions(t, dataset, specs)
 	if len(dataset.Operators) == 0 || len(dataset.PriceSources) == 0 {
 		t.Fatal("operator and price provenance must travel with the dataset")
 	}
 	for _, operator := range dataset.Operators {
-		if operator.CheckedOn == "" || operator.ID == "" {
+		if anyEmpty(operator.CheckedOn, operator.ID) {
 			t.Fatalf("operator provenance is incomplete: %+v", operator)
 		}
 	}

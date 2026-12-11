@@ -10,9 +10,9 @@ import (
 // carries: a circle for not started, a dashed circle for in progress, and a circle with a check for done. The not-started
 // icon shows at first render, and the other two stay hidden until the progress script moves the status (P8T-23, DWT-013).
 // Behaviour: AYB-115.
-func TestCourseStatusCarriesTheIconOfEachState(t *testing.T) {
-	t.Parallel()
-	body := landingBody(t, sequenceLandingDeps())
+// requireIconsInStatusRow fails unless the landing carries an icon for each status, each inside the status row.
+func requireIconsInStatusRow(t *testing.T, body string) {
+	t.Helper()
 	for _, state := range []string{"not-started", "in-progress", "done"} {
 		if !strings.Contains(body, `data-course-icon="`+state+`"`) {
 			t.Fatalf("the course status has no %q icon", state)
@@ -29,6 +29,12 @@ func TestCourseStatusCarriesTheIconOfEachState(t *testing.T) {
 			t.Fatalf("the %q icon sits outside the course status row", state)
 		}
 	}
+}
+
+func TestCourseStatusCarriesTheIconOfEachState(t *testing.T) {
+	t.Parallel()
+	body := landingBody(t, sequenceLandingDeps())
+	requireIconsInStatusRow(t, body)
 	// The tag is read with its runs of whitespace collapsed, so a line break inside it never hides its hidden attribute.
 	tag := func(state string) string {
 		found := regexp.MustCompile(`<svg[^>]*data-course-icon="` + state + `"[^>]*>`).FindString(body)

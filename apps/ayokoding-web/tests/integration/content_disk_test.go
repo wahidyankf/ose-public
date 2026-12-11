@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
 )
 
 // writeContentTree materializes files under dir, the disk shape the operating
@@ -84,6 +85,16 @@ func contentRealRoot(t *testing.T) string {
 	return root
 }
 
+// requireTitled fails unless the English page at path is published with the title. what names the page and want the
+// expectation in the failure.
+func requireTitled(t *testing.T, store *content.FakeStore, path, title, what, want string) {
+	t.Helper()
+	page, found := store.Lookup("en", path)
+	if !found || page.Title != title {
+		t.Fatalf("%s = %+v, %v; want %s", what, page, found, want)
+	}
+}
+
 func TestContentLoadsRealCorpusFromDisk(t *testing.T) {
 	t.Parallel()
 	store, err := corpus.LoadFS(os.DirFS(contentRealRoot(t)))
@@ -97,14 +108,9 @@ func TestContentLoadsRealCorpusFromDisk(t *testing.T) {
 	if !found || page.Title != "Beginner Examples" || page.Kind != "learning" {
 		t.Fatalf("real lesson = %+v, %v; want Beginner Examples/learning", page, found)
 	}
-	track, found := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/overview")
-	if !found || track.Title != "Overview" {
-		t.Fatalf("real kind overview = %+v, %v; want track landing", track, found)
-	}
-	legacy, found := store.Lookup("en", "learn/legacy/software-engineering/automation-testing/tools/vitest/by-example/intermediate")
-	if !found || legacy.Title != "Intermediate" {
-		t.Fatalf("real legacy page = %+v, %v; want Intermediate", legacy, found)
-	}
+	requireTitled(t, store, "learn/courses/backend-essentials-with-go/learning/overview", "Overview", "real kind overview", "track landing")
+	requireTitled(t, store, "learn/legacy/software-engineering/automation-testing/tools/vitest/by-example/intermediate", "Intermediate",
+		"real legacy page", "Intermediate")
 	if len(store.Published("id")) != 0 {
 		t.Fatal("id locale has no learn/ tree and must contribute no pages")
 	}

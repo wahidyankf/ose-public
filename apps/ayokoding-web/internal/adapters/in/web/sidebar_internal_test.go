@@ -61,7 +61,12 @@ func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
 	if !programming.Group || !programming.Open || len(programming.Children) != 1 {
 		t.Fatalf("programming group = %+v, want an open group listing its one course", programming)
 	}
-	goBasics := programming.Children[0]
+	checkOpenCourse(t, programming.Children[0])
+}
+
+// checkOpenCourse checks the go basics course node: an open ancestor whose one lesson is the current page.
+func checkOpenCourse(t *testing.T, goBasics sidebarItem) {
+	t.Helper()
 	if !goBasics.Open || len(goBasics.Children) != 1 {
 		t.Fatalf("go basics = %+v, want an open ancestor listing its lesson", goBasics)
 	}

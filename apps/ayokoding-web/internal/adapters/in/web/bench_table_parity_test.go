@@ -19,22 +19,13 @@ func TestBenchTableWrapsItsNameHarnessAndScoreCellsLikeTheOldTable(t *testing.T)
 	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	model := cssBlock(t, css, ".bench-table-section th.bench-model")
-	if !strings.Contains(model, "white-space: normal;") || !strings.Contains(model, "min-width: 9rem;") {
-		t.Fatalf("model cell must wrap from a 9 rem minimum like the old min-w-36; rule: %s", model)
-	}
+	ruleHas(t, model, "model cell must wrap from a 9 rem minimum like the old min-w-36", "white-space: normal;", "min-width: 9rem;")
 	harness := cssBlock(t, css, ".bench-table-section td.bench-harnesses")
-	if !strings.Contains(harness, "white-space: normal;") || !strings.Contains(harness, "min-width: 10rem;") ||
-		!strings.Contains(harness, "font-size: 0.75rem;") {
-		t.Fatalf("harness cell must wrap from a 10 rem minimum at text-xs like the old min-w-40 text-xs; rule: %s", harness)
-	}
+	ruleHas(t, harness, "harness cell must wrap from a 10 rem minimum at text-xs like the old min-w-40 text-xs", "white-space: normal;", "min-width: 10rem;", "font-size: 0.75rem;")
 	score := cssBlock(t, css, ".bench-table-section .bench-score-link")
-	if !strings.Contains(score, "flex-direction: column;") || !strings.Contains(score, "align-items: flex-end;") {
-		t.Fatalf("score cell must stack the figure over its operator like the old cell; rule: %s", score)
-	}
+	ruleHas(t, score, "score cell must stack the figure over its operator like the old cell", "flex-direction: column;", "align-items: flex-end;")
 	note := cssBlock(t, css, ".bench-note")
-	if !strings.Contains(note, "max-width: 12rem;") {
-		t.Fatalf("model note must wrap at the old 12 rem mobile measure; rule: %s", note)
-	}
+	ruleHas(t, note, "model note must wrap at the old 12 rem mobile measure", "max-width: 12rem;")
 
 	page := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 	for _, class := range []string{`class="bench-model"`, `class="bench-harnesses"`, `class="bench-score-link"`} {
@@ -54,9 +45,7 @@ func TestBenchTableCellsAreBorderBoxLikeTheOldTable(t *testing.T) {
 	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	cells := cssBlock(t, css, ".bench-table-section th,\n.bench-table-section td")
-	if !strings.Contains(cells, "box-sizing: border-box;") {
-		t.Fatalf("benchmark table cells must be border-box like the old Tailwind cells; rule: %s", cells)
-	}
+	ruleHas(t, cells, "benchmark table cells must be border-box like the old Tailwind cells", "box-sizing: border-box;")
 }
 
 // TestBenchTableMutedTextIsTextXsLikeTheOldTable proves the muted lines inside the table (the note under each model name
@@ -69,9 +58,7 @@ func TestBenchTableMutedTextIsTextXsLikeTheOldTable(t *testing.T) {
 	css := request(t, handler, "/assets/css/site.css").Body.String()
 
 	muted := cssBlock(t, css, ".bench-table-section .bench-muted")
-	if !strings.Contains(muted, "font-size: 0.75rem;") || !strings.Contains(muted, "line-height: 1rem;") {
-		t.Fatalf("muted text in the benchmark table must be text-xs at a 1 rem line; rule: %s", muted)
-	}
+	ruleHas(t, muted, "muted text in the benchmark table must be text-xs at a 1 rem line", "font-size: 0.75rem;", "line-height: 1rem;")
 }
 
 // TestBenchSpacingAndSizesMatchTheOldPage pins the spacing and text sizes that set the benchmark page height (P6-Fix-Rest,
@@ -192,9 +179,7 @@ func TestBenchPriceSourcesKeepTheOldTapTargetRows(t *testing.T) {
 	css := request(t, handler, "/assets/css/site.css").Body.String()
 	page := request(t, handler, "/en/tools/ai-benchmark").Body.String()
 
-	if !strings.Contains(page, `<ul class="bench-price-sources">`) {
-		t.Fatal("the price sources list must carry the bench-price-sources class")
-	}
+	mustContain(t, page, "the price sources list must carry the bench-price-sources class", `<ul class="bench-price-sources">`)
 	list := cssBlock(t, css, ".bench-price-sources")
 	if !strings.Contains(list, "gap: 0.25rem;") {
 		t.Errorf("the price sources list must space its items by 0.25rem; rule: %s", list)

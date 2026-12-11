@@ -10,6 +10,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // seedSources is the recorded launcher environment and the in-memory source
@@ -130,6 +131,13 @@ func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
 		t.Fatal("file path must activate its member course context")
 	}
 	course, found := deps.Paths.Course("go-basics")
+	checkComposedGoBasics(t, course, found)
+}
+
+// checkComposedGoBasics fails unless the go-basics course composed its title, description, metadata, and
+// prerequisites from its _index file.
+func checkComposedGoBasics(t *testing.T, course coursepaths.Course, found bool) {
+	t.Helper()
 	if !found || course.Title != "Go Basics" || course.Description != "Learn Go" {
 		t.Fatalf("composed course = %+v, %v; want Go Basics from _index", course, found)
 	}
@@ -174,10 +182,11 @@ func TestSeedFileDepsRefusesAnUnreadableNamedRoot(t *testing.T) {
 	}
 }
 
-func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
-	t.Parallel()
-	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
-	outline, found := deps.Paths.Course("outline-course")
+// checkOutlineAndFloatCourses checks an outline course composes with no estimate or prerequisites, and a fractional
+// estimate keeps its fraction while non-string prerequisites are skipped.
+func checkOutlineAndFloatCourses(t *testing.T, paths *coursepaths.FakeStore) {
+	t.Helper()
+	outline, found := paths.Course("outline-course")
 	if !found {
 		t.Fatal("outline course must compose")
 	}
@@ -187,7 +196,7 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	if len(outline.Prerequisites) != 0 {
 		t.Fatalf("prerequisites must decode empty, got %+v", outline.Prerequisites)
 	}
-	floatCourse, found := deps.Paths.Course("float-course")
+	floatCourse, found := paths.Course("float-course")
 	if !found {
 		t.Fatal("float course must compose")
 	}
@@ -197,6 +206,12 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	if len(floatCourse.Prerequisites) != 1 || floatCourse.Prerequisites[0] != "a" {
 		t.Fatalf("prerequisites = %+v, want non-strings skipped", floatCourse.Prerequisites)
 	}
+}
+
+func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
+	t.Parallel()
+	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
+	checkOutlineAndFloatCourses(t, deps.Paths)
 	if _, listed := deps.Paths.Course("bare-course"); listed {
 		t.Fatal("course without _index must not compose")
 	}

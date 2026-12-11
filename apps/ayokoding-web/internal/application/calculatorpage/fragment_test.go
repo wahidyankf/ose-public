@@ -47,6 +47,16 @@ func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
 	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.BuildFragment(dataset, matrix, calculator.DefaultState(), "en")
+	checkOptionCounts(t, fragment)
+	checkCityOptions(t, fragment.CityOptions)
+	localized := calculatorpage.BuildFragment(dataset, matrix, calculator.DefaultState(), "id")
+	checkIndonesianOptionLabels(t, localized)
+	checkRoleLabelFallbacks(t)
+}
+
+// checkOptionCounts fails unless each option list holds its closed vocabulary or the dataset roster.
+func checkOptionCounts(t *testing.T, fragment calculatorpage.FragmentData) {
+	t.Helper()
 	if len(fragment.TabOptions) != 3 || len(fragment.RegionOptions) == 0 {
 		t.Fatal("tab and region options must list the closed vocabularies")
 	}
@@ -59,9 +69,14 @@ func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
 	if len(fragment.RoleOptions) == 0 || len(fragment.CurrencyOptions) == 0 {
 		t.Fatal("role and currency options must list the closed rosters")
 	}
+}
+
+// checkCityOptions fails unless every city option has a value and label and singapore is among them.
+func checkCityOptions(t *testing.T, options []calculator.Option) {
+	t.Helper()
 	singapore := false
-	for _, option := range fragment.CityOptions {
-		if option.Value == "" || option.Label == "" {
+	for _, option := range options {
+		if anyEmpty(option.Value, option.Label) {
 			t.Fatalf("city option = %+v, want value and label", option)
 		}
 		if option.Value == "singapore" {
@@ -71,7 +86,11 @@ func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
 	if !singapore {
 		t.Fatal("city options must include singapore")
 	}
-	localized := calculatorpage.BuildFragment(dataset, matrix, calculator.DefaultState(), "id")
+}
+
+// checkIndonesianOptionLabels fails unless the Indonesian fragment names a city and a role in Indonesian.
+func checkIndonesianOptionLabels(t *testing.T, localized calculatorpage.FragmentData) {
+	t.Helper()
 	for _, option := range localized.CityOptions {
 		if option.Value == "singapore" && option.Label != "Singapura" {
 			t.Fatalf("id city label = %q, want the Indonesian name", option.Label)
@@ -82,6 +101,11 @@ func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
 			t.Fatalf("id role label = %q, want the Indonesian name", option.Label)
 		}
 	}
+}
+
+// checkRoleLabelFallbacks checks role labels fall back to the Indonesian name, then to the raw role.
+func checkRoleLabelFallbacks(t *testing.T) {
+	t.Helper()
 	unlabeled := calculator.RoleMatrix{Ladder: []calculator.LadderRung{
 		{Role: "id-only", Rank: 1, Label: calculator.LocalizedString{ID: "Hanya ID", En: ""}},
 		{Role: "nameless", Rank: 2, Label: calculator.LocalizedString{En: "", ID: ""}},
@@ -143,7 +167,12 @@ func TestCalculatorFragmentBaselineEngagement(t *testing.T) {
 	}
 	// An infinite target engages with a bar nothing clears.
 	infinite, _ := decodeCalculatorState(t, dataset, "tab=min-role&target=Infinity")
-	infiniteFragment := calculatorpage.BuildFragment(dataset, matrix, infinite, "en")
+	requireEngagedButEmpty(t, calculatorpage.BuildFragment(dataset, matrix, infinite, "en"))
+}
+
+// requireEngagedButEmpty fails unless the fragment engages the baseline yet qualifies no minimum role.
+func requireEngagedButEmpty(t *testing.T, infiniteFragment calculatorpage.FragmentData) {
+	t.Helper()
 	if !infiniteFragment.Ready || !infiniteFragment.Empty || infiniteFragment.MinRoleID != "" {
 		t.Fatalf("infinite target = %+v, want engaged but empty", infiniteFragment)
 	}

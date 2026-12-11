@@ -44,15 +44,8 @@ func stackTop(stack []string) string {
 func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 	t.Helper()
 	tokens := html.NewTokenizer(strings.NewReader(body))
-	var (
-		stack     = make([]string, 0, 8)
-		items     []renderedCrumb
-		item      *renderedCrumb
-		text      strings.Builder
-		listStart int
-		listEnd   int
-		found     bool
-	)
+	reader := crumbReader{t: t, stack: make([]string, 0, 8)}
+	found := false
 	for {
 		if tokens.Next() == html.ErrorToken {
 			if !errors.Is(tokens.Err(), io.EOF) {
@@ -62,68 +55,108 @@ func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 		}
 		tok := tokens.Token()
 		if !found {
-			if tok.Type == html.StartTagToken && tok.Data == "nav" {
-				if _, ok := tokenAttr(tok, "data-breadcrumbs"); ok {
-					found = true
-					stack = append(stack, "nav")
-				}
-			}
+			found = reader.opensNav(tok)
 			continue
 		}
-		switch tok.Type {
-		case html.ErrorToken, html.CommentToken, html.DoctypeToken:
-			// Nothing in the breadcrumb markup to check.
-		case html.TextToken:
-			if stackTop(stack) == "ol" && strings.TrimSpace(tok.Data) != "" {
-				t.Errorf("text %q sits directly in <ol>, want only <li> children", tok.Data)
-			}
-			if item != nil {
-				text.WriteString(tok.Data)
-			}
-		case html.StartTagToken, html.SelfClosingTagToken:
-			if stackTop(stack) == "ol" && tok.Data != "li" {
-				t.Errorf("<ol> has direct child <%s>, want only <li>", tok.Data)
-			}
-			if tok.Data == "li" {
-				listStart++
-				_, middle := tokenAttr(tok, "data-crumb-middle")
-				_, ellipsis := tokenAttr(tok, "data-crumb-ellipsis")
-				item = &renderedCrumb{Middle: middle, Ellipsis: ellipsis}
-				text.Reset()
-			} else if item != nil {
-				if value, _ := tokenAttr(tok, "aria-current"); value == "page" {
-					item.Current = true
-				}
-			}
-			if tok.Type == html.StartTagToken {
-				stack = append(stack, tok.Data)
-			}
-		case html.EndTagToken:
-			if tok.Data == "li" {
-				listEnd++
-			}
-			if len(stack) == 0 || stackTop(stack) != tok.Data {
-				t.Errorf("unmatched end tag </%s> in the breadcrumb nav, open element is <%s>", tok.Data, stackTop(stack))
-				continue
-			}
-			stack = stack[:len(stack)-1]
-			if tok.Data == "li" && item != nil {
-				if !item.Ellipsis {
-					item.Text = strings.Join(strings.Fields(text.String()), " ")
-				}
-				items = append(items, *item)
-				item = nil
-			}
-			if len(stack) == 0 {
-				if listStart != listEnd {
-					t.Errorf("breadcrumb nav has %d <li> start tags and %d </li> end tags, want them equal", listStart, listEnd)
-				}
-				return items
-			}
+		if items, closed := reader.read(tok); closed {
+			return items
 		}
 	}
 	t.Fatalf("the page has no closed breadcrumb nav (data-breadcrumbs)")
 	return nil
+}
+
+// crumbReader holds the state of one breadcrumb nav read: the open elements, the crumbs read so far, the crumb being
+// read and its text, and the <li> start and end tag counts.
+type crumbReader struct {
+	t         *testing.T
+	stack     []string
+	items     []renderedCrumb
+	item      *renderedCrumb
+	text      strings.Builder
+	listStart int
+	listEnd   int
+}
+
+// opensNav reports whether tok opens the breadcrumb nav, and opens it.
+func (r *crumbReader) opensNav(tok html.Token) bool {
+	if tok.Type != html.StartTagToken || tok.Data != "nav" {
+		return false
+	}
+	if _, ok := tokenAttr(tok, "data-breadcrumbs"); !ok {
+		return false
+	}
+	r.stack = append(r.stack, "nav")
+	return true
+}
+
+// read checks one token inside the nav. It returns the crumbs once the nav closes.
+func (r *crumbReader) read(tok html.Token) ([]renderedCrumb, bool) {
+	switch tok.Type {
+	case html.ErrorToken, html.CommentToken, html.DoctypeToken:
+		// Nothing in the breadcrumb markup to check.
+	case html.TextToken:
+		r.readText(tok)
+	case html.StartTagToken, html.SelfClosingTagToken:
+		r.readStart(tok)
+	case html.EndTagToken:
+		return r.readEnd(tok)
+	}
+	return nil, false
+}
+
+func (r *crumbReader) readText(tok html.Token) {
+	if stackTop(r.stack) == "ol" && strings.TrimSpace(tok.Data) != "" {
+		r.t.Errorf("text %q sits directly in <ol>, want only <li> children", tok.Data)
+	}
+	if r.item != nil {
+		r.text.WriteString(tok.Data)
+	}
+}
+
+func (r *crumbReader) readStart(tok html.Token) {
+	if stackTop(r.stack) == "ol" && tok.Data != "li" {
+		r.t.Errorf("<ol> has direct child <%s>, want only <li>", tok.Data)
+	}
+	if tok.Data == "li" {
+		r.listStart++
+		_, middle := tokenAttr(tok, "data-crumb-middle")
+		_, ellipsis := tokenAttr(tok, "data-crumb-ellipsis")
+		r.item = &renderedCrumb{Middle: middle, Ellipsis: ellipsis}
+		r.text.Reset()
+	} else if r.item != nil {
+		if value, _ := tokenAttr(tok, "aria-current"); value == "page" {
+			r.item.Current = true
+		}
+	}
+	if tok.Type == html.StartTagToken {
+		r.stack = append(r.stack, tok.Data)
+	}
+}
+
+func (r *crumbReader) readEnd(tok html.Token) ([]renderedCrumb, bool) {
+	if tok.Data == "li" {
+		r.listEnd++
+	}
+	if len(r.stack) == 0 || stackTop(r.stack) != tok.Data {
+		r.t.Errorf("unmatched end tag </%s> in the breadcrumb nav, open element is <%s>", tok.Data, stackTop(r.stack))
+		return nil, false
+	}
+	r.stack = r.stack[:len(r.stack)-1]
+	if tok.Data == "li" && r.item != nil {
+		if !r.item.Ellipsis {
+			r.item.Text = strings.Join(strings.Fields(r.text.String()), " ")
+		}
+		r.items = append(r.items, *r.item)
+		r.item = nil
+	}
+	if len(r.stack) > 0 {
+		return nil, false
+	}
+	if r.listStart != r.listEnd {
+		r.t.Errorf("breadcrumb nav has %d <li> start tags and %d </li> end tags, want them equal", r.listStart, r.listEnd)
+	}
+	return r.items, true
 }
 
 // TestBreadcrumbNavIsWellFormedAndListsEachCrumbOnce renders real pages through the server handler, one per trail shape:
@@ -132,11 +165,27 @@ func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 func TestBreadcrumbNavIsWellFormedAndListsEachCrumbOnce(t *testing.T) {
 	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources()))
-	cases := []struct {
-		name   string
-		target string
-		want   []renderedCrumb
-	}{
+	for _, tc := range breadcrumbTrailCases() {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			got := readBreadcrumbNav(t, getDocument(t, server, tc.target))
+			if !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("GET %s breadcrumbs = %+v, want %+v", tc.target, got, tc.want)
+			}
+		})
+	}
+}
+
+// breadcrumbTrailCase is one trail shape: the page to render and the crumbs its breadcrumb nav must list.
+type breadcrumbTrailCase struct {
+	name   string
+	target string
+	want   []renderedCrumb
+}
+
+// breadcrumbTrailCases are the trail shapes in both locales.
+func breadcrumbTrailCases() []breadcrumbTrailCase {
+	return []breadcrumbTrailCase{
 		{
 			name:   "deep lesson trail",
 			target: "/en/learn/courses/go-basics/learning/hello-world",
@@ -190,14 +239,5 @@ func TestBreadcrumbNavIsWellFormedAndListsEachCrumbOnce(t *testing.T) {
 				{Text: "Jelajahi", Current: true},
 			},
 		},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			t.Parallel()
-			got := readBreadcrumbNav(t, getDocument(t, server, tc.target))
-			if !reflect.DeepEqual(got, tc.want) {
-				t.Errorf("GET %s breadcrumbs = %+v, want %+v", tc.target, got, tc.want)
-			}
-		})
 	}
 }

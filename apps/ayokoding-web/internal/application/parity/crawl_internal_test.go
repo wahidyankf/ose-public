@@ -140,6 +140,54 @@ func TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop(t 
 // status, and that no address beyond the failing hop was requested.
 func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *testing.T) {
 	t.Parallel()
+	cases := incompatibleStartCases()
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
+			site := newCrawlSite(testCase.replies)
+
+			report := CrawlInventory(testCase.inv, site.fetch, 1)
+
+			if report.Checked != 1 {
+				t.Fatalf("Checked = %d, want 1", report.Checked)
+			}
+			if len(report.Failures) != 1 {
+				t.Fatalf("Failures = %+v, want exactly one", report.Failures)
+			}
+			failure := report.Failures[0]
+			if failure.URL != testCase.url {
+				t.Fatalf("failure URL = %q, want %q", failure.URL, testCase.url)
+			}
+			if !slices.Equal(failure.Hops, testCase.hops) {
+				t.Fatalf("hops = %q, want %q", failure.Hops, testCase.hops)
+			}
+			if failure.FirstStatus != testCase.firstStatus {
+				t.Fatalf("first status = %d, want %d", failure.FirstStatus, testCase.firstStatus)
+			}
+			if !strings.Contains(failure.Reason, testCase.reason) {
+				t.Fatalf("reason = %q, want it to name %q", failure.Reason, testCase.reason)
+			}
+			if testCase.notRequested != "" && site.requested(testCase.notRequested) != 0 {
+				t.Fatalf("GET %s was requested beyond the failing hop", testCase.notRequested)
+			}
+		})
+	}
+}
+
+// incompatibleStartCase is one failure kind: the inventory and replies that cause it, and the failure it must report.
+type incompatibleStartCase struct {
+	name         string
+	inv          Inventory
+	replies      map[string]crawlReply
+	url          string
+	hops         []string
+	firstStatus  int
+	reason       string
+	notRequested string
+}
+
+// incompatibleStartCases gives each failure kind one start.
+func incompatibleStartCases() []incompatibleStartCase {
 	longChain := map[string]crawlReply{
 		"/en/long":    permanent("/long/hop-1"),
 		"/long/hop-1": permanent("/long/hop-2"),
@@ -149,16 +197,7 @@ func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *
 		"/long/hop-5": permanent("/long/hop-6"),
 		"/long/hop-6": {status: http.StatusOK},
 	}
-	cases := []struct {
-		name         string
-		inv          Inventory
-		replies      map[string]crawlReply
-		url          string
-		hops         []string
-		firstStatus  int
-		reason       string
-		notRequested string
-	}{
+	return []incompatibleStartCase{
 		{
 			name:        "a 404 url",
 			inv:         Inventory{URLs: []string{"/en/missing"}},
@@ -204,37 +243,6 @@ func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *
 			firstStatus: 0,
 			reason:      "connection refused",
 		},
-	}
-	for _, testCase := range cases {
-		t.Run(testCase.name, func(t *testing.T) {
-			t.Parallel()
-			site := newCrawlSite(testCase.replies)
-
-			report := CrawlInventory(testCase.inv, site.fetch, 1)
-
-			if report.Checked != 1 {
-				t.Fatalf("Checked = %d, want 1", report.Checked)
-			}
-			if len(report.Failures) != 1 {
-				t.Fatalf("Failures = %+v, want exactly one", report.Failures)
-			}
-			failure := report.Failures[0]
-			if failure.URL != testCase.url {
-				t.Fatalf("failure URL = %q, want %q", failure.URL, testCase.url)
-			}
-			if !slices.Equal(failure.Hops, testCase.hops) {
-				t.Fatalf("hops = %q, want %q", failure.Hops, testCase.hops)
-			}
-			if failure.FirstStatus != testCase.firstStatus {
-				t.Fatalf("first status = %d, want %d", failure.FirstStatus, testCase.firstStatus)
-			}
-			if !strings.Contains(failure.Reason, testCase.reason) {
-				t.Fatalf("reason = %q, want it to name %q", failure.Reason, testCase.reason)
-			}
-			if testCase.notRequested != "" && site.requested(testCase.notRequested) != 0 {
-				t.Fatalf("GET %s was requested beyond the failing hop", testCase.notRequested)
-			}
-		})
 	}
 }
 

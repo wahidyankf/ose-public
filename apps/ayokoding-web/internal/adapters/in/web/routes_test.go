@@ -93,14 +93,20 @@ func TestRedirectOrderAndNoLoop(t *testing.T) {
 		t.Fatalf("redirect chain must terminate at content, got %d", landing.Code)
 	}
 	for _, target := range []string{"/ZZ/not-a-real-parity-page", "/en/not-a-real-parity-page"} {
-		for range 2 {
-			recorder := request(t, handler, target)
-			if recorder.Code != http.StatusNotFound {
-				t.Fatalf("GET %s status = %d, want repeatable 404", target, recorder.Code)
-			}
-			if location := recorder.Header().Get("Location"); location == target {
-				t.Fatalf("GET %s redirects to itself", target)
-			}
+		requireRepeatableNotFound(t, handler, target)
+	}
+}
+
+// requireRepeatableNotFound fails unless two requests for the target both answer 404 without redirecting to itself.
+func requireRepeatableNotFound(t *testing.T, handler http.Handler, target string) {
+	t.Helper()
+	for range 2 {
+		recorder := request(t, handler, target)
+		if recorder.Code != http.StatusNotFound {
+			t.Fatalf("GET %s status = %d, want repeatable 404", target, recorder.Code)
+		}
+		if location := recorder.Header().Get("Location"); location == target {
+			t.Fatalf("GET %s redirects to itself", target)
 		}
 	}
 }

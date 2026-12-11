@@ -324,20 +324,9 @@ func (w *World) StepReaderViewsCalculatorFiltersAtWidth(width string) error {
 	return w.mustContain(`data-clear-region`)
 }
 
-// StepRegionClearControlIsUnderlinedTextButton checks the rendered clear control is a button, and that the served
-// stylesheet gives it no box: no shared outline rule sets its minimum height or its border, and its own rule underlines it.
-func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
-	page, status, header := w.body, w.status, w.header
-	if calcClearTag.FindString(page) == "" {
-		return fail("the page renders no region clear control")
-	}
-	if err := w.get("/assets/css/site.css"); err != nil {
-		return err
-	}
-	if err := w.mustStatus(http.StatusOK); err != nil {
-		return err
-	}
-	css := calcStyleComment.ReplaceAllString(w.body, "")
+// clearControlRules reads the stylesheet's rules for the region clear control: boxed reports a rule that draws a box
+// around it, and textOnly a rule of its own that underlines it.
+func clearControlRules(css string) (bool, bool) {
 	boxed, textOnly := false, false
 	for _, rule := range calcStyleRule.FindAllStringSubmatch(css, -1) {
 		selectors, declarations := rule[1], rule[2]
@@ -351,6 +340,23 @@ func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
 			textOnly = true
 		}
 	}
+	return boxed, textOnly
+}
+
+// StepRegionClearControlIsUnderlinedTextButton checks the rendered clear control is a button, and that the served
+// stylesheet gives it no box: no shared outline rule sets its minimum height or its border, and its own rule underlines it.
+func (w *World) StepRegionClearControlIsUnderlinedTextButton() error {
+	page, status, header := w.body, w.status, w.header
+	if calcClearTag.FindString(page) == "" {
+		return fail("the page renders no region clear control")
+	}
+	if err := w.get("/assets/css/site.css"); err != nil {
+		return err
+	}
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	boxed, textOnly := clearControlRules(calcStyleComment.ReplaceAllString(w.body, ""))
 	w.body, w.status, w.header = page, status, header
 	if boxed {
 		return fail("a shared rule boxes the region clear control; it must stay the old underlined text button")

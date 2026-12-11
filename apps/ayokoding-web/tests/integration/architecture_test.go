@@ -51,43 +51,14 @@ func TestProductionPackagesFollowTheLayers(t *testing.T) {
 // sorted set of paths its non-test Go files import.
 func productionImports(t *testing.T, appRoot string) map[string][]string {
 	t.Helper()
-	fset := token.NewFileSet()
-	sets := map[string]map[string]bool{}
+	scan := importScan{appRoot: appRoot, fset: token.NewFileSet(), sets: map[string]map[string]bool{}}
 	for _, top := range []string{"cmd", "internal"} {
-		err := filepath.WalkDir(filepath.Join(appRoot, top), func(path string, entry fs.DirEntry, walkErr error) error {
-			if walkErr != nil {
-				return walkErr
-			}
-			if entry.IsDir() || filepath.Ext(path) != ".go" || strings.HasSuffix(path, "_test.go") {
-				return nil
-			}
-			file, parseErr := parser.ParseFile(fset, path, nil, parser.ImportsOnly)
-			if parseErr != nil {
-				return parseErr
-			}
-			rel, relErr := filepath.Rel(appRoot, filepath.Dir(path))
-			if relErr != nil {
-				return relErr
-			}
-			rel = filepath.ToSlash(rel)
-			if sets[rel] == nil {
-				sets[rel] = map[string]bool{}
-			}
-			for _, spec := range file.Imports {
-				imported, unquoteErr := strconv.Unquote(spec.Path.Value)
-				if unquoteErr != nil {
-					return unquoteErr
-				}
-				sets[rel][imported] = true
-			}
-			return nil
-		})
-		if err != nil {
+		if err := filepath.WalkDir(filepath.Join(appRoot, top), scan.visit); err != nil {
 			t.Fatalf("scan %s sources under %s: %v", top, appRoot, err)
 		}
 	}
-	packages := make(map[string][]string, len(sets))
-	for rel, set := range sets {
+	packages := make(map[string][]string, len(scan.sets))
+	for rel, set := range scan.sets {
 		imports := make([]string, 0, len(set))
 		for imported := range set {
 			imports = append(imports, imported)
@@ -96,4 +67,41 @@ func productionImports(t *testing.T, appRoot string) map[string][]string {
 		packages[rel] = imports
 	}
 	return packages
+}
+
+// importScan collects, per package directory relative to the app root, the paths its non-test Go files import.
+type importScan struct {
+	appRoot string
+	fset    *token.FileSet
+	sets    map[string]map[string]bool
+}
+
+// visit records the imports of one non-test Go file; it is the WalkDir callback.
+func (s importScan) visit(path string, entry fs.DirEntry, walkErr error) error {
+	if walkErr != nil {
+		return walkErr
+	}
+	if entry.IsDir() || filepath.Ext(path) != ".go" || strings.HasSuffix(path, "_test.go") {
+		return nil
+	}
+	file, parseErr := parser.ParseFile(s.fset, path, nil, parser.ImportsOnly)
+	if parseErr != nil {
+		return parseErr
+	}
+	rel, relErr := filepath.Rel(s.appRoot, filepath.Dir(path))
+	if relErr != nil {
+		return relErr
+	}
+	rel = filepath.ToSlash(rel)
+	if s.sets[rel] == nil {
+		s.sets[rel] = map[string]bool{}
+	}
+	for _, spec := range file.Imports {
+		imported, unquoteErr := strconv.Unquote(spec.Path.Value)
+		if unquoteErr != nil {
+			return unquoteErr
+		}
+		s.sets[rel][imported] = true
+	}
+	return nil
 }

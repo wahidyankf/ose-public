@@ -97,21 +97,27 @@ func TestLiveInventoryRedirects(t *testing.T) {
 	}
 	server := liveServer(t)
 	for old, canonical := range inventory {
-		response, err := httpGet(t, noRedirectClient(), server.URL+old+"?from=local")
-		if err != nil {
-			t.Fatalf("GET %s: %v", old, err)
-		}
-		closeBody(t, response)
-		if response.StatusCode != http.StatusPermanentRedirect {
-			t.Fatalf("%s status = %d, want 308", old, response.StatusCode)
-		}
-		location, err := response.Location()
-		if err != nil {
-			t.Fatalf("%s Location: %v", old, err)
-		}
-		if location == nil || location.Path != canonical || location.Query().Get("from") != "local" {
-			t.Fatalf("%s Location = %v, want %s?from=local", old, location, canonical)
-		}
+		requireRedirectKeepsQuery(t, server.URL, old, canonical)
+	}
+}
+
+// requireRedirectKeepsQuery fails unless the old path answers one 308 to its canonical path with the query kept.
+func requireRedirectKeepsQuery(t *testing.T, baseURL, old, canonical string) {
+	t.Helper()
+	response, err := httpGet(t, noRedirectClient(), baseURL+old+"?from=local")
+	if err != nil {
+		t.Fatalf("GET %s: %v", old, err)
+	}
+	closeBody(t, response)
+	if response.StatusCode != http.StatusPermanentRedirect {
+		t.Fatalf("%s status = %d, want 308", old, response.StatusCode)
+	}
+	location, err := response.Location()
+	if err != nil {
+		t.Fatalf("%s Location: %v", old, err)
+	}
+	if location == nil || location.Path != canonical || location.Query().Get("from") != "local" {
+		t.Fatalf("%s Location = %v, want %s?from=local", old, location, canonical)
 	}
 }
 
@@ -139,6 +145,14 @@ func TestLiveLessonAndDraft(t *testing.T) {
 
 func TestFixtureVectorsDecode(t *testing.T) {
 	t.Parallel()
+	checkBenchmarkFixtureVector(t)
+	checkCalculatorFixtureVector(t)
+}
+
+// checkBenchmarkFixtureVector fails unless the benchmark fixture decodes and its planning vector lists the five
+// shared-dataset models in consensus order.
+func checkBenchmarkFixtureVector(t *testing.T) {
+	t.Helper()
 	benchRaw, err := glue.Vector("benchmark-vectors.json")
 	if err != nil {
 		t.Fatalf("read benchmark fixture: %v", err)
@@ -163,7 +177,12 @@ func TestFixtureVectorsDecode(t *testing.T) {
 	if benchVector.Models[0].Name != "GPT-5.6 Sol" || benchVector.Models[1].Name != "GLM-5.3" {
 		t.Fatalf("fixture benchmark vector = %+v, want GPT-5.6 Sol first in consensus order", benchVector)
 	}
+}
 
+// checkCalculatorFixtureVector fails unless the calculator fixture decodes and its Singapore vector holds the
+// shared-dataset estimate.
+func checkCalculatorFixtureVector(t *testing.T) {
+	t.Helper()
 	calcRaw, err := glue.Vector("calculator-vectors.json")
 	if err != nil {
 		t.Fatalf("read calculator fixture: %v", err)

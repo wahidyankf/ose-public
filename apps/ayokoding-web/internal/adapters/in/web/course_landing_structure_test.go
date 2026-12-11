@@ -1,7 +1,6 @@
 package web_test
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
@@ -20,41 +19,25 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 	css := request(t, handler, "/assets/css/site.css").Body.String()
 	page := request(t, handler, "/en/learn/courses/go-basics").Body.String()
 
-	if strings.Contains(page, `data-course-lessons`) {
-		t.Fatalf("the course landing must not render a separate lesson list; the old landing lists its contents only in the body")
-	}
-	if !strings.Contains(page, `<h2 class="course-contents-heading">Course contents</h2>`) {
-		t.Fatalf("the Course contents heading must carry course-contents-heading so its margins are the old mb-4")
-	}
+	mustNotContain(t, page, "the course landing must not render a separate lesson list; the old landing lists its contents only in the body", `data-course-lessons`)
+	mustContain(t, page, "the Course contents heading must carry course-contents-heading so its margins are the old mb-4", `<h2 class="course-contents-heading">Course contents</h2>`)
 
 	lead := cssBlock(t, css, "article.article-body p.course-lead")
-	if !strings.Contains(lead, "margin: 0;") {
-		t.Fatalf("the lead paragraph must drop the article paragraph margin like the old lead; rule: %s", lead)
-	}
+	ruleHas(t, lead, "the lead paragraph must drop the article paragraph margin like the old lead", "margin: 0;")
 
 	progress := cssBlock(t, css, "article.article-body section.course-progress")
-	if !strings.Contains(progress, "box-sizing: border-box;") {
-		t.Fatalf("the progress card must keep its 4 rem height with the border inside, as the old h-16 box does; rule: %s", progress)
-	}
+	ruleHas(t, progress, "the progress card must keep its 4 rem height with the border inside, as the old h-16 box does", "box-sizing: border-box;")
 
 	heading := cssBlock(t, css, "article.article-body h2.course-contents-heading")
-	if !strings.Contains(heading, "margin: 0 0 1rem;") {
-		t.Fatalf("the Course contents heading must take the old mb-4 with no top margin under the header; rule: %s", heading)
-	}
+	ruleHas(t, heading, "the Course contents heading must take the old mb-4 with no top margin under the header", "margin: 0 0 1rem;")
 
 	paths := cssBlock(t, css, "article.article-body .course-paths ul")
-	if !strings.Contains(paths, "margin: 0;") {
-		t.Fatalf("the paths list must drop the article list margin like the old pill row; rule: %s", paths)
-	}
+	ruleHas(t, paths, "the paths list must drop the article list margin like the old pill row", "margin: 0;")
 
-	if strings.Contains(page, "data-canonical-nav") {
-		t.Fatalf("the course landing must not add a bottom navigation block below Last updated; the old landing has none, and the breadcrumb already links the catalog")
-	}
+	mustNotContain(t, page, "the course landing must not add a bottom navigation block below Last updated; the old landing has none, and the breadcrumb already links the catalog", "data-canonical-nav")
 
 	item := cssBlock(t, css, "article.article-body .course-paths li")
-	if !strings.Contains(item, "height: 1.25rem;") || !strings.Contains(item, "margin: 0;") || !strings.Contains(item, "line-height: 1.25rem;") {
-		t.Fatalf("a paths item must take the old text-sm 20 px line with no item margin; rule: %s", item)
-	}
+	ruleHas(t, item, "a paths item must take the old text-sm 20 px line with no item margin", "height: 1.25rem;", "margin: 0;", "line-height: 1.25rem;")
 }
 
 // TestCoursePathsBlockIsANavigationLandmark proves the paths block of a course that belongs to a path is a named
@@ -63,7 +46,5 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 func TestCoursePathsBlockIsANavigationLandmark(t *testing.T) {
 	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/courses/go-basics")
-	if !strings.Contains(body, `<nav aria-label="This course is part of" class="course-paths">`) {
-		t.Fatal("the course's paths block must be a named navigation landmark, as the old course page's block is")
-	}
+	mustContain(t, body, "the course's paths block must be a named navigation landmark, as the old course page's block is", `<nav aria-label="This course is part of" class="course-paths">`)
 }

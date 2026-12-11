@@ -26,30 +26,16 @@ func TestBenchFilterPanelStacksLikeTheOldFilterPanel(t *testing.T) {
 		t.Fatalf("filter panel is not closed")
 	}
 	panel := page[start : start+end]
-	if !strings.Contains(panel, `id="ai-bench-filter-heading" class="ayk-sr-only"`) {
-		t.Fatalf("filter heading must be screen-reader only, as the old panel's is")
-	}
-	if !strings.Contains(panel, `class="bench-count"`) {
-		t.Fatalf("result count must sit inside the filter panel, as the old panel's does")
-	}
-	if !strings.Contains(panel, `class="bench-reset"`) {
-		t.Fatalf("reset must carry the bench-reset class so it takes the 44 px control height")
-	}
+	mustContain(t, panel, "filter heading must be screen-reader only, as the old panel's is", `id="ai-bench-filter-heading" class="ayk-sr-only"`)
+	mustContain(t, panel, "result count must sit inside the filter panel, as the old panel's does", `class="bench-count"`)
+	mustContain(t, panel, "reset must carry the bench-reset class so it takes the 44 px control height", `class="bench-reset"`)
 
 	controls := cssBlock(t, css, ".bench-filters .bench-controls")
-	if !strings.Contains(controls, "display: grid;") || !strings.Contains(controls, "grid-template-columns: minmax(0, 1fr);") {
-		t.Fatalf("filter controls must stack in one column below 40 rem like the old grid-cols-1; rule: %s", controls)
-	}
+	ruleHas(t, controls, "filter controls must stack in one column below 40 rem like the old grid-cols-1", "display: grid;", "grid-template-columns: minmax(0, 1fr);")
 	selects := cssBlock(t, css, ".bench-filters .bench-controls select")
-	if !strings.Contains(selects, "min-height: 2.75rem;") || !strings.Contains(selects, "width: 100%;") {
-		t.Fatalf("filter selects must be full width and 44 px tall like the old h-11; rule: %s", selects)
-	}
+	ruleHas(t, selects, "filter selects must be full width and 44 px tall like the old h-11", "min-height: 2.75rem;", "width: 100%;")
 	reset := cssBlock(t, css, ".bench-filters .bench-reset")
-	if !strings.Contains(reset, "min-height: 2.75rem;") {
-		t.Fatalf("reset must be 44 px tall like the old h-11 button; rule: %s", reset)
-	}
+	ruleHas(t, reset, "reset must be 44 px tall like the old h-11 button", "min-height: 2.75rem;")
 	count := cssBlock(t, css, ".bench-filters .bench-count")
-	if !strings.Contains(count, "margin: 0;") {
-		t.Fatalf("result count must take the panel gap only; rule: %s", count)
-	}
+	ruleHas(t, count, "result count must take the panel gap only", "margin: 0;")
 }

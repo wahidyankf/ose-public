@@ -40,6 +40,19 @@ func (w *World) StepReaderAppliesVectorSFiltersComparisonOptions() error {
 	return w.get(benchVectorURL)
 }
 
+// inOrder reports whether each value occurs in text, each after the one before it.
+func inOrder(text string, values ...string) bool {
+	previous := -1
+	for _, value := range values {
+		at := indexOf(text, value)
+		if at < 0 || at <= previous {
+			return false
+		}
+		previous = at
+	}
+	return true
+}
+
 // StepDisplayedFiguresOrderingValueResultsMatchVector runs the step "the displayed figures, consensus ordering, and
 // value results match the vector".
 func (w *World) StepDisplayedFiguresOrderingValueResultsMatchVector() error {
@@ -58,10 +71,7 @@ func (w *World) StepDisplayedFiguresOrderingValueResultsMatchVector() error {
 	if at := indexOf(w.body, "data-tool-results"); at >= 0 {
 		results = w.body[at:]
 	}
-	first := indexOf(results, names[0])
-	second := indexOf(results, names[1])
-	third := indexOf(results, names[2])
-	if first < 0 || second < 0 || third < 0 || first >= second || second >= third {
+	if !inOrder(results, names...) {
 		return fail("models out of vector order")
 	}
 	for _, marker := range []string{
@@ -174,7 +184,7 @@ func loadCalculatorVectorFigures() (calculatorVector, error) {
 	if !ok || vector.Empty {
 		return calculatorVector{}, fail("calculator vector %q missing", calcVectorKey)
 	}
-	if vector.Cost == "" || vector.Saving == "" || vector.Role == "" {
+	if anyEmpty(vector.Cost, vector.Saving, vector.Role) {
 		return calculatorVector{}, fail("calculator vector changed: %+v", vector)
 	}
 	return vector, nil

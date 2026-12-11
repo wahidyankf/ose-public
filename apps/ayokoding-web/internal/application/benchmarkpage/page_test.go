@@ -10,6 +10,22 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/benchmark"
 )
 
+// checkMethodologyCopy fails unless the methodology lists four benchmarks with their copy and its paragraphs.
+func checkMethodologyCopy(t *testing.T, locale string, method benchmarkpage.MethodologyView) {
+	t.Helper()
+	if len(method.Benchmarks) != 4 {
+		t.Fatalf("%s: methodology lists %d benchmarks, want 4", locale, len(method.Benchmarks))
+	}
+	for _, benchmarkItem := range method.Benchmarks {
+		if anyEmpty(benchmarkItem.Name, benchmarkItem.Description, benchmarkItem.OrderNames) {
+			t.Fatalf("%s: a methodology benchmark misses its copy: %+v", locale, benchmarkItem)
+		}
+	}
+	if anyEmpty(method.Roster, method.Price, method.Excluded) {
+		t.Fatalf("%s: methodology paragraphs are missing", locale)
+	}
+}
+
 // TestBuildPageCarriesTheMethodologyAndSources checks the static parts of the
 // page: the header, four benchmarks in the methodology, and the operator and
 // price sources, in both locales.
@@ -18,27 +34,17 @@ func TestBuildPageCarriesTheMethodologyAndSources(t *testing.T) {
 	dataset := loadDataset(t)
 	for _, locale := range []string{"en", "id"} {
 		page := benchmarkpage.BuildPage(dataset, url.Values{}, locale)
-		if page.Title == "" || page.Subtitle == "" || page.IndependentOnly == "" || page.JumpLabel == "" {
+		if anyEmpty(page.Title, page.Subtitle, page.IndependentOnly, page.JumpLabel) {
 			t.Fatalf("%s: the header copy is missing", locale)
 		}
 		if page.LastUpdatedISO != dataset.LastUpdated || page.LastUpdated == "" {
 			t.Fatalf("%s: the last-updated date is missing", locale)
 		}
-		if len(page.Method.Benchmarks) != 4 {
-			t.Fatalf("%s: methodology lists %d benchmarks, want 4", locale, len(page.Method.Benchmarks))
-		}
-		for _, benchmarkItem := range page.Method.Benchmarks {
-			if benchmarkItem.Name == "" || benchmarkItem.Description == "" || benchmarkItem.OrderNames == "" {
-				t.Fatalf("%s: a methodology benchmark misses its copy: %+v", locale, benchmarkItem)
-			}
-		}
-		if page.Method.Roster == "" || page.Method.Price == "" || page.Method.Excluded == "" {
-			t.Fatalf("%s: methodology paragraphs are missing", locale)
-		}
+		checkMethodologyCopy(t, locale, page.Method)
 		if len(page.Sources.Operators) != len(dataset.Operators) || len(page.Sources.Prices) != len(dataset.PriceSources) {
 			t.Fatalf("%s: sources do not list every operator and price page", locale)
 		}
-		if page.Sources.Operators[0].Checked == "" || page.Sources.Citation == "" {
+		if anyEmpty(page.Sources.Operators[0].Checked, page.Sources.Citation) {
 			t.Fatalf("%s: operator sources miss their checked date or citation", locale)
 		}
 	}
@@ -93,6 +99,26 @@ func TestTierFilterKeepsOneSection(t *testing.T) {
 	}
 }
 
+// checkFinderOutcome fails unless the finder names an outcome and its target, each candidate carries its comparison
+// and tier, and a matches outcome names its list.
+func checkFinderOutcome(t *testing.T, finder benchmarkpage.FinderView, target string) {
+	t.Helper()
+	if finder.Kind == "" {
+		t.Fatalf("a chosen target must yield a finder outcome, target %s", target)
+	}
+	if finder.TargetText == "" {
+		t.Fatalf("the finder must name its target, target %s", target)
+	}
+	for _, row := range finder.Rows {
+		if anyEmpty(row.Compare, row.Tier) {
+			t.Fatalf("a finder candidate misses its comparison or tier: %+v", row)
+		}
+	}
+	if finder.Kind == benchmark.SubstituteMatches && finder.ListText == "" {
+		t.Fatal("matches must name the matching list")
+	}
+}
+
 // TestFinderShowsEachSubstituteOutcome walks every frontier target in both
 // locales and every substitute harness, and checks the finder renders one of
 // its outcomes with its copy, with a price comparison on each candidate.
@@ -105,21 +131,8 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 			for _, harness := range dataset.SubstituteHarnessOptions() {
 				state := benchmark.URLState{Sub: target.Value, SubHarness: harness.Value}
 				finder := benchmarkpage.BuildFragment(dataset, state, locale).Finder
-				if finder.Kind == "" {
-					t.Fatalf("a chosen target must yield a finder outcome, target %s", target.Value)
-				}
+				checkFinderOutcome(t, finder, target.Value)
 				outcomes[finder.Kind] = true
-				if finder.TargetText == "" {
-					t.Fatalf("the finder must name its target, target %s", target.Value)
-				}
-				for _, row := range finder.Rows {
-					if row.Compare == "" || row.Tier == "" {
-						t.Fatalf("a finder candidate misses its comparison or tier: %+v", row)
-					}
-				}
-				if finder.Kind == benchmark.SubstituteMatches && finder.ListText == "" {
-					t.Fatal("matches must name the matching list")
-				}
 			}
 		}
 	}
@@ -146,7 +159,7 @@ func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
 	if len(finder.Rows) != 2 {
 		t.Fatalf("nearest rows = %d, want the cap of 2", len(finder.Rows))
 	}
-	if finder.ListText == "" || finder.TargetText == "" {
+	if anyEmpty(finder.ListText, finder.TargetText) {
 		t.Fatal("nearest must name its target and its option list")
 	}
 }
@@ -161,8 +174,18 @@ func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
 		if finder.Kind != "" || finder.TargetText != "" || len(finder.Rows) != 0 {
 			t.Fatalf("no known target must show no outcome, got %+v", finder)
 		}
-		if finder.Heading == "" || finder.Intro == "" {
+		if anyEmpty(finder.Heading, finder.Intro) {
 			t.Fatal("the finder heading and intro must still render")
+		}
+	}
+}
+
+// checkScoreCells fails when a scored cell misses its figure, operator, or link. A dash cell carries none.
+func checkScoreCells(t *testing.T, cells []benchmarkpage.ScoreCell) {
+	t.Helper()
+	for _, score := range cells {
+		if !score.Dash && anyEmpty(score.Text, score.Operator, score.Href) {
+			t.Fatalf("a scored cell misses its figure, operator, or link: %+v", score)
 		}
 	}
 }
@@ -177,11 +200,7 @@ func TestTableRowsCarryPricesAndScores(t *testing.T) {
 		if row.TierLabel == "" || len(row.Scores) != len(dataset.Config.Specs) {
 			t.Fatalf("table row misses its tier or scores: %+v", row)
 		}
-		for _, score := range row.Scores {
-			if !score.Dash && (score.Text == "" || score.Operator == "" || score.Href == "") {
-				t.Fatalf("a scored cell misses its figure, operator, or link: %+v", score)
-			}
-		}
+		checkScoreCells(t, row.Scores)
 	}
 	fragmentID := benchmarkpage.BuildFragment(dataset, benchmark.URLState{}, "id")
 	if len(fragmentID.Table) == 0 || fragmentID.Table[0].TierLabel == "" {
@@ -240,6 +259,16 @@ func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
 	}
 }
 
+// checkAnchorLines fails when an anchor line misses its benchmark name or its score.
+func checkAnchorLines(t *testing.T, anchors []benchmarkpage.MethodAnchor) {
+	t.Helper()
+	for _, anchor := range anchors {
+		if anchor.Name == "" || !strings.Contains(anchor.Text, "%") {
+			t.Fatalf("anchor line misses its score: %+v", anchor)
+		}
+	}
+}
+
 // TestMethodologyPortsRawUnrankedTiersAndAnchors checks the four methodology paragraphs the old page carries after the
 // no-average line (raw scores, unranked, benchmark tiers) and its benchmark anchor list, in both locales.
 func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
@@ -261,14 +290,10 @@ func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
 	if len(page.Method.Anchors) != len(page.Method.Benchmarks) {
 		t.Fatalf("anchor list has %d benchmarks, want %d", len(page.Method.Anchors), len(page.Method.Benchmarks))
 	}
-	for _, anchor := range page.Method.Anchors {
-		if anchor.Name == "" || !strings.Contains(anchor.Text, "%") {
-			t.Fatalf("anchor line misses its score: %+v", anchor)
-		}
-	}
+	checkAnchorLines(t, page.Method.Anchors)
 	for _, locale := range []string{"en", "id"} {
 		localized := benchmarkpage.BuildPage(dataset, url.Values{}, locale)
-		if localized.Method.RawScores == "" || localized.Method.Unranked == "" || localized.Method.BenchmarkTiers == "" || localized.Method.AnchorsIntro == "" {
+		if anyEmpty(localized.Method.RawScores, localized.Method.Unranked, localized.Method.BenchmarkTiers, localized.Method.AnchorsIntro) {
 			t.Fatalf("%s: a methodology paragraph is missing", locale)
 		}
 	}

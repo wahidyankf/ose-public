@@ -41,62 +41,76 @@ type openElement struct {
 // landmarks are not counted. This is a tag scanner for the templates' markup, not an HTML parser.
 func exposedMarkup(body string) string {
 	body = commentToken.ReplaceAllString(body, "")
-	var out strings.Builder
-	stack := make([]openElement, 0, 16)
-	hiddenDepth := 0
+	scan := markupScan{stack: make([]openElement, 0, 16)}
 	last := 0
 	for _, loc := range tagToken.FindAllStringSubmatchIndex(body, -1) {
-		if hiddenDepth == 0 {
-			out.WriteString(body[last:loc[0]])
-		}
+		scan.emit(body[last:loc[0]])
 		last = loc[1]
 		tag := body[loc[0]:loc[1]]
-		closing := body[loc[2]:loc[3]] == "/"
 		name := strings.ToLower(body[loc[4]:loc[5]])
-		attrs := body[loc[6]:loc[7]]
-		if closing {
-			index := -1
-			for i, s := range slices.Backward(stack) {
-				if s.name == name {
-					index = i
-					break
-				}
-			}
-			if index < 0 {
-				if hiddenDepth == 0 {
-					out.WriteString(tag)
-				}
-				continue
-			}
-			if hiddenDepth == 0 {
-				out.WriteString(tag)
-			}
-			for len(stack) > index {
-				top := stack[len(stack)-1]
-				stack = stack[:len(stack)-1]
-				if top.hidden {
-					hiddenDepth--
-				}
-			}
-			continue
+		if body[loc[2]:loc[3]] == "/" {
+			scan.closeTag(name, tag)
+		} else {
+			scan.openTag(name, body[loc[6]:loc[7]], tag)
 		}
-		hidden := hiddenName.MatchString(quotedValue.ReplaceAllString(attrs, "")) || ariaHiddenTrue.MatchString(attrs)
-		selfClosing := strings.HasSuffix(strings.TrimSpace(attrs), "/")
-		if hiddenDepth == 0 && !hidden {
-			out.WriteString(tag)
-		}
-		if voidElements()[name] || selfClosing {
-			continue
-		}
-		if hidden && hiddenDepth == 0 {
-			hiddenDepth++
-			stack = append(stack, openElement{name: name, hidden: true})
-			continue
-		}
-		stack = append(stack, openElement{name: name})
 	}
-	if hiddenDepth == 0 {
-		out.WriteString(body[last:])
+	scan.emit(body[last:])
+	return scan.out.String()
+}
+
+// markupScan is the state of an exposedMarkup scan: the exposed markup so far, the open elements, and how deep the
+// scan is inside a hidden subtree.
+type markupScan struct {
+	out         strings.Builder
+	stack       []openElement
+	hiddenDepth int
+}
+
+// emit keeps markup outside every hidden subtree.
+func (m *markupScan) emit(markup string) {
+	if m.hiddenDepth == 0 {
+		m.out.WriteString(markup)
 	}
-	return out.String()
+}
+
+// closeTag closes the innermost open element with the name, and every element opened inside it. An end tag with no
+// open element is kept as it is.
+func (m *markupScan) closeTag(name, tag string) {
+	m.emit(tag)
+	index := -1
+	for i, s := range slices.Backward(m.stack) {
+		if s.name == name {
+			index = i
+			break
+		}
+	}
+	if index < 0 {
+		return
+	}
+	for len(m.stack) > index {
+		top := m.stack[len(m.stack)-1]
+		m.stack = m.stack[:len(m.stack)-1]
+		if top.hidden {
+			m.hiddenDepth--
+		}
+	}
+}
+
+// openTag opens an element. A hidden element outside a hidden subtree starts one; void and self-closing elements
+// open nothing.
+func (m *markupScan) openTag(name, attrs, tag string) {
+	hidden := hiddenName.MatchString(quotedValue.ReplaceAllString(attrs, "")) || ariaHiddenTrue.MatchString(attrs)
+	selfClosing := strings.HasSuffix(strings.TrimSpace(attrs), "/")
+	if !hidden {
+		m.emit(tag)
+	}
+	if voidElements()[name] || selfClosing {
+		return
+	}
+	if hidden && m.hiddenDepth == 0 {
+		m.hiddenDepth++
+		m.stack = append(m.stack, openElement{name: name, hidden: true})
+		return
+	}
+	m.stack = append(m.stack, openElement{name: name})
 }

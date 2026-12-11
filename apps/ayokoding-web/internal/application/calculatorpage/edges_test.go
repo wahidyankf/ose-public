@@ -255,7 +255,7 @@ func TestRankLadderAndBestCity(t *testing.T) {
 		t.Fatalf("ladder = %d roles, want %d", len(ladder), len(matrix.Ladder))
 	}
 	for _, entry := range ladder {
-		if entry.BestCity.ID == "" || entry.BestCountry.ID == "" {
+		if anyEmpty(entry.BestCity.ID, entry.BestCountry.ID) {
 			t.Fatalf("ladder entry %+v misses its best place", entry)
 		}
 	}
@@ -338,6 +338,12 @@ func TestResolveBaselineSources(t *testing.T) {
 	if target != 1000 {
 		t.Fatalf("usd target = %v, want 1000", target)
 	}
+	requireBaselineErrors(t, household, dataset, matrix)
+}
+
+// requireBaselineErrors fails unless each baseline source rejects an unknown city or display currency.
+func requireBaselineErrors(t *testing.T, household calculator.Household, dataset calculator.Dataset, matrix calculator.RoleMatrix) {
+	t.Helper()
 	if _, err := calculator.ResolveBaselineUSD("my_salary", calculator.BaselineInput{CityID: "nope"}, household, "public", "center", dataset, matrix); err == nil {
 		t.Fatal("unknown salary city must error")
 	}
@@ -379,108 +385,108 @@ func TestCalculatorDatasetValidationRejectsEachDefect(t *testing.T) {
 	if err := json.Unmarshal(colRaw, &col); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
-	remarshalCol := func(mutated map[string]json.RawMessage) []byte {
-		out, err := json.Marshal(mutated)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		return out
-	}
-	cloneCol := func() map[string]json.RawMessage {
-		out := make(map[string]json.RawMessage, len(col))
-		maps.Copy(out, col)
-		return out
-	}
-	mutateCities := func(mutate func(cities []map[string]json.RawMessage)) []byte {
-		out := cloneCol()
-		var cities []map[string]json.RawMessage
-		if err := json.Unmarshal(out["cities"], &cities); err != nil {
-			t.Fatalf("Unmarshal: %v", err)
-		}
-		mutate(cities)
-		encoded, err := json.Marshal(cities)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		out["cities"] = encoded
-		return remarshalCol(out)
-	}
-	mutateCountries := func(mutate func(countries []map[string]json.RawMessage)) []byte {
-		out := cloneCol()
-		var countries []map[string]json.RawMessage
-		if err := json.Unmarshal(out["countries"], &countries); err != nil {
-			t.Fatalf("Unmarshal: %v", err)
-		}
-		mutate(countries)
-		encoded, err := json.Marshal(countries)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		out["countries"] = encoded
-		return remarshalCol(out)
-	}
-	mutateFx := func(mutate func(fx map[string]json.RawMessage)) []byte {
-		var fx map[string]json.RawMessage
-		if err := json.Unmarshal(fxRaw, &fx); err != nil {
-			t.Fatalf("Unmarshal: %v", err)
-		}
-		mutate(fx)
-		encoded, err := json.Marshal(fx)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		return encoded
-	}
-	cases := map[string]struct {
-		col []byte
-		fx  []byte
-	}{
-		"bad json":     {col: []byte(`{`), fx: fxRaw},
-		"bad fx":       {col: colRaw, fx: []byte(`{`)},
-		"missing date": {col: remarshalCol(func() map[string]json.RawMessage { out := cloneCol(); delete(out, "snapshotDate"); return out }()), fx: fxRaw},
-		"empty cities": {col: remarshalCol(func() map[string]json.RawMessage {
-			out := cloneCol()
-			out["cities"] = json.RawMessage(`[]`)
-			return out
-		}()), fx: fxRaw},
-		"empty countries": {col: remarshalCol(func() map[string]json.RawMessage {
-			out := cloneCol()
-			out["countries"] = json.RawMessage(`[]`)
-			return out
-		}()), fx: fxRaw},
-		"missing fx date":      {col: colRaw, fx: mutateFx(func(fx map[string]json.RawMessage) { delete(fx, "fxSnapshotDate") })},
-		"empty fx rates":       {col: colRaw, fx: mutateFx(func(fx map[string]json.RawMessage) { fx["ratesUsdPerUnit"] = json.RawMessage(`{}`) })},
-		"incomplete city":      {col: mutateCities(func(cities []map[string]json.RawMessage) { delete(cities[0], "currency") }), fx: fxRaw},
-		"unknown currency":     {col: mutateCities(func(cities []map[string]json.RawMessage) { cities[0]["currency"] = json.RawMessage(`"XXX"`) }), fx: fxRaw},
-		"country without id":   {col: mutateCountries(func(countries []map[string]json.RawMessage) { delete(countries[0], "id") }), fx: fxRaw},
-		"country without rate": {col: mutateCountries(func(countries []map[string]json.RawMessage) { delete(countries[0], "effectiveRate") }), fx: fxRaw},
-		"city unknown country": {col: mutateCities(func(cities []map[string]json.RawMessage) { cities[0]["countryId"] = json.RawMessage(`"xx"`) }), fx: fxRaw},
-	}
-	for name, input := range cases {
+	for name, input := range calculatorDefects(t, col, colRaw, fxRaw) {
 		if _, _, err := calculator.LoadDataset(input.col, input.fx); err == nil {
 			t.Fatalf("%s must be rejected", name)
 		}
 	}
 }
 
+// calculatorDefect is one defective pair of cost-of-living and FX files.
+type calculatorDefect struct {
+	col []byte
+	fx  []byte
+}
+
+// calculatorDefects are copies of the shared cost-of-living and FX files, each pair with one defect LoadDataset must
+// reject.
+func calculatorDefects(t *testing.T, col map[string]json.RawMessage, colRaw, fxRaw []byte) map[string]calculatorDefect {
+	t.Helper()
+	cities := func(mutate func(cities []map[string]json.RawMessage)) []byte {
+		return withColList(t, col, "cities", mutate)
+	}
+	countries := func(mutate func(countries []map[string]json.RawMessage)) []byte {
+		return withColList(t, col, "countries", mutate)
+	}
+	return map[string]calculatorDefect{
+		"bad json":             {col: []byte(`{`), fx: fxRaw},
+		"bad fx":               {col: colRaw, fx: []byte(`{`)},
+		"missing date":         {col: withColFields(t, col, func(out map[string]json.RawMessage) { delete(out, "snapshotDate") }), fx: fxRaw},
+		"empty cities":         {col: withColFields(t, col, func(out map[string]json.RawMessage) { out["cities"] = json.RawMessage(`[]`) }), fx: fxRaw},
+		"empty countries":      {col: withColFields(t, col, func(out map[string]json.RawMessage) { out["countries"] = json.RawMessage(`[]`) }), fx: fxRaw},
+		"missing fx date":      {col: colRaw, fx: withFxFields(t, fxRaw, func(fx map[string]json.RawMessage) { delete(fx, "fxSnapshotDate") })},
+		"empty fx rates":       {col: colRaw, fx: withFxFields(t, fxRaw, func(fx map[string]json.RawMessage) { fx["ratesUsdPerUnit"] = json.RawMessage(`{}`) })},
+		"incomplete city":      {col: cities(func(cities []map[string]json.RawMessage) { delete(cities[0], "currency") }), fx: fxRaw},
+		"unknown currency":     {col: cities(func(cities []map[string]json.RawMessage) { cities[0]["currency"] = json.RawMessage(`"XXX"`) }), fx: fxRaw},
+		"country without id":   {col: countries(func(countries []map[string]json.RawMessage) { delete(countries[0], "id") }), fx: fxRaw},
+		"country without rate": {col: countries(func(countries []map[string]json.RawMessage) { delete(countries[0], "effectiveRate") }), fx: fxRaw},
+		"city unknown country": {col: cities(func(cities []map[string]json.RawMessage) { cities[0]["countryId"] = json.RawMessage(`"xx"`) }), fx: fxRaw},
+	}
+}
+
+// withColFields encodes a copy of the cost-of-living file with its top-level fields changed by mutate.
+func withColFields(t *testing.T, col map[string]json.RawMessage, mutate func(map[string]json.RawMessage)) []byte {
+	t.Helper()
+	out := make(map[string]json.RawMessage, len(col))
+	maps.Copy(out, col)
+	mutate(out)
+	encoded, err := json.Marshal(out)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	return encoded
+}
+
+// withColList encodes a copy of the cost-of-living file with the items of one list changed by mutate.
+func withColList(t *testing.T, col map[string]json.RawMessage, key string, mutate func([]map[string]json.RawMessage)) []byte {
+	t.Helper()
+	return withColFields(t, col, func(out map[string]json.RawMessage) {
+		var items []map[string]json.RawMessage
+		if err := json.Unmarshal(out[key], &items); err != nil {
+			t.Fatalf("Unmarshal: %v", err)
+		}
+		mutate(items)
+		encoded, err := json.Marshal(items)
+		if err != nil {
+			t.Fatalf("Marshal: %v", err)
+		}
+		out[key] = encoded
+	})
+}
+
+// withFxFields encodes the FX file with its fields changed by mutate.
+func withFxFields(t *testing.T, fxRaw []byte, mutate func(map[string]json.RawMessage)) []byte {
+	t.Helper()
+	var fx map[string]json.RawMessage
+	if err := json.Unmarshal(fxRaw, &fx); err != nil {
+		t.Fatalf("Unmarshal: %v", err)
+	}
+	mutate(fx)
+	encoded, err := json.Marshal(fx)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	return encoded
+}
+
 func TestReconcileGeoDirectContract(t *testing.T) {
 	t.Parallel()
 	dataset, _ := loadData(t)
-	city, country, region := calculator.ReconcileGeo("jakarta", "jp", "europe", dataset)
-	if city != "jakarta" || country != "id" || region != "asean" {
-		t.Fatalf("city wins, got %q/%q/%q", city, country, region)
+	cases := []struct {
+		name                              string
+		city, country, area               string
+		wantCity, wantCountry, wantRegion string
+	}{
+		{"city wins", "jakarta", "jp", "europe", "jakarta", "id", "asean"},
+		{"country wins", "", "jp", "europe", "", "jp", "japan"},
+		{"region stands", "", "", "japan", "", "", "japan"},
+		{"unknowns clear", "", "nope", "nope", "", "", ""},
 	}
-	city, country, region = calculator.ReconcileGeo("", "jp", "europe", dataset)
-	if city != "" || country != "jp" || region != "japan" {
-		t.Fatalf("country wins, got %q/%q/%q", city, country, region)
-	}
-	city, country, region = calculator.ReconcileGeo("", "", "japan", dataset)
-	if city != "" || country != "" || region != "japan" {
-		t.Fatalf("region stands, got %q/%q/%q", city, country, region)
-	}
-	city, country, region = calculator.ReconcileGeo("", "nope", "nope", dataset)
-	if city != "" || country != "" || region != "" {
-		t.Fatalf("unknowns clear, got %q/%q/%q", city, country, region)
+	for _, testCase := range cases {
+		city, country, region := calculator.ReconcileGeo(testCase.city, testCase.country, testCase.area, dataset)
+		if city != testCase.wantCity || country != testCase.wantCountry || region != testCase.wantRegion {
+			t.Fatalf("%s, got %q/%q/%q", testCase.name, city, country, region)
+		}
 	}
 }
 
@@ -488,17 +494,31 @@ func TestApplyChangesCoverEveryCascade(t *testing.T) {
 	t.Parallel()
 	dataset, _ := loadData(t)
 	withCity, _ := decodeCalculatorState(t, dataset, "city=tokyo")
+	checkRegionCascades(t, dataset, withCity)
+	checkCountryAndCityCascades(t, dataset, withCity)
+}
+
+// geography is a state's city, country, and region, compared as one value.
+type geography struct{ city, country, region string }
+
+func geographyOf(state calculator.State) geography {
+	return geography{city: state.CityID, country: state.CountryID, region: state.Region}
+}
+
+// checkRegionCascades checks how a region change keeps or clears the city and country below it.
+func checkRegionCascades(t *testing.T, dataset calculator.Dataset, withCity calculator.State) {
+	t.Helper()
 	kept := calculator.ApplyRegionChange(withCity, "japan", dataset)
-	if kept.CityID != "tokyo" || kept.CountryID != "jp" || kept.Region != "japan" {
+	if geographyOf(kept) != (geography{city: "tokyo", country: "jp", region: "japan"}) {
 		t.Fatalf("belonging city survives, got %+v", kept)
 	}
 	moved := calculator.ApplyRegionChange(withCity, "europe", dataset)
-	if moved.CityID != "" || moved.CountryID != "" || moved.Region != "europe" {
+	if geographyOf(moved) != (geography{city: "", country: "", region: "europe"}) {
 		t.Fatalf("foreign city clears, got %+v", moved)
 	}
 	countryOnly, _ := decodeCalculatorState(t, dataset, "country=jp")
 	narrowed := calculator.ApplyRegionChange(countryOnly, "japan", dataset)
-	if narrowed.CityID != "" || narrowed.CountryID != "jp" || narrowed.Region != "japan" {
+	if geographyOf(narrowed) != (geography{city: "", country: "jp", region: "japan"}) {
 		t.Fatalf("belonging country keeps, got %+v", narrowed)
 	}
 	cleared := calculator.ApplyRegionChange(countryOnly, "europe", dataset)
@@ -506,9 +526,14 @@ func TestApplyChangesCoverEveryCascade(t *testing.T) {
 		t.Fatalf("foreign country clears, got %+v", cleared)
 	}
 	emptied := calculator.ApplyRegionChange(withCity, "", dataset)
-	if emptied.Region != "" || emptied.CountryID != "" || emptied.CityID != "" {
+	if geographyOf(emptied) != (geography{}) {
 		t.Fatalf("null region clears, got %+v", emptied)
 	}
+}
+
+// checkCountryAndCityCascades checks how country and city changes clear or keep the geography.
+func checkCountryAndCityCascades(t *testing.T, dataset calculator.Dataset, withCity calculator.State) {
+	t.Helper()
 	nulled := calculator.ApplyCountryChange(withCity, "", dataset)
 	if nulled.CountryID != "" || nulled.CityID != "" {
 		t.Fatalf("null country clears, got %+v", nulled)
@@ -613,7 +638,7 @@ func TestBestCityUnknownRoleAndBadScope(t *testing.T) {
 	if err != nil {
 		t.Fatalf("BestCityForRole: %v", err)
 	}
-	if best.ID == "" || confidence == "" {
+	if anyEmpty(best.ID, confidence) {
 		t.Fatalf("best = %+v/%v/%q", best, savings, confidence)
 	}
 	ladder, err := calculator.RankLadder(dataset, matrix, defaultHousehold(), "public", "center", []calculator.City{{ID: "x", CountryID: "xx"}})
@@ -686,6 +711,14 @@ func TestCalculatorFragmentBaselineAmounts(t *testing.T) {
 func TestCalculatorCodecRemainingBranches(t *testing.T) {
 	t.Parallel()
 	dataset, _ := loadData(t)
+	checkDecodeRecovers(t, dataset)
+	checkEncodeAndReferenceCities(t, dataset)
+	checkUnknownCurrencyFallbacks(t, dataset)
+}
+
+// checkDecodeRecovers checks that unparseable, negative, and whitespace-padded values recover on decode.
+func checkDecodeRecovers(t *testing.T, dataset calculator.Dataset) {
+	t.Helper()
 	bounded, _ := decodeCalculatorState(t, dataset, "preschool=abc&schoolkids=xyz")
 	if bounded.Household.PreschoolKids != 0 || bounded.Household.SchoolKids != 0 {
 		t.Fatalf("unparseable counts recover to %+v", bounded.Household)
@@ -702,6 +735,11 @@ func TestCalculatorCodecRemainingBranches(t *testing.T) {
 	if bom.Gross != 8 || bom.Household.Adults != 2 {
 		t.Fatalf("unicode whitespace skips to %+v/%v", bom.Household, bom.Gross)
 	}
+}
+
+// checkEncodeAndReferenceCities checks tiny and non-default values encode as given and unknown reference cities clear.
+func checkEncodeAndReferenceCities(t *testing.T, dataset calculator.Dataset) {
+	t.Helper()
 	tiny, _ := decodeCalculatorState(t, dataset, "gross=1e-7")
 	if encoded := calculator.EncodeState(tiny); encoded != "gross=1e-7" {
 		t.Fatalf("tiny gross encodes to %q", encoded)
@@ -714,6 +752,11 @@ func TestCalculatorCodecRemainingBranches(t *testing.T) {
 	if got := calculator.EncodeState(staff); got != "refrole=staff_swe" {
 		t.Fatalf("non-default refrole encodes to %q", got)
 	}
+}
+
+// checkUnknownCurrencyFallbacks checks that an unknown currency or role yields an error or zero, never a figure.
+func checkUnknownCurrencyFallbacks(t *testing.T, dataset calculator.Dataset) {
+	t.Helper()
 	if _, _, _, err := calculator.ToDisplayCurrencies(dataset.Fx, 100, "USD", "XXX"); err == nil {
 		t.Fatal("unknown display currency must error")
 	}

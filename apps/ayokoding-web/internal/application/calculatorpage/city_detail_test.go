@@ -36,14 +36,14 @@ func TestCityDetailListsTheExpenseLinesAndTotals(t *testing.T) {
 		t.Fatalf("expense lines = %d, want 7", len(detail.Lines))
 	}
 	for _, line := range detail.Lines {
-		if line.Label == "" || line.Value == "" || line.Raw == "" {
+		if anyEmpty(line.Label, line.Value, line.Raw) {
 			t.Fatalf("line %q is missing its label, value, or raw figure: %+v", line.Key, line)
 		}
 		if _, err := strconv.ParseFloat(line.Raw, 64); err != nil {
 			t.Fatalf("line %q raw figure %q is not a number", line.Key, line.Raw)
 		}
 	}
-	if detail.Essentials == "" || detail.EssentialsRaw == "" || detail.Total == "" {
+	if anyEmpty(detail.Essentials, detail.EssentialsRaw, detail.Total) {
 		t.Fatalf("the subtotal and total must be shown: %+v", detail)
 	}
 	if !strings.Contains(detail.Relocation, "$") || !strings.Contains(detail.Liquidity, "$") {

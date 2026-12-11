@@ -34,6 +34,26 @@ func statusOfPermanence(permanent bool) int {
 	return http.StatusTemporaryRedirect
 }
 
+// ruleDiffersAllowed compares one Go rule with its export rule. Source and destination must match; it reports whether
+// the status differs, which only an allowlisted by-example parent may, from the export's 307 to the table's 308.
+func ruleDiffersAllowed(t *testing.T, index int, got redirectRule, want committedRedirect) bool {
+	t.Helper()
+	if got.source != want.Source {
+		t.Fatalf("rule %d source = %q, export has %q", index, got.source, want.Source)
+	}
+	if got.destination != want.Destination {
+		t.Fatalf("rule %q destination = %q, export has %q", want.Source, got.destination, want.Destination)
+	}
+	gotStatus, wantStatus := statusOfPermanence(got.permanent), statusOfPermanence(want.Permanent)
+	if gotStatus == wantStatus {
+		return false
+	}
+	if !slices.Contains(driftAllowlist(), want.Source) || wantStatus != http.StatusTemporaryRedirect || gotStatus != http.StatusPermanentRedirect {
+		t.Fatalf("rule %q status = %d, export has %d, and it is not an allowlisted by-example parent", want.Source, gotStatus, wantStatus)
+	}
+	return true
+}
+
 func TestRedirectTableMatchesWwwExportRuleByRule(t *testing.T) {
 	t.Parallel()
 	var export []committedRedirect
@@ -46,21 +66,9 @@ func TestRedirectTableMatchesWwwExportRuleByRule(t *testing.T) {
 	}
 	differing := map[string]bool{}
 	for index, want := range export {
-		got := table[index]
-		if got.source != want.Source {
-			t.Fatalf("rule %d source = %q, export has %q", index, got.source, want.Source)
+		if ruleDiffersAllowed(t, index, table[index], want) {
+			differing[want.Source] = true
 		}
-		if got.destination != want.Destination {
-			t.Fatalf("rule %q destination = %q, export has %q", want.Source, got.destination, want.Destination)
-		}
-		gotStatus, wantStatus := statusOfPermanence(got.permanent), statusOfPermanence(want.Permanent)
-		if gotStatus == wantStatus {
-			continue
-		}
-		if !slices.Contains(driftAllowlist(), want.Source) || wantStatus != http.StatusTemporaryRedirect || gotStatus != http.StatusPermanentRedirect {
-			t.Fatalf("rule %q status = %d, export has %d, and it is not an allowlisted by-example parent", want.Source, gotStatus, wantStatus)
-		}
-		differing[want.Source] = true
 	}
 	for _, source := range driftAllowlist() {
 		if !differing[source] {

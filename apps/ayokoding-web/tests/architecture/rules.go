@@ -27,23 +27,32 @@ const (
 
 // LayerOf maps a package directory, relative to the module root, to its layer.
 func LayerOf(rel string) Layer {
-	switch {
-	case rel == "cmd" || strings.HasPrefix(rel, "cmd/"):
-		return LayerMain
-	case rel == "tests" || strings.HasPrefix(rel, "tests/"):
-		return LayerTestSupport
-	case under(rel, "internal/domain"):
-		return LayerDomain
-	case under(rel, "internal/application"):
-		return LayerApplication
-	case under(rel, "internal/adapters/in"):
-		return LayerInbound
-	case under(rel, "internal/adapters/out"):
-		return LayerOutbound
-	case rel == "internal/wiring" || strings.HasPrefix(rel, "internal/wiring/"):
-		return LayerWiring
-	default:
-		return LayerNone
+	for _, entry := range layerRoots() {
+		if under(rel, entry.root) || (entry.includesRoot && rel == entry.root) {
+			return entry.layer
+		}
+	}
+	return LayerNone
+}
+
+// layerRoot is the directory a layer's packages live under. includesRoot says whether a package at the root
+// directory itself belongs to the layer, as cmd, tests, and internal/wiring do.
+type layerRoot struct {
+	root         string
+	layer        Layer
+	includesRoot bool
+}
+
+// layerRoots lists each layer's root, checked in order.
+func layerRoots() []layerRoot {
+	return []layerRoot{
+		{root: "cmd", layer: LayerMain, includesRoot: true},
+		{root: "tests", layer: LayerTestSupport, includesRoot: true},
+		{root: "internal/domain", layer: LayerDomain},
+		{root: "internal/application", layer: LayerApplication},
+		{root: "internal/adapters/in", layer: LayerInbound},
+		{root: "internal/adapters/out", layer: LayerOutbound},
+		{root: "internal/wiring", layer: LayerWiring, includesRoot: true},
 	}
 }
 

@@ -7,6 +7,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // seedFixtureTree is the course-manifest tree the composer scans, held in
@@ -39,31 +40,11 @@ func TestComposeCoursesScansIndexMetadata(t *testing.T) {
 	for index := range courses {
 		switch courses[index].ID {
 		case "go-basics":
-			course := courses[index]
-			if course.Title != "Go Basics" || course.Description != "Learn Go" ||
-				course.Category != "fundamentals" || course.Format != "by-example" ||
-				course.Effort != "19 hours" || course.Outline {
-				t.Fatalf("go-basics = %+v, want catalog metadata", course)
-			}
-			if len(course.Prerequisites) != 1 || course.Prerequisites[0] != "just-enough-go" {
-				t.Fatalf("go-basics prerequisites = %+v", course.Prerequisites)
-			}
+			checkScannedGoBasics(t, courses[index])
 		case "outline-only":
-			course := courses[index]
-			if !course.Outline || course.Effort != "" || course.Format != "primer" {
-				t.Fatalf("outline-only = %+v, want outline status without effort", course)
-			}
-			if len(course.Prerequisites) != 0 {
-				t.Fatalf("outline-only prerequisites = %+v, want none", course.Prerequisites)
-			}
+			checkScannedOutlineOnly(t, courses[index])
 		case "minimal":
-			course := courses[index]
-			if course.Title != "Minimal" || course.Effort != "6 hours" || course.Outline {
-				t.Fatalf("minimal = %+v, want coerced metadata", course)
-			}
-			if len(course.Prerequisites) != 0 {
-				t.Fatalf("minimal prerequisites = %+v, want none", course.Prerequisites)
-			}
+			checkScannedMinimal(t, courses[index])
 		case "vague":
 			if courses[index].Effort != "" {
 				t.Fatalf("vague = %+v, want empty effort for unparseable hours", courses[index])
@@ -71,6 +52,41 @@ func TestComposeCoursesScansIndexMetadata(t *testing.T) {
 		default:
 			t.Fatalf("unexpected course %+v", courses[index])
 		}
+	}
+}
+
+// checkScannedGoBasics fails unless go-basics carries its catalog metadata and its one prerequisite.
+func checkScannedGoBasics(t *testing.T, course coursepaths.Course) {
+	t.Helper()
+	if course.Title != "Go Basics" || course.Description != "Learn Go" ||
+		course.Category != "fundamentals" || course.Format != "by-example" ||
+		course.Effort != "19 hours" || course.Outline {
+		t.Fatalf("go-basics = %+v, want catalog metadata", course)
+	}
+	if len(course.Prerequisites) != 1 || course.Prerequisites[0] != "just-enough-go" {
+		t.Fatalf("go-basics prerequisites = %+v", course.Prerequisites)
+	}
+}
+
+// checkScannedOutlineOnly fails unless outline-only is an outline primer with no effort and no prerequisites.
+func checkScannedOutlineOnly(t *testing.T, course coursepaths.Course) {
+	t.Helper()
+	if !course.Outline || course.Effort != "" || course.Format != "primer" {
+		t.Fatalf("outline-only = %+v, want outline status without effort", course)
+	}
+	if len(course.Prerequisites) != 0 {
+		t.Fatalf("outline-only prerequisites = %+v, want none", course.Prerequisites)
+	}
+}
+
+// checkScannedMinimal fails unless minimal carries its coerced metadata and no prerequisites.
+func checkScannedMinimal(t *testing.T, course coursepaths.Course) {
+	t.Helper()
+	if course.Title != "Minimal" || course.Effort != "6 hours" || course.Outline {
+		t.Fatalf("minimal = %+v, want coerced metadata", course)
+	}
+	if len(course.Prerequisites) != 0 {
+		t.Fatalf("minimal prerequisites = %+v, want none", course.Prerequisites)
 	}
 }
 

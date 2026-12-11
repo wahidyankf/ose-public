@@ -130,45 +130,23 @@ func TestDatasetValidationRejectsEachDefect(t *testing.T) {
 	if err := json.Unmarshal(raw, &file); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
+	for name, input := range benchmarkDefects(t, file) {
+		if _, err := benchmark.LoadDataset(input); err == nil {
+			t.Fatalf("%s must be rejected", name)
+		}
+	}
+}
+
+// benchmarkDefects are copies of the shared benchmark file, each with one defect LoadDataset must reject.
+func benchmarkDefects(t *testing.T, file map[string]json.RawMessage) map[string][]byte {
+	t.Helper()
 	mutateDataset := func(mutate func(dataset map[string]json.RawMessage)) []byte {
-		var dataset map[string]json.RawMessage
-		if err := json.Unmarshal(file["dataset"], &dataset); err != nil {
-			t.Fatalf("Unmarshal: %v", err)
-		}
-		mutate(dataset)
-		inner, err := json.Marshal(dataset)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		out := make(map[string]json.RawMessage, len(file))
-		maps.Copy(out, file)
-		out["dataset"] = inner
-		encoded, err := json.Marshal(out)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		return encoded
+		return withMutatedSection(t, file, "dataset", mutate)
 	}
 	mutateBenchmarks := func(mutate func(config map[string]json.RawMessage)) []byte {
-		var config map[string]json.RawMessage
-		if err := json.Unmarshal(file["benchmarks"], &config); err != nil {
-			t.Fatalf("Unmarshal: %v", err)
-		}
-		mutate(config)
-		inner, err := json.Marshal(config)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		out := make(map[string]json.RawMessage, len(file))
-		maps.Copy(out, file)
-		out["benchmarks"] = inner
-		encoded, err := json.Marshal(out)
-		if err != nil {
-			t.Fatalf("Marshal: %v", err)
-		}
-		return encoded
+		return withMutatedSection(t, file, "benchmarks", mutate)
 	}
-	cases := map[string][]byte{
+	return map[string][]byte{
 		"missing date": mutateDataset(func(dataset map[string]json.RawMessage) {
 			delete(dataset, "lastUpdated")
 		}),
@@ -176,16 +154,7 @@ func TestDatasetValidationRejectsEachDefect(t *testing.T) {
 			dataset["models"] = json.RawMessage(`[]`)
 		}),
 		"model without id": mutateDataset(func(dataset map[string]json.RawMessage) {
-			var models []map[string]json.RawMessage
-			if err := json.Unmarshal(dataset["models"], &models); err != nil {
-				t.Fatalf("Unmarshal: %v", err)
-			}
-			delete(models[0], "id")
-			encoded, err := json.Marshal(models)
-			if err != nil {
-				t.Fatalf("Marshal: %v", err)
-			}
-			dataset["models"] = encoded
+			dataset["models"] = withoutFirstModelID(t, dataset["models"])
 		}),
 		"empty specs": mutateBenchmarks(func(config map[string]json.RawMessage) {
 			config["specs"] = json.RawMessage(`[]`)
@@ -203,72 +172,54 @@ func TestDatasetValidationRejectsEachDefect(t *testing.T) {
 			delete(config, "harnessDisplayNames")
 		}),
 	}
-	for name, input := range cases {
-		if _, err := benchmark.LoadDataset(input); err == nil {
-			t.Fatalf("%s must be rejected", name)
-		}
+}
+
+// withMutatedSection encodes a copy of the file with one top-level section changed by mutate.
+func withMutatedSection(t *testing.T, file map[string]json.RawMessage, section string, mutate func(map[string]json.RawMessage)) []byte {
+	t.Helper()
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(file[section], &fields); err != nil {
+		t.Fatalf("Unmarshal: %v", err)
 	}
+	mutate(fields)
+	inner, err := json.Marshal(fields)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	out := make(map[string]json.RawMessage, len(file))
+	maps.Copy(out, file)
+	out[section] = inner
+	encoded, err := json.Marshal(out)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	return encoded
+}
+
+// withoutFirstModelID encodes the model list with the first model's id removed.
+func withoutFirstModelID(t *testing.T, raw json.RawMessage) json.RawMessage {
+	t.Helper()
+	var models []map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &models); err != nil {
+		t.Fatalf("Unmarshal: %v", err)
+	}
+	delete(models[0], "id")
+	encoded, err := json.Marshal(models)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	return encoded
 }
 
 func syntheticDataset(t *testing.T, anchors map[string]string, nearestCount int) *benchmark.Dataset {
 	t.Helper()
-	figure := func(id string, value float64) map[string]any {
-		return map[string]any{
-			"benchmark": id, "version": "1.1", "value": value,
-			"operator": "artificial-analysis", "config": "test", "source": "https://example.test",
-		}
-	}
-	model := func(id, vendor string, index float64, harnesses []string, price *map[string]any) map[string]any {
-		figures := []map[string]any{figure("deep-swe", index), figure("terminal-bench", index)}
-		out := map[string]any{
-			"id": id, "name": "Model " + id, "vendor": vendor, "line": "L",
-			"access": "general", "harnesses": harnesses, "figures": figures,
-		}
-		if price != nil {
-			out["price"] = *price
-		}
-		return out
-	}
-	priced := func(input float64) *map[string]any {
-		price := map[string]any{"input": input, "output": input, "source": "https://example.test", "listedBy": "vendor"}
-		return &price
-	}
 	file := map[string]any{
 		"dataset": map[string]any{
 			"lastUpdated": "2026-10-14",
-			"models": []map[string]any{
-				model("anchor-ultra", "Anthropic", 60, []string{}, priced(4)),
-				model("anchor-planning", "Anthropic", 50, []string{}, priced(4)),
-				model("anchor-execution", "Anthropic", 40, []string{}, priced(4)),
-				model("target", "Anthropic", 70, []string{}, priced(4)),
-				model("mid1", "Other", 45, []string{"h1"}, priced(2)),
-				model("mid2", "Other", 45, []string{"h1"}, priced(10)),
-				model("mid3", "Other", 45, []string{"h1"}, nil),
-				model("mid0", "Other", 45, []string{"h1"}, priced(2)),
-			},
+			"models":      syntheticModels(),
 		},
-		"benchmarks": map[string]any{
-			"specs": []map[string]any{
-				{"id": "deep-swe", "name": "Deep", "version": "1.1", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
-				{"id": "terminal-bench", "name": "Terminal", "version": "1.1", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
-				{"id": "swe-atlas-qna", "name": "Atlas", "version": "QnA", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
-			},
-			"minScoredBenchmarks": 2,
-			"benchmarkTierAnchors": map[string]map[string]string{
-				"deep-swe":       anchors,
-				"terminal-bench": anchors,
-				"swe-atlas-qna":  anchors,
-			},
-			"anchoredTiers":       []string{"ultra", "planning", "execution"},
-			"tiers":               []string{"ultra", "planning", "execution", "fast", "insufficient"},
-			"frontierVendors":     []string{"Anthropic"},
-			"harnessInHouseLines": []map[string]any{},
-			"substituteHarnesses": []string{"h1"}, "defaultSubstituteHarness": "h1",
-			"rosterCatalogHarnesses": []string{"h1"}, "nearestOptionCount": nearestCount,
-			"blendInputShare": 3, "blendOutputShare": 1,
-			"harnessDisplayNames": map[string]string{"h1": "H1"},
-		},
-		"operators": []map[string]any{}, "priceSources": []map[string]any{},
+		"benchmarks": syntheticBenchmarkConfig(anchors, nearestCount),
+		"operators":  []map[string]any{}, "priceSources": []map[string]any{},
 	}
 	raw, err := json.Marshal(file)
 	if err != nil {
@@ -279,6 +230,73 @@ func syntheticDataset(t *testing.T, anchors map[string]string, nearestCount int)
 		t.Fatalf("LoadDataset: %v", err)
 	}
 	return dataset
+}
+
+// syntheticModels are the synthetic roster: three anchors, the target, and four candidates on harness h1, one of them
+// without a price.
+func syntheticModels() []map[string]any {
+	return []map[string]any{
+		syntheticModel("anchor-ultra", "Anthropic", 60, []string{}, syntheticPrice(4)),
+		syntheticModel("anchor-planning", "Anthropic", 50, []string{}, syntheticPrice(4)),
+		syntheticModel("anchor-execution", "Anthropic", 40, []string{}, syntheticPrice(4)),
+		syntheticModel("target", "Anthropic", 70, []string{}, syntheticPrice(4)),
+		syntheticModel("mid1", "Other", 45, []string{"h1"}, syntheticPrice(2)),
+		syntheticModel("mid2", "Other", 45, []string{"h1"}, syntheticPrice(10)),
+		syntheticModel("mid3", "Other", 45, []string{"h1"}, nil),
+		syntheticModel("mid0", "Other", 45, []string{"h1"}, syntheticPrice(2)),
+	}
+}
+
+// syntheticBenchmarkConfig is the synthetic benchmark configuration: three benchmarks sharing the given tier anchors.
+func syntheticBenchmarkConfig(anchors map[string]string, nearestCount int) map[string]any {
+	return map[string]any{
+		"specs": []map[string]any{
+			{"id": "deep-swe", "name": "Deep", "version": "1.1", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
+			{"id": "terminal-bench", "name": "Terminal", "version": "1.1", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
+			{"id": "swe-atlas-qna", "name": "Atlas", "version": "QnA", "weight": 1, "operatorOrder": []string{"artificial-analysis"}, "url": "https://example.test"},
+		},
+		"minScoredBenchmarks": 2,
+		"benchmarkTierAnchors": map[string]map[string]string{
+			"deep-swe":       anchors,
+			"terminal-bench": anchors,
+			"swe-atlas-qna":  anchors,
+		},
+		"anchoredTiers":       []string{"ultra", "planning", "execution"},
+		"tiers":               []string{"ultra", "planning", "execution", "fast", "insufficient"},
+		"frontierVendors":     []string{"Anthropic"},
+		"harnessInHouseLines": []map[string]any{},
+		"substituteHarnesses": []string{"h1"}, "defaultSubstituteHarness": "h1",
+		"rosterCatalogHarnesses": []string{"h1"}, "nearestOptionCount": nearestCount,
+		"blendInputShare": 3, "blendOutputShare": 1,
+		"harnessDisplayNames": map[string]string{"h1": "H1"},
+	}
+}
+
+// syntheticFigure is one scored figure on a benchmark.
+func syntheticFigure(id string, value float64) map[string]any {
+	return map[string]any{
+		"benchmark": id, "version": "1.1", "value": value,
+		"operator": "artificial-analysis", "config": "test", "source": "https://example.test",
+	}
+}
+
+// syntheticModel is one model scored at index on two benchmarks, with a price unless price is nil.
+func syntheticModel(id, vendor string, index float64, harnesses []string, price *map[string]any) map[string]any {
+	figures := []map[string]any{syntheticFigure("deep-swe", index), syntheticFigure("terminal-bench", index)}
+	out := map[string]any{
+		"id": id, "name": "Model " + id, "vendor": vendor, "line": "L",
+		"access": "general", "harnesses": harnesses, "figures": figures,
+	}
+	if price != nil {
+		out["price"] = *price
+	}
+	return out
+}
+
+// syntheticPrice is a vendor-listed price with the same input and output rate.
+func syntheticPrice(input float64) *map[string]any {
+	price := map[string]any{"input": input, "output": input, "source": "https://example.test", "listedBy": "vendor"}
+	return &price
 }
 
 func TestSubstitutesNearestOrdersByConsensusThenID(t *testing.T) {
@@ -390,28 +408,40 @@ func TestSubstitutesSweepStaysConsistent(t *testing.T) {
 	for _, target := range frontier[:10] {
 		for _, harness := range dataset.Config.SubstituteHarnesses {
 			result := benchmark.SubstitutesFor(&target, dataset, harness)
-			targetTier := dataset.ConsensusOf(&target).Tier
-			switch result.Kind {
-			case "matches":
-				if len(result.Models) == 0 {
-					t.Fatal("matches must list models")
-				}
-				for _, entry := range result.Models {
-					if benchmark.ConsensusRank(entry.Tier) < benchmark.ConsensusRank(targetTier) {
-						t.Fatalf("match %+v below target tier %q", entry, targetTier)
-					}
-				}
-			case "nearest":
-				if len(result.Models) == 0 || len(result.Models) > dataset.Config.NearestOptionCount {
-					t.Fatalf("nearest holds %d models", len(result.Models))
-				}
-			case "insufficient":
-				if len(result.Models) != 0 {
-					t.Fatal("insufficient must list no models")
-				}
-			default:
-				t.Fatalf("unknown kind %q", result.Kind)
-			}
+			checkSubstituteResult(t, result, dataset.ConsensusOf(&target).Tier, dataset.Config.NearestOptionCount)
 		}
+	}
+}
+
+// requireMatchesAtOrAbove fails unless matches list at least one model and none below the target tier.
+func requireMatchesAtOrAbove(t *testing.T, models []benchmark.ScoredModel, targetTier string) {
+	t.Helper()
+	if len(models) == 0 {
+		t.Fatal("matches must list models")
+	}
+	for _, entry := range models {
+		if benchmark.ConsensusRank(entry.Tier) < benchmark.ConsensusRank(targetTier) {
+			t.Fatalf("match %+v below target tier %q", entry, targetTier)
+		}
+	}
+}
+
+// checkSubstituteResult checks one substitute answer against its kind: matches list models at or above the target
+// tier, nearest lists between one and the nearest-option count, and insufficient lists none.
+func checkSubstituteResult(t *testing.T, result benchmark.SubstituteResult, targetTier string, nearestCount int) {
+	t.Helper()
+	switch result.Kind {
+	case "matches":
+		requireMatchesAtOrAbove(t, result.Models, targetTier)
+	case "nearest":
+		if len(result.Models) == 0 || len(result.Models) > nearestCount {
+			t.Fatalf("nearest holds %d models", len(result.Models))
+		}
+	case "insufficient":
+		if len(result.Models) != 0 {
+			t.Fatal("insufficient must list no models")
+		}
+	default:
+		t.Fatalf("unknown kind %q", result.Kind)
 	}
 }

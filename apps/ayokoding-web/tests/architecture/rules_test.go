@@ -73,11 +73,27 @@ func TestViolationsReportSyntheticBreaches(t *testing.T) {
 
 func TestViolationsAllowTheDependencyRule(t *testing.T) {
 	t.Parallel()
-	cases := []struct {
-		name    string
-		rel     string
-		imports []string
-	}{
+	cases := allowedImportCases()
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			if got := architecture.Violations(tc.rel, tc.imports); len(got) != 0 {
+				t.Errorf("Violations(%q, %v) = %q, want none", tc.rel, tc.imports, got)
+			}
+		})
+	}
+}
+
+// importCase is a package directory and the imports it declares.
+type importCase struct {
+	name    string
+	rel     string
+	imports []string
+}
+
+// allowedImportCases are imports the dependency rule allows, one per layer edge.
+func allowedImportCases() []importCase {
+	return []importCase{
 		{
 			"domain uses pure std and another domain package", "internal/domain/search",
 			[]string{"strings", "sort", "time", "net/url", "encoding/json", module + "/internal/domain/content"},
@@ -126,13 +142,5 @@ func TestViolationsAllowTheDependencyRule(t *testing.T) {
 				module + "/internal/adapters/out/contentfs",
 			},
 		},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			t.Parallel()
-			if got := architecture.Violations(tc.rel, tc.imports); len(got) != 0 {
-				t.Errorf("Violations(%q, %v) = %q, want none", tc.rel, tc.imports, got)
-			}
-		})
 	}
 }

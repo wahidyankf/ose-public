@@ -145,22 +145,28 @@ func (w *World) StepAyokodingWebPortSetInvalidPortValue() error {
 	return nil
 }
 
+// unitStartupFailsNamingPort launches in process, unless a launch already failed, and checks the start error names
+// AYOKODING_WEB_PORT.
+func (w *World) unitStartupFailsNamingPort() error {
+	if w.startErr == nil {
+		if err := w.launch(); err != nil {
+			return err
+		}
+	}
+	if w.startErr == nil {
+		return fail("invalid port was accepted")
+	}
+	if !strings.Contains(w.startErr.Error(), "AYOKODING_WEB_PORT") {
+		return fail("diagnostic %q misses AYOKODING_WEB_PORT", w.startErr)
+	}
+	return nil
+}
+
 // StepStartupFailsDiagnosticNamingAyokodingWebPort runs the step "startup fails with a diagnostic naming
 // AYOKODING_WEB_PORT".
 func (w *World) StepStartupFailsDiagnosticNamingAyokodingWebPort() error {
 	if w.adapter == "unit" {
-		if w.startErr == nil {
-			if err := w.launch(); err != nil {
-				return err
-			}
-		}
-		if w.startErr == nil {
-			return fail("invalid port was accepted")
-		}
-		if !strings.Contains(w.startErr.Error(), "AYOKODING_WEB_PORT") {
-			return fail("diagnostic %q misses AYOKODING_WEB_PORT", w.startErr)
-		}
-		return nil
+		return w.unitStartupFailsNamingPort()
 	}
 	code, stderr, err := w.launchExpectExit()
 	if err != nil {
@@ -210,32 +216,38 @@ func (w *World) StepDeveloperStartsRewriteBrowsesCoursePages() error {
 	return nil
 }
 
+// unitLeavesSourcesUntouched checks the unit adapter sent only reads, kept the file-backed root unset, and served the
+// canned fixture rather than the developer checkout.
+func (w *World) unitLeavesSourcesUntouched() error {
+	for _, request := range w.requests {
+		if request.method != http.MethodGet {
+			return fail("unit request %s %s would mutate sources", request.method, request.target)
+		}
+	}
+	// Unit must never touch the developer corpus: the file-backed root
+	// stays unset so the canned fixture serves.
+	if value, ok := w.env["AYOKODING_WEB_CONTENT_DIR"]; ok && strings.TrimSpace(value) != "" {
+		return fail("AYOKODING_WEB_CONTENT_DIR=%q is set in unit context; unit must use the fixture", value)
+	}
+	// Fixture-only slug resolves; a real-corpus-only slug 404s, proving
+	// the unit handler serves the fixture, not the developer checkout.
+	if err := w.get("/en/learn/courses/go-basics/learning/hello-world"); err != nil {
+		return err
+	}
+	if err := w.mustStatus(http.StatusOK); err != nil {
+		return err
+	}
+	if err := w.get("/en/learn/courses/just-enough-python"); err != nil {
+		return err
+	}
+	return w.mustStatus(http.StatusNotFound)
+}
+
 // StepMarkdownManifestByteHashesRemainUnchanged runs the step "the Markdown and manifest byte hashes remain
 // unchanged".
 func (w *World) StepMarkdownManifestByteHashesRemainUnchanged() error {
 	if w.adapter == "unit" {
-		for _, request := range w.requests {
-			if request.method != http.MethodGet {
-				return fail("unit request %s %s would mutate sources", request.method, request.target)
-			}
-		}
-		// Unit must never touch the developer corpus: the file-backed root
-		// stays unset so the canned fixture serves.
-		if value, ok := w.env["AYOKODING_WEB_CONTENT_DIR"]; ok && strings.TrimSpace(value) != "" {
-			return fail("AYOKODING_WEB_CONTENT_DIR=%q is set in unit context; unit must use the fixture", value)
-		}
-		// Fixture-only slug resolves; a real-corpus-only slug 404s, proving
-		// the unit handler serves the fixture, not the developer checkout.
-		if err := w.get("/en/learn/courses/go-basics/learning/hello-world"); err != nil {
-			return err
-		}
-		if err := w.mustStatus(http.StatusOK); err != nil {
-			return err
-		}
-		if err := w.get("/en/learn/courses/just-enough-python"); err != nil {
-			return err
-		}
-		return w.mustStatus(http.StatusNotFound)
+		return w.unitLeavesSourcesUntouched()
 	}
 	if changed := realSharedDrift(w.hashes); changed != "" {
 		return fail("shared source changed: %s", changed)

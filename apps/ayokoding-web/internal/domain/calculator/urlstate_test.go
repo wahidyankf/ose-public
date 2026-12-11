@@ -121,18 +121,32 @@ func TestCalculatorGeographyChangeRemovesIncompatibleCity(t *testing.T) {
 	if state.CityID != "" || state.CountryID != "jp" || state.Region != "japan" {
 		t.Fatalf("unknown city clears with country backfill, got %+v", state)
 	}
+	jakarta, _ := decodeCalculatorState(t, dataset, "city=jakarta")
+	_ = jakarta
+	moved := checkRegionAndCityChanges(t, dataset)
+	checkCountryChanges(t, dataset, moved)
+}
+
+// checkRegionAndCityChanges checks a region change clears narrower fields and a city change backfills broader ones.
+// It returns the state moved to tokyo.
+func checkRegionAndCityChanges(t *testing.T, dataset calculator.Dataset) calculator.State {
+	t.Helper()
 	// Region-only scope keeps the region and clears narrower fields.
 	changed := calculator.ApplyRegionChange(calculator.DefaultState(), "japan", dataset)
 	if changed.Region != "japan" || changed.CountryID != "" || changed.CityID != "" {
 		t.Fatalf("region change = %+v", changed)
 	}
 	// City change backfills broader geography.
-	jakarta, _ := decodeCalculatorState(t, dataset, "city=jakarta")
-	_ = jakarta
 	moved := calculator.ApplyCityChange(calculator.DefaultState(), "tokyo", dataset)
 	if moved.CityID != "tokyo" || moved.CountryID != "jp" || moved.Region != "japan" {
 		t.Fatalf("city change backfill = %+v", moved)
 	}
+	return moved
+}
+
+// checkCountryChanges checks a country change keeps a city that still belongs and clears a foreign one.
+func checkCountryChanges(t *testing.T, dataset calculator.Dataset, moved calculator.State) {
+	t.Helper()
 	// Country change keeps a city that still belongs, else clears it.
 	kept := calculator.ApplyCountryChange(moved, "jp", dataset)
 	if kept.CityID != "tokyo" {

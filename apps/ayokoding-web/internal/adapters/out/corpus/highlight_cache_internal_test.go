@@ -106,6 +106,34 @@ func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
 	}
 }
 
+// publishedLessons looks up the first count lessons of lessonTree, failing when one is not published.
+func publishedLessons(t *testing.T, store *content.FakeStore, count int) []content.Page {
+	t.Helper()
+	pages := make([]content.Page, count)
+	for number := range pages {
+		page, ok := lookupPage(store, lessonPath(number))
+		if !ok {
+			t.Fatalf("lesson %d is not published", number)
+		}
+		pages[number] = page
+	}
+	return pages
+}
+
+// readRefreshingFirst renders every page in order, reading lesson 0 again once the cache is full so lesson 1 becomes
+// the least recently used entry. It returns lesson 0's first rendering.
+func readRefreshingFirst(store *content.FakeStore, pages []content.Page) string {
+	first := store.DisplayHTML(pages[0])
+	for number := 1; number < highlightLimit; number++ {
+		store.DisplayHTML(pages[number])
+	}
+	store.DisplayHTML(pages[0])
+	for number := highlightLimit; number < len(pages); number++ {
+		store.DisplayHTML(pages[number])
+	}
+	return first
+}
+
 // TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed proves the cache never holds more than highlightLimit bodies,
 // that a read refreshes an entry, and that an evicted page renders again to the same body.
 func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
@@ -115,23 +143,8 @@ func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
-	pages := make([]content.Page, count)
-	for number := range pages {
-		page, ok := lookupPage(store, lessonPath(number))
-		if !ok {
-			t.Fatalf("lesson %d is not published", number)
-		}
-		pages[number] = page
-	}
-	first := store.DisplayHTML(pages[0])
-	for number := 1; number < highlightLimit; number++ {
-		store.DisplayHTML(pages[number])
-	}
-	// Refresh lesson 0 so lesson 1 becomes the least recently used entry.
-	store.DisplayHTML(pages[0])
-	for number := highlightLimit; number < count; number++ {
-		store.DisplayHTML(pages[number])
-	}
+	pages := publishedLessons(t, store, count)
+	first := readRefreshingFirst(store, pages)
 	if got := highlighter.cache.order.Len(); got != highlightLimit {
 		t.Fatalf("the cache holds %d bodies, want the limit %d", got, highlightLimit)
 	}

@@ -100,13 +100,7 @@ func TestScoreBasisFragmentRanksTiersStatesFloorsAndListsUnranked(t *testing.T) 
 	if len(fragment.BasisOptions) != 1+len(dataset.Config.Specs) || fragment.BasisOptions[0].Label != "Consensus tiers" {
 		t.Fatalf("score basis options = %+v, want consensus tiers then the %d benchmarks", fragment.BasisOptions, len(dataset.Config.Specs))
 	}
-	ultra := tierSectionNamed(t, fragment, "ultra")
-	if !strings.Contains(ultra.Floor, "Floor: raw b1 score 60.0%, set by anchor-ultra.") {
-		t.Fatalf("ultra floor = %q, want the raw b1 floor and its anchor", ultra.Floor)
-	}
-	if len(ultra.Rows) < 1 || ultra.Rows[0].ID != "high" || ultra.Rows[0].BarWidth != "80%" || ultra.Rows[0].ScoreText != "80.0%" {
-		t.Fatalf("ultra rows = %+v, want high first with its raw 80 bar and text", ultra.Rows)
-	}
+	checkUltraOnB1(t, tierSectionNamed(t, fragment, "ultra"))
 	if fast := tierSectionNamed(t, fragment, "fast"); !strings.Contains(fast.Floor, "Scored models below the b1 Execution floor.") {
 		t.Fatalf("fast floor = %q, want the below-execution-floor line", fast.Floor)
 	}
@@ -116,10 +110,28 @@ func TestScoreBasisFragmentRanksTiersStatesFloorsAndListsUnranked(t *testing.T) 
 	if len(fragment.NoConsensus.Items) != 0 || len(fragment.Insufficient.Items) != 0 {
 		t.Fatalf("consensus disclosures show in a score basis view: %+v %+v", fragment.NoConsensus, fragment.Insufficient)
 	}
-	for _, row := range fragment.Table {
-		if row.ID == "blank" && row.TierLabel != "Unranked" {
+	requireUnrankedInTable(t, fragment.Table, "blank")
+}
+
+// requireUnrankedInTable fails unless the table labels the model's row Unranked.
+func requireUnrankedInTable(t *testing.T, table []benchmarkpage.ModelRowView, modelID string) {
+	t.Helper()
+	for _, row := range table {
+		if row.ID == modelID && row.TierLabel != "Unranked" {
 			t.Fatalf("table tier for the unranked model = %q, want Unranked", row.TierLabel)
 		}
+	}
+}
+
+// checkUltraOnB1 fails unless the ultra section states the raw b1 floor with its anchor and lists the high model
+// first, with its raw 80 bar and text.
+func checkUltraOnB1(t *testing.T, ultra benchmarkpage.TierSection) {
+	t.Helper()
+	if !strings.Contains(ultra.Floor, "Floor: raw b1 score 60.0%, set by anchor-ultra.") {
+		t.Fatalf("ultra floor = %q, want the raw b1 floor and its anchor", ultra.Floor)
+	}
+	if len(ultra.Rows) < 1 || ultra.Rows[0].ID != "high" || ultra.Rows[0].BarWidth != "80%" || ultra.Rows[0].ScoreText != "80.0%" {
+		t.Fatalf("ultra rows = %+v, want high first with its raw 80 bar and text", ultra.Rows)
 	}
 }
 

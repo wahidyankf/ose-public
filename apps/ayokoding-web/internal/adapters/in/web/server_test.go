@@ -72,9 +72,7 @@ func TestLessonRendersTitleAndBody(t *testing.T) {
 	if !strings.Contains(body, "Hello World") || !strings.Contains(body, "Hello.") {
 		t.Fatalf("lesson body misses title or article, got %q", body)
 	}
-	if strings.Contains(body, "next/dist") || strings.Contains(body, "_next/") {
-		t.Fatalf("lesson must not depend on a Next.js build artifact")
-	}
+	mustNotContain(t, body, "lesson must not depend on a Next.js build artifact", "next/dist", "_next/")
 }
 
 func TestDraftRouteIsNotFound(t *testing.T) {
@@ -107,22 +105,14 @@ func TestInventoryRedirectPreservesQuery(t *testing.T) {
 	}
 }
 
-func TestDiscoveryDocuments(t *testing.T) {
-	t.Parallel()
-	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	sitemap := request(t, handler, "/sitemap.xml")
-	if sitemap.Code != http.StatusOK || !strings.Contains(sitemap.Header().Get("Content-Type"), "application/xml") {
-		t.Fatalf("sitemap = %d %q, want 200 application/xml", sitemap.Code, sitemap.Header().Get("Content-Type"))
-	}
-	if strings.Contains(sitemap.Body.String(), "draft-note") {
-		t.Fatal("sitemap must exclude drafts")
-	}
+// requireUniqueLocs fails when a sitemap lists a location twice or leaves a loc element open.
+func requireUniqueLocs(t *testing.T, rest string) {
+	t.Helper()
 	seen := map[string]int{}
-	rest := sitemap.Body.String()
 	for {
 		start := strings.Index(rest, "<loc>")
 		if start < 0 {
-			break
+			return
 		}
 		rest = rest[start+len("<loc>"):]
 		end := strings.Index(rest, "</loc>")
@@ -136,6 +126,19 @@ func TestDiscoveryDocuments(t *testing.T) {
 			t.Fatalf("sitemap lists %s twice", loc)
 		}
 	}
+}
+
+func TestDiscoveryDocuments(t *testing.T) {
+	t.Parallel()
+	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
+	sitemap := request(t, handler, "/sitemap.xml")
+	if sitemap.Code != http.StatusOK || !strings.Contains(sitemap.Header().Get("Content-Type"), "application/xml") {
+		t.Fatalf("sitemap = %d %q, want 200 application/xml", sitemap.Code, sitemap.Header().Get("Content-Type"))
+	}
+	if strings.Contains(sitemap.Body.String(), "draft-note") {
+		t.Fatal("sitemap must exclude drafts")
+	}
+	requireUniqueLocs(t, sitemap.Body.String())
 	feed := request(t, handler, "/feed.xml")
 	if feed.Code != http.StatusOK || feed.Header().Get("Content-Type") != "application/rss+xml; charset=utf-8" {
 		t.Fatalf("feed = %d %q, want 200 application/rss+xml", feed.Code, feed.Header().Get("Content-Type"))
@@ -201,12 +204,8 @@ func TestOutlineCourseHonesty(t *testing.T) {
 		t.Fatalf("outline status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	if !strings.Contains(body, `class="ayk-sr-only"`) || !strings.Contains(body, "data-outline-status") {
-		t.Fatal("outline course must carry its outline sentence for assistive technology")
-	}
-	if !strings.Contains(body, `class="course-badge">Outline`) {
-		t.Fatal("outline course must show its outline badge in the meta row")
-	}
+	mustContain(t, body, "outline course must carry its outline sentence for assistive technology", `class="ayk-sr-only"`, "data-outline-status")
+	mustContain(t, body, "outline course must show its outline badge in the meta row", `class="course-badge">Outline`)
 }
 
 func TestInvalidPathContextFallsBack(t *testing.T) {
@@ -296,9 +295,7 @@ func TestCalculatorPage(t *testing.T) {
 		t.Fatalf("calculator status = %d, want 200", vector.Code)
 	}
 	body := vector.Body.String()
-	if !strings.Contains(body, "data-tool-estimate") {
-		t.Fatal("calculator must show the vector estimate")
-	}
+	mustContain(t, body, "calculator must show the vector estimate", "data-tool-estimate")
 	// Current-codec vector from the shared datasets: essentialsLocal pins
 	// Singapore to 4718 (libs/ayokoding-data/test-vectors/calculator.json,
 	// rendered as "SGD 4,718"), savingsRow pins its essential savings near
@@ -331,9 +328,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 			t.Fatalf("benchmark fragment misses %q", marker)
 		}
 	}
-	if strings.Contains(body, "<title>") {
-		t.Fatal("benchmark fragment must not render the full-page layout")
-	}
+	mustNotContain(t, body, "benchmark fragment must not render the full-page layout", "<title>")
 	if contentType := vector.Header().Get("Content-Type"); contentType != "text/html; charset=utf-8" {
 		t.Fatalf("benchmark fragment Content-Type = %q", contentType)
 	}
@@ -347,9 +342,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 	if !strings.Contains(localized.Body.String(), `lang="id"`) {
 		t.Fatal("benchmark fragment must follow the HX-Current-URL locale")
 	}
-	if !strings.Contains(body, `lang="en"`) {
-		t.Fatal("benchmark fragment must default to English without a page route")
-	}
+	mustContain(t, body, "benchmark fragment must default to English without a page route", `lang="en"`)
 	invalid := request(t, handler, "/htmx/benchmark?use-case=chat")
 	if !strings.Contains(invalid.Body.String(), "data-invalid-filters") {
 		t.Fatal("unexpected benchmark field must yield the invalid-filters state")
@@ -374,9 +367,7 @@ func TestHtmxCalculatorFragment(t *testing.T) {
 			t.Fatalf("calculator fragment misses %q", marker)
 		}
 	}
-	if strings.Contains(body, "<title>") {
-		t.Fatal("calculator fragment must not render the full-page layout")
-	}
+	mustNotContain(t, body, "calculator fragment must not render the full-page layout", "<title>")
 	noLocale := request(t, handler, "/htmx/calculator?city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore")
 	if !strings.Contains(noLocale.Body.String(), `lang="en"`) {
 		t.Fatal("calculator fragment must fall back to English without a locale field")
@@ -617,6 +608,34 @@ func TestValidPathContextPreserved(t *testing.T) {
 	}
 }
 
+// checkWebCourseInLocale checks the English-only web course in one locale: its landing answers 200 in English and the
+// localized 404 in Indonesian, and the catalog links it to the English landing in both.
+func checkWebCourseInLocale(t *testing.T, handler http.Handler, locale string) {
+	t.Helper()
+	wantStatus := http.StatusOK
+	if locale == "id" {
+		wantStatus = http.StatusNotFound
+	}
+	course := request(t, handler, "/"+locale+"/learn/courses/web")
+	if course.Code != wantStatus {
+		t.Fatalf("/%s/learn/courses/web status = %d, want %d", locale, course.Code, wantStatus)
+	}
+	catalog := request(t, handler, "/"+locale+"/learn/courses")
+	if catalog.Code != http.StatusOK {
+		t.Fatalf("/%s/learn/courses status = %d, want 200", locale, catalog.Code)
+	}
+	wantLink := "/" + locale + "/learn/courses/web"
+	if locale == "id" {
+		wantLink = "/en/learn/courses/web"
+	}
+	if !strings.Contains(catalog.Body.String(), wantLink) {
+		t.Fatalf("/%s catalog must link the web course at %q", locale, wantLink)
+	}
+	if locale == "id" && strings.Contains(catalog.Body.String(), "/id/learn/courses/web") {
+		t.Fatal("/id catalog must not link the web course to its missing Indonesian landing")
+	}
+}
+
 func TestOrphanWebCourseResolves(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
@@ -629,28 +648,7 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 	// The web course has English pages only, so its Indonesian landing is the localized 404 (D48). The catalog still lists it
 	// in both locales; the Indonesian catalog links it to its available English landing instead of the 404 (AYB-117, D61).
 	for _, locale := range []string{"en", "id"} {
-		wantStatus := http.StatusOK
-		if locale == "id" {
-			wantStatus = http.StatusNotFound
-		}
-		course := request(t, handler, "/"+locale+"/learn/courses/web")
-		if course.Code != wantStatus {
-			t.Fatalf("/%s/learn/courses/web status = %d, want %d", locale, course.Code, wantStatus)
-		}
-		catalog := request(t, handler, "/"+locale+"/learn/courses")
-		if catalog.Code != http.StatusOK {
-			t.Fatalf("/%s/learn/courses status = %d, want 200", locale, catalog.Code)
-		}
-		wantLink := "/" + locale + "/learn/courses/web"
-		if locale == "id" {
-			wantLink = "/en/learn/courses/web"
-		}
-		if !strings.Contains(catalog.Body.String(), wantLink) {
-			t.Fatalf("/%s catalog must link the web course at %q", locale, wantLink)
-		}
-		if locale == "id" && strings.Contains(catalog.Body.String(), "/id/learn/courses/web") {
-			t.Fatal("/id catalog must not link the web course to its missing Indonesian landing")
-		}
+		checkWebCourseInLocale(t, handler, locale)
 	}
 	english := request(t, handler, "/en/learn/courses/web")
 	// The course has no learning section, so its lesson sequence is empty and the landing counts no pages, as the earlier TypeScript site
@@ -705,20 +703,12 @@ func TestSearchPageRendersShellWrappedResults(t *testing.T) {
 	// An empty search prompts for a query with a next step instead of answering a failed search (AYB-122, UWT-12);
 	// only a term with no match renders the empty-result state.
 	emptyBody := empty.Body.String()
-	if !strings.Contains(emptyBody, "data-search-prompt") || !strings.Contains(emptyBody, "Type a query above") {
-		t.Fatal("empty search must prompt for a query with a next step")
-	}
-	if strings.Contains(emptyBody, "data-search-empty") {
-		t.Fatal("empty search must not answer a failed search with no query")
-	}
+	mustContain(t, emptyBody, "empty search must prompt for a query with a next step", "data-search-prompt", "Type a query above")
+	mustNotContain(t, emptyBody, "empty search must not answer a failed search with no query", "data-search-empty")
 	idEmpty := request(t, handler, "/id/search").Body.String()
-	if !strings.Contains(idEmpty, "data-search-prompt") || !strings.Contains(idEmpty, "Ketik kata kunci di atas") {
-		t.Fatal("empty Indonesian search must prompt in Indonesian")
-	}
+	mustContain(t, idEmpty, "empty Indonesian search must prompt in Indonesian", "data-search-prompt", "Ketik kata kunci di atas")
 	nomatch := request(t, handler, "/en/search?q=zqxvnomatchterm").Body.String()
-	if !strings.Contains(nomatch, "data-search-empty") || !strings.Contains(nomatch, "No results found") {
-		t.Fatal("a term with no match must still render the empty-result state")
-	}
+	mustContain(t, nomatch, "a term with no match must still render the empty-result state", "data-search-empty", "No results found")
 }
 
 func TestSearchPageEscapesHostileInput(t *testing.T) {
@@ -728,15 +718,9 @@ func TestSearchPageEscapesHostileInput(t *testing.T) {
 		t.Fatalf("hostile search status = %d, want 200", recorder.Code)
 	}
 	body := recorder.Body.String()
-	if !strings.Contains(body, "&lt;script&gt;") {
-		t.Fatal("hostile search input must stay escaped on the results page")
-	}
-	if strings.Contains(body, "<script>alert") {
-		t.Fatal("hostile search input must not execute as markup")
-	}
-	if !strings.Contains(body, "<main") {
-		t.Fatal("hostile search must still render the shell-wrapped page")
-	}
+	mustContain(t, body, "hostile search input must stay escaped on the results page", "&lt;script&gt;")
+	mustNotContain(t, body, "hostile search input must not execute as markup", "<script>alert")
+	mustContain(t, body, "hostile search must still render the shell-wrapped page", "<main")
 }
 
 func TestSearchLimitWindow(t *testing.T) {
@@ -1133,6 +1117,21 @@ func TestLessonLoadsContentRenderers(t *testing.T) {
 	}
 }
 
+// requireVendorAsset fails unless the vendored asset answers 200 with its content type and a body.
+func requireVendorAsset(t *testing.T, handler http.Handler, target, contentType string) {
+	t.Helper()
+	recorder := request(t, handler, target)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("%s status = %d, want 200", target, recorder.Code)
+	}
+	if got := recorder.Header().Get("Content-Type"); got != contentType {
+		t.Fatalf("%s Content-Type = %q, want %q", target, got, contentType)
+	}
+	if recorder.Body.Len() == 0 {
+		t.Fatalf("%s body must not be empty", target)
+	}
+}
+
 func TestVendorServesRendererLibraries(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
@@ -1142,16 +1141,7 @@ func TestVendorServesRendererLibraries(t *testing.T) {
 		{"/assets/vendor/katex/katex.min.css", "text/css; charset=utf-8"},
 	}
 	for _, testCase := range cases {
-		recorder := request(t, handler, testCase.target)
-		if recorder.Code != http.StatusOK {
-			t.Fatalf("%s status = %d, want 200", testCase.target, recorder.Code)
-		}
-		if contentType := recorder.Header().Get("Content-Type"); contentType != testCase.contentType {
-			t.Fatalf("%s Content-Type = %q, want %q", testCase.target, contentType, testCase.contentType)
-		}
-		if recorder.Body.Len() == 0 {
-			t.Fatalf("%s body must not be empty", testCase.target)
-		}
+		requireVendorAsset(t, handler, testCase.target, testCase.contentType)
 	}
 	font := request(t, handler, "/assets/vendor/katex/fonts/KaTeX_Main-Regular.woff2")
 	if font.Code != http.StatusOK {

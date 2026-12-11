@@ -89,9 +89,7 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 		t.Fatalf("id browse sections out of tree order: %v", order)
 	}
 	indexes(t, idBody, `href="/id/belajar"`, "Jelajahi seluruh bagian AyoKoding dalam satu tempat.")
-	if strings.Contains(idBody, "Arsip") || strings.Contains(idBody, `href="/en/`) {
-		t.Fatal("id browse must not list a draft or an English link")
-	}
+	mustNotContain(t, idBody, "id browse must not list a draft or an English link", "Arsip", `href="/en/`)
 }
 
 // TestBrowseRejectsAnUnsupportedLocale locks the locale guard of the browse page.
@@ -128,9 +126,7 @@ func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
 		"Cost of Living Calculator", "Compare monthly living costs, savings, and the minimum role needed across cities.",
 		`href="/en/tools/cost-of-living-calculator"`,
 		"AI Model Benchmark", `href="/en/tools/ai-benchmark"`)
-	if strings.Contains(enBody, "Kalkulator Biaya Hidup") {
-		t.Fatal("en tools index must not show Indonesian link text")
-	}
+	mustNotContain(t, enBody, "en tools index must not show Indonesian link text", "Kalkulator Biaya Hidup")
 
 	id := request(t, handler, "/id/tools")
 	if id.Code != http.StatusOK {
@@ -141,9 +137,7 @@ func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
 		"Kalkulator Biaya Hidup", "Bandingkan biaya hidup bulanan, tabungan, dan jabatan minimum yang dibutuhkan di berbagai kota.",
 		`href="/id/tools/cost-of-living-calculator"`,
 		"Tolok Ukur Model AI", `href="/id/tools/ai-benchmark"`)
-	if strings.Contains(idBody, "AI Model Benchmark") {
-		t.Fatal("id tools index must not show English link text")
-	}
+	mustNotContain(t, idBody, "id tools index must not show English link text", "AI Model Benchmark")
 }
 
 // TestToolsIndexRejectsAnUnsupportedLocale locks the locale guard of the tools index.
@@ -213,9 +207,7 @@ func TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb(t *testing.T) {
 		t.Fatalf("id landing sections out of order: %v", order)
 	}
 	indexes(t, body, "Bahasa, arsitektur, dan desain sistem — lewat contoh.", "Jelajahi bagian ini.")
-	if strings.Contains(body, "data-landing-path=") {
-		t.Fatal("id landing without careers paths must not show path cards")
-	}
+	mustNotContain(t, body, "id landing without careers paths must not show path cards", "data-landing-path=")
 }
 
 // TestLandingShowsAtMostFourCareerCards locks the cap the old landing applies to its path cards.

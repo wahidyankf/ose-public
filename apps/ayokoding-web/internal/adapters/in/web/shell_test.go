@@ -199,9 +199,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 	}
 	rule := css[start:]
 	rule = upTo(rule, "\n}")
-	if !strings.Contains(rule, "background: #ffffff;") {
-		t.Fatalf("search card must paint the popover white #ffffff; rule: %s", rule)
-	}
+	ruleHas(t, rule, "search card must paint the popover white #ffffff", "background: #ffffff;")
 	// The dark card measures rgb(2 8 23) in the old capture (the shadcn dark background), so the dark override keeps it.
 	darkStart := strings.Index(css, "[data-theme=\"dark\"] div[data-search-card] {")
 	if darkStart < 0 {
@@ -209,9 +207,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 	}
 	darkRule := css[darkStart:]
 	darkRule = upTo(darkRule, "\n}")
-	if !strings.Contains(darkRule, "background: #020817;") {
-		t.Fatalf("dark search card must paint rgb(2 8 23) #020817; rule: %s", darkRule)
-	}
+	ruleHas(t, darkRule, "dark search card must paint rgb(2 8 23) #020817", "background: #020817;")
 	// The empty copy is the old CommandEmpty (py-6, one line): 24px above and below, with no paragraph margin.
 	emptyStart := strings.Index(css, "\ndiv[data-search-card] [data-search-empty] {")
 	if emptyStart < 0 {
@@ -219,9 +215,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 	}
 	emptyRule := css[emptyStart:]
 	emptyRule = upTo(emptyRule, "\n}")
-	if !strings.Contains(emptyRule, "margin: 0;") {
-		t.Fatalf("empty search copy must drop the paragraph margin; rule: %s", emptyRule)
-	}
+	ruleHas(t, emptyRule, "empty search copy must drop the paragraph margin", "margin: 0;")
 	// The input row is the old h-12 wrapper with its border inside the 48px height (border-box), so the card is 66px.
 	formStart := strings.Index(css, "\ndiv[data-search-card] form {")
 	if formStart < 0 {
@@ -229,9 +223,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 	}
 	formRule := css[formStart:]
 	formRule = upTo(formRule, "\n}")
-	if !strings.Contains(formRule, "box-sizing: border-box;") {
-		t.Fatalf("search input row must size its border inside 3rem; rule: %s", formRule)
-	}
+	ruleHas(t, formRule, "search input row must size its border inside 3rem", "box-sizing: border-box;")
 }
 
 // TestHeaderSearchKeepsItsDarkThemeColours proves the header search control takes the old dark colours, so its
@@ -333,9 +325,7 @@ func TestMobileNavWidthPresetOutlineHasTheOldShadow(t *testing.T) {
 	}
 	rule := css[start:]
 	rule = upTo(rule, "\n}")
-	if !strings.Contains(rule, "box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);") {
-		t.Fatalf("unpressed width preset must carry the old shadow-xs; rule: %s", rule)
-	}
+	ruleHas(t, rule, "unpressed width preset must carry the old shadow-xs", "box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);")
 	// The dark outline button is bg-input/30 (rgb 30 41 59 at 30%) over the drawer: rgb(10 17 34) on the dark drawer.
 	darkStart := strings.Index(css, "\n[data-theme=\"dark\"] [data-nav=\"mobile\"] .mobile-nav-width-presets button[aria-pressed=\"false\"] {")
 	if darkStart < 0 {
@@ -343,7 +333,5 @@ func TestMobileNavWidthPresetOutlineHasTheOldShadow(t *testing.T) {
 	}
 	darkRule := css[darkStart:]
 	darkRule = upTo(darkRule, "\n}")
-	if !strings.Contains(darkRule, "background: rgb(30 41 59 / 0.3);") {
-		t.Fatalf("dark unpressed width preset must paint the old bg-input/30; rule: %s", darkRule)
-	}
+	ruleHas(t, darkRule, "dark unpressed width preset must paint the old bg-input/30", "background: rgb(30 41 59 / 0.3);")
 }

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/manifestfs"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // faultyTree is an in-memory manifest tree in which chosen files fail to read
@@ -237,14 +238,20 @@ func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
 	if dupe.Title != "Second" {
 		t.Fatalf("duplicate path title = %q, want last write", dupe.Title)
 	}
+	requireExactlyPaths(t, store, "backend", "dupe")
+}
+
+// requireExactlyPaths fails unless the store holds every one of ids and no other path.
+func requireExactlyPaths(t *testing.T, store *coursepaths.FakeStore, ids ...string) {
+	t.Helper()
 	count := 0
-	for _, id := range []string{"backend", "dupe"} {
+	for _, id := range ids {
 		if _, ok := store.Path(id); ok {
 			count++
 		}
 	}
-	if count != 2 || len(store.Paths()) != 2 {
-		t.Fatalf("paths = %d, want exactly backend and dupe", len(store.Paths()))
+	if count != len(ids) || len(store.Paths()) != len(ids) {
+		t.Fatalf("paths = %d, want exactly %v", len(store.Paths()), ids)
 	}
 }
 

@@ -52,18 +52,11 @@ func TestFormatUSDAndRatio(t *testing.T) {
 	}
 }
 
-func TestBenchmarkFragmentExposesFilterOptions(t *testing.T) {
-	t.Parallel()
-	dataset := loadDataset(t)
-	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, ""), dataset, "en")
-	if fragment.Invalid {
-		t.Fatal("default fragment must be valid")
-	}
-	if len(fragment.HarnessOptions) == 0 {
-		t.Fatal("harness options must list the closed roster")
-	}
+// checkTierOptions fails unless every tier option carries a label and ultra is among them.
+func checkTierOptions(t *testing.T, options []benchmark.Option) {
+	t.Helper()
 	foundTier := false
-	for _, option := range fragment.TierOptions {
+	for _, option := range options {
 		if option.Value == "ultra" {
 			foundTier = true
 		}
@@ -74,6 +67,35 @@ func TestBenchmarkFragmentExposesFilterOptions(t *testing.T) {
 	if !foundTier {
 		t.Fatal("tier options must include ultra")
 	}
+}
+
+// checkTierOrderedRows fails unless every row carries its display text and the rows run from the highest tier down.
+func checkTierOrderedRows(t *testing.T, rows []benchmarkpage.FragmentRow) {
+	t.Helper()
+	previous := benchmark.ConsensusRank("ultra")
+	for _, row := range rows {
+		if row.ID == "" || row.Name == "" || row.CountText == "" || row.PriceText == "" {
+			t.Fatalf("row %+v misses display text", row)
+		}
+		rank := benchmark.ConsensusRank(row.Tier)
+		if rank > previous {
+			t.Fatalf("rows leave tier order at %+v", row)
+		}
+		previous = rank
+	}
+}
+
+func TestBenchmarkFragmentExposesFilterOptions(t *testing.T) {
+	t.Parallel()
+	dataset := loadDataset(t)
+	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, ""), dataset, "en")
+	if fragment.Invalid {
+		t.Fatal("default fragment must be valid")
+	}
+	if len(fragment.HarnessOptions) == 0 {
+		t.Fatal("harness options must list the closed roster")
+	}
+	checkTierOptions(t, fragment.TierOptions)
 	if len(fragment.SubOptions) == 0 || len(fragment.SubHarnessOptions) == 0 {
 		t.Fatal("substitute options must list the closed rosters")
 	}
@@ -100,17 +122,7 @@ func TestBenchmarkFragmentRendersRowsOrEmpty(t *testing.T) {
 	if fragment.Encoded != "harness=cursor" {
 		t.Fatalf("fragment encoded = %q", fragment.Encoded)
 	}
-	previous := benchmark.ConsensusRank("ultra")
-	for _, row := range fragment.Rows {
-		if row.ID == "" || row.Name == "" || row.CountText == "" || row.PriceText == "" {
-			t.Fatalf("row %+v misses display text", row)
-		}
-		rank := benchmark.ConsensusRank(row.Tier)
-		if rank > previous {
-			t.Fatalf("rows leave tier order at %+v", row)
-		}
-		previous = rank
-	}
+	checkTierOrderedRows(t, fragment.Rows)
 	tiers := []string{"", "ultra", "planning", "execution", "fast", "insufficient"}
 	harnesses := []string{"", "cursor", "opencode-go", "command-code-pro"}
 	for _, harness := range harnesses {

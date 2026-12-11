@@ -106,12 +106,12 @@ Then("the table of contents does not list the heading {string}", async ({ page }
 });
 
 Then("every table of contents link points to a heading anchor on the page", async ({ page }) => {
-  const hrefs = await page
-    .locator('aside[aria-label="Table of contents"] a')
-    .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
-  expect(hrefs.length).toBeGreaterThan(0);
-  for (const href of hrefs) {
-    await expect(page.locator(href)).toHaveCount(1);
+  const links = await page.locator('aside[aria-label="Table of contents"] a').all();
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    const href = await link.getAttribute("href");
+    expect(href).toMatch(/^#./);
+    await expect(page.locator(href ?? "")).toHaveCount(1);
   }
 });
 

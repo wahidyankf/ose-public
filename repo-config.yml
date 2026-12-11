@@ -1450,7 +1450,7 @@ gates:
       type: mutation
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       mutation:
         local: apply-index
         ci: verify-clean
@@ -1545,7 +1545,7 @@ gates:
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/validate-mermaid-files
         args:
@@ -1614,7 +1614,7 @@ gates:
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/lint-shell
         args:
@@ -1631,7 +1631,7 @@ gates:
       type: check
       inputs:
         staged:
-          kind: files
+          kind: regular-files
       command:
         executable: ./scripts/lint-dockerfiles
         args:

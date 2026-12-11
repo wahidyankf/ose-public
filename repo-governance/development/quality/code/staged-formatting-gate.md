@@ -8,7 +8,7 @@ when_to_use: "Use when configuring or debugging staged-file formatting."
 **Purpose**: Format only the files being committed (not the entire codebase).
 
 **Configuration**: the `format-staged` entry in the [`repo-config.yml`](../../../../repo-config.yml)
-gate registry, a `mutation` gate whose `files` input is bound to the staged index at `pre-commit`
+gate registry, a `mutation` gate whose `regular-files` input is bound to the staged index at `pre-commit`
 and to the pull request's changed range on the `pull-request` surface. It calls
 `scripts/format-staged`, which picks each path's formatter by extension — see
 [Formatting and File-Type Linting](../../infra/nx-targets/formatting-and-file-type-linting.md)

@@ -6,7 +6,7 @@ when_to_use: Use when deciding whether a new file-type check belongs in a staged
 # Formatting and File-Type Linting (Registry Gates, Not Nx Targets)
 
 Formatting and several file-type lint checks are **not** Nx targets. They run as
-[`repo-config.yml`](../../../../repo-config.yml) registry gates that take a `files` input — the
+[`repo-config.yml`](../../../../repo-config.yml) registry gates that take a `regular-files` input (existing paths only) — the
 staged paths at `pre-commit` and the pull request's changed paths on the `pull-request` surface.
 The membership rule: a check belongs in such a gate if and only if it is (a) file-type based
 (selected from the handed paths by extension or name) and (b) per-file isolated — its result does

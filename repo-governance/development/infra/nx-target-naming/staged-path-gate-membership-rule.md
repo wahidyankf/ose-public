@@ -6,7 +6,7 @@ when_to_use: Use when deciding whether a new check belongs in a staged-path regi
 # Staged-Path Gate Membership Rule
 
 A staged-path gate is a [`repo-config.yml`](../../../../repo-config.yml) registry gate that declares
-a `files` input, bound to the staged index at `pre-commit` (`source: git-index`) and to the pull
+a `regular-files` input (existing paths only), bound to the staged index at `pre-commit` (`source: git-index`) and to the pull
 request's changed range on the `pull-request` surface (`source: explicit-range`). A check belongs
 in a staged-path gate **if and only if** it satisfies **both** criteria:
 

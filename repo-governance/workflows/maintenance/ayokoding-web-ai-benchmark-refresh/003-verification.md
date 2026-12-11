@@ -40,7 +40,8 @@ cases run in `ayokoding-web:test:quick` as `TestDatasetValidationRejectsEachDefe
 `internal/tools/benchmark/edges_test.go`.
 
 No `ayokoding-web` target generates or validates `docs/reference/ai-model-benchmarks.md`: its generator lived in the
-retiring Next.js app. This workflow therefore does not regenerate or edit that file; its fate is a follow-up decision.ships in the same PR.
+Next.js app, which is deleted in the PR that retired it. The page is now a frozen snapshot, so this workflow neither
+regenerates nor edits it.
 
 ### c. End-to-end scenarios
 

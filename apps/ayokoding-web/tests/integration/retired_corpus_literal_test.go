@@ -21,6 +21,7 @@ const retiredCorpusDir = "ayokoding" + "-www"
 // app that names the retired directory. Comments are not string literals and
 // do not count.
 func TestAppGoSourcesNameNoRetiredCorpusPath(t *testing.T) {
+	t.Parallel()
 	_, thisFile, _, ok := runtime.Caller(0)
 	if !ok {
 		t.Fatal("runtime.Caller could not locate this test file")

@@ -18,6 +18,7 @@ const sitemapWithDuplicate = `<?xml version="1.0" encoding="UTF-8"?>
 </urlset>`
 
 func TestBuildInventoryListsEachPageOnceSortedWithNoHost(t *testing.T) {
+	t.Parallel()
 	inv, err := BuildInventory([]byte(sitemapWithDuplicate), []byte("[]"), nil, "abc123")
 	if err != nil {
 		t.Fatalf("BuildInventory: %v", err)
@@ -42,6 +43,7 @@ func TestBuildInventoryListsEachPageOnceSortedWithNoHost(t *testing.T) {
 }
 
 func TestBuildInventoryKeepsEachRedirectSourceWithTheStatusItsPermanenceSets(t *testing.T) {
+	t.Parallel()
 	export := `[
 	  {"source":"/b","destination":"/en/b","permanent":false},
 	  {"source":"/a/:path*","destination":"/en/:path*","permanent":true}
@@ -60,6 +62,7 @@ func TestBuildInventoryKeepsEachRedirectSourceWithTheStatusItsPermanenceSets(t *
 }
 
 func TestBuildInventoryRefusesMalformedInputs(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name    string
 		sitemap string
@@ -71,6 +74,7 @@ func TestBuildInventoryRefusesMalformedInputs(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if _, err := BuildInventory([]byte(tt.sitemap), []byte(tt.export), nil, "abc123"); err == nil {
 				t.Fatal("BuildInventory accepted the input, want an error")
 			}
@@ -79,6 +83,7 @@ func TestBuildInventoryRefusesMalformedInputs(t *testing.T) {
 }
 
 func TestRoutePatternsExpandLocalesAndLeaveOutTheRPCTransportAndTheContentCatchAll(t *testing.T) {
+	t.Parallel()
 	routes := fstest.MapFS{
 		"(entry)/page.tsx":                      {},
 		"[locale]/page.tsx":                     {},
@@ -111,12 +116,14 @@ type failingFS struct{}
 func (failingFS) Open(string) (fs.File, error) { return nil, fs.ErrPermission }
 
 func TestRoutePatternsReportsAnUnreadableRouteTree(t *testing.T) {
+	t.Parallel()
 	if _, err := RoutePatterns(failingFS{}); err == nil {
 		t.Fatal("RoutePatterns read an unreadable tree, want an error")
 	}
 }
 
 func TestBuildInventoryNamesAnOriginOnlyLocationAsTheRoot(t *testing.T) {
+	t.Parallel()
 	sitemap := `<urlset><url><loc>http://localhost:3101</loc></url></urlset>`
 	inv, err := BuildInventory([]byte(sitemap), []byte("[]"), nil, "abc123")
 	if err != nil {

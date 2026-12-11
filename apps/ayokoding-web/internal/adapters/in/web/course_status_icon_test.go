@@ -11,6 +11,7 @@ import (
 // icon shows at first render, and the other two stay hidden until the progress script moves the status (P8T-23, DWT-013).
 // Behaviour: AYB-115.
 func TestCourseStatusCarriesTheIconOfEachState(t *testing.T) {
+	t.Parallel()
 	body := landingBody(t, sequenceLandingDeps())
 	for _, state := range []string{"not-started", "in-progress", "done"} {
 		if !strings.Contains(body, `data-course-icon="`+state+`"`) {

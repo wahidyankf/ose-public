@@ -9,6 +9,7 @@ import (
 
 // TestDualOrLocalShowsTheLocalAmountAlone checks the missing-rate path and the dual path.
 func TestDualOrLocalShowsTheLocalAmountAlone(t *testing.T) {
+	t.Parallel()
 	missing := dualOrLocal(100, "XYZ", func() (float64, error) { return 0, errors.New("no rate") })
 	if missing != calculator.FmtCurrency(100, "XYZ") {
 		t.Fatalf("missing rate = %q, want the local amount alone", missing)
@@ -21,6 +22,7 @@ func TestDualOrLocalShowsTheLocalAmountAlone(t *testing.T) {
 
 // TestBackHrefWithoutAScopeIsTheBareCostTab checks the bare back link: with no input chosen it is the calculator's cost tab.
 func TestBackHrefWithoutAScopeIsTheBareCostTab(t *testing.T) {
+	t.Parallel()
 	if got := backHref(calculator.DefaultState(), calculator.NamedScope{}, "en"); got != "/en/tools/cost-of-living-calculator" {
 		t.Fatalf("backHref = %q, want /en/tools/cost-of-living-calculator", got)
 	}
@@ -29,6 +31,7 @@ func TestBackHrefWithoutAScopeIsTheBareCostTab(t *testing.T) {
 // TestCityDetailWithoutACountryShowsNoCountryData checks a city whose country is missing:
 // no country name, badge, or flag, and the USD figures fall back to local amounts.
 func TestCityDetailWithoutACountryShowsNoCountryData(t *testing.T) {
+	t.Parallel()
 	dataset := calculator.Dataset{Cities: []calculator.City{{ID: "x", Name: calculator.LocalizedString{En: "X"}, CountryID: "missing", Currency: "XYZ"}}}
 	state := calculator.CalculatorState{Household: calculator.Household{Adults: 1, SchoolKids: 1}, SchoolType: "public", Area: "center"}
 	detail := BuildCityDetail(dataset, &dataset.Cities[0], state, calculator.NamedScope{}, "en")

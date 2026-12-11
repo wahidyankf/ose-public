@@ -8,6 +8,7 @@ import (
 )
 
 func TestMinimumRoleEmptyWhenNothingClears(t *testing.T) {
+	t.Parallel()
 	ladder := []calculator.LadderEntry{
 		{Role: "junior", Rank: 3, BestEssentialSavingsUSD: 100},
 		{Role: "senior", Rank: 1, BestEssentialSavingsUSD: 200},
@@ -26,6 +27,7 @@ func TestMinimumRoleEmptyWhenNothingClears(t *testing.T) {
 }
 
 func TestInfiniteTargetStaysEngaged(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	target := calculator.DefaultState()
 	target.MinRole.BaselineSource = calculator.BaselineSavingsTarget

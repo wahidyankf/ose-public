@@ -14,6 +14,7 @@ import (
 // ordered de-duplicated HTML fragment with title/excerpt links for the
 // mounted locale, echoing the query so newer input can retire late results.
 func TestSearchFragmentSuccess(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=hello")
 	if recorder.Code != http.StatusOK {
@@ -39,6 +40,7 @@ func TestSearchFragmentSuccess(t *testing.T) {
 // TestSearchFragmentClearsOnWhitespace locks the empty-dialog path: a
 // whitespace-only input clears stale results without an error.
 func TestSearchFragmentClearsOnWhitespace(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=%20%20")
 	if recorder.Code != http.StatusOK {
@@ -57,6 +59,7 @@ func TestSearchFragmentClearsOnWhitespace(t *testing.T) {
 // missing query, an out-of-range limit, or an unexpected field returns the
 // stable inline invalid-search state with an empty result list and no crash.
 func TestSearchFragmentRejectsInvalid(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{
 		"/htmx/search",
@@ -87,6 +90,7 @@ func TestSearchFragmentRejectsInvalid(t *testing.T) {
 // fragment serves the mounted page route's locale, defaulting to English
 // when the page URL is absent.
 func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=hello")
 	if strings.Contains(recorder.Body.String(), "/id/") {
@@ -126,6 +130,7 @@ func TestSearchFragmentLocaleFromMountedPage(t *testing.T) {
 // of the invalid-search contract: an undecodable query pair answers the
 // inline invalid state instead of crashing.
 func TestSearchFragmentRejectsMalformedEncoding(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	malformed := &http.Request{
 		Method: http.MethodGet,
@@ -145,6 +150,7 @@ func TestSearchFragmentRejectsMalformedEncoding(t *testing.T) {
 // TestSearchFragmentFirstValueWins locks first-value decoding on the
 // fragment: repeated query fields honor their first occurrence.
 func TestSearchFragmentFirstValueWins(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/htmx/search?q=hello&q=benchmark")
 	if !strings.Contains(recorder.Body.String(), "Hello World") {
@@ -159,6 +165,7 @@ func TestSearchFragmentFirstValueWins(t *testing.T) {
 // TestSearchFragmentEmptyStateFollowsLocale locks the empty copy of the dialog's no-hit state to the mounted locale:
 // the earlier TypeScript site's translations give "No results found" for en and "Tidak ada hasil" for id (noResults).
 func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	cases := []struct {
 		name, mountedURL, want, notWant string
@@ -168,6 +175,7 @@ func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			req := httptest.NewRequest(http.MethodGet, "/htmx/search?q=zzznomatchzzz", nil)
 			req.Header.Set("Hx-Current-Url", tc.mountedURL)
 			recorder := httptest.NewRecorder()

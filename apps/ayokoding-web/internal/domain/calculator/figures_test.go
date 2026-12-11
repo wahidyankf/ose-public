@@ -11,6 +11,7 @@ import (
 
 // TestAnnualGross checks AnnualGross against the old grossMonthlyToAnnual, including a negative monthly value.
 func TestAnnualGross(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		monthly float64
 		want    float64
@@ -31,6 +32,7 @@ func TestAnnualGross(t *testing.T) {
 // TestTotalComp checks TotalComp (annual gross plus the reference role's non-salary comp) against the old
 // totalCompAnnual, with the full-precision inputs the old run printed.
 func TestTotalComp(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		annual    float64
 		nonSalary float64
@@ -50,6 +52,7 @@ func TestTotalComp(t *testing.T) {
 // TestPercentOfNet checks PercentOfNet against the old pct: the rounded part over the whole times 100, rounded half
 // toward positive infinity, and an em dash when the whole is zero or negative.
 func TestPercentOfNet(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name  string
 		part  float64
@@ -68,6 +71,7 @@ func TestPercentOfNet(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			if got := calculator.PercentOfNet(tc.part, tc.whole); got != tc.want {
 				t.Errorf("PercentOfNet(%v, %v) = %q, want %q", tc.part, tc.whole, got, tc.want)
 			}

@@ -8,6 +8,7 @@ import (
 // TestPagePolicyAdmitsOnlyTheYouTubeEmbedFrame locks that the sanitiser keeps an iframe only when its source is a
 // YouTube embed. A frame that points anywhere else is removed.
 func TestPagePolicyAdmitsOnlyTheYouTubeEmbedFrame(t *testing.T) {
+	t.Parallel()
 	policy := pagePolicy()
 	if got := policy.Sanitize(`<iframe src="https://evil.example/x" title="YouTube video"></iframe>`); strings.Contains(got, "evil.example") {
 		t.Fatalf("a non-YouTube frame source survived the sanitiser: %q", got)

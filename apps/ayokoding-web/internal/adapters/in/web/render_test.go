@@ -8,6 +8,7 @@ import (
 
 // TestRenderFailure Guards the defensive template error branch.
 func TestRenderFailure(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, Deps{})
 	recorder := httptest.NewRecorder()
 	server.render(recorder, httptest.NewRequest(http.MethodGet, "/en", nil), "no-such-template", nil)

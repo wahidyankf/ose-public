@@ -9,6 +9,7 @@ import (
 // TestHealthcareHueMatchesTheOldBadgeColours covers every funding model and the
 // fallback hue of an unknown model.
 func TestHealthcareHueMatchesTheOldBadgeColours(t *testing.T) {
+	t.Parallel()
 	cases := map[string]string{
 		"tax-funded": "sage",
 		"mixed":      "honey",
@@ -25,6 +26,7 @@ func TestHealthcareHueMatchesTheOldBadgeColours(t *testing.T) {
 // TestHealthcareLabelFallsBackToMandatoryPayroll covers each label and the fallback that
 // the old table shows for any model other than out-of-pocket or tax-funded.
 func TestHealthcareLabelFallsBackToMandatoryPayroll(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		model, locale, want string
 	}{
@@ -45,6 +47,7 @@ func TestHealthcareLabelFallsBackToMandatoryPayroll(t *testing.T) {
 // TestUSDRateIsZeroForAnUnknownCurrency checks the known-currency path and the zero
 // fallback for a currency missing from the FX snapshot.
 func TestUSDRateIsZeroForAnUnknownCurrency(t *testing.T) {
+	t.Parallel()
 	fx := calculator.FxTable{RatesUSDPerUnit: map[string]float64{"IDR": 0.00006}}
 	if got := usdRate(fx, "IDR"); got != 0.00006 {
 		t.Fatalf("usdRate(IDR) = %v", got)
@@ -56,6 +59,7 @@ func TestUSDRateIsZeroForAnUnknownCurrency(t *testing.T) {
 
 // TestOptionKeyChoosesTheAreaCaption checks the rural caption and the centre default.
 func TestOptionKeyChoosesTheAreaCaption(t *testing.T) {
+	t.Parallel()
 	if optionKey("rural") != "optRural" || optionKey("center") != "optCenter" || optionKey("") != "optCenter" {
 		t.Fatalf("optionKey must map rural to optRural and everything else to optCenter")
 	}
@@ -63,6 +67,7 @@ func TestOptionKeyChoosesTheAreaCaption(t *testing.T) {
 
 // TestFormatRawUsesTheShortestDecimal checks the data-raw rendering.
 func TestFormatRawUsesTheShortestDecimal(t *testing.T) {
+	t.Parallel()
 	cases := map[float64]string{0: "0", 12: "12", 1234.5: "1234.5"}
 	for value, want := range cases {
 		if got := formatRaw(value); got != want {
@@ -74,6 +79,7 @@ func TestFormatRawUsesTheShortestDecimal(t *testing.T) {
 // TestCostRowWithoutACountryLeavesTheCountryBlank covers a city whose country is not in
 // the dataset: the row keeps the country id and shows no healthcare label or flag.
 func TestCostRowWithoutACountryLeavesTheCountryBlank(t *testing.T) {
+	t.Parallel()
 	dataset := calculator.Dataset{Cities: []calculator.City{{ID: "orphan", Name: calculator.LocalizedString{En: "Orphan"}, CountryID: "missing", Currency: "XYZ"}}}
 	table := BuildCostTable(dataset, dataset.Cities, calculator.Household{Adults: 1, SchoolKids: 1}, "public", "center", "en")
 	if len(table.Rows) != 1 {
@@ -91,6 +97,7 @@ func TestCostRowWithoutACountryLeavesTheCountryBlank(t *testing.T) {
 // TestCalcCopyFallsBackToEnglishForAnUnknownLocale checks the English fallback that
 // protects every copy key when the requested locale has no entry.
 func TestCalcCopyFallsBackToEnglishForAnUnknownLocale(t *testing.T) {
+	t.Parallel()
 	if got := calcCopy("fr", "calcTitle"); got != calcCopy("en", "calcTitle") || got == "" {
 		t.Fatalf("calcCopy(fr) = %q, want the English title", got)
 	}

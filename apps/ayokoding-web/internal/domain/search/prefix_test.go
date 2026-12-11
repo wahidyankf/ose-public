@@ -9,6 +9,7 @@ import (
 // TestSearchMatchesForwardPrefixes locks the forward-prefix token contract:
 // a partial leading token still reaches its entry.
 func TestSearchMatchesForwardPrefixes(t *testing.T) {
+	t.Parallel()
 	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first program", URL: "/en/learn/go-basics/hello-world", Locale: "en", Kind: "lesson", Body: "print hello"},
 	})
@@ -25,6 +26,7 @@ func TestSearchMatchesForwardPrefixes(t *testing.T) {
 // TestSearchResultCarriesExcerpt locks the result card contract every result
 // needs for its title/section/excerpt rendering.
 func TestSearchResultCarriesExcerpt(t *testing.T) {
+	t.Parallel()
 	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first program", URL: "/en/learn/go-basics/hello-world", Locale: "en", Kind: "lesson", Body: "print hello"},
 	})
@@ -41,6 +43,7 @@ func TestSearchResultCarriesExcerpt(t *testing.T) {
 // TestSearchLimitBoundaries locks the 1-50 window with its default of 20:
 // zero and negative fall back, oversized clamps instead of emptying.
 func TestSearchLimitBoundaries(t *testing.T) {
+	t.Parallel()
 	entries := []search.Entry{
 		{Title: "Hello One", Section: "S", Excerpt: "e", URL: "/en/1", Locale: "en", Kind: "lesson", Body: "hello one"},
 		{Title: "Hello Two", Section: "S", Excerpt: "e", URL: "/en/2", Locale: "en", Kind: "lesson", Body: "hello two"},

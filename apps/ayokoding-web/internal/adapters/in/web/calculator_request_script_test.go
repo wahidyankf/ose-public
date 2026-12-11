@@ -11,6 +11,7 @@ import (
 // TestCalculatorRequestScriptIsLoadedAndServed proves the guard that sends one results request per calculator edit ships
 // as its own asset: the layout loads it on every page and the asset answers with the bundled script (P8T-20).
 func TestCalculatorRequestScriptIsLoadedAndServed(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator").Body.String()
 	if !strings.Contains(body, "/assets/js/calculator-request.js") {

@@ -44,6 +44,7 @@ func contentDiskFixture(t *testing.T) string {
 }
 
 func TestContentLoadsDiskFixtureThroughOperatingSystemAdapter(t *testing.T) {
+	t.Parallel()
 	store, err := corpus.LoadFS(os.DirFS(contentDiskFixture(t)))
 	if err != nil {
 		t.Fatalf("LoadFS over disk: %v", err)
@@ -63,6 +64,7 @@ func TestContentLoadsDiskFixtureThroughOperatingSystemAdapter(t *testing.T) {
 }
 
 func TestContentMissingDiskRootFails(t *testing.T) {
+	t.Parallel()
 	if _, err := corpus.LoadFS(os.DirFS(filepath.Join(t.TempDir(), "no-such-root"))); err == nil {
 		t.Fatal("missing content root on disk must fail")
 	}
@@ -80,6 +82,7 @@ func contentRealRoot(t *testing.T) string {
 }
 
 func TestContentLoadsRealCorpusFromDisk(t *testing.T) {
+	t.Parallel()
 	store, err := corpus.LoadFS(os.DirFS(contentRealRoot(t)))
 	if err != nil {
 		t.Fatalf("real corpus must load without collisions: %v", err)

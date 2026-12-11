@@ -21,6 +21,7 @@ func internalDataset(t *testing.T) *Dataset {
 }
 
 func TestRowBeforeBreaksScoreTiesByModelId(t *testing.T) {
+	t.Parallel()
 	high := BenchmarkRow{Model: Model{ID: "beta"}, Score: 80}
 	tieA := BenchmarkRow{Model: Model{ID: "alpha"}, Score: 50}
 	tieB := BenchmarkRow{Model: Model{ID: "beta"}, Score: 50}
@@ -36,6 +37,7 @@ func TestRowBeforeBreaksScoreTiesByModelId(t *testing.T) {
 }
 
 func TestBenchmarkAnchorsLeavesATierOutWhenItsAnchorIsMissingOrUnscored(t *testing.T) {
+	t.Parallel()
 	dataset := internalDataset(t)
 	tier := dataset.Config.AnchoredTiers[0]
 	anchorID := dataset.Models[0].ID

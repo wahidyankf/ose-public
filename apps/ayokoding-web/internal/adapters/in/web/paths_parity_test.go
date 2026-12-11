@@ -49,6 +49,7 @@ func requireSequence(t *testing.T, page, what string, got, want []string) {
 // TestPathsHubLandmarksMatchTheOldPage proves the paths hub has the old hub's seven exposed landmarks: the content
 // frame with its sidebar (aside and the sidebar's nav), and no separate navigation in the main column (P6L-04).
 func TestPathsHubLandmarksMatchTheOldPage(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths")
 	requireSequence(t, "paths hub", "landmarks", exposedLandmarkNames(body),
 		[]string{"header", "nav", "main", "aside", "nav", "footer", "nav"})
@@ -58,6 +59,7 @@ func TestPathsHubLandmarksMatchTheOldPage(t *testing.T) {
 // content frame with its sidebar, and the main column's two navigations) and its outline: one h1, then one h2 per arc
 // (the fixture has one arc; the live site has three), then the footer's four h2 columns (P6L-05).
 func TestPathCategoryStructureMatchesTheOldPage(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths/careers")
 	requireSequence(t, "careers category", "landmarks", exposedLandmarkNames(body),
 		[]string{"header", "nav", "main", "aside", "nav", "nav", "footer", "nav"})

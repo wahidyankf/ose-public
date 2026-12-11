@@ -76,6 +76,7 @@ func reportFailures(t *testing.T, report parity.CrawlReport) {
 // inventory names against the running default configuration. Every start must
 // answer 200, or reach 200 through at most five permanent redirects.
 func TestCrawlCommittedInventoryOverEveryURL(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile(committedInventory)
 	if err != nil {
 		t.Fatalf("committed inventory missing or unreadable at %s: %v", committedInventory, err)
@@ -101,6 +102,7 @@ func TestCrawlCommittedInventoryOverEveryURL(t *testing.T) {
 // TestSitemapEntriesAnswerDirectly crawls each <loc> of the sitemap once, with
 // no redirect follow. Every entry must answer 200 at once.
 func TestSitemapEntriesAnswerDirectly(t *testing.T) {
+	t.Parallel()
 	server, fetch := crawlServer(t)
 	response, err := http.Get(server.URL + "/sitemap.xml")
 	if err != nil {

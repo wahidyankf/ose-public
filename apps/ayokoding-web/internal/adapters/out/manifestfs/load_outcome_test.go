@@ -10,6 +10,7 @@ import (
 // TestCoursePathsLoadCarriesPhaseOutcomes proves the loader keeps each phase's two outcome sentences from its manifest,
 // and leaves them empty for a phase whose manifest states none (P6-Fix-Learn, P6L-07).
 func TestCoursePathsLoadCarriesPhaseOutcomes(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(fstest.MapFS{
 		"careers/outcome.json": manifestFile(`{
   "pathId": "careers/outcome",

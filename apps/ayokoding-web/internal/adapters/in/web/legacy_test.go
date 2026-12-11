@@ -22,6 +22,7 @@ func legacyDeps() web.Deps {
 }
 
 func TestSafePathAcceptsRoutablePaths(t *testing.T) {
+	t.Parallel()
 	for _, slug := range []string{"hello-world", "setup", "v1.0", "my_slug", "capstone/overview", "software-engineering/testing/tools/vitest/by-example/intermediate"} {
 		if !content.SafePath(slug) {
 			t.Fatalf("SafePath(%q) = false, want true", slug)
@@ -30,6 +31,7 @@ func TestSafePathAcceptsRoutablePaths(t *testing.T) {
 }
 
 func TestSafePathRejectsTraversal(t *testing.T) {
+	t.Parallel()
 	for _, slug := range []string{"", ".", "..", "../setup", "a/../b", "a//b", "/leading", "trailing/", `back\slash`, "has space", "has:colon"} {
 		if content.SafePath(slug) {
 			t.Fatalf("SafePath(%q) = true, want false", slug)
@@ -38,6 +40,7 @@ func TestSafePathRejectsTraversal(t *testing.T) {
 }
 
 func TestLegacyPageServesLikeLesson(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, legacyDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/software-engineering/testing/tools/vitest/by-example/intermediate")
 	if recorder.Code != http.StatusOK {
@@ -53,6 +56,7 @@ func TestLegacyPageServesLikeLesson(t *testing.T) {
 }
 
 func TestLegacyMissingPageIsLocalizedNotFound(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, legacyDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/no/such/page")
 	if recorder.Code != http.StatusNotFound {
@@ -64,6 +68,7 @@ func TestLegacyMissingPageIsLocalizedNotFound(t *testing.T) {
 }
 
 func TestLegacyUnavailableCatalogIsServerError(t *testing.T) {
+	t.Parallel()
 	deps := web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)
 	handler := web.NewServer(web.Config{Port: 3102}, deps).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/software-engineering/testing")
@@ -73,6 +78,7 @@ func TestLegacyUnavailableCatalogIsServerError(t *testing.T) {
 }
 
 func TestUnsafeLessonSlugIsNotFound(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/has%20space")
 	if recorder.Code != http.StatusNotFound {
@@ -81,6 +87,7 @@ func TestUnsafeLessonSlugIsNotFound(t *testing.T) {
 }
 
 func TestUnsafeLegacyRestIsNotFound(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, legacyDeps()).Handler()
 	for _, target := range []string{"/en/learn/legacy/has%20space", "/en/learn/legacy/no/such/page"} {
 		recorder := request(t, handler, http.MethodGet, target)

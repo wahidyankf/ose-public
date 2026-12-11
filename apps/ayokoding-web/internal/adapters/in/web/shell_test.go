@@ -12,6 +12,7 @@ import (
 // TestHTMLResponsesRevalidate locks the production caching table for pages and discovery documents: each revalidates
 // with a strong validator, and only the missing page is stored as no-store.
 func TestHTMLResponsesRevalidate(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{
 		"/en",
@@ -34,6 +35,7 @@ func TestHTMLResponsesRevalidate(t *testing.T) {
 
 // TestRedirectsCacheOneHour applies the redirect rule of the production caching table to the 308s of the old URLs.
 func TestRedirectsCacheOneHour(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{"/", "/EN?from=local", "/en/old-guide?from=local"} {
 		recorder := request(t, handler, http.MethodGet, target)
@@ -50,6 +52,7 @@ func TestRedirectsCacheOneHour(t *testing.T) {
 // missing-page experience never discloses filesystem locations, handler
 // internals, or listener addresses.
 func TestNotFoundHidesSourcePaths(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{
 		"/en/learn/courses/go-basics/learning/nope",
@@ -74,6 +77,7 @@ func TestNotFoundHidesSourcePaths(t *testing.T) {
 // link, focus indicator, viewport, responsive nav, theme hook, sidebar width,
 // and the locale switch.
 func TestShellServesBothLocalesWithChrome(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale)
@@ -112,6 +116,7 @@ func TestShellServesBothLocalesWithChrome(t *testing.T) {
 // TestConfigRejectsInvalidFixtureEnv locks the launcher contract: an unknown
 // fixture through the environment fails instead of booting a fallback.
 func TestConfigRejectsInvalidFixtureEnv(t *testing.T) {
+	t.Parallel()
 	if _, err := resolve(nil, map[string]string{"AYOKODING_WEB_FIXTURE": "nope"}); err == nil {
 		t.Fatal("unknown AYOKODING_WEB_FIXTURE must fail")
 	}
@@ -120,6 +125,7 @@ func TestConfigRejectsInvalidFixtureEnv(t *testing.T) {
 // TestHeaderSearchShowsItsShortcutHintFromLargeScreens proves the header search control carries the shortcut hint the
 // old search button shows from the large breakpoint (P6-Fix-Rest, the locale menu crop of P6S-02 overlaps it).
 func TestHeaderSearchShowsItsShortcutHintFromLargeScreens(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en").Body.String()
 	for _, marker := range []string{`data-search-opener`, `data-search-hint`, "⌘K"} {
@@ -135,6 +141,7 @@ var searchHintRulePattern = regexp.MustCompile(`(?s)\n\[data-search-hint\] \{(.*
 // TestHeaderSearchHintMatchesTheOldKeyboardHint proves the header ⌘K hint has the old kbd box: a 16px line with its
 // 1px border (18px outside), and the monospace face of the old font-mono class (P6C-09, header hint size).
 func TestHeaderSearchHintMatchesTheOldKeyboardHint(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
 	match := searchHintRulePattern.FindStringSubmatch(recorder.Body.String())
@@ -151,6 +158,7 @@ func TestHeaderSearchHintMatchesTheOldKeyboardHint(t *testing.T) {
 // TestSearchDialogShowsTheOldSearchIconBeforeItsInput proves the search dialog's input row starts with the search icon
 // the old command input renders: a 16px icon at half opacity, before the input (P6C-09, the dialog frame and input row).
 func TestSearchDialogShowsTheOldSearchIconBeforeItsInput(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en").Body.String()
 	icon := strings.Index(body, `data-search-icon`)
@@ -170,6 +178,7 @@ func TestSearchDialogShowsTheOldSearchIconBeforeItsInput(t *testing.T) {
 // search dialog open): the localised placeholder, the sr-only "Command Palette" heading, a Close control, and the
 // popover white card the old Command root paints (bg-popover, #ffffff), not the warm page background.
 func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	cases := map[string][]string{
 		"/en": {`placeholder='Search...'`, `>Command Palette</h2>`, `data-search-close`, `aria-label="Close"`},
@@ -228,6 +237,7 @@ func TestSearchDialogMatchesTheOldCommandPalette(t *testing.T) {
 // TestHeaderSearchKeepsItsDarkThemeColours proves the header search control takes the old dark colours, so its
 // light-theme fill does not show on a dark page (the locale menu crop reads the pill's bottom edge, P6S-02).
 func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
 	for _, marker := range []string{`[data-theme="dark"] [data-shell="header"] [data-search-opener]`, "rgb(30 41 59)", "rgb(148 163 184)", "rgb(248 250 252)"} {
@@ -240,6 +250,7 @@ func TestHeaderSearchKeepsItsDarkThemeColours(t *testing.T) {
 // TestServerErrorPageCopiesTheOldErrorBoundary proves the 500 page carries the earlier TypeScript site's error boundary copy and a
 // Try again control that reloads the same URL (P6P-04, D28). The page still names no source path or catalog detail.
 func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
 	for _, marker := range []string{
@@ -261,6 +272,7 @@ func TestServerErrorPageCopiesTheOldErrorBoundary(t *testing.T) {
 // TestServerErrorPageSitsInsideTheShell proves the 500 page renders inside the page shell, with the header, the main
 // landmark, and the footer, as D28 requires, instead of as a bare document (P6P-04).
 func TestServerErrorPageSitsInsideTheShell(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
 	for _, marker := range []string{
@@ -278,6 +290,7 @@ func TestServerErrorPageSitsInsideTheShell(t *testing.T) {
 // TestMobileNavLinksAreTheOldDrawerEntries proves the drawer's menu holds the old drawer's two primary links, Learn and
 // Tools, in each locale (P6S-03).
 func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, tc := range []struct {
 		locale string
@@ -298,6 +311,7 @@ func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
 // TestMobileNavKeepsItsDarkThemeColours proves the drawer takes the old dark tokens (background, foreground, muted
 // foreground, and the secondary and border colour), so a dark page does not show a light drawer (P6S-03, D41).
 func TestMobileNavKeepsItsDarkThemeColours(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
 	for _, marker := range []string{`[data-theme="dark"] [data-nav="mobile"]`, "rgb(2 8 23)", "rgb(148 163 184)"} {
@@ -310,6 +324,7 @@ func TestMobileNavKeepsItsDarkThemeColours(t *testing.T) {
 // TestMobileNavWidthPresetOutlineHasTheOldShadow proves the unpressed width preset carries the old outline button's
 // shadow-xs, so its edge halo matches the old capture (P6S-03, the Wide preset; the pressed preset has no shadow).
 func TestMobileNavWidthPresetOutlineHasTheOldShadow(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 	start := strings.Index(css, "\n.mobile-nav-width-presets button[aria-pressed=\"false\"] {")

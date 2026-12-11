@@ -16,6 +16,7 @@ import (
 // The loader renders every source plain ahead of the sequential loaders, on every core, so the shared sanitiser runs
 // concurrently; run this under -race. The sources mix highlighted, plain, and Mermaid fences so each render path runs.
 func TestLoadFSBodiesMatchAnInlineRender(t *testing.T) {
+	t.Parallel()
 	const lessons = 40
 	tree := fstest.MapFS{}
 	sources := map[string]string{}

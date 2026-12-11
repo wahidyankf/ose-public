@@ -30,6 +30,7 @@ func listedKeysAfter(t *testing.T, page, body, marker string) []string {
 // bar of one course list one page-key set: the course's sequence from its start page. A published page outside that
 // sequence, here the top-level overview that the walk does not reach, is never listed, so no surface counts it.
 func TestPathRowAndLessonListTheCourseLandingsPageKeys(t *testing.T) {
+	t.Parallel()
 	const pathID = "careers/fundamentally-strong/software-engineer"
 	deps := startCourseDeps([]coursepaths.LearningPath{{
 		ID: pathID, Title: "Software Engineer", Category: "careers", Arc: "fundamentally-strong",
@@ -59,6 +60,7 @@ func TestPathRowAndLessonListTheCourseLandingsPageKeys(t *testing.T) {
 // order as its key, so the browser marks the contents link of a page whose key is not its slug (the track overview is key
 // "learning" at route learning/overview).
 func TestCourseLandingListsTheRouteOfEachPageKey(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		content.Page{Locale: "en", Course: startCourse, Kind: "learning", Slug: "learning", Path: "learn/courses/" + startCourse + "/learning/overview", Title: "Overview", Weight: 1},

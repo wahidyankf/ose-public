@@ -34,6 +34,7 @@ func renderFragment(t *testing.T, parsed *template.Template, fragment benchmarkp
 }
 
 func TestBenchmarkFragmentTemplateRendersRows(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, "harness=cursor"), dataset, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
@@ -52,6 +53,7 @@ func TestBenchmarkFragmentTemplateRendersRows(t *testing.T) {
 }
 
 func TestBenchmarkFragmentTemplateRendersEmptyState(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "no-such-tier"}, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
@@ -64,6 +66,7 @@ func TestBenchmarkFragmentTemplateRendersEmptyState(t *testing.T) {
 }
 
 func TestBenchmarkFragmentTemplateRendersInvalidFilters(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, "harness[cursor]=1"), dataset, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)

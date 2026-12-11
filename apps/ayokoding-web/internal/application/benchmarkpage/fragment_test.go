@@ -9,6 +9,7 @@ import (
 )
 
 func TestFormatIndexAndPercent(t *testing.T) {
+	t.Parallel()
 	if got := benchmarkpage.FormatIndex(59.73, "en"); got != "59.7" {
 		t.Fatalf("index en = %q, want 59.7", got)
 	}
@@ -30,6 +31,7 @@ func TestFormatIndexAndPercent(t *testing.T) {
 }
 
 func TestFormatUSDAndRatio(t *testing.T) {
+	t.Parallel()
 	if got := benchmarkpage.FormatUSD(12.39, "en"); got != "$12.39" {
 		t.Fatalf("usd = %q", got)
 	}
@@ -51,6 +53,7 @@ func TestFormatUSDAndRatio(t *testing.T) {
 }
 
 func TestBenchmarkFragmentExposesFilterOptions(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, ""), dataset, "en")
 	if fragment.Invalid {
@@ -85,6 +88,7 @@ func TestBenchmarkFragmentExposesFilterOptions(t *testing.T) {
 }
 
 func TestBenchmarkFragmentRendersRowsOrEmpty(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, "harness=cursor"), dataset, "en")
 	if fragment.Invalid || fragment.Empty {
@@ -121,6 +125,7 @@ func TestBenchmarkFragmentRendersRowsOrEmpty(t *testing.T) {
 }
 
 func TestBenchmarkFragmentInvalidFilters(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.DecodeFragment(mustParseBenchmarkQuery(t, "harness[cursor]=1"), dataset, "en")
 	if !fragment.Invalid {
@@ -132,6 +137,7 @@ func TestBenchmarkFragmentInvalidFilters(t *testing.T) {
 }
 
 func TestBenchmarkFragmentEmptyState(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "no-such-tier"}, "en")
 	if !fragment.Empty || fragment.Count != 0 {

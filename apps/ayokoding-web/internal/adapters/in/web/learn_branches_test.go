@@ -66,6 +66,7 @@ func learnBranchDeps() web.Deps {
 // the count of outline courses the total leaves out, the goal, and the size in English and Indonesian, and that a
 // career arc with no content title shows its humanized slug.
 func TestLearnHomeAndPathCardsStateTheirTotalsInBothLocales(t *testing.T) {
+	t.Parallel()
 	en := getPage(t, learnBranchDeps(), "/en/learn")
 	requireAll(t, "/en/learn", en, []string{
 		"About 25 h",
@@ -91,6 +92,7 @@ func TestLearnHomeAndPathCardsStateTheirTotalsInBothLocales(t *testing.T) {
 // TestPathsHubAndCategoryUseTheContentTitleAndListTheirPaths proves the paths hub takes its title and description from
 // the content, and that a skills category lists its paths by title.
 func TestPathsHubAndCategoryUseTheContentTitleAndListTheirPaths(t *testing.T) {
+	t.Parallel()
 	hub := getPage(t, learnBranchDeps(), "/en/learn/paths")
 	requireAll(t, "/en/learn/paths", hub, []string{
 		"Learning Paths",
@@ -104,6 +106,7 @@ func TestPathsHubAndCategoryUseTheContentTitleAndListTheirPaths(t *testing.T) {
 // TestCourseLandingKeepsThePathAndLocalisesItsLabels proves that a course opened from a path keeps the path in its start
 // link, and that the Indonesian landing names the format and the category in Indonesian.
 func TestCourseLandingKeepsThePathAndLocalisesItsLabels(t *testing.T) {
+	t.Parallel()
 	const pathQuery = "?path=careers/fundamentally-strong/software-engineer"
 
 	en := getPage(t, learnBranchDeps(), "/en/learn/courses/go-basics"+pathQuery)
@@ -122,6 +125,7 @@ func TestCourseLandingKeepsThePathAndLocalisesItsLabels(t *testing.T) {
 // TestCourseCatalogLocalisesItsGroupsAndCollectsUncategorisedCourses proves the catalog labels the taxonomy in Indonesian
 // and collects a course with no category into a last group labelled in each locale.
 func TestCourseCatalogLocalisesItsGroupsAndCollectsUncategorisedCourses(t *testing.T) {
+	t.Parallel()
 	deps := catalogDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{
@@ -148,6 +152,7 @@ func TestCourseCatalogLocalisesItsGroupsAndCollectsUncategorisedCourses(t *testi
 // TestCareerArcWithoutAContentPageStillListsItsRoles proves a career arc that has roles but no content page renders its
 // landing from its humanized slug and still lists its roles.
 func TestCareerArcWithoutAContentPageStillListsItsRoles(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, learnBranchDeps(), "/en/learn/paths/careers/orphan-arc")
 	requireAll(t, "arc without a content page", body, []string{"Orphan", "Backend"})
 }
@@ -156,6 +161,7 @@ func TestCareerArcWithoutAContentPageStillListsItsRoles(t *testing.T) {
 // page even when a path declares it: only careers and skills are path categories, and the declared path stays open at
 // its own route.
 func TestUndeclaredPathCategoryAnswersNotFound(t *testing.T) {
+	t.Parallel()
 	deps := learnBranchDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{
@@ -174,6 +180,7 @@ func TestUndeclaredPathCategoryAnswersNotFound(t *testing.T) {
 // TestCourseWithOnlyAnOverviewStartsItsSequenceAtTheOverview proves a course whose only learning page is its top-level
 // overview starts its lesson sequence there, so the landing lists that page.
 func TestCourseWithOnlyAnOverviewStartsItsSequenceAtTheOverview(t *testing.T) {
+	t.Parallel()
 	deps := learnBranchDeps()
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "learn", Title: "Learn", IsSection: true, Weight: 1},

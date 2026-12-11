@@ -29,6 +29,7 @@ func pixelFiles(t *testing.T) map[string]string {
 }
 
 func TestRunPixelDiffPrintsTheRegionAsJSON(t *testing.T) {
+	t.Parallel()
 	host, stdout, stderr, _ := fakeHost(pixelFiles(t), nil)
 	code := Run([]string{"pixel-diff", "before.png", "after.png", "--tolerance", "8"}, host)
 	if code != 0 {
@@ -45,6 +46,7 @@ func TestRunPixelDiffPrintsTheRegionAsJSON(t *testing.T) {
 }
 
 func TestRunPixelDiffAcceptsFlagsBeforeTheImages(t *testing.T) {
+	t.Parallel()
 	host, _, stderr, _ := fakeHost(pixelFiles(t), nil)
 	if code := Run([]string{"pixel-diff", "--tolerance", "8", "before.png", "after.png"}, host); code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr.String())
@@ -52,6 +54,7 @@ func TestRunPixelDiffAcceptsFlagsBeforeTheImages(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsTwoForAUsageError(t *testing.T) {
+	t.Parallel()
 	tests := map[string][]string{
 		"one image":          {"pixel-diff", "before.png"},
 		"three images":       {"pixel-diff", "before.png", "after.png", "extra.png"},
@@ -61,6 +64,7 @@ func TestRunPixelDiffExitsTwoForAUsageError(t *testing.T) {
 	}
 	for name, args := range tests {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			host, _, stderr, _ := fakeHost(pixelFiles(t), nil)
 			if code := Run(args, host); code != 2 {
 				t.Fatalf("exit %d, want 2; stderr %q", code, stderr.String())
@@ -70,6 +74,7 @@ func TestRunPixelDiffExitsTwoForAUsageError(t *testing.T) {
 }
 
 func TestRunPixelDiffHelpExitsZero(t *testing.T) {
+	t.Parallel()
 	host, _, _, _ := fakeHost(pixelFiles(t), nil)
 	if code := Run([]string{"pixel-diff", "-h"}, host); code != 0 {
 		t.Fatalf("exit %d for -h, want 0", code)
@@ -77,6 +82,7 @@ func TestRunPixelDiffHelpExitsZero(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsOneForAnUnreadableImage(t *testing.T) {
+	t.Parallel()
 	host, _, stderr, _ := fakeHost(pixelFiles(t), nil)
 	if code := Run([]string{"pixel-diff", "missing.png", "after.png", "--tolerance", "8"}, host); code != 1 {
 		t.Fatalf("exit %d, want 1; stderr %q", code, stderr.String())
@@ -84,6 +90,7 @@ func TestRunPixelDiffExitsOneForAnUnreadableImage(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsOneForAnUnreadableSecondImage(t *testing.T) {
+	t.Parallel()
 	host, _, stderr, _ := fakeHost(pixelFiles(t), nil)
 	if code := Run([]string{"pixel-diff", "before.png", "missing.png"}, host); code != 1 {
 		t.Fatalf("exit %d, want 1; stderr %q", code, stderr.String())
@@ -91,6 +98,7 @@ func TestRunPixelDiffExitsOneForAnUnreadableSecondImage(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsOneForAnImageThatIsNotPNG(t *testing.T) {
+	t.Parallel()
 	files := pixelFiles(t)
 	files["/repo/before.png"] = "not a png"
 	host, _, stderr, _ := fakeHost(files, nil)
@@ -100,6 +108,7 @@ func TestRunPixelDiffExitsOneForAnImageThatIsNotPNG(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsOneWhenTheReportCannotBeWritten(t *testing.T) {
+	t.Parallel()
 	host, _, _, _ := fakeHost(pixelFiles(t), nil)
 	host.Stdout = failingWriter{}
 	if code := Run([]string{"pixel-diff", "before.png", "after.png"}, host); code != 1 {
@@ -108,6 +117,7 @@ func TestRunPixelDiffExitsOneWhenTheReportCannotBeWritten(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsOneOutsideARepository(t *testing.T) {
+	t.Parallel()
 	host, _, _, _ := fakeHost(pixelFiles(t), nil)
 	host.Sub = func(string) fs.FS { return fstest.MapFS{} }
 	if code := Run([]string{"pixel-diff", "before.png", "after.png"}, host); code != 1 {
@@ -116,6 +126,7 @@ func TestRunPixelDiffExitsOneOutsideARepository(t *testing.T) {
 }
 
 func TestRunPixelDiffExitsTwoForImagesOfDifferentWidths(t *testing.T) {
+	t.Parallel()
 	files := map[string]string{
 		"/repo/wide.png":   string(encodePNG(t, pageImage(41, 30, solid(white)))),
 		"/repo/before.png": pixelFiles(t)["/repo/before.png"],
@@ -130,6 +141,7 @@ func TestRunPixelDiffExitsTwoForImagesOfDifferentWidths(t *testing.T) {
 }
 
 func TestRunPixelDiffPrintsTheExtraHeightOfATallerImage(t *testing.T) {
+	t.Parallel()
 	files := map[string]string{
 		"/repo/short.png": string(encodePNG(t, pageImage(40, 30, solid(white)))),
 		"/repo/tall.png":  string(encodePNG(t, pageImage(40, 36, solid(white)))),

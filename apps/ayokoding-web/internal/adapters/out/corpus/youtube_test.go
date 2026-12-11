@@ -14,6 +14,7 @@ const youtubeWitnessID = "9h4FwIq4DNE"
 // and an iframe with a title, the allow list, full-screen permission, and lazy loading. The domain is the privacy
 // embed the lesson tests pin.
 func TestYouTubeShortcodeRendersAnAccessibleEmbed(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("{{< youtube "+youtubeWitnessID+" >}}", corpus.RenderContext{Locale: "id"}).HTML
 	for _, want := range []string{
 		`data-youtube-embed`,
@@ -33,6 +34,7 @@ func TestYouTubeShortcodeRendersAnAccessibleEmbed(t *testing.T) {
 // TestYouTubeShortcodeOmitsAMalformedID locks that an authored ID outside the YouTube ID alphabet produces neither an
 // embed nor the shortcode's text, so authored input cannot inject an attribute or a URL.
 func TestYouTubeShortcodeOmitsAMalformedID(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage(`{{< youtube a"b >}}`, corpus.RenderContext{Locale: "id"}).HTML
 	if strings.Contains(body, "iframe") || strings.Contains(body, "youtube") {
 		t.Fatalf("a malformed youtube ID produced an embed or its marker: %q", body)

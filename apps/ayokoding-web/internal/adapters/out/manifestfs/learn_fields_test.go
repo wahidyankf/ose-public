@@ -11,6 +11,7 @@ import (
 // TestLoadFSKeepsTheFieldsTheLearnPagesShow proves the loader keeps a path's description, its careers arc, its goal
 // courses, and each phase's kind, so the Learn home and the path pages can show them.
 func TestLoadFSKeepsTheFieldsTheLearnPagesShow(t *testing.T) {
+	t.Parallel()
 	tree := fstest.MapFS{
 		"careers/fundamentally-strong/software-engineer.json": &fstest.MapFile{Data: []byte(`{
   "pathId": "careers/fundamentally-strong/software-engineer",
@@ -47,6 +48,7 @@ func TestLoadFSKeepsTheFieldsTheLearnPagesShow(t *testing.T) {
 
 // TestLoadFSLeavesArcEmptyOutsideCareers keeps the arc empty for a skills path, which has no arc segment.
 func TestLoadFSLeavesArcEmptyOutsideCareers(t *testing.T) {
+	t.Parallel()
 	tree := fstest.MapFS{
 		"skills/conventional-erp.json": &fstest.MapFile{Data: []byte(`{
   "pathId": "skills/conventional-erp",

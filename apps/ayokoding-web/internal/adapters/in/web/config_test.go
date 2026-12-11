@@ -21,6 +21,7 @@ func resolve(args []string, values map[string]string) (web.Config, error) {
 }
 
 func TestResolveConfigDefaultsTo3102(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, nil)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -31,6 +32,7 @@ func TestResolveConfigDefaultsTo3102(t *testing.T) {
 }
 
 func TestResolveConfigIgnoresBarePort(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, map[string]string{"PORT": "4100"})
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -41,6 +43,7 @@ func TestResolveConfigIgnoresBarePort(t *testing.T) {
 }
 
 func TestResolveConfigPrefixedEnvWins(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, map[string]string{"AYOKODING_WEB_PORT": "3200"})
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -51,6 +54,7 @@ func TestResolveConfigPrefixedEnvWins(t *testing.T) {
 }
 
 func TestResolveConfigExplicitFlagWinsOverEnv(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve([]string{"--port", "3300"}, map[string]string{"AYOKODING_WEB_PORT": "3200"})
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -63,6 +67,7 @@ func TestResolveConfigExplicitFlagWinsOverEnv(t *testing.T) {
 // TestResolveConfigDefaultsToNoFixture pins the default: no fixture is selected,
 // so the launcher serves the real corpus.
 func TestResolveConfigDefaultsToNoFixture(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, nil)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -73,6 +78,7 @@ func TestResolveConfigDefaultsToNoFixture(t *testing.T) {
 }
 
 func TestResolveConfigRejectsInvalidPort(t *testing.T) {
+	t.Parallel()
 	for _, value := range []string{"abc", "0", "70000", "-1", ""} {
 		if _, err := resolve(nil, map[string]string{"AYOKODING_WEB_PORT": value}); err == nil {
 			t.Fatalf("port %q must fail", value)
@@ -113,6 +119,7 @@ func TestOSEnvironmentSnapshotsLauncher(t *testing.T) {
 }
 
 func TestResolveConfigRejectsInvalidFlag(t *testing.T) {
+	t.Parallel()
 	if _, err := resolve([]string{"--port", "nope"}, nil); err == nil {
 		t.Fatal("invalid --port must fail")
 	}
@@ -124,6 +131,7 @@ func TestResolveConfigRejectsInvalidFlag(t *testing.T) {
 }
 
 func TestResolveErrorNamesSource(t *testing.T) {
+	t.Parallel()
 	if _, err := resolve(nil, map[string]string{"AYOKODING_WEB_PORT": "abc"}); err == nil {
 		t.Fatal("invalid env port must fail")
 	} else if got := err.Error(); !contains(got, "AYOKODING_WEB_PORT") {
@@ -132,6 +140,7 @@ func TestResolveErrorNamesSource(t *testing.T) {
 }
 
 func TestResolveRejectsUnknownAndMissingFlags(t *testing.T) {
+	t.Parallel()
 	if _, err := resolve([]string{"--bogus"}, nil); err == nil {
 		t.Fatal("unknown flag must fail")
 	}
@@ -144,6 +153,7 @@ func TestResolveRejectsUnknownAndMissingFlags(t *testing.T) {
 }
 
 func TestResolveEqualsFormFlag(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve([]string{"--port=3333"}, nil)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -154,12 +164,14 @@ func TestResolveEqualsFormFlag(t *testing.T) {
 }
 
 func TestResolveFixtureMissingValue(t *testing.T) {
+	t.Parallel()
 	if _, err := resolve([]string{"--fixture"}, nil); err == nil {
 		t.Fatal("missing fixture value must fail")
 	}
 }
 
 func TestResolveFixtureModes(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve([]string{"--fixture", "unavailable-catalog"}, nil)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -177,6 +189,7 @@ func TestResolveFixtureModes(t *testing.T) {
 }
 
 func TestCanonicalRedirect(t *testing.T) {
+	t.Parallel()
 	destination, err := web.CanonicalRedirect(map[string]string{"/old": "/new"}, "/old")
 	if err != nil || destination != "/new" {
 		t.Fatalf("redirect = %q, %v; want /new", destination, err)
@@ -196,6 +209,7 @@ func contains(body, fragment string) bool {
 }
 
 func TestSupportedLocales(t *testing.T) {
+	t.Parallel()
 	for _, locale := range []string{"en", "id"} {
 		if !web.IsSupportedLocale(locale) {
 			t.Fatalf("locale %q must be supported", locale)

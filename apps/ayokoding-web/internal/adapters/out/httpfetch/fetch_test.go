@@ -29,6 +29,7 @@ type failingClose struct{ io.Reader }
 func (failingClose) Close() error { return errors.New("close failed") }
 
 func TestProbeReportsAFailedBodyCloseInsteadOfDiscardingIt(t *testing.T) {
+	t.Parallel()
 	transport := roundTripFunc(func(*http.Request) (*http.Response, error) {
 		response := answer(200, "")
 		response.Body = failingClose{strings.NewReader("")}
@@ -42,6 +43,7 @@ func TestProbeReportsAFailedBodyCloseInsteadOfDiscardingIt(t *testing.T) {
 }
 
 func TestProbeReportsTheStatusAndNeverFollowsARedirect(t *testing.T) {
+	t.Parallel()
 	transport := roundTripFunc(func(r *http.Request) (*http.Response, error) {
 		switch r.URL.Path {
 		case "/en":

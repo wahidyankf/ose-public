@@ -8,6 +8,7 @@ import (
 // locale's landing when the course has a page there, the fallback locale's landing when it does not, and the
 // requested locale's URL when the course is published in neither. Pure: the same maps always give the same link.
 func TestCourseLandingHrefFallsBackToThePublishedLocale(t *testing.T) {
+	t.Parallel()
 	here := map[string]bool{"go-basics": true}
 	fallback := map[string]bool{"go-basics": true, "web": true, "go-web": true}
 	for _, tc := range []struct{ locale, course, want string }{

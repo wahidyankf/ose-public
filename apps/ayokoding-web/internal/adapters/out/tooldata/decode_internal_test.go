@@ -13,6 +13,7 @@ func malformedSource() ([]byte, error) { return []byte("{"), nil }
 
 // TestLoadBenchmarkServesTheEmbeddedDatasetWhenItLoads proves the shared benchmark loads its embedded copy.
 func TestLoadBenchmarkServesTheEmbeddedDatasetWhenItLoads(t *testing.T) {
+	t.Parallel()
 	if dataset := LoadBenchmark(shareddata.Benchmark); len(dataset.Models) == 0 {
 		t.Fatal("the embedded benchmark dataset must load with its models")
 	}
@@ -21,6 +22,7 @@ func TestLoadBenchmarkServesTheEmbeddedDatasetWhenItLoads(t *testing.T) {
 // TestLoadBenchmarkFallsBackToAnEmptyDatasetOnAFailedLoad proves an unreadable or malformed embedded copy yields an
 // empty dataset, which renders as the intentional empty state, rather than fixture values or a crash.
 func TestLoadBenchmarkFallsBackToAnEmptyDatasetOnAFailedLoad(t *testing.T) {
+	t.Parallel()
 	for name, read := range map[string]func() ([]byte, error){"unreadable": unreadableSource, "malformed": malformedSource} {
 		if dataset := LoadBenchmark(read); dataset == nil || len(dataset.Models) != 0 {
 			t.Fatalf("%s benchmark copy must fall back to an empty dataset, got %+v", name, dataset)
@@ -30,6 +32,7 @@ func TestLoadBenchmarkFallsBackToAnEmptyDatasetOnAFailedLoad(t *testing.T) {
 
 // TestLoadCalculatorServesTheEmbeddedDatasetWhenItLoads proves the shared calculator loads its embedded copies.
 func TestLoadCalculatorServesTheEmbeddedDatasetWhenItLoads(t *testing.T) {
+	t.Parallel()
 	dataset, _ := LoadCalculator(shareddata.CostOfLiving, shareddata.Fx)
 	if len(dataset.Cities) == 0 {
 		t.Fatal("the embedded calculator dataset must load with its cities")
@@ -39,6 +42,7 @@ func TestLoadCalculatorServesTheEmbeddedDatasetWhenItLoads(t *testing.T) {
 // TestLoadCalculatorFallsBackToAnEmptyDatasetOnAFailedLoad proves each failed embedded copy, readable or not, yields
 // an empty calculator rather than partial data.
 func TestLoadCalculatorFallsBackToAnEmptyDatasetOnAFailedLoad(t *testing.T) {
+	t.Parallel()
 	cases := map[string][2]func() ([]byte, error){
 		"unreadable cost-of-living copy": {unreadableSource, shareddata.Fx},
 		"unreadable FX copy":             {shareddata.CostOfLiving, unreadableSource},

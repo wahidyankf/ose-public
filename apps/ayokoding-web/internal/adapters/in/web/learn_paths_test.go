@@ -70,6 +70,7 @@ func requireAll(t *testing.T, page, body string, wants []string) {
 // TestPathsHubShowsCareerArcsAndSkillPathsAsCards proves the paths hub groups the careers paths under their arc with the
 // category strapline, lists the skills paths as cards under their own strapline, and links the course library.
 func TestPathsHubShowsCareerArcsAndSkillPathsAsCards(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths")
 	requireAll(t, "paths hub", body, []string{
 		"Choose your path.",
@@ -93,6 +94,7 @@ func TestPathsHubShowsCareerArcsAndSkillPathsAsCards(t *testing.T) {
 // TestPathCategoryPagesListTheirArcsOrPaths proves the careers category lists each arc under a heading that links to
 // the arc page, with its path cards, and the skills category lists its paths as cards.
 func TestPathCategoryPagesListTheirArcsOrPaths(t *testing.T) {
+	t.Parallel()
 	careers := getPage(t, pathsDeps(), "/en/learn/paths/careers")
 	requireAll(t, "careers category", careers, []string{
 		"<h1>Careers</h1>",
@@ -149,6 +151,7 @@ func requireNotFound(t *testing.T, deps web.Deps, target string) {
 // roles, nor a known category (careers or skills) answers the localized not-found page in both locales. The empty state
 // is reserved for a known category.
 func TestUnknownPathShapesAnswerNotFound(t *testing.T) {
+	t.Parallel()
 	for _, target := range []string{
 		"/en/learn/paths/not-a-category",
 		"/en/learn/paths/careers/not-a-real",
@@ -167,6 +170,7 @@ func TestUnknownPathShapesAnswerNotFound(t *testing.T) {
 // TestDraftPathIndexAnswersNotFound proves the draft index pages of the e2e fixture paths answer the localized not-found
 // page in both locales, because drafts are not published.
 func TestDraftPathIndexAnswersNotFound(t *testing.T) {
+	t.Parallel()
 	for _, target := range []string{
 		"/en/learn/paths/skills/e2e-fixture-alpha",
 		"/en/learn/paths/skills/e2e-fixture-beta",
@@ -180,6 +184,7 @@ func TestDraftPathIndexAnswersNotFound(t *testing.T) {
 // TestKnownCategoryWithoutPublishedPathsKeepsItsEmptyState proves a known category with no published paths still answers
 // 200 with the intentional empty state, in both locales.
 func TestKnownCategoryWithoutPublishedPathsKeepsItsEmptyState(t *testing.T) {
+	t.Parallel()
 	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
 	deps.Paths = coursepaths.NewFakeStore(nil, nil, nil)
 	for _, target := range []string{"/en/learn/paths/careers", "/en/learn/paths/skills", "/id/learn/paths/careers", "/id/learn/paths/skills"} {

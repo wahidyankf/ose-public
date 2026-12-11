@@ -15,6 +15,7 @@ var sidebarLinkElement = regexp.MustCompile(`<a ([^>]*)>([^<]*)</a>`)
 // TestSidebarLinksCarryTheirFullLabelAsTooltip locks S-02 (EWT-19): the sidebar clips a long label silently, so each link
 // carries its full label as its title, and the tooltip adds no accessible name of its own (the old tree's title={node.title}).
 func TestSidebarLinksCarryTheirFullLabelAsTooltip(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
 	start := strings.Index(body, "<aside data-sidebar-nav")

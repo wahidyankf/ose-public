@@ -17,6 +17,7 @@ func fixturePages() []content.Page {
 }
 
 func TestPublishedHidesDraftsAndOrdersByWeight(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(fixturePages())
 	pages := store.Published("en")
 	if len(pages) != 2 {
@@ -28,6 +29,7 @@ func TestPublishedHidesDraftsAndOrdersByWeight(t *testing.T) {
 }
 
 func TestFindResolvesLesson(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(fixturePages())
 	page, ok := store.Lookup("en", "learn/courses/go-basics/learning/hello-world")
 	if !ok {
@@ -39,6 +41,7 @@ func TestFindResolvesLesson(t *testing.T) {
 }
 
 func TestFindHidesDraftRoute(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(fixturePages())
 	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/draft-note"); ok {
 		t.Fatal("draft route must not resolve")
@@ -46,6 +49,7 @@ func TestFindHidesDraftRoute(t *testing.T) {
 }
 
 func TestFindMissingReturnsFalse(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(fixturePages())
 	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/nope"); ok {
 		t.Fatal("missing lesson must not resolve")
@@ -53,6 +57,7 @@ func TestFindMissingReturnsFalse(t *testing.T) {
 }
 
 func TestShowDraftsRevealsDraftsForFixtures(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(fixturePages())
 	store.ShowDrafts(true)
 	pages := store.Published("en")
@@ -65,6 +70,7 @@ func TestShowDraftsRevealsDraftsForFixtures(t *testing.T) {
 }
 
 func TestDiagnosticsRoundTrip(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(fixturePages())
 	if len(store.Diagnostics()) != 0 {
 		t.Fatal("fresh store must have no diagnostics")
@@ -76,6 +82,7 @@ func TestDiagnosticsRoundTrip(t *testing.T) {
 }
 
 func TestSplitFrontmatterVariants(t *testing.T) {
+	t.Parallel()
 	front, body := content.SplitFrontmatter("---\ntitle: Hi\n---\n# Body\n")
 	if front != "title: Hi" || body != "# Body\n" {
 		t.Fatalf("dash fence split = %q/%q", front, body)
@@ -95,6 +102,7 @@ func TestSplitFrontmatterVariants(t *testing.T) {
 }
 
 func TestSplitFrontmatter(t *testing.T) {
+	t.Parallel()
 	front, body := content.SplitFrontmatter("+++\ntitle = \"Hi\"\n+++\n# Body\n")
 	if !strings.Contains(front, "title") {
 		t.Fatalf("frontmatter = %q, want title metadata", front)

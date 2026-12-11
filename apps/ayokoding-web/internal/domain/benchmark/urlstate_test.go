@@ -7,6 +7,7 @@ import (
 )
 
 func TestBenchmarkURLRoundTripPreservesState(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	original := benchmark.UrlState{Harness: "cursor", Tier: "planning", Sub: "gpt-5.6-terra", SubHarness: "command-code"}
 	restored, validity := benchmark.DecodeState(mustParseBenchmarkQuery(t, benchmark.EncodeState(original, "command-code-pro")), dataset)
@@ -19,6 +20,7 @@ func TestBenchmarkURLRoundTripPreservesState(t *testing.T) {
 }
 
 func TestBenchmarkEncodeOmitsDefaults(t *testing.T) {
+	t.Parallel()
 	if got := benchmark.EncodeState(benchmark.UrlState{}, "command-code-pro"); got != "" {
 		t.Fatalf("empty state encodes to %q, want empty", got)
 	}
@@ -37,6 +39,7 @@ func TestBenchmarkEncodeOmitsDefaults(t *testing.T) {
 }
 
 func TestBenchmarkDuplicateParameterUsesFirstValue(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	state, validity := benchmark.DecodeState(mustParseBenchmarkQuery(t, "harness=cursor&harness=codex-cli&tier=planning&tier=ultra"), dataset)
 	if validity != benchmark.Valid {
@@ -48,6 +51,7 @@ func TestBenchmarkDuplicateParameterUsesFirstValue(t *testing.T) {
 }
 
 func TestBenchmarkUnknownScalarRecoversToUnset(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	state, validity := benchmark.DecodeState(mustParseBenchmarkQuery(t, "harness=nope&tier=nope&sub=nope&sub-harness=nope"), dataset)
 	if validity != benchmark.Valid {
@@ -59,6 +63,7 @@ func TestBenchmarkUnknownScalarRecoversToUnset(t *testing.T) {
 }
 
 func TestBenchmarkNestedOrUnexpectedFieldIsInvalidFilters(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	for _, query := range []string{
 		"harness[cursor]=1",
@@ -75,6 +80,7 @@ func TestBenchmarkNestedOrUnexpectedFieldIsInvalidFilters(t *testing.T) {
 }
 
 func TestLoadDatasetRejectsInvalidInput(t *testing.T) {
+	t.Parallel()
 	for _, raw := range []string{
 		`not json`,
 		`{}`,
@@ -87,6 +93,7 @@ func TestLoadDatasetRejectsInvalidInput(t *testing.T) {
 }
 
 func TestBenchmarkSubTargetMustBeFrontierRosterModel(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	state, validity := benchmark.DecodeState(mustParseBenchmarkQuery(t, "sub=composer-2.5"), dataset)
 	if validity != benchmark.Valid {

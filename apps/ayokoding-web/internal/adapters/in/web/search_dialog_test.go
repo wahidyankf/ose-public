@@ -11,6 +11,7 @@ import (
 // TestSearchDialogAnnouncesResultsPolitely proves the search dialog carries a polite, atomic status region whose
 // localised result messages are rendered as data attributes in each locale (the script sets the text from them).
 func TestSearchDialogAnnouncesResultsPolitely(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	cases := map[string][]string{
 		"/en": {
@@ -45,6 +46,7 @@ func TestSearchDialogAnnouncesResultsPolitely(t *testing.T) {
 // TestSearchDialogScriptIsServedFromItsOwnAsset proves the dialog behaviour ships as the search-dialog script the
 // layout references, and that the inline layout script no longer carries the search code.
 func TestSearchDialogScriptIsServedFromItsOwnAsset(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en").Body.String()
 	if !strings.Contains(body, "/assets/js/search-dialog.js") {

@@ -16,6 +16,7 @@ import (
 // px; and the Course contents heading took the prose h2 margins (48 px above, 24 px below) where the old heading is
 // mb-4 under the header's mb-8.
 func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, courseLandingDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 	page := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics").Body.String()
@@ -61,6 +62,7 @@ func TestCourseLandingStructureMatchesTheOldLanding(t *testing.T) {
 // navigation, as the old "This course is part of" block is. The new block was a plain section, so the course landing had
 // one landmark less than the old one at 375 and at 768 and 1280. P6-Fix-Rest, course landing.
 func TestCoursePathsBlockIsANavigationLandmark(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/courses/go-basics")
 	if !strings.Contains(body, `<nav aria-label="This course is part of" class="course-paths">`) {
 		t.Fatal("the course's paths block must be a named navigation landmark, as the old course page's block is")

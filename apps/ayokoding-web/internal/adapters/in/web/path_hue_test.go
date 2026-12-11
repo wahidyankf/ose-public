@@ -7,6 +7,7 @@ import "testing"
 // hue. One case per old hue, so the five mapped hues are each proven. The sixth hue (sky) is the skills section accent,
 // not a card hue, and is not tested here.
 func TestPathHue(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name   string
 		pathID string
@@ -24,6 +25,7 @@ func TestPathHue(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			if got := pathHue(tc.pathID, tc.arc); got != tc.want {
 				t.Fatalf("pathHue(%q, %q) = %q, want %q", tc.pathID, tc.arc, got, tc.want)
 			}

@@ -15,6 +15,7 @@ const drillShared = "adults=2&schoolkids=1&schooltype=private&area=rural"
 // TestCostRowCountryLinkKeepsTheSharedInputs checks the country and city links of a cost table row on the cost tab with
 // no city chosen: the country link keeps the region and the shared inputs, and the city link adds the city's country.
 func TestCostRowCountryLinkKeepsTheSharedInputs(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "region=asean&"+drillShared), dataset, matrix, "en")
 	row := costRowFor(t, fragment.CostTable.Rows, "jakarta")
@@ -29,6 +30,7 @@ func TestCostRowCountryLinkKeepsTheSharedInputs(t *testing.T) {
 // TestSavingsRowCityLinkKeepsTheSavingsInputs checks the savings tab's city link: it opens the cost tab on that city and
 // keeps the household, school type, area, and the gross salary the reader entered.
 func TestSavingsRowCityLinkKeepsTheSavingsInputs(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=savings&gross=3000&region=asean&"+drillShared), dataset, matrix, "en")
 	for _, row := range fragment.SavingsTable.Rows {
@@ -47,6 +49,7 @@ func TestSavingsRowCityLinkKeepsTheSavingsInputs(t *testing.T) {
 // TestBackLinkToAllCitiesKeepsTheSharedInputs checks the back link of the city detail: it drops the city and keeps the
 // region, the country, and the shared household, school type, and area, so going back loses none of them.
 func TestBackLinkToAllCitiesKeepsTheSharedInputs(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "region=asean&country=id&city=jakarta&"+drillShared), dataset, matrix, "en")
 	if !fragment.ShowCityDetail {

@@ -15,6 +15,7 @@ var menuItemEnd = regexp.MustCompile(`</a\s*>`)
 // switcher's LOCALE_LABELS: "English" and "Bahasa Indonesia". The Indonesian name is the widest item, so its width sets
 // the width of the menu box (P6-Fix-Shell, P6S-02).
 func TestLocaleMenuLabelsMatchTheOldSwitcher(t *testing.T) {
+	t.Parallel()
 	deps := outlineDeps(t)
 	cases := []struct {
 		target string

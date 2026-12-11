@@ -12,6 +12,7 @@ import (
 // 14px semibold uppercase muted label with tracking, not a 1.5rem page heading. Category pages use the flat branch, so
 // this rule is hub-only.
 func TestPathsHubCategoryHeadingIsTheOldEyebrow(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -29,6 +30,7 @@ func TestPathsHubCategoryHeadingIsTheOldEyebrow(t *testing.T) {
 // TestPathsHubStraplineIsScreenReaderOnly proves the hub's category strapline is visually hidden, as the old hub's
 // strapline is (sr-only). The category page keeps its visible paragraph.
 func TestPathsHubStraplineIsScreenReaderOnly(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/paths").Body.String()
 
@@ -41,6 +43,7 @@ func TestPathsHubStraplineIsScreenReaderOnly(t *testing.T) {
 // text-xs medium label with mt-6, and a mt-2 card list. The three columns from lg are tested separately
 // (TestPathsHubArcGridIsThreeColumnsFromLg); the earlier two-column decision was measured with the category margin.
 func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -61,6 +64,7 @@ func TestPathsHubArcLabelAndGridsAreTheOldLayout(t *testing.T) {
 // first category heading sits directly under the intro paragraph (box dump: intro ends at 128 px, heading at 128 px), and
 // the categories follow each other without a gap. A 2.5rem top margin added 40 px at 375 and 1280 alike.
 func TestPathsHubCategoryStartsUnderTheIntro(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -75,6 +79,7 @@ func TestPathsHubCategoryStartsUnderTheIntro(t *testing.T) {
 // made the new 1280 hub 7 percent shorter. The earlier three-column attempt was measured with the 2.5rem category margin
 // still present, so it is re-measured here without it (D42 hub attempt 2).
 func TestPathsHubArcGridIsThreeColumnsFromLg(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -88,6 +93,7 @@ func TestPathsHubArcGridIsThreeColumnsFromLg(t *testing.T) {
 // group), keeps the old two columns at md and up. The old skills list is `md:grid-cols-2`; only the careers arcs take three
 // columns from lg. P6-Fix-Rest, paths hub 1280 (the three-column skills list was 56 px taller than the old one).
 func TestPathsHubSkillsListKeepsItsTwoColumns(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -100,6 +106,7 @@ func TestPathsHubSkillsListKeepsItsTwoColumns(t *testing.T) {
 // TestPathsHubEndsWithItsBrowseLinkAndNoLearningNavigation proves the hub has no learning navigation block below its
 // categories, as the old hub has none; its browse link is the last element (P6-Fix-Rest, paths hub).
 func TestPathsHubEndsWithItsBrowseLinkAndNoLearningNavigation(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths")
 	if strings.Contains(body, "data-learning-nav") {
 		t.Fatal("the paths hub must not render a learning navigation block below its categories")
@@ -112,6 +119,7 @@ func TestPathsHubEndsWithItsBrowseLinkAndNoLearningNavigation(t *testing.T) {
 // TestPathsHubBrowseLinkAndSkillsListKeepTheOldSpacing proves the browse link is mt-6 with a 20 px line, and the skills
 // list sits mt-4 under its eyebrow, as the old hub does (P6-Fix-Rest, paths hub).
 func TestPathsHubBrowseLinkAndSkillsListKeepTheOldSpacing(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 

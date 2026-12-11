@@ -78,6 +78,7 @@ func textOf(body string) string {
 // TestLoadedBodyIsPlainAndDisplayedBodyIsHighlighted pins the split the loader makes: BodyHTML is the plain render that
 // search reads, DisplayHTML is the highlighted render a reader sees, and both carry the same text.
 func TestLoadedBodyIsPlainAndDisplayedBodyIsHighlighted(t *testing.T) {
+	t.Parallel()
 	store, page := loadedLesson(t, lessonTree(1), 0)
 	if strings.Contains(page.BodyHTML, "tok-") {
 		t.Fatalf("the loaded body carries token spans; it must stay plain: %q", page.BodyHTML)
@@ -93,6 +94,7 @@ func TestLoadedBodyIsPlainAndDisplayedBodyIsHighlighted(t *testing.T) {
 
 // TestDisplayHTMLServesTheCacheOnRepeatReads proves a second read of one page returns the first render from the cache.
 func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
+	t.Parallel()
 	store, hl, page := loadedLessonWithHighlighter(t, lessonTree(1), 0)
 	first := store.DisplayHTML(page)
 	second := store.DisplayHTML(page)
@@ -107,6 +109,7 @@ func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
 // TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed proves the cache never holds more than highlightLimit bodies,
 // that a read refreshes an entry, and that an evicted page renders again to the same body.
 func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
+	t.Parallel()
 	count := highlightLimit + 3
 	store, hl, err := load(lessonTree(count))
 	if err != nil {
@@ -149,6 +152,7 @@ func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
 // TestDisplayHTMLIsSafeForConcurrentReaders reads every page from several goroutines at once, so the race detector sees
 // the shared cache and the shared source; every reader gets the same body for a page.
 func TestDisplayHTMLIsSafeForConcurrentReaders(t *testing.T) {
+	t.Parallel()
 	const count = 6
 	store, err := LoadFS(lessonTree(count))
 	if err != nil {
@@ -179,6 +183,7 @@ func TestDisplayHTMLIsSafeForConcurrentReaders(t *testing.T) {
 
 // TestHighlightCachePutKeepsAnExistingEntry proves a second put for one path keeps the first body.
 func TestHighlightCachePutKeepsAnExistingEntry(t *testing.T) {
+	t.Parallel()
 	cache := newHighlightCache()
 	cache.put("en/a.md", "first")
 	cache.put("en/a.md", "second")
@@ -207,6 +212,7 @@ func (corpus unreadableAfterLoad) ReadFile(name string) ([]byte, error) {
 // TestDisplayHTMLFallsBackToThePlainBodyWhenSourceIsGone proves a page whose source cannot be read again still shows
 // its loaded body with the same text, instead of an empty page.
 func TestDisplayHTMLFallsBackToThePlainBodyWhenSourceIsGone(t *testing.T) {
+	t.Parallel()
 	failing := false
 	corpus := unreadableAfterLoad{MapFS: lessonTree(1), failing: &failing}
 	store, err := LoadFS(corpus)
@@ -225,6 +231,7 @@ func TestDisplayHTMLFallsBackToThePlainBodyWhenSourceIsGone(t *testing.T) {
 
 // TestDisplayHTMLOfAPageWithoutSourceIsItsBody proves a seeded page, which has no source to highlight, shows BodyHTML.
 func TestDisplayHTMLOfAPageWithoutSourceIsItsBody(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore(nil)
 	page := content.Page{Title: "Seeded", BodyHTML: "<p>seeded body</p>"}
 	if got := store.DisplayHTML(page); got != "<p>seeded body</p>" {
@@ -235,6 +242,7 @@ func TestDisplayHTMLOfAPageWithoutSourceIsItsBody(t *testing.T) {
 // TestHighlightOfAPageWithoutSourceDefersToTheBody proves the highlighter declines a seeded page, which has no source
 // to render, so the catalog shows that page's BodyHTML.
 func TestHighlightOfAPageWithoutSourceDefersToTheBody(t *testing.T) {
+	t.Parallel()
 	hl := newHighlighter(lessonTree(1))
 	if html, ok := hl.Highlight(content.Page{BodyHTML: "<p>seeded body</p>"}); ok || html != "" {
 		t.Fatalf("Highlight of a page without source = %q, %v; want no highlighted body", html, ok)

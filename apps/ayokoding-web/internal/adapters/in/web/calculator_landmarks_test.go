@@ -22,6 +22,7 @@ var landmarkPattern = regexp.MustCompile(`<(header|nav|main|aside|footer)[\s>]|r
 // The savings and minimum-role tabs render one card per city, so a card header written as a header tag would add one
 // landmark per card. The card head is a div, which carries no landmark role (P6-Fix-Calc).
 func TestCalculatorLandmarks(t *testing.T) {
+	t.Parallel()
 	const wantLandmarks = 8
 	tabs := []string{
 		"/en/tools/cost-of-living-calculator",
@@ -30,6 +31,7 @@ func TestCalculatorLandmarks(t *testing.T) {
 	}
 	for _, path := range tabs {
 		t.Run(path, func(t *testing.T) {
+			t.Parallel()
 			handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 			recorder := request(t, handler, http.MethodGet, path)
 			if recorder.Code != http.StatusOK {

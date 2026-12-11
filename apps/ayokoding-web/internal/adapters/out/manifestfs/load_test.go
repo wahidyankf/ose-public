@@ -87,18 +87,21 @@ func fixtureManifestTree() fstest.MapFS {
 }
 
 func TestCoursePathsLoadFSMissingRootFails(t *testing.T) {
+	t.Parallel()
 	if _, err := manifestfs.LoadFS(unreadableFS{}); err == nil {
 		t.Fatal("LoadFS with a missing root must fail")
 	}
 }
 
 func TestCoursePathsLoadFSRejectsFileRoot(t *testing.T) {
+	t.Parallel()
 	if _, err := manifestfs.LoadFS(fileRootFS{}); err == nil {
 		t.Fatal("LoadFS with a file root must fail")
 	}
 }
 
 func TestCoursePathsLoadFSDotJSONBasenameSkips(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(fstest.MapFS{".json": manifestFile(`{"title": "Nameless"}`)})
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
@@ -112,6 +115,7 @@ func TestCoursePathsLoadFSDotJSONBasenameSkips(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSReportsUnreadableManifest(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(faultyTree{
 		MapFS:           fixtureManifestTree(),
 		unreadableFiles: map[string]bool{"careers/backend.json": true},
@@ -131,6 +135,7 @@ func TestCoursePathsLoadFSReportsUnreadableManifest(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSSkipsUnreadableSection(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(faultyTree{
 		MapFS:          fixtureManifestTree(),
 		unreadableDirs: map[string]bool{"careers": true},
@@ -144,6 +149,7 @@ func TestCoursePathsLoadFSSkipsUnreadableSection(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSKeepsManifestPhaseOrder(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(fixtureManifestTree())
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
@@ -171,6 +177,7 @@ func TestCoursePathsLoadFSKeepsManifestPhaseOrder(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSSkipsMalformedManifestWithDiagnostic(t *testing.T) {
+	t.Parallel()
 	tree := fixtureManifestTree()
 	tree["careers/broken-manifest.json"] = manifestFile(`{"pathId": "careers/broken", "phases": [`)
 	tree["careers/untitled.json"] = manifestFile(`{"description": "No identity."}`)
@@ -192,6 +199,7 @@ func TestCoursePathsLoadFSSkipsMalformedManifestWithDiagnostic(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(fstest.MapFS{
 		"flat.json": manifestFile(`{
   "id": "backend",
@@ -241,6 +249,7 @@ func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
 }
 
 func TestActivePathContextSelectsMemberCourseOnly(t *testing.T) {
+	t.Parallel()
 	store, err := manifestfs.LoadFS(fixtureManifestTree())
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)

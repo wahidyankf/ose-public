@@ -13,6 +13,7 @@ func decodeCalculatorState(t *testing.T, dataset calculator.Dataset, encoded str
 }
 
 func TestCalculatorURLRoundTripPreservesInputs(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	original, validity := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&adults=2&preschool=1&schoolkids=2&schooltype=private&area=rural")
 	if validity != calculator.Valid {
@@ -28,6 +29,7 @@ func TestCalculatorURLRoundTripPreservesInputs(t *testing.T) {
 }
 
 func TestCalculatorEncodeOmitsDefaults(t *testing.T) {
+	t.Parallel()
 	if got := calculator.EncodeState(calculator.DefaultState()); got != "" {
 		t.Fatalf("default state encodes to %q, want empty", got)
 	}
@@ -44,6 +46,7 @@ func TestCalculatorEncodeOmitsDefaults(t *testing.T) {
 }
 
 func TestCalculatorBlankTargetStaysDistinctFromExplicitZero(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	blank, _ := decodeCalculatorState(t, dataset, "tab=min-role")
 	if blank.MinRole.TargetRaw != "" {
@@ -64,6 +67,7 @@ func TestCalculatorBlankTargetStaysDistinctFromExplicitZero(t *testing.T) {
 }
 
 func TestCalculatorInvalidInputsUseCodecRecovery(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	state, validity := decodeCalculatorState(t, dataset, "tab=nope&region=nope&country=nope&city=nope&adults=5&preschool=9&schoolkids=-1&schooltype=nope&area=nope&gross=abc&baseline=nope&mygrosscur=nope&displaycur=")
 	if validity != calculator.Valid {
@@ -76,6 +80,7 @@ func TestCalculatorInvalidInputsUseCodecRecovery(t *testing.T) {
 }
 
 func TestCalculatorDuplicateParameterUsesFirstValue(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	state, validity := decodeCalculatorState(t, dataset, "adults=2&adults=1&gross=8000&gross=1&tab=savings&tab=cost")
 	if validity != calculator.Valid {
@@ -87,6 +92,7 @@ func TestCalculatorDuplicateParameterUsesFirstValue(t *testing.T) {
 }
 
 func TestCalculatorNestedOrUnexpectedFieldIsInvalidFilters(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	for _, query := range []string{
 		"tab=cost&city[jakarta]=1",
@@ -103,6 +109,7 @@ func TestCalculatorNestedOrUnexpectedFieldIsInvalidFilters(t *testing.T) {
 }
 
 func TestCalculatorGeographyChangeRemovesIncompatibleCity(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	// Narrower wins: an explicit city backfills its country and region.
 	state, _ := decodeCalculatorState(t, dataset, "city=jakarta&region=europe")
@@ -138,6 +145,7 @@ func TestCalculatorGeographyChangeRemovesIncompatibleCity(t *testing.T) {
 }
 
 func TestCalculatorScopedCitiesFollowNarrowerWins(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	all := calculator.ScopedCities(dataset, "", "", "")
 	if len(all) != len(dataset.Cities) {
@@ -161,6 +169,7 @@ func TestCalculatorScopedCitiesFollowNarrowerWins(t *testing.T) {
 // TestSavingsSortField checks the sort query field: both values survive the URL round trip, the default
 // descending order is not encoded, and an unknown value falls back to desc.
 func TestSavingsSortField(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	for _, sortValue := range []string{"asc", "desc"} {
 		state, validity := decodeCalculatorState(t, dataset, "tab=savings&gross=5000&sort="+sortValue)

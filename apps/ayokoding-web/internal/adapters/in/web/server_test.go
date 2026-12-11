@@ -23,6 +23,7 @@ func request(t *testing.T, handler http.Handler, method, target string) *httptes
 }
 
 func TestRootRedirectsToEnglish(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/")
 	if recorder.Code != http.StatusPermanentRedirect {
 		t.Fatalf("root status = %d, want 308", recorder.Code)
@@ -33,6 +34,7 @@ func TestRootRedirectsToEnglish(t *testing.T) {
 }
 
 func TestUppercaseLocaleResolvesLowercase(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for source, destination := range map[string]string{"/EN": "/en", "/ID": "/id", "/EN/learn/courses": "/en/learn/courses"} {
 		recorder := request(t, handler, http.MethodGet, source)
@@ -46,6 +48,7 @@ func TestUppercaseLocaleResolvesLowercase(t *testing.T) {
 }
 
 func TestHomeUsesRouteLanguage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale)
@@ -59,6 +62,7 @@ func TestHomeUsesRouteLanguage(t *testing.T) {
 }
 
 func TestLessonRendersTitleAndBody(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("lesson status = %d, want 200", recorder.Code)
@@ -73,6 +77,7 @@ func TestLessonRendersTitleAndBody(t *testing.T) {
 }
 
 func TestDraftRouteIsNotFound(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics/learning/draft-note")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("draft status = %d, want 404", recorder.Code)
@@ -80,6 +85,7 @@ func TestDraftRouteIsNotFound(t *testing.T) {
 }
 
 func TestMissingPageIsLocalizedNotFound(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics/learning/nope")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("missing status = %d, want 404", recorder.Code)
@@ -90,6 +96,7 @@ func TestMissingPageIsLocalizedNotFound(t *testing.T) {
 }
 
 func TestInventoryRedirectPreservesQuery(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/old-guide?from=local")
 	if recorder.Code != http.StatusPermanentRedirect {
 		t.Fatalf("inventory status = %d, want 308", recorder.Code)
@@ -100,6 +107,7 @@ func TestInventoryRedirectPreservesQuery(t *testing.T) {
 }
 
 func TestDiscoveryDocuments(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	sitemap := request(t, handler, http.MethodGet, "/sitemap.xml")
 	if sitemap.Code != http.StatusOK || !strings.Contains(sitemap.Header().Get("Content-Type"), "application/xml") {
@@ -141,6 +149,7 @@ func TestDiscoveryDocuments(t *testing.T) {
 }
 
 func TestCatalogGroupsCourses(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("catalog status = %d, want 200", recorder.Code)
@@ -152,6 +161,7 @@ func TestCatalogGroupsCourses(t *testing.T) {
 }
 
 func TestCourseLandingShowsPrereqsAndLessons(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	landing := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics")
 	if landing.Code != http.StatusOK {
@@ -184,6 +194,7 @@ func TestCourseLandingShowsPrereqsAndLessons(t *testing.T) {
 }
 
 func TestOutlineCourseHonesty(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/outline-only")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("outline status = %d, want 200", recorder.Code)
@@ -198,6 +209,7 @@ func TestOutlineCourseHonesty(t *testing.T) {
 }
 
 func TestInvalidPathContextFallsBack(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics?path=no-such-path")
 	if recorder.Code != http.StatusOK {
@@ -212,6 +224,7 @@ func TestInvalidPathContextFallsBack(t *testing.T) {
 }
 
 func TestPathRoadmapPhaseOrder(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/paths/backend-id")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("path status = %d, want 200", recorder.Code)
@@ -225,6 +238,7 @@ func TestPathRoadmapPhaseOrder(t *testing.T) {
 }
 
 func TestEmptyPathCategory(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/paths/skills")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("category status = %d, want 200", recorder.Code)
@@ -235,6 +249,7 @@ func TestEmptyPathCategory(t *testing.T) {
 }
 
 func TestBenchmarkPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	vector := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark?harness=command-code-pro&tier=planning")
 	if vector.Code != http.StatusOK {
@@ -273,6 +288,7 @@ func TestBenchmarkPage(t *testing.T) {
 }
 
 func TestCalculatorPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	vector := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore")
 	if vector.Code != http.StatusOK {
@@ -302,6 +318,7 @@ func TestCalculatorPage(t *testing.T) {
 }
 
 func TestHtmxBenchmarkFragment(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	vector := request(t, handler, http.MethodGet, "/htmx/benchmark?harness=command-code-pro&tier=planning")
 	if vector.Code != http.StatusOK {
@@ -343,6 +360,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 }
 
 func TestHtmxCalculatorFragment(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	vectorURL := "/htmx/calculator?locale=en&city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore"
 	vector := request(t, handler, http.MethodGet, vectorURL)
@@ -381,6 +399,7 @@ func TestHtmxCalculatorFragment(t *testing.T) {
 }
 
 func TestToolFilterFormsUseSelectsWithReset(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	benchmark := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark?tier=ultra")
 	if benchmark.Code != http.StatusOK {
@@ -423,6 +442,7 @@ func TestToolFilterFormsUseSelectsWithReset(t *testing.T) {
 // TestCalculatorWithoutCityShowsNoGuidance replaces the earlier guidance check: the paragraph is new-only text, so the
 // page and the fragment render no guidance and no estimate block without a city (P6-Fix-Calc, D36).
 func TestCalculatorWithoutCityShowsNoGuidance(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	if page.Code != http.StatusOK {
@@ -445,6 +465,7 @@ func TestCalculatorWithoutCityShowsNoGuidance(t *testing.T) {
 }
 
 func TestHtmxFragmentsPushCanonicalPageURL(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	benchmark := request(t, handler, http.MethodGet, "/htmx/benchmark?tier=ultra")
 	if push := benchmark.Header().Get("Hx-Push-Url"); push != "/en/tools/ai-benchmark?tier=ultra" {
@@ -470,6 +491,7 @@ func TestHtmxFragmentsPushCanonicalPageURL(t *testing.T) {
 }
 
 func TestHtmxFragmentsPushLocaleAwareURL(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	localized := httptest.NewRecorder()
 	localizedRequest := httptest.NewRequest(http.MethodGet, "/htmx/benchmark?tier=ultra", nil)
@@ -485,6 +507,7 @@ func TestHtmxFragmentsPushLocaleAwareURL(t *testing.T) {
 }
 
 func TestHtmxInvalidFragmentsSuppressPush(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	benchmark := request(t, handler, http.MethodGet, "/htmx/benchmark?use-case=chat")
 	if push := benchmark.Header().Get("Hx-Push-Url"); push != "false" {
@@ -501,6 +524,7 @@ func TestHtmxInvalidFragmentsSuppressPush(t *testing.T) {
 }
 
 func TestUnknownLocaleNotFound(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/xx")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("unknown locale status = %d, want 404", recorder.Code)
@@ -508,6 +532,7 @@ func TestUnknownLocaleNotFound(t *testing.T) {
 }
 
 func TestUppercaseRedirectPreservesQuery(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/EN/learn/courses?from=nav")
 	if recorder.Code != http.StatusPermanentRedirect {
 		t.Fatalf("uppercase status = %d, want 308", recorder.Code)
@@ -518,6 +543,7 @@ func TestUppercaseRedirectPreservesQuery(t *testing.T) {
 }
 
 func TestIndonesianLessonOutline(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/id/learn/courses/go-basics/learning/hello-world")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("id lesson status = %d, want 200", recorder.Code)
@@ -528,6 +554,7 @@ func TestIndonesianLessonOutline(t *testing.T) {
 }
 
 func TestUnavailableCatalogFixture(t *testing.T) {
+	t.Parallel()
 	deps := web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)
 	if len(deps.Content.Published("en")) != 0 {
 		t.Fatal("unavailable-catalog fixture must hide the catalog")
@@ -535,6 +562,7 @@ func TestUnavailableCatalogFixture(t *testing.T) {
 }
 
 func TestSetupLessonHasNextOnly(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics/learning/setup")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("setup status = %d, want 200", recorder.Code)
@@ -548,6 +576,7 @@ func TestSetupLessonHasNextOnly(t *testing.T) {
 }
 
 func TestUnknownLocaleRoutes(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{"/xx/learn/courses/go-basics", "/xx/learn/courses", "/xx/learn/paths/backend-id", "/xx/search?q=x", "/xx/tools/ai-benchmark", "/xx/tools/cost-of-living-calculator", "/xx/nope", "/xx/learn/courses/go-basics/learning/hello-world"} {
 		recorder := request(t, handler, http.MethodGet, target)
@@ -561,6 +590,7 @@ func TestUnknownLocaleRoutes(t *testing.T) {
 }
 
 func TestUnknownCourseAndInvalidLimit(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	missing := request(t, handler, http.MethodGet, "/en/learn/courses/nope")
 	if missing.Code != http.StatusNotFound {
@@ -576,6 +606,7 @@ func TestUnknownCourseAndInvalidLimit(t *testing.T) {
 }
 
 func TestValidPathContextPreserved(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics/learning/setup?path=backend-id")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("path context status = %d, want 200", recorder.Code)
@@ -586,6 +617,7 @@ func TestValidPathContextPreserved(t *testing.T) {
 }
 
 func TestOrphanWebCourseResolves(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{"/en/learn/courses/web/learning/section-index", "/en/learn/courses/web/learning/leaf"} {
 		recorder := request(t, handler, http.MethodGet, target)
@@ -630,6 +662,7 @@ func TestOrphanWebCourseResolves(t *testing.T) {
 }
 
 func TestCatalogSkipsDanglingCourse(t *testing.T) {
+	t.Parallel()
 	deps := fixtureDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{ID: "x", Title: "X", Category: "c", Phases: []coursepaths.Phase{{Name: "P", Courses: []string{"ghost"}}}}},
@@ -646,6 +679,7 @@ func TestCatalogSkipsDanglingCourse(t *testing.T) {
 }
 
 func TestSearchPageRendersShellWrappedResults(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	cases := []struct{ locale, query, marker string }{
 		{"en", "hello", "Hello World"},
@@ -687,6 +721,7 @@ func TestSearchPageRendersShellWrappedResults(t *testing.T) {
 }
 
 func TestSearchPageEscapesHostileInput(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("hostile search status = %d, want 200", recorder.Code)
@@ -704,6 +739,7 @@ func TestSearchPageEscapesHostileInput(t *testing.T) {
 }
 
 func TestSearchLimitWindow(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/search?q=hello&limit=1")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("search status = %d, want 200", recorder.Code)
@@ -714,6 +750,7 @@ func TestSearchLimitWindow(t *testing.T) {
 }
 
 func TestLocalePrefixedMissingPage(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/definitely-missing")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("missing status = %d, want 404", recorder.Code)
@@ -745,6 +782,7 @@ func indexOf(body, fragment string) int {
 }
 
 func TestPathCategoryWithPaths(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/paths/careers")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("category status = %d, want 200", recorder.Code)
@@ -757,6 +795,7 @@ func TestPathCategoryWithPaths(t *testing.T) {
 // TestPrefixOnlyPathCategoryAnswersNotFound proves an identifier prefix is not a path category: the nested path stays open
 // at its own route, and the bare prefix answers the not-found page instead of listing that path.
 func TestPrefixOnlyPathCategoryAnswersNotFound(t *testing.T) {
+	t.Parallel()
 	deps := fixtureDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{
@@ -783,6 +822,7 @@ func TestPrefixOnlyPathCategoryAnswersNotFound(t *testing.T) {
 }
 
 func TestSearchFragment(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/search?q=hello")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("search status = %d, want 200", recorder.Code)
@@ -798,6 +838,7 @@ func TestSearchFragment(t *testing.T) {
 }
 
 func TestStaticAssetsServeVendoredScripts(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, file := range []string{"htmx.min.js", "progress.js"} {
 		recorder := request(t, handler, http.MethodGet, "/assets/js/"+file)
@@ -814,6 +855,7 @@ func TestStaticAssetsServeVendoredScripts(t *testing.T) {
 }
 
 func TestStaticAssetsRejectUnknownAndTraversal(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{"/assets/js/unknown.js", "/assets/css/unknown.css", "/assets/go.mod"} {
 		recorder := request(t, handler, http.MethodGet, target)
@@ -835,6 +877,7 @@ func TestStaticAssetsRejectUnknownAndTraversal(t *testing.T) {
 }
 
 func TestLearnHomeListsBuckets(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale+"/learn")
@@ -854,6 +897,7 @@ func TestLearnHomeListsBuckets(t *testing.T) {
 }
 
 func TestPathsHubGroupsByCategory(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/paths")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("hub status = %d, want 200", recorder.Code)
@@ -866,6 +910,7 @@ func TestPathsHubGroupsByCategory(t *testing.T) {
 }
 
 func TestLessonRejectsUnknownKind(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics/invalid/hello-world")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("unknown kind status = %d, want 404", recorder.Code)
@@ -873,6 +918,7 @@ func TestLessonRejectsUnknownKind(t *testing.T) {
 }
 
 func TestLegacyBucketIsLocalizedNotFound(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/software-engineering/overview")
 	if recorder.Code != http.StatusNotFound {
@@ -888,6 +934,7 @@ func TestLegacyBucketIsLocalizedNotFound(t *testing.T) {
 }
 
 func TestTrailingSlashNormalizesToCanonical(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/paths/careers/")
 	if recorder.Code != http.StatusPermanentRedirect {
 		t.Fatalf("trailing slash status = %d, want 308", recorder.Code)
@@ -898,6 +945,7 @@ func TestTrailingSlashNormalizesToCanonical(t *testing.T) {
 }
 
 func TestPathsHubUnknownLocaleNotFound(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/xx/learn/paths")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("hub unknown locale status = %d, want 404", recorder.Code)
@@ -905,6 +953,7 @@ func TestPathsHubUnknownLocaleNotFound(t *testing.T) {
 }
 
 func TestLegacyUnknownLocaleFallsBackToEnglish(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/xx/learn/legacy/software-engineering")
 	if recorder.Code != http.StatusNotFound {
 		t.Fatalf("legacy unknown locale status = %d, want 404", recorder.Code)
@@ -915,6 +964,7 @@ func TestLegacyUnknownLocaleFallsBackToEnglish(t *testing.T) {
 }
 
 func TestLessonHasCompletionControl(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/go-basics/learning/hello-world")
@@ -931,6 +981,7 @@ func TestLessonHasCompletionControl(t *testing.T) {
 }
 
 func TestCourseShowsProgressState(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/courses/go-basics")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("course status = %d, want 200", recorder.Code)
@@ -944,6 +995,7 @@ func TestCourseShowsProgressState(t *testing.T) {
 }
 
 func TestLearnHomeShowsBlockedNotice(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("learn status = %d, want 200", recorder.Code)
@@ -954,6 +1006,7 @@ func TestLearnHomeShowsBlockedNotice(t *testing.T) {
 }
 
 func TestShellHasThemeToggle(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	pages := []string{"/en", "/id", "/en/learn", "/en/learn/courses/go-basics/learning/hello-world"}
 	for _, target := range pages {
@@ -968,6 +1021,7 @@ func TestShellHasThemeToggle(t *testing.T) {
 }
 
 func TestLessonHasSidebarResize(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/go-basics/learning/hello-world")
@@ -984,6 +1038,7 @@ func TestLessonHasSidebarResize(t *testing.T) {
 }
 
 func TestShellLinksStylesheet(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	pages := []string{
 		"/en", "/en/learn", "/en/learn/courses", "/en/learn/courses/go-basics",
@@ -1002,6 +1057,7 @@ func TestShellLinksStylesheet(t *testing.T) {
 }
 
 func TestStylesheetServesTokenGrounding(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
 	if recorder.Code != http.StatusOK {
@@ -1022,6 +1078,7 @@ func TestStylesheetServesTokenGrounding(t *testing.T) {
 }
 
 func TestFaviconServesIcon(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/favicon.ico")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("favicon status = %d, want 200", recorder.Code)
@@ -1035,6 +1092,7 @@ func TestFaviconServesIcon(t *testing.T) {
 }
 
 func TestLessonEmbedsPrivacyHardenedVideo(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/go-basics/learning/hello-world")
@@ -1052,6 +1110,7 @@ func TestLessonEmbedsPrivacyHardenedVideo(t *testing.T) {
 }
 
 func TestLessonLoadsContentRenderers(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		recorder := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/go-basics/learning/hello-world")
@@ -1074,6 +1133,7 @@ func TestLessonLoadsContentRenderers(t *testing.T) {
 }
 
 func TestVendorServesRendererLibraries(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	cases := []struct{ target, contentType string }{
 		{"/assets/vendor/mermaid/mermaid.min.js", "application/javascript"},
@@ -1116,6 +1176,7 @@ func TestVendorServesRendererLibraries(t *testing.T) {
 }
 
 func TestMainReceivesKeyboardFocus(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	pages := []string{
 		"/en", "/en/learn", "/en/learn/courses", "/en/learn/courses/go-basics",
@@ -1138,6 +1199,7 @@ func TestMainReceivesKeyboardFocus(t *testing.T) {
 }
 
 func TestBareWildcardReorgRedirectsSingleHop(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler(), http.MethodGet, "/en/learn/human")
 	if recorder.Code != http.StatusPermanentRedirect {
 		t.Fatalf("bare wildcard status = %d, want 308", recorder.Code)

@@ -9,6 +9,7 @@ import (
 )
 
 func TestLoadManifestFSSkipsMalformedWithDiagnostic(t *testing.T) {
+	t.Parallel()
 	root := fstest.MapFS{
 		"careers/good.json":    manifestFile(validManifest),
 		"broken-manifest.json": manifestFile("{nope"),
@@ -23,6 +24,7 @@ func TestLoadManifestFSSkipsMalformedWithDiagnostic(t *testing.T) {
 }
 
 func TestLoadManifestFSMissingRootIsEmptyState(t *testing.T) {
+	t.Parallel()
 	paths, diagnostics := manifestfs.LoadManifestFS(unreadableFS{})
 	if len(paths) != 0 {
 		t.Fatalf("paths = %+v, want empty state", paths)
@@ -33,6 +35,7 @@ func TestLoadManifestFSMissingRootIsEmptyState(t *testing.T) {
 }
 
 func TestLoadManifestFSNestedLayoutAndUnreadable(t *testing.T) {
+	t.Parallel()
 	second := `{"pathId": "skills/a-path", "arc": "a", "title": "A", "description": "D",
 	  "phases": [{"id": "p", "title": "P", "kind": "extension", "courses": ["c"]}]}`
 	root := faultyTree{

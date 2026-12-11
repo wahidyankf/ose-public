@@ -51,6 +51,7 @@ func rebuildDeps() web.Deps {
 // TestSkillsCardsShowTheRampMilestoneStrip proves each skills path card carries the three ramp milestones in order, and
 // the careers card carries none (old www skills-fixed-arc-statement, AYW-117).
 func TestSkillsCardsShowTheRampMilestoneStrip(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, rebuildDeps(), "/en/learn/paths/skills")
 	if got := strings.Count(body, "data-ramp-strip"); got != 1 {
 		t.Fatalf("ramp strips on the skills page = %d, want one per skills card", got)
@@ -69,6 +70,7 @@ func TestSkillsCardsShowTheRampMilestoneStrip(t *testing.T) {
 // TestPathCardStatesWhoSizeTimeProgressAndViewPath proves a path card on the hub says who the path is for, its size, its
 // estimated time, its progress in words, and ends with a View path link (old www AYW-116).
 func TestPathCardStatesWhoSizeTimeProgressAndViewPath(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, rebuildDeps(), "/en/learn/paths")
 	requireAll(t, "/en/learn/paths", body, []string{
 		"For engineers who want a backend job.",
@@ -83,6 +85,7 @@ func TestPathCardStatesWhoSizeTimeProgressAndViewPath(t *testing.T) {
 // TestSingleCorePhasePathCardReadsSingular proves a one-phase path reads "1 core phase" and never the plural (old www
 // AYW-119).
 func TestSingleCorePhasePathCardReadsSingular(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, rebuildDeps(), "/en/learn/paths")
 	requireAll(t, "/en/learn/paths", body, []string{"1 core phase"})
 	if strings.Contains(body, "1 core phases") {
@@ -93,6 +96,7 @@ func TestSingleCorePhasePathCardReadsSingular(t *testing.T) {
 // TestBeforeYouStartNoteNamesAssumedCourseByReadableTitle proves an assumed course with no page in the locale shows its
 // title, never its raw slug (old www AYW-131).
 func TestBeforeYouStartNoteNamesAssumedCourseByReadableTitle(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, rebuildDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
 	requireAll(t, "path landing", body, []string{
 		"Before you start",
@@ -108,6 +112,7 @@ func TestBeforeYouStartNoteNamesAssumedCourseByReadableTitle(t *testing.T) {
 // TestPathLandingAndHubReadInIndonesian proves the path landing names its note in Indonesian under /id, and the hub links
 // the course library in Indonesian (old www AYW-156).
 func TestPathLandingAndHubReadInIndonesian(t *testing.T) {
+	t.Parallel()
 	landing := getPage(t, rebuildDeps(), "/id/learn/paths/careers/fundamentally-strong/software-engineer")
 	requireAll(t, "/id path landing", landing, []string{"Sebelum memulai", "Jalur ini mengasumsikan Anda sudah menguasai:"})
 	hub := getPage(t, rebuildDeps(), "/id/learn/paths")
@@ -117,6 +122,7 @@ func TestPathLandingAndHubReadInIndonesian(t *testing.T) {
 // TestPrerequisiteLinkKeepsPathContextOnlyInsideTheActivePath proves a prerequisite link carries ?path= when that course is
 // in the active path, and opens its canonical page without it when the course is outside the path (old www AYW-142).
 func TestPrerequisiteLinkKeepsPathContextOnlyInsideTheActivePath(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, rebuildDeps(), "/en/learn/courses/go-web?path=skills/ramp-go")
 	requireAll(t, "in-path course", body, []string{
 		`href="/en/learn/courses/go-basics?path=skills/ramp-go"`,
@@ -130,6 +136,7 @@ func TestPrerequisiteLinkKeepsPathContextOnlyInsideTheActivePath(t *testing.T) {
 // TestPathReadoutStatesCoursePositionForPhones proves a course in path context states its position as course k of N in
 // the readout the phone layout shows (old www AYW-138).
 func TestPathReadoutStatesCoursePositionForPhones(t *testing.T) {
+	t.Parallel()
 	deps := web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)
 	body := getPage(t, deps, "/en/learn/courses/go-web?path=backend-id")
 	requireAll(t, "path readout", body, []string{`data-path-readout`, "on path · course 2 of 3"})

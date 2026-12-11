@@ -11,6 +11,7 @@ import (
 // TestSavingsTableRendersOnlyOnTheSavingsTab checks that the savings table is part of the
 // fragment only on the savings tab.
 func TestSavingsTableRendersOnlyOnTheSavingsTab(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	savings := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}}, dataset, matrix, "en")
 	if !savings.ShowSavings {
@@ -25,6 +26,7 @@ func TestSavingsTableRendersOnlyOnTheSavingsTab(t *testing.T) {
 // TestSavingsTableWaitsForASalary checks the empty state until a gross salary is entered,
 // and one row per scoped city after that.
 func TestSavingsTableWaitsForASalary(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	empty := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}}, dataset, matrix, "en")
 	if !empty.SavingsTable.Empty || len(empty.SavingsTable.Rows) != 0 {
@@ -46,6 +48,7 @@ func TestSavingsTableWaitsForASalary(t *testing.T) {
 // TestSavingsTableSortsByEssentialSavingsHighestFirst checks the default order against
 // the stored USD figures.
 func TestSavingsTableSortsByEssentialSavingsHighestFirst(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}, "gross": {"5000"}}, dataset, matrix, "en")
 	rows := fragment.SavingsTable.Rows
@@ -61,6 +64,7 @@ func TestSavingsTableSortsByEssentialSavingsHighestFirst(t *testing.T) {
 // TestSavingsTableMarksNegativeSavings checks that a salary below the essentials bill
 // flags the savings as negative, and a large salary does not.
 func TestSavingsTableMarksNegativeSavings(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	low := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}, "gross": {"1"}}, dataset, matrix, "en")
 	negative := 0
@@ -84,6 +88,7 @@ func TestSavingsTableMarksNegativeSavings(t *testing.T) {
 // TestSavingsTableFlagsSubNationalCities checks that the federal-plus-state marker appears
 // for the cities the data marks as sub-national, and only for those.
 func TestSavingsTableFlagsSubNationalCities(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}, "gross": {"5000"}}, dataset, matrix, "en")
 	flagged := 0
@@ -103,6 +108,7 @@ func TestSavingsTableFlagsSubNationalCities(t *testing.T) {
 
 // TestSavingsTableLocalisesItsCopy checks the Indonesian empty state and column copy.
 func TestSavingsTableLocalisesItsCopy(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	en := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}}, dataset, matrix, "en")
 	id := calculatorpage.DecodeFragment(url.Values{"tab": {"savings"}}, dataset, matrix, "id")
@@ -126,6 +132,7 @@ func parseUSD(t *testing.T, raw string) float64 {
 // TestAscendingSavingsSortReversesTheRows proves the ascending order lists the savings rows in the reverse of the
 // descending order, and records the direction it shows.
 func TestAscendingSavingsSortReversesTheRows(t *testing.T) {
+	t.Parallel()
 	table := calculatorpage.SavingsTable{Rows: []calculatorpage.SavingsRowView{{CityID: "a"}, {CityID: "b"}, {CityID: "c"}}}
 	calculatorpage.ApplySavingsSort(&table, true)
 	var got []string

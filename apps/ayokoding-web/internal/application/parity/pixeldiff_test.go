@@ -40,6 +40,7 @@ func solid(c color.RGBA) func(x, y int) color.RGBA {
 }
 
 func TestPixelDiffReportsTheBoxOfAChangedBlock(t *testing.T) {
+	t.Parallel()
 	const width, height = 40, 30
 	base := encodePNG(t, pageImage(width, height, solid(white)))
 	changed := encodePNG(t, pageImage(width, height, func(x, y int) color.RGBA {
@@ -62,6 +63,7 @@ func TestPixelDiffReportsTheBoxOfAChangedBlock(t *testing.T) {
 }
 
 func TestPixelDiffFindsTheSameRegionWhicheverImageComesFirst(t *testing.T) {
+	t.Parallel()
 	const width, height = 40, 30
 	base := encodePNG(t, pageImage(width, height, solid(white)))
 	changed := encodePNG(t, pageImage(width, height, func(x, y int) color.RGBA {
@@ -84,6 +86,7 @@ func TestPixelDiffFindsTheSameRegionWhicheverImageComesFirst(t *testing.T) {
 }
 
 func TestPixelDiffIgnoresNoiseOfAtMostTheToleranceEvenWhenItCoversThePage(t *testing.T) {
+	t.Parallel()
 	const width, height = 40, 30
 	base := encodePNG(t, pageImage(width, height, solid(white)))
 	noisy := encodePNG(t, pageImage(width, height, func(x, y int) color.RGBA {
@@ -102,6 +105,7 @@ func TestPixelDiffIgnoresNoiseOfAtMostTheToleranceEvenWhenItCoversThePage(t *tes
 }
 
 func TestPixelDiffReportsADifferenceJustAboveTheTolerance(t *testing.T) {
+	t.Parallel()
 	const width, height = 4, 4
 	base := encodePNG(t, pageImage(width, height, solid(white)))
 	shifted := encodePNG(t, pageImage(width, height, solid(color.RGBA{246, 255, 255, 255})))
@@ -116,6 +120,7 @@ func TestPixelDiffReportsADifferenceJustAboveTheTolerance(t *testing.T) {
 }
 
 func TestPixelDiffReportsEachSeparateRegionInRasterOrder(t *testing.T) {
+	t.Parallel()
 	const width, height = 20, 20
 	base := encodePNG(t, pageImage(width, height, solid(white)))
 	changed := encodePNG(t, pageImage(width, height, func(x, y int) color.RGBA {
@@ -152,6 +157,7 @@ func reportJSON(t *testing.T, report PixelDiffReport) map[string]any {
 }
 
 func TestPixelDiffComparesTheOverlapOfATallerImageAndReportsItsExtraHeight(t *testing.T) {
+	t.Parallel()
 	const width = 6
 	short := encodePNG(t, pageImage(width, 4, solid(white)))
 	tall := encodePNG(t, pageImage(width, 7, func(x, y int) color.RGBA {
@@ -162,6 +168,7 @@ func TestPixelDiffComparesTheOverlapOfATallerImageAndReportsItsExtraHeight(t *te
 	}))
 	for name, pair := range map[string][2][]byte{"taller second": {short, tall}, "taller first": {tall, short}} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			report, err := PixelDiff(pair[0], pair[1], 8)
 			if err != nil {
 				t.Fatalf("PixelDiff: %v", err)
@@ -181,6 +188,7 @@ func TestPixelDiffComparesTheOverlapOfATallerImageAndReportsItsExtraHeight(t *te
 }
 
 func TestPixelDiffReportsNoExtraHeightForImagesOfTheSameHeight(t *testing.T) {
+	t.Parallel()
 	a := encodePNG(t, pageImage(4, 4, solid(white)))
 	b := encodePNG(t, pageImage(4, 4, solid(white)))
 	report, err := PixelDiff(a, b, 8)
@@ -193,6 +201,7 @@ func TestPixelDiffReportsNoExtraHeightForImagesOfTheSameHeight(t *testing.T) {
 }
 
 func TestPixelDiffRefusesImagesOfDifferentWidths(t *testing.T) {
+	t.Parallel()
 	a := encodePNG(t, pageImage(4, 4, solid(white)))
 	b := encodePNG(t, pageImage(5, 4, solid(white)))
 	_, err := PixelDiff(a, b, 8)
@@ -205,6 +214,7 @@ func TestPixelDiffRefusesImagesOfDifferentWidths(t *testing.T) {
 }
 
 func TestPixelDiffRefusesBytesThatAreNotPNG(t *testing.T) {
+	t.Parallel()
 	good := encodePNG(t, pageImage(4, 4, solid(white)))
 	if _, err := PixelDiff([]byte("not a png"), good, 8); err == nil {
 		t.Fatal("PixelDiff accepted input that is not a PNG")

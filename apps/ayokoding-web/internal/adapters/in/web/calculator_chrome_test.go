@@ -12,6 +12,7 @@ import (
 // navigation landmark labelled Breadcrumb whose last crumb is the current page (P6-Fix-Calc, decision D35). The
 // landmark count is compared with the old page minus its second main (D33).
 func TestCalculatorBreadcrumbMarksTheCurrentPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	if page.Code != http.StatusOK {
@@ -29,6 +30,7 @@ func TestCalculatorBreadcrumbMarksTheCurrentPage(t *testing.T) {
 // TestCalculatorDropsNewOnlyGuidanceText checks that the selection guidance and the codec note, which the old page
 // does not show, are not rendered as visible text (P6-Fix-Calc, decision D36). The state flags stay in the domain.
 func TestCalculatorDropsNewOnlyGuidanceText(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	body := page.Body.String()
@@ -42,6 +44,7 @@ func TestCalculatorDropsNewOnlyGuidanceText(t *testing.T) {
 // TestCalculatorLastUpdatedSitsBeforeResults checks that the last-updated line is in the shared filter area, before
 // the results table, as on the old page (P6-Fix-Calc, decision D37), and not after the results.
 func TestCalculatorLastUpdatedSitsBeforeResults(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	body := page.Body.String()
@@ -59,6 +62,7 @@ func TestCalculatorLastUpdatedSitsBeforeResults(t *testing.T) {
 // monthly savings target and its currency share one row, and the display currency has its own row below them
 // (P6-Fix-Calc, P6P-11). The old page separates these rows by one 16 px row gap.
 func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
 	body := page.Body.String()
@@ -88,6 +92,7 @@ func TestCalculatorMinRoleBaselineRowsMatchTheOldPage(t *testing.T) {
 // P6P-11): the baseline source control, its inputs, and the rank notes come first, then the geo, household, school, and area
 // filters, then the last-updated line and the results. The baseline source is a segmented control, as on the old page.
 func TestCalculatorMinRoleSectionsFollowTheOldOrder(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?tab=min-role&target=3000")
 	body := page.Body.String()

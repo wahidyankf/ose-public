@@ -41,6 +41,7 @@ func noRedirectClient() *http.Client {
 }
 
 func TestLiveHomeServesLocale(t *testing.T) {
+	t.Parallel()
 	server := liveServer(t)
 	for _, locale := range []string{"en", "id"} {
 		response, err := http.Get(server.URL + "/" + locale) //nolint:gosec,noctx
@@ -58,6 +59,7 @@ func TestLiveHomeServesLocale(t *testing.T) {
 }
 
 func TestLiveRootRedirectsWithoutLoop(t *testing.T) {
+	t.Parallel()
 	server := liveServer(t)
 	response, err := noRedirectClient().Get(server.URL + "/") //nolint:gosec,noctx
 	if err != nil {
@@ -74,6 +76,7 @@ func TestLiveRootRedirectsWithoutLoop(t *testing.T) {
 }
 
 func TestLiveInventoryRedirects(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile(fixturePath(t, "redirects.json"))
 	if err != nil {
 		t.Fatalf("read redirects fixture: %v", err)
@@ -103,6 +106,7 @@ func TestLiveInventoryRedirects(t *testing.T) {
 }
 
 func TestLiveLessonAndDraft(t *testing.T) {
+	t.Parallel()
 	server := liveServer(t)
 	response, err := http.Get(server.URL + "/en/learn/courses/go-basics/learning/hello-world") //nolint:gosec,noctx
 	if err != nil {
@@ -123,6 +127,7 @@ func TestLiveLessonAndDraft(t *testing.T) {
 }
 
 func TestFixtureVectorsDecode(t *testing.T) {
+	t.Parallel()
 	benchRaw, err := glue.Vector("benchmark-vectors.json")
 	if err != nil {
 		t.Fatalf("read benchmark fixture: %v", err)
@@ -171,6 +176,7 @@ func TestFixtureVectorsDecode(t *testing.T) {
 }
 
 func TestFixtureLessonFrontmatter(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile(fixturePath(t, filepath.Join("lessons", "hello-world.en.md")))
 	if err != nil {
 		t.Fatalf("read lesson fixture: %v", err)

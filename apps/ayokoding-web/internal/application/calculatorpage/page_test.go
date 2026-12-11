@@ -11,6 +11,7 @@ import (
 // TestBuildPageHasTheThreeTabsWithTheCostTabActive checks the tab navigation
 // with the default state: three tabs, cost active, each with its label and description.
 func TestBuildPageHasTheThreeTabsWithTheCostTabActive(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	page := calculatorpage.BuildPage(dataset, matrix, url.Values{}, "en")
 	if len(page.Tabs) != 3 {
@@ -28,6 +29,7 @@ func TestBuildPageHasTheThreeTabsWithTheCostTabActive(t *testing.T) {
 
 // TestBuildPageActivatesTheRequestedTab checks that the tab query selects its tab.
 func TestBuildPageActivatesTheRequestedTab(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	query := url.Values{"tab": {"savings"}}
 	page := calculatorpage.BuildPage(dataset, matrix, query, "id")
@@ -48,6 +50,7 @@ func TestBuildPageActivatesTheRequestedTab(t *testing.T) {
 // TestBuildPageCarriesTheLastUpdatedLineAndTheDisclaimers checks the snapshot
 // line and the nine disclaimers, in both locales.
 func TestBuildPageCarriesTheLastUpdatedLineAndTheDisclaimers(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	for _, locale := range []string{"en", "id"} {
 		page := calculatorpage.BuildPage(dataset, matrix, url.Values{}, locale)
@@ -66,6 +69,7 @@ func TestBuildPageCarriesTheLastUpdatedLineAndTheDisclaimers(t *testing.T) {
 // TestFormatSnapshotInEachLocale checks the long snapshot date in English and
 // Indonesian, and that an unparseable date comes back unchanged.
 func TestFormatSnapshotInEachLocale(t *testing.T) {
+	t.Parallel()
 	if got := calculatorpage.FormatSnapshot("2026-06-01", "en"); got != "June 1, 2026" {
 		t.Fatalf("English snapshot %q", got)
 	}
@@ -81,6 +85,7 @@ func TestFormatSnapshotInEachLocale(t *testing.T) {
 // in codec order with defaults omitted (AYB-080, P8T-04). Leaving the cost tab clears the city, as the old tab change
 // does; the cost tab keeps it.
 func TestBuildPageTabLinksCarryTheSharedInputs(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	query := url.Values{}
 	for key, value := range map[string]string{

@@ -10,6 +10,7 @@ import (
 // at inset 1 rem with its height set to the box and its width at the natural aspect, never wider than the column (P8T-23,
 // DWT-014). Behaviour: AYB-116.
 func TestMermaidDiagramIsFittedIntoTheBoxItsSourceReserves(t *testing.T) {
+	t.Parallel()
 	css := siteStylesheet(t)
 	checks := []struct {
 		selector string
@@ -39,6 +40,7 @@ func TestMermaidDiagramIsFittedIntoTheBoxItsSourceReserves(t *testing.T) {
 // TestMermaidRendererWrapsTheDiagramAndKeepsItsSource proves the page's renderer draws the diagram into a fit wrapper
 // inside the source's block, not in place of the source, so the source keeps the box (P8T-23, DWT-014). Behaviour: AYB-116.
 func TestMermaidRendererWrapsTheDiagramAndKeepsItsSource(t *testing.T) {
+	t.Parallel()
 	body := landingBody(t, sequenceLandingDeps())
 	if !strings.Contains(body, `"mermaid-fit"`) {
 		t.Fatal("the page's renderer does not wrap the diagram in a mermaid-fit box")

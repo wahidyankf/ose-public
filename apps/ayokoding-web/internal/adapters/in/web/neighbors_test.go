@@ -7,6 +7,7 @@ import (
 )
 
 func TestNeighborsCarryTheTitleOfEachLessonTheyLink(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore([]content.Page{
 		{Locale: "en", Course: "go-basics", Kind: "learning", Slug: "learning", Path: "learn/courses/go-basics/learning", Title: "Learning", IsSection: true, Weight: 1},
 		{Locale: "en", Course: "go-basics", Kind: "lesson", Slug: "setup", Path: "learn/courses/go-basics/learning/setup", Title: "Setup", Weight: 1},
@@ -29,6 +30,7 @@ func TestNeighborsCarryTheTitleOfEachLessonTheyLink(t *testing.T) {
 }
 
 func TestNeighborsWalkTheCourseAcrossSectionsOfEveryKind(t *testing.T) {
+	t.Parallel()
 	const course = "accounting-foundations"
 	store := content.NewFakeStore([]content.Page{
 		{Locale: "en", Course: course, Kind: "learning", Slug: "learning", Path: "learn/courses/" + course + "/learning", Title: "Learning", IsSection: true, Weight: 1},
@@ -52,6 +54,7 @@ func TestNeighborsWalkTheCourseAcrossSectionsOfEveryKind(t *testing.T) {
 }
 
 func TestNeighborsOrderSiblingsByWeightThenSlugLikeTheCatalogSequence(t *testing.T) {
+	t.Parallel()
 	const course = "accounting-foundations"
 	store := content.NewFakeStore([]content.Page{
 		{Locale: "en", Course: course, Kind: "learning", Slug: "learning", Path: "learn/courses/" + course + "/learning", Title: "Learning", IsSection: true, Weight: 1},

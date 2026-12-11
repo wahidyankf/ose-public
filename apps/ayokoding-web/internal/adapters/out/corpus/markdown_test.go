@@ -11,6 +11,7 @@ import (
 )
 
 func TestParseFrontmatterEmptyAndInvalid(t *testing.T) {
+	t.Parallel()
 	meta, err := corpus.ParseFrontmatter("")
 	if err != nil || len(meta) != 0 {
 		t.Fatalf("empty frontmatter = %v, %v; want empty map", meta, err)
@@ -21,6 +22,7 @@ func TestParseFrontmatterEmptyAndInvalid(t *testing.T) {
 }
 
 func TestParseFrontmatter(t *testing.T) {
+	t.Parallel()
 	meta, err := corpus.ParseFrontmatter("title: Hello\nweight: 2\n")
 	if err != nil {
 		t.Fatalf("ParseFrontmatter: %v", err)
@@ -31,6 +33,7 @@ func TestParseFrontmatter(t *testing.T) {
 }
 
 func TestRenderMarkdownKeepsStructure(t *testing.T) {
+	t.Parallel()
 	html := corpus.RenderMarkdown("# Title\n\nParagraph with **bold**.\n")
 	if !strings.Contains(html, "Paragraph") || !strings.Contains(html, "<strong>") {
 		t.Fatalf("rendered html = %q, want paragraph and bold", html)
@@ -38,6 +41,7 @@ func TestRenderMarkdownKeepsStructure(t *testing.T) {
 }
 
 func TestSanitizeRemovesEventHandlers(t *testing.T) {
+	t.Parallel()
 	clean := corpus.SanitizeHTML(`<p onclick="evil()">Hi</p><script>alert(1)</script>`)
 	if strings.Contains(clean, "onclick") || strings.Contains(clean, "<script>") {
 		t.Fatalf("sanitized html = %q, want handlers and scripts removed", clean)
@@ -48,6 +52,7 @@ func TestSanitizeRemovesEventHandlers(t *testing.T) {
 }
 
 func TestTransformShortcodesNeverEmitsTemplateDirectives(t *testing.T) {
+	t.Parallel()
 	for _, source := range []string{
 		"{{.Shell}}",
 		"{{< callout type=\"info\" >}}\n{{.X}}\n{{< /callout >}}",

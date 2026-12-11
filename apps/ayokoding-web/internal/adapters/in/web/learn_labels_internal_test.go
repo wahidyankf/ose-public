@@ -5,6 +5,7 @@ import "testing"
 // TestLearnPathLabelsReadInEachLocale proves the path landing's phase titles, course counts, and core heading use the
 // locale's words, and that one phase or one course takes the singular form.
 func TestLearnPathLabelsReadInEachLocale(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name string
 		got  string
@@ -22,6 +23,7 @@ func TestLearnPathLabelsReadInEachLocale(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			if tc.got != tc.want {
 				t.Fatalf("got %q, want %q", tc.got, tc.want)
 			}

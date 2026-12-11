@@ -66,6 +66,7 @@ func benchmarkQuery(t *testing.T, encoded string) url.Values {
 }
 
 func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	if dataset.LastUpdated != "2026-11-15" {
 		t.Fatalf("lastUpdated = %q, want the shared source date", dataset.LastUpdated)
@@ -103,6 +104,7 @@ func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
 }
 
 func TestScoredBenchmarksMatchSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected map[string][]string
 	if err := json.Unmarshal(benchmarkVectors(t, "benchmark.json")["scoredBenchmarks"], &expected); err != nil {
@@ -122,6 +124,7 @@ func TestScoredBenchmarksMatchSharedVectors(t *testing.T) {
 }
 
 func TestBlendedPriceMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected map[string]*float64
 	if err := json.Unmarshal(benchmarkVectors(t, "benchmark.json")["blendedPrice"], &expected); err != nil {
@@ -142,6 +145,7 @@ func TestBlendedPriceMatchesSharedVectors(t *testing.T) {
 }
 
 func TestPriceRatioMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected []struct {
 		Candidate string   `json:"candidate"`
@@ -172,6 +176,7 @@ func TestPriceRatioMatchesSharedVectors(t *testing.T) {
 }
 
 func TestFilterCountsMatchSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var expected []struct {
 		State map[string]string `json:"state"`
@@ -201,6 +206,7 @@ func TestFilterCountsMatchSharedVectors(t *testing.T) {
 }
 
 func TestInsufficientTargetHasNoSubstitutes(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	result := benchmark.SubstitutesFor(benchmarkModelByID(t, dataset, "claude-haiku-4-5"), dataset, "command-code-pro")
 	if result.Kind != "insufficient" || len(result.Models) != 0 {
@@ -209,6 +215,7 @@ func TestInsufficientTargetHasNoSubstitutes(t *testing.T) {
 }
 
 func TestDecodeBenchmarkURLVectors(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	var vectors []struct {
 		Query string            `json:"query"`
@@ -240,6 +247,7 @@ func TestDecodeBenchmarkURLVectors(t *testing.T) {
 }
 
 func TestBenchmarkRosterScopeMatchesVectors(t *testing.T) {
+	t.Parallel()
 	var expected struct {
 		En map[string]string `json:"en"`
 		ID map[string]string `json:"id"`

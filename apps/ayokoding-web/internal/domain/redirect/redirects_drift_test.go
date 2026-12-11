@@ -33,6 +33,7 @@ func statusOfPermanence(permanent bool) int {
 }
 
 func TestRedirectTableMatchesWwwExportRuleByRule(t *testing.T) {
+	t.Parallel()
 	var export []committedRedirect
 	if err := json.Unmarshal(driftExport, &export); err != nil {
 		t.Fatalf("export is not a JSON rule list: %v", err)

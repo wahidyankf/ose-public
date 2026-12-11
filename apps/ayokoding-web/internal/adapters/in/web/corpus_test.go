@@ -26,6 +26,7 @@ func corpusRepo() map[string]fs.FS {
 }
 
 func TestResolveCorpusRefusesAMissingManifestsRoot(t *testing.T) {
+	t.Parallel()
 	trees := map[string]fs.FS{
 		"/repo": fstest.MapFS{
 			"repo-config.yml":                          seedFile("# marker\n"),
@@ -42,6 +43,7 @@ func TestResolveCorpusRefusesAMissingManifestsRoot(t *testing.T) {
 }
 
 func TestResolveCorpusNeedsAKnownWorkingDirectory(t *testing.T) {
+	t.Parallel()
 	_, err := web.ResolveCorpus(repoSources("", nil, corpusRepo()))
 	if err == nil {
 		t.Fatal("ResolveCorpus resolved roots without a working directory")
@@ -75,6 +77,7 @@ func repoSources(working string, env map[string]string, trees map[string]fs.FS) 
 }
 
 func TestResolveCorpusDiscoversRealRootsFromTheWorkingDirectory(t *testing.T) {
+	t.Parallel()
 	sources := repoSources("/repo/apps/ayokoding-web", nil, corpusRepo())
 	corpus, err := web.ResolveCorpus(sources)
 	if err != nil {
@@ -89,6 +92,7 @@ func TestResolveCorpusDiscoversRealRootsFromTheWorkingDirectory(t *testing.T) {
 }
 
 func TestResolveCorpusPrefersTheMovedContentCandidate(t *testing.T) {
+	t.Parallel()
 	trees := corpusRepo()
 	trees["/repo"] = fstest.MapFS{
 		"repo-config.yml": seedFile("# marker\n"),
@@ -105,12 +109,14 @@ func TestResolveCorpusPrefersTheMovedContentCandidate(t *testing.T) {
 }
 
 func TestResolveCorpusRefusesAWorkingDirectoryOutsideARepository(t *testing.T) {
+	t.Parallel()
 	if _, err := web.ResolveCorpus(repoSources("/elsewhere", nil, corpusRepo())); err == nil {
 		t.Fatal("a working directory with no repo-config.yml above it must refuse the default corpus")
 	}
 }
 
 func TestResolveCorpusRefusesAnUnreadableNamedRoot(t *testing.T) {
+	t.Parallel()
 	env := map[string]string{"AYOKODING_WEB_CONTENT_DIR": "/missing-root"}
 	_, err := web.ResolveCorpus(repoSources("/repo/apps/ayokoding-web", env, corpusRepo()))
 	if err == nil {
@@ -122,6 +128,7 @@ func TestResolveCorpusRefusesAnUnreadableNamedRoot(t *testing.T) {
 }
 
 func TestSeedDepsDefaultServesTheRealCorpus(t *testing.T) {
+	t.Parallel()
 	cfg, err := web.ResolveConfig(nil, noLauncher)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -142,6 +149,7 @@ func TestSeedDepsDefaultServesTheRealCorpus(t *testing.T) {
 // one-entry canned redirect is a fixture seed value only, so the default start
 // answers its address through the ordered table alone, which has no such rule.
 func TestSeedDepsDefaultDoesNotServeTheFixtureRedirect(t *testing.T) {
+	t.Parallel()
 	cfg, err := web.ResolveConfig(nil, noLauncher)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -159,6 +167,7 @@ func TestSeedDepsDefaultDoesNotServeTheFixtureRedirect(t *testing.T) {
 }
 
 func TestSeedDepsStopsStartupOnAnUnreadableDefaultRoot(t *testing.T) {
+	t.Parallel()
 	trees := map[string]fs.FS{"/repo": fstest.MapFS{"repo-config.yml": seedFile("# marker\n")}}
 	cfg, err := web.ResolveConfig(nil, noLauncher)
 	if err != nil {
@@ -170,6 +179,7 @@ func TestSeedDepsStopsStartupOnAnUnreadableDefaultRoot(t *testing.T) {
 }
 
 func TestSeedDepsFixtureSelectionServesTheCannedCorpus(t *testing.T) {
+	t.Parallel()
 	cfg, err := web.ResolveConfig([]string{"--fixture", "parity"}, noLauncher)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)

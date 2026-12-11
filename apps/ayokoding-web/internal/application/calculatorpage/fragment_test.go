@@ -9,6 +9,7 @@ import (
 )
 
 func TestFmtCurrencyTrailing(t *testing.T) {
+	t.Parallel()
 	if got := calculator.FmtCurrencyTrailing(5500, "SGD"); got != "5,500 SGD" {
 		t.Fatalf("trailing = %q", got)
 	}
@@ -18,6 +19,7 @@ func TestFmtCurrencyTrailing(t *testing.T) {
 }
 
 func TestCalculatorFragmentCostAndSavings(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&adults=2&preschool=1&schoolkids=2&schooltype=private&area=rural")
 	fragment := calculatorpage.BuildFragment(dataset, matrix, state, "en")
@@ -42,6 +44,7 @@ func TestCalculatorFragmentCostAndSavings(t *testing.T) {
 }
 
 func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.BuildFragment(dataset, matrix, calculator.DefaultState(), "en")
 	if len(fragment.TabOptions) != 3 || len(fragment.RegionOptions) == 0 {
@@ -96,6 +99,7 @@ func TestCalculatorFragmentExposesInputOptions(t *testing.T) {
 }
 
 func TestCalculatorFragmentNeedsCityGuidance(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	if !calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, ""), dataset, matrix, "en").NeedsCity {
 		t.Fatal("a missing city selection must request guidance")
@@ -110,6 +114,7 @@ func TestCalculatorFragmentNeedsCityGuidance(t *testing.T) {
 }
 
 func TestCalculatorFragmentBaselineEngagement(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	blank, _ := decodeCalculatorState(t, dataset, "tab=min-role")
 	if fragment := calculatorpage.BuildFragment(dataset, matrix, blank, "en"); fragment.Ready || fragment.MinRoleID != "" || fragment.Empty {
@@ -145,6 +150,7 @@ func TestCalculatorFragmentBaselineEngagement(t *testing.T) {
 }
 
 func TestCalculatorFragmentInvalidFilters(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&salary=5000"), dataset, matrix, "en")
 	if !fragment.Invalid {
@@ -158,6 +164,7 @@ func TestCalculatorFragmentInvalidFilters(t *testing.T) {
 // TestCalculatorFragmentSavingsToggleFlipsTheSortDirection proves the savings table's toggle link asks for the
 // opposite sort direction to the one the table shows.
 func TestCalculatorFragmentSavingsToggleFlipsTheSortDirection(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	ascending, _ := decodeCalculatorState(t, dataset, "tab=savings&gross=5000&sort=asc")
 	fragment := calculatorpage.BuildFragment(dataset, matrix, ascending, "en")
@@ -170,6 +177,7 @@ func TestCalculatorFragmentSavingsToggleFlipsTheSortDirection(t *testing.T) {
 // TestCountryTriggerMovesTheRegionAndSaysSo proves a country change from another region moves the region to the
 // country's own region and raises the advisory once.
 func TestCountryTriggerMovesTheRegionAndSaysSo(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragmentFor(mustParseCalculatorQuery(t, "region=europe&country=id"), dataset, matrix, "en", "country")
 	if !fragment.RegionAdvisory || fragment.State.Region != "asean" {
@@ -183,6 +191,7 @@ func TestCountryTriggerMovesTheRegionAndSaysSo(t *testing.T) {
 
 // TestRegionTriggerClearsACountryOutsideTheRegion proves a region change drops a country that is not in the new region.
 func TestRegionTriggerClearsACountryOutsideTheRegion(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragmentFor(mustParseCalculatorQuery(t, "region=europe&country=id&city=jakarta"), dataset, matrix, "en", "region")
 	if fragment.State.Region != "europe" || fragment.State.CountryID != "" {

@@ -105,6 +105,7 @@ func fixtureDataset(t *testing.T, roster ...map[string]any) *benchmark.Dataset {
 // TestConsensusTierIsTheTierHeldOnTheMost proves a model's consensus tier is the tier it holds on the most benchmarks,
 // with the agreeing and considered counts, using the earlier TypeScript site's examples.
 func TestConsensusTierIsTheTierHeldOnTheMost(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name                 string
 		b1, b2, b3, b4       string
@@ -121,6 +122,7 @@ func TestConsensusTierIsTheTierHeldOnTheMost(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			model := fixtureModel("subject", scoresFor(tc.b1, tc.b2, tc.b3, tc.b4))
 			dataset := fixtureDataset(t, model)
 			got := dataset.ConsensusOf(modelOf(t, dataset, "subject"))
@@ -134,6 +136,7 @@ func TestConsensusTierIsTheTierHeldOnTheMost(t *testing.T) {
 // TestSplitBelowHalfHasNoConsensusTier proves a model whose tiered benchmarks split below half has no consensus tier and
 // lands in the no-consensus group, not in any rated tier section.
 func TestSplitBelowHalfHasNoConsensusTier(t *testing.T) {
+	t.Parallel()
 	model := fixtureModel("split", scoresFor("ultra", "planning", "execution", "fast"))
 	dataset := fixtureDataset(t, model)
 	got := dataset.ConsensusOf(modelOf(t, dataset, "split"))
@@ -154,6 +157,7 @@ func TestSplitBelowHalfHasNoConsensusTier(t *testing.T) {
 // TestFewerThanTwoTieredBenchmarksIsInsufficient proves a model tiered on fewer than the minimum scored benchmarks has
 // insufficient data and no consensus count.
 func TestFewerThanTwoTieredBenchmarksIsInsufficient(t *testing.T) {
+	t.Parallel()
 	model := fixtureModel("thin", scoresFor("ultra", "unranked", "unranked", "unranked"))
 	dataset := fixtureDataset(t, model)
 	got := dataset.ConsensusOf(modelOf(t, dataset, "thin"))
@@ -165,6 +169,7 @@ func TestFewerThanTwoTieredBenchmarksIsInsufficient(t *testing.T) {
 // TestConsensusOrdersByAgreementThenConsidered proves models in one consensus tier are ordered by how many benchmarks
 // agree, then by how many benchmarks rated them: 3 of 4, then 3 of 3, then 2 of 4.
 func TestConsensusOrdersByAgreementThenConsidered(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t,
 		fixtureModel("two-of-four", scoresFor("planning", "planning", "ultra", "execution")),
 		fixtureModel("three-of-four", scoresFor("planning", "planning", "planning", "ultra")),
@@ -191,6 +196,7 @@ func TestConsensusOrdersByAgreementThenConsidered(t *testing.T) {
 // TestNoCompositeIndexIsComputed proves the port computes no composite or average score: the model struct carries no
 // index, and the consensus outcome exposes only its tier and counts.
 func TestNoCompositeIndexIsComputed(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t, fixtureModel("subject", scoresFor("planning", "planning", "planning", "planning")))
 	scored := benchmark.ScoreModels(dataset.Models, dataset)
 	for _, entry := range scored {

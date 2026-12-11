@@ -25,6 +25,7 @@ func cssBlock(t *testing.T, css, selector string) string {
 // start label rendered blue on the blue button and the pills were underlined. The old course header keeps the button
 // label near-white and the pills plain (P6-Fix-Rest, course landing 375 and 1280).
 func TestCourseHeaderLinksKeepTheirOwnColours(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/assets/css/site.css")
 	css := recorder.Body.String()
@@ -47,6 +48,7 @@ func TestCourseHeaderLinksKeepTheirOwnColours(t *testing.T) {
 // TestCourseHeaderPathListHasNoBullets proves the path pills list drops the article list's markers and indent. The
 // article list rule sets the disc marker and left padding; the old header pills sit at the content edge, not indented.
 func TestCourseHeaderPathListHasNoBullets(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -62,6 +64,7 @@ func TestCourseHeaderPathListHasNoBullets(t *testing.T) {
 // text-sm in a block with mt-8, a semibold muted label at 14px with mb-2, and text-xs pills. The prose h2 rule (1.5rem,
 // 2em margins) made the label a page heading, which is most of the course landing height gap at 375 and 1280.
 func TestCourseHeaderPathsLabelIsTheOldMutedLabel(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -90,6 +93,7 @@ func TestCourseHeaderPathsLabelIsTheOldMutedLabel(t *testing.T) {
 // TestCourseProgressBlockIsTheOldSummaryBox proves the course progress block takes the old CourseProgressSummary box: a
 // bordered 4rem column with a status row, a 2px bar, and the storage line (P6L-03, D42).
 func TestCourseProgressBlockIsTheOldSummaryBox(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 

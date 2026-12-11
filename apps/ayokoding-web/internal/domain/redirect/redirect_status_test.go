@@ -9,6 +9,7 @@ import (
 // permanent rule and 307 for a temporary one. The production table holds no
 // temporary rule now, so this test is the only check of the 307 branch.
 func TestRedirectStatusFollowsPermanence(t *testing.T) {
+	t.Parallel()
 	if got := redirectStatus(true); got != http.StatusPermanentRedirect {
 		t.Fatalf("permanent rule status = %d, want 308", got)
 	}

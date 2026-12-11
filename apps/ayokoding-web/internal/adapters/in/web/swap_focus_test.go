@@ -11,6 +11,7 @@ import (
 // TestSwapFocusScriptIsLoadedAndServed proves the focus-restoring script after an htmx swap ships as its own asset, the
 // layout loads it on every page, and the asset answers with the bundled script (AYB-081, P8T-08).
 func TestSwapFocusScriptIsLoadedAndServed(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
 	if !strings.Contains(body, "/assets/js/swap-focus.js") {

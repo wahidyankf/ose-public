@@ -55,6 +55,7 @@ const gobusterQuickStart = "/en/learn/legacy/information-security/tools/gobuster
 
 // Gap 1 over HTTP: the served lesson carries the callout and steps components, and no raw shortcode text.
 func TestRenderGap1ServedLessonRendersShortcodes(t *testing.T) {
+	t.Parallel()
 	status, body := renderGapPage(t, renderGapServer(t), gobusterQuickStart)
 	if status != http.StatusOK {
 		t.Fatalf("GET quick-start = %d, want 200", status)
@@ -71,6 +72,7 @@ func TestRenderGap1ServedLessonRendersShortcodes(t *testing.T) {
 
 // Gap 2 over HTTP: the overview's relative link to a sibling lesson is served as that lesson's route.
 func TestRenderGap2ServedOverviewLinksToSiblingLesson(t *testing.T) {
+	t.Parallel()
 	server := renderGapServer(t)
 	status, body := renderGapPage(t, server, "/en/learn/courses/frontend-essentials/learning/overview")
 	if status != http.StatusOK {
@@ -89,6 +91,7 @@ func TestRenderGap2ServedOverviewLinksToSiblingLesson(t *testing.T) {
 
 // Gap 3 over HTTP: mermaid keeps its diagram hook, and math keeps its KaTeX hooks.
 func TestRenderGap3ServedMermaidKeepsDiagramHook(t *testing.T) {
+	t.Parallel()
 	_, body := renderGapPage(t, renderGapServer(t), gobusterQuickStart)
 	if !strings.Contains(body, `class="mermaid"`) {
 		t.Fatal("served mermaid fence lost its diagram hook")
@@ -96,6 +99,7 @@ func TestRenderGap3ServedMermaidKeepsDiagramHook(t *testing.T) {
 }
 
 func TestRenderGap3ServedMathKeepsKatexHooks(t *testing.T) {
+	t.Parallel()
 	status, body := renderGapPage(t, renderGapServer(t), "/en/learn/legacy/business/corporate-finance")
 	if status != http.StatusOK {
 		t.Fatalf("GET corporate-finance = %d, want 200", status)
@@ -107,6 +111,7 @@ func TestRenderGap3ServedMathKeepsKatexHooks(t *testing.T) {
 
 // Gap 4 over HTTP: the served lesson lists its body headings in a table of contents with matching anchors.
 func TestRenderGap4ServedLessonHasTableOfContents(t *testing.T) {
+	t.Parallel()
 	_, body := renderGapPage(t, renderGapServer(t), gobusterQuickStart)
 	if !strings.Contains(body, "data-toc") {
 		t.Fatal("served lesson has no table of contents")
@@ -118,6 +123,7 @@ func TestRenderGap4ServedLessonHasTableOfContents(t *testing.T) {
 
 // Gap 5 over HTTP: the served lesson has exactly one h1, the page title.
 func TestRenderGap5ServedLessonHasOneTitleHeading(t *testing.T) {
+	t.Parallel()
 	_, body := renderGapPage(t, renderGapServer(t), gobusterQuickStart)
 	if count := strings.Count(body, "<h1"); count != 1 {
 		t.Fatalf("served lesson has %d h1 elements, want 1", count)
@@ -126,6 +132,7 @@ func TestRenderGap5ServedLessonHasOneTitleHeading(t *testing.T) {
 
 // Gap 6 over HTTP: the served task list keeps its checkboxes.
 func TestRenderGap6ServedTaskListKeepsCheckboxes(t *testing.T) {
+	t.Parallel()
 	status, body := renderGapPage(t, renderGapServer(t), "/en/learn/legacy/information-security/tools/gobuster/beginner")
 	if status != http.StatusOK {
 		t.Fatalf("GET gobuster beginner = %d, want 200", status)
@@ -137,6 +144,7 @@ func TestRenderGap6ServedTaskListKeepsCheckboxes(t *testing.T) {
 
 // Gap 7 over HTTP: the served page keeps its raw details block.
 func TestRenderGap7ServedRawDetailsSurvives(t *testing.T) {
+	t.Parallel()
 	_, body := renderGapPage(t, renderGapServer(t), "/en/learn/legacy/business/corporate-finance")
 	if !strings.Contains(body, "<details>") || !strings.Contains(body, "<summary>") {
 		t.Fatal("served raw details block was dropped")

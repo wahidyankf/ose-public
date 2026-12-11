@@ -25,6 +25,7 @@ var courseTitles = map[string]string{"go-basics": "Go Basics"}
 
 // TestBuildIndexesEachLocaleInItsOwnLanguage proves a page of the tree is found under its own locale only.
 func TestBuildIndexesEachLocaleInItsOwnLanguage(t *testing.T) {
+	t.Parallel()
 	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	english := index.Search("hello", "en", 20)
 	if len(english) != 1 || english[0].URL != "/en/learn/courses/go-basics/learning/hello-world" {
@@ -41,6 +42,7 @@ func TestBuildIndexesEachLocaleInItsOwnLanguage(t *testing.T) {
 
 // TestBuildLeavesOutSectionsAndDrafts proves a section index and an unpublished draft are not searchable.
 func TestBuildLeavesOutSectionsAndDrafts(t *testing.T) {
+	t.Parallel()
 	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	if got := index.Search("hello", "en", 20); len(got) != 1 {
 		t.Fatalf("the visible lesson must be indexed, got %d results", len(got))
@@ -54,6 +56,7 @@ func TestBuildLeavesOutSectionsAndDrafts(t *testing.T) {
 
 // TestBuildNamesALessonByItsCourseTitle proves the section path of a course lesson is its course title.
 func TestBuildNamesALessonByItsCourseTitle(t *testing.T) {
+	t.Parallel()
 	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	results := index.Search("hello", "en", 20)
 	if len(results) != 1 || results[0].Section != "Go Basics" {
@@ -63,6 +66,7 @@ func TestBuildNamesALessonByItsCourseTitle(t *testing.T) {
 
 // TestBuildNamesAPageOutsideCoursesBySectionTitle proves a generic page without a course keeps its section title.
 func TestBuildNamesAPageOutsideCoursesBySectionTitle(t *testing.T) {
+	t.Parallel()
 	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	results := index.Search("about", "en", 20)
 	if len(results) != 1 || results[0].Section != "Start" || results[0].URL != "/en/about-ayokoding" {
@@ -74,6 +78,7 @@ func TestBuildNamesAPageOutsideCoursesBySectionTitle(t *testing.T) {
 // match, and the opening words of the page when the body lacks the query's text (D43, AYB-036). The static description
 // is no longer the excerpt of a search result.
 func TestBuildExcerptIsTheTextAroundTheMatchOrTheLeadingText(t *testing.T) {
+	t.Parallel()
 	index := search.Build(content.NewFakeStore(treeOfBothLocales()).Searchable(), courseTitles, 4)
 	if results := index.Search("hello", "en", 20); len(results) != 1 || results[0].Excerpt != "Print hello & greet." {
 		t.Fatalf("match excerpt = %+v, want Print hello & greet.", results)
@@ -86,6 +91,7 @@ func TestBuildExcerptIsTheTextAroundTheMatchOrTheLeadingText(t *testing.T) {
 // TestBuildBodyIsPlainTextClippedToItsOpeningWords proves markup is not indexed and words past the opening 2000
 // characters are not searchable, as the previous site's pre-built index clips its bodies.
 func TestBuildBodyIsPlainTextClippedToItsOpeningWords(t *testing.T) {
+	t.Parallel()
 	long := content.Page{
 		Locale: "en", Course: "go-basics", Kind: "learning", Slug: "clipped",
 		Path: "learn/courses/go-basics/learning/clipped", Title: "Clipped",
@@ -102,6 +108,7 @@ func TestBuildBodyIsPlainTextClippedToItsOpeningWords(t *testing.T) {
 
 // TestBuildKeepsToolEntriesInEveryLocale proves the two tool pages are searchable in both locales, with no tree at all.
 func TestBuildKeepsToolEntriesInEveryLocale(t *testing.T) {
+	t.Parallel()
 	index := search.Build(nil, nil, 4)
 	english := index.Search("benchmark", "en", 20)
 	if len(english) != 1 || english[0].Kind != "tool" || english[0].URL != "/en/tools/ai-benchmark" {
@@ -116,6 +123,7 @@ func TestBuildKeepsToolEntriesInEveryLocale(t *testing.T) {
 // TestToolEntriesAreFoundByTheirDisplayedNames proves each tool answers to the name its locale's tools index shows, and to
 // the keywords the earlier index used, so existing queries keep working (AYB-082, P8T-03, EWT-03, UWT-020).
 func TestToolEntriesAreFoundByTheirDisplayedNames(t *testing.T) {
+	t.Parallel()
 	index := search.Build(nil, nil, 4)
 	cases := []struct{ locale, query, url string }{
 		{"en", "cost of living", "/en/tools/cost-of-living-calculator"},

@@ -16,6 +16,8 @@ func statusFor(server *Server, target string) int {
 
 // TestAllowlistedScriptMissingFromTheBundleAnswersServerError proves a script that the allowlist names but the bundle
 // does not hold is answered with a generic 500, not served empty and not allowed to crash the listener.
+//
+//nolint:paralleltest // swaps a package-level asset seam for the fault, so it runs alone
 func TestAllowlistedScriptMissingFromTheBundleAnswersServerError(t *testing.T) {
 	staticFiles["ghost.js"] = "assets/ghost.js"
 	t.Cleanup(func() { delete(staticFiles, "ghost.js") })
@@ -26,6 +28,8 @@ func TestAllowlistedScriptMissingFromTheBundleAnswersServerError(t *testing.T) {
 }
 
 // TestFaviconMissingFromTheBundleAnswersServerError proves an unreadable icon is answered with a generic 500.
+//
+//nolint:paralleltest // swaps a package-level asset seam for the fault, so it runs alone
 func TestFaviconMissingFromTheBundleAnswersServerError(t *testing.T) {
 	saved := faviconAsset
 	faviconAsset = "assets/missing.svg"
@@ -39,6 +43,7 @@ func TestFaviconMissingFromTheBundleAnswersServerError(t *testing.T) {
 // TestFragmentTemplateFailureAnswersServerError proves an htmx fragment whose template cannot run is answered with a
 // generic 500 instead of an empty or partial fragment.
 func TestFragmentTemplateFailureAnswersServerError(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{}, SeedFixtureDeps("", CannedSources))
 	server.pages = template.Must(template.New("empty").Parse(""))
 	for _, target := range []string{"/htmx/benchmark", "/htmx/calculator"} {

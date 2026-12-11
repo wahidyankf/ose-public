@@ -128,6 +128,7 @@ func readBreadcrumbNav(t *testing.T, body string) []renderedCrumb {
 // a deep lesson trail with the ellipsis, a two-crumb browse page, a path-context lesson, and the same deep and two-crumb
 // shapes in the id locale. Each breadcrumb list must be well formed and list every crumb once, in order.
 func TestBreadcrumbNavIsWellFormedAndListsEachCrumbOnce(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	cases := []struct {
 		name   string
@@ -190,6 +191,7 @@ func TestBreadcrumbNavIsWellFormedAndListsEachCrumbOnce(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			got := readBreadcrumbNav(t, getDocument(t, server, tc.target))
 			if !reflect.DeepEqual(got, tc.want) {
 				t.Errorf("GET %s breadcrumbs = %+v, want %+v", tc.target, got, tc.want)

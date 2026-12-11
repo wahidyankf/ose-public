@@ -8,6 +8,7 @@ import (
 )
 
 func TestLessonReservesTheStorageNoticeSlotAboveTheHeading(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	recorder := httptest.NewRecorder()
 	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world", nil))

@@ -63,6 +63,7 @@ func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("disk ful
 const runSitemap = `<urlset><url><loc>http://localhost:3101/en/learn</loc></url><url><loc>http://localhost:3101/en</loc></url></urlset>`
 
 func TestRunRejectsAnUnknownSubcommandAndNamesIt(t *testing.T) {
+	t.Parallel()
 	host, _, stderr, _ := fakeHost(nil, nil)
 	if code := Run([]string{"bogus"}, host); code == 0 {
 		t.Fatal("exit 0 for an unknown subcommand, want a non-zero code")
@@ -73,6 +74,7 @@ func TestRunRejectsAnUnknownSubcommandAndNamesIt(t *testing.T) {
 }
 
 func TestRunWithoutASubcommandPrintsUsage(t *testing.T) {
+	t.Parallel()
 	host, _, stderr, _ := fakeHost(nil, nil)
 	if code := Run(nil, host); code == 0 {
 		t.Fatal("exit 0 with no subcommand, want a non-zero code")
@@ -83,6 +85,7 @@ func TestRunWithoutASubcommandPrintsUsage(t *testing.T) {
 }
 
 func TestRunInventoryWritesTheInventoryToTheOutFile(t *testing.T) {
+	t.Parallel()
 	files := map[string]string{
 		"/repo/evidence/sitemap.xml": runSitemap,
 		"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
@@ -107,6 +110,7 @@ func TestRunInventoryWritesTheInventoryToTheOutFile(t *testing.T) {
 }
 
 func TestRunInventoryPrintsTheInventoryToStdoutWithoutAnOutFile(t *testing.T) {
+	t.Parallel()
 	files := map[string]string{
 		"/repo/sitemap.xml": runSitemap,
 		"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
@@ -126,6 +130,7 @@ func TestRunInventoryPrintsTheInventoryToStdoutWithoutAnOutFile(t *testing.T) {
 }
 
 func TestRunGapReportPrintsTheReportForTheInventoryFile(t *testing.T) {
+	t.Parallel()
 	inventory := `{"sourceRevision":"abc123","urls":["/en","/en/section"],"redirects":[]}`
 	files := map[string]string{"/repo/inventory.json": inventory}
 	replies := map[string]parity.Reply{
@@ -145,6 +150,7 @@ func TestRunGapReportPrintsTheReportForTheInventoryFile(t *testing.T) {
 }
 
 func TestRunReportsUsageAndIOErrorsWithANonZeroCode(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name string
 		args []string
@@ -160,6 +166,7 @@ func TestRunReportsUsageAndIOErrorsWithANonZeroCode(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			files := map[string]string{}
 			if tt.file != "" {
 				files["/repo/inventory.json"] = tt.file
@@ -173,6 +180,7 @@ func TestRunReportsUsageAndIOErrorsWithANonZeroCode(t *testing.T) {
 }
 
 func TestRunHelpExitsZero(t *testing.T) {
+	t.Parallel()
 	host, _, _, _ := fakeHost(nil, nil)
 	if code := Run([]string{"inventory", "-h"}, host); code != 0 {
 		t.Fatalf("exit %d for -h, want 0", code)
@@ -180,6 +188,7 @@ func TestRunHelpExitsZero(t *testing.T) {
 }
 
 func TestRunRefusesAWorkingDirectoryOutsideTheRepository(t *testing.T) {
+	t.Parallel()
 	host, _, stderr, _ := fakeHost(map[string]string{"/elsewhere/sitemap.xml": runSitemap}, nil)
 	host.Working = "/elsewhere"
 	host.Sub = func(string) fs.FS { return fstest.MapFS{} }
@@ -193,6 +202,7 @@ func TestRunRefusesAWorkingDirectoryOutsideTheRepository(t *testing.T) {
 }
 
 func TestRunReportsWriteFailuresWithExitOne(t *testing.T) {
+	t.Parallel()
 	files := map[string]string{
 		"/repo/sitemap.xml": runSitemap,
 		"/repo/apps/ayokoding-web/internal/domain/redirect/testdata/www-redirects.json": "[]",
@@ -215,6 +225,7 @@ func TestRunReportsWriteFailuresWithExitOne(t *testing.T) {
 }
 
 func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
+	t.Parallel()
 	routesFail := func(h *Host) {
 		routesDir := h.Sub
 		h.Sub = func(dir string) fs.FS {
@@ -241,6 +252,7 @@ func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			host, _, stderr, _ := fakeHost(tt.files, nil)
 			if tt.mutate != nil {
 				tt.mutate(&host)
@@ -254,6 +266,7 @@ func TestRunInventoryReportsEachUnreadableOrMalformedInput(t *testing.T) {
 }
 
 func TestRunGapReportReportsAnOutsideRepositoryOrAMissingInventory(t *testing.T) {
+	t.Parallel()
 	outside, _, _, _ := fakeHost(map[string]string{"/elsewhere/inventory.json": `{"urls":[]}`}, nil)
 	outside.Working = "/elsewhere"
 	outside.Sub = func(string) fs.FS { return fstest.MapFS{} }

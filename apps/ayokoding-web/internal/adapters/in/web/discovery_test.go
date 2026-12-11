@@ -12,6 +12,7 @@ import (
 // successful XML response listing canonical published routes, with drafts
 // and removed routes absent.
 func TestSitemapListsOnlyPublished(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
@@ -37,6 +38,7 @@ func TestSitemapListsOnlyPublished(t *testing.T) {
 // feed response carrying the existing entries with canonical destinations,
 // while drafts stay absent.
 func TestFeedExposesEligibleEntries(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/feed.xml")
 	if recorder.Code != http.StatusOK {
@@ -59,6 +61,7 @@ func TestFeedExposesEligibleEntries(t *testing.T) {
 // TestDraftPathIndexPagesAreNotListed proves the sitemap and the feed leave out the draft index pages of the e2e fixture
 // paths. The published path stays in the sitemap, so the absence is not an empty document.
 func TestDraftPathIndexPagesAreNotListed(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, draftPathDeps()).Handler()
 	sitemap := request(t, handler, http.MethodGet, "/sitemap.xml")
 	if sitemap.Code != http.StatusOK || !strings.Contains(sitemap.Body.String(), "/en/learn/paths/skills/ramp-go") {
@@ -79,6 +82,7 @@ func TestDraftPathIndexPagesAreNotListed(t *testing.T) {
 // sitemap and feed return a generic server error that names no filesystem
 // location instead of masking the outage as an empty 200 page.
 func TestDiscoveryUnavailableCatalogIsGeneric(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
 	for _, target := range []string{"/sitemap.xml", "/feed.xml"} {
 		recorder := request(t, handler, http.MethodGet, target)
@@ -100,6 +104,7 @@ func TestDiscoveryUnavailableCatalogIsGeneric(t *testing.T) {
 // page and search rendering: an unavailable catalog never masquerades as a
 // 200 empty page or a 404 miss.
 func TestContentUnavailableCatalogIsGeneric(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
 	for _, target := range []string{
 		"/en/learn/courses/go-basics/learning/hello-world",
@@ -120,6 +125,7 @@ func TestContentUnavailableCatalogIsGeneric(t *testing.T) {
 // plain-text crawling instructions, while any other text path keeps the
 // normal not-found response.
 func TestRobotsContractAndUnknownText(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/robots.txt")
 	if recorder.Code != http.StatusOK {

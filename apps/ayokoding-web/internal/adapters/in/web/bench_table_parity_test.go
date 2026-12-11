@@ -15,6 +15,7 @@ import (
 // (160 px), and stacks each score over its operator. The measured table was 10639 px tall in the old page
 // against 8270 px in the new one.
 func TestBenchTableWrapsItsNameHarnessAndScoreCellsLikeTheOldTable(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -49,6 +50,7 @@ func TestBenchTableWrapsItsNameHarnessAndScoreCellsLikeTheOldTable(t *testing.T)
 // were content-box, which widened the model cell to 168 px and the harness cell to 184 px at 375 (old 144 and 160), and
 // that changed the rows' wrapping and the table height (P6-Fix-Rest, AI benchmark, run 57).
 func TestBenchTableCellsAreBorderBoxLikeTheOldTable(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -63,6 +65,7 @@ func TestBenchTableCellsAreBorderBoxLikeTheOldTable(t *testing.T) {
 // own, so inside the table it inherited 14 px at a 21 px line: the model's muted line took 42 px where the old took 16 px,
 // and each score's operator line took 21 px where the old took 16 px (P6-Fix-Rest, AI benchmark, run 59).
 func TestBenchTableMutedTextIsTextXsLikeTheOldTable(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -78,6 +81,7 @@ func TestBenchTableMutedTextIsTextXsLikeTheOldTable(t *testing.T) {
 // blocks, used 12 px between tiers and 12 px inside the table block, and the tier paragraph rule overrode the price size. The
 // disclosure summaries were content-box, so each was 16 px taller. Each entry below is one declaration the old page sets.
 func TestBenchSpacingAndSizesMatchTheOldPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -110,6 +114,7 @@ func TestBenchSpacingAndSizesMatchTheOldPage(t *testing.T) {
 // AI benchmark, run 61). The old finder is a bordered p-4 card whose title and text stack with 4 px (space-y-1) above a
 // 12 px grid gap; the old reset is an h-11 button with no border; the old grid gap is 12 px in both directions.
 func TestBenchFinderAndFilterPanelMatchTheOldPanels(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -154,6 +159,7 @@ func TestBenchFinderAndFilterPanelMatchTheOldPanels(t *testing.T) {
 // (P6-Fix-Rest, AI benchmark, run 70). The old "not enough data" and "no consensus" headings are text-base; the methodology
 // heading is text-xl; the old page is space-y-6 between its blocks; and the codec note is not part of the visible page.
 func TestBenchDisclosuresAndPageGapsMatchTheOldPage(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -182,6 +188,7 @@ func TestBenchDisclosuresAndPageGapsMatchTheOldPage(t *testing.T) {
 // price link is a 24 px tap target with py-1 (28 px with its line), and the list spaces its items by 4 px (space-y-1). The new
 // list had 21 px rows with no spacing, which made the sources block 205 px short at 375.
 func TestBenchPriceSourcesKeepTheOldTapTargetRows(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 	page := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()

@@ -9,6 +9,7 @@ import (
 )
 
 func TestFmtCurrencyWithoutCodeReturnsBareNumber(t *testing.T) {
+	t.Parallel()
 	if got := calculator.FmtCurrency(5500, ""); got != "5,500" {
 		t.Fatalf("FmtCurrency without code = %q, want %q", got, "5,500")
 	}
@@ -18,6 +19,7 @@ func TestFmtCurrencyWithoutCodeReturnsBareNumber(t *testing.T) {
 }
 
 func TestFmtDualCurrencyRendersBothAmounts(t *testing.T) {
+	t.Parallel()
 	if got := calculator.FmtDualCurrency(5500, "SGD", 100); got != "SGD 5,500 / $100" {
 		t.Fatalf("FmtDualCurrency = %q, want %q", got, "SGD 5,500 / $100")
 	}
@@ -26,6 +28,7 @@ func TestFmtDualCurrencyRendersBothAmounts(t *testing.T) {
 // TestFmtNumWritesEveryFiniteNumberInFullDigits pins EWT-17 (P8T-21): a value beyond the 64-bit integer range is written in
 // full, as the old page's toLocaleString writes it, and never saturates to 9,223,372,036,854,775,807.
 func TestFmtNumWritesEveryFiniteNumberInFullDigits(t *testing.T) {
+	t.Parallel()
 	cases := map[float64]string{
 		0:       "0",
 		5500:    "5,500",
@@ -49,6 +52,7 @@ func TestFmtNumWritesEveryFiniteNumberInFullDigits(t *testing.T) {
 // TestFmtNumWritesTheLargestFiniteNumberWithoutSaturating checks the extreme case: the largest float64 keeps all 309
 // digits of its shortest decimal form.
 func TestFmtNumWritesTheLargestFiniteNumberWithoutSaturating(t *testing.T) {
+	t.Parallel()
 	got := calculator.FmtNum(math.MaxFloat64)
 	digits := strings.ReplaceAll(got, ",", "")
 	if len(digits) != 309 || !strings.HasPrefix(digits, "17976931348623157") {
@@ -59,6 +63,7 @@ func TestFmtNumWritesTheLargestFiniteNumberWithoutSaturating(t *testing.T) {
 // TestFmtNumNeverPrintsANonFiniteAsANumber mirrors the old runtime's rendering of the non-finite values: NaN and the
 // infinities are named, never printed as a figure.
 func TestFmtNumNeverPrintsANonFiniteAsANumber(t *testing.T) {
+	t.Parallel()
 	if got := calculator.FmtNum(math.NaN()); got != "NaN" {
 		t.Fatalf("FmtNum(NaN) = %q, want NaN", got)
 	}
@@ -73,6 +78,7 @@ func TestFmtNumNeverPrintsANonFiniteAsANumber(t *testing.T) {
 // TestCalculatorEncodeKeepsALargeSalaryAsDigits pins the canonical URL: the encoder writes the digits of a salary beyond
 // the 64-bit range, not the saturated 9223372036854775807 that an int64 conversion would produce.
 func TestCalculatorEncodeKeepsALargeSalaryAsDigits(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "tab=savings&gross=99999999999999999999")
 	encoded := calculator.EncodeState(state)

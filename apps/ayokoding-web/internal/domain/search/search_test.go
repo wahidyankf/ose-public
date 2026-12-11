@@ -15,6 +15,7 @@ func fixtureIndex() *search.Index {
 }
 
 func TestSearchStaysInLocale(t *testing.T) {
+	t.Parallel()
 	results := fixtureIndex().Search("hello", "en", 20)
 	if len(results) == 0 {
 		t.Fatal("expected at least one English result")
@@ -30,12 +31,14 @@ func TestSearchStaysInLocale(t *testing.T) {
 }
 
 func TestEmptyQueryClearsResults(t *testing.T) {
+	t.Parallel()
 	if results := fixtureIndex().Search("   ", "en", 20); len(results) != 0 {
 		t.Fatalf("whitespace query must clear results, got %d", len(results))
 	}
 }
 
 func TestSearchFindsTools(t *testing.T) {
+	t.Parallel()
 	results := fixtureIndex().Search("benchmark", "en", 20)
 	found := false
 	for _, entry := range results {
@@ -49,12 +52,14 @@ func TestSearchFindsTools(t *testing.T) {
 }
 
 func TestSearchRespectsLimit(t *testing.T) {
+	t.Parallel()
 	if results := fixtureIndex().Search("hello", "en", 1); len(results) != 1 {
 		t.Fatalf("limited results = %d, want 1", len(results))
 	}
 }
 
 func TestSearchDefaultsAndClampsLimit(t *testing.T) {
+	t.Parallel()
 	if results := fixtureIndex().Search("hello", "en", 0); len(results) == 0 {
 		t.Fatal("zero limit must fall back to the default")
 	}
@@ -64,6 +69,7 @@ func TestSearchDefaultsAndClampsLimit(t *testing.T) {
 }
 
 func TestSearchMatchesBodyOnlyTerms(t *testing.T) {
+	t.Parallel()
 	results := fixtureIndex().Search("compare", "en", 20)
 	if len(results) != 1 || results[0].Kind != "tool" {
 		t.Fatalf("body-only match = %+v, want the benchmark tool", results)
@@ -71,12 +77,14 @@ func TestSearchMatchesBodyOnlyTerms(t *testing.T) {
 }
 
 func TestSearchRequiresEveryTerm(t *testing.T) {
+	t.Parallel()
 	if results := fixtureIndex().Search("hello compare", "en", 20); len(results) != 0 {
 		t.Fatalf("split-term query must match nothing, got %+v", results)
 	}
 }
 
 func TestSearchMergesTitleBeforeBody(t *testing.T) {
+	t.Parallel()
 	results := fixtureIndex().Search("hello print", "en", 20)
 	if len(results) == 0 || results[0].Kind != "lesson" {
 		t.Fatalf("title match must merge first, got %+v", results)
@@ -84,6 +92,7 @@ func TestSearchMergesTitleBeforeBody(t *testing.T) {
 }
 
 func TestSearchDeduplicatesByURL(t *testing.T) {
+	t.Parallel()
 	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Section: "Go Basics", Excerpt: "first", URL: "/en/a", Locale: "en", Kind: "lesson", Body: "hello"},
 		{Title: "Hello World Copy", Section: "Go Basics", Excerpt: "second", URL: "/en/a", Locale: "en", Kind: "lesson", Body: "hello again"},
@@ -94,6 +103,7 @@ func TestSearchDeduplicatesByURL(t *testing.T) {
 }
 
 func TestSearchTruncatesToLimit(t *testing.T) {
+	t.Parallel()
 	index := search.NewIndex([]search.Entry{
 		{Title: "Hello One", Section: "S", Excerpt: "e", URL: "/en/1", Locale: "en", Kind: "lesson", Body: "hello one"},
 		{Title: "Hello Two", Section: "S", Excerpt: "e", URL: "/en/2", Locale: "en", Kind: "lesson", Body: "hello two"},
@@ -105,12 +115,14 @@ func TestSearchTruncatesToLimit(t *testing.T) {
 }
 
 func TestSearchNegativeLimitFallsBack(t *testing.T) {
+	t.Parallel()
 	if results := fixtureIndex().Search("hello", "en", -5); len(results) == 0 {
 		t.Fatal("negative limit must fall back to the default")
 	}
 }
 
 func TestSearchPunctuationOnlyClears(t *testing.T) {
+	t.Parallel()
 	if results := fixtureIndex().Search("...", "en", 20); len(results) != 0 {
 		t.Fatalf("punctuation-only query must clear, got %+v", results)
 	}
@@ -119,6 +131,7 @@ func TestSearchPunctuationOnlyClears(t *testing.T) {
 // TestSearchKeepsTheStoredExcerptOfAnEntryWithoutBody proves an entry with no body text keeps its own excerpt, since
 // there is no body for the query's match window to read.
 func TestSearchKeepsTheStoredExcerptOfAnEntryWithoutBody(t *testing.T) {
+	t.Parallel()
 	index := search.NewIndex([]search.Entry{
 		{Title: "Hello World", Excerpt: "stored summary", URL: "/en/learn/hello", Locale: "en", Kind: "lesson"},
 	})

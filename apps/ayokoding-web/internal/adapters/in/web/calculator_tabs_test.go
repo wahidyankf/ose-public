@@ -12,6 +12,7 @@ import (
 // prefixed link that carries every shared input in the canonical encoding, and only the cost tab keeps the city
 // (AYB-080, P8T-04, EWT-04). Clicking Savings on this page must not reset the region, household, schooling, or area.
 func TestCalculatorTabLinksKeepTheSharedInputs(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	page := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=europe&country=de&city=berlin&adults=2&schoolkids=1&schooltype=private&area=rural")
 	if page.Code != http.StatusOK {
@@ -42,6 +43,7 @@ func TestCalculatorTabLinksKeepTheSharedInputs(t *testing.T) {
 // region a keyboard reader can focus to scroll (AYB-121, UWT-11): the cost table overflows into an auto-scrolling div
 // the keyboard could not reach. The label is localized per tab.
 func TestCalculatorWideTablesAreFocusableLabelledRegions(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, route := range []struct{ query, label string }{
 		{"tab=cost&gross=5000", "Cost of living table"},
@@ -65,6 +67,7 @@ func TestCalculatorWideTablesAreFocusableLabelledRegions(t *testing.T) {
 }
 
 func TestCalculatorDrillLinksKeepTheSharedInputs(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	const shared = "adults=2&amp;schoolkids=1&amp;schooltype=private&amp;area=rural"
 	table := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator?region=asean&adults=2&schoolkids=1&schooltype=private&area=rural")

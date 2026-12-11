@@ -84,6 +84,7 @@ func loadFixture(t *testing.T) *content.FakeStore {
 }
 
 func TestLoadFSMapsCourseLessons(t *testing.T) {
+	t.Parallel()
 	store := loadFixture(t)
 	for _, want := range []struct {
 		path string
@@ -110,6 +111,7 @@ func TestLoadFSMapsCourseLessons(t *testing.T) {
 }
 
 func TestLoadFSMapsLegacyPages(t *testing.T) {
+	t.Parallel()
 	store := loadFixture(t)
 	page, ok := store.Lookup("en", "learn/legacy/deep/nested/page")
 	if !ok {
@@ -121,6 +123,7 @@ func TestLoadFSMapsLegacyPages(t *testing.T) {
 }
 
 func TestLoadFSExcludesInvalidFrontmatterWithDiagnostic(t *testing.T) {
+	t.Parallel()
 	store := loadFixture(t)
 	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/bad"); ok {
 		t.Fatal("invalid frontmatter must not publish")
@@ -137,6 +140,7 @@ func TestLoadFSExcludesInvalidFrontmatterWithDiagnostic(t *testing.T) {
 }
 
 func TestLoadFSServesEverySourceAtItsCanonicalPath(t *testing.T) {
+	t.Parallel()
 	store := loadFixture(t)
 	for _, want := range []struct{ locale, path string }{
 		{"en", "learn/courses/go-basics/assets/note"},
@@ -161,6 +165,7 @@ func TestLoadFSServesEverySourceAtItsCanonicalPath(t *testing.T) {
 }
 
 func TestLoadFSKeepsDraftsHidden(t *testing.T) {
+	t.Parallel()
 	store := loadFixture(t)
 	if _, ok := store.Lookup("en", "learn/courses/go-basics/learning/draft-note"); ok {
 		t.Fatal("draft lesson must stay hidden by default")
@@ -172,6 +177,7 @@ func TestLoadFSKeepsDraftsHidden(t *testing.T) {
 }
 
 func TestLoadFSFailsClosedOnKindCollision(t *testing.T) {
+	t.Parallel()
 	store, err := corpus.LoadFS(fstest.MapFS{
 		"en/learn/courses/clash/learning/dup.md": contentFile("---\ntitle: A\n---\n\nA.\n"),
 		"en/learn/courses/clash/drilling/dup.md": contentFile("---\ntitle: B\n---\n\nB.\n"),
@@ -185,12 +191,14 @@ func TestLoadFSFailsClosedOnKindCollision(t *testing.T) {
 }
 
 func TestLoadFSMissingRootFails(t *testing.T) {
+	t.Parallel()
 	if _, err := corpus.LoadFS(unreadableFS{}); err == nil {
 		t.Fatal("missing content root must fail")
 	}
 }
 
 func TestLoadFSUnreadableCoursesFails(t *testing.T) {
+	t.Parallel()
 	store, err := corpus.LoadFS(fstest.MapFS{
 		"en/learn/_index.md": contentFile("---\ntitle: Learn\n---\n\nHub.\n"),
 		"en/learn/courses":   contentFile("a file, not a directory"),

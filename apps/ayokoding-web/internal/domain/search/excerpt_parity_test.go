@@ -11,6 +11,7 @@ import (
 // characters either side, with an ellipsis on each cut side, as the earlier TypeScript site's excerpt does. AYB-036 asks for a matching
 // excerpt; the static description the index carried did not match the query (D43).
 func TestSearchExcerptWindowsAroundTheMatch(t *testing.T) {
+	t.Parallel()
 	body := strings.Repeat("alpha ", 20) + "the matching go term sits here" + strings.Repeat(" omega", 20)
 	index := search.NewIndex([]search.Entry{
 		{Title: "Walk", Section: "Go", Excerpt: "static description", URL: "/en/learn/x", Locale: "en", Kind: "lesson", Body: body},

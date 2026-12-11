@@ -11,6 +11,7 @@ import (
 // TestPageTitleEndsWithSiteName locks D51: every page title is the page's own title followed by " | AyoKoding", and the
 // home page in each locale is the bare site name. Each title uses the same word as the page's own heading in its locale.
 func TestPageTitleEndsWithSiteName(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, tc := range []struct {
 		target string
@@ -48,6 +49,7 @@ func TestPageTitleEndsWithSiteName(t *testing.T) {
 
 // TestServerErrorPageTitleEndsWithSiteName keeps the generic 500 page's English title with the site-name suffix.
 func TestServerErrorPageTitleEndsWithSiteName(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("unavailable-catalog", web.CannedSources)).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses").Body.String()
 	if !strings.Contains(body, "<title>Something went wrong | AyoKoding</title>") {

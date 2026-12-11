@@ -12,6 +12,7 @@ import (
 // unsafe-identity contract: traversal, separators, NUL bytes, and unknown
 // segments never resolve to content and never disclose source locations.
 func TestUnsafeIdentitiesAreNotFound(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, target := range []string{
 		"/en/learn/courses/go-basics/learning/.hidden",
@@ -42,6 +43,7 @@ func TestUnsafeIdentitiesAreNotFound(t *testing.T) {
 // rely on: raw query decoding keeps the first value for repeated fields,
 // exactly as the old codecs implement it.
 func TestFirstValueQueryWins(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/search?q=hello&q=benchmark")
 	if recorder.Code != http.StatusOK {
@@ -68,6 +70,7 @@ func TestFirstValueQueryWins(t *testing.T) {
 // preserved, inventory destinations keep the query, and unmatched routes stay
 // missing on repeat without ever redirecting to themselves.
 func TestRedirectOrderAndNoLoop(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	root := request(t, handler, http.MethodGet, "/")
 	if root.Code != http.StatusPermanentRedirect || root.Header().Get("Location") != "/en" {

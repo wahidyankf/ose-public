@@ -41,6 +41,7 @@ func courseLandingDeps() web.Deps {
 // start link, and the paths that include it) above a "Course contents" list, inside the section frame with its sidebar,
 // and keeps the progress hooks the progress island reads.
 func TestCourseLandingShowsItsHeaderAndContents(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, courseLandingDeps()).Handler()
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses/go-basics", nil))

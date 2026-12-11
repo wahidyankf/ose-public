@@ -56,6 +56,7 @@ func indexes(t *testing.T, body string, markers ...string) []int {
 // TestBrowseListsEachLocalesTopLevelSections locks the browse contract: each locale's page lists exactly its own
 // top-level sections, in tree order, with links in that locale. Nested sections, loose pages, and drafts stay out.
 func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
 
 	en := request(t, handler, http.MethodGet, "/en/browse")
@@ -95,6 +96,7 @@ func TestBrowseListsEachLocalesTopLevelSections(t *testing.T) {
 
 // TestBrowseRejectsAnUnsupportedLocale locks the locale guard of the browse page.
 func TestBrowseRejectsAnUnsupportedLocale(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
 	if recorder := request(t, handler, http.MethodGet, "/fr/browse"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale browse status = %d, want 404", recorder.Code)
@@ -104,6 +106,7 @@ func TestBrowseRejectsAnUnsupportedLocale(t *testing.T) {
 // TestBrowseUnavailableCatalogIsGeneric locks the unavailable-catalog contract: the browse page answers a generic 500
 // rather than an empty list that would hide the outage.
 func TestBrowseUnavailableCatalogIsGeneric(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)).Handler()
 	if recorder := request(t, handler, http.MethodGet, "/en/browse"); recorder.Code != http.StatusInternalServerError {
 		t.Fatalf("unavailable catalog browse status = %d, want 500", recorder.Code)
@@ -113,6 +116,7 @@ func TestBrowseUnavailableCatalogIsGeneric(t *testing.T) {
 // TestToolsIndexListsBothToolsInTheLocale locks the tools index: both tools appear with the locale's link text and
 // description, and each link names the tool's own page.
 func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 
 	en := request(t, handler, http.MethodGet, "/en/tools")
@@ -144,6 +148,7 @@ func TestToolsIndexListsBothToolsInTheLocale(t *testing.T) {
 
 // TestToolsIndexRejectsAnUnsupportedLocale locks the locale guard of the tools index.
 func TestToolsIndexRejectsAnUnsupportedLocale(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	if recorder := request(t, handler, http.MethodGet, "/fr/tools"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale tools status = %d, want 404", recorder.Code)
@@ -153,6 +158,7 @@ func TestToolsIndexRejectsAnUnsupportedLocale(t *testing.T) {
 // TestLandingListsSectionsAndCareerPaths locks the landing: a card for each top-level section and each careers path,
 // the curated blurb of an overridden section, and the tools teaser. A skills path is not a landing path.
 func TestLandingListsSectionsAndCareerPaths(t *testing.T) {
+	t.Parallel()
 	paths := []coursepaths.LearningPath{
 		careerPath("careers/backend", "Backend"),
 		careerPath("careers/ai-engineer", "AI Engineer"),
@@ -190,6 +196,7 @@ func TestLandingListsSectionsAndCareerPaths(t *testing.T) {
 // TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb locks the landing order: a section with a curated order sorts
 // first, and a section without one keeps tree order behind it and takes the locale's fallback blurb.
 func TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb(t *testing.T) {
+	t.Parallel()
 	pages := []content.Page{
 		{Locale: "id", Path: "konten-video", Title: "Konten Video", IsSection: true, Weight: 0},
 		{Locale: "id", Path: "belajar", Title: "Belajar", IsSection: true, Weight: 5},
@@ -213,6 +220,7 @@ func TestLandingOrdersCuratedSectionsFirstWithFallbackBlurb(t *testing.T) {
 
 // TestLandingShowsAtMostFourCareerCards locks the cap the old landing applies to its path cards.
 func TestLandingShowsAtMostFourCareerCards(t *testing.T) {
+	t.Parallel()
 	var paths []coursepaths.LearningPath
 	for index := range 5 {
 		id := fmt.Sprintf("careers/path-%d", index)
@@ -227,6 +235,7 @@ func TestLandingShowsAtMostFourCareerCards(t *testing.T) {
 
 // TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog locks the landing guards.
 func TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
 	if recorder := request(t, handler, http.MethodGet, "/fr"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("unsupported locale landing status = %d, want 404", recorder.Code)
@@ -240,6 +249,7 @@ func TestLandingRejectsAnUnsupportedLocaleAndAnUnavailableCatalog(t *testing.T) 
 // TestLandingPathCardsShowTheArcTitleCourseCountAndStart locks the hero's path cards in the old hero's shape: the
 // arc title as the description, the course count as a badge, and the start action after the title.
 func TestLandingPathCardsShowTheArcTitleCourseCountAndStart(t *testing.T) {
+	t.Parallel()
 	path := coursepaths.LearningPath{
 		ID:       "software-engineer",
 		Title:    "Software Engineer",

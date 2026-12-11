@@ -8,6 +8,7 @@ import (
 // content, names its role list as the old landing does, lists each role as a card, previews the first phase of an
 // arc that has one role, and keeps the learning sidebar beside the page as the old landing does.
 func TestArcLandingListsItsRolesAsCardsAndAPreviewForASingleRole(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths/careers/fundamentally-strong")
 	requireAll(t, "arc landing", body, []string{
 		"<h1>Fundamentally Strong</h1>",

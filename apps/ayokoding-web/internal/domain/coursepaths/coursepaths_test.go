@@ -27,6 +27,7 @@ func fixtureStore() *coursepaths.FakeStore {
 }
 
 func TestPathsFollowManifestPhaseOrder(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	var found *coursepaths.LearningPath
 	for _, p := range store.Paths() {
@@ -44,6 +45,7 @@ func TestPathsFollowManifestPhaseOrder(t *testing.T) {
 }
 
 func TestMalformedManifestExcludedWithDiagnostic(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	for _, p := range store.Paths() {
 		if p.ID == "broken-manifest" {
@@ -56,6 +58,7 @@ func TestMalformedManifestExcludedWithDiagnostic(t *testing.T) {
 }
 
 func TestPrerequisitesResolveTitles(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	reqs := store.Prerequisites("go-web")
 	if len(reqs) != 1 || reqs[0].Title != "Go Basics" {
@@ -64,6 +67,7 @@ func TestPrerequisitesResolveTitles(t *testing.T) {
 }
 
 func TestInvalidPathContextFallsBack(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	if store.PathContains("no-such-path", "go-basics") {
 		t.Fatal("unknown path must not claim the course")
@@ -74,6 +78,7 @@ func TestInvalidPathContextFallsBack(t *testing.T) {
 }
 
 func TestOutlineCourseHonest(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	course, ok := store.Course("outline-only")
 	if !ok {
@@ -88,6 +93,7 @@ func TestOutlineCourseHonest(t *testing.T) {
 }
 
 func TestPathResolvesAndMisses(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	path, ok := store.Path("backend-id")
 	if !ok || path.Title != "Backend" {
@@ -99,24 +105,28 @@ func TestPathResolvesAndMisses(t *testing.T) {
 }
 
 func TestPrerequisitesUnknownCourse(t *testing.T) {
+	t.Parallel()
 	if reqs := fixtureStore().Prerequisites("missing"); len(reqs) != 0 {
 		t.Fatalf("unknown course prerequisites = %v, want none", reqs)
 	}
 }
 
 func TestPathContainsUnknownPath(t *testing.T) {
+	t.Parallel()
 	if fixtureStore().PathContains("missing", "go-basics") {
 		t.Fatal("unknown path must not contain courses")
 	}
 }
 
 func TestPathContainsMember(t *testing.T) {
+	t.Parallel()
 	if !fixtureStore().PathContains("backend-id", "go-basics") {
 		t.Fatal("valid path must contain its course")
 	}
 }
 
 func TestPathContainsNonMember(t *testing.T) {
+	t.Parallel()
 	if fixtureStore().PathContains("backend-id", "outline-only") {
 		t.Fatal("valid path must not contain an outside course")
 	}

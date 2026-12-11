@@ -22,6 +22,7 @@ func legacyChromeDeps() web.Deps {
 // TestLegacyPageShowsNoCourseProgressCard proves a legacy page renders no course progress card and no course context
 // bar: it has no course sequence, so "Page 0 of 0" and "0 of 0 pages done" never appear on it.
 func TestLegacyPageShowsNoCourseProgressCard(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, legacyChromeDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/learn/legacy/beta")
 	if recorder.Code != http.StatusOK {
@@ -41,6 +42,7 @@ func TestLegacyPageShowsNoCourseProgressCard(t *testing.T) {
 // TestLegacyPageNeighboursAreItsOwnLevel proves a legacy page's previous and next controls are its level neighbours, as
 // the earlier TypeScript site's page navigation does, and never the course fallback.
 func TestLegacyPageNeighboursAreItsOwnLevel(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, legacyChromeDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/legacy/beta").Body.String()
 	if !strings.Contains(body, `class="page-nav-prev" href="/en/learn/legacy/alpha"`) {

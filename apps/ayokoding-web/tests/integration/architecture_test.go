@@ -18,6 +18,7 @@ import (
 // package's imports against the dependency rule in tests/architecture. Every production layer must hold a package, so a
 // scan that finds nothing, or a layer emptied by a move, cannot pass.
 func TestProductionPackagesFollowTheLayers(t *testing.T) {
+	t.Parallel()
 	_, thisFile, _, ok := runtime.Caller(0)
 	if !ok {
 		t.Fatal("runtime.Caller could not locate this test file")

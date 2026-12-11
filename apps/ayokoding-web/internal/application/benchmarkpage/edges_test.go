@@ -12,6 +12,7 @@ import (
 )
 
 func TestComputeTierGroupsCoversRosterInConsensusOrder(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	groups := benchmark.ComputeTierGroups(dataset.Models, dataset)
 	total := 0
@@ -40,6 +41,7 @@ func TestComputeTierGroupsCoversRosterInConsensusOrder(t *testing.T) {
 }
 
 func TestFrontierModelsAreSortedFrontierOnly(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	frontier := benchmark.FrontierModels(dataset.Models, dataset)
 	if len(frontier) == 0 {
@@ -71,6 +73,7 @@ func lowerName(name string) string {
 }
 
 func TestScoreEdgesReturnUndefined(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	if _, ok := dataset.Spec("no-such-benchmark"); ok {
 		t.Fatal("unknown spec must be missing")
@@ -99,6 +102,7 @@ func TestScoreEdgesReturnUndefined(t *testing.T) {
 }
 
 func TestDefaultSubHarnessOmitsOnEncode(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	state, validity := benchmark.DecodeState(mustParseBenchmarkQuery(t, "sub-harness=command-code-pro"), dataset)
 	if validity != benchmark.Valid {
@@ -117,6 +121,7 @@ func TestDefaultSubHarnessOmitsOnEncode(t *testing.T) {
 }
 
 func TestDatasetValidationRejectsEachDefect(t *testing.T) {
+	t.Parallel()
 	raw, err := shareddata.Benchmark()
 	if err != nil {
 		t.Fatalf("shared benchmark data: %v", err)
@@ -277,6 +282,7 @@ func syntheticDataset(t *testing.T, anchors map[string]string, nearestCount int)
 }
 
 func TestSubstitutesNearestOrdersByConsensusThenID(t *testing.T) {
+	t.Parallel()
 	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
 	var target benchmark.Model
 	for _, model := range dataset.Models {
@@ -309,6 +315,7 @@ func TestSubstitutesNearestOrdersByConsensusThenID(t *testing.T) {
 }
 
 func TestMissingAnchorKeyFallsThroughTiers(t *testing.T) {
+	t.Parallel()
 	dataset := syntheticDataset(t, map[string]string{"planning": "anchor-planning", "execution": "anchor-execution"}, 2)
 	var target benchmark.Model
 	for _, model := range dataset.Models {
@@ -322,6 +329,7 @@ func TestMissingAnchorKeyFallsThroughTiers(t *testing.T) {
 }
 
 func TestMissingAnchorFallsThroughTiers(t *testing.T) {
+	t.Parallel()
 	dataset := syntheticDataset(t, map[string]string{"ultra": "ghost", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
 	var target benchmark.Model
 	for _, model := range dataset.Models {
@@ -335,6 +343,7 @@ func TestMissingAnchorFallsThroughTiers(t *testing.T) {
 }
 
 func TestFrontierModelsBreakDisplayTies(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	models := []benchmark.Model{
 		{ID: "b2", Name: "beta", Vendor: "Anthropic"},
@@ -357,6 +366,7 @@ func TestFrontierModelsBreakDisplayTies(t *testing.T) {
 }
 
 func TestBenchmarkTierRejectsUnknownBenchmark(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	model := modelByID(t, dataset, "claude-opus-5")
 	if got := dataset.BenchmarkTier(model, "no-such-benchmark"); got != "unranked" {
@@ -371,6 +381,7 @@ func TestBenchmarkTierRejectsUnknownBenchmark(t *testing.T) {
 }
 
 func TestSubstitutesSweepStaysConsistent(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	frontier := benchmark.FrontierModels(dataset.Models, dataset)
 	if len(frontier) == 0 {

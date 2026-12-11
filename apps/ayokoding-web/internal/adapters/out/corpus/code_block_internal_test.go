@@ -35,6 +35,7 @@ func fencedBlockOf(t *testing.T, source string) (*ast.FencedCodeBlock, []byte) {
 
 // AYB-088: a block the bundled lexer cannot tokenise keeps its escaped source instead of losing it.
 func TestCodeBodyFallsBackToEscapedSourceWhenTokenisingFails(t *testing.T) {
+	t.Parallel()
 	block, src := fencedBlockOf(t, "```go\npackage <main>\n```\n")
 	var out bytes.Buffer
 	writer := bufio.NewWriter(&out)

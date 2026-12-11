@@ -31,6 +31,7 @@ var temporaryRedirectSources = []string{
 }
 
 func TestCommittedRedirectExportMatchesTheWwwModules(t *testing.T) {
+	t.Parallel()
 	var rules []committedRedirect
 	if err := json.Unmarshal(committedRedirectExport, &rules); err != nil {
 		t.Fatalf("committed redirect export is not a JSON rule list: %v", err)

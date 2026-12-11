@@ -11,6 +11,7 @@ import (
 // the start card's labels, each path's title, link, courses, and core, and each course's title, landing, and page keys
 // and links in sequence order (AYB-096, AYB-097, AYB-098).
 func TestLearnHomeContinueCardCarriesItsCatalog(t *testing.T) {
+	t.Parallel()
 	const pathID = "careers/fundamentally-strong/software-engineer"
 	deps := startCourseDeps([]coursepaths.LearningPath{{
 		ID: pathID, Title: "Software Engineer", Category: "careers", Arc: "fundamentally-strong",
@@ -46,6 +47,7 @@ func TestLearnHomeContinueCardCarriesItsCatalog(t *testing.T) {
 // Indonesian page, so its hooks carry the English landing, keys, and page links instead of an empty set the card can
 // never match.
 func TestIndonesianLearnHomeResumesCourseWithoutIndonesianPage(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, englishOnlyCourseDeps(), "/id/learn")
 	requireAll(t, "Indonesian Learn home Continue card", body, []string{
 		`data-continue-course="go-basics"`,
@@ -62,6 +64,7 @@ func TestIndonesianLearnHomeResumesCourseWithoutIndonesianPage(t *testing.T) {
 // browser uses to continue or review the course, and lists each page with its title and link (AYB-100), and that the
 // landing carries the visit hook with the path it was opened with (AYB-099).
 func TestCourseLandingCarriesTheStartControlsContinueData(t *testing.T) {
+	t.Parallel()
 	const pathID = "careers/fundamentally-strong/software-engineer"
 	deps := startCourseDeps([]coursepaths.LearningPath{{
 		ID: pathID, Title: "Software Engineer", Category: "careers", Arc: "fundamentally-strong",
@@ -103,6 +106,7 @@ func TestCourseLandingCarriesTheStartControlsContinueData(t *testing.T) {
 // TestLessonCarriesItsCourseVisitHook proves a course lesson carries the visit hook the browser records its course from,
 // with no path when the lesson was opened without one (AYB-099).
 func TestLessonCarriesItsCourseVisitHook(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		lessonNode("beginner", 1),

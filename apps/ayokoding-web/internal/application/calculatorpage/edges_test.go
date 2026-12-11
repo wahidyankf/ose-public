@@ -13,6 +13,7 @@ import (
 )
 
 func TestScaleAmountCoversEveryCategory(t *testing.T) {
+	t.Parallel()
 	household := calculator.Household{Adults: 2, PreschoolKids: 1, SchoolKids: 2}
 	sublinear, perCapita := calculator.SubLinear(household), calculator.PerCapita(household)
 	cases := map[string]float64{
@@ -38,6 +39,7 @@ func TestScaleAmountCoversEveryCategory(t *testing.T) {
 }
 
 func TestSchoolTypeCollapsesForForeigners(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	singapore := findCity(t, dataset, "singapore")
 	singaporeCountry := findCountry(t, dataset, singapore.CountryID)
@@ -62,6 +64,7 @@ func TestSchoolTypeCollapsesForForeigners(t *testing.T) {
 }
 
 func TestSanitizeStateIsIdempotentRecovery(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	dirty := calculator.CalculatorState{
 		Tab:        "nope",
@@ -94,6 +97,7 @@ func TestSanitizeStateIsIdempotentRecovery(t *testing.T) {
 }
 
 func TestNumParseMirrorsJavaScript(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	// Leading-prefix floats with trailing garbage, signs, whitespace,
 	// exponents, and hex-looking input follow JavaScript parseFloat.
@@ -133,6 +137,7 @@ func TestNumParseMirrorsJavaScript(t *testing.T) {
 }
 
 func TestEncodeFractionalAndLargeNumbers(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	state, validity := decodeCalculatorState(t, dataset, "tab=savings&gross=5000.5")
 	if validity != calculator.Valid {
@@ -159,6 +164,7 @@ func TestEncodeFractionalAndLargeNumbers(t *testing.T) {
 }
 
 func TestRelocationAndLiquidityAreConsistent(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	jakarta := findCity(t, dataset, "jakarta")
 	sunk, err := calculator.RelocationSunkUSD(jakarta, dataset.Fx)
@@ -196,6 +202,7 @@ func TestRelocationAndLiquidityAreConsistent(t *testing.T) {
 }
 
 func TestToDisplayCurrenciesConvertsBothSides(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	usd, local, display, err := calculator.ToDisplayCurrencies(dataset.Fx, 1000, "IDR", "IDR")
 	if err != nil {
@@ -214,6 +221,7 @@ func TestToDisplayCurrenciesConvertsBothSides(t *testing.T) {
 }
 
 func TestRoleDistributionsAndTotals(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	singapore := findCity(t, dataset, "singapore")
 	p25, median, p75 := calculator.RoleSalaryDistributionUSD(dataset.Fx, matrix, singapore, "senior_swe")
@@ -234,6 +242,7 @@ func TestRoleDistributionsAndTotals(t *testing.T) {
 }
 
 func TestRankLadderAndBestCity(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	ladder, err := calculator.RankLadder(dataset, matrix, defaultHousehold(), "public", "center", nil)
 	if err != nil {
@@ -263,6 +272,7 @@ func TestRankLadderAndBestCity(t *testing.T) {
 }
 
 func TestEnumerateOrderAndMinimumRank(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	ladder, err := calculator.RankLadder(dataset, matrix, defaultHousehold(), "public", "center", nil)
 	if err != nil {
@@ -297,6 +307,7 @@ func TestEnumerateOrderAndMinimumRank(t *testing.T) {
 }
 
 func TestResolveBaselineSources(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	household := defaultHousehold()
 	mine, err := calculator.ResolveBaselineUSD("my_salary", calculator.BaselineInput{GrossMonthlyUSD: 6000, CityID: "jakarta"}, household, "public", "center", dataset, matrix)
@@ -340,6 +351,7 @@ func isFinite(n float64) bool {
 }
 
 func TestSortByEssentialSavingsOrdersDescending(t *testing.T) {
+	t.Parallel()
 	rows := []calculator.SavingsRow{{CityID: "a", EssentialSavings: 1}, {CityID: "b", EssentialSavings: 3}, {CityID: "c", EssentialSavings: 2}}
 	ordered := calculator.SortByEssentialSavings(rows)
 	if ordered[0].CityID != "b" || ordered[1].CityID != "c" || ordered[2].CityID != "a" {
@@ -351,6 +363,7 @@ func TestSortByEssentialSavingsOrdersDescending(t *testing.T) {
 }
 
 func TestCalculatorDatasetValidationRejectsEachDefect(t *testing.T) {
+	t.Parallel()
 	colRaw, err := shareddata.CostOfLiving()
 	if err != nil {
 		t.Fatalf("shared cost-of-living data: %v", err)
@@ -448,6 +461,7 @@ func TestCalculatorDatasetValidationRejectsEachDefect(t *testing.T) {
 }
 
 func TestReconcileGeoDirectContract(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	city, country, region := calculator.ReconcileGeo("jakarta", "jp", "europe", dataset)
 	if city != "jakarta" || country != "id" || region != "asean" {
@@ -468,6 +482,7 @@ func TestReconcileGeoDirectContract(t *testing.T) {
 }
 
 func TestApplyChangesCoverEveryCascade(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	withCity, _ := decodeCalculatorState(t, dataset, "city=tokyo")
 	kept := calculator.ApplyRegionChange(withCity, "japan", dataset)
@@ -516,6 +531,7 @@ func TestApplyChangesCoverEveryCascade(t *testing.T) {
 }
 
 func TestScopedCitiesCoverEveryScope(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	japan := calculator.ScopedCities(dataset, "", "jp", "")
 	if len(japan) == 0 {
@@ -536,6 +552,7 @@ func TestScopedCitiesCoverEveryScope(t *testing.T) {
 }
 
 func TestParseRefRoleAndEmptyQuery(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	empty, validity := decodeCalculatorState(t, dataset, "")
 	if validity != calculator.Valid {
@@ -559,6 +576,7 @@ func TestParseRefRoleAndEmptyQuery(t *testing.T) {
 }
 
 func TestExpensesAndSyntheticErrors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	jakarta := findCity(t, dataset, "jakarta")
 	country := findCountry(t, dataset, jakarta.CountryID)
@@ -586,6 +604,7 @@ func loadMatrix(t *testing.T) calculator.RoleMatrix {
 }
 
 func TestBestCityUnknownRoleAndBadScope(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	best, savings, confidence, err := calculator.BestCityForRole(dataset, matrix, "no-such-role", defaultHousehold(), "public", "center", nil)
 	if err != nil {
@@ -604,6 +623,7 @@ func TestBestCityUnknownRoleAndBadScope(t *testing.T) {
 }
 
 func TestResolveFragmentBaselineErrorPaths(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	reference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role", RefCityID: "nope"}}
 	if _, ready := calculator.ResolveFragmentBaseline(reference, dataset, matrix); ready {
@@ -628,6 +648,7 @@ func TestResolveFragmentBaselineErrorPaths(t *testing.T) {
 }
 
 func TestCalculatorFragmentIdLocaleAndValidDecode(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "tab=min-role&target=0")
 	fragment := calculatorpage.BuildFragment(dataset, matrix, state, "id")
@@ -641,6 +662,7 @@ func TestCalculatorFragmentIdLocaleAndValidDecode(t *testing.T) {
 }
 
 func TestCalculatorFragmentBaselineAmounts(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	garbage, _ := decodeCalculatorState(t, dataset, "tab=min-role&target=abc")
 	if fragment := calculatorpage.BuildFragment(dataset, matrix, garbage, "en"); !fragment.Ready {
@@ -659,6 +681,7 @@ func TestCalculatorFragmentBaselineAmounts(t *testing.T) {
 }
 
 func TestCalculatorCodecRemainingBranches(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	bounded, _ := decodeCalculatorState(t, dataset, "preschool=abc&schoolkids=xyz")
 	if bounded.Household.PreschoolKids != 0 || bounded.Household.SchoolKids != 0 {
@@ -710,6 +733,7 @@ func TestCalculatorCodecRemainingBranches(t *testing.T) {
 // TestResolveFragmentBaselineWithoutCitiesDisengages proves a reference-role baseline with no city to resolve, because
 // the dataset has none, disengages instead of pricing against an empty city.
 func TestResolveFragmentBaselineWithoutCitiesDisengages(t *testing.T) {
+	t.Parallel()
 	_, matrix := loadData(t)
 	reference := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: "reference_role"}}
 	if _, ready := calculator.ResolveFragmentBaseline(reference, calculator.Dataset{}, matrix); ready {
@@ -719,6 +743,7 @@ func TestResolveFragmentBaselineWithoutCitiesDisengages(t *testing.T) {
 
 // TestSalaryBaselineNeedsAPositiveGross proves a salary baseline with no gross pay engages nothing.
 func TestSalaryBaselineNeedsAPositiveGross(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	unpaid := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{
 		BaselineSource: "my_salary", MyGrossMonthly: 0, MySalaryCityID: "jakarta",
@@ -731,6 +756,7 @@ func TestSalaryBaselineNeedsAPositiveGross(t *testing.T) {
 // TestBaselineRejectsACityWhoseCountryIsUnknown proves the salary and reference-role baselines refuse a city whose
 // country is missing from the dataset rather than pricing it.
 func TestBaselineRejectsACityWhoseCountryIsUnknown(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	findCity(t, dataset, "jakarta").CountryID = "nowhere"
 	household := defaultHousehold()

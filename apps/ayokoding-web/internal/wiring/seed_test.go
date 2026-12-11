@@ -28,6 +28,7 @@ func seedFixtureTree() fstest.MapFS {
 }
 
 func TestComposeCoursesScansIndexMetadata(t *testing.T) {
+	t.Parallel()
 	courses, malformed := wiring.ComposeCourses(seedFixtureTree(), "en")
 	if len(malformed) != 6 {
 		t.Fatalf("malformed = %v, want six skipped manifests", malformed)
@@ -74,6 +75,7 @@ func TestComposeCoursesScansIndexMetadata(t *testing.T) {
 }
 
 func TestComposeCoursesMissingLocaleIsEmpty(t *testing.T) {
+	t.Parallel()
 	courses, malformed := wiring.ComposeCourses(seedFixtureTree(), "id")
 	if len(courses) != 0 || len(malformed) != 0 {
 		t.Fatalf("missing locale = %v, %v; want empty", courses, malformed)
@@ -83,6 +85,7 @@ func TestComposeCoursesMissingLocaleIsEmpty(t *testing.T) {
 // TestSeedDepsUnavailableCatalogFixtureReportsTheOutage proves the unavailable-catalog fixture serves its outage
 // through the deps, so the handlers answer a generic 500 rather than an empty catalog.
 func TestSeedDepsUnavailableCatalogFixtureReportsTheOutage(t *testing.T) {
+	t.Parallel()
 	deps, err := wiring.SeedDeps(web.Config{Fixture: web.FixtureUnavailableCatalog}, web.CannedSources)
 	if err != nil {
 		t.Fatalf("SeedDeps(unavailable-catalog): %v", err)

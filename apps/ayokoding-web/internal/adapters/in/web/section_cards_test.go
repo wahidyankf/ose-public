@@ -7,6 +7,7 @@ import (
 )
 
 func TestSectionBodyThatLinksEveryChildHidesTheGeneratedCards(t *testing.T) {
+	t.Parallel()
 	children := []content.Node{
 		{Locale: "en", Path: "learn/courses/c/learning/a"},
 		{Locale: "en", Path: "learn/courses/c/learning/b"},

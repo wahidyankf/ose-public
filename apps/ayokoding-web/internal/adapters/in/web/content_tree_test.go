@@ -59,6 +59,7 @@ func treeRouteHandler(t *testing.T, corpus fstest.MapFS) http.Handler {
 // TestGenericRouteServesEveryKindAtItsCanonicalPath locks that each authored kind answers 200 at its canonical path,
 // in the document language of its locale.
 func TestGenericRouteServesEveryKindAtItsCanonicalPath(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	for _, tc := range []struct{ target, lang, marker string }{
 		{"/en/about-ayokoding", "en", "Body of About."},
@@ -87,6 +88,7 @@ func TestGenericRouteServesEveryKindAtItsCanonicalPath(t *testing.T) {
 // TestSectionPageListsItsChildrenByWeightThenTitle locks that a section answers 200 with its direct children as links,
 // in weight order and then title order.
 func TestSectionPageListsItsChildrenByWeightThenTitle(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning")
 	if recorder.Code != http.StatusOK {
@@ -114,6 +116,7 @@ func TestSectionPageListsItsChildrenByWeightThenTitle(t *testing.T) {
 // TestNestedLessonAnswersOnlyAtItsFullPath locks that a nested lesson with its folder collapsed is not found and that
 // its full path answers 200.
 func TestNestedLessonAnswersOnlyAtItsFullPath(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	if recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/project"); recorder.Code != http.StatusNotFound {
 		t.Fatalf("collapsed nested lesson status = %d, want 404", recorder.Code)
@@ -126,6 +129,7 @@ func TestNestedLessonAnswersOnlyAtItsFullPath(t *testing.T) {
 // TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot locks the request boundary of the generic route: traversal
 // segments, encoded separators, a backslash, and a NUL byte answer the localized 404, and the body names no source path.
 func TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	for _, target := range []string{
 		"/en/%2e%2e/about-ayokoding",
@@ -152,6 +156,7 @@ func TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot(t *testing.T) {
 // TestSpecificRouteWinsOverTheGenericRoute locks precedence: the AI benchmark tool answers at its own address even
 // though the corpus holds a page there, and a page at a path no specific route owns is served by the generic route.
 func TestSpecificRouteWinsOverTheGenericRoute(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	recorder := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark")
 	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `data-tool="benchmark"`) {
@@ -169,6 +174,7 @@ func TestSpecificRouteWinsOverTheGenericRoute(t *testing.T) {
 // TestGenericPageRendersNoProgressControl locks that a page outside a course renders no progress control, because its
 // progress keys would be empty. A lesson's progress control names its course and slug.
 func TestGenericPageRendersNoProgressControl(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	recorder := request(t, handler, http.MethodGet, "/en/tools/guide")
 	if recorder.Code != http.StatusOK {
@@ -183,6 +189,7 @@ func TestGenericPageRendersNoProgressControl(t *testing.T) {
 // TestNestedLessonRendersItsCourseAndSlugInProgressKeys locks that a nested lesson's progress control names its course
 // and its full slug.
 func TestNestedLessonRendersItsCourseAndSlugInProgressKeys(t *testing.T) {
+	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
 	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/capstone/project")
 	if recorder.Code != http.StatusOK {

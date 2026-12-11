@@ -15,6 +15,7 @@ func pricedModel(id string, input, output float64) *benchmark.Model {
 }
 
 func TestPriceRatioDividesBlendedPrices(t *testing.T) {
+	t.Parallel()
 	candidate := pricedModel("candidate", 2.0, 8.0)
 	reference := pricedModel("reference", 1.0, 4.0)
 	ratio, ok := benchmark.PriceRatio(candidate, reference, 0.75, 0.25)
@@ -28,6 +29,7 @@ func TestPriceRatioDividesBlendedPrices(t *testing.T) {
 }
 
 func TestPriceRatioUndefinedWithoutPublishedPrices(t *testing.T) {
+	t.Parallel()
 	priced := pricedModel("priced", 1.0, 4.0)
 	unpriced := &benchmark.Model{ID: "unpriced"}
 	for name, pair := range map[string][2]*benchmark.Model{
@@ -45,6 +47,7 @@ func TestPriceRatioUndefinedWithoutPublishedPrices(t *testing.T) {
 }
 
 func TestRosterScopeJoinsSharedDataset(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	frontier, catalogs, inHouse := benchmark.RosterScope(dataset, "en")
 	if frontier == "" {
@@ -71,6 +74,7 @@ func TestRosterScopeJoinsSharedDataset(t *testing.T) {
 // TestScoredBenchmarksListsTheBenchmarksAModelIsScoredOn proves the list names exactly the benchmarks that carry a
 // scored figure for the model, in spec order, and that a model scored on every benchmark lists all of them.
 func TestScoredBenchmarksListsTheBenchmarksAModelIsScoredOn(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t, fixtureModel("partial", map[string]float64{"b2": 70, "b4": 30}))
 	if got := strings.Join(dataset.ScoredBenchmarks(modelByID(t, dataset, "partial")), ","); got != "b2,b4" {
 		t.Fatalf("ScoredBenchmarks(partial) = %q, want b2,b4", got)

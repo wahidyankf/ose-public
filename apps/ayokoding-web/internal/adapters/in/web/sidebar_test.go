@@ -33,6 +33,7 @@ func sidebarCourses() *coursepaths.FakeStore {
 }
 
 func TestSidebarListsOnlyTheTopLevelSections(t *testing.T) {
+	t.Parallel()
 	items := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")
 	titles := []string{}
 	for _, item := range items {
@@ -44,6 +45,7 @@ func TestSidebarListsOnlyTheTopLevelSections(t *testing.T) {
 }
 
 func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
+	t.Parallel()
 	learn := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0]
 	if !learn.Open || learn.Current {
 		t.Fatalf("learn: open=%t current=%t, want an open ancestor that is not current", learn.Open, learn.Current)
@@ -72,6 +74,7 @@ func TestSidebarOpensTheAncestorsOfTheCurrentPage(t *testing.T) {
 // TestSidebarGroupsCoursesByCategory locks the earlier TypeScript site's course groups (CourseCategoryGroups): one group per category in
 // the taxonomy's order, a group reports its course count, and only the group holding the current page lists its courses.
 func TestSidebarGroupsCoursesByCategory(t *testing.T) {
+	t.Parallel()
 	courses := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0].Children[0]
 	if len(courses.Children) != 2 {
 		t.Fatalf("courses groups = %d, want 2", len(courses.Children))
@@ -87,6 +90,7 @@ func TestSidebarGroupsCoursesByCategory(t *testing.T) {
 
 // TestSidebarCoursesWithoutACategoryFallIntoOtherCourses keeps a course with no known category visible, in the last group.
 func TestSidebarCoursesWithoutACategoryFallIntoOtherCourses(t *testing.T) {
+	t.Parallel()
 	uncategorised := coursepaths.NewFakeStore(nil, []coursepaths.Course{
 		{ID: "go-basics", Title: "Go Basics", Category: "fundamentals"},
 	}, nil)
@@ -98,6 +102,7 @@ func TestSidebarCoursesWithoutACategoryFallIntoOtherCourses(t *testing.T) {
 }
 
 func TestSidebarKeepsClosedBranchesFolded(t *testing.T) {
+	t.Parallel()
 	learn := sidebarTree(sidebarStore(), sidebarCourses(), "en", "learn/courses/go-basics/setup")[0]
 	var paths *sidebarItem
 	for index := range learn.Children {
@@ -118,12 +123,14 @@ func TestSidebarKeepsClosedBranchesFolded(t *testing.T) {
 }
 
 func TestSidebarAnswersNoItemsForAnUnknownLocale(t *testing.T) {
+	t.Parallel()
 	if items := sidebarTree(sidebarStore(), sidebarCourses(), "id", "learn"); len(items) != 0 {
 		t.Fatalf("unknown locale items = %d, want none", len(items))
 	}
 }
 
 func TestLocalisedLabelFollowsTheLocale(t *testing.T) {
+	t.Parallel()
 	if got := localisedLabel("id", "Other courses", "Kursus lainnya"); got != "Kursus lainnya" {
 		t.Fatalf("id label = %q, want the Indonesian text", got)
 	}
@@ -133,6 +140,7 @@ func TestLocalisedLabelFollowsTheLocale(t *testing.T) {
 }
 
 func TestCourseCategoryOfIsEmptyWithoutACourseStore(t *testing.T) {
+	t.Parallel()
 	if got := courseCategoryOf(nil, content.Node{Path: "learn/courses/go-basics"}); got != "" {
 		t.Fatalf("category without a course store = %q, want empty", got)
 	}
@@ -141,6 +149,7 @@ func TestCourseCategoryOfIsEmptyWithoutACourseStore(t *testing.T) {
 // TestMobileNavTreeIsEmptyWithoutAContentStore proves the drawer tree is empty when the catalog is unavailable, so the
 // generic 500 page can still render its shell (D28).
 func TestMobileNavTreeIsEmptyWithoutAContentStore(t *testing.T) {
+	t.Parallel()
 	if items := mobileNavTree(nil, nil, "en"); len(items) != 0 {
 		t.Fatalf("nav tree without a content store = %d items, want none", len(items))
 	}
@@ -149,6 +158,7 @@ func TestMobileNavTreeIsEmptyWithoutAContentStore(t *testing.T) {
 // TestMobileNavTreeListsLoosePagesWithSections proves the drawer's tree lists every top-level page in weight order, as
 // the old drawer's tree does (P6S-03). The desktop sidebar keeps its section-only top level.
 func TestMobileNavTreeListsLoosePagesWithSections(t *testing.T) {
+	t.Parallel()
 	items := mobileNavTree(sidebarStore(), sidebarCourses(), "en")
 	var titles []string
 	for _, item := range items {

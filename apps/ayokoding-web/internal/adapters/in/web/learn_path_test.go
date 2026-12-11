@@ -51,6 +51,7 @@ func pathLandingDeps() web.Deps {
 // a syllabus nav with its core phases and their course rows (number, link, format, estimate), and the optional
 // extensions closed under a details element, and keeps the path hooks the existing bindings read.
 func TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
 	requireAll(t, "path landing", body, []string{
 		"<h1>Software Engineer</h1>",
@@ -76,6 +77,7 @@ func TestPathLandingShowsItsSyllabusWithItsCoursesAndExtensions(t *testing.T) {
 // two outcome sentences from the manifest, as the old roadmap does (P6-Fix-Learn, P6L-07). A phase with no
 // "cannot yet" statement shows only the first sentence.
 func TestPathLandingPhaseHeadingAndOutcomesMatchTheOldPage(t *testing.T) {
+	t.Parallel()
 	deps := pathLandingDeps()
 	deps.Paths = coursepaths.NewFakeStore(
 		[]coursepaths.LearningPath{{
@@ -115,6 +117,7 @@ func TestPathLandingPhaseHeadingAndOutcomesMatchTheOldPage(t *testing.T) {
 // syllabus row with the hooks the progress script fills from the reader's stored progress (AYB-064). The browser
 // does the filling; the server renders the not-started state every reader sees before the script runs.
 func TestPathLandingCarriesTheProgressHooks(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
 	requireAll(t, "path progress hooks", body, []string{
 		`data-path-progress`,
@@ -134,6 +137,7 @@ func TestPathLandingCarriesTheProgressHooks(t *testing.T) {
 // never offers a not-found course landing (AYB-117, R2-01): the course has English lessons and no Indonesian page, so
 // the backend-id syllabus links it to the English landing and still carries its English page keys for progress.
 func TestIndonesianPathSyllabusLinksCourseWithoutIndonesianPageToItsEnglishLanding(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, englishOnlyCourseDeps(), "/id/learn/paths/backend-id")
 	requireAll(t, "Indonesian path syllabus", body, []string{
 		`data-course="go-basics"`,
@@ -149,6 +153,7 @@ func TestIndonesianPathSyllabusLinksCourseWithoutIndonesianPageToItsEnglishLandi
 // (P6-Fix-Learn, P6L-07): the Learn sidebar beside a column, so the phase rows and headings wrap as they do on the old
 // page at 768 and 1280. The sidebar is the same markup the arc landing renders.
 func TestPathLandingShowsTheLearnSidebarBesideItsColumn(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
 	requireAll(t, "path landing layout", body, []string{
 		`class="content-main"`,
@@ -162,6 +167,7 @@ func TestPathLandingShowsTheLearnSidebarBesideItsColumn(t *testing.T) {
 // TestPathLandingExtensionSummaryShowsItsProgressLine proves each optional extension's summary carries its progress line
 // with the script hook, as the old roadmap's extension summary does (P6-Fix-Rest, P6L-07 heights).
 func TestPathLandingExtensionSummaryShowsItsProgressLine(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathLandingDeps(), "/en/learn/paths/careers/fundamentally-strong/software-engineer")
 	start := strings.Index(body, "data-extension")
 	if start < 0 {

@@ -10,6 +10,7 @@ import (
 // TestMinRoleTableRendersOnlyOnTheMinRoleTab checks that the minimum-role table is part of
 // the fragment only on its own tab.
 func TestMinRoleTableRendersOnlyOnTheMinRoleTab(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	on := calculatorpage.DecodeFragment(url.Values{"tab": {"min-role"}}, dataset, matrix, "en")
 	if !on.ShowMinRole {
@@ -24,6 +25,7 @@ func TestMinRoleTableRendersOnlyOnTheMinRoleTab(t *testing.T) {
 // TestMinRoleTableWaitsForASavingsTarget checks the empty state for a blank savings target,
 // with no rows and no ranking.
 func TestMinRoleTableWaitsForASavingsTarget(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	blank := calculatorpage.DecodeFragment(url.Values{"tab": {"min-role"}, "baseline": {"savings_target"}}, dataset, matrix, "en")
 	table := blank.MinRoleTable
@@ -38,6 +40,7 @@ func TestMinRoleTableWaitsForASavingsTarget(t *testing.T) {
 // TestMinRoleTableListsQualifyingRowsBeforeTheDivider checks that qualifying rows come first,
 // the divider sits after them, and the rows below the bar are dimmed.
 func TestMinRoleTableListsQualifyingRowsBeforeTheDivider(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(url.Values{
 		"tab": {"min-role"}, "baseline": {"savings_target"}, "target": {"1500"},
@@ -65,6 +68,7 @@ func TestMinRoleTableListsQualifyingRowsBeforeTheDivider(t *testing.T) {
 // TestMinRoleTableCapsTheBelowBarPreview checks that an unreachable bar leaves no qualifiers,
 // shows the closest twelve rows, and counts the rest.
 func TestMinRoleTableCapsTheBelowBarPreview(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(url.Values{
 		"tab": {"min-role"}, "baseline": {"savings_target"}, "target": {"100000000"},
@@ -83,6 +87,7 @@ func TestMinRoleTableCapsTheBelowBarPreview(t *testing.T) {
 
 // TestMinRoleTableLocalisesLabelsAndCopy checks the Indonesian caption and track labels.
 func TestMinRoleTableLocalisesLabelsAndCopy(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	query := url.Values{"tab": {"min-role"}, "baseline": {"savings_target"}, "target": {"1500"}}
 	en := calculatorpage.DecodeFragment(query, dataset, matrix, "en").MinRoleTable
@@ -98,6 +103,7 @@ func TestMinRoleTableLocalisesLabelsAndCopy(t *testing.T) {
 // TestMinRoleTableFlagsTheMinimumRole checks that the minimum marker lands only on
 // qualifying rows at the lowest qualifying rank.
 func TestMinRoleTableFlagsTheMinimumRole(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(url.Values{
 		"tab": {"min-role"}, "baseline": {"savings_target"}, "target": {"1500"},

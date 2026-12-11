@@ -66,6 +66,7 @@ func loadTree(t *testing.T, extra fstest.MapFS) *content.FakeStore {
 // TestTreeLooksUpEveryKindByItsCanonicalPath locks that each authored kind resolves at its route path, in its locale,
 // with its section flag, and that a section resolves at its directory.
 func TestTreeLooksUpEveryKindByItsCanonicalPath(t *testing.T) {
+	t.Parallel()
 	store := loadTree(t, nil)
 	for _, tc := range []struct {
 		locale, path, title string
@@ -103,6 +104,7 @@ func TestTreeLooksUpEveryKindByItsCanonicalPath(t *testing.T) {
 // TestTreeAddressesOnlyCanonicalPaths locks that a collapsed nested lesson, a track name used as a page name, a
 // hostile segment, and another locale's path are not keys of the tree.
 func TestTreeAddressesOnlyCanonicalPaths(t *testing.T) {
+	t.Parallel()
 	store := loadTree(t, nil)
 	for _, tc := range []struct{ locale, path string }{
 		{"en", "learn/courses/go-basics/learning/project"},
@@ -124,6 +126,7 @@ func TestTreeAddressesOnlyCanonicalPaths(t *testing.T) {
 // TestTreeChildrenAreDirectAndOrderedByWeightThenTitle locks that a section lists only its direct children, ordered by
 // weight and then by title.
 func TestTreeChildrenAreDirectAndOrderedByWeightThenTitle(t *testing.T) {
+	t.Parallel()
 	store := loadTree(t, nil)
 	children := store.Children("en", "learn/courses/go-basics/learning")
 	var titles []string
@@ -147,6 +150,7 @@ func TestTreeChildrenAreDirectAndOrderedByWeightThenTitle(t *testing.T) {
 // TestTreeHidesDraftsUnlessShown locks the draft rule: a draft is absent from lookups and listings unless drafts are
 // shown.
 func TestTreeHidesDraftsUnlessShown(t *testing.T) {
+	t.Parallel()
 	draft := fstest.MapFS{
 		"en/learn/courses/go-basics/learning/secret.md": {Data: []byte("---\ntitle: Secret\ndraft: true\n---\n\nHidden.\n")},
 	}
@@ -169,6 +173,7 @@ func TestTreeHidesDraftsUnlessShown(t *testing.T) {
 // generic page is its slug, a course overview sits at its course, a legacy page sits under learn/legacy, and a lesson
 // sits under its track.
 func TestSeededPagesTakeTheCanonicalPathTheirKindImplies(t *testing.T) {
+	t.Parallel()
 	store := content.NewFakeStore([]content.Page{
 		{Locale: "en", Slug: "about", Title: "About"},
 		{Locale: "en", Course: "go-basics", Kind: "course", Slug: "overview", Title: "Overview"},

@@ -17,6 +17,7 @@ func redirectTarget(t *testing.T, handler http.Handler, target string) (int, str
 }
 
 func TestOrderedRedirectLocaleEntryFirst(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	for source, destination := range map[string]string{
 		"/":                 "/en",
@@ -35,6 +36,7 @@ func TestOrderedRedirectLocaleEntryFirst(t *testing.T) {
 }
 
 func TestOrderedRedirectContentNamespaceStripsC(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	code, location := redirectTarget(t, handler, "/en/c/learn/software-engineering")
 	if code != http.StatusPermanentRedirect {
@@ -48,6 +50,7 @@ func TestOrderedRedirectContentNamespaceStripsC(t *testing.T) {
 // TestOrderedRedirectByExampleParentsAnswer308 pins D14: the three by-example
 // parents, once temporary in the www modules, answer 308 and keep the query.
 func TestOrderedRedirectByExampleParentsAnswer308(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	for _, tt := range []struct{ source, location string }{
 		{
@@ -74,6 +77,7 @@ func TestOrderedRedirectByExampleParentsAnswer308(t *testing.T) {
 }
 
 func TestOrderedRedirectCourseRehomeWinsOverLegacyBucket(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	code, location := redirectTarget(t, handler, "/en/learn/fundamentally-strong/software-engineer/just-enough-python/learning/beginner")
 	if code != http.StatusPermanentRedirect {
@@ -85,6 +89,7 @@ func TestOrderedRedirectCourseRehomeWinsOverLegacyBucket(t *testing.T) {
 }
 
 func TestOrderedRedirectLearnHomeExactOnly(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	code, location := redirectTarget(t, handler, "/en/learn/overview")
 	if code != http.StatusPermanentRedirect || location != "/en/learn" {
@@ -93,6 +98,7 @@ func TestOrderedRedirectLearnHomeExactOnly(t *testing.T) {
 }
 
 func TestOrderedRedirectThreeBucketLast(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	code, location := redirectTarget(t, handler, "/en/learn/software-engineering/overview")
 	if code != http.StatusPermanentRedirect {
@@ -104,6 +110,7 @@ func TestOrderedRedirectThreeBucketLast(t *testing.T) {
 }
 
 func TestOrderedRedirectPreservesQuery(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	code, location := redirectTarget(t, handler, "/en/learn/software-engineering/overview?from=nav")
 	if code != http.StatusPermanentRedirect {
@@ -115,6 +122,7 @@ func TestOrderedRedirectPreservesQuery(t *testing.T) {
 }
 
 func TestOrderedRedirectRetiredRootsToCourses(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler()
 	for _, source := range []string{
 		"/en/learn/fundamentally-strong",

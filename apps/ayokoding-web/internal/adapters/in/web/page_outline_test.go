@@ -70,6 +70,7 @@ func pageBody(t *testing.T, deps web.Deps, target string) string {
 // pages to the earlier TypeScript site's order and labels (the harness Structure column). A page with no table of contents still has
 // its empty table-of-contents column, as the old page does, and the closed mobile menu adds no landmark.
 func TestLandmarkOutlineMatchesTheOldAppForEachPageKind(t *testing.T) {
+	t.Parallel()
 	deps := outlineDeps(t)
 	cases := []struct {
 		name   string
@@ -103,6 +104,7 @@ func TestLandmarkOutlineMatchesTheOldAppForEachPageKind(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			got := landmarkOutline(pageBody(t, deps, c.target))
 			if strings.Join(got, " | ") != strings.Join(c.want, " | ") {
 				t.Fatalf("landmarks of %s\n got: %q\nwant: %q", c.target, got, c.want)
@@ -114,6 +116,7 @@ func TestLandmarkOutlineMatchesTheOldAppForEachPageKind(t *testing.T) {
 // TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot follows the earlier TypeScript site's computePrevNext: a root page links the
 // neighbouring non-section pages of its level by weight, and a section has no previous or next link.
 func TestPlainPagesPageThroughTheirSiblingsAndSectionsDoNot(t *testing.T) {
+	t.Parallel()
 	deps := outlineDeps(t)
 
 	about := pageNavigation(pageBody(t, deps, "/en/about-ayokoding"))
@@ -155,6 +158,7 @@ func pageNavigation(body string) string {
 // TestFooterListsTheAboutPageAndTheOpenSourceLine matches the old footer: its About column lists About AyoKoding
 // before Terms and Conditions, its navigation is labelled Footer, and its copyright line names the open-source project.
 func TestFooterListsTheAboutPageAndTheOpenSourceLine(t *testing.T) {
+	t.Parallel()
 	body := pageBody(t, outlineDeps(t), "/en/about-ayokoding")
 	if !strings.Contains(body, `href="/en/about-ayokoding"`) || !strings.Contains(body, "About AyoKoding") {
 		t.Fatal("the footer About column must link About AyoKoding")

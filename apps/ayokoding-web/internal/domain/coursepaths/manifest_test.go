@@ -52,6 +52,7 @@ const markedManifest = `{
 }`
 
 func TestValidatePathIDVariableDepth(t *testing.T) {
+	t.Parallel()
 	for _, id := range []string{
 		"careers/fundamentally-strong/software-engineer",
 		"careers/interview-ready/software-engineer",
@@ -66,6 +67,7 @@ func TestValidatePathIDVariableDepth(t *testing.T) {
 }
 
 func TestValidatePathIDRejectsUnsafe(t *testing.T) {
+	t.Parallel()
 	for _, id := range []string{
 		"",
 		"careers",
@@ -88,6 +90,7 @@ func TestValidatePathIDRejectsUnsafe(t *testing.T) {
 }
 
 func TestParseManifestPhaseOrderAndCourseOrder(t *testing.T) {
+	t.Parallel()
 	manifest, err := coursepaths.ParseManifest([]byte(validManifest))
 	if err != nil {
 		t.Fatalf("ParseManifest: %v", err)
@@ -108,6 +111,7 @@ func TestParseManifestPhaseOrderAndCourseOrder(t *testing.T) {
 }
 
 func TestParseManifestPreservesFraming(t *testing.T) {
+	t.Parallel()
 	manifest, err := coursepaths.ParseManifest([]byte(validManifest))
 	if err != nil {
 		t.Fatalf("ParseManifest: %v", err)
@@ -125,6 +129,7 @@ func TestParseManifestPreservesFraming(t *testing.T) {
 }
 
 func TestParseManifestRejectsCoreWithoutOutcome(t *testing.T) {
+	t.Parallel()
 	raw := `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D",
 	  "phases": [{"id": "p", "title": "P", "kind": "core", "courses": ["c"]}]}`
 	if _, err := coursepaths.ParseManifest([]byte(raw)); err == nil {
@@ -133,6 +138,7 @@ func TestParseManifestRejectsCoreWithoutOutcome(t *testing.T) {
 }
 
 func TestParseManifestRejectsUnexpectedMarker(t *testing.T) {
+	t.Parallel()
 	raw := `{"pathId": "careers/x", "arc": "a", "title": "T", "description": "D",
 	  "restructurePendingIn": "plan-06",
 	  "phases": [{"id": "all-courses", "title": "T", "kind": "core", "courses": ["c"]}]}`
@@ -142,6 +148,7 @@ func TestParseManifestRejectsUnexpectedMarker(t *testing.T) {
 }
 
 func TestParseManifestAcceptsTransitionalMarker(t *testing.T) {
+	t.Parallel()
 	manifest, err := coursepaths.ParseManifest([]byte(markedManifest))
 	if err != nil {
 		t.Fatalf("ParseManifest marked: %v", err)
@@ -155,6 +162,7 @@ func TestParseManifestAcceptsTransitionalMarker(t *testing.T) {
 }
 
 func TestParseManifestRejectsMarkedShapeViolation(t *testing.T) {
+	t.Parallel()
 	raw := `{"pathId": "skills/sharia-accounting", "arc": "a", "title": "T", "description": "D",
 	  "restructurePendingIn": "plan-06",
 	  "phases": [
@@ -167,6 +175,7 @@ func TestParseManifestRejectsMarkedShapeViolation(t *testing.T) {
 }
 
 func TestActivePathContextFallback(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	if id, ok := store.ResolvePathFallback("backend-id", "go-basics"); !ok || id != "backend-id" {
 		t.Fatalf("ResolvePathFallback = %q %v, want backend-id true", id, ok)
@@ -183,6 +192,7 @@ func TestActivePathContextFallback(t *testing.T) {
 }
 
 func TestValidatePathIDKebabEdges(t *testing.T) {
+	t.Parallel()
 	for _, id := range []string{"careers/-lead", "skills/trail-", "careers/a--b", "skills/a_b", "skills/a b", "skills/-", "careers/UPPER/deep", "skills/a/B"} {
 		if err := coursepaths.ValidatePathID(id); err == nil {
 			t.Fatalf("ValidatePathID(%q) = nil, want an error", id)
@@ -194,6 +204,7 @@ func TestValidatePathIDKebabEdges(t *testing.T) {
 }
 
 func TestActivePathContextRejectsUnsafeIdentifiers(t *testing.T) {
+	t.Parallel()
 	store := fixtureStore()
 	for _, id := range []string{"../x", "a/b", ".", "..", `a\b`, "a..b", "backend-id/../x"} {
 		if _, ok := store.ResolvePathFallback(id, "go-basics"); ok {
@@ -207,6 +218,7 @@ func manifestWith(phase, extra string) string {
 }
 
 func TestParseManifestRejectsInvalidFiles(t *testing.T) {
+	t.Parallel()
 	cases := map[string]string{
 		"malformed JSON":        `{nope`,
 		"unknown field":         `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D", "bogus": 1, "phases": [{"id": "p", "title": "P", "kind": "core", "outcome": {"can": "c"}, "courses": ["c"]}]}`,
@@ -237,6 +249,7 @@ func TestParseManifestRejectsInvalidFiles(t *testing.T) {
 }
 
 func TestParseManifestFramingOutro(t *testing.T) {
+	t.Parallel()
 	raw := `{"pathId": "skills/x", "arc": "a", "title": "T", "description": "D",
 	  "phases": [{"id": "p", "title": "P", "kind": "extension",
 	    "courses": [{"id": "c", "framing": {"intro": "In.", "outro": "Out."}}]}]}`
@@ -251,6 +264,7 @@ func TestParseManifestFramingOutro(t *testing.T) {
 }
 
 func TestCheckPrerequisiteOrderViolation(t *testing.T) {
+	t.Parallel()
 	order := []string{"go-web", "go-basics"}
 	prereqs := map[string][]string{"go-web": {"go-basics"}}
 	violations := coursepaths.CheckPrerequisiteOrder(order, prereqs)

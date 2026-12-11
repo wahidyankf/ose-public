@@ -13,6 +13,7 @@ import (
 // country and region selects must issue their own requests; the form must leave their changes out of its own trigger.
 // Otherwise a browser country change never reaches the trigger-aware decode (the region advisory and the region clear).
 func TestCalculatorGeographyControlsSendOwnTrigger(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/tools/cost-of-living-calculator")
 	if recorder.Code != http.StatusOK {

@@ -9,6 +9,7 @@ import (
 // TestEveryCopyKeyHasBothLocales checks that each key the page reads has an
 // English and an Indonesian string, so no raw key leaks into the page.
 func TestEveryCopyKeyHasBothLocales(t *testing.T) {
+	t.Parallel()
 	for _, key := range copyKeys {
 		if pageCopy["en"][key] == "" {
 			t.Fatalf("English copy misses %q", key)
@@ -25,6 +26,7 @@ func TestEveryCopyKeyHasBothLocales(t *testing.T) {
 // TestCopyFillsPlaceholdersAndFallsBack checks placeholder filling, the
 // English fallback for an unknown locale, and an empty result for an unknown key.
 func TestCopyFillsPlaceholdersAndFallsBack(t *testing.T) {
+	t.Parallel()
 	if got := Copy("en", "aiBenchFilterResultCount", "count", "3", "total", "9"); got != "3 of 9 models shown" {
 		t.Fatalf("placeholders not filled: %q", got)
 	}
@@ -42,6 +44,7 @@ func TestCopyFillsPlaceholdersAndFallsBack(t *testing.T) {
 // TestFormatDateInEachLocale checks the long date in English and Indonesian,
 // and that an unparseable date is returned as it is.
 func TestFormatDateInEachLocale(t *testing.T) {
+	t.Parallel()
 	if got := FormatDate("2026-11-15", "en"); got != "November 15, 2026" {
 		t.Fatalf("English date: %q", got)
 	}
@@ -57,6 +60,7 @@ func TestFormatDateInEachLocale(t *testing.T) {
 // benchmarks over all benchmarks, and a zero bar when nothing agrees or the
 // benchmark count is empty.
 func TestBarWidthIsTheAgreeingShareOfBenchmarks(t *testing.T) {
+	t.Parallel()
 	if barWidth(0, 4) != "0%" || barWidth(2, 0) != "0%" {
 		t.Fatal("no agreeing benchmark or no benchmarks must draw no bar")
 	}
@@ -68,6 +72,7 @@ func TestBarWidthIsTheAgreeingShareOfBenchmarks(t *testing.T) {
 // TestListedRateLabelsEachHarnessRate checks the label for each listed rate,
 // and that a vendor rate or no price has no label.
 func TestListedRateLabelsEachHarnessRate(t *testing.T) {
+	t.Parallel()
 	if listedRate(nil, "en") != "" || listedRate(&benchmark.ApiPrice{ListedBy: "vendor"}, "en") != "" {
 		t.Fatal("a vendor or absent rate has no harness label")
 	}
@@ -81,6 +86,7 @@ func TestListedRateLabelsEachHarnessRate(t *testing.T) {
 
 // TestNotePriceReadsTheModelPriceNote checks the price note, or empty with no price.
 func TestNotePriceReadsTheModelPriceNote(t *testing.T) {
+	t.Parallel()
 	if notePrice(&benchmark.Model{}) != "" {
 		t.Fatal("a model without a price has no price note")
 	}
@@ -92,6 +98,7 @@ func TestNotePriceReadsTheModelPriceNote(t *testing.T) {
 // TestPriceCompareNamesEachOutcome checks the price comparison for an unknown
 // price, about the same, cheaper, and pricier.
 func TestPriceCompareNamesEachOutcome(t *testing.T) {
+	t.Parallel()
 	dataset := &benchmark.Dataset{Config: benchmark.Config{BlendInputShare: 0.75, BlendOutputShare: 0.25}}
 	target := &benchmark.Model{Price: &benchmark.ApiPrice{Input: 4, Output: 4}}
 	cases := []struct {
@@ -116,6 +123,7 @@ func TestPriceCompareNamesEachOutcome(t *testing.T) {
 // TestPriceTextNamesAbsentAndListedPrices checks the price line for a model
 // without a price, with a listed rate, and with a plain vendor rate.
 func TestPriceTextNamesAbsentAndListedPrices(t *testing.T) {
+	t.Parallel()
 	if got := priceText(&benchmark.Model{}, "en"); got != "No public API price" {
 		t.Fatalf("no-price text %q", got)
 	}
@@ -132,6 +140,7 @@ func TestPriceTextNamesAbsentAndListedPrices(t *testing.T) {
 // TestHarnessNamesAndOperatorFallbacks checks the dash for a model with no
 // harness, and the id fallback for an unknown operator.
 func TestHarnessNamesAndOperatorFallbacks(t *testing.T) {
+	t.Parallel()
 	dataset := &benchmark.Dataset{}
 	if harnessNames(dataset, &benchmark.Model{}) != NoRating {
 		t.Fatal("a model with no harness shows the dash")
@@ -148,6 +157,7 @@ func TestHarnessNamesAndOperatorFallbacks(t *testing.T) {
 // TestTierLabelCoversTheInsufficientBucket checks the insufficient label, which
 // the table shows for a model with too few results.
 func TestTierLabelCoversTheInsufficientBucket(t *testing.T) {
+	t.Parallel()
 	if got := tierLabel("en", "insufficient"); got != "Insufficient data" {
 		t.Fatalf("insufficient label %q", got)
 	}
@@ -158,6 +168,7 @@ func TestTierLabelCoversTheInsufficientBucket(t *testing.T) {
 
 // TestJoinArrowJoinsOperatorNames checks the arrow-joined source order.
 func TestJoinArrowJoinsOperatorNames(t *testing.T) {
+	t.Parallel()
 	if got := joinArrow([]string{"A", "B", "C"}); got != "A → B → C" {
 		t.Fatalf("joined order %q", got)
 	}

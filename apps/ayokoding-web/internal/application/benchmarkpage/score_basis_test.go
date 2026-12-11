@@ -29,6 +29,7 @@ func containsID(ids []string, want string) bool {
 }
 
 func TestDecodeStateKeepsAKnownScoreBasisAndDropsAnUnknownOne(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t)
 	known, _ := benchmark.DecodeState(mustParseBenchmarkQuery(t, "benchmark=b2"), dataset)
 	if known.Benchmark != "b2" {
@@ -41,6 +42,7 @@ func TestDecodeStateKeepsAKnownScoreBasisAndDropsAnUnknownOne(t *testing.T) {
 }
 
 func TestEncodeStateWritesTheScoreBasisAfterTheTier(t *testing.T) {
+	t.Parallel()
 	got := benchmark.EncodeState(benchmark.UrlState{Harness: "cursor", Tier: "ultra", Benchmark: "b2"}, "default")
 	if got != "harness=cursor&tier=ultra&benchmark=b2" {
 		t.Fatalf("EncodeState = %q, want harness, tier, then benchmark", got)
@@ -48,6 +50,7 @@ func TestEncodeStateWritesTheScoreBasisAfterTheTier(t *testing.T) {
 }
 
 func TestTierFilterUnderAScoreBasisUsesThatBenchmarksTier(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t,
 		fixtureModel("ultra-b1", scoresFor("ultra")),
 		fixtureModel("planning-b1", scoresFor("planning")),
@@ -64,6 +67,7 @@ func TestTierFilterUnderAScoreBasisUsesThatBenchmarksTier(t *testing.T) {
 }
 
 func TestBenchmarkGroupsRankEachTierByRawScoreAndKeepUnrankedApart(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t,
 		fixtureModel("high", map[string]float64{"b1": 80}),
 		fixtureModel("low", map[string]float64{"b1": 70}),
@@ -86,6 +90,7 @@ func TestBenchmarkGroupsRankEachTierByRawScoreAndKeepUnrankedApart(t *testing.T)
 }
 
 func TestScoreBasisFragmentRanksTiersStatesFloorsAndListsUnranked(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t,
 		fixtureModel("high", map[string]float64{"b1": 80}),
 		fixtureModel("blank", map[string]float64{"b2": 90}),
@@ -133,6 +138,7 @@ func tierSectionNamed(t *testing.T, fragment benchmarkpage.Fragment, tier string
 // TestScoreBasisTierSectionsHonourTheTierFilter proves a tier filter under a score basis keeps only the chosen tier's
 // section, so the filter means that tier on the chosen benchmark.
 func TestScoreBasisTierSectionsHonourTheTierFilter(t *testing.T) {
+	t.Parallel()
 	dataset := fixtureDataset(t,
 		fixtureModel("fast-b1", scoresFor("fast")),
 		fixtureModel("ultra-b1", scoresFor("ultra")),

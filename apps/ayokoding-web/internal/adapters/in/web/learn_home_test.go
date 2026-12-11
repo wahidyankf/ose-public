@@ -46,6 +46,7 @@ func learnHomeDeps() web.Deps {
 // TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard proves the Learn home groups careers paths under their arc
 // title and states each path's size, core hours, and goal, and that the start card keeps its progress hooks.
 func TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
@@ -79,6 +80,7 @@ func TestLearnHomeShowsArcCardsWithTheirTotalsAndTheStartCard(t *testing.T) {
 // reader's status word, the core course count, and a meter, with hooks that list only the core courses for the
 // browser script to fill from the stored progress (D9). The extension course is not counted.
 func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))
@@ -106,6 +108,7 @@ func TestLearnHomeCardsShowTheirProgressLine(t *testing.T) {
 // TestLearnHomeResetControlCarriesItsLocalizedWording proves the reset control hands the browser its confirmation and
 // status text in the reader's locale: the English wording in English, and the earlier TypeScript site's Indonesian wording in id.
 func TestLearnHomeResetControlCarriesItsLocalizedWording(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		path    string
 		confirm string
@@ -145,6 +148,7 @@ func TestLearnHomeResetControlCarriesItsLocalizedWording(t *testing.T) {
 // TestLearnHomeKeepsTheContentSidebar proves the Learn home sits beside the content sidebar, as the old Learn home does
 // from the medium breakpoint up (P6L-01). The sidebar's landmarks are part of the page's structure.
 func TestLearnHomeKeepsTheContentSidebar(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn", nil))

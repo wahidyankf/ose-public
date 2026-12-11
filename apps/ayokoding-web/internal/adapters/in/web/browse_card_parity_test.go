@@ -13,6 +13,7 @@ import (
 // the browse list measured 16 px shorter than the old list at 375 (en 903 against 919; id 1003 against 1027): two cards at
 // 8 px each. The browse rules are their own selectors so the landing path grid keeps its values.
 func TestBrowseCardsTakeTheOldCardHeights(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 

@@ -101,6 +101,7 @@ func refuseShutdown(server *http.Server, _ context.Context) error {
 }
 
 func TestRunRejectsInvalidFlag(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listened := false
 	process := testHost(&stderr, func(string) (net.Listener, error) {
@@ -119,6 +120,7 @@ func TestRunRejectsInvalidFlag(t *testing.T) {
 }
 
 func TestRunReportsListenFailure(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	process := testHost(&stderr, func(address string) (net.Listener, error) {
 		if address != "127.0.0.1:3102" {
@@ -135,6 +137,7 @@ func TestRunReportsListenFailure(t *testing.T) {
 }
 
 func TestRunServesUntilShutdown(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	// The shutdown context is already canceled, so the serve goroutine closes
 	// the server at once and run returns without a timer.
@@ -149,6 +152,7 @@ func TestRunServesUntilShutdown(t *testing.T) {
 }
 
 func TestRunReportsServeFailure(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	process := testHost(&stderr, func(string) (net.Listener, error) {
 		return refusingListener{addr: &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 3102}}, nil
@@ -162,6 +166,7 @@ func TestRunReportsServeFailure(t *testing.T) {
 }
 
 func TestMainExitsWithTheRunStatus(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	code := -1
 	savedExit, savedHost, savedArgs := exit, hostFor, os.Args
@@ -176,6 +181,7 @@ func TestMainExitsWithTheRunStatus(t *testing.T) {
 }
 
 func TestOSHostWiresEveryProcessSurface(t *testing.T) {
+	t.Parallel()
 	process := osHost()
 	if process.environment == nil || process.root == nil || process.listen == nil || process.notify == nil || process.stderr == nil {
 		t.Fatalf("osHost left a process surface unwired: %+v", process)
@@ -196,6 +202,7 @@ func TestOSHostWiresEveryProcessSurface(t *testing.T) {
 // with no fixture and no repository above the working directory, startup exits
 // non-zero, names the setting, and opens no listener.
 func TestRunRefusesADefaultStartWithoutAReadableCorpus(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listened := false
 	process := testHost(&stderr, func(string) (net.Listener, error) {
@@ -219,6 +226,7 @@ func TestRunRefusesADefaultStartWithoutAReadableCorpus(t *testing.T) {
 // opens, instead of serving the fixture over it. The refusal is injected
 // through the root seam, so it holds on every platform and for every user.
 func TestRunRefusesAFixtureStartWithAnUnreadableNamedRoot(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listened := false
 	process := testHost(&stderr, func(string) (net.Listener, error) {
@@ -248,6 +256,7 @@ func TestRunRefusesAFixtureStartWithAnUnreadableNamedRoot(t *testing.T) {
 // over a temporary repository: the launcher logs the roots it chose, then
 // serves until shutdown.
 func TestRunServesTheDefaultCorpusFromTheRepository(t *testing.T) {
+	t.Parallel()
 	// The repository is an in-memory tree: unit scope reads no disk. Only the
 	// repository marker and the two default corpus directories exist; every
 	// other directory answers as missing.
@@ -314,6 +323,7 @@ func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) e
 }
 
 func TestRunShutsDownGracefully(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listener := newBlockingListener()
 	process := testHost(&stderr, func(string) (net.Listener, error) { return listener, nil }, immediateNotify)
@@ -332,6 +342,7 @@ func TestRunShutsDownGracefully(t *testing.T) {
 }
 
 func TestRunWaitsForShutdownRelease(t *testing.T) {
+	t.Parallel()
 	var stderr bytes.Buffer
 	listener := newBlockingListener()
 	var cancel context.CancelFunc

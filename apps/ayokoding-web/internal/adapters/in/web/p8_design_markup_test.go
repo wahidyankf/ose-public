@@ -16,6 +16,7 @@ import (
 // TestLandingPathBadgeCarriesTierHue (AYB-094): each path card's course-count badge names the card's hue, so the
 // stylesheet can tint it as the old card's badge is tinted (DWT-005).
 func TestLandingPathBadgeCarriesTierHue(t *testing.T) {
+	t.Parallel()
 	backend := coursepaths.LearningPath{ID: "careers/backend", Title: "Backend", Category: "careers", Arc: "interview-ready"}
 	ai := coursepaths.LearningPath{
 		ID: "careers/ai-engineer", Title: "AI Engineer", Category: "careers", Arc: "immediately-effective",
@@ -38,6 +39,7 @@ func TestLandingPathBadgeCarriesTierHue(t *testing.T) {
 // TestBenchmarkResetIsDisabledUntilAFilterIsSet (AYB-091): with no filter the reset control is the disabled span the
 // old button is; once a tier is set it is the live link (DWT-007 c).
 func TestBenchmarkResetIsDisabledUntilAFilterIsSet(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	bare := request(t, handler, http.MethodGet, "/htmx/benchmark?locale=en")
 	if bare.Code != http.StatusOK {
@@ -57,6 +59,7 @@ func TestBenchmarkResetIsDisabledUntilAFilterIsSet(t *testing.T) {
 // TestBenchmarkTierHeadingsAndLimitedChipsCarryTheOldMarkup (AYB-092): each tier heading starts with its colour dot,
 // and every limited-access chip carries the dashed class (DWT-007 d and f).
 func TestBenchmarkTierHeadingsAndLimitedChipsCarryTheOldMarkup(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	recorder := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark")
 	if recorder.Code != http.StatusOK {

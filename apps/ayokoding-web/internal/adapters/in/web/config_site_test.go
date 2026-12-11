@@ -7,6 +7,7 @@ import (
 
 // TestResolveConfigSiteURLDefaultsToPublicOrigin locks the default origin: the www host the earlier TypeScript site's SITE_URL names.
 func TestResolveConfigSiteURLDefaultsToPublicOrigin(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, nil)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -18,6 +19,7 @@ func TestResolveConfigSiteURLDefaultsToPublicOrigin(t *testing.T) {
 
 // TestResolveConfigSiteURLFromEnvironment reads the prefixed origin variable.
 func TestResolveConfigSiteURLFromEnvironment(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, map[string]string{"AYOKODING_WEB_SITE_URL": "http://localhost:3102"})
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -29,6 +31,7 @@ func TestResolveConfigSiteURLFromEnvironment(t *testing.T) {
 
 // TestResolveConfigSiteURLFlagWinsOverEnvironment mirrors the port precedence: the flag, then the environment.
 func TestResolveConfigSiteURLFlagWinsOverEnvironment(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve([]string{"--site-url", "https://flag.example"}, map[string]string{"AYOKODING_WEB_SITE_URL": "https://env.example"})
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -41,6 +44,7 @@ func TestResolveConfigSiteURLFlagWinsOverEnvironment(t *testing.T) {
 // TestResolveConfigSiteURLAcceptsRootPathOrigin accepts an origin written with a single trailing slash, and keeps the
 // scheme and host only.
 func TestResolveConfigSiteURLAcceptsRootPathOrigin(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve(nil, map[string]string{"AYOKODING_WEB_SITE_URL": "http://localhost:3102/"})
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -53,6 +57,7 @@ func TestResolveConfigSiteURLAcceptsRootPathOrigin(t *testing.T) {
 // TestResolveConfigRefusesInvalidSiteURL locks the validation: an absolute http or https origin without a path, query,
 // fragment, or user information. Each refusal names the setting that carried the bad value.
 func TestResolveConfigRefusesInvalidSiteURL(t *testing.T) {
+	t.Parallel()
 	for _, value := range []string{
 		"site.example",
 		"ftp://site.example",
@@ -76,6 +81,7 @@ func TestResolveConfigRefusesInvalidSiteURL(t *testing.T) {
 // TestResolveConfigSiteURLFlagIsValidatedAndNamed accepts a valid --site-url flag, and refuses an invalid one with a
 // message that names the flag. The valid case must pass for the origin to be read, so it is not a vacuous refusal.
 func TestResolveConfigSiteURLFlagIsValidatedAndNamed(t *testing.T) {
+	t.Parallel()
 	cfg, err := resolve([]string{"--site-url", "https://flag.example"}, nil)
 	if err != nil {
 		t.Fatalf("valid --site-url refused: %v", err)
@@ -91,6 +97,7 @@ func TestResolveConfigSiteURLFlagIsValidatedAndNamed(t *testing.T) {
 
 // TestResolveConfigSiteURLFlagNeedsAValue refuses a bare --site-url flag, which names no origin.
 func TestResolveConfigSiteURLFlagNeedsAValue(t *testing.T) {
+	t.Parallel()
 	if _, err := resolve([]string{"--site-url"}, nil); err == nil || !strings.Contains(err.Error(), "--site-url") {
 		t.Fatalf("bare --site-url error = %v, want a refusal naming --site-url", err)
 	}

@@ -25,6 +25,7 @@ func (f *scriptedFetch) fetch(url string) (Reply, error) {
 }
 
 func TestGapReportClassifiesEachStatusAndFollowsNoRedirect(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{URLs: []string{"/en", "/en/moved", "/en/does-not-exist"}}
 	fake := &scriptedFetch{replies: map[string]Reply{
 		"http://127.0.0.1:3102/en":                {Status: 200},
@@ -54,6 +55,7 @@ func TestGapReportClassifiesEachStatusAndFollowsNoRedirect(t *testing.T) {
 }
 
 func TestGapReportGroupsEachFailingURLByItsCause(t *testing.T) {
+	t.Parallel()
 	redirects := []Redirect{{Source: "/en/old-redirect", Status: 308, Location: "/en"}}
 	tests := []struct {
 		name  string
@@ -73,6 +75,7 @@ func TestGapReportGroupsEachFailingURLByItsCause(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			inv := Inventory{URLs: []string{tt.url}, Redirects: redirects}
 			fake := &scriptedFetch{replies: map[string]Reply{
 				"http://127.0.0.1:3102" + tt.url: {Status: 404},
@@ -93,6 +96,7 @@ func TestGapReportGroupsEachFailingURLByItsCause(t *testing.T) {
 }
 
 func TestGapReportFailsAnUnreachableURLWithStatusZero(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{URLs: []string{"/en"}}
 	fetch := func(string) (Reply, error) { return Reply{}, errors.New("connection refused") }
 	results, err := GapReport(inv, "http://127.0.0.1:1", fetch)
@@ -106,6 +110,7 @@ func TestGapReportFailsAnUnreachableURLWithStatusZero(t *testing.T) {
 }
 
 func TestGapReportRefusesAMalformedBaseURLBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
 	fake := &scriptedFetch{}
 	if _, err := GapReport(Inventory{URLs: []string{"/en"}}, "http://[::1", fake.fetch); err == nil {
 		t.Fatal("GapReport accepted a malformed base URL, want an error")
@@ -116,6 +121,7 @@ func TestGapReportRefusesAMalformedBaseURLBeforeAnyRequest(t *testing.T) {
 }
 
 func TestRenderGapReportCountsEachClassAndNamesEachCauseUnit(t *testing.T) {
+	t.Parallel()
 	results := []Result{
 		{URL: "/en", Status: 200, Class: "pass"},
 		{URL: "/en/moved", Status: 308, Location: "/en", Class: "redirect"},

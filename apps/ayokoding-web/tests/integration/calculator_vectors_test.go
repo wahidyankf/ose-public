@@ -86,6 +86,7 @@ func calculatorHousehold() calculator.Household {
 }
 
 func TestLoadDatasetPreservesSnapshotDates(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := calculatorData(t)
 	if dataset.SnapshotDate != "2026-07-30" {
 		t.Fatalf("snapshotDate = %q, want the shared cost-of-living date", dataset.SnapshotDate)
@@ -105,6 +106,7 @@ func TestLoadDatasetPreservesSnapshotDates(t *testing.T) {
 }
 
 func TestEssentialsLocalMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
 	var vectors []struct {
 		City      string `json:"city"`
@@ -138,6 +140,7 @@ func TestEssentialsLocalMatchesSharedVectors(t *testing.T) {
 }
 
 func TestNetUSDMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
 	var vectors []struct {
 		City            string  `json:"city"`
@@ -164,6 +167,7 @@ func TestNetUSDMatchesSharedVectors(t *testing.T) {
 // moving EssentialSavings one ulp from the vector (846.3808 against 846.3807999999999). The calculator now rounds
 // each product through mulRounded; do not inline it or replace it with a fused expression.
 func TestSavingsRowMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
 	var vectors []struct {
 		City            string  `json:"city"`
@@ -215,6 +219,7 @@ func TestSavingsRowMatchesSharedVectors(t *testing.T) {
 }
 
 func TestMinimumRoleMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := calculatorData(t)
 	var vectors []struct {
 		BaselineUSD float64 `json:"baselineUsd"`
@@ -245,6 +250,7 @@ func TestMinimumRoleMatchesSharedVectors(t *testing.T) {
 }
 
 func TestFormatMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	var format struct {
 		FmtNum      [][2]json.RawMessage `json:"fmtNum"`
 		FmtCurrency [][2]json.RawMessage `json:"fmtCurrency"`
@@ -287,6 +293,7 @@ func TestFormatMatchesSharedVectors(t *testing.T) {
 }
 
 func TestRoleMedianGrossUSDMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := calculatorData(t)
 	var vectors []struct {
 		City  string  `json:"city"`
@@ -308,6 +315,7 @@ func TestRoleMedianGrossUSDMatchesSharedVectors(t *testing.T) {
 }
 
 func TestPolicyConstantsDriveScaling(t *testing.T) {
+	t.Parallel()
 	household := calculator.Household{Adults: 2, PreschoolKids: 1, SchoolKids: 2}
 	// Equivalised size: 1 + 0.5*(2-1) + 0.3*(1+2) = 2.4.
 	if got := calculator.PerCapita(household); got != 2.4 {
@@ -325,6 +333,7 @@ func TestPolicyConstantsDriveScaling(t *testing.T) {
 }
 
 func TestDualCurrencyMatchesSharedVectors(t *testing.T) {
+	t.Parallel()
 	var vectors []struct {
 		LocalAmount   float64 `json:"localAmount"`
 		LocalCurrency string  `json:"localCurrency"`
@@ -345,6 +354,7 @@ func TestDualCurrencyMatchesSharedVectors(t *testing.T) {
 }
 
 func TestDecodeCalculatorURLVectors(t *testing.T) {
+	t.Parallel()
 	dataset, _ := calculatorData(t)
 	var vectors []struct {
 		Query string `json:"query"`

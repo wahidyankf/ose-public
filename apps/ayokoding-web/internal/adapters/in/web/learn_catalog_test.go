@@ -35,6 +35,7 @@ func catalogDeps() web.Deps {
 // TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy proves the catalog orders the categories as the taxonomy does,
 // with the unknown-category group last, and that each card states its format, its estimate, and its path count.
 func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, catalogDeps()).Handler()
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses", nil))
@@ -77,6 +78,7 @@ func TestCourseCatalogGroupsCoursesByTheCategoryTaxonomy(t *testing.T) {
 // a not-found course landing (AYB-117, R2-01): the course has English lessons and no Indonesian page, so its
 // Indonesian card links to the English landing, while the English catalog is unchanged.
 func TestIndonesianCatalogLinksCourseWithoutIndonesianPageToItsEnglishLanding(t *testing.T) {
+	t.Parallel()
 	deps := englishOnlyCourseDeps()
 	idBody := getPage(t, deps, "/id/learn/courses")
 	if !strings.Contains(idBody, `<a href="/en/learn/courses/go-basics">Go Basics</a>`) {

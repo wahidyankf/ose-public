@@ -15,6 +15,7 @@ func renderedBody(source string) string {
 }
 
 func TestFencedCodeShowsLanguageLabelAndPreLanguage(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```go\npackage main\n```\n")
 	for _, want := range []string{`data-language="go"`, `data-code-language-label`, "go</div>", "<pre"} {
 		if !strings.Contains(body, want) {
@@ -24,6 +25,7 @@ func TestFencedCodeShowsLanguageLabelAndPreLanguage(t *testing.T) {
 }
 
 func TestFencedCodeCarriesCopyControlWithLabels(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```go\npackage main\n```\n")
 	for _, want := range []string{
 		`data-copy="true"`,
@@ -38,6 +40,7 @@ func TestFencedCodeCarriesCopyControlWithLabels(t *testing.T) {
 }
 
 func TestFencedCodeKeepsVerbatimSourceInsidePre(t *testing.T) {
+	t.Parallel()
 	// Go is a bundled language, so its tokens sit between the text: the check reads the block's text with tags removed.
 	body := renderedBody("```go\npackage main // source\n\nfunc main() {}\n```\n")
 	if !strings.Contains(body, "<pre") || visibleCodeText(body) != "package main // source\n\nfunc main() {}\n" {
@@ -46,6 +49,7 @@ func TestFencedCodeKeepsVerbatimSourceInsidePre(t *testing.T) {
 }
 
 func TestFencedCodeWithoutLanguageStillGetsCopyControl(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```\nplain text\n```\n")
 	if !strings.Contains(body, `data-copy="true"`) {
 		t.Fatalf("plain fence lacks a copy control: %q", body)
@@ -53,6 +57,7 @@ func TestFencedCodeWithoutLanguageStillGetsCopyControl(t *testing.T) {
 }
 
 func TestMermaidFenceIsNotWrappedAsCode(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```mermaid\ngraph TD; A-->B\n```\n")
 	if strings.Contains(body, `data-copy="true"`) {
 		t.Fatalf("mermaid source must keep its diagram path, not a copy control: %q", body)
@@ -60,6 +65,7 @@ func TestMermaidFenceIsNotWrappedAsCode(t *testing.T) {
 }
 
 func TestInlineCodeGetsNoCopyControl(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("Use `go test` here.\n")
 	if strings.Contains(body, `data-copy="true"`) {
 		t.Fatalf("inline code must not get a copy control: %q", body)
@@ -68,6 +74,7 @@ func TestInlineCodeGetsNoCopyControl(t *testing.T) {
 
 // AYB-088: a fence in a language of the bundled set renders token spans, not one flat run of text.
 func TestKnownLanguageFenceWrapsTokensInSpans(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```go\npackage main\n```\n")
 	for _, want := range []string{`<span class="tok-`, `>package</span>`} {
 		if !strings.Contains(body, want) {
@@ -78,6 +85,7 @@ func TestKnownLanguageFenceWrapsTokensInSpans(t *testing.T) {
 
 // AYB-088: the aliases a corpus author writes resolve to the same bundled lexers.
 func TestKnownLanguageAliasesWrapTokensInSpans(t *testing.T) {
+	t.Parallel()
 	for _, fence := range []string{
 		"```py\nimport os\n```\n",
 		"```ts\nconst x = 1\n```\n",
@@ -95,6 +103,7 @@ func TestKnownLanguageAliasesWrapTokensInSpans(t *testing.T) {
 
 // AYB-088: the highlighted block keeps its verbatim source, leading blank line included, once its tags are removed.
 func TestHighlightedBlockKeepsVerbatimSource(t *testing.T) {
+	t.Parallel()
 	for _, source := range []string{
 		"\npackage main\n\nfunc main() {}\n",
 		"x = 1  # note\n\nprint(x)\n",
@@ -110,6 +119,7 @@ func TestHighlightedBlockKeepsVerbatimSource(t *testing.T) {
 
 // AYB-089: a language outside the bundled set keeps its source escaped and plain, with its label and copy control.
 func TestUnknownLanguageFenceStaysEscapedPlain(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```cypher\nMATCH (n) RETURN \"<b>\"\n```\n")
 	for _, want := range []string{`data-language="cypher"`, `&lt;b&gt;`, `data-copy="true"`} {
 		if !strings.Contains(body, want) {
@@ -123,6 +133,7 @@ func TestUnknownLanguageFenceStaysEscapedPlain(t *testing.T) {
 
 // AYB-089: plain text and a language the bundle leaves out are never highlighted.
 func TestUnlistedAndPlainLanguagesAreNotHighlighted(t *testing.T) {
+	t.Parallel()
 	for _, fence := range []string{"```text\nkeyword here\n```\n", "```ruby\nputs 1\n```\n"} {
 		if body := renderedBody(fence); strings.Contains(body, "<span") {
 			t.Fatalf("fence %q must not be highlighted: %q", fence, body)
@@ -132,6 +143,7 @@ func TestUnlistedAndPlainLanguagesAreNotHighlighted(t *testing.T) {
 
 // AYB-088: the sanitizer keeps the highlighter's token class on a span and removes every inline style and other class.
 func TestSanitizerAllowsOnlyTokenSpanClasses(t *testing.T) {
+	t.Parallel()
 	got := corpus.SanitizeHTML(`<span class="tok-kn" style="color:red">package</span><span class="evil">x</span>`)
 	if !strings.Contains(got, `<span class="tok-kn">package</span>`) {
 		t.Fatalf("token span lost its class or kept its style: %q", got)
@@ -145,6 +157,7 @@ func TestSanitizerAllowsOnlyTokenSpanClasses(t *testing.T) {
 // of rendering single-colour. chroma's shell lexers leave a one-line command as one untyped run; the shell fallback
 // names the command and its flags.
 func TestSingleLineShellFenceWrapsCommandAndFlagsInSpans(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```bash\ngobuster dir -u http://testphp.vulnweb.com -w /usr/share/wordlists/dirb/common.txt\n```\n")
 	for _, want := range []string{`<span class="tok-nf">gobuster</span>`, `<span class="tok-na">-u</span>`, `<span class="tok-na">-w</span>`} {
 		if !strings.Contains(body, want) {
@@ -158,6 +171,7 @@ func TestSingleLineShellFenceWrapsCommandAndFlagsInSpans(t *testing.T) {
 
 // AYB-123 (R2D-01): a block the bundled and fallback lexers both leave flat keeps its escaped plain source.
 func TestSingleLineShellFenceWithoutTokensStaysPlain(t *testing.T) {
+	t.Parallel()
 	body := renderedBody("```bash\n \n```\n")
 	if strings.Contains(body, "<span") {
 		t.Fatalf("blank bash fence must not be highlighted: %q", body)

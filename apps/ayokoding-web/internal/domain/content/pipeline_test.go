@@ -8,6 +8,7 @@ import (
 )
 
 func TestSafeSlugAcceptsIdentities(t *testing.T) {
+	t.Parallel()
 	for _, slug := range []string{"hello-world", "go_basics", "ABC123", "a", "setup"} {
 		if !content.SafeSlug(slug) {
 			t.Fatalf("SafeSlug(%q) = false, want true", slug)
@@ -16,6 +17,7 @@ func TestSafeSlugAcceptsIdentities(t *testing.T) {
 }
 
 func TestSafeSlugRejectsUnsafeIdentities(t *testing.T) {
+	t.Parallel()
 	for _, slug := range []string{
 		"", ".", "..", "...",
 		"a/b", "a\\b", "a b", "a.md", "a#part", "a?b",
@@ -30,6 +32,7 @@ func TestSafeSlugRejectsUnsafeIdentities(t *testing.T) {
 }
 
 func TestSlugifyHeading(t *testing.T) {
+	t.Parallel()
 	for text, want := range map[string]string{
 		"Setup":            "setup",
 		"Hello World!":     "hello-world",
@@ -50,6 +53,7 @@ func TestSlugifyHeading(t *testing.T) {
 }
 
 func TestNormalizeHeadingLevels(t *testing.T) {
+	t.Parallel()
 	for name, vectors := range map[string]struct {
 		levels []int
 		want   []int
@@ -63,6 +67,7 @@ func TestNormalizeHeadingLevels(t *testing.T) {
 		"later h2 after h3 normalizes": {[]int{3, 2}, []int{2, 2}},
 	} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			got := content.NormalizeHeadingLevels(vectors.levels)
 			if len(got) != len(vectors.want) {
 				t.Fatalf("NormalizeHeadingLevels(%v) = %v, want %v", vectors.levels, got, vectors.want)
@@ -80,6 +85,7 @@ func TestNormalizeHeadingLevels(t *testing.T) {
 }
 
 func TestExtractTOC(t *testing.T) {
+	t.Parallel()
 	entries := content.ExtractTOC(
 		[]int{2, 3, 4, 1, 5, 2},
 		[]string{"Setup", "Install", "Verify", "Title", "Deep", "Setup"},
@@ -105,6 +111,7 @@ func TestExtractTOC(t *testing.T) {
 }
 
 func TestTransformShortcodes(t *testing.T) {
+	t.Parallel()
 	got := content.TransformShortcodes("{{< callout type=\"warning\" >}}\nBe careful\n{{< /callout >}}")
 	if !strings.Contains(got, `<div data-callout="warning">`) || !strings.Contains(got, "Be careful") {
 		t.Fatalf("callout transform = %q", got)
@@ -130,6 +137,7 @@ func TestTransformShortcodes(t *testing.T) {
 }
 
 func TestResolveContentHref(t *testing.T) {
+	t.Parallel()
 	section := &content.LinkContext{Locale: "en", Slug: "web", IsSection: true}
 	leaf := &content.LinkContext{Locale: "en", Slug: "learn/x/overview"}
 	for name, vector := range map[string]struct {
@@ -157,6 +165,7 @@ func TestResolveContentHref(t *testing.T) {
 		"query only anchor passthrough": {"other.md?x=1", leaf, "other.md?x=1"},
 	} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			if got := content.ResolveContentHref(vector.href, vector.context); got != vector.want {
 				t.Fatalf("ResolveContentHref(%q) = %q, want %q", vector.href, got, vector.want)
 			}
@@ -165,6 +174,7 @@ func TestResolveContentHref(t *testing.T) {
 }
 
 func TestContentURL(t *testing.T) {
+	t.Parallel()
 	for name, vector := range map[string]struct {
 		locale string
 		slug   string
@@ -179,6 +189,7 @@ func TestContentURL(t *testing.T) {
 		"with path context": {"en", "learn/go-basics/setup", []string{"backend-id"}, "/en/learn/go-basics/setup?path=backend-id"},
 	} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			if got := content.ContentURL(vector.locale, vector.slug, vector.path...); got != vector.want {
 				t.Fatalf("ContentURL = %q, want %q", got, vector.want)
 			}

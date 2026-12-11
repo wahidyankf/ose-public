@@ -12,6 +12,7 @@ import (
 // landing there: the locale answers its localized 404, with no-store like every other 404. The fixture course "web" has
 // English pages only; "go-basics" has Indonesian pages and keeps its landing.
 func TestCourseWithNoPageInTheLocaleAnswersTheLocalizedNotFound(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: web.DefaultPort}, web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)).Handler()
 
 	missing := request(t, handler, http.MethodGet, "/id/learn/courses/web")
@@ -37,6 +38,7 @@ func TestCourseWithNoPageInTheLocaleAnswersTheLocalizedNotFound(t *testing.T) {
 // TestSitemapListsOnlyCourseLandingsWithAPageInTheLocale proves the sitemap lists a course landing in a locale only when
 // the course has a published page there, and still lists the locale's Learn home, catalog, and paths.
 func TestSitemapListsOnlyCourseLandingsWithAPageInTheLocale(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, web.NewServer(web.Config{Port: web.DefaultPort, SiteURL: "https://example.test"}, web.SeedFixtureDeps(web.FixtureParity, web.CannedSources)).Handler(), http.MethodGet, "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("sitemap status = %d, want 200", recorder.Code)

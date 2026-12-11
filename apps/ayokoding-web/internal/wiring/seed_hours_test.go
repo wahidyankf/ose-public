@@ -9,6 +9,7 @@ import (
 // TestComposeCoursesKeepsTheEstimateAsHours proves the composer keeps the authored estimate as a number, for a plain
 // number and for a quoted one, so a path card can total its courses' hours. A course with no estimate keeps zero.
 func TestComposeCoursesKeepsTheEstimateAsHours(t *testing.T) {
+	t.Parallel()
 	courses, _ := wiring.ComposeCourses(seedFixtureTree(), "en")
 	hours := map[string]float64{}
 	for _, course := range courses {

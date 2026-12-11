@@ -10,6 +10,7 @@ import (
 // both locales, so the line reads "on path · course k of N" and "pada jalur · kursus k dari N" (old www path-banner, the
 // pathsOnPathPrefix, pathsCourseWordLower, and pathsOfWord translations).
 func TestPathReadoutReadsInTheLocaleAsTheOldPhoneBannerDoes(t *testing.T) {
+	t.Parallel()
 	path := coursepaths.LearningPath{Phases: []coursepaths.Phase{{Courses: []string{"a", "b"}}, {Courses: []string{"c"}}}}
 	if got := pathReadout(true, path, "b"); got != "pada jalur · kursus 2 dari 3" {
 		t.Fatalf("Indonesian readout = %q, want %q", got, "pada jalur · kursus 2 dari 3")

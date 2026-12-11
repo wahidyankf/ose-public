@@ -74,6 +74,7 @@ func startHrefOf(t *testing.T, deps web.Deps, target string) string {
 // TestCourseStartOpensTheLearningOverview proves the Start link opens the learning overview when it is a real page. The
 // overview's key is "learning", so the old target doubled that segment and answered 404 on 174 courses.
 func TestCourseStartOpensTheLearningOverview(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		content.Page{Locale: "en", Course: startCourse, Kind: "learning", Slug: "learning", Path: "learn/courses/" + startCourse + "/learning/overview", Title: "Overview", Weight: 1},
@@ -87,6 +88,7 @@ func TestCourseStartOpensTheLearningOverview(t *testing.T) {
 
 // TestCourseStartKeepsTheActivePath proves the start link keeps the reader's path as ?path= when the path holds the course.
 func TestCourseStartKeepsTheActivePath(t *testing.T) {
+	t.Parallel()
 	const pathID = "careers/fundamentally-strong/software-engineer"
 	deps := startCourseDeps([]coursepaths.LearningPath{{
 		ID: pathID, Title: "Software Engineer", Category: "careers", Arc: "fundamentally-strong",
@@ -105,6 +107,7 @@ func TestCourseStartKeepsTheActivePath(t *testing.T) {
 // of the learning subtree: a child section with a lower weight comes before a sibling page, and its own leaf is the
 // target, as the old resolveCourseStartSlug walks it.
 func TestCourseStartTakesTheFirstLearningPageDepthFirst(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		content.Page{Locale: "en", Course: startCourse, Kind: "learning", Path: "learn/courses/" + startCourse + "/learning/capstone", Title: "Capstone", IsSection: true, Weight: 0},
@@ -120,6 +123,7 @@ func TestCourseStartTakesTheFirstLearningPageDepthFirst(t *testing.T) {
 // TestCourseStartOrdersSiblingsByWeightThenSlug proves that sibling leaves order by weight, then by slug, when the
 // learning overview is absent.
 func TestCourseStartOrdersSiblingsByWeightThenSlug(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		lessonNode("zeta", 1),
@@ -135,6 +139,7 @@ func TestCourseStartOrdersSiblingsByWeightThenSlug(t *testing.T) {
 // TestCourseStartSkipsASyntheticFolder proves a folder with no index page is not a start target: its pages are not
 // listed under the learning track, so the first real leaf is the start.
 func TestCourseStartSkipsASyntheticFolder(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		content.Page{Locale: "en", Course: startCourse, Kind: "learning", Slug: "artifacts/tool", Path: "learn/courses/" + startCourse + "/learning/artifacts/tool", Title: "Tool", Weight: 0},
@@ -149,6 +154,7 @@ func TestCourseStartSkipsASyntheticFolder(t *testing.T) {
 // TestCourseStartFallsBackToTheTopOverview proves that a course with no learning page starts at its top-level overview,
 // whose route is the course root, not the learning track.
 func TestCourseStartFallsBackToTheTopOverview(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		content.Page{Locale: "en", Course: startCourse, Kind: "course", Slug: "overview", Path: "learn/courses/" + startCourse + "/overview", Title: "Overview", Weight: 1},
 	)
@@ -161,6 +167,7 @@ func TestCourseStartFallsBackToTheTopOverview(t *testing.T) {
 // TestCourseWithNoStartPageHasNoStartLink proves a course whose pages are all out of the learning walk shows no start
 // link, rather than a link to a page that does not exist.
 func TestCourseWithNoStartPageHasNoStartLink(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		content.Page{Locale: "en", Course: startCourse, Kind: "learning", Slug: "artifacts/tool", Path: "learn/courses/" + startCourse + "/learning/artifacts/tool", Title: "Tool", Weight: 0},
 	)
@@ -172,6 +179,7 @@ func TestCourseWithNoStartPageHasNoStartLink(t *testing.T) {
 // TestLessonContextCountsFromTheStartPage proves the lesson context bar counts from the same start page as the Start
 // link, so the first learning page of a course without an overview reads as page one.
 func TestLessonContextCountsFromTheStartPage(t *testing.T) {
+	t.Parallel()
 	deps := startCourseDeps(nil,
 		learningSection(),
 		lessonNode("beta", 1),

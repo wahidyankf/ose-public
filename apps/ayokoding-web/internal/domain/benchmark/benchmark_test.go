@@ -17,6 +17,7 @@ func fixtureEngine() *benchmark.Engine {
 }
 
 func TestScoreMatchesReferenceVector(t *testing.T) {
+	t.Parallel()
 	result := fixtureEngine().Score(benchmark.Filters{UseCase: "chat", PriceBand: "mid"})
 	if len(result.Models) != 2 {
 		t.Fatalf("models = %d, want 2", len(result.Models))
@@ -27,6 +28,7 @@ func TestScoreMatchesReferenceVector(t *testing.T) {
 }
 
 func TestNoMatchShowsEmptyState(t *testing.T) {
+	t.Parallel()
 	result := fixtureEngine().Score(benchmark.Filters{UseCase: "unknown-combo", PriceBand: "none"})
 	if !result.Empty || len(result.Models) != 0 {
 		t.Fatalf("no-match must be the empty state, got %+v", result)
@@ -34,6 +36,7 @@ func TestNoMatchShowsEmptyState(t *testing.T) {
 }
 
 func TestURLRoundTripPreservesState(t *testing.T) {
+	t.Parallel()
 	original := benchmark.Filters{UseCase: "chat", PriceBand: "mid", MinScore: 8}
 	restored := benchmark.DecodeFilters(mustParseQuery(t, benchmark.EncodeFilters(original)))
 	if restored != original {
@@ -42,6 +45,7 @@ func TestURLRoundTripPreservesState(t *testing.T) {
 }
 
 func TestInvalidURLValuesFallBackToDefaults(t *testing.T) {
+	t.Parallel()
 	restored := benchmark.DecodeFilters(mustParseQuery(t, "use-case=nope&min-score=abc"))
 	if restored != benchmark.Defaults() {
 		t.Fatalf("invalid values must fall back to defaults, got %+v", restored)
@@ -49,6 +53,7 @@ func TestInvalidURLValuesFallBackToDefaults(t *testing.T) {
 }
 
 func TestMissingMinScoreAndOutOfRange(t *testing.T) {
+	t.Parallel()
 	restored := benchmark.DecodeFilters(mustParseQuery(t, "use-case=chat&price-band=mid"))
 	if restored.MinScore != 0 {
 		t.Fatalf("missing min-score = %v, want 0", restored.MinScore)

@@ -41,6 +41,7 @@ func landingBody(t *testing.T, deps web.Deps) string {
 // earlier TypeScript site uses: the learning pages from learning/overview, not the root overview. The old landing shows "0 of 2 pages
 // done" and starts "Start course" at learning/overview (resolveCourseStartSlug).
 func TestCourseLandingCountsTheLessonSequenceFromItsStart(t *testing.T) {
+	t.Parallel()
 	body := landingBody(t, sequenceLandingDeps())
 	if !strings.Contains(body, `data-total="2"`) {
 		t.Fatalf("course landing must count the two learning pages from learning/overview, not the root overview")
@@ -53,6 +54,7 @@ func TestCourseLandingCountsTheLessonSequenceFromItsStart(t *testing.T) {
 // TestCourseLandingShowsTheOldProgressBlock proves the landing shows the old progress block above the start button: a
 // status line, the count, a bar, and the storage line, before the lesson contents (the old CourseProgressSummary).
 func TestCourseLandingShowsTheOldProgressBlock(t *testing.T) {
+	t.Parallel()
 	body := landingBody(t, sequenceLandingDeps())
 	for _, want := range []string{`data-course-status`, `data-course-fill`, `data-course-saved`, "Not started", "0 of 2 pages done"} {
 		if !strings.Contains(body, want) {
@@ -67,6 +69,7 @@ func TestCourseLandingShowsTheOldProgressBlock(t *testing.T) {
 // TestCourseLandingShowsLastUpdated proves the landing shows the course's last-updated line after its contents, as the
 // old course page does (August 15, 2026 for accounting-foundations).
 func TestCourseLandingShowsLastUpdated(t *testing.T) {
+	t.Parallel()
 	body := landingBody(t, sequenceLandingDeps())
 	if !strings.Contains(body, "data-last-updated") || !strings.Contains(body, "August 15, 2026") {
 		t.Fatalf("course landing must show its last-updated date")

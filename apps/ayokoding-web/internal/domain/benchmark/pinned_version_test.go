@@ -8,6 +8,7 @@ import (
 // TestOnlyThePinnedVersionCountsInAPerBenchmarkView proves a figure on a version the spec no longer pins is not the model's
 // scored figure: the model is unranked on that benchmark, and only the pinned figure counts (old www ai-benchmark, AYW-055).
 func TestOnlyThePinnedVersionCountsInAPerBenchmarkView(t *testing.T) {
+	t.Parallel()
 	stale := fixtureModel("stale-version", map[string]float64{"b2": 90})
 	figures, ok := stale["figures"].([]map[string]any)
 	if !ok || len(figures) != 1 {

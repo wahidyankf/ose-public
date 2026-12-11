@@ -10,6 +10,7 @@ import (
 // (P6C-09, search dialog results): the URL's segments without the locale and without the page's own slug, each dash
 // word capitalised, joined with " / ".
 func TestEntryPathReadsLikeTheOldDialog(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name  string
 		entry search.Entry
@@ -38,6 +39,7 @@ func TestEntryPathReadsLikeTheOldDialog(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tc.entry.Path(); got != tc.want {
 				t.Fatalf("Path() = %q, want %q", got, tc.want)
 			}

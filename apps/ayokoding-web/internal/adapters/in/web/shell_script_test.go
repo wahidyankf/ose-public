@@ -11,6 +11,7 @@ import (
 // TestShellScriptIsLoadedDeferredAndServed proves the shell behaviour ships as its own bundled script, the layout loads it
 // deferred, and the asset answers with the bundled script (AYB-038, AYB-068, AYB-083 to AYB-086).
 func TestShellScriptIsLoadedDeferredAndServed(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()
 	if !strings.Contains(body, `<script src="/assets/js/shell.js`) {
@@ -32,6 +33,7 @@ func TestShellScriptIsLoadedDeferredAndServed(t *testing.T) {
 // TestThemeScriptBlocksBeforeTheStylesheet proves the stored theme is applied by a blocking script at the top of head,
 // before the stylesheet paints, and that the script falls back to the light default (AYB-041, P8T-16).
 func TestThemeScriptBlocksBeforeTheStylesheet(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en").Body.String()
 	theme := strings.Index(body, "localStorage")
@@ -58,6 +60,7 @@ func TestThemeScriptBlocksBeforeTheStylesheet(t *testing.T) {
 // TestPhoneSheetIsALabelledModalDialog proves the phone navigation sheet carries dialog semantics, named in the page
 // language (AYB-083, P8T-06).
 func TestPhoneSheetIsALabelledModalDialog(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Navigation menu", "id": "Menu navigasi"} {
 		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
@@ -73,6 +76,7 @@ func TestPhoneSheetIsALabelledModalDialog(t *testing.T) {
 // TestSearchOpenerHasAnAccessibleName proves the search opener keeps its visible label as its accessible name, so the name
 // stays when the label is hidden at phone width (AYB-087, P8T-14).
 func TestSearchOpenerHasAnAccessibleName(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Search...", "id": "Cari..."} {
 		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
@@ -87,6 +91,7 @@ func TestSearchOpenerHasAnAccessibleName(t *testing.T) {
 // "Switch language" in Indonesian too, as the earlier TypeScript site names them (AYB-101). The control is found by that name,
 // so a localized name would drop the open-menu row out of the browser checks (P8T-14 changed this to "Ganti bahasa").
 func TestLanguageControlNamesAreTheOldEnglishNameInBothLocales(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for locale, name := range map[string]string{"en": "Switch language", "id": "Switch language"} {
 		body := request(t, handler, http.MethodGet, "/"+locale).Body.String()
@@ -102,6 +107,7 @@ func TestLanguageControlNamesAreTheOldEnglishNameInBothLocales(t *testing.T) {
 // TestSkipLinkTargetsTheContentColumnOnSidebarPages proves the skip link lands on the content column, which sits after the
 // sidebar tree, and keeps the main landmark id (P8T-15).
 func TestSkipLinkTargetsTheContentColumnOnSidebarPages(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
 	for _, want := range []string{`href="#main"`, `<main id="main" tabindex="-1"`, `<div class="content-column" id="content" tabindex="-1">`} {

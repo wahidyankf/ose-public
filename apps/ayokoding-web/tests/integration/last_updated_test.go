@@ -52,6 +52,7 @@ func realCorpusGet(t *testing.T, path string) string {
 // 2026-07-14T00:00:00+07:00, which is the UTC instant 2026-07-13T17:00:00Z, so the text is the UTC date, July 13,
 // and the client-zone hook names the instant the browser script formats.
 func TestDefaultStartEmitsTheLastUpdatedUTCInstant(t *testing.T) {
+	t.Parallel()
 	const instant = `<time datetime="2026-07-13T17:00:00Z" data-last-updated>July 13, 2026</time>`
 	for _, path := range []string{
 		"/en/learn/courses/just-enough-python/learning/beginner",

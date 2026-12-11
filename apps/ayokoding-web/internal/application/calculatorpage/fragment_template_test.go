@@ -43,6 +43,7 @@ func renderFragment(t *testing.T, parsed *template.Template, fragment calculator
 // TestCalculatorFragmentFormReplacesRequestInFlight pins hx-sync on the form: a second control change sent while the first
 // results request is in flight replaces that request, so no earlier swap lands after the last selection.
 func TestCalculatorFragmentFormReplacesRequestInFlight(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta")
 	fragment := calculatorpage.BuildFragment(dataset, matrix, state, "en")
@@ -53,6 +54,7 @@ func TestCalculatorFragmentFormReplacesRequestInFlight(t *testing.T) {
 }
 
 func TestCalculatorFragmentTemplateRendersEstimate(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings&gross=3000")
 	fragment := calculatorpage.BuildFragment(dataset, matrix, state, "en")
@@ -73,6 +75,7 @@ func TestCalculatorFragmentTemplateRendersEstimate(t *testing.T) {
 }
 
 func TestCalculatorFragmentTemplateRendersFallbackState(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=min-role&target=Infinity&city=no-such-city"), dataset, matrix, "en")
 	if !fragment.Empty {
@@ -94,6 +97,7 @@ func TestCalculatorFragmentTemplateRendersFallbackState(t *testing.T) {
 // and no guidance paragraph. The old page shows no such text, so the paragraph is not rendered (P6-Fix-Calc, D36).
 // The NeedsCity flag stays in the domain.
 func TestCalculatorFragmentTemplateHidesGuidance(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "")
 	fragment := calculatorpage.BuildFragment(dataset, matrix, state, "en")
@@ -110,6 +114,7 @@ func TestCalculatorFragmentTemplateHidesGuidance(t *testing.T) {
 }
 
 func TestCalculatorFragmentTemplateRendersInvalidFilters(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&salary=5000"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
@@ -120,6 +125,7 @@ func TestCalculatorFragmentTemplateRendersInvalidFilters(t *testing.T) {
 
 // The regional filter layout applies only when a region is selected, so the marker follows the region state.
 func TestCalculatorFragmentTemplateMarksRegionalFilters(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	regional := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "region=asean&country=sg&tab=cost"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), regional)
@@ -136,6 +142,7 @@ func TestCalculatorFragmentTemplateMarksRegionalFilters(t *testing.T) {
 // The old page renders school type and area as segmented radio groups (role radiogroup) beside the household
 // selects, not as selects. The option values and input names keep the codec's keys.
 func TestCalculatorFragmentTemplateUsesSegmentedControlsForSchoolTypeAndArea(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&region=asean&country=id&city=jakarta&schoolkids=2&schooltype=private&area=rural"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
@@ -157,6 +164,7 @@ func TestCalculatorFragmentTemplateUsesSegmentedControlsForSchoolTypeAndArea(t *
 // With no school-age children the old page disables the school-type control and shows its hint. A disabled control
 // is not submitted, so the current value stays in a hidden input and the URL keeps it.
 func TestCalculatorFragmentTemplateDisablesSchoolTypeWithoutSchoolKids(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	none := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=0&schooltype=private"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), none)
@@ -178,6 +186,7 @@ func TestCalculatorFragmentTemplateDisablesSchoolTypeWithoutSchoolKids(t *testin
 // The old salary input belongs to the savings tab only (labelled, currency indicator, explanation). Other tabs keep the
 // value as a hidden input so the URL state survives.
 func TestCalculatorFragmentTemplateSalaryInputOnlyOnSavings(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	cost := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&gross=3000"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), cost)
@@ -196,6 +205,7 @@ func TestCalculatorFragmentTemplateSalaryInputOnlyOnSavings(t *testing.T) {
 // P6-Fix-Calc (P6P-11): the salary currency is a segmented toggle between the salary city's currency and USD, shown only
 // for a non-USD city, as the old page renders it.
 func TestCalculatorFragmentTemplateShowsSalaryCurrencyToggleForNonUSDSalaryCity(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=min-role&baseline=my_salary&mygross=5000&mysalarycity=singapore"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), fragment)
@@ -211,6 +221,7 @@ func TestCalculatorFragmentTemplateShowsSalaryCurrencyToggleForNonUSDSalaryCity(
 
 // P6-Fix-Calc (P6P-11): an unset salary city resolves to the first city, as the old page does, so the baseline is ready.
 func TestCalculatorBaselineMySalaryUsesFirstCityWhenUnset(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "tab=min-role&baseline=my_salary&mygross=5000")
 	if _, ready := calculator.ResolveFragmentBaseline(state, dataset, matrix); !ready {
@@ -221,6 +232,7 @@ func TestCalculatorBaselineMySalaryUsesFirstCityWhenUnset(t *testing.T) {
 // P6-Fix-Calc (P6P-11): the old page shows the foreigner public-school note whenever school-age children are in the
 // household and public schooling is chosen.
 func TestCalculatorFragmentTemplateShowsForeignerPublicSchoolNote(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	marker := `data-foreigner-public-school-note`
 	public := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=1&schooltype=public"), dataset, matrix, "en")
@@ -240,6 +252,7 @@ func TestCalculatorFragmentTemplateShowsForeignerPublicSchoolNote(t *testing.T) 
 // P6-Fix-Calc (P6P-11): the old segmented control marks each disabled option with aria-disabled as well as the group, so
 // the school-type radios carry the same marker. Native disabled alone does not expose it to every assistive technology.
 func TestCalculatorFragmentTemplateMarksDisabledSchoolTypeOptions(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	none := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=0"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), none)
@@ -252,6 +265,7 @@ func TestCalculatorFragmentTemplateMarksDisabledSchoolTypeOptions(t *testing.T) 
 // school-type group is disabled and shows no option as selected, as the old page does. The chosen value still travels
 // in the hidden input, so the state is kept (DWT-006 item 3).
 func TestCalculatorFragmentTemplateShowsNoSchoolTypeSelectionWhileDisabled(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	none := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, "tab=cost&schoolkids=0&schooltype=public"), dataset, matrix, "en")
 	body := renderFragment(t, fragmentTemplate(t), none)
@@ -270,6 +284,7 @@ func TestCalculatorFragmentTemplateShowsNoSchoolTypeSelectionWhileDisabled(t *te
 // TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet (AYB-093): the default calculator shows no reset beside
 // Area, because the old page shows none there; a changed input shows the reset (DWT-006 item 4).
 func TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	defaults := calculatorpage.DecodeFragment(mustParseCalculatorQuery(t, ""), dataset, matrix, "en")
 	if body := renderFragment(t, fragmentTemplate(t), defaults); strings.Contains(body, `data-filter-reset`) {
@@ -286,6 +301,7 @@ func TestCalculatorFragmentTemplateShowsResetOnlyOnceAnInputIsSet(t *testing.T) 
 // TestGrossSalaryInputStartsEmptyWhenNoSalaryIsEntered pins P8T-20 (UWT-017): an unset salary renders an empty field, as
 // the old page does, so a click at the end of the field never prepends a digit to a prefilled zero.
 func TestGrossSalaryInputStartsEmptyWhenNoSalaryIsEntered(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings")
 	body := renderFragment(t, fragmentTemplate(t), calculatorpage.BuildFragment(dataset, matrix, state, "en"))
@@ -297,6 +313,7 @@ func TestGrossSalaryInputStartsEmptyWhenNoSalaryIsEntered(t *testing.T) {
 // TestGrossSalaryInputShowsThePlainDigitsOfAStoredSalary pins the visible value: a stored salary is written as plain
 // digits, so a large salary never shows an exponent.
 func TestGrossSalaryInputShowsThePlainDigitsOfAStoredSalary(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings&gross=3000")
 	body := renderFragment(t, fragmentTemplate(t), calculatorpage.BuildFragment(dataset, matrix, state, "en"))
@@ -314,6 +331,7 @@ func TestGrossSalaryInputShowsThePlainDigitsOfAStoredSalary(t *testing.T) {
 // salary input fires an input event that stays quiet for 300 ms, so the figures follow the typing without a blur. The
 // change and submit triggers stay as they are.
 func TestGrossSalaryFormCommitsAfterAPauseWithoutLeavingTheField(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=savings")
 	body := renderFragment(t, fragmentTemplate(t), calculatorpage.BuildFragment(dataset, matrix, state, "en"))
@@ -331,6 +349,7 @@ func TestGrossSalaryFormCommitsAfterAPauseWithoutLeavingTheField(t *testing.T) {
 // TestMyGrossInputStartsEmptyWhenNoSalaryIsEntered pins the minimum-role "my gross" field, which the old page also shows
 // empty when it is zero (P8T-20).
 func TestMyGrossInputStartsEmptyWhenNoSalaryIsEntered(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	state, _ := decodeCalculatorState(t, dataset, "region=asean&country=id&city=jakarta&tab=min-role&baseline=my_salary")
 	body := renderFragment(t, fragmentTemplate(t), calculatorpage.BuildFragment(dataset, matrix, state, "en"))

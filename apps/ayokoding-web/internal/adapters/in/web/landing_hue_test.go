@@ -12,6 +12,7 @@ import (
 // TestLandingPathCardHeadingAndHueBar locks the landing path cards after P6-Fix-Shell: each card's name is an h3
 // heading, and the card carries its arc's hue bar (the earlier TypeScript site's accent, decorative and paired with the name).
 func TestLandingPathCardHeadingAndHueBar(t *testing.T) {
+	t.Parallel()
 	backend := coursepaths.LearningPath{ID: "careers/backend", Title: "Backend", Category: "careers", Arc: "interview-ready"}
 	ai := coursepaths.LearningPath{
 		ID: "careers/ai-engineer", Title: "AI Engineer", Category: "careers", Arc: "immediately-effective",

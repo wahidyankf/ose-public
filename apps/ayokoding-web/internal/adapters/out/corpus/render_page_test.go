@@ -15,6 +15,7 @@ var lessonContext = corpus.RenderContext{Locale: "en", Slug: "learn/courses/web/
 // Gap 1: the real pipeline must turn each supported shortcode into its component markup, and never leave the
 // raw Hugo text in the served body.
 func TestRenderPageGap1ShortcodesBecomeComponentMarkup(t *testing.T) {
+	t.Parallel()
 	source := "{{< callout type=\"warning\" >}}\nBe careful\n{{< /callout >}}\n\n" +
 		"{{< tabs items=\"Overview, Details\" >}}\n{{< tab >}}First panel{{< /tab >}}\n" +
 		"{{< tab >}}Second panel{{< /tab >}}\n{{< /tabs >}}\n\n" +
@@ -38,6 +39,7 @@ func TestRenderPageGap1ShortcodesBecomeComponentMarkup(t *testing.T) {
 
 // Gap 2: a relative Markdown link resolves to the route that serves its target, and its fragment survives.
 func TestRenderPageGap2RelativeMarkdownLinkBecomesRoute(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("See [the beginner lesson](./beginner.md#part).\n", lessonContext).HTML
 	if !strings.Contains(body, `href="/en/learn/courses/web/learning/beginner#part"`) {
 		t.Fatalf("sibling link was not rewritten to its route: %q", body)
@@ -45,6 +47,7 @@ func TestRenderPageGap2RelativeMarkdownLinkBecomesRoute(t *testing.T) {
 }
 
 func TestRenderPageGap2TrackOverviewLinkTargetsTheOverviewRoute(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("Prior: [Other track](../../other/learning/overview.md).\n", lessonContext).HTML
 	if !strings.Contains(body, `href="/en/learn/courses/other/learning/overview"`) {
 		t.Fatalf("overview link does not target the served track route: %q", body)
@@ -53,6 +56,7 @@ func TestRenderPageGap2TrackOverviewLinkTargetsTheOverviewRoute(t *testing.T) {
 
 // Gap 3: fenced mermaid keeps the diagram hook the browser renderer reads, and math keeps the KaTeX hooks.
 func TestRenderPageGap3MermaidFenceKeepsItsDiagramHook(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("```mermaid\ngraph TD; A-->B\n```\n", lessonContext).HTML
 	if !strings.Contains(body, `class="mermaid"`) {
 		t.Fatalf("mermaid fence lost its diagram hook: %q", body)
@@ -63,6 +67,7 @@ func TestRenderPageGap3MermaidFenceKeepsItsDiagramHook(t *testing.T) {
 }
 
 func TestRenderPageGap3MathKeepsItsKatexHooks(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("Inline $x^2$ here.\n\n$$\ny = mx + b\n$$\n", lessonContext).HTML
 	for _, want := range []string{`class="math-inline"`, "x^2", `class="math-display"`, "y = mx + b"} {
 		if !strings.Contains(body, want) {
@@ -75,6 +80,7 @@ func TestRenderPageGap3MathKeepsItsKatexHooks(t *testing.T) {
 }
 
 func TestRenderPageGap3DollarAmountsStayText(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("It costs $5 and then $10 more.\n", lessonContext).HTML
 	if strings.Contains(body, "math-inline") || !strings.Contains(body, "$5 and then $10") {
 		t.Fatalf("currency amounts were read as math: %q", body)
@@ -83,6 +89,7 @@ func TestRenderPageGap3DollarAmountsStayText(t *testing.T) {
 
 // Gap 4: the page carries a table of contents whose entries are the body's h2 to h4 headings, with matching ids.
 func TestRenderPageGap4TableOfContentsLinksBodyHeadings(t *testing.T) {
+	t.Parallel()
 	rendered := corpus.RenderPage("## Setup\n\nText.\n\n### Details\n\nMore.\n\n#### Deep\n\n##### Too deep\n", lessonContext)
 	want := []content.Heading{
 		{ID: "setup", Text: "Setup", Level: 2},
@@ -106,6 +113,7 @@ func TestRenderPageGap4TableOfContentsLinksBodyHeadings(t *testing.T) {
 
 // Gap 5: the title owns h1, so the body has no h1 and its first heading becomes h2.
 func TestRenderPageGap5BodyHeadingsStartAtH2(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("# Title in body\n\n## Part\n\n### Sub\n", lessonContext).HTML
 	if strings.Contains(body, "<h1") {
 		t.Fatalf("body must not carry an h1, the page title owns it: %q", body)
@@ -119,6 +127,7 @@ func TestRenderPageGap5BodyHeadingsStartAtH2(t *testing.T) {
 
 // Gap 6: a GFM task list keeps its checkbox inputs, and no other input survives.
 func TestRenderPageGap6TaskListKeepsCheckboxes(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("- [x] Done step\n- [ ] Open step\n", lessonContext).HTML
 	if count := strings.Count(body, `type="checkbox"`); count != 2 {
 		t.Fatalf("task list checkboxes = %d, want 2 in %q", count, body)
@@ -129,6 +138,7 @@ func TestRenderPageGap6TaskListKeepsCheckboxes(t *testing.T) {
 }
 
 func TestRenderPageGap6AuthoredInputOutsideAListIsOmitted(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("<input type=\"checkbox\" checked>\n", lessonContext).HTML
 	if strings.Contains(body, "<input") {
 		t.Fatalf("an authored input outside a list survived: %q", body)
@@ -137,6 +147,7 @@ func TestRenderPageGap6AuthoredInputOutsideAListIsOmitted(t *testing.T) {
 
 // Gap 7: a line-start raw details block keeps its summary; other raw HTML stays omitted.
 func TestRenderPageGap7RawDetailsBlockSurvives(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("<details>\n<summary>More</summary>\n\nHidden text.\n\n</details>\n", lessonContext).HTML
 	for _, want := range []string{"<details>", "<summary>More</summary>", "Hidden text."} {
 		if !strings.Contains(body, want) {
@@ -146,6 +157,7 @@ func TestRenderPageGap7RawDetailsBlockSurvives(t *testing.T) {
 }
 
 func TestRenderPageGap7OtherRawHTMLStaysOmitted(t *testing.T) {
+	t.Parallel()
 	body := corpus.RenderPage("<div>raw block</div>\n\nInline `<details>` text.\n", lessonContext).HTML
 	if strings.Contains(body, "raw block") {
 		t.Fatalf("a raw div block survived rendering: %q", body)

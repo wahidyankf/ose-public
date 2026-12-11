@@ -18,6 +18,7 @@ const helperEnv = "AYOKODING_READINESS_HELPER"
 // TestReadinessHelperProcess is not a test. Re-executed by the readiness tests, it plays a server binary that dies at
 // start (a listener the OS refused) or one that stays alive and silent.
 func TestReadinessHelperProcess(t *testing.T) {
+	t.Parallel()
 	switch os.Getenv(helperEnv) {
 	case "":
 		return
@@ -69,6 +70,7 @@ func serveAt(t *testing.T, address string) {
 // TestWaitReadyReportsAServerThatDiedBeforeListening pins the defect behind the CI flake: a server that exits before it
 // answers must be reported with its exit status and stderr at once, not as a bare timeout after a fixed deadline.
 func TestWaitReadyReportsAServerThatDiedBeforeListening(t *testing.T) {
+	t.Parallel()
 	proc := startHelper(t, "dies")
 	err := glue.WaitReady("http://"+freeAddress(t)+"/en", proc, func() {})
 	if err == nil {
@@ -85,6 +87,7 @@ func TestWaitReadyReportsAServerThatDiedBeforeListening(t *testing.T) {
 // refused probes, more than the old fifteen-second deadline allowed at its probe interval, is waited for. The probe
 // count is the clock, so the test needs no sleep. Any HTTP status is an answer.
 func TestWaitReadyFollowsASlowServerToItsFirstAnswer(t *testing.T) {
+	t.Parallel()
 	const oldDeadlineProbes = 15 * 5
 	proc := startHelper(t, "idle")
 	address := freeAddress(t)
@@ -105,6 +108,7 @@ func TestWaitReadyFollowsASlowServerToItsFirstAnswer(t *testing.T) {
 
 // TestWaitReadyReturnsAtOnceForAnAnsweringServer checks the plain path: a live server that answers is ready without a pause.
 func TestWaitReadyReturnsAtOnceForAnAnsweringServer(t *testing.T) {
+	t.Parallel()
 	proc := startHelper(t, "idle")
 	address := freeAddress(t)
 	serveAt(t, address)

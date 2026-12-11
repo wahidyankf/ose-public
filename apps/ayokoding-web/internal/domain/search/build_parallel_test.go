@@ -24,6 +24,7 @@ func letterWord(n int) string {
 // TestBuildFindsEveryPageOfALargeTree proves that building the index over many pages keeps each page findable under
 // its own URL. The build runs pages concurrently, so this guards the per-page entries staying with their own pages.
 func TestBuildFindsEveryPageOfALargeTree(t *testing.T) {
+	t.Parallel()
 	const count = 400
 	pages := make([]content.Page, 0, count)
 	for n := range count {
@@ -46,6 +47,7 @@ func TestBuildFindsEveryPageOfALargeTree(t *testing.T) {
 // TestBuildWithoutAWorkerCountStillIndexesEveryPage proves a worker count below one builds with one worker, so a caller
 // that sizes the build at zero still gets every page indexed.
 func TestBuildWithoutAWorkerCountStillIndexesEveryPage(t *testing.T) {
+	t.Parallel()
 	pages := []content.Page{{
 		Locale: "en", Course: "go-basics", Kind: "learning", Slug: "lesson-one", Path: "learn/courses/go-basics/learning/lesson-one",
 		Title: "Lesson " + letterWord(1), BodyHTML: "<p>body " + letterWord(1) + " text</p>",

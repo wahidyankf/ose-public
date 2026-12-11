@@ -16,6 +16,7 @@ var notFoundLandmarkPattern = regexp.MustCompile(`<(header|nav|main|aside|footer
 // TestNotFoundLandmarks proves the not-found page has the old page's seven exposed landmarks (P6G-03). The phone
 // drawer is hidden, so its navigation is not exposed and is not counted. The failure lists every landmark it renders.
 func TestNotFoundLandmarks(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
 	var exposed []string
@@ -32,6 +33,7 @@ func TestNotFoundLandmarks(t *testing.T) {
 // TestNotFoundPageKeepsTheContentSidebar locks the 404 page of a content route in the earlier TypeScript site's shape: the content
 // frame with its sidebar, the English heading and sentence, and the usable navigation the not-found contract names.
 func TestNotFoundPageKeepsTheContentSidebar(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 
 	recorder := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page")
@@ -57,6 +59,7 @@ var notFoundHeadingPattern = regexp.MustCompile(`<(h[1-6])[\s>][^>]*`)
 // four h2s). The hidden phone drawer's title and the hidden search dialog's title are not exposed, so they are not
 // counted; the earlier TypeScript site mounts its dialog title only when the dialog opens.
 func TestNotFoundHeadings(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/en/learn/courses/not-a-real-parity-page").Body.String()
 	var outline []string
@@ -74,6 +77,7 @@ func TestNotFoundHeadings(t *testing.T) {
 
 // TestNotFoundPageIsLocalisedInIndonesian keeps the Indonesian heading; the earlier TypeScript site's English copy is not copied.
 func TestNotFoundPageIsLocalisedInIndonesian(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 
 	recorder := request(t, handler, http.MethodGet, "/id/learn/courses/not-a-real-parity-page")
@@ -87,6 +91,7 @@ func TestNotFoundPageIsLocalisedInIndonesian(t *testing.T) {
 // (AYB-118, R2-03): the Indonesian page had only its heading, while the old page renders the sentence in both locales
 // (P6P-03).
 func TestNotFoundPageExplainsInBothLocales(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	for _, locale := range []string{"en", "id"} {
 		body := request(t, handler, http.MethodGet, "/"+locale+"/learn/courses/not-a-real-parity-page").Body.String()

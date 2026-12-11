@@ -93,6 +93,7 @@ func okReplies(paths ...string) map[string]crawlReply {
 }
 
 func TestCrawlInventoryChecksEveryURLAndReportsNoFailureOnACleanRun(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{URLs: []string{"/en", "/en/learn", "/en/learn/alpha"}}
 	site := newCrawlSite(okReplies(inv.URLs...))
 
@@ -112,6 +113,7 @@ func TestCrawlInventoryChecksEveryURLAndReportsNoFailureOnACleanRun(t *testing.T
 }
 
 func TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{
 		URLs: []string{"/en"},
 		Redirects: []Redirect{
@@ -137,6 +139,7 @@ func TestCrawlInventoryAcceptsLiteralRedirectRowsAnsweredWithTheirExpectedHop(t 
 // each failure kind one start, and checks the reason, the hops, and the first
 // status, and that no address beyond the failing hop was requested.
 func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *testing.T) {
+	t.Parallel()
 	longChain := map[string]crawlReply{
 		"/en/long":    permanent("/long/hop-1"),
 		"/long/hop-1": permanent("/long/hop-2"),
@@ -204,6 +207,7 @@ func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			site := newCrawlSite(tc.replies)
 
 			report := CrawlInventory(tc.inv, site.fetch, 1)
@@ -235,6 +239,7 @@ func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *
 }
 
 func TestCrawlInventoryFailsALiteralRedirectWhoseFirstHopDiffers(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{Redirects: []Redirect{{Source: "/old-page", Status: 308, Location: "/en/new-page"}}}
 	site := newCrawlSite(map[string]crawlReply{
 		"/old-page":      permanent("/en/other-page"),
@@ -258,6 +263,7 @@ func TestCrawlInventoryFailsALiteralRedirectWhoseFirstHopDiffers(t *testing.T) {
 }
 
 func TestCrawlInventoryRequestsThePatternRootAndTwoSampleSubPathsAndNoMore(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{
 		URLs:      []string{"/en", "/en/learn", "/en/learn/alpha", "/en/learn/beta"},
 		Redirects: []Redirect{{Source: "/old/:path*", Status: 308, Location: "/en/:path*"}},
@@ -282,6 +288,7 @@ func TestCrawlInventoryRequestsThePatternRootAndTwoSampleSubPathsAndNoMore(t *te
 }
 
 func TestCrawlInventoryFailsAPatternRootWhoseFirstHopDiffers(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{
 		URLs:      []string{"/en/learn"},
 		Redirects: []Redirect{{Source: "/old/:path*", Status: 308, Location: "/en/:path*"}},
@@ -298,6 +305,7 @@ func TestCrawlInventoryFailsAPatternRootWhoseFirstHopDiffers(t *testing.T) {
 }
 
 func TestCrawlInventoryRequestsOnlyTheBareRootForAPatternWithNoSampleURL(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{
 		URLs:      []string{"/en"},
 		Redirects: []Redirect{{Source: "/gone/:path*", Status: 308, Location: "/elsewhere/:path*"}},
@@ -319,6 +327,7 @@ func TestCrawlInventoryRequestsOnlyTheBareRootForAPatternWithNoSampleURL(t *test
 }
 
 func TestCrawlInventoryFailsEachStartOnceAndSortsFailuresByURL(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{URLs: []string{"/en/zeta-missing", "/en/alpha-missing", "/en/ok"}}
 	site := newCrawlSite(okReplies("/en/ok"))
 
@@ -342,6 +351,7 @@ func TestCrawlInventoryFailsEachStartOnceAndSortsFailuresByURL(t *testing.T) {
 }
 
 func TestCrawlInventoryRequestsADuplicateStartOnce(t *testing.T) {
+	t.Parallel()
 	inv := Inventory{URLs: []string{"/en", "/en"}}
 	site := newCrawlSite(okReplies("/en"))
 
@@ -356,6 +366,7 @@ func TestCrawlInventoryRequestsADuplicateStartOnce(t *testing.T) {
 }
 
 func TestCrawlInventoryKeepsConcurrencyWithinItsClamp(t *testing.T) {
+	t.Parallel()
 	var urls []string
 	for index := range 24 {
 		urls = append(urls, fmt.Sprintf("/en/page-%02d", index))
@@ -372,6 +383,7 @@ func TestCrawlInventoryKeepsConcurrencyWithinItsClamp(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(fmt.Sprintf("concurrency %d", tc.concurrency), func(t *testing.T) {
+			t.Parallel()
 			site := newCrawlSite(okReplies(urls...))
 
 			report := CrawlInventory(inv, site.fetch, tc.concurrency)
@@ -409,6 +421,7 @@ func deadEndSite() (Inventory, *crawlSite) {
 	return inv, site
 }
 
+//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddress(t *testing.T) {
 	inv, site := deadEndSite()
 	allowDeadEnd(t, "/old", "/legacy/dead")
@@ -420,6 +433,7 @@ func TestCrawlInventoryPassesAnAllowlistedDeadEndThatEndsAt404AtItsRecordedAddre
 	}
 }
 
+//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress(t *testing.T) {
 	inv, site := deadEndSite()
 	allowDeadEnd(t, "/old", "/legacy/other")
@@ -435,6 +449,7 @@ func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEndsAtADifferentAddress(t *t
 	}
 }
 
+//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale(t *testing.T) {
 	inv, site := deadEndSite()
 	site.replies["/legacy/dead"] = crawlReply{status: http.StatusOK}
@@ -447,6 +462,7 @@ func TestCrawlInventoryFailsAnAllowlistedStartThatNowEnds200AsStale(t *testing.T
 	}
 }
 
+//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEnds500(t *testing.T) {
 	inv, site := deadEndSite()
 	site.replies["/legacy/dead"] = crawlReply{status: http.StatusInternalServerError}
@@ -460,6 +476,7 @@ func TestCrawlInventoryFailsAnAllowlistedDeadEndThatEnds500(t *testing.T) {
 }
 
 func TestCrawlInventoryFailsANonAllowlistedRedirectStartThatEnds404(t *testing.T) {
+	t.Parallel()
 	inv, site := deadEndSite()
 
 	report := CrawlInventory(inv, site.fetch, 1)
@@ -469,6 +486,7 @@ func TestCrawlInventoryFailsANonAllowlistedRedirectStartThatEnds404(t *testing.T
 	}
 }
 
+//nolint:paralleltest // allowDeadEnd swaps the package-level dead-end allow list, so it runs alone
 func TestCrawlInventoryFailsAnAllowlistedStartWhoseFirstHopIsWrong(t *testing.T) {
 	inv, site := deadEndSite()
 	site.replies["/old"] = permanent("/elsewhere")
@@ -482,6 +500,7 @@ func TestCrawlInventoryFailsAnAllowlistedStartWhoseFirstHopIsWrong(t *testing.T)
 }
 
 func TestKnownOldSiteDeadEndsListsTheTwoOldAppDeadEnds(t *testing.T) {
+	t.Parallel()
 	want := map[string]string{
 		"/en/learn/software-engineering/infrastructure/concepts":        "/en/learn/legacy/software-engineering/infrastructure/by-concept",
 		"/en/learn/software-engineering/infrastructure/concepts/how-to": "/en/learn/legacy/software-engineering/infrastructure/by-example",
@@ -506,6 +525,7 @@ func crawlSitemapOf(paths ...string) []byte {
 }
 
 func TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach(t *testing.T) {
+	t.Parallel()
 	paths := []string{"/en", "/en/learn", "/en/learn/alpha"}
 	site := newCrawlSite(okReplies(paths...))
 
@@ -524,6 +544,7 @@ func TestCrawlSitemapPassesEveryEntryThatAnswers200WithOneRequestEach(t *testing
 }
 
 func TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt(t *testing.T) {
+	t.Parallel()
 	site := newCrawlSite(okReplies("/en"))
 	site.replies["/en/moved"] = permanent("/en/moved-to")
 	site.replies["/en/moved-to"] = crawlReply{status: http.StatusOK}
@@ -548,6 +569,7 @@ func TestCrawlSitemapFailsAnEntryThatAnswers308WithoutFollowingIt(t *testing.T) 
 }
 
 func TestCrawlSitemapFailsAnEntryThatAnswers404(t *testing.T) {
+	t.Parallel()
 	site := newCrawlSite(okReplies("/en"))
 
 	report, err := CrawlSitemap(crawlSitemapOf("/en", "/en/gone"), site.fetch, 2)
@@ -563,6 +585,7 @@ func TestCrawlSitemapFailsAnEntryThatAnswers404(t *testing.T) {
 }
 
 func TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap(t *testing.T) {
+	t.Parallel()
 	site := newCrawlSite(nil)
 	cases := map[string][]byte{
 		"empty":     []byte(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`),
@@ -570,6 +593,7 @@ func TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap(t *testing.T) {
 	}
 	for name, sitemap := range cases {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			if _, err := CrawlSitemap(sitemap, site.fetch, 2); err == nil {
 				t.Fatalf("CrawlSitemap on the %s sitemap returned no error", name)
 			}
@@ -578,6 +602,7 @@ func TestCrawlSitemapReturnsAnErrorForAnEmptyOrMalformedSitemap(t *testing.T) {
 }
 
 func TestParseInventoryDecodesTheCommittedShapeAndRejectsBadJSON(t *testing.T) {
+	t.Parallel()
 	good := []byte(`{"sourceRevision":"abc123","urls":["/en"],"redirects":[{"source":"/old","status":308,"location":"/en"}]}`)
 	inv, err := ParseInventory(good)
 	if err != nil {

@@ -9,6 +9,7 @@ import (
 )
 
 func TestLastUpdatedDateUsesTheOldAppLocaleFormats(t *testing.T) {
+	t.Parallel()
 	date := time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC)
 	if got := lastUpdatedDate("en", date); got != "March 16, 2025" {
 		t.Fatalf("en date = %q, want %q", got, "March 16, 2025")
@@ -22,6 +23,7 @@ func TestLastUpdatedDateUsesTheOldAppLocaleFormats(t *testing.T) {
 }
 
 func TestLessonShowsItsLastUpdatedLine(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	recorder := httptest.NewRecorder()
 	server.Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world", nil))
@@ -37,6 +39,7 @@ func TestLessonShowsItsLastUpdatedLine(t *testing.T) {
 // A publication instant with a +07:00 offset is converted to UTC before it is formatted: 2025-03-17T00:20:00+07:00 is
 // 2025-03-16T17:20:00Z, so the text is the UTC date, March 16, and the instant is the UTC one.
 func TestLastUpdatedUsesTheUTCInstantAndDate(t *testing.T) {
+	t.Parallel()
 	jakarta := time.FixedZone("UTC+7", 7*60*60)
 	text, instant := lastUpdated("en", time.Date(2025, 3, 17, 0, 20, 0, 0, jakarta))
 	if text != "March 16, 2025" || instant != "2025-03-16T17:20:00Z" {
@@ -65,6 +68,7 @@ func getDocument(t *testing.T, server *Server, path string) string {
 
 // The lesson's publication instant is 2025-03-16T00:20:00Z, so its UTC date is March 16.
 func TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	body := getDocument(t, server, "/en/learn/courses/go-basics/learning/hello-world")
 	if !strings.Contains(body, "data-last-updated") {
@@ -79,6 +83,7 @@ func TestLessonTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
 // The section's publication instant is 2025-03-17T00:20:00+07:00, which is 2025-03-16T17:20:00Z. The text is the
 // UTC date, March 16, not the March 17 of the authored offset, and the instant is the UTC one.
 func TestSectionTimeCarriesTheUTCInstantAndTheClientZoneHook(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	body := getDocument(t, server, "/en/learn/courses/go-basics/learning")
 	if !strings.Contains(body, "data-last-updated") {

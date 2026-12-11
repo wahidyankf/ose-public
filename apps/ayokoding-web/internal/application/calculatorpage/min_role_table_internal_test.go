@@ -9,6 +9,7 @@ import (
 // TestRoleLabelUsesTheEnglishLadderLabelOrTheRoleID checks the ladder label and the fallback
 // for a role the ladder does not list.
 func TestRoleLabelUsesTheEnglishLadderLabelOrTheRoleID(t *testing.T) {
+	t.Parallel()
 	matrix := calculator.RoleMatrix{Ladder: []calculator.LadderRung{{Role: "senior_swe", Label: calculator.LocalizedString{En: "Senior software engineer"}}}}
 	if got := roleLabel(matrix, "senior_swe"); got != "Senior software engineer" {
 		t.Fatalf("roleLabel = %q", got)
@@ -20,6 +21,7 @@ func TestRoleLabelUsesTheEnglishLadderLabelOrTheRoleID(t *testing.T) {
 
 // TestTrackLabelExpandsTheCodesAndKeepsOthers covers both codes and an unknown track.
 func TestTrackLabelExpandsTheCodesAndKeepsOthers(t *testing.T) {
+	t.Parallel()
 	labels := map[string]string{"trackIc": "Individual contributor", "trackMgmt": "Management"}
 	if trackLabel("ic", labels) != "Individual contributor" || trackLabel("mgmt", labels) != "Management" {
 		t.Fatalf("track codes must expand to their copy")
@@ -32,6 +34,7 @@ func TestTrackLabelExpandsTheCodesAndKeepsOthers(t *testing.T) {
 // TestMoneyCellWithoutARateShowsNoFigure checks the missing-rate path: no display or local
 // figure, only the USD raw value.
 func TestMoneyCellWithoutARateShowsNoFigure(t *testing.T) {
+	t.Parallel()
 	cell := moneyCell(100, "XYZ", "USD", calculator.FxTable{RatesUSDPerUnit: map[string]float64{}})
 	if !cell.Missing || cell.Display != "" || cell.Local != "" || cell.Raw != "100" {
 		t.Fatalf("a missing rate must show no figure: %+v", cell)
@@ -40,6 +43,7 @@ func TestMoneyCellWithoutARateShowsNoFigure(t *testing.T) {
 
 // TestSplitRoleEntriesSortsEachGroupByEssentialSavings checks the order within each group.
 func TestSplitRoleEntriesSortsEachGroupByEssentialSavings(t *testing.T) {
+	t.Parallel()
 	entries := []calculator.CityRoleEntry{
 		{Role: "a", Clears: true, EssentialSavingsUSD: 100},
 		{Role: "b", Clears: false, EssentialSavingsUSD: -5},
@@ -57,6 +61,7 @@ func TestSplitRoleEntriesSortsEachGroupByEssentialSavings(t *testing.T) {
 
 // TestRoleRowViewFlagsProxyAndModerateConfidence checks the confidence flag and the minimum marker.
 func TestRoleRowViewFlagsProxyAndModerateConfidence(t *testing.T) {
+	t.Parallel()
 	table := MinRoleTable{MinRank: 2, T: map[string]string{}}
 	proxy := roleRowView(calculator.CityRoleEntry{Confidence: "proxy", Rank: 2, Clears: true}, calculator.RoleMatrix{}, calculator.FxTable{}, table, "en", false)
 	if proxy.ConfidenceFlag != "[proxy]" || !proxy.Min {
@@ -75,6 +80,7 @@ func TestRoleRowViewFlagsProxyAndModerateConfidence(t *testing.T) {
 // TestBuildMinRoleTableWithoutAReadyBaselineShowsNoRows checks that an unready baseline
 // leaves the results hidden.
 func TestBuildMinRoleTableWithoutAReadyBaselineShowsNoRows(t *testing.T) {
+	t.Parallel()
 	state := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{BaselineSource: calculator.BaselineReferenceRole, DisplayCurrency: "USD"}}
 	table := BuildMinRoleTable(state, calculator.RoleMatrix{}, calculator.FxTable{}, nil, false, 0, "en")
 	if table.Ready || len(table.Rows) != 0 || table.NoQualifiers {

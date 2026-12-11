@@ -26,6 +26,7 @@ func sharedLibraryRoot(t *testing.T) string {
 }
 
 func TestEmbeddedMatchesSource(t *testing.T) {
+	t.Parallel()
 	root := sharedLibraryRoot(t)
 	cases := map[string]func() ([]byte, error){
 		"ai-benchmark.json":   shareddata.Benchmark,

@@ -11,6 +11,7 @@ import (
 // serves the real corpus. It reads real files, so it lives with the integration
 // suite, which the forbidigo unit-scope ban exempts.
 func TestDocumentsNameDefaultCorpusAndFixtureSwitch(t *testing.T) {
+	t.Parallel()
 	for _, doc := range []string{"../../README.md", "../../.env.example"} {
 		raw, err := os.ReadFile(doc)
 		if err != nil {

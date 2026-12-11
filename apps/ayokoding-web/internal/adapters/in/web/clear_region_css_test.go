@@ -37,6 +37,7 @@ func draws(declarations string) bool {
 // and at tablet width the City field wrapped onto a second row, so the page grew 57 px (P8T-18, the calculator
 // filters at 768 px).
 func TestRegionClearControlIsAnUnderlinedTextButton(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	sheet := request(t, handler, http.MethodGet, "/assets/css/site.css")
 	if sheet.Code != http.StatusOK {

@@ -10,6 +10,7 @@ import (
 // every benchmark. Every model is either in one rated tier or unranked, each tier is ordered by its raw score, and
 // each anchor is the configured one with its own raw score.
 func TestScoreBasisOnTheSharedRosterRanksEveryBenchmarkByRawScore(t *testing.T) {
+	t.Parallel()
 	dataset := benchmarkDataset(t)
 	for _, spec := range dataset.Config.Specs {
 		groups := benchmark.ComputeBenchmarkGroups(dataset.Models, spec.ID, dataset)

@@ -11,6 +11,7 @@ import (
 // the defect instead of serving a baseline.
 
 func TestResolveBaselineUSDReportsACityWithoutAnFxRate(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	dataset.Fx = calculator.FxTable{}
 	input := calculator.BaselineInput{GrossMonthlyUSD: 6000, CityID: "jakarta"}
@@ -20,6 +21,7 @@ func TestResolveBaselineUSDReportsACityWithoutAnFxRate(t *testing.T) {
 }
 
 func TestResolveFragmentBaselineDisengagesWithoutAnFxRateForTheSalary(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	dataset.Fx = calculator.FxTable{}
 	salary := calculator.CalculatorState{MinRole: calculator.MinRoleInputs{
@@ -38,6 +40,7 @@ func TestResolveFragmentBaselineDisengagesWithoutAnFxRateForTheSalary(t *testing
 }
 
 func TestInfiniteNegativeTargetDisengages(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	target := calculator.DefaultState()
 	target.MinRole.BaselineSource = calculator.BaselineSavingsTarget

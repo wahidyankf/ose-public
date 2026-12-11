@@ -8,6 +8,7 @@ import (
 // at the inherited 16 px size, semibold, leading-none, and tracking-tight (letter-spacing -0.025em). Without the tight
 // tracking the title is wider and wraps earlier than the old one (P8T-23, DWT-012). Behaviour: AYB-114.
 func TestCatalogCourseTitleSetsInTheOldTypography(t *testing.T) {
+	t.Parallel()
 	declarations := declarationsFor(siteStylesheet(t), ".course-card-title")
 	if declarations == "" {
 		t.Fatal("the catalog course card title has no rule of its own")

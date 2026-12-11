@@ -12,6 +12,7 @@ import (
 // learning navigation block below them. The old category page wraps its arc groups in one navigation and has no Courses
 // block; the empty state keeps the learning navigation (AYB-053). P6-Fix-Rest, path category.
 func TestPopulatedPathCategoryHasNoSeparateLearningNavigation(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths/careers")
 	if strings.Contains(body, "data-learning-nav") {
 		t.Fatal("a populated path category must not render a learning navigation block below its paths")
@@ -25,6 +26,7 @@ func TestPopulatedPathCategoryHasNoSeparateLearningNavigation(t *testing.T) {
 // text-lg line (28 px), and the text-sm lines (20 px) for the description, goal, meta, and progress. The new card had a
 // 24 px line for text-sm and 27 px for the title, which made each card 10 px taller than the old one.
 func TestPathCardTextKeepsTheOldLineHeights(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -50,6 +52,7 @@ func TestPathCardTextKeepsTheOldLineHeights(t *testing.T) {
 // TestPathCardMeterSitsInsideTheProgressLine proves the progress meter is part of the progress line, as the old row
 // (flex, min-h-5) holds its meter beside the status. A meter in its own block added 10 px under each card's progress.
 func TestPathCardMeterSitsInsideTheProgressLine(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths/careers")
 	start := strings.Index(body, `<p class="path-card-progress">`)
 	if start < 0 {
@@ -64,6 +67,7 @@ func TestPathCardMeterSitsInsideTheProgressLine(t *testing.T) {
 // TestPathCategoryGroupHeadingAndStraplineKeepTheOldSpacing proves the category's arc headings are text-2xl with a 2 rem
 // line and the old mt-8 above and mt-4 below, and the strapline is mt-2 under the h1. P6-Fix-Rest, path category.
 func TestPathCategoryGroupHeadingAndStraplineKeepTheOldSpacing(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -83,6 +87,7 @@ func TestPathCategoryGroupHeadingAndStraplineKeepTheOldSpacing(t *testing.T) {
 // gap-y-1) and the old meter width (w-12, and sm:w-16 from 40 rem), so a narrow card wraps the status, count, and meter
 // onto the same three lines the old row uses (56 px at 768). The inline text wrapped to two lines (40 px).
 func TestPathCardProgressWrapsLikeTheOldRow(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -107,6 +112,7 @@ func TestPathCardProgressWrapsLikeTheOldRow(t *testing.T) {
 // content description, as the old category page shows (its seo description), not the hub's shorter strapline. The
 // description is three lines at 375 (72 px), where the strapline was two (48 px). P6-Fix-Rest, path category.
 func TestPathCategoryShowsItsOwnDescriptionUnderTheHeading(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/paths/careers")
 	if !strings.Contains(body, `<p class="paths-strapline">Career-oriented learning paths`) {
 		t.Fatal("the careers category page must show its own content description under its heading")
@@ -120,6 +126,7 @@ func TestPathCategoryShowsItsOwnDescriptionUnderTheHeading(t *testing.T) {
 // gap (gap-1), so the status is the same width as the old one (91 px at 375). Without it the meter stays on the first line
 // at 375 and the card is 12 px shorter. The icon is decorative and drawn with CSS, so the markup is unchanged.
 func TestPathCardStatusKeepsTheOldIconWidth(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -142,6 +149,7 @@ func TestPathCardStatusKeepsTheOldIconWidth(t *testing.T) {
 // It also proves the footer is not covered by the tree (D50): the rail has no fixed height that the tree would overflow,
 // so the tree is in flow and the footer sits below it. The positions are measured in the browser (bilingual-shell.feature).
 func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 
@@ -158,6 +166,7 @@ func TestDesktopSidebarTreeIsNotClipped(t *testing.T) {
 // TestCatalogCourseTitlesAreThirdLevelHeadings proves each course in the catalog is a third-level heading under its category
 // heading, as the old catalog's card title is (182 course headings, 201 headings in all, on the old page). P6-Fix-Rest, catalog.
 func TestCatalogCourseTitlesAreThirdLevelHeadings(t *testing.T) {
+	t.Parallel()
 	body := getPage(t, pathsDeps(), "/en/learn/courses")
 	if !strings.Contains(body, `<h3 class="course-card-title"><a href="/en/learn/courses/go-basics">`) {
 		t.Fatal("each catalog course title must be an h3 heading that holds the course link, as the old card title is")

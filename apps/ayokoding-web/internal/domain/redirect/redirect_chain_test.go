@@ -52,6 +52,7 @@ func hopPath(index int) string {
 }
 
 func TestRedirectChainReportsLoopWithoutRequestingAfterIt(t *testing.T) {
+	t.Parallel()
 	chain := &scriptedChain{answers: map[string]chainAnswer{
 		"/a": {status: http.StatusPermanentRedirect, location: "/b"},
 		"/b": {status: http.StatusPermanentRedirect, location: "/a"},
@@ -66,6 +67,7 @@ func TestRedirectChainReportsLoopWithoutRequestingAfterIt(t *testing.T) {
 }
 
 func TestRedirectChainFailsSixthHopBeforeRequestingIt(t *testing.T) {
+	t.Parallel()
 	chain := hopChain(6)
 	_, err := redirect.FollowRedirectChain(chain.fetch, "/h0")
 	if !errors.Is(err, redirect.ErrRedirectTooLong) {
@@ -80,6 +82,7 @@ func TestRedirectChainFailsSixthHopBeforeRequestingIt(t *testing.T) {
 }
 
 func TestRedirectChainAcceptsFiveHopsEndingInPage(t *testing.T) {
+	t.Parallel()
 	chain := hopChain(5)
 	result, err := redirect.FollowRedirectChain(chain.fetch, "/h0")
 	if err != nil {
@@ -91,6 +94,7 @@ func TestRedirectChainAcceptsFiveHopsEndingInPage(t *testing.T) {
 }
 
 func TestRedirectChainAnswersPageWithoutHops(t *testing.T) {
+	t.Parallel()
 	chain := &scriptedChain{answers: map[string]chainAnswer{"/page": {status: http.StatusOK}}}
 	result, err := redirect.FollowRedirectChain(chain.fetch, "/page")
 	if err != nil || result.Hops != 0 || result.Final != "/page" {
@@ -99,6 +103,7 @@ func TestRedirectChainAnswersPageWithoutHops(t *testing.T) {
 }
 
 func TestRedirectChainRejectsTemporaryRedirectWithoutRetry(t *testing.T) {
+	t.Parallel()
 	chain := &scriptedChain{answers: map[string]chainAnswer{
 		"/t": {status: http.StatusTemporaryRedirect, location: "/x"},
 	}}
@@ -111,6 +116,7 @@ func TestRedirectChainRejectsTemporaryRedirectWithoutRetry(t *testing.T) {
 }
 
 func TestRedirectChainStopsOnFetchErrorWithoutRetry(t *testing.T) {
+	t.Parallel()
 	chain := &scriptedChain{
 		answers: map[string]chainAnswer{"/s": {status: http.StatusPermanentRedirect, location: "/down"}},
 		failAt:  "/down",

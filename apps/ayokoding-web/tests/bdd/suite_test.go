@@ -42,6 +42,7 @@ import (
 // TestContract runs the web-contract corpus through the driver the
 // AYOKODING_BDD_ADAPTER environment names.
 func TestContract(t *testing.T) {
+	t.Parallel()
 	adapter, binary := glue.RequestedAdapter()
 	if adapter == "" {
 		adapter = "unit"

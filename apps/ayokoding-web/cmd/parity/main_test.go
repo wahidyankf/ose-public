@@ -40,6 +40,7 @@ func repoHost(stderr *bytes.Buffer, read *[]string) paritycli.Host {
 	}
 }
 
+//nolint:paralleltest // runMain swaps the package-level process seams, so it runs alone
 func TestMainExitsNonZeroForAnUnknownSubcommandAndNamesIt(t *testing.T) {
 	var stderr bytes.Buffer
 	var read []string
@@ -52,6 +53,7 @@ func TestMainExitsNonZeroForAnUnknownSubcommandAndNamesIt(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // runMain swaps the package-level process seams, so it runs alone
 func TestMainReachesEachSubcommandThroughTheHost(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -89,6 +91,7 @@ func TestMainReachesEachSubcommandThroughTheHost(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // runMain swaps the package-level process seams, so it runs alone
 func TestMainExitsTwoForAPixelDiffWithOneImage(t *testing.T) {
 	var stderr bytes.Buffer
 	var read []string

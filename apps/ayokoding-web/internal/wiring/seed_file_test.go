@@ -98,6 +98,7 @@ func fileBacked(contentDir, manifestsDir, showDrafts string) seedSources {
 }
 
 func TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots(t *testing.T) {
+	t.Parallel()
 	deps := wiring.SeedFixtureDeps("parity", seedSources{}.sources())
 	page, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world")
 	if !ok || page.Title != "Hello World" {
@@ -109,6 +110,7 @@ func TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots(t *testing.T) {
 }
 
 func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
+	t.Parallel()
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
 	page, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world")
 	if !ok || page.Title != "Hello World" {
@@ -140,6 +142,7 @@ func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
 }
 
 func TestSeedFileDepsHonorsShowDrafts(t *testing.T) {
+	t.Parallel()
 	deps := seedParity(t, fileBacked("/content", "", "true").sources())
 	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); !ok {
 		t.Fatal("draft must resolve with AYOKODING_WEB_SHOW_DRAFTS=true")
@@ -150,6 +153,7 @@ func TestSeedFileDepsHonorsShowDrafts(t *testing.T) {
 // for the canned corpus: AYOKODING_WEB_SHOW_DRAFTS applies even when no source
 // root is configured (contract AYB-007).
 func TestSeedFixtureDepsHonorsShowDraftsWithoutSourceRoot(t *testing.T) {
+	t.Parallel()
 	sources := seedSources{env: map[string]string{"AYOKODING_WEB_SHOW_DRAFTS": "true"}}
 	deps := wiring.SeedFixtureDeps("parity", sources.sources())
 	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/draft-note"); !ok {
@@ -160,6 +164,7 @@ func TestSeedFixtureDepsHonorsShowDraftsWithoutSourceRoot(t *testing.T) {
 // TestSeedFileDepsRefusesAnUnreadableNamedRoot pins the fail-fast rule: an
 // unreadable content root stops startup and never falls back to the fixture.
 func TestSeedFileDepsRefusesAnUnreadableNamedRoot(t *testing.T) {
+	t.Parallel()
 	cfg, err := web.ResolveConfig([]string{"--fixture", "parity"}, noLauncher)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -170,6 +175,7 @@ func TestSeedFileDepsRefusesAnUnreadableNamedRoot(t *testing.T) {
 }
 
 func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
+	t.Parallel()
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
 	outline, ok := deps.Paths.Course("outline-course")
 	if !ok {
@@ -216,6 +222,7 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 // TestSeedFileDepsRefusesAnUnreadableManifestsRoot pins the fail-fast rule for
 // the manifests root: an unreadable root stops startup and names its setting.
 func TestSeedFileDepsRefusesAnUnreadableManifestsRoot(t *testing.T) {
+	t.Parallel()
 	cfg, err := web.ResolveConfig([]string{"--fixture", "parity"}, noLauncher)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -230,6 +237,7 @@ func TestSeedFileDepsRefusesAnUnreadableManifestsRoot(t *testing.T) {
 // TestSeedFileDepsRecordsMalformedCourseDiagnostics pins the course diagnostics
 // that a readable corpus still records for malformed manifests.
 func TestSeedFileDepsRecordsMalformedCourseDiagnostics(t *testing.T) {
+	t.Parallel()
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
 	diagnostics := deps.Paths.Diagnostics()
 	for _, want := range []string{"bare-course/_index.md", "broken-course/_index.md"} {
@@ -244,6 +252,7 @@ func TestSeedFileDepsRecordsMalformedCourseDiagnostics(t *testing.T) {
 // the content root: a root that cannot be read stops startup and never falls
 // back to the canned fixture.
 func TestSeedFileDepsRefusesAnUnreadableContentRootFile(t *testing.T) {
+	t.Parallel()
 	cfg, err := web.ResolveConfig([]string{"--fixture", "parity"}, noLauncher)
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
@@ -256,6 +265,7 @@ func TestSeedFileDepsRefusesAnUnreadableContentRootFile(t *testing.T) {
 }
 
 func TestSeedUnavailableCatalogStaysEmpty(t *testing.T) {
+	t.Parallel()
 	deps := wiring.SeedFixtureDeps("unavailable-catalog", seedSources{}.sources())
 	if _, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world"); ok {
 		t.Fatal("unavailable catalog must not resolve lessons")

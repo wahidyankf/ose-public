@@ -8,6 +8,7 @@ import (
 // rhythm on both sides (AYB-120, UWT-04): the title and description above it are inset 1.5 rem left and right, and a
 // pill whose wash touches the card's right edge on a narrow phone reads as overflowing its card.
 func TestLandingPathPillKeepsTheCardSideRhythm(t *testing.T) {
+	t.Parallel()
 	declarations := declarationsFor(siteStylesheet(t), ".landing-path-grid .card-badge")
 	if declarations == "" {
 		t.Fatal("the landing path pill has no rule of its own")

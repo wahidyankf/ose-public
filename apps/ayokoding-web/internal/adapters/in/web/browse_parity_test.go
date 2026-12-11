@@ -12,6 +12,7 @@ import (
 // browse grid's shared card title does, so the browse outline is h1, one h3 per section, then the footer's headings
 // (P6P-02). Both locales keep the same shape.
 func TestBrowseSectionTitlesAreLevelThreeHeadings(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, entryDeps(bilingualSections(), nil)).Handler()
 	for _, locale := range []string{"en", "id"} {
 		body := request(t, handler, http.MethodGet, "/"+locale+"/browse").Body.String()

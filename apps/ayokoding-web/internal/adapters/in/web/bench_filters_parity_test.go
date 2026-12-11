@@ -13,6 +13,7 @@ import (
 // result count inside the panel. The measured filter section was 202 px against the old 316 px at 375, with the
 // heading visible (28 px), the controls two to a row, 40 px selects, a 21 px reset link, and the count outside.
 func TestBenchFilterPanelStacksLikeTheOldFilterPanel(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	css := request(t, handler, http.MethodGet, "/assets/css/site.css").Body.String()
 	page := request(t, handler, http.MethodGet, "/en/tools/ai-benchmark").Body.String()

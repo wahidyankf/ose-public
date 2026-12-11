@@ -17,6 +17,7 @@ import (
 // configuration over httptest on the real repository. The real lesson answers
 // 200 and the fixture-only lesson answers 404, so the default serves the corpus.
 func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
+	t.Parallel()
 	working, err := os.Getwd()
 	if err != nil {
 		t.Fatalf("Getwd: %v", err)
@@ -52,6 +53,7 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 // fenced-code contract over HTTP: a real Go fence on a published lesson carries
 // its language label, the pre language, and a copy control.
 func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
+	t.Parallel()
 	working, err := os.Getwd()
 	if err != nil {
 		t.Fatalf("Getwd: %v", err)
@@ -72,7 +74,7 @@ func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GET lesson: %v", err)
 	}
-	defer func() { _ = response.Body.Close() }()
+	t.Cleanup(func() { _ = response.Body.Close() })
 	raw, err := io.ReadAll(response.Body)
 	if err != nil {
 		t.Fatalf("read lesson: %v", err)

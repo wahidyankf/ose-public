@@ -57,6 +57,7 @@ func declarationsFor(css, selector string) string {
 // list and a comma list wrapped over several lines, and a colon with no space after it. A reformat of the stylesheet must
 // never hide a declaration from these readers (P8T-23, DWT-010).
 func TestDeclarationReadersIgnoreLineWraps(t *testing.T) {
+	t.Parallel()
 	css := ".landing-path-grid .card:hover,\n.entry-cards .card:hover {\n  background: var(--ayk-accent);\n  box-shadow:\n" +
 		"    0 4px 8px -2px oklch(20% 0.02 75 / 0.08),\n    0 2px 4px -2px oklch(20% 0.02 75 / 0.06);\n}\n" +
 		".entry-cards .card {\n  align-content:start;\n}\n"
@@ -78,6 +79,7 @@ func TestDeclarationReadersIgnoreLineWraps(t *testing.T) {
 // TestPrimaryNavLinkHoverChangesColourWithoutUnderline proves the header's primary links change colour on hover and gain
 // no underline, as the old header link does (P8T-23, DWT-010). Only the current page keeps its underline. Behaviour: AYB-111.
 func TestPrimaryNavLinkHoverChangesColourWithoutUnderline(t *testing.T) {
+	t.Parallel()
 	css := siteStylesheet(t)
 	hover := declarationsFor(css, `[data-shell="header"] nav[aria-label="Primary"] a:hover`)
 	if hover == "" {

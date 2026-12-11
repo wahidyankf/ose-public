@@ -11,6 +11,7 @@ import (
 // TestLoadFSReadsFrontmatterDate locks the publication date the feed and sitemap read: each date form the corpus uses
 // parses to its instant, and a date that does not parse leaves the zero time.
 func TestLoadFSReadsFrontmatterDate(t *testing.T) {
+	t.Parallel()
 	want := time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC)
 	for _, tc := range []struct {
 		name string
@@ -25,6 +26,7 @@ func TestLoadFSReadsFrontmatterDate(t *testing.T) {
 		{"unparseable date", "sometime in March", time.Time{}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			fsys := fstest.MapFS{
 				"en/learn/courses/go-basics/learning/hello-world.md": contentFile("---\ntitle: Hello\ndate: " + tc.date + "\n---\n\nBody.\n"),
 			}
@@ -46,6 +48,7 @@ func TestLoadFSReadsFrontmatterDate(t *testing.T) {
 // TestLoadFSLeavesDateZeroWhenAbsent locks that a source without a date keeps the zero time, so no pubDate or lastmod
 // is invented for it.
 func TestLoadFSLeavesDateZeroWhenAbsent(t *testing.T) {
+	t.Parallel()
 	fsys := fstest.MapFS{
 		"en/learn/courses/go-basics/learning/hello-world.md": contentFile("---\ntitle: Hello\n---\n\nBody.\n"),
 	}

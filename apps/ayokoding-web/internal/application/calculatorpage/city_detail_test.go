@@ -12,6 +12,7 @@ import (
 // TestCityDetailReplacesTheTableWhenACityIsSelected checks that a selected city shows its
 // detail on the cost tab, and that no city keeps the table.
 func TestCityDetailReplacesTheTableWhenACityIsSelected(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	city := dataset.Cities[0].ID
 	selected := calculatorpage.DecodeFragment(url.Values{"tab": {"cost"}, "city": {city}}, dataset, matrix, "en")
@@ -27,6 +28,7 @@ func TestCityDetailReplacesTheTableWhenACityIsSelected(t *testing.T) {
 // TestCityDetailListsTheExpenseLinesAndTotals checks the seven expense lines and the
 // subtotal and total lines the detail shows.
 func TestCityDetailListsTheExpenseLinesAndTotals(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	fragment := calculatorpage.DecodeFragment(url.Values{"tab": {"cost"}, "city": {dataset.Cities[0].ID}}, dataset, matrix, "en")
 	detail := fragment.CityDetail
@@ -52,6 +54,7 @@ func TestCityDetailListsTheExpenseLinesAndTotals(t *testing.T) {
 // TestCityDetailBackLinkKeepsTheScopeNotTheCity checks that the back link keeps the region and
 // country the user chose and drops the city.
 func TestCityDetailBackLinkKeepsTheScopeNotTheCity(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	city := dataset.Cities[0]
 	fragment := calculatorpage.DecodeFragment(url.Values{
@@ -69,6 +72,7 @@ func TestCityDetailBackLinkKeepsTheScopeNotTheCity(t *testing.T) {
 // TestCityDetailShowsTheForeignerSchoolFlag checks the flag for public schooling in a country
 // that does not open public schools to foreign residents, and not for private schooling.
 func TestCityDetailShowsTheForeignerSchoolFlag(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	limited := ""
 	for _, city := range dataset.Cities {
@@ -97,6 +101,7 @@ func TestCityDetailShowsTheForeignerSchoolFlag(t *testing.T) {
 
 // TestCityDetailLocalisesItsHeadings checks the Indonesian section heading.
 func TestCityDetailLocalisesItsHeadings(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	query := url.Values{"tab": {"cost"}, "city": {dataset.Cities[0].ID}}
 	en := calculatorpage.DecodeFragment(query, dataset, matrix, "en").CityDetail

@@ -6,6 +6,7 @@ import (
 )
 
 func TestBreadcrumbTrailLeavesOutTheCurrentPage(t *testing.T) {
+	t.Parallel()
 	got := breadcrumbTrail("en", "learn/courses/go-basics/learning/setup")
 	want := []crumb{
 		{Label: "Home", Href: "/en"},
@@ -21,6 +22,7 @@ func TestBreadcrumbTrailLeavesOutTheCurrentPage(t *testing.T) {
 }
 
 func TestBreadcrumbTrailOfAPlainPageIsHomeAndBrowse(t *testing.T) {
+	t.Parallel()
 	got := breadcrumbTrail("en", "about-ayokoding")
 	want := []crumb{
 		{Label: "Home", Href: "/en"},
@@ -32,6 +34,7 @@ func TestBreadcrumbTrailOfAPlainPageIsHomeAndBrowse(t *testing.T) {
 }
 
 func TestBreadcrumbTrailIsLocalised(t *testing.T) {
+	t.Parallel()
 	got := breadcrumbTrail("id", "belajar/manusia")
 	want := []crumb{
 		{Label: "Beranda", Href: "/id"},
@@ -46,6 +49,7 @@ func TestBreadcrumbTrailIsLocalised(t *testing.T) {
 // TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage locks the path-context trail of a lesson opened with ?path=: the old
 // breadcrumb collapses to Home, Learn, the path title, and the current page (showCurrent, resolveEffectiveSegments).
 func TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage(t *testing.T) {
+	t.Parallel()
 	got := breadcrumbPathTrail("en", "backend-id", "Backend", "Hello World")
 	want := []crumb{
 		{Label: "Home", Href: "/en"},
@@ -59,6 +63,7 @@ func TestBreadcrumbPathTrailShowsThePathAndTheCurrentPage(t *testing.T) {
 }
 
 func TestBreadcrumbPathTrailIsLocalised(t *testing.T) {
+	t.Parallel()
 	got := breadcrumbPathTrail("id", "backend-id", "Backend", "Halo Dunia")
 	if got[0].Label != "Beranda" || got[1].Label != "Belajar" {
 		t.Fatalf("path trail labels = %q, %q, want Beranda, Belajar", got[0].Label, got[1].Label)
@@ -66,6 +71,7 @@ func TestBreadcrumbPathTrailIsLocalised(t *testing.T) {
 }
 
 func TestBreadcrumbTrailSkipsEmptyFolders(t *testing.T) {
+	t.Parallel()
 	got := breadcrumbTrail("en", "learn//setup/page")
 	want := []crumb{
 		{Label: "Home", Href: "/en"},
@@ -81,6 +87,7 @@ func TestBreadcrumbTrailSkipsEmptyFolders(t *testing.T) {
 // TestBrowseTrailIsHomeAndTheCurrentBrowsePage locks the browse page's trail: Home as a link, then Browse as the
 // current page, which is not a link (the old BrowseIndex breadcrumb with showCurrent).
 func TestBrowseTrailIsHomeAndTheCurrentBrowsePage(t *testing.T) {
+	t.Parallel()
 	got := browseTrail("en")
 	want := []crumb{
 		{Label: "Home", Href: "/en"},
@@ -93,6 +100,7 @@ func TestBrowseTrailIsHomeAndTheCurrentBrowsePage(t *testing.T) {
 
 // TestBrowseTrailIsLocalised keeps the Indonesian labels of the browse trail.
 func TestBrowseTrailIsLocalised(t *testing.T) {
+	t.Parallel()
 	got := browseTrail("id")
 	want := []crumb{
 		{Label: "Beranda", Href: "/id"},

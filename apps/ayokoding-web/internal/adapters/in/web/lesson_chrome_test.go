@@ -21,6 +21,7 @@ func lessonBody(t *testing.T, target string) string {
 }
 
 func TestLessonShowsTheContextBarWithItsCourseAndPlace(t *testing.T) {
+	t.Parallel()
 	body := lessonBody(t, "/en/learn/courses/go-basics/learning/hello-world")
 	for _, want := range []string{
 		`data-progress-slot="context-bar"`,
@@ -37,6 +38,7 @@ func TestLessonShowsTheContextBarWithItsCourseAndPlace(t *testing.T) {
 }
 
 func TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson(t *testing.T) {
+	t.Parallel()
 	body := lessonBody(t, "/en/learn/courses/go-basics/learning/setup")
 	for _, want := range []string{
 		`data-lesson-nav`,
@@ -53,6 +55,7 @@ func TestLessonNavRowFallsBackToTheCourseAndOffersTheNextLesson(t *testing.T) {
 }
 
 func TestLessonChromeFallsBackToEnglishForAnUnknownLocale(t *testing.T) {
+	t.Parallel()
 	server := NewServer(Config{Port: 3102}, SeedFixtureDeps("parity", CannedSources))
 	chrome := server.lessonChromeFor("fr", content.Page{Course: "go-basics", Path: "learn/courses/go-basics/setup"}, "", false, pageLink{})
 	if chrome.ContextLabel != "Lesson location" || chrome.BackLabel != "Back to the course" {

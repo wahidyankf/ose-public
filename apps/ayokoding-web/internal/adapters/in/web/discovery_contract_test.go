@@ -27,6 +27,7 @@ func configuredHandler() http.Handler {
 // browse and tools indexes with both tool pages, the catalog, a course landing, a path landing, and a lesson, each under
 // the configured origin.
 func TestSitemapListsEveryRouteClassUnderConfiguredOrigin(t *testing.T) {
+	t.Parallel()
 	recorder := request(t, configuredHandler(), http.MethodGet, "/sitemap.xml")
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("sitemap status = %d, want 200", recorder.Code)
@@ -50,6 +51,7 @@ func TestSitemapListsEveryRouteClassUnderConfiguredOrigin(t *testing.T) {
 // TestSitemapEntriesCarryDateAndSitemapPriority locks the sitemap.ts fields: a dated page carries its lastmod, every
 // entry is weekly, and a page is 0.6.
 func TestSitemapEntriesCarryDateAndSitemapPriority(t *testing.T) {
+	t.Parallel()
 	body := request(t, configuredHandler(), http.MethodGet, "/sitemap.xml").Body.String()
 	want := "<loc>" + discoveryOrigin + "/en/learn/courses/go-basics/learning/hello-world</loc>" +
 		"<lastmod>2025-03-16T00:20:00Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>"
@@ -61,6 +63,7 @@ func TestSitemapEntriesCarryDateAndSitemapPriority(t *testing.T) {
 // TestSitemapFailsLoudlyOverProtocolLimit locks the size rule with a synthetic oversized catalog: a sitemap that would
 // list more than 50,000 URLs answers the generic server error instead of an invalid file.
 func TestSitemapFailsLoudlyOverProtocolLimit(t *testing.T) {
+	t.Parallel()
 	deps := fixtureDeps()
 	pages := make([]content.Page, 0, 50001)
 	for index := range 50001 {
@@ -84,6 +87,7 @@ func TestSitemapFailsLoudlyOverProtocolLimit(t *testing.T) {
 // TestFeedLinksUseConfiguredOriginAndCarryDates locks the feed: a channel link and an atom self link under the origin,
 // each entry's link under the origin, CDATA titles, and the lesson's pubDate from its frontmatter date.
 func TestFeedLinksUseConfiguredOriginAndCarryDates(t *testing.T) {
+	t.Parallel()
 	body := request(t, configuredHandler(), http.MethodGet, "/feed.xml").Body.String()
 	for _, marker := range []string{
 		`<atom:link href="` + discoveryOrigin + `/feed.xml" rel="self"`,
@@ -105,6 +109,7 @@ func TestFeedLinksUseConfiguredOriginAndCarryDates(t *testing.T) {
 // TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin locks the robots sitemap line: it is the absolute sitemap URL of
 // the configured origin, on a line of its own.
 func TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin(t *testing.T) {
+	t.Parallel()
 	body := request(t, configuredHandler(), http.MethodGet, "/robots.txt").Body.String()
 	found := false
 	for line := range strings.SplitSeq(body, "\n") {
@@ -120,6 +125,7 @@ func TestRobotsNamesAbsoluteSitemapUnderConfiguredOrigin(t *testing.T) {
 // TestCanonicalAndAlternateLinksUseConfiguredOrigin locks the head links: the canonical URL of a lesson and the
 // alternate link to the other locale are built from the configured origin.
 func TestCanonicalAndAlternateLinksUseConfiguredOrigin(t *testing.T) {
+	t.Parallel()
 	body := request(t, configuredHandler(), http.MethodGet, "/en/learn/courses/go-basics/learning/hello-world").Body.String()
 	for _, marker := range []string{
 		`<link rel="canonical" href="` + discoveryOrigin + `/en/learn/courses/go-basics/learning/hello-world" />`,
@@ -133,6 +139,7 @@ func TestCanonicalAndAlternateLinksUseConfiguredOrigin(t *testing.T) {
 
 // TestDefaultOriginWhenNoneConfigured locks the default: a server built without an origin uses the public one.
 func TestDefaultOriginWhenNoneConfigured(t *testing.T) {
+	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
 	body := request(t, handler, http.MethodGet, "/robots.txt").Body.String()
 	if !strings.Contains(body, "Sitemap: https://www.ayokoding.com/sitemap.xml") {
@@ -143,6 +150,7 @@ func TestDefaultOriginWhenNoneConfigured(t *testing.T) {
 // TestSitemapAndFeedReadTheContentTree locks that a page held only by the content tree is listed: the sitemap and the
 // feed read the tree, not the catalog alone.
 func TestSitemapAndFeedReadTheContentTree(t *testing.T) {
+	t.Parallel()
 	deps := fixtureDeps()
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Path: "about", Title: "About", Description: "Off catalog", BodyHTML: "<p>About.</p>"},
@@ -159,6 +167,7 @@ func TestSitemapAndFeedReadTheContentTree(t *testing.T) {
 // TestSitemapFailsLoudlyOverByteLimit locks the 50 MB rule with one page whose route alone exceeds the limit: the sitemap
 // answers the generic server error instead of an oversized file.
 func TestSitemapFailsLoudlyOverByteLimit(t *testing.T) {
+	t.Parallel()
 	deps := fixtureDeps()
 	deps.Content = content.NewFakeStore([]content.Page{
 		{Locale: "en", Course: "bulk", Slug: strings.Repeat("s", 50<<20), Title: "Huge", Description: "Synthetic", Section: "bulk", SectionTitle: "Bulk", BodyHTML: "<p>Synthetic.</p>"},
@@ -173,6 +182,7 @@ func TestSitemapFailsLoudlyOverByteLimit(t *testing.T) {
 // TestSitemapWithoutCourseCatalogStillListsContentTree locks that a server with no course-path store still serves the
 // sitemap and lists the content tree and the static routes.
 func TestSitemapWithoutCourseCatalogStillListsContentTree(t *testing.T) {
+	t.Parallel()
 	deps := fixtureDeps()
 	deps.Paths = nil
 	handler := web.NewServer(web.Config{Port: 3102, SiteURL: discoveryOrigin}, deps).Handler()

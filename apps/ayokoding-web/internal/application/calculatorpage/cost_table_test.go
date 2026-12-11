@@ -12,6 +12,7 @@ import (
 // TestCostTableRendersOnlyOnTheCostTab checks that the fragment carries one row per
 // city on the cost tab and no table on the savings or min-role tabs.
 func TestCostTableRendersOnlyOnTheCostTab(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 
 	cost := calculatorpage.DecodeFragment(url.Values{"tab": {"cost"}}, dataset, matrix, "en")
@@ -33,6 +34,7 @@ func TestCostTableRendersOnlyOnTheCostTab(t *testing.T) {
 // TestCostTableFollowsTheRegionScope checks that the table lists only the cities the
 // region filter keeps, the same cities the scoped dataset offers the other tabs.
 func TestCostTableFollowsTheRegionScope(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 	region := dataset.Cities[0].Region
 
@@ -52,6 +54,7 @@ func TestCostTableFollowsTheRegionScope(t *testing.T) {
 // TestCostTableFlagsForeignerPublicSchools checks that the school flag marks only public
 // schooling in a country that does not open public schools to foreign residents.
 func TestCostTableFlagsForeignerPublicSchools(t *testing.T) {
+	t.Parallel()
 	dataset, matrix := loadData(t)
 
 	public := calculatorpage.DecodeFragment(url.Values{"tab": {"cost"}, "schooltype": {"public"}, "schoolkids": {"1"}}, dataset, matrix, "en")
@@ -82,6 +85,7 @@ func TestCostTableFlagsForeignerPublicSchools(t *testing.T) {
 // TestCostTableLocalisesCaptionsAndHealthcareLabels checks the caption, legend, and
 // healthcare labels in both locales, and the rural caption.
 func TestCostTableLocalisesCaptionsAndHealthcareLabels(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	household := calculator.Household{Adults: 1}
 
@@ -115,6 +119,7 @@ func TestCostTableLocalisesCaptionsAndHealthcareLabels(t *testing.T) {
 // TestCostTableFormatsEveryFigure checks that each row carries every formatted figure
 // and its raw counterpart, which the mobile cards and data attributes read.
 func TestCostTableFormatsEveryFigure(t *testing.T) {
+	t.Parallel()
 	dataset, _ := loadData(t)
 	table := calculatorpage.BuildCostTable(dataset, dataset.Cities, calculator.Household{Adults: 1, SchoolKids: 1}, "public", "center", "en")
 	if len(table.Rows) == 0 {

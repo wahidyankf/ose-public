@@ -25,6 +25,7 @@ func internalDataset(t *testing.T) *benchmark.Dataset {
 }
 
 func TestBenchmarkNameFallsBackToTheIdWithoutASpec(t *testing.T) {
+	t.Parallel()
 	dataset := internalDataset(t)
 	spec := dataset.Config.Specs[0]
 	if got := benchmarkName(dataset, spec.ID); got != spec.Name {
@@ -36,6 +37,7 @@ func TestBenchmarkNameFallsBackToTheIdWithoutASpec(t *testing.T) {
 }
 
 func TestTargetSentenceWithoutAPriceOmitsThePrice(t *testing.T) {
+	t.Parallel()
 	dataset := internalDataset(t)
 	frontier := dataset.FrontierModelsInDisplayOrder()
 	if len(frontier) == 0 {
@@ -55,6 +57,7 @@ func TestTargetSentenceWithoutAPriceOmitsThePrice(t *testing.T) {
 }
 
 func TestTableBeforeOrdersByTierThenAgreeingThenConsideredThenId(t *testing.T) {
+	t.Parallel()
 	row := func(tier string, agreeing, considered int, id string) tableEntry {
 		return tableEntry{tier: tier, scored: benchmark.ScoredModel{Model: benchmark.Model{ID: id}, Agreeing: agreeing, Considered: considered}}
 	}
@@ -74,6 +77,7 @@ func TestTableBeforeOrdersByTierThenAgreeingThenConsideredThenId(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tableBefore(tc.a, tc.b); got != tc.want {
 				t.Fatalf("tableBefore = %v, want %v", got, tc.want)
 			}

@@ -14,6 +14,7 @@ import (
 // page: the header, four benchmarks in the methodology, and the operator and
 // price sources, in both locales.
 func TestBuildPageCarriesTheMethodologyAndSources(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	for _, locale := range []string{"en", "id"} {
 		page := benchmarkpage.BuildPage(dataset, url.Values{}, locale)
@@ -46,6 +47,7 @@ func TestBuildPageCarriesTheMethodologyAndSources(t *testing.T) {
 // TestBuildPageDecodesTheQueryAsTheFragmentDoes keeps the page and the fragment
 // on one codec: an invalid query yields the invalid fragment in both.
 func TestBuildPageDecodesTheQueryAsTheFragmentDoes(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	page := benchmarkpage.BuildPage(dataset, mustParseBenchmarkQuery(t, "harness[cursor]=1"), "en")
 	if !page.Fragment.Invalid {
@@ -61,6 +63,7 @@ func TestBuildPageDecodesTheQueryAsTheFragmentDoes(t *testing.T) {
 // unfiltered fragment has the four rated tiers, the insufficient disclosure,
 // and one table row per shown model.
 func TestFragmentSectionsCoverTheRatedTiersAndTheTable(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "en")
 	if len(fragment.Tiers) != 4 {
@@ -82,6 +85,7 @@ func TestFragmentSectionsCoverTheRatedTiersAndTheTable(t *testing.T) {
 
 // TestTierFilterKeepsOneSection checks that a tier filter leaves only that tier's section.
 func TestTierFilterKeepsOneSection(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Tier: "ultra"}, "en")
 	if len(fragment.Tiers) != 1 || fragment.Tiers[0].Tier != "ultra" {
@@ -93,6 +97,7 @@ func TestTierFilterKeepsOneSection(t *testing.T) {
 // locales and every substitute harness, and checks the finder renders one of
 // its outcomes with its copy, with a price comparison on each candidate.
 func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	outcomes := map[string]bool{}
 	for _, locale := range []string{"en", "id"} {
@@ -132,6 +137,7 @@ func TestFinderShowsEachSubstituteOutcome(t *testing.T) {
 // on the synthetic roster: the target is ultra, and the harness holds only
 // execution models, so the finder offers the best-rated options instead.
 func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
+	t.Parallel()
 	dataset := syntheticDataset(t, map[string]string{"ultra": "anchor-ultra", "planning": "anchor-planning", "execution": "anchor-execution"}, 2)
 	finder := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{Sub: "target", SubHarness: "h1"}, "en").Finder
 	if finder.Kind != benchmark.SubstituteNearest {
@@ -148,6 +154,7 @@ func TestFinderNearestWhenNoHarnessModelReachesTheTier(t *testing.T) {
 // TestFinderWithoutTargetShowsOnlyItsHeading checks the finder with no
 // target chosen, and with an unknown target id.
 func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	for _, state := range []benchmark.UrlState{{}, {Sub: "no-such-model"}} {
 		finder := benchmarkpage.BuildFragment(dataset, state, "id").Finder
@@ -163,6 +170,7 @@ func TestFinderWithoutTargetShowsOnlyItsHeading(t *testing.T) {
 // TestTableRowsCarryPricesAndScores checks that every table row names its tier,
 // and that a row for a model without a price shows dashes.
 func TestTableRowsCarryPricesAndScores(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	fragment := benchmarkpage.BuildFragment(dataset, benchmark.UrlState{}, "en")
 	for _, row := range fragment.Table {
@@ -187,6 +195,7 @@ func TestTableRowsCarryPricesAndScores(t *testing.T) {
 // TestMethodologyNamesTheFiveScoreBasisOptions checks the methodology's score basis paragraph. The old paragraph names the
 // consensus tiers and each benchmark as the five score basis options, in both locales (P6-Fix-Rest, AI benchmark).
 func TestMethodologyNamesTheFiveScoreBasisOptions(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	names := make([]string, 0, len(dataset.Config.Specs))
 	for _, spec := range dataset.Config.Specs {
@@ -207,6 +216,7 @@ func TestMethodologyNamesTheFiveScoreBasisOptions(t *testing.T) {
 // TestIndonesianPageTranslatesTheModelNotes checks that the Indonesian table reads its model notes in Indonesian, as the old
 // page does, and that English notes stay English (P6-Fix-Rest, AI benchmark).
 func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	const english = "Limited rollout in Codex; check your plan."
 	const indonesian = "Dirilis terbatas di Codex; cek paket Anda."
@@ -233,6 +243,7 @@ func TestIndonesianPageTranslatesTheModelNotes(t *testing.T) {
 // TestMethodologyPortsRawUnrankedTiersAndAnchors checks the four methodology paragraphs the old page carries after the
 // no-average line (raw scores, unranked, benchmark tiers) and its benchmark anchor list, in both locales.
 func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	page := benchmarkpage.BuildPage(dataset, url.Values{}, "en")
 	if page.Method.RawScores != "A per-benchmark view shows raw operator figures with no normalization or weighting." {
@@ -266,6 +277,7 @@ func TestMethodologyPortsRawUnrankedTiersAndAnchors(t *testing.T) {
 // TestMethodologyLeavesOutABenchmarkWithNoAnchorScore proves a benchmark whose tiers have no anchor score is left out
 // of the methodology's anchor list, while the anchored benchmarks stay in it.
 func TestMethodologyLeavesOutABenchmarkWithNoAnchorScore(t *testing.T) {
+	t.Parallel()
 	dataset := loadDataset(t)
 	dataset.Config.Specs = append(dataset.Config.Specs, benchmark.BenchSpec{ID: "unanchored", Name: "Unanchored"})
 	page := benchmarkpage.BuildPage(dataset, url.Values{}, "en")

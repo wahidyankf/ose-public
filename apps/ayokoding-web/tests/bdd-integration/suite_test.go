@@ -43,6 +43,7 @@ import (
 // TestContract runs the non-exempt web-contract corpus against real listeners
 // and fixture roots.
 func TestContract(t *testing.T) {
+	t.Parallel()
 	// The integration suite runs under the integration adapter or with no
 	// adapter named; any other adapter must not reach this suite silently.
 	if adapter, _ := glue.RequestedAdapter(); adapter != "" && adapter != "integration" {

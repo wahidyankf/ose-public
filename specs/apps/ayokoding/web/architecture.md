@@ -35,7 +35,12 @@ belongs to one layer, and dependencies point inward.
 - An application use case also does no I/O of its own. It reads files only through `io/fs`, the read-only
   file-system port, and imports no third-party module.
 - Adapters hold the libraries: goldmark, chroma, and bluemonday in `corpus`, YAML in the readers.
-- `internal/wiring` is the composition root. It builds the served `Deps` and the parity host from the adapters.
+- `internal/wiring` is the composition root. It snapshots the process environment (`OSEnvironment`) and builds
+  the served `Deps` and the parity host from the adapters.
+- One departure from the design: config and corpus-root resolution (`ResolveConfig`, `ResolveCorpus`) and the
+  canned fixture builder (`FixtureDeps`) stay in `internal/adapters/in/web`. They read only the injected
+  `Environment` and `Sources` seams, never process state. The handler tests in that package build their servers
+  from `FixtureDeps`, and they cannot import `internal/wiring`, which imports `web`.
 - Test support under `tests` may import any layer. No production package imports test support or a command.
 
 `tests/architecture` holds the rule (`LayerOf`, `Violations`) and its unit tests.
@@ -80,10 +85,10 @@ build the inventory of old-site URLs from a saved sitemap, the committed redirec
 route tree, and they request each inventory URL from the new app once to report its gaps. Only the
 owner's command line runs them. The pixel diff compares the rows two screenshots share and reports a taller image's extra rows as
 one full-width region; images of different widths are refused. Every file read, tree, write, and HTTP request goes through
-`parity.Host`, and `OSHost` is the only operating-system wiring. Their behaviour is bound at Unit,
+`paritycli.Host`, and `wiring.ParityHost` is the only operating-system wiring. Their behaviour is bound at Unit,
 Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-tools/README.md).
 
-The same package holds the crawl gate, `CrawlInventory` and `CrawlSitemap`. Tests call it; no subcommand runs it. It requests every
+`internal/application/parity/crawl.go` holds the crawl gate, `CrawlInventory` and `CrawlSitemap`. Tests call it; no subcommand runs it. It requests every
 inventory URL, every redirect source, and, for each catch-all redirect, its bare root and two real sub-paths, and it requests every
 sitemap entry of the new site. It sends one attempt per address, no retry, and at most eight requests at once, and it follows
 permanent redirects through the chain follower of `internal/domain/redirect` (five hops at most). The `ayokoding-web-be-e2e` home runs the same

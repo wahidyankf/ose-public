@@ -4,7 +4,7 @@ title: "Course Metadata"
 
 # Course Metadata
 
-Every course `_index.md` under `apps/ayokoding-www/content/en/learn/courses/<slug>/` declares
+Every course `_index.md` under `apps/ayokoding-web/content/en/learn/courses/<slug>/` declares
 catalog metadata. The catalog page, the sidebar category groups, and the course header render
 from these fields.
 
@@ -35,11 +35,8 @@ selects the no-code sub-mode; `annotated-concept` selects standard mode).
 `estimatedHours` equals `estimateCourseHours` for the course's current files: prose minutes
 (words / 200) plus code minutes (lines / 10); code shown both inline and in files counts once
 (the larger of the two); whole hours, minimum 1. After adding or removing material, recompute
-and store the new value; the guard prints the expected number on drift.
+and store the new value.
 
 ## Drift guard
 
-The scenario "Every course in the library carries valid metadata" (the course-metadata
-feature, Unit and Integration) checks all 181 courses and fails `ayokoding-www:test:unit`
-naming the course and each bad field. Runtime parsing stays tolerant (a typo parses to
-`undefined` and the page still renders) so strictness lives only in this guard.
+No check in `apps/ayokoding-web` validates every course's metadata. The retired app's guard (scenario "Every course in the library carries valid metadata") has no equivalent, so this rule is unenforced. Runtime parsing is tolerant: a bad value does not stop a page from rendering, and nothing rejects it.

@@ -2,20 +2,18 @@
 
 ## R1 — Course titles carry no authoring bookkeeping
 
-Every `_index.md` frontmatter title of `apps/ayokoding-www/content/en/learn/courses/<slug>/_index.md`
+Every `_index.md` frontmatter title of `apps/ayokoding-web/content/en/learn/courses/<slug>/_index.md`
 MUST have no catalogue or pass number prefix (`NN ·` or `Pass N`):
 
 - **Reason**: the only order number a reader sees is the course's 1-based position in the active
   path; stale catalogue numbers contradict it and leak authoring bookkeeping to readers.
 - **Violating**: a `_index.md` frontmatter of `title: "46 · Distributed Systems"`.
 - **Conforming**: `title: "Distributed Systems"`.
-- **Enforcement**: `gated` by
-  `apps/ayokoding-www/tests/unit/be-steps/course-content-hygiene.steps.ts` (scenario
-  "No course title carries a catalogue number"), which runs in `ayokoding-www:test:unit`.
+- **Enforcement**: `unenforced` in `apps/ayokoding-web`. The retired app's hygiene scenario "No course title carries a catalogue number" has no equivalent in `ayokoding-web:test:quick` or `test:integration`.
 
 ## R2 — Course pages carry no internal verification vocabulary
 
-Published course content under `apps/ayokoding-www/content/en/learn/courses/**` (all file types)
+Published course content under `apps/ayokoding-web/content/en/learn/courses/**` (all file types)
 MUST NOT contain an "Accuracy notes" section, an "Accuracy note" label, or an internal confidence
 tag (`[Unverified]`, `[Needs Verification]`, `[Verified …]`); an unconfirmed claim MUST be hedged
 in plain words without tags.
@@ -25,12 +23,7 @@ in plain words without tags.
 - **Violating**: `## Accuracy notes` with a `[Unverified]` tag on a course overview.
 - **Conforming**: the same facts under a `## References` heading, their Markdown source links, and
   a plain-language caveat where a claim is unconfirmed.
-- **Enforcement**: `gated` by
-  `apps/ayokoding-www/tests/unit/be-steps/course-content-hygiene.steps.ts` (scenario
-  "Courses cite sources in a References section without internal verification tags", first Then
-  step over the whole courses tree), which runs in `ayokoding-www:test:unit`. This excludes
-  plan-internal syllabus records under `plans/**`, which keep their own `## Accuracy notes`
-  convention.
+- **Enforcement**: `unenforced` in `apps/ayokoding-web`. The retired app's hygiene scenario "Courses cite sources in a References section without internal verification tags" has no equivalent in `ayokoding-web:test:quick` or `test:integration`. The rule does not cover plan records under `plans/**`, which keep their own `## Accuracy notes` convention.
 
 ## R3 — Source-citing pages present their sources under a References heading
 
@@ -43,8 +36,4 @@ heading (at that page's usual heading level).
   cited sources with no References heading.
 - **Conforming**: `search-and-information-retrieval/overview.md`, which cites its sources under
   `## References`.
-- **Disposition**: `covered` on the pinned sample — the same hygiene test scenario's last step
-  ("And a course that cites sources shows them under a \"References\" heading") asserts the
-  heading on `search-and-information-retrieval/overview.md`; no fleet-wide gate asserts the
-  heading on every page, so this rule is covered by that sample rather than `gated`. A
-  source-citing page that also breaks R2 is caught there anyway.
+- **Disposition**: `unenforced` in `apps/ayokoding-web`. The retired app's hygiene scenario that asserted this heading on `search-and-information-retrieval/overview.md` has no equivalent.

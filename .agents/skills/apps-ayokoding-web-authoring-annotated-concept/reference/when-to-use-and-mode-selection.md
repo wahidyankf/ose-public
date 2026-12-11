@@ -13,8 +13,8 @@ Use this agent when:
 
 **Do NOT use for:**
 
-- By Example tutorials (language-syntax-centric; use `apps-ayokoding-www-by-example-maker`)
-- Primer ("Just Enough X") language/tool on-ramps (use `apps-ayokoding-www-primer-maker`)
+- By Example tutorials (language-syntax-centric; use `apps-ayokoding-web-by-example-maker`)
+- Primer ("Just Enough X") language/tool on-ramps (use `apps-ayokoding-web-primer-maker`)
 - Validation (use `tutorial-annotated-concept-checker`)
 - Fixing issues (use `tutorial-annotated-concept-fixer`)
 

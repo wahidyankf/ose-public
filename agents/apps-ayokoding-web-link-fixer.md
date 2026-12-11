@@ -1,9 +1,9 @@
 ---
-name: apps-ayokoding-www-link-fixer
+name: apps-ayokoding-web-link-fixer
 description: >-
   Applies validated fixes from link-checker audit reports. Re-validates link findings before applying changes.
 when_to_use: >-
-  Use after reviewing an apps-ayokoding-www-link-checker audit report, to apply its re-validated link findings.
+  Use after reviewing an apps-ayokoding-web-link-checker audit report, to apply its re-validated link findings.
 tier: fast
 capabilities:
   - repository-read
@@ -13,7 +13,7 @@ capabilities:
 skills:
   - docs-applying-content-quality
   - docs-validating-links
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - repo-assessing-criticality-confidence
   - repo-applying-maker-checker-fixer
   - repo-maintaining-task-lists
@@ -56,7 +56,7 @@ You validate link-checker findings before applying fixes.
 
 ## Input Parameters
 
-- The `md-internal-link` gate skips `apps/ayokoding-www/content/**`, so no gate validates this tree's links; internal
+- The `md-internal-link` gate skips `apps/ayokoding-web/content/**`, so no gate validates this tree's links; internal
   path and fragment fixes always stay in scope.
 
 ## Web Research Delegation

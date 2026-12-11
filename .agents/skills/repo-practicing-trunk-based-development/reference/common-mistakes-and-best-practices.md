@@ -18,7 +18,7 @@ experimental branches remain time-bounded
 
 ### ❌ Mistake 3: Treating environment branches as development branches
 
-**Wrong**: `git commit` directly to `prod-ayokoding-www`
+**Wrong**: `git commit` directly to `prod-ose-www`
 
 **Right**: Merge into `main` through the resolved delivery mode; let CI/CD deploy to the environment
 branch

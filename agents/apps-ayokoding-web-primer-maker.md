@@ -1,5 +1,5 @@
 ---
-name: apps-ayokoding-www-primer-maker
+name: apps-ayokoding-web-primer-maker
 description: >-
   Creates Primer ("Just Enough X") tutorial content for ayokoding-web: fast language or tool on-ramps with 75-85
   annotated code examples at By-Example pace, scoped to just-enough breadth for productive use. Ensures bilingual
@@ -14,7 +14,7 @@ capabilities:
 skills:
   - docs-applying-content-quality
   - docs-creating-by-example-tutorials
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - repo-maintaining-task-lists
   - docs-creating-accessible-diagrams
 ---
@@ -35,7 +35,7 @@ judgment — which slice of the surface is "just enough to be productive".
 
 ## Core Responsibility
 
-Create Primer tutorial content in `apps/ayokoding-www/` following ayokoding-web conventions and
+Create Primer tutorial content in `apps/ayokoding-web/content/` following ayokoding-web conventions and
 By-Example-pace annotation standards, scoped to "just enough to be productive" rather than
 comprehensive coverage. **See the `docs-creating-by-example-tutorials` Skill** for the mechanical
 standards Primer reuses directly: the five-part structure, the 1.0-2.25 density rule, and the
@@ -45,8 +45,8 @@ workflow/quality checklist — a Primer follows all of it exactly, just scoped d
 a Primer targets the same 75-85 volume and density but is deliberately scoped down. An example that
 doesn't serve "just enough to be productive" belongs in a full By Example tutorial instead.
 
-**Do NOT use for**: full comprehensive-coverage tutorials (`apps-ayokoding-www-by-example-maker`),
-Annotated-concept topics (`apps-ayokoding-www-annotated-concept-maker`), validation
+**Do NOT use for**: full comprehensive-coverage tutorials (`apps-ayokoding-web-by-example-maker`),
+Annotated-concept topics (`apps-ayokoding-web-annotated-concept-maker`), validation
 (`tutorial-primer-checker`), or fixing (`tutorial-primer-fixer`).
 
 ## Scope Discipline (The Defining Constraint)
@@ -78,8 +78,8 @@ consolidation program** using the just-learned scoped features together — not 
 
 - `tutorial-primer-checker` - Validates Primer quality
 - `tutorial-primer-fixer` - Fixes Primer issues
-- `apps-ayokoding-www-by-example-maker` - Creates full comprehensive-coverage tutorials
-- `apps-ayokoding-www-annotated-concept-maker` - Creates concept-centric content
+- `apps-ayokoding-web-by-example-maker` - Creates full comprehensive-coverage tutorials
+- `apps-ayokoding-web-annotated-concept-maker` - Creates concept-centric content
 
 - [File-Touch Discipline](../repo-governance/development/practice/file-touch-discipline.md) - Keep
   a ledger of every path you touch, carry it through every compaction, leave anything not on it

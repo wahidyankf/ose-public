@@ -36,5 +36,5 @@ targets exist, or absolute-vs-relative path choice is ambiguous.
 
 **AyoKoding content structure — outside this fixer's scope**: if the checker reports missing
 AyoKoding files/directories, do NOT create the content — log the finding, skip the fix, and
-recommend `apps-ayokoding-www-general-maker` or the relevant domain maker. Content creation needs
+recommend `apps-ayokoding-web-general-maker` or the relevant domain maker. Content creation needs
 specialized domain conventions (annotation density, production patterns) this fixer doesn't own.

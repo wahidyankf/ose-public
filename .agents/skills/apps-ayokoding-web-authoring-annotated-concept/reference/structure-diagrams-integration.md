@@ -29,8 +29,8 @@ scenario without being counted separately.
 
 ## ayokoding-web Integration
 
-The `apps-ayokoding-www-developing-content` Skill provides ayokoding-web specific guidance:
+The `apps-ayokoding-web-developing-content` Skill provides ayokoding-web specific guidance:
 
 - **Bilingual strategy**: Default English, Indonesian translation
-- **Content workflow**: tRPC API, content management
+- **Content workflow**: content management
 - **Linking conventions**: ayokoding-web specific patterns

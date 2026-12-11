@@ -51,7 +51,7 @@ anchors and excluded sources yourself. Continue external HTTP reachability and c
 **What to validate**:
 
 - Internal markdown links (docs/, repo-governance/, plans/)
-- Content links (apps/ayokoding-www/, apps/ose-www/)
+- Content links (apps/ayokoding-web/content/, apps/ose-www/)
 - External URLs (HTTP/HTTPS)
 - Image links (relative paths)
 - Anchor links (same-page headings)
@@ -107,11 +107,11 @@ fixing workflow.
 
 **Domain Skills**:
 
-- apps-ayokoding-www-developing-content - ayokoding-web content linking patterns (Next.js)
+- apps-ayokoding-web-developing-content - ayokoding-web content linking patterns
 
 ## Related Agents
 
 **Link Validation Agents**:
 
 - docs-link-checker - Validates links in docs/, repo-governance/, plans/
-- apps-ayokoding-www-link-checker - Validates links in ayokoding-web content
+- apps-ayokoding-web-link-checker - Validates links in ayokoding-web content

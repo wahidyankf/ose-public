@@ -96,7 +96,7 @@ Ask the questions in order and stop at the first yes:
 - `docs-tutorial-checker` - Verification labels + criticality
 - `content-checker` - Verification labels + criticality
 - `docs-link-checker` - [OK]/[BROKEN]/[REDIRECT] + criticality
-- `apps-ayokoding-www-link-checker` - Status labels + criticality
+- `apps-ayokoding-web-link-checker` - Status labels + criticality
 
 **Format**:
 

@@ -74,7 +74,8 @@ The development example is the AI Agents Convention: agent colors use the access
 **Scope**:
 
 - docs/ directory (all markdown)
-- ayokoding-web (Next.js), ose-web (Next.js)
+- ose-web (Next.js)
+- ayokoding-web (Go app on a VM)
 - plans/ directory
 - README files
 

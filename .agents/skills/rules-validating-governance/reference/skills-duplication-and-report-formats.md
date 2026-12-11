@@ -11,7 +11,7 @@ Step 2's scale. Common patterns to check: UUID generation logic (→
 `repo-generating-validation-reports`), criticality definitions (→
 `repo-assessing-criticality-confidence`), mode-parameter handling (→
 `repo-applying-maker-checker-fixer`), content organization (→
-`apps-ayokoding-www-developing-content`), color palettes (→ `docs-creating-accessible-diagrams`),
+`apps-ayokoding-web-developing-content`), color palettes (→ `docs-creating-accessible-diagrams`),
 report templates (→ `repo-generating-validation-reports`), annotation density (→
 `docs-creating-by-example-tutorials`).
 
@@ -37,8 +37,8 @@ and progressive-disclosure benefit.
 combined <2000 lines), MEDIUM (2 Skills 50-70% overlap, trade-offs exist), LOW (optimization
 suggestion, unclear benefit).
 
-**Domain-specific exemptions — never flag**: `apps-ayokoding-www-developing-content` vs.
-`apps-ose-www-developing-content` (different audiences/content despite both using Next.js 16);
+**Domain-specific exemptions — never flag**: `apps-ayokoding-web-developing-content` vs.
+`apps-ose-www-developing-content` (different audiences and content);
 `repo-assessing-criticality-confidence` vs. `repo-generating-validation-reports` (orthogonal
 concerns — what to assess vs. how to report).
 

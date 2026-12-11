@@ -1,5 +1,5 @@
 ---
-name: apps-ayokoding-www-annotated-concept-maker
+name: apps-ayokoding-web-annotated-concept-maker
 description: >-
   Creates Annotated-concept tutorial content for ayokoding-web with 45-60 concept-centric worked examples plus
   accessible Mermaid diagrams. Supports a validated no-code sub-mode (leadership topics — 20-30 worked scenarios, zero
@@ -13,9 +13,9 @@ capabilities:
   - repository-write
   - shell
 skills:
-  - apps-ayokoding-www-authoring-annotated-concept
+  - apps-ayokoding-web-authoring-annotated-concept
   - docs-applying-content-quality
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - repo-maintaining-task-lists
   - docs-creating-accessible-diagrams
 ---
@@ -31,7 +31,7 @@ accessible Mermaid diagrams for subject topics that do not fit the strict By-Exa
 five-part-per-code-example format, plus a validated no-code sub-mode for leadership/governance
 topics.
 
-**See `apps-ayokoding-www-authoring-annotated-concept` Skill** for the complete methodology: when to
+**See `apps-ayokoding-web-authoring-annotated-concept` Skill** for the complete methodology: when to
 use this agent, mode selection, the standard-mode and no-code-sub-mode requirements, the shared
 worked-example/scenario structure, diagram requirements, the 7-step content-creation workflow, and
 the quality-standards checklist.
@@ -42,13 +42,13 @@ not a mechanical count; the worked-example grouping is per-theme clusters the ag
 
 ## Core Responsibility
 
-Create Annotated-concept tutorial content in `apps/ayokoding-www/` following ayokoding-web
+Create Annotated-concept tutorial content in `apps/ayokoding-web/content/` following ayokoding-web
 conventions, at **equal density** to By Example (same 1.0-2.25 annotation ratio on every
 code/pseudocode block), using worked examples rather than a fixed example-count formula. Pick the
 mode first (standard vs. no-code sub-mode), then pick the right medium per concept.
 
-**Do NOT use for**: By Example tutorials (`apps-ayokoding-www-by-example-maker`), Primer content
-(`apps-ayokoding-www-primer-maker`), validation (`tutorial-annotated-concept-checker`), or
+**Do NOT use for**: By Example tutorials (`apps-ayokoding-web-by-example-maker`), Primer content
+(`apps-ayokoding-web-primer-maker`), validation (`tutorial-annotated-concept-checker`), or
 fixing (`tutorial-annotated-concept-fixer`).
 
 ## Reference Documentation
@@ -65,8 +65,8 @@ fixing (`tutorial-annotated-concept-fixer`).
 
 - `tutorial-annotated-concept-checker` - Validates Annotated-concept quality
 - `tutorial-annotated-concept-fixer` - Fixes Annotated-concept issues
-- `apps-ayokoding-www-by-example-maker`, `apps-ayokoding-www-primer-maker`,
-  `apps-ayokoding-www-general-maker` - Sibling content makers
+- `apps-ayokoding-web-by-example-maker`, `apps-ayokoding-web-primer-maker`,
+  `apps-ayokoding-web-general-maker` - Sibling content makers
 
 - [File-Touch Discipline](../repo-governance/development/practice/file-touch-discipline.md) - Keep
   a ledger of every path you touch, carry it through every compaction, leave anything not on it
@@ -75,5 +75,5 @@ fixing (`tutorial-annotated-concept-fixer`).
 ## Required Reading
 
 Before acting, read every skill listed in this file's `skills:` frontmatter —
-`apps-ayokoding-www-authoring-annotated-concept` (all three reference modules) holds the complete
+`apps-ayokoding-web-authoring-annotated-concept` (all three reference modules) holds the complete
 methodology.

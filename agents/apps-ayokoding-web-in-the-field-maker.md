@@ -1,5 +1,5 @@
 ---
-name: apps-ayokoding-www-in-the-field-maker
+name: apps-ayokoding-web-in-the-field-maker
 description: >-
   Creates In-the-Field production implementation guides for ayokoding-web with 20-40 guides following standard library
   first principle. Ensures production-ready code with framework integration.
@@ -14,7 +14,7 @@ skills:
   - docs-creating-in-the-field-tutorials
   - docs-applying-content-quality
   - repo-maintaining-task-lists
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
 ---
 
 # In-the-Field Tutorial Maker for ayokoding-web
@@ -32,15 +32,15 @@ and production code quality rules are pre-specified.
 
 ## Core Responsibility
 
-Create In-the-Field tutorial content in `apps/ayokoding-www/` following ayokoding-web conventions and
+Create In-the-Field tutorial content in `apps/ayokoding-web/content/` following ayokoding-web conventions and
 in-the-field tutorial standards. **See the `docs-creating-in-the-field-tutorials` Skill** for the
 complete standards: the standard-library-first progression pattern, the six-part guide structure, the
 1.0-2.25 annotation-density rule, production code quality requirements (error handling, logging,
 security, configuration), the 20-40 guide count and topic categories, diagram standards, and common
 mistakes.
 
-**Do NOT use for**: By Example tutorials (`apps-ayokoding-www-by-example-maker`), By Concept
-tutorials (`apps-ayokoding-www-general-maker`), validation
+**Do NOT use for**: By Example tutorials (`apps-ayokoding-web-by-example-maker`), By Concept
+tutorials (`apps-ayokoding-web-general-maker`), validation
 (`tutorial-in-the-field-checker`), or fixing (`tutorial-in-the-field-fixer`).
 
 ## Reference Documentation

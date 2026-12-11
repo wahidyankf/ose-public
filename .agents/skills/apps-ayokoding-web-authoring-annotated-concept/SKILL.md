@@ -1,12 +1,12 @@
 ---
-name: apps-ayokoding-www-authoring-annotated-concept
-description: Complete authoring methodology for Annotated-concept tutorials on ayokoding-web — mode selection (standard vs. no-code sub-mode), worked-example/scenario requirements, diagram requirements, the content-creation workflow, and quality standards. Backs the apps-ayokoding-www-annotated-concept-maker agent.
+name: apps-ayokoding-web-authoring-annotated-concept
+description: Complete authoring methodology for Annotated-concept tutorials on ayokoding-web — mode selection (standard vs. no-code sub-mode), worked-example/scenario requirements, diagram requirements, the content-creation workflow, and quality standards. Backs the apps-ayokoding-web-annotated-concept-maker agent.
 ---
 
-# ayokoding-www Authoring: Annotated-Concept Tutorials
+# ayokoding-web Authoring: Annotated-Concept Tutorials
 
 Methodology for authoring concept-centric worked-example tutorials (and the leadership no-code
-sub-mode) for `apps/ayokoding-www/`, at equal annotation density to By Example.
+sub-mode) for `apps/ayokoding-web/content/`, at equal annotation density to By Example.
 
 ## Reference Modules
 
@@ -30,7 +30,7 @@ sub-mode) for `apps/ayokoding-www/`, at equal annotation density to By Example.
 
 ## Related Skills
 
-- `apps-ayokoding-www-developing-content` — bilingual strategy, content workflow, linking
+- `apps-ayokoding-web-developing-content` — bilingual strategy, content workflow, linking
   conventions.
 - `docs-creating-accessible-diagrams` — WCAG-compliant Mermaid palette.
 - `docs-applying-content-quality` — general content quality standards.

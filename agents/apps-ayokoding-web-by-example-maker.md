@@ -1,5 +1,5 @@
 ---
-name: apps-ayokoding-www-by-example-maker
+name: apps-ayokoding-web-by-example-maker
 description: >-
   Creates By Example tutorial content for ayokoding-web with 75-85 heavily annotated code examples following five-part
   structure. Ensures bilingual content and quality compliance.
@@ -13,7 +13,7 @@ capabilities:
 skills:
   - docs-applying-content-quality
   - docs-creating-by-example-tutorials
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - repo-maintaining-task-lists
   - docs-creating-accessible-diagrams
 ---
@@ -33,7 +33,7 @@ five-part structure are mechanically enforced.
 
 ## Core Responsibility
 
-Create By Example tutorial content in `apps/ayokoding-www/` following ayokoding-web conventions and
+Create By Example tutorial content in `apps/ayokoding-web/content/` following ayokoding-web conventions and
 By Example tutorial standards. **See the `docs-creating-by-example-tutorials` Skill** for the
 complete standards: the five-part example structure, the 1.0-2.25 annotation-density rule and
 formula, self-containment rules, multiple-code-blocks-for-comparisons, coverage progression across
@@ -73,7 +73,7 @@ wrong anchor or 404.
 
 - `tutorial-by-example-checker` - Validates By Example quality
 - `tutorial-by-example-fixer` - Fixes By Example issues
-- `apps-ayokoding-www-general-maker` - Creates general ayokoding content
+- `apps-ayokoding-web-general-maker` - Creates general ayokoding content
 
 **Remember**: Annotation quality is paramount - every line should have 1.0-2.25 lines of insightful
 comments explaining WHY, not WHAT.

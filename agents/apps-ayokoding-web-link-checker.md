@@ -1,5 +1,5 @@
 ---
-name: apps-ayokoding-www-link-checker
+name: apps-ayokoding-web-link-checker
 description: >-
   Validates links in ayokoding-web content. Checks internal and external links for correctness and accessibility.
 when_to_use: >-
@@ -13,7 +13,7 @@ capabilities:
 skills:
   - docs-applying-content-quality
   - docs-validating-links
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
   - repo-generating-validation-reports
   - repo-assessing-criticality-confidence
   - repo-maintaining-task-lists
@@ -40,7 +40,7 @@ comes from `repo-assessing-criticality-confidence`.
 ## Input Parameters
 
 - The `md-internal-link` gate (`./rhino md internal-link validate`) skips
-  `apps/ayokoding-www/content/**`, so no gate validates this tree's links; internal path and fragment
+  `apps/ayokoding-web/content/**`, so no gate validates this tree's links; internal path and fragment
   checks always run here alongside external HTTP/cache validation.
 
 ## Web Research Delegation
@@ -62,7 +62,7 @@ Pattern: `ayokoding-web-link__{uuid-chain}__{YYYY-MM-DD--HH-MM}__audit.md` — g
 ## Validation Scope
 
 `docs-validating-links` provides the link validation methodology;
-`apps-ayokoding-www-developing-content` provides ayokoding-web specifics (content path structure,
+`apps-ayokoding-web-developing-content` provides ayokoding-web specifics (content path structure,
 bilingual path structure).
 
 ## Workflow Overview

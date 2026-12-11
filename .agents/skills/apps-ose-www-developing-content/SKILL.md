@@ -117,7 +117,7 @@ procedure, and why force-push is safe for deployment branches.
 
 **Related Conventions**: [Content Quality Principles](../../../repo-governance/conventions/writing/quality.md)
 
-**Related Skills**: `apps-ayokoding-www-developing-content`, `docs-creating-accessible-diagrams`
+**Related Skills**: `apps-ayokoding-web-developing-content`, `docs-creating-accessible-diagrams`
 
 **Related Agents**: `apps-ose-www-content-maker`, `content-checker`, `swe-releaser` (Deploy mode, `ose-www` target)
 

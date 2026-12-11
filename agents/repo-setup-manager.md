@@ -47,7 +47,7 @@ arguments). Only on reported drift, run
 then `rtk npm run doctor` again. Acceptance: a final Doctor exit 0; otherwise report the tools still
 missing and stop. Doctor spans
 more languages than this repo builds: `apps/` and `libs/` ship **TypeScript and F#**; the remaining
-language tools format `apps/ayokoding-www/content/**` katas and never block a non-content plan.
+language tools format `apps/ayokoding-web/content/**` katas and never block a non-content plan.
 
 **Step 3 — Baseline Test Run**: run the full suite for projects in scope through one outer HIPPO
 boundary (`rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:unit`

@@ -11,7 +11,7 @@
 **Scope**:
 
 - Source code (JS, TS, future: Kotlin, Python)
-- Next.js 16 web applications (ayokoding-web, ose-web)
+- Web applications: ose-web (Next.js 16) and ayokoding-web (Go)
 - Build systems and tooling
 - AI agents (agents/ canonical; .claude/agents/, .codex/agents/, .opencode/agents/ generated routes)
 - Git workflows

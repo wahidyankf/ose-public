@@ -13,14 +13,14 @@
       "digest": "7ca02550ed240e512c9fd6044125687c793e019aa3d586e5f27caab317a682d3"
     },
     {
-      "id": "skill/apps-ayokoding-www-authoring-annotated-concept",
-      "path": ".agents/skills/apps-ayokoding-www-authoring-annotated-concept/SKILL.md",
-      "digest": "07f5c50b87faeb9be521f8b01e37c3b6524c506abca7b531174d9f3e09df4ca4"
+      "id": "skill/apps-ayokoding-web-authoring-annotated-concept",
+      "path": ".agents/skills/apps-ayokoding-web-authoring-annotated-concept/SKILL.md",
+      "digest": "33fc5e0f9e2cb2ebb8f9e9c357e1480ef884ec7acd632864e7b36b8b1f516b9c"
     },
     {
-      "id": "skill/apps-ayokoding-www-developing-content",
-      "path": ".agents/skills/apps-ayokoding-www-developing-content/SKILL.md",
-      "digest": "05c8c2b98cf029d9874474bfdb2dc4aa68fd48cea8d2476baba350a3174d2a3d"
+      "id": "skill/apps-ayokoding-web-developing-content",
+      "path": ".agents/skills/apps-ayokoding-web-developing-content/SKILL.md",
+      "digest": "e3d937ae4a8bcbd36ed5ef6401d20cbd781d5da53c159eab2bb66d5196a3ed7a"
     },
     {
       "id": "skill/apps-deploying-vercel-branches",
@@ -35,7 +35,7 @@
     {
       "id": "skill/apps-ose-www-developing-content",
       "path": ".agents/skills/apps-ose-www-developing-content/SKILL.md",
-      "digest": "1c04f502775babd38ae65443984ec8dffd10159e68f78dd84586ef9451f6f872"
+      "digest": "a0ba327a7759dd4139015d376be243e45519261456a1f30aeee544ce2ceeb2eb"
     },
     {
       "id": "skill/building-command-line-interfaces",
@@ -60,7 +60,7 @@
     {
       "id": "skill/docs-applying-content-quality",
       "path": ".agents/skills/docs-applying-content-quality/SKILL.md",
-      "digest": "1aaab345b8995bd800d9b5a77c5a5df556c4ed57f34dc5769389e4df6d2b0fb9"
+      "digest": "ed507b42c9e3b4db08a0a074d4606a13cc10a2b33307921a0a988be18e9c65c1"
     },
     {
       "id": "skill/docs-applying-diataxis-framework",
@@ -80,22 +80,22 @@
     {
       "id": "skill/docs-creating-accessible-diagrams",
       "path": ".agents/skills/docs-creating-accessible-diagrams/SKILL.md",
-      "digest": "e8647a7ea90d1b5ffe4fb66fd46de3b17d361be23a3f3f852f008aff12593f08"
+      "digest": "a274057e234b2e1fd1cf4ca62682e336cfb668a34f490f6bb9e5c34e49a95ea3"
     },
     {
       "id": "skill/docs-creating-annotated-concept-tutorials",
       "path": ".agents/skills/docs-creating-annotated-concept-tutorials/SKILL.md",
-      "digest": "d208ce7f664262989a78ee019a66f3cb51e3019080539dcb63b8dedc2145f791"
+      "digest": "5091be64c14f904066771b428a4d58e71dc9ae846d18dc199b16c7f1c2430b25"
     },
     {
       "id": "skill/docs-creating-by-example-tutorials",
       "path": ".agents/skills/docs-creating-by-example-tutorials/SKILL.md",
-      "digest": "bccbacf9ccd802abcca437311608b2efb12292a10b5fd27cbba14d434314ae48"
+      "digest": "21ea25daaba613f3daa0def1accc587c8374bd26aa2b8924272eee9ff1abed36"
     },
     {
       "id": "skill/docs-creating-in-the-field-tutorials",
       "path": ".agents/skills/docs-creating-in-the-field-tutorials/SKILL.md",
-      "digest": "db715de85981013ede2f217bd481d98b2d239b2067edf1edbfa9b7f2f008943d"
+      "digest": "1149d50a0f4676587fe61641c7ba213ba3ab97c2ee0e1360acc430cde1660872"
     },
     {
       "id": "skill/docs-creating-tutorial-structure",
@@ -125,12 +125,12 @@
     {
       "id": "skill/docs-validating-links",
       "path": ".agents/skills/docs-validating-links/SKILL.md",
-      "digest": "ae2b2657f09b18fb54b6f69ae8f425347100f2428ef4dd81d0aae291c8dadb72"
+      "digest": "338a0c92d49c3359fca702b3d2007e4ef7800f11bd3e977a5270e45ad201d817"
     },
     {
       "id": "skill/docs-validating-software-engineering-separation",
       "path": ".agents/skills/docs-validating-software-engineering-separation/SKILL.md",
-      "digest": "a2effc566547798fcde088e1587a73bd3c4924d899f28dcfa4a65793c3115dfd"
+      "digest": "74dad6fa42e0a2e7a140a06a8fcf9534b486a2e065dfb735e14749269c8a5bc4"
     },
     {
       "id": "skill/evolving-database-schemas",
@@ -285,7 +285,7 @@
     {
       "id": "skill/repo-generating-validation-reports",
       "path": ".agents/skills/repo-generating-validation-reports/SKILL.md",
-      "digest": "dbf83428ad2cbeb75fd58893bd44ada0c80ffd5f4f1a1403170418bc901869f6"
+      "digest": "ad1f140254ba284e616704e1bf234727c2b82c8c956330ca97ac20793e5f073c"
     },
     {
       "id": "skill/repo-maintaining-task-lists",
@@ -368,44 +368,44 @@
       "digest": "66ddb395e9799c7baea3cfea0965d44b9946c98707984c11e575a6ed43afd5a1"
     },
     {
-      "id": "agent/apps-ayokoding-www-annotated-concept-maker",
-      "path": "agents/apps-ayokoding-www-annotated-concept-maker.md",
-      "digest": "722e437137c34436bcc9cc72b5b1f5c76760a196d13a9419fb20515cd484fa11"
+      "id": "agent/apps-ayokoding-web-annotated-concept-maker",
+      "path": "agents/apps-ayokoding-web-annotated-concept-maker.md",
+      "digest": "f3d47030fa701721c37bc3969626461f8ee119131637e351532c6d5cf345386e"
     },
     {
-      "id": "agent/apps-ayokoding-www-by-example-maker",
-      "path": "agents/apps-ayokoding-www-by-example-maker.md",
-      "digest": "a85b7b7f0d903b758b2276f46e3240ae12e14bdf56677fedb9c306eb40ad03f4"
+      "id": "agent/apps-ayokoding-web-by-example-maker",
+      "path": "agents/apps-ayokoding-web-by-example-maker.md",
+      "digest": "558ee0f59ea8fa048f159b53a51c40634e01397fb88847445cdf94e7e4108cc8"
     },
     {
-      "id": "agent/apps-ayokoding-www-general-maker",
-      "path": "agents/apps-ayokoding-www-general-maker.md",
-      "digest": "ad90e0f7cd56e7d112b78f90176680b66cf2f5e61ef02b151d243b627a9fb42b"
+      "id": "agent/apps-ayokoding-web-general-maker",
+      "path": "agents/apps-ayokoding-web-general-maker.md",
+      "digest": "b6486a6623e8f5cc1ed8aa26605f9f3aabe1f31f26250d63de58ddb86da9c590"
     },
     {
-      "id": "agent/apps-ayokoding-www-in-the-field-maker",
-      "path": "agents/apps-ayokoding-www-in-the-field-maker.md",
-      "digest": "c84ef5d117d0907f6e486df3192e4dd94d49bed0825a531c8f91eb8152508a21"
+      "id": "agent/apps-ayokoding-web-in-the-field-maker",
+      "path": "agents/apps-ayokoding-web-in-the-field-maker.md",
+      "digest": "392bbb7577ab5ed211a66d99ea0a6339da92d7a6db8a7d8fa42224f4e39c410c"
     },
     {
-      "id": "agent/apps-ayokoding-www-link-checker",
-      "path": "agents/apps-ayokoding-www-link-checker.md",
-      "digest": "797360090ab5994747c74533e66c76d9fda51776da7ea96f5902723ed6e4d691"
+      "id": "agent/apps-ayokoding-web-link-checker",
+      "path": "agents/apps-ayokoding-web-link-checker.md",
+      "digest": "23e6154e7d8bf79d066115d9b97337aeb8197dad5a9c882c707ca94609f53176"
     },
     {
-      "id": "agent/apps-ayokoding-www-link-fixer",
-      "path": "agents/apps-ayokoding-www-link-fixer.md",
-      "digest": "de9aadf366ca3f056796c682dc025ba0b98bc61ce2030ec55ac5b2be15149b74"
+      "id": "agent/apps-ayokoding-web-link-fixer",
+      "path": "agents/apps-ayokoding-web-link-fixer.md",
+      "digest": "c225928df34b18b76b73ab25ab700fc003ac5e9786539ac15926e658b48a3b69"
     },
     {
-      "id": "agent/apps-ayokoding-www-primer-maker",
-      "path": "agents/apps-ayokoding-www-primer-maker.md",
-      "digest": "06d72bf3289b03273aca4f6c0f3a77a5ff2eaac877a30c82f1fa47c7658509ff"
+      "id": "agent/apps-ayokoding-web-primer-maker",
+      "path": "agents/apps-ayokoding-web-primer-maker.md",
+      "digest": "e71958294d58b28804138aed3ce401a91c4b77dfc666eeb2147e9183592cf5ea"
     },
     {
       "id": "agent/apps-ose-www-content-maker",
       "path": "agents/apps-ose-www-content-maker.md",
-      "digest": "6bc310fb08e1863cc78fb07f8ea74e4f8f8877056b7a45433ff378d5ff275470"
+      "digest": "5eac26b945b296ec870918326e886134775ab529fa76e6c674489773905b8359"
     },
     {
       "id": "agent/ci-checker",
@@ -605,7 +605,7 @@
     {
       "id": "agent/repo-setup-manager",
       "path": "agents/repo-setup-manager.md",
-      "digest": "b132f94d19a032798e172a6a6efed4cf2cf12877f26bf25b8bb2c810800b8107"
+      "digest": "87bb65e459c37b8bb0ba9c546fda0d3bff2aea37c59d8321bab50cf0a4b7d2d0"
     },
     {
       "id": "agent/repo-workflow-checker",

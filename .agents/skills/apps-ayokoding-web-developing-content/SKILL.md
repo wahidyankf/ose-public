@@ -1,13 +1,13 @@
 ---
-name: apps-ayokoding-www-developing-content
-description: Guide for creating content on ayokoding-web, a Next.js 16 fullstack content platform (ayokoding-web). Covers bilingual content strategy (default English), tRPC API, content workflow, and ayokoding-web specific patterns. Essential for content creation tasks on ayokoding-web
+name: apps-ayokoding-web-developing-content
+description: Guide for creating content on ayokoding-web, a Go bilingual learning site (net/http, html/template, htmx). Covers bilingual content strategy (default English), the content tree, course metadata, content workflow, and ayokoding-web specific patterns. Essential for content creation tasks on ayokoding-web
 ---
 
 # ayokoding-web Content Development Skill
 
 ## Purpose
 
-This Skill provides comprehensive knowledge for creating and managing content on **ayokoding-web**, a Next.js 16 fullstack content platform that serves as a bilingual educational platform for Indonesian developers.
+This Skill provides comprehensive knowledge for creating and managing content on **ayokoding-web**, a Go web application (`net/http`, `html/template`, htmx) that serves as a bilingual educational platform for Indonesian developers.
 
 **When to use this Skill:**
 
@@ -21,10 +21,10 @@ This Skill provides comprehensive knowledge for creating and managing content on
 
 ### Site Overview
 
-**ayokoding-web** (`apps/ayokoding-www/`):
+**ayokoding-web** (`apps/ayokoding-web/`):
 
 - **Site**: www.ayokoding.com
-- **Framework**: Next.js 16 (App Router, TypeScript, tRPC)
+- **Framework**: Go (`net/http`, `html/template`) with htmx
 - **Purpose**: Bilingual educational platform
 - **Languages**: Indonesian (id) and English (en)
 - **Content Types**: Learning content, personal essays (celoteh/rants), video content
@@ -58,9 +58,11 @@ See [Course Status and Path Model](./reference/course-status-and-path-model.md) 
 
 See [Course Metadata](./reference/course-metadata.md) for the per-course catalog fields, the estimated-hours rule, and the drift guard that enforces both.
 
-## Code Example Harness
+## Code Examples
 
-See [Code Example Harness](./reference/code-example-harness.md) for the opt-in rule (HC1), the canonical code units (HC2), the lesson-to-file match (HC3), the illustration marker (HC4, judgement), determinism (HC5), the simulation convention (HC6), and static mode (HC7).
+Course code lives only in canonical units: `learning/code/ex-NN-<slug>/`, `drilling/code/kata-NN-<slug>/`, and `learning/capstone/code/`. A unit outside these three patterns is not canonical.
+
+Examples are deterministic: no network access, no wall-clock time in output or control flow, explicit seeds, and no output that depends on thread order. Use fixed environment facts only (for example `TZ=UTC`). Before publishing, the author runs the example and compares its output with the lesson.
 
 ## By-Example Tutorial Standards
 
@@ -97,7 +99,7 @@ System.out.println(result);      // => Output: 10-transformed
 
 ## Deployment Workflow
 
-See [Deployment Workflow](./reference/deployment-workflow.md) for the production branch, automated CI schedule, emergency deployment, and force-push rationale.
+See [Deployment Workflow](./reference/deployment-workflow.md) for how a merge to `main` reaches production through the scheduled release, and how to check the deployed commit.
 
 ## References
 

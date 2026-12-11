@@ -1,5 +1,5 @@
 ---
-name: apps-ayokoding-www-general-maker
+name: apps-ayokoding-web-general-maker
 description: >-
   Creates general ayokoding-web content (by-concept tutorials, guides, references). Ensures bilingual completeness and
   content quality compliance.
@@ -14,7 +14,7 @@ skills:
   - docs-applying-content-quality
   - docs-applying-diataxis-framework
   - repo-maintaining-task-lists
-  - apps-ayokoding-www-developing-content
+  - apps-ayokoding-web-developing-content
 ---
 
 # General Content Maker for ayokoding-web
@@ -34,7 +34,7 @@ Create by-concept tutorials and general content for ayokoding-web.
 
 ## Reference
 
-- Skills: `apps-ayokoding-www-developing-content` (bilingual, content workflow), `docs-creating-accessible-diagrams`, `docs-applying-content-quality`
+- Skills: `apps-ayokoding-web-developing-content` (bilingual, content workflow), `docs-creating-accessible-diagrams`, `docs-applying-content-quality`
 
 ## Workflow
 

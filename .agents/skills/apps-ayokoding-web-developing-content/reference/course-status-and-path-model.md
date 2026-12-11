@@ -3,20 +3,18 @@
 Rules PM1–PM3 from plan `ayokoding-learn-revamp-02-path-model`: the durable content-author
 obligations behind the outline marker, core closure, and the prerequisite rubric. The temporary
 `restructurePendingIn` marker is not a rule: it is a closed, code-owned exception owned by plans
-06 and 07 and enforced by the skills-restructure allowlist and marker-usage tests.
+06 and 07 and enforced by the skills-restructure allowlist (`restructureAllowlist` in `apps/ayokoding-web/internal/coursepaths/manifest.go`) and its marker tests in `manifest_test.go`.
 
 ## PM1 — Courses under 1,000 words carry the outline marker
 
 A course whose Markdown files total fewer than 1,000 words MUST carry `status: outline` in its
-`apps/ayokoding-www/content/en/learn/courses/<slug>/_index.md`; a course that reaches the
+`apps/ayokoding-web/content/en/learn/courses/<slug>/_index.md`; a course that reaches the
 definition of done MUST drop it.
 
 - **Reason**: readers and the Outline badge must tell skeleton courses from complete ones.
 - **Violating**: a 508-word course whose `_index.md` has no `status` key.
 - **Conforming**: the same course with `status: outline` directly after `prerequisites`.
-- **Enforcement**: `gated` by
-  `apps/ayokoding-www/tests/unit/features/content/course-frontmatter.unit.test.ts`
-  (guard "marks every course under 1000 words with status outline").
+- **Enforcement**: `unenforced` in `apps/ayokoding-web`. The Go app reads `status: outline` (`apps/ayokoding-web/internal/web/seed.go`), but no check counts the words of a course. The retired app's word-count guard has no equivalent yet.
 
 ## PM2 — Core closure holds and `assumes` lists nothing else
 
@@ -28,9 +26,7 @@ restructure marker.
   explicitly assumed; an exact `assumes` keeps the "Before you start" note truthful.
 - **Violating**: a core course whose prerequisite is neither earlier in the path nor in `assumes`.
 - **Conforming**: the same course with that prerequisite listed in `assumes`.
-- **Enforcement**: `gated` by
-  `apps/ayokoding-www/tests/unit/features/course-paths/manifests/path-model-integrity.unit.test.ts`
-  (zero violations over the 8 real manifests with real frontmatter).
+- **Enforcement**: `unenforced` over the real manifests in `apps/ayokoding-web`. `CheckPrerequisiteOrder` (`apps/ayokoding-web/internal/coursepaths/manifest.go`) checks ordering, and its unit test `TestCheckPrerequisiteOrderViolation` runs on fixtures only. No check runs it over the real manifests, and nothing checks the `assumes` rule.
 
 ## PM3 — Prerequisites list only true conceptual dependencies (rubric judgement)
 

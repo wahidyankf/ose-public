@@ -2,7 +2,6 @@ package parity
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -75,7 +74,7 @@ func CrawlSitemap(sitemap []byte, fetch redirect.ChainFetch, concurrency int) (C
 		return CrawlReport{}, fmt.Errorf("crawl sitemap: %w", err)
 	}
 	if len(paths) == 0 {
-		return CrawlReport{}, errors.New("crawl sitemap: the sitemap lists no locations")
+		return CrawlReport{}, errEmptySitemap
 	}
 	starts := make([]crawlStart, 0, len(paths))
 	for _, path := range paths {

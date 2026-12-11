@@ -10,7 +10,6 @@ package calculator
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 )
 
@@ -190,28 +189,28 @@ func LoadDataset(costOfLivingData, fxData []byte) (Dataset, RoleMatrix, error) {
 // buildIndexes validates the decoded dataset without reordering it.
 func (d *Dataset) buildIndexes() error {
 	if d.SnapshotDate == "" {
-		return errors.New("calculator: dataset is missing snapshotDate")
+		return errNoSnapshotDate
 	}
 	if len(d.Countries) == 0 {
-		return errors.New("calculator: dataset holds no countries")
+		return errNoCountries
 	}
 	if len(d.Cities) == 0 {
-		return errors.New("calculator: dataset holds no cities")
+		return errNoCities
 	}
 	if d.Fx.SnapshotDate == "" {
-		return errors.New("calculator: fx snapshot is missing fxSnapshotDate")
+		return errNoFxSnapshotDate
 	}
 	if len(d.Fx.RatesUSDPerUnit) == 0 {
-		return errors.New("calculator: fx snapshot holds no rates")
+		return errNoFxRates
 	}
 	d.byCity = make(map[string]*City, len(d.Cities))
 	for index := range d.Cities {
 		city := &d.Cities[index]
 		if city.ID == "" || city.CountryID == "" || city.Currency == "" || city.Region == "" {
-			return errors.New("calculator: dataset holds an incomplete city")
+			return errIncompleteCity
 		}
 		if _, ok := d.Fx.RatesUSDPerUnit[city.Currency]; !ok {
-			return errors.New("calculator: dataset holds a city with an unknown currency")
+			return errCityUnknownCurrency
 		}
 		d.byCity[city.ID] = city
 	}
@@ -219,16 +218,16 @@ func (d *Dataset) buildIndexes() error {
 	for index := range d.Countries {
 		country := &d.Countries[index]
 		if country.ID == "" {
-			return errors.New("calculator: dataset holds a country without an id")
+			return errCountryWithoutID
 		}
 		if len(country.EffectiveRate) == 0 {
-			return errors.New("calculator: dataset holds a country without an effective rate")
+			return errCountryWithoutRate
 		}
 		d.byCountry[country.ID] = country
 	}
 	for _, city := range d.Cities {
 		if _, ok := d.byCountry[city.CountryID]; !ok {
-			return errors.New("calculator: dataset holds a city with an unknown country")
+			return errCityUnknownCountry
 		}
 	}
 	return nil

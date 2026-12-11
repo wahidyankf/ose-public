@@ -135,7 +135,7 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 			}
 			index++
 			if index >= len(args) {
-				return "", fmt.Errorf("flag %s requires a value", name)
+				return "", fmt.Errorf("flag %s %w", name, errFlagNeedsValue)
 			}
 			return args[index], nil
 		}
@@ -155,7 +155,7 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 			}
 			siteFlagSet = true
 		default:
-			return Config{}, fmt.Errorf("unknown flag %q", argument)
+			return Config{}, fmt.Errorf("%w %q", errUnknownFlag, argument)
 		}
 	}
 	if flagPort != "" {
@@ -195,7 +195,7 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 		case FixtureParity, FixtureUnavailableCatalog:
 			cfg.Fixture = fixture
 		default:
-			return Config{}, fmt.Errorf("unknown --fixture %q: want parity or unavailable-catalog", fixture)
+			return Config{}, fmt.Errorf("%w %q: want parity or unavailable-catalog", errUnknownFixture, fixture)
 		}
 	}
 	return cfg, nil
@@ -254,14 +254,14 @@ func resolveSourceRoot(sources Sources, variable string, candidates []string) (s
 		return readable(named)
 	}
 	if sources.Working == "" {
-		return "", fmt.Errorf("%s is unset and no default root can be found: the working directory is unknown", variable)
+		return "", fmt.Errorf("%s %w: the working directory is unknown", variable, errNoDefaultRootFound)
 	}
 	repo := ""
 	for dir := sources.Working; repo == ""; dir = path.Dir(dir) {
 		if _, err := fs.Stat(sources.Root(dir), repoMarker); err == nil {
 			repo = dir
 		} else if path.Dir(dir) == dir {
-			return "", fmt.Errorf("%s is unset and no default root can be found: no %s holds or contains %s", variable, repoMarker, sources.Working)
+			return "", fmt.Errorf("%s %w: no %s holds or contains %s", variable, errNoDefaultRootFound, repoMarker, sources.Working)
 		}
 	}
 	for _, relative := range candidates {
@@ -270,7 +270,7 @@ func resolveSourceRoot(sources Sources, variable string, candidates []string) (s
 			return readable(dir)
 		}
 	}
-	return "", fmt.Errorf("%s is unset and no default root exists under %s (tried %s)", variable, repo, strings.Join(candidates, ", "))
+	return "", fmt.Errorf("%s %w under %s (tried %s)", variable, errNoDefaultRoot, repo, strings.Join(candidates, ", "))
 }
 
 var errNoRedirect = errors.New("no redirect")

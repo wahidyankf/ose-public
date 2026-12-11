@@ -126,7 +126,7 @@ func (l *loader) loadCourse(learnDir, locale, course string) error {
 			continue
 		}
 		if other, exists := seen[slug]; exists && other != kind {
-			return fmt.Errorf("content: slug collision in course %q: %q from learning/ and drilling/ (failing closed)", course, slug)
+			return fmt.Errorf("%w in course %q: %q from learning/ and drilling/ (failing closed)", errSlugCollision, course, slug)
 		}
 		seen[slug] = kind
 		l.loadPage(locale, course, kind, slug, full, display)

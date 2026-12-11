@@ -2,6 +2,7 @@ package corpus
 
 import (
 	"bytes"
+	"fmt"
 	"regexp"
 	"strings"
 	"sync"
@@ -122,7 +123,7 @@ func highlightLexer(language string) chroma.Lexer {
 func tokenSpans(lexer chroma.Lexer, text string) (string, error) {
 	iterator, err := chroma.Coalesce(lexer).Tokenise(nil, text)
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("tokenise: %w", err)
 	}
 	formatter := chromahtml.New(
 		chromahtml.WithClasses(true),

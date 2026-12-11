@@ -9,7 +9,6 @@ package benchmark
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 )
 
@@ -166,24 +165,24 @@ func LoadDataset(data []byte) (*Dataset, error) {
 // buildIndexes validates the decoded dataset without reordering it.
 func (d *Dataset) buildIndexes() error {
 	if d.LastUpdated == "" {
-		return errors.New("benchmark: dataset is missing lastUpdated")
+		return errNoLastUpdated
 	}
 	if len(d.Models) == 0 {
-		return errors.New("benchmark: dataset holds no models")
+		return errNoModels
 	}
 	if len(d.Config.Specs) == 0 {
-		return errors.New("benchmark: dataset holds no benchmark specs")
+		return errNoSpecs
 	}
 	if len(d.Config.Tiers) == 0 {
-		return errors.New("benchmark: dataset holds no tiers")
+		return errNoTiers
 	}
 	if d.Config.MinScoredBenchmarks < 1 {
-		return errors.New("benchmark: dataset holds no minimum scored benchmark count")
+		return errNoMinScored
 	}
 	d.specByID = make(map[string]BenchSpec, len(d.Config.Specs))
 	for _, spec := range d.Config.Specs {
 		if spec.ID == "" || spec.Version == "" || spec.Weight <= 0 {
-			return errors.New("benchmark: dataset holds an incomplete benchmark spec")
+			return errIncompleteSpec
 		}
 		d.specByID[spec.ID] = spec
 	}
@@ -192,7 +191,7 @@ func (d *Dataset) buildIndexes() error {
 		d.harnessSet[id] = true
 	}
 	if len(d.harnessSet) == 0 {
-		return errors.New("benchmark: dataset holds no harness display names")
+		return errNoHarnessNames
 	}
 	d.tierSet = make(map[string]bool, len(d.Config.Tiers))
 	for _, tier := range d.Config.Tiers {
@@ -210,7 +209,7 @@ func (d *Dataset) buildIndexes() error {
 	for index := range d.Models {
 		model := &d.Models[index]
 		if model.ID == "" {
-			return errors.New("benchmark: dataset holds a model without an id")
+			return errModelWithoutID
 		}
 		d.byID[model.ID] = model
 	}

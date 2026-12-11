@@ -5,7 +5,6 @@ package calculator
 // stores its own rate.
 
 import (
-	"errors"
 	"math"
 	"strconv"
 	"strings"
@@ -17,7 +16,7 @@ import (
 func FxToUSD(fx FxTable, currency string) (float64, error) {
 	rate, ok := fx.RatesUSDPerUnit[currency]
 	if !ok {
-		return 0, errors.New("calculator: unknown currency")
+		return 0, errUnknownCurrency
 	}
 	return rate, nil
 }

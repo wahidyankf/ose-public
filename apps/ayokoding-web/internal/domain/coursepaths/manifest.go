@@ -120,14 +120,14 @@ func isUnsafeID(id string) bool {
 func ValidatePathID(id string) error {
 	segments := strings.Split(id, "/")
 	if len(segments) < 2 {
-		return fmt.Errorf("path id %q must start with careers/ or skills/ and name a path", id)
+		return fmt.Errorf("path id %q %w and name a path", id, errPathPrefix)
 	}
 	if segments[0] != CategoryCareers && segments[0] != CategorySkills {
-		return fmt.Errorf("path id %q must start with careers/ or skills/", id)
+		return fmt.Errorf("path id %q %w", id, errPathPrefix)
 	}
 	for _, segment := range segments[1:] {
 		if !isKebabSegment(segment) {
-			return fmt.Errorf("path id %q has an invalid segment %q", id, segment)
+			return fmt.Errorf("path id %q %w %q", id, errInvalidSegment, segment)
 		}
 	}
 	return nil
@@ -136,7 +136,7 @@ func ValidatePathID(id string) error {
 // validateCourseID reports whether id is a single kebab-case course identity.
 func validateCourseID(id string) error {
 	if !isKebabSegment(id) {
-		return fmt.Errorf("course id %q must be kebab-case without slashes", id)
+		return fmt.Errorf("course id %q %w", id, errCourseIDShape)
 	}
 	return nil
 }
@@ -220,22 +220,22 @@ func ParseManifest(raw []byte) (Manifest, error) {
 		return Manifest{}, err
 	}
 	if file.Arc == "" {
-		return Manifest{}, fmt.Errorf("path %q must declare an arc", file.PathID)
+		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errNoArc)
 	}
 	if file.Title == "" || file.Description == "" {
-		return Manifest{}, fmt.Errorf("path %q must declare a title and description", file.PathID)
+		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errNoTitleOrDescription)
 	}
 	if file.RestructurePendingIn != "" && file.RestructurePendingIn != pendingAccountingRestructure && file.RestructurePendingIn != pendingERPRestructure {
-		return Manifest{}, fmt.Errorf("path %q carries an unknown restructure marker", file.PathID)
+		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errUnknownRestructure)
 	}
 	marked := file.RestructurePendingIn != ""
 	if marked {
 		want, ok := restructureAllowlist[file.PathID]
 		if !ok || want != file.RestructurePendingIn {
-			return Manifest{}, fmt.Errorf("path %q carries a restructure marker it is not allowed", file.PathID)
+			return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errRestructureNotAllowed)
 		}
 		if !isMarkedShape(file) {
-			return Manifest{}, fmt.Errorf("path %q must keep its single all-courses phase until its restructure", file.PathID)
+			return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errMustKeepAllCourses)
 		}
 	}
 	for _, id := range file.Assumes {
@@ -249,7 +249,7 @@ func ParseManifest(raw []byte) (Manifest, error) {
 		}
 	}
 	if len(file.Phases) == 0 {
-		return Manifest{}, fmt.Errorf("path %q must declare at least one phase", file.PathID)
+		return Manifest{}, fmt.Errorf("path %q %w", file.PathID, errNoPhases)
 	}
 	manifest := Manifest{
 		PathID:               file.PathID,
@@ -277,27 +277,27 @@ func ParseManifest(raw []byte) (Manifest, error) {
 // parsePhase validates one syllabus phase, preserving manifest order.
 func parsePhase(pathID string, phase filePhase, marked bool) (ManifestPhase, error) {
 	if !isKebabSegment(phase.ID) {
-		return ManifestPhase{}, fmt.Errorf("path %q has a phase with an invalid id", pathID)
+		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errPhaseInvalidID)
 	}
 	if phase.Title == "" {
-		return ManifestPhase{}, fmt.Errorf("path %q has a phase without a title", pathID)
+		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errPhaseNoTitle)
 	}
 	if phase.Kind != PhaseKindCore && phase.Kind != PhaseKindExtension {
-		return ManifestPhase{}, fmt.Errorf("path %q has a phase with kind %q, want core or extension", pathID, phase.Kind)
+		return ManifestPhase{}, fmt.Errorf("path %q %w %q, want core or extension", pathID, errPhaseKind, phase.Kind)
 	}
 	parsed := ManifestPhase{ID: phase.ID, Title: phase.Title, Kind: phase.Kind}
 	if phase.Outcome != nil {
 		if phase.Outcome.Can == "" {
-			return ManifestPhase{}, fmt.Errorf("path %q has a phase outcome without a can statement", pathID)
+			return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errOutcomeNoCan)
 		}
 		parsed.HasOutcome = true
 		parsed.OutcomeCan = phase.Outcome.Can
 		parsed.OutcomeCannotYet = phase.Outcome.CannotYet
 	} else if phase.Kind == PhaseKindCore && !marked {
-		return ManifestPhase{}, fmt.Errorf("path %q has a core phase without an outcome", pathID)
+		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errCoreNoOutcome)
 	}
 	if len(phase.Courses) == 0 {
-		return ManifestPhase{}, fmt.Errorf("path %q has a phase without courses", pathID)
+		return ManifestPhase{}, fmt.Errorf("path %q %w", pathID, errPhaseNoCourses)
 	}
 	for _, raw := range phase.Courses {
 		ref, err := parseCourseRef(raw)

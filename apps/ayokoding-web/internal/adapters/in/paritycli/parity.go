@@ -129,8 +129,10 @@ func encodeInventory(inventory parity.Inventory) []byte {
 // resolved against the repository root.
 func emitInventory(process Host, root, out string, data []byte) error {
 	if out == "" {
-		_, err := process.Stdout.Write(data)
-		return err
+		if _, err := process.Stdout.Write(data); err != nil {
+			return fmt.Errorf("write inventory: %w", err)
+		}
+		return nil
 	}
 	return process.WriteFile(resolve(root, out), data, 0o644)
 }
@@ -244,7 +246,7 @@ func repoRoot(process Host) (string, error) {
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			return "", fmt.Errorf("no repo-config.yml at or above %s", process.Working)
+			return "", fmt.Errorf("%w %s", errNoRepoConfig, process.Working)
 		}
 		dir = parent
 	}

@@ -4,6 +4,7 @@ package httpfetch
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
@@ -16,15 +17,15 @@ func New(client *http.Client) func(url string) (parity.Reply, error) {
 	return func(target string) (parity.Reply, error) {
 		request, err := http.NewRequestWithContext(context.Background(), http.MethodGet, target, nil)
 		if err != nil {
-			return parity.Reply{}, err
+			return parity.Reply{}, fmt.Errorf("fetch: %w", err)
 		}
 		response, err := client.Do(request)
 		if err != nil {
-			return parity.Reply{}, err
+			return parity.Reply{}, fmt.Errorf("fetch: %w", err)
 		}
 		reply := parity.Reply{Status: response.StatusCode, Location: response.Header.Get("Location")}
 		if err := response.Body.Close(); err != nil {
-			return parity.Reply{}, err
+			return parity.Reply{}, err //nolint:wrapcheck // the probe hands back the close failure itself, as its test pins
 		}
 		return reply, nil
 	}

@@ -113,11 +113,11 @@ func embeddedFor(urlPath string) (string, bool) {
 func assetQuery(urlPath string) (string, error) {
 	embedded, ok := embeddedFor(urlPath)
 	if !ok {
-		return "", fmt.Errorf("ayokoding-web: layout links unknown asset %q", urlPath)
+		return "", fmt.Errorf("%w %q", errUnknownAsset, urlPath)
 	}
 	version := assetVersion(embedded)
 	if version == "" {
-		return "", fmt.Errorf("ayokoding-web: layout links unembedded asset %q", urlPath)
+		return "", fmt.Errorf("%w %q", errUnembeddedAsset, urlPath)
 	}
 	return "?v=" + version, nil
 }

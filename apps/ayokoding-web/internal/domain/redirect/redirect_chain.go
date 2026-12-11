@@ -54,7 +54,7 @@ func FollowRedirectChain(fetch ChainFetch, start string) (ChainResult, error) {
 			current = location
 		default:
 			return ChainResult{Hops: hops, Final: current, Status: status},
-				fmt.Errorf("%s answered %d, want 200 or 308", current, status)
+				fmt.Errorf("%s %w %d, want 200 or 308", current, errUnexpectedAnswer, status)
 		}
 	}
 }

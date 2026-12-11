@@ -53,7 +53,7 @@ func collectManifestFiles(fsys fs.FS) ([]string, error) {
 		return nil
 	})
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("list manifests: %w", err)
 	}
 	sort.Strings(files)
 	return files, nil

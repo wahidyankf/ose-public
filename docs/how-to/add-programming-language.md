@@ -1,6 +1,6 @@
 ---
 title: "How to Add a Programming Language"
-description: "Step-by-step guide for adding programming languages to ayokoding-www following the Programming Language Content Standard"
+description: "Step-by-step guide for adding programming languages to ayokoding-web following the Programming Language Content Standard"
 category: how-to
 tags:
   - programming-languages
@@ -13,28 +13,28 @@ created: 2025-12-18
 
 # How to Add a Programming Language
 
-> **Note**: This guide was written when ayokoding-www was a Hugo static site. ayokoding-www has since migrated to Next.js 16. The content structure and tutorial standards remain applicable, but Hugo-specific instructions (frontmatter weights, `_index.md` navigation files, Hugo build commands, Hextra shortcodes) no longer apply. Content now lives at `apps/ayokoding-www/content/`.
+> **Note**: This guide was written when ayokoding-web was a Hugo static site. ayokoding-web has since been rewritten as a Go and htmx application. The content structure and tutorial standards remain applicable, but Hugo-specific instructions (frontmatter weights, `_index.md` navigation files, Hugo build commands, Hextra shortcodes) no longer apply. Content now lives at `apps/ayokoding-web/content/`.
 
-**Step-by-step guide for adding a new programming language to ayokoding-www following the Programming Language Content Standard.**
+**Step-by-step guide for adding a new programming language to ayokoding-web following the Programming Language Content Standard.**
 
-This guide walks you through the complete process of adding a new programming language (e.g., Kotlin, TypeScript, Rust, Clojure) to ayokoding-www. Follow these steps to ensure your content meets quality standards and integrates seamlessly with existing content.
+This guide walks you through the complete process of adding a new programming language (e.g., Kotlin, TypeScript, Rust, Clojure) to ayokoding-web. Follow these steps to ensure your content meets quality standards and integrates seamlessly with existing content.
 
 ## Prerequisites
 
 Before starting, ensure you have:
 
 - [ ] **Deep expertise** in the target language (5+ years experience recommended)
-- [ ] **Access to repository** with write permissions to `apps/ayokoding-www/`
+- [ ] **Access to repository** with write permissions to `apps/ayokoding-web/`
 - [ ] **Familiarity with conventions**:
   - [Programming Language Content Standard](../../repo-governance/conventions/tutorials/programming-language-content.md)
   - [Content Quality Principles](../../repo-governance/conventions/writing/quality.md)
 - [ ] **AI agents available**:
-  - `ayokoding-web-general-maker` (general content creation)
-  - `ayokoding-web-by-example-maker` (by-example tutorial creation)
-  - `ayokoding-web-general-checker` (general quality validation)
-  - `ayokoding-web-by-example-checker` (by-example tutorial validation)
-  - `ayokoding-web-facts-checker` (factual verification)
-  - `ayokoding-web-link-checker` (link validation)
+  - `apps-ayokoding-web-general-maker` (general content creation)
+  - `apps-ayokoding-web-by-example-maker` (by-example tutorial creation)
+  - `apps-ayokoding-web-general-checker` (general quality validation)
+  - `apps-ayokoding-web-by-example-checker` (by-example tutorial validation)
+  - `apps-ayokoding-web-facts-checker` (factual verification)
+  - `apps-ayokoding-web-link-checker` (link validation)
 - [ ] **Reference implementations** studied (review Golang, Python, or Java content)
 
 **Time Investment:** Adding a complete programming language requires creating 12,000-15,000 lines of high-quality content. Plan accordingly.
@@ -43,7 +43,7 @@ Before starting, ensure you have:
 
 ### Step 1.1: Choose Language and Validate Demand
 
-**Why:** Ensure the language addition provides value to ayokoding-www users.
+**Why:** Ensure the language addition provides value to ayokoding-web users.
 
 **Actions:**
 
@@ -101,10 +101,10 @@ Before starting, ensure you have:
 
 **Actions:**
 
-1. Navigate to ayokoding-www content directory:
+1. Navigate to ayokoding-web content directory:
 
    ```bash
-   cd apps/ayokoding-www/content/en/learn/swe/programming-languages/
+   cd apps/ayokoding-web/content/en/learn/swe/programming-languages/
    ```
 
 2. Create language directory (use lowercase, no special characters):
@@ -209,7 +209,7 @@ Before starting, ensure you have:
    **Note**: Programming language folders are at level 5 (`/en/learn/swe/programming-languages/[language]/`). The folder's `_index.md` uses level 5 weight (10002 to position among other languages), while content INSIDE the folder (like `overview.md`, `tutorials/`, etc.) uses level 6 weights starting at 100000.
 
 2. **Create `overview.md` (learning path guide)**:
-   - See [Golang overview.md](../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/golang/overview.md) as template
+   - See [Golang overview.md](../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/golang/overview.md) as template
    - Include: Full Set description, learning path table, tutorial structure, topics covered
 
 **Deliverable:** Navigation files with proper frontmatter and structure
@@ -222,11 +222,11 @@ Before starting, ensure you have:
 
 **Actions:**
 
-1. **Use ayokoding-web-general-maker agent**:
+1. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Initial Setup tutorial for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/tutorials/initial-setup.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Initial Setup tutorial for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/tutorials/initial-setup.md
 
    Coverage: 0-5% (Installation and verification)
    Topics: Installation (Windows/macOS/Linux), version verification, first Hello World program, basic tool setup
@@ -271,11 +271,11 @@ Before starting, ensure you have:
    - Use color-blind friendly palette (#0173B2, #DE8F05, #029E73)
    - Show progression: Concept A → Concept B → ... → Ready!
 
-3. **Use ayokoding-web-general-maker agent**:
+3. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Quick Start tutorial for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/tutorials/quick-start.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Quick Start tutorial for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/tutorials/quick-start.md
 
    Coverage: 5-30% (Touchpoints and core concepts)
    Touchpoints: [Your 8-12 concepts]
@@ -317,11 +317,11 @@ Before starting, ensure you have:
    - Level 3: Combine concepts
    - Level 4: Problem-solving challenges
 
-3. **Use ayokoding-web-general-maker agent**:
+3. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Beginner tutorial for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/tutorials/beginner.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Beginner tutorial for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/tutorials/beginner.md
 
    Coverage: 0-60% (Fundamentals)
    Topics: [Your 10-15 major sections]
@@ -358,11 +358,11 @@ Before starting, ensure you have:
    - Security best practices
    - Deployment patterns
 
-2. **Use ayokoding-web-general-maker agent**:
+2. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Intermediate tutorial for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/tutorials/intermediate.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Intermediate tutorial for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/tutorials/intermediate.md
 
    Coverage: 60-85% (Production-grade techniques)
    Topics: [Your 8-12 production topics]
@@ -397,11 +397,11 @@ Before starting, ensure you have:
    - Debugging strategies
    - Tooling and ecosystem
 
-2. **Use ayokoding-web-general-maker agent**:
+2. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Advanced tutorial for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/tutorials/advanced.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Advanced tutorial for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/tutorials/advanced.md
 
    Coverage: 85-95% (Expert mastery)
    Topics: [Your 6-10 expert topics]
@@ -460,11 +460,11 @@ Before starting, ensure you have:
 
    ```
 
-3. **Use ayokoding-web-general-maker agent**:
+3. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Cookbook for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/how-to/cookbook.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Cookbook for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/how-to/cookbook.md
 
    Include: 30-40 recipes organized by category
    Format: Problem → Solution → How It Works → Use Cases for each recipe
@@ -508,8 +508,8 @@ Before starting, ensure you have:
 3. **Create each guide** (can parallelize with agent):
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create how-to guide: [Guide Title] for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/how-to/[filename].md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create how-to guide: [Guide Title] for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/how-to/[filename].md
 
    Include: Problem statement, solution (step-by-step), how it works, variations, common pitfalls
    Reference: [Link to similar guide in reference language]"
@@ -552,11 +552,11 @@ Before starting, ensure you have:
 
 3. **Include "What Makes [Language] Special" section**
 
-4. **Use ayokoding-web-general-maker agent**:
+4. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Best Practices document for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/explanation/best-practices.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Best Practices document for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/explanation/best-practices.md
 
    Include: Language philosophy, idiomatic patterns, good/bad examples, category organization
    Reference: [Link to reference language best-practices.md]"
@@ -590,11 +590,11 @@ Before starting, ensure you have:
    - Major (performance, maintainability)
    - Minor (style, idioms)
 
-4. **Use ayokoding-web-general-maker agent**:
+4. **Use apps-ayokoding-web-general-maker agent**:
 
    ```
-   Spawn ayokoding-web-general-maker agent:
-   "Create Anti-Patterns document for [Language] at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/explanation/anti-patterns.md
+   Spawn apps-ayokoding-web-general-maker agent:
+   "Create Anti-Patterns document for [Language] at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/explanation/anti-patterns.md
 
    Include: Common mistakes, bad/better examples, severity categorization
    Reference: [Link to reference language anti-patterns.md]"
@@ -630,11 +630,11 @@ Before starting, ensure you have:
 
 **Actions:**
 
-1. **Run ayokoding-web-general-checker**:
+1. **Run apps-ayokoding-web-general-checker**:
 
    ```
-   Spawn ayokoding-web-general-checker agent:
-   "Validate all [Language] content at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/
+   Spawn apps-ayokoding-web-general-checker agent:
+   "Validate all [Language] content at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/
 
    Check: content quality principles, structure compliance"
    ```
@@ -653,11 +653,11 @@ Before starting, ensure you have:
 
 **Actions:**
 
-1. **Run ayokoding-web-facts-checker**:
+1. **Run apps-ayokoding-web-facts-checker**:
 
    ```
-   Spawn ayokoding-web-facts-checker agent:
-   "Verify factual accuracy for [Language] content at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/
+   Spawn apps-ayokoding-web-facts-checker agent:
+   "Verify factual accuracy for [Language] content at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/
 
    Validate: Code examples, command syntax, version numbers, external references, technical claims"
    ```
@@ -676,11 +676,11 @@ Before starting, ensure you have:
 
 **Actions:**
 
-1. **Run ayokoding-web-link-checker**:
+1. **Run apps-ayokoding-web-link-checker**:
 
    ```
-   Spawn ayokoding-web-link-checker agent:
-   "Validate links in [Language] content at apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/
+   Spawn apps-ayokoding-web-link-checker agent:
+   "Validate links in [Language] content at apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/
 
    Check: Internal links, external URLs, cross-references"
    ```
@@ -738,24 +738,17 @@ Before starting, ensure you have:
 
 ### Step 5.2: Deploy to Production
 
-**Why:** Make content available to ayokoding-www users.
+**Why:** Make content available to ayokoding-web users.
 
 **Actions:**
 
 1. **Verify on main branch**: Ensure all changes are committed to `main`
 
-2. **Run ayokoding-web-deployer**:
-
-   ```
-   Spawn ayokoding-web-deployer agent:
-   "Deploy ayokoding-www to production (ayokoding.com)
-
-   This will sync prod-ayokoding-www branch with main and trigger Vercel deployment."
-   ```
+2. **Release to production**: Merge the content to `main`. The release pipeline releases `main` to the ayokoding-web VM at the next scheduled release, so the content reaches ayokoding.com then. No deploy branch exists to sync.
 
 3. **Verify deployment**:
-   - Check Vercel deployment status
-   - Visit <../../apps/ayokoding-www/content/en/learn/swe/programming-languages/[language]/>
+   - Check that `/_release` shows the merged commit once the scheduled release has run
+   - Visit <../../apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/>
    - Navigate through tutorials
    - Test a few code examples
 
@@ -788,14 +781,14 @@ Before starting, ensure you have:
 
 1. Make updates on `main` branch (Trunk Based Development)
 2. Run validation agents (content-checker, facts-checker, link-checker)
-3. Deploy via ayokoding-web-deployer
+3. Merge to `main`; the next scheduled release deploys the update
 4. No need for feature branches for small updates
 
 ## Troubleshooting
 
 ### Common Issues
 
-**Issue:** ayokoding-web-general-checker reports content convention violations
+**Issue:** apps-ayokoding-web-general-checker reports content convention violations
 
 **Solution:** Review [Programming Language Content Standard](../../repo-governance/conventions/tutorials/programming-language-content.md) and fix violations. Common issues:
 
@@ -816,7 +809,7 @@ Before starting, ensure you have:
   - `tutorials/overview.md`: **1000000** (level 7)
   - `how-to/overview.md`: **1000000** (RESET - different parent)
 
-**Issue:** ayokoding-web-facts-checker reports ❌ Error or 📅 Outdated
+**Issue:** apps-ayokoding-web-facts-checker reports Error or Outdated findings
 
 **Solution:** Update technical claims with current information:
 
@@ -876,9 +869,9 @@ Use this final checklist to verify completion:
 
 ### Quality
 
-- [ ] ayokoding-web-general-checker audit clean
-- [ ] ayokoding-web-facts-checker audit clean (✅ Verified)
-- [ ] ayokoding-web-link-checker validation passed
+- [ ] apps-ayokoding-web-general-checker audit clean
+- [ ] apps-ayokoding-web-facts-checker audit clean (Verified)
+- [ ] apps-ayokoding-web-link-checker validation passed
 - [ ] Manual quality review complete
 - [ ] All code examples tested and runnable
 - [ ] Mermaid diagrams use approved color palette
@@ -886,7 +879,7 @@ Use this final checklist to verify completion:
 ### Publishing
 
 - [ ] Content committed to main branch
-- [ ] Deployed to production via ayokoding-web-deployer
+- [ ] Released to production (merged to `main`; `/_release` shows the deployed commit)
 - [ ] Verified live on ayokoding.com
 - [ ] Announcement published
 
@@ -899,7 +892,7 @@ Use this final checklist to verify completion:
 - [ ] Cross-references: 15+ per tutorial
 - [ ] Code examples: 25+ per major tutorial
 
-**Congratulations!** You've successfully added a new programming language to ayokoding-www following the Programming Language Content Standard. Your content is now part of a consistent, high-quality educational platform.
+**Congratulations!** You've successfully added a new programming language to ayokoding-web following the Programming Language Content Standard. Your content is now part of a consistent, high-quality educational platform.
 
 ## Related Documentation
 

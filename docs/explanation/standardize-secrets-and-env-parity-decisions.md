@@ -128,7 +128,7 @@ an explicitly-blessed unprefixed shared name, not an oversight.
 > [Environment Variable Naming Standard](../../repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md)
 > for the rule now in force. The text below is kept as the historical record of what was decided.
 
-**Decision (historical)**: In Next.js webs (`ose-www`, `ayokoding-www`, etc.), `PORT` stays
+**Decision (historical)**: In Next.js webs (`ose-www`, `organiclever-www`, and the retired `ayokoding-www` site), `PORT` stays
 unprefixed — it is a framework-reserved name the Next.js dev server reads natively. In the F#
 backends then in the tree, the port var took the full prefix (`<PRODUCT>_BE_PORT`-style names).
 

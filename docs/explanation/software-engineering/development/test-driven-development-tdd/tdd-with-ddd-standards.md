@@ -19,7 +19,7 @@ created: 2026-02-09
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: Complete [AyoKoding TDD By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/test-driven-development-tdd/by-example/) and [AyoKoding DDD By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/patterns-and-principles/) before using these standards.
+**REQUIRED**: Complete [AyoKoding TDD By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/test-driven-development-tdd/by-example/) and [AyoKoding DDD By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/patterns-and-principles/) before using these standards.
 
 ## Purpose
 

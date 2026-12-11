@@ -74,8 +74,8 @@ a developer's `.env.local` values are never silently clobbered by a stray tier f
 
 ### Next.js
 
-All three Next.js apps (`ayokoding-www`, `ose-www`, `organiclever-www`) use the same loader
-pattern, canonically implemented at `apps/ayokoding-www/src/env-loader.ts`. It calls `dotenv.config({ override: false })` against the
+Both Next.js apps (`ose-www`, `organiclever-www`) use the same loader
+pattern, canonically implemented at `apps/ose-www/src/env-loader.ts`. It calls `dotenv.config({ override: false })` against the
 resolved `.env.<tier>` path, then runs immediately as a module-level side effect
 (`loadTierEnv()` at the bottom of the file).
 

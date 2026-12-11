@@ -23,7 +23,7 @@ created: 2026-03-09
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: You MUST understand Rust fundamentals from [AyoKoding Rust Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/_index.md) before using these standards.
+**REQUIRED**: You MUST understand Rust fundamentals from [AyoKoding Rust Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/_index.md) before using these standards.
 
 **This document is OSE Platform-specific**, not a Rust tutorial.
 
@@ -68,7 +68,7 @@ The compiler automates memory management:
 
 ## Ownership Rules
 
-Ownership, move semantics, and cloning are taught in AyoKoding Rust By Example: [Example 8: Ownership Basics](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-8-ownership-basics), [Example 9: Move Semantics](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-9-move-semantics), and [Example 10: Clone for Deep Copy](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-10-clone-for-deep-copy).
+Ownership, move semantics, and cloning are taught in AyoKoding Rust By Example: [Example 8: Ownership Basics](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-8-ownership-basics), [Example 9: Move Semantics](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-9-move-semantics), and [Example 10: Clone for Deep Copy](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-10-clone-for-deep-copy).
 
 ## Borrowing Rules
 
@@ -93,13 +93,13 @@ fn log_contract(contract: MurabahaContract) { // Takes ownership unnecessarily!
 }
 ```
 
-The borrow rules the compiler enforces are taught in AyoKoding Rust By Example: [Example 11: References and Borrowing](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-11-references-and-borrowing), [Example 12: Mutable References](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-12-mutable-references), and [Example 13: Borrowing Rules](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-13-borrowing-rules).
+The borrow rules the compiler enforces are taught in AyoKoding Rust By Example: [Example 11: References and Borrowing](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-11-references-and-borrowing), [Example 12: Mutable References](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-12-mutable-references), and [Example 13: Borrowing Rules](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/beginner.md#example-13-borrowing-rules).
 
 ## Lifetime Annotations
 
 **MUST** add lifetime annotations when the compiler cannot infer how long references live. Most functions do not need explicit lifetimes (lifetime elision handles common cases).
 
-When annotations are required, how elision works, and how structs hold references are taught in AyoKoding Rust By Example: [Example 29: Lifetime Annotations Basics](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-29-lifetime-annotations-basics), [Example 30: Lifetime Elision Rules](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-30-lifetime-elision-rules), and [Example 31: Struct Lifetimes](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-31-struct-lifetimes).
+When annotations are required, how elision works, and how structs hold references are taught in AyoKoding Rust By Example: [Example 29: Lifetime Annotations Basics](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-29-lifetime-annotations-basics), [Example 30: Lifetime Elision Rules](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-30-lifetime-elision-rules), and [Example 31: Struct Lifetimes](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-31-struct-lifetimes).
 
 **Avoid lifetime explosion**:
 
@@ -232,7 +232,7 @@ impl Drop for DatabaseConnection {
 
 **SHOULD** understand `Pin<T>` when working with async/await and self-referential types. Most async code does not need to use `Pin` directly — the compiler handles it.
 
-What `Pin` and `Unpin` guarantee, and when pinning (including `Box::pin`) is required, are taught in [AyoKoding Rust By Example, Example 71: Pin and Unpin](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/advanced.md#example-71-pin-and-unpin).
+What `Pin` and `Unpin` guarantee, and when pinning (including `Box::pin`) is required, are taught in [AyoKoding Rust By Example, Example 71: Pin and Unpin](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/advanced.md#example-71-pin-and-unpin).
 
 ## Common Issues and Solutions
 

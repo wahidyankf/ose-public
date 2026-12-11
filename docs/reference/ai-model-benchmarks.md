@@ -11,19 +11,9 @@ created: 2026-04-19
 
 # AI Model Benchmarks Reference
 
-Canonical benchmark reference for all AI models used in this project. Last updated: 2026-10-08 (generated tables — roster, pricing, frontier, capability-summary); hand-curated model-by-model prose was last refreshed 2026-07-05 and describes the older benchmark set — see the captions inside each generated block for the authoritative date, and [Current Consensus](#current-consensus-independent-results-only) for how the generated tables score models.
+**Frozen snapshot (2026-12-11)**: the generator for this page belonged to the retired AyoKoding Next.js app, and the AI benchmark refresh workflow no longer regenerates it, so the generated tables below are not updated.
 
-> **Derived data tables.** The data tables in this reference are generated from
-> [`apps/ayokoding-www/src/features/ai-benchmark/core/data/models.ts`](../../apps/ayokoding-www/src/features/ai-benchmark/core/data/models.ts)
-> (the single source of truth) — namely the OpenCode Go roster, the per-harness pricing, the
-> frontier/big-brand reference, and the consensus capability summary. Each table is
-> rewritten between a matched pair of HTML-comment markers (`BEGIN GENERATED` / `END GENERATED`), so
-> hand-edits inside those pairs are overwritten on every refresh — edit `models.ts` instead, then
-> regenerate. Refresh with
-> `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-benchmark-reference`;
-> check for drift with
-> `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:validate-benchmark-reference`. All other prose (benchmark
-> definitions, tier rationale, caveats) is hand-maintained and preserved verbatim.
+Canonical benchmark reference for all AI models used in this project. Last updated: 2026-10-08 (generated tables — roster, pricing, frontier, capability-summary); hand-curated model-by-model prose was last refreshed 2026-07-05 and describes the older benchmark set — see the captions inside each generated block for the authoritative date, and [Current Consensus](#current-consensus-independent-results-only) for how the generated tables score models.
 
 ## Purpose and Scope
 
@@ -391,7 +381,7 @@ the roster meets — an explicit, accepted tradeoff, not an oversight. See Decis
 
 <!-- BEGIN GENERATED: roster -->
 
-> Last updated 2026-11-15 — 33 OpenCode Go models with an identified vendor. Derived from `apps/ayokoding-www/src/features/ai-benchmark/core/data/models.ts`.
+> Last updated 2026-11-15 — 33 OpenCode Go models with an identified vendor.
 
 | Model ID                     | Name                                    | Vendor      | Tier         | Consensus | Other harnesses                                                   |
 | ---------------------------- | --------------------------------------- | ----------- | ------------ | --------- | ----------------------------------------------------------------- |

@@ -190,7 +190,7 @@ Gherkin and adapters.
 
 ### For Developers
 
-**Prerequisites**: Complete [AyoKoding TDD](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/test-driven-development-tdd/) and [AyoKoding BDD](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning paths first.
+**Prerequisites**: Complete [AyoKoding TDD](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/test-driven-development-tdd/) and [AyoKoding BDD](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning paths first.
 
 1. **TDD Workflow** - Follow [TDD Cycle Standards](test-driven-development-tdd/tdd-cycle-standards.md) for Red-Green-Refactor
 2. **Testing Standards** - Apply [Testing Standards](test-driven-development-tdd/testing-standards.md) for FIRST principles
@@ -199,7 +199,7 @@ Gherkin and adapters.
 
 ### For Teams Adopting BDD
 
-**Prerequisites**: Complete [AyoKoding BDD](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning path first.
+**Prerequisites**: Complete [AyoKoding BDD](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning path first.
 
 1. **Collaboration** - Follow [Three Amigos Standards](behaviour-driven-development-bdd/three-amigos-standards.md) for discovery sessions
 2. **Gherkin Writing** - Apply [Gherkin Standards](behaviour-driven-development-bdd/gherkin-standards.md) for feature files
@@ -208,7 +208,7 @@ Gherkin and adapters.
 
 ### For Architects and Technical Leads
 
-**Prerequisites**: Complete [AyoKoding TDD](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/test-driven-development-tdd/) and [AyoKoding BDD](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning paths first.
+**Prerequisites**: Complete [AyoKoding TDD](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/test-driven-development-tdd/) and [AyoKoding BDD](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning paths first.
 
 1. **Review Complete Standards** - Read [TDD Standards](test-driven-development-tdd/README.md) — OSE TDD standards; and [BDD Guidance](behaviour-driven-development-bdd/README.md) — OSE guidance for applying canonical Gherkin and adapters
 2. **Architecture Integration** - Follow [TDD with DDD Standards](test-driven-development-tdd/tdd-with-ddd-standards.md)
@@ -217,7 +217,7 @@ Gherkin and adapters.
 
 ### For QA Engineers and Business Analysts
 
-**Prerequisites**: Complete [AyoKoding BDD](../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning path first.
+**Prerequisites**: Complete [AyoKoding BDD](../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/) learning path first.
 
 1. **Collaboration Standards** - Follow [Three Amigos Standards](behaviour-driven-development-bdd/three-amigos-standards.md)
 2. **Gherkin Writing** - Apply [Gherkin Standards](behaviour-driven-development-bdd/gherkin-standards.md)

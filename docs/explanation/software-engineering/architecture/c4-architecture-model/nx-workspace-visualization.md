@@ -17,7 +17,7 @@ created: 2026-02-09
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: You MUST understand C4 fundamentals from [AyoKoding C4 Architecture Model](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/c4-model/) before using these standards.
+**REQUIRED**: You MUST understand C4 fundamentals from [AyoKoding C4 Architecture Model](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/c4-model/) before using these standards.
 
 **This document is OSE Platform-specific**, defining how to visualize Nx workspace structure in C4 diagrams for THIS codebase.
 
@@ -42,9 +42,7 @@ This document defines **authoritative standards** for visualizing Nx monorepo st
 ```
 apps/
 ├── ose-www/        # Next.js 16 fullstack platform
-├── ayokoding-www/          # Next.js 16 fullstack platform
-├── ayokoding-web/          # Go service
-└── ayokoding-cli/          # Go CLI tool
+└── ayokoding-web/  # Go web service
 ```
 
 **C4 Container Diagram**:
@@ -52,12 +50,9 @@ apps/
 ```mermaid
 graph TD
     accTitle: Apps → Containers
-    accDescr: AyoKoding CLI Container: Go Course example checks leads to AyoKoding Web Next.js 16, tRPC Educational content via Checks examples Containers; and 2 more links.
+    accDescr: OSE Platform Web and AyoKoding Web are the two web containers in this workspace.
     OseWeb["OSE Platform Web<br/>[Next.js 16 App<br/>Router]<br/>Landing page"]:::blue
-    AyoWeb["AyoKoding Web<br/>[Next.js 16, tRPC]<br/>Educational content"]:::blue
-    AyoCLI["AyoKoding CLI<br/>[Container: Go]<br/>Course example<br/>checks"]:::blue
-
-    AyoCLI -->|"Checks examples<br/>[Containers]"| AyoWeb
+    AyoWeb["AyoKoding Web<br/>[Go, htmx]<br/>Educational content"]:::blue
 
     classDef blue fill:#0173B2,stroke:#000000,color:#FFFFFF
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
@@ -98,8 +93,7 @@ If an app has an Nx dependency on a library it builds (for example, `ayokoding-w
 **Examples**:
 
 - `"OSE Platform Web<br/>[Container: Next.js 16 (App Router)]<br/>Landing page and platform documentation"`
-- `"AyoKoding Web<br/>[Container: Next.js 16 (App Router, TypeScript, tRPC)]<br/>Bilingual educational content"`
-- `"AyoKoding CLI<br/>[Container: Go (Cobra)]<br/>Course example checks"`
+- `"AyoKoding Web<br/>[Container: Go, htmx]<br/>Bilingual educational content"`
 - `"Zakat API<br/>[Container: Spring Boot]<br/>Zakat calculation business logic"`
 
 ## Example: OSE Platform Container Diagram
@@ -111,15 +105,14 @@ If an app has an Nx dependency on a library it builds (for example, `ayokoding-w
 ```mermaid
 graph LR
     accTitle: Full Platform View
-    accDescr: AyoKoding CLI Container: Go Course example checks leads to AyoKoding Web Next.js 16, tRPC Educational content; and 3 more links.
+    accDescr: OSE Platform Web leads to Vercel Next.js hosting; AyoKoding Web leads to a VM host.
     OseWeb["OSE Platform Web<br/>[Next.js 16 App<br/>Router]<br/>Landing page"]:::blue
-    AyoWeb["AyoKoding Web<br/>[Next.js 16, tRPC]<br/>Educational content"]:::blue
-    AyoCLI["AyoKoding CLI<br/>[Container: Go]<br/>Course example<br/>checks"]:::blue
+    AyoWeb["AyoKoding Web<br/>[Go, htmx]<br/>Educational content"]:::blue
     Vercel["Vercel<br/>[Platform]<br/>Next.js hosting"]:::teal
+    VM["VM<br/>[Platform]<br/>Go hosting"]:::teal
 
-    AyoCLI --> AyoWeb
     OseWeb --> Vercel
-    AyoWeb --> Vercel
+    AyoWeb --> VM
 
     classDef blue fill:#0173B2,stroke:#000000,color:#FFFFFF
     classDef teal fill:#029E73,stroke:#000000,color:#000000

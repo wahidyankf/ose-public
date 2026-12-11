@@ -49,7 +49,7 @@ Multiple domain-focused standards files covering specific areas (testing, securi
 - **TypeScript**: Active for frontend applications, including Next.js sites
 - **F#**: Active for the shared `libs/fsharp-env-loader` library (consumed by app code outside this repo); no F# backend or CLI app remains in the tree
 - **Rust**: Retained for the AyoKoding Rust course content standards only; no active platform app (Rhino was ported to F# 2026-08-30)
-- **C# and Java**: Not used for first-party code and have no standards here. Both appear only as AyoKoding course content under `apps/ayokoding-www/content/`. F# remains the default for new backends
+- **C# and Java**: Not used for first-party code and have no standards here. Both appear only as AyoKoding course content under `apps/ayokoding-web/content/`. F# remains the default for new backends
 
 ## Purpose
 
@@ -152,7 +152,7 @@ F# is a functional-first .NET language where immutability is the default and dis
 
 **Rust development with ownership-based memory safety, zero-cost abstractions, and Axum**
 
-Rust guarantees memory safety and fearless concurrency without a garbage collector, making it ideal for high-performance, security-critical systems. No platform app currently uses Rust — Rhino, its last user, was ported to F# 2026-08-30 — but these standards remain active for the AyoKoding Rust course content under `apps/ayokoding-www/content/`.
+Rust guarantees memory safety and fearless concurrency without a garbage collector, making it ideal for high-performance, security-critical systems. No platform app currently uses Rust — Rhino, its last user, was ported to F# 2026-08-30 — but these standards remain active for the AyoKoding Rust course content under `apps/ayokoding-web/content/`.
 
 **Use Rust when you need:**
 

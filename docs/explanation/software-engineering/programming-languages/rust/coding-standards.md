@@ -23,7 +23,7 @@ created: 2026-03-09
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: You MUST understand Rust fundamentals from [AyoKoding Rust Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/_index.md) before using these standards.
+**REQUIRED**: You MUST understand Rust fundamentals from [AyoKoding Rust Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/_index.md) before using these standards.
 
 **This document is OSE Platform-specific**, not a Rust tutorial. We define HOW to apply Rust in THIS codebase, not WHAT Rust is.
 

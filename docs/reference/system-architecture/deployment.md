@@ -18,11 +18,10 @@ Deployment architecture, environment branches, and Vercel configuration for the 
 ```mermaid
 graph LR
     accTitle: Deployment Diagram
-    accDescr: main branch Trunk-Based Dev leads to prod-ose-www Deploy Only via Merge/Push; main branch Trunk-Based Dev leads to prod-ayokoding-www Deploy Only - Next.js via Merge/Push; and 11 more links.
+    accDescr: main branch Trunk-Based Dev leads to prod-ose-www Deploy Only via Merge/Push; main branch Trunk-Based Dev leads to prod-organiclever-www Deploy Only via Merge/Push; and 8 more links.
     subgraph "Source Control"
         MAIN[main branch<br/>Trunk-Based Dev]
         PROD_OSE[prod-ose-www<br/>Deploy Only]
-        PROD_AYO[prod-ayokoding-www<br/>Deploy Only -<br/>Next.js]
         PROD_OL[prod-<br/>organiclever-www<br/>Deploy Only]
     end
 
@@ -34,22 +33,18 @@ graph LR
 
     subgraph "Deployment Targets"
         VERCEL_OSE[Vercel<br/>www.oseplatform.com]
-        VERCEL_AYO[Vercel<br/>www.ayokoding.com]
         VERCEL_OL[Vercel<br/>www.organiclever.com]
         LOCAL[Local Binary<br/>CLI Tools]
     end
 
     MAIN -->|Merge/Push| PROD_OSE
-    MAIN -->|Merge/Push| PROD_AYO
     MAIN -->|Merge/Push| PROD_OL
 
     PROD_OSE --> NEXT_BUILD
-    PROD_AYO --> NEXT_BUILD
     PROD_OL --> NEXT_BUILD
     MAIN --> RUST_BUILD
 
     NEXT_BUILD --> VERCEL_OSE
-    NEXT_BUILD --> VERCEL_AYO
     NEXT_BUILD --> VERCEL_OL
     RUST_BUILD --> LOCAL
 
@@ -62,10 +57,10 @@ graph LR
     classDef brown fill:#CA9161,stroke:#000000,color:#000000
     classDef orange fill:#DE8F05,stroke:#000000,color:#000000
     class MAIN blue
-    class PROD_OSE,PROD_AYO,PROD_OL teal
+    class PROD_OSE,PROD_OL teal
     class NX_BUILD,LOCAL purple
     class NEXT_BUILD,RUST_BUILD brown
-    class VERCEL_OSE,VERCEL_AYO,VERCEL_OL orange
+    class VERCEL_OSE,VERCEL_OL orange
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
 ```
 
@@ -73,7 +68,7 @@ graph LR
 
 ### Vercel Deployment
 
-**Next.js Sites** (ose-www, ayokoding-www, organiclever-www):
+**Next.js Sites** (ose-www, organiclever-www):
 
 - **Build Framework**: Next.js (standalone output)
 - **Build Command**: `next build`
@@ -91,13 +86,16 @@ graph LR
 - Static assets (css/js/fonts/images): 1 year immutable cache
 - HTML pages: Standard caching
 
+### VM Release (ayokoding-web)
+
+ayokoding-web is a Go application served from a VM. It has no Vercel build and no `prod-*` deploy branch. The release pipeline releases `main` to the VM on a schedule, so a merge reaches production at the next scheduled release. The `/_release` page shows the deployed commit.
+
 ### Environment Branches
 
 - **Purpose**: Deployment triggers only
-- **Branches**: `prod-ose-www`, `prod-ayokoding-www`
+- **Branches**: `prod-ose-www`
 - **Policy**: NEVER commit directly to these branches outside CI automation
 - **Workflows** (here, "deploy" means a **branch force-push** — Vercel builds web from the pushed branch;
   a be-build-deploy workflow fires for backends):
-  - `ayokoding-www-test-local-deploy-prod.yml` (6 AM / 6 PM WIB) → `prod-ayokoding-www`
   - `ose-www-test-local-deploy-prod.yml` (6 AM / 6 PM WIB) → `prod-ose-www`
   - All workflows can also be triggered manually from the GitHub Actions UI

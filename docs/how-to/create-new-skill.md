@@ -306,7 +306,7 @@ skills:
 
 **Wrong**: `description: "Helps with documentation tasks"`
 
-**Right**: `description: "Provides a guide for creating content on ayokoding-www, a Next.js 16 fullstack content platform. Auto-loads when task mentions bilingual content, by-example tutorials, programming language tutorials, or ayokoding-www site development."`
+**Right**: `description: "Provides a guide for creating content on ayokoding-web, a Go and htmx content platform. Auto-loads when task mentions bilingual content, by-example tutorials, programming language tutorials, or ayokoding-web site development."`
 
 **Why**: Generic descriptions won't trigger auto-loading reliably. Be specific about terminology and use cases.
 

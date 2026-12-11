@@ -26,13 +26,13 @@ These are **OSE Platform-specific standards**, not an introduction to Hexagonal 
 
 **You MUST understand hexagonal architecture fundamentals before using these standards:**
 
-- **[Hexagonal Architecture Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/overview.md)** — Core concepts: ports, adapters, domain isolation, driving vs driven ports
-- **[Hexagonal Architecture By Example in FP](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Ports as function type aliases, adapters as record literals, partial application DI
-- **[Hexagonal Architecture By Example in OOP](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Ports as interfaces, adapters as implementing classes, constructor DI
+- **[Hexagonal Architecture Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/overview.md)** — Core concepts: ports, adapters, domain isolation, driving vs driven ports
+- **[Hexagonal Architecture By Example in FP](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Ports as function type aliases, adapters as record literals, partial application DI
+- **[Hexagonal Architecture By Example in OOP](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Ports as interfaces, adapters as implementing classes, constructor DI
 
 **What this documentation covers**: OSE Platform-specific port naming, adapter package placement, composition root wiring (illustrated in F#/Giraffe), Nx target integration, OrganicLever bounded context wiring, and hexagonal-specific testing conventions.
 
-**What this documentation does NOT cover**: hexagonal architecture concepts, port/adapter theory, general DI patterns (those are in ayokoding-www).
+**What this documentation does NOT cover**: hexagonal architecture concepts, port/adapter theory, general DI patterns (those are in ayokoding-web).
 
 **See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
@@ -118,4 +118,4 @@ Each bounded context hexagon corresponds to a C4 Container. Ports correspond to 
 - **[FSM Standards](../finite-state-machine-fsm/README.md)** — Entity lifecycle management within the domain core
 - **[C4 Architecture Model](../c4-architecture-model/README.md)** — Container and component visualization of hexagonal layers
 - **[Architecture Index](../README.md)** — All architecture pattern documentation
-- **[Hexagonal Architecture Tutorials](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/)** — Educational counterpart (conceptual foundation and worked examples)
+- **[Hexagonal Architecture Tutorials](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/)** — Educational counterpart (conceptual foundation and worked examples)

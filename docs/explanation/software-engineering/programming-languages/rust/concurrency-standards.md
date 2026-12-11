@@ -23,7 +23,7 @@ created: 2026-03-09
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: You MUST understand Rust fundamentals from [AyoKoding Rust Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/_index.md) before using these standards.
+**REQUIRED**: You MUST understand Rust fundamentals from [AyoKoding Rust Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/_index.md) before using these standards.
 
 **This document is OSE Platform-specific**, not a Rust tutorial.
 
@@ -67,7 +67,7 @@ Rust automates concurrency safety:
 
 ## Fearless Concurrency: Send and Sync
 
-What `Send` and `Sync` mean, and which standard-library types implement them, are taught in [AyoKoding Rust By Example, Example 50: Send and Sync Traits](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-50-send-and-sync-traits).
+What `Send` and `Sync` mean, and which standard-library types implement them, are taught in [AyoKoding Rust By Example, Example 50: Send and Sync Traits](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/intermediate.md#example-50-send-and-sync-traits).
 
 **MUST** use `Arc<T>` (not `Rc<T>`) for shared ownership across threads or async tasks, as the [Memory Management Standards](memory-management-standards.md) require:
 

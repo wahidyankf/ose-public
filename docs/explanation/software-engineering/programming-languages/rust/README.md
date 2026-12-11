@@ -88,12 +88,12 @@ These are **OSE Platform-specific style guides**, not a first introduction to Ru
 
 **You MUST understand Rust fundamentals before using these standards:**
 
-- **[Rust Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/)** - Complete language coverage
-- **[Rust By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/)** - Annotated code examples from basic to advanced
+- **[Rust Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/)** - Complete language coverage
+- **[Rust By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/rust/by-example/)** - Annotated code examples from basic to advanced
 
 **What this documentation covers**: OSE Platform naming conventions, framework choices, repository-specific patterns, how to apply Rust knowledge in THIS codebase.
 
-**What this documentation does NOT cover**: Rust syntax, ownership/borrowing fundamentals, language concepts (those are in ayokoding-www).
+**What this documentation does NOT cover**: Rust syntax, ownership/borrowing fundamentals, language concepts (those are in ayokoding-web).
 
 **See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 

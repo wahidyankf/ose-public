@@ -61,13 +61,14 @@ graph LR
   `./rhino md internal-link validate`)
 - **`repo-config.yml`**: Declares every value RHINO enforces
 
-### ayokoding-www Components (Next.js Fullstack Platform)
+### ayokoding-web Components (Go and htmx)
 
 **Component Responsibilities:**
 
-- **Next.js App Router**: Static generation and routing for educational content
-- **tRPC API**: Backend API for content retrieval, search, and navigation
-- **Content Directory**: Co-located markdown content at `apps/ayokoding-www/content/`
+- **Go HTTP server**: `net/http` routing and `html/template` rendering, started from `cmd/ayokoding-web`
+- **Corpus manifests**: Content and course manifests at `apps/ayokoding-web/manifests/`
+- **Content Directory**: Co-located markdown content at `apps/ayokoding-web/content/`
+- **Browser assets**: Small TypeScript scripts under `apps/ayokoding-web/assets/js/`, bundled with esbuild
 - **Bilingual Support**: Default English with Indonesian content
 
 ## C4 Level 4: Code Architecture

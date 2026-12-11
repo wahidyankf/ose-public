@@ -170,23 +170,6 @@ The former scheduled whole-repository quality workflow is retired. Gate-surface 
 deployment responsibilities. Product workflows cover their owning groups, while
 `non-product-full-quality.yml` covers libraries and executable tools.
 
-### AyoKoding Examples Check Workflows
-
-**Files**: `.github/workflows/_reusable-ayokoding-www-examples-check.yml` (shared selection
-`since` or `all`, sharded) and `.github/workflows/ayokoding-www-examples-check.yml` (monthly
-full run).
-
-**PR gate**: when `ayokoding-www` or `ayokoding-cli` is affected, `pr-quality-gate.yml` plans
-the shards (one shard for 8 or fewer affected courses, else four) and calls the reusable
-workflow with selection `since` against the PR base. The `quality-gate` join includes the
-examples jobs.
-
-**Monthly full run**: cron `17 3 1 * *` (03:17 UTC on day 1 of each month), selection `all`
-over four shards, plus manual `workflow_dispatch`.
-
-**Cadence rule**: course runs happen on the PR gate (affected courses) and monthly (every
-course). No daily schedule exists for course runs.
-
 ### Non-Product Full-Quality Workflow
 
 **File**: `.github/workflows/non-product-full-quality.yml`
@@ -200,15 +183,11 @@ ordered jobs fail closed; Integration and E2E remain outside pre-commit, pre-pus
 **Purpose**: Ensure libraries and executable tools receive full scheduled test-layer coverage even
 when no product deployment workflow owns them.
 
-### AyoKoding Web Test + Deploy Workflow
+### AyoKoding Web Release
 
-**File**: `.github/workflows/ayokoding-www-test-local-deploy-prod.yml`
+**Release**: ayokoding-web is released from `main` to a VM by the release pipeline. It has no deploy branch, and Vercel does not build it. Releases run on a schedule, so a merge reaches production at the next scheduled release. The `/_release` page shows the deployed commit.
 
-**Trigger**: Scheduled (6 AM and 6 PM WIB daily) or manual `workflow_dispatch` — no push trigger
-
-**Steps**: Full local-stack test pipeline via `_reusable-www-test-local-deploy.yml` (lint, typecheck, test:quick, E2E), then "deploy" by force-pushing `main` to `prod-ayokoding-www`; Vercel auto-builds.
-
-**Purpose**: Deploy ayokoding.com (Next.js 16 fullstack content platform)
+**Purpose**: Serve ayokoding.com, a Go and htmx application, from a VM
 
 ### OSE Platform Web Test + Deploy Workflow
 

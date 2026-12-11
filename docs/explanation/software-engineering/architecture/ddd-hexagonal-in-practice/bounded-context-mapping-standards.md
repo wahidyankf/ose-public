@@ -22,7 +22,7 @@ OSE Platform standards for translating DDD bounded context decisions into Hexago
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: Complete [DDD Bounded Context Standards](../domain-driven-design-ddd/bounded-context-standards.md), [Hexagonal Architecture Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/overview.md), and [Cases Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/by-example/cases/overview.md) before applying these standards.
+**REQUIRED**: Complete [DDD Bounded Context Standards](../domain-driven-design-ddd/bounded-context-standards.md), [Hexagonal Architecture Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/overview.md), and [Cases Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/by-example/cases/overview.md) before applying these standards.
 
 ## Standard 1: One Bounded Context — One Hexagon
 
@@ -40,7 +40,7 @@ isolated hexagon within that backend's package structure.
 
 **Rationale**: Hexagonal architecture's value — replaceable adapters, testable domain core — is lost when the hexagon boundary does not coincide with the context boundary. Mixing contexts inside the hexagon means the domain core cannot be independently reasoned about, tested, or evolved.
 
-**See**: [DDD + Hexagonal Tutorials — Bounded Context Wiring](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/by-example/cases/in-oop/beginner.md) for a worked example.
+**See**: [DDD + Hexagonal Tutorials — Bounded Context Wiring](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/by-example/cases/in-oop/beginner.md) for a worked example.
 
 ## Standard 2: Context Map Patterns Translate to Port/Adapter Patterns
 
@@ -129,7 +129,7 @@ GoodsReceiptEventPublisherPort    // Receiving context, domain event
 
 Context mapping is the strategic design decision. Port/adapter structure is the implementation decision. Without an explicit rule connecting the two, teams make the context map correctly in theory and then muddy it in code by letting contexts share adapters, merge repository implementations, or skip the translation layer. These standards close that gap.
 
-**Educational counterpart**: [Cases](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/by-example/cases/overview.md)
+**Educational counterpart**: [Cases](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/by-example/cases/overview.md)
 
 ## Related Documentation
 

@@ -136,10 +136,8 @@ func encodeInventory(inventory parity.Inventory) []byte {
 // resolved against the repository root.
 func emitInventory(process Host, root, out string, data []byte) error {
 	if out == "" {
-		if _, err := process.Stdout.Write(data); err != nil {
-			return fmt.Errorf("write inventory: %w", err)
-		}
-		return nil
+		_, err := process.Stdout.Write(data)
+		return err //nolint:wrapcheck // the CLI prints this error verbatim after "parity: ", as it did before the refactor
 	}
 	return process.WriteFile(resolve(root, out), data, outputFileMode)
 }

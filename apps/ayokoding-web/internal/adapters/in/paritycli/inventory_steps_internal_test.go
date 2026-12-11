@@ -126,8 +126,9 @@ func TestEmitInventoryReportsAFailedStdoutWrite(t *testing.T) {
 	t.Parallel()
 	host := newFakeRig(nil, nil).host
 	host.Stdout = failingWriter{}
-	if err := emitInventory(host, "/repo", "", []byte("{}\n")); err == nil {
-		t.Fatal("failed stdout write returned no error")
+	// The CLI prints this error verbatim after "parity: ", so its text is the writer's own, unwrapped.
+	if err := emitInventory(host, "/repo", "", []byte("{}\n")); err == nil || err.Error() != "disk full" {
+		t.Fatalf("failed stdout write returned %v, want the writer's own error", err)
 	}
 }
 

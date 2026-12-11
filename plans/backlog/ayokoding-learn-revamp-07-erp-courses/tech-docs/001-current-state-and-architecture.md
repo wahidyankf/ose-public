@@ -57,7 +57,7 @@ flowchart TD
   SPEC["course spec<br/>syllabus/courses"] --> MAKER["maker agent<br/>(mode-specific)"]
   MAKER --> PAGES["course pages<br/>learning, drilling,<br/>capstone"]
   MAKER --> UNITS["example units<br/>code + run.yaml"]
-  UNITS --> HARNESS["author check<br/>run and compare output"]
+  UNITS --> HARNESS["author check<br/>run, compare output"]
   PAGES --> HARNESS
   PAGES --> GATES["mode gate +<br/>Content Quality Gate"]
   PAGES --> FM["course frontmatter<br/>category, format,<br/>hours"]

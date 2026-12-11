@@ -126,7 +126,7 @@ flowchart LR
   C["content/en/learn/<br/>courses/&lt;slug&gt;/<br/>Markdown +<br/>frontmatter"] --> G["course-filler guard<br/>FG1 to FG6"]
   B["course-filler-<br/>baseline.ts<br/>closed list"] --> G
   U["learning/code,<br/>drilling/code,<br/>capstone/code units"] --> G
-  U --> H["author check<br/>run and compare output"]
+  U --> H["author check<br/>run, compare output"]
   C --> D["metadata drift test<br/>estimatedHours"]
   C --> K["filler-course-<br/>completion<br/>floors, layout,<br/>safe lab"]
   G --> T["ayokoding-web:<br/>test:quick"]

@@ -77,7 +77,7 @@ flowchart LR
   accDescr: Capstone course Markdown and frontmatter are read by the content repository and by the content-shape unit test. Capstone code units are run only by the author. The AI Engineer manifest is parsed by the course-paths schema and checked by the integrity and AI manifest tests. The quality gates read the course Markdown and the code and judge it.
   C["content/en/learn/<br/>courses/&lt;slug&gt;/<br/>Markdown +<br/>frontmatter"] --> R["content repository<br/>ContentMeta"]
   C --> T["content-shape test<br/>capstone-course-<br/>completion"]
-  K["learning/code,<br/>drilling/code,<br/>capstone/code units"] --> H["author check<br/>run and compare output"]
+  K["learning/code,<br/>drilling/code,<br/>capstone/code units"] --> H["author check<br/>run, compare output"]
   M["manifests/careers/<br/>.../ai-engineer.json"] --> S["course-paths schema<br/>+ integrity and<br/>AI tests"]
   R --> L["course library<br/>outlineCourseIds"]
   S --> L

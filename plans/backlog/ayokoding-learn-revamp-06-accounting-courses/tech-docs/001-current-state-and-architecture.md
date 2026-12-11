@@ -76,7 +76,7 @@ flowchart LR
   S --> L
   L --> T["tRPC coursePaths<br/>getRouteData"]
   T --> U["path landing, rail,<br/>roadmap, catalog"]
-  K["learning/code,<br/>drilling/code,<br/>capstone/code units"] --> H["author check<br/>run and compare output"]
+  K["learning/code,<br/>drilling/code,<br/>capstone/code units"] --> H["author check<br/>run, compare output"]
 
   classDef blue fill:#0173B2,stroke:#000000,color:#FFFFFF,stroke-width:2px
   classDef orange fill:#DE8F05,stroke:#000000,color:#000000,stroke-width:2px

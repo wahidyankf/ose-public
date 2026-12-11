@@ -42,8 +42,9 @@ import (
 
 // TestContract runs the non-exempt web-contract corpus against real listeners
 // and fixture roots.
+//
+//nolint:paralleltest // it builds its own binary into the shared glue.SuiteBinary and binds the fixed test port 3191, as TestBrowserProgressPathLanding does
 func TestContract(t *testing.T) {
-	t.Parallel()
 	// The integration suite runs under the integration adapter or with no
 	// adapter named; any other adapter must not reach this suite silently.
 	if adapter, _ := glue.RequestedAdapter(); adapter != "" && adapter != "integration" {

@@ -69,8 +69,9 @@ func registerContinueSteps(ctx *godog.ScenarioContext, world *glue.World) {
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: A phase line reads its status word, icon, and meter from its count
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: The course landing status shows the icon of its state
 // @scenario specs/apps/ayokoding/web/behaviours/learning-progress/browser-progress.feature: Completion on a real lesson survives a reload
+//
+//nolint:paralleltest // it builds its own binary into the shared glue.SuiteBinary and binds the fixed test port 3191, as TestContract does
 func TestBrowserProgressPathLanding(t *testing.T) {
-	t.Parallel()
 	binary, err := glue.BuildBinary(t)
 	if err != nil {
 		t.Fatalf("integration binary must build: %v", err)

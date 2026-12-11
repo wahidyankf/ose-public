@@ -78,8 +78,9 @@ func serveAt(t *testing.T, address string) {
 
 // TestWaitReadyReportsAServerThatDiedBeforeListening pins the defect behind the CI flake: a server that exits before it
 // answers must be reported with its exit status and stderr at once, not as a bare timeout after a fixed deadline.
+//
+//nolint:paralleltest // it starts a child process and picks a port by releasing it, which a parallel test could take
 func TestWaitReadyReportsAServerThatDiedBeforeListening(t *testing.T) {
-	t.Parallel()
 	proc := startHelper(t, "dies")
 	err := glue.WaitReady("http://"+freeAddress(t)+"/en", proc, func() {})
 	if err == nil {
@@ -95,8 +96,9 @@ func TestWaitReadyReportsAServerThatDiedBeforeListening(t *testing.T) {
 // TestWaitReadyFollowsASlowServerToItsFirstAnswer pins the other half: a live server that listens only after many
 // refused probes, more than the old fifteen-second deadline allowed at its probe interval, is waited for. The probe
 // count is the clock, so the test needs no sleep. Any HTTP status is an answer.
+//
+//nolint:paralleltest // it starts a child process and picks a port by releasing it, which a parallel test could take
 func TestWaitReadyFollowsASlowServerToItsFirstAnswer(t *testing.T) {
-	t.Parallel()
 	const oldDeadlineProbes = 15 * 5
 	proc := startHelper(t, "idle")
 	address := freeAddress(t)
@@ -116,8 +118,9 @@ func TestWaitReadyFollowsASlowServerToItsFirstAnswer(t *testing.T) {
 }
 
 // TestWaitReadyReturnsAtOnceForAnAnsweringServer checks the plain path: a live server that answers is ready without a pause.
+//
+//nolint:paralleltest // it starts a child process and picks a port by releasing it, which a parallel test could take
 func TestWaitReadyReturnsAtOnceForAnAnsweringServer(t *testing.T) {
-	t.Parallel()
 	proc := startHelper(t, "idle")
 	address := freeAddress(t)
 	serveAt(t, address)

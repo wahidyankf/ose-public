@@ -41,8 +41,9 @@ import (
 
 // TestContract runs the web-contract corpus through the driver the
 // AYOKODING_BDD_ADAPTER environment names.
+//
+//nolint:paralleltest // under the e2e adapter it sets the shared glue.SuiteBinary and binds the fixed test port 3191
 func TestContract(t *testing.T) {
-	t.Parallel()
 	adapter, binary := glue.RequestedAdapter()
 	if adapter == "" {
 		adapter = "unit"

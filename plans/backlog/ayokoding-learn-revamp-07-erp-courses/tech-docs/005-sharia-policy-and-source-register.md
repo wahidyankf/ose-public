@@ -11,7 +11,7 @@ register below is updated in place. A fact that a course uses and Phase 1 could 
 title only, with no number, date, or link.
 
 **Which text wins.** Phase 0 reads plan 06's merged module
-(`.agents/skills/apps-ayokoding-www-developing-content/reference/sharia-content.md`), its merged
+(`.agents/skills/apps-ayokoding-web-developing-content/reference/sharia-content.md`), its merged
 `accounting-course-completion.feature`, and its merged AAOIFI URL register, and records any difference from this
 page in `<plan>/evidence/phase-0-contracts.md`. The merged text wins. If plan 06 shipped without the module (it is
 a hard dependency, so this is not expected), the executor stops at a `[HUMAN]` checkpoint instead of writing a

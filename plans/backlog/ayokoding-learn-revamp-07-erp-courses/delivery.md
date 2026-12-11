@@ -75,7 +75,7 @@ are natural pauses inside the one branch; no phase is merged on its own.
 
 - **Plan path after promotion:** `plans/in-progress/ayokoding-learn-revamp-07-erp-courses/` (written
   below as `<plan>/`). Evidence goes to `<plan>/evidence/`.
-- **Course folder:** `<dir>` means `apps/ayokoding-www/content/en/learn/courses/<slug>` for the course
+- **Course folder:** `<dir>` means `apps/ayokoding-web/content/en/learn/courses/<slug>` for the course
   in hand.
 - **Scratch:** the execution ledger, saved partial work, and probe content live in the execution
   worktree's `local-tmp/ayokoding-learn/` (gitignored). The ledger is
@@ -93,13 +93,11 @@ are natural pauses inside the one branch; no phase is merged on its own.
 - **Evidence hygiene:** evidence files contain repository-relative paths only. Never paste an
   absolute home-directory path, a hostname, a token, or `.env*` content (the PR leak review treats
   machine-specific values as leaks).
-- **Never commit** `apps/ayokoding-www/next-env.d.ts` (the dev server and `next build` rewrite it) or
-  `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
+- **Never commit** `.serena/project.yml`. Before every commit run `rtk git status --short` and restore either file with
   `rtk git checkout -- <file>` if it shows as modified.
-- **Never touch** `.env.prod` or `.env.stag`. If the dev server needs a variable, copy the key from
-  `apps/ayokoding-www/.env.example` into an uncommitted `apps/ayokoding-www/.env.local`.
-- **English only.** Nothing under `apps/ayokoding-www/content/id/**` changes. After every
-  `GEN-INDEXES`, `rtk git status --short -- apps/ayokoding-www/content/id` prints nothing.
+- **Never touch** `.env.prod` or `.env.stag`.
+- **English only.** Nothing under `apps/ayokoding-web/content/id/**` changes. After every
+  `rtk git status --short -- apps/ayokoding-web/content/id` prints nothing.
 - **Bounded loops:** every maker→checker loop and every quality gate in this plan (mode gate, Content
   Quality Gate, specs, rules, docs, UI, and code review loops) runs at most 2 cycles; a harness repair
   runs at most 2 attempts. A course, file, or finding still failing after the cap is recorded as
@@ -120,41 +118,27 @@ are natural pauses inside the one branch; no phase is merged on its own.
 
 Run every command from the execution worktree root. Expected results are stated at each use.
 
-| Name                   | Command                                                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UNIT-FE <file>`       | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit-fe <file>`                                        |
-| `UNIT-NODE <file>`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . --cwd apps/ayokoding-www -- npx vitest run --project unit <file>`                                           |
-| `TYPECHECK`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:typecheck`                                                              |
-| `LINT`                 | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-www:lint`                                                                      |
-| `UNIT`                 | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:unit`                                                              |
-| `COVERAGE`             | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-www:test:coverage`                                                             |
-| `COVERAGE-BE-E2E`      | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:coverage`                                                      |
-| `QUICK`                | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:test:quick`                                                             |
-| `E2E-QUICK`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:quick`                                                      |
-| `BE-E2E-QUICK`         | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:quick`                                                      |
-| `INTEGRATION`          | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:test:integration`                                                          |
-| `E2E`                  | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-fe-e2e:test:e2e`                                                           |
-| `BE-E2E`               | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www-be-e2e:test:e2e`                                                           |
-| `GEN-INDEXES`          | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:generate-indexes`                                                   |
-| `VALIDATE-INDEXES`     | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:validate-indexes`                                                       |
-| `DEV`                  | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-www` (serves `http://localhost:3101`)                                         |
-| `BUILD`                | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:build`                                                                     |
-| `START`                | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-www:start` (serves port 3101)                                                 |
-| `HARNESS-GENERATE`     | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ./rhino harness adapters generate`                                                                      |
-| `HARNESS-VALIDATE`     | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino harness adapters validate`                                                                          |
-| `LINT-MD`              | `rtk npm run lint:md`                                                                                                                                                                 |
-| `CORPUS-GUARD`         | `UNIT-NODE tests/unit/be-steps/course-metadata.steps.ts` (plan 03's real-corpus guard; it prints "Expected estimatedHours for every non-outline course:" on drift)                    |
-| `CLI-BUILD`            | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-cli:build`                                                                  |
-| `EX-VALIDATE [<slug>]` | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples validate [--course <slug>]`                               |
-| `EX-SYNC <slug>`       | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples sync --course <slug>`                                     |
-| `EX-SYNC-WRITE <slug>` | `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples sync --write --course <slug>`                         |
-| `EX-RUN <slug>`        | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples run --course <slug>`                                         |
-| `EX-RECORD <slug>`     | `rtk ./hippo run --class transactional --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples run --course <slug> --record`                            |
-| `EX-CHECK <slug>`      | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples check --course <slug>`                                       |
-| `EX-CHECK-SINCE`       | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-www:examples:check` (selects the opted-in courses changed since `origin/main`) |
-| `EX-COVERAGE`          | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- apps/ayokoding-cli/dist/ayokoding-cli examples coverage`                                                 |
-| `FORMAT-PY <files>`    | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ruff format --no-cache <files>` (Phase 0 confirms this form)                                            |
-| `FORMAT-MD <files>`    | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- npx prettier --write <files>`                                                                           |
+| Name                | Command                                                                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `TYPECHECK`         | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:typecheck`                   |
+| `LINT`              | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-web:lint`                           |
+| `UNIT`              | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:unit`                   |
+| `COVERAGE`          | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-web:test:behaviour:coverage`        |
+| `COVERAGE-BE-E2E`   | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:behaviour:coverage` |
+| `QUICK`             | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick`                  |
+| `E2E-QUICK`         | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:quick`           |
+| `BE-E2E-QUICK`      | `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:quick`           |
+| `INTEGRATION`       | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration`               |
+| `E2E`               | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`                |
+| `BE-E2E`            | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:e2e`                |
+| `DEV`               | `rtk ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:dev`                           |
+| `BUILD`             | `rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:build`                          |
+| `HARNESS-GENERATE`  | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ./rhino harness adapters generate`                           |
+| `HARNESS-VALIDATE`  | `rtk ./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino harness adapters validate`                               |
+| `LINT-MD`           | `rtk npm run lint:md`                                                                                                                      |
+| `CORPUS-GUARD`      | The author's manual check: confirm every non-outline course's `_index.md` has `estimatedHours` (no Go test covers plan 03's drift message) |
+| `FORMAT-PY <files>` | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- ruff format --no-cache <files>` (Phase 0 confirms this form) |
+| `FORMAT-MD <files>` | `rtk ./hippo run --class transactional --resource-tier light --disk-path . -- npx prettier --write <files>`                                |
 
 Notes:
 
@@ -163,20 +147,20 @@ Notes:
   scenarios and deletions are half done; their gates name the commands and the expected failures. From
   the end of Phase 3 on, `QUICK` must exit 0. Wave commits in Phase 2 keep `QUICK` green because they add
   only complete courses.
-- The `EX-*` commands need a running Docker daemon and a built CLI (`CLI-BUILD`). `EX-RECORD` writes
-  only expected files that are missing; it never overwrites one. `EX-CHECK-SINCE` runs every changed
+- The `EX-*` commands need a running Docker daemon and a built CLI (). `EX-RECORD` writes
+  only expected files that are missing; it never overwrites one. runs every changed
   opted-in course: late in this plan that is most of the 30 courses, so it takes hours; run it in the
   background and poll.
-- `E2E` builds the app with the fixture manifests in `apps/ayokoding-www-fe-e2e/fixtures/manifests/`
+- `E2E` builds the app with the fixture manifests in `apps/ayokoding-web-fe-e2e/fixtures/manifests/`
   and runs every scenario in three browsers. `INTEGRATION` depends on `build`, so it is heavy too.
-- `DEV` and `START` both bind port 3101: never run them at the same time, and stop each one before
-  `E2E` or `BE-E2E` (their Playwright `webServer` also binds 3101).
+- `DEV` both bind the local dev port: never run them at the same time, and stop each one before
+  `E2E` or `BE-E2E` (their Playwright `webServer` also binds the local dev port).
 
 ### Agent Topology
 
 The root coordinator owns the file ledger, integration, every gate, and every commit. Phase 2 fans out
 to at most 3 background maker agents per wave, one per course, using the maker for the course's mode
-(`apps-ayokoding-www-by-example-maker` or `apps-ayokoding-www-annotated-concept-maker`), then the
+(`apps-ayokoding-web-by-example-maker` or `apps-ayokoding-web-annotated-concept-maker`), then the
 mode's checker and quality gate, the Content Quality Gate, and a harness job. Gherkin goes to
 `specs-maker` (checked by `specs-checker`). The TypeScript work of Phase 3 runs one slice at a time,
 delegated to `swe-developer`, because the slices share the course-paths files and their tests. Phase 5
@@ -219,18 +203,18 @@ flowchart TD
       archival are separate commits.
 - [ ] Follow Conventional Commits: `<type>(<scope>): <description>`, imperative, no period, header
       at most 100 characters. Planned messages:
-  - `test(ayokoding-www): point outline-example tests at a capstone course` (Phase 1)
-  - `docs(ayokoding-www): write ERP courses, wave N` (13 commits; the body names the slugs, one per line)
-  - `feat(ayokoding-www): restructure the ERP paths and remove the pending mechanism` (Phase 3)
-  - `fix(ayokoding-www): <finding summary>` (one per tester-gate fix, if any)
-  - `docs(ayokoding-www): propagate the ERP path model into rules and docs` (Phase 6)
-  - `docs(ayokoding-www): link checked AAOIFI sources in the Sharia ERP courses` (Phase 7)
+  - `test(ayokoding-web): point outline-example tests at a capstone course` (Phase 1)
+  - `docs(ayokoding-web): write ERP courses, wave N` (13 commits; the body names the slugs, one per line)
+  - `feat(ayokoding-web): restructure the ERP paths and remove the pending mechanism` (Phase 3)
+  - `fix(ayokoding-web): <finding summary>` (one per tester-gate fix, if any)
+  - `docs(ayokoding-web): propagate the ERP path model into rules and docs` (Phase 6)
+  - `docs(ayokoding-web): link checked AAOIFI sources in the Sharia ERP courses` (Phase 7)
   - `docs(plans): record ayokoding-learn-revamp-07 evidence`
   - `chore(plans): move ayokoding-learn-revamp-07-erp-courses to done`
 - [ ] Keep each change with its tests, specs, regenerated indexes, docs, and generated harness
       routes in the same commit; stage explicit paths only, never `git add -A`.
 - [ ] Before every commit, run `rtk git status --short` and confirm
-      `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are neither staged nor modified.
+      `.serena/project.yml` is neither staged nor modified.
 
 ---
 
@@ -247,7 +231,7 @@ checklists in Phase 2 name each step with its acceptance, and this section is th
 | S1 Shared pages    | Root overview, learning overview, code README, and (PostgreSQL courses with a Python unit) the lockfile                              | `EX-VALIDATE <slug>` shows no layout finding; the lockfile is a byte copy of the Phase 0 lock |
 | S2 to S4 Examples  | Level pages (By Example) or theme pages (Annotated-Concept), each example with its unit and recorded output; capstone and course map | `EX-RUN <slug>` exits 0 so far; the pages hold exactly the planned example headings           |
 | S5 Drilling        | The drilling page with its exact H2 sections and the kata units                                                                      | `EX-RUN <slug>` exits 0; the counts and the word floor of the drilling convention are met     |
-| S6 Metadata        | Frontmatter, prerequisites by rubric, `## References`, `GEN-INDEXES`, real `estimatedHours`                                          | `CORPUS-GUARD` names no row for the course                                                    |
+| S6 Metadata        | Frontmatter, prerequisites by rubric, `## References`, real `estimatedHours`                                                         | `CORPUS-GUARD` names no row for the course                                                    |
 | Measure            | The measuring commands of tech-docs/003                                                                                              | Every number meets its target                                                                 |
 | Harness pre-check  | `EX-CHECK <slug>` before any gate                                                                                                    | Exit 0 (at most 2 repair attempts)                                                            |
 | Sharia checks      | SH1 to SH4 (Sharia courses only)                                                                                                     | All four hold                                                                                 |
@@ -326,19 +310,17 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
       may run in parallel after the Go rewrite when the DAG permits; do not gate this plan on their status.
 - [ ] [AI] Each earlier plan's product is on `origin/main`. Run each command and record its result in
       `<plan>/evidence/phase-0-contracts.md`:
-  - plan 02: `rtk git cat-file -e origin/main:apps/ayokoding-www/src/features/course-paths/core/skills-restructure-allowlist.ts`
-    exits 0, and `rtk git grep -n "plan-07" origin/main -- apps/ayokoding-www/src/features/course-paths/core`
+  - plan 02: `rtk git cat-file -e origin/main:apps/ayokoding-web/src/features/course-paths/core/skills-restructure-allowlist.ts`
+    exits 0, and `rtk git grep -n "plan-07" origin/main -- apps/ayokoding-web/src/features/course-paths/core`
     shows the narrowed marker enum and exactly two allowlist entries (plan 06 removed the accounting ones);
-  - plan 03: `rtk git cat-file -e origin/main:apps/ayokoding-www/src/features/content/core/course-metadata.ts`
-    exits 0, and `rtk git grep -n "erp-systems" origin/main -- apps/ayokoding-www/src` shows the category;
-  - plan 04: `rtk git grep -n -e progressCoursesDone -e roadmapCoursesCount origin/main -- apps/ayokoding-www/src`
+  - plan 03: `rtk git cat-file -e origin/main:apps/ayokoding-web/src/features/content/core/course-metadata.ts`
+    exits 0, and `rtk git grep -n "erp-systems" origin/main -- apps/ayokoding-web/src` shows the category;
+  - plan 04: `rtk git grep -n -e progressCoursesDone -e roadmapCoursesCount origin/main -- apps/ayokoding-web/src`
     shows the flat-mode keys this plan removes;
-  - plan 05: `rtk git grep -n "examples:check" origin/main -- apps/ayokoding-www/project.json` shows the Nx
-    target, and `rtk git ls-tree -r --name-only origin/main apps/ayokoding-cli` lists the Go project;
-  - plan 06: `rtk git cat-file -e origin/main:.agents/skills/apps-ayokoding-www-developing-content/reference/sharia-content.md`
+  - plan 05 (delivered and since retired): no check runs, because the example-harness tool is not in the repository;
+  - plan 06: `rtk git cat-file -e origin/main:.agents/skills/apps-ayokoding-web-developing-content/reference/sharia-content.md`
     exits 0; `rtk git ls-tree -r --name-only origin/main specs/apps/ayokoding/www/behaviours/backend/content`
-    lists `accounting-course-completion.feature`; `rtk git grep -n "psql" origin/main -- apps/ayokoding-cli`
-    shows the toolchain entry.
+    lists `accounting-course-completion.feature`;
 - [ ] [HUMAN] **Only if any check above fails:** stop and report which plan or product is missing. The user
       decides; the series order (decision 42) makes a missing earlier plan an unexpected state. Do not
       continue on an assumption.
@@ -354,7 +336,7 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
       "same") in `<plan>/evidence/phase-0-contracts.md`. Acceptance: no row is missing. A renamed item
       is used under its merged name from here on; a missing item stops execution (`[HUMAN]` report).
 - [ ] [AI] Read plan 06's merged Sharia module
-      (`.agents/skills/apps-ayokoding-www-developing-content/reference/sharia-content.md`), its merged
+      (`.agents/skills/apps-ayokoding-web-developing-content/reference/sharia-content.md`), its merged
       `accounting-course-completion.feature` and step file, and its merged AAOIFI URL register. Record
       every difference from [tech-docs/005](./tech-docs/005-sharia-policy-and-source-register.md) (the
       rule text, the callout and disclaimer wording, the superseded-standards list, the path of the
@@ -388,7 +370,7 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
       "already done" with the commit that did it, and add a row (with its command) for any marker
       mechanism that is not in the table. Acceptance: every row is "present" with its hit list, "already
       done" with a commit, or newly added.
-- [ ] [AI] Run `rtk git grep -n "restructurePendingIn" -- apps/ayokoding-www/src/server`. Acceptance: no
+- [ ] [AI] Run `rtk git grep -n "restructurePendingIn" -- apps/ayokoding-web/src/server`. Acceptance: no
       hit. A hit means the marker reaches the tRPC payload: record the line `api-gate: applies` in
       `<plan>/evidence/phase-0-baseline.md`. No hit means the API contract does not change: record the line
       `api-gate: not applicable` and the reason. Phase 5 follows that record.
@@ -401,10 +383,10 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
 - [ ] [AI] Run `INTEGRATION`, then `E2E`, then `BE-E2E`. Acceptance: all exit 0 with every scenario
       passing; save the pass counts. If one fails before any change, fix the root cause first per the
       failure-handling rule.
-- [ ] [AI] Run `VALIDATE-INDEXES`. Acceptance: exit 0.
-- [ ] [AI] Run `CLI-BUILD`, then `EX-COVERAGE`. Acceptance: exit 0; save the covered and applicable
+- [ ] [AI] Run . Acceptance: exit 0.
+- [ ] [AI] Run then `EX-COVERAGE`. Acceptance: exit 0; save the covered and applicable
       counts (the 24 accounting courses are covered; the 30 ERP courses are not opted in yet).
-- [ ] [AI] Outline baseline: run `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md`.
+- [ ] [AI] Outline baseline: run `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md`.
       Acceptance: 38 files, namely the 30 ERP courses and the 8 capstone courses. Record the list. A
       different count means an earlier plan changed the set: record the difference, and stop at a
       `[HUMAN]` report if an ERP course is missing from the list or a non-ERP, non-capstone course is on it.
@@ -415,17 +397,17 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
       `<plan>/evidence/phase-0-inventory.md`; for a difference, the merged value wins (plan 02 or 06 may
       have revised it) and the spec file and path file are edited to match.
 - [ ] [AI] Start `DEV` in the background. With Playwright MCP at 1280×800, open
-      `http://localhost:3101/en/learn/paths/skills/conventional-erp`,
-      `http://localhost:3101/en/learn/paths/skills/sharia-erp`, and `http://localhost:3101/en/learn/paths/skills`.
+      `<local dev origin>/en/learn/paths/skills/conventional-erp`,
+      `<local dev origin>/en/learn/paths/skills/sharia-erp`, and `<local dev origin>/en/learn/paths/skills`.
       Acceptance: the ERP pages are flat lists with the old wording; the hub shows plan 06's statement.
       Save `<plan>/evidence/phase-0-before-conventional-erp-en-1280px.png`,
       `phase-0-before-sharia-erp-en-1280px.png`, and `phase-0-before-skills-hub-en-1280px.png`. Stop
-      `DEV`, then run `rtk git status --short` and restore `apps/ayokoding-www/next-env.d.ts` if changed.
+      `DEV`, then run `rtk git status --short` and restore any stray file that changed.
 
 ### Lock Source and Probes
 
 - [ ] [AI] **Lock source.** Read plan 06's merged
-      `apps/ayokoding-www/content/en/learn/courses/general-ledger-system-architecture/learning/code/requirements.lock`
+      `apps/ayokoding-web/content/en/learn/courses/general-ledger-system-architecture/learning/code/requirements.lock`
       (or the lock of any plan 06 course that uses `pg8000`). Compute `shasum -a 256` of the file, save
       the file text and the hash in `<plan>/evidence/phase-0-lock.md`. Only if plan 06 shipped none,
       build one with the recipe in
@@ -475,7 +457,7 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
       `phase-0-removal-baseline.md`, `phase-0-lock.md`, `phase-0-probes.md`, `phase-0-inventory.md`, and
       `phase-0-baseline.md` all exist.
 - [ ] [AI] `phase-0-baseline.md` records exit 0 for `QUICK`, `E2E-QUICK`, `BE-E2E-QUICK`, `INTEGRATION`,
-      `E2E`, `BE-E2E`, and `VALIDATE-INDEXES`, and the outline baseline (38).
+      `E2E`, `BE-E2E`, and and the outline baseline (38).
 - [ ] [AI] Every probe passed or has a recorded correction; no `[HUMAN]` stop is open.
 - [ ] [AI] `rtk git status --short` shows only `<plan>/` changes.
 
@@ -519,24 +501,24 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
 
 - [ ] [AI] Find the tests: run the search in
       [006](./tech-docs/006-path-restructure-and-pending-removal.md#outline-example-tests-handoff-from-plan-06)
-      for `erp-foundations-and-history` and for each other ERP slug, over `apps/ayokoding-www/tests`,
-      `apps/ayokoding-www-fe-e2e`, `apps/ayokoding-www-be-e2e`, and `specs`. Record every hit in
+      for `erp-foundations-and-history` and for each other ERP slug, over `apps/ayokoding-web/tests`,
+      `apps/ayokoding-web-fe-e2e`, `apps/ayokoding-web-be-e2e`, and `specs`. Record every hit in
       `<plan>/evidence/phase-1-outline-tests.md`.
 - [ ] [AI] Choose the replacement: the first currently outlined course listed by
-      `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md`, preferring a
+      `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md`, preferring a
       capstone if one remains. Record its slug and merged source revision. If no outline remains,
       follow the existing human decision checkpoint below; do not gate on plan 08's status.
 - [ ] [HUMAN] **Only if no outline course would remain after this PR** (unexpected): stop and report. The
       Outline badge would then need a synthetic fixture, which is a user decision.
 - [ ] [AI] **Before:** run every re-pointed test unchanged and confirm it passes (the ERP course is
       still an outline). **Change:** replace the slug (and any title or word-count expectation that
-      depends on it) in each hit. **After:** rerun each test with `UNIT-FE`, `UNIT-NODE`, or the E2E
+      depends on it) in each hit. **After:** rerun each test with `QUICK`, `QUICK`, or the E2E
       step's project. Acceptance: all pass with the new slug, and
-      `rtk git grep -n -e erp- -e "-erp" -- apps/ayokoding-www/tests apps/ayokoding-www-fe-e2e/tests apps/ayokoding-www-be-e2e/tests`
+      `rtk git grep -n -e erp- -e "-erp" -- apps/ayokoding-web/tests apps/ayokoding-web-fe-e2e/tests apps/ayokoding-web-be-e2e/tests`
       shows no hit that uses an ERP course as an outline example.
 - [ ] [AI] Run `UNIT`, `E2E-QUICK`, and `BE-E2E-QUICK`; run `E2E` and `BE-E2E` if any browser or HTTP step
       changed. Acceptance: exit 0.
-- [ ] [AI] Commit `test(ayokoding-www): point outline-example tests at a capstone course` (explicit
+- [ ] [AI] Commit `test(ayokoding-web): point outline-example tests at a capstone course` (explicit
       paths).
 
 ### Phase 1 Gate
@@ -564,7 +546,7 @@ Phase 0 opens no PR. Its evidence rides the DU-07 PR.
   13 wave commits, with checkpoint pushes after waves 3, 6, 9, and 12.
 - **Proof:** the ledger, the wave commits, `<plan>/evidence/phase-2-checkpoints.md`, and
   `<plan>/evidence/execution-summary.md`.
-- _Suggested executors: `apps-ayokoding-www-by-example-maker` or `apps-ayokoding-www-annotated-concept-maker`
+- _Suggested executors: `apps-ayokoding-web-by-example-maker` or `apps-ayokoding-web-annotated-concept-maker`
   per course, checked by the matching tutorial checker and quality gate._
 
 Waves run strictly in order, with at most three courses in parallel inside a wave. A course owns one
@@ -590,7 +572,7 @@ step names.
 
 #### Course 01: `erp-foundations-and-history` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-foundations-and-history.md](./syllabus/courses/erp-foundations-and-history.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-foundations-and-history/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-foundations-and-history.md](./syllabus/courses/erp-foundations-and-history.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-foundations-and-history/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -633,7 +615,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `just-enough-python`); `## References` in place of any `## Accuracy notes`;
-      `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for `erp-foundations-and-history`.
+      . Acceptance: `CORPUS-GUARD` names no row for `erp-foundations-and-history`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
       ledger.
@@ -667,8 +649,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 1` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 1` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -693,7 +675,7 @@ step names.
 
 #### Course 02: `erp-conceptual-data-model` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-conceptual-data-model.md](./syllabus/courses/erp-conceptual-data-model.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-conceptual-data-model/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 6, py 42. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-conceptual-data-model.md](./syllabus/courses/erp-conceptual-data-model.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-conceptual-data-model/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 6, py 42. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -739,7 +721,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-foundations-and-history`, `just-enough-python`, `sql-essentials`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-conceptual-data-model`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -774,8 +756,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 2` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 2` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -800,7 +782,7 @@ step names.
 
 #### Course 03: `erp-module-map-and-architecture` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-module-map-and-architecture.md](./syllabus/courses/erp-module-map-and-architecture.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-module-map-and-architecture/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-module-map-and-architecture.md](./syllabus/courses/erp-module-map-and-architecture.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-module-map-and-architecture/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -842,7 +824,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-conceptual-data-model`, `just-enough-python`); `## References` in place of any
-      `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `erp-module-map-and-architecture`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -867,7 +849,7 @@ step names.
 
 #### Course 17: `erp-bom-and-routing-architecture` (By Example)
 
-- **Spec:** [syllabus/courses/erp-bom-and-routing-architecture.md](./syllabus/courses/erp-bom-and-routing-architecture.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-bom-and-routing-architecture/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 17, py 61. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-bom-and-routing-architecture.md](./syllabus/courses/erp-bom-and-routing-architecture.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-bom-and-routing-architecture/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 17, py 61. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -908,7 +890,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-conceptual-data-model`, `just-enough-python`, `sql-essentials`); `## References`
-      in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `erp-bom-and-routing-architecture`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -940,14 +922,14 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 3` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 3` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
       Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
-      `docs(ayokoding-www): write the ERP courses and restructure the ERP paths`, body a short scope note and
+      `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
       `rtk gh pr checks <number>` every 2 minutes until the current head's `Quality gate` is green.
       Acceptance: green for the exact head; record head SHA and run IDs in
@@ -974,7 +956,7 @@ step names.
 
 #### Course 04: `erp-document-lifecycle-and-state-machines` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-document-lifecycle-and-state-machines.md](./syllabus/courses/erp-document-lifecycle-and-state-machines.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-document-lifecycle-and-state-machines/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 6, py 42. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-document-lifecycle-and-state-machines.md](./syllabus/courses/erp-document-lifecycle-and-state-machines.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-document-lifecycle-and-state-machines/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 6, py 42. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1020,7 +1002,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-module-map-and-architecture`, `domain-driven-design`, `just-enough-python`,
-      `sql-essentials`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `sql-essentials`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `erp-document-lifecycle-and-state-machines`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -1045,7 +1027,7 @@ step names.
 
 #### Course 08: `erp-numbering-sequences-and-uom-conversion` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-numbering-sequences-and-uom-conversion.md](./syllabus/courses/erp-numbering-sequences-and-uom-conversion.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-numbering-sequences-and-uom-conversion/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 16, py 32. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-numbering-sequences-and-uom-conversion.md](./syllabus/courses/erp-numbering-sequences-and-uom-conversion.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-numbering-sequences-and-uom-conversion/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 16, py 32. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1091,7 +1073,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-module-map-and-architecture`, `just-enough-python`, `sql-essentials`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-numbering-sequences-and-uom-conversion`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -1117,7 +1099,7 @@ step names.
 
 #### Course 22: `erp-extension-and-customization` (By Example)
 
-- **Spec:** [syllabus/courses/erp-extension-and-customization.md](./syllabus/courses/erp-extension-and-customization.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-extension-and-customization/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 17, py 61. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-extension-and-customization.md](./syllabus/courses/erp-extension-and-customization.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-extension-and-customization/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 17, py 61. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1158,7 +1140,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-module-map-and-architecture`, `sql-essentials`, `just-enough-python`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-extension-and-customization`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1190,8 +1172,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 4` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 4` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -1216,7 +1198,7 @@ step names.
 
 #### Course 05: `erp-posting-rules-and-account-determination` (By Example)
 
-- **Spec:** [syllabus/courses/erp-posting-rules-and-account-determination.md](./syllabus/courses/erp-posting-rules-and-account-determination.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-posting-rules-and-account-determination/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-posting-rules-and-account-determination.md](./syllabus/courses/erp-posting-rules-and-account-determination.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-posting-rules-and-account-determination/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1254,7 +1236,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-document-lifecycle-and-state-machines`, `just-enough-python`); `## References` in
-      place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `erp-posting-rules-and-account-determination`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1278,7 +1260,7 @@ step names.
 
 #### Course 24: `human-capital-management-and-hire-to-retire` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/human-capital-management-and-hire-to-retire.md](./syllabus/courses/human-capital-management-and-hire-to-retire.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/human-capital-management-and-hire-to-retire/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/human-capital-management-and-hire-to-retire.md](./syllabus/courses/human-capital-management-and-hire-to-retire.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/human-capital-management-and-hire-to-retire/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1320,7 +1302,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-module-map-and-architecture`, `payroll-and-tax-accounting-essentials`,
-      `just-enough-python`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `just-enough-python`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `human-capital-management-and-hire-to-retire`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -1347,7 +1329,7 @@ step names.
 
 #### Course 26: `erp-security-and-controls` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-security-and-controls.md](./syllabus/courses/erp-security-and-controls.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-security-and-controls/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-security-and-controls.md](./syllabus/courses/erp-security-and-controls.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-security-and-controls/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1389,7 +1371,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-module-map-and-architecture`, `audit-controls-and-compliance`,
-      `just-enough-python`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `just-enough-python`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `erp-security-and-controls`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -1425,8 +1407,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 5` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 5` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -1451,7 +1433,7 @@ step names.
 
 #### Course 06: `erp-subledger-to-gl-architecture` (By Example)
 
-- **Spec:** [syllabus/courses/erp-subledger-to-gl-architecture.md](./syllabus/courses/erp-subledger-to-gl-architecture.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-subledger-to-gl-architecture/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 16, py 62. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-subledger-to-gl-architecture.md](./syllabus/courses/erp-subledger-to-gl-architecture.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-subledger-to-gl-architecture/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 16, py 62. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1492,7 +1474,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-posting-rules-and-account-determination`, `just-enough-python`, `sql-essentials`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-subledger-to-gl-architecture`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1514,7 +1496,7 @@ step names.
 
 #### Course 09: `erp-audit-trail-and-change-tracking` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-audit-trail-and-change-tracking.md](./syllabus/courses/erp-audit-trail-and-change-tracking.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-audit-trail-and-change-tracking/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 17, py 31. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-audit-trail-and-change-tracking.md](./syllabus/courses/erp-audit-trail-and-change-tracking.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-audit-trail-and-change-tracking/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** pg 17, py 31. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1560,7 +1542,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-document-lifecycle-and-state-machines`, `just-enough-python`,
-      `sql-essentials`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `sql-essentials`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `erp-audit-trail-and-change-tracking`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -1585,7 +1567,7 @@ step names.
 
 #### Course 23: `erp-integration-patterns` (By Example)
 
-- **Spec:** [syllabus/courses/erp-integration-patterns.md](./syllabus/courses/erp-integration-patterns.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-integration-patterns/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 9, py 59, sim 10. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-integration-patterns.md](./syllabus/courses/erp-integration-patterns.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-integration-patterns/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 9, py 59, sim 10. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1628,7 +1610,7 @@ step names.
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-extension-and-customization`, `event-driven-architecture`,
       `networking-essentials`, `backend-essentials`, `api-design`, `just-enough-python`, `sql-essentials`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-integration-patterns`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1666,14 +1648,14 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 6` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 6` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
       Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
-      `docs(ayokoding-www): write the ERP courses and restructure the ERP paths`, body a short scope note and
+      `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
       `rtk gh pr checks <number>` every 2 minutes until the current head's `Quality gate` is green.
       Acceptance: green for the exact head; record head SHA and run IDs in
@@ -1700,7 +1682,7 @@ step names.
 
 #### Course 07: `erp-fiscal-calendar-and-period-close` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/erp-fiscal-calendar-and-period-close.md](./syllabus/courses/erp-fiscal-calendar-and-period-close.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-fiscal-calendar-and-period-close/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-fiscal-calendar-and-period-close.md](./syllabus/courses/erp-fiscal-calendar-and-period-close.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-fiscal-calendar-and-period-close/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1742,7 +1724,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-subledger-to-gl-architecture`, `just-enough-python`); `## References` in place
-      of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `erp-fiscal-calendar-and-period-close`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -1767,7 +1749,7 @@ step names.
 
 #### Course 10: `procure-to-pay-systems` (By Example)
 
-- **Spec:** [syllabus/courses/procure-to-pay-systems.md](./syllabus/courses/procure-to-pay-systems.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/procure-to-pay-systems/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/procure-to-pay-systems.md](./syllabus/courses/procure-to-pay-systems.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/procure-to-pay-systems/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1804,7 +1786,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-subledger-to-gl-architecture`, `just-enough-python`); `## References` in place of
-      any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `procure-to-pay-systems`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1825,7 +1807,7 @@ step names.
 
 #### Course 11: `order-to-cash-systems` (By Example)
 
-- **Spec:** [syllabus/courses/order-to-cash-systems.md](./syllabus/courses/order-to-cash-systems.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/order-to-cash-systems/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/order-to-cash-systems.md](./syllabus/courses/order-to-cash-systems.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/order-to-cash-systems/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1862,7 +1844,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-subledger-to-gl-architecture`, `just-enough-python`); `## References` in place of
-      any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `order-to-cash-systems`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1893,8 +1875,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 7` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 7` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -1919,7 +1901,7 @@ step names.
 
 #### Course 12: `erp-procurement-and-fulfillment-exceptions` (By Example)
 
-- **Spec:** [syllabus/courses/erp-procurement-and-fulfillment-exceptions.md](./syllabus/courses/erp-procurement-and-fulfillment-exceptions.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-procurement-and-fulfillment-exceptions/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-procurement-and-fulfillment-exceptions.md](./syllabus/courses/erp-procurement-and-fulfillment-exceptions.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-procurement-and-fulfillment-exceptions/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -1956,7 +1938,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `procure-to-pay-systems`, `order-to-cash-systems`, `just-enough-python`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-procurement-and-fulfillment-exceptions`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -1978,7 +1960,7 @@ step names.
 
 #### Course 13: `record-to-report-systems` (By Example)
 
-- **Spec:** [syllabus/courses/record-to-report-systems.md](./syllabus/courses/record-to-report-systems.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/record-to-report-systems/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 8, py 70. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/record-to-report-systems.md](./syllabus/courses/record-to-report-systems.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/record-to-report-systems/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 8, py 70. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2020,7 +2002,7 @@ step names.
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-subledger-to-gl-architecture`, `erp-fiscal-calendar-and-period-close`,
       `financial-statements-and-close-cycle`, `just-enough-python`, `sql-essentials`); `## References` in
-      place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `record-to-report-systems`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2041,7 +2023,7 @@ step names.
 
 #### Course 14: `inventory-and-warehouse-management` (By Example)
 
-- **Spec:** [syllabus/courses/inventory-and-warehouse-management.md](./syllabus/courses/inventory-and-warehouse-management.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/inventory-and-warehouse-management/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 8, py 70. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/inventory-and-warehouse-management.md](./syllabus/courses/inventory-and-warehouse-management.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/inventory-and-warehouse-management/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 8, py 70. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2082,7 +2064,7 @@ step names.
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-subledger-to-gl-architecture`, `inventory-and-cogs-accounting`,
       `just-enough-python`, `sql-essentials`); `## References` in place of any `## Accuracy notes`;
-      `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for `inventory-and-warehouse-management`.
+      . Acceptance: `CORPUS-GUARD` names no row for `inventory-and-warehouse-management`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
 - [ ] [AI] **Harness pre-check.** `EX-CHECK inventory-and-warehouse-management` exits 0. Acceptance: exit 0
@@ -2113,8 +2095,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 8` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 8` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -2139,7 +2121,7 @@ step names.
 
 #### Course 15: `erp-inventory-costing-methods` (By Example)
 
-- **Spec:** [syllabus/courses/erp-inventory-costing-methods.md](./syllabus/courses/erp-inventory-costing-methods.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-inventory-costing-methods/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 9, py 69. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-inventory-costing-methods.md](./syllabus/courses/erp-inventory-costing-methods.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-inventory-costing-methods/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 9, py 69. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2180,7 +2162,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `inventory-and-warehouse-management`, `just-enough-python`, `sql-essentials`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-inventory-costing-methods`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2203,7 +2185,7 @@ step names.
 
 #### Course 16: `erp-inventory-integrity-and-concurrency` (By Example)
 
-- **Spec:** [syllabus/courses/erp-inventory-integrity-and-concurrency.md](./syllabus/courses/erp-inventory-integrity-and-concurrency.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-inventory-integrity-and-concurrency/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 70, sim 8. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-inventory-integrity-and-concurrency.md](./syllabus/courses/erp-inventory-integrity-and-concurrency.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-inventory-integrity-and-concurrency/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 70, sim 8. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2244,7 +2226,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `inventory-and-warehouse-management`, `just-enough-python`, `sql-essentials`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `erp-inventory-integrity-and-concurrency`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2274,7 +2256,7 @@ step names.
 
 #### Course 18: `production-planning-and-mrp` (By Example)
 
-- **Spec:** [syllabus/courses/production-planning-and-mrp.md](./syllabus/courses/production-planning-and-mrp.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/production-planning-and-mrp/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/production-planning-and-mrp.md](./syllabus/courses/production-planning-and-mrp.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/production-planning-and-mrp/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2310,7 +2292,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `inventory-and-warehouse-management`, `erp-bom-and-routing-architecture`,
-      `just-enough-python`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `just-enough-python`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `production-planning-and-mrp`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2341,14 +2323,14 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 9` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 9` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
       Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
-      `docs(ayokoding-www): write the ERP courses and restructure the ERP paths`, body a short scope note and
+      `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
       `rtk gh pr checks <number>` every 2 minutes until the current head's `Quality gate` is green.
       Acceptance: green for the exact head; record head SHA and run IDs in
@@ -2375,7 +2357,7 @@ step names.
 
 #### Course 19: `demand-and-supply-planning` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/demand-and-supply-planning.md](./syllabus/courses/demand-and-supply-planning.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/demand-and-supply-planning/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/demand-and-supply-planning.md](./syllabus/courses/demand-and-supply-planning.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/demand-and-supply-planning/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2417,7 +2399,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `production-planning-and-mrp`, `just-enough-python`); `## References` in place of
-      any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `demand-and-supply-planning`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -2441,7 +2423,7 @@ step names.
 
 #### Course 20: `erp-availability-and-reservations` (By Example)
 
-- **Spec:** [syllabus/courses/erp-availability-and-reservations.md](./syllabus/courses/erp-availability-and-reservations.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-availability-and-reservations/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 8, py 70. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-availability-and-reservations.md](./syllabus/courses/erp-availability-and-reservations.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-availability-and-reservations/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 8, py 70. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2483,7 +2465,7 @@ step names.
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `inventory-and-warehouse-management`, `production-planning-and-mrp`,
       `just-enough-python`, `sql-essentials`); `## References` in place of any `## Accuracy notes`;
-      `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for `erp-availability-and-reservations`.
+      . Acceptance: `CORPUS-GUARD` names no row for `erp-availability-and-reservations`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
 - [ ] [AI] **Harness pre-check.** `EX-CHECK erp-availability-and-reservations` exits 0. Acceptance: exit 0 (at
@@ -2506,7 +2488,7 @@ step names.
 
 #### Course 21: `quality-management-and-inspection` (By Example)
 
-- **Spec:** [syllabus/courses/quality-management-and-inspection.md](./syllabus/courses/quality-management-and-inspection.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/quality-management-and-inspection/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/quality-management-and-inspection.md](./syllabus/courses/quality-management-and-inspection.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/quality-management-and-inspection/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2544,7 +2526,7 @@ step names.
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `erp-procurement-and-fulfillment-exceptions`, `erp-bom-and-routing-architecture`,
       `inventory-and-warehouse-management`, `just-enough-python`); `## References` in place of any
-      `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `quality-management-and-inspection`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2577,8 +2559,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 10` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 10` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -2603,7 +2585,7 @@ step names.
 
 #### Course 25: `multi-company-and-multi-currency-erp` (By Example)
 
-- **Spec:** [syllabus/courses/multi-company-and-multi-currency-erp.md](./syllabus/courses/multi-company-and-multi-currency-erp.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/multi-company-and-multi-currency-erp/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/multi-company-and-multi-currency-erp.md](./syllabus/courses/multi-company-and-multi-currency-erp.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/multi-company-and-multi-currency-erp/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2639,7 +2621,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `record-to-report-systems`, `consolidation-and-multi-entity-accounting`,
-      `just-enough-python`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `just-enough-python`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `multi-company-and-multi-currency-erp`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2663,7 +2645,7 @@ step names.
 
 #### Course 27: `erp-analytics-and-reporting` (By Example)
 
-- **Spec:** [syllabus/courses/erp-analytics-and-reporting.md](./syllabus/courses/erp-analytics-and-reporting.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/erp-analytics-and-reporting/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/erp-analytics-and-reporting.md](./syllabus/courses/erp-analytics-and-reporting.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/erp-analytics-and-reporting/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** pg 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2704,7 +2686,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `record-to-report-systems`, `just-enough-python`, `sql-essentials`); `## References` in
-      place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `erp-analytics-and-reporting`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2735,8 +2717,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 11` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 11` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -2761,7 +2743,7 @@ step names.
 
 #### Course 28: `sharia-compliant-erp-design` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/sharia-compliant-erp-design.md](./syllabus/courses/sharia-compliant-erp-design.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/sharia-compliant-erp-design/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/sharia-compliant-erp-design.md](./syllabus/courses/sharia-compliant-erp-design.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/sharia-compliant-erp-design/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2805,7 +2787,7 @@ step names.
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `multi-company-and-multi-currency-erp`, `islamic-contract-modeling-for-systems`,
       `sharia-accounting-and-aaoifi-standards`, `just-enough-python`); `## References` in place of any
-      `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no row for
+      `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no row for
       `sharia-compliant-erp-design`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -2843,14 +2825,14 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 12` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 12` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
       Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
-      `docs(ayokoding-www): write the ERP courses and restructure the ERP paths`, body a short scope note and
+      `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
       `rtk gh pr checks <number>` every 2 minutes until the current head's `Quality gate` is green.
       Acceptance: green for the exact head; record head SHA and run IDs in
@@ -2877,7 +2859,7 @@ step names.
 
 #### Course 29: `islamic-contract-based-transaction-flows` (By Example)
 
-- **Spec:** [syllabus/courses/islamic-contract-based-transaction-flows.md](./syllabus/courses/islamic-contract-based-transaction-flows.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/islamic-contract-based-transaction-flows/`. **Maker:** `apps-ayokoding-www-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/islamic-contract-based-transaction-flows.md](./syllabus/courses/islamic-contract-based-transaction-flows.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/islamic-contract-based-transaction-flows/`. **Maker:** `apps-ayokoding-web-by-example-maker`. **Mode gate:** `tutorial-by-example-quality-gate`. **Planned examples:** 78 (25 / 28 / 25 by level). **Runtime mix:** py 78. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 78 rows `ex-01` to `ex-78`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2915,7 +2897,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: by-example`, `estimatedHours` from
       the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to T4
       and L1 (expected `procure-to-pay-systems`, `order-to-cash-systems`, `sharia-compliant-erp-design`,
-      `just-enough-python`); `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance:
+      `just-enough-python`); `## References` in place of any `## Accuracy notes`; . Acceptance:
       `CORPUS-GUARD` names no row for `islamic-contract-based-transaction-flows`.
 - [ ] [AI] **Measure.** Example headings 25 / 28 / 25 per page; diagrams at least 30; course words at least
       28,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the ledger.
@@ -2941,7 +2923,7 @@ step names.
 
 #### Course 30: `zakat-and-sharia-compliance-modules` (Annotated-Concept)
 
-- **Spec:** [syllabus/courses/zakat-and-sharia-compliance-modules.md](./syllabus/courses/zakat-and-sharia-compliance-modules.md). **`<dir>`:** `apps/ayokoding-www/content/en/learn/courses/zakat-and-sharia-compliance-modules/`. **Maker:** `apps-ayokoding-www-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
+- **Spec:** [syllabus/courses/zakat-and-sharia-compliance-modules.md](./syllabus/courses/zakat-and-sharia-compliance-modules.md). **`<dir>`:** `apps/ayokoding-web/content/en/learn/courses/zakat-and-sharia-compliance-modules/`. **Maker:** `apps-ayokoding-web-annotated-concept-maker`. **Mode gate:** `tutorial-annotated-concept-quality-gate`. **Planned examples:** 48 in 9 themes (15 / 18 / 15 per group of three themes). **Runtime mix:** py 48. Steps follow the [Course Loop](#the-course-loop) exactly.
 
 - [ ] [AI] **S0.** Expand the example section of the spec to 48 rows `ex-01` to `ex-48`. Acceptance: the Loop
       S0 checks hold and the spec diff shows only that section.
@@ -2985,7 +2967,7 @@ step names.
       objectives no longer fit, with the reason in the ledger), `format: annotated-concept`, `estimatedHours`
       from the `CORPUS-GUARD` message, no `status: outline`; `prerequisites` re-derived by rubric rules T1 to
       T4 and L1 (expected `erp-security-and-controls`, `sharia-compliant-erp-design`, `just-enough-python`);
-      `## References` in place of any `## Accuracy notes`; `GEN-INDEXES`. Acceptance: `CORPUS-GUARD` names no
+      `## References` in place of any `## Accuracy notes`; . Acceptance: `CORPUS-GUARD` names no
       row for `zakat-and-sharia-compliance-modules`.
 - [ ] [AI] **Measure.** Example headings 48 in total over the nine theme pages; diagrams at least 10; course
       words at least 22,000 (commands in the Loop). Acceptance: all meet the target, and the counts are in the
@@ -3024,8 +3006,8 @@ step names.
       course of the wave already has its own `EX-CHECK` result from its Harness green step; the full container
       run of every course happens in the checkpoint CI and again in Phase 4.
 - [ ] [AI] `rtk git status --short` lists only this wave's course directories, the plan folder, and nothing
-      under `next-env.d.ts` or `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
-      `docs(ayokoding-www): write ERP courses, wave 13` and a body that names the committed slugs, one line of
+      under `.serena/`. Commit the wave's `DONE` courses (explicit paths) with the header
+      `docs(ayokoding-web): write ERP courses, wave 13` and a body that names the committed slugs, one line of
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 
@@ -3041,9 +3023,9 @@ step names.
       (retry now `DONE`, defer, or stop). Phase 3 cannot complete while any ERP course is an outline:
       if the user defers a course, stop at a `[HUMAN]` checkpoint and let the user decide how the paths
       are shaped.
-- [ ] [AI] `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md` lists
+- [ ] [AI] `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md` lists
       only the 8 capstone courses.
-- [ ] [AI] `CORPUS-GUARD` and `VALIDATE-INDEXES` exit 0, and `rtk git status --short -- apps/ayokoding-www/content/id`
+- [ ] [AI] `CORPUS-GUARD` exit 0, and `rtk git status --short -- apps/ayokoding-web/content/id`
       prints nothing.
 - [ ] [AI] Write `<plan>/evidence/execution-summary.md`: one row per course with its mode, examples,
       diagrams, words, `estimatedHours`, gate verdicts with cycle counts, harness repair attempts, and
@@ -3100,7 +3082,7 @@ red in the middle of the phase and nothing is committed until the Phase 3 Gate.
 
 ### 3.2 Path structure and copy (RED)
 
-- [ ] [AI] **RED:** write `apps/ayokoding-www/tests/unit/fe-steps/skills-erp-path-structure.steps.ts`
+- [ ] [AI] **RED:** write `apps/ayokoding-web/tests/unit/fe-steps/skills-erp-path-structure.steps.ts`
       (`loadFeature` + `describeFeature`, binding the 4 scenarios; the fourth renders `PathLanding` with
       the real manifest and the real course titles).
 - [ ] [AI] **RED:** edit `tests/unit/features/course-paths/manifests/skills/erp-manifests.unit.test.ts` to
@@ -3114,17 +3096,17 @@ red in the middle of the phase and nothing is committed until the Phase 3 Gate.
       `content/en/learn/paths/**` (a page is published when `draft` is false or absent; the two E2E
       fixture pages are drafts), forbidden words matched case-insensitively as whole words in the body and
       the `description`.
-- [ ] [AI] Run `UNIT-FE` on each of the four test files and `UNIT-NODE` on any node-side step file.
+- [ ] [AI] Run `QUICK` on each of the four test files and `QUICK` on any node-side step file.
       Acceptance: the new cases fail for the expected reasons (the manifests still carry the marker and
       one flat phase; the schema still accepts the marker; the ERP page bodies contain "Dangerous");
       save the output.
 
 ### 3.3 Path structure and copy (GREEN, data)
 
-- [ ] [AI] **GREEN:** replace `apps/ayokoding-www/src/features/course-paths/manifests/skills/conventional-erp.json`
+- [ ] [AI] **GREEN:** replace `apps/ayokoding-web/src/features/course-paths/manifests/skills/conventional-erp.json`
       and `sharia-erp.json` with the "Final JSON" of the two path files (after 3.0), verbatim.
 - [ ] [AI] **GREEN:** replace the bodies and descriptions of
-      `apps/ayokoding-www/content/en/learn/paths/skills/conventional-erp/_index.md` and
+      `apps/ayokoding-web/content/en/learn/paths/skills/conventional-erp/_index.md` and
       `sharia-erp/_index.md` with the "Page Copy" blocks, keeping `date`, `draft: false`, and `weight`.
 - [ ] [AI] Rerun the 3.2 commands. Acceptance: the path-structure, ERP-manifest, and path-copy tests pass.
       The only failures left are the tests that assert the marker still exists (the allowlist tests, the
@@ -3134,7 +3116,7 @@ red in the middle of the phase and nothing is committed until the Phase 3 Gate.
 
 - [ ] [AI] **RED:** write `tests/unit/be-steps/erp-course-completion.steps.ts` binding the 7 scenarios, importing
       the shared helper from `tests/unit/be-steps/helpers/` (name chosen at this step, for example
-      `course-completeness.ts`). Run `UNIT-NODE tests/unit/be-steps/erp-course-completion.steps.ts`.
+      `course-completeness.ts`). Run `QUICK`.
       Acceptance: it fails because the helper module does not exist yet.
 - [ ] [AI] **GREEN:** create the helper by moving the shared readers out of plan 06's
       `accounting-course-completion.steps.ts` (course listing from a manifest, word counter, callout reader,
@@ -3153,7 +3135,7 @@ of the [Removal Inventory](./tech-docs/006-path-restructure-and-pending-removal.
 After each item run `TYPECHECK` and the tests named.
 
 - [ ] [AI] Row 3: delete rule R9, `markerNotAllowed`, and the marked-manifest skip in
-      `core/manifest-integrity.ts`. Acceptance: `UNIT-FE tests/unit/features/course-paths/core/manifest-integrity.test.ts`
+      `core/manifest-integrity.ts`. Acceptance: `QUICK`
       passes after the R9 and marked-manifest cases are deleted, and R4 to R8 each still have a passing
       and a failing synthetic case.
 - [ ] [AI] Row 6: delete the flat branches for marked manifests in `shell/path-landing.tsx`,
@@ -3190,8 +3172,8 @@ After each item run `TYPECHECK` and the tests named.
 - [ ] [AI] **REFACTOR:** remove dead imports and unused types left by the deletions; remove unused
       translation keys; keep comments accurate. Run `TYPECHECK`, `LINT`, and `UNIT`. Acceptance: exit 0,
       and the 99% line threshold holds.
-- [ ] [AI] Run `GEN-INDEXES`, then `VALIDATE-INDEXES`, then
-      `rtk git status --short -- apps/ayokoding-www/content/id`. Acceptance: exit 0 and no output for
+- [ ] [AI] Run then then
+      `rtk git status --short -- apps/ayokoding-web/content/id`. Acceptance: exit 0 and no output for
       `content/id`; the two path pages are the only changed path content.
 
 ### Phase 3 Gate
@@ -3200,15 +3182,15 @@ After each item run `TYPECHECK` and the tests named.
 
 - [ ] [AI] `QUICK`, `E2E-QUICK`, and `BE-E2E-QUICK` exit 0, and `COVERAGE` reports no unbound scenario and no
       orphan step.
-- [ ] [AI] `UNIT-NODE tests/unit/be-steps/erp-course-completion.steps.ts` and
-      `UNIT-FE tests/unit/fe-steps/skills-erp-path-structure.steps.ts` pass.
+- [ ] [AI] `QUICK` and
+      `QUICK` pass.
 - [ ] [AI] The end-state greps G6 to G9 and G11 of
       [tech-docs/008](./tech-docs/008-testing-and-verification.md#end-state-gate) return the expected
       observations. Save the output in `<plan>/evidence/phase-3-paths.md`.
-- [ ] [AI] **Commit:** `rtk git status --short`; confirm `next-env.d.ts` and `.serena/project.yml` are
+- [ ] [AI] **Commit:** `rtk git status --short`; confirm `.serena/project.yml` is
       clean; stage the Phase 3 paths explicitly (the specs, the step files, the manifests, the two path
       pages, the deletions, and the edited tests) and commit
-      `feat(ayokoding-www): restructure the ERP paths and remove the pending mechanism`. The pre-commit gate
+      `feat(ayokoding-web): restructure the ERP paths and remove the pending mechanism`. The pre-commit gate
       must pass; never bypass it.
 
 > **Pause Safety**: the restructure is committed locally and green; nothing new is pushed. Safe to stop.
@@ -3228,7 +3210,7 @@ After each item run `TYPECHECK` and the tests named.
       observation, and the pass or fail in `<plan>/evidence/phase-4-end-state.md`. Acceptance: every row
       passes. A failing row is fixed at its root cause and rerun (at most 2 cycles, then stop and report).
 - [ ] [AI] Run `INTEGRATION`, `E2E`, `BE-E2E`, and `BUILD`. Acceptance: all exit 0.
-- [ ] [AI] Run `EX-CHECK-SINCE` in the background (all 30 courses differ from `origin/main`, so it runs
+- [ ] [AI] Run in the background (all 30 courses differ from `origin/main`, so it runs
       every ERP unit; expect hours; poll every 2 minutes), then `EX-COVERAGE`. Acceptance: exit 0 for
       both, and the 30 ERP courses are listed as covered.
 - [ ] [AI] **Reconciliation.** Fill `<plan>/evidence/phase-4-reconciliation.md` with these counts, each
@@ -3236,20 +3218,20 @@ After each item run `TYPECHECK` and the tests named.
 
   | Item                                      | Command (from the worktree root)                                                                                        | Expected                            |
   | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-  | ERP courses in the category               | `grep -l "^category: erp-systems" apps/ayokoding-www/content/en/learn/courses/*/_index.md`, count the lines             | 30                                  |
+  | ERP courses in the category               | `grep -l "^category: erp-systems" apps/ayokoding-web/content/en/learn/courses/*/_index.md`, count the lines             | 30                                  |
   | By Example courses                        | `grep -l "^format: by-example" ...` over the 30 ERP slugs                                                               | 18                                  |
   | Annotated-Concept courses                 | `grep -l "^format: annotated-concept" ...` over the 30 ERP slugs                                                        | 12                                  |
   | Courses with `estimatedHours`             | `grep -l "^estimatedHours: " ...` over the 30 ERP slugs                                                                 | 30                                  |
-  | Outline courses in the library            | `grep -l "^status: outline" apps/ayokoding-www/content/en/learn/courses/*/_index.md`                                    | 8                                   |
+  | Outline courses in the library            | `grep -l "^status: outline" apps/ayokoding-web/content/en/learn/courses/*/_index.md`                                    | 8                                   |
   | By Example example headings               | `grep -rh "^### Example [0-9]" ...` over the 18 By Example courses, count                                               | 1,404                               |
   | Annotated-Concept worked-example headings | `grep -rh "^### Worked Example [0-9]" ...` over the 12 Annotated-Concept courses, count                                 | 576                                 |
   | Kata units                                | `find` for `run.yaml` under `drilling/code/` in the 30 courses, count                                                   | 204                                 |
   | Capstone units                            | `find` for `run.yaml` under `learning/capstone/code/` in the 30 courses, count (one per course, with its stages inside) | 30                                  |
   | Course words per course                   | The word-count commands of tech-docs/003                                                                                | At or above the floor of its format |
-  | Skills path pages with jargon             | `UNIT-FE tests/unit/features/course-paths/content/path-copy.unit.test.ts`                                               | Exit 0                              |
+  | Skills path pages with jargon             | `QUICK`                                                                                                                 | Exit 0                              |
 
 - [ ] [AI] Extract the distinct AAOIFI URLs that the courses link:
-      `grep -rhoE "https?://[a-z.]*aaoifi\.com[^) ]*" apps/ayokoding-www/content/en/learn/courses` (expected:
+      `grep -rhoE "https?://[a-z.]*aaoifi\.com[^) ]*" apps/ayokoding-web/content/en/learn/courses` (expected:
       only URLs already ticked by plan 06; a new URL is a defect until Phase 7 ticks it). Write the
       distinct list with the course and file of each to `<plan>/evidence/aaoifi-url-register.md`.
 
@@ -3258,7 +3240,7 @@ After each item run `TYPECHECK` and the tests named.
 > All checks below must pass before starting Phase 5.
 
 - [ ] [AI] Every row of `phase-4-end-state.md` and `phase-4-reconciliation.md` passes.
-- [ ] [AI] `QUICK`, `INTEGRATION`, `E2E`, `BE-E2E`, `BUILD`, `EX-CHECK-SINCE`, and `VALIDATE-INDEXES` exit 0
+- [ ] [AI] `QUICK`, `INTEGRATION`, `E2E`, `BE-E2E`, `BUILD` exit 0
       (outputs recorded).
 - [ ] [AI] `rtk git status --short` shows only `<plan>/` changes.
 
@@ -3279,8 +3261,8 @@ After each item run `TYPECHECK` and the tests named.
 ### Manual UI Verification (Playwright MCP) — all locales × both widths
 
 - [ ] [AI] Confirm the locale set: `SUPPORTED_LOCALES` in
-      `apps/ayokoding-www/src/features/i18n/core/config.ts` is `["en", "id"]`. Record it.
-- [ ] [AI] Start `DEV` (port 3101).
+      `apps/ayokoding-web/src/features/i18n/core/config.ts` is `["en", "id"]`. Record it.
+- [ ] [AI] Start `DEV`.
 - [ ] [AI] Rows M1 and M2: for each of the two ERP path pages at 1280 and 390 px (height 800), check what the
       matrix says (phase headings, outcome lines, "Before you start", course counts, no Outline badge, the
       Sharia limit sentence). Screenshot `phase-5-path-conventional-erp-en-<width>px.png` and
@@ -3302,19 +3284,19 @@ After each item run `TYPECHECK` and the tests named.
       `phase-5-id-home-<width>px.png` and `phase-5-id-content-<width>px.png`.
 - [ ] [AI] After each page, read `browser_console_messages`. Acceptance: zero errors in both locales
       (hydration warnings count as errors).
-- [ ] [AI] Stop `DEV`; restore `next-env.d.ts` if changed.
+- [ ] [AI] Stop `DEV`; restore any stray file that changed.
 
 ### Rendered Production Sign-Off (local production build)
 
-- [ ] [AI] Run `BUILD`, then start `START` in the background (port 3101). At 1280 and 390 px open the two ERP
+- [ ] [AI] Run `BUILD`, then start in the background. At 1280 and 390 px open the two ERP
       path pages, `/en/learn/paths/skills`, `/en/learn/courses`, and one `/id/` content page. Acceptance:
       the layout, order, and content match the dev run; zero console errors. Screenshots
-      `phase-5-prodbuild-<what>-<locale>-<width>px.png`. Leave `START` running for the tester gates.
+      `phase-5-prodbuild-<what>-<locale>-<width>px.png`. Leave running for the tester gates.
 
 ### UI Quality Gate and Rule-15 Retest
 
 - [ ] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
-      against `http://localhost:3101` for the two ERP path pages and the skills hub in `en` and `id`,
+      against `<local dev origin>` for the two ERP path pages and the skills hub in `en` and `id`,
       `max-cycles` 2. Append each finding as an unchecked checkbox in the follow-ups section below and fix it
       with a regression test.
 - [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md)
@@ -3332,16 +3314,16 @@ After each item run `TYPECHECK` and the tests named.
       shape of `coursePaths.getRouteData` is unchanged") and tick this item and the next two as not
       applicable. If it says `applies`, do the next two.
 - [ ] [AI] Run the [API HTTP Quality Gate](../../../repo-governance/workflows/quality/api-http-quality-gate.md)
-      with `subject` = `http://localhost:3101/api/trpc` (procedure `coursePaths.getRouteData`, both
+      with `subject` = `<local dev origin>/api/trpc` (procedure `coursePaths.getRouteData`, both
       locales), `mode` `normal`, `max-cycles` 2. Append each finding to the follow-ups section and fix it.
 - [ ] [AI] Run the rule-16 retest per
       [Rule-16 API Retest](../../../repo-governance/workflows/plan/plan-execution/037-finalization-rule16-api-retest.md):
       `swe-api-tester` (exploratory charter) with `output-mode: delivery` and this plan's path. Findings land
       in [Rule-16 API Exploratory-Test Retest Follow-Ups](#rule-16-api-exploratory-test-retest-follow-ups) as
       `AET-###` checkboxes; fix each with a regression test.
-- [ ] [AI] Stop `START`; restore `next-env.d.ts` if changed.
+- [ ] [AI] Stop the app; restore any stray file that changed.
 - [ ] [AI] After all fixes, rerun `QUICK`, `INTEGRATION`, `E2E`, and `BE-E2E`. Acceptance: exit 0. Commit
-      each fix as `fix(ayokoding-www): <finding summary>` with its test.
+      each fix as `fix(ayokoding-web): <finding summary>` with its test.
 
 ### Phase 5 Gate
 
@@ -3387,7 +3369,7 @@ After each item run `TYPECHECK` and the tests named.
 - [ ] [AI] **4. Resolve conflict by level:** confirm that no higher-level text requires the marker, and
       that plan 02's module and plan 06's module agree after the edit. Acceptance: no remaining contradiction.
 - [ ] [AI] **5. Place each rule on the narrowest surface:** PM2 stays in
-      `.agents/skills/apps-ayokoding-www-developing-content/reference/course-status-and-path-model.md`; no
+      `.agents/skills/apps-ayokoding-web-developing-content/reference/course-status-and-path-model.md`; no
       instruction file (`AGENTS.md`, `CLAUDE.md`) changes. Record any eviction a full surface requires
       (none expected; the edit removes words).
 - [ ] [AI] **6. Write and tidy the subject:** make the PM2 text change of tech-docs/011 (or record
@@ -3417,10 +3399,10 @@ After each item run `TYPECHECK` and the tests named.
       "skills restructure", "flat roadmap", "ramp", and "Dangerous"; fix each stale normative statement.
       Acceptance: `status` recorded; `LINT-MD` exits 0.
 - [ ] [AI] **C4 reconciliation:** read `specs/apps/ayokoding/www/architecture.md` (and any C4 document plan 05
-      added for `ayokoding-cli`) against the as-built change. Acceptance: record "no change" with the reason
+      added for the retired example-harness CLI) against the as-built change. Acceptance: record "no change" with the reason
       in tech-docs/011 (no container, component responsibility, relationship, or boundary changed), and edit
       the file only if it describes the marker mechanism.
-- [ ] [AI] Commit `docs(ayokoding-www): propagate the ERP path model into rules and docs` with the rule, skill,
+- [ ] [AI] Commit `docs(ayokoding-web): propagate the ERP path model into rules and docs` with the rule, skill,
       docs, and any generated route paths, staged explicitly.
 
 ### Phase 6 Gate
@@ -3455,10 +3437,10 @@ After each item run `TYPECHECK` and the tests named.
       candidate with the page that was actually opened, or leave it unticked.
 - [ ] [AI] For each ticked URL: add it to the shared checked-links list in the helper of Phase 3.4, and add it
       as a link in the `## References` of the course(s) that cite it. For each unticked URL: the course keeps
-      the standard's number and title without a link. Acceptance: `UNIT-NODE tests/unit/be-steps/erp-course-completion.steps.ts`
+      the standard's number and title without a link. Acceptance: `QUICK`
       exits 0, `FORMAT-MD` and `EX-VALIDATE` show no finding for the touched courses, and the Phase 4 command
       "Extract the distinct AAOIFI URLs" lists only ticked URLs.
-- [ ] [AI] Commit `docs(ayokoding-www): link checked AAOIFI sources in the Sharia ERP courses` (explicit paths).
+- [ ] [AI] Commit `docs(ayokoding-web): link checked AAOIFI sources in the Sharia ERP courses` (explicit paths).
       Do not mark the PR ready while any URL a course links is unticked.
 
 ### Local Quality Gates (Before Push)
@@ -3471,10 +3453,7 @@ After each item run `TYPECHECK` and the tests named.
 - [ ] [AI] Run affected spec coverage:
       `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:coverage:behaviour`.
       Acceptance: exit 0.
-- [ ] [AI] Run `INTEGRATION`, `E2E`, `BE-E2E`, and `VALIDATE-INDEXES` once more on the final tree. If any
-      course or harness file changed after Phase 4
-      (`rtk git diff --stat <phase-4-head>..HEAD -- apps/ayokoding-www/content apps/ayokoding-cli`), also run
-      `EX-CHECK-SINCE`. Acceptance: exit 0.
+- [ ] [AI] Run `INTEGRATION`, `E2E`, and `BE-E2E` once more on the final tree. If any course file changed after Phase 4 (`rtk git diff --stat <phase-4-head>..HEAD -- apps/ayokoding-web/content`), also run the author's own code-unit check on the changed courses. Acceptance: exit 0, and the check is recorded.
 - [ ] [AI] Run `LINT-MD`. Acceptance: exit 0.
 - [ ] [AI] Fix ALL failures found, including preexisting ones, and rerun until every check above exits 0.
 
@@ -3482,14 +3461,14 @@ After each item run `TYPECHECK` and the tests named.
 
 - [ ] [AI] Commit the evidence gathered so far with the planned `docs(plans)` evidence message (explicit
       `<plan>/` paths).
-- [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and `.serena/project.yml` are
+- [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` is
       neither staged nor modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
       [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Read the commits locally with git: the range is far larger than GitHub's diff view can show.
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and update the draft PR opened at the first checkpoint: set the title
-      `docs(ayokoding-www): write the ERP courses and restructure the ERP paths` and write the body with
+      `docs(ayokoding-web): write the ERP courses and restructure the ERP paths` and write the body with
       `gh pr edit <number> --body-file <file>`. The body states the scope (30 courses, two paths, the
       deleted mechanism, the new guards), the rollback (revert the merge commit), the new-code cost and benefit
       (the new code is two step files, one shared helper, and the manifests; the benefit is a repository with
@@ -3499,7 +3478,7 @@ After each item run `TYPECHECK` and the tests named.
       deferred plan-quality-gate fact if it matters, and a link to this plan. Record the PR number.
 - [ ] [AI] Poll the PR checks every 2 minutes with `rtk gh pr checks <number>` (never `gh run watch`).
       Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is green for the exact
-      current head and base, including all four `examples:check` shards. On failure, read the failing log
+      current head and base, including the checks the gate runs for the changed course folders. On failure, read the failing log
       (`rtk gh run view <run-id> --log-failed`), fix the root cause, run the push leak review, push, and poll
       again. A shard that times out is the case probe P8 warned about: stop and report to the user.
 - [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the exact
@@ -3601,9 +3580,7 @@ After each item run `TYPECHECK` and the tests named.
       Record each.
 - [ ] [AI] Merge the PR once (a)–(e) hold. Record the merge commit.
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
-- [ ] [AI] Deploy: run `rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main` (or wait for
-      its next scheduled run) and poll it every 2 minutes until it succeeds; it moves `main` to
-      `prod-ayokoding-www`, which Vercel builds.
+- [ ] [AI] Release: the release pipeline moves `main` to the VM at the next scheduled release (or a dispatched release); poll it until it succeeds, then confirm that `/_release` shows the merged commit.
 - [ ] [AI] Live production visual sign-off: with Playwright MCP, open
       `https://www.ayokoding.com/en/learn/paths/skills/conventional-erp`,
       `https://www.ayokoding.com/en/learn/paths/skills/sharia-erp`,

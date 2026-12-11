@@ -69,8 +69,7 @@ The annotated, root-relative file tree is owned by [010-file-impact.md](./010-fi
   real-corpus drift test, and the `erp-systems` category.
 - **Plan 04** (merged first, [D1](./009-decision-records.md#d1--order-against-the-other-plans)): the phase
   roadmap and its flat branch for pending skills paths, which this plan removes.
-- **Plan 05** (merged first): `apps/ayokoding-cli`, the `run.yaml` contract, the toolchain catalog, the
-  `ayokoding-www:examples:check` Nx target, and the simulation convention.
+- **Plan 05** (delivered and since retired): the example-harness CLI, the `run.yaml` contract, the toolchain catalog, its Nx target, and the simulation convention.
 - **Plan 06** (merged first): the 24 accounting courses this path assumes, the accounting path
   restructure, the skills category landing work
   ([006](./006-path-restructure-and-pending-removal.md#landing-split-with-plan-06)), the `psql` toolchain and the
@@ -105,7 +104,7 @@ records the as-merged name in `<plan>/evidence/phase-0-contracts.md`; a missing 
 
 `archive-with-plan`. The `syllabus/` corpus (30 course specifications and the two path manifest
 specifications) moves to `plans/done/` with this plan. The durable products are the course content under
-`apps/ayokoding-www/content/en/learn/courses/`, the JSON manifests, and the tests; no checker, Nx target,
+`apps/ayokoding-web/content/en/learn/courses/`, the JSON manifests, and the tests; no checker, Nx target,
 build step, or shipped content reads the syllabus files. The Custodian is named in
 [syllabus/README.md](../syllabus/README.md).
 
@@ -120,14 +119,10 @@ inbound links; `./rhino md internal-link validate` in Phase 0 catches a missed r
 
 ## Vercel MCP Capability
 
-- **In scope:** yes. `apps/ayokoding-www/vercel.json` covers every app path this plan changes.
+- **In scope:** yes. `apps/ayokoding-web/vercel.json` covers every app path this plan changes.
 - **Planning-time probe (2026-10-09, authoring session):** the authoring agent had no Vercel MCP tools
   available, so the server is treated as **absent**.
-- **What follows:** the plan uses no Vercel tool. Production builds only from the `prod-ayokoding-www`
-  branch (the `vercel.json` `ignoreCommand`). After merge, the existing GitHub workflow
-  `.github/workflows/ayokoding-www-test-local-deploy-prod.yml` moves `main` to that branch. The plan
-  dispatches it and checks the live site with Playwright, which needs no Vercel access. No step needs
-  billing, usage, firewall, domain, or project settings.
+- **What follows:** the plan uses no Vercel tool. The release pipeline moves `main` to the VM at the next scheduled release (or a dispatched release), and `/_release` shows the deployed commit; the plan checks the live site with Playwright, which needs no Vercel access. No step needs billing, usage, firewall, domain, or project settings.
 - **Phase 0 re-probe:** the executor re-checks Vercel MCP availability and records the result. If the
   server is present, the plan still uses no Vercel tool. No Vercel identifiers are recorded.
 

@@ -281,7 +281,7 @@ decisions 39 and 42 and the one-plan-one-PR rule); the others are this plan's de
 
 ## D16 — Commit and checkpoint cadence
 
-- **Selected:** one commit per wave (header `docs(ayokoding-www): write ERP courses, wave N`, body naming the
+- **Selected:** one commit per wave (header `docs(ayokoding-web): write ERP courses, wave N`, body naming the
   slugs), four checkpoint pushes, and a draft PR from the first.
 - **Alternative 1 — one commit per course.** Rejected: 30 commits each running the hooks, with no review gain,
   since the ledger already records per-course results.

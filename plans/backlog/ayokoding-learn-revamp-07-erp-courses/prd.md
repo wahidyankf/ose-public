@@ -81,9 +81,9 @@ Feature: ERP skills path structure
   I want each ERP skills path shown as phases with plain outcomes
   So that I know what I can do after each stage and what I must already know
 
-  # Exemption(integration): the scenario reads committed manifest data and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Each ERP skills path is a run of core phases with outcomes
+  # Exemption(integration): the scenario reads committed manifest data and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Each ERP skills path is a run of core phases with outcomes
   @integration-exempt
-  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-www:test:unit / Each ERP skills path is a run of core phases with outcomes
+  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-web:test:quick / Each ERP skills path is a run of core phases with outcomes
   @e2e-exempt
   Scenario Outline: Each ERP skills path is a run of core phases with outcomes
     Given the published ERP manifest for "<path-id>"
@@ -97,9 +97,9 @@ Feature: ERP skills path structure
       | skills/conventional-erp | 5           |
       | skills/sharia-erp       | 6           |
 
-  # Exemption(integration): the scenario reads committed manifest data and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The Sharia ERP path is the conventional ERP path plus three courses
+  # Exemption(integration): the scenario reads committed manifest data and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / The Sharia ERP path is the conventional ERP path plus three courses
   @integration-exempt
-  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-www:test:unit / The Sharia ERP path is the conventional ERP path plus three courses
+  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-web:test:quick / The Sharia ERP path is the conventional ERP path plus three courses
   @e2e-exempt
   Scenario: The Sharia ERP path is the conventional ERP path plus three courses
     Given the published manifests for "skills/conventional-erp" and "skills/sharia-erp"
@@ -107,9 +107,9 @@ Feature: ERP skills path structure
     Then the Sharia ERP path contains every conventional ERP course in the same relative order
     And its three extra courses are sharia-compliant-erp-design, islamic-contract-based-transaction-flows, and zakat-and-sharia-compliance-modules
 
-  # Exemption(integration): the scenario reads committed manifest and course data and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / The ERP paths name the courses they assume
+  # Exemption(integration): the scenario reads committed manifest and course data and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / The ERP paths name the courses they assume
   @integration-exempt
-  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-www:test:unit / The ERP paths name the courses they assume
+  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-web:test:quick / The ERP paths name the courses they assume
   @e2e-exempt
   Scenario: The ERP paths name the courses they assume
     Given the published ERP manifests and the published course frontmatter
@@ -118,9 +118,9 @@ Feature: ERP skills path structure
     And every assumed course exists, lies outside its path, and is a prerequisite of at least one core course
     And the Sharia ERP path also assumes islamic-contract-modeling-for-systems and sharia-accounting-and-aaoifi-standards
 
-  # Exemption(integration): the scenario renders one component from committed data and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / An ERP path page shows its phases and outcomes
+  # Exemption(integration): the scenario renders one component from committed data and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / An ERP path page shows its phases and outcomes
   @integration-exempt
-  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-www:test:unit / An ERP path page shows its phases and outcomes, plus the manual verification matrix in the plan delivery
+  # Exemption(e2e): the browser-test server replaces production manifests with isolated route fixtures, so the published ERP manifests are unavailable through that public test boundary; alternative-proof: ayokoding-web:test:quick / An ERP path page shows its phases and outcomes, plus the manual verification matrix in the plan delivery
   @e2e-exempt
   Scenario: An ERP path page shows its phases and outcomes
     Given the published manifest and course titles of an ERP skills path
@@ -142,9 +142,9 @@ Feature: ERP courses are complete
   I want every course in the path to be a finished course
   So that no step of the path is an empty outline
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / No ERP course is an outline
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / No ERP course is an outline
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / No ERP course is an outline
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / No ERP course is an outline
   @e2e-exempt
   Scenario: No ERP course is an outline
     Given the courses listed in the two ERP skills paths
@@ -152,9 +152,9 @@ Feature: ERP courses are complete
     Then no course carries the outline status
     And every course declares the format by-example or annotated-concept
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every ERP course reaches the word floor of its format
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every ERP course reaches the word floor of its format
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every ERP course reaches the word floor of its format
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every ERP course reaches the word floor of its format
   @e2e-exempt
   Scenario: Every ERP course reaches the word floor of its format
     Given the courses listed in the two ERP skills paths
@@ -162,9 +162,9 @@ Feature: ERP courses are complete
     Then every by-example course has at least 28000 words
     And every annotated-concept course has at least 22000 words
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every ERP course has the full drilling page
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every ERP course has the full drilling page
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every ERP course has the full drilling page
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every ERP course has the full drilling page
   @e2e-exempt
   Scenario: Every ERP course has the full drilling page
     Given the courses listed in the two ERP skills paths
@@ -172,18 +172,18 @@ Feature: ERP courses are complete
     Then it has the sections Recall Q&A, Applied problems, Code katas, Self-check checklist, and Elaborative interrogation & self-explanation
     And its drilling overview has at least 5000 words
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every ERP course runs its code in the example harness
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every ERP course runs its code in the example harness
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every ERP course runs its code in the example harness
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every ERP course runs its code in the example harness
   @e2e-exempt
   Scenario: Every ERP course runs its code in the example harness
     Given the courses listed in the two ERP skills paths
     When each course folder is searched for run specifications
     Then every course has a run.yaml under learning/code, under drilling/code, and under learning/capstone/code
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every Sharia ERP course states its limit and flags board decisions in one form
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every Sharia ERP course states its limit and flags board decisions in one form
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every Sharia ERP course states its limit and flags board decisions in one form
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every Sharia ERP course states its limit and flags board decisions in one form
   @e2e-exempt
   Scenario: Every Sharia ERP course states its limit and flags board decisions in one form
     Given the courses that appear only in the Sharia ERP path
@@ -193,9 +193,9 @@ Feature: ERP courses are complete
     And every such callout uses the warning type
     And its drilling overview has the section Sharia board decision spotting
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Sharia ERP courses name superseded AAOIFI standards only as history
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Sharia ERP courses name superseded AAOIFI standards only as history
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Sharia ERP courses name superseded AAOIFI standards only as history
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Sharia ERP courses name superseded AAOIFI standards only as history
   @e2e-exempt
   Scenario: Sharia ERP courses name superseded AAOIFI standards only as history
     Given the courses that appear only in the Sharia ERP path
@@ -203,9 +203,9 @@ Feature: ERP courses are complete
     When each paragraph of those courses is read
     Then every paragraph that names a superseded standard also says it was replaced or superseded
 
-  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-www:test:unit / Every AAOIFI link in a Sharia ERP course was checked by a person
+  # Exemption(integration): the scenario reads committed course files only and has no separate local resource boundary; alternative-proof: ayokoding-web:test:quick / Every AAOIFI link in a Sharia ERP course was checked by a person
   @integration-exempt
-  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-www:test:unit / Every AAOIFI link in a Sharia ERP course was checked by a person
+  # Exemption(e2e): course completeness is a property of committed content, not of a browser or HTTP boundary; alternative-proof: ayokoding-web:test:quick / Every AAOIFI link in a Sharia ERP course was checked by a person
   @e2e-exempt
   Scenario: Every AAOIFI link in a Sharia ERP course was checked by a person
     Given the courses that appear only in the Sharia ERP path
@@ -308,7 +308,7 @@ drawn. The reasons are recorded in [D17](./tech-docs/009-decision-records.md#d17
 
 The changed pages are checked by the manual matrix in
 [tech-docs/008](./tech-docs/008-testing-and-verification.md#manual-verification-matrix) (rows M1 to M12 on
-port 3101, `en` and `id`, desktop and phone width), the
+the local dev port, `en` and `id`, desktop and phone width), the
 [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md), and the UX review
 triad (rule 15) on the two ERP path pages and the skills hub. If a reviewer finds a layout problem that needs a
 new design, the fix is a new delivery, not part of this plan.

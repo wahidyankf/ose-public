@@ -15,7 +15,7 @@ import (
 
 // treeContentRel is the default corpus root below the repository root. The unit adapter stages the same relative
 // layout under its fake repository.
-const treeContentRel = "apps/ayokoding-www/content"
+const treeContentRel = "apps/ayokoding-web/content"
 
 // treeSource is one published Markdown source of the corpus: its locale, its path below the locale with the .md
 // extension, and its frontmatter title and weight.

@@ -252,8 +252,8 @@ func TestRunServesTheDefaultCorpusFromTheRepository(t *testing.T) {
 	// repository marker and the two default corpus directories exist; every
 	// other directory answers as missing.
 	repo := filepath.Join(string(filepath.Separator), "fake-repo")
-	contentDir := filepath.Join(repo, "apps", "ayokoding-www", "content")
-	manifestsDir := filepath.Join(repo, "apps", "ayokoding-www", "src", "features", "course-paths", "manifests")
+	contentDir := filepath.Join(repo, "apps", "ayokoding-web", "content")
+	manifestsDir := filepath.Join(repo, "apps", "ayokoding-web", "manifests")
 	root := func(dir string) fs.FS {
 		switch dir {
 		case repo:
@@ -271,7 +271,7 @@ func TestRunServesTheDefaultCorpusFromTheRepository(t *testing.T) {
 	if status := run(nil, process); status != 0 {
 		t.Fatalf("status = %d, want 0 after a clean shutdown; stderr %q", status, stderr.String())
 	}
-	if !strings.Contains(stderr.String(), "serving the real corpus: content "+filepath.Join(repo, "apps", "ayokoding-www", "content")) {
+	if !strings.Contains(stderr.String(), "serving the real corpus: content "+filepath.Join(repo, "apps", "ayokoding-web", "content")) {
 		t.Fatalf("stderr = %q, want the chosen content root logged", stderr.String())
 	}
 }

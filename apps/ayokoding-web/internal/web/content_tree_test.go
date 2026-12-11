@@ -140,7 +140,7 @@ func TestHostileRequestPathsAnswerNotFoundWithoutTheCorpusRoot(t *testing.T) {
 		if recorder.Code != http.StatusNotFound {
 			t.Errorf("GET %s status = %d, want 404", target, recorder.Code)
 		}
-		for _, root := range []string{"apps/", "ayokoding-www", "/content/", "Body of"} {
+		for _, root := range []string{"apps/", "ayokoding-web/content", "/content/", "Body of"} {
 			if strings.Contains(recorder.Body.String(), root) {
 				t.Errorf("GET %s response names %q", target, root)
 			}

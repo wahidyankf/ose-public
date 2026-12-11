@@ -78,7 +78,7 @@ plans/**/raw/
 # portable database-migration SQL. Real migration .sql files (e.g. any
 # product backend's db/migrations/) are intentionally NOT covered by this
 # exclusion and remain prettier-formatted.
-apps/ayokoding-www/content/**/code/**/*.sql
+apps/ayokoding-web/content/**/code/**/*.sql
 
 # Vendored third-party bundle (mermaid, MIT): bytes must stay identical to the upstream npm file
 apps/ose-web/priv/static/js/mermaid.min.js

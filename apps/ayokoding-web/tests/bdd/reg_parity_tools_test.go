@@ -321,7 +321,7 @@ func (w *parityWorld) sitemapHasAnEntryTwice() error {
 }
 
 func (w *parityWorld) runInventory() error {
-	w.code = parity.Run([]string{"inventory", "--sitemap", "sitemap.xml", "--source-revision", "fixture-rev"}, w.host())
+	w.code = parity.Run([]string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "fixture-rev"}, w.host())
 	return nil
 }
 

@@ -755,7 +755,7 @@ policies:
     internal-link:
       exclude-sources:
         - "plans/done/**"
-        - "apps/ayokoding-www/content/**"
+        - "apps/ayokoding-web/content/**"
         - "apps/ose-www/content/**"
         - "apps/ose-web/priv/content/**"
         - ".claude/skills/**"
@@ -1110,7 +1110,7 @@ policies:
           judge: swe-api-tester
           repairer: swe-developer
         - family: content
-          subject: apps/ayokoding-www/content
+          subject: apps/ayokoding-web/content
         - family: pdf-to-md
         - family: tutorial-by-example
         - family: tutorial-in-the-field
@@ -1147,7 +1147,7 @@ policies:
     fixtures:
       - specs/fixtures
       # Course sample code (feature files taught as examples), not specifications.
-      - apps/ayokoding-www/content
+      - apps/ayokoding-web/content
     levels:
       unit:
         - apps/ayokoding-cli/tests/bdd/**/*_test.go
@@ -1243,10 +1243,10 @@ environment:
       - .serena/README.md
       - apps/ayokoding-web/.env.example
       - apps/ayokoding-www/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
-      - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
+      - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
       - apps/organiclever-www/.env.example
       - apps/ose-www/.env.example
       - apps/ose-web/.env.example

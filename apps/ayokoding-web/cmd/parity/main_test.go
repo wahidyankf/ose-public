@@ -60,7 +60,7 @@ func TestMainReachesEachSubcommandThroughTheHost(t *testing.T) {
 	}{
 		{
 			name:     "inventory reads its sitemap through the host",
-			args:     []string{"inventory", "--sitemap", "sitemap.xml", "--source-revision", "abc123"},
+			args:     []string{"inventory", "--sitemap", "sitemap.xml", "--routes", "routes", "--source-revision", "abc123"},
 			wantRead: "/repo/sitemap.xml",
 		},
 		{

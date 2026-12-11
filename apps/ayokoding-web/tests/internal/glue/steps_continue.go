@@ -104,7 +104,7 @@ func (w *World) stageEnglishOnlyCourseFiles() {
 	}
 	repo := strings.TrimPrefix(unitRepoRoot, "/")
 	for rel, body := range englishOnlyCourseFiles {
-		w.unitTree[path.Join(repo, "apps/ayokoding-www/content", rel)] = &fstest.MapFile{Data: []byte(body)}
+		w.unitTree[path.Join(repo, "apps/ayokoding-web/content", rel)] = &fstest.MapFile{Data: []byte(body)}
 	}
 }
 

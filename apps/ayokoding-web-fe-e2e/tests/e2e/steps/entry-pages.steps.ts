@@ -12,8 +12,8 @@ const { Given, When, Then } = createBdd();
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/entry-pages.feature: *
 
 const repoRoot = path.resolve(__dirname, "../../../../..");
-const contentRoot = path.join(repoRoot, "apps/ayokoding-www/content");
-const manifestRoot = path.join(repoRoot, "apps/ayokoding-www/src/features/course-paths/manifests");
+const contentRoot = path.join(repoRoot, "apps/ayokoding-web/content");
+const manifestRoot = path.join(repoRoot, "apps/ayokoding-web/manifests");
 const landingPathCap = 4;
 
 // englishSections lists the English top-level sections on disk: directories whose _index.md is published.

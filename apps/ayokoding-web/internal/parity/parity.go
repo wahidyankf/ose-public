@@ -68,7 +68,7 @@ func osHost(getwd func() (string, error)) Host {
 }
 
 const usage = `usage: parity <inventory|gap-report|pixel-diff> [flags]
-  inventory   --sitemap FILE --source-revision REV [--routes DIR] [--export FILE] [--out FILE]
+  inventory   --sitemap FILE --source-revision REV --routes DIR [--export FILE] [--out FILE]
   gap-report  --inventory FILE --base-url URL
   pixel-diff  A.png B.png [--tolerance 0-255]`
 
@@ -98,14 +98,14 @@ func runInventory(args []string, process Host) int {
 	flags.SetOutput(process.Stderr)
 	sitemap := flags.String("sitemap", "", "the old site's saved /sitemap.xml (required)")
 	revision := flags.String("source-revision", "", "the old app's git revision recorded in the inventory (required)")
-	routes := flags.String("routes", "apps/ayokoding-www/src/app", "the old app's route tree")
+	routes := flags.String("routes", "", "the old app's route tree (required)")
 	export := flags.String("export", "apps/ayokoding-web/internal/web/testdata/www-redirects.json", "the committed redirect export")
 	out := flags.String("out", "", "write the inventory to this file instead of stdout")
 	if err := flags.Parse(args); err != nil {
 		return usageExit(err)
 	}
-	if *sitemap == "" || *revision == "" {
-		_, _ = fmt.Fprintln(process.Stderr, "parity inventory: --sitemap and --source-revision are required")
+	if *sitemap == "" || *revision == "" || *routes == "" {
+		_, _ = fmt.Fprintln(process.Stderr, "parity inventory: --sitemap, --source-revision and --routes are required")
 		flags.Usage()
 		return 2
 	}

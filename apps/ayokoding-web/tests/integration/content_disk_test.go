@@ -68,11 +68,11 @@ func TestContentMissingDiskRootFails(t *testing.T) {
 	}
 }
 
-// contentRealRoot resolves the checked-in ayokoding-www content tree.
+// contentRealRoot resolves the checked-in content tree.
 func contentRealRoot(t *testing.T) string {
 	t.Helper()
 	_, file, _, _ := runtime.Caller(0)
-	root := filepath.Join(filepath.Dir(file), "..", "..", "..", "ayokoding-www", "content")
+	root := filepath.Join(filepath.Dir(file), "..", "..", "content")
 	if _, err := os.Stat(filepath.Join(root, "en", "learn", "courses")); err != nil {
 		t.Fatalf("real corpus unavailable: %v", err)
 	}

@@ -13,8 +13,8 @@ import (
 
 // entryContentRel and entryManifestsRel locate the default corpus below the repository root.
 const (
-	entryContentRel   = "apps/ayokoding-www/content"
-	entryManifestsRel = "apps/ayokoding-www/src/features/course-paths/manifests"
+	entryContentRel   = "apps/ayokoding-web/content"
+	entryManifestsRel = "apps/ayokoding-web/manifests"
 	// entryPathCardCap is the most career path cards the landing shows; the old landing's hero shows at most four.
 	entryPathCardCap = 4
 )

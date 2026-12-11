@@ -16,7 +16,7 @@ Site origin precedence: `--site-url` flag, then `AYOKODING_WEB_SITE_URL`, then `
 
 ## Corpus
 
-The launcher serves the real corpus by default: the content and course manifests under the repository root (the nearest ancestor of the working directory holding `repo-config.yml`). The content root is the first existing of `apps/ayokoding-web/content` and `apps/ayokoding-www/content`. The manifests root is the first existing of `apps/ayokoding-web/manifests` and `apps/ayokoding-www/src/features/course-paths/manifests`.
+The launcher serves the real corpus by default: the content and course manifests under the repository root (the nearest ancestor of the working directory holding `repo-config.yml`). The content root is `apps/ayokoding-web/content`, and the manifests root is `apps/ayokoding-web/manifests`.
 
 `AYOKODING_WEB_CONTENT_DIR` and `AYOKODING_WEB_MANIFESTS_DIR` name either root explicitly. An unreadable root stops startup before the listener opens; the server never falls back to the fixture.
 
@@ -33,13 +33,15 @@ rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm 
 rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration
 ```
 
+Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only. The `content/` tree is course data, and its example programs are not part of this app, so package patterns never walk it (`manifests/` and `docs/` hold no Go packages).
+
 `test:quick` runs lint, typecheck, Unit (99% floor), and the static behaviour gates. Integration and browser E2E never run inside quick. Runtime E2E proof lives in `ayokoding-web-be-e2e` (HTTP-only scenarios, request by request) and `ayokoding-web-fe-e2e` (browser scenarios, `<owner>:test:e2e`). `test:behaviour:coverage` checks the `e2e` adapter reference, which asserts only that the corpus keeps its shape for those owners; it runs no browser or server. `DESIGN_PARITY_MASK=accepted` masks the accepted shell and footer rectangles (D27) in both captures.
 
 ## Parity tools
 
 `cmd/parity` (logic in [`internal/parity`](./internal/parity/README.md)) is the owner's parity-plan tool. Run it from the repository root, where relative paths resolve: `go -C apps/ayokoding-web run ./cmd/parity <subcommand>`.
 
-- `inventory --sitemap FILE --source-revision REV [--routes DIR] [--export FILE] [--out FILE]` writes the old site's URL inventory as JSON from a sitemap saved from the old app's `/sitemap.xml`, with no network call. Its redirect export defaults to `internal/web/testdata/www-redirects.json`.
+- `inventory --sitemap FILE --source-revision REV --routes DIR [--export FILE] [--out FILE]` writes the old site's URL inventory as JSON from a sitemap saved from the old app's `/sitemap.xml`, with no network call. Its redirect export defaults to `internal/web/testdata/www-redirects.json`. `--routes` has no default, so it is required.
 - `gap-report --inventory FILE --base-url URL` requests each inventory URL once, follows no redirect, and prints a markdown report. A 200 passes; a 308 is recorded, not followed; any other status fails, grouped by cause.
 - The crawl gate (`parity.CrawlInventory`, `parity.CrawlSitemap`) has no subcommand. The Integration test `tests/integration/crawl_test.go` and the godog crawl scenarios run it over the committed inventory `apps/ayokoding-web-be-e2e/fixtures/www-url-inventory.json`, which the `inventory` subcommand regenerates from the old site's saved sitemap.
 - `pixel-diff A.png B.png [--tolerance 0-255]` compares two PNG files of the same width and prints JSON: `ratio` (share of differing pixels), `extraHeight` (rows the taller image adds below the shorter one; 0 for equal heights), and `regions` (bounding box of each connected differing area). A pixel differs when a channel differs by more than the tolerance (default 0). Shared rows are compared; extra rows count as differing and form one full-width region. Images of different widths exit 2.

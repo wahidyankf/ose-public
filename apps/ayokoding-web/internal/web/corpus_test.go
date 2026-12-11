@@ -17,8 +17,8 @@ func corpusRepo() map[string]fs.FS {
 	return map[string]fs.FS{
 		"/repo": fstest.MapFS{
 			"repo-config.yml": seedFile("# marker\n"),
-			"apps/ayokoding-www/content/en/learn/courses/just-enough-python/learning/beginner.md": seedFile("---\ntitle: Beginner\n---\n\n# Beginner\n"),
-			"apps/ayokoding-www/src/features/course-paths/manifests/careers/backend.json":         seedFile("{}"),
+			"apps/ayokoding-web/content/en/learn/courses/just-enough-python/learning/beginner.md": seedFile("---\ntitle: Beginner\n---\n\n# Beginner\n"),
+			"apps/ayokoding-web/manifests/careers/backend.json":                                   seedFile("{}"),
 		},
 	}
 }
@@ -27,7 +27,7 @@ func TestResolveCorpusRefusesAMissingManifestsRoot(t *testing.T) {
 	trees := map[string]fs.FS{
 		"/repo": fstest.MapFS{
 			"repo-config.yml":                          seedFile("# marker\n"),
-			"apps/ayokoding-www/content/en/learn/x.md": seedFile("---\ntitle: X\n---\n"),
+			"apps/ayokoding-web/content/en/learn/x.md": seedFile("---\ntitle: X\n---\n"),
 		},
 	}
 	_, err := web.ResolveCorpus(repoSources("/repo/apps/ayokoding-web", nil, trees))
@@ -78,11 +78,11 @@ func TestResolveCorpusDiscoversRealRootsFromTheWorkingDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveCorpus: %v", err)
 	}
-	if corpus.ContentDir != "/repo/apps/ayokoding-www/content" {
-		t.Fatalf("content root = %q, want the real ayokoding-www content root", corpus.ContentDir)
+	if corpus.ContentDir != "/repo/apps/ayokoding-web/content" {
+		t.Fatalf("content root = %q, want the real ayokoding-web content root", corpus.ContentDir)
 	}
-	if corpus.ManifestsDir != "/repo/apps/ayokoding-www/src/features/course-paths/manifests" {
-		t.Fatalf("manifests root = %q, want the real ayokoding-www manifests root", corpus.ManifestsDir)
+	if corpus.ManifestsDir != "/repo/apps/ayokoding-web/manifests" {
+		t.Fatalf("manifests root = %q, want the real ayokoding-web manifests root", corpus.ManifestsDir)
 	}
 }
 
@@ -91,7 +91,6 @@ func TestResolveCorpusPrefersTheMovedContentCandidate(t *testing.T) {
 	trees["/repo"] = fstest.MapFS{
 		"repo-config.yml": seedFile("# marker\n"),
 		"apps/ayokoding-web/content/en/learn/courses/just-enough-python/learning/beginner.md": seedFile("---\ntitle: Beginner\n---\n"),
-		"apps/ayokoding-www/content/en/learn/courses/just-enough-python/learning/beginner.md": seedFile("---\ntitle: Beginner\n---\n"),
 		"apps/ayokoding-web/manifests/careers/backend.json":                                   seedFile("{}"),
 	}
 	corpus, err := web.ResolveCorpus(repoSources("/repo/apps/ayokoding-web", nil, trees))

@@ -31,7 +31,7 @@ authorization.
 
 ### AyoKoding Learn Revamp series
 
-The `learn` section of `apps/ayokoding-www` is reworked from a pile of documents into learning paths
+The `learn` section of `apps/ayokoding-web` is reworked from a pile of documents into learning paths
 with complete, runnable courses, and `learn/legacy` is removed. The work is split into 14 plans. Each
 plan is one worktree and one PR. Live execution follows the [plan-order DAG](../README.md#plan-order):
 the Podman migration precedes the Go rewrite (`ayokoding-app-web`), which precedes each live AyoKoding plan, and plan 14 waits
@@ -43,7 +43,7 @@ The "Depends on" column names each live plan's declared predecessors. Every plan
 | ----: | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------- |
 |     3 | [Catalog and metadata](../done/2026-10-13__ayokoding-learn-revamp-03-catalog-and-metadata/README.md) (done 2026-10-13) | Course metadata schema and backfill, categories, catalog page, course landing header                | 01                |
 |     4 | [Learning experience](../done/2026-10-18__ayokoding-learn-revamp-04-learning-experience/README.md) (done 2026-10-18)   | Browser progress, phase roadmap page, context bar, mark complete (and undo), Learn home             | 02, 03            |
-|     5 | [Code harness](../done/2026-10-19__ayokoding-learn-revamp-05-code-harness/README.md) (done 2026-10-19)                 | Go + Cobra `ayokoding-cli`, `run.yaml` contract, runners, Nx target, CI, quality-gate propagation   | —                 |
+|     5 | [Code harness](../done/2026-10-19__ayokoding-learn-revamp-05-code-harness/README.md) (done 2026-10-19)                 | Delivered, then retired: the example-harness tool, `run.yaml` contract, runners, Nx target, CI      | —                 |
 |     6 | [Accounting courses](./ayokoding-learn-revamp-06-accounting-courses/README.md)                                         | 24 accounting courses written; both accounting paths restructured in the same PR                    | Go rewrite        |
 |     7 | [ERP courses](./ayokoding-learn-revamp-07-erp-courses/README.md)                                                       | 30 ERP courses written; both ERP paths restructured in the same PR                                  | Go rewrite, 06    |
 |     8 | [Capstone courses](./ayokoding-learn-revamp-08-capstone-courses/README.md)                                             | 8 skeleton capstones rewritten; the AI Engineer path gets its goal                                  | Go rewrite        |
@@ -61,7 +61,7 @@ the remaining plans are planning documents only until the user orders execution.
 Three waves emptied this queue:
 
 - **Demoted to two-pagers 2026-08-05** — the Ruff config, the bulk-link concurrency fix, merge-queue
-  adoption, the `ayokoding-www` cost reduction, the `reuseExistingServer` audit, the Vitest glob
+  adoption, the former ayokoding site cost reduction, the `reuseExistingServer` audit, the Vitest glob
   guard, the app-shell tap targets, the Vercel steady-state grading, and plan-decision-integrity
   hardening.
 - **Demoted to two-pagers 2026-08-21** — the five governance follow-ups filed by

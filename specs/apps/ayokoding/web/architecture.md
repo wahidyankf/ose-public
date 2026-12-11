@@ -30,7 +30,7 @@ Integration, and E2E level by the [parity tools behaviours](./behaviours/parity-
 The same package holds the crawl gate, `CrawlInventory` and `CrawlSitemap`. Tests call it; no subcommand runs it. It requests every
 inventory URL, every redirect source, and, for each catch-all redirect, its bare root and two real sub-paths, and it requests every
 sitemap entry of the new site. It sends one attempt per address, no retry, and at most eight requests at once, and it follows
-permanent redirects through the chain follower of `internal/web` (five hops at most). The `ayokoding-web-be-e2e` home runs the same
+permanent redirects through the chain follower of `internal/domain/redirect` (five hops at most). The `ayokoding-web-be-e2e` home runs the same
 rules through its own TypeScript crawler, so the two share only the inventory file format; with `BASE_URL` set, that crawler sends GET
 requests only. Two redirect starts that the old site also ended in a 404 are listed by name in both crawlers and fail if they ever reach 200.
 
@@ -54,15 +54,15 @@ flowchart LR
 ### Site origin and discovery
 
 The launcher resolves one site origin: `--site-url`, then `AYOKODING_WEB_SITE_URL`, then `https://www.ayokoding.com`.
-`internal/web/config.go` validates it as an absolute http or https origin with no path, query, fragment, or user
-information, and an invalid value stops startup. `internal/web/discovery.go` builds the sitemap, the feed, and the robots
+`internal/adapters/in/web/config.go` validates it as an absolute http or https origin with no path, query, fragment, or user
+information, and an invalid value stops startup. `internal/adapters/in/web/discovery.go` builds the sitemap, the feed, and the robots
 `Sitemap` line from that origin and from the content tree (`Visible`), so a page held only by the tree is listed. The
 sitemap lists the index and tool routes, the course and path landings, and every visible page; it fails loudly with the
 generic server error when it would exceed 50,000 URLs or 50 MB. Canonical and alternate links use the same origin.
 
 ### Production caching
 
-`internal/web/cache.go` is the one writer of `Cache-Control` and `ETag`. Every handler names its response class and the
+`internal/adapters/in/web/cache.go` is the one writer of `Cache-Control` and `ETag`. Every handler names its response class and the
 helper writes the policy: pages and discovery documents revalidate with a strong validator built from the server's
 snapshot generation and the request target; the layout links each fingerprinted asset with a content-hash `?v=` query,
 which is immutable for a year; a permanent redirect is cached for an hour; fragments, the generic 404 and 500 responses,

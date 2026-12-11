@@ -4,10 +4,12 @@ import (
 	"net/http"
 	"testing/fstest"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
 // World carries one scenario from Given through Then.
@@ -107,7 +109,7 @@ func NewWorld(adapter string) *World {
 		panic("glue: the empty launcher configuration must resolve: " + err.Error())
 	}
 	cfg.Port = web.DefaultPort
-	deps := web.SeedFixtureDeps("parity", web.CannedSources)
+	deps := wiring.SeedFixtureDeps("parity", web.CannedSources)
 	return &World{
 		unitTree:         fstest.MapFS{},
 		adapter:          adapter,

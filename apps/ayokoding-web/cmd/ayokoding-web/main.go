@@ -16,7 +16,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // shutdownTimeout bounds the graceful drain after SIGTERM: in-flight requests
@@ -85,7 +87,7 @@ func run(args []string, process host) int {
 		}
 		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: serving the real corpus: content %s, manifests %s\n", corpus.ContentDir, corpus.ManifestsDir)
 	}
-	deps, err := web.SeedDeps(cfg, sources)
+	deps, err := wiring.SeedDeps(cfg, sources)
 	if err != nil {
 		_, _ = fmt.Fprintf(process.stderr, "ayokoding-web: %v\n", err)
 		return 1

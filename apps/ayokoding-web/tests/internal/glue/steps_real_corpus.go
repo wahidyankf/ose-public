@@ -114,7 +114,7 @@ func firstNode(nodes []content.Node, match func(content.Node) bool) int {
 	return -1
 }
 
-// lessonOrder is the order the app's lesson pager walks a course (internal/web lessonSequence): each level's siblings
+// lessonOrder is the order the app's lesson pager walks a course (internal/adapters/in/web lessonSequence): each level's siblings
 // sort by weight then slug, sections recurse, and the order starts at the learning overview, else the first learning
 // page, else the course overview.
 func lessonOrder(store *content.FakeStore, root string) []content.Node {

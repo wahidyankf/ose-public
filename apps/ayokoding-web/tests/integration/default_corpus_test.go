@@ -8,7 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // TestDefaultStartServesTheRealCorpusOverHTTP starts the launcher's default
@@ -24,7 +26,7 @@ func TestDefaultStartServesTheRealCorpusOverHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}
@@ -59,7 +61,7 @@ func TestDefaultStartRendersCopyControlsForRealFences(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}

@@ -8,7 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // realCorpusGet starts the launcher's default configuration over httptest on the real repository and returns the 200
@@ -24,7 +26,7 @@ func realCorpusGet(t *testing.T, path string) string {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}

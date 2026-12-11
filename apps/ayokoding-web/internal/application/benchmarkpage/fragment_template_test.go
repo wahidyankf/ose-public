@@ -16,7 +16,7 @@ import (
 // bindings packet; this test pins the template name and its data contract.
 func fragmentTemplate(t *testing.T) *template.Template {
 	t.Helper()
-	path := filepath.Join("..", "..", "web", "templates", "benchmark-fragment.html")
+	path := filepath.Join("..", "..", "adapters", "in", "web", "templates", "benchmark-fragment.html")
 	parsed, err := template.ParseFiles(path)
 	if err != nil {
 		t.Fatalf("ParseFiles: %v", err)

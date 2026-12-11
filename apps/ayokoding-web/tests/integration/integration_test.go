@@ -10,10 +10,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/internal/glue"
 )
 
@@ -25,7 +27,7 @@ func fixturePath(t *testing.T, name string) string {
 
 func liveServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	server := httptest.NewServer(web.NewServer(web.Config{Port: 0}, web.SeedFixtureDeps("parity", web.CannedSources)).Handler())
+	server := httptest.NewServer(web.NewServer(web.Config{Port: 0}, wiring.SeedFixtureDeps("parity", web.CannedSources)).Handler())
 	t.Cleanup(server.Close)
 	return server
 }

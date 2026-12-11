@@ -14,18 +14,9 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/architecture"
 )
 
-// migrating lists the packages the hexagonal refactor has not moved into a layer yet, each with the step that moves
-// it. Their violations are reported but tolerated; an entry that no longer exists or no longer violates fails the test,
-// so the list only shrinks. The refactor ends with this list empty and deleted.
-func migrating() map[string]string {
-	return map[string]string{
-		"cmd/ayokoding-web": "step 9: main imports wiring and the web adapter",
-		"internal/web":      "step 9: adapters/in/web, wiring, adapters/out/fixture",
-	}
-}
-
 // TestProductionPackagesFollowTheLayers parses every production Go file under cmd and internal and checks each
-// package's imports against the dependency rule in tests/architecture.
+// package's imports against the dependency rule in tests/architecture. Every production layer must hold a package, so a
+// scan that finds nothing, or a layer emptied by a move, cannot pass.
 func TestProductionPackagesFollowTheLayers(t *testing.T) {
 	_, thisFile, _, ok := runtime.Caller(0)
 	if !ok {
@@ -33,29 +24,25 @@ func TestProductionPackagesFollowTheLayers(t *testing.T) {
 	}
 	appRoot := filepath.Dir(filepath.Dir(filepath.Dir(thisFile)))
 	packages := productionImports(t, appRoot)
-	pending := migrating()
+	populated := map[architecture.Layer]bool{}
 	rels := make([]string, 0, len(packages))
 	for rel := range packages {
 		rels = append(rels, rel)
 	}
 	sort.Strings(rels)
 	for _, rel := range rels {
-		violations := architecture.Violations(rel, packages[rel])
-		step, isMigrating := pending[rel]
-		delete(pending, rel)
-		switch {
-		case isMigrating && len(violations) == 0:
-			t.Errorf("%s follows the layers now; remove it from the migration list (%s)", rel, step)
-		case isMigrating:
-			t.Logf("migrating %s (%s): %s", rel, step, strings.Join(violations, "; "))
-		default:
-			for _, violation := range violations {
-				t.Errorf("%s: %s", rel, violation)
-			}
+		populated[architecture.LayerOf(rel)] = true
+		for _, violation := range architecture.Violations(rel, packages[rel]) {
+			t.Errorf("%s: %s", rel, violation)
 		}
 	}
-	for rel, step := range pending {
-		t.Errorf("migration entry %s (%s) names no production package; remove it", rel, step)
+	for _, layer := range []architecture.Layer{
+		architecture.LayerMain, architecture.LayerDomain, architecture.LayerApplication,
+		architecture.LayerInbound, architecture.LayerOutbound, architecture.LayerWiring,
+	} {
+		if !populated[layer] {
+			t.Errorf("no production package is in the %s layer", layer)
+		}
 	}
 }
 

@@ -5,7 +5,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // cachingState carries one scenario's validators, the responses it compares, and the URL its Then steps judge.
@@ -100,7 +102,7 @@ func (w *World) StepResponseCarriesNoStore() error {
 func (w *World) StepCatalogIsUnavailable() error {
 	cfg := w.cfg
 	cfg.Fixture = web.FixtureUnavailableCatalog
-	deps := web.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)
+	deps := wiring.SeedFixtureDeps(web.FixtureUnavailableCatalog, web.CannedSources)
 	w.handler = web.NewServer(cfg, deps).Handler()
 	return nil
 }

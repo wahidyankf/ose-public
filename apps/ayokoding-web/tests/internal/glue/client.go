@@ -11,7 +11,9 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 )
 
 // sha256Hex fingerprints one shared source for the no-rewrite proof.
@@ -165,7 +167,7 @@ func (w *World) resolve() error {
 	}
 	// The seed reads the source-root and draft variables through the scenario
 	// sources, so it serves the configured fixture.
-	deps, err := web.SeedDeps(cfg, w.sources())
+	deps, err := wiring.SeedDeps(cfg, w.sources())
 	if err != nil {
 		w.startErr = err
 		w.listenerStarted = false
@@ -217,7 +219,7 @@ func (w *World) launchExpectExit() (int, string, error) {
 	if err != nil {
 		return 1, fmt.Sprintf("ayokoding-web: %v\n", err), nil
 	}
-	if _, err := web.SeedDeps(cfg, w.sources()); err != nil {
+	if _, err := wiring.SeedDeps(cfg, w.sources()); err != nil {
 		return 1, fmt.Sprintf("ayokoding-web: %v\n", err), nil
 	}
 	return 0, "", nil

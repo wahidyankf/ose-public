@@ -8,10 +8,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/wiring"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/redirect"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/in/web"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/parity"
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 
 // committedInventory is the previous site's committed inventory, relative to
@@ -35,7 +37,7 @@ func crawlServer(t *testing.T) (*httptest.Server, redirect.ChainFetch) {
 	if err != nil {
 		t.Fatalf("ResolveConfig: %v", err)
 	}
-	deps, err := web.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
+	deps, err := wiring.SeedDeps(cfg, web.Sources{Environment: noLauncher, Root: os.DirFS, Working: working})
 	if err != nil {
 		t.Fatalf("SeedDeps: %v", err)
 	}

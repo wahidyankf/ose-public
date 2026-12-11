@@ -34,7 +34,7 @@ func (w *World) StepReaderOpensCalculatorSavingsTabWithNoGrossSalary() error {
 
 // StepGrossMonthlySalaryInputIsEmpty checks the salary field renders with no value, so the reader types into an empty field.
 func (w *World) StepGrossMonthlySalaryInputIsEmpty() error {
-	if !strings.Contains(w.body, grossInputOpen+`"`) {
+	if !strings.Contains(collapseSpace(w.body), grossInputOpen+`"`) {
 		return fail("the gross salary input does not render empty")
 	}
 	return nil
@@ -120,7 +120,7 @@ func (w *World) StepReaderOpensCalculatorSavingsTabWithLargeGrossSalary() error 
 
 // StepGrossMonthlySalaryInputShowsDigits checks the salary field shows the digits of the salary, not an exponent.
 func (w *World) StepGrossMonthlySalaryInputShowsDigits(digits string) error {
-	if !strings.Contains(w.body, grossInputOpen+digits+`"`) {
+	if !strings.Contains(collapseSpace(w.body), grossInputOpen+digits+`"`) {
 		return fail("the gross salary input does not show %s", digits)
 	}
 	return nil

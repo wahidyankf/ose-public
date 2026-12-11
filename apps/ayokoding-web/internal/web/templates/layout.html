@@ -8,7 +8,15 @@
     try {
       theme = localStorage.getItem("theme");
     } catch (e) {}
+    var preference = theme === "dark" || theme === "system" ? theme : "light";
+    if (preference === "system") {
+      theme =
+        typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+    }
     document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme-preference", preference);
   })();
 </script>
 <title>{{.Title}}</title>
@@ -175,54 +183,86 @@
         {{end}}
       </div>
     </div>
-    <button
-      type="button"
-      data-theme-toggle
-      aria-pressed="false"
-      aria-label="{{.ThemeToggleLabel}}"
-      data-light-label="{{.ThemeLightLabel}}"
-      data-dark-label="{{.ThemeDarkLabel}}"
-    >
-      <svg
-        class="ayk-icon-sun"
-        aria-hidden="true"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+    <div class="theme-toggle" role="group" aria-label="{{.ThemeToggleLabel}}" data-theme-toggle>
+      <button
+        type="button"
+        data-theme-option="light"
+        aria-pressed="false"
+        aria-label="{{.ThemeLightLabel}}"
+        title="{{.ThemeLightLabel}}"
       >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2" />
-        <path d="M12 20v2" />
-        <path d="m4.93 4.93 1.41 1.41" />
-        <path d="m17.66 17.66 1.41 1.41" />
-        <path d="M2 12h2" />
-        <path d="M20 12h2" />
-        <path d="m6.34 17.66-1.41 1.41" />
-        <path d="m19.07 4.93-1.41 1.41" />
-      </svg>
-      <svg
-        class="ayk-icon-moon"
-        aria-hidden="true"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        <svg
+          class="ayk-icon-sun"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-theme-option="dark"
+        aria-pressed="false"
+        aria-label="{{.ThemeDarkLabel}}"
+        title="{{.ThemeDarkLabel}}"
       >
-        <path
-          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-        />
-      </svg>
-      <span data-theme-name class="ayk-sr-only">{{if eq .Lang "id"}}Terang{{else}}Light{{end}}</span>
-    </button>
+        <svg
+          class="ayk-icon-moon"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          />
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-theme-option="system"
+        aria-pressed="false"
+        aria-label="{{.ThemeSystemLabel}}"
+        title="{{.ThemeSystemLabel}}"
+      >
+        <svg
+          class="ayk-icon-system"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 <div data-nav-overlay hidden></div>

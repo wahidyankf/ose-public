@@ -17,6 +17,8 @@ type learnCard struct {
 	Size        string
 	Hours       string
 	Action      string
+	// Milestones is the skills card's ramp strip, the three milestones in order; a careers card has none.
+	Milestones []string
 	// Progress is the card's progress line: the initial status word, the count of counted courses done, the count pattern
 	// the script fills, the status labels, and the hooks for each counted course (P6L-01).
 	Progress learnProgress
@@ -94,6 +96,7 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 		english, indonesian = "courses done", "kursus selesai"
 	}
 	return learnCard{
+		Milestones:  rampMilestones(path.Category),
 		Href:        "/" + locale + "/learn/paths/" + path.ID,
 		Title:       path.Title,
 		Description: path.Description,

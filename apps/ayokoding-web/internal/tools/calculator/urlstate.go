@@ -618,3 +618,20 @@ func trimExponentPadding(text string) string {
 	exponent = strings.TrimLeft(exponent, "0")
 	return prefix + sign + exponent
 }
+
+// NamedScope says which geography the query named itself. A city implies its country and region, so the city detail's back
+// link keeps only a scope the reader named (old www cost-of-living-calculator URL-006).
+type NamedScope struct {
+	Country bool
+	Region  bool
+}
+
+// QueryNamedScope reports which of the country and region the query named, as opposed to the ones a city implies.
+func QueryNamedScope(query url.Values, state CalculatorState) NamedScope {
+	rawCountry, _ := firstParam(query, ParamCountry)
+	rawRegion, _ := firstParam(query, ParamRegion)
+	return NamedScope{
+		Country: trimParam(rawCountry) != "" && state.CountryID == trimParam(rawCountry),
+		Region:  trimParam(rawRegion) != "" && state.Region == trimParam(rawRegion),
+	}
+}

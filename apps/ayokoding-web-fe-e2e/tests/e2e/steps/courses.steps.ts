@@ -485,3 +485,159 @@ Then("each role card of the arc shows its title, its size, and its progress", as
     expect(((await card.locator("[data-path-status]").textContent()) ?? "").trim()).not.toBe("");
   }
 });
+
+// Course rebuild steps (old www paths hub, path landing, course page). Each step reads the page the reader opens, and the
+// fixture-only steps keep the parity fixture's own paths and courses.
+
+// everyRampStripInOrder reports whether every ramp strip on the page names the milestones in the given order.
+function everyRampStripInOrder(body: string, milestones: string[]): boolean {
+  const strips = body.split("data-ramp-strip").slice(1);
+  return (
+    strips.length > 0 &&
+    strips.every((segment) => {
+      const end = segment.indexOf("</ol>");
+      const strip = end < 0 ? segment : segment.slice(0, end);
+      let at = -1;
+      for (const milestone of milestones) {
+        const next = strip.indexOf(`>${milestone}<`, at + 1);
+        if (next < 0) return false;
+        at = next;
+      }
+      return true;
+    })
+  );
+}
+
+Given("the real corpus has skills paths in the paths hub", async () => {
+  expect(
+    pathWitnesses().some((path) => path.id.startsWith("skills/")),
+    "a skills path in the real corpus",
+  ).toBe(true);
+});
+
+When("a learner opens the skills category landing", async ({ page }) => {
+  await gotoPage(page, "/en/learn/paths/skills");
+});
+
+Then(
+  "each skills path card shows the ramp milestones {string}, {string}, and {string} in that order",
+  async ({ page }, first: string, second: string, third: string) => {
+    expect(statusOf(page)).toBe(200);
+    expect(everyRampStripInOrder(bodyOf(page), [first, second, third])).toBe(true);
+  },
+);
+
+Given("the real corpus has a path with a description, core phases, and estimated hours", async () => {
+  expect(
+    pathWitnesses().some((path) => path.core.length > 0),
+    "a path with core phases in the real corpus",
+  ).toBe(true);
+});
+
+When("a learner opens the paths hub", async ({ page }) => {
+  await gotoPage(page, "/en/learn/paths");
+});
+
+Then("that path card shows its description as who the path is for", async ({ page }) => {
+  await expect(page.locator(".path-card-description").first()).not.toBeEmpty();
+});
+
+Then("the card states its size in core phases and its estimated time", async ({ page }) => {
+  const metas = await page.locator(".path-card-meta").allTextContents();
+  expect(
+    metas.some((meta) => /core phase.*· About [0-9.]+ h/.test(meta)),
+    "a path card states its core-phase size and its estimated time",
+  ).toBe(true);
+});
+
+Then("the card states its progress in words", async ({ page }) => {
+  const words = await page.locator("[data-path-status]").allTextContents();
+  expect(
+    words.some((word) => /^(Not started|In progress|Done|Belum dimulai|Sedang berjalan|Selesai)$/.test(word.trim())),
+    "a path card states its progress in words",
+  ).toBe(true);
+});
+
+Then("the card ends with a {string} link to that path", async ({ page }, label: string) => {
+  await expect(page.locator("a.path-card-action", { hasText: label }).first()).toBeVisible();
+});
+
+Given("a published path has one core phase", async ({ page }) => {
+  await gotoPage(page, "/en/learn/paths/solo-id");
+  expect(statusOf(page)).toBe(200);
+});
+
+Then("that path card reads {string} and never {string}", async ({ page }, want: string, never: string) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain(want);
+  expect(bodyOf(page)).not.toContain(never);
+});
+
+Given("a path assumes a course that has no page in Indonesian", async ({ page }) => {
+  await gotoPage(page, "/en/learn/paths/backend-id");
+  expect(statusOf(page)).toBe(200);
+});
+
+When("a reader opens that path's landing page in Indonesian", async ({ page }) => {
+  await gotoPage(page, "/id/learn/paths/backend-id");
+});
+
+Then("the {string} note links to that course by its readable title", async ({ page }, note: string) => {
+  expect(bodyOf(page), `the ${note} note`).toContain(">Just Enough Python</a>");
+});
+
+Then("no link in that note shows the raw course slug", async ({ page }) => {
+  expect(bodyOf(page)).not.toContain(">just-enough-python</a>");
+});
+
+When(/^a reader opens the paths hub at (\S+)$/, async ({ page }, route: string) => {
+  await gotoPage(page, route);
+});
+
+Then("the hub's course library link reads {string}", async ({ page }, text: string) => {
+  expect(statusOf(page)).toBe(200);
+  expect(bodyOf(page)).toContain(text);
+});
+
+When(/^a reader opens a path that assumes courses at \/id$/, async ({ page }) => {
+  await gotoPage(page, "/id/learn/paths/backend-id");
+});
+
+Then("the {string} heading reads {string}", async ({ page }, label: string, want: string) => {
+  expect(bodyOf(page), `the ${label} heading`).toContain(`<h2>${want}</h2>`);
+});
+
+Given("a course in an active path declares one prerequisite in that path and one outside it", async ({ page }) => {
+  await gotoPage(page, "/en/learn/courses/go-web?path=backend-id");
+  expect(statusOf(page)).toBe(200);
+});
+
+When("a learner opens that course in the path context", async ({ page }) => {
+  await gotoPage(page, "/en/learn/courses/go-web?path=backend-id");
+});
+
+Then("the link to the prerequisite in the path keeps the path context", async ({ page }) => {
+  expect(bodyOf(page)).toContain('href="/en/learn/courses/go-basics?path=backend-id"');
+});
+
+Then(
+  "the link to the prerequisite outside the path opens its canonical course page without a path context",
+  async ({ page }) => {
+    expect(bodyOf(page)).toContain('href="/en/learn/courses/legacy"');
+    expect(bodyOf(page)).not.toContain("legacy?path=");
+  },
+);
+
+Given(
+  /^a reader on a phone opens the course "([^"]*)" in the path "([^"]*)"$/,
+  async ({ page }, course: string, path: string) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await gotoPage(page, `/en/learn/courses/${course}?path=${path}`);
+  },
+);
+
+Then("the path readout reads {string}", async ({ page }, text: string) => {
+  const readout = page.locator("[data-path-readout]");
+  await expect(readout).toBeVisible();
+  await expect(readout).toContainText(text);
+});

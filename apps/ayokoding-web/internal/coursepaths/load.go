@@ -30,6 +30,7 @@ type manifestPath struct {
 	Title       string          `json:"title"`
 	Description string          `json:"description"`
 	Goals       []string        `json:"goals"`
+	Assumes     []string        `json:"assumes"`
 	Phases      []manifestPhase `json:"phases"`
 }
 
@@ -96,6 +97,7 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 			Title:       manifest.Title,
 			Description: manifest.Description,
 			Goals:       manifest.Goals,
+			Assumes:     manifest.Assumes,
 		}
 		if learningPath.Title == "" {
 			learningPath.Title = id

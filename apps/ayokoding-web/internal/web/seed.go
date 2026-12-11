@@ -80,15 +80,18 @@ func SeedFixtureDeps(fixture string, sources Sources) Deps {
 		Content: canned,
 		Paths: coursepaths.NewFakeStore(
 			[]coursepaths.LearningPath{
-				{ID: "backend-id", Title: "Backend", Category: "careers", Phases: []coursepaths.Phase{
+				{ID: "backend-id", Title: "Backend", Category: "careers", Assumes: []string{"just-enough-python"}, Phases: []coursepaths.Phase{
 					{Name: "Fundamentals", Kind: "core", Courses: []string{"go-basics"}},
 					{Name: "Practice", Kind: "core", Courses: []string{"go-web"}},
 					{Name: "Extras", Kind: "extension", Courses: []string{"web"}},
 				}},
+				{ID: "solo-id", Title: "Solo", Category: "careers", Phases: []coursepaths.Phase{
+					{Name: "Only", Kind: "core", Courses: []string{"web"}},
+				}},
 			},
 			[]coursepaths.Course{
 				{ID: "go-basics", Title: "Go Basics", Description: "Learn Go", Format: "course", Effort: "4 weeks", Category: "fundamentals"},
-				{ID: "go-web", Title: "Go Web", Description: "Serve HTTP", Format: "course", Effort: "6 weeks", Category: "fundamentals", Prerequisites: []string{"go-basics"}},
+				{ID: "go-web", Title: "Go Web", Description: "Serve HTTP", Format: "course", Effort: "6 weeks", Category: "fundamentals", Prerequisites: []string{"go-basics", "legacy"}},
 				{ID: "outline-only", Title: "Coming Soon", Description: "Planned", Format: "course", Effort: "TBD", Category: "fundamentals", Outline: true},
 				{ID: "web", Title: "Web", Description: "Build for the web", Format: "course", Effort: "2 weeks", Category: "fundamentals"},
 				{ID: "legacy", Title: "Legacy Software Engineering", Description: "Archived canonical content", Format: "course", Effort: "1 week", Category: "fundamentals"},

@@ -601,40 +601,43 @@ export const THEME_TOGGLE_SELECTOR = "[data-theme-toggle]";
 /** SIDEBAR_RESIZE_SELECTOR finds the docs sidebar resize handle. */
 export const SIDEBAR_RESIZE_SELECTOR = "[data-sidebar-resize]";
 
-/** ThemeName is the persisted shell theme. */
+/** ThemePreference is the shell theme the reader chose: light, dark, or the operating system's setting. */
+export type ThemePreference = "light" | "dark" | "system";
+
+/** ThemeName is the theme the page shows once the preference is resolved. */
 export type ThemeName = "light" | "dark";
 
-/** parseTheme resolves the persisted theme, defaulting to light. */
-export function parseTheme(raw: string | null): ThemeName {
-  return raw === "dark" ? "dark" : "light";
+/** parseTheme resolves the persisted preference, defaulting to light. */
+export function parseTheme(raw: string | null): ThemePreference {
+  return raw === "dark" || raw === "system" ? raw : "light";
 }
 
-/** nextTheme flips the shell theme. */
-export function nextTheme(current: ThemeName): ThemeName {
-  return current === "dark" ? "light" : "dark";
+/** resolveTheme turns a preference into the shown theme; system follows the operating system. */
+export function resolveTheme(preference: ThemePreference, systemPrefersDark: boolean): ThemeName {
+  if (preference === "system") return systemPrefersDark ? "dark" : "light";
+  return preference;
 }
 
-/** ThemeControl is the shell theme toggle contract. */
+/** ThemeControl is the shell theme toggle contract: it shows a preference and reports the reader's choice. */
 export interface ThemeControl {
-  getTheme(): ThemeName;
-  setTheme(theme: ThemeName): void;
-  onToggle(handler: () => void): void;
+  setPreference(preference: ThemePreference): void;
+  onSelect(handler: (preference: ThemePreference) => void): void;
 }
 
 /**
  * wireThemeToggle binds the shell theme toggle: it restores the persisted
- * theme on load, flips it on activation, and persists the choice under the
- * theme key. Blocked storage keeps the visit-only theme without persistence
- * so the page stays usable. Returns false when the page has no toggle.
+ * preference on load, applies the reader's choice from any option, and
+ * persists that choice under the theme key. Blocked storage keeps the
+ * visit-only theme without persistence so the page stays usable. Returns false
+ * when the page has no toggle.
  */
 export function wireThemeToggle(control: ThemeControl | null, deps: { read: Reader; write: Writer }): boolean {
   if (control === null) return false;
-  control.setTheme(parseTheme(deps.read(THEME_KEY)));
-  control.onToggle(() => {
-    const next = nextTheme(control.getTheme());
-    control.setTheme(next);
+  control.setPreference(parseTheme(deps.read(THEME_KEY)));
+  control.onSelect((preference) => {
+    control.setPreference(preference);
     try {
-      deps.write(THEME_KEY, next);
+      deps.write(THEME_KEY, preference);
     } catch {
       // Blocked storage keeps the visit-only theme without persistence.
     }
@@ -982,27 +985,33 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
 
     // E7: persisted theme toggle. Browser-only: a document attribute plus
     // the persisted theme key, no request involved.
-    const themeButton = document.querySelector<HTMLElement>(THEME_TOGGLE_SELECTOR);
-    if (themeButton !== null) {
-      const name = themeButton.querySelector("[data-theme-name]");
+    const themeGroup = document.querySelector<HTMLElement>(THEME_TOGGLE_SELECTOR);
+    if (themeGroup !== null) {
+      const options = Array.from(themeGroup.querySelectorAll<HTMLElement>("[data-theme-option]"));
+      const systemQuery =
+        typeof window.matchMedia === "function" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      let current: ThemePreference = "light";
       const control: ThemeControl = {
-        getTheme: () => (document.documentElement.dataset["theme"] === "dark" ? "dark" : "light"),
-        setTheme: (theme) => {
-          document.documentElement.dataset["theme"] = theme;
-          themeButton.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-          if (name !== null) {
-            const labels = {
-              light: themeButton.dataset["lightLabel"] ?? "Light",
-              dark: themeButton.dataset["darkLabel"] ?? "Dark",
-            };
-            name.textContent = theme === "dark" ? labels.dark : labels.light;
+        setPreference: (preference) => {
+          current = preference;
+          const dark = resolveTheme(preference, systemQuery?.matches === true);
+          document.documentElement.dataset["theme"] = dark;
+          document.documentElement.dataset["themePreference"] = preference;
+          for (const option of options) {
+            option.setAttribute("aria-pressed", option.dataset["themeOption"] === preference ? "true" : "false");
           }
         },
-        onToggle: (handler) => {
-          themeButton.addEventListener("click", handler);
+        onSelect: (handler) => {
+          for (const option of options) {
+            option.addEventListener("click", () => handler(parseTheme(option.dataset["themeOption"] ?? null)));
+          }
         },
       };
       wireThemeToggle(control, { read: reader, write: writer });
+      // A system preference follows the operating system while the page is open.
+      systemQuery?.addEventListener("change", () => {
+        if (current === "system") control.setPreference("system");
+      });
     }
 
     // E7: persisted sidebar resize. Drag and arrow-key travel resize the

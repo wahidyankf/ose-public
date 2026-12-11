@@ -5,7 +5,7 @@
   </head>
   <body>
     {{template "header" .Shell}}
-    <main id="main" tabindex="-1" class="calc-page">
+    <main id="main" tabindex="-1" class="calc-page" data-canonical-query="{{.Page.Fragment.Encoded}}">
       <nav class="calc-breadcrumb" aria-label="Breadcrumb">
         <ol>
           {{range $i, $crumb := .Page.Crumbs}}

@@ -259,3 +259,33 @@ Feature: Cost-of-living and savings calculation
       | Min-role | 375   | baseline source option |
       | Cost     | 375   | tab trigger            |
       | Cost     | 375   | geo-filter select      |
+
+  # Old www: cost-of-living-calculator (URL-001, URL-002, URL-012). An invalid deep-link value is reset to its default on load and removed from the address.
+  Scenario Outline: An invalid deep-link value falls back to its default and the address is rewritten on load
+    Given a reader opens the cost-of-living calculator with the query "<query>"
+    Then the "<control>" control shows its default "<default>"
+    And the page address no longer carries the "<param>" parameter
+
+    Examples:
+      | query             | control | default       | param   |
+      | adults=4          | Adults  | 1             | adults  |
+      | country=Indonesia | Country | All countries | country |
+      | city=atlantis     | City    | All cities    | city    |
+
+  # Old www: cost-of-living-calculator (URL-006, AC-12). A city-only entry returns to the cost tab without the scope it derived.
+  Scenario Outline: The city detail back link returns to the calculator without a derived scope
+    Given a reader opens the single-city detail with the query "<query>"
+    When the reader reads the city detail back link
+    Then the back link points to "<back_link>"
+    And the back link does not include "city"
+
+    Examples:
+      | query                                   | back_link                                                   |
+      | region=asean&country=sg&city=singapore  | /en/tools/cost-of-living-calculator?region=asean&country=sg |
+      | city=london                             | /en/tools/cost-of-living-calculator                         |
+
+  # Old www: cost-of-living-calculator (AYW-058). Opening the empty savings state moves focus to the gross salary input.
+  Scenario: The savings empty state moves focus to the gross monthly salary input
+    Given a reader opens the cost-of-living calculator on the Savings tab with no gross salary
+    Then the savings empty-state prompt is shown
+    And the gross monthly salary input has keyboard focus

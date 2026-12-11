@@ -23,6 +23,7 @@ type LearningPath struct {
 	Arc         string
 	Description string
 	Goals       []string
+	Assumes     []string
 	Phases      []Phase
 }
 

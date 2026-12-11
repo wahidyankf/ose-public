@@ -1,4 +1,4 @@
-package coursepaths_test
+package manifestfs_test
 
 import (
 	"io/fs"
@@ -6,7 +6,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/manifestfs"
 )
 
 // faultyTree is an in-memory manifest tree in which chosen files fail to read
@@ -86,19 +86,19 @@ func fixtureManifestTree() fstest.MapFS {
 }
 
 func TestCoursePathsLoadFSMissingRootFails(t *testing.T) {
-	if _, err := coursepaths.LoadFS(unreadableFS{}); err == nil {
+	if _, err := manifestfs.LoadFS(unreadableFS{}); err == nil {
 		t.Fatal("LoadFS with a missing root must fail")
 	}
 }
 
 func TestCoursePathsLoadFSRejectsFileRoot(t *testing.T) {
-	if _, err := coursepaths.LoadFS(fileRootFS{}); err == nil {
+	if _, err := manifestfs.LoadFS(fileRootFS{}); err == nil {
 		t.Fatal("LoadFS with a file root must fail")
 	}
 }
 
 func TestCoursePathsLoadFSDotJSONBasenameSkips(t *testing.T) {
-	store, err := coursepaths.LoadFS(fstest.MapFS{".json": manifestFile(`{"title": "Nameless"}`)})
+	store, err := manifestfs.LoadFS(fstest.MapFS{".json": manifestFile(`{"title": "Nameless"}`)})
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -111,7 +111,7 @@ func TestCoursePathsLoadFSDotJSONBasenameSkips(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSReportsUnreadableManifest(t *testing.T) {
-	store, err := coursepaths.LoadFS(faultyTree{
+	store, err := manifestfs.LoadFS(faultyTree{
 		MapFS:           fixtureManifestTree(),
 		unreadableFiles: map[string]bool{"careers/backend.json": true},
 	})
@@ -130,7 +130,7 @@ func TestCoursePathsLoadFSReportsUnreadableManifest(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSSkipsUnreadableSection(t *testing.T) {
-	store, err := coursepaths.LoadFS(faultyTree{
+	store, err := manifestfs.LoadFS(faultyTree{
 		MapFS:          fixtureManifestTree(),
 		unreadableDirs: map[string]bool{"careers": true},
 	})
@@ -143,7 +143,7 @@ func TestCoursePathsLoadFSSkipsUnreadableSection(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSKeepsManifestPhaseOrder(t *testing.T) {
-	store, err := coursepaths.LoadFS(fixtureManifestTree())
+	store, err := manifestfs.LoadFS(fixtureManifestTree())
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -173,7 +173,7 @@ func TestCoursePathsLoadFSSkipsMalformedManifestWithDiagnostic(t *testing.T) {
 	tree := fixtureManifestTree()
 	tree["careers/broken-manifest.json"] = manifestFile(`{"pathId": "careers/broken", "phases": [`)
 	tree["careers/untitled.json"] = manifestFile(`{"description": "No identity."}`)
-	store, err := coursepaths.LoadFS(tree)
+	store, err := manifestfs.LoadFS(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -191,7 +191,7 @@ func TestCoursePathsLoadFSSkipsMalformedManifestWithDiagnostic(t *testing.T) {
 }
 
 func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
-	store, err := coursepaths.LoadFS(fstest.MapFS{
+	store, err := manifestfs.LoadFS(fstest.MapFS{
 		"flat.json": manifestFile(`{
   "id": "backend",
   "phases": [{"id": "core", "courses": ["go-basics"]}]
@@ -240,7 +240,7 @@ func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
 }
 
 func TestActivePathContextSelectsMemberCourseOnly(t *testing.T) {
-	store, err := coursepaths.LoadFS(fixtureManifestTree())
+	store, err := manifestfs.LoadFS(fixtureManifestTree())
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}

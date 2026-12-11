@@ -3,8 +3,8 @@ package web_test
 import (
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web"
 )
 

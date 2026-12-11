@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // sidebarStore is a locale with two top-level sections, a loose top-level page, and a nested course under learn.

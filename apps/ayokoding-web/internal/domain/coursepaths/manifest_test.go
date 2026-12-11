@@ -3,9 +3,8 @@ package coursepaths_test
 import (
 	"strings"
 	"testing"
-	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 const validManifest = `{
@@ -167,30 +166,6 @@ func TestParseManifestRejectsMarkedShapeViolation(t *testing.T) {
 	}
 }
 
-func TestLoadManifestFSSkipsMalformedWithDiagnostic(t *testing.T) {
-	root := fstest.MapFS{
-		"careers/good.json":    manifestFile(validManifest),
-		"broken-manifest.json": manifestFile("{nope"),
-	}
-	paths, diagnostics := coursepaths.LoadManifestFS(root)
-	if len(paths) != 1 || paths[0].PathID != "careers/fundamentally-strong/software-engineer" {
-		t.Fatalf("paths = %+v, want the one valid manifest", paths)
-	}
-	if len(diagnostics) != 1 || !strings.Contains(diagnostics[0], "broken-manifest.json") {
-		t.Fatalf("diagnostics = %q, want the malformed file", diagnostics)
-	}
-}
-
-func TestLoadManifestFSMissingRootIsEmptyState(t *testing.T) {
-	paths, diagnostics := coursepaths.LoadManifestFS(unreadableFS{})
-	if len(paths) != 0 {
-		t.Fatalf("paths = %+v, want empty state", paths)
-	}
-	if len(diagnostics) != 1 {
-		t.Fatalf("diagnostics = %q, want one missing-root diagnostic", diagnostics)
-	}
-}
-
 func TestActivePathContextFallback(t *testing.T) {
 	store := fixtureStore()
 	if id, ok := store.ResolvePathFallback("backend-id", "go-basics"); !ok || id != "backend-id" {
@@ -272,27 +247,6 @@ func TestParseManifestFramingOutro(t *testing.T) {
 	ref := manifest.Phases[0].Courses[0]
 	if !ref.HasFraming || ref.Intro != "In." || ref.Outro != "Out." {
 		t.Fatalf("framed ref = %+v, want intro and outro", ref)
-	}
-}
-
-func TestLoadManifestFSNestedLayoutAndUnreadable(t *testing.T) {
-	second := `{"pathId": "skills/a-path", "arc": "a", "title": "A", "description": "D",
-	  "phases": [{"id": "p", "title": "P", "kind": "extension", "courses": ["c"]}]}`
-	root := faultyTree{
-		MapFS: fstest.MapFS{
-			"careers/fundamentally-strong/software-engineer.json": manifestFile(validManifest),
-			"skills/a-path.json": manifestFile(second),
-			"notes.txt":          manifestFile("not a manifest"),
-			"ghost.json":         manifestFile(""),
-		},
-		unreadableFiles: map[string]bool{"ghost.json": true},
-	}
-	paths, diagnostics := coursepaths.LoadManifestFS(root)
-	if len(paths) != 2 || paths[0].PathID != "careers/fundamentally-strong/software-engineer" || paths[1].PathID != "skills/a-path" {
-		t.Fatalf("paths = %+v, want both nested manifests in order", paths)
-	}
-	if len(diagnostics) != 1 || !strings.Contains(diagnostics[0], "ghost.json") {
-		t.Fatalf("diagnostics = %q, want the unreadable file", diagnostics)
 	}
 }
 

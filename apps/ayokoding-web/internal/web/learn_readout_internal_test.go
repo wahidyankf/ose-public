@@ -3,7 +3,7 @@ package web
 import (
 	"testing"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // TestPathReadoutReadsInTheLocaleAsTheOldPhoneBannerDoes proves the readout keeps the old phone banner's lowercase prefix in

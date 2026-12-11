@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // catalogCategory is one course category of the taxonomy, in display order, with its English and Indonesian copy.

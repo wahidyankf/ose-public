@@ -3,7 +3,7 @@ package web
 import (
 	"fmt"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // rampMilestones are the ramp strip's three milestones, in order. Only a skills path carries the strip (old www

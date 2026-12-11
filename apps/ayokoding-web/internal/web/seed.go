@@ -10,10 +10,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/manifestfs"
+
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/corpus"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/search"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/benchmark"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/tools/calculator"
@@ -254,7 +256,7 @@ func loadFilePaths(fallback *coursepaths.FakeStore, sources Sources, manifestsDi
 	if manifestsDir == "" {
 		return fallback, nil
 	}
-	loaded, err := coursepaths.LoadFS(sources.Root(manifestsDir))
+	loaded, err := manifestfs.LoadFS(sources.Root(manifestsDir))
 	if err != nil {
 		return nil, fmt.Errorf("%s root %q cannot be read: %w", envManifestsDir, manifestsDir, err)
 	}

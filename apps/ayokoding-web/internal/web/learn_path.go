@@ -3,7 +3,7 @@ package web
 import (
 	"fmt"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // statusLabels are a syllabus row's three state labels in the page's locale. The progress script shows the label the

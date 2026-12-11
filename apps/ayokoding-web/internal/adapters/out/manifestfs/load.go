@@ -1,4 +1,6 @@
-package coursepaths
+// Package manifestfs is the outbound adapter that reads the course-path manifests from an fs.FS: it walks the tree,
+// decodes each JSON manifest, and fills the domain course-path store, reporting each skipped file.
+package manifestfs
 
 import (
 	"encoding/json"
@@ -7,6 +9,8 @@ import (
 	"path"
 	"sort"
 	"strings"
+
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // manifestPhase is one roadmap phase in a path manifest file.
@@ -43,7 +47,7 @@ type manifestPath struct {
 // relative path. Courses resolve through the composed catalog: manifests
 // carry membership while course metadata arrives from the content tree, so
 // the loader reports paths and the server seeds course entries separately.
-func LoadFS(fsys fs.FS) (*FakeStore, error) {
+func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 	info, err := fs.Stat(fsys, ".")
 	if err != nil {
 		return nil, fmt.Errorf("coursepaths: read root: %w", err)
@@ -51,7 +55,7 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 	if !info.IsDir() {
 		return nil, fmt.Errorf("coursepaths: root is not a directory")
 	}
-	store := NewFakeStore(nil, nil, nil)
+	var paths []coursepaths.LearningPath
 	var malformed []string
 	var documents []string
 	// The callback swallows every walk error and never returns one, so WalkDir cannot fail and its result is discarded.
@@ -92,7 +96,7 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 			malformed = append(malformed, "coursepaths: skipping "+rel+": missing phases")
 			continue
 		}
-		learningPath := LearningPath{
+		learningPath := coursepaths.LearningPath{
 			ID:          id,
 			Title:       manifest.Title,
 			Description: manifest.Description,
@@ -116,7 +120,7 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 			if name == "" {
 				name = phase.ID
 			}
-			learningPath.Phases = append(learningPath.Phases, Phase{
+			learningPath.Phases = append(learningPath.Phases, coursepaths.Phase{
 				Name:             name,
 				Kind:             phase.Kind,
 				Courses:          phase.Courses,
@@ -124,28 +128,8 @@ func LoadFS(fsys fs.FS) (*FakeStore, error) {
 				OutcomeCannotYet: phase.Outcome.CannotYet,
 			})
 		}
-		store.paths[id] = learningPath
-		if !containsPath(store.order, id) {
-			store.order = append(store.order, id)
-		}
+		paths = append(paths, learningPath)
 	}
-	store.malformed = malformed
-	return store, nil
-}
-
-// containsPath reports whether order already lists id.
-func containsPath(order []string, id string) bool {
-	for _, listed := range order {
-		if listed == id {
-			return true
-		}
-	}
-	return false
-}
-
-// ActivePathContext reports whether pathID selects an active learning context
-// for courseID: the identifier is present and the path claims the course.
-// Anything else falls back to canonical course navigation.
-func (s *FakeStore) ActivePathContext(pathID, courseID string) bool {
-	return pathID != "" && s.PathContains(pathID, courseID)
+	// The store keeps a repeated identifier at its first position with its last manifest, as the walk order implies.
+	return coursepaths.NewFakeStore(paths, nil, malformed), nil
 }

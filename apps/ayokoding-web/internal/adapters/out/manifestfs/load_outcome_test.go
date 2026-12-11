@@ -1,16 +1,16 @@
-package coursepaths_test
+package manifestfs_test
 
 import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/manifestfs"
 )
 
 // TestCoursePathsLoadCarriesPhaseOutcomes proves the loader keeps each phase's two outcome sentences from its manifest,
 // and leaves them empty for a phase whose manifest states none (P6-Fix-Learn, P6L-07).
 func TestCoursePathsLoadCarriesPhaseOutcomes(t *testing.T) {
-	store, err := coursepaths.LoadFS(fstest.MapFS{
+	store, err := manifestfs.LoadFS(fstest.MapFS{
 		"careers/outcome.json": manifestFile(`{
   "pathId": "careers/outcome",
   "title": "Outcome",

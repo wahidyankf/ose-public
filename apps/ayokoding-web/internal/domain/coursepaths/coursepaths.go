@@ -136,3 +136,10 @@ func (s *FakeStore) PathContains(pathID, courseID string) bool {
 func (s *FakeStore) Diagnostics() []string {
 	return s.malformed
 }
+
+// ActivePathContext reports whether pathID selects an active learning context
+// for courseID: the identifier is present and the path claims the course.
+// Anything else falls back to canonical course navigation.
+func (s *FakeStore) ActivePathContext(pathID, courseID string) bool {
+	return pathID != "" && s.PathContains(pathID, courseID)
+}

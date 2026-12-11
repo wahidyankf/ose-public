@@ -1,11 +1,11 @@
-package coursepaths_test
+package manifestfs_test
 
 import (
 	"reflect"
 	"testing"
 	"testing/fstest"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/adapters/out/manifestfs"
 )
 
 // TestLoadFSKeepsTheFieldsTheLearnPagesShow proves the loader keeps a path's description, its careers arc, its goal
@@ -23,7 +23,7 @@ func TestLoadFSKeepsTheFieldsTheLearnPagesShow(t *testing.T) {
   ]
 }`)},
 	}
-	store, err := coursepaths.LoadFS(tree)
+	store, err := manifestfs.LoadFS(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -54,7 +54,7 @@ func TestLoadFSLeavesArcEmptyOutsideCareers(t *testing.T) {
   "phases": [{"id": "start", "title": "Start", "kind": "core", "courses": ["web"]}]
 }`)},
 	}
-	store, err := coursepaths.LoadFS(tree)
+	store, err := manifestfs.LoadFS(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}

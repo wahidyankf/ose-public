@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // landingPathCardCap is the most career path cards the landing shows. The old landing's hero shows at most four.

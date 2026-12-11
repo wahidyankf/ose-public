@@ -3,7 +3,7 @@ package web
 import (
 	"strconv"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // coursePathLink is one path that includes the course, as the course header links it.

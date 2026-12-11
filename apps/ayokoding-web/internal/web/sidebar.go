@@ -4,8 +4,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/coursepaths"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // coursesPath is the section whose children are courses. The sidebar groups them by course category, as the earlier TypeScript site does.

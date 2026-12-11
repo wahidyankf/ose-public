@@ -744,10 +744,10 @@ Before starting, ensure you have:
 
 1. **Verify on main branch**: Ensure all changes are committed to `main`
 
-2. **Release to production**: Merge the content to `main`. The release pipeline releases `main` to the ayokoding-web VM at the next scheduled release, so the content reaches ayokoding.com then. No deploy branch exists to sync.
+2. **Release to production**: Merge the content to `main`. This repository has no release workflow; the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to the ayokoding-web VM once it is enabled. No deploy branch exists to sync.
 
 3. **Verify deployment**:
-   - Check that `/_release` shows the merged commit once the scheduled release has run
+   - Check that the release check of the release pipeline names the merged commit once it has released
    - Visit <../../apps/ayokoding-web/content/en/learn/swe/programming-languages/[language]/>
    - Navigate through tutorials
    - Test a few code examples
@@ -781,7 +781,7 @@ Before starting, ensure you have:
 
 1. Make updates on `main` branch (Trunk Based Development)
 2. Run validation agents (content-checker, facts-checker, link-checker)
-3. Merge to `main`; the next scheduled release deploys the update
+3. Merge to `main`; the independent release pipeline deploys the update once it is enabled
 4. No need for feature branches for small updates
 
 ## Troubleshooting
@@ -879,7 +879,7 @@ Use this final checklist to verify completion:
 ### Publishing
 
 - [ ] Content committed to main branch
-- [ ] Released to production (merged to `main`; `/_release` shows the deployed commit)
+- [ ] Released to production (merged to `main`; the release check of the release pipeline names the deployed commit)
 - [ ] Verified live on ayokoding.com
 - [ ] Announcement published
 

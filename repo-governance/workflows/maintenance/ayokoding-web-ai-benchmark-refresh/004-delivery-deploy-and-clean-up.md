@@ -30,22 +30,22 @@ confirm the merge commit is on `origin/main`.
 - **Condition**: `deploy` is `true`; with `deploy=false` the run skips to Step 7 and ends as `merged-not-deployed`
 - **Depends on**: Step 5
 
-**Procedure**: This step pushes nothing. The production release belongs to the release pipeline: after the PR merges,
-the next run of the scheduled workflow `ayokoding-web-test-deploy-prod` (04:00 or 16:00 WIB) releases `main`, or a
-`workflow_dispatch` of that workflow starts a run at once. Record the merged commit SHA from Step 5; it is the SHA to
-verify.
+**Procedure**: This step pushes nothing, and this repository has no workflow that releases. The production release is
+owned by the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy`, which
+releases `main` on its own schedule. This workflow ends at the merge unless that pipeline is enabled. Record the merged
+commit SHA from Step 5; it is the SHA to verify.
 
 - **Wait**: poll the run's state every 2 minutes, per [CI Monitoring](../../../development/workflow/ci-monitoring.md);
   never watch it with `gh run watch`.
-- **Verify**: read the release through the `/_release` probe of `https://www.ayokoding.com`, which must report the
-  merged SHA as live. Then load `https://www.ayokoding.com/en/tools/ai-benchmark` and
+- **Verify**: read the release check that the release pipeline publishes, which must report the merged SHA as
+  live. Then load `https://www.ayokoding.com/en/tools/ai-benchmark` and
   `https://www.ayokoding.com/id/tools/ai-benchmark` in a real browser and confirm each shows the new last-updated date.
 - **Output**: `deployed-sha`
-- **Not enabled**: while the release pipeline is not enabled, no run releases the merge; `final-status` is
-  `merged-not-deployed` and clean-up still runs.
-- **On unverified**: the release run has not happened, or the probe cannot confirm the merged SHA, or the browser check
+- **Not enabled**: while the release pipeline is not enabled, nothing releases the merge; the run ends at the merge,
+  `final-status` is `merged-not-deployed`, and clean-up still runs.
+- **On unverified**: the release has not happened, or the release check cannot confirm the merged SHA, or the browser check
   cannot confirm the date; `final-status` is `deploy-unverified`
-- **On failure**: a release the probe reports as failed ends the run as `failed`. This workflow reports the failed
+- **On failure**: a release the release check reports as failed ends the run as `failed`. This workflow reports the failed
   release and does not roll it back; rolling back is outside this workflow.
 
 ## 7. Clean-Up (Sequential)

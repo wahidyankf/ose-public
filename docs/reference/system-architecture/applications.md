@@ -49,7 +49,7 @@ The platform consists of the following applications across its technology stacks
 - **URL**: <https://www.ayokoding.com>
 - **Technology**: Go (`net/http`, `html/template`) + htmx
 - **Languages**: Bilingual (default English)
-- **Deployment**: VM, released from `main` by the release pipeline (see [Deployment](./deployment.md))
+- **Deployment**: VM, released from `main` by the independent `ose-private` release pipeline, not by this repository (see [Deployment](./deployment.md))
 - **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ayokoding-web`
 - **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-web`
 - **Dev Port**: 3102

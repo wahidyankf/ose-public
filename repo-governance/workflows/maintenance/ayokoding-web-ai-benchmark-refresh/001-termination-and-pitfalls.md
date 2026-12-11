@@ -10,9 +10,9 @@ when_to_use: "Use when deciding whether a refresh run is finished, or when a ste
 - PASS: **Success**: clean-up passes and `final-status` is `deployed`, `no-change`, or
   `merged-not-deployed` after `deploy=false`, or while the release pipeline is not enabled
 - **Partial**: `final-status` is `deploy-unverified`, or clean-up ended in RETAIN or failed; the report
-  names what is missing. `deployed` needs both the `/_release` probe and the browser proofs of Step 6.
+  names what is missing. `deployed` needs both the release check of the release pipeline and the browser proofs of Step 6.
 - FAIL: **Failure**: `final-status` is `failed` because a gate cannot be made green at the root cause, or
-  the release probe reports the release as failed. This workflow reports a failed release and never rolls it
+  the release check reports the release as failed. This workflow reports a failed release and never rolls it
   back; rolling back is outside this workflow.
 
 `halted` from Step 2 is a valid stop awaiting the user, not a failure.
@@ -22,8 +22,8 @@ when_to_use: "Use when deciding whether a refresh run is finished, or when a ste
 ```gherkin
 Scenario: Refresh lands and deploys
   Given research changed the dataset and no methodology trigger fired
-  When the PR merges and the scheduled release run for the merged SHA completes
-  Then the `/_release` probe reports the merged SHA as live
+  When the PR merges and the release pipeline's run for the merged SHA completes
+  Then the release check reports the merged SHA as live
   And the en and id pages show the new last-updated date
   And clean-up leaves the primary checkout's main level with origin/main
 
@@ -58,20 +58,20 @@ Scenario: Release not requested
   And clean-up still runs
 
 Scenario: Release pipeline not enabled
-  Given the release pipeline `ayokoding-web-test-deploy-prod` is not enabled
+  Given the independent release pipeline is not enabled
   When the PR has merged
   Then final-status is merged-not-deployed
   And clean-up still runs
 
 Scenario: Release cannot be verified
-  Given the PR has merged and the release run has not happened or the probe cannot confirm the merged SHA
-  When Step 6 checks the probe and the live pages
+  Given the PR has merged and the release has not happened or the release check cannot confirm the merged SHA
+  When Step 6 reads the release check and the live pages
   Then final-status is deploy-unverified
   And the outcome is Partial
 
 Scenario: Release fails
-  Given the release probe reports the merged SHA's release as failed
-  When Step 6 reads the probe
+  Given the release check reports the merged SHA's release as failed
+  When Step 6 reads the release check
   Then final-status is failed
   And the failed release is reported, not rolled back by this workflow
 

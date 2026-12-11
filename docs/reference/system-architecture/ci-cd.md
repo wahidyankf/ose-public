@@ -185,7 +185,7 @@ when no product deployment workflow owns them.
 
 ### AyoKoding Web Release
 
-**Release**: ayokoding-web is released from `main` to a VM by the release pipeline. It has no deploy branch, and Vercel does not build it. Releases run on a schedule, so a merge reaches production at the next scheduled release. The `/_release` page shows the deployed commit.
+**Release**: this repository has no workflow that releases ayokoding-web. the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to a VM once it is enabled. There is no deploy branch, and Vercel does not build it. Until the pipeline is enabled, a merge to `main` is merged, not deployed.
 
 **Purpose**: Serve ayokoding.com, a Go and htmx application, from a VM
 

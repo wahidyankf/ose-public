@@ -27,7 +27,7 @@ Technology stack summary, quality tools, and future architecture considerations 
 
 **Go Web Application** (VM-hosted, not Vercel):
 
-- **ayokoding-web**: Go (`net/http`, `html/template`) with htmx, released from `main` to a VM by the release pipeline
+- **ayokoding-web**: Go (`net/http`, `html/template`) with htmx, released from `main` to a VM by the independent `ose-private` release pipeline (no release workflow lives in this repository)
 
 ### CLI Tools
 

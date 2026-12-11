@@ -166,8 +166,8 @@ func TestRunReportsServeFailure(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // it swaps the package-level exit, hostFor and os.Args seams, so it runs alone
 func TestMainExitsWithTheRunStatus(t *testing.T) {
-	t.Parallel()
 	var stderr bytes.Buffer
 	code := -1
 	savedExit, savedHost, savedArgs := exit, hostFor, os.Args

@@ -61,7 +61,7 @@ func treeRouteHandler(t *testing.T, corpus fstest.MapFS) http.Handler {
 func TestGenericRouteServesEveryKindAtItsCanonicalPath(t *testing.T) {
 	t.Parallel()
 	handler := treeRouteHandler(t, treeRouteCorpus())
-	for _, tc := range []struct{ target, lang, marker string }{
+	for _, testCase := range []struct{ target, lang, marker string }{
 		{"/en/about-ayokoding", "en", "Body of About."},
 		{"/en/learn/courses/go-basics/overview", "en", "Body of Course Overview."},
 		{"/en/learn/courses/go-basics/learning/overview", "en", "Body of Learning Track."},
@@ -71,16 +71,16 @@ func TestGenericRouteServesEveryKindAtItsCanonicalPath(t *testing.T) {
 		{"/en/rants/2023/post", "en", "Body of A Post."},
 		{"/id/belajar/ikhtisar", "id", "Body of Ikhtisar."},
 	} {
-		recorder := request(t, handler, tc.target)
+		recorder := request(t, handler, testCase.target)
 		if recorder.Code != http.StatusOK {
-			t.Errorf("GET %s status = %d, want 200", tc.target, recorder.Code)
+			t.Errorf("GET %s status = %d, want 200", testCase.target, recorder.Code)
 			continue
 		}
-		if !strings.Contains(recorder.Body.String(), `<html lang="`+tc.lang+`"`) {
-			t.Errorf("GET %s does not serve the %s document language", tc.target, tc.lang)
+		if !strings.Contains(recorder.Body.String(), `<html lang="`+testCase.lang+`"`) {
+			t.Errorf("GET %s does not serve the %s document language", testCase.target, testCase.lang)
 		}
-		if !strings.Contains(recorder.Body.String(), tc.marker) {
-			t.Errorf("GET %s misses its body %q", tc.target, tc.marker)
+		if !strings.Contains(recorder.Body.String(), testCase.marker) {
+			t.Errorf("GET %s misses its body %q", testCase.target, testCase.marker)
 		}
 	}
 }

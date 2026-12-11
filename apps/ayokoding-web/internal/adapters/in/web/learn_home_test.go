@@ -125,21 +125,21 @@ func TestLearnHomeResetControlCarriesItsLocalizedWording(t *testing.T) {
 			done:    "Progres diatur ulang.",
 		},
 	}
-	for _, tc := range cases {
+	for _, testCase := range cases {
 		handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
 		recorder := httptest.NewRecorder()
-		handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, tc.path, nil))
+		handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, testCase.path, nil))
 		if recorder.Code != http.StatusOK {
-			t.Fatalf("%s status = %d, want 200", tc.path, recorder.Code)
+			t.Fatalf("%s status = %d, want 200", testCase.path, recorder.Code)
 		}
 		body := recorder.Body.String()
 		for _, want := range []string{
 			`data-progress-control="reset-trigger"`,
-			`data-confirm-text="` + tc.confirm + `"`,
-			`data-done-text="` + tc.done + `"`,
+			`data-confirm-text="` + testCase.confirm + `"`,
+			`data-done-text="` + testCase.done + `"`,
 		} {
 			if !strings.Contains(body, want) {
-				t.Errorf("%s reset control is missing %q", tc.path, want)
+				t.Errorf("%s reset control is missing %q", testCase.path, want)
 			}
 		}
 	}

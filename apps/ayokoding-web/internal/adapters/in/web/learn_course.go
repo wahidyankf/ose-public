@@ -31,15 +31,15 @@ type courseHeaderView struct {
 // courseHeaderFor builds the course landing header. The start link opens the course's start page, startPath, and keeps the
 // reader's path as ?path= when a path is active. A course with no start page has no start link.
 func (s *Server) courseHeaderFor(locale string, course coursepaths.Course, startPath, pathID string, pathActive bool) courseHeaderView {
-	id := locale == "id"
+	indonesian := locale == "id"
 	view := courseHeaderView{
 		Label:         localisedLabel(locale, "Course summary", "Ringkasan kursus"),
 		Description:   course.Description,
-		Format:        courseFormatLabel(id, course.Format),
-		Estimate:      courseEstimate(id, course),
+		Format:        courseFormatLabel(indonesian, course.Format),
+		Estimate:      courseEstimate(indonesian, course),
 		Outline:       course.Outline,
-		OutlineText:   outlineBadge(id),
-		CategoryLabel: categoryLabel(id, course.Category),
+		OutlineText:   outlineBadge(indonesian),
+		CategoryLabel: categoryLabel(indonesian, course.Category),
 		StartLabel:    localisedLabel(locale, "Start course", "Mulai kursus"),
 		// The old course page hard-codes "This course is part of" in both locales (path-course-links.tsx), so the port keeps that text.
 		PathsLabel: "This course is part of",

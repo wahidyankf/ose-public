@@ -89,13 +89,13 @@ func TestCostTableLocalisesCaptionsAndHealthcareLabels(t *testing.T) {
 	dataset, _ := loadData(t)
 	household := calculator.Household{Adults: 1}
 
-	en := calculatorpage.BuildCostTable(dataset, dataset.Cities, household, "private", "center", "en")
+	english := calculatorpage.BuildCostTable(dataset, dataset.Cities, household, "private", "center", "en")
 	id := calculatorpage.BuildCostTable(dataset, dataset.Cities, household, "private", "center", "id")
-	if en.Caption != "City center" || id.Caption != "Pusat kota" {
-		t.Fatalf("center captions = %q / %q", en.Caption, id.Caption)
+	if english.Caption != "City center" || id.Caption != "Pusat kota" {
+		t.Fatalf("center captions = %q / %q", english.Caption, id.Caption)
 	}
-	if en.OOPLegend == id.OOPLegend || en.OOPLegend == "" {
-		t.Fatalf("legend must be localised: %q / %q", en.OOPLegend, id.OOPLegend)
+	if english.OOPLegend == id.OOPLegend || english.OOPLegend == "" {
+		t.Fatalf("legend must be localised: %q / %q", english.OOPLegend, id.OOPLegend)
 	}
 	rural := calculatorpage.BuildCostTable(dataset, dataset.Cities, household, "private", "rural", "en")
 	if rural.Caption != "Rural" {
@@ -103,7 +103,7 @@ func TestCostTableLocalisesCaptionsAndHealthcareLabels(t *testing.T) {
 	}
 
 	labels := map[string]bool{"out-of-pocket": true, "tax-funded": true, "mandatory payroll insurance": true}
-	for _, row := range en.Rows {
+	for _, row := range english.Rows {
 		if !row.HasCountry {
 			continue
 		}

@@ -81,13 +81,13 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 			malformed = append(malformed, "coursepaths: skipping "+rel+": invalid JSON")
 			continue
 		}
-		id := manifest.PathID
-		if id == "" {
-			id = manifest.ID
+		pathID := manifest.PathID
+		if pathID == "" {
+			pathID = manifest.ID
 		}
-		if id == "" {
-			id = strings.TrimSuffix(path.Base(rel), ".json")
-			if id == "" {
+		if pathID == "" {
+			pathID = strings.TrimSuffix(path.Base(rel), ".json")
+			if pathID == "" {
 				malformed = append(malformed, "coursepaths: skipping "+rel+": missing path identifier")
 				continue
 			}
@@ -97,19 +97,19 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 			continue
 		}
 		learningPath := coursepaths.LearningPath{
-			ID:          id,
+			ID:          pathID,
 			Title:       manifest.Title,
 			Description: manifest.Description,
 			Goals:       manifest.Goals,
 			Assumes:     manifest.Assumes,
 		}
 		if learningPath.Title == "" {
-			learningPath.Title = id
+			learningPath.Title = pathID
 		}
-		if slash := strings.Index(id, "/"); slash >= 0 {
-			learningPath.Category = id[:slash]
+		if slash := strings.Index(pathID, "/"); slash >= 0 {
+			learningPath.Category = pathID[:slash]
 		}
-		if parts := strings.Split(id, "/"); len(parts) == 3 && parts[0] == coursepaths.CategoryCareers {
+		if parts := strings.Split(pathID, "/"); len(parts) == 3 && parts[0] == coursepaths.CategoryCareers {
 			learningPath.Arc = parts[1]
 		}
 		for _, phase := range manifest.Phases {

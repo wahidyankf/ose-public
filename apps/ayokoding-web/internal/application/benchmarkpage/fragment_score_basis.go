@@ -119,17 +119,17 @@ type tableEntry struct {
 
 // tableBefore orders the benchmark table's rows: highest tier first, then more agreeing and more considered
 // counts, then ascending model id.
-func tableBefore(a, b tableEntry) bool {
-	if ra, rb := activeRank(a.tier), activeRank(b.tier); ra != rb {
+func tableBefore(left, right tableEntry) bool {
+	if ra, rb := activeRank(left.tier), activeRank(right.tier); ra != rb {
 		return ra > rb
 	}
-	if a.scored.Agreeing != b.scored.Agreeing {
-		return a.scored.Agreeing > b.scored.Agreeing
+	if left.scored.Agreeing != right.scored.Agreeing {
+		return left.scored.Agreeing > right.scored.Agreeing
 	}
-	if a.scored.Considered != b.scored.Considered {
-		return a.scored.Considered > b.scored.Considered
+	if left.scored.Considered != right.scored.Considered {
+		return left.scored.Considered > right.scored.Considered
 	}
-	return a.scored.Model.ID < b.scored.Model.ID
+	return left.scored.Model.ID < right.scored.Model.ID
 }
 
 // buildBenchmarkTable lists every shown model with its tier on the chosen

@@ -40,26 +40,26 @@ type parityWorld struct {
 }
 
 func registerParityToolsSteps(ctx *godog.ScenarioContext) {
-	w := &parityWorld{files: map[string]string{}, replies: map[string]parity.Reply{}}
-	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, w.sitemapHasAnEntryTwice)
-	ctx.When(`^the URL inventory command runs over the sitemap$`, w.runInventory)
-	ctx.Then(`^the inventory lists each page address once, in sorted order$`, w.inventoryListsEachPageOnceSorted)
-	ctx.Step(`^no inventory entry names a host$`, w.inventoryNamesNoHost)
-	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, w.inventoryListsTwoPages)
-	ctx.When(`^the gap report runs against the base address$`, w.runGapReport)
-	ctx.Then(`^the page that answers 200 is classified as passing$`, w.pageThatAnswers200Passes)
-	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, w.pageThatAnswers404FailsWithCause)
-	ctx.Step(`^no redirect is followed$`, w.eachURLWasProbedOnceAndNoRedirectFollowed)
-	ctx.Given(`^a pair of screenshots in which one block differs$`, w.aPairWithOneBlockDiffering)
-	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, w.aPairDifferingByNoise)
-	ctx.When(`^the pixel diff command compares both pairs at a tolerance of (\d+)$`, w.comparesBothPairs)
-	ctx.Then(`^the first pair reports the bounding box of the differing block$`, w.firstPairReportsTheBlock)
-	ctx.Then(`^the second pair reports no differing region$`, w.secondPairReportsNoRegion)
-	ctx.Given(`^a pair of screenshots in which the second image is taller than the first by some rows$`, w.aPairWhereTheSecondIsTaller)
-	ctx.Given(`^the rows the two images share are identical$`, w.sharedRowsAreIdentical)
-	ctx.When(`^the pixel diff command compares the pair$`, w.comparesTheTallPair)
-	ctx.Then(`^no differing region lies in the rows the two images share$`, w.noRegionInSharedRows)
-	ctx.Then(`^the extra height of the taller image is reported as one full-width region$`, w.extraHeightIsOneFullWidthRegion)
+	world := &parityWorld{files: map[string]string{}, replies: map[string]parity.Reply{}}
+	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, world.sitemapHasAnEntryTwice)
+	ctx.When(`^the URL inventory command runs over the sitemap$`, world.runInventory)
+	ctx.Then(`^the inventory lists each page address once, in sorted order$`, world.inventoryListsEachPageOnceSorted)
+	ctx.Step(`^no inventory entry names a host$`, world.inventoryNamesNoHost)
+	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, world.inventoryListsTwoPages)
+	ctx.When(`^the gap report runs against the base address$`, world.runGapReport)
+	ctx.Then(`^the page that answers 200 is classified as passing$`, world.pageThatAnswers200Passes)
+	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, world.pageThatAnswers404FailsWithCause)
+	ctx.Step(`^no redirect is followed$`, world.eachURLWasProbedOnceAndNoRedirectFollowed)
+	ctx.Given(`^a pair of screenshots in which one block differs$`, world.aPairWithOneBlockDiffering)
+	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, world.aPairDifferingByNoise)
+	ctx.When(`^the pixel diff command compares both pairs at a tolerance of (\d+)$`, world.comparesBothPairs)
+	ctx.Then(`^the first pair reports the bounding box of the differing block$`, world.firstPairReportsTheBlock)
+	ctx.Then(`^the second pair reports no differing region$`, world.secondPairReportsNoRegion)
+	ctx.Given(`^a pair of screenshots in which the second image is taller than the first by some rows$`, world.aPairWhereTheSecondIsTaller)
+	ctx.Given(`^the rows the two images share are identical$`, world.sharedRowsAreIdentical)
+	ctx.When(`^the pixel diff command compares the pair$`, world.comparesTheTallPair)
+	ctx.Then(`^no differing region lies in the rows the two images share$`, world.noRegionInSharedRows)
+	ctx.Then(`^the extra height of the taller image is reported as one full-width region$`, world.extraHeightIsOneFullWidthRegion)
 }
 
 // pixelRun is one pixel-diff run: its exit code and both output streams.

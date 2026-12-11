@@ -49,7 +49,7 @@ func loadedLesson(t *testing.T, tree fstest.MapFS, number int) (*content.FakeSto
 // loadedLessonWithHighlighter is loadedLesson that also returns the highlighter the loader attached.
 func loadedLessonWithHighlighter(t *testing.T, tree fstest.MapFS, number int) (*content.FakeStore, *highlighter, content.Page) {
 	t.Helper()
-	store, hl, err := load(tree)
+	store, highlighter, err := load(tree)
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -57,7 +57,7 @@ func loadedLessonWithHighlighter(t *testing.T, tree fstest.MapFS, number int) (*
 	if !ok {
 		t.Fatalf("lesson %d is not published", number)
 	}
-	return store, hl, page
+	return store, highlighter, page
 }
 
 // lookupPage returns the published en page at path.
@@ -95,13 +95,13 @@ func TestLoadedBodyIsPlainAndDisplayedBodyIsHighlighted(t *testing.T) {
 // TestDisplayHTMLServesTheCacheOnRepeatReads proves a second read of one page returns the first render from the cache.
 func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
 	t.Parallel()
-	store, hl, page := loadedLessonWithHighlighter(t, lessonTree(1), 0)
+	store, highlighter, page := loadedLessonWithHighlighter(t, lessonTree(1), 0)
 	first := store.DisplayHTML(page)
 	second := store.DisplayHTML(page)
 	if first != second {
 		t.Fatalf("a repeat read changed the body")
 	}
-	if _, ok := hl.cache.get(page.Source); !ok {
+	if _, ok := highlighter.cache.get(page.Source); !ok {
 		t.Fatalf("the first read did not enter the cache")
 	}
 }
@@ -111,7 +111,7 @@ func TestDisplayHTMLServesTheCacheOnRepeatReads(t *testing.T) {
 func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
 	t.Parallel()
 	count := highlightLimit + 3
-	store, hl, err := load(lessonTree(count))
+	store, highlighter, err := load(lessonTree(count))
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
@@ -132,13 +132,13 @@ func TestHighlightCacheIsBoundedAndEvictsLeastRecentlyUsed(t *testing.T) {
 	for number := highlightLimit; number < count; number++ {
 		store.DisplayHTML(pages[number])
 	}
-	if got := hl.cache.order.Len(); got != highlightLimit {
+	if got := highlighter.cache.order.Len(); got != highlightLimit {
 		t.Fatalf("the cache holds %d bodies, want the limit %d", got, highlightLimit)
 	}
-	if _, ok := hl.cache.get(pages[0].Source); !ok {
+	if _, ok := highlighter.cache.get(pages[0].Source); !ok {
 		t.Fatalf("the refreshed lesson was evicted")
 	}
-	if _, ok := hl.cache.get(pages[1].Source); ok {
+	if _, ok := highlighter.cache.get(pages[1].Source); ok {
 		t.Fatalf("the least recently used lesson was not evicted")
 	}
 	if again := store.DisplayHTML(pages[1]); again == "" || !strings.Contains(again, "tok-") {

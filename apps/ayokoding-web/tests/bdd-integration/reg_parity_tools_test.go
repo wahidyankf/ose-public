@@ -42,16 +42,16 @@ type parityIntegration struct {
 
 func registerParityToolsSteps(t *testing.T, ctx *godog.ScenarioContext) {
 	t.Helper()
-	w := &parityIntegration{t: t, dir: t.TempDir()}
-	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, w.sitemapHasAnEntryTwice)
-	ctx.When(`^the URL inventory command runs over the sitemap$`, w.runInventory)
-	ctx.Then(`^the inventory lists each page address once, in sorted order$`, w.inventoryListsEachPageOnceSorted)
-	ctx.Step(`^no inventory entry names a host$`, w.inventoryNamesNoHost)
-	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, w.inventoryListsTwoPages)
-	ctx.When(`^the gap report runs against the base address$`, w.runGapReport)
-	ctx.Then(`^the page that answers 200 is classified as passing$`, w.pageThatAnswers200Passes)
-	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, w.pageThatAnswers404FailsWithCause)
-	ctx.Step(`^no redirect is followed$`, w.eachURLWasProbedOnceAndNoRedirectFollowed)
+	world := &parityIntegration{t: t, dir: t.TempDir()}
+	ctx.Given(`^the old site's sitemap has three entries, one of them a repeat of another$`, world.sitemapHasAnEntryTwice)
+	ctx.When(`^the URL inventory command runs over the sitemap$`, world.runInventory)
+	ctx.Then(`^the inventory lists each page address once, in sorted order$`, world.inventoryListsEachPageOnceSorted)
+	ctx.Step(`^no inventory entry names a host$`, world.inventoryNamesNoHost)
+	ctx.Given(`^an inventory lists a page that answers 200 and a page that answers 404$`, world.inventoryListsTwoPages)
+	ctx.When(`^the gap report runs against the base address$`, world.runGapReport)
+	ctx.Then(`^the page that answers 200 is classified as passing$`, world.pageThatAnswers200Passes)
+	ctx.Then(`^the page that answers 404 is classified as failing and grouped under its cause$`, world.pageThatAnswers404FailsWithCause)
+	ctx.Step(`^no redirect is followed$`, world.eachURLWasProbedOnceAndNoRedirectFollowed)
 }
 
 // host is the operating-system host with its output captured in the world.
@@ -121,18 +121,18 @@ func (w *parityIntegration) inventoryNamesNoHost() error {
 // inventoryListsTwoPages starts a loopback server that answers /en with 200,
 // /en/does-not-exist with 404, and /en/moved with a 308 the report must not follow.
 func (w *parityIntegration) inventoryListsTwoPages() error {
-	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, r *http.Request) {
 		w.mu.Lock()
 		w.served = append(w.served, r.URL.Path)
 		w.mu.Unlock()
 		switch r.URL.Path {
 		case "/en":
-			rw.WriteHeader(http.StatusOK)
+			writer.WriteHeader(http.StatusOK)
 		case "/en/moved":
-			rw.Header().Set("Location", "/en")
-			rw.WriteHeader(http.StatusPermanentRedirect)
+			writer.Header().Set("Location", "/en")
+			writer.WriteHeader(http.StatusPermanentRedirect)
 		default:
-			rw.WriteHeader(http.StatusNotFound)
+			writer.WriteHeader(http.StatusNotFound)
 		}
 	}))
 	w.t.Cleanup(server.Close)

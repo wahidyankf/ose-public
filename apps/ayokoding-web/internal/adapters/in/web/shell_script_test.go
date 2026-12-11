@@ -123,29 +123,29 @@ func TestSkipLinkTargetsTheContentColumnOnSidebarPages(t *testing.T) {
 // openingTag returns the opening tag of the element that carries the marker.
 func openingTag(t *testing.T, body, marker string) string {
 	t.Helper()
-	at := strings.Index(body, marker)
-	if at < 0 {
+	markerAt := strings.Index(body, marker)
+	if markerAt < 0 {
 		t.Fatalf("page lacks %s", marker)
 	}
-	start := strings.LastIndex(body[:at], "<")
-	end := strings.Index(body[at:], ">")
+	start := strings.LastIndex(body[:markerAt], "<")
+	end := strings.Index(body[markerAt:], ">")
 	if start < 0 || end < 0 {
 		t.Fatalf("no opening tag around %s", marker)
 	}
-	return body[start : at+end+1]
+	return body[start : markerAt+end+1]
 }
 
 // scriptTag returns the script element that loads the source.
 func scriptTag(t *testing.T, body, source string) string {
 	t.Helper()
-	at := strings.Index(body, source)
-	if at < 0 {
+	sourceAt := strings.Index(body, source)
+	if sourceAt < 0 {
 		t.Fatalf("page does not load %s", source)
 	}
-	start := strings.LastIndex(body[:at], "<script")
-	end := strings.Index(body[at:], ">")
+	start := strings.LastIndex(body[:sourceAt], "<script")
+	end := strings.Index(body[sourceAt:], ">")
 	if start < 0 || end < 0 {
 		t.Fatalf("no script element around %s", source)
 	}
-	return body[start : at+end+1]
+	return body[start : sourceAt+end+1]
 }

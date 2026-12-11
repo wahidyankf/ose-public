@@ -292,17 +292,17 @@ func TestServerErrorPageSitsInsideTheShell(t *testing.T) {
 func TestMobileNavLinksAreTheOldDrawerEntries(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	for _, tc := range []struct {
+	for _, testCase := range []struct {
 		locale string
 		links  []string
 	}{
 		{"en", []string{`href="/en/browse">Learn</a>`, `href="/en/tools">Tools</a>`}},
 		{"id", []string{`href="/id/browse">Belajar</a>`, `href="/id/tools">Alat</a>`}},
 	} {
-		body := request(t, handler, "/"+tc.locale).Body.String()
-		for _, link := range tc.links {
+		body := request(t, handler, "/"+testCase.locale).Body.String()
+		for _, link := range testCase.links {
 			if !strings.Contains(body, link) {
-				t.Fatalf("/%s mobile nav misses %q", tc.locale, link)
+				t.Fatalf("/%s mobile nav misses %q", testCase.locale, link)
 			}
 		}
 	}

@@ -173,22 +173,22 @@ func TestSearchFragmentEmptyStateFollowsLocale(t *testing.T) {
 		{"english", "http://localhost:3102/en/learn", "No results found", "Tidak ada hasil"},
 		{"indonesian", "http://localhost:3102/id/learn", "Tidak ada hasil", "No results found"},
 	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/htmx/search?q=zzznomatchzzz", nil)
-			req.Header.Set("Hx-Current-Url", tc.mountedURL)
+			req.Header.Set("Hx-Current-Url", testCase.mountedURL)
 			recorder := httptest.NewRecorder()
 			handler.ServeHTTP(recorder, req)
 			body := recorder.Body.String()
 			if !strings.Contains(body, "data-search-empty") {
 				t.Fatal("no-hit query must render the empty state")
 			}
-			if !strings.Contains(body, tc.want) {
-				t.Fatalf("empty state misses %q", tc.want)
+			if !strings.Contains(body, testCase.want) {
+				t.Fatalf("empty state misses %q", testCase.want)
 			}
-			if strings.Contains(body, tc.notWant) {
-				t.Fatalf("empty state carries %q in the wrong locale", tc.notWant)
+			if strings.Contains(body, testCase.notWant) {
+				t.Fatalf("empty state carries %q in the wrong locale", testCase.notWant)
 			}
 		})
 	}

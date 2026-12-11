@@ -177,15 +177,15 @@ func TestRunReportsUsageAndIOErrorsWithANonZeroCode(t *testing.T) {
 		{name: "gap report with a malformed inventory", args: []string{"gap-report", "--inventory", "inventory.json", "--base-url", "http://x"}, file: "{"},
 		{name: "gap report with a malformed base URL", args: []string{"gap-report", "--inventory", "inventory.json", "--base-url", "http://[::1"}, file: `{"urls":[]}`},
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]string{}
-			if tt.file != "" {
-				files["/repo/inventory.json"] = tt.file
+			if testCase.file != "" {
+				files["/repo/inventory.json"] = testCase.file
 			}
 			host, _, stderr, _ := fakeHost(files, nil)
-			if code := Run(tt.args, host); code == 0 {
+			if code := Run(testCase.args, host); code == 0 {
 				t.Fatalf("exit 0, want a non-zero code; stderr %q", stderr.String())
 			}
 		})

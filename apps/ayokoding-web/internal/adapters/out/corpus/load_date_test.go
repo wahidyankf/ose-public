@@ -13,7 +13,7 @@ import (
 func TestLoadFSReadsFrontmatterDate(t *testing.T) {
 	t.Parallel()
 	want := time.Date(2025, 3, 16, 0, 20, 0, 0, time.UTC)
-	for _, tc := range []struct {
+	for _, testCase := range []struct {
 		name string
 		date string
 		want time.Time
@@ -25,10 +25,10 @@ func TestLoadFSReadsFrontmatterDate(t *testing.T) {
 		{"slash date", "2025/03/16", time.Date(2025, 3, 16, 0, 0, 0, 0, time.UTC)},
 		{"unparseable date", "sometime in March", time.Time{}},
 	} {
-		t.Run(tc.name, func(t *testing.T) {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 			fsys := fstest.MapFS{
-				"en/learn/courses/go-basics/learning/hello-world.md": contentFile("---\ntitle: Hello\ndate: " + tc.date + "\n---\n\nBody.\n"),
+				"en/learn/courses/go-basics/learning/hello-world.md": contentFile("---\ntitle: Hello\ndate: " + testCase.date + "\n---\n\nBody.\n"),
 			}
 			store, err := corpus.LoadFS(fsys)
 			if err != nil {
@@ -38,8 +38,8 @@ func TestLoadFSReadsFrontmatterDate(t *testing.T) {
 			if !ok {
 				t.Fatal("lesson is not in the tree")
 			}
-			if !node.Date.Equal(tc.want) {
-				t.Fatalf("date %q parsed to %v, want %v", tc.date, node.Date, tc.want)
+			if !node.Date.Equal(testCase.want) {
+				t.Fatalf("date %q parsed to %v, want %v", testCase.date, node.Date, testCase.want)
 			}
 		})
 	}

@@ -37,25 +37,25 @@ func mustParseCalculatorQuery(t *testing.T, encoded string) url.Values {
 	return query
 }
 
-func findCity(t *testing.T, dataset calculator.Dataset, id string) *calculator.City {
+func findCity(t *testing.T, dataset calculator.Dataset, cityID string) *calculator.City {
 	t.Helper()
 	for index := range dataset.Cities {
-		if dataset.Cities[index].ID == id {
+		if dataset.Cities[index].ID == cityID {
 			return &dataset.Cities[index]
 		}
 	}
-	t.Fatalf("city %q is missing from the shared dataset", id)
+	t.Fatalf("city %q is missing from the shared dataset", cityID)
 	return nil
 }
 
-func findCountry(t *testing.T, dataset calculator.Dataset, id string) *calculator.Country {
+func findCountry(t *testing.T, dataset calculator.Dataset, countryID string) *calculator.Country {
 	t.Helper()
 	for index := range dataset.Countries {
-		if dataset.Countries[index].ID == id {
+		if dataset.Countries[index].ID == countryID {
 			return &dataset.Countries[index]
 		}
 	}
-	t.Fatalf("country %q is missing from the shared dataset", id)
+	t.Fatalf("country %q is missing from the shared dataset", countryID)
 	return nil
 }
 

@@ -73,18 +73,18 @@ func restructureAllowlist() map[string]string {
 
 // isKebabSegment reports whether s is one lowercase alphanumeric segment
 // joined by single internal hyphens.
-func isKebabSegment(s string) bool {
-	if s == "" {
+func isKebabSegment(segment string) bool {
+	if segment == "" {
 		return false
 	}
-	leadingHyphen := s[0] == '-'
-	trailingHyphen := s[len(s)-1] == '-'
+	leadingHyphen := segment[0] == '-'
+	trailingHyphen := segment[len(segment)-1] == '-'
 	if leadingHyphen || trailingHyphen {
 		return false
 	}
 	previousHyphen := false
-	for i := range len(s) {
-		c := s[i]
+	for i := range len(segment) {
+		c := segment[i]
 		switch {
 		case c >= 'a' && c <= 'z', c >= '0' && c <= '9':
 			previousHyphen = false
@@ -119,18 +119,18 @@ func isUnsafeID(id string) bool {
 // empty or doubled slashes, uppercase, whitespace, and any non-kebab
 // character so an ID can never escape its manifest directory or corrupt a
 // ?path= query round-trip.
-func ValidatePathID(id string) error {
+func ValidatePathID(pathID string) error {
 	const minSegments = 2 // a category and a name
-	segments := strings.Split(id, "/")
+	segments := strings.Split(pathID, "/")
 	if len(segments) < minSegments {
-		return fmt.Errorf("path id %q %w and name a path", id, errPathPrefix)
+		return fmt.Errorf("path id %q %w and name a path", pathID, errPathPrefix)
 	}
 	if segments[0] != CategoryCareers && segments[0] != CategorySkills {
-		return fmt.Errorf("path id %q %w", id, errPathPrefix)
+		return fmt.Errorf("path id %q %w", pathID, errPathPrefix)
 	}
 	for _, segment := range segments[1:] {
 		if !isKebabSegment(segment) {
-			return fmt.Errorf("path id %q %w %q", id, errInvalidSegment, segment)
+			return fmt.Errorf("path id %q %w %q", pathID, errInvalidSegment, segment)
 		}
 	}
 	return nil

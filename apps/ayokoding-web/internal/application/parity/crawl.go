@@ -169,13 +169,13 @@ func redirectStarts(redirect Redirect, urls []string) []crawlStart {
 // sampleStarts picks up to sampleSubPaths inventory URLs under the destination
 // prefix, in inventory order. Each is requested at the source the pattern maps
 // it from, and is expected to answer 308 to the URL itself.
-func sampleStarts(from, to string, urls []string) []crawlStart {
+func sampleStarts(from, toPrefix string, urls []string) []crawlStart {
 	var starts []crawlStart
 	for _, url := range urls {
 		if len(starts) == sampleSubPaths {
 			break
 		}
-		if sub, under := strings.CutPrefix(url, to+"/"); under {
+		if sub, under := strings.CutPrefix(url, toPrefix+"/"); under {
 			starts = append(starts, crawlStart{url: from + "/" + sub, kind: redirectStart, expect: url})
 		}
 	}

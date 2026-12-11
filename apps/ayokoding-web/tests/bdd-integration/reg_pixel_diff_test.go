@@ -69,17 +69,17 @@ type pixelDiffIntegration struct {
 
 func registerPixelDiffSteps(t *testing.T, ctx *godog.ScenarioContext) {
 	t.Helper()
-	w := &pixelDiffIntegration{t: t, dir: t.TempDir()}
-	ctx.Given(`^a pair of screenshots in which one block differs$`, w.aPairWithOneBlockDiffering)
-	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, w.aPairDifferingByNoise)
-	ctx.When(`^the pixel diff command compares both pairs at a tolerance of (\d+)$`, w.comparesBothPairs)
-	ctx.Then(`^the first pair reports the bounding box of the differing block$`, w.firstPairReportsTheBlock)
-	ctx.Then(`^the second pair reports no differing region$`, w.secondPairReportsNoRegion)
-	ctx.Given(`^a pair of screenshots in which the second image is taller than the first by some rows$`, w.aPairWhereTheSecondIsTaller)
-	ctx.Given(`^the rows the two images share are identical$`, w.sharedRowsAreIdentical)
-	ctx.When(`^the pixel diff command compares the pair$`, w.comparesTheTallPair)
-	ctx.Then(`^no differing region lies in the rows the two images share$`, w.noRegionInSharedRows)
-	ctx.Then(`^the extra height of the taller image is reported as one full-width region$`, w.extraHeightIsOneFullWidthRegion)
+	world := &pixelDiffIntegration{t: t, dir: t.TempDir()}
+	ctx.Given(`^a pair of screenshots in which one block differs$`, world.aPairWithOneBlockDiffering)
+	ctx.Given(`^a second pair of screenshots in which the pixels differ by at most (\d+) per channel$`, world.aPairDifferingByNoise)
+	ctx.When(`^the pixel diff command compares both pairs at a tolerance of (\d+)$`, world.comparesBothPairs)
+	ctx.Then(`^the first pair reports the bounding box of the differing block$`, world.firstPairReportsTheBlock)
+	ctx.Then(`^the second pair reports no differing region$`, world.secondPairReportsNoRegion)
+	ctx.Given(`^a pair of screenshots in which the second image is taller than the first by some rows$`, world.aPairWhereTheSecondIsTaller)
+	ctx.Given(`^the rows the two images share are identical$`, world.sharedRowsAreIdentical)
+	ctx.When(`^the pixel diff command compares the pair$`, world.comparesTheTallPair)
+	ctx.Then(`^no differing region lies in the rows the two images share$`, world.noRegionInSharedRows)
+	ctx.Then(`^the extra height of the taller image is reported as one full-width region$`, world.extraHeightIsOneFullWidthRegion)
 }
 
 // writePage encodes a width by height page, with each pixel set by paint, as a PNG file in the scenario directory.
@@ -115,14 +115,14 @@ func (w *pixelDiffIntegration) aPairWithOneBlockDiffering() error {
 }
 
 func (w *pixelDiffIntegration) aPairDifferingByNoise(maxDiff string) error {
-	n, err := strconv.Atoi(maxDiff)
+	limit, err := strconv.Atoi(maxDiff)
 	if err != nil {
 		return err
 	}
 	if err := w.writePage("noise-a.png", 30, func(int, int) color.RGBA { return pixelWhite() }); err != nil {
 		return err
 	}
-	noisy := uint8(255 - n) //nolint:gosec // n is a channel difference between 0 and 255
+	noisy := uint8(255 - limit) //nolint:gosec // n is a channel difference between 0 and 255
 	return w.writePage("noise-b.png", 30, func(x, y int) color.RGBA {
 		if (x+y)%2 == 0 {
 			return color.RGBA{noisy, noisy, noisy, 255}

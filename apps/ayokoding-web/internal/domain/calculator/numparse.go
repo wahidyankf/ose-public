@@ -20,28 +20,28 @@ const decimalBase = 10
 // whitespace, an optional sign, an optional Infinity literal, then the
 // longest valid decimal prefix. Reports false when no digits precede the
 // longest valid prefix.
-func tsParseFloat(s string) (float64, bool) {
-	index := skipJSWhiteSpace(s, 0)
+func tsParseFloat(text string) (float64, bool) {
+	index := skipJSWhiteSpace(text, 0)
 	negative := false
-	if index < len(s) && (s[index] == '+' || s[index] == '-') {
-		negative = s[index] == '-'
+	if index < len(text) && (text[index] == '+' || text[index] == '-') {
+		negative = text[index] == '-'
 		index++
 	}
-	if strings.HasPrefix(s[index:], "Infinity") {
+	if strings.HasPrefix(text[index:], "Infinity") {
 		if negative {
 			return math.Inf(-1), true
 		}
 		return math.Inf(1), true
 	}
 	start := index
-	for index < len(s) && isASCIIDigit(s[index]) {
+	for index < len(text) && isASCIIDigit(text[index]) {
 		index++
 	}
 	hasInt := index > start
-	if index < len(s) && s[index] == '.' {
+	if index < len(text) && text[index] == '.' {
 		index++
 		fracStart := index
-		for index < len(s) && isASCIIDigit(s[index]) {
+		for index < len(text) && isASCIIDigit(text[index]) {
 			index++
 		}
 		if !hasInt && index == fracStart {
@@ -50,14 +50,14 @@ func tsParseFloat(s string) (float64, bool) {
 	} else if !hasInt {
 		return 0, false
 	}
-	if index < len(s) && (s[index] == 'e' || s[index] == 'E') {
+	if index < len(text) && (text[index] == 'e' || text[index] == 'E') {
 		save := index
 		index++
-		if index < len(s) && (s[index] == '+' || s[index] == '-') {
+		if index < len(text) && (text[index] == '+' || text[index] == '-') {
 			index++
 		}
 		expStart := index
-		for index < len(s) && isASCIIDigit(s[index]) {
+		for index < len(text) && isASCIIDigit(text[index]) {
 			index++
 		}
 		if index == expStart {
@@ -67,7 +67,7 @@ func tsParseFloat(s string) (float64, bool) {
 	// The scanner above admits only the decimal grammar, so ParseFloat can fail only by range. That means the old
 	// runtime saw an infinity (parseFloat("1e999") is Infinity), which stays engaged downstream instead of collapsing
 	// to zero, and the value ParseFloat returns with it is already the infinity.
-	value, _ := strconv.ParseFloat(s[start:index], 64) //nolint:errcheck // only a range error is possible, and its value is the infinity the old runtime kept
+	value, _ := strconv.ParseFloat(text[start:index], 64) //nolint:errcheck // only a range error is possible, and its value is the infinity the old runtime kept
 	if negative {
 		value = -value
 	}
@@ -77,22 +77,22 @@ func tsParseFloat(s string) (float64, bool) {
 // tsParseInt parses with JavaScript parseInt semantics at radix 10:
 // leading whitespace, an optional sign, then the longest digit run.
 // Reports false when no digit follows.
-func tsParseInt(s string) (float64, bool) {
-	index := skipJSWhiteSpace(s, 0)
+func tsParseInt(text string) (float64, bool) {
+	index := skipJSWhiteSpace(text, 0)
 	negative := false
-	if index < len(s) && (s[index] == '+' || s[index] == '-') {
-		negative = s[index] == '-'
+	if index < len(text) && (text[index] == '+' || text[index] == '-') {
+		negative = text[index] == '-'
 		index++
 	}
 	start := index
-	for index < len(s) && isASCIIDigit(s[index]) {
+	for index < len(text) && isASCIIDigit(text[index]) {
 		index++
 	}
 	if index == start {
 		return 0, false
 	}
 	var value float64
-	for _, digit := range s[start:index] {
+	for _, digit := range text[start:index] {
 		value = value*decimalBase + float64(digit-'0')
 	}
 	if negative {

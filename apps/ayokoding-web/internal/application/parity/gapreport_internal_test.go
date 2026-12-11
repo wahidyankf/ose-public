@@ -73,12 +73,12 @@ func TestGapReportGroupsEachFailingURLByItsCause(t *testing.T) {
 		{name: "a redirect source that does not answer 308", url: "/en/old-redirect", cause: "redirect gap", unit: "P4-Redirects"},
 		{name: "a path outside both locales", url: "/unknown", cause: "other", unit: "owner triage"},
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
-			inv := Inventory{URLs: []string{tt.url}, Redirects: redirects}
+			inv := Inventory{URLs: []string{testCase.url}, Redirects: redirects}
 			fake := &scriptedFetch{replies: map[string]Reply{
-				"http://127.0.0.1:3102" + tt.url: {Status: 404},
+				"http://127.0.0.1:3102" + testCase.url: {Status: 404},
 			}}
 			results, err := GapReport(inv, "http://127.0.0.1:3102", fake.fetch)
 			if err != nil {
@@ -88,8 +88,8 @@ func TestGapReportGroupsEachFailingURLByItsCause(t *testing.T) {
 				t.Fatalf("results = %d, want 1", len(results))
 			}
 			got := results[0]
-			if got.Class != "fail" || got.Cause != tt.cause || got.Unit != tt.unit {
-				t.Fatalf("class=%q cause=%q unit=%q, want fail %q %q", got.Class, got.Cause, got.Unit, tt.cause, tt.unit)
+			if got.Class != "fail" || got.Cause != testCase.cause || got.Unit != testCase.unit {
+				t.Fatalf("class=%q cause=%q unit=%q, want fail %q %q", got.Class, got.Cause, got.Unit, testCase.cause, testCase.unit)
 			}
 		})
 	}

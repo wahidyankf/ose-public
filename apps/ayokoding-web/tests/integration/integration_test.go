@@ -156,8 +156,8 @@ func TestFixtureVectorsDecode(t *testing.T) {
 	if decodeErr := json.Unmarshal(benchRaw, &benchVectors); decodeErr != nil {
 		t.Fatalf("decode benchmark fixture: %v", decodeErr)
 	}
-	benchVector, ok := benchVectors["harness=command-code-pro&tier=planning"]
-	if !ok || len(benchVector.Models) != 5 || benchVector.Count != 5 || benchVector.Empty {
+	benchVector, found := benchVectors["harness=command-code-pro&tier=planning"]
+	if !found || len(benchVector.Models) != 5 || benchVector.Count != 5 || benchVector.Empty {
 		t.Fatalf("fixture benchmark vector = %+v, want 5 ordered shared-dataset models", benchVector)
 	}
 	if benchVector.Models[0].Name != "GPT-5.6 Sol" || benchVector.Models[1].Name != "GLM-5.3" {
@@ -177,8 +177,8 @@ func TestFixtureVectorsDecode(t *testing.T) {
 	if err := json.Unmarshal(calcRaw, &calcVectors); err != nil {
 		t.Fatalf("decode calculator fixture: %v", err)
 	}
-	calcVector, ok := calcVectors["city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore"]
-	if !ok || calcVector.Empty {
+	calcVector, found := calcVectors["city=singapore&gross=5000&baseline=my_salary&mygross=5000&mysalarycity=singapore"]
+	if !found || calcVector.Empty {
 		t.Fatalf("fixture calculator vector = %+v, want the shared-dataset estimate", calcVector)
 	}
 	if calcVector.Cost != "SGD 4,718" || calcVector.Saving != "846 USD" || calcVector.Role != "SWE I" {

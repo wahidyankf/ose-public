@@ -322,16 +322,16 @@ func OrderForDisplay(ladder []LadderEntry, minRole string) []LadderEntry {
 
 // ToDisplayCurrencies converts a USD savings figure to USD, local city
 // currency, and the chosen display currency.
-func ToDisplayCurrencies(fx FxTable, savingsUSD float64, cityCurrency, displayCurrency string) (float64, float64, float64, error) {
+func ToDisplayCurrencies(rates FxTable, savingsUSD float64, cityCurrency, displayCurrency string) (float64, float64, float64, error) {
 	var err error
-	cityRate, err := FxToUSD(fx, cityCurrency)
+	cityRate, err := FxToUSD(rates, cityCurrency)
 	if err != nil {
 		return 0, 0, 0, err
 	}
 	if cityRate == 0 {
 		return 0, 0, 0, errZeroCityRate
 	}
-	displayValue, err := USDToDisplay(fx, savingsUSD, displayCurrency)
+	displayValue, err := USDToDisplay(rates, savingsUSD, displayCurrency)
 	if err != nil {
 		return 0, 0, 0, err
 	}

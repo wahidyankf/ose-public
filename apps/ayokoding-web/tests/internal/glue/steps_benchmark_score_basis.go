@@ -256,7 +256,7 @@ func (w *World) StepEveryListedModelHoldsTier(tier, name string) error {
 
 // StepURLCarriesScoreBasis checks the last URL names the benchmark as its score basis.
 func (w *World) StepURLCarriesScoreBasis(name string) error {
-	id, err := scoreBasisID(name)
+	basisID, err := scoreBasisID(name)
 	if err != nil {
 		return err
 	}
@@ -264,8 +264,8 @@ func (w *World) StepURLCarriesScoreBasis(name string) error {
 	if err != nil {
 		return fail("last request target is not a URL: %v", err)
 	}
-	if got := parsed.Query().Get(scoreBasisParam); got != id {
-		return fail("URL carries score basis %q, want %q", got, id)
+	if got := parsed.Query().Get(scoreBasisParam); got != basisID {
+		return fail("URL carries score basis %q, want %q", got, basisID)
 	}
 	return nil
 }

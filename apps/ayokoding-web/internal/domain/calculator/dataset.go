@@ -170,13 +170,13 @@ func LoadDataset(costOfLivingData, fxData []byte) (Dataset, RoleMatrix, error) {
 	if err := json.Unmarshal(costOfLivingData, &file); err != nil {
 		return Dataset{}, RoleMatrix{}, fmt.Errorf("calculator: decode cost-of-living dataset: %w", err)
 	}
-	var fx FxTable
-	if err := json.Unmarshal(fxData, &fx); err != nil {
+	var rates FxTable
+	if err := json.Unmarshal(fxData, &rates); err != nil {
 		return Dataset{}, RoleMatrix{}, fmt.Errorf("calculator: decode fx snapshot: %w", err)
 	}
 	dataset := Dataset{
 		SnapshotDate: file.SnapshotDate,
-		Fx:           fx,
+		Fx:           rates,
 		Countries:    file.Countries,
 		Cities:       file.Cities,
 	}

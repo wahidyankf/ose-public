@@ -74,7 +74,7 @@ func minRoleCopyKeys() []string {
 
 // BuildMinRoleTable turns the enumerated role entries into the tab's view. Entries are only
 // shown once the baseline is ready, and the empty state covers a blank savings target.
-func BuildMinRoleTable(state calculator.State, matrix calculator.RoleMatrix, fx calculator.FxTable, entries []calculator.CityRoleEntry, ready bool, baselineUSD float64, locale string) MinRoleTable {
+func BuildMinRoleTable(state calculator.State, matrix calculator.RoleMatrix, rates calculator.FxTable, entries []calculator.CityRoleEntry, ready bool, baselineUSD float64, locale string) MinRoleTable {
 	table := MinRoleTable{
 		Ready:           ready,
 		DisplayCurrency: state.MinRole.DisplayCurrency,
@@ -91,7 +91,7 @@ func BuildMinRoleTable(state calculator.State, matrix calculator.RoleMatrix, fx 
 	table.ShowDivider = len(qualifying) > 0
 	table.MinRank = calculator.MinimumQualifyingRank(entries)
 	for _, entry := range qualifying {
-		table.Rows = append(table.Rows, roleRowView(entry, matrix, fx, table, locale, false))
+		table.Rows = append(table.Rows, roleRowView(entry, matrix, rates, table, locale, false))
 	}
 	table.DividerAt = len(table.Rows)
 	preview := nonQualifying
@@ -100,7 +100,7 @@ func BuildMinRoleTable(state calculator.State, matrix calculator.RoleMatrix, fx 
 	}
 	table.NonQualifyingHidden = len(nonQualifying) - len(preview)
 	for _, entry := range preview {
-		table.Rows = append(table.Rows, roleRowView(entry, matrix, fx, table, locale, true))
+		table.Rows = append(table.Rows, roleRowView(entry, matrix, rates, table, locale, true))
 	}
 	return table
 }

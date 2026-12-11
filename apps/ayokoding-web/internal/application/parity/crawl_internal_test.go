@@ -205,12 +205,12 @@ func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *
 			reason:      "connection refused",
 		},
 	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
-			site := newCrawlSite(tc.replies)
+			site := newCrawlSite(testCase.replies)
 
-			report := CrawlInventory(tc.inv, site.fetch, 1)
+			report := CrawlInventory(testCase.inv, site.fetch, 1)
 
 			if report.Checked != 1 {
 				t.Fatalf("Checked = %d, want 1", report.Checked)
@@ -219,20 +219,20 @@ func TestCrawlInventoryReportsEachIncompatibleStartWithItsHopsAndFirstStatus(t *
 				t.Fatalf("Failures = %+v, want exactly one", report.Failures)
 			}
 			failure := report.Failures[0]
-			if failure.URL != tc.url {
-				t.Fatalf("failure URL = %q, want %q", failure.URL, tc.url)
+			if failure.URL != testCase.url {
+				t.Fatalf("failure URL = %q, want %q", failure.URL, testCase.url)
 			}
-			if !slices.Equal(failure.Hops, tc.hops) {
-				t.Fatalf("hops = %q, want %q", failure.Hops, tc.hops)
+			if !slices.Equal(failure.Hops, testCase.hops) {
+				t.Fatalf("hops = %q, want %q", failure.Hops, testCase.hops)
 			}
-			if failure.FirstStatus != tc.firstStatus {
-				t.Fatalf("first status = %d, want %d", failure.FirstStatus, tc.firstStatus)
+			if failure.FirstStatus != testCase.firstStatus {
+				t.Fatalf("first status = %d, want %d", failure.FirstStatus, testCase.firstStatus)
 			}
-			if !strings.Contains(failure.Reason, tc.reason) {
-				t.Fatalf("reason = %q, want it to name %q", failure.Reason, tc.reason)
+			if !strings.Contains(failure.Reason, testCase.reason) {
+				t.Fatalf("reason = %q, want it to name %q", failure.Reason, testCase.reason)
 			}
-			if tc.notRequested != "" && site.requested(tc.notRequested) != 0 {
-				t.Fatalf("GET %s was requested beyond the failing hop", tc.notRequested)
+			if testCase.notRequested != "" && site.requested(testCase.notRequested) != 0 {
+				t.Fatalf("GET %s was requested beyond the failing hop", testCase.notRequested)
 			}
 		})
 	}
@@ -381,12 +381,12 @@ func TestCrawlInventoryKeepsConcurrencyWithinItsClamp(t *testing.T) {
 		{concurrency: 1, maxInFlight: 1, exact: true},
 		{concurrency: 0, maxInFlight: 1, exact: true},
 	}
-	for _, tc := range cases {
-		t.Run(fmt.Sprintf("concurrency %d", tc.concurrency), func(t *testing.T) {
+	for _, testCase := range cases {
+		t.Run(fmt.Sprintf("concurrency %d", testCase.concurrency), func(t *testing.T) {
 			t.Parallel()
 			site := newCrawlSite(okReplies(urls...))
 
-			report := CrawlInventory(inv, site.fetch, tc.concurrency)
+			report := CrawlInventory(inv, site.fetch, testCase.concurrency)
 
 			if report.Checked != len(urls) {
 				t.Fatalf("Checked = %d, want %d", report.Checked, len(urls))
@@ -394,11 +394,11 @@ func TestCrawlInventoryKeepsConcurrencyWithinItsClamp(t *testing.T) {
 			if len(report.Failures) != 0 {
 				t.Fatalf("Failures = %+v, want none", report.Failures)
 			}
-			if tc.exact && site.maxInFlight != tc.maxInFlight {
-				t.Fatalf("max in flight = %d, want exactly %d", site.maxInFlight, tc.maxInFlight)
+			if testCase.exact && site.maxInFlight != testCase.maxInFlight {
+				t.Fatalf("max in flight = %d, want exactly %d", site.maxInFlight, testCase.maxInFlight)
 			}
-			if site.maxInFlight > tc.maxInFlight {
-				t.Fatalf("max in flight = %d, want at most %d", site.maxInFlight, tc.maxInFlight)
+			if site.maxInFlight > testCase.maxInFlight {
+				t.Fatalf("max in flight = %d, want at most %d", site.maxInFlight, testCase.maxInFlight)
 			}
 		})
 	}

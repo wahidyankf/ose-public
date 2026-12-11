@@ -90,7 +90,7 @@ func courseReadout(locale string, paths *coursepaths.FakeStore, pathID string, p
 }
 
 // pathReadout states a course's position in its active path, as the phone readout shows it: "course k of N".
-func pathReadout(id bool, path coursepaths.LearningPath, courseID string) string {
+func pathReadout(indonesian bool, path coursepaths.LearningPath, courseID string) string {
 	position, total := 0, 0
 	found := false
 	for _, phase := range path.Phases {
@@ -107,7 +107,7 @@ func pathReadout(id bool, path coursepaths.LearningPath, courseID string) string
 	if !found {
 		return ""
 	}
-	if id {
+	if indonesian {
 		return fmt.Sprintf("pada jalur · kursus %d dari %d", position, total)
 	}
 	return fmt.Sprintf("on path · course %d of %d", position, total)

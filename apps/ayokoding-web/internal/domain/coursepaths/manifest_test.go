@@ -53,22 +53,22 @@ const markedManifest = `{
 
 func TestValidatePathIDVariableDepth(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{
+	for _, pathID := range []string{
 		"careers/fundamentally-strong/software-engineer",
 		"careers/interview-ready/software-engineer",
 		"skills/sharia-accounting",
 		"skills/conventional-erp",
 		"careers/a/b/c",
 	} {
-		if err := coursepaths.ValidatePathID(id); err != nil {
-			t.Fatalf("ValidatePathID(%q) = %v, want nil", id, err)
+		if err := coursepaths.ValidatePathID(pathID); err != nil {
+			t.Fatalf("ValidatePathID(%q) = %v, want nil", pathID, err)
 		}
 	}
 }
 
 func TestValidatePathIDRejectsUnsafe(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{
+	for _, pathID := range []string{
 		"",
 		"careers",
 		"skills/",
@@ -83,8 +83,8 @@ func TestValidatePathIDRejectsUnsafe(t *testing.T) {
 		"other/x",
 		"careers/x?path=y",
 	} {
-		if err := coursepaths.ValidatePathID(id); err == nil {
-			t.Fatalf("ValidatePathID(%q) = nil, want an error", id)
+		if err := coursepaths.ValidatePathID(pathID); err == nil {
+			t.Fatalf("ValidatePathID(%q) = nil, want an error", pathID)
 		}
 	}
 }

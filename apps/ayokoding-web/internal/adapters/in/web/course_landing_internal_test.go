@@ -11,15 +11,15 @@ func TestCourseLandingHrefFallsBackToThePublishedLocale(t *testing.T) {
 	t.Parallel()
 	here := map[string]bool{"go-basics": true}
 	fallback := map[string]bool{"go-basics": true, "web": true, "go-web": true}
-	for _, tc := range []struct{ locale, course, want string }{
+	for _, testCase := range []struct{ locale, course, want string }{
 		{"id", "go-basics", "/id/learn/courses/go-basics"},
 		{"id", "web", "/en/learn/courses/web"},
 		{"id", "outline-only", "/id/learn/courses/outline-only"},
 		{"en", "web", "/en/learn/courses/web"},
 		{"en", "outline-only", "/en/learn/courses/outline-only"},
 	} {
-		if got := courseLandingHref(tc.locale, here, fallback, tc.course); got != tc.want {
-			t.Errorf("courseLandingHref(%q, %q) = %q, want %q", tc.locale, tc.course, got, tc.want)
+		if got := courseLandingHref(testCase.locale, here, fallback, testCase.course); got != testCase.want {
+			t.Errorf("courseLandingHref(%q, %q) = %q, want %q", testCase.locale, testCase.course, got, testCase.want)
 		}
 	}
 }

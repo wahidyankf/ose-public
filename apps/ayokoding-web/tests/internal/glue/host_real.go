@@ -205,14 +205,14 @@ type stderrTail struct {
 // stderrTailLimit bounds the diagnostic a dead server reports.
 const stderrTailLimit = 4096
 
-func (t *stderrTail) Write(p []byte) (int, error) {
+func (t *stderrTail) Write(data []byte) (int, error) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	t.tail = append(t.tail, p...)
+	t.tail = append(t.tail, data...)
 	if extra := len(t.tail) - stderrTailLimit; extra > 0 {
 		t.tail = t.tail[extra:]
 	}
-	return len(p), nil
+	return len(data), nil
 }
 
 func (t *stderrTail) String() string {

@@ -23,14 +23,14 @@ func loadDataset(t *testing.T) *benchmark.Dataset {
 	return dataset
 }
 
-func modelByID(t *testing.T, dataset *benchmark.Dataset, id string) *benchmark.Model {
+func modelByID(t *testing.T, dataset *benchmark.Dataset, modelID string) *benchmark.Model {
 	t.Helper()
 	for index := range dataset.Models {
-		if dataset.Models[index].ID == id {
+		if dataset.Models[index].ID == modelID {
 			return &dataset.Models[index]
 		}
 	}
-	t.Fatalf("model %q is missing from the shared dataset", id)
+	t.Fatalf("model %q is missing from the shared dataset", modelID)
 	return nil
 }
 

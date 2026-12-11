@@ -49,16 +49,16 @@ func load(fsys fs.FS) (*content.FakeStore, *highlighter, error) {
 		}
 	}
 	sort.Strings(locales)
-	ld := &loader{fsys: fsys, consumed: map[string]bool{}, rendered: map[string]RenderedBody{}}
-	ld.prerender(locales)
+	run := &loader{fsys: fsys, consumed: map[string]bool{}, rendered: map[string]RenderedBody{}}
+	run.prerender(locales)
 	for _, locale := range locales {
-		if err := ld.loadLocale(locale); err != nil {
+		if err := run.loadLocale(locale); err != nil {
 			return nil, nil, err
 		}
 	}
 	// The pre-pass bodies are now held by their pages, so the loader that carried them is dropped here.
-	store := content.NewFakeStore(ld.pages)
-	for _, diagnostic := range ld.diagnostics {
+	store := content.NewFakeStore(run.pages)
+	for _, diagnostic := range run.diagnostics {
 		store.Report(diagnostic)
 	}
 	highlights := newHighlighter(fsys)

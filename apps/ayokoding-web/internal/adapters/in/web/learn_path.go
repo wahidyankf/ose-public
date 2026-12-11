@@ -63,7 +63,7 @@ type syllabusView struct {
 // syllabusFor builds a path's syllabus. Core phases are numbered from one; course positions run on across core and
 // extension phases in path order, as the old roadmap numbers them.
 func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) syllabusView {
-	id := locale == "id"
+	indonesian := locale == "id"
 	here := s.publishedCourses(locale)
 	fallback := map[string]bool{}
 	if locale != fallbackLocale {
@@ -85,24 +85,24 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 				Href:     courseLandingHref(locale, here, fallback, courseID),
 				Status:   localisedLabel(locale, "Not started", "Belum dimulai"),
 				Keys:     pageKeysOf(s.lessonSequenceOrFallback(locale, courseID)),
-				Labels:   progressStatusLabels(id),
+				Labels:   progressStatusLabels(indonesian),
 			}
 			if course, ok := s.deps.Paths.Course(courseID); ok {
 				row.Title = course.Title
-				row.Format = courseFormatLabel(id, course.Format)
-				row.Estimate = courseEstimate(id, course)
+				row.Format = courseFormatLabel(indonesian, course.Format)
+				row.Estimate = courseEstimate(indonesian, course)
 				row.Outline = course.Outline
-				row.OutlineText = outlineBadge(id)
+				row.OutlineText = outlineBadge(indonesian)
 				if phase.Kind != coursepaths.PhaseKindExtension && !course.Outline {
 					coreHours += course.Hours
 				}
 			}
 			built.Courses = append(built.Courses, row)
 		}
-		built.Count = courseCountLabel(id, len(built.Courses))
-		built.Progress = progressLabel(id, len(built.Courses), "done", "selesai")
-		built.Pattern = progressPattern(id, "done", "selesai")
-		built.Labels = progressStatusLabels(id)
+		built.Count = courseCountLabel(indonesian, len(built.Courses))
+		built.Progress = progressLabel(indonesian, len(built.Courses), "done", "selesai")
+		built.Pattern = progressPattern(indonesian, "done", "selesai")
+		built.Labels = progressStatusLabels(indonesian)
 		if phase.Kind == coursepaths.PhaseKindExtension {
 			view.Extensions = append(view.Extensions, built)
 			continue
@@ -110,13 +110,13 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 		coreNumber++
 		coreCourses += len(built.Courses)
 		built.Number = coreNumber
-		built.Title = phaseTitle(id, coreNumber, phase.Name)
+		built.Title = phaseTitle(indonesian, coreNumber, phase.Name)
 		built.Can, built.CannotYet = outcomeSentences(locale, phase.OutcomeCan, phase.OutcomeCannotYet)
 		view.Core = append(view.Core, built)
 	}
-	view.CoreHeading = coreHeadingLabel(id, coreNumber, coreHours)
-	view.CoreProgress = progressLabel(id, coreCourses, "core courses done", "kursus inti selesai")
-	view.CorePattern = progressPattern(id, "core courses done", "kursus inti selesai")
+	view.CoreHeading = coreHeadingLabel(indonesian, coreNumber, coreHours)
+	view.CoreProgress = progressLabel(indonesian, coreCourses, "core courses done", "kursus inti selesai")
+	view.CorePattern = progressPattern(indonesian, "core courses done", "kursus inti selesai")
 	if len(view.Core) > 0 && len(view.Core[0].Courses) > 0 {
 		view.Start = &view.Core[0].Courses[0]
 		view.StartLabel = localisedLabel(locale, "Start: ", "Mulai: ") + view.Start.Title
@@ -182,12 +182,12 @@ func progressLabel(id bool, total int, english, indonesian string) string {
 }
 
 // coreHeadingLabel is the core heading: the phase count, then the core hours when the courses carry estimates.
-func coreHeadingLabel(id bool, phases int, hours float64) string {
+func coreHeadingLabel(indonesian bool, phases int, hours float64) string {
 	var heading string
 	switch {
-	case id && phases == 1:
+	case indonesian && phases == 1:
 		heading = "Jalur inti · 1 fase"
-	case id:
+	case indonesian:
 		heading = fmt.Sprintf("Jalur inti · %d fase", phases)
 	case phases == 1:
 		heading = "Core path · 1 phase"
@@ -195,7 +195,7 @@ func coreHeadingLabel(id bool, phases int, hours float64) string {
 		heading = fmt.Sprintf("Core path · %d phases", phases)
 	}
 	if hours > 0 {
-		heading += " · " + learnAbout(id, formatHours(hours))
+		heading += " · " + learnAbout(indonesian, formatHours(hours))
 	}
 	return heading
 }

@@ -638,9 +638,9 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		s.notFound(writer, request, locale)
 		return
 	}
-	course, ok := s.deps.Paths.Course(courseID)
+	course, found := s.deps.Paths.Course(courseID)
 	// A course with no published page in the locale has no landing there: the locale answers its localized not-found page.
-	if !ok || !s.publishedCourses(locale)[courseID] {
+	if !found || !s.publishedCourses(locale)[courseID] {
 		s.notFound(writer, request, locale)
 		return
 	}
@@ -653,8 +653,8 @@ func (s *Server) handleCourse(writer http.ResponseWriter, request *http.Request)
 		countPattern = "{done} dari {total} halaman selesai"
 	}
 	shell := s.baseShell(locale, course.Title, course.Description, "/"+locale+"/learn/courses/"+courseID)
-	node, ok := s.deps.Content.Lookup(locale, "learn/courses/"+courseID)
-	if !ok {
+	node, found := s.deps.Content.Lookup(locale, "learn/courses/"+courseID)
+	if !found {
 		node = content.Node{Path: "learn/courses/" + courseID, Slug: courseID}
 	}
 	data := map[string]any{
@@ -757,7 +757,7 @@ func (s *Server) handlePathsHub(writer http.ResponseWriter, request *http.Reques
 // category with no published paths shows the empty state, from renderPathCategory.
 func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.Request) {
 	locale := request.PathValue("locale")
-	id := request.PathValue("rest")
+	pathOrCategory := request.PathValue("rest")
 	if !IsSupportedLocale(locale) {
 		s.notFound(writer, request, "en")
 		return
@@ -765,20 +765,20 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 	if s.unavailable(writer) {
 		return
 	}
-	if !content.SafePath(id) {
+	if !content.SafePath(pathOrCategory) {
 		s.notFound(writer, request, locale)
 		return
 	}
-	if path, ok := s.deps.Paths.Path(id); ok {
+	if path, ok := s.deps.Paths.Path(pathOrCategory); ok {
 		syllabus := s.syllabusFor(locale, path)
 		body := template.HTML("") // sanitized by the page pipeline
-		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+id)
+		node, found := s.deps.Content.Lookup(locale, "learn/paths/"+pathOrCategory)
 		if found {
 			body = template.HTML(s.deps.Content.DisplayHTML(node)) //nolint:gosec // DisplayHTML is sanitized by the page pipeline
 		} else {
-			node = content.Page{Path: "learn/paths/" + id, Slug: id[strings.LastIndex(id, "/")+1:]}
+			node = content.Page{Path: "learn/paths/" + pathOrCategory, Slug: pathOrCategory[strings.LastIndex(pathOrCategory, "/")+1:]}
 		}
-		shell := s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+id)
+		shell := s.baseShell(locale, path.Title, path.Title, "/"+locale+"/learn/paths/"+pathOrCategory)
 		data := map[string]any{
 			"Shell":             shell,
 			"Sidebar":           sidebarFor(s.deps.Content, s.deps.Paths, locale, node, shell.ResizeLabel),
@@ -803,12 +803,12 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		s.render(writer, request, "path", data)
 		return
 	}
-	if arc, ok := strings.CutPrefix(id, "careers/"); ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
+	if arc, ok := strings.CutPrefix(pathOrCategory, "careers/"); ok && !strings.Contains(arc, "/") && len(s.arcRoles(locale, arc)) > 0 {
 		s.renderArcLanding(writer, request, locale, arc)
 		return
 	}
-	if id == coursepaths.CategoryCareers || id == coursepaths.CategorySkills {
-		s.renderPathCategory(writer, request, locale, id)
+	if pathOrCategory == coursepaths.CategoryCareers || pathOrCategory == coursepaths.CategorySkills {
+		s.renderPathCategory(writer, request, locale, pathOrCategory)
 		return
 	}
 	s.notFound(writer, request, locale)

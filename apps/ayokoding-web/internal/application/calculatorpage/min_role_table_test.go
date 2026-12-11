@@ -90,13 +90,13 @@ func TestMinRoleTableLocalisesLabelsAndCopy(t *testing.T) {
 	t.Parallel()
 	dataset, matrix := loadData(t)
 	query := url.Values{"tab": {"min-role"}, "baseline": {"savings_target"}, "target": {"1500"}}
-	en := calculatorpage.DecodeFragment(query, dataset, matrix, "en").MinRoleTable
+	english := calculatorpage.DecodeFragment(query, dataset, matrix, "en").MinRoleTable
 	id := calculatorpage.DecodeFragment(query, dataset, matrix, "id").MinRoleTable
-	if en.T["seRolesCaption"] == id.T["seRolesCaption"] {
+	if english.T["seRolesCaption"] == id.T["seRolesCaption"] {
 		t.Fatalf("the caption must be localised: %q", id.T["seRolesCaption"])
 	}
-	if en.T["trackIc"] != "Individual contributor" || id.T["trackIc"] == en.T["trackIc"] {
-		t.Fatalf("track copy = %q / %q", en.T["trackIc"], id.T["trackIc"])
+	if english.T["trackIc"] != "Individual contributor" || id.T["trackIc"] == english.T["trackIc"] {
+		t.Fatalf("track copy = %q / %q", english.T["trackIc"], id.T["trackIc"])
 	}
 }
 

@@ -140,8 +140,8 @@ func ComposeCourses(fsys fs.FS, locale string) ([]coursepaths.Course, []string) 
 
 // composeCourse reads one course manifest; ok is false for malformed or
 // draft sources.
-func composeCourse(fsys fs.FS, locale, id string) (coursepaths.Course, bool) {
-	raw, err := fs.ReadFile(fsys, path.Join(locale, "learn", "courses", id, "_index.md"))
+func composeCourse(fsys fs.FS, locale, courseID string) (coursepaths.Course, bool) {
+	raw, err := fs.ReadFile(fsys, path.Join(locale, "learn", "courses", courseID, "_index.md"))
 	if err != nil {
 		return coursepaths.Course{}, false
 	}
@@ -163,7 +163,7 @@ func composeCourse(fsys fs.FS, locale, id string) (coursepaths.Course, bool) {
 	}
 	hours, _ := frontHours(meta["estimatedHours"])
 	return coursepaths.Course{
-		ID:            id,
+		ID:            courseID,
 		Title:         strings.TrimSpace(title),
 		Description:   strings.TrimSpace(firstString(meta["description"])),
 		Category:      strings.TrimSpace(firstString(meta["category"])),

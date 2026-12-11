@@ -103,15 +103,15 @@ func queryExcerpt(entry Entry, query string) string {
 	}
 	body := []rune(entry.Body)
 	needle := []rune(strings.ToLower(strings.TrimSpace(query)))
-	at := indexRunes([]rune(strings.ToLower(entry.Body)), needle)
-	if at == -1 {
+	matchAt := indexRunes([]rune(strings.ToLower(entry.Body)), needle)
+	if matchAt == -1 {
 		if len(body) <= excerptLength {
 			return entry.Body
 		}
 		return string(body[:excerptLength]) + "..."
 	}
-	start := max(0, at-excerptContext)
-	end := min(len(body), at+len(needle)+excerptContext)
+	start := max(0, matchAt-excerptContext)
+	end := min(len(body), matchAt+len(needle)+excerptContext)
 	excerpt := string(body[start:end])
 	if start > 0 {
 		excerpt = "..." + excerpt

@@ -74,17 +74,17 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 		hours += course.Hours
 	}
 
-	id := locale == "id"
-	size := learnSize(id, flat, cores, extensions, len(everyCourse))
+	inIndonesian := locale == "id"
+	size := learnSize(inIndonesian, flat, cores, extensions, len(everyCourse))
 	hoursText := ""
 	if hours > 0 {
-		hoursText = learnAbout(id, strconv.FormatFloat(hours, 'f', -1, 64))
+		hoursText = learnAbout(inIndonesian, strconv.FormatFloat(hours, 'f', -1, 64))
 		if withoutEstimate > 0 {
-			hoursText += learnOutlineNote(id, withoutEstimate)
+			hoursText += learnOutlineNote(inIndonesian, withoutEstimate)
 		}
 	}
 	action := "View path"
-	if id {
+	if inIndonesian {
 		action = "Lihat jalur"
 	}
 	hooks := make([]learnCourseHook, 0, len(counted))
@@ -100,15 +100,15 @@ func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) lear
 		Href:        "/" + locale + "/learn/paths/" + path.ID,
 		Title:       path.Title,
 		Description: path.Description,
-		Goal:        s.learnGoal(id, path.Goals),
+		Goal:        s.learnGoal(inIndonesian, path.Goals),
 		Size:        size,
 		Hours:       hoursText,
 		Action:      action,
 		Progress: learnProgress{
-			Status:  progressStatusLabels(id).NotStarted,
-			Count:   progressLabel(id, len(counted), english, indonesian),
-			Pattern: progressPattern(id, english, indonesian),
-			Labels:  progressStatusLabels(id),
+			Status:  progressStatusLabels(inIndonesian).NotStarted,
+			Count:   progressLabel(inIndonesian, len(counted), english, indonesian),
+			Pattern: progressPattern(inIndonesian, english, indonesian),
+			Labels:  progressStatusLabels(inIndonesian),
 			Courses: hooks,
 		},
 	}
@@ -132,14 +132,14 @@ func pathCourseIDs(path coursepaths.LearningPath) ([]string, []string) {
 }
 
 // learnSize states a path's size: its core and optional phases, or its course count when it is flat.
-func learnSize(id, flat bool, cores, extensions, courses int) string {
+func learnSize(indonesian, flat bool, cores, extensions, courses int) string {
 	if flat {
-		if id {
+		if indonesian {
 			return strconv.Itoa(courses) + " kursus"
 		}
 		return strconv.Itoa(courses) + " courses"
 	}
-	if id {
+	if indonesian {
 		return learnCount(cores, "fase inti", "1 fase inti") + " · " + learnCount(extensions, "opsional", "1 opsional")
 	}
 	return learnCount(cores, "core phases", "1 core phase") + " · " + learnCount(extensions, "optional", "1 optional")
@@ -170,7 +170,7 @@ func learnOutlineNote(id bool, count int) string {
 }
 
 // learnGoal names a path's goal courses by title, or returns the empty string when the path names none.
-func (s *Server) learnGoal(id bool, goals []string) string {
+func (s *Server) learnGoal(indonesian bool, goals []string) string {
 	if len(goals) == 0 {
 		return ""
 	}
@@ -183,7 +183,7 @@ func (s *Server) learnGoal(id bool, goals []string) string {
 		titles = append(titles, humanizeSlug(goal))
 	}
 	label := "Goal:"
-	if id {
+	if indonesian {
 		label = "Tujuan:"
 	}
 	return label + " " + strings.Join(titles, ", ")

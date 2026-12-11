@@ -607,15 +607,15 @@ func formatCount(n int) string {
 // formatNumber formats a number for encoding, mirroring the old runtime's
 // String(n) rendering: plain digits without grouping, shortest round-trip
 // form, exponent padding removed.
-func formatNumber(n float64) string {
-	if n == 0 {
+func formatNumber(value float64) string {
+	if value == 0 {
 		return "0"
 	}
-	if n == math.Trunc(n) && math.Abs(n) < 1e21 {
+	if value == math.Trunc(value) && math.Abs(value) < 1e21 {
 		// The shortest 'f' form writes every digit. An int64 conversion would saturate above 2^63, which a salary can reach.
-		return strconv.FormatFloat(n, 'f', -1, 64)
+		return strconv.FormatFloat(value, 'f', -1, 64)
 	}
-	return trimExponentPadding(strconv.FormatFloat(n, 'g', -1, 64))
+	return trimExponentPadding(strconv.FormatFloat(value, 'g', -1, 64))
 }
 
 // inputNumber writes a stored number as plain digits for a form field. Unlike formatNumber it never uses an exponent, so a

@@ -25,7 +25,7 @@ func tierScore() map[string]float64 {
 }
 
 // fixtureModel builds one roster model with a scored figure on each named benchmark.
-func fixtureModel(id string, scores map[string]float64) map[string]any {
+func fixtureModel(modelID string, scores map[string]float64) map[string]any {
 	var figures []map[string]any
 	for _, benchmark := range fixtureBenchmarks() {
 		value, ok := scores[benchmark]
@@ -37,7 +37,7 @@ func fixtureModel(id string, scores map[string]float64) map[string]any {
 		})
 	}
 	return map[string]any{
-		"id": id, "name": id, "vendor": "vendor", "line": "line", "releaseDate": "2026-01-01", "access": "general",
+		"id": modelID, "name": modelID, "vendor": "vendor", "line": "line", "releaseDate": "2026-01-01", "access": "general",
 		"harnesses": []string{"cursor"}, "figures": figures, "price": nil, "costPerTask": nil, "note": "",
 	}
 }
@@ -124,14 +124,14 @@ func TestConsensusTierIsTheTierHeldOnTheMost(t *testing.T) {
 		{"two benchmarks tiered, both ultra", "ultra", "ultra", "unranked", "unranked", "ultra", 2, 2},
 		{"half agreement is still a consensus", "ultra", "planning", "unranked", "unranked", "ultra", 1, 2},
 	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
-			model := fixtureModel("subject", scoresFor(tc.b1, tc.b2, tc.b3, tc.b4))
+			model := fixtureModel("subject", scoresFor(testCase.b1, testCase.b2, testCase.b3, testCase.b4))
 			dataset := fixtureDataset(t, model)
 			got := dataset.ConsensusOf(modelOf(t, dataset, "subject"))
-			if got.Tier != tc.tier || got.Agreeing != tc.agreeing || got.Considered != tc.considered {
-				t.Fatalf("consensus = %+v, want tier %s agreeing %d considered %d", got, tc.tier, tc.agreeing, tc.considered)
+			if got.Tier != testCase.tier || got.Agreeing != testCase.agreeing || got.Considered != testCase.considered {
+				t.Fatalf("consensus = %+v, want tier %s agreeing %d considered %d", got, testCase.tier, testCase.agreeing, testCase.considered)
 			}
 		})
 	}
@@ -210,14 +210,14 @@ func TestNoCompositeIndexIsComputed(t *testing.T) {
 	}
 }
 
-func modelOf(t *testing.T, dataset *benchmark.Dataset, id string) *benchmark.Model {
+func modelOf(t *testing.T, dataset *benchmark.Dataset, modelID string) *benchmark.Model {
 	t.Helper()
 	for index := range dataset.Models {
-		if dataset.Models[index].ID == id {
+		if dataset.Models[index].ID == modelID {
 			return &dataset.Models[index]
 		}
 	}
-	t.Fatalf("model %q is missing from the fixture", id)
+	t.Fatalf("model %q is missing from the fixture", modelID)
 	return nil
 }
 

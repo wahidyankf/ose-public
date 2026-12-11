@@ -52,7 +52,7 @@ func TestOrderedRedirectContentNamespaceStripsC(t *testing.T) {
 func TestOrderedRedirectByExampleParentsAnswer308(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, web.SeedFixtureDeps("parity", web.CannedSources())).Handler()
-	for _, tt := range []struct{ source, location string }{
+	for _, testCase := range []struct{ source, location string }{
 		{
 			source:   "/en/learn/software-engineering/software-architecture/by-example",
 			location: "/en/learn/software-engineering/software-architecture/by-example/overview",
@@ -66,12 +66,12 @@ func TestOrderedRedirectByExampleParentsAnswer308(t *testing.T) {
 			location: "/en/learn/information-security/by-example/foundations?from=nav",
 		},
 	} {
-		code, location := redirectTarget(t, handler, tt.source)
+		code, location := redirectTarget(t, handler, testCase.source)
 		if code != http.StatusPermanentRedirect {
-			t.Fatalf("by-example parent %s status = %d, want 308", tt.source, code)
+			t.Fatalf("by-example parent %s status = %d, want 308", testCase.source, code)
 		}
-		if location != tt.location {
-			t.Fatalf("by-example parent %s Location = %q, want %q", tt.source, location, tt.location)
+		if location != testCase.location {
+			t.Fatalf("by-example parent %s Location = %q, want %q", testCase.source, location, testCase.location)
 		}
 	}
 }

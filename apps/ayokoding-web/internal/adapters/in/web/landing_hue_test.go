@@ -28,18 +28,18 @@ func TestLandingPathCardHeadingAndHueBar(t *testing.T) {
 		"careers/backend":     {name: "Backend", hue: "honey"},
 		"careers/ai-engineer": {name: "AI Engineer", hue: "teal"},
 	}
-	for id, card := range cards {
+	for cardID, card := range cards {
 		heading := regexp.MustCompile(`<h3[^>]*>\s*` + regexp.QuoteMeta(card.name) + `\s*</h3>`)
 		if !heading.MatchString(body) {
-			t.Fatalf("path card %q has no h3 heading %q", id, card.name)
+			t.Fatalf("path card %q has no h3 heading %q", cardID, card.name)
 		}
-		bar := `data-landing-path="` + id + `"`
+		bar := `data-landing-path="` + cardID + `"`
 		if !regexp.MustCompile(bar + `[^>]*>`).MatchString(body) {
-			t.Fatalf("path card %q is not rendered", id)
+			t.Fatalf("path card %q is not rendered", cardID)
 		}
 		hueBar := regexp.MustCompile(`data-hue-bar="` + card.hue + `"`)
 		if !hueBar.MatchString(body) {
-			t.Fatalf("path card %q has no %s hue bar", id, card.hue)
+			t.Fatalf("path card %q has no %s hue bar", cardID, card.hue)
 		}
 	}
 }

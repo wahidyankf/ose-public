@@ -35,16 +35,16 @@ func USDToDisplay(fx FxTable, usd float64, displayCurrency string) (float64, err
 // maximumFractionDigits formatting does. Every finite value is written in full: the digits of its shortest round-trip
 // decimal form, padded with zeros, so a value beyond the 64-bit integer range never saturates. NaN and the infinities are
 // named as the old runtime names them, so no figure is invented for them.
-func FmtNum(n float64) string {
+func FmtNum(value float64) string {
 	switch {
-	case math.IsNaN(n):
+	case math.IsNaN(value):
 		return "NaN"
-	case math.IsInf(n, 1):
+	case math.IsInf(value, 1):
 		return "∞"
-	case math.IsInf(n, -1):
+	case math.IsInf(value, -1):
 		return "-∞"
 	}
-	rounded := math.Round(n)
+	rounded := math.Round(value)
 	negative := rounded < 0
 	digits := groupDigits(strconv.FormatFloat(math.Abs(rounded), 'f', -1, 64))
 	if negative {

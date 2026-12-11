@@ -12,7 +12,7 @@ import (
 func TestPageTitleEndsWithSiteName(t *testing.T) {
 	t.Parallel()
 	handler := web.NewServer(web.Config{Port: 3102}, fixtureDeps()).Handler()
-	for _, tc := range []struct {
+	for _, testCase := range []struct {
 		target string
 		title  string
 	}{
@@ -38,10 +38,10 @@ func TestPageTitleEndsWithSiteName(t *testing.T) {
 		{"/en/definitely-missing", "Not Found | AyoKoding"},
 		{"/id/definitely-missing", "Tidak ditemukan | AyoKoding"},
 	} {
-		body := request(t, handler, tc.target).Body.String()
-		want := "<title>" + tc.title + "</title>"
+		body := request(t, handler, testCase.target).Body.String()
+		want := "<title>" + testCase.title + "</title>"
 		if !strings.Contains(body, want) {
-			t.Fatalf("GET %s misses %q", tc.target, want)
+			t.Fatalf("GET %s misses %q", testCase.target, want)
 		}
 	}
 }

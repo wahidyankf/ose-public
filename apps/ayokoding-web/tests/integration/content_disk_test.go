@@ -93,17 +93,17 @@ func TestContentLoadsRealCorpusFromDisk(t *testing.T) {
 	if got := len(store.Published("en")); got < 1500 {
 		t.Fatalf("real en pages = %d, want at least 1500", got)
 	}
-	page, ok := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/beginner")
-	if !ok || page.Title != "Beginner Examples" || page.Kind != "learning" {
-		t.Fatalf("real lesson = %+v, %v; want Beginner Examples/learning", page, ok)
+	page, found := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/beginner")
+	if !found || page.Title != "Beginner Examples" || page.Kind != "learning" {
+		t.Fatalf("real lesson = %+v, %v; want Beginner Examples/learning", page, found)
 	}
-	track, ok := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/overview")
-	if !ok || track.Title != "Overview" {
-		t.Fatalf("real kind overview = %+v, %v; want track landing", track, ok)
+	track, found := store.Lookup("en", "learn/courses/backend-essentials-with-go/learning/overview")
+	if !found || track.Title != "Overview" {
+		t.Fatalf("real kind overview = %+v, %v; want track landing", track, found)
 	}
-	legacy, ok := store.Lookup("en", "learn/legacy/software-engineering/automation-testing/tools/vitest/by-example/intermediate")
-	if !ok || legacy.Title != "Intermediate" {
-		t.Fatalf("real legacy page = %+v, %v; want Intermediate", legacy, ok)
+	legacy, found := store.Lookup("en", "learn/legacy/software-engineering/automation-testing/tools/vitest/by-example/intermediate")
+	if !found || legacy.Title != "Intermediate" {
+		t.Fatalf("real legacy page = %+v, %v; want Intermediate", legacy, found)
 	}
 	if len(store.Published("id")) != 0 {
 		t.Fatal("id locale has no learn/ tree and must contribute no pages")

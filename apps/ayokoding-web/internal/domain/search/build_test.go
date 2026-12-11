@@ -143,16 +143,16 @@ func TestToolEntriesAreFoundByTheirDisplayedNames(t *testing.T) {
 		{"id", "AI Benchmark", "/id/tools/ai-benchmark"},
 		{"id", "benchmark", "/id/tools/ai-benchmark"},
 	}
-	for _, tc := range cases {
-		results := index.Search(tc.query, tc.locale, 20)
+	for _, testCase := range cases {
+		results := index.Search(testCase.query, testCase.locale, 20)
 		found := false
 		for _, entry := range results {
-			if entry.URL == tc.url && entry.Kind == "tool" && entry.Locale == tc.locale {
+			if entry.URL == testCase.url && entry.Kind == "tool" && entry.Locale == testCase.locale {
 				found = true
 			}
 		}
 		if !found {
-			t.Fatalf("query %q in %s = %+v, want the tool at %s", tc.query, tc.locale, results, tc.url)
+			t.Fatalf("query %q in %s = %+v, want the tool at %s", testCase.query, testCase.locale, results, testCase.url)
 		}
 	}
 }

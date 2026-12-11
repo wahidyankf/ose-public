@@ -45,14 +45,14 @@ func benchmarkVectors(t *testing.T, name string) map[string]json.RawMessage {
 	return vectors
 }
 
-func benchmarkModelByID(t *testing.T, dataset *benchmark.Dataset, id string) *benchmark.Model {
+func benchmarkModelByID(t *testing.T, dataset *benchmark.Dataset, modelID string) *benchmark.Model {
 	t.Helper()
 	for index := range dataset.Models {
-		if dataset.Models[index].ID == id {
+		if dataset.Models[index].ID == modelID {
 			return &dataset.Models[index]
 		}
 	}
-	t.Fatalf("model %q is missing from the shared dataset", id)
+	t.Fatalf("model %q is missing from the shared dataset", modelID)
 	return nil
 }
 
@@ -110,14 +110,14 @@ func TestScoredBenchmarksMatchSharedVectors(t *testing.T) {
 	if err := json.Unmarshal(benchmarkVectors(t, "benchmark.json")["scoredBenchmarks"], &expected); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
-	for id, want := range expected {
-		got := dataset.ScoredBenchmarks(benchmarkModelByID(t, dataset, id))
+	for modelID, want := range expected {
+		got := dataset.ScoredBenchmarks(benchmarkModelByID(t, dataset, modelID))
 		if len(got) != len(want) {
-			t.Fatalf("scored(%s) = %v, want %v", id, got, want)
+			t.Fatalf("scored(%s) = %v, want %v", modelID, got, want)
 		}
 		for index := range want {
 			if got[index] != want[index] {
-				t.Fatalf("scored(%s) = %v, want %v", id, got, want)
+				t.Fatalf("scored(%s) = %v, want %v", modelID, got, want)
 			}
 		}
 	}
@@ -130,16 +130,16 @@ func TestBlendedPriceMatchesSharedVectors(t *testing.T) {
 	if err := json.Unmarshal(benchmarkVectors(t, "benchmark.json")["blendedPrice"], &expected); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
-	for id, want := range expected {
-		got, ok := benchmark.BlendedPrice(benchmarkModelByID(t, dataset, id).Price, 3, 1)
+	for modelID, want := range expected {
+		got, known := benchmark.BlendedPrice(benchmarkModelByID(t, dataset, modelID).Price, 3, 1)
 		if want == nil {
-			if ok {
-				t.Fatalf("blended(%s) = %v, want undefined", id, got)
+			if known {
+				t.Fatalf("blended(%s) = %v, want undefined", modelID, got)
 			}
 			continue
 		}
-		if !ok || got != *want {
-			t.Fatalf("blended(%s) = %v,%v want %v", id, got, ok, *want)
+		if !known || got != *want {
+			t.Fatalf("blended(%s) = %v,%v want %v", modelID, got, known, *want)
 		}
 	}
 }
@@ -159,18 +159,18 @@ func TestPriceRatioMatchesSharedVectors(t *testing.T) {
 		t.Fatalf("priceRatio vectors = %d, want 2", len(expected))
 	}
 	for _, vector := range expected {
-		got, ok := benchmark.PriceRatio(
+		got, known := benchmark.PriceRatio(
 			benchmarkModelByID(t, dataset, vector.Candidate),
 			benchmarkModelByID(t, dataset, vector.Reference), 3, 1,
 		)
 		if vector.Value == nil {
-			if ok {
+			if known {
 				t.Fatalf("ratio(%s/%s) = %v, want undefined", vector.Candidate, vector.Reference, got)
 			}
 			continue
 		}
-		if !ok || got != *vector.Value {
-			t.Fatalf("ratio(%s/%s) = %v,%v want %v", vector.Candidate, vector.Reference, got, ok, *vector.Value)
+		if !known || got != *vector.Value {
+			t.Fatalf("ratio(%s/%s) = %v,%v want %v", vector.Candidate, vector.Reference, got, known, *vector.Value)
 		}
 	}
 }

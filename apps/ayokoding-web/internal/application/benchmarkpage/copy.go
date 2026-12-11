@@ -223,13 +223,13 @@ var pageCopy = map[string]map[string]string{
 
 // Copy returns the page copy for key in locale, with each {name} placeholder
 // filled from the name, value pairs in kv. Unknown locales read English.
-func Copy(locale, key string, kv ...string) string {
+func Copy(locale, key string, pairs ...string) string {
 	text, ok := pageCopy[locale][key]
 	if !ok {
 		text = pageCopy["en"][key]
 	}
-	for index := 0; index+1 < len(kv); index += 2 {
-		text = strings.ReplaceAll(text, "{"+kv[index]+"}", kv[index+1])
+	for index := 0; index+1 < len(pairs); index += 2 {
+		text = strings.ReplaceAll(text, "{"+pairs[index]+"}", pairs[index+1])
 	}
 	return text
 }

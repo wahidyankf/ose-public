@@ -68,7 +68,7 @@ func loadTree(t *testing.T, extra fstest.MapFS) *content.FakeStore {
 func TestTreeLooksUpEveryKindByItsCanonicalPath(t *testing.T) {
 	t.Parallel()
 	store := loadTree(t, nil)
-	for _, tc := range []struct {
+	for _, testCase := range []struct {
 		locale, path, title string
 		section             bool
 	}{
@@ -86,17 +86,17 @@ func TestTreeLooksUpEveryKindByItsCanonicalPath(t *testing.T) {
 		{"id", "belajar", "Belajar", true},
 		{"id", "belajar/ikhtisar", "Ikhtisar", false},
 	} {
-		node, ok := store.Lookup(tc.locale, tc.path)
+		node, ok := store.Lookup(testCase.locale, testCase.path)
 		if !ok {
-			t.Errorf("Lookup(%s, %s) not found, want %q", tc.locale, tc.path, tc.title)
+			t.Errorf("Lookup(%s, %s) not found, want %q", testCase.locale, testCase.path, testCase.title)
 			continue
 		}
-		if node.Title != tc.title || node.IsSection != tc.section || node.Locale != tc.locale {
+		if node.Title != testCase.title || node.IsSection != testCase.section || node.Locale != testCase.locale {
 			t.Errorf("Lookup(%s, %s) = {title %q, section %v, locale %q}, want {%q, %v, %q}",
-				tc.locale, tc.path, node.Title, node.IsSection, node.Locale, tc.title, tc.section, tc.locale)
+				testCase.locale, testCase.path, node.Title, node.IsSection, node.Locale, testCase.title, testCase.section, testCase.locale)
 		}
 		if node.BodyHTML == "" {
-			t.Errorf("Lookup(%s, %s) has no rendered body", tc.locale, tc.path)
+			t.Errorf("Lookup(%s, %s) has no rendered body", testCase.locale, testCase.path)
 		}
 	}
 }
@@ -106,7 +106,7 @@ func TestTreeLooksUpEveryKindByItsCanonicalPath(t *testing.T) {
 func TestTreeAddressesOnlyCanonicalPaths(t *testing.T) {
 	t.Parallel()
 	store := loadTree(t, nil)
-	for _, tc := range []struct{ locale, path string }{
+	for _, testCase := range []struct{ locale, path string }{
 		{"en", "learn/courses/go-basics/learning/project"},
 		{"en", "learn/courses/go-basics/learning/learning"},
 		{"en", "learn/courses/go-basics/learning/capstone"},
@@ -117,8 +117,8 @@ func TestTreeAddressesOnlyCanonicalPaths(t *testing.T) {
 		{"en", "learn/courses/go-basics/learning/a\\b"},
 		{"en", "learn/courses/go-basics/learning/a\x00b"},
 	} {
-		if node, ok := store.Lookup(tc.locale, tc.path); ok {
-			t.Errorf("Lookup(%s, %q) = %q, want not found", tc.locale, tc.path, node.Title)
+		if node, ok := store.Lookup(testCase.locale, testCase.path); ok {
+			t.Errorf("Lookup(%s, %q) = %q, want not found", testCase.locale, testCase.path, node.Title)
 		}
 	}
 }

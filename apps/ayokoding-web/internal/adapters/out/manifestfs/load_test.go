@@ -220,8 +220,8 @@ func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadFS: %v", err)
 	}
-	flat, ok := store.Path("backend")
-	if !ok {
+	flat, found := store.Path("backend")
+	if !found {
 		t.Fatal("id fallback must resolve")
 	}
 	if flat.Title != "backend" || flat.Category != "" {
@@ -230,8 +230,8 @@ func TestCoursePathsLoadFSIdentifierAndNameFallbacks(t *testing.T) {
 	if flat.Phases[0].Name != "core" {
 		t.Fatalf("phase name = %q, want id fallback", flat.Phases[0].Name)
 	}
-	dupe, ok := store.Path("dupe")
-	if !ok {
+	dupe, found := store.Path("dupe")
+	if !found {
 		t.Fatal("duplicate path id must resolve once")
 	}
 	if dupe.Title != "Second" {

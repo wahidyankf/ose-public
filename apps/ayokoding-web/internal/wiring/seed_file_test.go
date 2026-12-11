@@ -112,26 +112,26 @@ func TestSeedFixtureDepsKeepsCannedCorpusWithoutSourceRoots(t *testing.T) {
 func TestSeedFileDepsServesFileBackedSources(t *testing.T) {
 	t.Parallel()
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
-	page, ok := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world")
-	if !ok || page.Title != "Hello World" {
-		t.Fatalf("file lesson = %+v, %v; want Hello World", page, ok)
+	page, found := deps.Content.Lookup("en", "learn/courses/go-basics/learning/hello-world")
+	if !found || page.Title != "Hello World" {
+		t.Fatalf("file lesson = %+v, %v; want Hello World", page, found)
 	}
 	if got := page.BodyHTML; got == "" || !strings.Contains(got, "Served from disk.") {
 		t.Fatalf("file body = %q, want rendered disk content", got)
 	}
-	if _, found := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); found {
+	if _, listed := deps.Content.Lookup("en", "learn/courses/go-basics/draft-note"); listed {
 		t.Fatal("draft must stay hidden without AYOKODING_WEB_SHOW_DRAFTS=true")
 	}
-	path, ok := deps.Paths.Path("careers/backend")
-	if !ok || path.Title != "Backend" {
-		t.Fatalf("file path = %+v, %v; want Backend", path, ok)
+	path, found := deps.Paths.Path("careers/backend")
+	if !found || path.Title != "Backend" {
+		t.Fatalf("file path = %+v, %v; want Backend", path, found)
 	}
 	if !deps.Paths.ActivePathContext("careers/backend", "go-basics") {
 		t.Fatal("file path must activate its member course context")
 	}
-	course, ok := deps.Paths.Course("go-basics")
-	if !ok || course.Title != "Go Basics" || course.Description != "Learn Go" {
-		t.Fatalf("composed course = %+v, %v; want Go Basics from _index", course, ok)
+	course, found := deps.Paths.Course("go-basics")
+	if !found || course.Title != "Go Basics" || course.Description != "Learn Go" {
+		t.Fatalf("composed course = %+v, %v; want Go Basics from _index", course, found)
 	}
 	if course.Category != "fundamentals" || course.Format != "course" || course.Effort != "4 hours" {
 		t.Fatalf("composed course metadata = %+v, want category/format/effort from _index", course)
@@ -177,8 +177,8 @@ func TestSeedFileDepsRefusesAnUnreadableNamedRoot(t *testing.T) {
 func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	t.Parallel()
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
-	outline, ok := deps.Paths.Course("outline-course")
-	if !ok {
+	outline, found := deps.Paths.Course("outline-course")
+	if !found {
 		t.Fatal("outline course must compose")
 	}
 	if !outline.Outline || outline.Effort != "" {
@@ -187,8 +187,8 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	if len(outline.Prerequisites) != 0 {
 		t.Fatalf("prerequisites must decode empty, got %+v", outline.Prerequisites)
 	}
-	floatCourse, ok := deps.Paths.Course("float-course")
-	if !ok {
+	floatCourse, found := deps.Paths.Course("float-course")
+	if !found {
 		t.Fatal("float course must compose")
 	}
 	if floatCourse.Effort != "4.5 hours" {
@@ -197,21 +197,20 @@ func TestSeedFileDepsComposesCourseMetadataVariants(t *testing.T) {
 	if len(floatCourse.Prerequisites) != 1 || floatCourse.Prerequisites[0] != "a" {
 		t.Fatalf("prerequisites = %+v, want non-strings skipped", floatCourse.Prerequisites)
 	}
-	if _, found := deps.Paths.Course("bare-course"); found {
+	if _, listed := deps.Paths.Course("bare-course"); listed {
 		t.Fatal("course without _index must not compose")
 	}
-	if _, found := deps.Paths.Course("broken-course"); found {
+	if _, listed := deps.Paths.Course("broken-course"); listed {
 		t.Fatal("course with invalid _index must not compose")
 	}
 	diagnostics := deps.Paths.Diagnostics()
 	for _, want := range []string{"bare-course/_index.md", "broken-course/_index.md"} {
-		found := slices.Contains(diagnostics, want)
-		if !found {
+		if !slices.Contains(diagnostics, want) {
 			t.Fatalf("diagnostics %q must record malformed %q", diagnostics, want)
 		}
 	}
-	labelled, ok := deps.Paths.Course("labelled-course")
-	if !ok {
+	labelled, found := deps.Paths.Course("labelled-course")
+	if !found {
 		t.Fatal("labelled course must compose")
 	}
 	if labelled.Effort != "" {
@@ -241,8 +240,7 @@ func TestSeedFileDepsRecordsMalformedCourseDiagnostics(t *testing.T) {
 	deps := seedParity(t, fileBacked("/content", "/manifests", "").sources())
 	diagnostics := deps.Paths.Diagnostics()
 	for _, want := range []string{"bare-course/_index.md", "broken-course/_index.md"} {
-		found := slices.Contains(diagnostics, want)
-		if !found {
+		if !slices.Contains(diagnostics, want) {
 			t.Fatalf("diagnostics %q must record malformed %q", diagnostics, want)
 		}
 	}

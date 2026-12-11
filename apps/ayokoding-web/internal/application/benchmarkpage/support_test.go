@@ -24,14 +24,14 @@ func loadDataset(t *testing.T) *benchmark.Dataset {
 	return dataset
 }
 
-func modelByID(t *testing.T, dataset *benchmark.Dataset, id string) *benchmark.Model {
+func modelByID(t *testing.T, dataset *benchmark.Dataset, modelID string) *benchmark.Model {
 	t.Helper()
 	for index := range dataset.Models {
-		if dataset.Models[index].ID == id {
+		if dataset.Models[index].ID == modelID {
 			return &dataset.Models[index]
 		}
 	}
-	t.Fatalf("model %q is missing from the shared dataset", id)
+	t.Fatalf("model %q is missing from the shared dataset", modelID)
 	return nil
 }
 
@@ -96,7 +96,7 @@ func fixtureDataset(t *testing.T, roster ...map[string]any) *benchmark.Dataset {
 }
 
 // fixtureModel builds one roster model with a scored figure on each named benchmark.
-func fixtureModel(id string, scores map[string]float64) map[string]any {
+func fixtureModel(modelID string, scores map[string]float64) map[string]any {
 	var figures []map[string]any
 	for _, benchmark := range fixtureBenchmarks() {
 		value, ok := scores[benchmark]
@@ -108,7 +108,7 @@ func fixtureModel(id string, scores map[string]float64) map[string]any {
 		})
 	}
 	return map[string]any{
-		"id": id, "name": id, "vendor": "vendor", "line": "line", "releaseDate": "2026-01-01", "access": "general",
+		"id": modelID, "name": modelID, "vendor": "vendor", "line": "line", "releaseDate": "2026-01-01", "access": "general",
 		"harnesses": []string{"cursor"}, "figures": figures, "price": nil, "costPerTask": nil, "note": "",
 	}
 }

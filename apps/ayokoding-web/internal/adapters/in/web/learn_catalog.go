@@ -76,7 +76,7 @@ type catalogCard struct {
 // An authored category outside the taxonomy gets its own group after them, in first-seen order, labelled from its slug.
 // A course with no category falls into the other-courses group, shown last. Each group sorts its cards by title.
 func (s *Server) catalogGroups(locale string) []catalogGroup {
-	id := locale == "id"
+	indonesian := locale == "id"
 	byCategory := map[string][]catalogCard{}
 	var unknown []string
 	here := s.publishedCourses(locale)
@@ -103,7 +103,7 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 			continue
 		}
 		label, blurb := category.LabelEN, category.BlurbEN
-		if id {
+		if indonesian {
 			label, blurb = category.LabelID, category.BlurbID
 		}
 		groups = append(groups, catalogGroup{ID: category.ID, Label: label, Blurb: blurb, Courses: sortedCards(cards)})
@@ -113,7 +113,7 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 	}
 	if cards := byCategory["other-courses"]; len(cards) > 0 {
 		label := "Other courses"
-		if id {
+		if indonesian {
 			label = "Kursus lainnya"
 		}
 		groups = append(groups, catalogGroup{ID: "other-courses", Label: label, Courses: sortedCards(cards)})
@@ -124,30 +124,30 @@ func (s *Server) catalogGroups(locale string) []catalogGroup {
 // catalogCardFor builds one course's card: its link, description, format or outline badge, estimate, and path count.
 // here and fallback are the courses published in the requested and fallback locales, computed once per render.
 func (s *Server) catalogCardFor(locale string, course coursepaths.Course, here, fallback map[string]bool) catalogCard {
-	id := locale == "id"
+	indonesian := locale == "id"
 	card := catalogCard{
 		ID:          course.ID,
 		Title:       course.Title,
 		Href:        courseLandingHref(locale, here, fallback, course.ID),
 		Description: course.Description,
 		Outline:     course.Outline,
-		Paths:       s.coursePathCountText(id, course.ID),
+		Paths:       s.coursePathCountText(indonesian, course.ID),
 	}
-	card.Format = courseFormatLabel(id, course.Format)
-	card.Estimate = courseEstimate(id, course)
-	card.OutlineText = outlineBadge(id)
+	card.Format = courseFormatLabel(indonesian, course.Format)
+	card.Estimate = courseEstimate(indonesian, course)
+	card.OutlineText = outlineBadge(indonesian)
 	return card
 }
 
 // coursePathCountText states how many learning paths include the course.
-func (s *Server) coursePathCountText(id bool, courseID string) string {
+func (s *Server) coursePathCountText(indonesian bool, courseID string) string {
 	count := 0
 	for _, path := range s.deps.Paths.Paths() {
 		if pathHoldsCourse(path, courseID) {
 			count++
 		}
 	}
-	if id {
+	if indonesian {
 		return "Di " + strconv.Itoa(count) + " jalur"
 	}
 	if count == 1 {

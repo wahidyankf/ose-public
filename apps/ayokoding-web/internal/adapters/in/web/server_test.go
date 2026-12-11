@@ -686,15 +686,15 @@ func TestSearchPageRendersShellWrappedResults(t *testing.T) {
 		{"en", "hello", "Hello World"},
 		{"id", "halo", "Halo Dunia"},
 	}
-	for _, tc := range cases {
-		recorder := request(t, handler, "/"+tc.locale+"/search?q="+tc.query)
+	for _, testCase := range cases {
+		recorder := request(t, handler, "/"+testCase.locale+"/search?q="+testCase.query)
 		if recorder.Code != http.StatusOK {
-			t.Fatalf("/%s/search status = %d, want 200", tc.locale, recorder.Code)
+			t.Fatalf("/%s/search status = %d, want 200", testCase.locale, recorder.Code)
 		}
 		body := recorder.Body.String()
-		for _, marker := range []string{"<!doctype html>", "<main", `lang="` + tc.locale + `"`, "data-search-results", tc.marker} {
+		for _, marker := range []string{"<!doctype html>", "<main", `lang="` + testCase.locale + `"`, "data-search-results", testCase.marker} {
 			if !strings.Contains(body, marker) {
-				t.Fatalf("/%s/search page misses %q", tc.locale, marker)
+				t.Fatalf("/%s/search page misses %q", testCase.locale, marker)
 			}
 		}
 	}
@@ -1141,16 +1141,16 @@ func TestVendorServesRendererLibraries(t *testing.T) {
 		{"/assets/vendor/katex/katex.min.js", "application/javascript"},
 		{"/assets/vendor/katex/katex.min.css", "text/css; charset=utf-8"},
 	}
-	for _, tc := range cases {
-		recorder := request(t, handler, tc.target)
+	for _, testCase := range cases {
+		recorder := request(t, handler, testCase.target)
 		if recorder.Code != http.StatusOK {
-			t.Fatalf("%s status = %d, want 200", tc.target, recorder.Code)
+			t.Fatalf("%s status = %d, want 200", testCase.target, recorder.Code)
 		}
-		if contentType := recorder.Header().Get("Content-Type"); contentType != tc.contentType {
-			t.Fatalf("%s Content-Type = %q, want %q", tc.target, contentType, tc.contentType)
+		if contentType := recorder.Header().Get("Content-Type"); contentType != testCase.contentType {
+			t.Fatalf("%s Content-Type = %q, want %q", testCase.target, contentType, testCase.contentType)
 		}
 		if recorder.Body.Len() == 0 {
-			t.Fatalf("%s body must not be empty", tc.target)
+			t.Fatalf("%s body must not be empty", testCase.target)
 		}
 	}
 	font := request(t, handler, "/assets/vendor/katex/fonts/KaTeX_Main-Regular.woff2")

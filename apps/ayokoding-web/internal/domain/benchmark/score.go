@@ -197,17 +197,17 @@ func ConsensusRank(tier string) int {
 // benchmarks agree, then by how many benchmarks rated the model, then by id.
 func SortConsensus(models []ScoredModel) {
 	sort.SliceStable(models, func(i, j int) bool {
-		a, b := models[i], models[j]
-		if rankA, rankB := ConsensusRank(a.Tier), ConsensusRank(b.Tier); rankA != rankB {
+		left, right := models[i], models[j]
+		if rankA, rankB := ConsensusRank(left.Tier), ConsensusRank(right.Tier); rankA != rankB {
 			return rankA > rankB
 		}
-		if a.Agreeing != b.Agreeing {
-			return a.Agreeing > b.Agreeing
+		if left.Agreeing != right.Agreeing {
+			return left.Agreeing > right.Agreeing
 		}
-		if a.Considered != b.Considered {
-			return a.Considered > b.Considered
+		if left.Considered != right.Considered {
+			return left.Considered > right.Considered
 		}
-		return a.Model.ID < b.Model.ID
+		return left.Model.ID < right.Model.ID
 	})
 }
 
@@ -354,15 +354,15 @@ func FrontierModels(models []Model, dataset *Dataset) []Model {
 			frontier = append(frontier, model)
 		}
 	}
-	sort.SliceStable(frontier, func(i, j int) bool {
-		lowerI, lowerJ := strings.ToLower(frontier[i].Name), strings.ToLower(frontier[j].Name)
+	sort.SliceStable(frontier, func(left, right int) bool {
+		lowerI, lowerJ := strings.ToLower(frontier[left].Name), strings.ToLower(frontier[right].Name)
 		if lowerI != lowerJ {
 			return lowerI < lowerJ
 		}
-		if frontier[i].Name != frontier[j].Name {
-			return frontier[i].Name < frontier[j].Name
+		if frontier[left].Name != frontier[right].Name {
+			return frontier[left].Name < frontier[right].Name
 		}
-		return frontier[i].ID < frontier[j].ID
+		return frontier[left].ID < frontier[right].ID
 	})
 	return frontier
 }

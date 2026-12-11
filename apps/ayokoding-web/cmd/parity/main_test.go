@@ -76,16 +76,16 @@ func TestMainReachesEachSubcommandThroughTheHost(t *testing.T) {
 			wantRead: "/repo/before.png",
 		},
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
 			var stderr bytes.Buffer
 			var read []string
-			code := runMain(t, tt.args, repoHost(&stderr, &read))
+			code := runMain(t, testCase.args, repoHost(&stderr, &read))
 			if code == 0 {
 				t.Fatalf("exit 0 with an unreadable input, want a non-zero code; stderr %q", stderr.String())
 			}
-			if !slices.Contains(read, tt.wantRead) {
-				t.Fatalf("host reads = %q, want %q", read, tt.wantRead)
+			if !slices.Contains(read, testCase.wantRead) {
+				t.Fatalf("host reads = %q, want %q", read, testCase.wantRead)
 			}
 		})
 	}

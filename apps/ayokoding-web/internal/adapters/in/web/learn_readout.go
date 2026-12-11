@@ -9,7 +9,7 @@ import (
 // rampMilestones are the ramp strip's three milestones, in order. Only a skills path carries the strip (old www
 // ramp-milestone-strip). The labels are the earlier TypeScript site's English words in both locales.
 func rampMilestones(category string) []string {
-	if category != "skills" {
+	if category != coursepaths.CategorySkills {
 		return nil
 	}
 	return []string{"Dangerous", "Comfortable", "Confident"}

@@ -93,7 +93,7 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 				row.Estimate = courseEstimate(id, course)
 				row.Outline = course.Outline
 				row.OutlineText = outlineBadge(id)
-				if phase.Kind != "extension" && !course.Outline {
+				if phase.Kind != coursepaths.PhaseKindExtension && !course.Outline {
 					coreHours += course.Hours
 				}
 			}
@@ -103,7 +103,7 @@ func (s *Server) syllabusFor(locale string, path coursepaths.LearningPath) sylla
 		built.Progress = progressLabel(id, len(built.Courses), "done", "selesai")
 		built.Pattern = progressPattern(id, "done", "selesai")
 		built.Labels = progressStatusLabels(id)
-		if phase.Kind == "extension" {
+		if phase.Kind == coursepaths.PhaseKindExtension {
 			view.Extensions = append(view.Extensions, built)
 			continue
 		}

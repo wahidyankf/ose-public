@@ -29,7 +29,7 @@ type arcRole struct {
 func (s *Server) arcRoles(locale, arc string) []arcRole {
 	var paths []coursepaths.LearningPath
 	for _, path := range s.deps.Paths.Paths() {
-		if path.Category == "careers" && path.Arc == arc {
+		if path.Category == coursepaths.CategoryCareers && path.Arc == arc {
 			paths = append(paths, path)
 		}
 	}

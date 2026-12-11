@@ -57,9 +57,9 @@ type SavingsTable struct {
 
 // savingsCopyKeys are the savings tab's copy keys, copied into the view for the template.
 var savingsCopyKeys = []string{
-	"colCountry", "colCity", "colNet", "colEssentials", "colSavingsEssential", "colSavingsLifestyle",
-	"colNonSalaryComp", "colTotalComp", "subNationalIndicator", "savingsEmptyStateMessage", "nonSalaryCompNote",
-	"annualGrossLabel", "sortBySavings", "savingsTableLabel",
+	keyColCountry, keyColCity, keyColNet, keyColEssentials, keyColSavingsEssential, keyColSavingsLifestyle,
+	keyColNonSalaryComp, keyColTotalComp, keySubNationalIndicator, keySavingsEmptyStateMessage, keyNonSalaryCompNote,
+	keyAnnualGrossLabel, keySortBySavings, keySavingsTableLabel,
 }
 
 // BuildSavingsTable computes the savings rows for the scoped cities. A city whose currency
@@ -69,7 +69,7 @@ func BuildSavingsTable(dataset calculator.Dataset, cities []calculator.City, mat
 	if table.Empty {
 		return table
 	}
-	table.AnnualGross = calculator.FmtCurrencyTrailing(calculator.AnnualGross(gross), "USD")
+	table.AnnualGross = calculator.FmtCurrencyTrailing(calculator.AnnualGross(gross), calculator.CurrencyUSD)
 	rows := make([]calculator.SavingsRow, 0, len(cities))
 	for index := range cities {
 		city := &cities[index]

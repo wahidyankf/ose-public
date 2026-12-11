@@ -64,12 +64,12 @@ func probePage(page, baseURL string, fetch func(url string) (Reply, error), redi
 // unreachable is the result for a page whose request failed: it has no status,
 // and its cause is left for the owner to triage.
 func unreachable(page string) Result {
-	return Result{URL: page, Class: "fail", Cause: "other", Unit: "owner triage"}
+	return Result{URL: page, Class: classFail, Cause: "other", Unit: "owner triage"}
 }
 
 func classify(page string, reply Reply, redirectSources map[string]bool) Result {
 	result := Result{URL: page, Status: reply.Status, Location: reply.Location, Class: classOf(reply.Status)}
-	if result.Class == "fail" {
+	if result.Class == classFail {
 		result.Cause, result.Unit = causeOf(page, redirectSources)
 	}
 	return result
@@ -80,11 +80,11 @@ func classify(page string, reply Reply, redirectSources map[string]bool) Result 
 func classOf(status int) string {
 	switch status {
 	case 200:
-		return "pass"
+		return classPass
 	case 308:
 		return "redirect"
 	default:
-		return "fail"
+		return classFail
 	}
 }
 
@@ -112,11 +112,11 @@ func causeOf(page string, redirectSources map[string]bool) (string, string) {
 	case second == "browse" || second == "tools":
 		return "missing browse or tools index", "P5-Surfaces"
 	case segments[0] == "id":
-		return "Indonesian tree", "P4-Tree"
+		return "Indonesian tree", unitP4Tree
 	case len(segments) > 4:
-		return "nested lesson", "P4-Tree"
+		return "nested lesson", unitP4Tree
 	default:
-		return "no tree route", "P4-Tree"
+		return "no tree route", unitP4Tree
 	}
 }
 
@@ -131,7 +131,7 @@ func RenderGapReport(results []Result) string {
 	groups := map[string]causeGroup{}
 	for _, result := range results {
 		counts[result.Class]++
-		if result.Class == "fail" {
+		if result.Class == classFail {
 			group := groups[result.Cause]
 			group.unit = result.Unit
 			group.count++
@@ -140,7 +140,7 @@ func RenderGapReport(results []Result) string {
 	}
 	var report strings.Builder
 	report.WriteString("# Gap report\n\n")
-	_, _ = fmt.Fprintf(&report, "pass: %d\nredirect: %d\nfail: %d\n\n", counts["pass"], counts["redirect"], counts["fail"])
+	_, _ = fmt.Fprintf(&report, "pass: %d\nredirect: %d\nfail: %d\n\n", counts[classPass], counts["redirect"], counts[classFail])
 	report.WriteString("| url | status | class | cause | unit |\n")
 	report.WriteString("| --- | --- | --- | --- | --- |\n")
 	for _, result := range results {

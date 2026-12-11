@@ -38,11 +38,11 @@ type Consensus struct {
 
 // ConsensusOrder is every consensus outcome in display order: the rated tiers,
 // then the models whose benchmarks do not agree, then the insufficient models.
-var ConsensusOrder = []string{"ultra", "planning", "execution", "fast", "no-consensus", "insufficient"}
+var ConsensusOrder = []string{TierUltra, TierPlanning, TierExecution, TierFast, TierNoConsensus, TierInsufficient}
 
 // consensusRank orders the consensus outcomes; higher is more capable.
 var consensusRank = map[string]int{
-	"ultra": 5, "planning": 4, "execution": 3, "fast": 2, "no-consensus": 1, "insufficient": 0,
+	TierUltra: 5, TierPlanning: 4, TierExecution: 3, TierFast: 2, TierNoConsensus: 1, TierInsufficient: 0,
 }
 
 // SubstituteResult is the substitute finder outcome: models of the chosen
@@ -104,7 +104,7 @@ func (d *Dataset) ScoredBenchmarks(model *Model) []string {
 func (d *Dataset) BenchmarkTier(model *Model, benchmark string) string {
 	figure := d.ScoredFigure(model, benchmark)
 	if figure == nil {
-		return "unranked"
+		return TierUnranked
 	}
 	anchors := d.Config.BenchmarkTierAnchors[benchmark]
 	for _, tier := range d.Config.AnchoredTiers {
@@ -117,7 +117,7 @@ func (d *Dataset) BenchmarkTier(model *Model, benchmark string) string {
 			return tier
 		}
 	}
-	return "fast"
+	return TierFast
 }
 
 // ConsensusOf is a model's consensus outcome. Its tier is the mode of its
@@ -130,13 +130,13 @@ func (d *Dataset) BenchmarkTier(model *Model, benchmark string) string {
 func (d *Dataset) ConsensusOf(model *Model) Consensus {
 	var held []string
 	for _, spec := range d.Config.Specs {
-		if tier := d.BenchmarkTier(model, spec.ID); tier != "unranked" {
+		if tier := d.BenchmarkTier(model, spec.ID); tier != TierUnranked {
 			held = append(held, tier)
 		}
 	}
 	considered := len(held)
 	if considered < d.Config.MinScoredBenchmarks {
-		return Consensus{Tier: "insufficient", Considered: considered, Agreeing: 0}
+		return Consensus{Tier: TierInsufficient, Considered: considered, Agreeing: 0}
 	}
 	counts := map[string]int{}
 	for _, tier := range held {
@@ -149,7 +149,7 @@ func (d *Dataset) ConsensusOf(model *Model) Consensus {
 		}
 	}
 	if float64(bestCount)/float64(considered) < 0.5 {
-		return Consensus{Tier: "no-consensus", Agreeing: bestCount, Considered: considered}
+		return Consensus{Tier: TierNoConsensus, Agreeing: bestCount, Considered: considered}
 	}
 	return Consensus{Tier: best, Agreeing: bestCount, Considered: considered}
 }
@@ -386,12 +386,12 @@ func SubstitutesFor(target *Model, full *Dataset, harness string) SubstituteResu
 			break
 		}
 	}
-	if targetTier == "" || targetTier == "insufficient" || targetTier == "no-consensus" {
+	if targetTier == "" || targetTier == TierInsufficient || targetTier == TierNoConsensus {
 		return SubstituteResult{Kind: SubstituteInsufficient}
 	}
 	var rated []ScoredModel
 	for _, entry := range scored {
-		if entry.Model.ID == target.ID || entry.Tier == "insufficient" || entry.Tier == "no-consensus" {
+		if entry.Model.ID == target.ID || entry.Tier == TierInsufficient || entry.Tier == TierNoConsensus {
 			continue
 		}
 		if slices.Contains(entry.Model.Harnesses, harness) {

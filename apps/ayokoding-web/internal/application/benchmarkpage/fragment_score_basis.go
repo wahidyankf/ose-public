@@ -16,7 +16,7 @@ import (
 // basisOptions lists the score basis choices: the consensus tiers, then each
 // benchmark by its name.
 func basisOptions(dataset *benchmark.Dataset, locale string) []benchmark.Option {
-	options := []benchmark.Option{{Value: "", Label: Copy(locale, "aiBenchScoreBasisConsensus")}}
+	options := []benchmark.Option{{Value: "", Label: Copy(locale, keyAiBenchScoreBasisConsensus)}}
 	for _, spec := range dataset.Config.Specs {
 		options = append(options, benchmark.Option{Value: spec.ID, Label: spec.Name})
 	}
@@ -36,7 +36,7 @@ func benchmarkName(dataset *benchmark.Dataset, id string) string {
 func scoreBasisSections(dataset *benchmark.Dataset, shown []benchmark.Model, state benchmark.UrlState, locale string, fragment Fragment) Fragment {
 	name := benchmarkName(dataset, state.Benchmark)
 	groups := benchmark.ComputeBenchmarkGroups(shown, state.Benchmark, dataset)
-	fragment.TierHeading = Copy(locale, "aiBenchRankListHeading", "benchmark", name)
+	fragment.TierHeading = Copy(locale, keyAiBenchRankListHeading, "benchmark", name)
 	fragment.Tiers = buildBenchmarkSections(dataset, groups, state, locale)
 	fragment.Unranked = buildBenchmarkUnranked(dataset, groups.Unranked, state.Benchmark, locale)
 	fragment.Table = buildBenchmarkTable(dataset, shown, state.Benchmark, locale)
@@ -65,10 +65,10 @@ func buildBenchmarkSections(dataset *benchmark.Dataset, groups benchmark.Benchma
 			Label: Copy(locale, tierKeys[tier][0]),
 			Use:   Copy(locale, tierKeys[tier][1]),
 		}
-		if tier == "fast" {
-			section.Floor = Copy(locale, "aiBenchTierBenchmarkFastFloor", "benchmark", name)
+		if tier == benchmark.TierFast {
+			section.Floor = Copy(locale, keyAiBenchTierBenchmarkFastFloor, "benchmark", name)
 		} else if anchor := groups.Anchors[tier]; anchor != nil {
-			section.Floor = Copy(locale, "aiBenchTierBenchmarkFloor",
+			section.Floor = Copy(locale, keyAiBenchTierBenchmarkFloor,
 				"benchmark", name, "score", FormatPercent(anchor.Score, locale), "anchor", anchor.Model.Name)
 		}
 		for _, row := range groups.Groups[tier] {
@@ -76,7 +76,7 @@ func buildBenchmarkSections(dataset *benchmark.Dataset, groups benchmark.Benchma
 				ID:        row.Model.ID,
 				Name:      row.Model.Name,
 				Vendor:    row.Model.Vendor,
-				Limited:   row.Model.Access == "limited",
+				Limited:   row.Model.Access == benchmark.AccessLimited,
 				Anchor:    anchored[row.Model.ID],
 				BarWidth:  strconv.FormatFloat(row.Score, 'f', -1, 64) + "%",
 				ScoreText: FormatPercent(row.Score, locale),
@@ -94,17 +94,17 @@ func buildBenchmarkUnranked(dataset *benchmark.Dataset, models []benchmark.Model
 	name := benchmarkName(dataset, benchmarkID)
 	scored := make([]benchmark.ScoredModel, 0, len(models))
 	for _, model := range models {
-		scored = append(scored, benchmark.ScoredModel{Model: model, Tier: "unranked", Agreeing: 0, Considered: 0})
+		scored = append(scored, benchmark.ScoredModel{Model: model, Tier: benchmark.TierUnranked, Agreeing: 0, Considered: 0})
 	}
 	return buildDisclosure(dataset, scored, locale,
-		Copy(locale, "aiBenchUnrankedHeading", "benchmark", name, "count", strconv.Itoa(len(models))),
-		Copy(locale, "aiBenchUnrankedIntro", "benchmark", name))
+		Copy(locale, keyAiBenchUnrankedHeading, "benchmark", name, "count", strconv.Itoa(len(models))),
+		Copy(locale, keyAiBenchUnrankedIntro, "benchmark", name))
 }
 
 // activeRank orders a table row by its tier on the active view; unranked is
 // below every rated tier.
 func activeRank(tier string) int {
-	if tier == "unranked" {
+	if tier == benchmark.TierUnranked {
 		return -1
 	}
 	return benchmark.ConsensusRank(tier)

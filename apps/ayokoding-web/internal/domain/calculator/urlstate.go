@@ -84,17 +84,17 @@ type CalculatorState struct {
 // DefaultState returns the calculator defaults from the current codec.
 func DefaultState() CalculatorState {
 	return CalculatorState{
-		Tab:        "cost",
+		Tab:        TabCost,
 		Household:  Household{Adults: 1},
-		SchoolType: "public",
-		Area:       "center",
-		Sort:       "desc",
+		SchoolType: SchoolTypePublic,
+		Area:       AreaCenter,
+		Sort:       SortDescending,
 		MinRole: MinRoleInputs{
 			BaselineSource:  "savings_target",
-			TargetCurrency:  "USD",
+			TargetCurrency:  CurrencyUSD,
 			RefRole:         "senior_swe",
 			MyGrossCurrency: "local",
-			DisplayCurrency: "USD",
+			DisplayCurrency: CurrencyUSD,
 		},
 	}
 }
@@ -134,16 +134,16 @@ func TrimParam(value string) string {
 
 // Valid tabs, regions, school types, areas, baselines, and currencies.
 var (
-	validTabs    = map[string]bool{"cost": true, "savings": true, "min-role": true}
+	validTabs    = map[string]bool{TabCost: true, TabSavings: true, TabMinRole: true}
 	validRegions = map[string]bool{
 		"asean": true, "japan": true, "europe": true, "nordics": true,
 		"americas": true, "mena": true, "asia": true, "oceania": true, "africa": true,
 	}
-	validSchoolTypes     = map[string]bool{"public": true, "private": true}
-	validAreas           = map[string]bool{"center": true, "rural": true}
+	validSchoolTypes     = map[string]bool{SchoolTypePublic: true, SchoolTypePrivate: true}
+	validAreas           = map[string]bool{AreaCenter: true, AreaRural: true}
 	validBaselines       = map[string]bool{"savings_target": true, "reference_role": true, "my_salary": true}
 	validGrossCurrencies = map[string]bool{"local": true, "usd": true}
-	validSorts           = map[string]bool{"desc": true, "asc": true}
+	validSorts           = map[string]bool{SortDescending: true, SortAscending: true}
 )
 
 // IsRegion reports whether region is one of the known regions.

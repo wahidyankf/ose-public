@@ -51,13 +51,13 @@ type learnArc struct {
 // which is the flat rule the earlier TypeScript site applies to the skills paths still waiting for their restructure. Hours total the
 // counted courses that declare an estimate; the others are named as outline courses.
 func (s *Server) learnCardFor(locale string, path coursepaths.LearningPath) learnCard {
-	flat := path.Category == "skills" && len(path.Phases) == 1
+	flat := path.Category == coursepaths.CategorySkills && len(path.Phases) == 1
 	var cores, extensions int
 	for _, phase := range path.Phases {
 		switch phase.Kind {
-		case "core":
+		case coursepaths.PhaseKindCore:
 			cores++
-		case "extension":
+		case coursepaths.PhaseKindExtension:
 			extensions++
 		}
 	}
@@ -120,11 +120,11 @@ func pathCourseIDs(path coursepaths.LearningPath) (everyCourse, counted []string
 	var coreCourses []string
 	for _, phase := range path.Phases {
 		everyCourse = append(everyCourse, phase.Courses...)
-		if phase.Kind == "core" {
+		if phase.Kind == coursepaths.PhaseKindCore {
 			coreCourses = append(coreCourses, phase.Courses...)
 		}
 	}
-	if path.Category == "skills" && len(path.Phases) == 1 {
+	if path.Category == coursepaths.CategorySkills && len(path.Phases) == 1 {
 		return everyCourse, everyCourse
 	}
 	return everyCourse, coreCourses
@@ -194,7 +194,7 @@ func (s *Server) learnArcs(locale string) []learnArc {
 	arcs := []learnArc{}
 	position := map[string]int{}
 	for _, path := range s.deps.Paths.Paths() {
-		if path.Category != "careers" {
+		if path.Category != coursepaths.CategoryCareers {
 			continue
 		}
 		index, seen := position[path.Arc]
@@ -223,7 +223,7 @@ func (s *Server) arcTitle(locale, arc string) string {
 func (s *Server) learnSkills(locale string) []learnCard {
 	var cards []learnCard
 	for _, path := range s.deps.Paths.Paths() {
-		if path.Category == "skills" {
+		if path.Category == coursepaths.CategorySkills {
 			cards = append(cards, s.learnCardFor(locale, path))
 		}
 	}

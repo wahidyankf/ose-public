@@ -9,23 +9,23 @@ import "github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/calc
 
 // formCopyKeys are the filter copy keys, copied into the fragment for the form labels.
 var formCopyKeys = []string{
-	"labelRegion", "labelCountry", "labelCity", "optAllRegions", "optAllCountries", "optAllCities",
-	"regionAsean", "regionJapan", "regionEurope", "regionNordics", "regionAmericas", "regionMena",
-	"regionAsia", "regionOceania", "regionAfrica", "labelAdults", "labelPreschoolKids", "labelSchoolKids",
-	"labelSchoolType", "optPublic", "optPrivate", "labelArea", "optCenter", "optRural",
-	"clearRegion", "regionAutoAdvisory", "labelBaselineSource", "optSavingsTarget", "optReferenceRole", "optMySalary",
-	"hintSavingsTarget", "hintReferenceRole", "hintMySalary", "labelMonthlySavingsTarget", "labelTargetCurrency",
-	"labelRefCity", "labelRefRole", "labelMyGrossMonthly", "labelSalaryInputCurrency", "labelMySalaryCity", "foreignerPublicSchoolNote",
-	"labelDisplayCurrency", "sortBySavings",
-	"schoolTypeHint", "schoolTypeDisabledTitle", "grossMonthlySalaryLabel", "salaryCurrencyIndicator", "salaryCurrencyExplanation",
+	keyLabelRegion, keyLabelCountry, keyLabelCity, keyOptAllRegions, keyOptAllCountries, keyOptAllCities,
+	keyRegionAsean, keyRegionJapan, keyRegionEurope, keyRegionNordics, keyRegionAmericas, keyRegionMena,
+	keyRegionAsia, keyRegionOceania, keyRegionAfrica, keyLabelAdults, keyLabelPreschoolKids, keyLabelSchoolKids,
+	keyLabelSchoolType, keyOptPublic, keyOptPrivate, keyLabelArea, keyOptCenter, keyOptRural,
+	keyClearRegion, keyRegionAutoAdvisory, keyLabelBaselineSource, keyOptSavingsTarget, keyOptReferenceRole, keyOptMySalary,
+	keyHintSavingsTarget, keyHintReferenceRole, keyHintMySalary, keyLabelMonthlySavingsTarget, keyLabelTargetCurrency,
+	keyLabelRefCity, keyLabelRefRole, keyLabelMyGrossMonthly, keyLabelSalaryInputCurrency, keyLabelMySalaryCity, keyForeignerPublicSchoolNote,
+	keyLabelDisplayCurrency, keySortBySavings,
+	keySchoolTypeHint, keySchoolTypeDisabledTitle, keyGrossMonthlySalaryLabel, keySalaryCurrencyIndicator, keySalaryCurrencyExplanation,
 }
 
 // optionCopyKeys maps each closed option value that has copy to its copy key.
 var optionCopyKeys = map[string]string{
-	"asean": "regionAsean", "japan": "regionJapan", "europe": "regionEurope", "nordics": "regionNordics",
-	"americas": "regionAmericas", "mena": "regionMena", "asia": "regionAsia", "oceania": "regionOceania",
-	"africa": "regionAfrica", "public": "optPublic", "private": "optPrivate", "center": "optCenter",
-	"rural": "optRural",
+	"asean": keyRegionAsean, "japan": keyRegionJapan, "europe": keyRegionEurope, "nordics": keyRegionNordics,
+	"americas": keyRegionAmericas, "mena": keyRegionMena, "asia": keyRegionAsia, "oceania": keyRegionOceania,
+	"africa": keyRegionAfrica, calculator.SchoolTypePublic: keyOptPublic, calculator.SchoolTypePrivate: keyOptPrivate, calculator.AreaCenter: keyOptCenter,
+	calculator.AreaRural: keyOptRural,
 }
 
 // formCopy copies the filter copy keys for the locale.

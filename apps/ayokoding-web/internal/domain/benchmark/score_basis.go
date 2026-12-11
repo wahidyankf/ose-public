@@ -9,7 +9,7 @@ package benchmark
 import "sort"
 
 // RatedBenchmarkTiers are the per-benchmark rated tiers in display order.
-var RatedBenchmarkTiers = []string{"ultra", "planning", "execution", "fast"}
+var RatedBenchmarkTiers = []string{TierUltra, TierPlanning, TierExecution, TierFast}
 
 // BenchmarkRow is one model on the chosen benchmark: its raw score and its
 // per-benchmark tier.
@@ -47,7 +47,7 @@ func ComputeBenchmarkGroups(shown []Model, benchmark string, full *Dataset) Benc
 		model := &shown[index]
 		figure := full.ScoredFigure(model, benchmark)
 		tier := full.BenchmarkTier(model, benchmark)
-		if figure == nil || tier == "unranked" {
+		if figure == nil || tier == TierUnranked {
 			unranked = append(unranked, *model)
 			continue
 		}
@@ -96,8 +96,8 @@ func tierForFilter(full *Dataset, model *Model, state UrlState) string {
 		return full.ConsensusOf(model).Tier
 	}
 	tier := full.BenchmarkTier(model, state.Benchmark)
-	if tier == "unranked" {
-		return "insufficient"
+	if tier == TierUnranked {
+		return TierInsufficient
 	}
 	return tier
 }

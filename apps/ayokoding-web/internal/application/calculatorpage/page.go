@@ -45,24 +45,24 @@ type PageView struct {
 func BuildPage(dataset calculator.Dataset, matrix calculator.RoleMatrix, query url.Values, locale string) PageView {
 	fragment := DecodeFragment(query, dataset, matrix, locale)
 	active := fragment.State.Tab
-	title := calcCopy(locale, "calcTitle")
+	title := calcCopy(locale, keyCalcTitle)
 	page := PageView{
 		Locale: locale,
 		Crumbs: []Crumb{
-			{Label: calcCopy(locale, "breadcrumbHome"), Href: "/" + locale},
-			{Label: calcCopy(locale, "toolsPageTitle"), Href: "/" + locale + "/tools"},
+			{Label: calcCopy(locale, keyBreadcrumbHome), Href: "/" + locale},
+			{Label: calcCopy(locale, keyToolsPageTitle), Href: "/" + locale + "/tools"},
 			{Label: title},
 		},
 		Title:             title,
-		Subtitle:          calcCopy(locale, "calcSubtitle"),
-		TabsLabel:         calcCopy(locale, "ariaTabsNav"),
+		Subtitle:          calcCopy(locale, keyCalcSubtitle),
+		TabsLabel:         calcCopy(locale, keyAriaTabsNav),
 		Fragment:          fragment,
-		DisclaimerSummary: calcCopy(locale, "estimatesOnly") + " — disclaimer",
+		DisclaimerSummary: calcCopy(locale, keyEstimatesOnly) + " — disclaimer",
 	}
 	for _, tab := range []struct{ value, label, desc string }{
-		{"cost", "tabCostOfLiving", "tabCostDesc"},
-		{"savings", "tabSavings", "tabSavingsDesc"},
-		{"min-role", "tabMinRole", "tabMinRoleDesc"},
+		{calculator.TabCost, keyTabCostOfLiving, keyTabCostDesc},
+		{calculator.TabSavings, keyTabSavings, keyTabSavingsDesc},
+		{calculator.TabMinRole, keyTabMinRole, keyTabMinRoleDesc},
 	} {
 		page.Tabs = append(page.Tabs, Tab{
 			Value:  tab.value,
@@ -83,7 +83,7 @@ func BuildPage(dataset calculator.Dataset, matrix calculator.RoleMatrix, query u
 // city, as the old tab change does; the cost tab keeps it.
 func tabHref(state calculator.CalculatorState, tab, locale string) string {
 	state.Tab = tab
-	if tab != "cost" {
+	if tab != calculator.TabCost {
 		state.CityID = ""
 	}
 	return pageHref(state, locale)

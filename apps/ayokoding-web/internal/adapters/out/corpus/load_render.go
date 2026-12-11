@@ -21,7 +21,7 @@ type sourceRef struct {
 // both paths call it with the same context and a body renders the same wherever it is read.
 func renderSource(locale, full, body string, highlight bool) RenderedBody {
 	source := strings.TrimSuffix(strings.TrimPrefix(full, locale+"/"), ".md")
-	return renderBody(body, RenderContext{Locale: locale, Slug: source, IsSection: path.Base(full) == "_index.md"}, highlight)
+	return renderBody(body, RenderContext{Locale: locale, Slug: source, IsSection: path.Base(full) == sectionIndexFile}, highlight)
 }
 
 // prerender renders every markdown source of the locales plain, ahead of the sequential loaders, spread over all cores.

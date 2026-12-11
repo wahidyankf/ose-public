@@ -56,7 +56,7 @@ func ResolveFragmentBaseline(state CalculatorState, dataset Dataset, matrix Role
 			return 0, false
 		}
 		grossUSD := minRole.MyGrossMonthly
-		if minRole.MyGrossCurrency != "usd" && salaryCity.Currency != "USD" {
+		if minRole.MyGrossCurrency != "usd" && salaryCity.Currency != CurrencyUSD {
 			rate, err := FxToUSD(dataset.Fx, salaryCity.Currency)
 			if err != nil {
 				return 0, false

@@ -110,7 +110,7 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 		if slash := strings.Index(id, "/"); slash >= 0 {
 			learningPath.Category = id[:slash]
 		}
-		if parts := strings.Split(id, "/"); len(parts) == 3 && parts[0] == "careers" {
+		if parts := strings.Split(id, "/"); len(parts) == 3 && parts[0] == coursepaths.CategoryCareers {
 			learningPath.Arc = parts[1]
 		}
 		for _, phase := range manifest.Phases {

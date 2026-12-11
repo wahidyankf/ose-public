@@ -111,7 +111,7 @@ func (l *loader) loadCourse(learnDir, locale, course string) error {
 	for _, full := range listMarkdownFiles(l.fsys, courseDir) {
 		rel := strings.TrimPrefix(full, courseDir+"/")
 		display := "courses/" + course + "/" + rel
-		if path.Base(rel) == "_index.md" {
+		if path.Base(rel) == sectionIndexFile {
 			continue
 		}
 		var kind, slug string
@@ -151,7 +151,7 @@ func (l *loader) loadLegacy(learnDir, locale string) {
 	legacyDir := path.Join(learnDir, "legacy")
 	for _, full := range listMarkdownFiles(l.fsys, legacyDir) {
 		rel := strings.TrimPrefix(full, legacyDir+"/")
-		if path.Base(rel) == "_index.md" {
+		if path.Base(rel) == sectionIndexFile {
 			continue
 		}
 		slug := strings.TrimSuffix(rel, ".md")
@@ -174,7 +174,7 @@ func (l *loader) loadRemaining(locale string) {
 			continue
 		}
 		page.Slug = page.Path
-		page.IsSection = path.Base(full) == "_index.md"
+		page.IsSection = path.Base(full) == sectionIndexFile
 		l.pages = append(l.pages, page)
 	}
 }
@@ -236,7 +236,7 @@ func (l *loader) readSource(locale, full, display string) (content.Page, bool) {
 	}
 	// The render context is the locale-relative source path, so relative links resolve from the file's own directory.
 	source := strings.TrimSuffix(strings.TrimPrefix(full, locale+"/"), ".md")
-	isSection := path.Base(full) == "_index.md"
+	isSection := path.Base(full) == sectionIndexFile
 	routePathOf := source
 	if isSection {
 		routePathOf = path.Dir(source)

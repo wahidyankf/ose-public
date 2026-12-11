@@ -19,9 +19,9 @@ type crumb struct {
 // resolveEffectiveSegments does, it replaces Browse and the folders with Learn and the path title, and it keeps the
 // current page as the last crumb, rendered as a non-link (showCurrent). Learn is the locale's navLearn label.
 func breadcrumbPathTrail(locale, pathID, pathTitle, pageTitle string) []crumb {
-	home, learn := "Home", "Learn"
+	home, learn := labelHomeEN, "Learn"
 	if locale == "id" {
-		home, learn = "Beranda", "Belajar"
+		home, learn = labelHomeID, "Belajar"
 	}
 	trail := []crumb{
 		{Label: home, Href: "/" + locale},
@@ -38,9 +38,9 @@ func breadcrumbPathTrail(locale, pathID, pathTitle, pageTitle string) []crumb {
 // browseTrail is the trail of the browse page: Home as a link, then Browse as the current page, which is not a link
 // (the old browse index's breadcrumb with showCurrent).
 func browseTrail(locale string) []crumb {
-	home, browse := "Home", "Browse"
+	home, browse := labelHomeEN, labelBrowseEN
 	if locale == "id" {
-		home, browse = "Beranda", "Jelajahi"
+		home, browse = labelHomeID, labelBrowseID
 	}
 	return []crumb{
 		{Label: home, Href: "/" + locale},
@@ -51,9 +51,9 @@ func browseTrail(locale string) []crumb {
 // breadcrumbTrail is the trail of a content page at slug, without the current page, which the title already shows.
 // It is Home, Browse, and then each folder of the slug, labelled from the folder name as the earlier TypeScript site labels it.
 func breadcrumbTrail(locale, slug string) []crumb {
-	home, browse := "Home", "Browse"
+	home, browse := labelHomeEN, labelBrowseEN
 	if locale == "id" {
-		home, browse = "Beranda", "Jelajahi"
+		home, browse = labelHomeID, labelBrowseID
 	}
 	trail := []crumb{
 		{Label: home, Href: "/" + locale},

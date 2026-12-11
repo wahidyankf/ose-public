@@ -798,7 +798,7 @@ func (s *Server) handlePathOrCategory(writer http.ResponseWriter, request *http.
 		s.renderArcLanding(writer, request, locale, arc)
 		return
 	}
-	if id == "careers" || id == "skills" {
+	if id == coursepaths.CategoryCareers || id == coursepaths.CategorySkills {
 		s.renderPathCategory(writer, request, locale, id)
 		return
 	}

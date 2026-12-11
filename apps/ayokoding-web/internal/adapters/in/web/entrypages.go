@@ -74,14 +74,14 @@ var entryCopies = map[string]entryCopy{
 		PathsHeading:   "Choose your path",
 		ExploreHeading: "Explore",
 		BlurbFallback:  "Explore this section.",
-		BrowseTitle:    "Browse",
+		BrowseTitle:    labelBrowseEN,
 		BrowseIntro:    "Browse every AyoKoding section in one place.",
-		ToolsTitle:     "Tools",
+		ToolsTitle:     labelToolsEN,
 		CalcLink:       "Cost of Living Calculator",
 		CalcDesc:       "Compare monthly living costs, savings, and the minimum role needed across cities.",
 		BenchLink:      "AI Model Benchmark",
 		BenchDesc:      "Compare coding models by independently measured capability tier and API price, and find substitutes in Command Code or OpenCode Go.",
-		TeaserKicker:   "Tools",
+		TeaserKicker:   labelToolsEN,
 		TeaserTitle:    "Cost of Living Calculator",
 		TeaserDesc:     "Compare monthly living costs, savings, and the minimum role you need across cities.",
 		TeaserCTA:      "Open the calculator",
@@ -94,16 +94,16 @@ var entryCopies = map[string]entryCopy{
 		HeroHeading:    "Belajar membangun perangkat lunak, dengan cara yang jelas.",
 		HeroIntro:      "AyoKoding adalah pusat belajar terbuka dwibahasa untuk rekayasa perangkat lunak — panduan praktis, contoh nyata, dan alat gratis yang tumbuh bersama Anda.",
 		PathsHeading:   "Pilih jalur Anda",
-		ExploreHeading: "Jelajahi",
+		ExploreHeading: labelBrowseID,
 		BlurbFallback:  "Jelajahi bagian ini.",
-		BrowseTitle:    "Jelajahi",
+		BrowseTitle:    labelBrowseID,
 		BrowseIntro:    "Jelajahi seluruh bagian AyoKoding dalam satu tempat.",
-		ToolsTitle:     "Alat",
+		ToolsTitle:     labelToolsID,
 		CalcLink:       "Kalkulator Biaya Hidup",
 		CalcDesc:       "Bandingkan biaya hidup bulanan, tabungan, dan jabatan minimum yang dibutuhkan di berbagai kota.",
 		BenchLink:      "Tolok Ukur Model AI",
 		BenchDesc:      "Bandingkan model koding berdasarkan tingkat kemampuan yang diukur independen dan harga API, serta cari pengganti di Command Code atau OpenCode Go.",
-		TeaserKicker:   "Alat",
+		TeaserKicker:   labelToolsID,
 		TeaserTitle:    "Kalkulator Biaya Hidup",
 		TeaserDesc:     "Bandingkan biaya hidup bulanan, tabungan, dan peran minimum yang Anda butuhkan di berbagai kota.",
 		TeaserCTA:      "Buka kalkulator",
@@ -212,7 +212,7 @@ func (s *Server) browseSections(locale string) []sectionEntry {
 func (s *Server) landingPaths(locale string) []sectionEntry {
 	var entries []sectionEntry
 	for _, learningPath := range s.deps.Paths.Paths() {
-		if learningPath.Category != "careers" {
+		if learningPath.Category != coursepaths.CategoryCareers {
 			continue
 		}
 		if len(entries) == landingPathCardCap {

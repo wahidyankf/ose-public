@@ -88,23 +88,23 @@ type SourceLink struct {
 
 // methodDescriptionKeys maps each benchmark id to its description copy key.
 var methodDescriptionKeys = map[string]string{
-	"deep-swe":        "aiBenchMethodBenchDeepSwe",
-	"terminal-bench":  "aiBenchMethodBenchTerminal",
-	"swe-atlas-qna":   "aiBenchMethodBenchQna",
-	"frontiercode-aa": "aiBenchMethodBenchFrontier",
+	"deep-swe":        keyAiBenchMethodBenchDeepSwe,
+	"terminal-bench":  keyAiBenchMethodBenchTerminal,
+	"swe-atlas-qna":   keyAiBenchMethodBenchQna,
+	"frontiercode-aa": keyAiBenchMethodBenchFrontier,
 }
 
 // BuildPage renders the page view for one filter query, decoded as the fragment decodes it.
 func BuildPage(dataset *benchmark.Dataset, query url.Values, locale string) PageView {
 	return PageView{
 		Locale:           locale,
-		Title:            Copy(locale, "aiBenchTitle"),
-		Subtitle:         Copy(locale, "aiBenchSubtitle"),
-		LastUpdatedLabel: Copy(locale, "aiBenchLastUpdatedLabel"),
+		Title:            Copy(locale, keyAiBenchTitle),
+		Subtitle:         Copy(locale, keyAiBenchSubtitle),
+		LastUpdatedLabel: Copy(locale, keyAiBenchLastUpdatedLabel),
 		LastUpdated:      FormatDate(dataset.LastUpdated, locale),
 		LastUpdatedISO:   dataset.LastUpdated,
-		IndependentOnly:  Copy(locale, "aiBenchIndependentOnly"),
-		JumpLabel:        Copy(locale, "aiBenchJumpToMethod"),
+		IndependentOnly:  Copy(locale, keyAiBenchIndependentOnly),
+		JumpLabel:        Copy(locale, keyAiBenchJumpToMethod),
 		Fragment:         DecodeFragment(query, dataset, locale),
 		Method:           buildMethodology(dataset, locale),
 		Sources:          buildSources(dataset, locale),
@@ -116,22 +116,22 @@ func BuildPage(dataset *benchmark.Dataset, query url.Values, locale string) Page
 func buildMethodology(dataset *benchmark.Dataset, locale string) MethodologyView {
 	frontier, catalogs, inHouse := benchmark.RosterScope(dataset, locale)
 	view := MethodologyView{
-		Heading:        Copy(locale, "aiBenchMethodHeading"),
-		Intro:          Copy(locale, "aiBenchMethodBenchmarksIntro"),
-		Roster:         Copy(locale, "aiBenchMethodRoster", "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
-		Minimum:        Copy(locale, "aiBenchMethodMinimum", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
-		ScoreBasis:     Copy(locale, "aiBenchMethodScoreBasis", "consensus", Copy(locale, "aiBenchScoreBasisConsensus"), "options", strings.Join(scoreBasisNames(dataset), ", ")),
-		Consensus:      Copy(locale, "aiBenchMethodConsensus"),
-		Order:          Copy(locale, "aiBenchMethodConsensusOrder"),
-		NoAverage:      Copy(locale, "aiBenchMethodNoAverage"),
-		RawScores:      Copy(locale, "aiBenchMethodRawScores"),
-		Unranked:       Copy(locale, "aiBenchMethodUnranked"),
-		BenchmarkTiers: Copy(locale, "aiBenchMethodBenchmarkTiers"),
-		AnchorsIntro:   Copy(locale, "aiBenchMethodBenchmarkAnchorsIntro"),
-		Price:          Copy(locale, "aiBenchMethodPrice"),
-		CostPerTask:    Copy(locale, "aiBenchMethodCostPerTask"),
-		Caveat:         Copy(locale, "aiBenchMethodCaveat"),
-		Excluded:       Copy(locale, "aiBenchMethodExcluded"),
+		Heading:        Copy(locale, keyAiBenchMethodHeading),
+		Intro:          Copy(locale, keyAiBenchMethodBenchmarksIntro),
+		Roster:         Copy(locale, keyAiBenchMethodRoster, "frontier", frontier, "catalogs", catalogs, "inHouse", inHouse),
+		Minimum:        Copy(locale, keyAiBenchMethodMinimum, "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)),
+		ScoreBasis:     Copy(locale, keyAiBenchMethodScoreBasis, "consensus", Copy(locale, keyAiBenchScoreBasisConsensus), "options", strings.Join(scoreBasisNames(dataset), ", ")),
+		Consensus:      Copy(locale, keyAiBenchMethodConsensus),
+		Order:          Copy(locale, keyAiBenchMethodConsensusOrder),
+		NoAverage:      Copy(locale, keyAiBenchMethodNoAverage),
+		RawScores:      Copy(locale, keyAiBenchMethodRawScores),
+		Unranked:       Copy(locale, keyAiBenchMethodUnranked),
+		BenchmarkTiers: Copy(locale, keyAiBenchMethodBenchmarkTiers),
+		AnchorsIntro:   Copy(locale, keyAiBenchMethodBenchmarkAnchorsIntro),
+		Price:          Copy(locale, keyAiBenchMethodPrice),
+		CostPerTask:    Copy(locale, keyAiBenchMethodCostPerTask),
+		Caveat:         Copy(locale, keyAiBenchMethodCaveat),
+		Excluded:       Copy(locale, keyAiBenchMethodExcluded),
 	}
 	for _, spec := range dataset.Config.Specs {
 		names := make([]string, 0, len(spec.OperatorOrder))
@@ -140,9 +140,9 @@ func buildMethodology(dataset *benchmark.Dataset, locale string) MethodologyView
 		}
 		view.Benchmarks = append(view.Benchmarks, MethodBenchmark{
 			Name:        spec.Name,
-			Line:        Copy(locale, "aiBenchMethodVersion", "version", spec.Version),
+			Line:        Copy(locale, keyAiBenchMethodVersion, "version", spec.Version),
 			Description: Copy(locale, methodDescriptionKeys[spec.ID]),
-			OrderIntro:  Copy(locale, "aiBenchMethodSourceOrderIntro"),
+			OrderIntro:  Copy(locale, keyAiBenchMethodSourceOrderIntro),
 			OrderNames:  joinArrow(names),
 		})
 	}
@@ -188,20 +188,20 @@ func joinArrow(names []string) string {
 // buildSources lists the benchmark operators and price pages with their checked dates.
 func buildSources(dataset *benchmark.Dataset, locale string) SourcesView {
 	view := SourcesView{
-		Heading:           Copy(locale, "aiBenchSourcesHeading"),
-		BenchmarksHeading: Copy(locale, "aiBenchSourcesBenchmarks"),
-		PricesHeading:     Copy(locale, "aiBenchSourcesPrices"),
-		Citation:          Copy(locale, "aiBenchSourcesCitation"),
+		Heading:           Copy(locale, keyAiBenchSourcesHeading),
+		BenchmarksHeading: Copy(locale, keyAiBenchSourcesBenchmarks),
+		PricesHeading:     Copy(locale, keyAiBenchSourcesPrices),
+		Citation:          Copy(locale, keyAiBenchSourcesCitation),
 	}
 	for _, operator := range dataset.Operators {
 		link := SourceLink{
 			Name:    operator.Name,
 			URL:     operator.URL,
-			Checked: Copy(locale, "aiBenchSourcesChecked", "date", FormatDate(operator.CheckedOn, locale)),
-			Cited:   Copy(locale, "aiBenchSourcesCitedAs"),
+			Checked: Copy(locale, keyAiBenchSourcesChecked, "date", FormatDate(operator.CheckedOn, locale)),
+			Cited:   Copy(locale, keyAiBenchSourcesCitedAs),
 		}
 		if operator.SourceUpdated != "" {
-			link.Updated = Copy(locale, "aiBenchSourcesUpdated", "date", FormatDate(operator.SourceUpdated, locale))
+			link.Updated = Copy(locale, keyAiBenchSourcesUpdated, "date", FormatDate(operator.SourceUpdated, locale))
 		}
 		view.Operators = append(view.Operators, link)
 	}
@@ -209,7 +209,7 @@ func buildSources(dataset *benchmark.Dataset, locale string) SourcesView {
 		view.Prices = append(view.Prices, SourceLink{
 			Name:    price.Name,
 			URL:     price.URL,
-			Checked: Copy(locale, "aiBenchSourcesChecked", "date", FormatDate(price.CheckedOn, locale)),
+			Checked: Copy(locale, keyAiBenchSourcesChecked, "date", FormatDate(price.CheckedOn, locale)),
 		})
 	}
 	return view

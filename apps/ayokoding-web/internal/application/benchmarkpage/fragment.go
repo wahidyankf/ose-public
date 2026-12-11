@@ -159,28 +159,28 @@ type FinderView struct {
 
 // tierKeys maps each rated tier to its label and use copy keys.
 var tierKeys = map[string][2]string{
-	"ultra":     {"aiBenchTierUltra", "aiBenchTierUltraUse"},
-	"planning":  {"aiBenchTierPlanning", "aiBenchTierPlanningUse"},
-	"execution": {"aiBenchTierExecution", "aiBenchTierExecutionUse"},
-	"fast":      {"aiBenchTierFast", "aiBenchTierFastUse"},
+	benchmark.TierUltra:     {keyAiBenchTierUltra, keyAiBenchTierUltraUse},
+	benchmark.TierPlanning:  {keyAiBenchTierPlanning, keyAiBenchTierPlanningUse},
+	benchmark.TierExecution: {keyAiBenchTierExecution, keyAiBenchTierExecutionUse},
+	benchmark.TierFast:      {keyAiBenchTierFast, keyAiBenchTierFastUse},
 }
 
 // ratedTiers is the tier-map order, highest first.
-var ratedTiers = []string{"ultra", "planning", "execution", "fast"}
+var ratedTiers = []string{benchmark.TierUltra, benchmark.TierPlanning, benchmark.TierExecution, benchmark.TierFast}
 
 // samePriceBand is the band around a price ratio of 1 that reads as about the same price.
 const samePriceBand = 0.05
 
 // tierLabel is the copy label of a tier, including the insufficient bucket.
 func tierLabel(locale, tier string) string {
-	if tier == "unranked" {
-		return Copy(locale, "aiBenchTierUnranked")
+	if tier == benchmark.TierUnranked {
+		return Copy(locale, keyAiBenchTierUnranked)
 	}
-	if tier == "insufficient" {
-		return Copy(locale, "aiBenchTierInsufficient")
+	if tier == benchmark.TierInsufficient {
+		return Copy(locale, keyAiBenchTierInsufficient)
 	}
-	if tier == "no-consensus" {
-		return Copy(locale, "aiBenchTierNoConsensus")
+	if tier == benchmark.TierNoConsensus {
+		return Copy(locale, keyAiBenchTierNoConsensus)
 	}
 	return Copy(locale, tierKeys[tier][0])
 }
@@ -216,7 +216,7 @@ func BuildFragment(dataset *benchmark.Dataset, state benchmark.UrlState, locale 
 	}
 	fragment.Count = len(fragment.Rows)
 	fragment.Empty = len(fragment.Rows) == 0
-	fragment.ResultCount = Copy(locale, "aiBenchFilterResultCount", "count", strconv.Itoa(fragment.Count), "total", strconv.Itoa(len(dataset.Models)))
+	fragment.ResultCount = Copy(locale, keyAiBenchFilterResultCount, "count", strconv.Itoa(fragment.Count), "total", strconv.Itoa(len(dataset.Models)))
 	for _, spec := range dataset.Config.Specs {
 		fragment.SpecHeads = append(fragment.SpecHeads, spec.Name+" "+spec.Version)
 	}
@@ -226,14 +226,14 @@ func BuildFragment(dataset *benchmark.Dataset, state benchmark.UrlState, locale 
 	if state.Benchmark != "" {
 		return scoreBasisSections(dataset, shown, state, locale, fragment)
 	}
-	fragment.TierHeading = Copy(locale, "aiBenchTierMapHeading")
+	fragment.TierHeading = Copy(locale, keyAiBenchTierMapHeading)
 	fragment.Tiers = buildTierSections(dataset, groups, state, locale)
-	fragment.NoConsensus = buildDisclosure(dataset, groups["no-consensus"], locale,
-		Copy(locale, "aiBenchNoConsensusHeading", "count", strconv.Itoa(len(groups["no-consensus"]))),
-		Copy(locale, "aiBenchNoConsensusIntro"))
-	fragment.Insufficient = buildDisclosure(dataset, groups["insufficient"], locale,
-		Copy(locale, "aiBenchInsufficientHeading", "count", strconv.Itoa(len(groups["insufficient"]))),
-		Copy(locale, "aiBenchInsufficientIntro", "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)))
+	fragment.NoConsensus = buildDisclosure(dataset, groups[benchmark.TierNoConsensus], locale,
+		Copy(locale, keyAiBenchNoConsensusHeading, "count", strconv.Itoa(len(groups[benchmark.TierNoConsensus]))),
+		Copy(locale, keyAiBenchNoConsensusIntro))
+	fragment.Insufficient = buildDisclosure(dataset, groups[benchmark.TierInsufficient], locale,
+		Copy(locale, keyAiBenchInsufficientHeading, "count", strconv.Itoa(len(groups[benchmark.TierInsufficient]))),
+		Copy(locale, keyAiBenchInsufficientIntro, "min", strconv.Itoa(dataset.Config.MinScoredBenchmarks)))
 	fragment.Table = buildTable(dataset, groups, locale)
 	fragment.Finder = buildFinder(dataset, state, locale)
 	return fragment
@@ -262,14 +262,14 @@ func buildTierSections(dataset *benchmark.Dataset, groups benchmark.TierGroups, 
 			Tier:  tier,
 			Label: label,
 			Use:   Copy(locale, tierKeys[tier][1]),
-			Rule:  Copy(locale, "aiBenchTierConsensusRule", "tier", label),
+			Rule:  Copy(locale, keyAiBenchTierConsensusRule, "tier", label),
 		}
 		for _, scored := range groups[tier] {
 			section.Rows = append(section.Rows, TierRow{
 				ID:        scored.Model.ID,
 				Name:      scored.Model.Name,
 				Vendor:    scored.Model.Vendor,
-				Limited:   scored.Model.Access == "limited",
+				Limited:   scored.Model.Access == benchmark.AccessLimited,
 				BarWidth:  barWidth(scored.Agreeing, len(dataset.Config.Specs)),
 				ScoreText: consensusCountText(scored, locale),
 				PriceText: priceText(&scored.Model, locale),
@@ -291,10 +291,10 @@ func barWidth(agreeing, total int) string {
 // consensusCountText is a model's consensus count in text, "N of M benchmarks",
 // or the unrated placeholder for a model with no consensus tier.
 func consensusCountText(scored benchmark.ScoredModel, locale string) string {
-	if scored.Tier == "insufficient" || scored.Tier == "no-consensus" {
+	if scored.Tier == benchmark.TierInsufficient || scored.Tier == benchmark.TierNoConsensus {
 		return NoRating
 	}
-	return Copy(locale, "aiBenchTierConsensusCount",
+	return Copy(locale, keyAiBenchTierConsensusCount,
 		"agreeing", strconv.Itoa(scored.Agreeing), "considered", strconv.Itoa(scored.Considered))
 }
 
@@ -308,7 +308,7 @@ func buildDisclosure(dataset *benchmark.Dataset, models []benchmark.ScoredModel,
 			ID:      scored.Model.ID,
 			Name:    scored.Model.Name,
 			Vendor:  scored.Model.Vendor,
-			Limited: scored.Model.Access == "limited",
+			Limited: scored.Model.Access == benchmark.AccessLimited,
 			Scores:  scoreSummary(dataset, &scored.Model, locale),
 		})
 	}
@@ -327,7 +327,7 @@ func scoreSummary(dataset *benchmark.Dataset, model *benchmark.Model, locale str
 			" ("+dataset.OperatorShortName(figure.Operator)+")")
 	}
 	if len(parts) == 0 {
-		return Copy(locale, "aiBenchInsufficientNone")
+		return Copy(locale, keyAiBenchInsufficientNone)
 	}
 	return strings.Join(parts, " · ")
 }
@@ -350,7 +350,7 @@ func modelRow(dataset *benchmark.Dataset, model *benchmark.Model, tier, locale s
 		ID:        model.ID,
 		Name:      model.Name,
 		Vendor:    model.Vendor,
-		Limited:   model.Access == "limited",
+		Limited:   model.Access == benchmark.AccessLimited,
 		TierLabel: tierLabel(locale, tier),
 		Tier:      tier,
 		Harnesses: harnessNames(dataset, model),
@@ -384,7 +384,7 @@ func scoreCell(dataset *benchmark.Dataset, model *benchmark.Model, spec benchmar
 	return ScoreCell{
 		Text:      FormatPercent(figure.Value, locale),
 		Href:      figure.Source,
-		Label:     Copy(locale, "aiBenchScoreRunBy", "operator", dataset.OperatorName(figure.Operator), "config", figure.Config),
+		Label:     Copy(locale, keyAiBenchScoreRunBy, "operator", dataset.OperatorName(figure.Operator), "config", figure.Config),
 		Operator:  dataset.OperatorShortName(figure.Operator),
 		Benchmark: spec.ID,
 	}
@@ -424,9 +424,9 @@ func listedRate(price *benchmark.ApiPrice, locale string) string {
 	}
 	switch price.ListedBy {
 	case "opencode":
-		return Copy(locale, "aiBenchOpencodeRate")
+		return Copy(locale, keyAiBenchOpencodeRate)
 	case "commandcode":
-		return Copy(locale, "aiBenchCommandCodeRate")
+		return Copy(locale, keyAiBenchCommandCodeRate)
 	}
 	return ""
 }
@@ -447,8 +447,8 @@ func buildFinder(dataset *benchmark.Dataset, state benchmark.UrlState, locale st
 		harness = dataset.Config.DefaultSubstituteHarness
 	}
 	view := FinderView{
-		Heading: Copy(locale, "aiBenchFinderHeading", "harness", dataset.HarnessLabel(harness)),
-		Intro:   Copy(locale, "aiBenchFinderIntro", "harness", dataset.HarnessLabel(harness)),
+		Heading: Copy(locale, keyAiBenchFinderHeading, "harness", dataset.HarnessLabel(harness)),
+		Intro:   Copy(locale, keyAiBenchFinderIntro, "harness", dataset.HarnessLabel(harness)),
 	}
 	target := findModel(dataset, state.Sub)
 	if target == nil {
@@ -459,12 +459,12 @@ func buildFinder(dataset *benchmark.Dataset, state benchmark.UrlState, locale st
 	view.TargetText = targetSentence(dataset, target, locale)
 	switch result.Kind {
 	case benchmark.SubstituteMatches:
-		view.ListText = Copy(locale, "aiBenchFinderMatches", "harness", dataset.HarnessLabel(harness))
+		view.ListText = Copy(locale, keyAiBenchFinderMatches, "harness", dataset.HarnessLabel(harness))
 	case benchmark.SubstituteNearest:
-		view.ListText = Copy(locale, "aiBenchFinderNearest", "harness", dataset.HarnessLabel(harness),
+		view.ListText = Copy(locale, keyAiBenchFinderNearest, "harness", dataset.HarnessLabel(harness),
 			"tier", tierLabel(locale, dataset.ConsensusOf(target).Tier))
 	case benchmark.SubstituteInsufficient:
-		view.TargetText = Copy(locale, "aiBenchFinderInsufficient", "model", target.Name)
+		view.TargetText = Copy(locale, keyAiBenchFinderInsufficient, "model", target.Name)
 		return view
 	}
 	anyCheaper := false
@@ -483,7 +483,7 @@ func buildFinder(dataset *benchmark.Dataset, state benchmark.UrlState, locale st
 		})
 	}
 	if len(result.Models) > 0 && !anyCheaper && target.Price != nil {
-		view.NoneCheaper = Copy(locale, "aiBenchFinderNoneCheaper", "model", target.Name)
+		view.NoneCheaper = Copy(locale, keyAiBenchFinderNoneCheaper, "model", target.Name)
 	}
 	return view
 }
@@ -510,10 +510,10 @@ func targetSentence(dataset *benchmark.Dataset, target *benchmark.Model, locale 
 	considered := strconv.Itoa(consensus.Considered)
 	blended, ok := benchmark.BlendedPrice(target.Price, dataset.Config.BlendInputShare, dataset.Config.BlendOutputShare)
 	if !ok {
-		return Copy(locale, "aiBenchFinderTargetNoPrice", "model", target.Name, "tier", tier,
+		return Copy(locale, keyAiBenchFinderTargetNoPrice, "model", target.Name, "tier", tier,
 			"agreeing", count, "considered", considered)
 	}
-	return Copy(locale, "aiBenchFinderTarget", "model", target.Name, "tier", tier,
+	return Copy(locale, keyAiBenchFinderTarget, "model", target.Name, "tier", tier,
 		"agreeing", count, "considered", considered, "price", FormatUSD(blended, locale))
 }
 
@@ -522,24 +522,24 @@ func targetSentence(dataset *benchmark.Dataset, target *benchmark.Model, locale 
 func priceCompare(dataset *benchmark.Dataset, candidate, target *benchmark.Model, locale string) (string, bool) {
 	ratio, ok := benchmark.PriceRatio(candidate, target, dataset.Config.BlendInputShare, dataset.Config.BlendOutputShare)
 	if !ok || ratio == 0 {
-		return Copy(locale, "aiBenchPriceUnknown"), false
+		return Copy(locale, keyAiBenchPriceUnknown), false
 	}
 	if ratio >= 1-samePriceBand && ratio <= 1+samePriceBand {
-		return Copy(locale, "aiBenchPriceSame"), false
+		return Copy(locale, keyAiBenchPriceSame), false
 	}
 	if ratio < 1 {
-		return Copy(locale, "aiBenchPriceCheaper", "ratio", FormatRatio(1/ratio, locale)), true
+		return Copy(locale, keyAiBenchPriceCheaper, "ratio", FormatRatio(1/ratio, locale)), true
 	}
-	return Copy(locale, "aiBenchPricePricier", "ratio", FormatRatio(ratio, locale)), false
+	return Copy(locale, keyAiBenchPricePricier, "ratio", FormatRatio(ratio, locale)), false
 }
 
 // priceText is "$in / $out per 1M tokens", with a listed-rate label, or the
 // no-price copy when the model has no API price.
 func priceText(model *benchmark.Model, locale string) string {
 	if model.Price == nil {
-		return Copy(locale, "aiBenchNoPrice")
+		return Copy(locale, keyAiBenchNoPrice)
 	}
-	text := Copy(locale, "aiBenchPriceInOut", "input", FormatUSD(model.Price.Input, locale),
+	text := Copy(locale, keyAiBenchPriceInOut, "input", FormatUSD(model.Price.Input, locale),
 		"output", FormatUSD(model.Price.Output, locale))
 	if rate := listedRate(model.Price, locale); rate != "" {
 		text += " (" + rate + ")"

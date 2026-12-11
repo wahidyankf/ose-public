@@ -20,7 +20,7 @@ func pageHref(state calculator.CalculatorState, locale string) string {
 // that country, as the old country select keeps it.
 func countryHref(state calculator.CalculatorState, countryID string, dataset calculator.Dataset, locale string) string {
 	next := calculator.ApplyCountryChange(state, countryID, dataset)
-	next.Tab = "cost"
+	next.Tab = calculator.TabCost
 	return pageHref(next, locale)
 }
 
@@ -28,7 +28,7 @@ func countryHref(state calculator.CalculatorState, countryID string, dataset cal
 // the old city select keeps it.
 func cityHref(state calculator.CalculatorState, cityID string, dataset calculator.Dataset, locale string) string {
 	next := calculator.ApplyCityChange(state, cityID, dataset)
-	next.Tab = "cost"
+	next.Tab = calculator.TabCost
 	return pageHref(next, locale)
 }
 

@@ -63,10 +63,10 @@ type OrderingViolation struct {
 // plan-07 ERP): the only manifests that may carry a restructure marker, each
 // with exactly its owning plan.
 var restructureAllowlist = map[string]string{
-	"skills/conventional-accounting": "plan-06",
-	"skills/sharia-accounting":       "plan-06",
-	"skills/conventional-erp":        "plan-07",
-	"skills/sharia-erp":              "plan-07",
+	"skills/conventional-accounting": pendingAccountingRestructure,
+	"skills/sharia-accounting":       pendingAccountingRestructure,
+	"skills/conventional-erp":        pendingERPRestructure,
+	"skills/sharia-erp":              pendingERPRestructure,
 }
 
 // isKebabSegment reports whether s is one lowercase alphanumeric segment
@@ -122,7 +122,7 @@ func ValidatePathID(id string) error {
 	if len(segments) < 2 {
 		return fmt.Errorf("path id %q must start with careers/ or skills/ and name a path", id)
 	}
-	if segments[0] != "careers" && segments[0] != "skills" {
+	if segments[0] != CategoryCareers && segments[0] != CategorySkills {
 		return fmt.Errorf("path id %q must start with careers/ or skills/", id)
 	}
 	for _, segment := range segments[1:] {
@@ -225,7 +225,7 @@ func ParseManifest(raw []byte) (Manifest, error) {
 	if file.Title == "" || file.Description == "" {
 		return Manifest{}, fmt.Errorf("path %q must declare a title and description", file.PathID)
 	}
-	if file.RestructurePendingIn != "" && file.RestructurePendingIn != "plan-06" && file.RestructurePendingIn != "plan-07" {
+	if file.RestructurePendingIn != "" && file.RestructurePendingIn != pendingAccountingRestructure && file.RestructurePendingIn != pendingERPRestructure {
 		return Manifest{}, fmt.Errorf("path %q carries an unknown restructure marker", file.PathID)
 	}
 	marked := file.RestructurePendingIn != ""
@@ -282,7 +282,7 @@ func parsePhase(pathID string, phase filePhase, marked bool) (ManifestPhase, err
 	if phase.Title == "" {
 		return ManifestPhase{}, fmt.Errorf("path %q has a phase without a title", pathID)
 	}
-	if phase.Kind != "core" && phase.Kind != "extension" {
+	if phase.Kind != PhaseKindCore && phase.Kind != PhaseKindExtension {
 		return ManifestPhase{}, fmt.Errorf("path %q has a phase with kind %q, want core or extension", pathID, phase.Kind)
 	}
 	parsed := ManifestPhase{ID: phase.ID, Title: phase.Title, Kind: phase.Kind}
@@ -293,7 +293,7 @@ func parsePhase(pathID string, phase filePhase, marked bool) (ManifestPhase, err
 		parsed.HasOutcome = true
 		parsed.OutcomeCan = phase.Outcome.Can
 		parsed.OutcomeCannotYet = phase.Outcome.CannotYet
-	} else if phase.Kind == "core" && !marked {
+	} else if phase.Kind == PhaseKindCore && !marked {
 		return ManifestPhase{}, fmt.Errorf("path %q has a core phase without an outcome", pathID)
 	}
 	if len(phase.Courses) == 0 {
@@ -317,7 +317,7 @@ func isMarkedShape(file fileManifest) bool {
 		return false
 	}
 	phase := file.Phases[0]
-	return phase.ID == "all-courses" && phase.Kind == "core" && phase.Outcome == nil
+	return phase.ID == "all-courses" && phase.Kind == PhaseKindCore && phase.Outcome == nil
 }
 
 // CheckPrerequisiteOrder reports the ordering-only violations in courseOrder:

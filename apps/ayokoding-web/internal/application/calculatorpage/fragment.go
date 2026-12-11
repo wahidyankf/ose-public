@@ -103,17 +103,17 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 		GrossValue:        calculator.GrossInputValue(state.Gross),
 		MyGrossValue:      calculator.GrossInputValue(state.MinRole.MyGrossMonthly),
 		NeedsCity:         strings.TrimSpace(state.CityID) == "",
-		UpdatedLabel:      calcCopy(locale, "dataLastUpdated"),
+		UpdatedLabel:      calcCopy(locale, keyDataLastUpdated),
 		UpdatedDate:       FormatSnapshot(dataset.SnapshotDate, locale),
-		UpdatedEstimates:  calcCopy(locale, "estimatesOnly"),
+		UpdatedEstimates:  calcCopy(locale, keyEstimatesOnly),
 		TabOptions:        tabOptions(),
 		RegionOptions:     localiseOptions(regionOptions(), locale),
 		CountryOptions:    dataset.CountryOptions(state.Region, locale),
 		CityOptions:       cityOptions(calculator.ScopedCities(dataset, state.Region, state.CountryID, state.CityID), locale),
 		AdultOptions:      countOptions(1, 2),
 		KidOptions:        countOptions(0, 3),
-		SchoolTypeOptions: localiseOptions(calculator.ValueOptions([]string{"public", "private"}), locale),
-		AreaOptions:       localiseOptions(calculator.ValueOptions([]string{"center", "rural"}), locale),
+		SchoolTypeOptions: localiseOptions(calculator.ValueOptions([]string{calculator.SchoolTypePublic, calculator.SchoolTypePrivate}), locale),
+		AreaOptions:       localiseOptions(calculator.ValueOptions([]string{calculator.AreaCenter, calculator.AreaRural}), locale),
 		BaselineOptions:   localiseBaselineOptions(locale),
 		RoleOptions:       matrix.RoleOptions(locale),
 		CurrencyOptions:   dataset.CurrencyOptions(),
@@ -122,11 +122,11 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 	fragment.MinRoleCityOptions = cityOptions(dataset.Cities, locale)
 	fragment.RefCityValue = calculator.EffectiveMinRoleCity(state.MinRole.RefCityID, dataset)
 	fragment.SalaryCityValue = calculator.EffectiveMinRoleCity(state.MinRole.MySalaryCityID, dataset)
-	if salaryCity, ok := dataset.CityByID(fragment.SalaryCityValue); ok && salaryCity.Currency != "USD" {
+	if salaryCity, ok := dataset.CityByID(fragment.SalaryCityValue); ok && salaryCity.Currency != calculator.CurrencyUSD {
 		fragment.ShowSalaryCurrency = true
-		fragment.SalaryCurrencyOptions = []calculator.Option{{Value: "local", Label: salaryCity.Currency}, {Value: "usd", Label: "USD"}}
+		fragment.SalaryCurrencyOptions = []calculator.Option{{Value: "local", Label: salaryCity.Currency}, {Value: "usd", Label: calculator.CurrencyUSD}}
 	}
-	fragment.ShowForeignerNote = state.Household.SchoolKids > 0 && state.SchoolType == "public"
+	fragment.ShowForeignerNote = state.Household.SchoolKids > 0 && state.SchoolType == calculator.SchoolTypePublic
 	if city, ok := dataset.CityByID(state.CityID); ok {
 		// The country's lookup succeeds here by construction: the loader
 		// rejects any city with an unknown country. The explicit scan
@@ -155,7 +155,7 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 	cleared.Region, cleared.CountryID, cleared.CityID = "", "", ""
 	fragment.ClearRegionQuery = calculator.EncodeState(cleared)
 	scope := calculator.ScopedCities(dataset, state.Region, state.CountryID, state.CityID)
-	fragment.ShowCost = state.Tab == "cost"
+	fragment.ShowCost = state.Tab == calculator.TabCost
 	if fragment.ShowCost {
 		if city, ok := dataset.CityByID(state.CityID); ok {
 			fragment.ShowCityDetail = true
@@ -165,11 +165,11 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 			linkCostRows(&fragment.CostTable, state, dataset, locale)
 		}
 	}
-	fragment.ShowSavings = state.Tab == "savings"
+	fragment.ShowSavings = state.Tab == calculator.TabSavings
 	if fragment.ShowSavings {
 		fragment.SavingsTable = BuildSavingsTable(dataset, scope, matrix, state.Gross, state.Household, state.SchoolType, state.Area, locale)
 		linkSavingsRows(&fragment.SavingsTable, state, dataset, locale)
-		ApplySavingsSort(&fragment.SavingsTable, state.Sort == "asc")
+		ApplySavingsSort(&fragment.SavingsTable, state.Sort == calculator.SortAscending)
 		fragment.SavingsTable.ToggleQuery = calculator.EncodeState(sortToggled(state))
 	}
 	baseline, ready := calculator.ResolveFragmentBaseline(state, dataset, matrix)
@@ -186,7 +186,7 @@ func BuildFragment(dataset calculator.Dataset, matrix calculator.RoleMatrix, sta
 			fragment.Hidden++
 		}
 	}
-	fragment.ShowMinRole = state.Tab == "min-role"
+	fragment.ShowMinRole = state.Tab == calculator.TabMinRole
 	if fragment.ShowMinRole {
 		fragment.MinRoleTable = BuildMinRoleTable(state, matrix, dataset.Fx, entries, ready, baseline, locale)
 	}
@@ -230,9 +230,9 @@ func DecodeFragmentFor(query url.Values, dataset calculator.Dataset, matrix calc
 			State:            state,
 			Invalid:          true,
 			Copy:             formCopy(locale),
-			UpdatedLabel:     calcCopy(locale, "dataLastUpdated"),
+			UpdatedLabel:     calcCopy(locale, keyDataLastUpdated),
 			UpdatedDate:      FormatSnapshot(dataset.SnapshotDate, locale),
-			UpdatedEstimates: calcCopy(locale, "estimatesOnly"),
+			UpdatedEstimates: calcCopy(locale, keyEstimatesOnly),
 		}
 	}
 	rawRegion := validRegionOrEmpty(calculator.TrimParam(firstParamValue(query, calculator.ParamRegion)))
@@ -278,10 +278,10 @@ func validRegionOrEmpty(region string) string {
 
 // sortToggled returns the state with the savings sort direction flipped.
 func sortToggled(state calculator.CalculatorState) calculator.CalculatorState {
-	if state.Sort == "asc" {
-		state.Sort = "desc"
+	if state.Sort == calculator.SortAscending {
+		state.Sort = calculator.SortDescending
 	} else {
-		state.Sort = "asc"
+		state.Sort = calculator.SortAscending
 	}
 	return state
 }
@@ -290,9 +290,9 @@ func sortToggled(state calculator.CalculatorState) calculator.CalculatorState {
 // copy.
 func localiseBaselineOptions(locale string) []calculator.Option {
 	keys := map[string]string{
-		calculator.BaselineSavingsTarget: "optSavingsTarget",
-		calculator.BaselineReferenceRole: "optReferenceRole",
-		calculator.BaselineMySalary:      "optMySalary",
+		calculator.BaselineSavingsTarget: keyOptSavingsTarget,
+		calculator.BaselineReferenceRole: keyOptReferenceRole,
+		calculator.BaselineMySalary:      keyOptMySalary,
 	}
 	options := calculator.ValueOptions([]string{calculator.BaselineSavingsTarget, calculator.BaselineReferenceRole, calculator.BaselineMySalary})
 	for index := range options {
@@ -303,7 +303,7 @@ func localiseBaselineOptions(locale string) []calculator.Option {
 
 // tabOptions lists the calculator tabs in stable order.
 func tabOptions() []calculator.Option {
-	return calculator.ValueOptions([]string{"cost", "savings", "min-role"})
+	return calculator.ValueOptions([]string{calculator.TabCost, calculator.TabSavings, calculator.TabMinRole})
 }
 
 // regionOptions lists known regions in stable order.

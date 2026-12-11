@@ -63,11 +63,11 @@ type MinRoleTable struct {
 
 // minRoleCopyKeys are the min-role results' copy keys, copied into the view for the template.
 var minRoleCopyKeys = []string{
-	"rankBasisNote", "nonSalaryRankNote", "noQualifierMessage", "minRoleEmptyStateMessage",
-	"seRolesCaption", "colRole", "colTrack", "colCity", "colP25", "colMedian", "colP75",
-	"colEssentialSavings", "colNonSalaryCompInfo", "colTotalComp", "tooltipP25", "tooltipMedian",
-	"tooltipP75", "tooltipNonSalaryComp", "qualifyingDivider", "moreBelowBar", "minimumMarker",
-	"trackIc", "trackMgmt", "minRoleTableLabel",
+	keyRankBasisNote, keyNonSalaryRankNote, keyNoQualifierMessage, keyMinRoleEmptyStateMessage,
+	keySeRolesCaption, keyColRole, keyColTrack, keyColCity, keyColP25, keyColMedian, keyColP75,
+	keyColEssentialSavings, keyColNonSalaryCompInfo, keyColTotalComp, keyTooltipP25, keyTooltipMedian,
+	keyTooltipP75, keyTooltipNonSalaryComp, keyQualifyingDivider, keyMoreBelowBar, keyMinimumMarker,
+	keyTrackIc, keyTrackMgmt, keyMinRoleTableLabel,
 }
 
 // BuildMinRoleTable turns the enumerated role entries into the tab's view. Entries are only
@@ -76,7 +76,7 @@ func BuildMinRoleTable(state calculator.CalculatorState, matrix calculator.RoleM
 	table := MinRoleTable{
 		Ready:           ready,
 		DisplayCurrency: state.MinRole.DisplayCurrency,
-		SavingsDisplay:  state.MinRole.DisplayCurrency != "USD",
+		SavingsDisplay:  state.MinRole.DisplayCurrency != calculator.CurrencyUSD,
 		BaselineRaw:     formatRaw(baselineUSD),
 		T:               minRoleCopy(locale),
 	}
@@ -152,7 +152,7 @@ func roleRowView(entry calculator.CityRoleEntry, matrix calculator.RoleMatrix, f
 // moneyCell converts a USD amount into the display and city currencies. A currency without a
 // rate shows no figure, so a missing rate never reads as a real amount.
 func moneyCell(usd float64, cityCurrency, displayCurrency string, fx calculator.FxTable) MoneyCell {
-	cell := MoneyCell{USDText: calculator.FmtCurrencyTrailing(usd, "USD"), Raw: formatRaw(usd)}
+	cell := MoneyCell{USDText: calculator.FmtCurrencyTrailing(usd, calculator.CurrencyUSD), Raw: formatRaw(usd)}
 	_, local, display, err := calculator.ToDisplayCurrencies(fx, usd, cityCurrency, displayCurrency)
 	if err != nil {
 		cell.Missing = true
@@ -177,9 +177,9 @@ func roleLabel(matrix calculator.RoleMatrix, role string) string {
 func trackLabel(track string, labels map[string]string) string {
 	switch track {
 	case "ic":
-		return labels["trackIc"]
+		return labels[keyTrackIc]
 	case "mgmt":
-		return labels["trackMgmt"]
+		return labels[keyTrackMgmt]
 	}
 	return track
 }

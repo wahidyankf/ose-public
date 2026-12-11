@@ -35,10 +35,10 @@ type CityDetailView struct {
 
 // detailCopyKeys are the detail view's copy keys, copied into the view for the template.
 var detailCopyKeys = []string{
-	"backToAllCities", "sectionMonthlyExpenses", "labelHousing", "labelFood", "labelTransport",
-	"labelUtilities", "labelHealthcareOOP", "labelChildcare", "labelSchool", "labelEssentialsSubtotal",
-	"labelMonthlyTotal", "sectionRelocationCosts", "labelRelocationSunkCost", "labelLiquidityReserve",
-	"publicSchoolForeignerFlagBadge", "healthcareOutOfPocket", "healthcareTaxFunded", "healthcareMandatoryPayroll",
+	keyBackToAllCities, keySectionMonthlyExpenses, keyLabelHousing, keyLabelFood, keyLabelTransport,
+	keyLabelUtilities, keyLabelHealthcareOOP, keyLabelChildcare, keyLabelSchool, keyLabelEssentialsSubtotal,
+	keyLabelMonthlyTotal, keySectionRelocationCosts, keyLabelRelocationSunkCost, keyLabelLiquidityReserve,
+	keyPublicSchoolForeignerFlagBadge, keyHealthcareOutOfPocket, keyHealthcareTaxFunded, keyHealthcareMandatoryPayroll,
 }
 
 // BuildCityDetail computes the detail view for one city, with the parent-scope back link.
@@ -64,20 +64,20 @@ func BuildCityDetail(dataset calculator.Dataset, city *calculator.City, state ca
 		view.CountryName = calculator.LocalizedName(country.Name, locale)
 		view.HealthcareHue = healthcareHue(country.HealthcareModelType)
 		view.HealthcareText = healthcareLabel(country.HealthcareModelType, locale)
-		view.SchoolFlag = schoolType == "public" && household.SchoolKids > 0 && country.ForeignerPublicSchool.Access != "open"
+		view.SchoolFlag = schoolType == calculator.SchoolTypePublic && household.SchoolKids > 0 && country.ForeignerPublicSchool.Access != "open"
 	}
 	expenses := city.Expenses
 	amounts := []struct {
 		key, copyKey string
 		value        float64
 	}{
-		{"housing", "labelHousing", calculator.ScaleAmount(expenses.Housing.Amount, "housing", household, area)},
-		{"food", "labelFood", calculator.ScaleAmount(expenses.Food.Amount, "food", household, area)},
-		{"transport", "labelTransport", calculator.ScaleAmount(expenses.Transport.Amount, "transport", household, area)},
-		{"utilities", "labelUtilities", calculator.ScaleAmount(expenses.Utilities.Amount, "utilities", household, area)},
-		{"healthcare", "labelHealthcareOOP", calculator.ScaleAmount(expenses.Healthcare.Amount, calculator.CategoryHealthcare, household, area)},
-		{"childcare", "labelChildcare", calculator.ChildcareLocal(city, household)},
-		{"school", "labelSchool", calculator.SchoolLocal(city, &country, household, schoolType)},
+		{"housing", keyLabelHousing, calculator.ScaleAmount(expenses.Housing.Amount, "housing", household, area)},
+		{"food", keyLabelFood, calculator.ScaleAmount(expenses.Food.Amount, "food", household, area)},
+		{"transport", keyLabelTransport, calculator.ScaleAmount(expenses.Transport.Amount, "transport", household, area)},
+		{"utilities", keyLabelUtilities, calculator.ScaleAmount(expenses.Utilities.Amount, "utilities", household, area)},
+		{"healthcare", keyLabelHealthcareOOP, calculator.ScaleAmount(expenses.Healthcare.Amount, calculator.CategoryHealthcare, household, area)},
+		{"childcare", keyLabelChildcare, calculator.ChildcareLocal(city, household)},
+		{"school", keyLabelSchool, calculator.SchoolLocal(city, &country, household, schoolType)},
 	}
 	for _, amount := range amounts {
 		view.Lines = append(view.Lines, DetailLine{
@@ -110,7 +110,7 @@ func dualOrLocal(local float64, currency string, usd func() (float64, error)) st
 // and the household, school type, and area the reader chose all stay (P8T-24).
 func backHref(state calculator.CalculatorState, scope calculator.NamedScope, locale string) string {
 	state.CityID = ""
-	state.Tab = "cost"
+	state.Tab = calculator.TabCost
 	// The city implies its country and region. Only a scope the query named stays on the link.
 	if !scope.Country {
 		state.CountryID = ""

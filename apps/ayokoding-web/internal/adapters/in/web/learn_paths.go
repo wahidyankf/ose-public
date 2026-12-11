@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/content"
+	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/domain/coursepaths"
 )
 
 // pathSection is one category section of the paths hub or of a category page. Careers lists its arcs, each a group of
@@ -26,7 +27,7 @@ type pathSection struct {
 // careersSection is the careers category as the hub and the careers category page show it.
 func (s *Server) careersSection(locale string, linkArcs bool) pathSection {
 	return pathSection{
-		ID:        "careers",
+		ID:        coursepaths.CategoryCareers,
 		Locale:    locale,
 		Heading:   "Careers",
 		Strapline: "A focused core for your goal, then optional depth",
@@ -39,7 +40,7 @@ func (s *Server) careersSection(locale string, linkArcs bool) pathSection {
 // skillsSection is the skills category as the hub and the skills category page show it.
 func (s *Server) skillsSection(locale string) pathSection {
 	return pathSection{
-		ID:        "skills",
+		ID:        coursepaths.CategorySkills,
 		Locale:    locale,
 		Heading:   "Skills",
 		Strapline: "Up and running fast, then deeper and deeper",
@@ -51,7 +52,7 @@ func (s *Server) skillsSection(locale string) pathSection {
 // renderPathCategory serves one category page: its heading, and its one section.
 func (s *Server) renderPathCategory(writer http.ResponseWriter, request *http.Request, locale, category string) {
 	section := s.skillsSection(locale)
-	if category == "careers" {
+	if category == coursepaths.CategoryCareers {
 		section = s.careersSection(locale, true)
 	}
 	// The category page shows the category's own content description under its heading, as the old page does; the

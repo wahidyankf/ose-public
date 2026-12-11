@@ -61,18 +61,18 @@ type CostTable struct {
 
 // costCopyKeys are the table's copy keys, copied into the view for the template.
 var costCopyKeys = []string{
-	"colCountry", "colCity", "colHealthcareScheme", "tooltipHealthcareScheme", "colHousing", "colFood",
-	"colTransport", "colUtilities", "colHealthcareOOPPrefix", "colChildcare", "colSchool", "colLifestyle",
-	"colEssentials", "colTotal", "colRelocationSunk", "colLiquidityReserve", "tooltipRelocationSunk",
-	"tooltipLiquidityReserve", "oopLegend", "healthcareTaxFunded", "healthcareMandatoryPayroll",
-	"healthcareOutOfPocket", "optCenter", "optRural", "publicSchoolForeignerFlagBadge", "costTableLabel",
+	keyColCountry, keyColCity, keyColHealthcareScheme, keyTooltipHealthcareScheme, keyColHousing, keyColFood,
+	keyColTransport, keyColUtilities, keyColHealthcareOOPPrefix, keyColChildcare, keyColSchool, keyColLifestyle,
+	keyColEssentials, keyColTotal, keyColRelocationSunk, keyColLiquidityReserve, keyTooltipRelocationSunk,
+	keyTooltipLiquidityReserve, keyOopLegend, keyHealthcareTaxFunded, keyHealthcareMandatoryPayroll,
+	keyHealthcareOutOfPocket, keyOptCenter, keyOptRural, keyPublicSchoolForeignerFlagBadge, keyCostTableLabel,
 }
 
 // BuildCostTable computes every scoped city's figures for the household, school type, and area.
 func BuildCostTable(dataset calculator.Dataset, cities []calculator.City, household calculator.Household, schoolType, area, locale string) CostTable {
 	table := CostTable{
 		Caption:   calcCopy(locale, optionKey(area)),
-		OOPLegend: calcCopy(locale, "oopLegend"),
+		OOPLegend: calcCopy(locale, keyOopLegend),
 		T:         costCopy(locale),
 	}
 	for index := range cities {
@@ -83,10 +83,10 @@ func BuildCostTable(dataset calculator.Dataset, cities []calculator.City, househ
 
 // optionKey is the copy key of the area caption.
 func optionKey(area string) string {
-	if area == "rural" {
-		return "optRural"
+	if area == calculator.AreaRural {
+		return keyOptRural
 	}
-	return "optCenter"
+	return keyOptCenter
 }
 
 // costCopy copies the table's copy keys for the locale.
@@ -136,7 +136,7 @@ func costRow(dataset calculator.Dataset, city *calculator.City, household calcul
 		row.CountryName = calculator.LocalizedName(country.Name, locale)
 		row.HealthcareHue = healthcareHue(country.HealthcareModelType)
 		row.HealthcareText = healthcareLabel(country.HealthcareModelType, locale)
-		row.ForeignerFlag = schoolType == "public" && household.SchoolKids > 0 && country.ForeignerPublicSchool.Access != "open"
+		row.ForeignerFlag = schoolType == calculator.SchoolTypePublic && household.SchoolKids > 0 && country.ForeignerPublicSchool.Access != "open"
 	}
 	money := func(amount float64) string { return calculator.FmtDualCurrency(amount, city.Currency, amount*fxRate) }
 	row.Total = money(total)
@@ -177,9 +177,9 @@ func usdRate(fx calculator.FxTable, currency string) float64 {
 // mixed is honey, and everything else is terracotta, as the old table draws it.
 func healthcareHue(model string) string {
 	switch model {
-	case "tax-funded":
+	case calculator.HealthcareTaxFunded:
 		return "sage"
-	case "mixed":
+	case calculator.HealthcareMixed:
 		return "honey"
 	}
 	return "terracotta"
@@ -189,12 +189,12 @@ func healthcareHue(model string) string {
 // than out-of-pocket or tax-funded shows the mandatory-payroll label, as the old table does.
 func healthcareLabel(model, locale string) string {
 	switch model {
-	case "oop":
-		return calcCopy(locale, "healthcareOutOfPocket")
-	case "tax-funded":
-		return calcCopy(locale, "healthcareTaxFunded")
+	case calculator.HealthcareOutOfPocket:
+		return calcCopy(locale, keyHealthcareOutOfPocket)
+	case calculator.HealthcareTaxFunded:
+		return calcCopy(locale, keyHealthcareTaxFunded)
 	}
-	return calcCopy(locale, "healthcareMandatoryPayroll")
+	return calcCopy(locale, keyHealthcareMandatoryPayroll)
 }
 
 // formatRaw renders a figure as the old table's data-raw attribute: its shortest decimal form.

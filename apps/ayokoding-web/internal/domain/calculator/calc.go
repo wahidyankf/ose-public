@@ -55,8 +55,8 @@ const (
 
 // Area multipliers by area id.
 var areaMultipliers = map[string]float64{
-	"center": AreaCenterMultiplier,
-	"rural":  AreaRuralMultiplier,
+	AreaCenter: AreaCenterMultiplier,
+	AreaRural:  AreaRuralMultiplier,
 }
 
 // EquivalisedSize applies the OECD modified equivalence scale: the first
@@ -144,8 +144,8 @@ func ForeignerCanUsePublicSchool(country *Country) bool {
 // EffectiveSchoolType collapses public to private where public schooling is
 // not fully open to foreign residents.
 func EffectiveSchoolType(country *Country, schoolType string) string {
-	if schoolType == "public" && !ForeignerCanUsePublicSchool(country) {
-		return "private"
+	if schoolType == SchoolTypePublic && !ForeignerCanUsePublicSchool(country) {
+		return SchoolTypePrivate
 	}
 	return schoolType
 }
@@ -154,7 +154,7 @@ func EffectiveSchoolType(country *Country, schoolType string) string {
 // child at the effective school type.
 func SchoolLocal(city *City, country *Country, household Household, schoolType string) float64 {
 	effective := EffectiveSchoolType(country, schoolType)
-	if effective == "public" {
+	if effective == SchoolTypePublic {
 		return city.SchoolMedianLocal.Public.Amount * float64(household.SchoolKids)
 	}
 	return city.SchoolMedianLocal.Private.Amount * float64(household.SchoolKids)

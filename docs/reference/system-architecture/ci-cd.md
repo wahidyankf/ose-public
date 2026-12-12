@@ -185,9 +185,34 @@ when no product deployment workflow owns them.
 
 ### AyoKoding Web Release
 
-**Release**: this repository has no workflow that releases ayokoding-web. the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to a VM once it is enabled. There is no deploy branch, and Vercel does not build it. Until the pipeline is enabled, a merge to `main` is merged, not deployed.
+**Release**: this repository has no workflow that releases ayokoding-web. The independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to a VM once it is enabled, and this repository only asks for that release (see the next section). There is no deploy branch, and Vercel does not build it. Until the pipeline is enabled, a merge to `main` is merged, not deployed.
 
 **Purpose**: Serve ayokoding.com, a Go and htmx application, from a VM
+
+### VM-Served Site Test and Deploy-Request Workflows
+
+**Files**: `.github/workflows/ayokoding-web-test-deploy-prod.yml` and `.github/workflows/ose-web-test-deploy-prod.yml`
+
+**Trigger**: Scheduled (ayokoding-web at 04:00 and 16:00 WIB, ose-web at 05:00 and 17:00 WIB) or manual `workflow_dispatch`
+
+**Steps:**
+
+1. `guard` fails unless the run is on `main`.
+2. `quick`, then `integration`, then `e2e`: the full-quality test order for the site's app and its end-to-end homes.
+3. `deploy-request` runs only when all three passed. It sends the tested commit and run id to the matching deploy workflow of
+   `ose-private` (`workflow_dispatch` through the API) and records the HTTP status in the job summary.
+4. `ayokoding-web-test-deploy-prod` also runs `post-deploy-crawl`: the read-only crawler of `ayokoding-web-be-e2e`
+   against the public site. It runs beside the tests and never gates the request, because the private workflow
+   reads the finished run.
+
+**Trust boundary**: no deploy credential lives in this repository and no job has a `write` permission. `deploy-request`
+is the only job in the `ayokoding-prod-dispatch` environment (`main` only), and it alone reads that environment's secret, a
+token scoped to start workflows of the private repository. With the secret absent it ends successfully and sends nothing.
+The private workflow checks its own kill switch, the run and the job names (`quick`, `integration`, `e2e`), and that the
+commit is on `main`, before it touches a host. Both workflows share the one environment and token, so each site's own kill
+switch on the private side is the per-host gate.
+
+**Purpose**: Deploy a VM-served site only from a tested `main` commit, without holding the deploy credential here
 
 ### OSE Platform Web Test + Deploy Workflow
 

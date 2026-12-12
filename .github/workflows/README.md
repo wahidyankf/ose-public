@@ -17,6 +17,7 @@ development path.
 | Dependency audit             | Looks for dependency risk                                                                            | `dependency-vulnerability-audit.yml`                                                                                           |
 | Non-product full quality     | Runs complete library and executable-tool test layers twice daily or on demand                       | `non-product-full-quality.yml`                                                                                                 |
 | Website delivery             | Tests each public website before its managed delivery step                                           | `ose-www-test-local-deploy-prod.yml`, `organiclever-www-test-local-deploy-prod.yml`, and `_reusable-www-test-local-deploy.yml` |
+| VM-served site delivery      | Tests a site twice daily and, only when every test passes, asks the private repository to deploy it  | `ayokoding-web-test-deploy-prod.yml`, `ose-web-test-deploy-prod.yml`                                                           |
 | UI artifacts                 | Builds the web UI artifact when its inputs change                                                    | `web-ui-build-deploy-prod.yml`                                                                                                 |
 | Pinned local tools           | Proves the pinned HIPPO and RHINO consumer contracts on Linux and macOS before merge and twice daily | `hippo-consumer-smoke.yml`, `rhino-consumer-smoke.yml`                                                                         |
 
@@ -42,6 +43,11 @@ families rather than maintaining a fragile duplicate list.
   inputs.
 - Keep secrets in GitHub’s protected configuration. Never copy them into YAML,
   logs, issues, or documentation.
+- The VM-served site workflows hold no deploy credential and no `write` permission. Their last job,
+  `deploy-request`, runs in the `ayokoding-prod-dispatch` environment (`main` only) and sends the tested commit and
+  run id to the private repository, which decides whether to deploy. While that environment's secret is absent the job
+  sends nothing. Their jobs are their own, not a reusable workflow, and their `quick`, `integration` and `e2e` job
+  names are a contract with the private repository.
 - A workflow can run scheduled or managed delivery work; that does not make it
   the local onboarding route.
 - Follow the [CI conventions](../../repo-governance/development/infra/ci-conventions.md)

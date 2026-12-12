@@ -24,6 +24,13 @@ canonical set, organized by tier:
 | `ose-www-test-local-deploy-prod.yml`          | `ose-www`          | `prod-ose-www`          |
 | `organiclever-www-test-local-deploy-prod.yml` | `organiclever-www` | `prod-organiclever-www` |
 
+## VM-served site workflows — own jobs, deploy by dispatch
+
+| Filename                             | Domain          | Purpose                                                                                                 |
+| ------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------- |
+| `ayokoding-web-test-deploy-prod.yml` | `ayokoding-web` | Twice daily: test the Go site in order, then request its verified VM deploy from the private repository |
+| `ose-web-test-deploy-prod.yml`       | `ose-web`       | Twice daily, one hour later: the same order and request for the Phoenix site                            |
+
 ## Library deploy workflows
 
 | Filename                       | Domain   | Purpose                                                                                |

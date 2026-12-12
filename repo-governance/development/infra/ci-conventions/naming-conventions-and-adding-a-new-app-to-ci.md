@@ -21,6 +21,7 @@ grammar, allowed tokens, and the rule that the workflow `name:` field must mirro
 | Specs directory           | See [Specs Directory Structure](../../../conventions/structure/specs-directory-structure.md) | `specs/apps/ayokoding/web/behaviours/`        |
 | Reusable workflow         | `_reusable-{purpose}.yml`                                                                    | `_reusable-app-test-local-deploy-stag.yml`    |
 | www deploy workflow       | `{domain}-www-test-local-deploy-prod.yml`                                                    | `organiclever-www-test-local-deploy-prod.yml` |
+| VM-served site workflow   | `{domain}-test-deploy-prod.yml`                                                              | `ayokoding-web-test-deploy-prod.yml`          |
 | App staging workflow      | `{domain}-app-test-local-deploy-stag.yml`                                                    | `organiclever-app-test-local-deploy-stag.yml` |
 | App staging-gate workflow | `{domain}-app-test-stag.yml`                                                                 | `organiclever-app-test-stag.yml`              |
 | BE build+deploy workflow  | `{domain}-be-build-deploy-stag.yml`                                                          | `organiclever-be-build-deploy-stag.yml`       |

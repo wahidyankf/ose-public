@@ -12,6 +12,7 @@ when_to_use: Use when creating or locating a workflow file or action.
 | Composite action             | `.github/actions/{name}/action.yml`                         | `setup-dotnet`, `setup-node`, `setup-rust`                                                                                                        |
 | Reusable workflow            | `.github/workflows/_reusable-{purpose}.yml`                 | `_reusable-www-test-local-deploy.yml`, `_reusable-app-test-local-deploy-stag.yml`, `_reusable-app-test-stag.yml`, `_reusable-be-build-deploy.yml` |
 | www deploy workflow          | `.github/workflows/{domain}-www-test-local-deploy-prod.yml` | `ose-www-test-local-deploy-prod.yml`, `organiclever-www-test-local-deploy-prod.yml`                                                               |
+| VM-served site workflow      | `.github/workflows/{domain}-test-deploy-prod.yml`           | `ayokoding-web-test-deploy-prod.yml`, `ose-web-test-deploy-prod.yml`                                                                              |
 | Cross-cutting quality gate   | `.github/workflows/pr-quality-gate.yml`                     | `pr-quality-gate.yml` (replaces `pr-quality-gate.yml`)                                                                                            |
 | Cross-cutting env validation | `.github/workflows/validate-env.yml`                        | `validate-env.yml` (replaces `commons-env-validate.yml`)                                                                                          |
 

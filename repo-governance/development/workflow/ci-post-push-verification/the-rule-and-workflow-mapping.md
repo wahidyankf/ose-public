@@ -14,10 +14,14 @@ After pushing app or library code — to the PR branch under `*-to-pr` modes, or
 
 ## Workflow Mapping
 
-| App(s) Changed                                              | Workflow to Trigger                           |
-| ----------------------------------------------------------- | --------------------------------------------- |
-| `apps/ose-www/`                                             | `ose-www-test-local-deploy-prod.yml`          |
-| `apps/organiclever-www/`                                    | `organiclever-www-test-local-deploy-prod.yml` |
-| `libs/`, shared infrastructure, or cross-cutting governance | All workflows for apps in blast radius        |
+| App(s) Changed                                                | Workflow to Trigger                           |
+| ------------------------------------------------------------- | --------------------------------------------- |
+| `apps/ose-www/`                                               | `ose-www-test-local-deploy-prod.yml`          |
+| `apps/organiclever-www/`                                      | `organiclever-www-test-local-deploy-prod.yml` |
+| `apps/ayokoding-web/` and its two `ayokoding-web-*-e2e` homes | `ayokoding-web-test-deploy-prod.yml`          |
+| `apps/ose-web/` and its two `ose-web-*-e2e` homes             | `ose-web-test-deploy-prod.yml`                |
+| `libs/`, shared infrastructure, or cross-cutting governance   | All workflows for apps in blast radius        |
+
+The two VM-served site workflows run only on `main` (any other ref stops at its branch guard) and, when every test passes, ask the private repository to deploy the tested commit. Trigger them after the merge.
 
 When a change touches shared code (a lib, a shared type, a contract), trigger every workflow for every app that imports that code — not just the app most obviously related to the change.

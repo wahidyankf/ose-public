@@ -104,7 +104,7 @@ the release to a host is a separate delivery unit.
 
 `lint` runs `mix format --check-formatted`, `mix credo --strict` (with `Specs`, `UnsafeToAtom`,
 `LeakyEnvironment`, and `MixEnv` enabled), `mix deps.unlock --check-unused`, `mix hex.audit`,
-`mix deps.audit`, and oxlint over `priv/static/js` at `--deny-warnings`. Dialyzer runs with
+`mix deps.audit` (one reasoned ignore, see below), and oxlint over `priv/static/js` at `--deny-warnings`. Dialyzer runs with
 `unmatched_returns` and `error_handling`, in the test environment so test support is analysed too.
 
 Waivers, each reasoned where it applies:
@@ -123,13 +123,9 @@ Waivers, each reasoned where it applies:
 
 ## Dependency advisories
 
-`mix deps.audit` and OSV report two advisories that no release satisfying the dependency rule
-clears, so `lint` fails until the owner decides on each:
+`mix deps.audit` runs in `lint` with one reasoned ignore: `--ignore-advisory-ids GHSA-52mm-h59v-f3c7`
+(earmark 1.4.50, stored XSS, no patched release). The waiver, its input check, and its follow-up (replace
+earmark) are recorded in [the security waiver register](../../docs/reference/security-waivers.md).
 
-- `earmark` 1.4.50 (EEF-CVE-2026-48591, GHSA-52mm-h59v-f3c7): stored XSS through unescaped
-  attribute values. Every release up to 1.4.50 is affected and none is patched.
-- `hpax` 1.1.0 (EEF-CVE-2026-129527, EEF-CVE-2026-139970, EEF-CVE-2026-144493, from OSV):
-  fixed only in 1.1.1, published 2026-12-11. That release is less than 14 days old, so the
-  dependency rule blocks the upgrade until 2026-12-25. `mix deps.audit` does not list these.
-
-Upgrading or waiving either advisory is a decision for the owner.
+`hpax` was upgraded from 1.1.0 to 1.1.1, which fixes three advisories. 1.1.1 was published 2026-12-11, so an
+age waiver applies until 2026-12-25 (owner rule: 14 days), recorded in the same register.

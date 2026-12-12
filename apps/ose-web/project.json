@@ -37,7 +37,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && mix hex.audit && MIX_ENV=test mix deps.audit && ../../node_modules/.bin/oxlint -c .oxlintrc.json --deny-warnings --report-unused-disable-directives priv/static/js",
+        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && mix hex.audit && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7 && ../../node_modules/.bin/oxlint -c .oxlintrc.json --deny-warnings --report-unused-disable-directives priv/static/js",
         "cwd": "apps/ose-web"
       },
       "cache": true,

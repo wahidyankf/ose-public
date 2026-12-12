@@ -69,4 +69,13 @@ defmodule OseWeb.LandingPageTest do
   test "home notes pre-alpha development" do
     assert home_html() =~ "<p>Currently in pre-alpha development.</p>"
   end
+
+  # @scenario specs/apps/ose/web/behaviours/frontend/landing/landing-page.feature: The landing page offers GitHub and RSS feed icon links with accessible names
+  test "the GitHub and RSS icon links are labelled and carry an inline icon" do
+    html = home_html()
+
+    assert html =~ ~s(<a href="https://github.com/wahidyankf/ose-public" aria-label="GitHub")
+    assert html =~ ~s(<a href="/feed.xml" aria-label="RSS feed")
+    assert html =~ "<svg"
+  end
 end

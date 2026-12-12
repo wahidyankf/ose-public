@@ -89,4 +89,21 @@ defmodule OseWeb.SearchIntegrationTest do
 
     assert html =~ "No results found."
   end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: The search endpoint returns a title, slug, excerpt, and href for each match
+  test "the search endpoint answers JSON matches with an href for each" do
+    conn = get(build_conn(), "/api/search?q=enterprise")
+
+    assert [_ | _] = results = json_response(conn, 200)
+
+    for result <- results do
+      assert Map.keys(result) |> Enum.sort() == ["excerpt", "href", "slug", "title"]
+      assert String.starts_with?(result["href"], "/")
+    end
+  end
+
+  # @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: The search endpoint answers an empty list for a blank query
+  test "the search endpoint answers an empty list for a blank query" do
+    assert json_response(get(build_conn(), "/api/search?q="), 200) == []
+  end
 end

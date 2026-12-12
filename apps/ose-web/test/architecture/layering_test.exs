@@ -99,6 +99,7 @@ defmodule OseWeb.ArchitectureTest do
   end
 
   @doc false
+  @spec violations(String.t(), String.t()) :: [String.t()]
   def violations(path, source) do
     ast = Code.string_to_quoted!(source, file: path)
     from = layer_of(path)
@@ -256,6 +257,91 @@ defmodule OseWeb.ArchitectureTest do
       {:ok, full} -> Enum.map_join(full ++ tail, ".", &Atom.to_string/1)
       :error -> Enum.map_join(parts, ".", &Atom.to_string/1)
     end
+  end
+
+  # The unit layer proves logic without the environment, the filesystem, the
+  # clock, timers, randomness, or the network. Each waiver names one file and one
+  # call, and says why the call stays. A waiver that stops matching fails the test,
+  # so a waiver cannot outlive the code it excuses.
+  @hermetic_calls ~w(
+    System.get_env System.fetch_env System.fetch_env! System.put_env System.delete_env
+    System.os_time System.monotonic_time System.system_time
+    File.read File.read! File.write File.write! File.ls File.ls! File.regular?
+    DateTime.utc_now NaiveDateTime.utc_now Date.utc_today Time.utc_now
+    Process.sleep Enum.random Application.get_env Application.put_env Application.delete_env
+  )
+  @hermetic_modules ~w(:rand :httpc :timer)
+
+  @hermetic_waivers %{
+    "test/unit/defaults_test.exs" => [
+      {"System.delete_env", "clears the variables so the defaults apply; restores them on exit"},
+      {"Application.delete_env",
+       "removes a configured value that was unset before the case; restores it on exit"},
+      {"Application.get_env", "saves the configured doubles so they can be restored on exit"},
+      {"Application.put_env",
+       "swaps in in-memory doubles for the configured store, then restores them"}
+    ],
+    "test/unit/adapter_shaping_test.exs" => [
+      {"Application.get_env", "saves the configured doubles so they can be restored on exit"},
+      {"Application.delete_env",
+       "removes a configured value that was unset before the case; restores it on exit"},
+      {"Application.put_env",
+       "swaps in in-memory doubles for the configured store, then restores them"}
+    ],
+    "test/unit/content_pages_test.exs" => [
+      {"Application.get_env", "saves the configured store so it can be restored on exit"},
+      {"Application.delete_env",
+       "removes a configured value that was unset before the case; restores it on exit"},
+      {"Application.put_env", "swaps in an in-memory store double for the configured store"}
+    ],
+    "test/unit/theme_assets_test.exs" => [
+      {"File.read!", "asserts the bytes of the shipped static assets; it only reads them"}
+    ]
+  }
+
+  test "unit tests stay hermetic, except for the reasoned waivers" do
+    unit = Path.wildcard(Path.join(@app, "test/unit/**/*.exs"))
+
+    found =
+      for file <- unit,
+          {name, line} <- hermetic_uses(file, File.read!(file)) do
+        {relative(file), name, line}
+      end
+
+    unwaived =
+      for {path, name, line} <- found,
+          not waived?(path, name),
+          do: "#{path}:#{line || "?"} uses #{name}"
+
+    stale =
+      for {path, waivers} <- @hermetic_waivers,
+          {name, _reason} <- waivers,
+          not Enum.any?(found, fn {p, n, _} -> p == path and n == name end),
+          do: "#{path} waives #{name} but no longer uses it"
+
+    assert unwaived == [], "hermetic violations:\n" <> Enum.join(unwaived, "\n")
+    assert stale == [], "stale hermetic waivers:\n" <> Enum.join(stale, "\n")
+  end
+
+  @doc false
+  @spec hermetic_uses(String.t(), String.t()) :: [{String.t(), pos_integer() | nil}]
+  def hermetic_uses(path, source) do
+    ast = Code.string_to_quoted!(source, file: path)
+    aliases = alias_map(ast)
+
+    for {kind, name, line} <- references(ast, aliases),
+        banned?(kind, name),
+        do: {name, line}
+  end
+
+  defp banned?(:call, name), do: name in @hermetic_calls
+  defp banned?(:module, name), do: name in @hermetic_modules
+  defp banned?(_kind, _name), do: false
+
+  defp waived?(path, name) do
+    @hermetic_waivers
+    |> Map.get(path, [])
+    |> Enum.any?(fn {waived, _reason} -> waived == name end)
   end
 
   describe "self-check" do

@@ -10,8 +10,8 @@ defmodule OseWeb.SearchIntegrationTest do
   import Phoenix.ConnTest
   import Phoenix.LiveViewTest
 
-  alias OseWeb.Search
   alias OseWeb.Content.Adapters.FileStore
+  alias OseWeb.Search
   alias OseWeb.Test.ContentDir
 
   @endpoint OseWebWeb.Endpoint
@@ -23,7 +23,12 @@ defmodule OseWeb.SearchIntegrationTest do
     previous_content = Application.get_env(:ose_web, OseWeb.Content)
     previous_search = Application.get_env(:ose_web, OseWeb.Search)
     previous_dir = Application.get_env(:ose_web, :content_dir)
-    Application.put_env(:ose_web, OseWeb.Content, store: FileStore)
+
+    Application.put_env(
+      :ose_web,
+      OseWeb.Content,
+      Keyword.merge(previous_content || [], store: FileStore)
+    )
 
     Application.put_env(:ose_web, OseWeb.Search,
       page_source: OseWeb.Search.Adapters.ContentSource

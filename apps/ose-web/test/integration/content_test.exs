@@ -23,7 +23,13 @@ defmodule OseWeb.ContentIntegrationTest do
     System.delete_env("OSE_WEB_SHOW_DRAFTS")
     previous_adapter = Application.get_env(:ose_web, OseWeb.Content)
     previous_dir = Application.get_env(:ose_web, :content_dir)
-    Application.put_env(:ose_web, OseWeb.Content, store: FileStore)
+
+    Application.put_env(
+      :ose_web,
+      OseWeb.Content,
+      Keyword.merge(previous_adapter || [], store: FileStore)
+    )
+
     Application.put_env(:ose_web, :content_dir, dir)
 
     on_exit(fn ->

@@ -32,7 +32,12 @@ defmodule OseWeb.DefaultsTest do
       meta: Application.get_env(:ose_web, OseWeb.SiteMeta)
     }
 
-    Application.put_env(:ose_web, OseWeb.Content, store: FakeStore)
+    Application.put_env(
+      :ose_web,
+      OseWeb.Content,
+      Keyword.merge(previous.content || [], store: FakeStore)
+    )
+
     Application.put_env(:ose_web, OseWeb.Search, page_source: Search.Adapters.ContentSource)
     Application.put_env(:ose_web, OseWeb.SiteMeta, page_source: SiteMeta.Adapters.ContentSource)
 

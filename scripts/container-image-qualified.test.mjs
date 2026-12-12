@@ -72,11 +72,7 @@ function namesRegistry(reference) {
 const readRepo = (file) => readFileSync(resolve(ROOT, file), "utf8");
 
 test("the scan reaches the known supported compose files and Dockerfiles", () => {
-  for (const expected of [
-    "infra/dev/ose-www/docker-compose.yml",
-    "apps/ose-www/Dockerfile",
-    "apps/organiclever-www/Dockerfile",
-  ]) {
+  for (const expected of ["infra/dev/organiclever-www/docker-compose.yml", "apps/organiclever-www/Dockerfile"]) {
     assert.ok(containerFiles.includes(expected), `${expected} is not scanned`);
   }
 });

@@ -361,7 +361,6 @@ harness:
           - apps-ayokoding-web-link-checker
           - apps-ayokoding-web-link-fixer
           - apps-ayokoding-web-primer-maker
-          - apps-ose-www-content-maker
           - ci-checker
           - ci-fixer
           - content-checker
@@ -737,9 +736,6 @@ policies:
         - glob: "apps/ayokoding-web-fe-e2e/README.md"
         - glob: "apps/organiclever-www/README.md"
         - glob: "apps/organiclever-www-fe-e2e/README.md"
-        - glob: "apps/ose-www/README.md"
-        - glob: "apps/ose-www-be-e2e/README.md"
-        - glob: "apps/ose-www-fe-e2e/README.md"
         - glob: "libs/ayokoding-data/README.md"
         - glob: "libs/fsharp-env-loader/README.md"
         - glob: "libs/ts-env-loader/README.md"
@@ -751,7 +747,6 @@ policies:
       exclude-sources:
         - "plans/done/**"
         - "apps/ayokoding-web/content/**"
-        - "apps/ose-www/content/**"
         - "apps/ose-web/priv/content/**"
         - ".claude/skills/**"
     mermaid:
@@ -853,17 +848,11 @@ policies:
           require-direct-children: true
         - path: specs/apps/organiclever
           require-direct-children: true
-        - path: specs/apps/ose/www/behaviours/backend
-          require-direct-children: true
         - path: specs/apps/ose/web/behaviours/backend
           require-direct-children: true
         - path: specs/apps/ose/web/behaviours/frontend/landing
           require-direct-children: true
         - path: specs/apps/ose/web/behaviours/frontend/search
-          require-direct-children: true
-        - path: specs/apps/ose/www/behaviours/frontend/app-shell
-          require-direct-children: true
-        - path: specs/apps/ose/www/behaviours/frontend/landing
           require-direct-children: true
   governance:
     # Owner: repo-governance/conventions/structure/governance-vendor-independence.md.
@@ -1195,7 +1184,6 @@ environment:
   examples:
     - { source: apps/ayokoding-web/.env.example, target: apps/ayokoding-web/.env.local }
     - { source: apps/organiclever-www/.env.example, target: apps/organiclever-www/.env.local }
-    - { source: apps/ose-www/.env.example, target: apps/ose-www/.env.local }
     - { source: apps/ose-web/.env.example, target: apps/ose-web/.env.local }
   staged:
     # What the pre-commit and pull-request guard refuses anywhere in the Git index; an ignore entry does not stop
@@ -1237,7 +1225,6 @@ environment:
       - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
       - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
       - apps/organiclever-www/.env.example
-      - apps/ose-www/.env.example
       - apps/ose-web/.env.example
   contracts:
     - path: apps/ayokoding-web/.env.example
@@ -1250,12 +1237,7 @@ environment:
           AYOKODING_WEB_SHOW_DRAFTS,
           AYOKODING_WEB_FIXTURE,
         ]
-    - path: apps/ose-www/.env.example
-      keys: [OSE_WEB_CONTENT_DIR, OSE_WEB_SEARCH_DATA_PATH, OSE_WEB_SHOW_DRAFTS]
   detectors:
-    - language: type-script
-      paths:
-        - apps/ose-www/src/env.ts
     - language: go
       paths:
         - apps/ayokoding-web/internal/wiring/environment.go
@@ -1741,18 +1723,6 @@ extensions:
         stacks: [typescript, react, nextjs]
       organiclever-www-fe-e2e:
         path: apps/organiclever-www-fe-e2e
-        kind: app
-        stacks: [typescript]
-      ose-www:
-        path: apps/ose-www
-        kind: app
-        stacks: [typescript, react, nextjs]
-      ose-www-be-e2e:
-        path: apps/ose-www-be-e2e
-        kind: app
-        stacks: [typescript]
-      ose-www-fe-e2e:
-        path: apps/ose-www-fe-e2e
         kind: app
         stacks: [typescript]
       ayokoding-data:

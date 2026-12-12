@@ -2,7 +2,7 @@
   "printWidth": 120,
   "proseWrap": "preserve",
   "plugins": ["prettier-plugin-sql", "prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./apps/ose-www/src/app/globals.css",
+  "tailwindStylesheet": "./apps/organiclever-www/src/app/globals.css",
   "overrides": [
     {
       "files": "*.java",

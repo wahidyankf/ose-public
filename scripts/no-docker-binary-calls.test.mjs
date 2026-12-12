@@ -130,8 +130,8 @@ const allowedFiles = new Set(ALLOWLIST.map((entry) => entry.file));
 
 test("the scan reaches the executed-code files of the supported container flows", () => {
   for (const expected of [
-    "apps/ose-www-be-e2e/project.json",
-    "infra/dev/ose-www/docker-compose.yml",
+    "apps/ose-web-be-e2e/project.json",
+    "infra/dev/organiclever-www/docker-compose.yml",
     "scripts/container-compose",
     "package.json",
     ".github/workflows/non-product-full-quality.yml",
@@ -177,7 +177,7 @@ test("the detector flags a docker binary call and passes podman, buildah, and co
     'spawnSync(\n    "podman",\n    ["compose", "exec"],\n  );',
     'argv = append(argv, "build", "--layers", "--format", "docker")',
     '"build", "--layers", "--format", "docker",\n    "--tag", tag,',
-    "podman build --layers --format docker -f apps/ose-www/Dockerfile .",
+    "podman build --layers --format docker -f apps/organiclever-www/Dockerfile .",
     "BUILDAH_FORMAT=docker && scripts/container-runtime-check --compose",
     "--filter label=com.docker.compose.service=web",
     "FROM docker.io/library/node:24-alpine AS deps",

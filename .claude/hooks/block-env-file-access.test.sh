@@ -120,10 +120,10 @@ assert_deny "Bash git add .env.prod" \
 # Regression: ALLOW_PATTERN must not let a restricted-tier target under apps/|libs/|scripts/
 # bypass the deny checks — this is the realistic case, since real env files live under apps/.
 assert_deny "Bash redirect apps/-path .env.prod (ALLOW_PATTERN bypass regression)" \
-	'{"tool_name":"Bash","tool_input":{"command":"printf X > apps/ose-www/.env.prod"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"printf X > apps/organiclever-www/.env.prod"}}'
 
 assert_deny "Bash cat apps/-path .env.prod (ALLOW_PATTERN bypass regression)" \
-	'{"tool_name":"Bash","tool_input":{"command":"cat apps/ose-www/.env.prod"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"cat apps/organiclever-www/.env.prod"}}'
 
 assert_deny "Bash git add libs/-path .env.stag (ALLOW_PATTERN bypass regression)" \
 	'{"tool_name":"Bash","tool_input":{"command":"git add libs/x/.env.stag"}}'
@@ -179,8 +179,8 @@ assert_deny "Bash variable-indirection cat \"\$F\" where F=.env.prod (SEC-1)" \
 assert_deny "Bash cat .ENV.PROD (SEC-3 case bypass)" \
 	'{"tool_name":"Bash","tool_input":{"command":"cat .ENV.PROD"}}'
 
-assert_deny "Read apps/ose-www/.ENV.PROD (SEC-3 case bypass)" \
-	'{"tool_name":"Read","tool_input":{"file_path":"apps/ose-www/.ENV.PROD"}}'
+assert_deny "Read apps/organiclever-www/.ENV.PROD (SEC-3 case bypass)" \
+	'{"tool_name":"Read","tool_input":{"file_path":"apps/organiclever-www/.ENV.PROD"}}'
 
 assert_deny "Bash CAT .Env.Stag mixed case (SEC-3 case bypass)" \
 	'{"tool_name":"Bash","tool_input":{"command":"cat .Env.Stag"}}'
@@ -201,7 +201,7 @@ assert_allow "Bash git check-ignore .env.prod (safe metadata query)" \
 	'{"tool_name":"Bash","tool_input":{"command":"git check-ignore .env.prod"}}'
 
 assert_allow "Bash git ls-files .env.stag (safe metadata query)" \
-	'{"tool_name":"Bash","tool_input":{"command":"git ls-files apps/ose-www/.env.stag"}}'
+	'{"tool_name":"Bash","tool_input":{"command":"git ls-files apps/organiclever-www/.env.stag"}}'
 
 assert_allow "Bash git status (safe metadata query, no tier reference)" \
 	'{"tool_name":"Bash","tool_input":{"command":"git status"}}'

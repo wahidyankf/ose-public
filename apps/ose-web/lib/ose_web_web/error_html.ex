@@ -7,6 +7,7 @@ defmodule OseWebWeb.ErrorHTML do
   alias OseWebWeb.Layouts
 
   @doc "The error page body for `template`, inside the root layout."
+  @spec render(String.t(), map()) :: Phoenix.LiveView.Rendered.t()
   def render("404.html", _assigns),
     do: page("Not Found", "The page you asked for does not exist.")
 

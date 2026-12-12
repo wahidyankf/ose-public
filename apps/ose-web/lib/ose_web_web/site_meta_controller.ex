@@ -10,9 +10,11 @@ defmodule OseWebWeb.SiteMetaController do
   alias OseWebWeb.Caching
 
   @doc false
+  @spec init(atom()) :: atom()
   def init(action), do: action
 
   @doc false
+  @spec call(Plug.Conn.t(), atom()) :: Plug.Conn.t()
   def call(conn, :feed) do
     conn
     |> Caching.public(3600)

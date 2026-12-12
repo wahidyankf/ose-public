@@ -18,6 +18,7 @@ defmodule OseWebWeb.Layouts do
   alias OseWebWeb.Canonical
 
   @doc "The root document: head metadata, site header, search dialog, the page content, and the footer."
+  @spec root(map()) :: Phoenix.LiveView.Rendered.t()
   def root(assigns) do
     ~H"""
     <!DOCTYPE html>

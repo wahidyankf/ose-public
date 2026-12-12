@@ -13,9 +13,11 @@ defmodule OseWebWeb.SearchController do
   @limit 10
 
   @doc false
+  @spec init(atom()) :: atom()
   def init(action), do: action
 
   @doc false
+  @spec call(Plug.Conn.t(), atom()) :: Plug.Conn.t()
   def call(conn, :index) do
     json(conn, results(query_param(conn)))
   end

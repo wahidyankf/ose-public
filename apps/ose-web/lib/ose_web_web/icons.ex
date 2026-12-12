@@ -11,6 +11,7 @@ defmodule OseWebWeb.Icons do
   attr(:class, :string, default: "icon")
 
   @doc "The GitHub mark."
+  @spec github_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def github_icon(assigns) do
     ~H"""
     <svg class={@class} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -23,6 +24,7 @@ defmodule OseWebWeb.Icons do
   attr(:class, :string, default: "icon")
 
   @doc "The feed symbol."
+  @spec rss_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def rss_icon(assigns) do
     ~H"""
     <svg class={@class} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -36,6 +38,7 @@ defmodule OseWebWeb.Icons do
   attr(:class, :string, default: "icon")
 
   @doc "The magnifying glass."
+  @spec search_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def search_icon(assigns) do
     ~H"""
     <svg class={@class} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -48,6 +51,7 @@ defmodule OseWebWeb.Icons do
   attr(:class, :string, default: "icon")
 
   @doc "The sun, shown while the light theme is in effect."
+  @spec sun_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def sun_icon(assigns) do
     ~H"""
     <svg class={@class} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -60,6 +64,7 @@ defmodule OseWebWeb.Icons do
   attr(:class, :string, default: "icon")
 
   @doc "The crescent moon, shown while the dark theme is in effect."
+  @spec moon_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def moon_icon(assigns) do
     ~H"""
     <svg class={@class} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -71,6 +76,7 @@ defmodule OseWebWeb.Icons do
   attr(:class, :string, default: "icon")
 
   @doc "The close cross."
+  @spec close_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def close_icon(assigns) do
     ~H"""
     <svg class={@class} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

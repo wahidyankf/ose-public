@@ -9,7 +9,14 @@
           # scenario references the static coverage check requires; they stay
           # long in test files. Production code keeps the default width.
           {Credo.Check.Readability.MaxLineLength,
-           files: %{excluded: ["test/unit/", "test/integration/", "test/support/"]}}
+           files: %{excluded: ["test/unit/", "test/integration/", "test/support/"]}},
+          # The strict union for Elixir: every public function carries a spec,
+          # atoms are never built from input, the environment is read at run time,
+          # and Mix is never called from application code.
+          {Credo.Check.Readability.Specs, []},
+          {Credo.Check.Warning.UnsafeToAtom, []},
+          {Credo.Check.Warning.LeakyEnvironment, []},
+          {Credo.Check.Warning.MixEnv, []}
         ]
       }
     }

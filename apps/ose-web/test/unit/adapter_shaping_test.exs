@@ -14,6 +14,7 @@ defmodule OseWeb.AdapterShapingTest do
 
     alias OseWeb.Content.Domain.Page
 
+    @spec new() :: map()
     def new, do: %{adapter: __MODULE__}
 
     @impl true

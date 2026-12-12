@@ -88,7 +88,7 @@ graph LR
 
 ### VM Release (ayokoding-web)
 
-ayokoding-web is a Go application served from a VM. It has no Vercel build and no `prod-*` deploy branch. This repository has no workflow that releases it: the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to the VM once it is enabled. Until then, a merge to `main` is merged, not deployed.
+ayokoding-web is a Go application served from a VM. It has no Vercel build and no `prod-*` deploy branch. This repository has no workflow that releases it: the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to the VM once it is enabled. `ayokoding-web-test-deploy-prod.yml` tests `main` twice daily and, when every test passes, asks that pipeline to deploy the tested commit; it holds no deploy credential. Until the pipeline is enabled, a merge to `main` is merged, not deployed. The ose-web site, served from its own VM, has the same arrangement through `ose-web-test-deploy-prod.yml`.
 
 ### Environment Branches
 

@@ -13,11 +13,11 @@ Every workflow filename follows this grammar:
 [_reusable-]{domain}-{action-chain}.yml
 ```
 
-| Token            | Description                                                                                                                                                                                                   |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_reusable-`     | Optional prefix. Use **only** for `workflow_call` reusables. Never use on caller workflows.                                                                                                                   |
-| `{domain}`       | The app or cross-cutting group the workflow serves. App/group values: `ose-www`, `ayokoding-web`, `organiclever-www`. Cross-cutting values: `commons`, `markdown`, `docs`, `dependency`, or any `{cli-name}`. |
-| `{action-chain}` | One or more verbs and environment qualifiers joined by `-`, written left-to-right in execution order (see vocabulary below).                                                                                  |
+| Token            | Description                                                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `_reusable-`     | Optional prefix. Use **only** for `workflow_call` reusables. Never use on caller workflows.                                                                                                                              |
+| `{domain}`       | The app or cross-cutting group the workflow serves. App/group values: `ose-www`, `ose-web`, `ayokoding-web`, `organiclever-www`. Cross-cutting values: `commons`, `markdown`, `docs`, `dependency`, or any `{cli-name}`. |
+| `{action-chain}` | One or more verbs and environment qualifiers joined by `-`, written left-to-right in execution order (see vocabulary below).                                                                                             |
 
 ## Verb and Qualifier Vocabulary
 
@@ -27,6 +27,7 @@ execute:
 | Verb / qualifier    | Meaning                                                                                                                                                                                           |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `test-local`        | Run non-network Integration suites, then E2E against a locally spun Podman Compose stack. Never runs Integration or E2E in the PR gate.                                                           |
+| `test-deploy-prod`  | Run the full-quality test order, then request a production deploy by dispatching a workflow of the private repository. Force-pushes nothing, touches no branch, and holds no deploy credential.   |
 | `test-stag`         | Run e2e tests against the **deployed staging** environment (no podman compose).                                                                                                                   |
 | `deploy-stag`       | Force-push to the `stag-*` branch. That branch push is the deploy trigger: Vercel builds web apps from it; backends trigger a `{product}-be-build-deploy-stag.yml` workflow.                      |
 | `deploy-prod`       | Force-push to the `prod-*` branch. Same mechanism as `deploy-stag` for the production target.                                                                                                     |

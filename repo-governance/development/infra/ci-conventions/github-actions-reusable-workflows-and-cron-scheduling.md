@@ -26,17 +26,42 @@ variant-specific inputs.
 Scheduled full-quality workflows run twice daily aligned to WIB (UTC+7). The app tier uses a
 **staggered** schedule — `*-app-test-local-deploy-stag` fires first to produce the staging deploy,
 then `*-app-test-stag` fires **2.5 hours later** once Vercel and the backend rollout have settled. The
-www tier is independent and runs after both app-tier passes.
+www tier is independent and runs after both app-tier passes. The two VM-served sites each run a
+scheduled test-and-request workflow of their own, one hour apart, ahead of the www tier.
 
 `*-be-build-deploy-stag` is **not** scheduled — it fires on push to the `stag-*-be` branch, which
 the `*-app-test-local-deploy-stag` deploy job force-pushes on success.
 
-| Pipeline                       | WIB           | UTC           | Rationale                                                              |
-| ------------------------------ | ------------- | ------------- | ---------------------------------------------------------------------- |
-| `*-app-test-local-deploy-stag` | 03:00 / 15:00 | 20:00 / 08:00 | Earliest — produces the staging deploy the later stag-gate verifies    |
-| `*-app-test-stag`              | 05:30 / 17:30 | 22:30 / 10:30 | **+2.5 h** after staging, so Vercel + the backend rollout have settled |
-| `*-www-test-local-deploy-prod` | 06:00 / 18:00 | 23:00 / 11:00 | Independent of the app tier (direct www test → prod deploy)            |
-| `non-product-full-quality`     | 08:00 / 20:00 | 01:00 / 13:00 | Full library and executable-tool layers outside deployment flows       |
+| Pipeline                         | WIB           | UTC           | Rationale                                                                                   |
+| -------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| `*-app-test-local-deploy-stag`   | 03:00 / 15:00 | 20:00 / 08:00 | Earliest — produces the staging deploy the later stag-gate verifies                         |
+| `ayokoding-web-test-deploy-prod` | 04:00 / 16:00 | 21:00 / 09:00 | Tests the Go site, then requests the verified VM deploy from the private repository         |
+| `ose-web-test-deploy-prod`       | 05:00 / 17:00 | 22:00 / 10:00 | **+1 h** after `ayokoding-web`, so the two test runs never share a start; same request path |
+| `*-app-test-stag`                | 05:30 / 17:30 | 22:30 / 10:30 | **+2.5 h** after staging, so Vercel + the backend rollout have settled                      |
+| `*-www-test-local-deploy-prod`   | 06:00 / 18:00 | 23:00 / 11:00 | Independent of the app tier (direct www test → prod deploy)                                 |
+| `non-product-full-quality`       | 08:00 / 20:00 | 01:00 / 13:00 | Full library and executable-tool layers outside deployment flows                            |
+
+## Scheduled Test-and-Request Workflows
+
+`ayokoding-web-test-deploy-prod.yml` and `ose-web-test-deploy-prod.yml` serve sites that run on a VM, so they force-push
+no `prod-*` branch and call no reusable workflow. Each defines its own jobs: `guard`, then `quick`, `integration`
+and `e2e` in the order below, then `deploy-request`. The job names `quick`, `integration` and `e2e` are a contract:
+the private deploy workflow reads them from the finished run. The rules are:
+
+- No job holds a `write` permission. The workflow reads `contents` only.
+- The deploy credential never lives in this repository. `deploy-request` is the only job with an `environment`
+  (`ayokoding-prod-dispatch`, limited to `main`) and the only reader of its one secret, a token that can start a
+  workflow in the private repository and do nothing else. The job sends the tested commit and run id, and ends
+  successfully with "dispatch token not configured; nothing requested" while the secret is absent.
+- The private repository decides whether to deploy: it checks its kill switch, the run and the job names before any
+  host is touched.
+- Both workflows share that environment and secret. A separate environment per site would need a second token that
+  only the owner can create. The trade-off: one token scope serves both sites, so the per-site kill switches on the
+  private side are the gate for each host. Split the environment when a site needs its own token.
+- `ayokoding-web-test-deploy-prod` also runs `post-deploy-crawl`, a read-only crawl of the public site through the
+  `ayokoding-web-be-e2e` crawler. It starts beside the tests and never gates the request, because the private
+  workflow reads the finished run: a check that waited for the deploy would stall the run it must finish. It checks
+  what the previous deploy left live.
 
 ## Full-Quality Test Order
 

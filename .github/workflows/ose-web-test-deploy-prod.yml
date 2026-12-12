@@ -1,0 +1,145 @@
+# ose-web-test-deploy-prod
+#
+# Runs at 05:00 and 17:00 WIB (UTC+7) and on manual dispatch, and only ever on refs/heads/main. The quick, integration
+# and e2e lanes test ose-web and its two end-to-end projects, one lane after another. When every lane passes, the
+# deploy-request job asks the private repository to deploy the tested commit to production through a workflow dispatch
+# that names this commit and this run. This workflow reuses the ayokoding environment and token because a new
+# environment would need a new token that only the repository owner can create; the private repository's per-site
+# kill switches still gate each host.
+#
+# Trust boundary: this repository holds no deploy credential and no write permission. Its token is read-only. The one
+# credential is the dispatch token in the ayokoding-prod-dispatch environment, handed to a single job through one env
+# line. While that environment secret is absent, the deploy-request job prints that nothing was requested and exits 0,
+# so the workflow is inert.
+
+name: ose-web-test-deploy-prod
+
+on:
+  schedule:
+    - cron: "0 22,10 * * *" # 05:00 and 17:00 WIB (UTC+7)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ose-web-deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Branch guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse every ref except main
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "ose-web-test-deploy-prod runs only on refs/heads/main, not on $REF"
+            exit 1
+          fi
+
+  quick:
+    name: quick
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-elixir
+      - name: Install the ose-web dependencies
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- npx nx run ose-web:install
+      - name: Run the quick lane serially
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:quick --projects=ose-web,ose-web-be-e2e,ose-web-fe-e2e --parallel=1
+
+  integration:
+    name: integration
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-elixir
+      - uses: ./.github/actions/setup-playwright
+      - name: Install the ose-web dependencies
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- npx nx run ose-web:install
+      - name: Run the integration lane serially
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:integration --projects=ose-web,ose-web-be-e2e,ose-web-fe-e2e --parallel=1
+
+  e2e:
+    name: e2e
+    needs: integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-elixir
+      - uses: ./.github/actions/setup-playwright
+      - name: Run the e2e lane serially
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npx nx run-many -t test:e2e --projects=ose-web,ose-web-be-e2e,ose-web-fe-e2e --parallel=1
+
+  # Asks the private repository to deploy the tested commit. The job holds only the dispatch token, and only in the
+  # step below.
+  deploy-request:
+    name: deploy-request
+    needs: [quick, integration, e2e]
+    if: github.ref == 'refs/heads/main'
+    environment: ayokoding-prod-dispatch
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # GitHub returns 200 with the run details only when return_run_details is true, and 204 with no body otherwise,
+      # so both are accepted.
+      - name: Request the production deploy
+        env:
+          DISPATCH_TOKEN: ${{ secrets.OSE_PRIVATE_DEPLOY_DISPATCH_TOKEN }}
+          TESTED_SHA: ${{ github.sha }}
+          TESTED_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          if [ -z "${DISPATCH_TOKEN:-}" ]; then
+            echo "dispatch token not configured; nothing requested"
+            echo "- dispatch token not configured; nothing requested" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          body=$(jq -nc --arg sha "$TESTED_SHA" --arg run "$TESTED_RUN_ID" '{ref: "main", inputs: {ose_public_sha: $sha, ose_public_run_id: $run}, return_run_details: true}')
+          response="$RUNNER_TEMP/dispatch-response.json"
+          status=$(curl -sS --config - -o "$response" -w '%{http_code}' -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/wahidyankf/ose-private/actions/workflows/ose-web-prod-deploy.yml/dispatches \
+            -d "$body" <<EOF
+          header = "Authorization: Bearer ${DISPATCH_TOKEN}"
+          EOF
+          )
+          message=$(jq -r '.message // empty' "$response" 2>/dev/null)
+          run_url=$(jq -r '.html_url // empty' "$response" 2>/dev/null)
+          if [ "$status" = "200" ] || [ "$status" = "204" ]; then
+            line="production deploy requested: HTTP $status"
+            if [ -n "$run_url" ]; then line="$line, run $run_url"; fi
+            echo "$line"
+            echo "- $line" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          line="production deploy request failed: HTTP $status $message"
+          echo "$line"
+          echo "- $line" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

@@ -38,6 +38,7 @@ unless the scope says otherwise.
 | `remote-dispatch-refusal`      | global        | `bash scripts/check-remote-dispatch-refusal.sh` after its test |
 | `tracked-paths`                | global        | `bash scripts/check-tracked-paths.sh` over the whole index     |
 | `machine-local-tooling`        | global        | the tracked-path, adapter-generation, and Pi policy tests      |
+| `scheduled-workflow-contracts` | global        | the two scheduled-workflow contract tests under `node --test`  |
 | `format-staged`                | changed files | `./scripts/format-staged` (verify clean)                       |
 | `repo-config`                  | global        | `./rhino repo-config validate`                                 |
 | `harness-adapters`             | global        | `./rhino harness adapters validate` plus hook tests            |

@@ -36,6 +36,10 @@ flowchart TD
 
 - **Web (Vercel)**: The branch push is the entire deploy — Vercel listens to `stag-*`/`prod-*`
   branches and builds from them. Workflows push the branch; Vercel does the rest.
+- **VM-served sites (`*-test-deploy-prod`)**: no branch is pushed and Vercel is not involved. The workflow runs
+  `quick`, `integration` and `e2e` in order, and its last job, `deploy-request`, dispatches the matching deploy workflow
+  of the private repository with the tested commit and run id. That workflow verifies the request and does the deploy.
+  Here "deploy" names the request, and no deploy credential lives in this repository.
 - **Backend (non-Vercel)**: The app-tier deploy force-pushes the `stag-*-be` branch. A separate
   `{product}-be-build-deploy-stag.yml` (triggered on push to that branch) builds and pushes the
   GHCR image. Rolling that image out is outside this repository's scope.

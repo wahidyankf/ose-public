@@ -186,7 +186,8 @@ function deployScript(text) {
 export function defineDeployRequestContract(spec) {
   const { workflowPath, cron, dispatchTarget, concurrencyGroup, projects } = spec;
   const stem = path.basename(workflowPath, ".yml");
-  const [app] = projects;
+  // The integration lane names the first project unless the spec names its own list.
+  const integrationProjects = spec.integrationProjects ?? [projects[0]];
   const read = () => readWorkflow(workflowPath);
   const job = (id) => requireJob(read(), id);
   const onBlock = () => {
@@ -432,8 +433,8 @@ export function defineDeployRequestContract(spec) {
       runMany("quick", "test:quick", projects);
     });
 
-    test("integration runs -t test:integration for the app project only, behind ./hippo run with --parallel=1", () => {
-      runMany("integration", "test:integration", [app]);
+    test("integration runs -t test:integration for the spec's integration projects, behind ./hippo run with --parallel=1", () => {
+      runMany("integration", "test:integration", integrationProjects);
     });
 
     test("e2e runs -t test:e2e for the spec projects, behind ./hippo run with --parallel=1", () => {

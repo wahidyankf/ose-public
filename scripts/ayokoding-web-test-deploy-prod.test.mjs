@@ -36,6 +36,14 @@ test("post-deploy-crawl is continue-on-error: true", () => {
   assert.equal(mapping(crawl(), 4)["continue-on-error"], "true");
 });
 
+test("post-deploy-crawl ends within ten minutes, the window the private deploy waits for", () => {
+  const minutes = Number(mapping(crawl(), 4)["timeout-minutes"]);
+  assert.ok(
+    Number.isFinite(minutes) && minutes <= 10,
+    `timeout-minutes is ${mapping(crawl(), 4)["timeout-minutes"]}, expected 10 or less`,
+  );
+});
+
 test("post-deploy-crawl needs guard only", () => {
   assert.deepEqual(needsOf(crawl()), ["guard"]);
 });

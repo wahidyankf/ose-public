@@ -25,7 +25,7 @@ defmodule OseWeb.OperationsIntegrationTest do
     :ok
   end
 
-  defp read_prod!(), do: Config.Reader.read!(@runtime, env: :prod)
+  defp read_prod!, do: Config.Reader.read!(@runtime, env: :prod)
 
   # @scenario specs/apps/ose/web/behaviours/backend/operations/operations.feature: Booting production without a secret key base fails with a named error
   test "production configuration names SECRET_KEY_BASE when it is unset" do

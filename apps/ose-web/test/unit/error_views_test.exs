@@ -6,10 +6,13 @@ defmodule OseWeb.ErrorViewsTest do
 
   use ExUnit.Case, async: true
 
+  alias OseWeb.SiteMeta.Domain.Feed
+  alias Phoenix.HTML.Safe
+
   defp html(template) do
     template
     |> then(&OseWebWeb.ErrorHTML.render(&1, %{}))
-    |> Phoenix.HTML.Safe.to_iodata()
+    |> Safe.to_iodata()
     |> IO.iodata_to_binary()
   end
 
@@ -39,6 +42,6 @@ defmodule OseWeb.ErrorViewsTest do
   end
 
   test "feed channel title is stable" do
-    assert OseWeb.SiteMeta.Domain.Feed.channel_title() == "OSE Platform Updates"
+    assert Feed.channel_title() == "OSE Platform Updates"
   end
 end

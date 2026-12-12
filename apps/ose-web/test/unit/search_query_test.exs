@@ -8,6 +8,7 @@ defmodule OseWeb.SearchQueryTest do
   use ExUnit.Case, async: true
 
   alias OseWeb.Search
+  alias OseWeb.Search.Domain.Query
   alias OseWeb.Test.FakePageSource
 
   setup do
@@ -51,7 +52,7 @@ defmodule OseWeb.SearchQueryTest do
     source = FakePageSource.handle(pages)
 
     assert length(Search.search("phase", 2, source)) == 2
-    assert length(OseWeb.Search.Domain.Query.run(FakePageSource.entries(), "phase")) == 2
+    assert length(Query.run(FakePageSource.entries(), "phase")) == 2
   end
 
   test "matches across title, summary, and text" do

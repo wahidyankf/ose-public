@@ -10,6 +10,7 @@ defmodule OseWebWeb.RoutingTest do
 
   alias OseWebWeb.Canonical
   alias OseWebWeb.TrailingSlash
+  alias Phoenix.HTML.Safe
 
   # @scenario specs/apps/ose/web/behaviours/backend/routing/routing.feature: A trailing slash on a page URL redirects to the bare URL
   test "a trailing slash on a page url redirects to the bare url" do
@@ -50,7 +51,7 @@ defmodule OseWebWeb.RoutingTest do
   test "the 404 page renders inside the site navigation" do
     html =
       OseWebWeb.ErrorHTML.render("404.html", %{})
-      |> Phoenix.HTML.Safe.to_iodata()
+      |> Safe.to_iodata()
       |> IO.iodata_to_binary()
 
     assert html =~ "Not Found"

@@ -3,8 +3,10 @@
     %{
       name: "default",
       files: %{included: ["config/", "lib/", "test/"]},
+      # `extra:` adds to Credo's full default check set. `enabled:` would replace the
+      # defaults and run only the listed checks, so it is not used here.
       checks: %{
-        enabled: [
+        extra: [
           # Gherkin binding lines (`# @scenario <path>: <name>`) are verbatim
           # scenario references the static coverage check requires; they stay
           # long in test files. Production code keeps the default width.

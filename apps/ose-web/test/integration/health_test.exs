@@ -8,6 +8,8 @@ defmodule OseWeb.HealthIntegrationTest do
 
   import Phoenix.ConnTest
 
+  alias OseWeb.Content.Adapters.SnapshotStore
+
   @endpoint OseWebWeb.Endpoint
 
   # @scenario specs/apps/ose/web/behaviours/backend/health/health.feature: Health endpoint returns ok status
@@ -28,14 +30,14 @@ defmodule OseWeb.HealthIntegrationTest do
 
   # @scenario specs/apps/ose/web/behaviours/backend/health/health.feature: Readiness answers unavailable while no content is loaded
   test "readiness answers 503 after the loaded content is cleared" do
-    snapshot = OseWeb.Content.Adapters.SnapshotStore.current()
-    OseWeb.Content.Adapters.SnapshotStore.clear()
+    snapshot = SnapshotStore.current()
+    SnapshotStore.clear()
 
     try do
       conn = get(build_conn(), "/readyz")
       assert conn.status == 503
     after
-      OseWeb.Content.Adapters.SnapshotStore.restore(snapshot)
+      SnapshotStore.restore(snapshot)
     end
   end
 end

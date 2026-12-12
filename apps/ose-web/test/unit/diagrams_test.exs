@@ -5,8 +5,9 @@ defmodule OseWebWeb.DiagramsTest do
 
   use ExUnit.Case, async: true
 
-  alias OseWebWeb.Layouts
   alias OseWeb.Content.Domain.FrontMatter
+  alias OseWebWeb.Layouts
+  alias Phoenix.HTML.Safe
 
   # @scenario specs/apps/ose/web/behaviours/frontend/diagrams/diagrams.feature: Mermaid diagrams render as pictures on the About page
   test "a mermaid fence renders to a mermaid code block and the layout loads the self-hosted scripts" do
@@ -15,7 +16,7 @@ defmodule OseWebWeb.DiagramsTest do
 
     page =
       Layouts.root(%{inner_content: "", page_title: "About"})
-      |> Phoenix.HTML.Safe.to_iodata()
+      |> Safe.to_iodata()
       |> IO.iodata_to_binary()
 
     assert page =~ ~s(src="/js/mermaid.min.js")

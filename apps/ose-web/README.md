@@ -123,7 +123,7 @@ Waivers, each reasoned where it applies:
 
 ## Dependency advisories
 
-`mix deps.audit` runs in `lint` with one reasoned ignore: `--ignore-advisory-ids GHSA-52mm-h59v-f3c7`
+`mix deps.audit` runs in `lint` with one reasoned ignore: `--ignore-advisory-ids GHSA-52mm-h59v-f3c7,EEF-CVE-2026-48591`
 (earmark 1.4.50, stored XSS, no patched release). The waiver, its input check, and its follow-up (replace
 earmark) are recorded in [the security waiver register](../../docs/reference/security-waivers.md).
 

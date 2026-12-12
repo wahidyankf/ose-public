@@ -36,7 +36,7 @@ defmodule OseWebWeb.PageLive do
   loaded page (nil when none was loaded). A page without its own description or
   summary carries the site description.
   """
-  @spec meta(atom(), OseWeb.Content.Domain.OseWeb.Content.Domain.Page.t() | nil) :: %{
+  @spec meta(atom(), OseWeb.Content.page() | nil) :: %{
           title: String.t(),
           description: String.t()
         }
@@ -69,31 +69,26 @@ defmodule OseWebWeb.PageLive do
   defp present(_), do: nil
 
   @doc "The about page from `store`."
-  @spec about_page(OseWeb.Content.Ports.Store.handle()) :: OseWeb.Content.Domain.Page.t() | nil
+  @spec about_page(OseWeb.Content.store_handle()) :: OseWeb.Content.page() | nil
   def about_page(store \\ OseWeb.Content.store()) do
     OseWeb.Content.get_page("about", store)
   end
 
   @doc "Published updates, newest first, from `store`."
-  @spec updates_list(OseWeb.Content.Ports.Store.handle(), boolean()) :: [
-          OseWeb.Content.Domain.Page.t()
-        ]
+  @spec updates_list(OseWeb.Content.store_handle(), boolean()) :: [OseWeb.Content.page()]
   def updates_list(store \\ OseWeb.Content.store(), show_drafts? \\ OseWeb.Content.show_drafts?()) do
     OseWeb.Content.list_updates(store, show_drafts?)
   end
 
   @doc "The update post for `slug` from `store`, or nil."
-  @spec update_page(String.t(), OseWeb.Content.Ports.Store.handle()) ::
-          OseWeb.Content.Domain.Page.t() | nil
+  @spec update_page(String.t(), OseWeb.Content.store_handle()) :: OseWeb.Content.page() | nil
   def update_page(slug, store \\ OseWeb.Content.store()) do
     OseWeb.Content.get_page(slug, store)
   end
 
   @doc "Search results for `query`, at most `limit`, from `source`."
-  @spec search_results(String.t(), pos_integer(), OseWeb.Search.Ports.PageSource.handle() | nil) ::
-          [
-            OseWeb.Search.Domain.Query.result()
-          ]
+  @spec search_results(String.t(), pos_integer(), OseWeb.Search.source() | nil) ::
+          [OseWeb.Search.result()]
   def search_results(query, limit \\ 10, source \\ nil)
 
   def search_results("", _limit, _source), do: []

@@ -10,7 +10,9 @@ config :ose_web, OseWebWeb.Endpoint,
   pubsub_server: OseWeb.PubSub,
   live_view: [signing_salt: "ose-web-live-view"]
 
-config :ose_web, OseWeb.Content, store: OseWeb.Content.Adapters.FileStore
+config :ose_web, OseWeb.Content,
+  store: OseWeb.Content.Adapters.FileStore,
+  snapshot: OseWeb.Content.Adapters.SnapshotStore
 
 config :ose_web, OseWeb.Search, page_source: OseWeb.Search.Adapters.ContentSource
 

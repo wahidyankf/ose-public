@@ -22,7 +22,14 @@ defmodule OseWeb.Content do
 
   alias OseWeb.Content.Domain.Page
   alias OseWeb.Content.Domain.Policy
+  alias OseWeb.Content.Ports.Snapshot
   alias OseWeb.Content.Ports.Store
+
+  @typedoc "A content page, as the web layer and the other contexts see it."
+  @type page :: Page.t()
+
+  @typedoc "A handle over the content store the running application reads."
+  @type store_handle :: Store.handle()
 
   @doc "The configured adapter for the Content store port."
   @spec adapter() :: module()
@@ -33,11 +40,11 @@ defmodule OseWeb.Content do
   def store, do: adapter().new()
 
   @doc "The page with the given slug, or nil."
-  @spec get_page(String.t(), Store.handle()) :: Page.t() | nil
+  @spec get_page(String.t(), store_handle()) :: page() | nil
   def get_page(slug, store \\ store()), do: Store.get_page(store, slug)
 
   @doc "Published update posts, newest first. Drafts appear only when shown."
-  @spec list_updates(Store.handle(), boolean()) :: [Page.t()]
+  @spec list_updates(store_handle(), boolean()) :: [page()]
   def list_updates(store \\ store(), show_drafts? \\ show_drafts?()) do
     store
     |> Store.list_updates()
@@ -46,14 +53,14 @@ defmodule OseWeb.Content do
   end
 
   @doc "Pages the search index covers: the about page plus published updates."
-  @spec searchable_pages(Store.handle()) :: [Page.t()]
+  @spec searchable_pages(store_handle()) :: [page()]
   def searchable_pages(store \\ store()) do
     about = Store.get_page(store, "about")
     List.wrap(about) ++ list_updates(store)
   end
 
   @doc "The older and newer updates beside `slug` in listing order, as `{older, newer}`."
-  @spec neighbours(String.t(), Store.handle(), boolean()) :: {Page.t() | nil, Page.t() | nil}
+  @spec neighbours(String.t(), store_handle(), boolean()) :: {page() | nil, page() | nil}
   def neighbours(slug, store \\ store(), show_drafts? \\ show_drafts?()) do
     store |> list_updates(show_drafts?) |> Policy.neighbours(slug)
   end
@@ -63,17 +70,20 @@ defmodule OseWeb.Content do
   def long_date(date), do: Page.long_date(date)
 
   @doc "Loads the configured content directory into the boot snapshot."
-  @spec load_snapshot() :: term()
-  def load_snapshot, do: OseWeb.Content.Adapters.SnapshotStore.load_configured()
+  @spec load_snapshot() :: Snapshot.snapshot()
+  def load_snapshot, do: snapshot_adapter().load_configured()
 
   @doc "The snapshot published at boot."
-  @spec snapshot() :: map()
-  def snapshot, do: OseWeb.Content.Adapters.SnapshotStore.current()
+  @spec snapshot() :: Snapshot.snapshot()
+  def snapshot, do: snapshot_adapter().current()
 
   @doc "True when the snapshot (the published one by default) has the about page and an update."
-  @spec snapshot_ready?(map()) :: boolean()
-  def snapshot_ready?(snapshot \\ snapshot()),
-    do: OseWeb.Content.Adapters.SnapshotStore.ready?(snapshot)
+  @spec snapshot_ready?(Snapshot.snapshot()) :: boolean()
+  def snapshot_ready?(snapshot \\ snapshot()), do: snapshot_adapter().ready?(snapshot)
+
+  defp snapshot_adapter do
+    :ose_web |> Application.fetch_env!(__MODULE__) |> Keyword.fetch!(:snapshot)
+  end
 
   @doc "True when the `OSE_WEB_SHOW_DRAFTS` environment variable is `\"true\"`."
   @spec show_drafts?() :: boolean()

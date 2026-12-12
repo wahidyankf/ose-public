@@ -1446,6 +1446,17 @@ gates:
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
+    - id: scheduled-workflow-contracts
+      type: check
+      command:
+        executable: node
+        args:
+          - literal: --test
+          - literal: scripts/ayokoding-web-test-deploy-prod.test.mjs
+          - literal: scripts/ose-web-test-deploy-prod.test.mjs
+      run-on:
+        pull-request:
+          reason: "C6: no local surface lists this check, so it runs at pull-request only."
     - id: format-staged
       type: mutation
       inputs:

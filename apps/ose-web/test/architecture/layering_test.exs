@@ -20,6 +20,10 @@ defmodule OseWeb.ArchitectureTest do
   @io_modules ~w(File System Application IO Logger Process Req Finch)
   @io_erlang ~w(persistent_term ets httpc os rand file inet gen_tcp ssl)
   @clock_calls ~w(DateTime.utc_now NaiveDateTime.utc_now Date.utc_today Time.utc_now)
+  # Top-level files that are not under a layered directory. Each is named, so a new
+  # top-level file is unclassified until it is listed here.
+  @web_files ~w(ose_web_web.ex)
+  @shell_files ~w(ose_web.ex ose_web/application.ex ose_web/runtime_settings.ex)
 
   test "production code keeps every layer to the references it may make" do
     violations =
@@ -96,18 +100,46 @@ defmodule OseWeb.ArchitectureTest do
       assert violations("lib/ose_web/content/adapters/probe.ex", own_port) == []
       assert [_] = violations("lib/ose_web/content/adapters/probe.ex", own_facade)
     end
+
+    test "a production file outside every layer is unclassified, not a free-for-all shell" do
+      source = "defmodule OseWeb.Newsletter.Domain.X do\nend\n"
+
+      assert [message] = violations("lib/ose_web/newsletter/domain/x.ex", source)
+      assert message =~ "unclassified"
+    end
+
+    test "a context directory with an unknown part is unclassified" do
+      source = "defmodule OseWeb.Content.Widgets.X do\nend\n"
+
+      assert [_] = violations("lib/ose_web/content/widgets/x.ex", source)
+    end
+
+    test "only the named composition files may reference any layer" do
+      source = "defmodule OseWeb.Application do\n  alias OseWeb.Content.Adapters.FileStore\nend\n"
+
+      assert violations("lib/ose_web/application.ex", source) == []
+    end
   end
 
   @doc false
   @spec violations(String.t(), String.t()) :: [String.t()]
   def violations(path, source) do
-    ast = Code.string_to_quoted!(source, file: path)
-    from = layer_of(path)
-    aliases = alias_map(ast)
+    case layer_of(path) do
+      :unclassified ->
+        [
+          "#{relative(path)}: unclassified production file; add it to a layer in layering_test.exs"
+        ]
 
-    ast
-    |> references(aliases)
-    |> Enum.flat_map(fn {kind, name, line} -> check(from, kind, name, relative(path), line) end)
+      from ->
+        ast = Code.string_to_quoted!(source, file: path)
+        aliases = alias_map(ast)
+
+        ast
+        |> references(aliases)
+        |> Enum.flat_map(fn {kind, name, line} ->
+          check(from, kind, name, relative(path), line)
+        end)
+    end
   end
 
   defp relative(path), do: Path.relative_to(path, @app)
@@ -156,29 +188,37 @@ defmodule OseWeb.ArchitectureTest do
   defp allowed?({:adapters, ctx}, {:application, other}) when other != ctx, do: true
   defp allowed?(_from, _to), do: false
 
+  # A production file is in a layer or it is unclassified, which fails the test.
+  # The shell is a named list of composition files, never a fallback.
   defp layer_of(path) do
-    case path |> lib_relative() |> Path.split() do
-      ["ose_web_web" | _] ->
-        {:web, nil}
+    rel = lib_relative(path)
 
-      ["ose_web", file] ->
-        case Map.fetch(@context_dirs, Path.rootname(file)) do
-          {:ok, ctx} -> {:application, ctx}
-          :error -> {:shell, nil}
-        end
-
-      ["ose_web", dir, part | _] ->
-        with {:ok, ctx} <- Map.fetch(@context_dirs, dir),
-             {:ok, kind} <- Map.fetch(@part_dirs, Path.rootname(part)) do
-          {kind, ctx}
-        else
-          :error -> {:shell, nil}
-        end
-
-      _ ->
-        {:shell, nil}
+    cond do
+      rel in @shell_files -> {:shell, nil}
+      rel in @web_files -> {:web, nil}
+      true -> layered(Path.split(rel))
     end
   end
+
+  defp layered(["ose_web_web" | _]), do: {:web, nil}
+
+  defp layered(["ose_web", file]) do
+    case Map.fetch(@context_dirs, Path.rootname(file)) do
+      {:ok, ctx} -> {:application, ctx}
+      :error -> :unclassified
+    end
+  end
+
+  defp layered(["ose_web", dir, part | _]) do
+    with {:ok, ctx} <- Map.fetch(@context_dirs, dir),
+         {:ok, kind} <- Map.fetch(@part_dirs, Path.rootname(part)) do
+      {kind, ctx}
+    else
+      :error -> :unclassified
+    end
+  end
+
+  defp layered(_parts), do: :unclassified
 
   defp classify(name) do
     case String.split(name, ".") do
@@ -269,8 +309,9 @@ defmodule OseWeb.ArchitectureTest do
     File.read File.read! File.write File.write! File.ls File.ls! File.regular?
     DateTime.utc_now NaiveDateTime.utc_now Date.utc_today Time.utc_now
     Process.sleep Enum.random Application.get_env Application.put_env Application.delete_env
+    File.exists? File.rm_rf! File.stream! System.cmd System.tmp_dir!
   )
-  @hermetic_modules ~w(:rand :httpc :timer)
+  @hermetic_modules ~w(:rand :httpc :timer :os)
 
   @hermetic_waivers %{
     "test/unit/defaults_test.exs" => [
@@ -346,10 +387,12 @@ defmodule OseWeb.ArchitectureTest do
 
   describe "self-check" do
     test "every production file has a layer" do
-      for file <- Path.wildcard(Path.join(@lib, "**/*.ex")) do
-        assert {kind, _} = layer_of(file) |> then(&{elem(&1, 0), elem(&1, 1)})
-        assert is_atom(kind)
-      end
+      unclassified =
+        for file <- Path.wildcard(Path.join(@lib, "**/*.ex")),
+            layer_of(file) == :unclassified,
+            do: relative(file)
+
+      assert unclassified == [], "unclassified production files: #{Enum.join(unclassified, ", ")}"
     end
   end
 end

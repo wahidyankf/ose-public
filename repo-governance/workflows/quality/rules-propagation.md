@@ -40,6 +40,11 @@ moved, or removed, or [Rules Grooming](../maintenance/rules-grooming.md) or the
 [Rules Quality Gate](rules-quality-gate.md) hands over findings. Entry is automatic: whoever proposes or detects the
 change starts here, without a separate request. Edits made inside one run start no second one.
 
+When the owner says `propagate`, `propagasi`, `adopt`, or `adopsi` to `{{some projects}}`, that names the delivery
+scope: ensure the rule is present on `origin/main` in every named project that has an `origin/main`, present on local
+`main` (uncommitted is acceptable) in every named project with no origin or remote, and clean up the dev artifacts,
+build cache, and worktrees used for that delivery.
+
 - `rules` (`string`, required): each rule as stated, with its reason.
 - `findings` (`file`, optional): a handed-over, frozen ledger.
 - `dry-run` (`boolean`, optional, default `false`): record placements without writing.

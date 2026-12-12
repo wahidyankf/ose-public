@@ -28,12 +28,20 @@ Every bounded context under `lib/ose_web/<context>/` keeps the same four parts:
 
 - `domain.ex` + `domain/` — pure functions and structs: front-matter parsing, page and
   excerpt rules, heading anchors, feed and sitemap rules. No files, no environment, no clock.
-- `ports.ex` + `ports/` — behaviours the application needs (`Store`), plus the
-  dispatch helpers. The facade depends on ports, never on adapters.
+- `ports.ex` + `ports/` — behaviours the application needs: `Store` for pages and
+  updates, and `Snapshot` for the boot snapshot. The facade depends on ports, and the
+  adapter behind each port is chosen by configuration.
 - `adapters.ex` + `adapters/` — the file-backed store (markdown under a content
   directory), and the boot snapshot store that serves what was loaded at boot.
 - `<context>.ex` — the application-service facade: the only module resolvers,
-  LiveViews, and other contexts may call.
+  LiveViews, and other contexts may call. It publishes the port and domain types its
+  callers name, so the web layer never names a port or domain module.
+
+The web layer (`lib/ose_web_web/`) reaches a context only through its facade. `Boundary`
+is strict on the root, the web layer, and each context part, and
+`test/architecture/layering_test.exs` checks every production file against the same rules.
+Known gap: the boot snapshot adapter reads through the file adapter module directly, an
+adapter-to-adapter reference the architecture test does not yet forbid.
 
 `use Boundary` with `type: :strict` on every context part rejects cross-context calls
 at compile time. The web layer (`lib/ose_web_web/`: router, LiveViews, Absinthe
@@ -93,6 +101,8 @@ from 1 to 65535`).
 - E2E proof observes the public boundary only: GraphQL over HTTP (`ose-web-be-e2e`, development
   build) and LiveView pages in a real browser (`ose-web-fe-e2e`).
 - `test:unit` hard-fails below 99% line coverage over `lib/`.
+- `test:architecture` checks the layer rules over `lib/` and keeps `test/unit` hermetic, with
+  named, reasoned waivers that fail once they stop matching.
 - **Cutover gate.** `apps/ose-web/scripts/release-gate.sh` builds the production release, boots
   it with the fixture content and a throwaway secret, checks that `/api/graphql` answers 404,
   and runs the backend e2e suite against it through `WEB_BASE_URL`. Scenarios tagged

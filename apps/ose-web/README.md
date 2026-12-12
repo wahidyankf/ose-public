@@ -16,9 +16,13 @@ Hexagonal + DDD per bounded context under `lib/ose_web/`:
 - `search` — full-text search over published pages (`OseWeb.Search` facade)
 - `site_meta` — RSS feed, sitemap, robots (`OseWeb.SiteMeta` facade)
 
-Each context splits `domain/` (pure) + `ports/` (behaviours) + `adapters/`
-(file store and boot snapshot store). Resolvers, LiveViews, and controllers call facades
-only; `Boundary` strict rejects cross-context calls at compile time.
+Each context splits `domain/` (pure) + `ports/` (behaviours, including the boot snapshot
+port) + `adapters/` (file store and boot snapshot store). Resolvers, LiveViews, and
+controllers call facades only, and each facade publishes the port and domain types it
+exposes (`OseWeb.Content.page()`, `OseWeb.Search.source()`). `Boundary` is strict on the
+root, the web layer, and every context part, so an unlisted dependency fails the compile.
+`test/architecture/layering_test.exs` reads every production file and fails on a reference
+a layer may not make.
 
 The web layer adds plugs for the security headers, the trailing-slash redirect, and the
 cache lifetime, plus the health and readiness probes (`/health`, `/readyz`).
@@ -79,7 +83,8 @@ adapter, then production code. Every scenario binds at unit
 ```bash
 npx nx run ose-web:test:unit         # ExUnit unit layer, hard-fails below 99% lines
 npx nx run ose-web:test:integration  # file adapter, env wiring, config, LiveView renders
-npx nx run ose-web:test:quick        # typecheck + lint + unit + static behaviour coverage
+npx nx run ose-web:test:architecture # layering rules over lib/, source-level
+npx nx run ose-web:test:quick        # typecheck + lint + unit + architecture + static behaviour coverage
 npx nx run ose-web-be-e2e:test:e2e   # backend corpus over HTTP (development build)
 npx nx run ose-web-fe-e2e:test:e2e   # full corpus in a browser (development build)
 ```
@@ -91,13 +96,40 @@ npx nx run ose-web-fe-e2e:test:e2e   # full corpus in a browser (development bui
 
 ## Targets
 
-No-op-free target set: `install`, `typecheck` (`mix compile --warnings-as-errors`),
-`lint` (`mix format --check-formatted` + `mix credo --strict`), `build`
-(`MIX_ENV=prod mix compile` sanity), `release` (`MIX_ENV=prod mix release`), `test:unit`,
-`test:integration`, `test:behaviour:coverage` (shared static check), `test:quick`. There is no
-deploy target: moving the release to a host is a separate delivery unit.
+No-op-free target set: `install`, `typecheck` (`mix compile --warnings-as-errors` and
+`MIX_ENV=test mix dialyzer`), `lint`, `build` (`MIX_ENV=prod mix compile` sanity), `release`
+(`MIX_ENV=prod mix release`), `test:unit`, `test:architecture`, `test:integration`,
+`test:behaviour:coverage` (shared static check), `test:quick`. There is no deploy target: moving
+the release to a host is a separate delivery unit.
 
-## Known advisories
+`lint` runs `mix format --check-formatted`, `mix credo --strict` (with `Specs`, `UnsafeToAtom`,
+`LeakyEnvironment`, and `MixEnv` enabled), `mix deps.unlock --check-unused`, `mix hex.audit`,
+`mix deps.audit`, and oxlint over `priv/static/js` at `--deny-warnings`. Dialyzer runs with
+`unmatched_returns` and `error_handling`, in the test environment so test support is analysed too.
 
-`mix deps` reports advisories for the pinned `phoenix`, `phoenix_live_view`, and `earmark`
-versions (see `mix.lock`). Upgrading them is a separate change; it is listed for the owner.
+Waivers, each reasoned where it applies:
+
+- `priv/static/js/mermaid.min.js` and `priv/vendor/**` are out of oxlint scope: vendored
+  third-party minified code, pinned by `priv/vendor/mermaid/VERSION`.
+- Unit tests are hermetic except for named environment, configuration, and file calls in
+  `test/unit/defaults_test.exs`, `adapter_shaping_test.exs`, `content_pages_test.exs`, and
+  `theme_assets_test.exs`. The architecture test lists each one with its reason and fails when
+  a waiver stops matching.
+- The test-support boundary (`OseWeb.Test`) declares `check: [in: false, out: false]`: doubles
+  and fixtures are test scaffolding, outside the production boundary check.
+- HEEx formatting is not applied. The LiveView HTML formatter reflows whitespace inside rendered
+  templates (for example, inside `script` elements), which changes the served HTML bytes, and
+  the HTTP contract stays byte-identical. Enabling it is an owner decision.
+
+## Dependency advisories
+
+`mix deps.audit` and OSV report two advisories that no release satisfying the dependency rule
+clears, so `lint` fails until the owner decides on each:
+
+- `earmark` 1.4.50 (EEF-CVE-2026-48591, GHSA-52mm-h59v-f3c7): stored XSS through unescaped
+  attribute values. Every release up to 1.4.50 is affected and none is patched.
+- `hpax` 1.1.0 (EEF-CVE-2026-129527, EEF-CVE-2026-139970, EEF-CVE-2026-144493, from OSV):
+  fixed only in 1.1.1, published 2026-12-11. That release is less than 14 days old, so the
+  dependency rule blocks the upgrade until 2026-12-25. `mix deps.audit` does not list these.
+
+Upgrading or waiving either advisory is a decision for the owner.

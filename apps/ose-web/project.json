@@ -50,7 +50,8 @@
         "{projectRoot}/mix.exs",
         "{projectRoot}/mix.lock",
         "{projectRoot}/.oxlintrc.json",
-        "{projectRoot}/priv/static/js/**/*.js"
+        "{projectRoot}/priv/static/js/**/*.js",
+        "{projectRoot}/test/support/**/*.ex"
       ]
     },
     "build": {
@@ -93,7 +94,10 @@
         "{projectRoot}/lib/**/*.ex",
         "{projectRoot}/test/architecture/**/*.exs",
         "{projectRoot}/test/support/**/*.ex",
-        "{projectRoot}/mix.exs"
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/test/unit/**/*.exs",
+        "{projectRoot}/test/test_helper.exs",
+        "{projectRoot}/config/**/*.exs"
       ]
     },
     "test:integration": {

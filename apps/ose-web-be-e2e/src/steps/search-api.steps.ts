@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { graphql, state } from "./helpers";
 
+// @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: The search endpoint returns a title, slug, excerpt, and href for each match
+// @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: The search endpoint answers an empty list for a blank query
 // @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: Search returns matching results
 // @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: Search with no matches returns empty results
 // @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: Search results respect the limit parameter
@@ -66,4 +68,18 @@ Then("the results are empty", async () => {
 
 Then("at most {int} results are returned", async ({}, limit: number) => {
   expect((state.searchResults as unknown[]).length).toBeLessThanOrEqual(limit);
+});
+
+When("the search endpoint is queried for {string}", async ({ request }, query: string) => {
+  const response = await request.get("/api/search", { params: { q: query } });
+  expect(response.ok()).toBeTruthy();
+  state.searchResults = await response.json();
+});
+
+Then("each result contains a title, slug, excerpt, and href", async () => {
+  const first = (state.searchResults as Record<string, unknown>[])[0]!;
+  expect(first).toHaveProperty("title");
+  expect(first).toHaveProperty("slug");
+  expect(first).toHaveProperty("excerpt");
+  expect(first).toHaveProperty("href");
 });

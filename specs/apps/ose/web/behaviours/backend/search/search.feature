@@ -27,3 +27,15 @@ Feature: Search
     Given the search index contains 5 pages matching "phase"
     When a search query "phase" is executed with limit 2
     Then at most 2 results are returned
+
+  # Behaviour: OSE-WEB-024
+  Scenario: The search endpoint returns a title, slug, excerpt, and href for each match
+    Given the search index contains pages about "enterprise" and "compliance"
+    When the search endpoint is queried for "enterprise"
+    Then the results contain pages matching "enterprise"
+    And each result contains a title, slug, excerpt, and href
+
+  # Behaviour: OSE-WEB-024
+  Scenario: The search endpoint answers an empty list for a blank query
+    When the search endpoint is queried for ""
+    Then the results are empty

@@ -8,11 +8,12 @@ Organized per bounded context (one folder per BC).
 
 ## Coverage
 
-| Bounded Context | Folder      | Features       | Behaviour IDs |
-| --------------- | ----------- | -------------- | ------------- |
-| landing         | `landing/`  | `landing-page` | OSE-WEB-008   |
-| search          | `search/`   | `search-page`  | OSE-WEB-010   |
-| diagrams        | `diagrams/` | `diagrams`     | OSE-WEB-019   |
+| Bounded Context | Folder         | Features                       | Behaviour IDs            |
+| --------------- | -------------- | ------------------------------ | ------------------------ |
+| landing         | `landing/`     | `landing-page`                 | OSE-WEB-008              |
+| search          | `search/`      | `search-page`, `search-dialog` | OSE-WEB-010, OSE-WEB-023 |
+| diagrams        | `diagrams/`    | `diagrams`                     | OSE-WEB-019              |
+| site-chrome     | `site-chrome/` | `theme-toggle`, `site-header`  | OSE-WEB-021, OSE-WEB-022 |
 
 Page-rendering scenarios (`OSE-WEB-009`: about, updates, unknown update) live
 once in the api corpus
@@ -40,3 +41,4 @@ operation names.
 - [landing](./landing/README.md) — platform-web Gherkin Domain
 - [diagrams](./diagrams/README.md) — platform-web Gherkin Domain
 - [search](./search/README.md) — platform-web Gherkin Domain
+- [site-chrome](./site-chrome/README.md) — platform-web Gherkin Domain

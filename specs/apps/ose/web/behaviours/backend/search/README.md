@@ -5,7 +5,7 @@ GraphQL HTTP-semantic scenarios for the OSE Web (Phoenix) search domain.
 ## Feature Files
 
 - **[search.feature](./search.feature)** — Full-text search over loaded pages via
-  GraphQL with limit support
+  GraphQL with limit support, and the JSON search endpoint the search dialog uses
 
 ## Related
 

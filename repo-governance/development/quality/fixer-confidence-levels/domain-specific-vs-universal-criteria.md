@@ -52,13 +52,6 @@ Each fixer agent has domain-specific validation checks:
 - LaTeX notation compliance
 - Tutorial naming patterns by type
 
-**content-fixer:**
-
-- Next.js/MDX frontmatter for ose-www
-- English-only content validation
-- Cover image alt text requirements
-- Heading hierarchy (single H1 rule)
-
 **readme-fixer:**
 
 - README-specific quality standards

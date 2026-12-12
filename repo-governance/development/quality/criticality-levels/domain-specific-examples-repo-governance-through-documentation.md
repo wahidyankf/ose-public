@@ -1,5 +1,5 @@
 ---
-description: "Examples for repo-governance, ayokoding-web, ose-www, docs checkers."
+description: "Examples for repo-governance, ayokoding-web, docs checkers."
 when_to_use: "Use for a domain example in these checkers."
 ---
 
@@ -62,32 +62,6 @@ when_to_use: "Use for a domain example in these checkers."
 - Consider alternative content structure
 - Potential cross-linking opportunity
 - Suggest mentioning alternative approach
-
-### Next.js Content - ose-www (content-checker)
-
-**CRITICAL**:
-
-- Missing required frontmatter for Next.js content validation
-- Broken internal link (404 error)
-- Invalid markdown syntax (rendering breaks)
-
-**HIGH**:
-
-- Missing recommended metadata for SEO
-- Wrong heading hierarchy
-- Accessibility violation (missing alt text)
-
-**MEDIUM**:
-
-- Suboptimal content organization
-- Minor formatting inconsistency
-- Missing optional PaperMod feature
-
-**LOW**:
-
-- Suggest adding cover image
-- Consider adding tags
-- Potential cross-reference
 
 ### Documentation (docs-checker, docs-tutorial-checker, docs-link-checker)
 

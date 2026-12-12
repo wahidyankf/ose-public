@@ -17,5 +17,4 @@ adapter names the paths it covers and the gate families it configures, per the
 
 - [AyoKoding Web Gate Adapter](ayokoding-web.md) — content and tutorial rules for `apps/ayokoding-web/content/`.
 - [AyoKoding Tutorial Kinds](ayokoding-web/tutorial-kinds.md) — the per-kind tutorial thresholds and layouts.
-- [OSE WWW Gate Adapter](ose-www.md) — content rules for `apps/ose-www/content/`.
 - [PDF to Markdown Gate Adapter](pdf-to-md.md) — the conversion check tools, OCR thresholds, and markers.

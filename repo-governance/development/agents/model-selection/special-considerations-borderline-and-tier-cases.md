@@ -23,7 +23,7 @@ The social-linkedin-post-maker uses execution-grade despite being a "maker" agen
 
 ## Structured Makers as Execution-Grade
 
-Several maker agents use execution-grade because their output is structured by tight skills with well-defined rubrics -- every `apps-ayokoding-web-*-maker` and `apps-ose-www-content-maker`, plus docs-maker, readme-maker, agent-maker, and repo-workflow-maker. Each has an execution-grade checker and execution-grade fixer in its maker-checker-fixer trio, and the skill pins down most decisions. The governance trios -- `rules-*`, `specs-*`, `plan-*` -- sit a grade higher for the reason given under Model Tiers — Execution-Grade. Contrast with planning-grade makers (plan-maker, docs-tutorial-maker) where the creative work is open-ended, pedagogically demanding, or multi-concern.
+Several maker agents use execution-grade because their output is structured by tight skills with well-defined rubrics -- every `apps-ayokoding-web-*-maker`, plus docs-maker, readme-maker, agent-maker, and repo-workflow-maker. Each has an execution-grade checker and execution-grade fixer in its maker-checker-fixer trio, and the skill pins down most decisions. The governance trios -- `rules-*`, `specs-*`, `plan-*` -- sit a grade higher for the reason given under Model Tiers — Execution-Grade. Contrast with planning-grade makers (plan-maker, docs-tutorial-maker) where the creative work is open-ended, pedagogically demanding, or multi-concern.
 
 ## Code Maker as Execution-Grade
 

@@ -22,7 +22,7 @@ Domain-specialized agents hallucinate less than generic orchestration because th
 **When to annotate**:
 
 - The action changes application, library, or test code (`.ts`/`.tsx`, `.fs`/`.fsproj`, `.java`, and so on → `swe-developer`, which loads the project's stack packs).
-- The action touches a specific app context (`apps/ose-www/...` → `apps-ose-www-content-maker` for content edits).
+- The action touches a specific app context (`apps/ayokoding-web/content/...` → `apps-ayokoding-web-general-maker` for content edits).
 - The action is a content/documentation change (`docs-maker`, `readme-maker`).
 - The action is repo-governance/repo-rules (`rules-maker`).
 - The action is a content-platform skill domain (`apps-ayokoding-web-by-example-maker`, `apps-ayokoding-web-in-the-field-maker`).

@@ -37,9 +37,7 @@ and progressive-disclosure benefit.
 combined <2000 lines), MEDIUM (2 Skills 50-70% overlap, trade-offs exist), LOW (optimization
 suggestion, unclear benefit).
 
-**Domain-specific exemptions — never flag**: `apps-ayokoding-web-developing-content` vs.
-`apps-ose-www-developing-content` (different audiences and content);
-`repo-assessing-criticality-confidence` vs. `repo-generating-validation-reports` (orthogonal
+**Domain-specific exemptions — never flag**: `repo-assessing-criticality-confidence` vs. `repo-generating-validation-reports` (orthogonal
 concerns — what to assess vs. how to report).
 
 **Be conservative**: when unsure, recommend KEEP SEPARATE.

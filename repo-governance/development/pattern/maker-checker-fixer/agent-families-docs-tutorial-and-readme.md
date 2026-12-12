@@ -1,9 +1,9 @@
 ---
-description: "Three agent families using this pattern."
-when_to_use: "Use for tutorials, ose-www content, or READMEs."
+description: "Two agent families using this pattern."
+when_to_use: "Use for tutorials or READMEs."
 ---
 
-# Agent Families — docs-tutorial, ose-www-content, and readme
+# Agent Families — docs-tutorial and readme
 
 ## 3. docs-tutorial-\* (Tutorial Quality)
 
@@ -27,27 +27,7 @@ when_to_use: "Use for tutorials, ose-www content, or READMEs."
 
 **Note**: docs-tutorial-fixer applies objective/mechanical fixes (missing sections, format violations) automatically. Subjective narrative quality improvements (flow, engagement, tone) require human judgment and manual review.
 
-## 4. apps-ose-www-content-\* (Next.js 16 Content for ose-www)
-
-**Domain**: Next.js 16 content for ose-www (App Router, TypeScript, tRPC) - platform updates, about pages
-
-**Agents**:
-
-- **apps-ose-www-content-maker** (🟦 Maker) - Creates platform content (updates, about)
-- **content-checker** (🟩 Checker) - Validates content structure, formatting
-- **content-fixer** (🟨 Fixer) - Applies validated fixes from content-checker audit reports
-
-**Use Case**: Creating and validating professional English content for platform landing page
-
-**Example**:
-
-```
-1. apps-ose-www-content-maker: Create beta release announcement post
-2. content-checker: Validate frontmatter, links, cover images
-3. content-fixer: Apply validated fixes from audit
-```
-
-## 5. readme-\* (README Quality)
+## 4. readme-\* (README Quality)
 
 **Domain**: README engagement, accessibility, scannability, jargon elimination
 

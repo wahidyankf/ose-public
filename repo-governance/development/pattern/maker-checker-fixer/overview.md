@@ -39,9 +39,8 @@ This pattern is used across multiple agent families. See [AI Agents Index](../..
 1. **repo-rules-\*** - Repository-wide consistency
 2. **apps-ayokoding-web-\*** - content for ayokoding-web
 3. **docs-tutorial-\*** - Tutorial quality validation
-4. **apps-ose-www-content-\*** - Next.js 16 content for ose-www
-5. **readme-\*** - README quality standards
-6. **docs-\*** - Documentation factual accuracy
-7. **plan-\*** - Plan completeness and structure
-8. **docs-software-engineering-separation-\*** - SE documentation separation
-9. **repo-workflow-\*** - Workflow documentation completeness
+4. **readme-\*** - README quality standards
+5. **docs-\*** - Documentation factual accuracy
+6. **plan-\*** - Plan completeness and structure
+7. **docs-software-engineering-separation-\*** - SE documentation separation
+8. **repo-workflow-\*** - Workflow documentation completeness

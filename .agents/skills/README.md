@@ -96,7 +96,6 @@ The [repository adapter](../../repo-governance/development/quality/stacks/reposi
 - [Apps Ayokoding Web Developing Content](./apps-ayokoding-web-developing-content/) — ayokoding-web bilingual content development guide
 - [Apps Deploying Vercel Branches](./apps-deploying-vercel-branches/) — swe-releaser's environment-branch deploy procedure
 - [Apps Organiclever Www Developing Content](./apps-organiclever-www-developing-content/) — organiclever-www feature-context/PGlite/Effect TS development
-- [Apps Ose Www Developing Content](./apps-ose-www-developing-content/) — ose-web content creation conventions
 
 ### PR review pipeline
 

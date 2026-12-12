@@ -56,7 +56,6 @@ whose thresholds live in `repo-config.yml` and are checked by `./rhino governanc
 - agent-maker (agent creation automation)
 - apps-ayokoding-web-general-maker (general content creation for ayokoding-web)
 - apps-ayokoding-web-by-example-maker (by-example tutorial creation)
-- apps-ose-www-content-maker (Next.js content creation for ose-www)
 
 **When to use this tier**:
 

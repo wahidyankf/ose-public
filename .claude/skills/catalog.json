@@ -33,11 +33,6 @@
       "digest": "3dcca374d21aab1757de141e662e12616585be7ad6a99abffa04a28b2ef926a9"
     },
     {
-      "id": "skill/apps-ose-www-developing-content",
-      "path": ".agents/skills/apps-ose-www-developing-content/SKILL.md",
-      "digest": "a0ba327a7759dd4139015d376be243e45519261456a1f30aeee544ce2ceeb2eb"
-    },
-    {
       "id": "skill/building-command-line-interfaces",
       "path": ".agents/skills/building-command-line-interfaces/SKILL.md",
       "digest": "9fa8cb7895d24c5ec0e6702bd2bef9f28009cf03fb429effe8e4590a1ed2c0de"
@@ -60,7 +55,7 @@
     {
       "id": "skill/docs-applying-content-quality",
       "path": ".agents/skills/docs-applying-content-quality/SKILL.md",
-      "digest": "4f868af46735f4c3f7bc657aae5aacb90eaab291277420e990eb7139330ef128"
+      "digest": "8603912fd4a062016d8447652d2a874ef00089916ac029642bd0cf612a412dca"
     },
     {
       "id": "skill/docs-applying-diataxis-framework",
@@ -125,7 +120,7 @@
     {
       "id": "skill/docs-validating-links",
       "path": ".agents/skills/docs-validating-links/SKILL.md",
-      "digest": "338a0c92d49c3359fca702b3d2007e4ef7800f11bd3e977a5270e45ad201d817"
+      "digest": "44edd19f72bded617d04d714d485ffce6cc044502bb177731ebf7c98b1eb7252"
     },
     {
       "id": "skill/docs-validating-software-engineering-separation",
@@ -401,11 +396,6 @@
       "id": "agent/apps-ayokoding-web-primer-maker",
       "path": "agents/apps-ayokoding-web-primer-maker.md",
       "digest": "e71958294d58b28804138aed3ce401a91c4b77dfc666eeb2147e9183592cf5ea"
-    },
-    {
-      "id": "agent/apps-ose-www-content-maker",
-      "path": "agents/apps-ose-www-content-maker.md",
-      "digest": "5eac26b945b296ec870918326e886134775ab529fa76e6c674489773905b8359"
     },
     {
       "id": "agent/ci-checker",

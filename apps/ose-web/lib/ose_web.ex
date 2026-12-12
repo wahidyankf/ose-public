@@ -7,5 +7,5 @@ defmodule OseWeb do
 
   # The root boundary exports nothing and no boundary depends on it. Every
   # production module sits in a context or the web layer.
-  use Boundary, deps: [], exports: []
+  use Boundary, type: :strict, deps: [], exports: []
 end

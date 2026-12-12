@@ -22,7 +22,12 @@ defmodule OseWeb.SiteMetaIntegrationTest do
     previous_content = Application.get_env(:ose_web, OseWeb.Content)
     previous_meta = Application.get_env(:ose_web, OseWeb.SiteMeta)
     previous_dir = Application.get_env(:ose_web, :content_dir)
-    Application.put_env(:ose_web, OseWeb.Content, store: FileStore)
+
+    Application.put_env(
+      :ose_web,
+      OseWeb.Content,
+      Keyword.merge(previous_content || [], store: FileStore)
+    )
 
     Application.put_env(:ose_web, OseWeb.SiteMeta,
       page_source: OseWeb.SiteMeta.Adapters.ContentSource

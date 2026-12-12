@@ -14,7 +14,7 @@ defmodule OseWeb.ContentPagesTest do
 
   setup do
     previous = Application.get_env(:ose_web, OseWeb.Content)
-    Application.put_env(:ose_web, OseWeb.Content, store: FakeStore)
+    Application.put_env(:ose_web, OseWeb.Content, Keyword.merge(previous || [], store: FakeStore))
 
     on_exit(fn ->
       if previous == nil do

@@ -82,7 +82,7 @@ defmodule OseWeb.Test.ContentDir do
   @doc "Removes a directory this module created."
   @spec remove(Path.t()) :: :ok
   def remove(dir) do
-    File.rm_rf!(dir)
+    _removed = File.rm_rf!(dir)
     :ok
   end
 end

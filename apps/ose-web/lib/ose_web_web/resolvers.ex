@@ -34,7 +34,7 @@ defmodule OseWebWeb.Resolvers do
   defp store(_), do: Content.store()
 
   defp source(%{page_source: source}), do: source
-  defp source(_), do: %{adapter: Search.adapter()}
+  defp source(_), do: Search.default_source()
 
   defp show_drafts?(%{show_drafts?: flag}) when is_boolean(flag), do: flag
   defp show_drafts?(_), do: Content.show_drafts?()

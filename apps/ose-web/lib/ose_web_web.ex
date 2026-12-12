@@ -5,10 +5,10 @@ defmodule OseWebWeb do
   adapters.
   """
 
-  # No `type: :strict`: LiveView and Absinthe macros expand into framework calls
-  # this boundary documents but does not enumerate. Calls into other bounded
-  # contexts still go through `deps`.
+  # Strict: a library the web layer calls must be listed in `deps`, or the compile
+  # fails. Framework macros expand into calls this list names explicitly.
   use Boundary,
+    type: :strict,
     deps: [
       OseWeb.Content,
       OseWeb.Search,
@@ -21,7 +21,8 @@ defmodule OseWebWeb do
       Phoenix.PubSub,
       Plug,
       Absinthe,
-      Absinthe.Plug
+      Absinthe.Plug,
+      Logger
     ],
     exports: :all
 end

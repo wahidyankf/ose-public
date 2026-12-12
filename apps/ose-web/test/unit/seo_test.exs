@@ -8,6 +8,8 @@ defmodule OseWeb.SeoTest do
 
   alias OseWeb.SiteMeta
   alias OseWeb.Test.FakeUpdateSource
+  alias OseWeb.Test.Fixtures
+  alias OseWebWeb.PageLive
 
   setup do
     {:ok, source: FakeUpdateSource.handle()}
@@ -62,9 +64,6 @@ defmodule OseWeb.SeoTest do
     assert length(locs) == 6
     for loc <- locs, do: refute(String.ends_with?(loc, "/"))
   end
-
-  alias OseWebWeb.PageLive
-  alias OseWeb.Test.Fixtures
 
   @home_description "Open-source platform for Sharia-compliant enterprise solutions. Starting with Indonesian regulations, expanding to ERP, fintech, and global markets."
   @about_description "Learn about the Open Sharia Enterprise Platform - an open-source (MIT) Sharia-compliant enterprise solutions platform"

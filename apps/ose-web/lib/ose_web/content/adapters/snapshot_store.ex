@@ -11,6 +11,7 @@ defmodule OseWeb.Content.Adapters.SnapshotStore do
   """
 
   @behaviour OseWeb.Content.Ports.Store
+  @behaviour OseWeb.Content.Ports.Snapshot
 
   alias OseWeb.Content.Adapters.FileStore
 
@@ -52,10 +53,12 @@ defmodule OseWeb.Content.Adapters.SnapshotStore do
   end
 
   @doc "Loads the configured content directory: the boot entry point."
+  @impl OseWeb.Content.Ports.Snapshot
   @spec load_configured() :: snapshot()
   def load_configured, do: load!(FileStore.new())
 
   @doc "The published snapshot, or an empty one before any load."
+  @impl OseWeb.Content.Ports.Snapshot
   @spec current() :: snapshot()
   def current, do: :persistent_term.get(@key, @empty)
 
@@ -71,6 +74,7 @@ defmodule OseWeb.Content.Adapters.SnapshotStore do
   end
 
   @doc "True when the snapshot has an about page and at least one update."
+  @impl OseWeb.Content.Ports.Snapshot
   @spec ready?(snapshot()) :: boolean()
   def ready?(%{about: about, updates: updates}), do: not is_nil(about) and updates != []
 end

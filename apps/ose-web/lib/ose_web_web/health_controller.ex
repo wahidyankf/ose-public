@@ -10,9 +10,11 @@ defmodule OseWebWeb.HealthController do
   import Phoenix.Controller, only: [json: 2]
 
   @doc false
+  @spec init(atom()) :: atom()
   def init(action), do: action
 
   @doc false
+  @spec call(Plug.Conn.t(), atom()) :: Plug.Conn.t()
   def call(conn, :index) do
     conn |> put_resp_content_type("application/json") |> json(%{status: "ok"})
   end

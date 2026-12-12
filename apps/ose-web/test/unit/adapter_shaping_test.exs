@@ -14,6 +14,7 @@ defmodule OseWeb.AdapterShapingTest do
 
     alias OseWeb.Content.Domain.Page
 
+    @spec new() :: map()
     def new, do: %{adapter: __MODULE__}
 
     @impl true
@@ -52,7 +53,12 @@ defmodule OseWeb.AdapterShapingTest do
     previous_content = Application.get_env(:ose_web, OseWeb.Content)
     previous_search = Application.get_env(:ose_web, OseWeb.Search)
     previous_meta = Application.get_env(:ose_web, OseWeb.SiteMeta)
-    Application.put_env(:ose_web, OseWeb.Content, store: SparseStore)
+
+    Application.put_env(
+      :ose_web,
+      OseWeb.Content,
+      Keyword.merge(previous_content || [], store: SparseStore)
+    )
 
     Application.put_env(:ose_web, OseWeb.Search,
       page_source: OseWeb.Search.Adapters.ContentSource

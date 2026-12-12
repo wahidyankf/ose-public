@@ -7,6 +7,7 @@ defmodule OseWebWeb.PageLiveRenderTest do
 
   alias OseWeb.Content.Domain.Page
   alias OseWebWeb.PageLive
+  alias Phoenix.HTML.Safe
 
   defp about_html do
     page = %Page{
@@ -18,7 +19,7 @@ defmodule OseWebWeb.PageLiveRenderTest do
 
     %{live_action: :about, page: page, page_title: "About"}
     |> PageLive.render()
-    |> Phoenix.HTML.Safe.to_iodata()
+    |> Safe.to_iodata()
     |> IO.iodata_to_binary()
   end
 
@@ -26,7 +27,7 @@ defmodule OseWebWeb.PageLiveRenderTest do
     html =
       %{live_action: :about, page: nil}
       |> PageLive.render()
-      |> Phoenix.HTML.Safe.to_iodata()
+      |> Safe.to_iodata()
       |> IO.iodata_to_binary()
 
     assert html =~ "Missing content."

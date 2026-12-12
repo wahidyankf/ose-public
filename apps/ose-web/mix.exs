@@ -27,6 +27,16 @@ defmodule OseWeb.MixProject do
       ],
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      # earmark has no patched release; the reason and the follow-up are in
+      # docs/reference/security-waivers.md.
+      hex: [ignore_advisories: ["EEF-CVE-2026-48591"]],
+      # Dialyzer runs in the test environment so that test support modules are
+      # analysed with the production code. Both warning flags are the strict
+      # union: unmatched returns and unhandled error returns are findings.
+      dialyzer: [
+        plt_add_apps: [:mix, :ex_unit],
+        flags: [:unmatched_returns, :error_handling]
+      ],
       compilers: [:boundary] ++ Mix.compilers(),
       # No external application is restrained: listing an app here would turn
       # it into a boundary only listed deps may call, and external modules
@@ -69,11 +79,16 @@ defmodule OseWeb.MixProject do
       {:absinthe_plug, "~> 1.5"},
       {:earmark, "~> 1.4"},
       {:yaml_elixir, "~> 2.9"},
-      # Pinned to the exact boundary release the reference architectures
-      # (beaver-nest bnest-app, finregtech) prove this hexagonal layout with.
+      # Pinned to the exact boundary release this hexagonal layout is verified with.
       {:boundary, "== 0.11.0", runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:lazy_html, ">= 0.1.0", only: :test}
+      {:lazy_html, ">= 0.1.0", only: :test},
+      # Dialyzer, and the advisory audit behind `mix deps.audit`. Each is pinned
+      # to the oldest release that works on this toolchain; erlex is dialyxir's
+      # only dependency and is pinned here so the lock cannot float past it.
+      {:dialyxir, "== 1.4.5", only: [:dev, :test], runtime: false},
+      {:erlex, "== 0.2.7", only: [:dev, :test], runtime: false},
+      {:mix_audit, "== 2.1.5", only: [:dev, :test], runtime: false}
     ]
   end
 end

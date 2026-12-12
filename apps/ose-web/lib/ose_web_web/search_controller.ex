@@ -13,15 +13,17 @@ defmodule OseWebWeb.SearchController do
   @limit 10
 
   @doc false
+  @spec init(atom()) :: atom()
   def init(action), do: action
 
   @doc false
+  @spec call(Plug.Conn.t(), atom()) :: Plug.Conn.t()
   def call(conn, :index) do
     json(conn, results(query_param(conn)))
   end
 
   @doc "The matches for `query` as JSON-ready maps with their page `href`, at most ten, from `source`."
-  @spec results(String.t(), OseWeb.Search.Ports.PageSource.handle() | nil) :: [map()]
+  @spec results(String.t(), OseWeb.Search.source() | nil) :: [map()]
   def results(query, source \\ nil) do
     query
     |> PageLive.search_results(@limit, source)

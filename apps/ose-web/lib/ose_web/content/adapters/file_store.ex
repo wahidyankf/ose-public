@@ -37,10 +37,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
     dir = content_dir(store)
     top_level = Path.join(dir, slug <> ".md")
 
-    cond do
-      io(store).regular?.(top_level) -> read_page(store, top_level, slug, false)
-      true -> find_update(store, slug)
-    end
+    if io(store).regular?.(top_level),
+      do: read_page(store, top_level, slug, false),
+      else: find_update(store, slug)
   end
 
   @doc "A handle over the content directory the application serves."
@@ -93,8 +92,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp read_page(store, path, slug, update?) do
     with {:ok, text} <- io(store).read.(path),
-         {:ok, meta, body} <- FrontMatter.parse(text),
-         html = FrontMatter.render_html(body) do
+         {:ok, meta, body} <- FrontMatter.parse(text) do
+      html = FrontMatter.render_html(body)
+
       %Page{
         slug: slug,
         title: meta["title"] || slug,

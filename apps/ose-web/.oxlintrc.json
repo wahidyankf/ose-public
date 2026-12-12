@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "unicorn", "oxc"],
+  "env": {
+    "browser": true
+  },
+  "categories": {
+    "correctness": "deny",
+    "suspicious": "deny",
+    "pedantic": "deny",
+    "perf": "deny"
+  },
+  "rules": {
+    "no-explicit-any": "deny",
+    "eqeqeq": "deny",
+    "no-console": "deny",
+    "no-debugger": "deny",
+    "no-eval": "deny",
+    "no-implied-eval": "deny",
+    "no-var": "deny",
+    "prefer-const": "deny"
+  },
+  "ignorePatterns": ["priv/static/js/mermaid.min.js", "priv/vendor/**"]
+}

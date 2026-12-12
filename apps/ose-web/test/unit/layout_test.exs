@@ -7,11 +7,12 @@ defmodule OseWebWeb.LayoutTest do
   use ExUnit.Case, async: true
 
   alias OseWebWeb.Layouts
+  alias Phoenix.HTML.Safe
 
   defp root_html do
     %{inner_content: "", page_title: "OSE Platform"}
     |> Layouts.root()
-    |> Phoenix.HTML.Safe.to_iodata()
+    |> Safe.to_iodata()
     |> IO.iodata_to_binary()
   end
 

@@ -27,6 +27,9 @@ defmodule OseWeb.MixProject do
       ],
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      # earmark has no patched release; the reason and the follow-up are in
+      # docs/reference/security-waivers.md.
+      hex: [ignore_advisories: ["EEF-CVE-2026-48591"]],
       # Dialyzer runs in the test environment so that test support modules are
       # analysed with the production code. Both warning flags are the strict
       # union: unmatched returns and unhandled error returns are findings.

@@ -98,11 +98,11 @@ cmd_allows "mix help is not compute" "rtk mix --help"
 # --- npm exec / install / ci ---------------------------------------------------------------------
 cmd_denies "unguarded npm install" "rtk npm install"
 cmd_denies "unguarded npm ci" "npm ci"
-cmd_denies "unguarded npm exec" "rtk npm exec nx -- run ose-www:test:quick"
-cmd_denies "the exact fan-out that exhausted the host" "rtk npm exec nx -- run-many -t typecheck,lint,test:quick -p ayokoding-web,ose-www"
+cmd_denies "unguarded npm exec" "rtk npm exec nx -- run organiclever-www:test:quick"
+cmd_denies "the exact fan-out that exhausted the host" "rtk npm exec nx -- run-many -t typecheck,lint,test:quick -p ayokoding-web,organiclever-www"
 
 # --- npx -------------------------------------------------------------------------------------------
-cmd_denies "unguarded npx" "rtk npx nx run ose-www:build"
+cmd_denies "unguarded npx" "rtk npx nx run organiclever-www:build"
 cmd_denies "unguarded npx playwright" "npx playwright test"
 
 # --- prettier and markdownlint-cli2 without HIPPO admission ------------------------------------------
@@ -147,7 +147,7 @@ cmd_allows "direct markdownlint-cli2 is not guarded" 'markdownlint-cli2 "**/*.md
 cmd_allows "node_modules prettier is not guarded" "./node_modules/.bin/prettier --check ."
 
 # --- bare nx through a PATH shim -------------------------------------------------------------------
-cmd_denies "bare nx run" "rtk nx run ose-www:build"
+cmd_denies "bare nx run" "rtk nx run organiclever-www:build"
 cmd_denies "bare nx affected" "nx affected -t test:quick"
 cmd_allows "nx substring is not nx" "rtk ls linux-nxdomain"
 
@@ -181,7 +181,7 @@ cmd_allows "a filename containing a verb" "rtk cat docs/npm-install-notes.md"
 cmd_allows "a flag value containing a verb" "rtk git log --grep 'cargo build' --oneline"
 
 # The flip side: command position still catches every real invocation, including composed ones.
-cmd_denies "verb after cd and &&" "cd apps/ose-www && npm install"
+cmd_denies "verb after cd and &&" "cd apps/organiclever-www && npm install"
 cmd_denies "verb after a semicolon" "rtk git status; npm ci"
 cmd_denies "verb as the second stage of a pipe" "rtk echo hi | npm exec nx -- run app:build"
 cmd_denies "verb behind an env assignment" "CI=1 npm install"
@@ -211,7 +211,7 @@ cmd_denies "trailing ampersand backgrounding" "npx playwright test &"
 # A guarded segment covers the line by design, but a line with NO boundary anywhere must be denied
 # however it is composed.
 cmd_denies "unguarded command chained after a read" "rtk git status && npm exec nx -- run app:build"
-cmd_denies "unguarded command in a semicolon chain" "cd apps/ose-www; npx next build"
+cmd_denies "unguarded command in a semicolon chain" "cd apps/organiclever-www; npx next build"
 
 # --- Consumer check: coverage follows the ./hippo consumer, not the filesystem --------------------------
 # These run the guard from a directory that is not a HIPPO-consuming repository. The command is one

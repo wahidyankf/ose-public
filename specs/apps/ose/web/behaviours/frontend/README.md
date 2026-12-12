@@ -17,7 +17,7 @@ Organized per bounded context (one folder per BC).
 
 Page-rendering scenarios (`OSE-WEB-009`: about, updates, unknown update) live
 once in the api corpus
-(`../../backend/content/content-retrieval.feature`), mirroring `ose-www`;
+(`../../backend/content/content-retrieval.feature`), ported from the retired `ose-www` corpus;
 the `ose-web-fe-e2e` home implements their browser bindings there.
 
 ## File naming

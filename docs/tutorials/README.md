@@ -18,7 +18,7 @@ a specific question.
 ## Start here ✨
 
 - [Getting started with OSE Public](./getting-started-with-ose-public.md) — understand the product
-  and run the OSE Platform website locally on macOS or Ubuntu.
+  and run a public website of this repository locally on macOS or Ubuntu.
 
 ## Looking for learning content?
 

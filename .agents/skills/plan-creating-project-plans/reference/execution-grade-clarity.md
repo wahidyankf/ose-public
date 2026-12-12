@@ -44,7 +44,7 @@ Do not duplicate that exception here.
 **Good** (explicit path, explicit command, explicit criterion):
 
 ```markdown
-- [ ] Edit `apps/ose-www/src/server/trpc.ts`: wrap the public router with
+- [ ] Edit `apps/organiclever-www/src/server/trpc.ts`: wrap the public router with
       `unstable_cache(..., { revalidate: 300 })`. Verify the named caching cases with the focused
       runner command; phase/pre-PR full regression proof runs
       `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web:test:quick` — all tests pass.

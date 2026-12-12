@@ -65,10 +65,10 @@ for the governing class, retry, and serialization rules.
 ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:unit
 
 # Start the application development server
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
 
 # Build the application
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 ```
 
 ### Run Multiple Projects
@@ -97,10 +97,10 @@ adding another wrapper is redundant and nonconforming with OSE's one-outer-bound
 
 ```bash
 # Build specific projects
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run-many -t build -p fsharp-env-loader ose-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run-many -t build -p fsharp-env-loader organiclever-www
 
 # Run test:quick for specific projects
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run-many -t test:quick -p fsharp-env-loader ose-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run-many -t test:quick -p fsharp-env-loader organiclever-www
 ```
 
 ## Affected Commands
@@ -269,7 +269,7 @@ npm run graph -- --focus=fsharp-env-loader
 git pull origin main
 
 # 2. Start the development server in a dedicated terminal
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
 ```
 
 After making changes, use another terminal for restartable checks:
@@ -277,7 +277,7 @@ After making changes, use another terminal for restartable checks:
 ```bash
 # 3. Test and build the changed surfaces
 ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:quick
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 
 # 4. Inspect the affected graph interactively
 npm run graph -- --affected
@@ -306,14 +306,14 @@ npm test
 npm run affected:build
 
 # 2. Build a specific project; Nx honors dependencies within this DAG
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 
 # 3. Build all projects
 npm run build
 
 # 4. Verify build outputs; these reads do not need HIPPO admission
 ls libs/fsharp-env-loader/bin
-ls apps/ose-www/.next
+ls apps/organiclever-www/.next
 ```
 
 ### Pre-Commit Workflow
@@ -459,11 +459,11 @@ npm run nx -- reset
 
 ```bash
 # Check whether the dependency exists in the interactive graph
-npm run graph -- --focus=ose-www
+npm run graph -- --focus=organiclever-www
 
 # If manual builds are required, wait for the producer before starting the consumer
 ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 ```
 
 The two builds above deliberately remain sequential because the application consumes the library
@@ -495,10 +495,10 @@ Set caller environment variables before the HIPPO boundary:
 
 ```bash
 # Set one environment variable for the command
-NODE_ENV=production ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+NODE_ENV=production ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 
 # Set multiple environment variables
-NODE_ENV=production DEBUG=true ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+NODE_ENV=production DEBUG=true ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 ```
 
 Do not manually raise `NX_PARALLEL`; the wrapper supplies or clamps it to the admitted allocation.
@@ -509,7 +509,7 @@ Classify a custom target by what it does rather than by its name:
 
 ```bash
 # A restartable read-only custom check is ephemeral
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:custom-check
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:custom-check
 
 # A generator writes tracked output, so use the transactional root Nx script
 npm run nx -- generate [plugin]:[generator] [name]

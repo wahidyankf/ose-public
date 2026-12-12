@@ -51,7 +51,7 @@ anchors and excluded sources yourself. Continue external HTTP reachability and c
 **What to validate**:
 
 - Internal markdown links (docs/, repo-governance/, plans/)
-- Content links (apps/ayokoding-web/content/, apps/ose-www/)
+- Content links (apps/ayokoding-web/content/, apps/ose-web/priv/content/)
 - External URLs (HTTP/HTTPS)
 - Image links (relative paths)
 - Anchor links (same-page headings)

@@ -9,10 +9,10 @@ Plans drift from reality in predictable ways. Each category maps to a verificati
 
 | Category              | Example                                                   | Verification Ritual                                                                                                      |
 | --------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **File path**         | `apps/ose-www/src/server/trpc.ts`                         | `Glob` or `Bash test -f`; if NEW, mark `_New file_`                                                                      |
+| **File path**         | `apps/organiclever-www/src/server/trpc.ts`                | `Glob` or `Bash test -f`; if NEW, mark `_New file_`                                                                      |
 | **Directory path**    | `repo-governance/conventions/writing/`                    | `Bash test -d` or `Glob` for sibling                                                                                     |
 | **Symbol / function** | `unstable_cache`, `getServerSession`, `RouteConfig`       | `Grep` against the codebase or cite the import path                                                                      |
-| **Nx target**         | `nx run ose-www:test:quick`                               | Read `apps/ose-www/project.json` or `nx show project`                                                                    |
+| **Nx target**         | `nx run organiclever-www:test:quick`                      | Read `apps/organiclever-www/project.json` or `nx show project`                                                           |
 | **Package version**   | `next@16.0.0`, `tRPC v11`                                 | Grep `package.json` (or `go.mod`, `Cargo.toml`, `*.csproj`, etc.)                                                        |
 | **API signature**     | `unstable_cache(fn, keyParts, { revalidate })`            | `web-researcher` against authoritative docs                                                                              |
 | **Command flag**      | `npx nx affected -t typecheck --parallel=cores-1`         | `<cmd> --help` or repo's documented usage in `package.json` scripts                                                      |

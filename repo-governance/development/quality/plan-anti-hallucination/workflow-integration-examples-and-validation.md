@@ -18,20 +18,20 @@ Case commands and separate full gates follow
 [Focused Runs and Regression Gates](../../workflow/test-driven-development/the-red-green-refactor-cycle.md#focused-runs-and-regression-gates).
 
 ```markdown
-- [ ] Edit `apps/ose-www/src/server/trpc.ts` — wrap public router with
+- [ ] Edit `apps/organiclever-www/src/server/trpc.ts` — wrap public router with
       `unstable_cache(fn, keyParts, { revalidate: 300 })` per Next.js 16 docs (verified
       2026-05-03 at https://nextjs.org/docs/app/api-reference/functions/unstable_cache,
       excerpt: "unstable_cache allows caching results of expensive operations").
       Verify the named caching cases with the focused runner command; phase/pre-PR full regression
       proof runs
-      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:test:quick`
+      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:test:quick`
       — all tests pass.
 ```
 
 ### Bad — invented file path + fabricated API
 
 ```markdown
-- [ ] Edit `apps/ose-www/src/lib/cache-config.ts` to enable Next.js automatic edge caching
+- [ ] Edit `apps/organiclever-www/src/lib/cache-config.ts` to enable Next.js automatic edge caching
       with `enableEdgeCache(true)`. Performance improves by 40%.
 ```
 

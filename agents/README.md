@@ -34,12 +34,6 @@ Create and link-check ayokoding-web content; the content and tutorial gates judg
 - [apps-ayokoding-web-link-fixer](apps-ayokoding-web-link-fixer.md) — repairs link findings
 - [apps-ayokoding-web-primer-maker](apps-ayokoding-web-primer-maker.md) — writes Primer tutorials
 
-## OSE-Web Content
-
-Create ose-web content-layer content; the content gate judges it.
-
-- [apps-ose-www-content-maker](apps-ose-www-content-maker.md) — writes ose-web content
-
 ## Docs
 
 Create, check, fix, and manage documentation, tutorials, and file organization under docs/.

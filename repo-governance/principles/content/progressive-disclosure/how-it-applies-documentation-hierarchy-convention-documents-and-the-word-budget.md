@@ -95,20 +95,20 @@ deletion, dense compression, or splitting into another auto-loaded file:
 ```markdown
 <!-- BEFORE: 2,700 bytes for a single app block -->
 
-### ose-www
+### organiclever-www
 
-- **URL**: https://oseplatform.com
-- **Production branch**: `prod-ose-www`
-- **Framework**: Next.js 16 (App Router, TypeScript, tRPC)
+- **URL**: https://organiclever.com
+- **Production branch**: `prod-organiclever-www`
+- **Framework**: Next.js 16 (App Router, TypeScript)
 - **Deployment**: Vercel
-- **Dev port**: 3100
+- **Dev port**: 3200
 
 <!-- AFTER: ~60 bytes; detail moves to app README -->
 
-| `ose-www` | oseplatform.com | 3100 | `prod-ose-www` |
+| `organiclever-www` | organiclever.com | 3200 | `prod-organiclever-www` |
 ```
 
-Detail remains fully accessible via `apps/ose-www/README.md` — it is just no longer inlined.
+Detail remains fully accessible via `apps/organiclever-www/README.md` — it is just no longer inlined.
 
 **Why this works**:
 

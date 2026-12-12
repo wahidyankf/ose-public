@@ -265,22 +265,22 @@ Per-project:
 
 ```json
 {
-  "name": "ose-www",
-  "sourceRoot": "apps/ose-www",
+  "name": "organiclever-www",
+  "sourceRoot": "apps/organiclever-www",
   "projectType": "application",
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node ../../scripts/next-with-port.mjs dev --env OSE_WWW_PORT --default 3100",
-        "cwd": "apps/ose-www"
+        "command": "node ../../scripts/next-with-port.mjs dev --env ORGANICLEVER_WWW_PORT --default 3200",
+        "cwd": "apps/organiclever-www"
       }
     },
     "build": {
       "executor": "nx:run-commands",
       "options": {
         "command": "next build",
-        "cwd": "apps/ose-www"
+        "cwd": "apps/organiclever-www"
       },
       "outputs": ["{projectRoot}/.next"]
     },
@@ -288,11 +288,11 @@ Per-project:
       "executor": "nx:run-commands",
       "options": {
         "command": "rm -rf .next",
-        "cwd": "apps/ose-www"
+        "cwd": "apps/organiclever-www"
       }
     }
   },
-  "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:ose"]
+  "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]
 }
 ```
 
@@ -389,7 +389,7 @@ Project name used by Nx CLI.
 
 **Examples**:
 
-- `"ose-www"` (app)
+- `"organiclever-www"` (app)
 - `"ts-utils"` (lib)
 
 #### `sourceRoot`
@@ -402,7 +402,7 @@ Location of source code.
 
 **Examples**:
 
-- `"apps/ose-www"` (app root)
+- `"apps/organiclever-www"` (app root)
 - `"libs/ts-utils/src"` (lib source)
 
 #### `projectType`
@@ -456,7 +456,7 @@ Executor options.
   - Examples: `"next build"`, `"tsc -p tsconfig.json"`
 - `cwd` (string): Working directory
   - Optional (defaults to workspace root)
-  - Examples: `"apps/ose-www"`, `"."`
+  - Examples: `"apps/organiclever-www"`, `"."`
 
 **Example**:
 
@@ -464,7 +464,7 @@ Executor options.
 {
   "options": {
     "command": "next build",
-    "cwd": "apps/ose-www"
+    "cwd": "apps/organiclever-www"
   }
 }
 ```
@@ -714,7 +714,7 @@ Skip Nx cache.
 **Usage**:
 
 ```bash
-NX_SKIP_NX_CACHE=true ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+NX_SKIP_NX_CACHE=true ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 ```
 
 #### `NX_DAEMON`
@@ -724,7 +724,7 @@ Enable/disable Nx daemon.
 **Usage**:
 
 ```bash
-NX_DAEMON=false ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+NX_DAEMON=false ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
 ```
 
 ## Related Documentation

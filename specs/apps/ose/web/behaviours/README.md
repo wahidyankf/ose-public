@@ -3,8 +3,8 @@
 The recursive Gherkin corpus for `ose-web`. A scenario here is the contract; the step
 definitions in `apps/ose-web/` (ExUnit) and its two E2E projects implement it.
 
-Behaviour IDs use the `OSE-WEB-xxx` range so parity reviews can map each scenario to
-its `ose-www` (`OSW-xxx`) source without colliding with it.
+Behaviour IDs use the `OSE-WEB-xxx` range. Each scenario was ported from the retired
+`ose-www` corpus (`OSW-xxx`), which stays in git history at commit `8b1a113c4`.
 
 ## Contents
 

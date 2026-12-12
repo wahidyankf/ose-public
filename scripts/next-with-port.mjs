@@ -14,7 +14,7 @@
  * Usage:
  *   node scripts/next-with-port.mjs dev   --env OSE_WWW_PORT --default 3100 [--port 4000]
  *   node scripts/next-with-port.mjs start --env OSE_WWW_PORT --default 3100 [--port 4000]
- *   node scripts/next-with-port.mjs --env OSE_WWW_PORT --default 3100 --server apps/ose-www/server.js
+ *   node scripts/next-with-port.mjs --env OSE_WWW_PORT --default 3100 --server apps/<app>/server.js
  *
  * The `--server` form is the standalone-image path: it sets `process.env.PORT` and then imports the
  * generated server, which is the only knob that server exposes.

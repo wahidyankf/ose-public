@@ -16,7 +16,6 @@ All fixer agents implement this confidence level system:
 - **tutorial-in-the-field-fixer** - ayokoding-web in-the-field tutorial fixes
 - **apps-ayokoding-web-link-fixer** - ayokoding-web link validation fixes
 - **docs-tutorial-fixer** - Tutorial quality fixes
-- **content-fixer** - ose-www Next.js content fixes
 - **readme-fixer** - README quality fixes
 - **docs-fixer** - Documentation factual accuracy fixes
 - **docs-fixer** - Documentation factual-accuracy fixes

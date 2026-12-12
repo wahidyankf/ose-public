@@ -70,8 +70,8 @@ deployable applications and shared libraries while Nx coordinates their developm
 
 ## 🧰 Run OSE locally
 
-This first run starts `ose-www`, the OSE Platform website, at <http://localhost:3100> — a small,
-visible way into the product that needs no knowledge of the other services.
+This first run starts `organiclever-www`, a small public website, at <http://localhost:3200> — a
+visible way into the workspace that needs no knowledge of the other services.
 
 Want a paced walkthrough with expected results and recovery steps? Follow
 [Getting started with OSE Public](./docs/tutorials/getting-started-with-ose-public.md).
@@ -90,7 +90,7 @@ Before installing dependencies, have these tools available:
 - The .NET SDK used by the repository's F# projects.
 - Rust (`rustfmt`) only when you edit Rust course content; no workspace project is written in Rust.
 - Rootless Podman and `jq` only for container-based or broader local-tooling work. Neither is needed for
-  the first `ose-www` website run.
+  the first `organiclever-www` website run.
 
 Follow [Set up your development environment](./docs/how-to/setup-development-environment.md) for
 macOS or Ubuntu installation commands and recovery steps for a missing tool.
@@ -126,18 +126,18 @@ List the projects that Nx can run:
 npm run nx:show -- projects
 ```
 
-The list it prints includes `ose-www`, the public website. Start that one:
+The list it prints includes `organiclever-www`, a public website. Start that one:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
 ```
 
-Open <http://localhost:3100> when the development server reports that it is ready.
+Open <http://localhost:3200> when the development server reports that it is ready.
 
-Already using port 3100? Point the site somewhere else instead of guessing which process to stop:
+Already using port 3200? Point the site somewhere else instead of guessing which process to stop:
 
 ```bash
-OSE_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www
+ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
 ```
 
 Then open <http://localhost:4000> instead.
@@ -146,7 +146,7 @@ The [Nx command guide](./docs/how-to/run-nx-commands.md) explains project discov
 targets you can run.
 
 From there, read [how OSE applications fit together](./docs/reference/system-architecture/applications.md)
-or explore the [OSE Platform app](./apps/ose-www/) itself.
+or explore the [OSE Platform website](./apps/ose-web/) itself.
 
 ## Project status
 

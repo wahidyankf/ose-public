@@ -8,7 +8,7 @@ when_to_use: "Read when determining whether a question about By-Concept tutorial
 **Universal Application**: This convention applies to **all by-concept tutorial content** across the repository:
 
 - **apps/ayokoding-web/content/** - Canonical location for programming language tutorials (Java, Golang, Python, etc.)
-- **apps/ose-www/content/** - Platform tutorials using by-concept approach
+- **apps/ose-web/priv/content/** - Platform tutorials using by-concept approach
 - **Any other location** - By-concept tutorials regardless of directory
 
 **Implementation Notes**: While these standards apply universally, platform-specific details (frontmatter, weights, navigation) are covered in site-specific skills.

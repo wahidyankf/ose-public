@@ -22,7 +22,7 @@ This convention establishes universal quality standards that apply to **all mark
 These principles apply to markdown content in:
 
 - **docs/** - Documentation (tutorials, how-to guides, reference, explanations)
-- **apps/** - ayokoding-web and ose-www content
+- **apps/** - ayokoding-web and ose-web content
 - **plans/** - Project planning documents
 - **Repository root files** - README.md, CONTRIBUTING.md, SECURITY.md, etc.
 

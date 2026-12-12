@@ -17,14 +17,14 @@ C4 Level 3 component diagrams and Level 4 code architecture for the Open Sharia 
 
 Shows the internal components within each container. Components are groupings of related functionality behind a well-defined interface.
 
-### ose-www Components (Next.js 16)
+### ose-web Components (Phoenix LiveView)
 
 **Component Responsibilities:**
 
-- **Next.js App Router**: Static generation and routing for platform content
-- **tRPC API**: Backend API for content retrieval and navigation
-- **Source Directory**: App source at `apps/ose-www/src/`
-- **Static Assets**: Images and public assets at `apps/ose-www/public/`
+- **Phoenix endpoint and LiveView pages**: Server-rendered routing for platform content
+- **Bounded contexts**: `content`, `search`, and `site_meta`, each split into domain, ports, and adapters
+- **Source Directory**: App source at `apps/ose-web/lib/ose_web/`
+- **Static Assets**: Images, styles, and scripts at `apps/ose-web/priv/static/`
 
 ### RHINO (Pinned External Executable)
 

@@ -41,7 +41,7 @@ Each app's `globals.css` uses a specific set of Tailwind v4 directives. Use only
 }
 ```
 
-See `apps/ose-www/src/app/globals.css` for the full reference implementation.
+See `apps/organiclever-www/src/app/globals.css` for the full reference implementation.
 
 ## Utility-First Approach
 

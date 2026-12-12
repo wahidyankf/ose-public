@@ -35,7 +35,6 @@ scoped to FSL-1.1-MIT; now MIT throughout.
 
 | App                    | Ecosystem    | Result                                                                                                                                                                                |
 | ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ose-www`              | npm          | All permissive after LGPL removal (see below)                                                                                                                                         |
 | `organiclever-app-web` | npm          | All permissive after LGPL removal (see below)                                                                                                                                         |
 | `organiclever-be`      | .NET (NuGet) | All permissive (MIT, Apache-2.0, PostgreSQL)                                                                                                                                          |
 | `ose-be`               | .NET (NuGet) | All permissive (MIT, Apache-2.0, PostgreSQL)                                                                                                                                          |

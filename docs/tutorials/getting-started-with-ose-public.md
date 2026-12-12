@@ -1,10 +1,10 @@
 ---
 title: Getting Started with OSE Public
-description: Run the Open Sharia Enterprise public website locally from a supported development environment
+description: Run a public website of this repository locally from a supported development environment
 category: tutorial
 tags:
   - onboarding
-  - ose-www
+  - organiclever-www
   - development
   - volta
 created: 2026-08-07
@@ -12,10 +12,10 @@ created: 2026-08-07
 
 # Getting Started with OSE Public
 
-In this tutorial, you will run the OSE public website on your computer. When you finish, the home
-page will be available at <http://localhost:3100> and will show the **Open Sharia Enterprise
-Platform** heading. Port 3100 is a default rather than a fixed address — if you have set
-`OSE_WWW_PORT`, the site listens on that port instead.
+In this tutorial, you will run one of this repository's public websites, `organiclever-www`, on your
+computer. When you finish, the home page will be available at <http://localhost:3200> and will show
+the **OrganicLever is coming soon.** heading. Port 3200 is a default rather than a fixed address — if
+you have set `ORGANICLEVER_WWW_PORT`, the site listens on that port instead.
 
 This repository is the public upstream for Open Sharia Enterprise. It is pre-alpha, so interfaces
 and architecture can change as the platform takes shape.
@@ -115,17 +115,16 @@ Podman, Go, or Java, does not block this tutorial.
 
 This repository is an [Nx](https://nx.dev/) monorepo — one repository holding several
 independently deployable applications, with Nx coordinating the tasks that build and run them.
-Start its development target for `ose-www`:
+Start its development target for `organiclever-www`:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:dev
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:dev
 ```
 
-Nx starts Next.js on the resolved port — 3100 unless `OSE_WWW_PORT` says otherwise — and keeps the
+Nx starts Next.js on the resolved port — 3200 unless `ORGANICLEVER_WWW_PORT` says otherwise — and keeps the
 terminal occupied while the server runs. Next.js prints the address it chose as its `Local:` line;
-open that address in a browser. You have succeeded when the page shows **Open Sharia
-Enterprise Platform** and the product description beginning “Open-source (MIT) platform for
-Sharia-compliant enterprise solutions.”
+open that address in a browser. You have succeeded when the page shows **OrganicLever is coming
+soon.** and the note that the product is paused for now.
 
 When you are finished, return to the terminal running the server and press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
@@ -139,7 +138,7 @@ matching version command. If it is still missing, rerun the relevant installer f
 
 ### The tool check reports Podman as missing
 
-Podman is not needed to run `ose-www`, so you can continue with this tutorial. Other repository
+Podman is not needed to run `organiclever-www`, so you can continue with this tutorial. Other repository
 targets may require it. When you need one, install rootless Podman and the Compose provider on macOS
 or Ubuntu as described in the setup guide, then confirm the check finds it:
 
@@ -150,23 +149,23 @@ npm run doctor
 For the complete, multi-language environment and container guidance, see
 [Set Up Your Development Environment](../how-to/setup-development-environment.md).
 
-### Port 3100 is already in use
+### Port 3200 is already in use
 
 Another local server is using the website's default port. If it is an earlier OSE development
 server, stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd> in its terminal, then rerun the development command.
 Do not stop an unfamiliar process just to free the port.
 
 When the port is held by something you do not recognize, move the website instead of the other
-process. The development target reads `OSE_WWW_PORT` and falls back to 3100 only when that variable
+process. The development target reads `ORGANICLEVER_WWW_PORT` and falls back to 3200 only when that variable
 is unset:
 
 ```bash
-OSE_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- \
-  npm exec nx -- run ose-www:dev
+ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- \
+  npm exec nx -- run organiclever-www:dev
 ```
 
 Open <http://localhost:4000> instead. A value that is not a usable port number stops startup and
-names the variable, rather than quietly reverting to 3100. Every app that serves a port takes the same
+names the variable, rather than quietly reverting to 3200. Every app that serves a port takes the same
 override, under its own variable name — see
 [Overriding a port](../reference/web-sites.md#overriding-a-port).
 
@@ -175,15 +174,16 @@ override, under its own variable name — see
 Regenerate the website build through its declared Nx target, then start development again:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:build
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:dev
+./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:build
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:dev
 ```
 
-The build target regenerates its search data before creating the local Next.js output.
+The build target creates the local Next.js output.
 
 ## Choose your next step
 
 You now have a working public-site development loop. To understand the product direction, read the
 [product overview](../../README.md#-understand-the-product) and [plans index](../../plans/README.md).
 To explore this website's architecture and available development
-targets, continue with the [ose-www README](../../apps/ose-www/README.md).
+targets, continue with the [organiclever-www README](../../apps/organiclever-www/README.md). The OSE
+Platform website itself is the Phoenix app [ose-web](../../apps/ose-web/README.md).

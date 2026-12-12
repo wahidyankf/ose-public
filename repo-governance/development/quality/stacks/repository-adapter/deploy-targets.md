@@ -16,7 +16,6 @@ one deployer agent; its parameters moved here unchanged. Every Vercel project be
 | Target             | Environment                                | Workflow                                                                                                                                               | Verification                               |
 | ------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | `organiclever-www` | production, branch `prod-organiclever-www` | direct force-push of `main` (reference `01`) for emergency or on-demand deploys; `organiclever-www-test-local-deploy-prod.yml` runs the scheduled ones | Vercel build of project `organiclever-www` |
-| `ose-www`          | production, branch `prod-ose-www`          | direct force-push of `main` (reference `01`); Vercel builds Next.js                                                                                    | Vercel build of project `ose-www`          |
 | `web-ui-storybook` | production, branch `prod-web-ui`           | direct force-push of `main` (reference `01`); Vercel runs `npx nx run web-ui:build-storybook` and serves `libs/web-ui/storybook-static`                | Vercel build of project `web-ui`           |
 
 Parent: [Repository Adapter](../repository-adapter.md).

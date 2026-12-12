@@ -25,7 +25,6 @@ all use the same MIT text.
 | `LICENSE` (root)          | MIT     |       |
 | `apps/ayokoding-web/`     | MIT     |       |
 | `apps/organiclever-www/`  | MIT     |       |
-| `apps/ose-www/`           | MIT     |       |
 | `specs/`                  | MIT     |       |
 | `libs/fsharp-env-loader/` | MIT     |       |
 | `libs/ts-env-loader/`     | MIT     |       |

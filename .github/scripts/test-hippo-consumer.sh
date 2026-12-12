@@ -90,7 +90,6 @@ const scripts = require("./package.json").scripts;
 const guarded = [
   "build", "test", "lint",
   "affected:build", "affected:test", "affected:lint", "graph", "nx", "nx:show",
-  "dev:ose-www",
   "test:validators"
 ];
 for (const name of guarded) {
@@ -122,7 +121,6 @@ if (!scripts["nx:show"].includes("--class ephemeral")) process.exit(1);
 for (const name of ["build", "test", "lint", "affected:build", "affected:test", "affected:lint"]) {
   if (!scripts[name].includes("--class ephemeral")) process.exit(1);
 }
-if (!scripts["dev:ose-www"].includes("--class service")) process.exit(1);
 if (scripts.doctor !== ".github/scripts/run-doctor.sh") process.exit(1);
 '
 

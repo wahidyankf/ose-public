@@ -21,7 +21,6 @@ canonical set, organized by tier:
 
 | Filename                                      | Domain             | Deploys to              |
 | --------------------------------------------- | ------------------ | ----------------------- |
-| `ose-www-test-local-deploy-prod.yml`          | `ose-www`          | `prod-ose-www`          |
 | `organiclever-www-test-local-deploy-prod.yml` | `organiclever-www` | `prod-organiclever-www` |
 
 ## VM-served site workflows — own jobs, deploy by dispatch

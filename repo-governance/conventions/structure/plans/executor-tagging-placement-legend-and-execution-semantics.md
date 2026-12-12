@@ -12,7 +12,7 @@ Continues [Executor Tagging — Git-Mechanical Steps](./executor-tagging-git-mec
 **Placement**: the tag goes at the START of the checkbox text, immediately after `- [ ]`:
 
 ```markdown
-- [ ] [AI] Edit `apps/ose-www/src/server/trpc.ts`: … — acceptance: …
+- [ ] [AI] Edit `apps/organiclever-www/src/server/trpc.ts`: … — acceptance: …
 - [ ] [HUMAN] Unplug the power cable to the test rig and confirm the LED is off — acceptance: operator confirms power removed
 ```
 

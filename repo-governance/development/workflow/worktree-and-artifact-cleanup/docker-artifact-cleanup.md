@@ -10,7 +10,7 @@ brought up, the containers, networks, and anonymous volumes those projects creat
 it built locally for them. Inventory before removal, as for every other class.
 
 Run this **before** the worktree is removed. The dev stacks (`infra/dev/ayokoding-web`,
-`infra/dev/organiclever-www`, `infra/dev/ose-www`) build from worktree paths, so a running stack
+`infra/dev/organiclever-www`) build from worktree paths, so a running stack
 holds references into the directory the next step deletes.
 
 ## A Dev Stack Is Shared Machine State

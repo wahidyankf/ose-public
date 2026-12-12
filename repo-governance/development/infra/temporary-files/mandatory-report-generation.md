@@ -25,18 +25,17 @@ All checker agents in the following families MUST write audit reports to `local-
 3. **tutorial-by-example-checker** - By-example tutorial validation (ayokoding-web)
 4. **content-checker** - Educational content factual accuracy validation
 5. **apps-ayokoding-web-link-checker** - Link validation (ayokoding-web)
-6. **content-checker** - Content validation (ose-www, Next.js)
-7. **docs-checker** - Documentation factual accuracy validation
-8. **docs-link-checker** - External and internal link validation
-9. **docs-tutorial-checker** - Tutorial quality validation
-10. **readme-checker** - README quality validation
-11. **plan-checker** - Plan readiness validation
-12. **plan-execution-checker** - Implementation validation
-13. **tutorial-in-the-field-checker** - In-the-field content validation (ayokoding-web)
-14. **docs-software-engineering-separation-checker** - Software engineering docs separation validation
-15. **repo-workflow-checker** - Workflow documentation quality validation
-16. **specs-checker** - Gherkin/BDD specs directory structural and content validation
-17. **swe-reviewer** - Software code quality validation
+6. **docs-checker** - Documentation factual accuracy validation
+7. **docs-link-checker** - External and internal link validation
+8. **docs-tutorial-checker** - Tutorial quality validation
+9. **readme-checker** - README quality validation
+10. **plan-checker** - Plan readiness validation
+11. **plan-execution-checker** - Implementation validation
+12. **tutorial-in-the-field-checker** - In-the-field content validation (ayokoding-web)
+13. **docs-software-engineering-separation-checker** - Software engineering docs separation validation
+14. **repo-workflow-checker** - Workflow documentation quality validation
+15. **specs-checker** - Gherkin/BDD specs directory structural and content validation
+16. **swe-reviewer** - Software code quality validation
 
 **NO EXCEPTIONS**: Checker agents MUST NOT output results in conversation only. All validation findings MUST be written to audit report files.
 

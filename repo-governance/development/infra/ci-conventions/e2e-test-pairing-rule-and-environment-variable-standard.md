@@ -9,11 +9,11 @@ when_to_use: Use when wiring an E2E runner or env variable.
 
 Each app pairs with dedicated E2E runner projects for end-to-end testing.
 
-| App Type                        | E2E Pairing                                    |
-| ------------------------------- | ---------------------------------------------- |
-| Backend (`ayokoding-web`, etc.) | Dedicated `*-be-e2e` Playwright runner project |
-| Frontend (`ose-www`, etc.)      | Dedicated `*-fe-e2e` Playwright runner project |
-| Content platforms               | Both `*-be-e2e` and `*-fe-e2e` runners         |
+| App Type                            | E2E Pairing                                    |
+| ----------------------------------- | ---------------------------------------------- |
+| Backend (`ayokoding-web`, etc.)     | Dedicated `*-be-e2e` Playwright runner project |
+| Frontend (`organiclever-www`, etc.) | Dedicated `*-fe-e2e` Playwright runner project |
+| Content platforms                   | Both `*-be-e2e` and `*-fe-e2e` runners         |
 
 Each product app has its own dedicated E2E runner (`*-be-e2e`, `*-fe-e2e`) scoped to that product's
 scenarios.

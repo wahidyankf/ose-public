@@ -26,7 +26,6 @@ when_to_use: "Use when a request calls for the maker stage."
 | apps-ayokoding-web-general-maker    | General learning content, blog posts               | Navigation files, overview pages, indices         | Write, Edit           |
 | apps-ayokoding-web-by-example-maker | By-example tutorials with annotated code           | 75-90 examples, diagrams, educational annotations | Write, Edit           |
 | docs-tutorial-maker                 | Tutorial content with narrative flow               | Learning objectives, diagrams, code examples      | Write, Edit           |
-| apps-ose-www-content-maker          | Platform update posts, about pages                 | Navigation, asset references                      | Write, Edit           |
 | readme-maker                        | README sections with engaging content              | Links to detailed docs, cross-references          | Write, Edit           |
 
 **Note**: `rules-maker` is a special case that uses bash commands (cat, sed, awk) instead of Edit/Write tools for file operations.

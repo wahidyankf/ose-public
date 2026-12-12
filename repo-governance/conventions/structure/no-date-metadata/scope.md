@@ -25,10 +25,10 @@ All markdown files outside the website app directories:
 Content files under the following app directories that render in the UI may keep their dates because human readers see "last updated" in the browser and it communicates content freshness directly:
 
 - `apps/ayokoding-web/` — educational platform content
-- `apps/ose-www/` — platform marketing content
+- `apps/ose-web/` — platform marketing content (`priv/content/`)
 - `apps/organiclever-www/` — OrganicLever marketing site content
 
-The `date:` field in ose-www post frontmatter (publication date, not maintenance date) is also unaffected.
+The `date:` field in ose-web post frontmatter (publication date, not maintenance date) is also unaffected.
 
 ## The `created:` Frontmatter Field is Unaffected
 

@@ -1,10 +1,11 @@
 # OSE Web (Phoenix)
 
-Elixir Phoenix LiveView + GraphQL (Absinthe) rewrite of the OSE platform public
-site, keeping behaviour parity with [`ose-www`](../ose-www/README.md). One OTP
+Elixir Phoenix LiveView + GraphQL (Absinthe) implementation of the OSE platform public
+site, the one implementation of `www.oseplatform.com`. It replaced the old Next.js site
+`ose-www`, which is retired; its source stays in git history at commit `8b1a113c4`. One OTP
 application serves server-rendered LiveView pages from one Phoenix endpoint, and the
 GraphQL API at `/api/graphql` in development, test, and e2e builds. The production
-release omits GraphQL. `apps/ose-www` stays the reference implementation until cutover.
+release omits GraphQL.
 
 ## Architecture
 
@@ -27,8 +28,8 @@ The corpus lives at `specs/apps/ose/web/`; see
 
 ## Content
 
-- `priv/content/` is the shipped corpus: `about.md` and `updates/*.md` (copied from
-  `apps/ose-www/content`). Files whose names start with `_` (such as `updates/_index.md`) are
+- `priv/content/` is the shipped corpus: `about.md` and `updates/*.md` (carried over from
+  the retired `ose-www` site). Files whose names start with `_` (such as `updates/_index.md`) are
   never published.
 - `tests/e2e-fixtures/content/` is the fixture corpus both e2e homes assert against. It
   carries a fixture `_index.md` so the section-file rule is checked over the public boundary.

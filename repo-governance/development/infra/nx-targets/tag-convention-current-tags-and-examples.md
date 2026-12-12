@@ -14,9 +14,9 @@ when_to_use: Use when copying an existing project's tag set as a template or che
 | `ayokoding-web-fe-e2e`    | `["type:e2e", "platform:playwright", "lang:ts", "domain:ayokoding"]`    |
 | `organiclever-www`        | `["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]`     |
 | `organiclever-www-fe-e2e` | `["type:e2e", "platform:playwright", "lang:ts", "domain:organiclever"]` |
-| `ose-www`                 | `["type:app", "platform:nextjs", "lang:ts", "domain:ose"]`              |
-| `ose-www-be-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
-| `ose-www-fe-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
+| `ose-web`                 | `["type:app", "platform:phoenix", "lang:elixir", "domain:ose"]`         |
+| `ose-web-be-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
+| `ose-web-fe-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
 | `ayokoding-data`          | `["type:lib", "lang:ts", "domain:ayokoding"]`                           |
 | `fsharp-env-loader`       | `["type:lib", "lang:fsharp", "domain:config"]`                          |
 | `ts-env-loader`           | `["type:lib", "lang:ts", "domain:config"]`                              |
@@ -47,8 +47,8 @@ A Next.js frontend app follows the same four-dimension shape:
 
 ```json
 {
-  "name": "ose-www",
-  "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:ose"]
+  "name": "organiclever-www",
+  "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]
 }
 ```
 

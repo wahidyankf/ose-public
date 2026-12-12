@@ -22,11 +22,11 @@ ose/<repo>/<app>/<env>/<secret>
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ose`      | Fixed namespace label for this project. It names no repository and implies no parent repository.                                                       |
 | `<repo>`   | The owning repository's name (`ose-public` for an item this repository owns), or `global` for an item every repository naming items under `ose/` uses. |
-| `<app>`    | The application or tool the item serves, such as `ose-www` for the OSE website.                                                                        |
+| `<app>`    | The application or tool the item serves, such as `ose-web` for the OSE website.                                                                        |
 | `<env>`    | The deployment environment, such as `staging`.                                                                                                         |
 | `<secret>` | What the item holds, such as `cosign-password`.                                                                                                        |
 
-Every segment is lowercase kebab-case. Example: `ose/ose-public/ose-www/staging/cosign-password`.
+Every segment is lowercase kebab-case. Example: `ose/ose-public/ose-web/staging/cosign-password`.
 
 **Active** means any tracked file outside `generated-reports/` and `plans/done/`.
 
@@ -50,7 +50,7 @@ adoption amends this standard first.
   `/`-separated lowercase kebab-case segments, the first is `ose`, and the second is a repository
   name or `global`.
 - **Violates:** an active tracked file creates, reads, or names an item without that shape, such as
-  `ose-www-staging/cosign-password`, which carries neither the namespace nor the owner.
+  `ose-web-staging/cosign-password`, which carries neither the namespace nor the owner.
 
 ## Enforcement
 

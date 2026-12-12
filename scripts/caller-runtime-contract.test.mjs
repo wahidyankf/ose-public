@@ -25,10 +25,8 @@ const PACKAGE_SCRIPTS = JSON.parse(readFileSync(join(REPO, "package.json"), "utf
 
 // package.json stacks that start a Compose project in the foreground, each mapped to the HIPPO class it runs under. Each
 // runs its Compose call through scripts/container-compose inside that supervised command, so the preflight and the
-// provider are admitted with the workload.
-const PACKAGE_STACKS = {
-  "dev:ose-www": "service",
-};
+// provider are admitted with the workload. None is declared today; a new stack is added here with its class.
+const PACKAGE_STACKS = {};
 
 const FAKES = {
   // Logs every call. `compose` dispatches only to a provider that is an executable inside FIXTURE_BIN, as a real

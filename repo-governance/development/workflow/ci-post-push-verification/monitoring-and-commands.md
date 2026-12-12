@@ -25,10 +25,10 @@ See [CI Monitoring Convention](../../workflow/ci-monitoring.md) for:
 git diff HEAD~1 --name-only
 
 # Trigger a specific workflow on main
-gh workflow run ose-www-test-local-deploy-prod.yml
+gh workflow run organiclever-www-test-local-deploy-prod.yml
 
 # List recent runs for a workflow to find the run ID
-gh run list --workflow=ose-www-test-local-deploy-prod.yml --limit=5
+gh run list --workflow=organiclever-www-test-local-deploy-prod.yml --limit=5
 
 # Check run status once every 2 minutes — never use gh run watch
 gh run view <run-id> --json conclusion,status,jobs

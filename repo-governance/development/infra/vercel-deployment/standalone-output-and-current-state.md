@@ -29,10 +29,9 @@ Include any directory that contains build-time generated files the runtime depen
 
 ## Current State of Vercel Apps
 
-| App                | `vercel.json` location              | `buildCommand` status                       | Notes                                     |
-| ------------------ | ----------------------------------- | ------------------------------------------- | ----------------------------------------- |
-| `organiclever-www` | `apps/organiclever-www/vercel.json` | Not set (no build-time targets at present)  | At risk if build-time targets are added   |
-| `ose-www`          | `apps/ose-www/vercel.json`          | Set (`generate-search-data` + `next build`) | Next.js build with search data generation |
+| App                | `vercel.json` location              | `buildCommand` status                      | Notes                                   |
+| ------------------ | ----------------------------------- | ------------------------------------------ | --------------------------------------- |
+| `organiclever-www` | `apps/organiclever-www/vercel.json` | Not set (no build-time targets at present) | At risk if build-time targets are added |
 
 ## When to Check
 

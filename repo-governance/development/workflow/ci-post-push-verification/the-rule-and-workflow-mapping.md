@@ -16,7 +16,6 @@ After pushing app or library code — to the PR branch under `*-to-pr` modes, or
 
 | App(s) Changed                                                | Workflow to Trigger                           |
 | ------------------------------------------------------------- | --------------------------------------------- |
-| `apps/ose-www/`                                               | `ose-www-test-local-deploy-prod.yml`          |
 | `apps/organiclever-www/`                                      | `organiclever-www-test-local-deploy-prod.yml` |
 | `apps/ayokoding-web/` and its two `ayokoding-web-*-e2e` homes | `ayokoding-web-test-deploy-prod.yml`          |
 | `apps/ose-web/` and its two `ose-web-*-e2e` homes             | `ose-web-test-deploy-prod.yml`                |

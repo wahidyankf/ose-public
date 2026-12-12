@@ -11,15 +11,15 @@ development path.
 
 ## Start with the workflow family
 
-| Family                       | What it does                                                                                         | Where to look                                                                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Pull-request and main checks | Validates affected workspace quality and environment contracts                                       | `pr-quality-gate.yml`, `validate-env.yml`                                                                                      |
-| Dependency audit             | Looks for dependency risk                                                                            | `dependency-vulnerability-audit.yml`                                                                                           |
-| Non-product full quality     | Runs complete library and executable-tool test layers twice daily or on demand                       | `non-product-full-quality.yml`                                                                                                 |
-| Website delivery             | Tests each public website before its managed delivery step                                           | `ose-www-test-local-deploy-prod.yml`, `organiclever-www-test-local-deploy-prod.yml`, and `_reusable-www-test-local-deploy.yml` |
-| VM-served site delivery      | Tests a site twice daily and, only when every test passes, asks the private repository to deploy it  | `ayokoding-web-test-deploy-prod.yml`, `ose-web-test-deploy-prod.yml`                                                           |
-| UI artifacts                 | Builds the web UI artifact when its inputs change                                                    | `web-ui-build-deploy-prod.yml`                                                                                                 |
-| Pinned local tools           | Proves the pinned HIPPO and RHINO consumer contracts on Linux and macOS before merge and twice daily | `hippo-consumer-smoke.yml`, `rhino-consumer-smoke.yml`                                                                         |
+| Family                       | What it does                                                                                         | Where to look                                                                           |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Pull-request and main checks | Validates affected workspace quality and environment contracts                                       | `pr-quality-gate.yml`, `validate-env.yml`                                               |
+| Dependency audit             | Looks for dependency risk                                                                            | `dependency-vulnerability-audit.yml`                                                    |
+| Non-product full quality     | Runs complete library and executable-tool test layers twice daily or on demand                       | `non-product-full-quality.yml`                                                          |
+| Website delivery             | Tests each public website before its managed delivery step                                           | `organiclever-www-test-local-deploy-prod.yml` and `_reusable-www-test-local-deploy.yml` |
+| VM-served site delivery      | Tests a site twice daily and, only when every test passes, asks the private repository to deploy it  | `ayokoding-web-test-deploy-prod.yml`, `ose-web-test-deploy-prod.yml`                    |
+| UI artifacts                 | Builds the web UI artifact when its inputs change                                                    | `web-ui-build-deploy-prod.yml`                                                          |
+| Pinned local tools           | Proves the pinned HIPPO and RHINO consumer contracts on Linux and macOS before merge and twice daily | `hippo-consumer-smoke.yml`, `rhino-consumer-smoke.yml`                                  |
 
 The workflow filenames are the authoritative inventory. This map names stable
 families rather than maintaining a fragile duplicate list.

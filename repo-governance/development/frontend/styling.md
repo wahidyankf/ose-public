@@ -5,7 +5,7 @@ when_to_use: Use when writing or reviewing CSS/Tailwind styling in any frontend 
 
 # Styling Convention
 
-CSS and Tailwind v4 conventions for all frontend applications in the open-sharia-enterprise monorepo. These rules govern how styles are written, organized, and maintained across `ose-www` and `organiclever-www`.
+CSS and Tailwind v4 conventions for all frontend applications in the open-sharia-enterprise monorepo. These rules govern how styles are written, organized, and maintained across `organiclever-www`.
 
 ## Contents
 

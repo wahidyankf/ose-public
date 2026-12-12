@@ -35,10 +35,9 @@ Multiple agent families implement this pattern. See [AI Agents Index](../../../.
 1. **repo-rules-\*** - Repository-wide consistency
 2. **apps-ayokoding-web-\*** - Content (ayokoding-web, Go)
 3. **docs-tutorial-\*** - Tutorial quality
-4. **apps-ose-www-content-\*** - Next.js 16 content (ose-web)
-5. **readme-\*** - README quality
-6. **docs-\*** - Documentation factual accuracy
-7. **plan-\*** - Plan completeness and structure
+4. **readme-\*** - README quality
+5. **docs-\*** - Documentation factual accuracy
+6. **plan-\*** - Plan completeness and structure
 
 Each family has:
 

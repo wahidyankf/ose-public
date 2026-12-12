@@ -683,7 +683,7 @@ export class CampaignController {
 
 ```
 apps/
-├── ose-www/         # Next.js 16 content platform (TypeScript, tRPC)
+├── ose-web/                  # Elixir Phoenix LiveView content platform
 ├── ayokoding-web/            # Go and htmx content platform (content in apps/ayokoding-web/content/)
 ├── organiclever-www/         # Next.js 16 landing website
 └── Rhino/                # F# CLI tool (repository management)
@@ -1208,7 +1208,7 @@ fn calculate_zakat(wealth: f64, nisab: f64) -> Result<f64, ZakatError> {
 
 **OSE Platform Usage**:
 
-- **TypeScript**: `ose-www`, `organiclever-www` — all web frontends and tRPC backends
+- **TypeScript**: `organiclever-www` — the web frontend
 - **F#**: `fsharp-env-loader` (shared env-loading library; its app consumers live outside this repo)
 
 **When to Choose**:

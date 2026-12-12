@@ -8,7 +8,7 @@ when_to_use: "Read when determining whether a question about Cookbook tutorials 
 **Universal Application**: This convention applies to **all cookbook tutorial content** across the repository:
 
 - **apps/ayokoding-web/content/** - Canonical location for programming language cookbooks (Java, Golang, Python, etc.)
-- **apps/ose-www/content/** - Platform cookbooks using recipe approach
+- **apps/ose-web/priv/content/** - Platform cookbooks using recipe approach
 - **Any other location** - Cookbook tutorials regardless of directory
 
 **Implementation Notes**: While these standards apply universally, platform-specific details (frontmatter, weights, navigation) are covered in site-specific skills.

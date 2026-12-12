@@ -128,4 +128,5 @@ Waivers, each reasoned where it applies:
 earmark) are recorded in [the security waiver register](../../docs/reference/security-waivers.md).
 
 `hpax` was upgraded from 1.1.0 to 1.1.1, which fixes three advisories. 1.1.1 was published 2026-12-11, so an
-age waiver applies until 2026-12-25 (owner rule: 14 days), recorded in the same register.
+age waiver applies until 2026-12-25 (owner rule: 14 days). Owner decision, 2026-12-12: the rule departs from the
+60-day floor in the dependency-bump policy. Both waivers are recorded in the same register.

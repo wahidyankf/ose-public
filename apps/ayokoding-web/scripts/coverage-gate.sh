@@ -1,8 +1,9 @@
 #!/bin/sh
 # Unit gate for ayokoding-web (test-and-gate contract C15). One profile covers
 # the whole production tree (internal/... and cmd/...), measured by the unit
-# tests plus the BDD unit bindings (tests/bdd, adapter=unit). Integration and
-# e2e suites never feed this profile. The 99% floor is enforced here, and an
+# tests plus the BDD unit bindings (tests/bdd, adapter=unit); the
+# tests/architecture unit tests run in the same pass. Integration and e2e
+# suites never feed this profile. The 99% floor is enforced here, and an
 # empty or unreadable report fails the gate instead of passing it.
 set -eu
 

@@ -19,7 +19,10 @@ The earlier Next.js site is removed. The app reads its Markdown, manifests and p
 ### Hexagonal layers
 
 The module follows a hexagonal layout with a light domain model. Each package under `cmd` and `internal`
-belongs to one layer, and dependencies point inward.
+belongs to one layer, and dependencies point inward. It applies the repository's
+[Hexagonal Architecture](../../../../repo-governance/development/pattern/hexagonal-architecture.md) pattern with two
+departures: a light domain model without bounded contexts, and outbound adapters under `adapters/out` rather than an
+Infrastructure layer.
 
 | Layer             | Packages                                                                              | May import                                    |
 | ----------------- | ------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -34,10 +37,11 @@ belongs to one layer, and dependencies point inward.
   and no third-party module.
 - An application use case also does no I/O of its own. It reads files only through `io/fs`, the read-only
   file-system port, and imports no third-party module.
-- Adapters hold the libraries: goldmark, chroma, and bluemonday in `corpus`, YAML in the readers.
+- Adapters hold the libraries: goldmark, chroma, bluemonday, and the YAML front-matter parser all live in `corpus`.
+  The other readers use only the standard library; `manifestfs` decodes its JSON with `encoding/json`.
 - `internal/wiring` is the composition root. It snapshots the process environment (`OSEnvironment`) and builds
   the served `Deps` and the parity host from the adapters.
-- One departure from the design: config and corpus-root resolution (`ResolveConfig`, `ResolveCorpus`) and the
+- A further departure from the design: config and corpus-root resolution (`ResolveConfig`, `ResolveCorpus`) and the
   canned fixture builder (`FixtureDeps`) stay in `internal/adapters/in/web`. They read only the injected
   `Environment` and `Sources` seams, never process state. The handler tests in that package build their servers
   from `FixtureDeps`, and they cannot import `internal/wiring`, which imports `web`.
@@ -73,7 +77,8 @@ flowchart LR
 
 `.golangci.yml` runs every golangci-lint linter on production and test code, apart from a short list it disables
 with a reason for each. `nolintlint` requires a linter name and a reason on every `//nolint` comment, and each
-exclusion names its paths and says why. The `lint` target runs the formatter check, golangci-lint, and NilAway.
+exclusion names its paths and says why. The `lint` target runs the formatter check, golangci-lint, NilAway, `shfmt`
+over `scripts`, and oxlint over `assets/js`.
 `govulncheck` is a module tool, but no gate runs it: the [SDLC gate standard](../../../../docs/reference/sdlc-gate-standard.md)
 keeps dependency audits on a schedule, outside every gate surface.
 

@@ -31,6 +31,13 @@ artifact another actor created stays out of scope even when it looks abandoned �
 **Never in scope, anywhere:** a `.env*` file or any other local secret. The primary checkout holds
 the only copies, and nothing there is removable except regenerable build output.
 
+A delivery landing on the default branch also starts this workflow, immediately and in the same session: whoever
+merged the pull request into `origin/main`, pushed to `origin/main`, or committed to local `main` runs it for exactly
+the artifacts that delivery created — the task worktree and branch, the regenerable build output and build cache it
+produced, and its `local-tmp/` scratch — before starting other work. Leaving the delivery's worktree in place while
+the next unit starts, or waiting until a session ends, violates this rule. This trigger is enforced by instruction
+alone, with no deterministic check: only the delivering actor can prove which artifacts the delivery created.
+
 ## Steps
 
 1. **Confirm the terminal gate.** Every delivery unit that used the worktree is delivered, or the work is deliberately

@@ -401,6 +401,8 @@ jobs:
         flutter,
         go,
         go-integration,
+        elixir,
+        elixir-integration,
         python,
         python-integration,
       ]
@@ -420,6 +422,8 @@ jobs:
           NEEDS_FLUTTER: ${{ needs.flutter.result }}
           NEEDS_GO: ${{ needs.go.result }}
           NEEDS_GO_INTEGRATION: ${{ needs.go-integration.result }}
+          NEEDS_ELIXIR: ${{ needs.elixir.result }}
+          NEEDS_ELIXIR_INTEGRATION: ${{ needs.elixir-integration.result }}
           NEEDS_PYTHON: ${{ needs.python.result }}
           NEEDS_PYTHON_INTEGRATION: ${{ needs.python-integration.result }}
         shell: bash
@@ -443,6 +447,8 @@ jobs:
           require_success flutter "$NEEDS_FLUTTER"
           require_success go "$NEEDS_GO"
           require_success go-integration "$NEEDS_GO_INTEGRATION"
+          require_success elixir "$NEEDS_ELIXIR"
+          require_success elixir-integration "$NEEDS_ELIXIR_INTEGRATION"
           require_success python "$NEEDS_PYTHON"
           require_success python-integration "$NEEDS_PYTHON_INTEGRATION"
           if [ "$status" -ne 0 ]; then

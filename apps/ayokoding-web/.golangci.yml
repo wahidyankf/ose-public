@@ -1,4 +1,4 @@
-# ayokoding-web Go lint policy: the strict shared template, filled for this module.
+# ayokoding-web Go lint policy: this module's own, the strictest set (linters default: all).
 #
 # - Production code: every linter runs; depguard keeps each hexagonal layer to its allowed imports, mirroring
 #   tests/architecture.

@@ -9,6 +9,7 @@ import { createBdd } from "playwright-bdd";
 // @scenario specs/apps/ose/web/behaviours/frontend/landing/landing-page.feature: The landing page explains why the platform is open source
 // @scenario specs/apps/ose/web/behaviours/frontend/landing/landing-page.feature: The landing page notes that the platform is in pre-alpha development
 // @scenario specs/apps/ose/web/behaviours/frontend/landing/landing-page.feature: The header links to Updates, About, Documentation, and GitHub
+// @scenario specs/apps/ose/web/behaviours/frontend/landing/landing-page.feature: The landing page offers GitHub and RSS feed icon links with accessible names
 // @scenario specs/apps/ose/web/behaviours/frontend/landing/landing-page.feature: The footer shows the copyright line and the AyoKoding link
 
 const { When, Then } = createBdd();
@@ -60,6 +61,11 @@ Then("the page shows the note {string}", async ({ page }, text: string) => {
 
 Then("the header contains a {string} link to {string}", async ({ page }, text: string, href: string) => {
   const link = page.locator("header").getByRole("link", { name: text, exact: true });
+  await expect(link).toHaveAttribute("href", href);
+});
+
+Then("the page has an icon link named {string} to {string}", async ({ page }, name: string, href: string) => {
+  const link = page.locator("section").first().getByRole("link", { name, exact: true });
   await expect(link).toHaveAttribute("href", href);
 });
 

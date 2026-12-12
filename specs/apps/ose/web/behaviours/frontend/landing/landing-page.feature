@@ -55,6 +55,12 @@ Feature: Landing Page
     And the header contains a "GitHub" link to "https://github.com/wahidyankf/ose-public"
 
   # Behaviour: OSE-WEB-008
+  Scenario: The landing page offers GitHub and RSS feed icon links with accessible names
+    When the landing page is rendered
+    Then the page has an icon link named "GitHub" to "https://github.com/wahidyankf/ose-public"
+    And the page has an icon link named "RSS feed" to "/feed.xml"
+
+  # Behaviour: OSE-WEB-008
   Scenario: The footer shows the copyright line and the AyoKoding link
     When the landing page is rendered
     Then the footer shows the copyright line for Open Sharia Enterprise Platform under MIT

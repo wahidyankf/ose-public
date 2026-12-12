@@ -268,3 +268,17 @@ Then("it references the sitemap URL", async () => {
 Then("the sitemap URL is on the canonical host {string}", async ({}, host: string) => {
   expect(backendState.robotsTxt as string).toContain(`https://${host}/sitemap.xml`);
 });
+
+When("the search endpoint is queried for {string}", async ({ request }, query: string) => {
+  const response = await request.get("/api/search", { params: { q: query } });
+  expect(response.ok()).toBeTruthy();
+  backendState.searchResults = await response.json();
+});
+
+Then("each result contains a title, slug, excerpt, and href", async () => {
+  const first = (backendState.searchResults as Record<string, unknown>[])[0]!;
+  expect(first).toHaveProperty("title");
+  expect(first).toHaveProperty("slug");
+  expect(first).toHaveProperty("excerpt");
+  expect(first).toHaveProperty("href");
+});

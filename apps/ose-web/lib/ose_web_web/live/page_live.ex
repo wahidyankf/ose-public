@@ -15,6 +15,8 @@ defmodule OseWebWeb.PageLive do
 
   use Phoenix.LiveView
 
+  import OseWebWeb.Icons
+
   alias OseWeb.SiteMeta
 
   @updates_description "Weekly and monthly updates on OSE Platform development"
@@ -157,57 +159,65 @@ defmodule OseWebWeb.PageLive do
   @impl true
   def render(%{live_action: :home} = assigns) do
     ~H"""
-    <section>
-      <h1>Open Sharia Enterprise Platform</h1>
-      <p><strong>Built in the Open · Sharia-Compliant · Enterprise-Ready</strong></p>
-      <p>{@mission}</p>
-      <p>
-        <a href="/about">Learn More →</a>
-        <a href="https://github.com/wahidyankf/ose-public" target="_blank" rel="noopener noreferrer">GitHub →</a>
-      </p>
-      <h2>Why Open Source?</h2>
-      <ul>
-        <li><strong>Transparency &amp; Trust</strong> — Full visibility into compliance implementation and security practices</li>
-        <li><strong>Accessible Code</strong> — Anyone can read, learn from, and self-host the platform</li>
-        <li><strong>Converts to MIT</strong> — Each release becomes fully open-source after 2 years</li>
-      </ul>
-      <p>Currently in pre-alpha development.</p>
-      <p>
-        <a href="https://github.com/wahidyankf/ose-public" aria-label="GitHub">GitHub</a>
-        <a href="/feed.xml" aria-label="RSS feed">RSS</a>
-      </p>
+    <section class="landing">
+      <div class="hero">
+        <h1>Open Sharia Enterprise Platform</h1>
+        <p class="tagline"><strong>Built in the Open · Sharia-Compliant · Enterprise-Ready</strong></p>
+        <p class="mission">{@mission}</p>
+        <p class="hero-actions">
+          <a class="button button-primary" href="/about">Learn More →</a>
+          <a class="button button-outline" href="https://github.com/wahidyankf/ose-public" target="_blank" rel="noopener noreferrer">GitHub →</a>
+        </p>
+      </div>
+      <div class="why">
+        <h2>Why Open Source?</h2>
+        <ul class="reasons">
+          <li><strong>Transparency &amp; Trust</strong> — Full visibility into compliance implementation and security practices</li>
+          <li><strong>Accessible Code</strong> — Anyone can read, learn from, and self-host the platform</li>
+          <li><strong>Converts to MIT</strong> — Each release becomes fully open-source after 2 years</li>
+        </ul>
+        <p>Currently in pre-alpha development.</p>
+      </div>
+      <div class="social">
+        <a href="https://github.com/wahidyankf/ose-public" aria-label="GitHub" class="icon-button"><.github_icon /><span class="visually-hidden">GitHub</span></a>
+        <a href="/feed.xml" aria-label="RSS feed" class="icon-button"><.rss_icon /><span class="visually-hidden">RSS</span></a>
+      </div>
     </section>
     """
   end
 
   def render(%{live_action: :about} = assigns) do
     ~H"""
-    <article>
-      <%= if @page do %>
-        <.breadcrumb trail={[{"Home", "/"}]} />
-        <h1>{@page.title}</h1>
-        <p>{@page.reading_time} min read</p>
+    <%= if @page do %>
+      <div class="page-layout">
+        <article>
+          <.breadcrumb trail={[{"Home", "/"}]} />
+          <h1>{@page.title}</h1>
+          <p class="page-meta">{@page.reading_time} min read</p>
+          <div class="prose">{Phoenix.HTML.raw(@page.html)}</div>
+        </article>
         <.table_of_contents entries={@page.toc} />
-        <div>{Phoenix.HTML.raw(@page.html)}</div>
-      <% else %>
+      </div>
+    <% else %>
+      <article>
         <h1>About</h1>
         <p>Missing content.</p>
-      <% end %>
-    </article>
+      </article>
+    <% end %>
     """
   end
 
   def render(%{live_action: :updates} = assigns) do
     ~H"""
-    <section>
+    <section class="updates-page">
       <h1>Project Updates</h1>
-      <p>Stay informed about the latest developments in the Open Sharia Enterprise Platform.</p>
-      <ul>
+      <p class="lede">Stay informed about the latest developments in the Open Sharia Enterprise Platform.</p>
+      <ul class="update-list">
         <%= for update <- @updates do %>
           <li>
             <a href={"/updates/#{update.slug}"}>{update.title}</a>
             <time :if={update.date} datetime={DateTime.to_iso8601(update.date)}>{OseWeb.Content.long_date(update.date)}</time>
-            <p>{update.summary}</p>
+            <p class="update-summary">{update.summary}</p>
             <.tag_list tags={update.tags} />
           </li>
         <% end %>
@@ -218,39 +228,41 @@ defmodule OseWebWeb.PageLive do
 
   def render(%{live_action: :update} = assigns) do
     ~H"""
-    <article>
-      <.breadcrumb trail={[{"Home", "/"}, {"Updates", "/updates"}]} />
-      <h1>{@post.title}</h1>
-      <p>
-        <time :if={@post.date} datetime={DateTime.to_iso8601(@post.date)}>{OseWeb.Content.long_date(@post.date)}</time>
-        <span>{@post.reading_time} min read</span>
-      </p>
-      <.tag_list tags={@post.tags} />
+    <div class="page-layout">
+      <article>
+        <.breadcrumb trail={[{"Home", "/"}, {"Updates", "/updates"}]} />
+        <h1>{@post.title}</h1>
+        <p class="page-meta">
+          <time :if={@post.date} datetime={DateTime.to_iso8601(@post.date)}>{OseWeb.Content.long_date(@post.date)}</time>
+          <span>{@post.reading_time} min read</span>
+        </p>
+        <.tag_list tags={@post.tags} />
+        <div class="prose">{Phoenix.HTML.raw(@post.html)}</div>
+        <nav class="prev-next" aria-label="Previous and next updates">
+          <div :if={@previous_update}>
+            <span>Previous</span>
+            <a rel="prev" href={"/updates/#{@previous_update.slug}"}>{@previous_update.title}</a>
+          </div>
+          <div :if={@next_update}>
+            <span>Next</span>
+            <a rel="next" href={"/updates/#{@next_update.slug}"}>{@next_update.title}</a>
+          </div>
+        </nav>
+      </article>
       <.table_of_contents entries={@post.toc} />
-      <div>{Phoenix.HTML.raw(@post.html)}</div>
-      <nav aria-label="Previous and next updates">
-        <div :if={@previous_update}>
-          <span>Previous</span>
-          <a rel="prev" href={"/updates/#{@previous_update.slug}"}>{@previous_update.title}</a>
-        </div>
-        <div :if={@next_update}>
-          <span>Next</span>
-          <a rel="next" href={"/updates/#{@next_update.slug}"}>{@next_update.title}</a>
-        </div>
-      </nav>
-    </article>
+    </div>
     """
   end
 
   def render(%{live_action: :search} = assigns) do
     ~H"""
-    <section>
+    <section class="search-page">
       <h1>Search</h1>
-      <form method="get" action="/search">
-        <input type="search" name="q" value={@query} placeholder="Search content" />
-        <button type="submit">Search</button>
+      <form method="get" action="/search" class="search-form" role="search">
+        <input type="search" name="q" value={@query} placeholder="Search content" aria-label="Search content" />
+        <button type="submit" class="button button-primary">Search</button>
       </form>
-      <ul>
+      <ul class="search-results">
         <%= for result <- @results do %>
           <li>
             <a href={result_path(result.slug)}>{result.title}</a>
@@ -302,6 +314,8 @@ defmodule OseWebWeb.PageLive do
     """
   end
 
-  defp result_path("about"), do: "/about"
-  defp result_path(slug), do: "/updates/#{slug}"
+  @doc "The page path a search result links to: the about page or an update post."
+  @spec result_path(String.t()) :: String.t()
+  def result_path("about"), do: "/about"
+  def result_path(slug), do: "/updates/#{slug}"
 end

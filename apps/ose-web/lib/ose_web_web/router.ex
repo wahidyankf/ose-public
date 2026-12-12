@@ -42,6 +42,12 @@ defmodule OseWebWeb.Router do
     end
   end
 
+  scope "/api", OseWebWeb do
+    pipe_through(:api)
+
+    get("/search", SearchController, :index)
+  end
+
   scope "/", OseWebWeb do
     get("/health", HealthController, :index)
     get("/readyz", HealthController, :ready)

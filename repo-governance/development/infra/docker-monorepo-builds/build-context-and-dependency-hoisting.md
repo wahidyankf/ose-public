@@ -13,12 +13,12 @@ from `infra/dev/<app>/`) so that `COPY libs/...` instructions in the Dockerfile 
 `podman build` runs use the same repo root as their final context argument.
 
 ```yaml
-# infra/dev/ose-www/docker-compose.yml
+# infra/dev/organiclever-www/docker-compose.yml
 services:
-  ose-www:
+  organiclever-www:
     build:
       context: ../../.. # repo root — required for COPY libs/...
-      dockerfile: apps/ose-www/Dockerfile
+      dockerfile: apps/organiclever-www/Dockerfile
 ```
 
 A build context scoped to the app directory (e.g., `context: .`) cannot access `libs/` and will

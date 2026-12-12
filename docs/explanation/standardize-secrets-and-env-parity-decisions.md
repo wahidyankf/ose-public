@@ -123,12 +123,12 @@ an explicitly-blessed unprefixed shared name, not an oversight.
 > **Superseded.** The asymmetry recorded below no longer holds. Every port-binding app, web tier
 > included, now takes the app prefix and resolves its port through one shared contract — `--port`
 > flag, then the prefixed variable, then the compiled-in default. The premise that renaming `PORT`
-> "would break `nx dev ose-www`" was retired by `scripts/next-with-port.mjs`, which resolves the port
+> "would break `nx dev <app>`" was retired by `scripts/next-with-port.mjs`, which resolves the port
 > before Next.js starts and assigns `process.env.PORT` itself. See the
 > [Environment Variable Naming Standard](../../repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md)
 > for the rule now in force. The text below is kept as the historical record of what was decided.
 
-**Decision (historical)**: In Next.js webs (`ose-www`, `organiclever-www`, and the retired `ayokoding-www` site), `PORT` stays
+**Decision (historical)**: In Next.js webs (`organiclever-www`, and the retired `ose-www` and `ayokoding-www` sites), `PORT` stays
 unprefixed — it is a framework-reserved name the Next.js dev server reads natively. In the F#
 backends then in the tree, the port var took the full prefix (`<PRODUCT>_BE_PORT`-style names).
 

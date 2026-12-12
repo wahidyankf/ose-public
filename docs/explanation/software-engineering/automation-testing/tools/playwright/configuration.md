@@ -122,8 +122,8 @@ import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
 const testDir = defineBddConfig({
-  featuresRoot: "../../specs/apps/ose/www/behaviours/backend",
-  features: "../../specs/apps/ose/www/behaviours/backend/**/*.feature",
+  featuresRoot: "../../specs/apps/ose/web/behaviours/backend",
+  features: "../../specs/apps/ose/web/behaviours/backend/**/*.feature",
   steps: "./src/steps/**/*.steps.ts",
 });
 

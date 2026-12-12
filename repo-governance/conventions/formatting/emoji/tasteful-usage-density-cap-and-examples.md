@@ -19,7 +19,7 @@ Enforce these soft limits; exceeding them is a governance finding:
 
 - Command-line tools using emoji for terminal output formatting (for example status indicators ✓ ✗ ✅ ❌)
 - Web UI component code where emoji is part of rendered UI content (e.g., React TSX components
-  in `apps/*/src/` for organiclever-www, ose-www, and `libs/web-ui/src/`)
+  in `apps/*/src/` for organiclever-www and `libs/web-ui/src/`)
 
 These exceptions apply when emoji appears in user-visible output layers (terminal UI, rendered
 HTML), not in business logic or configuration.

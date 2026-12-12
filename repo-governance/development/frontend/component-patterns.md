@@ -1,11 +1,11 @@
 ---
 description: Standards for building UI components with CVA variants, Radix primitives, and React patterns
-when_to_use: Use when creating or reviewing any UI component in ose-www or organiclever-www.
+when_to_use: Use when creating or reviewing any UI component in organiclever-www.
 ---
 
 # Component Patterns Convention
 
-Standards for building UI components in the open-sharia-enterprise monorepo. These rules govern how components are structured, composed, and styled across `ose-www` and `organiclever-www`.
+Standards for building UI components in the open-sharia-enterprise monorepo. These rules govern how components are structured, composed, and styled across `organiclever-www`.
 
 ## File Structure
 

@@ -284,12 +284,12 @@ never production identity or data.
 ### E2E project structure
 
 ```text
-specs/apps/ose/www/behaviours/
+specs/apps/ose/web/behaviours/
   frontend/
     landing/
       landing-page.feature
 
-apps/ose-www-fe-e2e/
+apps/ose-web-fe-e2e/
   src/
     steps/
       landing-page.steps.ts
@@ -301,7 +301,7 @@ apps/ose-www-fe-e2e/
 ### E2E test (no mocking)
 
 ```typescript
-// apps/ose-www-fe-e2e/src/steps/login.steps.ts
+// apps/ose-web-fe-e2e/src/steps/login.steps.ts
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 
@@ -332,8 +332,8 @@ Then("the user is redirected to the dashboard", async ({ page }) => {
 ### Nx targets for E2E
 
 ```bash
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-www-fe-e2e:test:e2e
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ose-www-fe-e2e:test:e2e:ui
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web-fe-e2e:test:e2e
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ose-web-fe-e2e:test:e2e:ui
 ```
 
 ---

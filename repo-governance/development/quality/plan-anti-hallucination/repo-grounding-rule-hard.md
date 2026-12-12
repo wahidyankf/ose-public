@@ -11,7 +11,7 @@ Every internal reference in a plan MUST be verified to exist in the current comm
 
 ```bash
 # File path
-test -f apps/ose-www/src/server/trpc.ts && echo OK
+test -f apps/organiclever-www/src/server/trpc.ts && echo OK
 
 # Directory path
 test -d repo-governance/conventions/writing/ && echo OK
@@ -20,7 +20,7 @@ test -d repo-governance/conventions/writing/ && echo OK
 rg -lE "(^|[^A-Za-z0-9_])unstable_cache([^A-Za-z0-9_]|$)" apps/ libs/
 
 # Nx target defined
-jq -r '.targets | keys[]' apps/ose-www/project.json | grep -q '^test:quick$' && echo OK
+jq -r '.targets | keys[]' apps/organiclever-www/project.json | grep -q '^test:quick$' && echo OK
 
 # Package version present in package.json
 jq -r '.dependencies.next // .devDependencies.next' package.json

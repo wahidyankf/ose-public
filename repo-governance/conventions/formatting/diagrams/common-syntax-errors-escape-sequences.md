@@ -39,4 +39,4 @@ graph LR
 
 **Rule**: Never use `\n` in any Mermaid label (node or edge). Use `<br/>` for multi-line node and edge labels; edge labels take no other HTML (see [Rule 2](./common-syntax-errors-label-constraints-overview-and-rules-1-2.md)).
 
-**Real-World Context**: Discovered when building a roadmap diagram on `apps/ose-www/content/about.md`. Both node labels (`"Phase 3\nEnterprise Application\nLarge Organizations"`) and edge labels (`"Revenue\n& Learnings"`) rendered with literal `\n` characters visible.
+**Real-World Context**: Discovered when building a roadmap diagram on `apps/ose-web/priv/content/about.md`. Both node labels (`"Phase 3\nEnterprise Application\nLarge Organizations"`) and edge labels (`"Revenue\n& Learnings"`) rendered with literal `\n` characters visible.

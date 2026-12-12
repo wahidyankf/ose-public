@@ -214,20 +214,20 @@ switch on the private side is the per-host gate.
 
 **Purpose**: Deploy a VM-served site only from a tested `main` commit, without holding the deploy credential here
 
-### OSE Platform Web Test + Deploy Workflow
+### OrganicLever Web Test + Deploy Workflow
 
-**File**: `.github/workflows/ose-www-test-local-deploy-prod.yml`
+**File**: `.github/workflows/organiclever-www-test-local-deploy-prod.yml`
 
 **Trigger**: Scheduled (6 AM and 6 PM WIB daily) or manual `workflow_dispatch`
 
 **Steps:**
 
-1. Detect changes in `apps/ose-www/` vs `prod-ose-www` branch
+1. Detect changes in `apps/organiclever-www/` vs `prod-organiclever-www` branch
 2. If changes exist (or `force_deploy=true`): setup Node (Volta)
-3. Install dependencies and run `nx build ose-www`
-4. Force-push `main` to `prod-ose-www`; Vercel auto-builds
+3. Install dependencies and run `nx build organiclever-www`
+4. Force-push `main` to `prod-organiclever-www`; Vercel auto-builds
 
-**Purpose**: Automated scheduled deployments for oseplatform.com with change detection to avoid unnecessary builds
+**Purpose**: Automated scheduled deployments for organiclever.com with change detection to avoid unnecessary builds
 
 ### Web UI Storybook Deploy Workflow
 

@@ -13,8 +13,7 @@ created: 2026-08-14
 
 | App              | Domain                                                | Port | Prod Branch             |
 | ---------------- | ----------------------------------------------------- | ---- | ----------------------- |
-| ose-www          | [www.oseplatform.com](https://www.oseplatform.com/)   | 3100 | `prod-ose-www`          |
-| ose-web          | TBD (local Elixir + LiveView rewrite, in progress)    | 3210 | —                       |
+| ose-web          | [www.oseplatform.com](https://www.oseplatform.com/)   | 3210 | — (served from a VM)    |
 | ayokoding-web    | [www.ayokoding.com](https://www.ayokoding.com/)       | 3102 | —                       |
 | organiclever-www | [www.organiclever.com](https://www.organiclever.com/) | 3200 | `prod-organiclever-www` |
 
@@ -26,7 +25,6 @@ than falling back silently.
 
 | App              | Variable                |
 | ---------------- | ----------------------- |
-| ose-www          | `OSE_WWW_PORT`          |
 | ose-web          | `OSE_WEB_PORT`          |
 | ayokoding-web    | `AYOKODING_WEB_PORT`    |
 | organiclever-www | `ORGANICLEVER_WWW_PORT` |
@@ -37,9 +35,9 @@ the sitemap, feed, robots `Sitemap` line, and canonical links are built from. It
 information. An invalid value stops startup with a message that names the setting.
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www --port=4000       # flag
-OSE_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www # variable
-./hippo run --class service --resource-tier standard --disk-path . -- podman run -e OSE_WWW_PORT=4000 …            # container
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www --port=4000       # flag
+ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www # variable
+./hippo run --class service --resource-tier standard --disk-path . -- podman run -e ORGANICLEVER_WWW_PORT=4000 …            # container
 ```
 
 A bare `PORT` is deliberately not honoured — one exported `PORT` would otherwise retarget every app
@@ -79,7 +77,6 @@ tables above:
 
 | Port | Owner                                          | Use                                                                                         |
 | ---- | ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 3190 | `ose-www-fe-e2e`, `ose-www-be-e2e`             | The `ose-www` server Playwright starts for the E2E suites                                   |
 | 3220 | `ose-web-fe-e2e`, `ose-web-be-e2e`             | The `ose-web` server Playwright starts for the E2E suites                                   |
 | 3191 | `ayokoding-web-be-e2e`, `ayokoding-web-fe-e2e` | The `ayokoding-web` server Playwright starts for the E2E suites; the two homes run serially |
 | 6006 | `libs/web-ui`                                  | Storybook (`storybook` target and its Playwright suite)                                     |

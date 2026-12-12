@@ -9,13 +9,13 @@ when_to_use: Use when naming a new environment variable and deciding whether it 
 
 | Class                      | Rule                                        | Example                                     |
 | -------------------------- | ------------------------------------------- | ------------------------------------------- |
-| App-defined value          | `SCREAMING_SNAKE`, per-app prefix           | `AYOKODING_WEB_PORT`, `OSE_WWW_CONTENT_DIR` |
+| App-defined value          | `SCREAMING_SNAKE`, per-app prefix           | `AYOKODING_WEB_PORT`, `OSE_WEB_CONTENT_DIR` |
 | Framework-reserved         | Keep the framework's required name          | `NEXT_PUBLIC_*`, `NODE_ENV`                 |
 | Shared service connection  | Unprefixed, conventional name               | `DATABASE_URL`                              |
 | Environment tier in a name | **Forbidden** (keys identical across tiers) | not `PROD_DATABASE_URL`                     |
 
 The **per-app prefix** is the app's Nx project name upcased with `_` separators: `ayokoding-web` →
-`AYOKODING_WEB_`, `ose-www` → `OSE_WWW_`.
+`AYOKODING_WEB_`, `ose-web` → `OSE_WEB_`.
 
 ## Framework-reserved exempt names
 
@@ -32,7 +32,7 @@ Every port-binding app in this repository — the two Next.js sites and the Go b
 resolves its listener port by one precedence rule:
 
 1. An explicit **`--port` flag** passed at start time.
-2. The app's **prefixed variable** (`OSE_WWW_PORT`, `AYOKODING_WEB_PORT`, …),
+2. The app's **prefixed variable** (`OSE_WEB_PORT`, `AYOKODING_WEB_PORT`, …),
    formed by the per-app prefix rule above.
 3. The app's **compiled-in default**, which is also the value recorded in
    [web-sites.md](../../../../docs/reference/web-sites.md).

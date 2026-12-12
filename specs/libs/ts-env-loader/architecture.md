@@ -15,9 +15,8 @@ consume it from here.
 ```mermaid
 flowchart LR
     accTitle: Consuming Boundary
-    accDescr: organiclever-www leads to ts-env-loader; ose-www leads to ts-env-loader; ts-env-loader leads to .env.APP_ENV tier file; ts-env-loader leads to process environment.
+    accDescr: organiclever-www leads to ts-env-loader; ts-env-loader leads to .env.APP_ENV tier file; ts-env-loader leads to process environment.
     OLW[organiclever-www] --> LIB
-    OSW[ose-www] --> LIB
     LIB --> FILE[(.env.APP_ENV tier<br/>file)]
     LIB --> PROC[(process<br/>environment)]
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF

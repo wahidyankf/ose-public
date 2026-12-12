@@ -17,7 +17,7 @@ absent at runtime.
 
 ### Pitfall 2: Assuming Nx orchestration applies to Vercel builds
 
-**Scenario**: A developer runs `nx build ose-www` and confirms the full pipeline works, then
+**Scenario**: A developer runs `nx build example-www` and confirms the full pipeline works, then
 assumes Vercel will do the same.
 
 **Fix**: `nx build` and Vercel's build are independent pipelines. `vercel.json`'s `buildCommand`
@@ -39,13 +39,13 @@ Vercel project settings).
 
 **Fix**: Confirm the Vercel project's root directory setting. Scripts in `buildCommand` run
 relative to that directory. In this monorepo, `buildCommand` runs from the app directory (e.g.,
-`apps/ose-www/`).
+`apps/example-www/`).
 
 ## Examples
 
-### PASS: `ose-www` — `buildCommand` mirrors `dependsOn`
+### PASS: an app whose `buildCommand` mirrors `dependsOn` (illustrative `example-www`)
 
-`apps/ose-www/project.json`:
+`apps/example-www/project.json`:
 
 ```json
 "build": {
@@ -53,7 +53,7 @@ relative to that directory. In this monorepo, `buildCommand` runs from the app d
 }
 ```
 
-`apps/ose-www/vercel.json`:
+`apps/example-www/vercel.json`:
 
 ```json
 {
@@ -65,7 +65,7 @@ The `generate-search-data` step runs in both places.
 
 ### FAIL: `dependsOn` target added but `vercel.json` not updated
 
-`apps/ose-www/project.json`:
+`apps/example-www/project.json`:
 
 ```json
 "build": {
@@ -73,7 +73,7 @@ The `generate-search-data` step runs in both places.
 }
 ```
 
-`apps/ose-www/vercel.json`:
+`apps/example-www/vercel.json`:
 
 ```json
 {

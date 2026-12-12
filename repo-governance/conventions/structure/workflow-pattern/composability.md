@@ -37,7 +37,7 @@ Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path 
 
 **Workflow**: `quality/ci-quality-gate`
 
-- **Args**: `subject: apps/ose-www`
+- **Args**: `subject: apps/ose-web`
 - **Output**: `{ci-status}`
 
 ### 4. Report Summary (Agent)

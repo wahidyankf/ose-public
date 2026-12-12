@@ -17,16 +17,16 @@ If `package.json` was not grep'd before writing, the version is hearsay. Verify 
 
 ### AP-2: Inventing a file path that "should exist"
 
-> "Edit `apps/ose-www/src/lib/cache.ts`..."
+> "Edit `apps/organiclever-www/src/lib/cache.ts`..."
 
 Cache file may or may not exist at that path. `Glob` or `test -f` first. If NEW, write `_New file_` and add a creation step to the delivery checklist.
 
 ### AP-3: Citing an Nx target that may not exist
 
-> "Run `nx run ose-www:integration-test`..."
+> "Run `nx run organiclever-www:integration-test`..."
 
 Nx targets vary per project. Read `project.json` or run
-`./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- show project ose-www` to enumerate
+`./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- show project organiclever-www` to enumerate
 real targets. The actual target is `test:integration`, not `integration-test`.
 
 ### AP-4: Inventing a function or method name

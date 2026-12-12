@@ -7,13 +7,11 @@ omits the GraphQL route.
 
 ## Context
 
-`ose-web` is the Elixir rewrite of [`ose-www`](../www/architecture.md). It serves
-the same public content (mission landing page, about page, update posts, search, RSS,
-sitemap, robots, health) with behaviour parity, over a different stack: Phoenix
-LiveView pages instead of Next.js routes, Absinthe GraphQL instead of tRPC.
-
-`apps/ose-www` (see [`ose-www` architecture](../www/architecture.md)) is unchanged and
-remains the reference implementation until the cutover.
+`ose-web` is the one implementation of the OSE public site. It serves the public content
+(mission landing page, about page, update posts, search, RSS, sitemap, robots, health) with
+Phoenix LiveView pages and an Absinthe GraphQL API. It replaced the Next.js site `ose-www`
+(Next.js routes, tRPC), which is retired; that site and its specifications stay in git
+history at commit `8b1a113c4`.
 
 ## Containers
 

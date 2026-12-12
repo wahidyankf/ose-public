@@ -23,4 +23,4 @@ when the exact resulting `main` state is safe to deploy to production immediatel
 ready unit promptly. See
 [Natural Seams and Deployable State](../../../conventions/structure/plans/prs-open-at-delivery-boundaries-natural-seams.md).
 
-Note: this does **not** affect environment branches (`prod-ose-www`, `prod-organiclever-www`). Those follow their own documented deployment workflows.
+Note: this does **not** affect environment branches (`prod-organiclever-www`). Those follow their own documented deployment workflows.

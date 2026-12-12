@@ -14,9 +14,8 @@ data fetching, or application state.
 ```mermaid
 flowchart LR
     accTitle: Consuming Boundary
-    accDescr: organiclever-www leads to web-ui; ose-www leads to web-ui; web-ui leads to web-ui-token structural + brand tokens; web-ui leads to Radix UI primitives.
+    accDescr: organiclever-www leads to web-ui; web-ui leads to web-ui-token structural + brand tokens; web-ui leads to Radix UI primitives.
     OLW[organiclever-www] --> UI
-    OSW[ose-www] --> UI
     UI --> TOK[web-ui-token<br/>structural + brand<br/>tokens]
     UI --> RADIX[Radix UI primitives]
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF

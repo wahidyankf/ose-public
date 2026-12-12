@@ -10,7 +10,7 @@ when_to_use: "Read when you need to confirm whether a topic falls inside this co
 **Universal Application**: This convention applies to **all by-example tutorial content** across the repository:
 
 - **apps/ayokoding-web/content/** - Canonical location for programming language tutorials (Java, Golang, Python, etc.)
-- **apps/ose-www/content/** - Platform tutorials using by-example approach
+- **apps/ose-web/priv/content/** - Platform tutorials using by-example approach
 - **Any other location** - By-example tutorials regardless of directory
 
 **Implementation Notes**: While these standards apply universally, platform-specific details (frontmatter, weights, navigation) are covered in site-specific skills.

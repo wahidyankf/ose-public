@@ -8,7 +8,7 @@ platform is taking shape.
 ## Start here
 
 New to OSE Public? Follow [Getting Started with OSE Public](./tutorials/getting-started-with-ose-public.md)
-to prepare a supported development environment and run the OSE Platform website locally.
+to prepare a supported development environment and run a public website of this repository locally.
 
 ## Find the right kind of help
 
@@ -33,4 +33,4 @@ As an early engineer, use the repository guidance alongside the product document
   and quality practices used across the repository.
 
 When you are ready to explore beyond the first local run, the tutorial's next steps point to the
-product roadmap and the OSE public website's architecture.
+product roadmap and the public website's architecture.

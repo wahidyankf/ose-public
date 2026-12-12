@@ -6,7 +6,7 @@
 
 This repository has **environment-specific branches** for deployment:
 
-- `prod-ose-www` - Production deployment for oseplatform.com
+- `prod-organiclever-www` - Production deployment for organiclever.com
 
 ### Critical Rules
 
@@ -34,7 +34,7 @@ Developer commits to main → CI/CD tests → CI/CD deploys to environment branc
 
 **Examples**:
 
-- `prod-ose-www`
+- `prod-organiclever-www`
 
 **Rationale**: Clear, explicit, unambiguous naming prevents accidental commits.
 

@@ -484,14 +484,14 @@ deploy-production:
 npm run build
 
 # Upload to S3
-aws s3 sync dist/ s3://ose-www \
+aws s3 sync dist/ s3://organiclever-www \
   --delete \
   --cache-control "public, max-age=31536000" \
   --exclude "index.html" \
   --exclude "*.map"
 
 # Upload index.html without cache
-aws s3 cp dist/index.html s3://ose-www/index.html \
+aws s3 cp dist/index.html s3://organiclever-www/index.html \
   --cache-control "no-cache, no-store, must-revalidate" \
   --metadata-directive REPLACE
 
@@ -509,7 +509,7 @@ aws cloudfront create-invalidation \
     "WebsiteBucket": {
       "Type": "AWS::S3::Bucket",
       "Properties": {
-        "BucketName": "ose-www",
+        "BucketName": "organiclever-www",
         "WebsiteConfiguration": {
           "IndexDocument": "index.html",
           "ErrorDocument": "index.html"
@@ -522,7 +522,7 @@ aws cloudfront create-invalidation \
         "DistributionConfig": {
           "Origins": [
             {
-              "DomainName": "ose-www.s3-website-us-east-1.amazonaws.com",
+              "DomainName": "organiclever-www.s3-website-us-east-1.amazonaws.com",
               "Id": "S3Origin",
               "CustomOriginConfig": {
                 "HTTPPort": 80,
@@ -603,21 +603,21 @@ volumes:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ose-www
+  name: organiclever-www
   namespace: production
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: ose-www
+      app: organiclever-www
   template:
     metadata:
       labels:
-        app: ose-www
+        app: organiclever-www
     spec:
       containers:
         - name: web
-          image: ose-www:latest
+          image: organiclever-www:latest
           ports:
             - containerPort: 80
           env:
@@ -650,12 +650,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: ose-www
+  name: organiclever-www
   namespace: production
 spec:
   type: LoadBalancer
   selector:
-    app: ose-www
+    app: organiclever-www
   ports:
     - protocol: TCP
       port: 80
@@ -678,7 +678,7 @@ data:
 replicaCount: 3
 
 image:
-  repository: ose-www
+  repository: organiclever-www
   tag: latest
   pullPolicy: Always
 

@@ -39,9 +39,9 @@ The C4 diagram is updated to remove the container if it was represented separate
 
 ## FAIL: Renaming an app without updating specs
 
-The team renames `apps/ose-www` to `apps/ose-landing`. The `specs/apps/ose/www/` folder is not renamed.
+The team renames `apps/organiclever-www` to `apps/organiclever-landing`. The `specs/apps/organiclever/www/` folder is not renamed.
 
-CI now has a mismatch: the app path and the spec path use different names. Reviewers and new contributors cannot determine whether `specs/apps/ose/www/` refers to the current `ose-landing` app or a removed app. This is a violation.
+CI now has a mismatch: the app path and the spec path use different names. Reviewers and new contributors cannot determine whether `specs/apps/organiclever/www/` refers to the current `organiclever-landing` app or a removed app. This is a violation.
 
 ## PASS: Bug fix with no spec change
 

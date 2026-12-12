@@ -9,13 +9,13 @@ when_to_use: "Use for a concrete example of a proper CI-blocker fix."
 
 ```
 Developer: I'm implementing a new feature in organiclever-www.
-           Running test:quick, I see that ose-www has
-           a failing typecheck due to stale generated search data.
+           Running test:quick, I see that organiclever-www has
+           a failing typecheck due to a stale generated type file.
 
 Action:
-1. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:generate-search-data` to regenerate them
-2. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:typecheck` to confirm it passes
-3. Commit: "fix(ose-www): regenerate search data from updated content"
+1. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:build` to regenerate it
+2. Run `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:typecheck` to confirm it passes
+3. Commit: "fix(organiclever-www): regenerate stale generated types"
 4. Continue with organiclever-www feature work
 ```
 

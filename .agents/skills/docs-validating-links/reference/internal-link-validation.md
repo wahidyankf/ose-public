@@ -13,7 +13,7 @@
 ❌ FAIL: `[[file-naming]]` ← Wiki-link syntax (GitHub does not render these)
 ❌ FAIL: `[file-naming.md](../meta/file-naming.md)` ← Using filename as link text
 
-**Note**: The `content/` trees of `apps/ayokoding-web/` (a Go app) and `apps/ose-www/` (Next.js 16) are listed under `policies.markdown.internal-link.exclude-sources` in `repo-config.yml`, so `./rhino md internal-link validate` skips them as sources; they are also outside this Skill's link validation rules.
+**Note**: The `content/` trees of `apps/ayokoding-web/` (a Go app) and `apps/ose-web/` (an Elixir Phoenix app) are listed under `policies.markdown.internal-link.exclude-sources` in `repo-config.yml`, so `./rhino md internal-link validate` skips them as sources; they are also outside this Skill's link validation rules.
 
 ## Validation Methodology
 

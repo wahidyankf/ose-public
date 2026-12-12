@@ -8,8 +8,8 @@ when_to_use: Use when you need a concrete example of correct or incorrect CI mon
 ## PASS: Correct — Poll single run to completion (ScheduleWakeup pattern)
 
 ```bash
-gh workflow run ose-www-test-local-deploy-prod.yml
-run_id=$(gh run list --workflow=ose-www-test-local-deploy-prod.yml \
+gh workflow run organiclever-www-test-local-deploy-prod.yml
+run_id=$(gh run list --workflow=organiclever-www-test-local-deploy-prod.yml \
   --limit=1 --json databaseId --jq '.[0].databaseId')
 # [ScheduleWakeup delaySeconds=120]  ← default 2-minute interval
 # On wakeup:
@@ -27,15 +27,15 @@ gh run watch 98765432
 ## PASS: Correct — Check before triggering, then poll
 
 ```bash
-active=$(gh run list --workflow=ose-www-test-local-deploy-prod.yml \
+active=$(gh run list --workflow=organiclever-www-test-local-deploy-prod.yml \
   --limit=1 --json status --jq '.[0].status')
 if [ "$active" = "in_progress" ] || [ "$active" = "queued" ]; then
   echo "Run already active — polling existing run instead of triggering new one"
-  run_id=$(gh run list --workflow=ose-www-test-local-deploy-prod.yml \
+  run_id=$(gh run list --workflow=organiclever-www-test-local-deploy-prod.yml \
     --limit=1 --json databaseId --jq '.[0].databaseId')
   # [ScheduleWakeup delaySeconds=120] then: gh run view "$run_id" --json status,conclusion
 else
-  gh workflow run ose-www-test-local-deploy-prod.yml
+  gh workflow run organiclever-www-test-local-deploy-prod.yml
 fi
 ```
 
@@ -52,9 +52,9 @@ done
 
 ```bash
 # BAD: triggers three runs within two minutes, risking concurrency cancellation
-gh workflow run ose-www-test-local-deploy-prod.yml
-gh workflow run ose-www-test-local-deploy-prod.yml
-gh workflow run ose-www-test-local-deploy-prod.yml
+gh workflow run organiclever-www-test-local-deploy-prod.yml
+gh workflow run organiclever-www-test-local-deploy-prod.yml
+gh workflow run organiclever-www-test-local-deploy-prod.yml
 ```
 
 ## PASS: Correct — Rate limit recovery

@@ -8,15 +8,15 @@ when_to_use: Use when you need a concrete example of correct or incorrect CI pos
 ## PASS: Correct post-push verification
 
 ```
-Agent: Pushed feat(ose-www): update hero section to origin main.
+Agent: Pushed feat(organiclever-www): update hero section to origin main.
 
-Identifying blast radius: apps/ose-www/ changed.
+Identifying blast radius: apps/organiclever-www/ changed.
 
 Triggering CI:
-  gh workflow run ose-www-test-local-deploy-prod.yml
+  gh workflow run organiclever-www-test-local-deploy-prod.yml
 
 Monitoring:
-  gh run list --workflow=ose-www-test-local-deploy-prod.yml --limit=3
+  gh run list --workflow=organiclever-www-test-local-deploy-prod.yml --limit=3
   # [scheduled wakeup after 2 minutes]
   gh run view 12345678 --json conclusion,status,jobs
 
@@ -26,7 +26,7 @@ Result: All steps passed. Work is complete.
 ## FAIL: Declaring done before CI verification
 
 ```
-Agent: Pushed feat(ose-www): update hero section to origin main.
+Agent: Pushed feat(organiclever-www): update hero section to origin main.
 
 Work is complete.
 ```
@@ -47,22 +47,22 @@ The pre-push hook does not run integration tests, E2E tests, or deployment workf
 ## PASS: Fixing a CI failure discovered during verification
 
 ```
-Agent: Pushed feat(ose-www): rebuild search index in origin main.
+Agent: Pushed feat(organiclever-www): rebuild search index in origin main.
 
 Triggering CI:
-  gh workflow run ose-www-test-local-deploy-prod.yml
+  gh workflow run organiclever-www-test-local-deploy-prod.yml
 
-Monitoring: run 12345679 failed — integration test failure in ose-www.
+Monitoring: run 12345679 failed — integration test failure in organiclever-www.
 
 Root cause: Search seed fixture missing from integration test setup.
 
 Fix:
-  git add apps/ose-www/tests/integration/fixtures/search-seed.json
+  git add apps/organiclever-www/tests/integration/fixtures/search-seed.json
   git commit -m "fix(ayokoding-web): add missing search seed fixture for integration test"
   git push origin main
 
 Re-triggering CI:
-  gh workflow run ose-www-test-local-deploy-prod.yml
+  gh workflow run organiclever-www-test-local-deploy-prod.yml
 
 Result: All steps passed. Work is complete.
 ```

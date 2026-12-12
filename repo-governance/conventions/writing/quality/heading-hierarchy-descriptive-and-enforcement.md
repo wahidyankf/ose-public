@@ -73,7 +73,7 @@ Heading hierarchy is mechanically enforced on a **prose allowlist** (default-den
 
 - `.claude/**` — agent definition and skill files
 - `apps/ayokoding-web/content/` — educational content
-- `apps/ose-www/content/` — site content
+- `apps/ose-web/priv/content/` — site content
 - `plans/done/` — frozen archived plans
 - All other paths not in the allowlist above
 

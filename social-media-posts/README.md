@@ -59,7 +59,7 @@ and public product language.
 
 ## Related guides
 
-- [OSE website](../apps/ose-www/README.md) — public product narrative
+- [OSE website](../apps/ose-web/README.md) — public product narrative
 - [Content quality](../repo-governance/conventions/writing/quality.md) — writing
   and accessibility conventions
 - [Emoji usage](../repo-governance/conventions/formatting/emoji.md) — when emoji

@@ -99,7 +99,7 @@ graph TD
 | Project       | Dependencies | Spec Inputs |
 | ------------- | ------------ | ----------- |
 | ayokoding-web | (none)       | (none)      |
-| ose-www       | (none)       | (none)      |
+| ose-web       | (none)       | (none)      |
 
 ### OrganicLever
 
@@ -117,7 +117,7 @@ All Gherkin specs and API contracts live under `specs/` and are consumed via
 | -------------------------- | ---------------- | --------------------------------------- |
 | `specs/apps/organiclever/` | organiclever-www | test:integration, typecheck, test:quick |
 | `specs/apps/ayokoding/`    | ayokoding-web    | test:integration                        |
-| `specs/apps/ose/`          | ose-www          | test:integration                        |
+| `specs/apps/ose/`          | ose-web          | test:integration                        |
 
 ## Related Documentation
 

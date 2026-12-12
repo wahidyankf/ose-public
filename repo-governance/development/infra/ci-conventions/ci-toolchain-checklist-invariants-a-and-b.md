@@ -21,7 +21,7 @@ with a justification; undocumented deviations are always bugs.
 | Affected quick runs `test:behaviour:coverage`; spec-file link targets are checked by the gate `md-internal-link` on PRs                                     | `pr-quality-gate.yml` affected quick job                            |
 | Full quality gate runs on every PR event (`opened`/`synchronize`/`reopened`) and on no other event                                                          | `pr-quality-gate.yml` `on:` block; workflow lanes test              |
 | App-tier scheduled workflows use staggered 2× WIB cadence: `*-app-test-local-deploy-stag` at 03:00/15:00, `*-app-test-stag` at 05:30/17:30 (+2.5 h)         | `*-app-test-local-deploy-stag.yml` and `*-app-test-stag-*.yml` CRON |
-| `ose-www` and `organiclever-www` scheduled workflows run at 06:00/18:00 WIB (23:00/11:00 UTC)                                                               | `*-www-test-local-deploy-prod.yml` CRON expressions                 |
+| `organiclever-www` scheduled workflow runs at 06:00/18:00 WIB (23:00/11:00 UTC)                                                                             | `*-www-test-local-deploy-prod.yml` CRON expressions                 |
 | `ayokoding-web` and `ose-web` scheduled test-and-request workflows run at 04:00/16:00 and 05:00/17:00 WIB (21:00/09:00 and 22:00/10:00 UTC)                 | `scripts/*-test-deploy-prod.test.mjs` (`npm run test:validators`)   |
 
 Note: `pr-quality-gate.yml` has no `push` trigger. Protected `main` requires an up-to-date branch,

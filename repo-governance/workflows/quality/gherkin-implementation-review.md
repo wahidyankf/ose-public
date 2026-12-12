@@ -103,7 +103,7 @@ runtime target remains.
 ## Example Usage
 
 ```text
-Run gherkin-implementation-review with scope=changed owners=ose-www
+Run gherkin-implementation-review with scope=changed owners=ose-web
 ```
 
 Use `scope=full` without owners for a repository-wide baseline.

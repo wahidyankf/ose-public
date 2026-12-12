@@ -41,7 +41,7 @@ This document defines **authoritative standards** for visualizing Nx monorepo st
 
 ```
 apps/
-├── ose-www/        # Next.js 16 fullstack platform
+├── ose-web/        # Elixir Phoenix LiveView web platform
 └── ayokoding-web/  # Go web service
 ```
 

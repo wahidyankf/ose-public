@@ -7,7 +7,7 @@ when_to_use: Read this when adding a Gherkin feature file, onboarding a new app'
 
 ## Adding a Feature File to an Existing Project
 
-1. Identify the correct `<product>-<surface>` slug (e.g., `ayokoding-web`, `ose-www`).
+1. Identify the correct `<product>-<surface>` slug (e.g., `ayokoding-web`, `ose-web`).
    For ayokoding build-time features, use the `ayokoding-web` `build-tools/` domain
 2. Place the file in the appropriate domain subdirectory under
    `<owner>/behaviours/<domain>/`, creating the domain folder if it does not exist

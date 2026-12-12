@@ -69,7 +69,7 @@ Warm OKLCH design system for the OrganicLever application (`organiclever-www`):
 @import "@open-sharia-enterprise/web-ui-token/src/organiclever.css";
 ```
 
-Other apps (`ose-www`) import only `tokens.css`.
+Other apps import only `tokens.css`.
 The warm OKLCH tokens are intentionally opt-in.
 
 ## Customization Layers

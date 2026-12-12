@@ -23,7 +23,11 @@ Technology stack summary, quality tools, and future architecture considerations 
 - **React**: 19
 - **Styling**: TailwindCSS + Radix UI / shadcn-ui
 - **Deployment**: Vercel
-- **Applications**: ose-www, organiclever-www (with tRPC backend)
+- **Applications**: organiclever-www
+
+**Elixir Web Application** (VM-hosted, not Vercel):
+
+- **ose-web**: Elixir Phoenix LiveView, released from `main` to a VM by the independent `ose-private` release pipeline
 
 **Go Web Application** (VM-hosted, not Vercel):
 

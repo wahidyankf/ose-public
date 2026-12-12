@@ -4,13 +4,13 @@
 
 | Aspect              | organiclever-www                   | ose-web                 |
 | ------------------- | ---------------------------------- | ----------------------- |
-| **Framework**       | Next.js 16 (App Router)            | Next.js 16 (App Router) |
-| **Architecture**    | Feature contexts                   | Feature folders         |
-| **Storage**         | PGlite (local-first, IndexedDB)    | tRPC + database         |
+| **Framework**       | Next.js 16 (App Router)            | Phoenix LiveView        |
+| **Architecture**    | Feature contexts                   | Bounded contexts        |
+| **Storage**         | PGlite (local-first, IndexedDB)    | File-backed content     |
 | **Auth**            | None (local-first)                 | None                    |
-| **State**           | XState + Effect TS                 | React state             |
-| **Build**           | Next.js (Vercel)                   | Next.js (Vercel)        |
-| **Prod Branch**     | prod-organiclever-www              | prod-ose-www            |
+| **State**           | XState + Effect TS                 | Server-rendered         |
+| **Build**           | Next.js (Vercel)                   | Mix release (VM)        |
+| **Prod Branch**     | prod-organiclever-www              | None (served from a VM) |
 | **Languages**       | English                            | English only            |
 | **Complexity**      | Full life journal + local storage  | Simple landing page     |
 | **Prod URL**        | www.organiclever.com               | www.oseplatform.com     |

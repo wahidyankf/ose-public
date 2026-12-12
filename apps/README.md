@@ -6,7 +6,7 @@
 
 | If you are working on          | Start here                                       | Purpose                                                                  |
 | ------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------ |
-| OSE's public presence          | [ose-www](./ose-www/README.md)                   | Public website for Open Sharia Enterprise and its updates.               |
+| OSE's public presence          | [ose-web](./ose-web/README.md)                   | Public website for Open Sharia Enterprise and its updates.               |
 | AyoKoding                      | [ayokoding-web](./ayokoding-web/README.md)       | Educational content platform: a server-rendered Go + htmx site.          |
 | OrganicLever's public presence | [organiclever-www](./organiclever-www/README.md) | Static coming-soon placeholder while the OrganicLever product is paused. |
 
@@ -16,18 +16,18 @@ End-to-end projects keep browser and API behaviour separate from the application
 
 | Product or service          | Browser tests                                                  | API tests                                                |
 | --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------- |
-| OSE public website          | [ose-www-fe-e2e](./ose-www-fe-e2e/)                            | [ose-www-be-e2e](./ose-www-be-e2e/)                      |
+| OSE public website          | [ose-web-fe-e2e](./ose-web-fe-e2e/)                            | [ose-web-be-e2e](./ose-web-be-e2e/)                      |
 | AyoKoding                   | [ayokoding-web-fe-e2e](./ayokoding-web-fe-e2e/README.md)       | [ayokoding-web-be-e2e](./ayokoding-web-be-e2e/README.md) |
 | OrganicLever public website | [organiclever-www-fe-e2e](./organiclever-www-fe-e2e/README.md) | Not applicable; the site has no backend public boundary  |
 
 ## Work with an app
 
-Run Nx targets from the workspace root. Replace `ose-www` with the project you chose above:
+Run Nx targets from the workspace root. Replace `ose-web` with the project you chose above:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-www
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-www:test:quick
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-www
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-web
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web:test:quick
+./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-web
 ```
 
 Each project declares its available targets in `project.json`. Use

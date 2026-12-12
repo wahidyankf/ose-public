@@ -38,7 +38,7 @@ is invisible to Vercel unless it is explicitly added to `buildCommand`.
 ## Why This Matters
 
 Nx `dependsOn` is an orchestration instruction for the Nx task runner. When you run `nx build
-ose-www` locally, Nx resolves the dependency graph and runs `generate-search-data` first, then `next build`.
+example-www` locally, Nx resolves the dependency graph and runs `generate-search-data` first, then `next build`.
 
 Vercel bypasses Nx entirely. It calls `next build` (or the configured `buildCommand`) in the app
 directory. No Nx, no dependency graph, no `dependsOn` resolution.

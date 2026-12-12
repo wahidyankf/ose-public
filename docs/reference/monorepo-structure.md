@@ -80,10 +80,7 @@ Flat structure - all apps at the same level, no subdirectories.
 
 **Current Apps**:
 
-- `ose-www` - OSE Platform public website (Next.js 16 content platform, port 3100)
-- `ose-www-be-e2e` - Playwright BE E2E tests for ose-www tRPC API
-- `ose-www-fe-e2e` - Playwright FE E2E tests for ose-www UI
-- `ose-web` - OSE Platform public website rewrite (Elixir Phoenix LiveView + GraphQL, port 3210)
+- `ose-web` - OSE Platform public website (Elixir Phoenix LiveView + GraphQL, port 3210)
 - `ose-web-be-e2e` - Playwright GraphQL-boundary E2E tests for ose-web
 - `ose-web-fe-e2e` - Playwright browser-boundary E2E tests for ose-web LiveView pages
 - `ayokoding-web` - AyoKoding learning website rewrite (Go standard library + htmx, port 3102; in progress)
@@ -92,10 +89,10 @@ Flat structure - all apps at the same level, no subdirectories.
 - `organiclever-www` - OrganicLever marketing website (Next.js 16, port 3200)
 - `organiclever-www-fe-e2e` - Playwright FE E2E tests for organiclever-www
 
-### App Structure (Next.js Application — ose-www)
+### App Structure (Next.js Application — organiclever-www)
 
 ```
-apps/ose-www/
+apps/organiclever-www/
 ├── src/                       # Source code (App Router)
 ├── public/                    # Static assets
 ├── next.config.mjs            # Next.js configuration
@@ -224,31 +221,31 @@ F# (`fsharp-env-loader`) and TypeScript (`web-ui`, `web-ui-token`,
 
 Location: `apps/[app-name]/project.json` or `libs/[lib-name]/project.json`
 
-**Next.js App Example** (`ose-www`):
+**Next.js App Example** (`organiclever-www`):
 
 ```json
 {
-  "name": "ose-www",
-  "sourceRoot": "apps/ose-www",
+  "name": "organiclever-www",
+  "sourceRoot": "apps/organiclever-www",
   "projectType": "application",
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node ../../scripts/next-with-port.mjs dev --env OSE_WWW_PORT --default 3100",
-        "cwd": "apps/ose-www"
+        "command": "node ../../scripts/next-with-port.mjs dev --env ORGANICLEVER_WWW_PORT --default 3200",
+        "cwd": "apps/organiclever-www"
       }
     },
     "build": {
       "executor": "nx:run-commands",
       "options": {
         "command": "next build",
-        "cwd": "apps/ose-www"
+        "cwd": "apps/organiclever-www"
       },
       "outputs": ["{projectRoot}/.next"]
     }
   },
-  "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:ose"]
+  "tags": ["type:app", "platform:nextjs", "lang:ts", "domain:organiclever"]
 }
 ```
 
@@ -430,7 +427,7 @@ All projects use a standard four-dimension tag scheme:
 **Apps importing libs** (TypeScript apps):
 
 ```typescript
-// In apps/ose-www/app/page.tsx
+// In apps/organiclever-www/app/page.tsx
 import { formatDate } from "@open-sharia-enterprise/ts-utils";
 ```
 
@@ -456,7 +453,7 @@ import { formatDate } from "@open-sharia-enterprise/ts-utils";
 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph
 
 # View specific project dependencies
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph --focus=ose-www
+./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph --focus=organiclever-www
 
 # View affected projects
 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph --affected

@@ -226,7 +226,7 @@ holds another's source tree, command surface, or `repo-config.yml` key set ident
 
 The following variations are not flagged as drift:
 
-- **App set and per-app deploy CRONs** — `ose-public` ships content/web apps (`ose-www`,
+- **App set and per-app deploy CRONs** — `ose-public` ships content/web apps (`ose-web`,
   `ayokoding-web`, `organiclever-www`, `*-app-web`, `*-be`). It keeps only the deploy CRON workflows
   for apps it actually ships, and those deploy CRONs push to real Vercel/self-hosted environments.
 - **Language gate jobs** — the PR gate's per-language jobs (golang, dotnet, python, rust, elixir,

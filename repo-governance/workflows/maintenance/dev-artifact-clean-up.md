@@ -65,8 +65,7 @@ alone, with no deterministic check: only the delivering actor can prove which ar
 
 ## Why the Containers Come Down First
 
-The dev stacks build from the worktree — `infra/dev/ayokoding-web`, `infra/dev/organiclever-www`,
-and `infra/dev/ose-www`. A stack left running holds references into the directory the next step removes, which
+The dev stacks build from the worktree — `infra/dev/ayokoding-web`, and `infra/dev/organiclever-www`. A stack left running holds references into the directory the next step removes, which
 is exactly the idleness condition the pre-removal checks test for. The other order leaves a
 container running from a path that no longer exists.
 

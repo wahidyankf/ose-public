@@ -5,18 +5,18 @@
 (function () {
   "use strict";
 
-  var DEBOUNCE_MS = 200;
-  var MIN_QUERY = 2;
+  const DEBOUNCE_MS = 200;
+  const MIN_QUERY = 2;
 
-  var dialog = document.getElementById("search-dialog");
+  const dialog = document.querySelector("#search-dialog");
   if (!dialog || typeof dialog.showModal !== "function") return;
 
-  var input = dialog.querySelector('input[name="q"]');
-  var list = document.getElementById("search-results");
-  var statusNode = dialog.querySelector('[role="status"]');
-  var closeButton = dialog.querySelector("[data-search-close]");
-  var timer = null;
-  var sequence = 0;
+  const input = dialog.querySelector('input[name="q"]');
+  const list = document.querySelector("#search-results");
+  const statusNode = dialog.querySelector('[role="status"]');
+  const closeButton = dialog.querySelector("[data-search-close]");
+  let timer = null;
+  let sequence = 0;
 
   function open() {
     if (!dialog.open) dialog.showModal();
@@ -42,8 +42,8 @@
   }
 
   function onResultKey(event) {
-    var all = links();
-    var index = all.indexOf(event.currentTarget);
+    const all = links();
+    const index = all.indexOf(event.currentTarget);
     if (event.key === "ArrowDown") {
       event.preventDefault();
       if (index < all.length - 1) all[index + 1].focus();
@@ -57,10 +57,10 @@
   function renderResults(results) {
     clearResults();
     results.forEach(function (result) {
-      var item = document.createElement("li");
-      var link = document.createElement("a");
-      var title = document.createElement("span");
-      var excerpt = document.createElement("span");
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const title = document.createElement("span");
+      const excerpt = document.createElement("span");
       link.href = result.href;
       title.className = "search-result-title";
       title.textContent = result.title;
@@ -75,7 +75,7 @@
   }
 
   function search(query) {
-    var current = ++sequence;
+    const current = ++sequence;
     fetch("/api/search?q=" + encodeURIComponent(query), {
       headers: { accept: "application/json" },
       credentials: "same-origin",
@@ -120,7 +120,7 @@
 
   input.addEventListener("input", function () {
     window.clearTimeout(timer);
-    var query = input.value.trim();
+    const query = input.value.trim();
     if (query.length < MIN_QUERY) {
       sequence++;
       clearResults();
@@ -133,7 +133,7 @@
   });
 
   input.addEventListener("keydown", function (event) {
-    var all = links();
+    const all = links();
     if (event.key === "ArrowDown" && all.length > 0) {
       event.preventDefault();
       all[0].focus();

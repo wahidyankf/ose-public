@@ -6,40 +6,41 @@
 (function () {
   "use strict";
 
-  var KEY = "theme";
-  var NEXT = { light: "dark", dark: "system", system: "light" };
-  var root = document.documentElement;
+  const KEY = "theme";
+  const THEME_ATTRIBUTE = "data-theme";
+  const NEXT = { light: "dark", dark: "system", system: "light" };
+  const root = document.documentElement;
 
   root.classList.add("js");
 
   function read() {
     try {
-      var value = window.localStorage.getItem(KEY);
+      const value = window.localStorage.getItem(KEY);
       return value === "light" || value === "dark" ? value : "system";
-    } catch (error) {
+    } catch {
       return "system";
     }
   }
 
   function apply(choice) {
     if (choice === "system") {
-      root.removeAttribute("data-theme");
+      root.removeAttribute(THEME_ATTRIBUTE);
     } else {
-      root.setAttribute("data-theme", choice);
+      root.setAttribute(THEME_ATTRIBUTE, choice);
     }
   }
 
   apply(read());
 
   document.addEventListener("click", function (event) {
-    var target = event.target;
-    var toggle = target && target.closest ? target.closest("[data-theme-toggle]") : null;
+    const target = event.target;
+    const toggle = target && target.closest ? target.closest("[data-theme-toggle]") : null;
     if (!toggle) return;
 
-    var choice = NEXT[read()];
+    const choice = NEXT[read()];
     try {
       window.localStorage.setItem(KEY, choice);
-    } catch (error) {
+    } catch {
       // Storage is unavailable (private mode): the choice still applies to this page.
     }
     apply(choice);

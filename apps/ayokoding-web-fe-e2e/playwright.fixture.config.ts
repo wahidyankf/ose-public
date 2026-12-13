@@ -1,6 +1,7 @@
 import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
+import { browserEnv } from "./browser-fonts";
 
 // Fixture config for the browser boundary. It runs the browser scenarios that need the parity fixture: those tagged
 // @fixture, which have no real-corpus witness (an empty path category, a malformed manifest, the parity bilingual
@@ -70,7 +71,7 @@ export default defineConfig({
     ...browsers.map(({ name, device }) => ({
       name: `bdd-fixture-${name}`,
       testDir: bddTestDir,
-      use: { ...device },
+      use: { ...device, launchOptions: { env: browserEnv } },
     })),
   ],
 });

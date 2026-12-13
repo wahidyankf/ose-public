@@ -24,8 +24,9 @@ the Go site in `apps/ayokoding-web`, which embeds a copy at build time.
 
 ## Consumers
 
-`apps/ayokoding-web` embeds the three dataset files at build time: its `build:assets` target copies them from
-`data/` into the binary. ADA-015 checks that the copy list names exactly the published files.
+`apps/ayokoding-web` embeds the three dataset files at build time: its `build:assets` target runs
+`scripts/build-assets.sh`, which copies them from `data/` into the binary. ADA-015 checks that the script's
+`DATASETS` list names exactly the published files.
 
 ## Refresh policy
 

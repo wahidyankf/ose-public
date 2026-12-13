@@ -1,5 +1,6 @@
 // Integration bindings: the same pure checks as the unit suite, run on the checked-in files. ADA-015 is bound
-// here too: it reads the site's build:assets target to prove the site embeds exactly the published dataset files.
+// here too: it reads the DATASETS list in the site's build script to prove the site embeds exactly the published
+// dataset files.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
@@ -47,13 +48,11 @@ function vectors(name: string): unknown {
   return JSON.parse(readFileSync(file, "utf8")) as unknown;
 }
 
-const siteProjectPath = path.resolve(ROOT, "..", "..", "apps", "ayokoding-web", "project.json");
+const siteBuildScriptPath = path.resolve(ROOT, "..", "..", "apps", "ayokoding-web", "scripts", "build-assets.sh");
 
-function siteBuildCommand(): string {
-  const project = JSON.parse(readFileSync(siteProjectPath, "utf8")) as {
-    targets: { "build:assets": { options: { command: string } } };
-  };
-  return project.targets["build:assets"].options.command;
+function siteBuildScript(): string {
+  expect(existsSync(siteBuildScriptPath), `missing ${siteBuildScriptPath}`).toBe(true);
+  return readFileSync(siteBuildScriptPath, "utf8");
 }
 
 function provenance(): string {
@@ -350,7 +349,7 @@ describeFeature(
       });
 
       When("the site's build copies its shared datasets", () => {
-        findings = checkEmbedCopies(siteBuildCommand(), datasetFiles);
+        findings = checkEmbedCopies(siteBuildScript(), datasetFiles);
       });
 
       Then(

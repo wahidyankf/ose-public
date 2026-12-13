@@ -25,6 +25,7 @@ jobs:
       has-dart: ${{ steps.detect.outputs.has-dart }}
       has-go: ${{ steps.detect.outputs.has-go }}
       has-elixir: ${{ steps.detect.outputs.has-elixir }}
+      has-elixir-e2e: ${{ steps.detect.outputs.has-elixir-e2e }}
       has-python: ${{ steps.detect.outputs.has-python }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -41,6 +42,7 @@ jobs:
             echo "has-dart=false"
             echo "has-go=false"
             echo "has-elixir=false"
+            echo "has-elixir-e2e=false"
             echo "has-python=false"
           } >> "$GITHUB_OUTPUT"
 
@@ -61,6 +63,12 @@ jobs:
                 lang:python) echo "has-python=true" >> "$GITHUB_OUTPUT" ;;
               esac
             done
+            # The ose-web e2e homes boot Phoenix in their Playwright webServer. Their affected state is
+            # recorded apart from has-elixir, so the TypeScript integration lane installs Elixir for them
+            # even when apps/ose-web itself is not affected.
+            case "$project" in
+              ose-web-fe-e2e|ose-web-be-e2e) echo "has-elixir-e2e=true" >> "$GITHUB_OUTPUT" ;;
+            esac
           done
 
   repository-policy:
@@ -267,10 +275,14 @@ jobs:
       # homes) run a local server or binary. ayokoding-web and the be-e2e homes build with Go, .NET, or Podman,
       # the ose-web e2e homes boot Phoenix, so each toolchain is installed here, and Playwright installs the
       # browsers its suites drive.
+      # Elixir is installed when apps/ose-web is affected (has-elixir) or when an ose-web e2e home is affected
+      # (has-elixir-e2e). The e2e homes match the apps/*/tests/** and apps/*-e2e/steps/** input globs, so a change to
+      # an unrelated app's tests affects them without touching apps/ose-web; with has-elixir alone, their Phoenix
+      # webServer ran without mix.
       - uses: ./.github/actions/setup-go
         if: needs.detect.outputs.has-ts == 'true'
       - uses: ./.github/actions/setup-elixir
-        if: needs.detect.outputs.has-ts == 'true' && needs.detect.outputs.has-elixir == 'true'
+        if: needs.detect.outputs.has-ts == 'true' && (needs.detect.outputs.has-elixir == 'true' || needs.detect.outputs.has-elixir-e2e == 'true')
       - uses: ./.github/actions/setup-dotnet
         if: needs.detect.outputs.has-ts == 'true'
       - uses: ./.github/actions/setup-podman

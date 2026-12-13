@@ -37,7 +37,14 @@ Feature: One content tree and the generic route over HTTP
       | /en/learn%2F..%2F..%2Fsecret                         |
       | /en/learn/courses/go-basics%2Flearning%2Fhello-world |
       | /en/learn/courses/go-basics/learning/a%5Cb           |
-      | /en/learn/courses/go-basics/learning/a%00b           |
+
+  # The edge in front of the app may refuse an encoded NUL byte with 400 before the request reaches the app. The app
+  # answers the localized 404 for the same path, so either refusal is accepted. The body must not name the corpus root
+  # in either case.
+  Scenario: A path with an encoded NUL byte is refused without naming the corpus root
+    When a reader requests the path "/en/learn/courses/go-basics/learning/a%00b"
+    Then the response status is 404 or 400
+    And no response body names the corpus root
 
   Scenario: A specific route wins over the generic content route
     Given a content page sits at the address of a specific route

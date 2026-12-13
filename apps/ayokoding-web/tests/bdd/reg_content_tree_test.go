@@ -19,6 +19,7 @@ func registerContentTreeSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the section lists each child in weight order, then by title$`, world.StepTreeThenSectionListsChildren)
 	ctx.When(`^a reader requests the path "([^"]*)"$`, world.StepTreeWhenPathRequested)
 	ctx.Then(`^no response body names the corpus root$`, world.StepTreeThenNoBodyNamesCorpusRoot)
+	ctx.Then(`^the response status is 404 or 400$`, world.StepTreeThenStatusNotFoundOrEdgeRefusal)
 	ctx.Given(`^a content page sits at the address of a specific route$`, world.StepTreeGivenSpecificAddress)
 	ctx.When(`^a reader requests that address$`, world.StepTreeWhenAddressRequested)
 	ctx.Then(`^the specific route's page answers$`, world.StepTreeThenSpecificPageAnswers)

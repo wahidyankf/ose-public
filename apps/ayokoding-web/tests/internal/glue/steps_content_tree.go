@@ -375,6 +375,15 @@ func (w *World) StepTreeThenNoBodyNamesCorpusRoot() error {
 	return nil
 }
 
+// StepTreeThenStatusNotFoundOrEdgeRefusal accepts the app's localized 404, or the 400 of an edge that refuses an encoded
+// NUL byte before the app sees it. The Go runs reach the app directly, so they see the 404.
+func (w *World) StepTreeThenStatusNotFoundOrEdgeRefusal() error {
+	if w.status != http.StatusNotFound && w.status != http.StatusBadRequest {
+		return fail("status = %d, want 404 or 400 (body %.200q)", w.status, w.body)
+	}
+	return nil
+}
+
 // StepTreeGivenSpecificAddress places a content page at the address of a specific route. The unit adapter stages the
 // AI benchmark page; the integration adapter uses the real course catalog, which the real corpus indexes at the same
 // address.

@@ -155,6 +155,12 @@ Then("no response body names the corpus root", async ({ request }) => {
   }
 });
 
+// The edge in front of the app may refuse an encoded NUL byte with 400 before the request reaches the app. The app
+// answers the localized 404 for the same path, so either refusal passes; the corpus-root step applies to both.
+Then("the response status is 404 or 400", async ({ request }) => {
+  expect([400, 404]).toContain(statusOf(request));
+});
+
 Given("a content page sits at the address of a specific route", async ({ request }) => {
   const scenario = scenarioOf(request);
   scenario.specific = "/en/learn/courses";

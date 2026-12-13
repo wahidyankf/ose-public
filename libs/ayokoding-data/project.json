@@ -53,7 +53,8 @@
         "{projectRoot}/provenance.md",
         "{projectRoot}/tests/integration/**/*",
         "{projectRoot}/vitest.integration.config.ts",
-        "{workspaceRoot}/specs/libs/ayokoding-data/behaviours/**/*.feature"
+        "{workspaceRoot}/specs/libs/ayokoding-data/behaviours/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-web/scripts/build-assets.sh"
       ]
     },
     "test:quick": {

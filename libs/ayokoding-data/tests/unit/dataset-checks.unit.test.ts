@@ -268,21 +268,43 @@ describe("test vectors", () => {
   });
 });
 
-// A build command that copies the named library data files, as the site's build:assets target does.
-const buildCommand = (names: string[]) =>
-  "mkdir -p internal/data && cp " +
-  names.map((name) => "../../libs/ayokoding-data/data/" + name).join(" ") +
-  " internal/data/ && node build.js";
+// A build script that declares the named library data files in its DATASETS array, as scripts/build-assets.sh does.
+const buildScript = (names: string[]) =>
+  [
+    "#!/usr/bin/env bash",
+    'readonly DATA_SOURCE="../../libs/ayokoding-data/data"',
+    `readonly DATASETS=(${names.join(" ")})`,
+    "",
+  ].join("\n");
 
 describe("site embedding", () => {
   // @scenario specs/libs/ayokoding-data/behaviours/validation/dataset-validation.feature: The site embeds exactly the dataset files the library publishes
   it("embeds every published dataset file and no other", () => {
     const files = ["ai-benchmark.json", "cost-of-living.json", "fx.json"];
-    expect(checkEmbedCopies(buildCommand(files), files)).toEqual([]);
+    expect(checkEmbedCopies(buildScript(files), files)).toEqual([]);
 
-    expect(checkEmbedCopies(buildCommand(files.slice(0, 2)), files)).toEqual(["the site does not embed fx.json"]);
-    expect(checkEmbedCopies(buildCommand([...files, "extra.json"]), files)).toEqual([
+    expect(checkEmbedCopies(buildScript(files.slice(0, 2)), files)).toEqual(["the site does not embed fx.json"]);
+    expect(checkEmbedCopies(buildScript([...files, "extra.json"]), files)).toEqual([
       "the site embeds extra.json, which the library does not publish",
+    ]);
+  });
+
+  it("reads a DATASETS array written over several lines, ignoring comments", () => {
+    const files = ["ai-benchmark.json", "cost-of-living.json", "fx.json"];
+    const script = [
+      "readonly DATASETS=(",
+      "  ai-benchmark.json # benchmark",
+      "  cost-of-living.json",
+      "  fx.json",
+      ")",
+    ].join("\n");
+    expect(checkEmbedCopies(script, files)).toEqual([]);
+  });
+
+  it("reports a script with no DATASETS array as a finding instead of crashing", () => {
+    const files = ["ai-benchmark.json"];
+    expect(checkEmbedCopies('#!/usr/bin/env bash\necho "no datasets here"\n', files)).toEqual([
+      "the build script declares no DATASETS array, so the site's copy list cannot be read",
     ]);
   });
 });

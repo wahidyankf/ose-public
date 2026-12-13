@@ -311,12 +311,16 @@ export function checkUrlStateKeys(vector: UrlStateVector): Finding[] {
   return findings;
 }
 
-// The site's build copies each shared dataset file it embeds from data/. The check compares that copy list
+// The site's build script declares the shared datasets it copies in one DATASETS array. The check compares that list
 // with the files the library publishes: every published file must be embedded, and no other file may be.
-const EMBED_SOURCE = /\.\.\/\.\.\/libs\/ayokoding-data\/data\/([\w.-]+\.json)/g;
+const DATASETS_ARRAY = /^\s*(?:readonly\s+)?DATASETS=\(([^)]*)\)/m;
 
-export function checkEmbedCopies(buildCommand: string, dataFiles: readonly string[]): Finding[] {
-  const copied = [...buildCommand.matchAll(EMBED_SOURCE)].map((match) => match[1] ?? "");
+export function checkEmbedCopies(buildScript: string, dataFiles: readonly string[]): Finding[] {
+  const declared = DATASETS_ARRAY.exec(buildScript.replace(/#.*$/gm, ""));
+  if (declared === null) {
+    return ["the build script declares no DATASETS array, so the site's copy list cannot be read"];
+  }
+  const copied = (declared[1] ?? "").split(/\s+/).filter((name) => name !== "");
   const findings: Finding[] = [];
   for (const name of dataFiles) {
     if (!copied.includes(name)) {

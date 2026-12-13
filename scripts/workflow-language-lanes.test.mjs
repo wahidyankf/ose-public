@@ -6,7 +6,9 @@
 // run of the tree that the protected, up-to-date pull request already tested.
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 
 const WORKFLOW = ".github/workflows/pr-quality-gate.yml";
@@ -175,4 +177,81 @@ test("the quality gate triggers on pull requests only and never branches on a pu
   }
 
   assert.deepEqual(problems, [], `${WORKFLOW}:\n${problems.join("\n")}`);
+});
+
+// The detect step decides which lanes run. The ose-web e2e homes boot Phoenix through their Playwright
+// webServer, and they become affected without apps/ose-web changing, so their affected state must
+// reach the TypeScript integration lane as its own output: has-elixir alone misses them.
+function detectRunBlock(workflow) {
+  const lines = workflow.split("\n");
+  const start = lines.indexOf("      - id: detect");
+  assert.notEqual(start, -1, `${WORKFLOW}: no detect step`);
+  const run = lines.findIndex((line, index) => index > start && line === "        run: |");
+  assert.notEqual(run, -1, `${WORKFLOW}: the detect step has no run block`);
+  const end = lines.findIndex((line, index) => index > run && /^ {2}\S/.test(line));
+  return lines
+    .slice(run + 1, end)
+    .map((line) => line.replace(/^ {10}/, ""))
+    .join("\n");
+}
+
+// Runs the workflow's own detect script against a fake hippo that reports the given affected projects,
+// and returns the GITHUB_OUTPUT lines it wrote.
+const FAKE_HIPPO = `#!/usr/bin/env bash
+while [ "$1" != "--" ]; do shift; done; shift
+case "$*" in
+  "npx nx show projects --affected") printf '%s\\n' $FAKE_AFFECTED ;;
+  "npx nx show project "*" --json") echo '{"tags":["lang:ts"]}' ;;
+  *) echo "unexpected: $*" >&2; exit 9 ;;
+esac
+`;
+
+function runDetect(affected) {
+  const dir = mkdtempSync(join(tmpdir(), "detect-"));
+  try {
+    writeFileSync(join(dir, "hippo"), FAKE_HIPPO, { mode: 0o755 });
+    writeFileSync(join(dir, "detect.sh"), detectRunBlock(readFileSync(WORKFLOW, "utf8")));
+    const output = join(dir, "github-output");
+    writeFileSync(output, "");
+    execFileSync("bash", [join(dir, "detect.sh")], {
+      cwd: dir,
+      env: { ...process.env, FAKE_AFFECTED: affected, GITHUB_OUTPUT: output },
+      encoding: "utf8",
+    });
+    return readFileSync(output, "utf8").split("\n").filter(Boolean);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function lastValue(outputLines, key) {
+  return outputLines
+    .filter((line) => line.startsWith(`${key}=`))
+    .map((line) => line.slice(key.length + 1))
+    .at(-1);
+}
+
+test("detect sets has-elixir-e2e only when an ose-web e2e home is affected", () => {
+  assert.equal(lastValue(runDetect("ayokoding-web-be-e2e ose-web-fe-e2e"), "has-elixir-e2e"), "true");
+  assert.equal(lastValue(runDetect("ose-web-be-e2e"), "has-elixir-e2e"), "true");
+  assert.equal(lastValue(runDetect("ayokoding-web-be-e2e"), "has-elixir-e2e"), "false");
+  assert.equal(lastValue(runDetect(""), "has-elixir-e2e"), "false");
+});
+
+test("typescript-integration installs Elixir when has-elixir or has-elixir-e2e is set", () => {
+  const lines = readFileSync(WORKFLOW, "utf8").split("\n");
+  const jobStart = lines.indexOf("  typescript-integration:");
+  assert.notEqual(jobStart, -1, `${WORKFLOW}: no typescript-integration job`);
+  const setup = lines.findIndex(
+    (line, index) => index > jobStart && line === "      - uses: ./.github/actions/setup-elixir",
+  );
+  assert.notEqual(setup, -1, `${WORKFLOW}: typescript-integration has no setup-elixir step`);
+  assert.equal(
+    lines[setup + 1].trim(),
+    "if: needs.detect.outputs.has-ts == 'true' && (needs.detect.outputs.has-elixir == 'true' || needs.detect.outputs.has-elixir-e2e == 'true')",
+  );
+  assert.ok(
+    lines.includes("      has-elixir-e2e: ${{ steps.detect.outputs.has-elixir-e2e }}"),
+    `${WORKFLOW}: detect does not declare the has-elixir-e2e job output`,
+  );
 });

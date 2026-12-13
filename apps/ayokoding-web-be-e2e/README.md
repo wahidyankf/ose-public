@@ -48,6 +48,10 @@ until it exists.
 - `retries: 0`, `trace: "retain-on-failure"`, one worker, no `test.skip`.
 - Timeouts: the test timeout is 15 s and the server-start timeout is 10 s in each config. The measured basis is in
   [server-start-measure.txt](../../plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
+- The two URL-compatibility crawls set their own test timeout from the number of addresses they request
+  (`crawlTestTimeoutMs` in `tests/e2e/support/crawl.ts`): a local run plans 250 ms per request slot, and a `BASE_URL`
+  run plans 1 s per slot, each at `maxCrawlConcurrency` (8) in flight, plus a 30 s setup allowance. Each GET has a
+  10 s bound and is never retried.
 - One scenario starts a second server (draft viewing on) on a free loopback port. The start is a single attempt: a port
   collision fails the scenario and is not retried.
 
@@ -56,6 +60,9 @@ until it exists.
 With `BASE_URL` set, `test:e2e` runs only the real-corpus config, against that address. It starts no server and runs the
 fixture config not at all. The steps issue GET requests only. The crawl steps issue GET requests only, so this read-only
 mode runs them.
+
+The origin that expected URLs (canonical, sitemap, feed, robots) are built from is `AYOKODING_WEB_SITE_URL` when it is
+set, and otherwise the `BASE_URL` origin (`resolveSiteOrigin` in `tests/e2e/support/origin.ts`).
 
 ## Layout
 

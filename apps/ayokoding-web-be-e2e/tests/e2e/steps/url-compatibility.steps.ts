@@ -7,9 +7,13 @@ import { createBdd } from "playwright-bdd";
 import type { APIRequestContext } from "@playwright/test";
 import { expect } from "@playwright/test";
 import {
+  crawlFetchOnce,
   crawlInventory,
   crawlSitemap,
+  crawlTestTimeoutMs,
   followChain,
+  inventoryStartCount,
+  sitemapStartCount,
   maxCrawlConcurrency,
   maxRedirectHops,
   parseInventory,
@@ -34,14 +38,10 @@ const inventoryFile = path.resolve(__dirname, "../../../fixtures/www-url-invento
 const inventories = new WeakMap<APIRequestContext, Inventory>();
 const reports = new WeakMap<APIRequestContext, CrawlReport>();
 
-// fetchOnceOf returns one GET through the request context, with redirects turned off and no state recorded.
+// fetchOnceOf returns one GET through the request context, with the per-request bound and redirects turned off, and no
+// state recorded.
 function fetchOnceOf(request: APIRequestContext): FetchOnce {
-  return async (address) => {
-    const response = await request.fetch(address, { method: "GET", maxRedirects: 0 });
-    const reply = { status: response.status(), location: response.headers().location ?? "" };
-    await response.dispose();
-    return reply;
-  };
+  return crawlFetchOnce((address, options) => request.fetch(address, options));
 }
 
 // describeFailure is one failure as a line of an assertion message.
@@ -110,14 +110,12 @@ Given("the inventory of the previous site's URLs and redirect sources", async ({
   inventories.set(request, parseInventory(readFileSync(inventoryFile, "utf8")));
 });
 
-// Measured basis: the crawl of every previous-site URL took 6.0 s in one local real-corpus run (scenario "Every URL of the
-// previous site still answers"). 60 s is about ten times that, the order-of-magnitude margin the configs use over their
-// measured tests (see playwright.real-corpus.config.ts): it bounds a hang and is not a retry.
-const crawlTimeoutMs = 60000;
-
+// The test timeout is set by crawlTestTimeoutMs (crawl.ts) from the number of addresses the crawl requests. The config's
+// 15 s hang bound does not hold a crawl, so both local and BASE_URL runs budget their count.
 When("a crawler requests each one", async ({ request, $test }) => {
-  $test.setTimeout(crawlTimeoutMs);
-  const report = await crawlInventory(inventoryOf(request), fetchOnceOf(request), maxCrawlConcurrency);
+  const inventory = inventoryOf(request);
+  $test.setTimeout(crawlTestTimeoutMs(inventoryStartCount(inventory), process.env.BASE_URL));
+  const report = await crawlInventory(inventory, fetchOnceOf(request), maxCrawlConcurrency);
   reports.set(request, report);
 });
 
@@ -137,13 +135,11 @@ Given("the new site's sitemap lists its canonical URLs", async ({ request }) => 
   expect(statusOf(request)).toBe(200);
 });
 
-// Same order-of-magnitude hang bound as the previous-site crawl above: the sitemap lists 1352 canonical URLs against
-// the previous-site inventory's 3291 (measured 6.0 s for the inventory on the reference machine, so the sitemap is
-// proportionally quicker there), and 60 s keeps the identical bound for the same crawl family. It bounds a hang and
-// is not a retry.
+// The same test timeout rule as the previous-site crawl above, from the sitemap's own entry count (2543 on 2026-12-13).
 When("a crawler requests each listed URL", async ({ request, $test }) => {
-  $test.setTimeout(crawlTimeoutMs);
-  const report = await crawlSitemap(bodyOf(request), fetchOnceOf(request), maxCrawlConcurrency);
+  const xml = bodyOf(request);
+  $test.setTimeout(crawlTestTimeoutMs(sitemapStartCount(xml), process.env.BASE_URL));
+  const report = await crawlSitemap(xml, fetchOnceOf(request), maxCrawlConcurrency);
   reports.set(request, report);
 });
 

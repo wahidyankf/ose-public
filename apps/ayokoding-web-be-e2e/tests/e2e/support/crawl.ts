@@ -60,6 +60,83 @@ export const knownOldSiteDeadEnds: Record<string, string> = {
     "/en/learn/legacy/software-engineering/infrastructure/by-example",
 };
 
+/**
+ * The longest one crawl GET may wait for an answer, in ms. An address that does not answer in time fails once, with its
+ * reason, and is never retried.
+ */
+export const crawlRequestTimeoutMs = 10000;
+
+/** The options of every crawl GET: one attempt, no redirect followed, and the per-request bound above. */
+export const crawlRequestOptions = { method: "GET", maxRedirects: 0, timeout: crawlRequestTimeoutMs };
+
+/** The one-request call of a Playwright request context, as far as a crawl uses it. */
+export type RequestFetch = (
+  url: string,
+  options: { method: string; maxRedirects: number; timeout: number },
+) => Promise<{ status(): number; headers(): Record<string, string>; dispose(): Promise<void> }>;
+
+/**
+ * Builds the FetchOnce of a request context. Each call is one GET with crawlRequestOptions, keeps only the status and
+ * the Location, and releases the body. A rejected fetch reaches the caller as it is.
+ */
+export function crawlFetchOnce(fetchOne: RequestFetch): FetchOnce {
+  return async (address) => {
+    const response = await fetchOne(address, { ...crawlRequestOptions });
+    const reply = { status: response.status(), location: response.headers().location ?? "" };
+    await response.dispose();
+    return reply;
+  };
+}
+
+/**
+ * The time one crawl request is planned to hold its slot against the live site, in ms. Measured on 2026-12-13 with 64
+ * GETs at 8 in flight: 17.7 requests per second, so a slot is held 0.45 s on average (p95 1.1 s). The plan is about
+ * twice that mean, so a slow stretch does not fail a crawl that still makes progress.
+ */
+export const crawlPlannedRequestMs = 1000;
+
+/**
+ * The time one crawl request is planned to hold its slot in a local run, in ms: about twice the mean measured on the
+ * development machine (56.5 s for 3469 addresses at 8 in flight, so 0.13 s a slot), rounded up to 250 ms.
+ */
+export const crawlLocalPlannedRequestMs = 250;
+
+/** The time a remote crawl keeps for its own setup and assertion, on top of its planned requests, in ms. */
+export const crawlSetupAllowanceMs = 30000;
+
+/**
+ * The test timeout of a crawl of `starts` addresses at the given concurrency: the setup allowance plus one planned
+ * request per round, where a round sends one address to each worker. It grows with the URL count, and concurrency is
+ * clamped as crawlInventory and crawlSitemap clamp it.
+ */
+export function crawlBudgetMs(starts: number, concurrency: number, plannedRequestMs = crawlPlannedRequestMs): number {
+  const rounds = Math.ceil(Math.max(0, starts) / clampConcurrency(concurrency));
+  return crawlSetupAllowanceMs + rounds * plannedRequestMs;
+}
+
+/**
+ * The test timeout a crawl step sets, from the number of addresses it requests. A crawl does not fit the config's 15 s
+ * hang bound: on a CI runner the local crawl of every previous-site URL took 35.7 s, and on the development machine
+ * 56.5 s. So a local run budgets its count at crawlLocalPlannedRequestMs, and a BASE_URL run at crawlPlannedRequestMs.
+ * Both use maxCrawlConcurrency.
+ */
+export function crawlTestTimeoutMs(starts: number, baseUrl: string | undefined): number {
+  if (baseUrl === undefined || baseUrl === "") {
+    return crawlBudgetMs(starts, maxCrawlConcurrency, crawlLocalPlannedRequestMs);
+  }
+  return crawlBudgetMs(starts, maxCrawlConcurrency, crawlPlannedRequestMs);
+}
+
+/** The number of addresses crawlInventory requests for an inventory, counted before any answer arrives. */
+export function inventoryStartCount(inventory: Inventory): number {
+  return inventoryStarts(inventory).length;
+}
+
+/** The number of addresses crawlSitemap requests for a sitemap, counted before any answer arrives. */
+export function sitemapStartCount(xml: string): number {
+  return sitemapPaths(xml).length;
+}
+
 // patternSuffix marks a redirect source or destination that holds a catch-all segment.
 const patternSuffix = "/:path*";
 

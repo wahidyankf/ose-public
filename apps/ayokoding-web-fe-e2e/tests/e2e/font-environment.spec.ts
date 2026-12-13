@@ -1,0 +1,38 @@
+// The measured text in this home wraps where the browser's resolved font sets it. The app ships no text font: its stack is
+// ui-sans-serif, system-ui, sans-serif, so the font is whatever the host's fontconfig names for "sans". The scenarios that
+// count the lines of a course title (AYB-114) or compare the tops of three fields (AYB-102) were calibrated on the font
+// the browsers install with `npx playwright install-deps` (WenQuanYi Zen Hei, a Playwright dependency). A host that also
+// carries DejaVu Sans, as the GitHub-hosted ubuntu runner does, resolves "sans" to the wider DejaVu Sans, and the
+// title "Build Automation and Task Runners" then wraps to two lines at 1280 and 375 pixels where the scenario expects one.
+//
+// The Playwright configs hand every browser the fontconfig file in fonts/browser-fonts.conf, which pins the generic
+// sans family to that Playwright font. This spec fails when the pin does not reach the browser, before a layout scenario
+// reports the symptom as a wrong line count. It compares the page's own stack with the pinned family at the one text the
+// scenarios measure, so it reads the font the page actually uses in each browser.
+import { expect, test } from "@playwright/test";
+
+const PINNED_FAMILY = "WenQuanYi Zen Hei";
+const MEASURED_TEXT = "Build Automation and Task Runners";
+
+test("the page's sans stack resolves to the pinned test font in this browser", async ({ page }) => {
+  await page.goto("/en");
+  await page.evaluate(() => document.fonts.ready);
+  const widths = await page.evaluate(
+    ({ family, text }) => {
+      const measure = (fontFamily: string | null): number => {
+        const probe = document.createElement("span");
+        probe.textContent = text;
+        probe.style.cssText =
+          "position:absolute;visibility:hidden;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:-0.4px";
+        if (fontFamily !== null) probe.style.fontFamily = fontFamily;
+        document.body.append(probe);
+        const width = probe.getBoundingClientRect().width;
+        probe.remove();
+        return width;
+      };
+      return { stack: measure(null), pinned: measure(`"${family}"`) };
+    },
+    { family: PINNED_FAMILY, text: MEASURED_TEXT },
+  );
+  expect(widths.stack, `the page stack sets "${MEASURED_TEXT}" as wide as ${PINNED_FAMILY}`).toBe(widths.pinned);
+});

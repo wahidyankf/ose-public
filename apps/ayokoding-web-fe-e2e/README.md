@@ -39,6 +39,16 @@ HTTP home (`ayokoding-web-be-e2e`) in `P5-Surfaces`, as request-level tests.
 `playwright.fixture.config.ts` runs the browser scenarios that need the parity fixture (`AYOKODING_WEB_FIXTURE=parity`, port
 3191): those tagged `@fixture`, which have no real-corpus witness.
 
+## Browser fonts
+
+The app ships no text font: its stack is `ui-sans-serif, system-ui, sans-serif`, so each browser sets text in the font the host's
+fontconfig names for the generic sans family. The scenarios that count the lines of a title (AYB-114) or compare the tops of fields
+(AYB-102) measure that font. On Linux both Playwright configs launch every browser with `FONTCONFIG_FILE` set to
+`fonts/browser-fonts.conf` (see `browser-fonts.ts`), which keeps the host's configuration and puts WenQuanYi Zen Hei, the font
+`npx playwright install-deps` installs for the browsers, ahead of every other sans family. A host that also carries DejaVu Sans, as the
+GitHub-hosted ubuntu runner does, then sets the same text as one that does not. `tests/e2e/font-environment.spec.ts` fails when the
+pin does not reach a browser, before a layout scenario reports the symptom as a wrong line count.
+
 ## Server and settings
 
 - Playwright starts the built Go binary on port 3191 with `reuseExistingServer: false`. This home has no `BASE_URL` mode,

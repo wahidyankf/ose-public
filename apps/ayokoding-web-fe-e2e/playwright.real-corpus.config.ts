@@ -1,6 +1,7 @@
 import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
+import { browserEnv } from "./browser-fonts";
 
 // The browser boundary's one config. It binds every feature file under the corpus except the HTTP-only files: the nine
 // the HTTP home binds (008), and the operations readiness file, whose steps only the Go suite binds. The server starts
@@ -41,6 +42,7 @@ const testDir = defineBddConfig({
 const specFiles = [
   "browser-progress.spec.ts",
   "design-fidelity.spec.ts",
+  "font-environment.spec.ts",
   "lesson-breadcrumb.spec.ts",
   "lesson-chrome.spec.ts",
   "lesson-sequence.spec.ts",
@@ -98,13 +100,13 @@ export default defineConfig({
     {
       name: `bdd-${name}`,
       testDir,
-      use: { ...device, launchOptions },
+      use: { ...device, launchOptions: { ...launchOptions, env: browserEnv } },
     },
     {
       name: `specs-${name}`,
       testDir: "tests/e2e",
       testMatch: specFiles,
-      use: { ...device, launchOptions },
+      use: { ...device, launchOptions: { ...launchOptions, env: browserEnv } },
     },
   ]),
 });

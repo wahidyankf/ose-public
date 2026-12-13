@@ -20,6 +20,7 @@ export default defineConfig({
       "assets/js/calculator-address.dom.test.ts",
       "assets/js/swap-focus.dom.test.ts",
       "assets/js/shell.dom.test.ts",
+      "tests/unit/build-assets.unit.test.ts",
     ],
     coverage: {
       provider: "v8",

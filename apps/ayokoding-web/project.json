@@ -11,16 +11,28 @@
         "cwd": "apps/ayokoding-web"
       },
       "cache": true,
-      "inputs": ["{projectRoot}/assets/js/**/*", "{projectRoot}/vitest.config.ts"]
+      "inputs": [
+        "{projectRoot}/assets/js/**/*",
+        "{projectRoot}/tests/unit/**/*",
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/project.json",
+        "{projectRoot}/internal/adapters/in/web/server.go",
+        "{projectRoot}/internal/adapters/out/shareddata/embed.go",
+        "{projectRoot}/vitest.config.ts"
+      ]
     },
     "build:assets": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mkdir -p internal/adapters/out/shareddata/data && cp ../../libs/ayokoding-data/data/ai-benchmark.json ../../libs/ayokoding-data/data/cost-of-living.json ../../libs/ayokoding-data/data/fx.json internal/adapters/out/shareddata/data/ && ../../node_modules/.bin/esbuild assets/js/progress.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/progress.js && ../../node_modules/.bin/esbuild assets/js/copy.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/copy.js && ../../node_modules/.bin/esbuild assets/js/last-updated.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/last-updated.js && ../../node_modules/.bin/esbuild assets/js/mobile-nav-width.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/mobile-nav-width.js && ../../node_modules/.bin/esbuild assets/js/search-dialog.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/search-dialog.js && ../../node_modules/.bin/esbuild assets/js/swap-focus.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/swap-focus.js && ../../node_modules/.bin/esbuild assets/js/shell.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/shell.js && ../../node_modules/.bin/esbuild assets/js/calculator-request-entry.ts --bundle --minify --format=iife --outfile=internal/adapters/in/web/assets/dist/calculator-request.js",
+        "command": "./scripts/build-assets.sh",
         "cwd": "apps/ayokoding-web"
       },
       "cache": true,
-      "inputs": ["{projectRoot}/assets/js/**/*"],
+      "inputs": [
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/assets/js/**/*",
+        "{workspaceRoot}/libs/ayokoding-data/data/**/*"
+      ],
       "outputs": ["{projectRoot}/internal/adapters/in/web/assets/dist"]
     },
     "dev": {

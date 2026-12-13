@@ -1,4 +1,10 @@
-// siteOrigin is the origin the HTTP home's real-corpus server answers under. The real-corpus Playwright webServer
-// starts the server with it as AYOKODING_WEB_SITE_URL. A BASE_URL run names the origin of the server it targets
-// through the same variable. It is a local placeholder, never a production host.
-export const siteOrigin: string = process.env.AYOKODING_WEB_SITE_URL ?? "http://localhost:3191";
+// resolveSiteOrigin names the origin the expected URLs are built from. A local run uses AYOKODING_WEB_SITE_URL, the
+// origin the real-corpus Playwright webServer starts the server with: a local placeholder, never a production host. A
+// BASE_URL run that sets no site URL expects the origin it targets, so the canonical, sitemap, feed, and robots
+// assertions name the host under test.
+export function resolveSiteOrigin(env: { AYOKODING_WEB_SITE_URL?: string; BASE_URL?: string }): string {
+  const configured = env.AYOKODING_WEB_SITE_URL || env.BASE_URL || "http://localhost:3191";
+  return configured.replace(/\/+$/, "");
+}
+
+export const siteOrigin: string = resolveSiteOrigin(process.env);

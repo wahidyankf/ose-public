@@ -4,16 +4,26 @@
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import { expect, test } from "@playwright/test";
 import {
+  crawlBudgetMs,
+  crawlFetchOnce,
   crawlInventory,
+  crawlPlannedRequestMs,
+  crawlRequestTimeoutMs,
+  crawlSetupAllowanceMs,
   crawlSitemap,
+  crawlTestTimeoutMs,
+  inventoryStartCount,
   knownOldSiteDeadEnds,
   maxCrawlConcurrency,
   maxRedirectHops,
   parseInventory,
+  sitemapStartCount,
   type FetchOnce,
   type Inventory,
   type Reply,
+  type RequestFetch,
 } from "./support/crawl";
+import { resolveSiteOrigin } from "./support/origin";
 import { freePort } from "./support/servers";
 
 // Route is how the stub answers one path. `drop` ends the connection without an answer.
@@ -499,4 +509,75 @@ test("an unparseable sitemap is an error and makes no request", async () => {
   };
   await expect(crawlSitemap("<html><body>not a sitemap</body></html>", never, maxCrawlConcurrency)).rejects.toThrow();
   expect(calls).toEqual([]);
+});
+
+// BASE_URL-mode budget and origin. Each spec is pure or uses a stub fetch, so none needs the network.
+
+test("crawlFetchOnce makes one GET per call with redirects off and the per-request bound", async () => {
+  const calls: Array<{ url: string; options: { method: string; maxRedirects: number; timeout: number } }> = [];
+  const fetchOne: RequestFetch = async (url, options) => {
+    calls.push({ url, options });
+    return { status: () => 308, headers: () => ({ location: "/en/next" }), dispose: async () => {} };
+  };
+  const once = crawlFetchOnce(fetchOne);
+  expect(await once("/en/old")).toEqual({ status: 308, location: "/en/next" });
+  expect(calls).toEqual([
+    { url: "/en/old", options: { method: "GET", maxRedirects: 0, timeout: crawlRequestTimeoutMs } },
+  ]);
+  expect(crawlRequestTimeoutMs).toBe(10000);
+});
+
+test("crawlFetchOnce hands a rejected fetch to the caller with no second attempt", async () => {
+  let attempts = 0;
+  const once = crawlFetchOnce(async () => {
+    attempts += 1;
+    throw new Error("socket hang up");
+  });
+  await expect(once("/en")).rejects.toThrow("socket hang up");
+  expect(attempts).toBe(1);
+});
+
+test("crawlBudgetMs is the setup allowance plus one planned request per round of the clamped concurrency", () => {
+  expect(crawlBudgetMs(0, 8)).toBe(crawlSetupAllowanceMs);
+  expect(crawlBudgetMs(1, 8)).toBe(crawlSetupAllowanceMs + crawlPlannedRequestMs);
+  expect(crawlBudgetMs(8, 8)).toBe(crawlSetupAllowanceMs + crawlPlannedRequestMs);
+  expect(crawlBudgetMs(9, 8)).toBe(crawlSetupAllowanceMs + 2 * crawlPlannedRequestMs);
+  expect(crawlBudgetMs(2543, maxCrawlConcurrency)).toBe(crawlSetupAllowanceMs + 318 * crawlPlannedRequestMs);
+  expect(crawlBudgetMs(64, 1000)).toBe(crawlBudgetMs(64, maxCrawlConcurrency));
+  expect(crawlBudgetMs(5, 0)).toBe(crawlSetupAllowanceMs + 5 * crawlPlannedRequestMs);
+});
+
+test("crawlTestTimeoutMs budgets a local and a BASE_URL run by its URL count, each at its own planned request time", () => {
+  // Local: 30 s setup + ceil(3291 / 8) = 412 rounds x 250 ms.
+  expect(crawlTestTimeoutMs(3291, undefined)).toBe(133000);
+  expect(crawlTestTimeoutMs(3291, "")).toBe(133000);
+  // BASE_URL: 30 s setup + 318 rounds x 1000 ms for the 2543 sitemap entries.
+  expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(348000);
+  expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(crawlBudgetMs(2543, maxCrawlConcurrency));
+});
+
+test("crawlBudgetMs takes the planned request time as its third argument", () => {
+  expect(crawlBudgetMs(8, 8, 250)).toBe(crawlSetupAllowanceMs + 250);
+  expect(crawlBudgetMs(16, 8, 250)).toBe(crawlSetupAllowanceMs + 500);
+});
+
+test("the inventory and sitemap start counts match the addresses each crawl requests", () => {
+  const inventory = inventoryOf({
+    urls: ["/en", "/en/browse"],
+    redirects: [{ source: "/old", status: 308, location: "/en" }],
+  });
+  expect(inventoryStartCount(inventory)).toBe(3);
+  const xml =
+    "<urlset><url><loc>https://www.ayokoding.com/en</loc></url><url><loc>https://www.ayokoding.com/en/browse</loc></url></urlset>";
+  expect(sitemapStartCount(xml)).toBe(2);
+});
+
+test("resolveSiteOrigin names the BASE_URL origin when no site URL is set, without a trailing slash", () => {
+  expect(resolveSiteOrigin({ BASE_URL: "https://www.ayokoding.com/" })).toBe("https://www.ayokoding.com");
+  expect(resolveSiteOrigin({ BASE_URL: "https://www.ayokoding.com" })).toBe("https://www.ayokoding.com");
+  expect(
+    resolveSiteOrigin({ BASE_URL: "https://www.ayokoding.com", AYOKODING_WEB_SITE_URL: "http://localhost:3191" }),
+  ).toBe("http://localhost:3191");
+  expect(resolveSiteOrigin({})).toBe("http://localhost:3191");
+  expect(resolveSiteOrigin({ BASE_URL: "" })).toBe("http://localhost:3191");
 });

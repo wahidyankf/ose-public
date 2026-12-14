@@ -74,10 +74,18 @@ Then("the response is 304 with no body", async ({ request }) => {
   expect(bodyOf(request)).toBe("");
 });
 
+// weakETag drops a leading "W/" so two validators compare by RFC 9110 weak comparison. The edge weakens a strong ETag
+// when it compresses a 200 body; the 304 has no body to compress, so it keeps the strong form. Both name one validator.
+function weakETag(validator: string): string {
+  return validator.startsWith("W/") ? validator.slice(2) : validator;
+}
+
 Then("its cache headers equal the original response's", async ({ request }) => {
   const original = recall(request).original ?? {};
   expect(headerOf(request, "cache-control")).toBe(original["cache-control"]);
-  expect(headerOf(request, "etag")).toBe(original.etag);
+  const originalETag = original.etag ?? "";
+  expect(originalETag, "original response carries no ETag").not.toBe("");
+  expect(weakETag(headerOf(request, "etag"))).toBe(weakETag(originalETag));
 });
 
 When(/^a reader requests a (search fragment|missing page)$/, async ({ request }, kind: string) => {

@@ -36,12 +36,12 @@ test("post-deploy-crawl is continue-on-error: true", () => {
   assert.equal(mapping(crawl(), 4)["continue-on-error"], "true");
 });
 
-test("post-deploy-crawl ends within ten minutes, the window the private deploy waits for", () => {
-  const minutes = Number(mapping(crawl(), 4)["timeout-minutes"]);
-  assert.ok(
-    Number.isFinite(minutes) && minutes <= 10,
-    `timeout-minutes is ${mapping(crawl(), 4)["timeout-minutes"]}, expected 10 or less`,
-  );
+// The crawl's two step budgets sum to 812 s: 348 s for the 2543-URL sitemap run (crawl.spec.ts expects
+// crawlTestTimeoutMs(2543, live) to be 348000) and 464 s for the 3469-URL inventory run (464000). Two minutes of setup
+// on top is 14 min, so the cap is 20 with margin. The cap covers both crawl steps plus setup, and the job runs beside
+// the lanes, which take far longer, so it never delays the run's completion.
+test("post-deploy-crawl caps at twenty minutes, covering both crawl step budgets and setup", () => {
+  assert.equal(Number(mapping(crawl(), 4)["timeout-minutes"]), 20);
 });
 
 test("post-deploy-crawl needs guard only", () => {

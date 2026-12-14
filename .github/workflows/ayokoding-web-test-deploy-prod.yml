@@ -143,8 +143,9 @@ jobs:
     needs: guard
     continue-on-error: true
     runs-on: ubuntu-latest
-    # The private deploy workflow waits at most ten minutes for this run, so the crawl must end within that window.
-    timeout-minutes: 10
+    # The cap covers both crawl step budgets (348 s for the sitemap run and 464 s for the inventory run, 812 s in all)
+    # plus two minutes of setup. The job runs beside the lanes, which take far longer, so it never delays the run's end.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:

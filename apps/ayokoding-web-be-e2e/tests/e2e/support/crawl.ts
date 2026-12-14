@@ -41,6 +41,22 @@ export type Chain = {
 /** The most requests in flight at once. A higher requested concurrency is clamped to this value. */
 export const maxCrawlConcurrency = 8;
 
+/**
+ * The most requests in flight against the live site, for a BASE_URL run. The live site serves large pages at a fixed
+ * rate, so eight in flight pushed the slowest responses past crawlRequestTimeoutMs; four keeps each one under it.
+ */
+export const liveCrawlConcurrency = 4;
+
+/** The concurrency a crawl uses: liveCrawlConcurrency against a BASE_URL target, maxCrawlConcurrency for a local run. */
+export function crawlConcurrency(baseUrl: string | undefined): number {
+  return isLiveBaseUrl(baseUrl) ? liveCrawlConcurrency : maxCrawlConcurrency;
+}
+
+// isLiveBaseUrl is true when BASE_URL names a real site: set and not empty.
+function isLiveBaseUrl(baseUrl: string | undefined): boolean {
+  return baseUrl !== undefined && baseUrl !== "";
+}
+
 /** The most permanent redirects a compatible chain may take before its 200. A sixth hop is a failure. */
 export const maxRedirectHops = 5;
 
@@ -89,11 +105,12 @@ export function crawlFetchOnce(fetchOne: RequestFetch): FetchOnce {
 }
 
 /**
- * The time one crawl request is planned to hold its slot against the live site, in ms. Measured on 2026-12-13 with 64
- * GETs at 8 in flight: 17.7 requests per second, so a slot is held 0.45 s on average (p95 1.1 s). The plan is about
- * twice that mean, so a slow stretch does not fail a crawl that still makes progress.
+ * The time one round of a live crawl is planned to take, in ms, at liveCrawlConcurrency. Measured on 2026-12-14 against
+ * the live site: the 2543-URL sitemap at 4 in flight, gzip, took 165 s in total, so a round of 4 took about 0.26 s, and
+ * the slowest response was 3.9 s of the 10 s per-request limit. The plan is about twice that round time, so a slow
+ * stretch does not fail a crawl that still makes progress.
  */
-export const crawlPlannedRequestMs = 1000;
+export const crawlPlannedRequestMs = 500;
 
 /**
  * The time one crawl request is planned to hold its slot in a local run, in ms: about twice the mean measured on the
@@ -117,14 +134,14 @@ export function crawlBudgetMs(starts: number, concurrency: number, plannedReques
 /**
  * The test timeout a crawl step sets, from the number of addresses it requests. A crawl does not fit the config's 15 s
  * hang bound: on a CI runner the local crawl of every previous-site URL took 35.7 s, and on the development machine
- * 56.5 s. So a local run budgets its count at crawlLocalPlannedRequestMs, and a BASE_URL run at crawlPlannedRequestMs.
- * Both use maxCrawlConcurrency.
+ * 56.5 s. So a local run budgets its count at crawlLocalPlannedRequestMs with maxCrawlConcurrency, and a BASE_URL run
+ * budgets at crawlPlannedRequestMs with liveCrawlConcurrency.
  */
 export function crawlTestTimeoutMs(starts: number, baseUrl: string | undefined): number {
-  if (baseUrl === undefined || baseUrl === "") {
+  if (!isLiveBaseUrl(baseUrl)) {
     return crawlBudgetMs(starts, maxCrawlConcurrency, crawlLocalPlannedRequestMs);
   }
-  return crawlBudgetMs(starts, maxCrawlConcurrency, crawlPlannedRequestMs);
+  return crawlBudgetMs(starts, liveCrawlConcurrency, crawlPlannedRequestMs);
 }
 
 /** The number of addresses crawlInventory requests for an inventory, counted before any answer arrives. */

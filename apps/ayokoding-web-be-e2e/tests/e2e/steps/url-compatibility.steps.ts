@@ -7,6 +7,7 @@ import { createBdd } from "playwright-bdd";
 import type { APIRequestContext } from "@playwright/test";
 import { expect } from "@playwright/test";
 import {
+  crawlConcurrency,
   crawlFetchOnce,
   crawlInventory,
   crawlSitemap,
@@ -14,7 +15,6 @@ import {
   followChain,
   inventoryStartCount,
   sitemapStartCount,
-  maxCrawlConcurrency,
   maxRedirectHops,
   parseInventory,
   type Chain,
@@ -111,11 +111,12 @@ Given("the inventory of the previous site's URLs and redirect sources", async ({
 });
 
 // The test timeout is set by crawlTestTimeoutMs (crawl.ts) from the number of addresses the crawl requests. The config's
-// 15 s hang bound does not hold a crawl, so both local and BASE_URL runs budget their count.
+// 15 s hang bound does not hold a crawl, so both local and BASE_URL runs budget their count. A BASE_URL run also
+// sends fewer requests at once (crawlConcurrency).
 When("a crawler requests each one", async ({ request, $test }) => {
   const inventory = inventoryOf(request);
   $test.setTimeout(crawlTestTimeoutMs(inventoryStartCount(inventory), process.env.BASE_URL));
-  const report = await crawlInventory(inventory, fetchOnceOf(request), maxCrawlConcurrency);
+  const report = await crawlInventory(inventory, fetchOnceOf(request), crawlConcurrency(process.env.BASE_URL));
   reports.set(request, report);
 });
 
@@ -139,7 +140,7 @@ Given("the new site's sitemap lists its canonical URLs", async ({ request }) => 
 When("a crawler requests each listed URL", async ({ request, $test }) => {
   const xml = bodyOf(request);
   $test.setTimeout(crawlTestTimeoutMs(sitemapStartCount(xml), process.env.BASE_URL));
-  const report = await crawlSitemap(xml, fetchOnceOf(request), maxCrawlConcurrency);
+  const report = await crawlSitemap(xml, fetchOnceOf(request), crawlConcurrency(process.env.BASE_URL));
   reports.set(request, report);
 });
 

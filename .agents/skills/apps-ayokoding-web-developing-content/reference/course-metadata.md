@@ -39,4 +39,4 @@ recompute and store the new value.
 
 ## Drift guard
 
-No check in `apps/ayokoding-web` validates every course's metadata. The retired app's guard (scenario "Every course in the library carries valid metadata") has no equivalent, so every rule on this page is unenforced. Runtime parsing is tolerant: a bad value does not stop a page from rendering, and nothing rejects it.
+No check in `apps/ayokoding-web` validates every course's metadata. The retired app's guard (scenario "Every course in the library carries valid metadata") has no equivalent: it did not move to the Go app, and rebuilding it is not planned in this work. Every rule on this page is therefore unenforced by decision. Runtime parsing is tolerant: a bad value does not stop a page from rendering, and nothing rejects it.

@@ -51,16 +51,17 @@ drifted expression.
 
 `ayokoding-web-test-deploy-prod.yml` and `ose-web-test-deploy-prod.yml` serve sites that run on a VM, so they force-push
 no `prod-*` branch and call no reusable workflow. Each defines its own jobs: `guard`, then `quick`, `integration`
-and `e2e` in the order below, then `deploy-request`. The job names `quick`, `integration` and `e2e` are a contract:
-the private deploy workflow reads them from the finished run. The rules are:
+and `e2e` in the order below, then `deploy-request`. The job names `quick`, `integration` and `e2e` are a one-way
+contract: this repository only publishes them. A consumer in another repository adapts to them, and renaming one needs
+no notice to that consumer. This repository does not read or depend on any consumer. The rules are:
 
 - No job holds a `write` permission. The workflow reads `contents` only.
 - The deploy credential never lives in this repository. `deploy-request` is the only job with an `environment`
   (`ayokoding-prod-dispatch`, limited to `main`) and the only reader of its one secret, a token that can start a
   workflow in the private repository and do nothing else. The job sends the tested commit and run id, and ends
   successfully with "dispatch token not configured; nothing requested" while the secret is absent.
-- The private repository decides whether to deploy: it checks its kill switch, the run and the job names before any
-  host is touched.
+- The consumer of the request, in another repository, decides whether to deploy and what to check in the finished run
+  and its job names. This repository does not read or depend on that decision.
 - Both workflows share that environment and secret. A separate environment per site would need a second token that
   only the owner can create. The trade-off: one token scope serves both sites, so the per-site kill switches on the
   private side are the gate for each host. Split the environment when a site needs its own token.

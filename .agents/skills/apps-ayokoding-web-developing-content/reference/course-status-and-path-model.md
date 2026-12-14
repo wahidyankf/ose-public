@@ -14,7 +14,7 @@ definition of done MUST drop it.
 - **Reason**: readers and the Outline badge must tell skeleton courses from complete ones.
 - **Violating**: a 508-word course whose `_index.md` has no `status` key.
 - **Conforming**: the same course with `status: outline` directly after `prerequisites`.
-- **Enforcement**: `unenforced` in `apps/ayokoding-web`. The Go app reads `status: outline` (`apps/ayokoding-web/internal/wiring/seed.go`), but no check counts the words of a course. The retired app's word-count guard has no equivalent yet.
+- **Enforcement**: `unenforced by decision` in `apps/ayokoding-web`. The Go app reads `status: outline` (`apps/ayokoding-web/internal/wiring/seed.go`), but no check counts the words of a course: the retired app's word-count guard did not move to the Go app, and rebuilding it is not planned in this work.
 
 ## PM2 — Core closure holds and `assumes` lists nothing else
 
@@ -26,7 +26,7 @@ restructure marker.
   explicitly assumed; an exact `assumes` keeps the "Before you start" note truthful.
 - **Violating**: a core course whose prerequisite is neither earlier in the path nor in `assumes`.
 - **Conforming**: the same course with that prerequisite listed in `assumes`.
-- **Enforcement**: `unenforced` over the real manifests in `apps/ayokoding-web`. `CheckPrerequisiteOrder` (`apps/ayokoding-web/internal/domain/coursepaths/manifest.go`) checks ordering, and its unit test `TestCheckPrerequisiteOrderViolation` runs on fixtures only. No check runs it over the real manifests, and nothing checks the `assumes` rule.
+- **Enforcement**: `unenforced by decision` over the real manifests in `apps/ayokoding-web`. `CheckPrerequisiteOrder` (`apps/ayokoding-web/internal/domain/coursepaths/manifest.go`) checks ordering, and its unit test `TestCheckPrerequisiteOrderViolation` runs on fixtures only. No check runs it over the real manifests, and nothing checks the `assumes` rule: the retired app's guard did not move to the Go app, and rebuilding it is not planned in this work.
 
 ## PM3 — Prerequisites list only true conceptual dependencies (rubric judgement)
 

@@ -159,7 +159,7 @@ export function renderTaskList(
 **Verify** (the initial-render test alone, isolated with `-t`):
 
 ```text
-$ npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "renders the loading state"
+$ npx vitest run apps/ayokoding-web/content/en/learn/courses/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "renders the loading state"
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
@@ -305,7 +305,7 @@ export function mountApp(root: HTMLElement, loadTasks: Loader): void {
 **Verify** (the form-validation and filter tests, isolated with `-t`):
 
 ```text
-$ npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "validated add-task form|filterable list"
+$ npx vitest run apps/ayokoding-web/content/en/learn/courses/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "validated add-task form|filterable list"
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
@@ -324,7 +324,7 @@ production data fetch would drive it.
 **Verify** (the four discriminated-union-state tests, isolated with `-t`):
 
 ```text
-$ npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "initial render|discriminated-union states"
+$ npx vitest run apps/ayokoding-web/content/en/learn/courses/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "initial render|discriminated-union states"
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
@@ -557,7 +557,7 @@ describe("capstone: id collision regression (finding 2)", () => {
 **Verify** (the three accessibility-pass tests, isolated with `-t`):
 
 ```text
-$ npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "accessibility pass"
+$ npx vitest run apps/ayokoding-web/content/en/learn/courses/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom -t "accessibility pass"
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
@@ -568,7 +568,7 @@ $ npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/softwa
 Running the full suite from the repository root exercises every file this capstone ships in one
 pass.
 
-**Run**: `npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom`
+**Run**: `npx vitest run apps/ayokoding-web/content/en/learn/courses/frontend-essentials/learning/capstone/code/taskList.test.ts --environment=jsdom`
 
 **Output** (genuinely captured):
 

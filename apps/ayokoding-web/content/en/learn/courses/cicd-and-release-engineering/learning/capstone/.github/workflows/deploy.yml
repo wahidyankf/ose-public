@@ -19,6 +19,6 @@ jobs:
           DEMO_DEPLOY_TOKEN: placeholder-injected-by-environment
         run: test -n "$DEMO_DEPLOY_TOKEN"
       # => A local composite action centralizes rollout behavior for reuse.
-      - uses: ./apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/learning/capstone/.github/actions/run-rollout
+      - uses: ./apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/learning/capstone/.github/actions/run-rollout
         with:
           health: healthy

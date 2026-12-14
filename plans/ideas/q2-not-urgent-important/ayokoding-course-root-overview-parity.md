@@ -5,12 +5,12 @@ sibling courses that link a peer's overview must guess between two layouts — o
 was already wrong.
 
 > Idea, added 2026-08-18, filed from the `repo-clean-up` plan's Product Scope § Out of scope. That
-> plan armed `md-links` on `apps/ayokoding-www/content` and fixed the single link the arming broke;
+> plan armed `md-links` on `apps/ayokoding-web/content` and fixed the single link the arming broke;
 > the underlying layout inconsistency was left here deliberately.
 
 ## Problem / context
 
-Courses under `apps/ayokoding-www/content/en/learn/courses/` come in two shapes. 158 carry a
+Courses under `apps/ayokoding-web/content/en/learn/courses/` come in two shapes. 158 carry a
 course-root `overview.md` alongside their `learning/` and `drilling/` subtrees; 23 carry only the
 subtree overviews. Every course in both groups has `_index.md`, `learning/overview.md`, and
 `drilling/overview.md` — the root page is the sole difference.
@@ -43,7 +43,7 @@ before the next content push adds more cross-course links.
   single broken link as measured cost, deferring the rest here.
 - [`ayokoding-learning-path-01-url-restructure`](../../done/2026-07-23__ayokoding-learning-path-01-url-restructure/README.md)
   is the precedent for a bulk, mechanical content-layout change across this tree.
-- The `apps-ayokoding-www-general-maker` / `-checker` / `-fixer` triad is the existing mechanism for
+- The `apps-ayokoding-web-general-maker` / `-checker` / `-fixer` triad is the existing mechanism for
   authoring and validating non-tutorial course pages at scale.
 
 ## Proposed direction (sketch)

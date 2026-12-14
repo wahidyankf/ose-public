@@ -59,9 +59,8 @@ the next person to hit it just pays the same recovery cost again.
 - **Knowledge Capture convention** — the mechanism that routed this learning here instead of losing
   it in an archived plan.
   [knowledge-capture](../../../repo-governance/development/quality/knowledge-capture.md)
-- **`ayokoding-www-e2e-flake-under-concurrent-load`** — an adjacent brief where unbounded fan-out in
+- **The former ayokoding Next.js site's e2e flake brief** (deleted with its retired suite) — an adjacent brief where unbounded fan-out in
   test code produces a different failure (flake, not exhaustion) from the same root shape.
-  [brief](../q3-urgent-not-important/ayokoding-www-e2e-flake-under-concurrent-load.md)
 
 ## Proposed direction (sketch)
 

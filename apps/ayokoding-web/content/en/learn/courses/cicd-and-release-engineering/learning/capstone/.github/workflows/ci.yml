@@ -26,10 +26,10 @@ jobs:
           key: capstone-pip-v1
       # => The local program proves a healthy candidate can promote.
       - name: Verify candidate
-        working-directory: apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/learning/capstone/code
+        working-directory: apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/learning/capstone/code
         run: python rollout.py --health healthy
       # => Upload the exact evidence a deploy job must consume.
       - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
           name: promotable-artifact
-          path: apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/learning/capstone/code/provenance.json
+          path: apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/learning/capstone/code/provenance.json

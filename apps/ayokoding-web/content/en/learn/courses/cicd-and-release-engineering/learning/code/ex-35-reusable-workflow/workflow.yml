@@ -5,6 +5,6 @@ on:
 jobs:
   verify:
     # => This relative path keeps caller and reusable workflow together as one course artifact.
-    uses: ./apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/learning/code/ex-35-reusable-workflow/reusable.yml
+    uses: ./apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/learning/code/ex-35-reusable-workflow/reusable.yml
     with:
       python-version: "3.13"

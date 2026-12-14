@@ -132,7 +132,7 @@ graph TB
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
 ```
 
-- **`ose-public`** — the main product monorepo. Public on GitHub, MIT. Hosts `organiclever-*`, `ayokoding-web`, `ose-web`, `wahidyankf-web`, and the polyglot CLI tools `rhino-cli`, `ayokoding-cli`, `ose-cli`.
+- **`ose-public`** — the main product monorepo. Public on GitHub, MIT. Hosts `organiclever-*`, `ayokoding-web`, `ose-web`, `wahidyankf-web`, and the polyglot CLI tools `rhino-cli`, the former AyoKoding command-line tool, `ose-cli`.
 - **`ose-infra`** — operational infrastructure. Forked from `ose-public` and now distinct, private, proprietary-licensed. Hosts the self-hosted GitHub Actions runner stack, `coralpolyp` (a new app described below), and infrastructure-only governance.
 - **`ose-primer`** — a public, MIT-licensed downstream template carrying the polyglot demo apps, governance scaffolding, AI agents and skills, and rhino-cli itself for teams to bootstrap their own OSE-style monorepos. New as a distinct entity this period.
 - **`ose-projects`** — the parent container. Created one day after the previous update went out. Tracks the three subrepos as bare gitlinks (mode `160000`, no `.gitmodules`).
@@ -239,7 +239,7 @@ Three new repository-wide AI agent triplets back the validators: `repo-rules-mak
 
 ### Go Standards Hardening
 
-The Go toolchain picked up a stricter linter and discipline pass late in the period, applied across `rhino-cli`, `ayokoding-cli`, `ose-cli`, and `libs/golang-commons`:
+The Go toolchain picked up a stricter linter and discipline pass late in the period, applied across `rhino-cli`, the former AyoKoding command-line tool, `ose-cli`, and `libs/golang-commons`:
 
 - **`golangci-lint` pinned in `doctor`** so every machine and CI runner uses the same version; an exhaustive switch rule was made fatal (one of the early findings was a non-exhaustive `Direction` switch in the mermaid validator).
 - **Sealed-interface sum types** replace string-typed enums for `Format`, `ToolStatus`, `Scope`, and the mermaid enums. Each sum has unexported marker methods so adding a variant is a deliberate code change, not a stringly-typed add at any call site. Tests cover the marker methods directly to guarantee no orphan variants.

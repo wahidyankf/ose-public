@@ -76,7 +76,7 @@ F# rewrite was scoped by a plan whose grilling surfaced the deciding facts:
   stayed.
 
 The CLI tools tell the mirror-image story. `crane-cli` briefly ported to Rust, then reverted to **F#**
-for clean .NET interop; the other CLIs (`rhino-cli`, `ose-cli`, `ayokoding-cli`) stayed Rust on the
+for clean .NET interop; the other CLIs (`rhino-cli`, `ose-cli`, and the former AyoKoding command-line tool) stayed Rust on the
 shared `rust-commons` crate. The settled rule of thumb: **Rust for the CLIs and the infrastructure
 that has to run lean; F#/.NET for the product backends and anything that benefits from the .NET
 ecosystem.**
@@ -154,7 +154,7 @@ taxonomy:
 - **`<domain>-be`** — the generic backend for a product domain.
 
 Every public site was renamed to the `-www` suffix (`ose-web` → `ose-www`, `ayokoding-web` →
-`ayokoding-www`, `wahidyankf-web` → `wahidyankf-www`), and OrganicLever — which had conflated a
+the former ayokoding site name, `wahidyankf-web` → `wahidyankf-www`), and OrganicLever — which had conflated a
 marketing landing page with the local-first journal app in a single project — was split into a simple
 marketing site (`organiclever-www`) and a separate app client (`organiclever-app-web`). The suffix
 denotes deployment role, not internal architecture: established content platforms kept their existing
@@ -241,7 +241,7 @@ Several governance changes landed across all three repos this period:
 - **Gherkin keyword cardinality** — a hard rule (one Given/When/Then shape per scenario) with a new
   `rhino-cli` audit backing it.
 
-## `ayokoding-www`: More Tutorials
+## ayokoding: More Tutorials
 
 The educational site continued producing content under its maker/checker/fixer agent triplets,
 including new by-example and architecture material and a learn-tree reorganization. The bilingual
@@ -295,7 +295,7 @@ What changed in roughly five weeks (2026-05-10 → 2026-06-15):
   10, DbUp, NATS.Net), settled.
 - **Backend naming**: `ose-app-be` → **`ose-be`** (generic per-product backend); `organiclever-be`
   rewritten in place.
-- **Public-site renames**: `ose-web` → `ose-www`, `ayokoding-web` → `ayokoding-www`, `wahidyankf-web`
+- **Public-site renames**: `ose-web` → `ose-www`, `ayokoding-web` → the former ayokoding site name, `wahidyankf-web`
   → `wahidyankf-www`.
 - **OrganicLever split**: one `organiclever-web` → `organiclever-www` (marketing) +
   `organiclever-app-web` (app client).

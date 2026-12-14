@@ -33,7 +33,6 @@ No active plan waits on these and no live defect is running, but each carries a 
 - [ayokoding-course-root-overview-parity](./q2-not-urgent-important/ayokoding-course-root-overview-parity.md) — 23 of 181 AyoKoding courses lack a root `overview.md`; two layouts coexist and cross-course links already guessed wrong once.
 - [ayokoding-database-internals-ruff-config](./q2-not-urgent-important/ayokoding-database-internals-ruff-config.md) — 22 sibling courses carry a scoped `ruff.toml` and this one does not, though `ruff format --check` currently passes clean.
 - [ayokoding-mermaid-diagram-remediation](./q2-not-urgent-important/ayokoding-mermaid-diagram-remediation.md) — 636 mermaid violations exposed by the `detect_kind` fix; remediate and drop the temporary CI exclude.
-- [ayokoding-www-app-shell-tap-targets](./q2-not-urgent-important/ayokoding-www-app-shell-tap-targets.md) — shared header/footer tap targets render 17-20 CSS px tall against WCAG 2.5.8's 24x24 floor, site-wide and unguarded by CI.
 - [behaviour-coverage-timing-per-adapter](./q2-not-urgent-important/behaviour-coverage-timing-per-adapter.md) — a new `.feature` file unregistered in its test project ran zero E2E scenarios while `dotnet test` reported green; the BDD contract places the static coverage check at a point in time, not at the event that needs it.
 - [ci-setup-rust-toolchain-retry](./q2-not-urgent-important/ci-setup-rust-toolchain-retry.md) — `setup-rust` flaked 7× in one phase on the toolchain download; add a retry.
 - [coverage-artifact-relative-paths](./q2-not-urgent-important/coverage-artifact-relative-paths.md) — generated coverage files bake in the last runner's absolute path; most instances are gitignored, but a 2026-08-18 re-check found one finding overstated.
@@ -65,8 +64,6 @@ No active plan waits on these and no live defect is running, but each carries a 
 Something active references these, but they carry none of the importance signals. Delegate or timebox.
 
 - [audit-e2e-reuse-existing-server-config](./q3-urgent-not-important/audit-e2e-reuse-existing-server-config.md) — a stale dev server on the target port silently absorbs e2e runs via unconditional `reuseExistingServer: true`, and can run a suite green against a build that is not the code under test.
-- [ayokoding-www-e2e-coverage-gaps](./q3-urgent-not-important/ayokoding-www-e2e-coverage-gaps.md) — implement the ~104 + 83 missing Playwright step defs so e2e can revert to `fail-on-gen`.
-- [ayokoding-www-e2e-flake-under-concurrent-load](./q3-urgent-not-important/ayokoding-www-e2e-flake-under-concurrent-load.md) — two step files check every page link via unbounded `Promise.all`, flaking a required gate 4 runs in 7, and a third scenario flakes under the same shared-machine load without that mechanism.
 - [setup-playwright-apt-fetch-has-no-retry](./q3-urgent-not-important/setup-playwright-apt-fetch-has-no-retry.md) — the shared Playwright setup action's `apt-get update` has no retry and no step-level timeout, so one stalled mirror burns the whole job budget and surfaces as a bare cancellation.
 
 ### Q4 — Neither Urgent nor Important
@@ -74,11 +71,9 @@ Something active references these, but they carry none of the importance signals
 Parked deliberately. Kept because the need may become real, not because it is real now.
 
 - [ayokoding-i18n-nav-hardening](./q4-not-urgent-not-important/ayokoding-i18n-nav-hardening.md) — pre-existing id-locale, language-switcher-404, and sidebar-clip defects surfaced by the url-restructure Phase-5 retest.
-- [ayokoding-www-cost-reduction](./q4-not-urgent-not-important/ayokoding-www-cost-reduction.md) — retire the 3 MB search index, ~700 KB client mermaid, 97 MB image copy, and the not-XSS-safe HTML parser in one coordinated pass.
 - [dependency-library-updates](./q4-not-urgent-not-important/dependency-library-updates.md) — a standing, policy-compliant sweep to advance pinned library dependencies as their soak windows clear.
 - [fsl-standards](./q4-not-urgent-not-important/fsl-standards.md) — clarify the intent behind "FSL standards" and, if warranted, codify a licensing standard around the Functional Source License.
 - [next-standalone-output-parity](./q4-not-urgent-not-important/next-standalone-output-parity.md) — two of six Next.js apps omit `output: "standalone"`, so their images run a second resident Node process and ship a full `node_modules`.
-- [vercel-cost-steady-state-verification](./q4-not-urgent-not-important/vercel-cost-steady-state-verification.md) — grade the shipped cost fix against the $30 invoice ceiling once the first clean billing cycle closes on 2026-09-26.
 
 ## What a Two-Pager Is
 
@@ -211,7 +206,7 @@ obligation and was not swept.
   as bare table-cell paths (not links, so not gate-visible): `audit-e2e-reuse-existing-server-config.md`
   (moved quadrant), `cross-repo-port-registry.md` (renamed — old path gone), and
   `specs-checker-phantom-nx-targets.md` (merged away — old path gone). A fourth, a real relative link
-  in `plans/done/2026-07-30__ayokoding-www-tools-ai-benchmark/learnings.md`, is harmless to CI because
+  in the former ayokoding Next.js site's tools AI-benchmark learnings file under `plans/done/`, is harmless to CI because
   the `md-links` gate excludes `plans/done`.
 - **`md links validate` appears to have a blind spot.** The merge above left a genuinely broken link
   in `rhino-cli-test-binaries-run-by-no-gate.md` pointing at the deleted
@@ -254,7 +249,7 @@ flat idea count exceeded the 60-file threshold.
   One stale reference outside `plans/ideas/**` was repointed as part of that demotion, not by this
   workflow: `docs/reference/rhino-cli-command-triage.md`'s pointer to the retired backlog folder.
 - **Merged** (2):
-  - `ayokoding-www-e2e-parallel-load-flake.md` → `harden-ayokoding-www-fe-e2e-bulk-link-concurrency.md`.
+  - the former ayokoding e2e parallel-load-flake brief → the bulk-link-concurrency brief (file names retired).
     The absorbed brief observes three scenarios flaking under full-suite parallel load; two of the
     three are exactly the step files the survivor diagnoses as carrying an unbounded `Promise.all`.
     One brief was the observation and the other the mechanism. The third scenario
@@ -267,13 +262,13 @@ flat idea count exceeded the 60-file threshold.
     propagate — so two briefs meant two passes over the same manifest with the second inheriting the
     first's leftovers.
 - **Renamed** (2), both because the merge left a filename that no longer described the file:
-  - `harden-ayokoding-www-fe-e2e-bulk-link-concurrency.md` →
-    `ayokoding-www-e2e-flake-under-concurrent-load.md`. Bounded link concurrency is now the dominant
+  - the bulk-link-concurrency brief →
+    the former ayokoding e2e flake brief (since deleted with its retired suite). Bounded link concurrency is now the dominant
     mechanism in the brief, not the whole of it.
   - `rhino-cli-parity-propagation-optimize-cis.md` → `rhino-cli-byte-identity-drift-reconciliation.md`.
     The old name pins the brief to one era's drift; it now carries two.
 - **Reclassified** (2), both Step 8 adjudications, both moving **into** Q3:
-  - `ayokoding-www-e2e-flake-under-concurrent-load.md` Q4 → **Q3**. Urgent — its _Why now_ records
+  - the former ayokoding e2e flake brief (since deleted) Q4 → **Q3**. Urgent — its _Why now_ records
     already-observed defects (4 failures in 7 runs; 3 scenarios flaking in one phase). Not important:
     one repo, no security, secrets, or data-integrity stake, no checker-enforced rule — and although
     it reddens a required gate, the brief's own open question is whether the pattern still
@@ -317,7 +312,7 @@ declines are recorded, not just the merges):
 - `deploy-targets-registry` ↔ `stale-checkout-ref-advance-drift`, and
   `harness-converter-preserve-agent-mode` ↔ `vendor-neutral-canonical-source` — each pair's shared
   terms are a source-plan name or generic git/agent vocabulary, not a shared subject. Declined.
-- The `rhino-cli-*` (9 files) and `ayokoding-www-*` (5 files) filename families — a shared **topic
+- The `rhino-cli-*` (9 files) and the former ayokoding Next.js site's filename families (5 files) — a shared **topic
   namespace**, not the shared _stem_ Step 2's criterion means. Merging on prefix alone would collapse
   the corpus. Declined as a family, with the two substantive pairs inside them adjudicated
   individually above.

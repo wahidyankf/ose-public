@@ -20,7 +20,7 @@ Highlights: the biggest scenario-coverage push yet — every app and library acr
 
 🌳 ose-public
 
-Coverage closed out across rust-commons, web-ui, crane-cli, ose-cli, ayokoding-cli, and every -www/-be/-app-web pair. fsharp-crane-core moved to TickSpec, the CLIs' links-check specs moved to cucumber-rs, web-ui's token spec moved to vitest-cucumber, and wahidyankf-www's hollow BDD steps got activated with real assertions.
+Coverage closed out across rust-commons, web-ui, crane-cli, ose-cli, AyoKoding CLI, and every -www/-be/-app-web pair. fsharp-crane-core moved to TickSpec, the CLIs' links-check specs moved to cucumber-rs, web-ui's token spec moved to vitest-cucumber, and wahidyankf-www's hollow BDD steps got activated with real assertions.
 
 🏗️ ose-infra
 

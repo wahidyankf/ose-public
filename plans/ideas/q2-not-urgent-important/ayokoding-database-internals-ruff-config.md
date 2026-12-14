@@ -15,7 +15,7 @@ an active breakage.
 
 ## Problem / context
 
-The course at `apps/ayokoding-www/content/en/learn/courses/database-internals-and-storage-engines`
+The course at `apps/ayokoding-web/content/en/learn/courses/database-internals-and-storage-engines`
 holds 184 runnable Python files — 168 under `learning/` (lessons plus the capstone) and 16 under
 `drilling/`. Those examples are annotation-dense by design: explanatory `# => ...` trailing comments
 ride on the code lines they explain, and the content checkers score annotation density against a
@@ -57,7 +57,7 @@ because the damage lands quietly inside a pre-commit hook rather than at a faili
   2-5 physical lines and adds a magic trailing comma that makes the multi-line form sticky even at a
   wider width) and sets `line-length = 220`, chosen generously above the longest measured annotated
   line so the formatter stays a verified no-op.
-  `programming-paradigms/ruff.toml` (under the former `apps/ayokoding-www/content`)
+  `programming-paradigms/ruff.toml` (under the former Next.js site's content tree, now `apps/ayokoding-web/content`)
 - **The other 21 tracked course-scoped `ruff.toml` files** — the same guard applied across courses
   including `backend-essentials`, `object-oriented-design-and-patterns`, `data-engineering`, and
   `concurrency-and-parallelism`. Most sit at the course root; `async-python-and-fastapi-services` and
@@ -67,7 +67,7 @@ because the damage lands quietly inside a pre-commit hook rather than at a faili
   tool config at the course root (`typeCheckingMode: strict`, `pythonVersion: 3.13`, scoped to
   `learning/code`, `learning/capstone/code`, `drilling/code`). Precedent that per-course tool config
   at this exact path is normal and resolves correctly.
-  `database-internals-and-storage-engines/pyrightconfig.json` (under the former `apps/ayokoding-www/content`)
+  `database-internals-and-storage-engines/pyrightconfig.json` (under the former Next.js site's content tree, now `apps/ayokoding-web/content`)
 - **The staged-formatter table** — the governance record of `ruff format` as the repo's Python
   formatter hook, alongside every other language's in-place formatter.
   [Formatting and File-Type Linting](../../../repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md),
@@ -100,7 +100,7 @@ Explicitly out of scope, carried forward from the original plan:
 - Reformatting any existing Python file in the course.
 - Changing instructional prose, course lessons, drill content, capstone behaviour, Python logic, or
   test expectations.
-- Any file under `apps/ayokoding-www/src/features/course-paths/manifests/`, and any route change.
+- Any file under the former Next.js site's `src/features/course-paths/manifests/` (retired), and any route change.
 - Establishing a repository-wide or repo-root Ruff policy, or editing shared lint configuration.
 - Formatting or configuration work on any unrelated course.
 - Any new learner-visible capability or UI change.

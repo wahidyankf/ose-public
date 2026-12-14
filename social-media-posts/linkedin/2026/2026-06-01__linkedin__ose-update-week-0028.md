@@ -17,7 +17,7 @@ Highlights: the backend went all-in on Rust; the whole codebase adopted Hexagona
 
 🌳 ose-public
 
-The backend committed to Rust: ose-app-be reset from F# to a Rust/Axum scaffold, and organiclever-be migrated off Java/Maven to Rust/Axum (cucumber-rs BDD, 98% coverage). The CLI Rust sweep finished too — ose-cli and ayokoding-cli rewritten in Rust on a shared rust-commons crate, the old Go libs deleted; crane-cli alone reverted to F# for .NET interop.
+The backend committed to Rust: ose-app-be reset from F# to a Rust/Axum scaffold, and organiclever-be migrated off Java/Maven to Rust/Axum (cucumber-rs BDD, 98% coverage). The CLI Rust sweep finished too — ose-cli and AyoKoding CLI rewritten in Rust on a shared rust-commons crate, the old Go libs deleted; crane-cli alone reverted to F# for .NET interop.
 
 🏗️ ose-infra
 

@@ -85,7 +85,7 @@ This period was about testing concepts and establishing patterns. We weren't bui
 
 ### Automation and Content Expansion (Week 5)
 
-Week 5 introduced `ayokoding-cli`, a Go-based tool for automated navigation generation across hundreds of content files. Repository cleanup removed demo applications, clarifying the boundary between production code and experimental work. The agent system grew to 37 specialized agents with new capabilities for navigation automation, structural validation, fact-checking, and social media content.
+Week 5 introduced the former AyoKoding command-line tool, a Go-based tool for automated navigation generation across hundreds of content files. Repository cleanup removed demo applications, clarifying the boundary between production code and experimental work. The agent system grew to 37 specialized agents with new capabilities for navigation automation, structural validation, fact-checking, and social media content.
 
 Educational content expanded—three new programming languages (Elixir, Kotlin, Rust) joined the platform, along with security tutorials (Gobuster) and reference documentation for Golang, Java, and Python. We established six core principles that would guide all future decisions and formalized a four-layer architecture model (principles → conventions/development → agents) that later evolved into our six-layer governance hierarchy.
 

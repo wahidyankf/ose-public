@@ -40,7 +40,7 @@ costs every FERRET change a rerun when the host is busy, and that cost does not 
 - Duplicate check, 2026-10-07: no open issue or pull request in this repository matches `ferret`, `ferret deadline`,
   `int_max_str_digits`, or `add_days`. No idea brief names FERRET, and the one FERRET backlog plan,
   `plans/backlog/ferret-init-02-local-backend/`, covers a local backend and none of these three.
-- [ayokoding-www-e2e-flake-under-concurrent-load](../q3-urgent-not-important/ayokoding-www-e2e-flake-under-concurrent-load.md)
+- The former ayokoding Next.js site's e2e flake brief (deleted with its retired suite)
   is the same class as item 1 in another app: a required gate that flakes under shared-machine load.
 - `_at_offset` in `timestamps.py` is the in-file precedent for item 3.
 

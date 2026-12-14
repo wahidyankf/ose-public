@@ -11,7 +11,7 @@ example paths naming apps this repo deleted during the BeaverNest repo reset.
 ## Problem / context
 
 The `baseerah-repo-reset` plan (Phase 3 Gate, task #163) deleted ~20 apps
-(`ayokoding-www`, `organiclever-*`, `ose-www`, `ose-app-web`, `wahidyankf-www`, etc.) and swept the
+(the former ayokoding Next.js site, `organiclever-*`, `ose-www`, `ose-app-web`, `wahidyankf-www`, etc.) and swept the
 repo for stale references, fixing genuine leftover bugs (broken links, stale CI badges, a mis-scoped
 backlog plan). One category it deliberately did **not** touch: `.claude/agents/{specs-checker,
 specs-maker,specs-fixer,swe-golang-dev}.md` and their synced mirrors (~183 hits at the time of

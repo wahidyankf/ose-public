@@ -816,11 +816,11 @@ tsconfig.build.json` for the real build, then serve `code/frontend/` with a stat
 **Output** (real, unedited):
 
 ```text
-$ npx tsc --noEmit --project apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/capstone-full-stack-app/code/frontend/tsconfig.json
+$ npx tsc --noEmit --project apps/ayokoding-web/content/en/learn/courses/capstone-full-stack-app/code/frontend/tsconfig.json
 $ echo "noEmit exit: $?"
 noEmit exit: 0
 
-$ npx tsc --project apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/capstone-full-stack-app/code/frontend/tsconfig.build.json
+$ npx tsc --project apps/ayokoding-web/content/en/learn/courses/capstone-full-stack-app/code/frontend/tsconfig.build.json
 $ echo "build exit: $?"
 build exit: 0
 ```
@@ -1531,7 +1531,7 @@ describe("capstone: create/update form (step 3)", () => {
 **Verify**: `coverage run -m pytest -v` + `coverage report -m` from `code/backend/` (a fresh
 `CAPSTONE2_DB_PATH` per test, unrelated to the running server's own database), `pyright --strict`,
 `pip-audit -l` against a throwaway venv, and `npx vitest run
-apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/capstone-full-stack-app/code/frontend/taskList.test.ts
+apps/ayokoding-web/content/en/learn/courses/capstone-full-stack-app/code/frontend/taskList.test.ts
 --environment=jsdom` from the repo root.
 
 **Output** (real, unedited):
@@ -1573,7 +1573,7 @@ No known vulnerabilities found
 ```
 
 ```text
-$ npx vitest run apps/ayokoding-www/content/en/learn/fundamentally-strong/software-engineer/capstone-full-stack-app/code/frontend/taskList.test.ts --environment=jsdom
+$ npx vitest run apps/ayokoding-web/content/en/learn/courses/capstone-full-stack-app/code/frontend/taskList.test.ts --environment=jsdom
 
  Test Files  1 passed (1)
       Tests  9 passed (9)

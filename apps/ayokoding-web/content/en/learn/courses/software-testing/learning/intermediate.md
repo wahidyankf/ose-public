@@ -12,7 +12,7 @@ and TDD. Every `test_example.py` (and Example 51's `example.test.ts`) below is c
 self-contained, run for real with **pytest 9.1.1**, **Hypothesis 6.156.6**, **coverage.py /
 pytest-cov 7.15.1**, and **freezegun 1.5.5**; Example 51's TS sibling was run for real too, but in
 an isolated scratch environment during authoring (**Vitest 4.1.10** + **fast-check 4.9.0**), not
-wired into this repo's own `apps/ayokoding-www` (which pins Vitest at 4.1.0 and does not declare
+wired into this repo's own former ayokoding Next.js site (which pinned Vitest at 4.1.0 and did not declare
 fast-check as a dependency). Every
 `**Output**` block is a genuine, captured transcript, trimmed only of the identical
 `platform`/`cachedir`/`hypothesis profile`/`rootdir`/`plugins` preamble pytest prints on every run in

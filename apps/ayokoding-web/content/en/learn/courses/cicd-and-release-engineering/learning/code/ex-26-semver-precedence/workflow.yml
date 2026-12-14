@@ -19,5 +19,5 @@ jobs:
           python-version: "3.13"
       # => The command runs only the artifact owned by this example directory.
       - name: Verify the example
-        working-directory: apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/learning/code/ex-26-semver-precedence
+        working-directory: apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/learning/code/ex-26-semver-precedence
         run: python automation.py

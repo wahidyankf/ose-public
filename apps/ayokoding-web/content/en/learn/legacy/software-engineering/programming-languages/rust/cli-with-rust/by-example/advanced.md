@@ -509,7 +509,7 @@ And the [source code](https://github.com/example/my-tool).
 
 **Key Takeaway**: `pulldown-cmark` streams Markdown as `Event` values. Match on `Event::Start(Tag::...)`, `Event::Text(...)`, and `Event::End(...)` to extract specific elements like headings, links, and code blocks.
 
-**Why It Matters**: Documentation validators check that Markdown files have correct heading structure, working links, and proper code block language tags. Event-based parsing handles arbitrarily large files without loading them entirely into an AST. Tools like `cargo`'s doc linter and the `ayokoding-cli` link validator use pulldown-cmark to process Markdown efficiently.
+**Why It Matters**: Documentation validators check that Markdown files have correct heading structure, working links, and proper code block language tags. Event-based parsing handles arbitrarily large files without loading them entirely into an AST. Tools like `cargo`'s doc linter and the link validator of the former AyoKoding command-line tool use pulldown-cmark to process Markdown efficiently.
 
 ---
 
@@ -1727,6 +1727,6 @@ mod tests {
 
 **Key Takeaway**: A production CLI combines all concepts: `LazyLock` for compiled regex, `anyhow` for errors with context, clap derive for argument parsing, `walkdir` for traversal, `serde` for JSON output, `BTreeMap`-style sorting for deterministic output, proper exit codes, and in-module tests for fast feedback. Each component is independently understandable.
 
-**Why It Matters**: This capstone shows that production Rust CLI code is not magical—it is the composition of the same 20-30 patterns you have practiced in examples 1-79. Real tools like `rhino-cli`, `ayokoding-cli`, and `ripgrep` use exactly these patterns at larger scale. The discipline of small, pure functions (`is_valid_name`, `check_file`) composed by an orchestrator (`run_check`) called by a thin CLI entry point (`main`) makes the code readable, testable, and maintainable as requirements evolve. Congratulations on completing the tutorial—you can now read any production Rust CLI codebase.
+**Why It Matters**: This capstone shows that production Rust CLI code is not magical—it is the composition of the same 20-30 patterns you have practiced in examples 1-79. Real tools like `rhino-cli`, the former AyoKoding command-line tool, and `ripgrep` use exactly these patterns at larger scale. The discipline of small, pure functions (`is_valid_name`, `check_file`) composed by an orchestrator (`run_check`) called by a thin CLI entry point (`main`) makes the code readable, testable, and maintainable as requirements evolve. Congratulations on completing the tutorial—you can now read any production Rust CLI codebase.
 
 ---

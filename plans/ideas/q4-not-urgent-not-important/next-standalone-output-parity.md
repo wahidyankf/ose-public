@@ -13,7 +13,7 @@ written; read every count in them as one lower.
 
 ## Problem / context
 
-`grep 'output.*standalone' apps/*/next.config.ts` returns 1 for `ose-www`, `ayokoding-www`,
+`grep 'output.*standalone' apps/*/next.config.ts` returns 1 for `ose-www`, the former ayokoding Next.js site,
 `organiclever-app-web`, and `ose-app-web`, and 0 for `organiclever-www` and `wahidyankf-www`. That
 single config line decides which of two different runtime shapes an image gets.
 

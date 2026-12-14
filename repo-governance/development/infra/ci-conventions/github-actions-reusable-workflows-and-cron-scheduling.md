@@ -1,6 +1,6 @@
 ---
-description: Reusable workflow structure and the staggered CRON tracks.
-when_to_use: Use when writing a reusable workflow or scheduling a CRON job.
+description: Reusable workflow structure, the staggered CRON tracks, and the shape rules of the scheduled test-and-request workflows.
+when_to_use: Use when writing a reusable workflow, scheduling a CRON job, or writing or editing a `*-test-deploy-prod` workflow.
 ---
 
 # GitHub Actions Conventions — Reusable Workflows and CRON Scheduling
@@ -10,7 +10,8 @@ when_to_use: Use when writing a reusable workflow or scheduling a CRON job.
 Reusable workflows live in `.github/workflows/_reusable-{purpose}.yml` and are called via
 `workflow_call`. They contain the actual job definitions (checkout, setup, test execution, artifact
 upload). Per-variant test workflows stay thin (~40 lines) by calling these reusable workflows with
-variant-specific inputs.
+variant-specific inputs, except the VM-served workflows (see
+[Scheduled Test-and-Request Workflows](#scheduled-test-and-request-workflows)).
 
 **Examples**:
 
@@ -40,6 +41,11 @@ the `*-app-test-local-deploy-stag` deploy job force-pushes on success.
 | `*-app-test-stag`                | 05:30 / 17:30 | 22:30 / 10:30 | **+2.5 h** after staging, so Vercel + the backend rollout have settled                      |
 | `*-www-test-local-deploy-prod`   | 06:00 / 18:00 | 23:00 / 11:00 | Independent of the app tier (direct www test → prod deploy)                                 |
 | `non-product-full-quality`       | 08:00 / 20:00 | 01:00 / 13:00 | Full library and executable-tool layers outside deployment flows                            |
+
+Enforcement: the two `*-test-deploy-prod` rows are **Gated** by the `scheduled-workflow-contracts` check in
+`repo-config.yml`, whose tests pin each workflow's cron expression. The other rows are **Unenforced by decision**: no check
+compares their cron expressions with this table, and the stagger rationale is prose a check cannot judge. Review catches a
+drifted expression.
 
 ## Scheduled Test-and-Request Workflows
 

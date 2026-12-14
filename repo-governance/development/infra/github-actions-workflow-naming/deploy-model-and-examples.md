@@ -1,5 +1,5 @@
 ---
-description: How "deploy" maps to branch force-pushes for web and backend tiers, and worked PASS/FAIL examples of the filename/name derivation rule.
+description: How "deploy" maps to branch force-pushes for web and backend tiers and to a deploy request for the VM-served sites, and worked PASS/FAIL examples of the filename/name derivation rule.
 when_to_use: Use when tracing what a workflow's "deploy" step actually does, or when checking a candidate filename/name pair against PASS/FAIL examples.
 ---
 
@@ -7,8 +7,8 @@ when_to_use: Use when tracing what a workflow's "deploy" step actually does, or 
 
 ## Deploy Model
 
-"Deploy" in every workflow name is a **branch force-push**, never a direct cluster or Vercel API
-call:
+"Deploy" in a workflow name is a **branch force-push**, never a direct cluster or Vercel API call,
+except in `test-deploy-prod`, where it names a deploy request (see the VM-served bullet below):
 
 ```mermaid
 flowchart TD
@@ -39,14 +39,16 @@ flowchart TD
 - **VM-served sites (`*-test-deploy-prod`)**: no branch is pushed and Vercel is not involved. The workflow runs
   `quick`, `integration` and `e2e` in order, and its last job, `deploy-request`, dispatches the matching deploy workflow
   of the private repository with the tested commit and run id. That workflow verifies the request and does the deploy.
-  Here "deploy" names the request, and no deploy credential lives in this repository.
+  Here "deploy" names the request, and no deploy credential lives in this repository. The shape rules are in
+  [Scheduled Test-and-Request Workflows](../ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
 - **Backend (non-Vercel)**: The app-tier deploy force-pushes the `stag-*-be` branch. A separate
   `{product}-be-build-deploy-stag.yml` (triggered on push to that branch) builds and pushes the
   GHCR image. Rolling that image out is outside this repository's scope.
 - **Prod CD**: Production deployment for app-tier workflows is deferred to a separate follow-on
   plan. Because no prod deploy happens yet, the app-tier staging gate ends at the `test-stag` verb —
   it is named `{group}-app-test-stag.yml` (it runs e2e against the deployed staging URL and stops on
-  pass), with **no** `deploy-prod` segment. The `deploy-prod` qualifier is used today only by
+  pass), with **no** `deploy-prod` segment. The standalone `deploy-prod` qualifier (not the
+  `test-deploy-prod` token) is used today only by
   www-tier callers (`*-www-test-local-deploy-prod`, direct to prod) and is reserved for the app tier
   for when its prod CD lands (at which point the terminal step would extend to
   `*-app-test-stag-deploy-prod`).

@@ -744,7 +744,7 @@ Before starting, ensure you have:
 
 1. **Verify on main branch**: Ensure all changes are committed to `main`
 
-2. **Release to production**: Merge the content to `main`. This repository has no release workflow; the independent release pipeline of the `ose-private` infra plan `infra-ayokoding-web-vm-deploy` releases `main` to the ayokoding-web VM once it is enabled. No deploy branch exists to sync.
+2. **Release to production**: Merge the content to `main`. This repository has no release workflow; the private repository's deploy pipeline releases `main` to the ayokoding-web VM once it is enabled. No deploy branch exists to sync.
 
 3. **Verify deployment**:
    - Check that the release check of the release pipeline names the merged commit once it has released

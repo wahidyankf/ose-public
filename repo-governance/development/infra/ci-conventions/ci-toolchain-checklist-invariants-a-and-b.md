@@ -15,7 +15,7 @@ with a justification; undocumented deviations are always bugs.
 | All `checkout` steps use `actions/checkout@<full commit SHA> # v6`                                                                                          | `actionlint` + PR quality gate                                      |
 | Workflow filenames follow the `{domain}-{action-chain}.yml` grammar (see [GitHub Actions Workflow Naming Convention](../github-actions-workflow-naming.md)) | `actionlint` syntax check; code review                              |
 | Non-TypeScript projects use `nx affected` (not `run-many`) in PR gate                                                                                       | `pr-quality-gate.yml` structure                                     |
-| Per-variant test workflows call reusable workflows (thin callers, ≤40 lines each)                                                                           | Code review; reusable workflow structure                            |
+| Per-variant test workflows call reusable workflows (thin callers, ≤40 lines each), except the VM-served ones                                                | Code review; reusable workflow structure                            |
 | All entry-point workflows carry a `concurrency` block: `${{ github.workflow }}-${{ github.ref }}`                                                           | `actionlint`; PR quality gate                                       |
 | Lint gates named after the tool they run: `shellcheck`, `hadolint`, `actionlint`                                                                            | `repo-config.yml` gate ids; CI `repository-policy` job              |
 | Affected quick runs `test:behaviour:coverage`; spec-file link targets are checked by the gate `md-internal-link` on PRs                                     | `pr-quality-gate.yml` affected quick job                            |
@@ -23,6 +23,9 @@ with a justification; undocumented deviations are always bugs.
 | App-tier scheduled workflows use staggered 2× WIB cadence: `*-app-test-local-deploy-stag` at 03:00/15:00, `*-app-test-stag` at 05:30/17:30 (+2.5 h)         | `*-app-test-local-deploy-stag.yml` and `*-app-test-stag-*.yml` CRON |
 | `organiclever-www` scheduled workflow runs at 06:00/18:00 WIB (23:00/11:00 UTC)                                                                             | `*-www-test-local-deploy-prod.yml` CRON expressions                 |
 | `ayokoding-web` and `ose-web` scheduled test-and-request workflows run at 04:00/16:00 and 05:00/17:00 WIB (21:00/09:00 and 22:00/10:00 UTC)                 | `scripts/*-test-deploy-prod.test.mjs` (`npm run test:validators`)   |
+
+Note: the VM-served `*-test-deploy-prod` workflows call no reusable workflow and define their own jobs; see
+[Scheduled Test-and-Request Workflows](./github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
 
 Note: `pr-quality-gate.yml` has no `push` trigger. Protected `main` requires an up-to-date branch,
 so the PR run tests the tree that merges and a push run would repeat it.

@@ -38,9 +38,8 @@ specs/apps/organiclever/app-web/behaviours/settings/dark-mode.feature
 specs/apps/organiclever/www/behaviours/frontend/home/home.feature
 ```
 
-AyoKoding's build-time features once sat in their own `ayokoding-build-tools/` surface. They now
-live at `specs/apps/ayokoding/www/behaviours/build-tools/`, inside the site's own corpus, because
-they belong to the site they build.
+A tool that belongs to one site keeps its features inside that site's own corpus, not in a surface of its
+own: AyoKoding's parity tools live at `specs/apps/ayokoding/web/behaviours/parity-tools/`.
 
 A domain folder may contain one or many feature files.
 

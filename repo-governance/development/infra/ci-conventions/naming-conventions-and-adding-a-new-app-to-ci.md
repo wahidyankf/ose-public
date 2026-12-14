@@ -28,6 +28,8 @@ grammar, allowed tokens, and the rule that the workflow `name:` field must mirro
 | Cross-cutting workflow    | `{group}-{action-chain}.yml`                                                                 | `pr-quality-gate.yml`, `validate-env.yml`     |
 | Composite action          | `.github/actions/{name}/action.yml`                                                          | `.github/actions/setup-rust/action.yml`       |
 
+The VM-served site workflows follow [Scheduled Test-and-Request Workflows](./github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
+
 ## Adding a New App to CI
 
 Follow this checklist in order when adding a new app variant to the monorepo. Each step that creates or changes code or

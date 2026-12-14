@@ -23,7 +23,7 @@ GitHub Actions, and naming.
 - [GitHub Actions Conventions — File Organisation and Composite Actions](./ci-conventions/github-actions-file-organisation-and-composite-actions.md) — The path pattern for workflow and action files. Use when creating or locating a workflow file or action.
 - [Expression Safety](./ci-conventions/github-actions-expression-safety.md) — Two GitHub Actions expression-injection and falsy-value antipatterns. Use when a run step references a `${{ ... }}` expression.
 - [GitHub Actions Storage](./ci-conventions/github-actions-storage.md) — Storage limits for artifacts, Packages, and caches. Use when a workflow creates or retains GitHub-hosted data.
-- [GitHub Actions Conventions — Reusable Workflows and CRON Scheduling](./ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md) — Reusable workflow structure and the staggered CRON tracks. Use when writing a reusable workflow or scheduling a CRON job.
+- [GitHub Actions Conventions — Reusable Workflows and CRON Scheduling](./ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md) — Reusable workflow structure, the staggered CRON tracks, and the shape rules of the scheduled test-and-request workflows. Use when writing a reusable workflow, scheduling a CRON job, or writing or editing a `*-test-deploy-prod` workflow.
 
 ## Naming and Onboarding
 

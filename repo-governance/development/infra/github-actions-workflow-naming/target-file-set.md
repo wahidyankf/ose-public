@@ -1,11 +1,11 @@
 ---
-description: The canonical 10-workflow-file set established by the standardize-github-actions-pipeline-naming plan, organized by tier.
+description: The canonical workflow-file set established by the standardize-github-actions-pipeline-naming plan, organized by tier.
 when_to_use: Use when checking whether a workflow filename already exists in the canonical set, or when adding a new filename to it.
 ---
 
 # Target File Set
 
-The 10 workflow files that the `standardize-github-actions-pipeline-naming` plan establishes as the
+The workflow files that the `standardize-github-actions-pipeline-naming` plan establishes as the
 canonical set, organized by tier:
 
 ## Reusable workflows (`_reusable-` prefix)
@@ -24,6 +24,8 @@ canonical set, organized by tier:
 | `organiclever-www-test-local-deploy-prod.yml` | `organiclever-www` | `prod-organiclever-www` |
 
 ## VM-served site workflows — own jobs, deploy by dispatch
+
+Their shape rules are in [Scheduled Test-and-Request Workflows](../ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
 
 | Filename                             | Domain          | Purpose                                                                                                 |
 | ------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------- |

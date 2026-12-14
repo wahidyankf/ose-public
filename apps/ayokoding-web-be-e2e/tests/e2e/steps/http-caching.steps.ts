@@ -174,3 +174,35 @@ Then("the response carries the DR-48 security headers", async ({ request }) => {
     expectHeader(request, name, want);
   }
 });
+
+// The missing page a header scenario requests, so its answer is a 404.
+const missingPageRoute = "/en/not-a-real-page";
+
+// HeaderReply holds one response of a header scenario: its target and the DR-48 security headers it carried.
+type HeaderReply = { target: string; headers: Record<string, string> };
+const headerReplies = new WeakMap<APIRequestContext, HeaderReply[]>();
+
+When("a reader requests a fingerprinted asset, a missing page and a permanent redirect", async ({ request }) => {
+  const asset = await fingerprintedAssetRoute(request);
+  const replies: HeaderReply[] = [];
+  for (const target of [asset, missingPageRoute, permanentRedirectRoute]) {
+    // Each answer is judged by its own headers, so the client does not follow the redirect.
+    await fetchText(request, target, { maxRedirects: 0 });
+    const headers: Record<string, string> = {};
+    for (const [name] of securityHeaders) {
+      headers[name] = headerOf(request, name);
+    }
+    replies.push({ target, headers });
+  }
+  headerReplies.set(request, replies);
+});
+
+Then("each response carries the DR-48 security headers", async ({ request }) => {
+  const replies = headerReplies.get(request) ?? [];
+  expect(replies.length, "no response was requested").toBeGreaterThan(0);
+  for (const reply of replies) {
+    for (const [name, want] of securityHeaders) {
+      expect(reply.headers[name], `${reply.target} ${name}`).toBe(want);
+    }
+  }
+});

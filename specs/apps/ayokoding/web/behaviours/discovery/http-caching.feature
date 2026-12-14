@@ -52,3 +52,8 @@ Feature: Production caching
     Given the app is running
     When a visitor requests "/en"
     Then the response carries the DR-48 security headers
+
+  @fixture
+  Scenario: An asset, a missing page and a redirect carry the same security headers
+    When a reader requests a fingerprinted asset, a missing page and a permanent redirect
+    Then each response carries the DR-48 security headers

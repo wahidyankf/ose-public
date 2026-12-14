@@ -1,6 +1,6 @@
 # ayokoding-web
 
-Go (`net/http` + `html/template`) and htmx rewrite of the bilingual AyoKoding learning site. P1H owns the godog harness, module scaffold, and in-memory doubles; domain logic lands in P2.
+Go (`net/http` + `html/template`) and htmx rewrite of the bilingual AyoKoding learning site.
 
 ## Run
 
@@ -10,17 +10,25 @@ go run ./cmd/ayokoding-web --port 3200     # explicit flag wins
 AYOKODING_WEB_PORT=3200 go run ./cmd/ayokoding-web
 ```
 
-Port precedence: `--port` flag, then `AYOKODING_WEB_PORT`, then 3102. Bare `PORT` is ignored. Test servers use `AYOKODING_WEB_PORT=3191`.
+## Environment variables
 
-Site origin precedence: `--site-url` flag, then `AYOKODING_WEB_SITE_URL`, then `https://www.ayokoding.com`. The origin is an absolute http or https origin with no path, query, fragment, or user information (one trailing slash is accepted). The sitemap, feed, robots `Sitemap` line, and canonical and alternate links use it. An invalid origin stops startup and its message names the setting.
+Flags override variables: `--port` over `AYOKODING_WEB_PORT`, `--site-url` over `AYOKODING_WEB_SITE_URL`, and `--fixture` over `AYOKODING_WEB_FIXTURE`. Bare `PORT` is ignored. Test servers use `AYOKODING_WEB_PORT=3191`.
 
-## Corpus
+- `AYOKODING_WEB_PORT`: listen port, default 3102.
+- `AYOKODING_WEB_SITE_URL`: origin for the sitemap, feed, robots `Sitemap` line, and canonical and alternate links, default `https://www.ayokoding.com`. It must be an absolute http or https origin with no path, query, fragment, or user information (one trailing slash is accepted). An invalid origin stops startup, and its message names the setting.
+- `AYOKODING_WEB_CONTENT_DIR` and `AYOKODING_WEB_MANIFESTS_DIR`: roots of the real corpus, which the launcher serves by default from the repository root. An unreadable root stops startup before the listener opens; the server never falls back to the fixture.
+- `AYOKODING_WEB_FIXTURE`: `parity` or `unavailable-catalog`. The canned fixture is served only when selected, for owned tests and authoring.
+- `AYOKODING_WEB_SHOW_DRAFTS`: `true` shows draft lessons; drafts stay hidden otherwise.
 
-The launcher serves the real corpus by default: the content and course manifests under the repository root (the nearest ancestor of the working directory holding `repo-config.yml`). The content root is `apps/ayokoding-web/content`, and the manifests root is `apps/ayokoding-web/manifests`.
+## Routes and headers
 
-`AYOKODING_WEB_CONTENT_DIR` and `AYOKODING_WEB_MANIFESTS_DIR` name either root explicitly. An unreadable root stops startup before the listener opens; the server never falls back to the fixture.
+- `GET /healthz` answers 200 with `ok` while the process serves.
+- `GET /readyz` answers 200 with `ok` once the content catalog is loaded. It answers 503 with `not ready` while the catalog is missing, and from the moment a shutdown begins.
+- Every response carries the DR-48 security headers. The scenario "Pages carry the edge security headers" in [http-caching.feature](../../specs/apps/ayokoding/web/behaviours/discovery/http-caching.feature) pins their values. The `/_release` probe belongs to the Caddy edge, not to this app.
 
-The canned fixture is served only when selected, with `--fixture parity` (or `unavailable-catalog`) or `AYOKODING_WEB_FIXTURE`. It is for owned tests and authoring. Drafts stay hidden unless `AYOKODING_WEB_SHOW_DRAFTS=true`.
+## Shutdown
+
+On SIGINT or SIGTERM the readiness flag turns off first, then the listener closes, and in-flight requests get up to 25 seconds to finish (`ShutdownBudget`). That budget is below the deploy unit's 30-second stop timeout. A clean drain exits 0. A failed drain exits non-zero and names the cause on stderr. The scenarios are in [operational-readiness.feature](../../specs/apps/ayokoding/web/behaviours/operations/operational-readiness.feature).
 
 ## Last-updated date
 
@@ -54,19 +62,15 @@ Packages follow the [hexagonal layers](../../specs/apps/ayokoding/web/architectu
 
 - `cmd/ayokoding-web` — launcher: flag/env resolution, listener.
 - `cmd/parity` — parity tools entry (`inventory`, `gap-report`, `pixel-diff`).
-- `internal/domain` — `content` (the catalog and page rules), `coursepaths` (paths and courses), `benchmark` and `calculator` (tool datasets, figures, URL state), `redirect` (the redirect table and chain walk), and `search` (the index).
+- `internal/domain` — `content`, `coursepaths`, `benchmark`, `calculator`, `redirect`, and `search`.
 - `internal/application` — `benchmarkpage` and `calculatorpage` build the tool views; `parity` holds the parity use
   cases.
 - `internal/adapters/out` — `corpus` renders the Markdown corpus;
   `manifestfs`, `shareddata`, and `tooldata` read manifests and tool data; `httpfetch` makes the no-follow probe;
   `fixture` holds the canned pages.
-- `internal/adapters/in/web` — router, config, and templates. `sidebar.go` and `breadcrumbs.go` build the
-  sidebar and the trail, and `cache.go` alone writes `Cache-Control` and `ETag` (see
-  [Production caching](../../specs/apps/ayokoding/web/architecture.md#production-caching)). Entry pages live in
-  `entrypages.go`; their routes sit ahead of the generic `/{locale}/{slug...}` route.
-- `internal/wiring` — composition root: `SeedDeps` and `SeedFixtureDeps` build the served `Deps`; `ParityHost` wires the
-  parity tools.
-- The Learn pages render the earlier TypeScript site's Learn home, course catalog, course landing, paths hub, category, arc, and path landing. Files by page: home (`server.go`, `learn_cards.go`, `templates/learn.html`); catalog (`learn_catalog.go`, `templates/catalog.html`); course (`learn_course.go`, `templates/course.html`); paths hub and category (`learn_paths.go`, `templates/paths.html`); arc (`learn_arc.go`); path (`learn_path.go`, `templates/path.html`). Progress hooks (`data-progress-slot`, `data-progress-control`, `data-course-progress`, `data-lesson-marker`, `reset-control`, and the path landing's `data-path-progress`, `data-phase-progress`, `data-course-status`) are filled by `assets/js/progress.ts`.
+- `internal/adapters/in/web` — router, config, and templates. `cache.go` alone writes `Cache-Control` and `ETag`.
+- `internal/wiring` — composition root.
+- The Learn pages (home, catalog, course, paths, arc, and path) are rendered by the `learn_*.go` files; `assets/js/progress.ts` fills their progress hooks.
 - Shell (`layout.html`, `assets/js/shell.ts`, `assets/js/mobile-nav-width.ts`, `assets/js/search-dialog.ts`): the phone sheet, locale menu, skip target, and search dialog. A blocking script in `head` applies the theme.
 - `tests/bdd` — godog glue over `specs/apps/ayokoding/web/behaviours`.
 - `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.

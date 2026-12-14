@@ -2,6 +2,7 @@ package web
 
 import (
 	"net/http"
+	"time"
 )
 
 // Operational endpoint bodies. The deploy probes gate traffic on status, and
@@ -10,6 +11,10 @@ const (
 	healthzBody = "ok"
 	readyzBody  = "ok"
 )
+
+// ShutdownBudget bounds the graceful drain after SIGTERM. It sits below the host unit's 30-second stop timeout, so the
+// application decides that a drain has failed before systemd kills the process.
+const ShutdownBudget = 25 * time.Second
 
 // Security headers Unit A sets on every response: the six headers the old
 // Vercel site served, pinned to the live capture of row ZF-7 (DR-48), including
@@ -48,10 +53,10 @@ func (s *Server) handleHealthz(writer http.ResponseWriter, _ *http.Request) {
 }
 
 // handleReadyz answers the readiness probe: the content the server was seeded
-// with is loaded. A server that lost its corpus answers 503 instead of 200,
-// so the deploy slots hold traffic back.
+// with is loaded and no shutdown has begun. A server that lost its corpus, or
+// is draining, answers 503 instead of 200, so the deploy slots hold traffic back.
 func (s *Server) handleReadyz(writer http.ResponseWriter, _ *http.Request) {
-	if s.deps.Content == nil {
+	if s.deps.Content == nil || s.draining.Load() {
 		writer.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		writer.WriteHeader(http.StatusServiceUnavailable)
 		_, _ = writer.Write([]byte("not ready"))

@@ -22,8 +22,8 @@ import (
 )
 
 // shutdownTimeout bounds the graceful drain after SIGTERM: in-flight requests
-// finish, then the server closes. Phase 4 proves the bound against the release.
-const shutdownTimeout = 10 * time.Second
+// finish, then the server closes. It is the web adapter's ShutdownBudget.
+const shutdownTimeout = web.ShutdownBudget
 
 // readHeaderTimeout bounds how long a client may take to send its request headers, so a slow sender cannot hold a
 // connection open indefinitely.
@@ -108,6 +108,7 @@ func run(args []string, process host) int {
 	shutdownErr := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
+		server.BeginDrain()
 		timeout, cancel := context.WithDeadline(context.Background(), process.now().Add(shutdownTimeout))
 		defer cancel()
 		shutdownErr <- process.shutdown(httpServer, timeout) //nolint:contextcheck // the drain deadline must outlive the signal context, which is already canceled here

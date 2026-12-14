@@ -1,6 +1,7 @@
 package glue
 
 import (
+	"net" //nolint:depguard // the integration and e2e adapters open loopback sockets; the unit adapter opens none
 	"net/http"
 	"testing/fstest"
 
@@ -99,6 +100,16 @@ type World struct {
 	portSeq   int
 	corpusSeq int
 	unitTree  fstest.MapFS
+	// lifecycle state: the server the scenario drives, its in-memory listener (unit), the app process and its port
+	// (integration and e2e), the request in progress, the shutdown result, and the responses of a header scenario.
+	server       *web.Server
+	mem          *memServer
+	process      *Process
+	processPort  int
+	inflight     net.Conn
+	inflightHead []byte
+	shutdownErr  chan error
+	replies      []headerReply
 }
 
 // NewWorld builds the per-scenario state for the named adapter. The default
@@ -110,11 +121,13 @@ func NewWorld(adapter string) *World {
 	}
 	cfg.Port = web.DefaultPort
 	deps := wiring.SeedFixtureDeps("parity", web.CannedSources())
+	server := web.NewServer(cfg, deps)
 	return &World{
 		unitTree:         fstest.MapFS{},
 		adapter:          adapter,
 		cfg:              cfg,
-		handler:          web.NewServer(cfg, deps).Handler(),
+		server:           server,
+		handler:          server.Handler(),
 		env:              map[string]string{},
 		external:         map[int]bool{},
 		progress:         newProgressDouble(),

@@ -5,6 +5,7 @@ import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import { expect, test } from "@playwright/test";
 import {
   crawlBudgetMs,
+  crawlConcurrency,
   crawlFetchOnce,
   crawlInventory,
   crawlPlannedRequestMs,
@@ -14,6 +15,7 @@ import {
   crawlTestTimeoutMs,
   inventoryStartCount,
   knownOldSiteDeadEnds,
+  liveCrawlConcurrency,
   maxCrawlConcurrency,
   maxRedirectHops,
   parseInventory,
@@ -323,6 +325,47 @@ test("concurrency never exceeds 8 in flight, even when 20 is requested", async (
   }
 });
 
+test("liveCrawlConcurrency is 4, a BASE_URL run requests it, and a local run keeps the maximum of 8", () => {
+  expect(liveCrawlConcurrency).toBe(4);
+  expect(crawlConcurrency("https://www.ayokoding.com")).toBe(liveCrawlConcurrency);
+  expect(crawlConcurrency(undefined)).toBe(maxCrawlConcurrency);
+  expect(crawlConcurrency("")).toBe(maxCrawlConcurrency);
+});
+
+test("a BASE_URL crawl keeps exactly four requests in flight", async () => {
+  const urls = Array.from({ length: 40 }, (_, index) => `/u${index}`);
+  const routes: Record<string, Route> = {};
+  for (const url of urls) routes[url] = { status: 200 };
+  const stub = await startStub(routes, liveCrawlConcurrency);
+  try {
+    const report = await crawlInventory(
+      inventoryOf({ urls }),
+      fetchOnceAt(stub.port),
+      crawlConcurrency("https://www.ayokoding.com"),
+    );
+    expect(report.checked).toBe(40);
+    expect(report.failures).toEqual([]);
+    expect(stub.stats.maxInFlight).toBe(liveCrawlConcurrency);
+  } finally {
+    await stub.close();
+  }
+});
+
+test("a local crawl keeps exactly eight requests in flight", async () => {
+  const urls = Array.from({ length: 40 }, (_, index) => `/u${index}`);
+  const routes: Record<string, Route> = {};
+  for (const url of urls) routes[url] = { status: 200 };
+  const stub = await startStub(routes, maxCrawlConcurrency);
+  try {
+    const report = await crawlInventory(inventoryOf({ urls }), fetchOnceAt(stub.port), crawlConcurrency(undefined));
+    expect(report.checked).toBe(40);
+    expect(report.failures).toEqual([]);
+    expect(stub.stats.maxInFlight).toBe(maxCrawlConcurrency);
+  } finally {
+    await stub.close();
+  }
+});
+
 test("the sitemap check passes 200 entries, each requested once", async () => {
   const paths = Array.from({ length: 200 }, (_, index) => `/en/page-${index}`);
   const routes: Record<string, Route> = {};
@@ -551,9 +594,11 @@ test("crawlTestTimeoutMs budgets a local and a BASE_URL run by its URL count, ea
   // Local: 30 s setup + ceil(3291 / 8) = 412 rounds x 250 ms.
   expect(crawlTestTimeoutMs(3291, undefined)).toBe(133000);
   expect(crawlTestTimeoutMs(3291, "")).toBe(133000);
-  // BASE_URL: 30 s setup + 318 rounds x 1000 ms for the 2543 sitemap entries.
+  // BASE_URL: 30 s setup + ceil(2543 / 4) = 636 rounds x 500 ms at the live concurrency of 4.
   expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(348000);
-  expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(crawlBudgetMs(2543, maxCrawlConcurrency));
+  // BASE_URL inventory: 30 s setup + ceil(3469 / 4) = 868 rounds x 500 ms.
+  expect(crawlTestTimeoutMs(3469, "https://www.ayokoding.com")).toBe(464000);
+  expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(crawlBudgetMs(2543, liveCrawlConcurrency));
 });
 
 test("crawlBudgetMs takes the planned request time as its third argument", () => {

@@ -30,3 +30,15 @@ func TestReadyzAnswersServiceUnavailableWithoutContent(t *testing.T) {
 		t.Fatalf("readyz without content Content-Type = %q, want text/plain; charset=utf-8", got)
 	}
 }
+
+// TestReadyzAnswersServiceUnavailableWhileDraining proves the readiness route turns not ready once a shutdown has begun,
+// before the listener closes, so the deploy slots stop routing new traffic.
+func TestReadyzAnswersServiceUnavailableWhileDraining(t *testing.T) {
+	t.Parallel()
+	server := web.NewServer(web.Config{Port: 3102}, fixtureDeps())
+	server.BeginDrain()
+	recorder := request(t, server.Handler(), "/readyz")
+	if recorder.Code != http.StatusServiceUnavailable || recorder.Body.String() != "not ready" {
+		t.Fatalf("readyz while draining = %d %q, want 503 \"not ready\"", recorder.Code, recorder.Body.String())
+	}
+}

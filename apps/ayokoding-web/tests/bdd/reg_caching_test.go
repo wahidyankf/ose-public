@@ -25,4 +25,6 @@ func registerCachingSteps(ctx *godog.ScenarioContext, world *glue.World) {
 	ctx.Then(`^the response carries Cache-Control public, max-age=31536000, immutable$`, world.StepResponseCarriesImmutableAssetPolicy)
 	ctx.Then(`^the response carries Cache-Control public, max-age=0, must-revalidate and an ETag$`, world.StepResponseRevalidatesWithEtag)
 	ctx.Then(`^the response carries Cache-Control public, max-age=3600$`, world.StepResponseCarriesRedirectPolicy)
+	ctx.When(`^a reader requests a fingerprinted asset, a missing page and a permanent redirect$`, world.StepReaderRequestsAssetMissingPageRedirect)
+	ctx.Then(`^each response carries the DR-48 security headers$`, world.StepEachResponseCarriesSecurityHeaders)
 }

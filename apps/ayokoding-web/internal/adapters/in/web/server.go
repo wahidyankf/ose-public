@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync/atomic"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/application/benchmarkpage"
 
@@ -85,6 +86,8 @@ type Server struct {
 	// server holds its own, so a test can point one at a file the bundle lacks.
 	assets  map[string]string
 	favicon string
+	// draining turns on once a shutdown has begun, and the readiness route answers 503 from then on.
+	draining atomic.Bool
 }
 
 // NewServer builds the route table.
@@ -1000,4 +1003,10 @@ func (s *Server) serverError(writer http.ResponseWriter) {
 		return
 	}
 	_, _ = writer.Write(page.Bytes())
+}
+
+// BeginDrain marks the server as draining. The launcher calls it before Shutdown, so the readiness route turns down
+// before the listener closes and the deploy slots stop routing new traffic to this process.
+func (s *Server) BeginDrain() {
+	s.draining.Store(true)
 }

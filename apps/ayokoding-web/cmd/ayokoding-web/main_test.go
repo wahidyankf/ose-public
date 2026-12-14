@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"net" //nolint:depguard // listener and address types for the fakes; this test opens no socket
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -303,6 +304,8 @@ type shutdownProbe struct {
 	called        chan struct{}
 	release       chan struct{}
 	err           error
+	// readyDuringDrain is the status the readiness route answered at the moment Shutdown was called.
+	readyDuringDrain int
 }
 
 func newShutdownProbe() *shutdownProbe {
@@ -315,6 +318,9 @@ var errShutdownDrain = errors.New("drain failed")
 
 func (probe *shutdownProbe) shutdown(server *http.Server, ctx context.Context) error { //nolint:revive // matches the (*http.Server).Shutdown method expression the seam holds
 	probe.calls.Add(1)
+	readiness := httptest.NewRecorder()
+	server.Handler.ServeHTTP(readiness, httptest.NewRequestWithContext(ctx, http.MethodGet, "/readyz", nil))
+	probe.readyDuringDrain = readiness.Code
 	probe.headerTimeout = server.ReadHeaderTimeout
 	if deadline, ok := ctx.Deadline(); ok {
 		probe.deadline = deadline
@@ -337,6 +343,9 @@ func TestRunShutsDownGracefully(t *testing.T) {
 	process.shutdown = probe.shutdown
 	if status := run([]string{"--port", "3300", "--fixture", "parity"}, process); status != 0 {
 		t.Fatalf("status = %d, want 0 after a graceful shutdown; stderr %q", status, stderr.String())
+	}
+	if probe.readyDuringDrain != http.StatusServiceUnavailable {
+		t.Fatalf("readyz when Shutdown was called = %d, want 503 so the deploy slots stop routing", probe.readyDuringDrain)
 	}
 	if calls := probe.calls.Load(); calls != 1 {
 		t.Fatalf("shutdown calls = %d, want exactly 1 graceful shutdown", calls)

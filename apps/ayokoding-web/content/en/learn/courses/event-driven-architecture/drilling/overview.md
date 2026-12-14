@@ -107,7 +107,7 @@ projection. The function must return `True` for the first message id, return `Fa
 redelivery, and preserve exactly one `o-1: paid` effect.
 
 ```text
-cd apps/ayokoding-www/content/en/learn/courses/event-driven-architecture/drilling/code
+cd apps/ayokoding-web/content/en/learn/courses/event-driven-architecture/drilling/code
 python3 kata.py
 python3 -m unittest -v test_kata.py
 ```

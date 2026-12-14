@@ -13,7 +13,7 @@ Highlights: the curriculum shipped — 37 phases of "Fundamentally Strong" conte
 
 - 37 phases of the Fundamentally Strong Software Engineer curriculum merged and deployed: Just Enough Nvim / Lua / Python / Bash / TypeScript primers, by-example topics from Git and data structures through concurrency, advanced SQL, ORMs and agentic coding, plus four capstones — 34 of the window's 46 merged PRs, in eight days.
 - The plan then closed as delivered-as-descoped — Passes 0–2 (topics 1–33) shipped; Passes 3–5 (topics 34–94) transferred to a successor that turns it into a shared course library composed by four learning paths.
-- Reader-facing UI: a resizable, scrollable docs sidebar, and a copy button on every code block — a shared web-ui primitive, live on ayokoding-www and pre-wired in ose-www.
+- Reader-facing UI: a resizable, scrollable docs sidebar, and a copy button on every code block — a shared web-ui primitive, live on ayokoding and pre-wired in ose-www.
 
 🌐 Cross-repo
 

@@ -276,7 +276,7 @@ def test_property_subtotal_is_order_independent(prices: list[float]) -> None:  #
 **`service.property.test.ts`** (the TS/fast-check sibling -- prose-referenced per this capstone's
 Python-primary scope, but genuinely run standalone in an isolated scratch environment against
 `fast-check` 4.9.0 + Vitest 4.1.10 during authoring; neither version is wired into this repo's own
-`apps/ayokoding-www`, which pins Vitest at 4.1.0 and does not declare `fast-check` as a dependency
+former ayokoding Next.js site, which pinned Vitest at 4.1.0 and did not declare `fast-check` as a dependency
 -- run `npm install fast-check` first to try this file here):
 
 ```typescript

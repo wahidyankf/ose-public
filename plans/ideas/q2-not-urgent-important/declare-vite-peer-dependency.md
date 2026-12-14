@@ -15,9 +15,7 @@ it to the root — so the manifests misdescribe their own packages and no gate w
 ## Problem / context
 
 Search rule: every `package.json` sitting beside a `vite*.config.*` that declares `vitest`, checked
-for a `vite` declaration. Eight packages match in `ose-public` (`web-ui`, `web-ui-token`,
-`ts-env-loader`, `ayokoding-www`, `ose-www`, `ose-app-web`, `organiclever-www`,
-`organiclever-app-web`), and none declares `vite`.
+for a `vite` declaration. Eight packages matched in `ose-public` when this was filed (`web-ui`, `web-ui-token`, `ts-env-loader`, the former ayokoding Next.js site, `ose-www`, `ose-app-web`, `organiclever-www`, `organiclever-app-web`); on 2026-12-14 four match (`web-ui`, `web-ui-token`, `ts-env-loader`, `organiclever-www`), and none declares `vite`.
 
 They all work because `vite` is a peer dependency of `vitest`
 (`"^6.0.0 || ^7.0.0 || ^8.0.0-0"`), npm 7+ auto-installs peers, and Node's resolver walks up from any

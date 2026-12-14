@@ -30,7 +30,7 @@ Green CI restored across all eleven polyglot demo backends and frontends after f
 
 🔜 Next 2–4 weeks
 
-Ship a backend to the twin k3s clusters — the pending milestone since Week 18. Turn the new "Fundamentally Strong Software Engineer" 94-topic curriculum into real content for ayokoding-www. Exercise worktree-to-pr and the PR-review cycle in practice, and route more routine work to cheaper models.
+Ship a backend to the twin k3s clusters — the pending milestone since Week 18. Turn the new "Fundamentally Strong Software Engineer" 94-topic curriculum into real content for ayokoding. Exercise worktree-to-pr and the PR-review cycle in practice, and route more routine work to cheaper models.
 
 The guardrails are the product until the product exists.
 

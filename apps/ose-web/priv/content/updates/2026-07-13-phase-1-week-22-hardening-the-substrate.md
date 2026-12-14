@@ -296,7 +296,7 @@ What changed in roughly four weeks (2026-06-16 → 2026-07-13):
   run `ose-be` / `organiclever-be` against a real staging environment instead of local-stack CI. Power
   remains the honest risk for on-premise hosting.
 - **Execute the "Fundamentally Strong Software Engineer" curriculum.** A large tutorial plan is in
-  progress for ayokoding-www — a breadth-first, 94-topic relearn-and-drill section spanning computer
+  progress for ayokoding — a breadth-first, 94-topic relearn-and-drill section spanning computer
   science through IT security, with paired learning (by-example depth) and drilling (active-recall)
   tracks. It is deliberately framed for the AI age: the engineer's durable edge is the fundamentals
   needed to judge, review, and correct generated code. This is authored as a plan today; turning it into

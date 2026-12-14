@@ -5,14 +5,14 @@ path matches no configured Vitest project's `include` glob — it reports as cov
 and nothing in the toolchain says a word.
 
 > Demoted 2026-08-05 from a full `backlog/` plan to this two-pager, carrying its origin forward: an
-> `ayokoding-www` regression test silently executed zero times because it landed outside every
+> regression test in the former ayokoding Next.js site silently executed zero times because it landed outside every
 > configured Vitest project's `include` glob, surfaced during the
-> [`ayokoding-www-tools-ai-benchmark`](../../done/2026-07-30__ayokoding-www-tools-ai-benchmark/README.md)
+> the former ayokoding Next.js site's tools AI-benchmark plan in `plans/done/` (2026-07-30)
 > PR #122 cycle-3 review (`pr-review-integrity-checker`, HIGH finding F2).
 
 ## Problem / context
 
-`apps/ayokoding-www/vitest.config.ts` splits its tests into two named `projects`. The `unit` project
+The former ayokoding Next.js site's `vitest.config.ts` (now `apps/ayokoding-web/vitest.config.ts`, restructured since) split its tests into two named `projects` at filing. The `unit` project
 runs under a Node environment and includes `test/unit/be-steps/**/*.steps.ts` plus
 `**/*.unit.{test,spec}.{ts,tsx}`. The `unit-fe` project runs under jsdom and, at the time, included
 `test/unit/fe-steps/**/*.steps.{ts,tsx}` plus `src/features/**/*.test.{ts,tsx}`. The EWT-003
@@ -42,7 +42,7 @@ double-run under jsdom. That fix is done and merged. The **class** is not fixed 
 The same config fails the other way, and the second direction is louder but no better understood.
 The `unit` project's `include` is `**/*.unit.{test,spec}.{ts,tsx}` with `exclude: ["node_modules"]`.
 Vitest's default excludes cover `**/dist/**` but not `.next/`, so after
-`nx build ayokoding-www` populates `apps/ayokoding-www/.next/standalone/` with flattened copies of
+a Next.js build of the former ayokoding site (retired since filing) populated its `.next/standalone/` directory with flattened copies of
 `src/`, every `*.unit.test.ts` in that build output is discovered as a real test — and fails, because
 the flattening breaks its relative imports (`Cannot find module '../../core/manifest-integrity'`).
 
@@ -116,7 +116,7 @@ In scope:
 
 Out of scope:
 
-- Re-litigating the specific `unit-fe` glob fix already merged in `ayokoding-www-tools-ai-benchmark`'s
+- Re-litigating the specific `unit-fe` glob fix already merged in the former ayokoding Next.js site's tools AI-benchmark plan's
   PR #122 — that content is settled and must not be reopened under cover of this work.
 - Any change to test **content** or assertions; this detects path-to-glob coverage gaps only.
 - Test-runner configs beyond those exposing named `include` globs, unless the investigation shows the
@@ -130,7 +130,7 @@ Out of scope:
 - **CI-blocking or checker-report?** Blocking is the only mode that actually prevents recurrence, but
   a false positive then breaks every push. (open)
 - **How broad at first?** Every `apps/*`/`libs/*` project with a Vitest config, or start narrowly with
-  `ayokoding-www` — the project where the gap was found — and expand once proven? (open)
+  the former ayokoding Next.js site (now `apps/ayokoding-web`) — the project where the gap was found — and expand once proven? (open)
 - **Does this generalize past Vitest?** Other runners in the monorepo express discovery differently;
   a Vitest-only guard leaves the same hole open elsewhere, while a runner-agnostic one is a much
   larger build. (open)

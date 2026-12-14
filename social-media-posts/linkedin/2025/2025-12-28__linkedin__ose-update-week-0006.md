@@ -37,7 +37,7 @@ Implemented dual-path organization for programming languages: by-concept for nar
 
 🏗️ CLI refinements
 
-Improved ayokoding-cli with title generation and navigation corrections. Not everything should be an agent—the CLI provides fast, deterministic automation.
+Improved AyoKoding CLI with title generation and navigation corrections. Not everything should be an agent—the CLI provides fast, deterministic automation.
 
 ---
 

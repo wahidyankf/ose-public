@@ -18,7 +18,7 @@ Highlights: the week's focus was a repeatable workflow for Web UI development �
 
 🌳 ose-public
 
-Headline build: ayokoding-www cost-of-living and salary-savings calculator — FX + city cost data, salary-to-savings modeling, minimum-role reverse lookup, dual-currency display, household scaling, foreigner school eligibility by country, URL-as-state for shareable links. Multiple exploratory, usability, and design-tester rounds before release. Live: https://www.ayokoding.com/en/tools/cost-of-living-calculator
+Headline build: ayokoding cost-of-living and salary-savings calculator — FX + city cost data, salary-to-savings modeling, minimum-role reverse lookup, dual-currency display, household scaling, foreigner school eligibility by country, URL-as-state for shareable links. Multiple exploratory, usability, and design-tester rounds before release. Live: https://www.ayokoding.com/en/tools/cost-of-living-calculator
 
 Navigation overhauled: /c content URL namespace with 308 redirects, global header/footer/mobile nav, landing homepage, breadcrumbs, locale-aware copy (English/Indonesian).
 
@@ -34,7 +34,7 @@ Polyglot demo-app CI restored: contract-codegen fixed across .NET, Elixir, Go, R
 
 🔜 Next 2–4 weeks
 
-Stand up staging and production k3s clusters and ship the F# backends (ose-be, organiclever-be) to a real environment — still the open goal. Power remains the honest risk; production may move to cloud or colocation as it grows. Keep hardening the ayokoding-www UI through the three-tester + rule-15 retest loop.
+Stand up staging and production k3s clusters and ship the F# backends (ose-be, organiclever-be) to a real environment — still the open goal. Power remains the honest risk; production may move to cloud or colocation as it grows. Keep hardening the ayokoding UI through the three-tester + rule-15 retest loop.
 
 I built real UI, shipped some of it broken past green gates, then turned that into a third live-site tester, a 15-rule delivery-hardening convention, and a near-end retest loop. OSE is now properly MIT.
 

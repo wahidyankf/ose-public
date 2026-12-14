@@ -5,13 +5,13 @@ below the 4.5:1 AA floor, on an error component — and the obvious token-level 
 correction has to be scoped to `Alert`'s own variant class across every consuming app.
 
 > Split out of PR #80 (`fix/ayokoding-ui-high-findings-b06d32`) on 2026-07-22. That PR fixed
-> `ayokoding-www`'s `Callout` by routing its `warning` type away from the `destructive` variant; the
+> the former ayokoding Next.js site's `Callout` by routing its `warning` type away from the `destructive` variant; the
 > underlying `destructive` defect was deliberately left out of scope because `alert.tsx` is shared.
 
 ## Problem / context
 
 `libs/web-ui/src/components/alert/alert.tsx` renders its `destructive` variant as
-`bg-card text-destructive`. In dark mode those tokens resolve — for `ayokoding-www` — to
+`bg-card text-destructive`. In dark mode those tokens resolve — for the former ayokoding Next.js site's token set — to (figures measured 2026-07-22; its `ayokoding.css` now aliases `--color-destructive` to `--hue-terracotta`, so they are not re-measured here) —
 `--color-destructive: hsl(0 62.8% 30.6%)` on `--color-card: hsl(222.2 84% 4.9%)`: a dark red on a
 near-black surface, computing to **1.99:1**. `AlertDescription` renders at 90% opacity and is worse
 at **1.81:1**. WCAG AA requires 4.5:1 for body text.
@@ -67,7 +67,7 @@ worse one. Also out of scope: a general contrast-linting gate (worth its own ide
 
 - `alert.tsx` is shared: on 2026-07-22, `nx show projects --affected` reported **9 affected projects**
   beyond `web-ui` (organiclever-app-web/-www, wahidyankf-www, ose-app-web and their e2e pairs), plus
-  `ayokoding-www` consuming it via `callout.tsx`. `wahidyankf-www` and its e2e pair were removed on
+  the former ayokoding Next.js site consuming it via `callout.tsx` (that file no longer exists under `libs/web-ui`, checked 2026-12-14). `wahidyankf-www` and its e2e pair were removed on
   2026-09-01, so recount before relying on the figure. This is a cross-app change needing all of them
   green, not a one-app edit.
 - The required `--hue-terracotta-wash` / `--hue-terracotta-ink` tokens were confirmed present in all

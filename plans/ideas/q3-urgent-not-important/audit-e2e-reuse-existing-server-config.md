@@ -10,12 +10,12 @@ the wrong build with no warning.
 > `worktree-to-pr` delivery mode, Gherkin acceptance criteria covering the ephemeral-vs-persistent
 > runner branch, and a Phase 1 investigation gate — none of which was ever started. It was itself
 > filed from a Knowledge Capture learning surfaced during
-> [`ayokoding-www-tools-ai-benchmark`](../../done/2026-07-30__ayokoding-www-tools-ai-benchmark/README.md)'s
+> the former ayokoding Next.js site's tools AI-benchmark plan (`plans/done/`, 2026-07-30)'s
 > Phase 10 Rule-15 retest.
 
 ## Problem / context
 
-While running a scoped `ayokoding-www-fe-e2e` subset, a `next dev` process started hours earlier —
+While running a scoped subset of the former ayokoding Next.js site's fe e2e suite, a `next dev` process started hours earlier —
 before that session's code changes — was already listening on the app's port. Playwright's
 `reuseExistingServer: true` found it and skipped running the configured `webServer.command`
 entirely, so the e2e run exercised stale dev-mode code instead of the production build the config
@@ -25,11 +25,11 @@ of unrelated-looking failures, every one of them traceable to the reused server 
 e2e fixture manifests directory wired in.
 
 A repo-wide grep on 2026-07-30 recorded the setting hardcoded `true` unconditionally — not gated on
-`!process.env.CI` — in six configs: `apps/ayokoding-www-fe-e2e`, `apps/ayokoding-www-be-e2e`,
+`!process.env.CI` — in six configs: the former ayokoding Next.js site's fe and be e2e configs,
 `apps/organiclever-www-fe-e2e`, `apps/wahidyankf-www-fe-e2e`, `apps/ose-www-fe-e2e`, and
 `apps/ose-www-be-e2e`. A re-check on 2026-08-05 finds **five** still hardcoded —
-`apps/ayokoding-www-be-e2e/playwright.config.ts:29`,
-`apps/ayokoding-www-fe-e2e/playwright.config.ts:74`,
+the former ayokoding Next.js be-e2e config, line 29 (retired since; its ayokoding-web successors set `reuseExistingServer: false`),
+the former ayokoding Next.js fe-e2e config, line 74 (retired since; its ayokoding-web successors set `reuseExistingServer: false`),
 `apps/organiclever-www-fe-e2e/playwright.config.ts:28`,
 `apps/ose-www-be-e2e/playwright.config.ts:29`, and
 `apps/ose-www-fe-e2e/playwright.config.ts:35` — because
@@ -62,7 +62,7 @@ waits.
 - [`ci-checker` agent](../../../agents/ci-checker.md) — already validates projects against CI
   conventions including E2E pairing and env-variable compliance; the plausible host for an automated
   guard flagging any new `*-e2e` config that hardcodes `true`.
-- [`ayokoding-www-e2e-flake-under-concurrent-load`](./ayokoding-www-e2e-flake-under-concurrent-load.md) — a sibling
+- The former ayokoding Next.js site's e2e flake brief (deleted with its retired suite) — a sibling
   brief in the same class: an e2e suite whose result depends on ambient environment state rather
   than the code under test.
 - [`fundamentally-strong-software-engineer` learnings](../../done/2026-07-19__fundamentally-strong-software-engineer/learnings.md#openapi-generator-cli-jar-download-race-is-a-second-concurrency-flake-class)
@@ -90,7 +90,7 @@ decision on whether the remedy is a CI-conditional gate, a doc caveat, both, or 
 Explicitly out of scope:
 
 - Any change to the e2e test scenarios or assertions those configs drive.
-- Re-litigating the already-fixed `ayokoding-www-tools-ai-benchmark` incident this was filed from.
+- Re-litigating the already-fixed incident in the former ayokoding Next.js site's tools AI-benchmark plan, which this was filed from.
 - Broader Playwright config standardization beyond the `reuseExistingServer` setting itself.
 
 ## Risks & open questions

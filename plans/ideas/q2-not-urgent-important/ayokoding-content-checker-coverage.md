@@ -36,7 +36,7 @@ shape" is live — every new topic is an opportunity to drift.
 
 - Add canonical-shape enforcement rules to `tutorial-by-example-checker` and
   `tutorial-in-the-field-checker`: validate each checked topic follows the tree shape.
-- Create `apps-ayokoding-www-by-concept-checker` once the by-concept track has enough coverage to
+- Create `apps-ayokoding-web-by-concept-checker` once the by-concept track has enough coverage to
   warrant dedicated structural validation.
 
 ## Rough scope & non-goals

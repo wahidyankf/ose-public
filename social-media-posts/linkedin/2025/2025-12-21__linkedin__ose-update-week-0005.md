@@ -20,7 +20,7 @@ Following last week's Phase 0 progress update, I continued building foundation�
 
 - 🗑️ Repository cleanup complete (removed demo-ts-fe, ts-demo-libs)
 - 🤖 37 AI agents (7 new additions for navigation automation, structural validation, fact-checking, and social media content)
-- ⚙️ Built Go-based CLI tool (ayokoding-cli for automated navigation generation)
+- ⚙️ Built Go-based CLI tool (AyoKoding CLI for automated navigation generation)
 - 🧭 Regenerated navigation across hundreds of content files
 - 📄 Enhanced CLAUDE.md with comprehensive agent documentation
 - 📚 Documentation expansion: Established core-principles (6 foundational values), four-layer architecture model (principles → conventions/development → agents), implementation workflow standards, and factual verification methodology

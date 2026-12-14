@@ -8,9 +8,9 @@ One-line summary: all six Next.js app images fail to build because every `next.c
 > `main`, and deliberately left out of that PR's scope.
 
 **Update 2026-10-14:** `wahidyankf-www` was removed from this repository on 2026-09-01, so five Next.js
-apps remain (`ose-www`, `ayokoding-www`, `organiclever-www`, `organiclever-app-web`, `ose-app-web`) and
+apps remain (`ose-www`, the former ayokoding Next.js site, `organiclever-www`, `organiclever-app-web`, `ose-app-web`) and
 three scheduled `*-www` workflows. The 2026-08-19 observations below are kept as written; read every
-count in them as one lower and skip `wahidyankf-www` in each list.
+count in them as one lower and skip `wahidyankf-www` in each list. The former ayokoding Next.js site was retired after this update, so its image and its caller no longer exist.
 
 ## Problem / context
 
@@ -37,7 +37,7 @@ Each Dockerfile already solves this exact problem for two other workspace libs a
 third. All 6 carry 4 `node_modules/@open-sharia-enterprise` graft lines apiece — `web-ui/src/`,
 `web-ui/package.json`, `web-ui-token/src/`, `web-ui-token/package.json` — copied straight into
 `node_modules` so the build can resolve them. `ts-env-loader` gets no such treatment. The two
-`npm ci` variants (`ose-www`, `ayokoding-www`) never copy `libs/ts-env-loader/package.json` into the
+`npm ci` variants (`ose-www`, the former ayokoding Next.js site) never copy `libs/ts-env-loader/package.json` into the
 `deps` stage, so the workspace link is never created. The four `npm install` variants
 (`organiclever-www`, `wahidyankf-www`, `organiclever-app-web`, `ose-app-web`) run a `node -e` snippet
 that deletes the workspace packages from `dependencies` before installing. Each strips exactly what
@@ -56,7 +56,7 @@ Four of the six images **are** built by CI, and every one of those builds has be
 reusable workflow `_reusable-www-test-local-deploy.yml` runs
 `docker compose -f infra/dev/<app>/docker-compose.yml up --build -d`, and each of those compose files
 names the app's own `Dockerfile` as its build target. Four callers pass an app name into it —
-`ose-www`, `ayokoding-www`, `organiclever-www`, and `wahidyankf-www` — each on two `schedule` crons a
+`ose-www`, the former ayokoding Next.js site, `organiclever-www`, and `wahidyankf-www` — each on two `schedule` crons a
 day. All four have been red on every recent run: two crons a day, across 2026-08-17 and 2026-08-18, is
 16 runs, and none passed.
 

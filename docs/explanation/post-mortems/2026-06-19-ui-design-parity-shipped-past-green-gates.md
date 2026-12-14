@@ -1,5 +1,5 @@
 ---
-title: "Post-Mortem: ayokoding-www Calculator — Bland, Buggy UI Shipped Past Green Gates"
+title: "Post-Mortem: Calculator on the former ayokoding Next.js site — Bland, Buggy UI Shipped Past Green Gates"
 description: A user-facing calculator was validated to zero findings, archived to plans/done/, and shipped to production bland, off-design, and carrying two calculation bugs — while every automated gate was green.
 category: explanation
 subcategory: post-mortem
@@ -12,7 +12,7 @@ tags:
 created: 2026-06-19
 ---
 
-# Post-Mortem: ayokoding-www Calculator — Bland, Buggy UI Shipped Past Green Gates
+# Post-Mortem: Calculator on the former ayokoding Next.js site — Bland, Buggy UI Shipped Past Green Gates
 
 | Field              | Value                                      |
 | ------------------ | ------------------------------------------ |
@@ -24,7 +24,7 @@ created: 2026-06-19
 
 ## Summary
 
-The ayokoding-www Cost-of-Living / Salary-Savings Calculator was implemented, validated to **zero
+The former ayokoding Next.js site's Cost-of-Living / Salary-Savings Calculator was implemented, validated to **zero
 findings** by `plan-execution-checker`, archived to `plans/done/`, and deployed to production — all
 with typecheck, lint, unit (1300+), E2E, and CI green. On manual review of the live site the feature
 was found **bland and off-design** (unstyled tabs, plain text where colored badges/segmented
@@ -49,17 +49,17 @@ mockups. Category: **User Report**. No monitoring, test, or gate detected any of
 
 ## Timeline
 
-| Time (WIB UTC+7) | Event                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| 2026-06-19 early | Calculator plan executed; `plan-execution-checker` reports zero findings.                  |
-| 2026-06-19 early | Plan archived to `plans/done/`; feature deployed to `prod-ayokoding-www`.                  |
-| 2026-06-19       | First production deploy fails: `vercel.json` `buildCommand` points at a moved path.        |
-| 2026-06-19       | Build path fixed; redeploy succeeds; live URL still 404 until CDN/build settles.           |
-| 2026-06-19       | Human opens production: UI is bland and off-design vs the mockups.                         |
-| 2026-06-19       | Plan reopened to `plans/in-progress/`; styling reconciled to web-ui primitives + brand.    |
-| 2026-06-19       | City-filter-ignored bug found and fixed; min-role ranking-inversion bug found and fixed.   |
-| 2026-06-19       | Full responsive transform (mobile cards + tablet columns) implemented across three tables. |
-| 2026-06-19       | Production re-verified with Playwright at desktop + mobile, both locales; clean.           |
+| Time (WIB UTC+7) | Event                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| 2026-06-19 early | Calculator plan executed; `plan-execution-checker` reports zero findings.                           |
+| 2026-06-19 early | Plan archived to `plans/done/`; feature deployed to the former ayokoding Next.js production branch. |
+| 2026-06-19       | First production deploy fails: `vercel.json` `buildCommand` points at a moved path.                 |
+| 2026-06-19       | Build path fixed; redeploy succeeds; live URL still 404 until CDN/build settles.                    |
+| 2026-06-19       | Human opens production: UI is bland and off-design vs the mockups.                                  |
+| 2026-06-19       | Plan reopened to `plans/in-progress/`; styling reconciled to web-ui primitives + brand.             |
+| 2026-06-19       | City-filter-ignored bug found and fixed; min-role ranking-inversion bug found and fixed.            |
+| 2026-06-19       | Full responsive transform (mobile cards + tablet columns) implemented across three tables.          |
+| 2026-06-19       | Production re-verified with Playwright at desktop + mobile, both locales; clean.                    |
 
 ## Root Cause
 
@@ -137,4 +137,4 @@ The headline insights:
 - [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md) — the fourteen durable rules this incident produced.
 - [Manual Behavioural Verification Convention](../../../repo-governance/development/quality/manual-behavioural-verification.md) — the verification baseline the convention hardens.
 - [Plan Execution Workflow](../../../repo-governance/workflows/plan/plan-execution.md) — finalization/archival gate.
-- Plan: `plans/in-progress/ayokoding-www-salary-savings-calculator/` (delivery log §7.6–§7.7 record the fixes and lessons as-built).
+- Plan: the former ayokoding Next.js site's salary-savings calculator plan (under `plans/in-progress/` when this was written; delivery log §7.6–§7.7 record the fixes and lessons as-built).

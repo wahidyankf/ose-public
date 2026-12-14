@@ -10,7 +10,7 @@ when_to_use: >-
 # Tiers Here
 
 The convention asks each adopter to record which of its own tools sits at which tier. No command-line product is built
-here at the full bar now (`ayokoding-cli` and `apps/ferret-cli` are retired); everything that runs from a shell is at
+here at the full bar now (the former AyoKoding command-line tool and `apps/ferret-cli` are retired); everything that runs from a shell is at
 the floor:
 
 | Surface                                       | Tier  | Why                                                 |

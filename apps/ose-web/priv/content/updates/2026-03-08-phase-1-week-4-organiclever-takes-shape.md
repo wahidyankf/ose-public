@@ -94,7 +94,7 @@ Coverage enforcement didn't exist in Phase 0. During Phase 1, thresholds were in
 - **hugo-commons**: 97.59%
 - **ose-cli**: 97.30%
 - **rhino-cli**: 95.68%
-- **ayokoding-cli**: 95.48%
+- **The former AyoKoding command-line tool**: 95.48%
 
 Reaching 95%+ in Go required creative techniques within gofmt constraints: `var osExit = os.Exit` injection for testing error paths, single-line function bodies, and mock closure patterns. Inline `if err != nil { return err }` doesn't survive gofmt—it always expands to multi-line. These patterns are documented for future reference.
 

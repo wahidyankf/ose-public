@@ -40,7 +40,7 @@ For algorithm mechanics, return to [Data Structures & Algorithms Essentials](../
 Work examples in order. Each one records a compact interview move, has a context, a takeaway, and a reason to care. Selected algorithmic examples point to original runnable Python in `learning/code/`; run its tests with:
 
 ```bash
-pytest -q apps/ayokoding-www/content/en/learn/courses/coding-interview/learning/code
+pytest -q apps/ayokoding-web/content/en/learn/courses/coding-interview/learning/code
 ```
 
 The final capstone combines five problems into a timed, self-scored round.

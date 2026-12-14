@@ -634,7 +634,7 @@ $ npx vitest run .../dashboard.test.ts --environment=jsdom -t "ARIA combobox|mem
 Running the full suite from the repository root exercises every file this capstone ships in one
 pass.
 
-**Run**: `npx vitest run apps/ayokoding-www/content/en/learn/courses/advanced-frontend/learning/capstone/code/dashboard.test.ts --environment=jsdom`
+**Run**: `npx vitest run apps/ayokoding-web/content/en/learn/courses/advanced-frontend/learning/capstone/code/dashboard.test.ts --environment=jsdom`
 
 **Output** (genuinely captured):
 

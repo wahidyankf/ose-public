@@ -19,5 +19,5 @@ jobs:
           python-version: "3.13"
       # => The working directory scopes execution to this one dedicated artifact.
       - name: Run provenance-verify-gate
-        working-directory: apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/learning/code/ex-71-provenance-verify-gate
+        working-directory: apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/learning/code/ex-71-provenance-verify-gate
         run: python automation.py

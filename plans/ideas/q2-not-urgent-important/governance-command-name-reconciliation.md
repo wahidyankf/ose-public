@@ -143,7 +143,7 @@ never hand-edited.
 
 **Out of scope (for now)**: adding a gate that enforces command existence (worth doing, but it needs
 the inventory to exist first); `plans/done/**`, which records what was true at the time; the
-`ayokoding-www` content tree.
+`apps/ayokoding-web/content` tree.
 
 ## Risks & open questions
 

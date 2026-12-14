@@ -124,7 +124,7 @@ The development infrastructure matured with new tools and automation.
 
 Nx MCP server integration provides workspace understanding. When agents need to analyze `project structure`, understand dependencies, or run targeted tasks, they use Nx MCP tools instead of manually parsing files. This provides accurate, up-to-date information about the `monorepo` without manual maintenance.
 
-`ayokoding-cli` received significant enhancements with navigation regeneration commands (2-layer depth support), automatic title generation with language folder overrides, pre-commit integration for automated updates, and test targets for quick validation. The CLI now handles routine maintenance tasks automatically—titles update when files move, navigation regenerates when structure changes, and formatting applies consistently before commits, ensuring the site remains in sync with content changes without manual intervention.
+The former AyoKoding command-line tool received significant enhancements with navigation regeneration commands (2-layer depth support), automatic title generation with language folder overrides, pre-commit integration for automated updates, and test targets for quick validation. The CLI now handles routine maintenance tasks automatically—titles update when files move, navigation regenerates when structure changes, and formatting applies consistently before commits, ensuring the site remains in sync with content changes without manual intervention.
 
 ## Quality Gate Workflows
 

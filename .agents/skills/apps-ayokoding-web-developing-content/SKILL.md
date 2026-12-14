@@ -56,7 +56,7 @@ See [Course Status and Path Model](./reference/course-status-and-path-model.md) 
 
 ## Course Metadata
 
-See [Course Metadata](./reference/course-metadata.md) for the per-course catalog fields and the estimated-hours rule. Both are unenforced: no check validates them.
+See [Course Metadata](./reference/course-metadata.md) for the per-course catalog fields and the estimated-hours rule. Both are unenforced by decision: no check validates them, because the old guard did not move to the Go app, and rebuilding it is not planned in this work.
 
 ## Code Examples
 

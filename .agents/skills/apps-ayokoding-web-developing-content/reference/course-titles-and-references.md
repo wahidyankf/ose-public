@@ -9,7 +9,7 @@ MUST have no catalogue or pass number prefix (`NN ·` or `Pass N`):
   path; stale catalogue numbers contradict it and leak authoring bookkeeping to readers.
 - **Violating**: a `_index.md` frontmatter of `title: "46 · Distributed Systems"`.
 - **Conforming**: `title: "Distributed Systems"`.
-- **Enforcement**: `unenforced` in `apps/ayokoding-web`. The retired app's hygiene scenario "No course title carries a catalogue number" has no equivalent in `ayokoding-web:test:quick` or `test:integration`.
+- **Enforcement**: `unenforced by decision` in `apps/ayokoding-web`: the retired app's hygiene scenario "No course title carries a catalogue number" did not move to the Go app, and rebuilding it is not planned in this work, so it has no equivalent in `ayokoding-web:test:quick` or `test:integration`.
 
 ## R2 — Course pages carry no internal verification vocabulary
 
@@ -23,7 +23,7 @@ in plain words without tags.
 - **Violating**: `## Accuracy notes` with a `[Unverified]` tag on a course overview.
 - **Conforming**: the same facts under a `## References` heading, their Markdown source links, and
   a plain-language caveat where a claim is unconfirmed.
-- **Enforcement**: `unenforced` in `apps/ayokoding-web`. The retired app's hygiene scenario "Courses cite sources in a References section without internal verification tags" has no equivalent in `ayokoding-web:test:quick` or `test:integration`. The rule does not cover plan records under `plans/**`, which keep their own `## Accuracy notes` convention.
+- **Enforcement**: `unenforced by decision` in `apps/ayokoding-web`: the retired app's hygiene scenario "Courses cite sources in a References section without internal verification tags" did not move to the Go app, and rebuilding it is not planned in this work, so it has no equivalent in `ayokoding-web:test:quick` or `test:integration`. The rule does not cover plan records under `plans/**`, which keep their own `## Accuracy notes` convention.
 
 ## R3 — Source-citing pages present their sources under a References heading
 
@@ -36,4 +36,4 @@ heading (at that page's usual heading level).
   cited sources with no References heading.
 - **Conforming**: `search-and-information-retrieval/overview.md`, which cites its sources under
   `## References`.
-- **Disposition**: `unenforced` in `apps/ayokoding-web`. The retired app's hygiene scenario that asserted this heading on `search-and-information-retrieval/overview.md` has no equivalent.
+- **Disposition**: `unenforced by decision` in `apps/ayokoding-web`: the retired app's hygiene scenario that asserted this heading on `search-and-information-retrieval/overview.md` did not move to the Go app, and rebuilding it is not planned in this work, so it has no equivalent.

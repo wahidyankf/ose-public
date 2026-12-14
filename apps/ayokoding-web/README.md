@@ -16,7 +16,7 @@ Flags override variables: `--port` over `AYOKODING_WEB_PORT`, `--site-url` over 
 
 - `AYOKODING_WEB_PORT`: listen port, default 3102.
 - `AYOKODING_WEB_SITE_URL`: origin for the sitemap, feed, robots `Sitemap` line, and canonical and alternate links, default `https://www.ayokoding.com`. It must be an absolute http or https origin with no path, query, fragment, or user information (one trailing slash is accepted). An invalid origin stops startup, and its message names the setting.
-- `AYOKODING_WEB_CONTENT_DIR` and `AYOKODING_WEB_MANIFESTS_DIR`: corpus roots, named explicitly. An unreadable root stops startup before the listener opens; the server never falls back to the fixture.
+- `AYOKODING_WEB_CONTENT_DIR` and `AYOKODING_WEB_MANIFESTS_DIR`: roots of the real corpus, which the launcher serves by default from the repository root. An unreadable root stops startup before the listener opens; the server never falls back to the fixture.
 - `AYOKODING_WEB_FIXTURE`: `parity` or `unavailable-catalog`. The canned fixture is served only when selected, for owned tests and authoring.
 - `AYOKODING_WEB_SHOW_DRAFTS`: `true` shows draft lessons; drafts stay hidden otherwise.
 

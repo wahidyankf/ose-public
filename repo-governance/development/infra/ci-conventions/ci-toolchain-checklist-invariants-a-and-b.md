@@ -22,7 +22,7 @@ with a justification; undocumented deviations are always bugs.
 | Full quality gate runs on every PR event (`opened`/`synchronize`/`reopened`) and on no other event                                                          | `pr-quality-gate.yml` `on:` block; workflow lanes test              |
 | App-tier scheduled workflows use staggered 2× WIB cadence: `*-app-test-local-deploy-stag` at 03:00/15:00, `*-app-test-stag` at 05:30/17:30 (+2.5 h)         | `*-app-test-local-deploy-stag.yml` and `*-app-test-stag-*.yml` CRON |
 | `organiclever-www` scheduled workflow runs at 06:00/18:00 WIB (23:00/11:00 UTC)                                                                             | `*-www-test-local-deploy-prod.yml` CRON expressions                 |
-| `ayokoding-web` and `ose-web` scheduled test-and-request workflows run at 04:00/16:00 and 05:00/17:00 WIB (21:00/09:00 and 22:00/10:00 UTC)                 | `scripts/*-test-deploy-prod.test.mjs` (`npm run test:validators`)   |
+| The `*-test-deploy-prod` workflows run on the [CRON Schedule](./github-actions-reusable-workflows-and-cron-scheduling.md#cron-schedule)                     | `scripts/*-test-deploy-prod.test.mjs` pin the cron expressions      |
 
 Note: the VM-served `*-test-deploy-prod` workflows call no reusable workflow and define their own jobs; see
 [Scheduled Test-and-Request Workflows](./github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).

@@ -63,11 +63,11 @@ no notice to that consumer. This repository does not read or depend on any consu
 - The consumer of the request, in another repository, decides whether to deploy and what to check in the finished run
   and its job names. This repository does not read or depend on that decision.
 - Both workflows share that environment and secret. A separate environment per site would need a second token that
-  only the owner can create. The trade-off: one token scope serves both sites, so the per-site kill switches on the
-  private side are the gate for each host. Split the environment when a site needs its own token.
+  only the owner can create. The trade-off: one token scope serves both sites, so a consumer's per-site switches are the
+  gate for each host. Split the environment when a site needs its own token.
 - `ayokoding-web-test-deploy-prod` also runs `post-deploy-crawl`, a read-only crawl of the public site through the
-  `ayokoding-web-be-e2e` crawler. It starts beside the tests and never gates the request, because the private
-  workflow reads the finished run: a check that waited for the deploy would stall the run it must finish. It checks
+  `ayokoding-web-be-e2e` crawler. It starts beside the tests and never gates the request, because a consumer
+  reads the finished run: a check that waited for the deploy would stall that run. It checks
   what the previous deploy left live.
 
 ## Full-Quality Test Order

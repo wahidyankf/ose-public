@@ -193,24 +193,20 @@ when no product deployment workflow owns them.
 
 **Files**: `.github/workflows/ayokoding-web-test-deploy-prod.yml` and `.github/workflows/ose-web-test-deploy-prod.yml`
 
-**Trigger**: Scheduled (ayokoding-web at 04:00 and 16:00 WIB, ose-web at 05:00 and 17:00 WIB) or manual `workflow_dispatch`
+**Trigger**: Scheduled twice daily, the two sites one hour apart (times in the [CRON Schedule](../../../repo-governance/development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#cron-schedule)) or manual `workflow_dispatch`
 
 **Steps:**
 
-1. `guard` fails unless the run is on `main`.
-2. `quick`, then `integration`, then `e2e`: the full-quality test order for the site's app and its end-to-end homes.
-3. `deploy-request` runs only when all three passed. It sends the tested commit and run id to the matching deploy workflow of
-   `ose-private` (`workflow_dispatch` through the API) and records the HTTP status in the job summary.
-4. `ayokoding-web-test-deploy-prod` also runs `post-deploy-crawl`: the read-only crawler of `ayokoding-web-be-e2e`
-   against the public site. It runs beside the tests and never gates the request, because the private workflow
-   reads the finished run.
+Each workflow runs a `guard` job that fails unless the run is on `main`, then `quick`, `integration` and `e2e` in the
+full-quality test order, then `deploy-request`. `deploy-request` runs only when all three passed. It sends the tested
+commit and run id to the matching deploy workflow of `ose-private` (`workflow_dispatch` through the API) and records the HTTP
+status in the job summary. `ayokoding-web-test-deploy-prod` also runs a read-only crawl of the public site that never gates
+the request.
 
-**Trust boundary**: no deploy credential lives in this repository and no job has a `write` permission. `deploy-request`
-is the only job in the `ayokoding-prod-dispatch` environment (`main` only), and it alone reads that environment's secret, a
-token scoped to start workflows of the private repository. With the secret absent it ends successfully and sends nothing.
-The private workflow checks its own kill switch, the run and the job names (`quick`, `integration`, `e2e`), and that the
-commit is on `main`, before it touches a host. Both workflows share the one environment and token, so each site's own kill
-switch on the private side is the per-host gate.
+**Trust boundary**: no deploy credential lives in this repository and no job has a `write` permission. Only
+`deploy-request` reads the dispatch token, and it ends successfully and sends nothing while the token is absent. A consumer
+in another repository decides whether to deploy; this repository does not read or depend on that decision. The shape
+rules are in [Scheduled Test-and-Request Workflows](../../../repo-governance/development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
 
 **Purpose**: Deploy a VM-served site only from a tested `main` commit, without holding the deploy credential here
 

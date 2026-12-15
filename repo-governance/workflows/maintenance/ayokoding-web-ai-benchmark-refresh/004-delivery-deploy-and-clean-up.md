@@ -32,9 +32,10 @@ confirm the merge commit is on `origin/main`.
 
 **Procedure**: This step pushes nothing, and this repository has no workflow that releases. The production release
 belongs to the private repository's deploy pipeline, which starts only when this repository's scheduled
-`ayokoding-web-test-deploy-prod` workflow requests it, twice daily at 04:00 and 16:00 WIB, per
-[Scheduled Test-and-Request Workflows](../../../development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows). A merge therefore
-waits for the next request, up to about 12 hours. This workflow ends at the merge unless that pipeline is enabled.
+`ayokoding-web-test-deploy-prod` workflow requests it, per
+[Scheduled Test-and-Request Workflows](../../../development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows)
+on the [CRON Schedule](../../../development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#cron-schedule).
+A merge therefore waits for the next scheduled request. This workflow ends at the merge unless that pipeline is enabled.
 Record the merged commit SHA from Step 5; it is the SHA to verify.
 
 - **Wait**: poll the run's state every 2 minutes, per [CI Monitoring](../../../development/workflow/ci-monitoring.md);

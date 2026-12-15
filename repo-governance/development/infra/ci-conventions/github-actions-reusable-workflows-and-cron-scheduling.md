@@ -52,8 +52,9 @@ drifted expression.
 `ayokoding-web-test-deploy-prod.yml` and `ose-web-test-deploy-prod.yml` serve sites that run on a VM, so they force-push
 no `prod-*` branch and call no reusable workflow. Each defines its own jobs: `guard`, then `quick`, `integration`
 and `e2e` in the order below, then `deploy-request`. The job names `quick`, `integration` and `e2e` are a one-way
-contract: this repository only publishes them. A consumer in another repository adapts to them, and renaming one needs
-no notice to that consumer. This repository does not read or depend on any consumer. The rules are:
+contract: this repository only publishes them, and renaming one needs no notice to a consumer. The dispatch
+interface (target repository, workflow file, input names) is this repository's contract, pinned by the
+`scheduled-workflow-contracts` check. The rules are:
 
 - No job holds a `write` permission. The workflow reads `contents` only.
 - The deploy credential never lives in this repository. `deploy-request` is the only job with an `environment`

@@ -128,6 +128,5 @@ The [repository adapter](../../repo-governance/development/quality/stacks/reposi
 - [Repo Understanding Repository Architecture](./repo-understanding-repository-architecture/) — six-layer governance hierarchy
 - [Repo Understanding Shared Vocabulary](./repo-understanding-shared-vocabulary/) — what repo rules, content trees, and delivery units cover
 - [Rules Validating Governance](./rules-validating-governance/) — rules-checker's repo-wide consistency methodology
-- [Social Linkedin Posting](./social-linkedin-posting/) — social-linkedin-post-maker's character-limit and workflow rules
 - [Specs Scaffolding](./specs-scaffolding/) — specs-maker's four surface-profile trees
 - [Specs Validating Structure](./specs-validating-structure/) — specs-checker's nine validation categories

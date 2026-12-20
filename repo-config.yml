@@ -405,7 +405,6 @@ harness:
           - rules-checker
           - rules-fixer
           - rules-maker
-          - social-linkedin-post-maker
           - specs-checker
           - specs-fixer
           - specs-maker
@@ -1050,7 +1049,6 @@ policies:
         - { glob: ".github/**/README.md", target: 900, warn: 1000, fail: 1000 }
         - { glob: "infra/**/README.md", target: 900, warn: 1000, fail: 1000 }
         - { glob: "scripts/README.md", target: 900, warn: 1000, fail: 1000 }
-        - { glob: "social-media-posts/README.md", target: 900, warn: 1000, fail: 1000 }
         - { glob: "README.md", target: 900, warn: 1000, fail: 1000 }
     # Owner: repo-governance/development/workflow/quality-gate-contract.md. Each declared family has its gate,
     # propagation, checker, and fixer; product rules live in repo-governance/development/quality/gate-adapters/.

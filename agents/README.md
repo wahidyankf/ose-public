@@ -56,7 +56,6 @@ Cross-cutting agents scoped to no single app: agent scaffolding, CI standards, a
 - [agent-maker](agent-maker.md) — scaffolds new agents
 - [ci-checker](ci-checker.md) — audits CI and Nx target standards
 - [ci-fixer](ci-fixer.md) — repairs CI findings
-- [social-linkedin-post-maker](social-linkedin-post-maker.md) — writes LinkedIn posts
 
 ## Leak Review
 

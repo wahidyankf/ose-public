@@ -313,11 +313,6 @@
       "digest": "f9b94c2aabc8ffb507ba0275c5cb9bd06de27b4c5eb98ddb5e8c54b66de79112"
     },
     {
-      "id": "skill/social-linkedin-posting",
-      "path": ".agents/skills/social-linkedin-posting/SKILL.md",
-      "digest": "7c6dcdf4743819a2a47a7855f0759370cb351ce90de594ab524011d8da195657"
-    },
-    {
       "id": "skill/specs-scaffolding",
       "path": ".agents/skills/specs-scaffolding/SKILL.md",
       "digest": "f1471c49201f3fef838234f6ca4e7485d9cdbb319e878ec911518af8bac19dde"
@@ -626,11 +621,6 @@
       "id": "agent/rules-maker",
       "path": "agents/rules-maker.md",
       "digest": "153a54f9e5b4aecacf660d2f795ff6f9750825d5f236a7986999461b052e51a8"
-    },
-    {
-      "id": "agent/social-linkedin-post-maker",
-      "path": "agents/social-linkedin-post-maker.md",
-      "digest": "da891d7e128f58d8414d1a4bd44799e5abd30504ccb7dd5dfadebf0511a10ee8"
     },
     {
       "id": "agent/specs-checker",

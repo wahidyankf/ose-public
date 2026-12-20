@@ -20,7 +20,7 @@ Configured in the `policies.governance.word-budget` section of `repo-config.yml`
 | `repo-governance/**/*.md`, `.agents/**/*.md`, `.codex/**/*.md`, `.opencode/**/*.md`                                                 | Instruction  |
 | `AGENTS.md`, `CLAUDE.md`                                                                                                            | Instruction  |
 | `README.md` under `repo-governance/`, `.agents/`, `.codex/`, `.opencode/`, `apps/`, `libs/`, `.github/`, and `infra/`, at any depth | README       |
-| `scripts/README.md`, `social-media-posts/README.md`, and the root `README.md`                                                       | README       |
+| `scripts/README.md` and the root `README.md`                                                                                        | README       |
 
 The live `target`, `warn`, and `fail` values exist only in `repo-config.yml`. A file at or below
 its target produces no finding; a file above target through the fail value warns; a file above the

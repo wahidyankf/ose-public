@@ -23,7 +23,6 @@ This convention does not apply to pushes that exclusively touch:
 - `repo-governance/` — governance only, no app behaviour impact
 - `plans/` — planning documents only
 - `generated-reports/` — human-requested artifacts only
-- `social-media-posts/` — social content only
 - `agents/`, `.agents/skills/`, and their generated harness routes — agent/skill definitions only, no app code impact
 
 The pre-push hook runs only the registry-declared `pre-push` gate, the leak scan over the pushed range, and runs

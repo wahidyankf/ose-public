@@ -1,5 +1,5 @@
 ---
-description: "Covers borderline tier cases and why link checkers, the social media maker, structured makers, the E2E test developer, and the file manager sit at their assigned tiers."
+description: "Covers borderline tier cases and why link checkers, structured makers, the E2E test developer, and the file manager sit at their assigned tiers."
 when_to_use: Use when an agent's task profile does not cleanly match one model tier, or when checking why a specific existing agent was assigned its tier.
 ---
 
@@ -16,10 +16,6 @@ Some agents straddle tier boundaries. When uncertain:
 ## Link Checkers as Fast-Tier
 
 Link checker agents (docs-link-checker, apps-ayokoding-web-link-checker) use the fast tier despite being categorized as checkers (green). This is because their validation is purely mechanical (HTTP status code checking), not rule-based reasoning. The checker color reflects their role in the maker-checker-fixer workflow, while the model reflects their cognitive requirements.
-
-## Social Media Maker as Execution-Grade
-
-The social-linkedin-post-maker uses execution-grade despite being a "maker" agent. This is because LinkedIn post generation follows a rigid template and tone guide, making it a structured pattern-following task rather than creative content creation.
 
 ## Structured Makers as Execution-Grade
 

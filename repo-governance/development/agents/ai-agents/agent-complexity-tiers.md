@@ -27,7 +27,6 @@ whose thresholds live in `repo-config.yml` and are checked by `./rhino governanc
 
 **Examples**:
 
-- social-linkedin-post-maker (single-purpose content generation)
 - repo-workflow-maker (workflow document creation)
 
 **When to use this tier**:

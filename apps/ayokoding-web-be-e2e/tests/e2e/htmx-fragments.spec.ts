@@ -35,7 +35,7 @@ test("benchmark filters fall back to full-page rendering", async ({ request }) =
 test("benchmark recovers unknown filter values with defaults", async ({ request }) => {
   await fetchText(request, "/en/tools/ai-benchmark?harness=nope&tier=nope");
   expect(statusOf(request)).toBe(200);
-  expect(bodyOf(request)).toContain('data-count="109"');
+  expect(bodyOf(request)).toContain('data-count="121"');
   expect(bodyOf(request)).toContain("data-encoded-state");
 });
 
@@ -135,13 +135,13 @@ test("benchmark recovers scalar values", async ({ request }) => {
   await fetchText(request, requestUri, { headers: htmxHeaders });
   expectHtmlFragment(request);
   const fragment = snapshotOf(request);
-  expect(fragment.body).toContain('data-count="109"');
+  expect(fragment.body).toContain('data-count="121"');
   expect(headerOf(request, "hx-push-url")).toBe(canonicalBenchmarkUrl);
   expectNoInternalDetail(fragment.body);
 
   writeFragmentEvidence("benchmark recovers scalar values", requestUri, fragment, [
     "status 200, text/html, cache-control no-store",
-    'defaults roster renders data-count="109"',
+    'defaults roster renders data-count="121"',
     "HX-Push-Url is the canonical /en/tools/ai-benchmark",
     "no source path, stack, goroutine, or panic text",
   ]);

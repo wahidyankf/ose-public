@@ -2,10 +2,16 @@
   "harness=command-code-pro&tier=planning": {
     "models": [
       {
-        "name": "GPT-5.6 Sol",
+        "name": "Mistral 5 Flash",
         "agreeing": "3",
         "considered": "3",
-        "price": "$8.00"
+        "price": "$0.308"
+      },
+      {
+        "name": "Muse Ember 1.1",
+        "agreeing": "3",
+        "considered": "3",
+        "price": "$0.14"
       },
       {
         "name": "GLM-5.3",
@@ -14,25 +20,61 @@
         "price": "$2.15"
       },
       {
+        "name": "GLM-5.3 Flash",
+        "agreeing": "2",
+        "considered": "4",
+        "price": "$0.238"
+      },
+      {
         "name": "Grok 4.7",
         "agreeing": "2",
         "considered": "4",
         "price": "$3.00"
       },
       {
-        "name": "Qwen3.8 Max",
+        "name": "DeepSeek V4.1 Flash 1214",
         "agreeing": "2",
-        "considered": "4",
-        "price": "$3.00"
+        "considered": "3",
+        "price": "$0.525"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "agreeing": "2",
+        "considered": "3",
+        "price": "$2.00"
+      },
+      {
+        "name": "Mistral Large 4",
+        "agreeing": "2",
+        "considered": "3",
+        "price": "$1.05"
+      },
+      {
+        "name": "Muse Ember",
+        "agreeing": "2",
+        "considered": "3",
+        "price": "$0.20"
+      },
+      {
+        "name": "GPT-5.6 Sol",
+        "agreeing": "2",
+        "considered": "2",
+        "price": "$8.00"
       },
       {
         "name": "GPT-6 Sol",
-        "agreeing": "2",
-        "considered": "3",
+        "agreeing": "1",
+        "considered": "2",
         "price": "$4.00"
+      },
+      {
+        "name": "Qwen3.8 Max",
+        "agreeing": "1",
+        "considered": "2",
+        "price": "$3.00"
       }
     ],
-    "count": 5,
+    "count": 12,
     "empty": false
   }
 }

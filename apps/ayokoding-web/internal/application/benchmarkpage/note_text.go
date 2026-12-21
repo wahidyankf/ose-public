@@ -12,6 +12,20 @@ var idNoteTable = sync.OnceValue(idNotes)
 // idNotes maps each English dataset note to its Indonesian text. A note without an entry reads in English.
 func idNotes() map[string]string {
 	return map[string]string{ //nolint:gosec // dataset note translations, not credentials
+		"Requests route to Gemini 4 Carbon and are billed at Carbon rates.":               "Permintaan diarahkan ke Gemini 4 Carbon dan ditagih dengan tarif Carbon.",
+		"50% discount until December 31, 2026 (Beijing time); $0.834 / $2.501 afterward.": "Diskon 50% sampai 31 Desember 2026 (waktu Beijing); setelah itu US$0,834 / US$2,501.",
+		"Catalog free serving variant.":                                                   "Varian gratis dalam katalog.",
+		"Free Contributor serving variant; check provider data-use terms.":                "Varian Contributor gratis; periksa ketentuan penggunaan data penyedia.",
+		"Free serving variant.": "Varian gratis.",
+		"Global cross-region standard rates; US standard rates $1.10/$3.30.": "Tarif standar global lintas wilayah; tarif standar AS US$1,10/US$3,30.",
+		"Global deployment rate.": "Tarif deployment global.",
+		"OpenCode Go and Console use the unsuffixed latest alias; Command Code Pro displays the dated snapshot.": "OpenCode Go dan Console memakai alias terbaru tanpa akhiran; Command Code Pro menampilkan snapshot bertanggal.",
+		"Prompts over 256K tokens: $0.50 / $3.": "Prompt di atas 256K token: US$0,50 / US$3.",
+		"Published standard list price. Vendor advertised a 50% discount following free promotion ending December 20 PST.": "Harga standar yang dipublikasikan. Vendor mengumumkan diskon 50% setelah promo gratis berakhir 20 Desember waktu PST.",
+		"Singapore and Virginia international API rate.":                                                                   "Tarif API internasional Singapura dan Virginia.",
+		"Tencent API retirement scheduled December 30, 2026; migration to Hy4 Flash.":                                      "API Tencent dijadwalkan berhenti pada 30 Desember 2026; migrasi ke Hy4 Flash.",
+		"Up to 512K input tokens; over 512K: $0.60 / $2.40. Permanent 50% discount.":                                       "Sampai 512K token input; di atas 512K: US$0,60 / US$2,40. Diskon permanen 50%.",
+		"Vendor marks preview for discontinuation.":                                                                        "Vendor menandai versi preview akan dihentikan.",
 		"Fast mode: $3 / $15.": "Mode Fast: US$3 / US$15.",
 		"Cursor only (app, CLI, and SDK); Composer 2 now runs as 2.5.":        "Hanya di Cursor (aplikasi, CLI, dan SDK); Composer 2 kini dijalankan sebagai 2.5.",
 		"Invitation only (Project Glasswing).":                                "Hanya lewat undangan (Project Glasswing).",

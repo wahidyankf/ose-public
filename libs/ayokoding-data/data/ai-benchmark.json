@@ -1,6 +1,6 @@
 {
   "dataset": {
-    "lastUpdated": "2026-11-15",
+    "lastUpdated": "2026-12-21",
     "models": [
       {
         "id": "claude-fable-5-2",
@@ -12,19 +12,27 @@
         "harnesses": ["claude-code", "command-code", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 65.15,
-            "operator": "vals",
-            "config": "mini-SWE-agent (effort not published)",
-            "source": "https://www.vals.ai/benchmarks/terminal-bench-4"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 49.18,
             "operator": "artificial-analysis",
-            "config": "Claude Code, xhigh effort (provider fallback on 55 attempts)",
+            "config": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback) (provider fallback on 1 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 64.14,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback) (provider fallback on 16 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 62.1,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback) (provider fallback on 38 attempts)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -33,6 +41,11 @@
           "output": 40,
           "source": "https://platform.claude.com/docs/en/about-claude/pricing",
           "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 15.47,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -53,27 +66,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 57.58,
-            "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 74 attempts)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 59.95,
-            "operator": "scale",
-            "config": "Claude Code, xhigh effort",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 32.99,
             "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 79 attempts)",
+            "config": "Claude Code - Claude Fable 5.1 (Max, Default Fallback) (provider fallback on 5 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 58.08,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Fable 5.1 (Max, Default Fallback) (provider fallback on 28 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 66.4,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Fable 5.1 (Max, Default Fallback) (provider fallback on 46 attempts)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -103,24 +116,16 @@
             "version": "1.1",
             "value": 69.91,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, xhigh effort",
+            "config": "mini-swe-agent, xhigh effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 42.42,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent (with provider fallback)",
-            "source": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-vs-claude-opus-5-5"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 39,
-            "operator": "scale",
-            "config": "Claude Code, xhigh effort (refusals scored as failures)",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
+            "version": "4.1",
+            "value": 44.85,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -148,27 +153,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 65.15,
-            "operator": "vals",
-            "config": "mini-SWE-agent (effort not published)",
-            "source": "https://www.vals.ai/benchmarks/terminal-bench-4"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 66.4,
-            "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 78 attempts)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 43.97,
             "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 77 attempts)",
+            "config": "Claude Code - Claude Opus 5.5 (Max, Default Fallback) (provider fallback on 1 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 64.65,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Opus 5.5 (Max, Default Fallback) (provider fallback on 24 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 65.86,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Opus 5.5 (Max, Default Fallback) (provider fallback on 52 attempts)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -198,24 +203,16 @@
             "version": "1.1",
             "value": 73.65,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 54.55,
-            "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 3 attempts)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 63.17,
-            "operator": "scale",
+            "version": "4.1",
+            "value": 53.33,
+            "operator": "terminal-bench",
             "config": "Claude Code, xhigh effort",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -223,11 +220,6 @@
           "output": 25,
           "source": "https://platform.claude.com/docs/en/about-claude/pricing",
           "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 10.79,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -244,24 +236,16 @@
             "version": "1.1",
             "value": 58.97,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 21.72,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, max effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/claude-opus-4-8-vs-claude-sonnet-5"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 57.26,
-            "operator": "scale",
-            "config": "Claude Code, xhigh effort",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
+            "version": "4.1",
+            "value": 23.64,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -289,27 +273,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 63.6,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, Max effort (Default Fallback)",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 66.94,
-            "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 45 attempts)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 39.09,
             "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 45 attempts)",
+            "config": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 65.66,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback) (provider fallback on 6 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 64.25,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback) (provider fallback on 39 attempts)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -339,16 +323,16 @@
             "version": "1.1",
             "value": 53.85,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 14.14,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, max effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/claude-opus-4-8-vs-claude-sonnet-5"
+            "version": "4.1",
+            "value": 12.12,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -372,16 +356,8 @@
             "version": "1.1",
             "value": 29.93,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, high effort",
+            "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 31.2,
-            "operator": "scale",
-            "config": "Claude Code",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
           }
         ],
         "price": {
@@ -409,27 +385,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 23.74,
-            "operator": "artificial-analysis",
-            "config": "Claude Code, xhigh effort (provider fallback on 1 attempt)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 51.61,
-            "operator": "artificial-analysis",
-            "config": "Claude Code, xhigh effort (provider fallback on 1 attempt)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 23.08,
             "operator": "artificial-analysis",
-            "config": "Claude Code, max effort (provider fallback on 3 attempts)",
+            "config": "Claude Code - Claude Haiku 5.5 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 31.82,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Haiku 5.5 (Max) (provider fallback on 3 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 33.87,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Haiku 5.5 (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -523,36 +499,36 @@
         "harnesses": ["codex-cli", "command-code", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "deep-swe",
-            "version": "1.1",
-            "value": 74.12,
-            "operator": "datacurve",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 55.56,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 59.14,
-            "operator": "scale",
-            "config": "Codex, xhigh effort",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 42.58,
             "operator": "artificial-analysis",
-            "config": "Codex, max effort",
+            "config": "Codex - GPT-6 Astra (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 57.58,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 59.14,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "deep-swe",
+            "version": "1.1",
+            "value": 74.12,
+            "operator": "datacurve",
+            "config": "mini-swe-agent, xhigh effort",
+            "source": "https://deepswe.datacurve.ai/"
           }
         ],
         "price": {
@@ -587,27 +563,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 54.55,
-            "operator": "artificial-analysis",
-            "config": "Codex, xhigh effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 61.02,
-            "operator": "artificial-analysis",
-            "config": "Codex, xhigh effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 42.49,
             "operator": "artificial-analysis",
-            "config": "Codex, max effort",
+            "config": "Codex - GPT-6.1 Sol (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 54.04,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.1 Sol (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 59.95,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.1 Sol (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -637,7 +613,23 @@
             "version": "2.0",
             "value": 41.41,
             "operator": "artificial-analysis",
-            "config": "Codex, max effort",
+            "config": "Codex - GPT-6.1 Terra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 50.51,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.1 Terra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 54.03,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.1 Terra (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -645,7 +637,8 @@
           "input": 1,
           "output": 5,
           "source": "https://developers.openai.com/api/docs/pricing",
-          "listedBy": "vendor"
+          "listedBy": "vendor",
+          "note": "Prompts over 272K tokens: 2× input, 1.5× output."
         },
         "costPerTask": {
           "usd": 1.53,
@@ -672,19 +665,11 @@
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 43.43,
-            "operator": "artificial-analysis",
+            "version": "4.1",
+            "value": 50.3,
+            "operator": "terminal-bench",
             "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 57.53,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -713,24 +698,16 @@
             "version": "1.1",
             "value": 72.67,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 37.37,
-            "operator": "artificial-analysis",
+            "version": "4.1",
+            "value": 38.48,
+            "operator": "terminal-bench",
             "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 46.0,
-            "operator": "scale",
-            "config": "Codex, xhigh effort",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -739,11 +716,6 @@
           "source": "https://developers.openai.com/api/docs/pricing",
           "listedBy": "vendor",
           "note": "Promotional price, held at least through 2026-11-21."
-        },
-        "costPerTask": {
-          "usd": 6.35,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -760,16 +732,16 @@
             "version": "1.1",
             "value": 69.62,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 35.35,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, max effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/gpt-5-6-terra-vs-glm-5-2"
+            "version": "4.1",
+            "value": 21.52,
+            "operator": "terminal-bench",
+            "config": "Codex, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -790,11 +762,11 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 2.02,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/gpt-5-4-mini-vs-glm-5-2"
+            "version": "4.1",
+            "value": 1.82,
+            "operator": "terminal-bench",
+            "config": "Codex, xhigh effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -823,27 +795,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 15.15,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 44.35,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 24.09,
             "operator": "artificial-analysis",
-            "config": "Codex, max effort",
+            "config": "Codex - GPT-6 Luna (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 15.15,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6 Luna (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 38.44,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6 Luna (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -851,7 +823,8 @@
           "input": 0.1,
           "output": 0.5,
           "source": "https://developers.openai.com/api/docs/pricing",
-          "listedBy": "vendor"
+          "listedBy": "vendor",
+          "note": "Prompts over 272K tokens: 2× input, 1.5× output."
         },
         "costPerTask": {
           "usd": 0.19,
@@ -873,24 +846,16 @@
             "version": "1.1",
             "value": 67.19,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 14.65,
-            "operator": "artificial-analysis",
+            "version": "4.1",
+            "value": 17.58,
+            "operator": "terminal-bench",
             "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 48.66,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -898,11 +863,6 @@
           "output": 1.2,
           "source": "https://developers.openai.com/api/docs/pricing",
           "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 0.44,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -913,16 +873,7 @@
         "releaseDate": "2026-03-17",
         "access": "general",
         "harnesses": ["cursor", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0.51,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/gpt-5-4-nano-vs-glm-5-2"
-          }
-        ],
+        "figures": [],
         "price": {
           "input": 0.2,
           "output": 1.25,
@@ -949,41 +900,41 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 56.06,
-            "operator": "artificial-analysis",
-            "config": "Antigravity CLI, high effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 56.45,
-            "operator": "artificial-analysis",
-            "config": "Antigravity CLI, high effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 24.82,
             "operator": "artificial-analysis",
-            "config": "Antigravity CLI, high effort",
+            "config": "Antigravity CLI - Gemini 4 Argon (High)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 56.57,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Argon (High)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 55.11,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Argon (High)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "costPerTask": {
-          "usd": 6.84,
+          "usd": 9.46,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         },
         "price": {
-          "input": 2,
-          "output": 10,
-          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "input": 4,
+          "output": 20,
+          "source": "https://aistudio.google.com/docs/pricing",
           "listedBy": "vendor",
-          "note": "Promotional $2 / $10 through 2026-11-30; $4 / $20 from 2026-12-01."
+          "note": "Requests route to Gemini 4 Carbon and are billed at Carbon rates."
         }
       },
       {
@@ -994,12 +945,42 @@
         "releaseDate": "2026-11-12",
         "access": "general",
         "harnesses": ["opencode-zen"],
-        "figures": [],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 36.63,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 60.1,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 60.22,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
         "price": {
           "input": 1.5,
           "output": 7.5,
           "source": "https://ai.google.dev/gemini-api/docs/pricing",
           "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 4.45,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1012,31 +993,38 @@
         "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 65.2,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, High effort",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 38.04,
             "operator": "artificial-analysis",
-            "config": "Antigravity CLI, high effort",
+            "config": "Antigravity CLI - Gemini 4 Carbon (High)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 64.65,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Carbon (High)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 63.71,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Carbon (High)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "price": {
-          "input": 2,
-          "output": 10,
-          "source": "https://ai.google.dev/gemini-api/docs/pricing",
-          "listedBy": "vendor",
-          "note": "Promotional $2 / $10 through 2026-11-30; $4 / $20 from 2026-12-01."
+          "input": 4,
+          "output": 20,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "listedBy": "vendor"
         },
         "costPerTask": {
-          "usd": 7.13,
+          "usd": 9.75,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
@@ -1048,31 +1036,15 @@
         "line": "Gemini Pro",
         "releaseDate": "2026-02-19",
         "access": "general",
-        "harnesses": ["cursor", "opencode-zen"],
+        "harnesses": ["cursor"],
         "figures": [
           {
             "benchmark": "deep-swe",
             "version": "1.1",
             "value": 11.73,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, high effort",
+            "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 4.04,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/gemini-3-8-flash-vs-gemini-3-1-pro-preview"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 13.5,
-            "operator": "scale",
-            "config": "mini-SWE-agent",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
           }
         ],
         "price": {
@@ -1097,24 +1069,16 @@
             "version": "1.1",
             "value": 73.83,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, high effort",
+            "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 14.65,
-            "operator": "artificial-analysis",
-            "config": "Antigravity SDK, high effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 47.04,
-            "operator": "scale",
-            "config": "Mini-SWE-agent (effort not published)",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
+            "version": "4.1",
+            "value": 18.18,
+            "operator": "terminal-bench",
+            "config": "mini-SWE-agent, high effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -1123,11 +1087,6 @@
           "source": "https://ai.google.dev/gemini-api/docs/pricing",
           "listedBy": "vendor",
           "note": "Promotional through 2026-12-31; $1.50 / $7.50 from 2027-01-01."
-        },
-        "costPerTask": {
-          "usd": 2.47,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1144,16 +1103,16 @@
             "version": "1.1",
             "value": 65.49,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, medium effort",
+            "config": "mini-swe-agent, medium effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 13.64,
-            "operator": "artificial-analysis",
+            "version": "4.1",
+            "value": 12.42,
+            "operator": "terminal-bench",
             "config": "mini-SWE-agent, high effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/gpt-5-6-terra-vs-gemini-3-7-flash"
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -1178,16 +1137,8 @@
             "version": "1.1",
             "value": 46.68,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, high effort",
+            "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 7.07,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, high effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/gemini-3-6-flash-vs-glm-5-2"
           }
         ],
         "price": {
@@ -1211,7 +1162,7 @@
             "version": "1.1",
             "value": 36.06,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, high effort",
+            "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
           }
         ],
@@ -1230,16 +1181,7 @@
         "releaseDate": "2026-07-21",
         "access": "general",
         "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 1.01,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/gemini-3-5-flash-lite-vs-glm-5-2"
-          }
-        ],
+        "figures": [],
         "price": {
           "input": 0.3,
           "output": 2.5,
@@ -1282,27 +1224,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 33.33,
-            "operator": "artificial-analysis",
-            "config": "Grok Build, xhigh effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 62.9,
-            "operator": "artificial-analysis",
-            "config": "Grok Build, xhigh effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 29.69,
             "operator": "artificial-analysis",
-            "config": "Grok Build, xhigh effort",
+            "config": "Grok Build - Grok 4.7 (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 32.32,
+            "operator": "artificial-analysis",
+            "config": "Grok Build - Grok 4.7 (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 62.9,
+            "operator": "artificial-analysis",
+            "config": "Grok Build - Grok 4.7 (Xhigh)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -1326,31 +1268,23 @@
         "line": "Grok",
         "releaseDate": "2026-08-12",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-go", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-zen"],
         "figures": [
           {
             "benchmark": "deep-swe",
             "version": "1.1",
             "value": 67.48,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, medium effort",
+            "config": "mini-swe-agent, medium effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 17.68,
-            "operator": "artificial-analysis",
-            "config": "Grok Build, xhigh effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 58.33,
-            "operator": "artificial-analysis",
-            "config": "Grok Build, xhigh effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
+            "version": "4.1",
+            "value": 19.7,
+            "operator": "terminal-bench",
+            "config": "Grok Build, high effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -1359,11 +1293,6 @@
           "source": "https://docs.x.ai/docs/models",
           "listedBy": "vendor",
           "note": "Prompts of 200K tokens or more: $4 / $12."
-        },
-        "costPerTask": {
-          "usd": 3.57,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1380,16 +1309,16 @@
             "version": "1.1",
             "value": 53.76,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, high effort",
+            "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 10.61,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, high effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/grok-4-5-vs-grok-4-6"
+            "version": "4.1",
+            "value": 12.42,
+            "operator": "terminal-bench",
+            "config": "Grok Build, high effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -1443,36 +1372,36 @@
         "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-go", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "deep-swe",
-            "version": "1.1",
-            "value": 68.96,
-            "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
-            "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 39.9,
-            "operator": "artificial-analysis",
-            "config": "OpenCode, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 59.41,
-            "operator": "artificial-analysis",
-            "config": "OpenCode, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 21.35,
             "operator": "artificial-analysis",
-            "config": "OpenCode, max effort",
+            "config": "OpenCode - GLM-5.3 (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 40.4,
+            "operator": "artificial-analysis",
+            "config": "OpenCode - GLM-5.3 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 58.6,
+            "operator": "artificial-analysis",
+            "config": "OpenCode - GLM-5.3 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "deep-swe",
+            "version": "1.1",
+            "value": 68.96,
+            "operator": "datacurve",
+            "config": "mini-swe-agent, max effort",
+            "source": "https://deepswe.datacurve.ai/"
           }
         ],
         "price": {
@@ -1494,56 +1423,15 @@
         "line": "GLM",
         "releaseDate": "2026-06-16",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-go", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro", "cursor"],
         "figures": [
           {
             "benchmark": "deep-swe",
             "version": "1.1",
             "value": 43.78,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 1.01,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, max effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/glm-5-2-vs-glm-5-1"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 48.12,
-            "operator": "scale",
-            "config": "mini-SWE-agent",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
-          }
-        ],
-        "price": {
-          "input": 1.4,
-          "output": 4.4,
-          "source": "https://docs.z.ai/guides/overview/pricing",
-          "listedBy": "vendor"
-        }
-      },
-      {
-        "id": "glm-5.1",
-        "name": "GLM-5.1",
-        "vendor": "Z.ai",
-        "line": "GLM",
-        "releaseDate": "2026-04-07",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 2,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent (published as a whole percent)",
-            "source": "https://artificialanalysis.ai/models/comparisons/glm-5-2-vs-glm-5-1"
           }
         ],
         "price": {
@@ -1593,20 +1481,36 @@
         "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-go", "opencode-zen"],
         "figures": [
           {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 19.31,
+            "operator": "artificial-analysis",
+            "config": "OpenCode - GLM-5.3-Flash (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 40.91,
+            "operator": "artificial-analysis",
+            "config": "OpenCode - GLM-5.3-Flash (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 55.38,
+            "operator": "artificial-analysis",
+            "config": "OpenCode - GLM-5.3-Flash (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
             "benchmark": "deep-swe",
             "version": "1.1",
             "value": 63.39,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 32.8,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
           }
         ],
         "price": {
@@ -1614,6 +1518,11 @@
           "output": 0.5,
           "source": "https://docs.z.ai/guides/overview/pricing",
           "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 0.6,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1639,30 +1548,38 @@
         "vendor": "Moonshot AI",
         "line": "Kimi",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
         "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 67.2,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent (effort not published)",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          },
           {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 22.02,
             "operator": "artificial-analysis",
-            "config": "Kimi Code CLI, max effort",
+            "config": "Kimi Code CLI - Kimi K3.1 Pro",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 67.17,
+            "operator": "artificial-analysis",
+            "config": "Kimi Code CLI - Kimi K3.1 Pro",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 56.72,
+            "operator": "artificial-analysis",
+            "config": "Kimi Code CLI - Kimi K3.1 Pro",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "price": {
           "input": 2,
           "output": 10,
-          "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode"
+          "source": "https://platform.kimi.ai/",
+          "listedBy": "vendor"
         },
         "costPerTask": {
           "usd": 2.94,
@@ -1684,36 +1601,23 @@
             "version": "1.1",
             "value": 68.51,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
           },
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 21.21,
-            "operator": "artificial-analysis",
-            "config": "Kimi Code CLI",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 66.13,
-            "operator": "artificial-analysis",
-            "config": "Kimi Code CLI",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
+            "version": "4.1",
+            "value": 23.03,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 3,
           "output": 15,
-          "source": "https://platform.kimi.ai/docs/pricing/chat",
+          "source": "https://platform.kimi.ai/",
           "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 5.05,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1723,17 +1627,8 @@
         "line": "Kimi",
         "releaseDate": "2026-04-20",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0.51,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/kimi-k2-6-vs-glm-5-2"
-          }
-        ],
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
+        "figures": [],
         "price": {
           "input": 0.95,
           "output": 4,
@@ -1742,54 +1637,21 @@
         }
       },
       {
-        "id": "kimi-k2.5",
-        "name": "Kimi K2.5",
-        "vendor": "Moonshot AI",
-        "line": "Kimi",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
-        "figures": [
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 13.1,
-            "operator": "scale",
-            "config": "mini-SWE-agent",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
-          }
-        ],
-        "price": {
-          "input": 0.6,
-          "output": 3,
-          "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode"
-        },
-        "note": "Moonshot discontinued this model on 2026-08-31; Command Code still serves it."
-      },
-      {
         "id": "kimi-k2.7-code",
         "name": "Kimi K2.7 Code",
         "vendor": "Moonshot AI",
         "line": "Kimi Code",
         "releaseDate": "2026-06-12",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-go", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro", "cursor"],
         "figures": [
           {
             "benchmark": "deep-swe",
             "version": "1.1",
             "value": 30.53,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, default effort",
+            "config": "mini-swe-agent (effort not published)",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 1.01,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/kimi-k2-7-code-vs-glm-5-2"
           }
         ],
         "price": {
@@ -1828,24 +1690,8 @@
             "version": "1.1",
             "value": 62.83,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 10.1,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort (V4 Pro 0813)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 27.15,
-            "operator": "scale",
-            "config": "Mini-SWE-agent (effort not published)",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
           }
         ],
         "price": {
@@ -1854,11 +1700,6 @@
           "source": "https://api-docs.deepseek.com/quick_start/pricing",
           "listedBy": "vendor",
           "note": "Peak-hour rate; off-peak is half."
-        },
-        "costPerTask": {
-          "usd": 0.24,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         },
         "note": "DeepSeek says it routes this name to V4.1 Flash from 2026-09-14 until V4.1 Pro launches; its price page still lists V4 Pro."
       },
@@ -1870,16 +1711,7 @@
         "releaseDate": "2026-09-10",
         "access": "general",
         "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 26.8,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, max effort",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          }
-        ],
+        "figures": [],
         "price": {
           "input": 0.3,
           "output": 1.2,
@@ -1894,13 +1726,13 @@
         "vendor": "DeepSeek",
         "line": "DeepSeek Flash",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
         "figures": [],
         "price": {
-          "input": 0.32,
-          "output": 1.16,
-          "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode",
+          "input": 0.6,
+          "output": 2.4,
+          "source": "https://opencode.ai/inference/go/v1/models",
+          "listedBy": "opencode",
           "note": "Peak-hour rate; off-peak is half."
         }
       },
@@ -1910,13 +1742,13 @@
         "vendor": "DeepSeek",
         "line": "DeepSeek Flash",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
         "figures": [],
         "price": {
-          "input": 2.4,
-          "output": 9.6,
-          "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode"
+          "input": 1.2,
+          "output": 4.8,
+          "source": "https://opencode.ai/docs/console/models/",
+          "listedBy": "opencode"
         }
       },
       {
@@ -1941,44 +1773,22 @@
         "line": "DeepSeek Flash",
         "releaseDate": "2026-04-24",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro"],
         "figures": [
           {
             "benchmark": "deep-swe",
             "version": "1.1",
             "value": 53.32,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, max effort",
+            "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 10.61,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort (V4 Flash 0731)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 51.34,
-            "operator": "artificial-analysis",
-            "config": "Codex, max effort (V4 Flash 0731)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "price": {
           "input": 0.3,
           "output": 1.2,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode",
-          "note": "DeepSeek routes this name to V4.1 Flash; peak-hour rate."
-        },
-        "costPerTask": {
-          "usd": 0.09,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
+          "source": "https://commandcode.ai/models",
+          "listedBy": "commandcode"
         }
       },
       {
@@ -1987,14 +1797,13 @@
         "vendor": "DeepSeek",
         "line": "DeepSeek Flash Vision",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro"],
         "figures": [],
         "price": {
           "input": 0.3,
           "output": 1.2,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode",
-          "note": "Peak-hour rate; off-peak is half."
+          "source": "https://commandcode.ai/models",
+          "listedBy": "commandcode"
         },
         "note": "Retired by DeepSeek on 2026-09-10; the name is now served by V4.1 Flash."
       },
@@ -2023,36 +1832,20 @@
         "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "deep-swe",
-            "version": "1.1",
-            "value": 57.46,
-            "operator": "datacurve",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 16.67,
-            "operator": "artificial-analysis",
-            "config": "Claude Code",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 62.1,
-            "operator": "artificial-analysis",
-            "config": "Claude Code",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 24.83,
             "operator": "artificial-analysis",
             "config": "Claude Code (effort not published)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "deep-swe",
+            "version": "1.1",
+            "value": 57.46,
+            "operator": "datacurve",
+            "config": "mini-swe-agent, xhigh effort",
+            "source": "https://deepswe.datacurve.ai/"
           }
         ],
         "price": {
@@ -2077,11 +1870,11 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 38.89,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
+            "version": "4.1",
+            "value": 26.97,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -2098,39 +1891,13 @@
         "line": "Qwen Max",
         "releaseDate": "2026-05-20",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 2,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent (published as a whole percent)",
-            "source": "https://artificialanalysis.ai/models/comparisons/qwen3-7-max-vs-glm-5-2"
-          }
-        ],
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [],
         "price": {
           "input": 2.5,
           "output": 7.5,
           "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
           "listedBy": "vendor"
-        }
-      },
-      {
-        "id": "qwen3.6-max-preview",
-        "name": "Qwen3.6 Max (preview)",
-        "vendor": "Alibaba",
-        "line": "Qwen Max",
-        "releaseDate": "2026-04-20",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
-        "figures": [],
-        "price": {
-          "input": 1.3,
-          "output": 7.8,
-          "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-          "listedBy": "vendor",
-          "note": "Prompts over 128K tokens: $2 / $12."
         }
       },
       {
@@ -2189,13 +1956,14 @@
         "vendor": "Alibaba",
         "line": "Qwen Omni Flash",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
         "figures": [],
         "price": {
-          "input": 0.15,
-          "output": 0.47,
+          "input": 0.113,
+          "output": 0.382,
           "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-          "listedBy": "vendor"
+          "listedBy": "vendor",
+          "note": "Global deployment rate."
         }
       },
       {
@@ -2205,16 +1973,7 @@
         "line": "Qwen 27B",
         "access": "general",
         "harnesses": ["command-code", "command-code-pro"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 5.56,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          }
-        ],
+        "figures": [],
         "price": {
           "input": 0.5,
           "output": 3,
@@ -2229,17 +1988,8 @@
         "line": "Qwen Plus",
         "releaseDate": "2026-06-01",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 1.01,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/qwen3-7-plus-vs-glm-5-2"
-          }
-        ],
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [],
         "price": {
           "input": 0.4,
           "output": 1.6,
@@ -2279,7 +2029,7 @@
           "output": 2.4,
           "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
           "listedBy": "vendor",
-          "note": "Prompts over 256K tokens cost more."
+          "note": "Prompts over 256K tokens: $0.50 / $3."
         }
       },
       {
@@ -2300,27 +2050,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 59.09,
-            "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 68.01,
-            "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 35.02,
             "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
+            "config": "Muse Code - Muse Wonder Full (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 59.6,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Wonder Full (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 68.82,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Wonder Full (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -2333,7 +2083,7 @@
         "line": "Muse Wonder",
         "releaseDate": "2026-10-12",
         "access": "general",
-        "harnesses": ["muse-code"],
+        "harnesses": ["command-code", "muse-code", "opencode-zen"],
         "figures": [
           {
             "benchmark": "deep-swe",
@@ -2344,27 +2094,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 47.47,
-            "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 67.2,
-            "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 24.39,
             "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
+            "config": "Muse Code - Muse Wonder (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 47.47,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Wonder (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 61.56,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Wonder (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -2394,7 +2144,23 @@
             "version": "2.0",
             "value": 20.79,
             "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
+            "config": "Muse Code - Muse Ember (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 43.43,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Ember (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 54.84,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Ember (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -2419,7 +2185,16 @@
         "releaseDate": "2026-10-15",
         "access": "general",
         "harnesses": ["command-code", "command-code-pro"],
-        "figures": [],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 6.57,
+            "operator": "vals",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4-1"
+          }
+        ],
         "price": {
           "input": 1.25,
           "output": 4.25,
@@ -2445,27 +2220,27 @@
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 31.82,
-            "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 59.41,
-            "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 21.91,
             "operator": "artificial-analysis",
-            "config": "Muse Code, max effort",
+            "config": "Muse Code - Muse Spark 1.3 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 29.8,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Spark 1.3 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 58.6,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Spark 1.3 (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
@@ -2494,16 +2269,8 @@
             "version": "1.1",
             "value": 54.87,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, xhigh effort",
+            "config": "mini-swe-agent, xhigh effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 7.07,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/muse-spark-1-2-vs-glm-5-2"
           }
         ],
         "price": {
@@ -2511,38 +2278,6 @@
           "output": 4.25,
           "source": "https://dev.meta.ai/docs/pricing-rate-limits",
           "listedBy": "vendor"
-        }
-      },
-      {
-        "id": "muse-spark-1.3-contributor",
-        "name": "Muse Spark 1.3 Contributor",
-        "vendor": "Meta",
-        "line": "Muse Spark",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
-        "figures": [],
-        "price": {
-          "input": 0.1,
-          "output": 0.2,
-          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
-          "listedBy": "vendor",
-          "note": "Meta's cheaper Contributor tier, on which Meta may train on submissions."
-        }
-      },
-      {
-        "id": "muse-spark-1.2-contributor",
-        "name": "Muse Spark 1.2 Contributor",
-        "vendor": "Meta",
-        "line": "Muse Spark",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
-        "figures": [],
-        "price": {
-          "input": 0.1,
-          "output": 0.2,
-          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
-          "listedBy": "vendor",
-          "note": "Meta's cheaper Contributor tier, on which Meta may train on submissions."
         }
       },
       {
@@ -2559,24 +2294,8 @@
             "version": "1.1",
             "value": 53.32,
             "operator": "datacurve",
-            "config": "mini-SWE-agent, xhigh effort",
+            "config": "mini-swe-agent, xhigh effort",
             "source": "https://deepswe.datacurve.ai/"
-          },
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 6,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent (published as a whole percent)",
-            "source": "https://artificialanalysis.ai/models/comparisons/muse-spark-1-1-vs-glm-5-2"
-          },
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 42.2,
-            "operator": "scale",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
           }
         ],
         "price": {
@@ -2592,13 +2311,22 @@
         "vendor": "MiniMax",
         "line": "MiniMax",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
-        "figures": [],
+        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 25.76,
+            "operator": "vals",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4-1"
+          }
+        ],
         "price": {
           "input": 0.15,
           "output": 0.6,
-          "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode"
+          "source": "https://platform.minimax.io/docs/pricing/overview",
+          "listedBy": "vendor"
         }
       },
       {
@@ -2612,19 +2340,19 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 2,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
+            "version": "4.1",
+            "value": 7.58,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, no reasoning effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 0.3,
           "output": 1.2,
-          "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
+          "source": "https://platform.minimax.io/docs/pricing/overview",
           "listedBy": "vendor",
-          "note": "Up to 512K tokens, after a vendor discount with no stated end date."
+          "note": "Up to 512K input tokens; over 512K: $0.60 / $2.40. Permanent 50% discount."
         }
       },
       {
@@ -2634,48 +2362,13 @@
         "line": "MiniMax",
         "releaseDate": "2026-03-18",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/minimax-m2-7-vs-glm-5-2"
-          }
-        ],
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
+        "figures": [],
         "price": {
           "input": 0.3,
           "output": 1.2,
           "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
           "listedBy": "vendor"
-        }
-      },
-      {
-        "id": "minimax-m2.5",
-        "name": "MiniMax M2.5",
-        "vendor": "MiniMax",
-        "line": "MiniMax",
-        "releaseDate": "2026-02-12",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
-        "figures": [
-          {
-            "benchmark": "swe-atlas-qna",
-            "version": "QnA",
-            "value": 10.3,
-            "operator": "scale",
-            "config": "mini-SWE-agent",
-            "source": "https://labs.scale.com/leaderboard/sweatlas-qna"
-          }
-        ],
-        "price": {
-          "input": 0.3,
-          "output": 1.2,
-          "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
-          "listedBy": "vendor",
-          "note": "Listed by MiniMax as a legacy model."
         }
       },
       {
@@ -2689,18 +2382,18 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 34.8,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
+            "version": "4.1",
+            "value": 26.97,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, no reasoning effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 0.435,
           "output": 0.87,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode"
+          "source": "https://mimo.mi.com/models/en-US/mimo-v2.6-pro",
+          "listedBy": "vendor"
         }
       },
       {
@@ -2719,32 +2412,6 @@
         }
       },
       {
-        "id": "mimo-v2.5-pro",
-        "name": "MiMo V2.5 Pro",
-        "vendor": "Xiaomi",
-        "line": "MiMo Pro",
-        "releaseDate": "2026-04-22",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/minimax-m3-vs-mimo-v2-5-pro"
-          }
-        ],
-        "price": {
-          "input": 0.435,
-          "output": 0.87,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode"
-        },
-        "note": "Xiaomi takes this model offline on 2026-10-21."
-      },
-      {
         "id": "mimo-v2.6-flash",
         "name": "MiMo V2.6 Flash",
         "vendor": "Xiaomi",
@@ -2755,45 +2422,19 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 22.73,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-flash-vs-glm-5-3-flash"
+            "version": "4.1",
+            "value": 16.06,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, no reasoning effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 0.14,
           "output": 0.28,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode"
+          "source": "https://mimo.mi.com/models/en-US/mimo-v2.6-flash",
+          "listedBy": "vendor"
         }
-      },
-      {
-        "id": "mimo-v2.5",
-        "name": "MiMo V2.5",
-        "vendor": "Xiaomi",
-        "line": "MiMo Flash",
-        "releaseDate": "2026-04-22",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/minimax-m3-vs-mimo-v2-5-0424"
-          }
-        ],
-        "price": {
-          "input": 0.14,
-          "output": 0.28,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode"
-        },
-        "note": "Xiaomi takes this model offline on 2026-10-21."
       },
       {
         "id": "hy4-preview",
@@ -2802,22 +2443,23 @@
         "line": "Hy",
         "releaseDate": "2026-08-28",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "harnesses": ["command-code", "command-code-pro"],
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 8.08,
-            "operator": "vals",
-            "config": "mini-SWE-agent",
-            "source": "https://www.vals.ai/benchmarks/terminal-bench-4"
+            "version": "4.1",
+            "value": 19.09,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 0.834,
           "output": 2.501,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode"
+          "source": "https://indonesia.tencentcloud.com/document/product/1300/78937",
+          "listedBy": "vendor",
+          "note": "Vendor marks preview for discontinuation."
         }
       },
       {
@@ -2827,24 +2469,15 @@
         "line": "Hy",
         "releaseDate": "2026-07-06",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "harnesses": ["command-code", "command-code-pro"],
         "figures": [],
         "price": {
-          "input": 0.14,
-          "output": 0.58,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode"
-        }
-      },
-      {
-        "id": "longcat-2.5-preview-free",
-        "name": "LongCat 2.5 (preview)",
-        "vendor": "Meituan",
-        "line": "LongCat",
-        "access": "general",
-        "harnesses": ["opencode-go", "opencode-zen"],
-        "figures": [],
-        "note": "Free on OpenCode for a limited time; no API price published."
+          "input": 0.132,
+          "output": 0.528,
+          "source": "https://indonesia.tencentcloud.com/document/product/1300/78937",
+          "listedBy": "vendor"
+        },
+        "note": "Tencent API retirement scheduled December 30, 2026; migration to Hy4 Flash."
       },
       {
         "id": "longcat-2.0",
@@ -2853,23 +2486,13 @@
         "line": "LongCat",
         "releaseDate": "2026-06-30",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/longcat-2-0-vs-glm-5-2"
-          }
-        ],
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [],
         "price": {
           "input": 0.3,
           "output": 1.2,
-          "source": "https://opencode.ai/docs/go/",
-          "listedBy": "opencode",
-          "note": "Promotional rate with no published end date."
+          "source": "https://commandcode.ai/models",
+          "listedBy": "commandcode"
         }
       },
       {
@@ -2882,31 +2505,38 @@
         "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 26.77,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent (run as Mistral Large 4 Preview)",
-            "source": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-glm-5-2"
-          },
-          {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
             "value": 20.47,
             "operator": "artificial-analysis",
-            "config": "Mistral Vibe, high effort",
+            "config": "Mistral Vibe - Mistral Large 4 (High)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 42.42,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral Large 4 (High)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 58.87,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral Large 4 (High)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "price": {
-          "input": 0.68,
-          "output": 2.09,
-          "source": "https://docs.mistral.ai/models/mistral-large-4-0",
-          "listedBy": "vendor",
-          "note": "Two-week launch promotion from 2026-10-06; $1.36 / $4.18 after."
+          "input": 0.7,
+          "output": 2.1,
+          "source": "https://docs.mistral.ai/inference/pricing",
+          "listedBy": "vendor"
         },
         "costPerTask": {
-          "usd": 2.94,
+          "usd": 1.34,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
@@ -2933,23 +2563,13 @@
         "line": "Nemotron Ultra",
         "releaseDate": "2026-06-04",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 0.51,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          }
-        ],
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [],
         "price": {
           "input": 0.6,
           "output": 2.4,
           "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode",
-          "note": "Free on OpenCode Zen."
+          "listedBy": "commandcode"
         }
       },
       {
@@ -2958,50 +2578,22 @@
         "vendor": "NVIDIA",
         "line": "Nemotron Super VL",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
-        "figures": [],
-        "price": {
-          "input": 0.2,
-          "output": 0.5,
-          "source": "https://commandcode.ai/models",
-          "listedBy": "commandcode"
-        }
-      },
-      {
-        "id": "step-5-preview",
-        "name": "Step 5 (preview)",
-        "vendor": "StepFun",
-        "line": "Step",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 33.33,
+            "version": "4.1",
+            "value": 0,
             "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"
-          },
-          {
-            "benchmark": "frontiercode-aa",
-            "version": "2.0",
-            "value": 18.45,
-            "operator": "artificial-analysis",
-            "config": "Claude Code (effort not published)",
-            "source": "https://artificialanalysis.ai/agents/coding-agents"
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
           }
         ],
         "price": {
-          "input": 1,
-          "output": 2.7,
-          "source": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-          "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 3.55,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
+          "input": 0.15,
+          "output": 0.5,
+          "source": "https://opencode.ai/docs/console/models/",
+          "listedBy": "opencode"
         }
       },
       {
@@ -3045,19 +2637,18 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 1.01,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent, xhigh effort",
-            "source": "https://artificialanalysis.ai/models/comparisons/inkling-vs-glm-5-2"
+            "version": "4.1",
+            "value": 0,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, no reasoning effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 1,
           "output": 4.05,
-          "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
-          "listedBy": "vendor",
-          "note": "Tinker serverless inference (beta)."
+          "source": "https://thinkingmachines.ai/tinker/pricing/",
+          "listedBy": "vendor"
         }
       },
       {
@@ -3071,30 +2662,19 @@
         "figures": [
           {
             "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 1.01,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/qwen3-8-27b-vs-inkling-small"
+            "version": "4.1",
+            "value": 0.91,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, no reasoning effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
           "input": 0.3,
           "output": 1.2,
-          "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
-          "listedBy": "vendor",
-          "note": "Tinker serverless inference (beta)."
+          "source": "https://thinkingmachines.ai/tinker/pricing/",
+          "listedBy": "vendor"
         }
-      },
-      {
-        "id": "inkling-2-small-free",
-        "name": "Inkling 2 Small",
-        "vendor": "Thinking Machines",
-        "line": "Inkling Small",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
-        "figures": [],
-        "note": "Free on Command Code and OpenCode Zen for a limited time; no API price published."
       },
       {
         "id": "fugu-ultra",
@@ -3108,20 +2688,10 @@
         "price": {
           "input": 5,
           "output": 30,
-          "source": "https://sakana.ai/fugu",
+          "source": "https://sakana.ai/fugu/",
           "listedBy": "vendor",
           "note": "Prompts over 272K tokens: $10 / $45."
         }
-      },
-      {
-        "id": "laguna-s-2.1",
-        "name": "Laguna S 2.1",
-        "vendor": "Poolside",
-        "line": "Laguna S",
-        "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
-        "figures": [],
-        "note": "Free on Command Code while capacity lasts; no API price published."
       },
       {
         "id": "ling-3.1-flash",
@@ -3129,18 +2699,14 @@
         "vendor": "inclusionAI",
         "line": "Ling Flash",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "terminal-bench",
-            "version": "4.0",
-            "value": 33.33,
-            "operator": "artificial-analysis",
-            "config": "mini-SWE-agent",
-            "source": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-glm-5-2"
-          }
-        ],
-        "note": "Free on Command Code and OpenCode Zen for a limited time; no API price published."
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [],
+        "price": {
+          "input": 0.3,
+          "output": 0.9,
+          "source": "https://commandcode.ai/models",
+          "listedBy": "commandcode"
+        }
       },
       {
         "id": "ling-3.1-flash-1019",
@@ -3158,14 +2724,749 @@
         }
       },
       {
-        "id": "ling-3.0-flash-sante",
-        "name": "Ling 3.0 Flash Sante",
-        "vendor": "inclusionAI",
-        "line": "Ling Flash",
+        "id": "gpt-6.3-astra",
+        "name": "GPT-6.3 Astra",
+        "vendor": "OpenAI",
+        "line": "Astra",
+        "releaseDate": "2026-12-11",
+        "access": "general",
+        "harnesses": ["codex-cli", "command-code", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 44.59,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.3 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 66.16,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.3 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 55.11,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.3 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 8,
+          "output": 40,
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "listedBy": "vendor",
+          "note": "Prompts over 272K tokens: 2× input, 1.5× output."
+        },
+        "costPerTask": {
+          "usd": 6.2,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "line": "Astra",
+        "releaseDate": "2026-11-17",
+        "access": "general",
+        "harnesses": ["codex-cli", "command-code", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 41.67,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.2 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 63.64,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.2 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 55.11,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.2 Astra (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 8,
+          "output": 40,
+          "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 5.12,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "vendor": "OpenAI",
+        "line": "Sol",
+        "releaseDate": "2026-11-17",
+        "access": "general",
+        "harnesses": ["codex-cli", "command-code", "command-code-pro", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 40.44,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.2 Sol (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 57.58,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.2 Sol (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 51.34,
+            "operator": "artificial-analysis",
+            "config": "Codex - GPT-6.2 Sol (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 2,
+          "output": 10,
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "listedBy": "vendor",
+          "note": "Prompts over 272K tokens: 2× input, 1.5× output."
+        },
+        "costPerTask": {
+          "usd": 0.9,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "vendor": "Google",
+        "line": "Gemini Neon",
+        "releaseDate": "2026-11-18",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 43.03,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 65.15,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 67.74,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 3,
+          "output": 15,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 6.86,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "gemini-helium",
+        "name": "Gemini Helium",
+        "vendor": "Google",
+        "line": "Gemini Helium",
+        "releaseDate": "2026-12-18",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 39.68,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini Helium (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 59.6,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini Helium (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 51.08,
+            "operator": "artificial-analysis",
+            "config": "Antigravity CLI - Gemini Helium (Xhigh)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 1.5,
+          "output": 7.5,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 1.72,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "glm-5.4",
+        "name": "GLM-5.4",
+        "vendor": "Z.ai",
+        "line": "GLM",
+        "releaseDate": "2026-12-03",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 46.46,
+            "operator": "artificial-analysis",
+            "config": "mini-SWE-agent, Max",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+          }
+        ],
+        "price": {
+          "input": 1.4,
+          "output": 4.4,
+          "source": "https://docs.z.ai/guides/overview/pricing",
+          "listedBy": "vendor"
+        }
+      },
+      {
+        "id": "glm-5.3-fast",
+        "name": "GLM-5.3 Fast",
+        "vendor": "Z.ai",
+        "line": "GLM",
+        "releaseDate": "2026-12-20",
+        "access": "general",
+        "harnesses": ["opencode-go", "opencode-zen"],
+        "figures": [],
+        "price": {
+          "input": 2.8,
+          "output": 8.8,
+          "source": "https://opencode.ai/inference/go/v1/models",
+          "listedBy": "opencode"
+        }
+      },
+      {
+        "id": "qwen4-max",
+        "name": "Qwen4 Max",
+        "vendor": "Alibaba",
+        "line": "Qwen Max",
+        "releaseDate": "2026-11-16",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 47.47,
+            "operator": "artificial-analysis",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+          }
+        ],
+        "price": {
+          "input": 1.5,
+          "output": 4.5,
+          "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "listedBy": "vendor",
+          "note": "Singapore and Virginia international API rate."
+        }
+      },
+      {
+        "id": "minimax-m4",
+        "name": "MiniMax M4",
+        "vendor": "MiniMax",
+        "line": "MiniMax",
+        "releaseDate": "2026-12-03",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 56.06,
+            "operator": "artificial-analysis",
+            "config": "mini-SWE-agent, Max",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+          }
+        ],
+        "price": {
+          "input": 0.8,
+          "output": 3.1,
+          "source": "https://platform.minimax.io/docs/pricing/overview",
+          "listedBy": "vendor"
+        }
+      },
+      {
+        "id": "hy4",
+        "name": "Tencent Hy4",
+        "vendor": "Tencent",
+        "line": "Hy",
+        "releaseDate": "2026-11-04",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 37.88,
+            "operator": "artificial-analysis",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+          }
+        ],
+        "price": {
+          "input": 0.417,
+          "output": 1.2505,
+          "source": "https://indonesia.tencentcloud.com/document/product/1300/78937",
+          "listedBy": "vendor",
+          "note": "50% discount until December 31, 2026 (Beijing time); $0.834 / $2.501 afterward."
+        }
+      },
+      {
+        "id": "hy4-flash",
+        "name": "Tencent Hy4 Flash",
+        "vendor": "Tencent",
+        "line": "Hy Flash",
+        "releaseDate": "2026-11-30",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [],
+        "price": {
+          "input": 0.07,
+          "output": 0.281,
+          "source": "https://indonesia.tencentcloud.com/document/product/1300/78937",
+          "listedBy": "vendor"
+        }
+      },
+      {
+        "id": "longcat-2.5",
+        "name": "LongCat 2.5",
+        "vendor": "Meituan",
+        "line": "LongCat",
+        "releaseDate": "2026-11-02",
+        "access": "general",
+        "harnesses": ["opencode-go"],
+        "figures": [],
+        "price": {
+          "input": 0.3,
+          "output": 1.2,
+          "source": "https://longcat.chat/platform/docs/pricing/longcat-2.5",
+          "listedBy": "vendor",
+          "note": "Promotional rate with no published end date."
+        }
+      },
+      {
+        "id": "step-5",
+        "name": "Step 5",
+        "vendor": "StepFun",
+        "line": "Step",
+        "releaseDate": "2026-12-01",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [],
+        "price": {
+          "input": 1,
+          "output": 2.7,
+          "source": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+          "listedBy": "vendor"
+        }
+      },
+      {
+        "id": "beam-contributor",
+        "name": "Beam 1.0 Contributor",
+        "vendor": "Reflection",
+        "line": "Beam",
+        "releaseDate": "2026-12-01",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [],
+        "price": {
+          "input": 0,
+          "output": 0,
+          "source": "https://opencode.ai/inference/go/v1/models",
+          "listedBy": "opencode",
+          "note": "Free Contributor serving variant; check provider data-use terms."
+        }
+      },
+      {
+        "id": "subq-savant-1.4",
+        "name": "SubQ Savant 1.4",
+        "vendor": "Subquadratic",
+        "line": "SubQ Savant",
+        "releaseDate": "2026-12-02",
         "access": "general",
         "harnesses": ["command-code", "command-code-pro"],
         "figures": [],
-        "note": "Free on Command Code for a limited time; no API price published."
+        "price": {
+          "input": 0.1,
+          "output": 0.5,
+          "source": "https://docs.subq.ai/using-the-api/models/",
+          "listedBy": "vendor",
+          "note": "Published standard list price. Vendor advertised a 50% discount following free promotion ending December 20 PST."
+        }
+      },
+      {
+        "id": "subq-savant-1.4-free",
+        "name": "SubQ Savant 1.4 Free",
+        "vendor": "Subquadratic",
+        "line": "SubQ Savant",
+        "releaseDate": "2026-12-06",
+        "access": "general",
+        "harnesses": ["opencode-go", "opencode-zen"],
+        "figures": [],
+        "price": {
+          "input": 0,
+          "output": 0,
+          "source": "https://opencode.ai/inference/go/v1/models",
+          "listedBy": "opencode",
+          "note": "Catalog free serving variant."
+        }
+      },
+      {
+        "id": "muse-ember-1.1",
+        "name": "Muse Ember 1.1",
+        "vendor": "Meta",
+        "line": "Muse Ember",
+        "releaseDate": "2026-12-07",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen", "muse-code"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 27.55,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Ember 1.1 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 48.99,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Ember 1.1 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 61.29,
+            "operator": "artificial-analysis",
+            "config": "Muse Code - Muse Ember 1.1 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 0.07,
+          "output": 0.35,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 0.08,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "kimi-k3.1-pro-fast",
+        "name": "Kimi K3.1 Pro Fast",
+        "vendor": "Moonshot AI",
+        "line": "Kimi",
+        "releaseDate": "2026-12-20",
+        "access": "general",
+        "harnesses": ["opencode-go", "opencode-zen"],
+        "figures": [],
+        "price": {
+          "input": 4,
+          "output": 20,
+          "source": "https://opencode.ai/inference/go/v1/models",
+          "listedBy": "opencode"
+        }
+      },
+      {
+        "id": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "vendor": "Mistral AI",
+        "line": "Mistral Flash",
+        "releaseDate": "2026-12-17",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 24.71,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral 5 Flash (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 46.97,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral 5 Flash (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 57.53,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral 5 Flash (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 0.21,
+          "output": 0.6,
+          "source": "https://docs.mistral.ai/inference/pricing",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 0.67,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "vendor": "Mistral AI",
+        "line": "Mistral Nano",
+        "releaseDate": "2026-12-17",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 19.16,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral 5 Nano (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 26.26,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral 5 Nano (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 48.39,
+            "operator": "artificial-analysis",
+            "config": "Mistral Vibe - Mistral 5 Nano (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 0.105,
+          "output": 0.3,
+          "source": "https://docs.mistral.ai/inference/pricing",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 0.35,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
+        "id": "ergo-1.0",
+        "name": "Amazon Ergo 1.0",
+        "vendor": "Amazon",
+        "line": "Ergo",
+        "releaseDate": "2026-12-01",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 33.94,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, max effort",
+            "source": "https://www.tbench.ai/leaderboard"
+          }
+        ],
+        "price": {
+          "input": 1,
+          "output": 3,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "listedBy": "vendor",
+          "note": "Global cross-region standard rates; US standard rates $1.10/$3.30."
+        }
+      },
+      {
+        "id": "flint-v1.1-free",
+        "name": "Flint 1.1 Free",
+        "vendor": "Recursive",
+        "line": "Flint",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
+        "figures": [],
+        "price": {
+          "input": 0,
+          "output": 0,
+          "source": "https://commandcode.ai/models",
+          "listedBy": "commandcode",
+          "note": "Free serving variant."
+        }
+      },
+      {
+        "id": "inkling-2-mini",
+        "name": "Inkling 2 Mini",
+        "vendor": "Thinking Machines",
+        "line": "Inkling Mini",
+        "releaseDate": "2026-11-20",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 6.57,
+            "operator": "vals",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4-1"
+          }
+        ],
+        "price": {
+          "input": 0.15,
+          "output": 0.5,
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+          "listedBy": "vendor",
+          "note": "Tinker serverless inference (beta)."
+        }
+      },
+      {
+        "id": "inkling-2-small",
+        "name": "Inkling 2 Small",
+        "vendor": "Thinking Machines",
+        "line": "Inkling Small",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 13.64,
+            "operator": "artificial-analysis",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+          }
+        ],
+        "price": {
+          "input": 0.3,
+          "output": 1,
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+          "listedBy": "vendor",
+          "note": "Tinker serverless inference (beta)."
+        }
+      },
+      {
+        "id": "deepseek-v4.1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "vendor": "DeepSeek",
+        "line": "DeepSeek Flash",
+        "releaseDate": "2026-12-14",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 29.49,
+            "operator": "artificial-analysis",
+            "config": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 54.04,
+            "operator": "artificial-analysis",
+            "config": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 63.44,
+            "operator": "artificial-analysis",
+            "config": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 0.3,
+          "output": 1.2,
+          "source": "https://api-docs.deepseek.com/quick_start/pricing",
+          "listedBy": "vendor",
+          "note": "Peak-hour rate; off-peak is half."
+        },
+        "note": "OpenCode Go and Console use the unsuffixed latest alias; Command Code Pro displays the dated snapshot.",
+        "costPerTask": {
+          "usd": 0.43,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
       }
     ]
   },
@@ -3182,7 +3483,7 @@
       {
         "id": "terminal-bench",
         "name": "Terminal-Bench",
-        "version": "4.0",
+        "version": "4.1",
         "weight": 1,
         "operatorOrder": ["artificial-analysis", "terminal-bench", "vals"],
         "url": "https://www.tbench.ai/"
@@ -3190,10 +3491,10 @@
       {
         "id": "swe-atlas-qna",
         "name": "SWE-Atlas",
-        "version": "QnA",
+        "version": "QnA-AA",
         "weight": 1,
-        "operatorOrder": ["artificial-analysis", "scale"],
-        "url": "https://labs.scale.com/leaderboard/sweatlas-qna"
+        "operatorOrder": ["artificial-analysis"],
+        "url": "https://artificialanalysis.ai/agents/coding-agents"
       },
       {
         "id": "frontiercode-aa",
@@ -3223,9 +3524,9 @@
         "execution": "claude-sonnet-5"
       },
       "swe-atlas-qna": {
-        "ultra": "claude-opus-5",
-        "planning": "gpt-5.6-sol",
-        "execution": "claude-sonnet-4-6"
+        "ultra": "claude-sonnet-5-5",
+        "planning": "gpt-6.1-terra",
+        "execution": "claude-haiku-5-5"
       },
       "frontiercode-aa": {
         "ultra": "claude-fable-5-1",
@@ -3271,135 +3572,148 @@
       "name": "Artificial Analysis — Coding Agent Index v2.1",
       "shortName": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/agents/coding-agents",
-      "checkedOn": "2026-11-15"
+      "checkedOn": "2026-12-21"
     },
     {
       "id": "datacurve",
       "name": "Datacurve — DeepSWE v1.1 leaderboard",
       "shortName": "Datacurve",
       "url": "https://deepswe.datacurve.ai/",
-      "checkedOn": "2026-11-15",
+      "checkedOn": "2026-12-21",
       "sourceUpdated": "2026-09-22"
     },
     {
       "id": "terminal-bench",
-      "name": "Terminal-Bench — official 4.0 leaderboard",
+      "name": "Terminal-Bench — official 4.1 leaderboard",
       "shortName": "Terminal-Bench board",
       "url": "https://www.tbench.ai/leaderboard",
-      "checkedOn": "2026-11-15",
-      "sourceUpdated": "2026-09-21"
+      "checkedOn": "2026-12-21",
+      "sourceUpdated": "2026-12-20"
     },
     {
       "id": "vals",
-      "name": "Vals AI — Terminal-Bench 4",
+      "name": "Vals AI — Terminal-Bench 4.1",
       "shortName": "Vals AI",
-      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
-      "checkedOn": "2026-11-15",
-      "sourceUpdated": "2026-11-11"
-    },
-    {
-      "id": "scale",
-      "name": "Scale AI — SWE-Atlas QnA leaderboard",
-      "shortName": "Scale AI",
-      "url": "https://labs.scale.com/leaderboard/sweatlas-qna",
-      "checkedOn": "2026-11-15"
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "checkedOn": "2026-12-21",
+      "sourceUpdated": "2026-12-20"
     }
   ],
   "priceSources": [
     {
       "name": "Anthropic",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checkedOn": "2026-11-14"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "OpenAI",
       "url": "https://developers.openai.com/api/docs/pricing",
-      "checkedOn": "2026-11-14"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Google",
-      "url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "checkedOn": "2026-11-14"
+      "url": "https://aistudio.google.com/docs/pricing",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "xAI",
-      "url": "https://docs.x.ai/docs/models",
-      "checkedOn": "2026-10-08"
+      "url": "https://docs.grok.com/developers/models",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Cursor",
-      "url": "https://cursor.com/docs/models-and-pricing",
-      "checkedOn": "2026-10-08"
+      "url": "https://cursor.com/en-US/composer",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Z.ai",
       "url": "https://docs.z.ai/guides/overview/pricing",
-      "checkedOn": "2026-10-08"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Moonshot AI",
-      "url": "https://platform.kimi.ai/docs/pricing/chat",
-      "checkedOn": "2026-10-08"
+      "url": "https://platform.kimi.ai/",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "checkedOn": "2026-10-08"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Alibaba Cloud",
       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-      "checkedOn": "2026-10-08"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "MiniMax",
-      "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
-      "checkedOn": "2026-10-08"
+      "url": "https://platform.minimax.io/docs/pricing/overview",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Meta",
       "url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "checkedOn": "2026-11-14"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "OpenCode Go",
-      "url": "https://opencode.ai/docs/go/",
-      "checkedOn": "2026-10-08"
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "OpenCode Zen",
-      "url": "https://opencode.ai/docs/zen/",
-      "checkedOn": "2026-10-08"
+      "url": "https://opencode.ai/docs/console/models/",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Xiaomi",
-      "url": "https://mimo.mi.com/models/en-US/mimo-v2.6-pro-ultraspeed",
-      "checkedOn": "2026-10-08"
+      "url": "https://mimo.mi.com/docs/pricing",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Mistral AI",
-      "url": "https://docs.mistral.ai/models/mistral-large-4-0",
-      "checkedOn": "2026-10-08"
+      "url": "https://docs.mistral.ai/inference/pricing",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "StepFun",
       "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-      "checkedOn": "2026-10-08"
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Thinking Machines",
-      "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
-      "checkedOn": "2026-10-08"
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Sakana AI",
-      "url": "https://sakana.ai/fugu",
-      "checkedOn": "2026-10-08"
+      "url": "https://sakana.ai/fugu/",
+      "checkedOn": "2026-12-21"
     },
     {
       "name": "Command Code",
       "url": "https://commandcode.ai/models",
-      "checkedOn": "2026-10-08"
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "name": "Amazon",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "name": "Meituan",
+      "url": "https://longcat.chat/platform/docs/pricing/longcat-2.5",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "name": "Subquadratic",
+      "url": "https://docs.subq.ai/using-the-api/models/",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "name": "Tencent",
+      "url": "https://indonesia.tencentcloud.com/document/product/1300/78937",
+      "checkedOn": "2026-12-21"
     }
   ]
 }

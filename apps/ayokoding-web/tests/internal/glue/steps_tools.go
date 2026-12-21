@@ -156,7 +156,7 @@ func loadBenchmarkVectorFigures() (benchmarkVector, error) {
 		return benchmarkVector{}, fail("parse benchmark vectors: %v", err)
 	}
 	vector, ok := vectors[benchVectorKey]
-	if !ok || len(vector.Models) != 5 || vector.Count != 5 || vector.Empty {
+	if !ok || len(vector.Models) != 12 || vector.Count != 12 || vector.Empty {
 		return benchmarkVector{}, fail("benchmark vector %q missing or misshapen", benchVectorKey)
 	}
 	return vector, nil
@@ -237,7 +237,7 @@ func (w *World) StepToolUsesExistingCodecSValidDefaultsThoseValues() error {
 	if err := w.get(benchUnknownURL); err != nil {
 		return err
 	}
-	if err := w.mustContain(`data-count="109"`); err != nil {
+	if err := w.mustContain(`data-count="121"`); err != nil {
 		return err
 	}
 	return w.mustNotContain("data-invalid-filters")
@@ -268,7 +268,7 @@ func (w *World) StepModelFiguresPricesOrderingPoliciesReferenceResul() error {
 	if err := w.get(benchVectorURL); err != nil {
 		return err
 	}
-	if err := w.mustContain(`data-count="5"`); err != nil {
+	if err := w.mustContain(`data-count="12"`); err != nil {
 		return err
 	}
 	figures, err := loadBenchmarkVectorFigures()

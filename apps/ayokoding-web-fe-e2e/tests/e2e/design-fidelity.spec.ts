@@ -286,7 +286,8 @@ test.describe("AI benchmark controls (DWT-007)", () => {
   });
 
   test("the tier bars and colour dots take the old tier colours", async ({ page }) => {
-    await openLight(page, benchmark);
+    // Terminal-Bench supplies a rated model in each tier even when consensus tiers change.
+    await openLight(page, `${benchmark}?benchmark=terminal-bench`);
     const expected: Array<[string, string]> = [
       ["ultra", TIER_ULTRA],
       ["planning", TIER_PLANNING],

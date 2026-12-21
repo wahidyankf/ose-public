@@ -1,50 +1,78 @@
 # Provenance — ayokoding-data
 
 How each dataset was sourced, when it was last checked, and the rules its
-numbers obey. Values and dates below are copied verbatim from the source
-comments that used to live only in the TypeScript data modules; nothing here
-was re-sourced during the JSON migration.
+numbers obey. The JSON migration preserved the values and dates from the
+former TypeScript data modules. Subsequent refreshes update each dataset
+and its corresponding provenance below.
 
 ## AI benchmark — `data/ai-benchmark.json`
 
-- **Last checked as a whole:** `2026-11-15` (`dataset.lastUpdated`). The
-  November figures refresh re-read every operator board: AA Coding Agent Index
-  v2.1 (DeepSWE dropped, Terminal-Bench 4.1, re-graded SWE-Atlas-QnA-AA),
-  Datacurve DeepSWE v1.1 (unchanged), AA Terminal-Bench 4.0 eval (top-3),
-  official Terminal-Bench board (moved to 4.1, unusable for 4.0), Vals AI
-  Terminal-Bench 4.0 (updated 2026-11-11, top-3 named), Scale SWE-Atlas QnA
-  board (unchanged figures). Version pins kept (DeepSWE 1.1, Terminal-Bench
-  4.0, SWE-Atlas QnA); figures follow the operator order against current
-  publications, unchanged historical figures kept where no current pinned
-  figure exists. Added the FrontierCode-AA 2.0 benchmark (fourth composite
-  parameter, equal weight) from AA's per-model runs. No roster rows added or
-  removed; no model is older than two years.
+- **Last checked as a whole** on `2026-12-21` (`dataset.lastUpdated`). This
+  refresh updates the roster and prices and upgrades two benchmark pins.
+  Terminal-Bench moves from 4.0 to 4.1 and SWE-Atlas moves from QnA to QnA-AA.
+  DeepSWE 1.1 and FrontierCode-AA 2.0 retain their pins. Superseded figures
+  have been removed. Historical figures remain where no current result on
+  the pinned version exists. The refreshed roster contains 121 models, with
+  independent figures for 38 on DeepSWE, 61 on Terminal-Bench, 30 on SWE-Atlas,
+  and 31 on FrontierCode-AA.
 - **Roster rule.** Every model from the four frontier vendors (Anthropic,
   OpenAI, Google, xAI); every model on the catalog harnesses (OpenCode Go and
   Command Code) with an identified vendor; each listed harness's own in-house
   models (`Cursor Composer`), keeping up to three generations of each line
   that are still served. A serving variant a catalog lists under its own id
   is its own row.
-- **Figure priority.** Independent runs only; for each (model, benchmark) the
-  first available source wins:
-  1. Artificial Analysis Coding Agent Index v1.5 — the model's best published
-     configuration in its own harness (multi-model combinations excluded);
-  2. DeepSWE: Datacurve's v1.1 board (best effort level);
-     Terminal-Bench 4.0: Artificial Analysis' evaluation page, then the
-     official board, then Vals AI; SWE-Atlas QnA: Scale AI's board.
+- **Figure priority.** Use independent runs only, choosing the first available
+  source in the following order for each model and benchmark.
+  1. [Artificial Analysis Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents),
+     the model's best published configuration in its own harness (highest
+     index). Exclude routers and multi-model combinations.
+  2. [Datacurve's DeepSWE 1.1 board](https://deepswe.datacurve.ai/) at the best
+     published effort level. For Terminal-Bench 4.1, use the
+     [Artificial Analysis evaluation page](https://artificialanalysis.ai/evaluations/terminalbench-4-1),
+     then the [official board](https://www.tbench.ai/leaderboard), then
+     [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1).
+     SWE-Atlas QnA-AA and FrontierCode-AA 2.0 use the Artificial Analysis index alone.
+
+  Use the published index only to select a run configuration. Record that run's
+  individual benchmark results. Extract exact published scores from the public leaderboard data, identifying
+  serving variants separately and retaining the run configuration and source
+  for each result. The Terminal-Bench maintainers independently regraded the
+  saved 4.0 runs for 4.1. The leaderboard accepts maintainer-run submissions as stated in its
+  [submission policy](https://github.com/harbor-framework/terminal-bench/blob/main/leaderboard/SUBMIT.md).
+  The [4.1 release notes](https://www.tbench.ai/news/terminal-bench-4-1) describe the regrade.
+  The [maintainers' original run records](https://github.com/harbor-framework/terminal-bench/pull/1844)
+  establish the Terminal-Bench anchor provenance.
+
 - **Price fallback.** The vendor's standard API rate per 1M tokens; where the
   vendor publishes no reachable price page, the OpenCode-listed rate for a
   model an OpenCode harness sells (`listedBy: "opencode"`), else the Command
   Code-listed rate (`listedBy: "commandcode"`).
-- **Operator checks.** All five operator pages last read `2026-11-15`.
-  Source-stated updates: Datacurve `2026-09-22`, Terminal-Bench official board
-  now 4.1 (`2026-11`), Vals AI 4.0 board `2026-11-11`. Pricing pages last read
-  `2026-11-14`.
-- **Scoring configuration.** Four composite benchmarks (DeepSWE 1.1,
-  Terminal-Bench 4.0, SWE-Atlas QnA, FrontierCode-AA 2.0), equal weights,
-  pinned operator order, minimum coverage of 2, anchored tiers (ultra →
-  `claude-opus-5`, planning → `gpt-5.6-sol`, execution → `claude-sonnet-5`),
-  blend ratio 3:1 input:output tokens.
+- **Operator checks.** The refresh read the current benchmark publications on
+  `2026-12-21`. The official board and Vals report updates on `2026-12-20`, and
+  Datacurve reports `2026-09-22`. The 23 pricing sources in `priceSources`
+  all have a `checkedOn` date of `2026-12-21`. The refresh adds vendor
+  pricing sources from Amazon, Meituan, Subquadratic, and Tencent.
+- **Scoring configuration.** A model matches the highest anchor whose raw score
+  it meets or exceeds on each pinned benchmark. Below the execution anchor it
+  is fast. The model needs scores on at least two benchmarks to qualify for a
+  consensus tier. It takes the tier held on the most benchmarks if that tier
+  accounts for at least half of its scored benchmarks, with ties going to
+  the higher tier. No composite or average score is computed. The price blend
+  uses a 3:1 input-to-output token ratio.
+- **Anchor recalibration.** The December upgrade retains the existing
+  Terminal-Bench anchors on 4.1. The QnA-AA selection uses models that are
+  still served with general access and have scores on the new pin. Anchor
+  scores must descend strictly. The selection preserves the most existing anchor ids, then
+  minimizes the sum of absolute tier-rank changes on models with data on both
+  the old and new versions. The model ids break ties lexicographically.
+
+  | Benchmark           | Ultra               | Planning        | Execution          |
+  | ------------------- | ------------------- | --------------- | ------------------ |
+  | DeepSWE 1.1         | `claude-opus-5`     | `gpt-5.6-sol`   | `claude-sonnet-5`  |
+  | Terminal-Bench 4.1  | `claude-opus-5`     | `gpt-5.6-sol`   | `claude-sonnet-5`  |
+  | SWE-Atlas QnA-AA    | `claude-sonnet-5-5` | `gemini-helium` | `claude-haiku-5-5` |
+  | FrontierCode-AA 2.0 | `claude-fable-5-1`  | `muse-wonder`   | `muse-spark-1.3`   |
+
 - **Re-sourcing:** `apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md`.
 
 ## Cost of living — `data/cost-of-living.json`
@@ -87,8 +115,9 @@ was re-sourced during the JSON migration.
   in `data/fx.json`, and the TypeScript adapter recomposes the same object.
 - `test-vectors/*.json` are snapshots of the current implementation's
   outputs (scoring, cost, savings, minimum role, formatting, query encoding).
-  They are fixed expectations for every runtime, including the Go port: a
-  mismatch returns to extraction, never to an edited expectation.
+  During migration they serve as fixed expectations for every runtime.
+  An intentional data refresh re-derives the affected expectations from
+  the refreshed dataset.
 
 ## Consumers
 

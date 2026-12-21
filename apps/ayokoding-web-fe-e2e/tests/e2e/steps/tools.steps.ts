@@ -39,17 +39,17 @@ async function refreshBody(page: Page): Promise<void> {
 }
 
 // The planning vector in consensus order: tier, then agreeing benchmarks, then benchmarks rated, then id.
-const benchNames = ["GPT-5.6 Sol", "GLM-5.3", "Grok 4.7", "Qwen3.8 Max", "GPT-6 Sol"];
+const benchNames = ["Mistral 5 Flash", "Muse Ember 1.1", "GLM-5.3", "GLM-5.3 Flash", "Grok 4.7"];
 const benchCounts = [
+  "3 of 3 benchmarks",
   "3 of 3 benchmarks",
   "2 of 4 benchmarks",
   "2 of 4 benchmarks",
   "2 of 4 benchmarks",
-  "2 of 3 benchmarks",
 ];
-const benchPrices = ["$8.00", "$2.15", "$3.00", "$3.00", "$4.00"];
+const benchPrices = ["$0.308", "$0.14", "$2.15", "$0.238", "$3.00"];
 const benchPagePath = "/en/tools/ai-benchmark";
-const noConsensusModelID = "gemini-3.8-flash";
+const noConsensusModelID = "kimi-k3.1-pro";
 const insufficientModelID = "claude-haiku-4-5";
 const ratedTierLabels = ["Ultra", "Planning & orchestration", "Execution", "Fast"];
 
@@ -141,7 +141,7 @@ Then(
 );
 
 Given("the roster holds a model whose benchmarks do not agree on one tier", async () => {
-  // The shared roster's gemini-3.8-flash splits below half on its benchmarks.
+  // The shared roster's kimi-k3.1-pro splits below half on its benchmarks.
 });
 
 Then("that model is listed inside the closed {string} disclosure", async ({ page }, label: string) => {
@@ -233,7 +233,7 @@ Then("it lists the tier anchors of each benchmark with their scores", async ({ p
 });
 
 Then("it names the consensus tiers and the four benchmarks as the score basis options", async ({ page }) => {
-  for (const option of ["Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA", "FrontierCode-AA"]) {
+  for (const option of ["Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA-AA", "FrontierCode-AA"]) {
     expect(bodyOf(page)).toContain(option);
   }
 });
@@ -284,7 +284,7 @@ Given("a benchmark URL contains invalid or unknown filter values", async ({ page
 Then("the tool uses the existing codec's valid defaults for those values", async ({ page }) => {
   // Unknown scalars recover to unset under the current codec, so the
   // comparison stays usable over the full shared roster.
-  expect(bodyOf(page)).toContain('data-count="109"');
+  expect(bodyOf(page)).toContain('data-count="121"');
   expect(bodyOf(page)).not.toContain("data-invalid-filters");
 });
 
@@ -301,7 +301,7 @@ When("either implementation reads the data and generates its reference results",
 });
 
 Then("model figures, prices, ordering policies, and reference results remain unchanged", async ({ page }) => {
-  expect(bodyOf(page)).toContain('data-count="5"');
+  expect(bodyOf(page)).toContain('data-count="12"');
   expectBenchmarkOrder(bodyOf(page));
   for (const marker of benchPrices) {
     expect(bodyOf(page)).toContain(marker);

@@ -11,9 +11,9 @@
   },
   "scoredBenchmarks": {
     "glm-5.3": ["deep-swe", "terminal-bench", "swe-atlas-qna", "frontiercode-aa"],
-    "kimi-k3": ["deep-swe", "terminal-bench", "swe-atlas-qna"],
-    "claude-opus-5": ["deep-swe", "terminal-bench", "swe-atlas-qna"],
-    "gpt-5.6-sol": ["deep-swe", "terminal-bench", "swe-atlas-qna"],
+    "kimi-k3": ["deep-swe", "terminal-bench"],
+    "claude-opus-5": ["deep-swe", "terminal-bench"],
+    "gpt-5.6-sol": ["deep-swe", "terminal-bench"],
     "claude-sonnet-5": ["deep-swe", "terminal-bench"],
     "gemini-4-argon": ["deep-swe", "terminal-bench", "swe-atlas-qna", "frontiercode-aa"],
     "claude-haiku-4-5": [],
@@ -31,13 +31,13 @@
   },
   "blendedPrice": {
     "glm-5.3": 2.15,
-    "kimi-k3": 6,
-    "claude-opus-5": 10,
-    "gpt-5.6-sol": 8,
-    "claude-sonnet-5": 4,
-    "gemini-4-argon": 4,
-    "claude-haiku-4-5": 2,
-    "composer-2.5": 1
+    "kimi-k3": 6.0,
+    "claude-opus-5": 10.0,
+    "gpt-5.6-sol": 8.0,
+    "claude-sonnet-5": 4.0,
+    "gemini-4-argon": 8.0,
+    "claude-haiku-4-5": 2.0,
+    "composer-2.5": 1.0
   },
   "priceRatio": [
     {
@@ -48,13 +48,13 @@
     {
       "candidate": "gemini-4-argon",
       "reference": "claude-opus-5",
-      "value": 0.4
+      "value": 0.8
     }
   ],
   "filterCounts": [
     {
       "state": {},
-      "count": 109
+      "count": 121
     },
     {
       "state": {
@@ -66,20 +66,20 @@
       "state": {
         "tier": "ultra"
       },
-      "count": 1
+      "count": 17
     },
     {
       "state": {
         "harness": "command-code-pro",
         "tier": "planning"
       },
-      "count": 5
+      "count": 12
     },
     {
       "state": {
         "harness": "opencode-go"
       },
-      "count": 33
+      "count": 32
     }
   ],
   "substitutes": {

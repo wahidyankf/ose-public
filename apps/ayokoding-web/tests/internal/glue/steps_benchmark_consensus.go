@@ -3,7 +3,7 @@ package glue
 // Steps for the AI benchmark consensus scenarios: the rated tier sections and
 // their rule line, the consensus count on each rated row, the closed
 // no-consensus and insufficient-data disclosures, and the methodology text.
-// The examples are the shared roster's own: gemini-3.8-flash splits below half
+// The examples are the shared roster's own: kimi-k3.1-pro splits below half
 // (no consensus), and claude-haiku-4-5 has no benchmark that reaches two tiered
 // results (insufficient).
 
@@ -16,7 +16,7 @@ import (
 
 const (
 	benchPagePath         = "/en/tools/ai-benchmark"
-	noConsensusModelID    = "gemini-3.8-flash"
+	noConsensusModelID    = "kimi-k3.1-pro"
 	insufficientModelID   = "claude-haiku-4-5"
 	noConsensusOpenTag    = `<details class="bench-disclosure" data-no-consensus>`
 	insufficientOpenTag   = `<details class="bench-disclosure" data-insufficient>`
@@ -102,7 +102,7 @@ func (w *World) StepEveryRatedModelRowShowsConsensusCount() error {
 }
 
 // StepRosterHoldsModelWithoutConsensus is the Given for a split model; the
-// shared roster's gemini-3.8-flash is that model.
+// shared roster's kimi-k3.1-pro is that model.
 func (w *World) StepRosterHoldsModelWithoutConsensus() error {
 	return nil
 }
@@ -219,7 +219,7 @@ func (w *World) StepMethodologyStatesScoreBasisRule() error {
 
 // StepMethodologyNamesFiveScoreBasisOptions checks that the methodology names the consensus tiers and the four benchmarks.
 func (w *World) StepMethodologyNamesFiveScoreBasisOptions() error {
-	for _, option := range []string{"Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA", "FrontierCode-AA"} {
+	for _, option := range []string{"Consensus tiers", "DeepSWE", "Terminal-Bench", "SWE-Atlas QnA-AA", "FrontierCode-AA"} {
 		if err := w.mustContain(option); err != nil {
 			return err
 		}

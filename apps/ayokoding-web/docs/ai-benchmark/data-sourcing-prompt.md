@@ -159,8 +159,9 @@ own "last updated" date, and the benchmark version each score belongs to.
    hard-coded consumer of the old numbers: the Go benchmark fragment order and marker test, the Go and e2e
    empty-combination URLs (recompute the harness×tier matrix and pick a combo with zero models), the e2e `benchNames` /
    `benchPrices` plus its order assertion, and the usability aria-label figure test.
-8. Check the tiers still make sense: every per-benchmark anchor must land in its own benchmark tier
-   (an invariant test), and any model that moves consensus tier should be explainable from its
+8. Check the tier invariants. Each per-benchmark anchor must be a general-access model with a score on that
+   benchmark and a newer model from the same vendor in the roster. The anchor scores must descend strictly,
+   and every anchor must land in its own benchmark tier. Explain any model's consensus-tier change from its
    per-benchmark tiers.
 9. Run the guards. The integration tests decode the real file and check the embedded copy.
 

@@ -61,8 +61,9 @@ and its corresponding provenance below.
   uses a 3:1 input-to-output token ratio.
 - **Anchor recalibration.** The December upgrade retains the existing
   Terminal-Bench anchors on 4.1. The QnA-AA selection uses models that are
-  still served with general access and have scores on the new pin. Anchor
-  scores must descend strictly. The selection preserves the most existing anchor ids, then
+  still served with general access, have scores on the new pin, and have
+  a newer model from the same vendor in the roster. Anchor scores must
+  descend strictly. The selection preserves the most existing anchor ids, then
   minimizes the sum of absolute tier-rank changes on models with data on both
   the old and new versions. The model ids break ties lexicographically.
 
@@ -70,7 +71,7 @@ and its corresponding provenance below.
   | ------------------- | ------------------- | --------------- | ------------------ |
   | DeepSWE 1.1         | `claude-opus-5`     | `gpt-5.6-sol`   | `claude-sonnet-5`  |
   | Terminal-Bench 4.1  | `claude-opus-5`     | `gpt-5.6-sol`   | `claude-sonnet-5`  |
-  | SWE-Atlas QnA-AA    | `claude-sonnet-5-5` | `gemini-helium` | `claude-haiku-5-5` |
+  | SWE-Atlas QnA-AA    | `claude-sonnet-5-5` | `gpt-6.1-terra` | `claude-haiku-5-5` |
   | FrontierCode-AA 2.0 | `claude-fable-5-1`  | `muse-wonder`   | `muse-spark-1.3`   |
 
 - **Re-sourcing:** `apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md`.
@@ -115,9 +116,10 @@ and its corresponding provenance below.
   in `data/fx.json`, and the TypeScript adapter recomposes the same object.
 - `test-vectors/*.json` are snapshots of the current implementation's
   outputs (scoring, cost, savings, minimum role, formatting, query encoding).
-  During migration they serve as fixed expectations for every runtime.
-  An intentional data refresh re-derives the affected expectations from
-  the refreshed dataset.
+  During migration they serve as fixed expectations for every runtime. A value
+  mismatch returns to extraction, never to an edited expectation. To re-source
+  a dataset after migration, follow its sourcing prompt and re-derive the
+  affected expectations from the verified refreshed dataset.
 
 ## Consumers
 

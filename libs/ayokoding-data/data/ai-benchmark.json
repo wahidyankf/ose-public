@@ -220,11 +220,6 @@
           "output": 25,
           "source": "https://platform.claude.com/docs/en/about-claude/pricing",
           "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 10.79,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -721,11 +716,6 @@
           "source": "https://developers.openai.com/api/docs/pricing",
           "listedBy": "vendor",
           "note": "Promotional price, held at least through 2026-11-21."
-        },
-        "costPerTask": {
-          "usd": 6.35,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -873,11 +863,6 @@
           "output": 1.2,
           "source": "https://developers.openai.com/api/docs/pricing",
           "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 0.44,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1102,11 +1087,6 @@
           "source": "https://ai.google.dev/gemini-api/docs/pricing",
           "listedBy": "vendor",
           "note": "Promotional through 2026-12-31; $1.50 / $7.50 from 2027-01-01."
-        },
-        "costPerTask": {
-          "usd": 2.47,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1313,11 +1293,6 @@
           "source": "https://docs.x.ai/docs/models",
           "listedBy": "vendor",
           "note": "Prompts of 200K tokens or more: $4 / $12."
-        },
-        "costPerTask": {
-          "usd": 3.57,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1643,11 +1618,6 @@
           "output": 15,
           "source": "https://platform.kimi.ai/",
           "listedBy": "vendor"
-        },
-        "costPerTask": {
-          "usd": 5.05,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -1730,11 +1700,6 @@
           "source": "https://api-docs.deepseek.com/quick_start/pricing",
           "listedBy": "vendor",
           "note": "Peak-hour rate; off-peak is half."
-        },
-        "costPerTask": {
-          "usd": 0.24,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         },
         "note": "DeepSeek says it routes this name to V4.1 Flash from 2026-09-14 until V4.1 Pro launches; its price page still lists V4 Pro."
       },
@@ -1824,11 +1789,6 @@
           "output": 1.2,
           "source": "https://commandcode.ai/models",
           "listedBy": "commandcode"
-        },
-        "costPerTask": {
-          "usd": 0.09,
-          "operator": "artificial-analysis",
-          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -3565,7 +3525,7 @@
       },
       "swe-atlas-qna": {
         "ultra": "claude-sonnet-5-5",
-        "planning": "gemini-helium",
+        "planning": "gpt-6.1-terra",
         "execution": "claude-haiku-5-5"
       },
       "frontiercode-aa": {

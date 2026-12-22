@@ -1533,6 +1533,16 @@ gates:
       run-on:
         pull-request:
           reason: "Exercise the JavaScript toolchain validator's positive and negative cases."
+    - id: agent-policy-router-tests
+      type: check
+      command:
+        executable: node
+        args:
+          - { literal: --test }
+          - { literal: scripts/agent-policy-router.test.mjs }
+      run-on:
+        pull-request:
+          reason: "Exercise the policy router's refusal of calls under a checkout git cannot resolve."
     - id: js-lint
       type: check
       command:

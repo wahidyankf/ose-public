@@ -235,7 +235,8 @@ function resolveCheckout(directory) {
   }
 }
 /**
- * The checkout root of a path, or undefined outside every checkout or when git does not show it.
+ * The checkout root of a path, or undefined outside every checkout. Throws when a `.git` entry holds the path but git
+ * did not show its checkout, so that the call is refused rather than treated as outside every repository.
  * @param {string} target
  * @returns {string | undefined}
  */
@@ -248,6 +249,9 @@ export function repositoryRoot(target) {
     directory = path.dirname(directory);
   }
   const checkout = resolveCheckout(directory);
+  if (checkout.state === "unresolved") {
+    throw new Error("Checkout could not be resolved");
+  }
   return checkout.state === "root" ? checkout.root : undefined;
 }
 /**
@@ -878,11 +882,6 @@ export async function route(payload, { scope = "global", harness, startupCwd = p
       return;
     }
     const owner = first.session_root;
-    // A call below a .git entry whose checkout git did not show is refused, rather than dropped as if it were outside
-    // every repository, unless git ran and showed that no work tree holds it, here or in any directory above it.
-    if (owner === undefined && resolveCheckout(first.session_cwd).state === "unresolved") {
-      return denial("Policy router could not identify the repository root; tool refused.");
-    }
     const selected = calls.filter((call) => {
       if (!call.repo_root) {
         return false;

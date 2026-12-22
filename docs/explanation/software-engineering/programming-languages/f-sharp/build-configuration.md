@@ -23,6 +23,8 @@ created: 2026-03-09
 
 # F# Build Configuration
 
+> **Not enforced in this repository.** No F# project is tracked here, and no gate runs Fantomas or FSharpLint. The rules below describe the standard for F# code in a repository that enforces them.
+
 ## Prerequisite Knowledge
 
 **REQUIRED**: You MUST understand F# fundamentals from [AyoKoding F# Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/f-sharp/_index.md) before using these standards.
@@ -425,7 +427,7 @@ this note names.
 ## Related Standards
 
 - [Coding Standards](coding-standards.md) - Module structure that drives file ordering
-- [Code Quality Standards](code-quality-standards.md) - Fantomas pinned in `.config/dotnet-tools.json`
+- [Code Quality Standards](code-quality-standards.md) - Fantomas pinned in `.config/dotnet-tools.json` where a repository uses .NET tools; this one pins none
 - [Testing Standards](testing-standards.md) - Test project also follows ordering rules
 
 ## Related Documentation

@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
 
+import type {
+  CoursePage,
+  ResumeCourse,
+  ResumePath,
+  CompletionToggle,
+  CopyControl,
+  ProgressRecord,
+  SidebarControl,
+  TabGroup,
+  ThemeControl,
+  ThemePreference,
+} from "./progress";
 import {
   PROGRESS_KEY,
   RESET_CONTROL_ID,
@@ -9,12 +21,10 @@ import {
   recordVisit,
   resumeView,
   withPath,
-  type CoursePage,
-  type ResumeCourse,
-  type ResumePath,
   clearRecord,
   completedInCourse,
   confirmReset,
+  resetDialogAsker,
   courseCompletedCount,
   courseProgressOf,
   courseStateLabel,
@@ -46,19 +56,38 @@ import {
   wireSidebarResize,
   wireTabGroup,
   wireThemeToggle,
-  type CompletionToggle,
-  type CopyControl,
-  type ProgressRecord,
-  type SidebarControl,
-  type TabGroup,
-  type ThemeControl,
-  type ThemePreference,
 } from "./progress";
 
-function memoryStorage(initial: Record<string, string> = {}) {
+const TOO_LONG_COMPLETION_KEY_LENGTH = 513;
+const OVER_LIMIT_COMPLETED_COUNT = 2001;
+const EXPECTED_REOPENED_COURSE_COMPLETED = 2;
+const PROGRESS_TOTAL_PAGES = 2;
+const TAB_FIXTURE_COUNT = 2;
+const INITIAL_TAB_SELECTION_EVENT_COUNT = 2;
+const REQUESTED_DESKTOP_SIDEBAR_WIDTH_PX = 240;
+const DESKTOP_VIEWPORT_PX = 1280;
+const TOO_NARROW_REQUEST_PX = 50;
+const EXPECTED_DESKTOP_MIN_WIDTH_PX = 192;
+const TOO_WIDE_REQUEST_PX = 900;
+const EXPECTED_DESKTOP_MAX_WIDTH_PX = 448;
+const MOBILE_VIEWPORT_PX = 375;
+const EXPECTED_MOBILE_CLAMPED_WIDTH_PX = 131;
+const TABLET_REQUEST_WIDTH_PX = 200;
+const TABLET_VIEWPORT_PX = 768;
+const RESIZED_SIDEBAR_WIDTH_PX = 260;
+const INVALID_PRIMITIVE_RECORD = 42;
+const MAX_COMPLETED_ENTRIES_FIXTURE = 2000;
+const OUT_OF_RANGE_TAB_INDEX = 2;
+
+function memoryStorage(initial: Readonly<Record<string, string>> = {}): {
+  read: (key: string) => string | null;
+  write: (key: string, value: string) => void;
+  remove: (key: string) => void;
+  snapshot: () => Record<string, string>;
+} {
   const store = new Map(Object.entries(initial));
   return {
-    read: (key: string) => (store.has(key) ? (store.get(key) as string) : null),
+    read: (key: string) => store.get(key) ?? null,
     write: (key: string, value: string) => {
       store.set(key, value);
     },
@@ -69,9 +98,98 @@ function memoryStorage(initial: Record<string, string> = {}) {
   };
 }
 
+const withCompleted = (completed: readonly string[]): ProgressRecord =>
+  loadRecord(memoryStorage({ [PROGRESS_KEY]: JSON.stringify({ ...emptyRecord(), completed }) }).read);
+
+function tabHarness(count = TAB_FIXTURE_COUNT): {
+  group: TabGroup;
+  selected: boolean[];
+  activated: number[];
+  selections: ((index: number) => void)[];
+} {
+  const selected: boolean[] = [];
+  const activated: number[] = [];
+  const selections: ((index: number) => void)[] = [];
+  const group: TabGroup = {
+    labels: tabLabels("first,second", count),
+    panels: Array.from({ length: count }, () => ({
+      setSelected: (selectedValue) => {
+        selected.push(selectedValue);
+      },
+    })),
+    setActive: (index) => {
+      activated.push(index);
+    },
+    onSelect: (handler) => {
+      selections.push(handler);
+    },
+  };
+  return { group, selected, activated, selections };
+}
+
+function themeHarness(saved: string | null): {
+  wired: boolean;
+  selections: ((preference: ThemePreference) => void)[];
+  applied: () => ThemePreference;
+  stored: () => string | null;
+} {
+  const written = new Map<string, string>();
+  if (saved !== null) {
+    written.set("theme", saved);
+  }
+  let applied: ThemePreference = "light";
+  const selections: ((preference: ThemePreference) => void)[] = [];
+  const control: ThemeControl = {
+    setPreference: (preference) => {
+      applied = preference;
+    },
+    onSelect: (handler) => {
+      selections.push(handler);
+    },
+  };
+  const wired = wireThemeToggle(control, {
+    read: (key) => written.get(key) ?? null,
+    write: (key, value) => {
+      written.set(key, value);
+    },
+  });
+  return { wired, selections, applied: () => applied, stored: () => written.get("theme") ?? null };
+}
+
+function harness(confirmed: boolean): {
+  wired: boolean;
+  removed: string[];
+  notices: string[];
+  focused: () => number;
+} {
+  const removed: string[] = [];
+  const notices: string[] = [];
+  let focused = 0;
+  const wired = wireResetControl(
+    {
+      focus: () => {
+        focused += 1;
+      },
+    },
+    {
+      setText: (message: string) => {
+        notices.push(message);
+      },
+    },
+    {
+      confirmDialog: (_message: string, settle: (confirmed: boolean) => void) => {
+        settle(confirmed);
+      },
+      remove: (key: string) => {
+        removed.push(key);
+      },
+      labels: { confirm: "Reset all learning progress in this browser?", done: "Progress reset." },
+    },
+  );
+  return { wired, removed, notices, focused: () => focused };
+}
+
 describe("path landing course status (P6-Fix-Learn, AYB-064)", () => {
-  const withCompleted = (completed: string[]) =>
-    loadRecord(memoryStorage({ [PROGRESS_KEY]: JSON.stringify({ ...emptyRecord(), completed }) }).read);
   // The page keys a course lists: its own sequence, which the course landing, the path rows, and the lesson bar share.
   const setup = ["setup", "hello-world"];
 
@@ -171,13 +289,18 @@ describe("browser progress v1 contract (P2)", () => {
   });
 
   it("rejects records that break the exact v1 bounds", () => {
-    const tooLong = "x".repeat(513);
+    const tooLong = "x".repeat(TOO_LONG_COMPLETION_KEY_LENGTH);
     expect(isValidRecord({ version: 1, completed: [tooLong], lastPath: "", lastCourse: "" })).toBe(false);
     expect(isValidRecord({ version: 1, completed: [], lastPath: tooLong, lastCourse: "" })).toBe(false);
     expect(isValidRecord({ version: 1, completed: [], lastPath: "", lastCourse: tooLong })).toBe(false);
     expect(isValidRecord({ version: 2, completed: [], lastPath: "", lastCourse: "" })).toBe(false);
     expect(
-      isValidRecord({ version: 1, completed: new Array(2001).fill("go-basics/x"), lastPath: "", lastCourse: "" }),
+      isValidRecord({
+        version: 1,
+        completed: Array.from({ length: OVER_LIMIT_COMPLETED_COUNT }, () => "go-basics/x"),
+        lastPath: "",
+        lastCourse: "",
+      }),
     ).toBe(false);
   });
 
@@ -228,14 +351,18 @@ describe("browser progress v1 contract (P2)", () => {
       },
     );
     saveRecord(shared.write, markComplete(loadRecord(shared.read), "go-basics/hello-world"));
-    for (const listener of listeners) listener(PROGRESS_KEY);
+    for (const listener of listeners) {
+      listener(PROGRESS_KEY);
+    }
     expect(second.completed).toEqual(["go-basics/hello-world"]);
-    for (const listener of listeners) listener("theme");
+    for (const listener of listeners) {
+      listener("theme");
+    }
     expect(second.completed).toEqual(["go-basics/hello-world"]);
   });
 
   it("claims the progress island once across htmx re-initialization", () => {
-    const element = { dataset: {} as Record<string, string | undefined> };
+    const element: { dataset: Record<string, string | undefined> } = { dataset: {} };
     expect(claimProgressIsland(element)).toBe(true);
     expect(claimProgressIsland(element)).toBe(false);
   });
@@ -254,7 +381,7 @@ describe("browser progress v1 contract (P2)", () => {
     record = { ...record, lastPath: "backend-id", lastCourse: "go-basics" };
     const reopened = { ...record, lastPath: "other-path" };
     expect(completedInCourse(reopened, "go-basics")).toEqual(["go-basics/hello-world", "go-basics/setup"]);
-    expect(courseCompletedCount(reopened, "go-basics")).toBe(2);
+    expect(courseCompletedCount(reopened, "go-basics")).toBe(EXPECTED_REOPENED_COURSE_COMPLETED);
     expect(courseCompletedCount(reopened, "go-web")).toBe(0);
     expect(markIncomplete(reopened, "go-basics/setup").completed).toEqual(["go-basics/hello-world"]);
   });
@@ -263,7 +390,13 @@ describe("browser progress v1 contract (P2)", () => {
 describe("completion toggle wiring (P3 E1)", () => {
   const labels = { mark: "Mark as complete", unmark: "Mark as not complete" };
 
-  function toggleHarness(initial: string[] = []) {
+  function toggleHarness(initial: readonly string[] = []): {
+    wired: boolean;
+    storage: ReturnType<typeof memoryStorage>;
+    handlers: (() => void)[];
+    state: () => { pressed: boolean; label: string };
+    notices: string[];
+  } {
     const storage = memoryStorage(
       initial.length > 0
         ? {
@@ -278,7 +411,7 @@ describe("completion toggle wiring (P3 E1)", () => {
     );
     let pressed = false;
     let label = "";
-    const handlers: Array<() => void> = [];
+    const handlers: (() => void)[] = [];
     const toggle: CompletionToggle = {
       pageID: "go-basics/hello-world",
       setPressed: (next, text) => {
@@ -292,7 +425,11 @@ describe("completion toggle wiring (P3 E1)", () => {
     const notices: string[] = [];
     const wired = wireCompletionToggle(
       toggle,
-      { setText: (message) => notices.push(message) },
+      {
+        setText: (message) => {
+          notices.push(message);
+        },
+      },
       { read: storage.read, write: storage.write, labels },
     );
     return {
@@ -356,13 +493,22 @@ describe("completion toggle wiring (P3 E1)", () => {
     wireCompletionToggle(
       {
         pageID: "go-basics/hello-world",
-        setPressed: () => undefined,
+        setPressed: () => {
+          // This fixture observes only progress records reported to the caller.
+        },
         onToggle: (next) => {
           handler = next;
         },
       },
       null,
-      { read: storage.read, write: storage.write, labels, onChange: (record) => seen.push(record) },
+      {
+        read: storage.read,
+        write: storage.write,
+        labels,
+        onChange: (record) => {
+          seen.push(record);
+        },
+      },
     );
     handler?.();
     expect(seen.map((record) => record.completed)).toEqual([["go-basics/hello-world"]]);
@@ -375,8 +521,18 @@ describe("completion toggle wiring (P3 E1)", () => {
     const record = markComplete(emptyRecord(), "go-basics/hello-world");
     const done = refreshCourseDisplay(
       [
-        { pageID: "go-basics/hello-world", setCompleted: (v) => void seen.set("go-basics/hello-world", v) },
-        { pageID: "go-basics/setup", setCompleted: (v) => void seen.set("go-basics/setup", v) },
+        {
+          pageID: "go-basics/hello-world",
+          setCompleted: (v) => {
+            seen.set("go-basics/hello-world", v);
+          },
+        },
+        {
+          pageID: "go-basics/setup",
+          setCompleted: (v) => {
+            seen.set("go-basics/setup", v);
+          },
+        },
       ],
       record,
     );
@@ -386,12 +542,18 @@ describe("completion toggle wiring (P3 E1)", () => {
   });
 
   it("formats the course count from the page pattern", () => {
-    expect(formatProgressCount(1, 2, "{done} of {total} pages done")).toBe("1 of 2 pages done");
-    expect(formatProgressCount(1, 2, "{done} dari {total} halaman selesai")).toBe("1 dari 2 halaman selesai");
+    expect(formatProgressCount(1, PROGRESS_TOTAL_PAGES, "{done} of {total} pages done")).toBe("1 of 2 pages done");
+    expect(formatProgressCount(1, PROGRESS_TOTAL_PAGES, "{done} dari {total} halaman selesai")).toBe(
+      "1 dari 2 halaman selesai",
+    );
   });
 
   it("detects blocked storage from a throwing probe", () => {
-    expect(detectBlockedStorage(() => {})).toBe(false);
+    expect(
+      detectBlockedStorage(() => {
+        /* The allowed storage probe must complete without throwing. */
+      }),
+    ).toBe(false);
     expect(
       detectBlockedStorage(() => {
         throw new Error("blocked");
@@ -403,10 +565,16 @@ describe("completion toggle wiring (P3 E1)", () => {
 describe("copy control wiring (P3 E4)", () => {
   const labels = { copy: "Copy", copied: "Copied", failed: "Copy failed" };
 
-  function copyHarness(source = "package main") {
-    const handlers: Array<() => void> = [];
-    const states: Array<string> = [];
-    const shown: Array<string> = [];
+  function copyHarness(source = "package main"): {
+    wired: boolean;
+    handlers: (() => void)[];
+    states: string[];
+    shown: string[];
+    copied: () => string;
+  } {
+    const handlers: (() => void)[] = [];
+    const states: string[] = [];
+    const shown: string[] = [];
     let copied = "";
     const control: CopyControl = {
       source,
@@ -419,9 +587,8 @@ describe("copy control wiring (P3 E4)", () => {
       },
     };
     const wired = wireCopyControl(control, {
-      copyText: (text) => {
+      copyText: async (text) => {
         copied = text;
-        return Promise.resolve();
       },
       labels,
     });
@@ -439,9 +606,9 @@ describe("copy control wiring (P3 E4)", () => {
   });
 
   it("announces failures without copying", async () => {
-    const states: Array<string> = [];
-    const shown: Array<string> = [];
-    const handlers: Array<() => void> = [];
+    const states: string[] = [];
+    const shown: string[] = [];
+    const handlers: (() => void)[] = [];
     const wired = wireCopyControl(
       {
         source: "x",
@@ -454,7 +621,9 @@ describe("copy control wiring (P3 E4)", () => {
         },
       },
       {
-        copyText: () => Promise.reject(new Error("denied")),
+        copyText: async () => {
+          throw new Error("denied");
+        },
         labels,
       },
     );
@@ -470,9 +639,8 @@ describe("copy control wiring (P3 E4)", () => {
     let called = false;
     expect(
       wireCopyControl(null, {
-        copyText: () => {
+        copyText: async () => {
           called = true;
-          return Promise.resolve();
         },
         labels,
       }),
@@ -482,70 +650,38 @@ describe("copy control wiring (P3 E4)", () => {
 });
 
 describe("tab group wiring (P3 E5)", () => {
-  function tabHarness(count = 2) {
-    const selected: boolean[] = [];
-    const activated: number[] = [];
-    const selections: Array<(index: number) => void> = [];
-    const group: TabGroup = {
-      labels: tabLabels("first,second", count),
-      panels: Array.from({ length: count }, () => ({
-        setSelected: (selectedValue) => {
-          selected.push(selectedValue);
-        },
-      })),
-      setActive: (index) => {
-        activated.push(index);
-      },
-      onSelect: (handler) => {
-        selections.push(handler);
-      },
-    };
-    return { group, selected, activated, selections };
-  }
-
   it("shows exactly the selected panel and reports tab order", () => {
-    expect(tabLabels("first,second", 2)).toEqual(["first", "second"]);
-    expect(tabLabels("", 2)).toEqual(["Tab 1", "Tab 2"]);
-    expect(nextTabIndex(1, 2, 1)).toBe(0);
-    expect(nextTabIndex(0, 2, -1)).toBe(1);
-    const { group, selected, activated, selections } = tabHarness(2);
+    expect(tabLabels("first,second", TAB_FIXTURE_COUNT)).toEqual(["first", "second"]);
+    expect(tabLabels("", TAB_FIXTURE_COUNT)).toEqual(["Tab 1", "Tab 2"]);
+    expect(nextTabIndex(1, TAB_FIXTURE_COUNT, 1)).toBe(0);
+    expect(nextTabIndex(0, TAB_FIXTURE_COUNT, -1)).toBe(1);
+    const { group, selected, activated, selections } = tabHarness(TAB_FIXTURE_COUNT);
     expect(wireTabGroup(group)).toBe(true);
     expect(selected).toEqual([true, false]);
     expect(activated).toEqual([0]);
     selections[0]?.(1);
-    expect(selected.slice(2)).toEqual([false, true]);
+    expect(selected.slice(INITIAL_TAB_SELECTION_EVENT_COUNT)).toEqual([false, true]);
     expect(activated).toEqual([0, 1]);
   });
 
   it("reports a missing or empty tab group without touching panels", () => {
     expect(wireTabGroup(null)).toBe(false);
-    expect(wireTabGroup({ labels: [], panels: [], setActive: () => {}, onSelect: () => {} })).toBe(false);
+    expect(
+      wireTabGroup({
+        labels: [],
+        panels: [],
+        setActive: () => {
+          /* No-op. */
+        },
+        onSelect: () => {
+          /* No-op. */
+        },
+      }),
+    ).toBe(false);
   });
 });
 
 describe("theme toggle wiring (P3 E7)", () => {
-  function themeHarness(saved: string | null) {
-    const written = new Map<string, string>();
-    if (saved !== null) written.set("theme", saved);
-    let applied: ThemePreference = "light";
-    const selections: Array<(preference: ThemePreference) => void> = [];
-    const control: ThemeControl = {
-      setPreference: (preference) => {
-        applied = preference;
-      },
-      onSelect: (handler) => {
-        selections.push(handler);
-      },
-    };
-    const wired = wireThemeToggle(control, {
-      read: (key) => (written.has(key) ? (written.get(key) as string) : null),
-      write: (key, value) => {
-        written.set(key, value);
-      },
-    });
-    return { wired, selections, applied: () => applied, stored: () => written.get("theme") ?? null };
-  }
-
   it("restores the saved preference and applies each choice with persistence", () => {
     const { wired, selections, applied, stored } = themeHarness("dark");
     expect(wired).toBe(true);
@@ -576,7 +712,7 @@ describe("theme toggle wiring (P3 E7)", () => {
 
   it("survives blocked storage without throwing", () => {
     let applied: ThemePreference = "light";
-    const selections: Array<(preference: ThemePreference) => void> = [];
+    const selections: ((preference: ThemePreference) => void)[] = [];
     expect(
       wireThemeToggle(
         {
@@ -619,20 +755,24 @@ describe("theme toggle wiring (P3 E7)", () => {
 describe("sidebar resize wiring (P3 E7)", () => {
   it("parses and clamps persisted widths within the 15%-35% band", () => {
     expect(parseSidebarWidth(null)).toBeNull();
-    expect(parseSidebarWidth("240")).toBe(240);
+    expect(parseSidebarWidth("240")).toBe(REQUESTED_DESKTOP_SIDEBAR_WIDTH_PX);
     expect(parseSidebarWidth("-10")).toBeNull();
     expect(parseSidebarWidth("huge")).toBeNull();
-    expect(clampSidebarWidth(240, 1280)).toBe(240);
-    expect(clampSidebarWidth(50, 1280)).toBe(192);
-    expect(clampSidebarWidth(900, 1280)).toBe(448);
-    expect(clampSidebarWidth(240, 375)).toBe(131);
-    expect(clampSidebarWidth(200, 768)).toBe(200);
+    expect(clampSidebarWidth(REQUESTED_DESKTOP_SIDEBAR_WIDTH_PX, DESKTOP_VIEWPORT_PX)).toBe(
+      REQUESTED_DESKTOP_SIDEBAR_WIDTH_PX,
+    );
+    expect(clampSidebarWidth(TOO_NARROW_REQUEST_PX, DESKTOP_VIEWPORT_PX)).toBe(EXPECTED_DESKTOP_MIN_WIDTH_PX);
+    expect(clampSidebarWidth(TOO_WIDE_REQUEST_PX, DESKTOP_VIEWPORT_PX)).toBe(EXPECTED_DESKTOP_MAX_WIDTH_PX);
+    expect(clampSidebarWidth(REQUESTED_DESKTOP_SIDEBAR_WIDTH_PX, MOBILE_VIEWPORT_PX)).toBe(
+      EXPECTED_MOBILE_CLAMPED_WIDTH_PX,
+    );
+    expect(clampSidebarWidth(TABLET_REQUEST_WIDTH_PX, TABLET_VIEWPORT_PX)).toBe(TABLET_REQUEST_WIDTH_PX);
   });
 
   it("restores the saved width and persists resizes", () => {
     const written = new Map<string, string>([["ayokoding-sidebar-width", "240"]]);
     let applied = 240;
-    const resizes: Array<(next: number) => void> = [];
+    const resizes: ((next: number) => void)[] = [];
     const control: SidebarControl = {
       getWidth: () => applied,
       setWidth: (px) => {
@@ -643,25 +783,25 @@ describe("sidebar resize wiring (P3 E7)", () => {
       },
     };
     expect(
-      wireSidebarResize(control, () => 1280, {
-        read: (key) => (written.has(key) ? (written.get(key) as string) : null),
+      wireSidebarResize(control, () => DESKTOP_VIEWPORT_PX, {
+        read: (key) => written.get(key) ?? null,
         write: (key, value) => {
           written.set(key, value);
         },
       }),
     ).toBe(true);
-    expect(applied).toBe(240);
-    resizes[0]?.(260);
-    expect(applied).toBe(260);
+    expect(applied).toBe(REQUESTED_DESKTOP_SIDEBAR_WIDTH_PX);
+    resizes[0]?.(RESIZED_SIDEBAR_WIDTH_PX);
+    expect(applied).toBe(RESIZED_SIDEBAR_WIDTH_PX);
     expect(written.get("ayokoding-sidebar-width")).toBe("260");
-    resizes[0]?.(900);
-    expect(applied).toBe(448);
+    resizes[0]?.(TOO_WIDE_REQUEST_PX);
+    expect(applied).toBe(EXPECTED_DESKTOP_MAX_WIDTH_PX);
   });
 
   it("reports a missing handle without touching storage", () => {
     let called = false;
     expect(
-      wireSidebarResize(null, () => 1280, {
+      wireSidebarResize(null, () => DESKTOP_VIEWPORT_PX, {
         read: () => {
           called = true;
           return null;
@@ -676,32 +816,6 @@ describe("sidebar resize wiring (P3 E7)", () => {
 });
 
 describe("reset control wiring", () => {
-  function harness(confirmed: boolean) {
-    const removed: string[] = [];
-    const notices: string[] = [];
-    let focused = 0;
-    const wired = wireResetControl(
-      {
-        focus: () => {
-          focused += 1;
-        },
-      },
-      {
-        setText: (message: string) => {
-          notices.push(message);
-        },
-      },
-      {
-        confirmDialog: () => confirmed,
-        remove: (key: string) => {
-          removed.push(key);
-        },
-        labels: { confirm: "Reset all learning progress in this browser?", done: "Progress reset." },
-      },
-    );
-    return { wired, removed, notices, focused: () => focused };
-  }
-
   it("clears only the progress key, announces, and refocuses on confirm", () => {
     const { wired, removed, notices, focused } = harness(true);
     expect(wired).toBe(true);
@@ -720,16 +834,20 @@ describe("reset control wiring", () => {
       done: "Progres diatur ulang.",
     };
     wireResetControl(
-      { focus: () => undefined },
+      {
+        focus: () => {
+          // This fixture checks the injected messages. Another test observes refocusing.
+        },
+      },
       {
         setText: (message: string) => {
           notices.push(message);
         },
       },
       {
-        confirmDialog: (message: string) => {
+        confirmDialog: (message: string, settle: (confirmed: boolean) => void) => {
           asked.push(message);
-          return true;
+          settle(true);
         },
         remove: (key: string) => {
           removed.push(key);
@@ -757,7 +875,9 @@ describe("reset control wiring", () => {
         },
       },
       {
-        confirmDialog: () => false,
+        confirmDialog: (_message: string, settle: (confirmed: boolean) => void) => {
+          settle(false);
+        },
         remove: (key: string) => {
           removed.push(key);
         },
@@ -773,9 +893,9 @@ describe("reset control wiring", () => {
     let called = false;
     expect(
       wireResetControl(null, null, {
-        confirmDialog: () => {
+        confirmDialog: (_message: string, settle: (confirmed: boolean) => void) => {
           called = true;
-          return true;
+          settle(true);
         },
         remove: () => {
           called = true;
@@ -791,7 +911,7 @@ describe("unit coverage edges", () => {
   it("rejects non-object records without throwing", () => {
     expect(isValidRecord("nope")).toBe(false);
     expect(isValidRecord(null)).toBe(false);
-    expect(isValidRecord(42)).toBe(false);
+    expect(isValidRecord(INVALID_PRIMITIVE_RECORD)).toBe(false);
   });
 
   it("falls back to empty for a well-formed but invalid record", () => {
@@ -800,9 +920,12 @@ describe("unit coverage edges", () => {
   });
 
   it("refuses new completions once the record is full", () => {
-    const full = { ...emptyRecord(), completed: new Array(2000).fill("go-basics/x") };
+    const full = {
+      ...emptyRecord(),
+      completed: Array.from({ length: MAX_COMPLETED_ENTRIES_FIXTURE }, () => "go-basics/x"),
+    };
     const done = markComplete(full, "go-basics/new");
-    expect(done.completed).toHaveLength(2000);
+    expect(done.completed).toHaveLength(MAX_COMPLETED_ENTRIES_FIXTURE);
     expect(done.completed).not.toContain("go-basics/new");
   });
 
@@ -815,7 +938,7 @@ describe("unit coverage edges", () => {
 
   it("stays put when no tabs exist", () => {
     expect(nextTabIndex(0, 0, 1)).toBe(0);
-    expect(nextTabIndex(2, -1, -1)).toBe(0);
+    expect(nextTabIndex(OUT_OF_RANGE_TAB_INDEX, -1, -1)).toBe(0);
   });
 
   it("rejects zero and unsafe persisted widths", () => {
@@ -910,6 +1033,11 @@ describe("withPath and courseNextHref (AYB-096, AYB-100)", () => {
 
   it("opens the first unfinished page of a course in progress", () => {
     expect(courseNextHref(withRecord({ completed: ["go-basics/setup"] }), goBasics)).toBe(goBasics.hrefs[1]);
+  });
+
+  it("falls back to the landing when the next page link is missing from the catalog", () => {
+    const incomplete = { ...goBasics, hrefs: [] };
+    expect(courseNextHref(withRecord({ completed: ["go-basics/setup"] }), incomplete)).toBe(goBasics.href);
   });
 
   it("opens the landing of a finished course", () => {
@@ -1049,6 +1177,11 @@ describe("courseStartAction (AYB-100)", () => {
     { key: "hello-world", href: goBasics.hrefs[1] ?? "", title: "Hello World" },
   ];
 
+  it("keeps the start control when the course has no listed page", () => {
+    const record = withRecord({ completed: ["go-basics/setup"] });
+    expect(courseStartAction(record, "go-basics", [])).toBeNull();
+  });
+
   it("keeps the start control when the reader has no page of the course done", () => {
     expect(courseStartAction(emptyRecord(), "go-basics", pages)).toBeNull();
   });
@@ -1065,5 +1198,75 @@ describe("courseStartAction (AYB-100)", () => {
   it("reviews the first page once every page is done", () => {
     const record = withRecord({ completed: ["go-basics/setup", "go-basics/hello-world"] });
     expect(courseStartAction(record, "go-basics", pages)).toEqual({ kind: "review", href: goBasics.hrefs[0] });
+  });
+});
+
+// The ResetDialogLike type is the dialog shape the reset asker accepts.
+type ResetDialogLike = NonNullable<Parameters<typeof resetDialogAsker>[0]>;
+
+// The fakeDialog helper records the questions a reset dialog is asked and lets a test close it with a choice.
+function fakeDialog(): { dialog: ResetDialogLike; opened: string[]; closeWith: (value: string) => void } {
+  const opened: string[] = [];
+  const listeners: (() => void)[] = [];
+  let returned = "";
+  return {
+    dialog: {
+      open: (question: string) => {
+        opened.push(question);
+      },
+      onClose: (listener: () => void) => {
+        listeners.push(listener);
+      },
+      choice: () => returned,
+    },
+    opened,
+    closeWith: (value: string) => {
+      returned = value;
+      for (const listener of listeners) {
+        listener();
+      }
+    },
+  };
+}
+
+describe("reset dialog asker", () => {
+  it("opens the question and settles true when the reader confirms", () => {
+    const fake = fakeDialog();
+    const settled: boolean[] = [];
+    resetDialogAsker(fake.dialog)("Reset all learning progress in this browser?", (confirmed) => {
+      settled.push(confirmed);
+    });
+    expect(fake.opened).toEqual(["Reset all learning progress in this browser?"]);
+    fake.closeWith("confirm");
+    expect(settled).toEqual([true]);
+  });
+
+  it("settles false when the dialog closes without a choice", () => {
+    const fake = fakeDialog();
+    const settled: boolean[] = [];
+    resetDialogAsker(fake.dialog)("Question", (confirmed) => {
+      settled.push(confirmed);
+    });
+    fake.closeWith("");
+    expect(settled).toEqual([false]);
+  });
+
+  it("settles false when the dialog is missing", () => {
+    const settled: boolean[] = [];
+    resetDialogAsker(null)("Question", (confirmed) => {
+      settled.push(confirmed);
+    });
+    expect(settled).toEqual([false]);
+  });
+
+  it("settles each question once, so a later close with no question pending does nothing", () => {
+    const fake = fakeDialog();
+    const settled: boolean[] = [];
+    resetDialogAsker(fake.dialog)("Question", (confirmed) => {
+      settled.push(confirmed);
+    });
+    fake.closeWith("confirm");
+    fake.closeWith("confirm");
+    expect(settled).toEqual([true]);
   });
 });

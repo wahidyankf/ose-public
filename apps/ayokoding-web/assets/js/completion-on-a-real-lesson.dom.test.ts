@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 
-import { type CompletionToggle, type Reader, type Writer, loadRecord, wireCompletionToggle } from "./progress";
+import type { CompletionToggle, Reader, Writer } from "./progress";
+import { loadRecord, wireCompletionToggle } from "./progress";
 
 // Browser-helper unit for the browser-progress scenario "Completion on a real lesson survives a reload" (AC-22, P7-FE).
 // The lesson markup is the completion region the lesson template renders (layout of [data-lesson-nav] with its
@@ -21,7 +22,7 @@ function lessonMarkup(page: string): string {
   );
 }
 
-// storageDouble is the in-memory browser storage the progress helper reads and writes through.
+// The `storageDouble` helper is the in-memory browser storage the progress helper reads and writes through.
 function storageDouble(): { read: Reader; write: Writer } {
   const values = new Map<string, string>();
   return {
@@ -32,10 +33,10 @@ function storageDouble(): { read: Reader; write: Writer } {
   };
 }
 
-// toggleOf adapts the rendered completion button to the progress helper's toggle contract.
+// The `toggleOf` helper adapts the rendered completion button to the progress helper's toggle contract.
 function toggleOf(button: HTMLElement): CompletionToggle {
   return {
-    pageID: button.dataset["page"] ?? "",
+    pageID: button.dataset.page ?? "",
     setPressed(pressed, label) {
       button.setAttribute("aria-pressed", String(pressed));
       button.textContent = label;
@@ -46,11 +47,13 @@ function toggleOf(button: HTMLElement): CompletionToggle {
   };
 }
 
-// openLesson renders the lesson markup as a fresh page load would, and wires its completion toggle to the storage.
-function openLesson(storage: { read: Reader; write: Writer }): HTMLElement {
+// The `openLesson` helper renders the lesson markup as a fresh page load would, and wires its completion toggle to the storage.
+function openLesson(storage: Readonly<{ read: Reader; write: Writer }>): HTMLElement {
   document.body.innerHTML = lessonMarkup(PAGE);
   const button = document.querySelector<HTMLElement>("[data-progress-control='complete-trigger']");
-  if (button === null) throw new Error("the lesson markup has no completion trigger");
+  if (button === null) {
+    throw new Error("the lesson markup has no completion trigger");
+  }
   wireCompletionToggle(toggleOf(button), null, { read: storage.read, write: storage.write, labels });
   return button;
 }

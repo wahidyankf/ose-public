@@ -16,7 +16,7 @@ This convention implements/respects the following core principles:
 
 - **[Reproducibility First](../../../principles/software-engineering/reproducibility.md)**:
   The build on Vercel must produce the same outputs as a local `nx build`. All steps that `nx
-build` depends on must also run during the Vercel build.
+  build` depends on must also run during the Vercel build.
 
 ## Conventions Implemented/Respected
 
@@ -66,7 +66,7 @@ runs in a constrained serverless environment where it may exceed function timeou
 
 ```json
 {
-  "buildCommand": "npx tsx src/scripts/generate-search-data.ts && next build"
+  "buildCommand": "pnpm exec tsx src/scripts/generate-search-data.ts && next build"
 }
 ```
 

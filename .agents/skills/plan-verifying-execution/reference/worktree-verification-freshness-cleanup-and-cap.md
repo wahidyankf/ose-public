@@ -7,7 +7,7 @@ cleanup/evidence requirements.
 1. **Freshness sync was performed (Step 0 freshness gate)**
    - Look for execution-log or delivery-notes evidence that the worktree was synced with
      `origin/main` before implementation began (e.g., the `Worktree gate: passed (… up to date with
-origin/main)` line, or a recorded `git merge --ff-only origin/main` / `git rebase origin/main`
+     origin/main)` line, or a recorded `git merge --ff-only origin/main` / `git rebase origin/main`
      step).
    - No sync evidence: **MEDIUM** finding (the gate may have run unrecorded; flag for manual review).
 

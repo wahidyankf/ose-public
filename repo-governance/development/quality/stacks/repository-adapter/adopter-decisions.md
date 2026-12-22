@@ -17,8 +17,8 @@ Adoption never loosens a stronger local rule. Each row below is one decision and
 | -------------------------------------------------------------- | --------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [F#](../fsharp-standards.md)                                   | web framework         | Giraffe                                                       | handlers compose as plain functions                                                                                                                                                                            |
 | [F#](../fsharp-standards.md)                                   | test framework        | xUnit v3, with TickSpec binding the Gherkin                   | TickSpec runs the canonical `.feature` files                                                                                                                                                                   |
-| [JavaScript](../javascript-standards.md)                       | check scope           | none yet (deviation)                                          | `scripts/*.mjs` have no type-check gate; the gap is recorded here until one is chosen                                                                                                                          |
-| [JavaScript](../javascript-standards.md)                       | test runner           | the built-in `node --test`                                    | no dependency; `npm run test:validators` runs it                                                                                                                                                               |
+| [JavaScript](../javascript-standards.md)                       | check scope           | project-wide `checkJs` with three frozen evidence waivers     | the named artifacts below preserve historical execution evidence                                                                                                                                               |
+| [JavaScript](../javascript-standards.md)                       | test runner           | the built-in `node --test`                                    | no dependency; `pnpm run test:validators` runs it                                                                                                                                                              |
 | [Go](../golang-standards.md)                                   | assertions            | the `testing` package only                                    | a Go project needs no assertion dependency                                                                                                                                                                     |
 | [Go](../golang-standards.md)                                   | integration selection | a separate test directory                                     | A Go project with no local-resource boundary records the omitted target in its README                                                                                                                          |
 | [Go](../golang-standards.md)                                   | web framework         | standard library only (`net/http`, `html/template`) with htmx | `ayokoding-web` renders server-side HTML with htmx fragment endpoints by user decision; no Go web framework dependency, recorded here as the non-F# backend decision the local backend-languages rule requires |
@@ -28,6 +28,21 @@ Adoption never loosens a stronger local rule. Each row below is one decision and
 | [React](../react-standards/library-decisions.md)               | store                 | XState, where state outgrows context                          | shared flows are explicit state machines                                                                                                                                                                       |
 | [React](../react-standards/library-decisions.md)               | query                 | TanStack Query                                                | mutations and optimistic updates built in                                                                                                                                                                      |
 | [React](../react-standards/library-decisions.md)               | forms                 | controlled components with a Zod schema                       | no form library dependency; Zod already validates boundaries                                                                                                                                                   |
+
+The JavaScript check excludes these three frozen execution-evidence scripts. They preserve historical provenance,
+have no active executable consumer, and were outside the former Nx project lint scope. The
+[archive rationale](../../markdown/archive-exclusion.md) explains why historical records remain frozen.
+
+- `plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/webkit-focus-probe.cjs`
+- `plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.mjs`
+- `plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Harness/e2e-304-probe.js`
+
+All other authored JavaScript remains in the declared check scope, including active plan evidence. If an active
+consumer comes to depend on an excluded artifact, re-evaluate its waiver.
+
+The root `tsconfig.json` extends the JavaScript check project and explicitly lists the already-imported
+`scripts/agent-policy-client.ts`. This entry lets type-aware oxlint discover the client and its Node types. It does
+not change the effective checked-file inventory.
 
 ## Local Rules Stronger Than the Catalog
 

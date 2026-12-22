@@ -26,7 +26,7 @@ GREEN: added the `examples:check` target plus its `full` configuration to
 `npx nx show project ayokoding-www` resolves the target exactly as specified.
 
 - `EXAMPLES-CHECK`: exit 0. Stdout shows `0 opted-in courses; nothing to
-run` and `0 of 126 applicable courses covered` (measured 2026-10-18;
+  run` and `0 of 126 applicable courses covered` (measured 2026-10-18;
   the plan text's 116 is stale — 126 courses are applicable on the day).
 - `docker ps -a --filter label=ayokoding.run` at that point: header only,
   no containers.
@@ -65,7 +65,7 @@ exit 1 with `ayokoding.examples.stdout-mismatch` naming line 3
 - `.github/workflows/_reusable-ayokoding-www-examples-check.yml` (new) and
   `.github/workflows/ayokoding-www-examples-check.yml` (new, monthly cron
   `17 3 1 * *` verbatim from tech-docs/007), both `permissions:
-contents: read`. The reusable workflow runs the Nx target
+  contents: read`. The reusable workflow runs the Nx target
   (`--configuration=full` for `all`), rotates the buildx cache folder the
   CLI writes beside (`<dir>-new`, per `containerplan/build.go` cache flags),
   and appends `examples coverage` to `$GITHUB_STEP_SUMMARY`.

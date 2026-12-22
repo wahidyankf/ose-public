@@ -18,22 +18,21 @@ path's formatter by extension (no per-project `format` or `format:check` Nx targ
 `pre-commit` Rhino applies the formatted bytes to the index; on the pull-request surface it replays
 the formatter and fails if any byte would change:
 
-| Paths                                                          | Formatter                                                       |
-| -------------------------------------------------------------- | --------------------------------------------------------------- |
-| `*.{md,js,jsx,ts,tsx,mjs,cjs,json,yml,yaml,css,scss,html,sql}` | `prettier --write`                                              |
-| `*.rs`                                                         | `rustfmt --edition 2024`                                        |
-| `*.fs`                                                         | `fantomas`                                                      |
-| `*.py`                                                         | `ruff format --no-cache`                                        |
-| `*.go`                                                         | `gofmt -w`                                                      |
-| `*.{ex,exs}`                                                   | `scripts/format-elixir.sh` (CWD-aware wrapper for `mix format`) |
-| `*.cs`                                                         | `csharpier format`                                              |
-| `*.dart`                                                       | `dart format`                                                   |
-| `*.java`                                                       | `prettier --write` with `prettier-plugin-java`                  |
-| `*.sh`                                                         | `shfmt -w`                                                      |
-| `*.tf`                                                         | `tofu fmt`                                                      |
-| `*.lua`                                                        | `stylua`                                                        |
-| `*.{c,h}`                                                      | `clang-format -i`                                               |
-| `BUILD`, `BUILD.bazel`, `*.bzl`                                | `buildifier`                                                    |
+| Paths                                                      | Formatter                                                       |
+| ---------------------------------------------------------- | --------------------------------------------------------------- |
+| `*.{md,js,jsx,ts,tsx,mjs,cjs,json,yml,yaml,css,scss,html}` | `oxfmt`                                                         |
+| `*.sql`                                                    | pinned native SQL formatter                                     |
+| `*.rs`                                                     | `rustfmt --edition 2024`                                        |
+| `*.py`                                                     | `ruff format --no-cache`                                        |
+| `*.go`                                                     | `gofmt -w`                                                      |
+| `*.{ex,exs}`                                               | `scripts/format-elixir.sh` (CWD-aware wrapper for `mix format`) |
+| `*.dart`                                                   | `dart format`                                                   |
+| `*.java`                                                   | pinned `google-java-format` 2.0.0                               |
+| `*.sh`                                                     | `shfmt -w`                                                      |
+| `*.tf`                                                     | `tofu fmt`                                                      |
+| `*.lua`                                                    | `stylua`                                                        |
+| `*.{c,h}`                                                  | `clang-format -i`                                               |
+| `BUILD`, `BUILD.bazel`, `*.bzl`                            | `buildifier`                                                    |
 
 The per-project `format` and `format:check` Nx targets are **not standard lifecycle targets** and
 **must not be added**. One language uses a wrapper script because its formatter is invoked from a
@@ -42,12 +41,17 @@ project root rather than on bare file paths: `mix format` needs the root that re
 format a new file type, add its extension and formatter to `scripts/format-staged`; do not add a new
 gate or Nx target.
 
-Java has no wrapper and no build-tool formatter. `scripts/format-staged` sends each staged `*.java`
-path through the same Prettier call as the other Prettier paths. `.prettierrc.json` loads
-`prettier-plugin-java` only for `*.java`, through an `overrides` entry, so the plugin does not also
-reformat the Java code fences in Markdown. The `.cs`, `.java`, and `.go` files this repository tracks are
-AyoKoding course content under `apps/ayokoding-web/content/`, so `csharpier`, `prettier-plugin-java`, and
-`gofmt` keep that content consistently formatted.
+The Java route uses `google-java-format` 2.0.0 with Guava 33.8.0-jre and Error Prone annotations 2.52.0.
+The [installer](../../../../scripts/install-google-java-format.py) builds the pinned composition. SQL uses its own
+pinned native formatter.
+Preserve the staged-path formatter coverage for all existing language extensions. Confirm the selected
+formatter supports each routed extension and runs without changing unrelated paths. Keep the AyoKoding
+teaching artifacts unchanged during this toolchain migration, including their Java and SQL examples.
+The operational gate continues to route supported changed files to their applicable formatter.
+
+The pull-request surface also runs the oxfmt check required by the
+[JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md). This check does
+not write files.
 
 **Tool linting** — file-scoped registry gates in `repo-config.yml`, **not** Nx targets:
 

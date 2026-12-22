@@ -70,7 +70,7 @@ enumerated (no sampling).
 
 - Schema/headers: exact match. "No company list, count, or identifier is returned, not even an empty
   collection" — verified: body is the fixed problem object only, even with a forged `Authorization:
-Bearer` header and `page`/`pageSize` query params present.
+  Bearer` header and `page`/`pageSize` query params present.
 - **Correct-method verdict: full conformance. Wrong-method verdict: AET-001.**
 
 ## Global `components` conformance

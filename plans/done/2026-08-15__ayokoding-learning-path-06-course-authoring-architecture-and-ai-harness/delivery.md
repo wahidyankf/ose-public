@@ -165,7 +165,7 @@ No phase may create an additional worktree or branch. The final phase is the onl
 
   _Implementation notes (2026-08-14): Ran `npm install` in the declared worktree. Repaired the
   initially invalid `@bazel/buildifier` install with `npm install --include=dev`; `npm ls
-@bazel/buildifier --depth=0` now resolves `@bazel/buildifier@8.2.1` and its executable is present._
+  @bazel/buildifier --depth=0` now resolves `@bazel/buildifier@8.2.1` and its executable is present._
 
 - [x] [AI] Converge the toolchain: `npm run doctor -- --fix` — acceptance: exits 0 with no unresolved
       drift.

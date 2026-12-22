@@ -280,7 +280,7 @@ export const DonationTracker: React.FC<{ campaignId: string }> = ({ campaignId }
   // ❌ Bad - missing dependency
   useEffect(() => {
     fetchDonations(campaignId).then(setDonations);
-  }, []); // ESLint warning
+  }, []); // Oxlint react/exhaustive-deps checks missing dependencies when enabled
 
   // ✅ Good - empty deps when no external values used
   useEffect(() => {

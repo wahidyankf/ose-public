@@ -3,8 +3,17 @@
 // the design's fixed computed value. Colours are compared as sRGB triples read through
 // a canvas, so an oklch() value and the old lab() value of the same colour compare equal, within one 8-bit step per channel
 // (see expectSameColour). Behaviour: AYB-091 to AYB-094.
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { setStoredValue, THEME_KEY } from "./support/storage";
+
+const DESKTOP_VIEWPORT_WIDTH_PX = 1280;
+const PHONE_VIEWPORT_WIDTH_PX = 375;
+
+type DesignPage = Readonly<Pick<Page, "evaluate" | "goto" | "locator" | "reload" | "setViewportSize">>;
+interface DesignPageFixtures {
+  readonly page: DesignPage;
+}
 
 // The design's fixed sRGB values (light theme).
 const PRIMARY = "37, 99, 235";
@@ -24,7 +33,7 @@ const TIER_PLANNING = "0, 134, 140";
 const TIER_EXECUTION = "179, 112, 0";
 const TIER_FAST = "99, 93, 82";
 
-async function openLight(page: Page, route: string, width = 1280): Promise<void> {
+async function openLight(page: DesignPage, route: string, width = DESKTOP_VIEWPORT_WIDTH_PX): Promise<void> {
   await page.setViewportSize({ width, height: 800 });
   await page.goto(route);
   await setStoredValue(page, THEME_KEY, "light");
@@ -32,67 +41,80 @@ async function openLight(page: Page, route: string, width = 1280): Promise<void>
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
 }
 
-// visible returns the first visible match, so a desktop table and a mobile card that share text are told apart.
-function visible(page: Page, selector: string, text?: string): Locator {
+// The `visible` helper returns the first visible match, so a desktop table and a mobile card that share text are told apart.
+function visible(page: DesignPage, selector: string, text?: string): Locator {
   const base = text === undefined ? page.locator(selector) : page.locator(selector, { hasText: text });
   return base.filter({ visible: true }).first();
 }
 
-// rgbOf reads a CSS colour through a canvas, so every syntax (oklch, lab, rgb) compares as the same sRGB triple.
-async function rgbOf(page: Page, colour: string): Promise<string> {
+// The `rgbOf` helper reads a CSS colour through a canvas, so every syntax (oklch, lab, rgb) compares as the same sRGB triple.
+async function rgbOf(page: DesignPage, colour: string): Promise<string> {
   return page.evaluate((value) => {
-    const canvas = document.createElement("canvas");
+    const RGB_CHANNEL_COUNT = 3;
+    const canvas = globalThis.document.createElement("canvas");
     canvas.width = 1;
     canvas.height = 1;
     const context = canvas.getContext("2d");
-    if (!context) throw new Error("no 2d canvas context");
+    if (!context) {
+      throw new Error("no 2d canvas context");
+    }
     context.fillStyle = "#000";
     context.fillStyle = value;
     context.fillRect(0, 0, 1, 1);
-    return [...context.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(", ");
+    return context.getImageData(0, 0, 1, 1).data.slice(0, RGB_CHANNEL_COUNT).join(", ");
   }, colour);
 }
 
-// expectSameColour compares two sRGB triples to within one 8-bit step per channel. The engines round the oklch-to-sRGB
+// The `expectSameColour` helper compares two sRGB triples to within one 8-bit step per channel. The engines round the oklch-to-sRGB
 // conversion one unit apart: WebKit reads the planning tier as 0, 133, 139 where Chromium reads 0, 134, 140. An exact
 // match would pin that engine rounding rather than the token, so the old colours are matched to one step.
 function expectSameColour(actual: string, expected: string, message: string): void {
   const got = actual.split(",").map(Number);
   const want = expected.split(",").map(Number);
   expect(
-    got.every((channel, index) => Math.abs(channel - (want[index] ?? NaN)) <= 1),
+    got.every((channel, index) => Math.abs(channel - (want[index] ?? Number.NaN)) <= 1),
     `${message}: ${actual} against ${expected}`,
   ).toBe(true);
 }
 
-async function style(locator: Locator, properties: string[]): Promise<Record<string, string>> {
-  return locator.evaluate((element, names) => {
-    const computed = getComputedStyle(element);
+async function style(
+  locator: Readonly<Pick<Locator, "evaluate">>,
+  properties: readonly string[],
+): Promise<Record<string, string>> {
+  return locator.evaluate((element: Element, names) => {
+    const computed = globalThis.getComputedStyle(element);
     const out: Record<string, string> = {};
-    for (const name of names) out[name] = computed.getPropertyValue(name);
+    for (const name of names) {
+      out[name] = computed.getPropertyValue(name);
+    }
     return out;
   }, properties);
 }
 
-async function colourOf(locator: Locator, property: "backgroundColor" | "color" | "borderTopColor"): Promise<string> {
-  return locator.evaluate((element, name) => getComputedStyle(element)[name], property);
+async function colourOf(
+  locator: Readonly<Pick<Locator, "evaluate">>,
+  property: "backgroundColor" | "color" | "borderTopColor",
+): Promise<string> {
+  return locator.evaluate((element: Element, name) => globalThis.getComputedStyle(element)[name], property);
 }
 
-// settlesToColour waits until a hover transition ends on the expected colour, to within one 8-bit step per channel. A hover
+// The `settlesToColour` helper waits until a hover transition ends on the expected colour, to within one 8-bit step per channel. A hover
 // fades over its transition, so the colour is read until it settles, not at the first frame.
 async function settlesToColour(
-  page: Page,
-  locator: Locator,
+  page: DesignPage,
+  locator: Readonly<Pick<Locator, "evaluate">>,
   property: "backgroundColor" | "color",
   expected: string,
   message: string,
 ): Promise<void> {
-  const want = (await rgbOf(page, expected)).split(",").map(Number);
+  const expectedRgbText = await rgbOf(page, expected);
+  const want = expectedRgbText.split(",").map(Number);
   await expect
     .poll(
       async () => {
-        const got = (await rgbOf(page, await colourOf(locator, property))).split(",").map(Number);
-        return got.every((channel, index) => Math.abs(channel - (want[index] ?? NaN)) <= 1);
+        const actualRgbText = await rgbOf(page, await colourOf(locator, property));
+        const got = actualRgbText.split(",").map(Number);
+        return got.every((channel, index) => Math.abs(channel - (want[index] ?? Number.NaN)) <= 1);
       },
       { message },
     )
@@ -101,7 +123,7 @@ async function settlesToColour(
 
 // DWT-005 and AYB-094: the landing course-count badge is an uppercase tinted pill in its path's hue.
 test.describe("landing course-count badges (DWT-005)", () => {
-  test("each path badge is uppercase in its hue wash, as the old badge is", async ({ page }) => {
+  test("each path badge is uppercase in its hue wash, as the old badge is", async ({ page }: DesignPageFixtures) => {
     await openLight(page, "/en");
     const badges = page.locator("[data-landing-path] .card-badge");
     const count = await badges.count();
@@ -111,23 +133,26 @@ test.describe("landing course-count badges (DWT-005)", () => {
       teal: { wash: TEAL_WASH, ink: TEAL_INK },
       sage: { wash: SAGE_WASH, ink: SAGE_INK },
     };
-    for (let index = 0; index < count; index++) {
-      const badge = badges.nth(index);
-      const hue = (await badge.getAttribute("data-hue-badge")) ?? "";
-      const computed = await style(badge, ["text-transform", "font-size", "font-weight", "border-radius"]);
-      expect(computed["text-transform"], `${hue} badge case`).toBe("uppercase");
-      expect(computed["font-size"], `${hue} badge size`).toBe("11px");
-      expect(computed["font-weight"], `${hue} badge weight`).toBe("700");
-      expect(computed["border-radius"], `${hue} badge radius`).toBe("9999px");
-      if (hue in expected) {
-        expectSameColour(
-          await rgbOf(page, await colourOf(badge, "backgroundColor")),
-          expected[hue]!.wash,
-          `${hue} badge wash`,
-        );
-        expectSameColour(await rgbOf(page, await colourOf(badge, "color")), expected[hue]!.ink, `${hue} badge ink`);
-      }
-    }
+    await Promise.all(
+      Array.from({ length: count }, async (_, index): Promise<void> => {
+        const badge = badges.nth(index);
+        const hue = (await badge.getAttribute("data-hue-badge")) ?? "";
+        const computed = await style(badge, ["text-transform", "font-size", "font-weight", "border-radius"]);
+        expect(computed["text-transform"], `${hue} badge case`).toBe("uppercase");
+        expect(computed["font-size"], `${hue} badge size`).toBe("11px");
+        expect(computed["font-weight"], `${hue} badge weight`).toBe("700");
+        expect(computed["border-radius"], `${hue} badge radius`).toBe("9999px");
+        const colours = expected[hue];
+        if (colours !== undefined) {
+          expectSameColour(
+            await rgbOf(page, await colourOf(badge, "backgroundColor")),
+            colours.wash,
+            `${hue} badge wash`,
+          );
+          expectSameColour(await rgbOf(page, await colourOf(badge, "color")), colours.ink, `${hue} badge ink`);
+        }
+      }),
+    );
   });
 });
 
@@ -135,7 +160,7 @@ test.describe("landing course-count badges (DWT-005)", () => {
 test.describe("cost-of-living calculator controls (DWT-006)", () => {
   const calculator = "/en/tools/cost-of-living-calculator";
 
-  test("the selected tab is the primary fill with the primary text", async ({ page }) => {
+  test("the selected tab is the primary fill with the primary text", async ({ page }: DesignPageFixtures) => {
     await openLight(page, calculator);
     const tab = visible(page, ".calc-tab.is-active");
     await expect(tab).toHaveText("Cost of living");
@@ -145,7 +170,9 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
     expectSameColour(await rgbOf(page, await colourOf(tab, "color")), PRIMARY_FG, "selected tab text");
   });
 
-  test("the filter selects use the custom chevron, 14 px regular text, and a 44 px box", async ({ page }) => {
+  test("the filter selects use the custom chevron, 14 px regular text, and a 44 px box", async ({
+    page,
+  }: DesignPageFixtures) => {
     await openLight(page, calculator);
     const select = visible(page, "[data-geo-filters] select");
     const computed = await style(select, [
@@ -156,29 +183,31 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
       "padding-right",
       "background-image",
     ]);
-    expect(computed["appearance"]).toBe("none");
+    expect(computed.appearance).toBe("none");
     expect(computed["font-size"]).toBe("14px");
     expect(computed["font-weight"]).toBe("400");
-    expect(computed["height"]).toBe("44px");
+    expect(computed.height).toBe("44px");
     expect(computed["padding-right"]).toBe("32px");
     expect(computed["background-image"]).toContain("data:image/svg+xml");
   });
 
-  test("a disabled school type shows no option as selected", async ({ page }) => {
+  test("a disabled school type shows no option as selected", async ({ page }: DesignPageFixtures) => {
     await openLight(page, calculator);
     const group = page.locator("[data-school-type-row]");
     await expect(group.locator('[role="radiogroup"]')).toHaveAttribute("aria-disabled", "true");
     await expect(group.locator("input:checked")).toHaveCount(0);
     const option = group.locator(".calc-segment-option > span").first();
-    expect(await option.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    expect(await option.evaluate((element: Element) => globalThis.getComputedStyle(element).backgroundColor)).toBe(
+      "rgba(0, 0, 0, 0)",
+    );
   });
 
-  test("the default calculator shows no reset beside Area", async ({ page }) => {
+  test("the default calculator shows no reset beside Area", async ({ page }: DesignPageFixtures) => {
     await openLight(page, calculator);
     await expect(page.locator("[data-area-row] [data-filter-reset]")).toHaveCount(0);
   });
 
-  test("the healthcare badges are filled hue pills, bold and tracked", async ({ page }) => {
+  test("the healthcare badges are filled hue pills, bold and tracked", async ({ page }: DesignPageFixtures) => {
     await openLight(page, calculator);
     const honey = visible(page, ".calc-badge", "mandatory payroll insurance");
     const computed = await style(honey, ["font-size", "font-weight", "letter-spacing", "border-top-width"]);
@@ -196,10 +225,13 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
     expectSameColour(await rgbOf(page, await colourOf(sage, "color")), SAGE_INK, "sage badge text");
   });
 
-  test("the results table has no outer frame and a 14 px regular header on the page background", async ({ page }) => {
+  test("the results table has no outer frame and a 14 px regular header on the page background", async ({
+    page,
+  }: DesignPageFixtures) => {
     await openLight(page, `${calculator}?tab=savings&gross=4000`);
     const table = visible(page, ".calc-cost-desktop");
-    expect((await style(table, ["border-top-width"]))["border-top-width"]).toBe("0px");
+    const computedStyles = await style(table, ["border-top-width"]);
+    expect(computedStyles["border-top-width"]).toBe("0px");
     const header = visible(page, ".calc-table thead th");
     const computed = await style(header, ["font-size", "font-weight", "background-color"]);
     expect(computed["font-size"]).toBe("14px");
@@ -207,7 +239,7 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
     expect(computed["background-color"]).toBe("rgba(0, 0, 0, 0)");
   });
 
-  test("the savings sort is the inline header control, not a boxed button", async ({ page }) => {
+  test("the savings sort is the inline header control, not a boxed button", async ({ page }: DesignPageFixtures) => {
     await openLight(page, `${calculator}?tab=savings&gross=4000`);
     const sort = visible(page, ".calc-table thead [data-sort-toggle]");
     const computed = await style(sort, ["border-top-style", "background-color", "box-shadow"]);
@@ -216,7 +248,7 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
     expect(computed["box-shadow"]).toBe("none");
   });
 
-  test("the savings salary field is 14 px regular with 12 px of left padding", async ({ page }) => {
+  test("the savings salary field is 14 px regular with 12 px of left padding", async ({ page }: DesignPageFixtures) => {
     await openLight(page, `${calculator}?tab=savings&gross=4000`);
     const salary = visible(page, 'input[name="gross"]');
     const computed = await style(salary, [
@@ -229,12 +261,12 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
     expect(computed["font-size"]).toBe("14px");
     expect(computed["font-weight"]).toBe("400");
     expect(computed["padding-left"]).toBe("12px");
-    expect(computed["height"]).toBe("44px");
+    expect(computed.height).toBe("44px");
     expect(computed["border-top-left-radius"]).toBe("12px");
   });
 
-  test("the mobile city card head is a primary band with a white badge", async ({ page }) => {
-    await openLight(page, calculator, 375);
+  test("the mobile city card head is a primary band with a white badge", async ({ page }: DesignPageFixtures) => {
+    await openLight(page, calculator, PHONE_VIEWPORT_WIDTH_PX);
     const head = visible(page, ".calc-city-card-head");
     expectSameColour(await rgbOf(page, await colourOf(head, "backgroundColor")), PRIMARY, "city card head fill");
     expectSameColour(await rgbOf(page, await colourOf(head, "color")), PRIMARY_FG, "city card head text");
@@ -250,66 +282,72 @@ test.describe("cost-of-living calculator controls (DWT-006)", () => {
 test.describe("AI benchmark controls (DWT-007)", () => {
   const benchmark = "/en/tools/ai-benchmark";
 
-  test("the filter labels sit left-aligned over their selects", async ({ page }) => {
+  test("the filter labels sit left-aligned over their selects", async ({ page }: DesignPageFixtures) => {
     await openLight(page, benchmark);
     const label = visible(page, ".bench-filters .bench-controls label");
-    const offset = await label.evaluate((element) => {
+    const offset = await label.evaluate((element: Element) => {
       const select = element.querySelector("select");
-      const text = Array.from(element.childNodes).find(
-        (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+      const text = [...element.childNodes].find(
+        (node: Readonly<Pick<Node, "nodeType" | "textContent">>) =>
+          node.nodeType === globalThis.Node.TEXT_NODE && (node.textContent?.trim() ?? "") !== "",
       );
-      if (!select || !text) throw new Error("label has no text or no select");
-      const range = document.createRange();
+      if (!select || !text) {
+        throw new Error("label has no text or no select");
+      }
+      const range = globalThis.document.createRange();
       range.selectNodeContents(text);
       return range.getBoundingClientRect().left - select.getBoundingClientRect().left;
     });
     expect(Math.abs(offset), "label text offset from its select").toBeLessThan(1);
   });
 
-  test("the benchmark selects use the shared chevron select chrome", async ({ page }) => {
+  test("the benchmark selects use the shared chevron select chrome", async ({ page }: DesignPageFixtures) => {
     await openLight(page, benchmark);
     const select = visible(page, ".bench-filters select");
     const computed = await style(select, ["appearance", "font-size", "font-weight", "height"]);
-    expect(computed["appearance"]).toBe("none");
+    expect(computed.appearance).toBe("none");
     expect(computed["font-size"]).toBe("14px");
     expect(computed["font-weight"]).toBe("400");
-    expect(computed["height"]).toBe("44px");
+    expect(computed.height).toBe("44px");
   });
 
-  test("the reset is visibly disabled while no filter is set", async ({ page }) => {
+  test("the reset is visibly disabled while no filter is set", async ({ page }: DesignPageFixtures) => {
     await openLight(page, benchmark);
     const reset = visible(page, ".bench-filters [data-filter-reset]");
     await expect(reset).toHaveAttribute("aria-disabled", "true");
     const computed = await style(reset, ["opacity", "border-top-left-radius"]);
-    expect(computed["opacity"]).toBe("0.5");
+    expect(computed.opacity).toBe("0.5");
     expect(computed["border-top-left-radius"]).toBe("12px");
   });
 
-  test("the tier bars and colour dots take the old tier colours", async ({ page }) => {
+  test("the tier bars and colour dots take the old tier colours", async ({ page }: DesignPageFixtures) => {
     // Terminal-Bench supplies a rated model in each tier even when consensus tiers change.
     await openLight(page, `${benchmark}?benchmark=terminal-bench`);
-    const expected: Array<[string, string]> = [
+    const expected: [string, string][] = [
       ["ultra", TIER_ULTRA],
       ["planning", TIER_PLANNING],
       ["execution", TIER_EXECUTION],
       ["fast", TIER_FAST],
     ];
-    for (const [tier, rgb] of expected) {
-      const section = page.locator(`[data-tier-section="${tier}"]`).first();
-      const dot = section.locator("h3 > .bench-swatch").first();
-      expectSameColour(await rgbOf(page, await colourOf(dot, "backgroundColor")), rgb, `${tier} dot`);
-      const bar = section.locator(".bench-bar-fill").first();
-      expectSameColour(await rgbOf(page, await colourOf(bar, "backgroundColor")), rgb, `${tier} bar`);
-    }
+    await Promise.all(
+      expected.map(async ([tier, rgb]: readonly [string, string]): Promise<void> => {
+        const section = page.locator(`[data-tier-section="${tier}"]`).first();
+        const dot = section.locator("h3 > .bench-swatch").first();
+        expectSameColour(await rgbOf(page, await colourOf(dot, "backgroundColor")), rgb, `${tier} dot`);
+        const bar = section.locator(".bench-bar-fill").first();
+        expectSameColour(await rgbOf(page, await colourOf(bar, "backgroundColor")), rgb, `${tier} bar`);
+      }),
+    );
   });
 
-  test("the tier card keeps its 4 px left accent", async ({ page }) => {
+  test("the tier card keeps its 4 px left accent", async ({ page }: DesignPageFixtures) => {
     await openLight(page, benchmark);
     const section = visible(page, '[data-tier-section="ultra"]');
-    expect((await style(section, ["border-left-width"]))["border-left-width"]).toBe("4px");
+    const computedStyles = await style(section, ["border-left-width"]);
+    expect(computedStyles["border-left-width"]).toBe("4px");
   });
 
-  test("the limited-access chip is dashed and muted", async ({ page }) => {
+  test("the limited-access chip is dashed and muted", async ({ page }: DesignPageFixtures) => {
     await openLight(page, benchmark);
     const chip = visible(page, ".bench-chip-limited");
     const computed = await style(chip, ["border-top-style"]);
@@ -328,7 +366,7 @@ test.describe("P8T-23 design fidelity (AYB-111 to AYB-115)", () => {
   const OLD_NAV_HOVER = "lab(5.26078 1.68304 3.85763)";
   const OLD_CARD_HOVER_FILL = "lab(93.8639 11.7722 7.83559)";
 
-  test("a primary navigation link hovers to the full foreground colour", async ({ page }) => {
+  test("a primary navigation link hovers to the full foreground colour", async ({ page }: DesignPageFixtures) => {
     await openLight(page, home);
     // "Courses" is the link that is not the current page on the home page; the hover transition settles on the full colour.
     const link = visible(
@@ -341,16 +379,21 @@ test.describe("P8T-23 design fidelity (AYB-111 to AYB-115)", () => {
     await expect(link).toHaveCSS("text-decoration-line", "none");
   });
 
-  test("a landing path card hovers to the accent fill and the old medium shadow", async ({ page }) => {
+  test("a landing path card hovers to the accent fill and the old medium shadow", async ({
+    page,
+  }: DesignPageFixtures) => {
     await openLight(page, home);
     const card = visible(page, "[data-landing-path] a.card");
     await card.hover();
     await settlesToColour(page, card, "backgroundColor", OLD_CARD_HOVER_FILL, "hovered landing card fill");
     // The shadow's colour is serialised by the engine (oklab in Chromium); its offset, blur, and spread are the old values.
-    expect((await style(card, ["box-shadow"]))["box-shadow"]).toContain("0px 4px 8px -2px");
+    const computedStyles = await style(card, ["box-shadow"]);
+    expect(computedStyles["box-shadow"]).toContain("0px 4px 8px -2px");
   });
 
-  test("the catalog course title sets in the old 16 px, 600, tight-tracked type", async ({ page }) => {
+  test("the catalog course title sets in the old 16 px, 600, tight-tracked type", async ({
+    page,
+  }: DesignPageFixtures) => {
     await openLight(page, catalog);
     const title = visible(page, ".course-card-title");
     const computed = await style(title, ["font-size", "font-weight", "line-height", "letter-spacing"]);

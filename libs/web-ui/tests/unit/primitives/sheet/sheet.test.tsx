@@ -1,25 +1,23 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import {
-  Sheet,
-  SheetClose,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
-} from "../../../../src/primitives/sheet/sheet";
+import { Sheet, SheetClose, SheetTrigger, SheetContent, SheetFooter, SheetTitle } from "#ui/primitives/sheet";
+import { SheetFixtureHeader } from "./sheet-fixture-header";
+
+const SHEET_TRIGGER_LABEL = "Open";
+const SHEET_TITLE = "Sheet Title";
+const SHEET_DESCRIPTION = "Description";
+const SHEET_FOOTER = "Footer";
+const DISMISS_BUTTON_LABEL = "Dismiss";
+
+const FIXTURE_TITLE_TEXT = "Title";
 
 describe("Sheet primitive", () => {
   it("mounts trigger in the DOM", () => {
     render(
       <Sheet>
-        <SheetTrigger>Open</SheetTrigger>
+        <SheetTrigger>{SHEET_TRIGGER_LABEL}</SheetTrigger>
         <SheetContent>
-          <SheetHeader>
-            <SheetTitle>Sheet Title</SheetTitle>
-          </SheetHeader>
+          <SheetFixtureHeader title={SHEET_TITLE} />
         </SheetContent>
       </Sheet>,
     );
@@ -30,24 +28,21 @@ describe("Sheet primitive", () => {
     render(
       <Sheet open>
         <SheetContent showCloseButton={false}>
-          <SheetHeader>
-            <SheetTitle>Title</SheetTitle>
-            <SheetDescription>Description</SheetDescription>
-          </SheetHeader>
-          <SheetFooter>Footer</SheetFooter>
+          <SheetFixtureHeader title={FIXTURE_TITLE_TEXT} description={SHEET_DESCRIPTION} />
+          <SheetFooter>{SHEET_FOOTER}</SheetFooter>
         </SheetContent>
       </Sheet>,
     );
-    expect(screen.getByText("Title").getAttribute("data-slot")).toBe("sheet-title");
-    expect(screen.getByText("Description").getAttribute("data-slot")).toBe("sheet-description");
-    expect(screen.getByText("Footer").getAttribute("data-slot")).toBe("sheet-footer");
+    expect(screen.getByText("Title").dataset.slot ?? null).toBe("sheet-title");
+    expect(screen.getByText("Description").dataset.slot ?? null).toBe("sheet-description");
+    expect(screen.getByText("Footer").dataset.slot ?? null).toBe("sheet-footer");
   });
 
   it("renders the default close button when open", () => {
     render(
       <Sheet open>
         <SheetContent>
-          <SheetTitle>Title</SheetTitle>
+          <SheetTitle>{FIXTURE_TITLE_TEXT}</SheetTitle>
         </SheetContent>
       </Sheet>,
     );
@@ -58,11 +53,11 @@ describe("Sheet primitive", () => {
     render(
       <Sheet open>
         <SheetContent showCloseButton={false}>
-          <SheetTitle>Title</SheetTitle>
-          <SheetClose>Dismiss</SheetClose>
+          <SheetTitle>{FIXTURE_TITLE_TEXT}</SheetTitle>
+          <SheetClose>{DISMISS_BUTTON_LABEL}</SheetClose>
         </SheetContent>
       </Sheet>,
     );
-    expect(screen.getByText("Dismiss").getAttribute("data-slot")).toBe("sheet-close");
+    expect(screen.getByText("Dismiss").dataset.slot ?? null).toBe("sheet-close");
   });
 });

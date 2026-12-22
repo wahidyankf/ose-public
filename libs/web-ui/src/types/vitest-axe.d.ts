@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
-import "vitest";
-
-interface AxeMatchers {
-  toHaveNoViolations(): void;
-}
+export type { Assertion } from "vitest";
 
 declare module "vitest" {
-  interface Assertion<T = unknown> extends AxeMatchers {}
-  interface AsymmetricMatchersContaining extends AxeMatchers {}
+  interface Assertion<T = unknown> {
+    toHaveNoViolations: () => void;
+  }
+  interface AsymmetricMatchersContaining {
+    toHaveNoViolations: () => void;
+  }
 }

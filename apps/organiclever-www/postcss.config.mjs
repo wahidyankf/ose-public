@@ -1,4 +1,4 @@
-/** @type {import('postcss-load-config').Config} */
+/** @type {{plugins: {"@tailwindcss/postcss": import("@tailwindcss/postcss").PluginOptions}}} */
 const config = {
   plugins: {
     "@tailwindcss/postcss": {},

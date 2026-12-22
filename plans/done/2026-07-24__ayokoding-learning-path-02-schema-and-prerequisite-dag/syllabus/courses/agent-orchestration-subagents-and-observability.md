@@ -122,9 +122,9 @@ call, a hook, a trace span) clarifies. Caps the cluster built across
   treats it as a subset of context engineering — so this cluster **names the term and cites the
   disagreement without adopting a side, and renames nothing**. Full treatment in the
   [coding-agent capstone](./capstone-build-your-own-coding-agent.md). `[Web-cited: the term "harness
-engineering" and its attribution to Anthropic, OpenAI, and Birgitta Böckeler (Thoughtworks) are confirmed
-— Thoughtworks, "What is harness engineering?" — https://www.thoughtworks.com/insights/podcasts/technology-podcasts/what-harness-engineering ;
-Wikipedia, "Agent harness" — https://en.wikipedia.org/wiki/Agent_harness ; accessed 2026-07-22]`; the exact
+  engineering" and its attribution to Anthropic, OpenAI, and Birgitta Böckeler (Thoughtworks) are confirmed
+  — Thoughtworks, "What is harness engineering?" — https://www.thoughtworks.com/insights/podcasts/technology-podcasts/what-harness-engineering ;
+  Wikipedia, "Agent harness" — https://en.wikipedia.org/wiki/Agent_harness ; accessed 2026-07-22]`; the exact
   publication dates (Anthropic 2025-11-26; Böckeler/Thoughtworks 2026-04-02) are corroborated but stay
   `[Unverified]` to the day — spot-confirm at authoring. Treat the vocabulary as volatile.
 

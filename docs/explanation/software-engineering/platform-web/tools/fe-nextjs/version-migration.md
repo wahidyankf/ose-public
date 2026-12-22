@@ -432,7 +432,7 @@ Next.js 16 introduced performance improvements and stability enhancements.
 - **After**: React 18.3.0
 
 ```bash
-npm install react@^18.3.0 react-dom@^18.3.0
+pnpm add -E 'react@<approved-18.x-version>' 'react-dom@<approved-18.x-version>'
 ```
 
 **2. Image Component Changes**
@@ -445,7 +445,7 @@ npm install react@^18.3.0 react-dom@^18.3.0
 - Minimum TypeScript 5.0
 
 ```bash
-npm install -D typescript@^5.0.0
+pnpm add -D -E 'typescript@<approved-5.x-version>'
 ```
 
 ### Migration Steps (Next.js 13→14)
@@ -453,8 +453,8 @@ npm install -D typescript@^5.0.0
 #### Step 1: Update Dependencies
 
 ```bash
-npm install next@14 react@^18.3.0 react-dom@^18.3.0
-npm install -D typescript@^5.0.0
+pnpm add -E 'next@<approved-14.x-version>' 'react@<approved-18.x-version>' 'react-dom@<approved-18.x-version>'
+pnpm add -D -E 'typescript@<approved-5.x-version>'
 ```
 
 #### Step 2: Update next.config.js
@@ -477,15 +477,15 @@ module.exports = nextConfig;
 #### Step 3: Run Codemod (if needed)
 
 ```bash
-npx @next/codemod@latest upgrade
+pnpm dlx '@next/codemod@<approved-version>' upgrade
 ```
 
 #### Step 4: Test Application
 
 ```bash
-npm run dev
-npm run build
-npm run start
+pnpm run dev
+pnpm run build
+pnpm run start
 ```
 
 ### New Features in Next.js 16
@@ -531,7 +531,7 @@ Next.js 15 brings React 19 support and enhanced stability.
 - **After**: React 19.0.0 (RC)
 
 ```bash
-npm install react@rc react-dom@rc
+pnpm add -E 'react@<approved-19.x-version>' 'react-dom@<approved-19.x-version>'
 ```
 
 **2. Minimum Node.js Version**
@@ -583,7 +583,8 @@ node --version
 #### Step 2: Update Dependencies
 
 ```bash
-npm install next@15 react@rc react-dom@rc
+pnpm add 'next@<approved-15-version>' 'react@<approved-version>' 'react-dom@<approved-version>'
+pnpm audit --audit-level=low
 ```
 
 #### Step 3: Update Caching Behaviour
@@ -621,18 +622,18 @@ export async function GET() {
 #### Step 5: Run Codemod
 
 ```bash
-npx @next/codemod@15 upgrade
+pnpm dlx '@next/codemod@<approved-15.x-version>' upgrade
 ```
 
 #### Step 6: Test Thoroughly
 
 ```bash
-npm run dev
-npm run build
-npm run start
+pnpm run dev
+pnpm run build
+pnpm run start
 
 # Run test suite
-npm test
+pnpm test
 ```
 
 ### New Features in Next.js 15
@@ -710,8 +711,8 @@ const MyComponent = ({ ref, children }) => {
 #### Step 1: Update Dependencies
 
 ```bash
-npm install react@rc react-dom@rc
-npm install -D @types/react@rc @types/react-dom@rc
+pnpm add -E 'react@<approved-19.x-version>' 'react-dom@<approved-19.x-version>'
+pnpm add -D -E '@types/react@<approved-19.x-version>' '@types/react-dom@<approved-19.x-version>'
 ```
 
 #### Step 2: Update useFormState Usage
@@ -758,9 +759,9 @@ const Input = ({ ref, ...props }: InputProps) => {
 #### Step 4: Test Application
 
 ```bash
-npm run dev
-npm run build
-npm test
+pnpm run dev
+pnpm run build
+pnpm test
 ```
 
 ## 🔧 Codemods
@@ -773,41 +774,41 @@ Automated migration tools provided by Next.js.
 
 ```bash
 # Migrate from Pages Router to App Router
-npx @next/codemod@latest app-router-migration
+pnpm dlx '@next/codemod@<approved-version>' app-router-migration
 ```
 
 **2. New Link Component**
 
 ```bash
 # Remove <a> child from <Link>
-npx @next/codemod@latest new-link
+pnpm dlx '@next/codemod@<approved-version>' new-link
 ```
 
 **3. Next Image Imports**
 
 ```bash
 # Migrate to next/image from next/legacy/image
-npx @next/codemod@latest next-image-to-legacy-image
+pnpm dlx '@next/codemod@<approved-version>' next-image-to-legacy-image
 ```
 
 **4. Next Image Experimental**
 
 ```bash
 # Migrate to experimental next/image
-npx @next/codemod@latest next-image-experimental
+pnpm dlx '@next/codemod@<approved-version>' next-image-experimental
 ```
 
 ### Running Codemods
 
 ```bash
 # General syntax
-npx @next/codemod@latest [codemod-name] [path]
+pnpm dlx '@next/codemod@<approved-version>' [codemod-name] [path]
 
 # Example: Run on specific directory
-npx @next/codemod@latest app-router-migration ./pages
+pnpm dlx '@next/codemod@<approved-version>' app-router-migration ./pages
 
 # Example: Run on entire project
-npx @next/codemod@latest new-link .
+pnpm dlx '@next/codemod@<approved-version>' new-link .
 ```
 
 ### Custom Codemods with jscodeshift
@@ -833,7 +834,7 @@ module.exports = function transformer(file, api) {
 
 ```bash
 # Run custom codemod
-npx jscodeshift -t custom-codemod.js src/
+pnpm exec jscodeshift -t custom-codemod.js src/
 ```
 
 ## 📊 Migration Strategies
@@ -919,18 +920,18 @@ describe("Migrated Zakat Page", () => {
 
 ```bash
 # Before migration
-npm run build
+pnpm run build
 # Note: Build time, bundle size, page load times
 
 # After migration
-npm run build
+pnpm run build
 # Compare: Build time, bundle size, page load times
 ```
 
 Use Lighthouse for before/after comparison:
 
 ```bash
-npx lighthouse https://your-site.com --view
+pnpm exec lighthouse https://your-site.com --view
 ```
 
 ## ⚠️ Common Issues

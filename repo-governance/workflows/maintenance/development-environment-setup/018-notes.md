@@ -6,8 +6,7 @@ when_to_use: "Use when you need background on why this workflow behaves the way 
 # Notes
 
 - **Version pinning**: All version requirements are read from config files in the repo
-  (package.json, go.mod, global.json, .fvmrc,
-  .config/dotnet-tools.json). The doctor command proves each declared tool is present; it does not
+  (package.json, go.mod, .fvmrc). The doctor command proves each declared tool is present; it does not
   compare versions, because no `toolchains` entry declares one.
 - **Idempotency**: Every step can be re-run safely. Running an install command for an
   already-installed tool is a no-op or an upgrade.
@@ -16,6 +15,6 @@ when_to_use: "Use when you need background on why this workflow behaves the way 
 - **No Windows support**: Windows is not a supported development platform for this repository.
 - **CI parity**: CI installs each job's toolchains with the composite actions under
   `.github/actions/`. This workflow gives your local environment the same tools.
-- **Git worktree compatible**: `npm run doctor`, `./rhino toolchain provision --apply`, and
+- **Git worktree compatible**: `pnpm run doctor`, `./rhino toolchain provision --apply`, and
   `./rhino env init` inspect the repository at the working directory, so they work the same from
   a worktree root as from the primary checkout.

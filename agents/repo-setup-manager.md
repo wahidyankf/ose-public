@@ -38,19 +38,19 @@ Execute the steps below in order; each must pass before the next, so every plan 
 > [Plans Organization Convention §Phase 0 Opens No PR](../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md#phase-0-opens-no-pr--the-earliest-pr-is-phase-1-hard-rule).
 
 **Step 1 — Install Dependencies and Hooks**: Run
-`rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` at the selected worktree root.
+`rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile` at the selected worktree root.
 Acceptance: exit 0 and Husky `prepare` completed.
 
-**Step 2 — Validate Polyglot Toolchain**: `rtk npm run doctor` (read-only; never wrap it or pass
+**Step 2 — Validate Polyglot Toolchain**: `rtk pnpm run doctor` (read-only; never wrap it or pass
 arguments). Only on reported drift, run
 `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`,
-then `rtk npm run doctor` again. Acceptance: a final Doctor exit 0; otherwise report the tools still
+then `rtk pnpm run doctor` again. Acceptance: a final Doctor exit 0; otherwise report the tools still
 missing and stop. Doctor spans
 more languages than this repo builds: `apps/` and `libs/` ship **TypeScript and F#**; the remaining
 language tools format `apps/ayokoding-web/content/**` katas and never block a non-content plan.
 
 **Step 3 — Baseline Test Run**: run the full suite for projects in scope through one outer HIPPO
-boundary (`rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:unit`
+boundary (`rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t test:unit`
 for a subset, or replace `affected` with `run-many` for a full baseline). Record pass/fail/skip
 counts and known preexisting failures as user-visible output.
 

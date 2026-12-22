@@ -33,7 +33,7 @@ decision log... that is `tech-docs.md`'s job"). See the Triage log below for the
 
 - **REFACTOR step's `../ose-primer` / `../ose-infra` relative paths assume the wrong CWD depth
   (Phase 2).** The plan's own delivery.md REFACTOR command (`for r in . ../ose-primer
-../ose-infra; do (cd $r/apps/rhino-cli && ...); done`) only resolves correctly if run from the
+  ../ose-infra; do (cd $r/apps/rhino-cli && ...); done`) only resolves correctly if run from the
   repo root (`ose-public/`), where the sibling repos really are one level up. But Step 0 of the
   plan-execution workflow puts all work inside the **worktree**
   (`ose-public/worktrees/<plan-id>/`), which is two directories deeper — from there, `../ose-primer`
@@ -56,7 +56,7 @@ decision log... that is `tech-docs.md`'s job"). See the Triage log below for the
   `Unchecked dependencies... run "mix deps.get"`), `crud-be-elixir-phoenix` (codegen step invokes
   `mix run` inside `elixir-openapi-codegen`, same missing-deps cascade), and
   `crud-be-fsharp-giraffe` (`dotnet build` → `NETSDK1004: Assets file ... not found. Run a NuGet
-package restore`). Root cause: Phase 0's `npm run doctor -- --fix` (Task #9, gated at #13)
+  package restore`). Root cause: Phase 0's `npm run doctor -- --fix` (Task #9, gated at #13)
   converges _toolchain_ installation (the `mix`/`dotnet` CLIs themselves) but does not run
   _per-project_ dependency restoration (`mix deps.get`, `dotnet restore`) for every polyglot demo
   app — that normally happens as a side effect of a prior full CI run or manual `npm install`-

@@ -1,4 +1,4 @@
-{{define "head"}}<meta charset="utf-8" />
+{{define "head"}} <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>
   // Applies the stored theme before the first paint, so a dark reader never sees a light flash. Blocked storage or an
@@ -23,7 +23,7 @@
 <meta name="description" content="{{.Description}}" />
 <link rel="canonical" href="{{.Canonical}}" />
 <link rel="stylesheet" href="/assets/css/site.css{{assetQuery `/assets/css/site.css`}}" />
-{{range .Alternates}}<link rel="alternate" hreflang="{{.Locale}}" href="{{.URL}}" />
+{{range .Alternates}} <link rel="alternate" hreflang="{{.Locale}}" href="{{.URL}}" />
 {{end}}
 <style>
   main {

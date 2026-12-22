@@ -215,7 +215,7 @@ flowchart LR
 
 - **Mandatory** for substantive plans: the Knowledge Capture phase MUST be present and run.
 - **Explicit "none" escape:** the author/executor MAY record `No generalizable learnings — <one-line
-reason>` (explicit, never silent). This passes the checkers.
+  reason>` (explicit, never silent). This passes the checkers.
 - **Exemptions:** pure-docs and trivial plans are EXEMPT (mirrors the specs/Gherkin exemption).
 - **Enforcement:** checkers flag **SILENT absence** at MEDIUM criticality. The explicit "none" record
   passes; a silently missing phase does not.

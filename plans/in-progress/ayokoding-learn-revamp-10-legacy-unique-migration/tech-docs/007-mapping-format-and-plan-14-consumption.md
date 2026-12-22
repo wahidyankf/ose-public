@@ -27,7 +27,7 @@ that purpose before plan 14 ever needs it.
 
 1. Read every row of the mapping table.
 2. For each row, construct one or more redirect rules from `source: /en/learn/legacy/<legacy path or its
-known sub-paths>` to `destination: <the row's derived redirect destination>`, `permanent: true` (a 308),
+   known sub-paths>` to `destination: <the row's derived redirect destination>`, `permanent: true` (a 308),
    following the same two-rule-per-domain (exact bare, then wildcard) pattern
    `src/redirects/learn-three-bucket.ts` already established, so a bare topic URL and a nested page URL
    both redirect in one hop.

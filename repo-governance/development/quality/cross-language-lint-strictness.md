@@ -13,7 +13,7 @@ cross-language lint gates and the policy that binds them.
 ## Documents
 
 - [Policy](./cross-language-lint-strictness/policy.md) — The warning-and-above threshold, two enforcement points, toolchain convergence and its exemptions, clean-then-gate rollout, and documented-waivers-only rule for every cross-language lint gate. Use when adding a new lint gate, deciding its failure threshold, declaring a gate's binary under toolchains, or documenting a lint-rule waiver.
-- [Gated standards](./cross-language-lint-strictness/gated-standards.md) — The table of every currently-gated artifact type, its tool, threshold/config, and enforcement point, and how the three lint gates select their files. Use when checking which tool and CI job gate a given artifact type (Markdown, formatting, F#, shell, Dockerfile, or GitHub Actions YAML).
+- [Gated standards](./cross-language-lint-strictness/gated-standards.md) — The table of every currently-gated artifact type, its tool, threshold/config, and enforcement point, and how the three lint gates select their files. Use when checking which tool and CI job gate a given artifact type (Markdown, formatting, shell, Dockerfile, or GitHub Actions YAML).
 
 **See also**: [markdown.md](../quality/markdown.md), [repository-validation.md](../quality/repository-validation.md).
 
@@ -43,8 +43,6 @@ configuration file.
   (`docker.io`, `mcr.microsoft.com`, `ghcr.io`); `ignored: [DL3008, DL3018]`
   (OS-package version-pinning is brittle — reproducibility comes from the pinned
   base-image tag, not per-package pins).
-- `.config/dotnet-tools.json` — pins `fantomas`, `dotnet-fsharplint`, `fsharp-analyzers`, and
-  `csharpier` for `dotnet tool restore`.
 
 ## Rationale and history
 

@@ -1,14 +1,14 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent, screen } from "@testing-library/react";
-import { SearchComponent } from "../../../../src/components/search-component/search-component";
+import { SearchComponent } from "#ui/components/search-component";
 
 describe("SearchComponent", () => {
-  const mockSetSearchTerm = vi.fn();
-  const mockUpdateURL = vi.fn();
+  const mockSetSearchTerm = vi.fn<NonNullable<Parameters<typeof SearchComponent>[0]["setSearchTerm"]>>();
+  const mockUpdateURL = vi.fn<NonNullable<Parameters<typeof SearchComponent>[0]["updateURL"]>>();
   const placeholder = "Search...";
 
-  const renderComponent = (searchTerm = "") => {
-    return render(
+  const renderComponent = (searchTerm = ""): ReturnType<typeof render> =>
+    render(
       <SearchComponent
         searchTerm={searchTerm}
         setSearchTerm={mockSetSearchTerm}
@@ -16,7 +16,6 @@ describe("SearchComponent", () => {
         placeholder={placeholder}
       />,
     );
-  };
 
   it("renders with correct placeholder", () => {
     renderComponent();
@@ -65,7 +64,10 @@ describe("SearchComponent", () => {
         className="custom-container"
       />,
     );
-    const firstChild = container.firstChild as HTMLElement;
-    expect(Array.from(firstChild.classList)).toContain("custom-container");
+    const { firstChild } = container;
+    expect(firstChild).toBeInstanceOf(HTMLElement);
+    if (firstChild instanceof HTMLElement) {
+      expect([...firstChild.classList]).toContain("custom-container");
+    }
   });
 });

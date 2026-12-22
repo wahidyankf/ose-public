@@ -43,7 +43,7 @@ FAIL: Git hooks: Don't run deep validation pre-commit (too slow)
 **Not** entire codebase:
 
 ```bash
-FAIL: prettier --write "**/*.ts"  # Too slow for pre-commit
+FAIL: oxfmt "**/*.ts"  # Too slow for pre-commit
 ```
 
 ## 3. Provide Clear Error Messages
@@ -97,7 +97,7 @@ The project enforces code quality through automated git hooks:
 ### Pre-commit Hook
 
 1. Rhino hands the staged paths to the `format-staged` gate
-2. Prettier formats matching files
+2. oxfmt formats matching files
 3. Formatted files automatically staged
 4. Commit blocked if issues found
 ```

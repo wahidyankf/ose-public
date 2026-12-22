@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import ThemeToggle from "../../../../src/components/theme-toggle/theme-toggle";
+import { ThemeToggle } from "#ui/components/theme-toggle";
 
 describe("ThemeToggle", () => {
   beforeEach(() => {
@@ -41,6 +41,6 @@ describe("ThemeToggle", () => {
   it("accepts custom className for button", () => {
     render(<ThemeToggle className="custom-btn-class" />);
     const button = screen.getByRole("button", { name: "Switch to light theme" });
-    expect(Array.from(button.classList)).toContain("custom-btn-class");
+    expect([...button.classList]).toContain("custom-btn-class");
   });
 });

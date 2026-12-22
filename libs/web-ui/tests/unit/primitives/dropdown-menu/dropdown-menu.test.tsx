@@ -4,26 +4,32 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuItem,
   DropdownMenuCheckboxItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-} from "../../../../src/primitives/dropdown-menu/dropdown-menu";
+} from "#ui/primitives/dropdown-menu";
+import { DropdownMenuFixtureGroup } from "./dropdown-menu-fixture-group";
+import { DropdownMenuFixtureRadio } from "./dropdown-menu-fixture-radio";
+import { DropdownMenuFixtureSubmenu } from "./dropdown-menu-fixture-submenu";
+
+const FIRST_ITEM_LABEL = "Item 1";
+const ACTIONS_MENU_LABEL = "Actions";
+const ITEM_SHORTCUT = "Ctrl+I";
+const CHECKBOX_ITEM_LABEL = "Checkbox item";
+const RADIO_ITEM_LABEL = "Radio item";
+const SUBMENU_LABEL = "More";
+const SUBMENU_ITEM_LABEL = "Sub item";
+
+const FIXTURE_OPEN_MENU_TEXT = "Open Menu";
 
 describe("DropdownMenu primitive", () => {
   it("mounts trigger in the DOM", () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
+        <DropdownMenuTrigger>{FIXTURE_OPEN_MENU_TEXT}</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
+          <DropdownMenuItem>{FIRST_ITEM_LABEL}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>,
     );
@@ -35,36 +41,25 @@ describe("DropdownMenu primitive", () => {
     // `container` RTL scopes render output to — query the document instead.
     render(
       <DropdownMenu open>
-        <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
+        <DropdownMenuTrigger>{FIXTURE_OPEN_MENU_TEXT}</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-          <DropdownMenuGroup>
-            <DropdownMenuItem>
-              Item 1<DropdownMenuShortcut>Ctrl+I</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuCheckboxItem checked>Checkbox item</DropdownMenuCheckboxItem>
-          <DropdownMenuRadioGroup value="a">
-            <DropdownMenuRadioItem value="a">Radio item</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
+          <DropdownMenuLabel>{ACTIONS_MENU_LABEL}</DropdownMenuLabel>
+          <DropdownMenuFixtureGroup label={FIRST_ITEM_LABEL} shortcut={ITEM_SHORTCUT} />
+          <DropdownMenuCheckboxItem checked>{CHECKBOX_ITEM_LABEL}</DropdownMenuCheckboxItem>
+          <DropdownMenuFixtureRadio label={RADIO_ITEM_LABEL} />
           <DropdownMenuSeparator />
-          <DropdownMenuSub open>
-            <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem>Sub item</DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
+          <DropdownMenuFixtureSubmenu trigger={SUBMENU_LABEL} item={SUBMENU_ITEM_LABEL} />
         </DropdownMenuContent>
       </DropdownMenu>,
     );
 
-    expect(screen.getByText("Actions").getAttribute("data-slot")).toBe("dropdown-menu-label");
+    expect(screen.getByText("Actions").dataset.slot ?? null).toBe("dropdown-menu-label");
     expect(document.body.querySelector("[data-slot='dropdown-menu-group']")).toBeTruthy();
-    expect(screen.getByText("Ctrl+I").getAttribute("data-slot")).toBe("dropdown-menu-shortcut");
+    expect(screen.getByText("Ctrl+I").dataset.slot ?? null).toBe("dropdown-menu-shortcut");
     expect(document.body.querySelector("[data-slot='dropdown-menu-checkbox-item']")).toBeTruthy();
     expect(document.body.querySelector("[data-slot='dropdown-menu-radio-group']")).toBeTruthy();
     expect(document.body.querySelector("[data-slot='dropdown-menu-separator']")).toBeTruthy();
-    expect(screen.getByText("More").getAttribute("data-slot")).toBe("dropdown-menu-sub-trigger");
+    expect(screen.getByText("More").dataset.slot ?? null).toBe("dropdown-menu-sub-trigger");
     expect(screen.getByText("Sub item").closest("[data-slot='dropdown-menu-sub-content']")).toBeTruthy();
   });
 });

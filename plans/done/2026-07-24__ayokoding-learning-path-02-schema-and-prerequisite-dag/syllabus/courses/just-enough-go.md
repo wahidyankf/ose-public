@@ -58,7 +58,7 @@ to topic 65). This opens Pass 4.
   explicit (`Type(expr)`), no implicit numeric coercion. `[Verified]`
 - **Functions** — spec + Effective Go: multiple return values, named result params + naked `return`,
   variadic `...T` and slice unpacking `f(s...)`; canonical `func (file *File) Write(b []byte) (n int, err
-error)`. `[Verified]`
+  error)`. `[Verified]`
 - **Control flow & `defer`** — spec: `for` is the ONLY loop construct ("Go has no other loop constructs");
   deferred calls run "immediately before the surrounding function returns, in the reverse order in which
   they were deferred" (LIFO). `[Verified]`
@@ -75,8 +75,8 @@ error)`. `[Verified]`
   wrapping idiom `fmt.Errorf("... %w ...", err)`. `[Verified]`
 - **Generics** — go.dev/doc/tutorial/generics: type params in `[...]` before the arg list, union constraints
   with `|`, `comparable` predeclared constraint for `==`/`!=`/map keys. Introduced Go 1.18 `[Web-cited:
-Go 1.18 Release Notes — "Go 1.18 includes an implementation of generic features as described by the
-Type Parameters Proposal" — https://go.dev/doc/go1.18 ; accessed 2026-07-22]`. `[Verified]` on syntax.
+  Go 1.18 Release Notes — "Go 1.18 includes an implementation of generic features as described by the
+  Type Parameters Proposal" — https://go.dev/doc/go1.18 ; accessed 2026-07-22]`. `[Verified]` on syntax.
 - **`encoding/json`** — pkg.go.dev/encoding/json: `Marshal`/`Unmarshal`; struct-tag `json:"name,omitempty"`
   and `json:"-"` semantics. `[Verified]`
 - **`go` tool** — pkg.go.dev/cmd/go: exact usage of `go run`, `go build`, `go test`, `go mod init/tidy`.
@@ -92,8 +92,8 @@ Type Parameters Proposal" — https://go.dev/doc/go1.18 ; accessed 2026-07-22]`.
   now says "Callers should prefer WaitGroup.Go"; this primer teaches the classic, more explicit
   `wg.Add(1); go func(){ defer wg.Done(); ... }()` pattern (still fully valid) and mentions `wg.Go` as the
   newer idiom. `[Verified]` — Go 1.25 attribution confirmed `[Web-cited: Go 1.25 Release Notes, sync
-section — "The new WaitGroup.Go method makes the common pattern of creating and counting goroutines
-more convenient" — https://go.dev/doc/go1.25 ; accessed 2026-07-22]`. Concurrency DEPTH (select
+  section — "The new WaitGroup.Go method makes the common pattern of creating and counting goroutines
+  more convenient" — https://go.dev/doc/go1.25 ; accessed 2026-07-22]`. Concurrency DEPTH (select
   fairness, the memory model, pipelines, worker pools, the race
   detector) is deferred to [`65-csp-style-concurrency`](./csp-style-concurrency.md).
 

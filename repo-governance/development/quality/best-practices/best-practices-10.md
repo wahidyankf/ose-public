@@ -25,7 +25,7 @@ when_to_use: "Use when wiring a quality gate to fail CI on violation."
 ```yaml
 # CI that ignores quality (DO NOT DO THIS)
 - name: Lint
-  run: npm run lint || true # Always passes!
+  run: pnpm run lint || true # Always passes!
 ```
 
 **Rationale:**

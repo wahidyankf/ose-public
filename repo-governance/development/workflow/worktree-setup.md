@@ -8,19 +8,21 @@ when_to_use: Use immediately after creating a git worktree, before Git mutations
 After creating a git worktree, initialize dependencies, Git hooks, and the polyglot
 toolchain from the **root directory of that worktree** with a mandatory two-step sequence:
 
-1. Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` at that worktree root.
+1. Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile` at that worktree root.
    Besides dependencies, `prepare` activates Husky hooks and generates this machine's agent adapters.
-2. Run `rtk npm run doctor` at the same worktree root. It is a read-only
+2. Run `rtk pnpm run doctor` at the same worktree root. It is a read-only
    `./rhino toolchain validate` that carries its own HIPPO guard; never wrap it or pass it arguments.
    Only when it reports a missing or drifted toolchain, run
    `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`,
-   then `rtk npm run doctor` again.
+   then `rtk pnpm run doctor` again.
+
+First activate the repository-pinned mise environment. Do not proceed with a different runtime.
 
 Both steps are required. The first makes that checkout's hooks and Node/Nx dependencies usable;
 the second proves the declared native toolchains are present and provisions them only on reported
-drift. The retired `npm run doctor -- --fix` form now exits 2.
+drift. The retired `pnpm run doctor -- --fix` form now exits 2.
 
-In a repository without npm, use its declared root bootstrap only when it installs local
+In a repository without pnpm, use its declared root bootstrap only when it installs local
 dependencies and Git hooks; never invent or infer an equivalent command.
 
 ## Contents
@@ -41,7 +43,7 @@ dependencies and Git hooks; never invent or infer an equivalent command.
 ## Related Documentation
 
 - [Worktree Path Convention](../../conventions/structure/worktree-path.md) - Repo-root `worktrees/<name>/` override and the WorktreeCreate hook
-- [Reproducible Environments](../workflow/reproducible-environments.md) - Volta pinning and lockfile management
+- [Reproducible Environments](../workflow/reproducible-environments.md) - mise pinning and lockfile management
 - [Native-First Toolchain Management](../workflow/native-first-toolchain.md) - Native package managers and `./rhino toolchain validate`
 - [AI Agents Convention](../agents/ai-agents.md) - Git Worktree Awareness rules for agents
 - [Trunk Based Development](../workflow/trunk-based-development/default-push-and-worktree-execution.md#default-push-and-worktree-execution) - The repo-wide default delivery mode is `worktree-to-pr`

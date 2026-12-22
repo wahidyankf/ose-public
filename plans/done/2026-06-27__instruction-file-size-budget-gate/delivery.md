@@ -137,7 +137,7 @@ Specification](../../../repo-governance/conventions/structure/plans/worktree-spe
       non-zero on any `fail`; `text`/`json`/`markdown` render correctly; every `fail` message
       contains `"progressive disclosure"` and
       `"repo-governance/principles/content/progressive-disclosure.md"`; `convention
-agents-md-size` measures only `AGENTS.md` —
+  agents-md-size` measures only `AGENTS.md` —
       command: `cargo test -p rhino-cli convention_validate_instruction_size::` —
       acceptance: tests fail (module not yet created).
   - **Gherkin (binds) →** "A file over its hard ceiling fails the command"
@@ -156,7 +156,7 @@ agents-md-size` measures only `AGENTS.md` —
       `SCHEMA = "rhino-cli/instruction-size/v1"`, three output modes, non-zero exit on any
       fail, and remediation pointer appended to every fail message (per
       [tech-docs §6.1](./tech-docs.md#61-remediation-when-the-gate-fails)). Make `convention
-agents-md-size` a scoped alias. Register `"instruction-size"` in
+  agents-md-size` a scoped alias. Register `"instruction-size"` in
       `apps/rhino-cli/src/commands/convention_audit.rs::MEMBERS`.
       Command: `cargo test -p rhino-cli` — acceptance: all tests pass; alias intact; fail
       messages carry the remediation pointer.
@@ -182,7 +182,7 @@ agents-md-size` a scoped alias. Register `"instruction-size"` in
 
 - [x] **1.6-GREEN** `[AI]` Register an `instruction_size` category module under
       `apps/rhino-cli/src/application/repo_governance/` and add it to the `repo-governance
-audit` orchestrator's category list in
+  audit` orchestrator's category list in
       `apps/rhino-cli/src/application/repo_governance/audit_orchestrator.rs` (alongside
       `layer-coherence`, `traceability-audit`, `vendor-audit`) per
       [tech-docs §5.4](./tech-docs.md#54-deterministic-preflight-integration).
@@ -299,7 +299,7 @@ audit` orchestrator's category list in
       source citations, a **"When the gate fails" remediation section** mandating progressive
       disclosure and forbidding the three anti-fixes
       ([tech-docs §6.1](./tech-docs.md#61-remediation-when-the-gate-fails)), and `Principles
-Implemented/Respected` (linking
+  Implemented/Respected` (linking
       [progressive-disclosure.md](../../../repo-governance/principles/content/progressive-disclosure.md)) + `Vision Supported` (traceability).
 - [x] **4.2** `[AI]` Propagation sweep (via `repo-rules-maker` / edits):
       `repo-governance/conventions/README.md` index entry; `AGENTS.md` one-line gate entry +

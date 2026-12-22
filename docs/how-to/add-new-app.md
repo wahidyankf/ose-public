@@ -17,7 +17,7 @@ This guide shows you how to create a new application in the `apps/` folder of th
 
 ## Prerequisites
 
-- Node.js 24.13.1 and npm 11.10.1 (managed by Volta)
+- Node.js 24.24.0 and pnpm 12.29.0 (managed by mise)
 - Nx workspace initialized
 - Understanding of the app you want to create (Next.js, Express API, etc.)
 
@@ -45,26 +45,19 @@ cd apps/[app-name]
 
 #### For Next.js App
 
-```bash
-../../hippo run --class transactional --resource-tier standard --disk-path ../.. -- \
-  npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir
-```
-
-This creates:
-
-- `app/` - Next.js 16+ app directory
-- `public/` - Static assets
-- `next.config.js` - Next.js configuration
-- `tailwind.config.ts` - Tailwind CSS configuration
-- `tsconfig.json` - TypeScript configuration
+Use the existing [OrganicLever application](../../apps/organiclever-www/) as the local reference.
+Create a private package with reviewed exact dependency versions, the Next.js App Router structure,
+TypeScript, and the shared Oxlint and Oxfmt configuration. Declare its workspace dependencies explicitly.
+Run the pnpm install from the repository root after reviewing the dependency versions.
 
 #### For Express API
 
 ```bash
-../../hippo run --class transactional --resource-tier standard --disk-path ../.. -- npm init -y
-../../hippo run --class transactional --resource-tier standard --disk-path ../.. -- npm install express
+../../hippo run --class transactional --resource-tier standard --disk-path ../.. -- pnpm init
 ../../hippo run --class transactional --resource-tier standard --disk-path ../.. -- \
-  npm install -D typescript @types/express @types/node
+  pnpm add --save-exact 'express@<approved-version>'
+../../hippo run --class transactional --resource-tier standard --disk-path ../.. -- \
+  pnpm add -D --save-exact 'typescript@7.0.2' '@types/express@<approved-version>' '@types/node@<approved-version>'
 ```
 
 Create basic structure:
@@ -232,19 +225,19 @@ Create `apps/[app-name]/README.md`:
 
 # Start development server
 
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev [app-name]
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev [app-name]
 
 # Build for production
 
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build [app-name]
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build [app-name]
 
 # Run fast quality gate (PR gate standard)
 
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run [app-name]:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run [app-name]:test:quick
 
 # Run isolated unit tests
 
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run [app-name]:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run [app-name]:test:unit
 \`\`\`
 
 ## Dependencies
@@ -261,20 +254,20 @@ This app imports from the following libraries:
 ### Step 8: Install Dependencies
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
 ### Step 9: Test App
 
 ```bash
 # Test development server
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev [app-name]
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev [app-name]
 
 # Test build
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build [app-name]
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build [app-name]
 
 # View dependency graph
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph
 ```
 
 ### Step 10: Import Libraries (If Needed)
@@ -297,9 +290,9 @@ TypeScript path mappings are configured in `tsconfig.base.json`.
 - [ ] `tsconfig.json` extends `../../tsconfig.base.json`
 - [ ] `package.json` created with app dependencies
 - [ ] `README.md` created with app documentation
-- [ ] `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev [app-name]` starts the development server
-- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build [app-name]` builds successfully
-- [ ] `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph` shows the app in the dependency graph
+- [ ] `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev [app-name]` starts the development server
+- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build [app-name]` builds successfully
+- [ ] `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph` shows the app in the dependency graph
 - [ ] Libraries import correctly (if applicable)
 
 ### Additional Checklist for Apps with OpenAPI Contracts
@@ -390,7 +383,7 @@ array — do not inline the raw glob directly into a target's `inputs`:
 ### Issue: Build fails with "command not found"
 
 **Solution**: Ensure the framework is installed in the app's `package.json`, then run
-`./hippo run --class transactional --resource-tier standard --disk-path . -- npm install`.
+`./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile`.
 
 ### Issue: Nx doesn't recognize the app
 
@@ -399,7 +392,7 @@ array — do not inline the raw glob directly into a target's `inputs`:
 ## Next Steps
 
 - Add tests for your app
-- Configure linting (ESLint)
+- Configure strict typed Oxlint and Oxfmt
 - Set up environment variables
 - Add to CI/CD pipeline
 

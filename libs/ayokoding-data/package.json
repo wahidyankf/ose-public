@@ -2,9 +2,11 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@open-sharia-enterprise/ayokoding-data",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
+  "type": "module",
   "devDependencies": {
-    "@amiceli/vitest-cucumber": "6.3.0"
+    "@amiceli/vitest-cucumber": "6.3.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "vitest": "4.1.12"
   }
 }

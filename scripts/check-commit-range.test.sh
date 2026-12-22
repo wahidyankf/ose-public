@@ -4,7 +4,7 @@
 # per-commit lint is the only check that reads a later commit. An empty range must pass, and an unknown base must fail
 # closed rather than pass an empty range.
 #
-# The script runs from the repository root, where commitlint.config.js and node_modules live. GIT_DIR points git at the
+# The script runs from the repository root, where the commitlint key of package.json and node_modules live. GIT_DIR points git at the
 # scratch history only for the script's own calls. The scratch commits are made from inside the scratch directory.
 set -euo pipefail
 

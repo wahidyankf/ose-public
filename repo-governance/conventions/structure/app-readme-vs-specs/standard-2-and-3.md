@@ -13,7 +13,7 @@ when_to_use: Use when writing or reviewing an app or infra README and checking i
 - `## Nx Targets` — table of all `nx run` targets for this app
 - `## Environment Variables` — env vars consumed at runtime (omit if none)
 - `## Project Layout` — top-level directory listing (NOT per-context recursion)
-- `## Tech Stack` — versions pinned via Volta or toolchain files
+- `## Tech Stack` — versions pinned via mise or toolchain files
 - `## Behaviour and Architecture` — one paragraph + link to `specs/apps/<app-family>/`
 
 **Forbidden content in app READMEs:**

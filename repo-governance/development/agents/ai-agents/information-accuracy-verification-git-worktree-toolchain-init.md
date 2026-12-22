@@ -7,13 +7,13 @@ when_to_use: Use when an agent has just created a git worktree and needs to vali
 
 1. **Initialize each worktree at its own root — two steps, in order** — After creating with
    `rtk git worktree add` (or another supported creation mechanism),
-   immediately run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` and then
-   `rtk npm run doctor` from its root. The guarded install creates its ignored
+   immediately run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile` and then
+   `rtk pnpm run doctor` from its root. The guarded install creates its ignored
    `node_modules/` and runs `prepare`, activating Husky hooks; another checkout's install is not a
    substitute. The explicit, read-only Doctor call surfaces native toolchain drift because
    `postinstall` deliberately tolerates it; only on reported drift, run
    `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`
-   and then `rtk npm run doctor` again. Never pass `npm run doctor` arguments or wrap it in a second
+   and then `rtk pnpm run doctor` again. Never pass `pnpm run doctor` arguments or wrap it in a second
    HIPPO guard. This applies to every new
    worktree, including docs-only work, because commit and pre-push hooks still execute repository
    tooling. Re-entering an existing worktree alone does not trigger setup. See

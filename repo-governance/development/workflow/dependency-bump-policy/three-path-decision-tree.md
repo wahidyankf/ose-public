@@ -28,7 +28,7 @@ If the package has no LTS designation, **use the latest version that satisfies B
 1. Released **at least 60 days** before the bump date (release date ≤ today − 60 days)
 2. CVE-clean — zero known unpatched CVEs per NVD, GitHub Security Advisories, Snyk DB, and the project's own security page
 
-Examples of non-LTS packages (most JavaScript libraries, Go, Rust, TypeScript, Tailwind, Vitest, Storybook, ESLint, Playwright, lucide-react, Zod, Shiki, mermaid, etc.).
+Examples of non-LTS packages (most JavaScript libraries, Go, Rust, TypeScript, Tailwind, Vitest, Storybook, Oxlint, Playwright, lucide-react, Zod, Shiki, mermaid, etc.).
 
 Rationale: 60 days is the minimum soak window for the community to surface regression bugs and security issues. Most non-LTS upstreams cut patch releases monthly; 60 days catches the next-cycle fixes before the version is adopted here.
 

@@ -427,7 +427,7 @@
 ## 2026-10-29 — An unexplained intermittent Firefox `waitForURL` stall in the course-walk helper
 
 - **Observation:** in run 40671958744, row 33 failed one of 1,236 cases: `[firefox] Learning progress accessibility >
-Progress screens pass automated accessibility checks` hit the 150 s test timeout in `page.waitForURL` at
+  Progress screens pass automated accessibility checks` hit the 150 s test timeout in `page.waitForURL` at
   `tests/e2e/steps/support/complete-course.ts:78`. The URL had not changed when the wait began and no navigation fired.
   Local traces of two stalled cases show the click completed, the app's click handler ran (toggle "Completed", link
   "Continue"), the next page's RSC fetches returned 200, and the URL never changed. A local run produced the same

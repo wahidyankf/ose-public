@@ -21,8 +21,8 @@ Problem-solution hook (2-3 paragraphs max)
 
 ```bash
 # Minimal steps to run
-npm install
-npm start
+pnpm install --frozen-lockfile
+pnpm start
 ```
 ````
 

@@ -41,7 +41,7 @@ Setup steps:
 
 1. Install Node.js 18 or higher
 2. Clone the repository
-3. Run `npm install`
+3. Run `pnpm install --frozen-lockfile`
 4. Configure environment variables
 5. Start the development server
 ```

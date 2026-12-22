@@ -1,0 +1,129 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { env } from "node:process";
+import test from "node:test";
+
+/** @param {string} file
+ * @returns {string}
+ */
+const read = (file) => readFileSync(file, "utf8");
+const setup = read(".github/actions/setup-node/action.yml");
+
+/** @param {string} directory
+ * @returns {string[]}
+ */
+function files(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const name = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      return files(name);
+    }
+    if (name.endsWith(".yml")) {
+      return [name];
+    }
+    return [];
+  });
+}
+
+test("CI installs pinned mise tools and uses the frozen pnpm lock", () => {
+  assert.match(read(".mise.toml"), /node\s*=\s*"24\.24\.0"/u);
+  assert.match(read(".mise.toml"), /pnpm\s*=\s*"12\.29\.0"/u);
+  assert.match(setup, /jdx\/mise-action@138657d3802327733c2c415677eb495ff96a46ca/u);
+  assert.match(setup, /version:\s*2026\.12\.6/u);
+  assert.match(setup, /install_args:\s*node pnpm/u);
+  assert.match(setup, /pnpm install --frozen-lockfile --ignore-scripts/u);
+  assert.match(setup, /pnpm store path/u);
+  assert.match(setup, /hashFiles\('pnpm-lock\.yaml'\)/u);
+  assert.match(setup, /inputs\.install-dependencies == 'true'/u);
+});
+
+test("active GitHub workflows and actions do not invoke retired JavaScript tools", () => {
+  const findings = files(".github").flatMap((file) =>
+    read(file)
+      .split("\n")
+      .map((line, index) => ({ path: file, line: index + 1, text: line }))
+      .filter(({ text }) => /\b(?:npm|npx|volta|prettier|eslint|biome)\b|package-lock\.json/iu.test(text)),
+  );
+  assert.deepEqual(findings, []);
+});
+
+test("Playwright setup resolves its installed executable through pnpm", () => {
+  const action = read(".github/actions/setup-playwright/action.yml");
+  assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright --version/u);
+  assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright install --with-deps/u);
+  assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps/u);
+});
+
+test("deployment commands use the locked pnpm workspace", () => {
+  const app = read("apps/organiclever-www/vercel.json");
+  const ui = read("libs/web-ui/vercel.json");
+  assert.match(app, /"installCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh install"/u);
+  assert.match(app, /"buildCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh organic"/u);
+  assert.match(ui, /"installCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh install"/u);
+  assert.match(ui, /"buildCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh storybook"/u);
+  assert.match(read("apps/organiclever-www/package.json"), /"engines"\s*:\s*\{\s*"node"\s*:\s*"24\.x"/u);
+  assert.match(read("libs/web-ui/package.json"), /"engines"\s*:\s*\{\s*"node"\s*:\s*"24\.x"/u);
+  assert.match(read("apps/ose-web/scripts/release-gate.sh"), /pnpm exec nx run ose-web-be-e2e:test:e2e/u);
+});
+
+test("Vercel bootstrap refuses a downloaded binary with the wrong digest", () => {
+  const fixture = mkdtempSync(path.join(tmpdir(), "vercel-toolchain-test-"));
+  try {
+    writeFileSync(path.join(fixture, "uname"), "#!/bin/sh\nprintf '%s\\n' x86_64\n", { mode: 0o755 });
+    writeFileSync(
+      path.join(fixture, "curl"),
+      '#!/bin/sh\nwhile [ $# -gt 0 ]; do if [ "$1" = --output ]; then printf corrupt > "$2"; exit 0; fi; shift; done\nexit 1\n',
+      { mode: 0o755 },
+    );
+    const run = spawnSync("bash", ["scripts/vercel-toolchain.sh", "install"], {
+      env: { ...env, PATH: `${fixture}:${env.PATH ?? ""}` },
+      encoding: "utf8",
+    });
+    assert.notEqual(run.status, 0);
+  } finally {
+    rmSync(fixture, { recursive: true });
+  }
+});
+
+/** @param {string} name
+ * @param {string} file
+ * @returns {boolean}
+ */
+function usesRetiredTool(name, file) {
+  const contents = read(name);
+  if (file === "project.json" || file === "package.json") {
+    /** @type {unknown} */
+    const parsed = JSON.parse(contents);
+    assert.ok(parsed !== null && typeof parsed === "object");
+    if (file === "project.json" && "targets" in parsed) {
+      return /\b(?:npm|npx|volta)\b|package-lock\.json/iu.test(JSON.stringify(parsed.targets));
+    }
+    return file === "package.json" && Object.hasOwn(parsed, "volta");
+  }
+  return /^playwright.*\.config\.ts$/u.test(file) && /\b(?:npm|npx|volta)\b/iu.test(contents);
+}
+
+test("workspace targets and Playwright configs use the pnpm toolchain", () => {
+  const findings = [];
+  for (const group of ["apps", "libs"]) {
+    for (const entry of readdirSync(group, { withFileTypes: true })) {
+      if (!entry.isDirectory()) {
+        continue;
+      }
+      const directory = path.join(group, entry.name);
+      for (const file of readdirSync(directory)) {
+        if (file !== "project.json" && file !== "package.json" && !/^playwright.*\.config\.ts$/u.test(file)) {
+          continue;
+        }
+        const name = path.join(directory, file);
+        if (usesRetiredTool(name, file)) {
+          findings.push(name);
+        }
+      }
+    }
+  }
+  assert.deepEqual(findings, []);
+});

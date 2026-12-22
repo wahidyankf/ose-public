@@ -6,11 +6,13 @@ import {
   CommandInput,
   CommandList,
   CommandEmpty,
-  CommandGroup,
   CommandItem,
   CommandSeparator,
-  CommandShortcut,
-} from "../../../../src/primitives/command/command";
+} from "#ui/primitives/command";
+import { CommandTestGroup } from "./command-test-group";
+
+const COMMAND_OPTION_LABEL = "Option 1";
+const EMPTY_RESULTS_MESSAGE = "No results";
 
 describe("Command primitive", () => {
   it("mounts in the DOM", () => {
@@ -18,7 +20,7 @@ describe("Command primitive", () => {
       <Command>
         <CommandInput placeholder="Search..." />
         <CommandList>
-          <CommandItem>Option 1</CommandItem>
+          <CommandItem>{COMMAND_OPTION_LABEL}</CommandItem>
         </CommandList>
       </Command>,
     );
@@ -29,19 +31,15 @@ describe("Command primitive", () => {
     const { container } = render(
       <Command>
         <CommandList>
-          <CommandEmpty>No results</CommandEmpty>
-          <CommandGroup heading="Group">
-            <CommandItem>
-              Option 1<CommandShortcut>Ctrl+K</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
+          <CommandEmpty>{EMPTY_RESULTS_MESSAGE}</CommandEmpty>
+          <CommandTestGroup />
           <CommandSeparator />
         </CommandList>
       </Command>,
     );
     expect(container.querySelector("[data-slot='command-group']")).toBeTruthy();
     expect(container.querySelector("[data-slot='command-separator']")).toBeTruthy();
-    expect(screen.getByText("Ctrl+K").getAttribute("data-slot")).toBe("command-shortcut");
+    expect(screen.getByText("Ctrl+K").dataset.slot ?? null).toBe("command-shortcut");
   });
 
   it("renders CommandDialog with a default title/description, wrapping Command in a modal", () => {
@@ -49,7 +47,7 @@ describe("Command primitive", () => {
       <CommandDialog open>
         <CommandInput placeholder="Type a command..." />
         <CommandList>
-          <CommandItem>Option 1</CommandItem>
+          <CommandItem>{COMMAND_OPTION_LABEL}</CommandItem>
         </CommandList>
       </CommandDialog>,
     );

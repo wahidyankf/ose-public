@@ -7,7 +7,7 @@
 # The failing cases also assert the commitlint rule that rejected the message. Without that, a missing commitlint
 # would fail the same way and pass the test for the wrong reason.
 #
-# The script runs the installed commitlint from the repository root, where commitlint.config.js and node_modules live.
+# The script runs the installed commitlint from the repository root, where the commitlint key of package.json and node_modules live.
 # Commitlint reads its input and its config and writes nothing, so every run here is read-only and needs no network.
 set -euo pipefail
 

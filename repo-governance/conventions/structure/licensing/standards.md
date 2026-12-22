@@ -20,16 +20,15 @@ all use the same MIT text.
 
 ### Current Directory LICENSE Inventory
 
-| Directory                 | License | Notes |
-| ------------------------- | ------- | ----- |
-| `LICENSE` (root)          | MIT     |       |
-| `apps/ayokoding-web/`     | MIT     |       |
-| `apps/organiclever-www/`  | MIT     |       |
-| `specs/`                  | MIT     |       |
-| `libs/fsharp-env-loader/` | MIT     |       |
-| `libs/ts-env-loader/`     | MIT     |       |
-| `libs/web-ui/`            | MIT     |       |
-| `libs/web-ui-token/`      | MIT     |       |
+| Directory                | License | Notes |
+| ------------------------ | ------- | ----- |
+| `LICENSE` (root)         | MIT     |       |
+| `apps/ayokoding-web/`    | MIT     |       |
+| `apps/organiclever-www/` | MIT     |       |
+| `specs/`                 | MIT     |       |
+| `libs/ts-env-loader/`    | MIT     |       |
+| `libs/web-ui/`           | MIT     |       |
+| `libs/web-ui-token/`     | MIT     |       |
 
 Any third-party code that is vendored or archived retains its original license (see LICENSING-NOTICE.md).
 

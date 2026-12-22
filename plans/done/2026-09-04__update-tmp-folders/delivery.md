@@ -395,7 +395,7 @@ the PR belong to those phases. Run at `mode: strict`.
 >
 > 1. **`rtk npm run md:lint` does not exist.** The real script is `lint:md`
 >    (`markdownlint-cli2 "**/*.md"`); the plan names it backwards in four places. Ran `npm run
-lint:md` — exit 0, 7,837 files, 0 errors — plus `prettier --check` on all 117 changed files,
+>    lint:md` — exit 0, 7,837 files, 0 errors — plus `prettier --check` on all 117 changed files,
 >    which flagged one table-alignment drift in `tool-access-patterns.md` that `--write` fixed.
 > 2. **`rhino md links validate` does not exit 0, and cannot.** `npx rhino` does not resolve; the
 >    routable form is `./apps/rhino-cli/scripts/rhino-bin.sh md links validate`. It exits 1 with 536
@@ -409,7 +409,7 @@ lint:md` — exit 0, 7,837 files, 0 errors — plus `prettier --check` on all 11
 >    test an agent todo list is agent working state, so it first moved to `local-tmp-directory.md`'s
 >    example list — which the Phase 1 Gate's repository-wide `grep` forbids. The plan step says
 >    DELETE, so it was deleted. Nothing is lost: `**Use for**: everything an agent produces for
-itself or for another agent` already covers the case, and the neighbouring scratch-notes bullet
+>    itself or for another agent` already covers the case, and the neighbouring scratch-notes bullet
 >    names the same class of file.
 >
 > Governance audit (`repo-governance audit -o json --skip vendor-audit`) is clean: 0 findings across

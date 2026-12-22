@@ -360,7 +360,7 @@ output selection, and response envelope — and diverges wherever the domains ge
   to stderr and exiting 2.
 - Deliberately not aligned: **command structure**, because Rhino spans 27 commands across `governance`, `md`,
   `env`, `toolchain`, and `convention` and needs the depth, while FERRET has eleven in one domain — `ferret
-storage events list` would add a word without adding clarity. **Exit-code semantics**, because Rhino's `1`
+  storage events list` would add a word without adding clarity. **Exit-code semantics**, because Rhino's `1`
   means a policy violation and FERRET enforces no policy; FERRET keeps `0`/`2`/`3`/`4` for success, caller
   error, environment error, and integrity failure. **Error prefix**, because `FERRET error [<code>]: <message>`
   carries a closed machine-triageable code that `rhino: <message>` does not.

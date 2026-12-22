@@ -1,17 +1,28 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, cleanup } from "@testing-library/react";
 import { expect } from "vitest";
 
-import { Icon, ICON_NAMES } from "../../../../src/components/icon/icon";
+import { Icon } from "#ui/components/icon";
+import { ICON_NAMES } from "#ui/components/icon/icon-names";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/icon/icon.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/icon/icon.feature"),
 );
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/icon/icon.feature: Known icon renders SVG
-  Scenario("Known icon renders SVG", ({ When, Then }) => {
+  Scenario("Known icon renders SVG", ({ When, Then }: StepView) => {
     let svg: SVGSVGElement | null;
 
     When('I render an Icon with name "check"', () => {
@@ -25,12 +36,12 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/icon/icon.feature: Unknown name renders fallback circle
-  Scenario("Unknown name renders fallback circle", ({ When, Then }) => {
+  Scenario("Unknown name renders fallback circle", ({ When, Then }: StepView) => {
     let fallback: SVGCircleElement | null;
 
     When('I render an Icon with name "nonexistent-icon"', () => {
       cleanup();
-      fallback = render(<Icon name={"nonexistent-icon" as string} />).container.querySelector("circle");
+      fallback = render(<Icon name="nonexistent-icon" />).container.querySelector("circle");
     });
 
     Then("the SVG should contain a fallback circle", () => {
@@ -39,7 +50,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/icon/icon.feature: Decorative icon has aria-hidden
-  Scenario("Decorative icon has aria-hidden", ({ When, Then }) => {
+  Scenario("Decorative icon has aria-hidden", ({ When, Then }: StepView) => {
     let svg: SVGSVGElement | null;
 
     When('I render an Icon with name "home" without aria-label', () => {
@@ -53,7 +64,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/icon/icon.feature: Icon with aria-label has accessible name
-  Scenario("Icon with aria-label has accessible name", ({ When, Then }) => {
+  Scenario("Icon with aria-label has accessible name", ({ When, Then }: StepView) => {
     let svg: SVGSVGElement | null;
 
     When('I render an Icon with name "home" and aria-label "Home"', () => {
@@ -68,7 +79,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/icon/icon.feature: Every name in IconName draws an icon, not the fallback circle
-  Scenario("Every name in IconName draws an icon, not the fallback circle", ({ When, Then }) => {
+  Scenario("Every name in IconName draws an icon, not the fallback circle", ({ When, Then }: StepView) => {
     let fallbacks: string[] = [];
     let total = 0;
 
@@ -81,7 +92,9 @@ describeFeature(feature, ({ Scenario }) => {
         const circle = container.querySelector("circle");
         const pathNodes = container.querySelectorAll("path, line, polyline, polygon, rect, ellipse, circle");
         // The fallback draws exactly one circle and nothing else; a real icon draws its own shapes.
-        if (circle !== null && pathNodes.length === 1) fallbacks.push(name);
+        if (circle !== null && pathNodes.length === 1) {
+          fallbacks.push(name);
+        }
         unmount();
       }
     });

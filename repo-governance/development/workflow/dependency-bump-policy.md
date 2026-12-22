@@ -37,21 +37,25 @@ This ensures auditability when CVE or release dates are revisited.
 
 If a plan with dependency bumps takes more than 60 days to merge, the cutoff drifts forward. Re-run the eligibility check before the final merge to catch newly-eligible versions or newly-disclosed CVEs.
 
+The toolchain-specific release-age floor and advisory check in the
+[JavaScript Toolchain Convention](../../conventions/structure/javascript-toolchain.md) apply to its named
+toolchain pins. Other dependencies retain the full applicable stability policy.
+
 ## Scope
 
 ### What This Policy Covers
 
-- All `package.json` `dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies` (npm)
+- All `package.json` `dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies` (pnpm)
 - All `Cargo.toml` `[dependencies]` version entries (Rust)
 - All `rust-toolchain.toml` compiler-channel pins (Rust toolchain)
 - All `global.json` `sdk.version` and `*.csproj`/`*.fsproj` `<PackageReference>` (.NET)
-- All `package.json` `volta` block (Node.js, npm)
+- The Node.js pin in `.mise.toml` and the pnpm pin in `package.json`
 - All `Dockerfile` `FROM` lines and `docker-compose*.yml` `image:` references (base images)
 - All GitHub Actions `uses:` references and inline version pins (CI workflow files)
 - All composite-action input defaults (`.github/actions/*/action.yml`)
 
 ### What This Policy Does NOT Cover
 
-- Workspace-internal `*` references (`@open-sharia-enterprise/web-ui: "*"` etc.) — these resolve via npm workspaces to local paths, not the registry
-- Lockfiles (`package-lock.json`, `go.sum`, etc.) — managed by tooling after manifest changes
+- Workspace-internal local references (`@open-sharia-enterprise/web-ui: "workspace:*"` etc.) — these resolve via pnpm workspaces to local paths, not the registry
+- Lockfiles (`pnpm-lock.yaml`, `go.sum`, etc.) — managed by tooling after manifest changes
 - Type-only dev deps where the security surface is provably zero (exact pinning still recommended, but lower enforcement priority)

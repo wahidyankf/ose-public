@@ -63,7 +63,7 @@ New app targets follow the `ayokoding-cli` Go shape (`project.json` with `nx:run
 
 - `typecheck` runs `go build ./...` plus a zero-test compile pass (`go vet ./...`).
 - `lint` runs the pinned toolchain the same way `ayokoding-cli` does: `go tool golangci-lint
-fmt --diff`, `go tool golangci-lint run`, `go tool nilaway`, and `go tool shfmt -d scripts`,
+  fmt --diff`, `go tool golangci-lint run`, `go tool nilaway`, and `go tool shfmt -d scripts`,
   with `cwd: apps/ayokoding-web`. No new linter configuration style is invented.
 - `test:unit` forbids skipped tests (the same `grep -rn Skip` guard `ayokoding-cli` uses)
   and enforces the 99% line-coverage floor through `scripts/coverage-gate.sh` with

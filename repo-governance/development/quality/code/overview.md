@@ -7,7 +7,7 @@ when_to_use: "Use when orienting to the code-quality toolchain."
 
 This project enforces code quality through automated tools that run during the development workflow:
 
-- **Prettier** - Automatic code formatting
+- **oxfmt** - Automatic code formatting
 - **Husky** - Git hooks management
 - **Rhino gate registry** - `repo-config.yml` gates the hooks run; `format-staged` formats staged files and `tracked-paths` refuses forbidden paths
 - **Commitlint** - Conventional Commits check you run on demand; no hook or CI step runs it (see [Commit Message Convention](../../workflow/commit-messages.md))

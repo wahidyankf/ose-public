@@ -9,16 +9,16 @@ when_to_use: Use when diagnosing a "works on my machine but not CI/others" repro
 
 **"Different behaviour locally vs CI"**:
 
-- Check Node.js/npm versions match
-- Verify using npm ci (not npm install)
+- Check Node.js/pnpm versions match
+- Verify the frozen pnpm install --frozen-lockfile
 - Check environment variables (.env vs CI secrets)
 - Review lockfile is committed and up-to-date
 
 **"Dependencies install differently on different machines"**:
 
-- Ensure package-lock.json committed
-- Use npm ci instead of npm install
-- Check npm version matches (Volta should handle this)
+- Ensure pnpm-lock.yaml committed
+- Use pnpm install --frozen-lockfile
+- Check the pinned pnpm version and mise runtime
 
 **"Works on my machine but fails for others"**:
 
@@ -27,14 +27,11 @@ when_to_use: Use when diagnosing a "works on my machine but not CI/others" repro
 - Check for hardcoded paths (use relative paths)
 - Review .env.example is up-to-date
 
-**"`npm ls <package>` shows it resolved, but a consumer still reports it missing"**:
+**"A workspace dependency resolves in the lockfile but an import fails"**:
 
-- A workspace version conflict can leave npm nesting the package under one workspace's own
-  `node_modules/` instead of hoisting it to root. If the consumer that needs it (e.g. a
-  root-hoisted `vitest`) resolves bare specifiers by walking up from its own location, it never
-  reaches a sibling workspace's nested copy — `npm ls` still reports the dependency graph as
-  resolved because the package exists somewhere, just not where the consumer can see it.
-- Run `npm dedupe` to re-hoist without touching any declared version — do not reach for
-  `npm install <package>@<version> -w <workspace>` as the fix; it silently converts an exact pin to
-  a caret range, violating this repo's [Dependency Bump Stability & Safety Policy](../dependency-bump-policy.md)
-  "exact pins only" rule.
+- Run `pnpm why <package>` from the consumer's workspace and inspect its manifest. A sibling's dependency
+  is not an implicit dependency of the consumer.
+- Declare the dependency at the owning workspace with an exact version, following the
+  [Dependency Bump Stability & Safety Policy](../dependency-bump-policy.md). Do not rely on hoisting or
+  broaden the workspace's dependency visibility to hide a missing declaration.
+- Re-run the affected consumer's actual build and tests after the frozen install.

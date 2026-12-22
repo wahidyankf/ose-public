@@ -1,41 +1,36 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogTrigger,
-} from "../../../../src/components/dialog/dialog";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogFooter, DialogTrigger } from "#ui/components/dialog";
+import { DialogTestHeader } from "./dialog-test-header";
+
+const DIALOG_TRIGGER_LABEL = "Open";
+const DIALOG_FOOTER = "Footer";
+const DISMISS_BUTTON_LABEL = "Dismiss";
+
+const FIXTURE_TITLE_TEXT = "Title";
 
 describe("Dialog", () => {
   it("renders trigger with data-slot", () => {
     render(
       <Dialog>
-        <DialogTrigger>Open</DialogTrigger>
+        <DialogTrigger>{DIALOG_TRIGGER_LABEL}</DialogTrigger>
       </Dialog>,
     );
-    expect(screen.getByText("Open").getAttribute("data-slot")).toBe("dialog-trigger");
+    expect(screen.getByText("Open").dataset.slot ?? null).toBe("dialog-trigger");
   });
 
   it("renders open dialog content with data-slots", () => {
     render(
       <Dialog open>
         <DialogContent showCloseButton={false}>
-          <DialogHeader>
-            <DialogTitle>Title</DialogTitle>
-            <DialogDescription>Description</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>Footer</DialogFooter>
+          <DialogTestHeader />
+          <DialogFooter>{DIALOG_FOOTER}</DialogFooter>
         </DialogContent>
       </Dialog>,
     );
-    expect(screen.getByText("Title").getAttribute("data-slot")).toBe("dialog-title");
-    expect(screen.getByText("Description").getAttribute("data-slot")).toBe("dialog-description");
+    expect(screen.getByText("Title").dataset.slot ?? null).toBe("dialog-title");
+    expect(screen.getByText("Description").dataset.slot ?? null).toBe("dialog-description");
     expect(screen.getByText("Footer").closest("[data-slot='dialog-footer']")).toBeDefined();
   });
 
@@ -43,7 +38,7 @@ describe("Dialog", () => {
     render(
       <Dialog open>
         <DialogContent>
-          <DialogTitle>Title</DialogTitle>
+          <DialogTitle>{FIXTURE_TITLE_TEXT}</DialogTitle>
         </DialogContent>
       </Dialog>,
     );
@@ -54,7 +49,7 @@ describe("Dialog", () => {
     render(
       <Dialog open>
         <DialogContent showCloseButton={false}>
-          <DialogTitle>Title</DialogTitle>
+          <DialogTitle>{FIXTURE_TITLE_TEXT}</DialogTitle>
         </DialogContent>
       </Dialog>,
     );
@@ -65,11 +60,11 @@ describe("Dialog", () => {
     render(
       <Dialog open>
         <DialogContent showCloseButton={false}>
-          <DialogTitle>Title</DialogTitle>
-          <DialogClose>Dismiss</DialogClose>
+          <DialogTitle>{FIXTURE_TITLE_TEXT}</DialogTitle>
+          <DialogClose>{DISMISS_BUTTON_LABEL}</DialogClose>
         </DialogContent>
       </Dialog>,
     );
-    expect(screen.getByText("Dismiss").getAttribute("data-slot")).toBe("dialog-close");
+    expect(screen.getByText("Dismiss").dataset.slot ?? null).toBe("dialog-close");
   });
 });

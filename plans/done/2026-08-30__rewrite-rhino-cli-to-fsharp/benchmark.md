@@ -370,7 +370,7 @@ difference from how B5 was originally captured.
   `obj/`/`bin/` under `apps/rhino-cli/src/` (including `tests/`). **10.38 s.**
 - **A2 (B2, publish build)** — the `build` Nx target's actual command,
   `dotnet publish apps/rhino-cli/src/RhinoCli.Program/RhinoCli.Program.fsproj -c Release
---self-contained true --use-current-runtime -o apps/rhino-cli/src/dist`, run cold (fresh
+  --self-contained true --use-current-runtime -o apps/rhino-cli/src/dist`, run cold (fresh
   `obj:`/`bin:`/`dist:` clear) immediately after A1. **10.82 s.**
 - **A3 (B3, warm no-op build)** — the same A2 command run twice against the now-warm `obj/`; the
   second run is the figure. Run 1: 1.11 s. Run 2 (recorded): **1.15 s.**
@@ -379,7 +379,7 @@ difference from how B5 was originally captured.
   one `.fsproj` part of a single translation unit regardless of directory depth, so `Glossary.fs`
   was chosen as the most-downstream file rather than a directory-depth reading, which is vacuous
   here since `RhinoCli.Application/src` is flat), then `dotnet build
-apps/rhino-cli/src/RhinoCli.Program`. **10.37 s** — essentially identical to A1's cold-build figure,
+  apps/rhino-cli/src/RhinoCli.Program`. **10.37 s** — essentially identical to A1's cold-build figure,
   because F# has no per-file incremental compilation the way `rustc`'s incremental cache does:
   touching any one file recompiles the whole `.fsproj`, and touching a `RhinoCli.Application` file
   also forces `RhinoCli.Cli` and `RhinoCli.Program` to relink. This is a genuine, structural
@@ -416,7 +416,7 @@ apps/rhino-cli/src/RhinoCli.Program`. **10.37 s** — essentially identical to A
   already-cited three-run Before sample): created-to-updated **398 s** (6 m 38 s). One After run
   (33293545881, the most-recent of A7's three-run sample above): created-to-updated **388 s**
   (6 m 28 s) — picked from the same already-fetched samples per the acceptance clause's "same `gh
-run list` sample" wording, rather than a fresh query. The After sample's other two runs spanned
+  run list` sample" wording, rather than a fresh query. The After sample's other two runs spanned
   409 s and 1,114 s, a 2.9x range consistent with this repository's already-documented self-hosted
   runner noise (see the B7-after-Phase-2 note above), so the single-run comparison here is read as
   roughly unchanged rather than a confident directional signal.

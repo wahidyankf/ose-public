@@ -2,6 +2,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { bootShell, initShell, preserveLocaleSwitchHrefs, setCopyrightYear, setMobileNav, tabStops } from "./shell";
 
+const FIXTURE_COPYRIGHT_YEAR = 2031;
+const EXPECTED_ACTIVATION_COUNT = 2;
+
 // The shell markup layout.html renders: the header with the skip link, the navigation opener, and the language menu; the
 // phone sheet with its overlay, width presets, closer, and navigation tree; and the main landmark the skip link targets.
 function shellMarkup(): string {
@@ -34,10 +37,12 @@ function shellMarkup(): string {
     <footer><span data-year>0000</span></footer>`;
 }
 
-function el<T extends HTMLElement = HTMLElement>(id: string): T {
-  const found = document.getElementById(id);
-  if (!found) throw new Error(`no element #${id}`);
-  return found as T;
+function el(id: string): HTMLElement {
+  const found = document.querySelector<HTMLElement>(`[id="${id}"]`);
+  if (found === null) {
+    throw new Error(`no element #${id}`);
+  }
+  return found;
 }
 
 let teardown: (() => void) | null = null;
@@ -83,15 +88,22 @@ describe("setMobileNav", () => {
 
   it("tolerates a document without the sheet, the overlay, or the opener", () => {
     document.body.innerHTML = "";
-    expect(() => setMobileNav(document, true)).not.toThrow();
-    expect(() => setMobileNav(document, false)).not.toThrow();
+    expect(() => {
+      setMobileNav(document, true);
+    }).not.toThrow();
+    expect(() => {
+      setMobileNav(document, false);
+    }).not.toThrow();
   });
 });
 
 describe("skip link", () => {
   it("focuses the main content, prevents the bare jump, and keeps the hash on #main", () => {
-    const replace = vi.spyOn(window.history, "replaceState");
-    const link = document.querySelector<HTMLElement>(".skip-link") as HTMLElement;
+    const replace = vi.spyOn(globalThis.history, "replaceState");
+    const link = document.querySelector(".skip-link");
+    if (!(link instanceof globalThis.HTMLElement)) {
+      throw new TypeError("missing skip link fixture");
+    }
     const event = new MouseEvent("click", { bubbles: true, cancelable: true });
     link.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
@@ -100,10 +112,10 @@ describe("skip link", () => {
   });
 
   it("moves focus even when the browser blocks the history update", () => {
-    vi.spyOn(window.history, "replaceState").mockImplementation(() => {
+    vi.spyOn(globalThis.history, "replaceState").mockImplementation(() => {
       throw new Error("blocked");
     });
-    el<HTMLAnchorElement>("main").blur();
+    el("main").blur();
     document.querySelector<HTMLElement>(".skip-link")?.click();
     expect(document.activeElement).toBe(el("main"));
   });
@@ -192,33 +204,33 @@ describe("language menu", () => {
     Object.defineProperty(el("locale-menu"), "offsetParent", { configurable: true, get: () => el("main") });
     el("trigger").click();
     expect(el("locale-menu").style.right).toBe("auto");
-    expect(el("locale-menu").style.left).toMatch(/px$/);
+    expect(el("locale-menu").style.left).toMatch(/px$/u);
   });
 });
 
 describe("preserveLocaleSwitchHrefs", () => {
   it("points each switch at the same page in the other locale, keeping the rest of the path and the query", () => {
-    preserveLocaleSwitchHrefs(document, { pathname: "/en/browse/go", search: "?q=go" } as Location);
+    preserveLocaleSwitchHrefs(document, { pathname: "/en/browse/go", search: "?q=go" });
     expect(el("id").getAttribute("href")).toBe("/id/browse/go?q=go");
     expect(el("en").getAttribute("href")).toBe("/en/browse/go?q=go");
   });
 
   it("uses the locale root when the path has no rest, and treats an empty path as the root", () => {
-    preserveLocaleSwitchHrefs(document, { pathname: "/en", search: "" } as Location);
+    preserveLocaleSwitchHrefs(document, { pathname: "/en", search: "" });
     expect(el("id").getAttribute("href")).toBe("/id");
-    preserveLocaleSwitchHrefs(document, { pathname: "", search: "" } as Location);
+    preserveLocaleSwitchHrefs(document, { pathname: "", search: "" });
     expect(el("id").getAttribute("href")).toBe("/id");
   });
 
   it("leaves a switch without a target language alone", () => {
-    preserveLocaleSwitchHrefs(document, { pathname: "/en/x", search: "" } as Location);
+    preserveLocaleSwitchHrefs(document, { pathname: "/en/x", search: "" });
     expect(el("nolang").getAttribute("href")).toBe("/en/no-language");
   });
 });
 
 describe("setCopyrightYear", () => {
   it("writes the year into each footer slot", () => {
-    setCopyrightYear(document, 2031);
+    setCopyrightYear(document, FIXTURE_COPYRIGHT_YEAR);
     expect(document.querySelector("[data-year]")?.textContent).toBe("2031");
   });
 });
@@ -247,7 +259,11 @@ describe("initShell", () => {
 
 // The new shell behaviour (P8T-06, P8T-07, P8T-15): the phone sheet is a modal that moves focus in, contains Tab, and makes
 // the page behind it inert; the skip link lands on the article; and the language menu has a keyboard model.
-function key(target: HTMLElement | Document, name: string, init: KeyboardEventInit = {}): KeyboardEvent {
+function key(
+  target: Readonly<Pick<EventTarget, "dispatchEvent">>,
+  name: string,
+  init: Readonly<Pick<KeyboardEventInit, "shiftKey">> = {},
+): KeyboardEvent {
   const event = new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true, ...init });
   target.dispatchEvent(event);
   return event;
@@ -371,13 +387,15 @@ describe("language menu keyboard model", () => {
 
   it("activates the focused language with Enter and Space", () => {
     el("trigger").click();
-    const onActivate = vi.fn((event: Event) => event.preventDefault());
+    const onActivate = vi.fn((event: Readonly<Pick<Event, "preventDefault">>) => {
+      event.preventDefault();
+    });
     el("id").addEventListener("click", onActivate);
     key(el("en"), "ArrowDown");
     const enter = key(el("id"), "Enter");
     expect(enter.defaultPrevented).toBe(true);
     key(el("id"), " ");
-    expect(onActivate).toHaveBeenCalledTimes(2);
+    expect(onActivate).toHaveBeenCalledTimes(EXPECTED_ACTIVATION_COUNT);
   });
 
   it("closes on Tab from a language and returns focus to the trigger, leaving Tab to continue the page", () => {
@@ -403,6 +421,29 @@ describe("language menu keyboard model", () => {
     expect(el("locale-menu").hidden).toBe(false);
   });
 
+  it("leaves a focused SVG outside the language menu alone on navigation keys", () => {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("tabindex", "0");
+    el("main").append(icon);
+    el("trigger").click();
+    icon.focus();
+    expect(document.activeElement).toBe(icon);
+    expect(key(icon, "ArrowDown").defaultPrevented).toBe(false);
+    expect(key(icon, "Tab").defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(icon);
+    expect(el("locale-menu").hidden).toBe(false);
+  });
+  it("leaves the language menu open when a removed external control loses focus", () => {
+    const button = document.createElement("button");
+    el("main").append(button);
+    el("trigger").click();
+    button.focus();
+    expect(document.activeElement).toBe(button);
+    button.remove();
+    expect(document.activeElement).toBe(document.body);
+    expect(key(document.body, "Tab").defaultPrevented).toBe(false);
+    expect(el("locale-menu").hidden).toBe(false);
+  });
   it("ignores Home and End on the trigger while the menu is closed", () => {
     el("trigger").focus();
     expect(key(el("trigger"), "Home").defaultPrevented).toBe(false);
@@ -417,13 +458,17 @@ describe("shell edge cases", () => {
       "beforeend",
       '<a href="/en/hidden-link" id="hidden-link" hidden>Hidden link</a>',
     );
-    const names = tabStops(el("mobile-nav")).map((control) => control.id || control.tagName.toLowerCase());
+    const names = tabStops(el("mobile-nav")).map(
+      (control: Readonly<Pick<Element, "id" | "tagName">>) => control.id || control.tagName.toLowerCase(),
+    );
     expect(names).toEqual(["preset", "closer", "learn", "summary", "category-link"]);
   });
 
   it("lists the controls inside an open disclosure", () => {
     el("category").setAttribute("open", "");
-    const names = tabStops(el("mobile-nav")).map((control) => control.id || control.tagName.toLowerCase());
+    const names = tabStops(el("mobile-nav")).map(
+      (control: Readonly<Pick<Element, "id" | "tagName">>) => control.id || control.tagName.toLowerCase(),
+    );
     expect(names).toContain("hidden-child");
   });
 
@@ -446,12 +491,14 @@ describe("shell edge cases", () => {
     document.body.innerHTML =
       '<header data-shell="header"><button type="button" data-nav-opener>Open</button></header>';
     const dispose = initShell(document);
-    expect(() => dispose()).not.toThrow();
+    expect(() => {
+      dispose();
+    }).not.toThrow();
     expect(() => key(document.body, "ArrowDown")).not.toThrow();
   });
 
   it("focuses the first language when no language is marked current", () => {
-    el("en").removeAttribute("data-locale-current");
+    delete el("en").dataset.localeCurrent;
     el("trigger").click();
     expect(document.activeElement).toBe(el("en"));
   });

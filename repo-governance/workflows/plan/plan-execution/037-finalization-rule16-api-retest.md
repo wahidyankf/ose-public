@@ -15,7 +15,7 @@ back into THIS plan's `delivery.md`, not a separate plan, by the same mechanism 
 
 1. `swe-api-tester` (exploratory charter) with `output-mode: delivery` appends each finding to `delivery.md` as a
    **new unchecked task-list checkbox**, source-attributed (`- [ ] AET-NNN: <defect> — fix before
-archival`), and each `SG-###` spec-gap as its own unchecked checkbox folded into the specs/\*\*
+   archival`), and each `SG-###` spec-gap as its own unchecked checkbox folded into the specs/\*\*
    coverage steps. Findings land in a clearly labelled "Rule-16 API exploratory-test retest follow-ups"
    section at the end of the checklist.
 2. Each new checkbox materializes as exactly one harness task per the

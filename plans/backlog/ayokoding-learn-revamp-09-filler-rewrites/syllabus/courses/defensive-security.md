@@ -279,7 +279,7 @@ section. The capstone carries its own copy of any fixture and of `labkit.py`.
 ## Code and harness
 
 - Toolchain `python` (3.14.8) with `requirements.lock` for PyYAML (generated with hashes by `uv pip compile
---generate-hashes`; probe P11). Each unit is `ex-NN-<slug>/main.py` with an expected stdout file.
+  --generate-hashes`; probe P11). Each unit is `ex-NN-<slug>/main.py` with an expected stdout file.
 - No network client, no host argument, no environment-supplied target. Times come from the fixtures. Output
   sorts every collection it prints. SEC1 (reserved addresses only) holds for every page and file.
 - The old flat `blue_lab.py` and `check-lab.sh` are deleted, and the old `failed-login-burst.yml` is replaced by

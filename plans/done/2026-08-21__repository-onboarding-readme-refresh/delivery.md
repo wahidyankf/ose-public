@@ -629,7 +629,7 @@ no PR.
       not templated clones.
   - **Date**: 2026-08-20 · **Status**: Done · **Files Changed**:
     `artifacts/reader-doc-disposition-ose-public.md` · **Notes**: `### Voice and Reader Paths
-(P2-002)` records the rubric as twelve numbered clauses V1–V12, each paired with what its failure
+    (P2-002)` records the rubric as twelve numbered clauses V1–V12, each paired with what its failure
     looks like so a reviewer can point at a line rather than argue about tone. All four acceptance
     conditions are named clauses: purpose leads (V1), jargon explained on first use (V3), emoji as
     labelled wayfinding only (V10), and no templated openings (V5). The shared opening's five
@@ -925,7 +925,7 @@ no PR.
     **Notes**: all three acceptance clauses hold. The two declarations agree exactly — both
     `package.json`'s `lint-staged` `*.md` command and `repo-config.yml`'s `md-naming` entry carry the
     same pair, `*__linkedin__*.md` and `CONTRIBUTING.md` — so nothing needed adding. `md naming
-validate` passes. The negative control produced the expected rule:
+    validate` passes. The negative control produced the expected rule:
     `filename "BAD-NAME.md" violates lowercase-kebab-case rule (^[a-z0-9-]+\.md$)`, exit 1, and was
     removed along with every other control, leaving the validator green and the tree clean. But the
     control had to move to discover that. Placed in `local-tmp/` as this clause literally instructs,
@@ -1021,25 +1021,25 @@ validate` passes. The negative control produced the expected rule:
     names in `ignores` because it is a 23,854-line verbatim PDF conversion whose indentation would
     trip MD046 — its lint clause is inert by configuration, so its acceptance was amended to pass on
     that declaration rather than on an exit code the tool never produces for it. `md links validate
---exclude plans/done --exclude archived` found no broken link anywhere, so no row carries a
+    --exclude plans/done --exclude archived` found no broken link anywhere, so no row carries a
     `### <path>` heading. 484 Nx and npm mentions were resolved against 33 projects, 550 project-target
     pairs, and 30 npm scripts; the first scanner over-matched `nx run --…` and was tightened before
     triage. Four defect classes surfaced. `docs/how-to/run-nx-commands.md` illustrated every example
     with `ts-utils` and `customer-portal`, neither of which is a project here, so a reader copying the
     repository's own Nx how-to got "Cannot find project" — substituted `fsharp-env-loader` and
     `ose-app-web`, both carrying the targets each example names, and corrected `npm run
-affected:test:quick` to the real `affected:test`. `specs/apps/crane/README.md` named
+    affected:test:quick` to the real `affected:test`. `specs/apps/crane/README.md` named
     `crane-cli:specs:coverage`; the real target is `specs:behavior:coverage`. The C4 model README
     listed `npm run validate:diagrams` as a current validation tool while its own sibling
     `tooling-standards.md` labels that script planned and it does not exist. And the pre-2026-06-14
     project name `wahidyankf-web` survived in 31 places across 11 files including a `nx dev
-wahidyankf-web` that resolves to nothing — fixed as a class, with the agent-catalog occurrence
+    wahidyankf-web` that resolves to nothing — fixed as a class, with the agent-catalog occurrence
     corrected in its `.claude/` frontmatter source rather than only in the generated index. On voice,
     130 empty-intensifier uses of `comprehensive` were removed across 54 documents, the great majority
     being `Comprehensive guide to X` where `guide to X` already carried the claim. Eleven were kept
     and their rows' acceptance amended to say why, because a clause demanding a literal zero is wrong
     when the word is doing work: two are the contrast pole of the Primer agents' `just-enough vs.
-comprehensive coverage` distinction, one is a link label tracking the real filename
+    comprehensive coverage` distinction, one is a link label tracking the real filename
     `stage-1-maker-comprehensive-content-management.md`, and one sits inside a fenced Playwright test
     title. Editing the NIST conversion's 31 occurrences was declined outright — they are NIST's own
     wording and changing them would corrupt a verbatim conversion. One drift was introduced and
@@ -1106,7 +1106,7 @@ comprehensive coverage` distinction, one is a link label tracking the real filen
     against the seven `BOUNDARY_PATHS` pathspecs — `apps/rhino-cli/{src,tests,Cargo.toml,Cargo.lock,project.json,LICENSE}`
     and `specs/apps/rhino/behavior/rhino-cli/gherkin` — returns nothing, and
     `rhino-cli parity manifest validate` exits 0 with `apps/rhino-cli/parity-manifest.sha256 is
-current`. The byte-identity boundary is untouched, so this unit opens no cross-repository parity
+    current`. The byte-identity boundary is untouched, so this unit opens no cross-repository parity
     obligation.
 - [x] [AI] [P3-011] Run `git diff --check`, formatting, Markdown lint, all Rhino Markdown validators,
       README-index validation, sync validation, affected gates, and the staged environment-file gate —
@@ -1169,7 +1169,7 @@ current`. The byte-identity boundary is untouched, so this unit opens no cross-r
     that were staged, so the commit contents equal the reconciled set rather than merely matching its
     size. The whole pre-commit surface ran as part of the commit, including `commitlint`, and the
     Conventional Commit subject `docs(onboarding): refresh reader-facing documentation across the
-public repo` passed it. The message states each defect class and what proved it, rather than
+    public repo` passed it. The message states each defect class and what proved it, rather than
     summarising the diff. The working tree is clean afterwards. Git emitted its standing `gc.log`
     warning about unreachable loose objects during the commit; that is a pre-existing repository
     housekeeping condition unrelated to this change and it did not affect the commit, which exited 0.
@@ -2339,7 +2339,7 @@ record.
     known condition, not silently absorbed and not newly introduced.
   - **P7-002 re-run at `400712aa9`, after iteration `@01` merged.** `lint:md` exits
     0 over **7,905** linted files — a non-vacuous denominator. `md links validate
---exclude plans/done`, the form the registry actually runs, exits 0 with
+    --exclude plans/done`, the form the registry actually runs, exits 0 with
     `All links valid!`; per `C-77` the unscoped 312-link figure is a hand-run
     artifact, not this gate. `validate:sync` and `harness:bindings-validation`
     both report VALIDATION PASSED. `gate run --surface=pre-commit` exits 0.
@@ -2472,7 +2472,7 @@ record.
     reference path (`C-85`). **Three HIGH findings did not survive**: the README's
     "focused check" is defined by the tutorial the same sentence links, at that
     tutorial's line 97; the tutorial installs and verifies Rust before `npm
-install`, with its own recovery entry, so no reader is stranded; and the
+    install`, with its own recovery entry, so no reader is stranded; and the
     "two sibling repositories" count was already cross-read under `P7-005`. The
     remaining findings are style preferences against clauses measured clean, and
     are not carried as debt. Clauses 4, 7, and 9 were confirmed clean across all

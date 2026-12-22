@@ -16,13 +16,14 @@ All production Dockerfiles follow a multi-stage pattern:
 # Copy only manifest files first so this layer is cached across code changes.
 FROM registry.example.com/base-image AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Install the exact, checksum-verified pnpm release and copy the required workspace manifests first.
+RUN pnpm install --frozen-lockfile
 
 # Stage 2: build
 FROM deps AS builder
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 # Stage 3: production runtime
 FROM registry.example.com/base-image AS runner
@@ -48,7 +49,7 @@ CMD ["node", "dist/main.js"]
 **Key requirements**:
 
 - **Multi-stage**: Separate dependency installation, build, and runtime stages.
-- **Dependency-manifest-first layer ordering**: Copy `package.json` / lock file before source
+- **Dependency-manifest-first layer ordering**: Copy the manifests, workspace configuration and lockfile before source
   code so the container build layer cache survives code-only changes.
 - **Non-root user**: All containers run as a non-root system user.
 - **HEALTHCHECK with `wget`**: Use `wget` for health checks, never `curl`; minimal images (Alpine,
@@ -88,8 +89,8 @@ Every compose file must pass `podman compose -f <file> config` before merging. T
   assertion from `setup-podman`. Workloads never run with `sudo` or against a rootful engine.
 - **Explicit provider and binary**: Apply the [containerization rules](../../workflow/reproducible-environments/containerization-for-complex-environments.md)
   for provider and binary. `setup-podman` exports the provider in CI.
-- **Image registry**: Every image reference names its registry, for example `docker.io/library/node:24-alpine`;
-  the `container-image-qualified` validator checks compose files and Dockerfiles in `npm run test:validators`.
+- **Image registry**: Every image reference names its registry, for example `docker.io/library/node:24.24.0-alpine`;
+  the `container-image-qualified` validator checks compose files and Dockerfiles in `pnpm run test:validators`.
 - **Shared setup**: CI installs and checks Podman through the `.github/actions/setup-podman` action,
   which installs the runner's pinned versions. Do not add a second container
   setup path.
@@ -116,7 +117,7 @@ Use broad exclusions with narrow inclusions rather than enumerating every exclud
 !apps/{app-name}/
 !libs/
 !package.json
-!package-lock.json
+!pnpm-lock.yaml
 !nx.json
 !tsconfig*.json
 ```

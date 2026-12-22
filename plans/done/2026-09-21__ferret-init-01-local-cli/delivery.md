@@ -1170,7 +1170,7 @@ All checks must pass before starting Phase 4.
 - [x] [AI] Run `OWNER-QUICK`; expect zero and Unit runtime coverage ≥99%; save `gate-owner.txt`.
   - **Date**: 2026-09-21 — **Status**: done — **Files Changed**: `evidence/phase-3/gate-owner.txt` (new),
     `evidence/phase-0/file-ledger.{txt,pathspec}` (Phase 3 implementation paths appended: 80). **Notes**: `ferret-cli:test:quick
---skip-nx-cache` exit 0: Ruff clean, Pyright strict clean, the static behaviour-coverage validator green, 986 Unit tests
+    --skip-nx-cache` exit 0: Ruff clean, Pyright strict clean, the static behaviour-coverage validator green, 986 Unit tests
     passed at 100.00% runtime coverage (gate 99%).
 - [x] [AI] Run `E2E-QUICK`; expect zero for lint, typecheck, and static validators only; save `gate-e2e.txt`.
   - **Date**: 2026-09-21 — **Status**: done — **Files Changed**: `evidence/phase-3/gate-e2e.txt` (new). **Notes**:
@@ -1254,7 +1254,7 @@ and `evidence/phase-4/gate-{adapters,projects,bindings,ci}.txt`.
   - **Date**: 2026-09-21 — **Status**: done — **Files Changed**: `.opencode/plugins/ferret.ts`,
     `apps/ferret-cli-e2e/src/{opencode_driver.mjs,hook_bench.py}`, `apps/ferret-cli/tests/integration/test_hook_registrations.py`,
     `evidence/phase-4/adapters-green.txt` (appended) **Notes**: The plugin forwards `{hook, directory, input, output}` to `ferret
-capture-hook --harness opencode`, never awaits the child, never opens SQLite or canonicalizes, and enforces TERM at 900 ms and
+    capture-hook --harness opencode`, never awaits the child, never opens SQLite or canonicalizes, and enforces TERM at 900 ms and
     KILL at 1,000 ms. Full adapter E2E (matrix plus the two feature step files) 136 passed, matching the 47 RED failures plus 89
     passing rows; Unit adapter steps 22 passed. OpenCode session end stays unregistered (it has none) and Codex skill stays
     unknown (A22).
@@ -1313,7 +1313,7 @@ capture-hook --harness opencode`, never awaits the child, never opens SQLite or 
     `python` job that also runs when `detect` did not succeed, and lists it in `quality-gate.needs`. The scheduled workflow keeps
     its schedule, ordering and concurrency, gains a required `evidence_nonce` and a `run-name`, and lists the FERRET projects in
     the quick, Integration and E2E jobs. Each job also runs the projects' `install` target because every FERRET target uses `uv
-run --no-sync` (A26). Reviewed in full after the earlier subagent edit; the README paragraph no longer claims the literals
+    run --no-sync` (A26). Reviewed in full after the earlier subagent edit; the README paragraph no longer claims the literals
     cannot drift.
 
 - [x] [AI] **REFACTOR CI evidence:** run `OWNER-QUICK`,
@@ -1483,7 +1483,7 @@ remains ignored and is removed with the execution worktree.
     `evidence/phase-5/retention-fixture-red.txt` (new) **Notes**: The focused test file holds the four named tests plus the
     store-already-populated, lock-held-until-release, foreign-run-root, bad-raw-root and unhonorable-argument cases: nineteen
     tests in all. Every one fails with the assertion `missing manual_retention_fixture:
-apps/ferret-cli/tests/support/manual_retention_fixture.py`, and the other 1205 tests pass. The `artifact` and `repository`
+    apps/ferret-cli/tests/support/manual_retention_fixture.py`, and the other 1205 tests pass. The `artifact` and `repository`
     fixtures moved from the manual-evidence test into a new unit `conftest.py` so both files share one built artifact per run.
 - [x] [AI] **GREEN retention fixture:** add the non-production helper
       `apps/ferret-cli/tests/support/manual_retention_fixture.py::{seed_relative,hold_lock,await_ready,inspect,run_matrix}`. It

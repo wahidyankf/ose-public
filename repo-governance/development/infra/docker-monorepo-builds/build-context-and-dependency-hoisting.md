@@ -1,5 +1,5 @@
 ---
-description: Covers the repo-root build context requirement for docker-compose files run with Podman Compose, and how to handle npm's transitive dependency hoisting in container builds.
+description: Covers the repo-root build context requirement for docker-compose files run with Podman Compose, and how to declare required workspace dependencies in container builds.
 when_to_use: Use when a Podman Compose build fails to find libs/ files, or when a container build fails on a module that is not a direct dependency of the app.
 ---
 
@@ -32,29 +32,8 @@ libraries:
 grep -r "context:" infra/dev/*/docker-compose*.yml
 ```
 
-## Transitive Dependency Hoisting
+## Workspace Dependency Ownership
 
-In the full monorepo, npm hoists transitive dependencies to the root `node_modules/`. A container
-build that runs `npm ci` for a single app only installs the dependencies declared in that app's
-`package.json`. Transitive dependencies that exist in the monorepo root — but are not explicitly
-listed in the app — will be missing inside the container.
-
-**Example**: `@tanstack/react-router` depends on `tiny-warning`. In the monorepo, npm hoists
-`tiny-warning` to the root `node_modules/`. A container build for the app installs only the app's
-direct deps. Because `tiny-warning` is not listed in the app's `package.json`, it is absent, and
-the build fails.
-
-**Fix**: Add the missing transitive dependency as an explicit entry in the app's `package.json`:
-
-```json
-{
-  "dependencies": {
-    "@tanstack/react-router": "^1.x.x",
-    "tiny-warning": "^1.x.x"
-  }
-}
-```
-
-When a container build fails with "module not found" for a package that is not a direct dependency,
-check whether that package exists in the root `node_modules/` of the monorepo. If it does, it is a
-hoisted transitive dependency that must be pinned explicitly in the app.
+Declare each directly imported package in the manifest of the workspace that uses it. Do not rely on
+incidental root hoisting. Copy the full required workspace graph into the container and verify the
+frozen install and affected build. See [Workspace Package Resolution](workspace-package-resolution.md).

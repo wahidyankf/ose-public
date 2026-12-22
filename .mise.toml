@@ -1,0 +1,13 @@
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
+
+# Match the public registry and empty configuration used by the locked dependency installer.
+# Clear lowercase overrides before pnpm reads its configuration.
+[env]
+NPM_CONFIG_USERCONFIG = "/dev/null"
+NPM_CONFIG_GLOBALCONFIG = "/dev/null"
+NPM_CONFIG_REGISTRY = "https://registry.npmjs.org"
+npm_config_userconfig = false
+npm_config_globalconfig = false
+npm_config_registry = false

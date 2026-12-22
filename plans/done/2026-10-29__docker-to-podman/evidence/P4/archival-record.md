@@ -168,7 +168,7 @@ four references that point at live plan files (`tech-docs.md`, `prd.md`) were up
   after the move (run 40803547159, on `b5a4a4f7d`) still failed: `.github/scripts/test-hippo-consumer.sh` requires five
   `package.json` scripts (`organiclever:dev`, `organiclever:dev:reset`, `dev:ayokoding-www`, `dev:ose-www`,
   `dev:organiclever`) to start with `./hippo run `, and #749 had put an `export ... && scripts/container-runtime-check
---compose &&` prefix in front. The PR quality gate does not run this check, so #749 merged without seeing it. The
+  --compose &&` prefix in front. The PR quality gate does not run this check, so #749 merged without seeing it. The
   closeout pull request fixes the scripts without changing the guard (see the final report for the PR and the green
   smoke run). Lessons: a scripts-shape guard that the PR gate skips can hide a regression for days, and
   HIPPO command text in plan evidence needs `--resource-tier` even in recorded notes.

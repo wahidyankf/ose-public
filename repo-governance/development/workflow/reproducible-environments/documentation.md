@@ -14,16 +14,16 @@ when_to_use: Use when writing or reviewing a README's setup/troubleshooting sect
 
 ### Prerequisites
 
-- [Volta](https://volta.sh/) - JavaScript tool manager (auto-installs Node.js/npm)
+- [mise](https://mise.jdx.dev/) - pinned JavaScript toolchain
 - [Podman](https://podman.io/) - Rootless container engine for local services (PostgreSQL, Redis), used with `podman compose`
 - Git - Version control
 
 ### Installation
 
-1. **Install Volta**:
+1. **Install the pinned mise release**:
 
    ```bash
-   curl https://get.volta.sh | bash
+   # Follow the repository tool inventory and Phase 3.
    ```
 ````
 
@@ -37,10 +37,12 @@ when_to_use: Use when writing or reviewing a README's setup/troubleshooting sect
 2. **Install Dependencies**:
 
    ```bash
-   npm ci
+   mise trust
+   mise install
+   pnpm install --frozen-lockfile
    ```
 
-   Volta automatically uses Node.js 24.13.1 and npm 11.10.1 (pinned in package.json).
+   The pinned runtime and package manager come from .mise.toml and package.json.
 
 3. **Configure Environment**:
 
@@ -59,7 +61,7 @@ when_to_use: Use when writing or reviewing a README's setup/troubleshooting sect
 5. **Run Development Server**:
 
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 6. **Verify Setup**:
@@ -70,7 +72,7 @@ when_to_use: Use when writing or reviewing a README's setup/troubleshooting sect
 
 **Issue**: "node: command not found"
 
-- **Solution**: Install Volta, then restart terminal
+- **Solution**: Install and activate the pinned mise toolchain
 
 **Issue**: "Cannot connect to database"
 
@@ -92,25 +94,25 @@ when_to_use: Use when writing or reviewing a README's setup/troubleshooting sect
 ### Running Tests
 
 ```bash
-npm test                    # All tests
-npm run test:unit          # Unit tests only
-npm run test:integration   # Integration tests only
+pnpm test                    # All tests
+pnpm run test:unit          # Unit tests only
+pnpm run test:integration   # Integration tests only
 ````
 
 ## Database Migrations
 
 ```bash
-npm run db:migrate         # Run migrations
-npm run db:rollback        # Rollback last migration
-npm run db:seed            # Seed test data
+pnpm run db:migrate         # Run migrations
+pnpm run db:rollback        # Rollback last migration
+pnpm run db:seed            # Seed test data
 ```
 
 ## Code Quality
 
 ```bash
-npm run lint               # Check code style
-npm run format             # Auto-format with Prettier
-npm run type-check         # TypeScript type checking
+pnpm run lint               # Check code style
+pnpm run format             # Auto-format with oxfmt
+pnpm run type-check         # TypeScript type checking
 ```
 
 ````
@@ -127,19 +129,12 @@ set -e
 
 echo "Setting up Open Sharia Enterprise development environment..."
 
-# Check Volta installed
-if ! command -v volta &> /dev/null; then
-    echo " Volta not found. Installing..."
-    curl https://get.volta.sh | bash
-    export VOLTA_HOME="$HOME/.volta"
-    export PATH="$VOLTA_HOME/bin:$PATH"
-fi
-
-echo " Volta installed"
+# Require the installed and trusted pinned toolchain
+mise install
 
 # Install dependencies
 echo " Installing dependencies..."
-npm ci
+pnpm install --frozen-lockfile
 
 echo " Dependencies installed"
 
@@ -165,7 +160,7 @@ sleep 5
 
 # Run migrations
 echo "️  Running database migrations..."
-npm run db:migrate
+pnpm run db:migrate
 
 echo " Migrations complete"
 
@@ -173,7 +168,7 @@ echo ""
 echo "PASS: Setup complete!"
 echo ""
 echo "To start development server:"
-echo "  npm run dev"
+echo "  pnpm run dev"
 echo ""
 echo "Application will be available at:"
 echo "  http://localhost:3000"

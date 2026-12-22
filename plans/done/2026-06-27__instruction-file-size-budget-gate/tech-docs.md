@@ -120,10 +120,10 @@ Target layout:
 
 - New `application/repo_governance/instruction_size.rs`:
   - `BudgetConfig` (parsed from `instruction-size-budget.yaml`), `Surface { glob, target,
-warn, fail }`, `ResolvedTree { root, target, warn, fail }`.
+    warn, fail }`, `ResolvedTree { root, target, warn, fail }`.
   - `check_instruction_sizes(repo_root, config) -> Vec<InstructionSizeFinding>` — globs each
     surface (skip no-match), stats each file, classifies. `classify(size, target, warn,
-fail)` is the existing tier logic, parameterized.
+    fail)` is the existing tier logic, parameterized.
   - `resolve_tree_size(root) -> i64` — read `root`, find `@path` import directives (Claude
     import syntax), recursively sum imported file bytes (depth cap 4, matching Claude),
     classify against `ResolvedTree`.
@@ -134,7 +134,7 @@ fail)` is the existing tier logic, parameterized.
   - **Every `fail` message carries the remediation pointer** (see
     [§6.1](#61-remediation-when-the-gate-fails)): it appends
     `remediate via progressive disclosure (lift detail to its linked canonical doc, keep a
-one-line summary + See link): repo-governance/principles/content/progressive-disclosure.md`.
+    one-line summary + See link): repo-governance/principles/content/progressive-disclosure.md`.
     The error line is where a contributor actually looks when the hook blocks them, so the
     sanctioned fix must live there — not only in the convention doc.
 - `convention_audit.rs` — add `"instruction-size"` to `MEMBERS`; keep `"agents-md-size"` as

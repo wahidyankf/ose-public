@@ -46,7 +46,7 @@ Both counts match the plan's predictions exactly, so Phase 3's sweep is sized co
   tree and records a verdict per file — `origin/main` keeps adding briefs, so the class needed the
   fix, not the three sites.
 - **`npm doctor` warning left standing.** `npm` is v11.16.0 against a required v11.11.0. `doctor
---fix` exits 0 and reports "Nothing to fix"; the pin is a global Volta concern outside this plan's
+  --fix` exits 0 and reports "Nothing to fix"; the pin is a global Volta concern outside this plan's
   scope, so it is recorded rather than changed.
 
 ## PR
@@ -201,7 +201,7 @@ Both counts match the plan's predictions exactly, so Phase 3's sweep is sized co
   fall in any path this plan touched. Recorded rather than silently reinterpreted.
 - **The worktree had no `node_modules` of its own**, and that broke `nx affected` at
   `organiclever-app-web:codegen` with `TypeError: Cannot read properties of undefined (reading
-'AnyKeyword')`. Root cause: `npx @hey-api/openapi-ts` checks `${cwd}/node_modules/.bin` and does
+  'AnyKeyword')`. Root cause: `npx @hey-api/openapi-ts` checks `${cwd}/node_modules/.bin` and does
   **not** walk up to the parent checkout's hoisted tree, so it silently fell back to a broken
   package in the global `~/.npm/_npx/` cache. Running `npm install` inside the worktree fixed it.
   Generalizable: a worktree that only ever ran Rust/Nx-cached targets can look healthy for phases
@@ -600,18 +600,18 @@ keys are `file` and `args`. A new subcommand is never a code-only change.
 Sweep command and set: `git grep -ilE "\.cursor/|\.amazonq/|\.pi/|\.kiro/|Amazon Q|Antigravity|Windsurf|Junie|Aider" -- plans/ideas`
 → `local-tmp/harness-ideas-sweep.txt`, **10 paths**. One verdict per path, no exceptions.
 
-| Path                                               | Verdict        | What changed                                                                                                                                                               |
+| Path | Verdict | What changed |
 | -------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `plans/ideas/README.md`                            | NARROWED       | four one-liners rewritten to match their briefs' new scope; two new briefs inserted alphabetically                                                                         |
-| `q2/extend-byte-identity-to-claude-hooks.md`       | NARROWED       | out-of-scope list named `.amazonq/`/`.cursor/` mirrors; retargeted to the surviving three. Hook byte-identity premise untouched                                            |
-| `q2/governance-command-name-reconciliation.md`     | NARROWED       | same shape — `.cursor/` in the regenerate-in-same-commit sentence. Command-name premise untouched                                                                          |
-| `q2/governance-path-ownership-registry.md`         | NARROWED       | zero-owner path 2 (`.cursor/**`) deleted; Rule 8 delivers this brief's proposal for binding trees. Four wider zero-owner paths survive                                     |
-| `q2/harness-binding-catalog-drift.md`              | NARROWED       | Windsurf/Devin and Copilot moot; Codex finding fixed in Phase 4; OpenCode prose fixed in Phase 9. Only the read-the-body-not-the-summary lesson survives                   |
-| `q2/harness-converter-preserve-agent-mode.md`      | NARROWED       | Amazon Q and Cursor tiers gone; the dropped-field risk now spans OpenCode **and** Codex, so the brief widened rather than shrank                                           |
-| `q2/harness-level-env-file-enforcement-gap.md`     | NARROWED       | retitled; Cursor/Amazon Q halves moot, Codex half survives, OpenCode joins it — the original excused OpenCode on an unrelated ground                                       |
-| `q2/private-sibling-opencode-ci-monitor-orphan.md` | NARROWED       | dropped mirrors and the deleted `.opencode/commands                                                                                                                        | skills` counter-examples corrected; ose-public solved the Codex sibling by declaring it vendored |
-| `q2/refresh-agent-illustrative-example-paths.md`   | NARROWED       | the ~183-hit count is stale across a changed mirror set — recount before acting                                                                                            |
-| `q2/vendor-audit-kiro-term.md`                     | FALSE-POSITIVE | matched on the very terms it exists to catch. DD-3 keeps dropped-harness tokens in the scanner deliberately — the scanner guards vendor-neutral prose, not the binding set |
+| `plans/ideas/README.md` | NARROWED | four one-liners rewritten to match their briefs' new scope; two new briefs inserted alphabetically |
+| `q2/extend-byte-identity-to-claude-hooks.md` | NARROWED | out-of-scope list named `.amazonq/`/`.cursor/` mirrors; retargeted to the surviving three. Hook byte-identity premise untouched |
+| `q2/governance-command-name-reconciliation.md` | NARROWED | same shape — `.cursor/` in the regenerate-in-same-commit sentence. Command-name premise untouched |
+| `q2/governance-path-ownership-registry.md` | NARROWED | zero-owner path 2 (`.cursor/**`) deleted; Rule 8 delivers this brief's proposal for binding trees. Four wider zero-owner paths survive |
+| `q2/harness-binding-catalog-drift.md` | NARROWED | Windsurf/Devin and Copilot moot; Codex finding fixed in Phase 4; OpenCode prose fixed in Phase 9. Only the read-the-body-not-the-summary lesson survives |
+| `q2/harness-converter-preserve-agent-mode.md` | NARROWED | Amazon Q and Cursor tiers gone; the dropped-field risk now spans OpenCode **and** Codex, so the brief widened rather than shrank |
+| `q2/harness-level-env-file-enforcement-gap.md` | NARROWED | retitled; Cursor/Amazon Q halves moot, Codex half survives, OpenCode joins it — the original excused OpenCode on an unrelated ground |
+| `q2/private-sibling-opencode-ci-monitor-orphan.md` | NARROWED | dropped mirrors and the deleted `.opencode/commands                                                                                                                        | skills` counter-examples corrected; ose-public solved the Codex sibling by declaring it vendored |
+| `q2/refresh-agent-illustrative-example-paths.md` | NARROWED | the ~183-hit count is stale across a changed mirror set — recount before acting |
+| `q2/vendor-audit-kiro-term.md` | FALSE-POSITIVE | matched on the very terms it exists to catch. DD-3 keeps dropped-harness tokens in the scanner deliberately — the scanner guards vendor-neutral prose, not the binding set |
 
 **A term-based sweep matches the brief that exists to catch those terms.** `vendor-audit-kiro-term`
 is a false positive by construction: any pattern broad enough to find briefs _about_ dropped

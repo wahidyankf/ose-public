@@ -2,13 +2,15 @@ import { render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { describe, it, expect } from "vitest";
 
-import { Textarea } from "../../../../src/components/textarea/textarea";
+import { Textarea } from "#ui/components/textarea";
+
+const TEXTAREA_LABEL = "Notes";
 
 describe("Textarea", () => {
   it("renders with data-slot", () => {
     render(<Textarea aria-label="test textarea" />);
     const textarea = screen.getByRole("textbox");
-    expect(textarea.getAttribute("data-slot")).toBe("textarea");
+    expect(textarea.dataset.slot ?? null).toBe("textarea");
   });
 
   it("forwards className", () => {
@@ -34,7 +36,7 @@ describe("Textarea", () => {
   it("has no accessibility violations with label", async () => {
     const { container } = render(
       <div>
-        <label htmlFor="test-textarea">Notes</label>
+        <label htmlFor="test-textarea">{TEXTAREA_LABEL}</label>
         <Textarea id="test-textarea" />
       </div>,
     );

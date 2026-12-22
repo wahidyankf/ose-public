@@ -41,7 +41,7 @@ Capture section (before archival-in-PR) before archival.
 ## Learning: rhino-cli test fixture races under parallel `nx affected`, corrupting the real worktree's git state
 
 - **Context**: PR #66's cycles 5-7 pr-review-fixer pushes, each running `nx affected -t typecheck
-lint test:quick specs:coverage` (parallel, ~25 projects) inside the shared worktree.
+  lint test:quick specs:coverage` (parallel, ~25 projects) inside the shared worktree.
 - **Observation**: Observed 3 times this segment (plus once earlier in the session): a stray `"init"`
   commit authored by `Test <test@test.com>` landed directly on the real PR branch, on top of the last
   real commit, each time immediately before/during a push. `git worktree list` additionally showed

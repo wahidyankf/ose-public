@@ -21,7 +21,7 @@ below for the non-Playwright `*-be-e2e` shape:
 
 | Target            | Requirement                  |
 | ----------------- | ---------------------------- |
-| `install`         | Install npm dependencies     |
+| `install`         | Install pnpm dependencies    |
 | `test:e2e`        | Run all tests headlessly     |
 | `test:e2e:ui`     | Run tests with Playwright UI |
 | `test:e2e:report` | Open the HTML test report    |
@@ -31,7 +31,7 @@ below for the non-Playwright `*-be-e2e` shape:
 full-quality workflows run complete Integration suites before complete unfiltered E2E suites.
 
 **BDD suites**: When the E2E project uses playwright-bdd, `test:e2e` runs
-`npx bddgen && npx playwright test`. The `bddgen` step regenerates `.features-gen/`
+`pnpm exec bddgen && pnpm exec playwright test`. The `bddgen` step regenerates `.features-gen/`
 spec files from the Gherkin feature files before Playwright executes them.
 See `apps/ayokoding-web-be-e2e/project.json` for a canonical product-app example.
 
@@ -50,6 +50,6 @@ implementation language, not the test framework, drives this choice):
 | `test:behaviour:coverage` | Statically prove exemption validity, same as the Playwright shape                                                                                |
 | `serve`                   | Sanctioned exception — see `target-naming-rules.md`; orchestrates a multi-process local stack with fixture profiles for manual HTTP verification |
 
-`install` and `test:e2e:ui`/`test:e2e:report` are Playwright/npm-specific and inapplicable here
+`install` and `test:e2e:ui`/`test:e2e:report` are Playwright/pnpm-specific and inapplicable here
 (omitted per `target-naming-rules.md`'s "omit an inapplicable target" rule); dependency restore is
 implicit in `dotnet test`, and there is no Playwright UI runner or HTML report to open.

@@ -10,24 +10,26 @@
 
 const selectableTextTypes = new Set(["text", "search", "url", "tel", "password"]);
 
-type Pending = {
+interface Pending {
   selector: string;
   fallback: string | null;
   scope: string | null;
   value: string | null;
   start: number | null;
   end: number | null;
-};
-
-// escapeAttr escapes a value for use inside a double-quoted CSS attribute selector.
-export function escapeAttr(value: string): string {
-  return value.replace(/["\\]/g, "\\$&");
 }
 
-// focusSelector returns a selector that finds the same control in a re-rendered fragment, or null when the control carries
+// The `escapeAttr` helper escapes a value for use inside a double-quoted CSS attribute selector.
+export function escapeAttr(value: string): string {
+  return value.replaceAll(/["\\]/gu, String.raw`\$&`);
+}
+
+// The `focusSelector` helper returns a selector that finds the same control in a re-rendered fragment, or null when the control carries
 // no identity. The identity is the explicit data-focus-key, else the id, else the radio's name and value, else the name.
-export function focusSelector(el: HTMLElement): string | null {
-  const key = el.getAttribute("data-focus-key");
+export function focusSelector(
+  el: Readonly<Pick<HTMLElement, "getAttribute" | "id" | "tagName"> & { readonly dataset: Readonly<DOMStringMap> }>,
+): string | null {
+  const key = el.dataset.focusKey ?? null;
   if (key !== null) {
     return `[data-focus-key="${escapeAttr(key)}"]`;
   }
@@ -44,21 +46,32 @@ export function focusSelector(el: HTMLElement): string | null {
   return `${el.tagName.toLowerCase()}[name="${escapeAttr(name)}"]`;
 }
 
-// placeCaretAtEnd moves the caret of a number input to the end of its value. Writing the value again is the only way to place
+// The `placeCaretAtEnd` helper moves the caret of a number input to the end of its value. Writing the value again is the only way to place
 // that caret, since a number input has no selection to set and focus() leaves the caret at the start.
 function placeCaretAtEnd(el: HTMLInputElement): void {
-  const value = el.value;
+  const { value } = el;
   el.value = "";
   el.value = value;
 }
 
-// initSwapFocus wires the focus restoration into the document and returns a function that removes its listeners.
-export function initSwapFocus(doc: Document): () => void {
+type SwapDocument = Readonly<Pick<Document, "querySelector" | "addEventListener" | "removeEventListener">> & {
+  readonly activeElement: unknown;
+  readonly body: object;
+};
+// The `scopeOf` helper returns the fragment a swapped element names, or null when it names none. Any element can name one,
+// including MathML, which has no dataset.
+function scopeOf(target: Element): string | null {
+  return target.attributes.getNamedItem("data-fragment")?.value ?? null;
+}
+
+// The `initSwapFocus` helper wires the focus restoration into the document and returns a function that removes its listeners.
+export function initSwapFocus(doc: SwapDocument): () => void {
   let pending: Pending | null = null;
 
-  // onBeforeSwap records the focused control when it sits inside the element htmx is about to replace.
-  function onBeforeSwap(event: Event): void {
-    const target = (event as CustomEvent<{ target?: unknown }>).detail?.target;
+  // The `onBeforeSwap` helper records the focused control when it sits inside the element htmx is about to replace.
+  function onBeforeSwap(event: unknown): void {
+    const detail: unknown = event instanceof CustomEvent ? event.detail : undefined;
+    const target = typeof detail === "object" && detail !== null && "target" in detail ? detail.target : undefined;
     const active = doc.activeElement;
     if (!(target instanceof Element) || !(active instanceof HTMLElement) || !target.contains(active)) {
       pending = null;
@@ -73,15 +86,15 @@ export function initSwapFocus(doc: Document): () => void {
     const typed = active instanceof HTMLInputElement && (textual || active.type === "number");
     pending = {
       selector,
-      fallback: active.getAttribute("data-focus-fallback"),
-      scope: target.getAttribute("data-fragment"),
-      value: typed ? (active as HTMLInputElement).value : null,
-      start: textual ? (active as HTMLInputElement).selectionStart : null,
-      end: textual ? (active as HTMLInputElement).selectionEnd : null,
+      fallback: active.dataset.focusFallback ?? null,
+      scope: scopeOf(target),
+      value: typed ? active.value : null,
+      start: textual ? active.selectionStart : null,
+      end: textual ? active.selectionEnd : null,
     };
   }
 
-  // onAfterSwap restores focus as soon as the new fragment is in place. Focus that sits elsewhere is only restored when htmx
+  // The `onAfterSwap` helper restores focus as soon as the new fragment is in place. Focus that sits elsewhere is only restored when htmx
   // has already focused the same control, so the caret can still be restored.
   function onAfterSwap(): void {
     const record = pending;
@@ -89,7 +102,7 @@ export function initSwapFocus(doc: Document): () => void {
     if (record === null) {
       return;
     }
-    const root: ParentNode | null =
+    const root: Readonly<Pick<ParentNode, "querySelector">> | null =
       record.scope === null ? doc : doc.querySelector(`[data-fragment="${escapeAttr(record.scope)}"]`);
     if (root === null) {
       return;
@@ -117,7 +130,7 @@ export function initSwapFocus(doc: Document): () => void {
     }
   }
 
-  // onSwapFailed forgets the record of a swap that did not happen, so a later swap starts clean.
+  // The `onSwapFailed` helper forgets the record of a swap that did not happen, so a later swap starts clean.
   function onSwapFailed(): void {
     pending = null;
   }

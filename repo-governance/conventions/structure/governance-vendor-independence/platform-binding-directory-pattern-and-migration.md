@@ -40,5 +40,5 @@ To refactor an existing governance file:
      vocabulary exception for each term it names (see [Allowlist Mechanism](./allowlist-mechanism.md)).
    - Binding directory path → leave it; paths are allowed.
 3. **Verify**: re-run the validator; expect exit code 0.
-4. **Lint**: `npm run lint:md:fix` then `npm run lint:md`.
+4. **Lint**: `pnpm run lint:md:fix` then `pnpm run lint:md`.
 5. **Commit**: one commit per file (or per logical group within a phase).

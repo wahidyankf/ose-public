@@ -1,48 +1,22 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps, JSX } from "react";
+import type { VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 
-import { cn } from "../../utils/cn";
+import { cn } from "#ui/utils/cn";
+import { buttonVariants } from "./button-variants";
 
 /** CVA variant config for Button. Provides `variant` (default, destructive, outline, secondary, ghost, link)
  * and `size` (default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg) axes.
  */
-const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
-        outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
-        teal: "bg-[var(--hue-teal)] text-white hover:bg-[var(--hue-teal)]/90",
-        sage: "bg-[var(--hue-sage)] text-white hover:bg-[var(--hue-sage)]/90",
-      },
-      size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
-        "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-8",
-        "icon-lg": "size-10",
-        xl: "h-[60px] rounded-2xl px-7 text-lg has-[>svg]:px-5",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  },
-);
 
-/** Primary action button with multiple variants and sizes. Supports `asChild` to render as a custom element via Radix Slot.
+/**
+ * Primary action button with multiple variants and sizes. Supports `asChild` to render as a custom element via Radix Slot.
+ * @param {ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; }} props - Variant options and attributes forwarded to the rendered element.
+ * @param {(ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; })["className"]} props.className - Classes merged with the selected button styles.
+ * @param {(ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; })["variant"]} props.variant - Visual treatment, defaulting to the primary style.
+ * @param {(ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; })["size"]} props.size - Control size, defaulting to the standard size.
+ * @param {(ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; })["asChild"]} props.asChild - Whether to compose through a Radix Slot instead of a button element.
+ * @returns {JSX.Element} A button or Slot with the selected variant and size.
  * @example
  * <Button variant="destructive" size="sm">Delete</Button>
  */
@@ -52,10 +26,10 @@ function Button({
   size = "default",
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
+}: ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
-  }) {
+  }): JSX.Element {
   const Comp = asChild ? Slot.Root : "button";
 
   return (
@@ -69,4 +43,4 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+export { Button };

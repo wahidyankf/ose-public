@@ -25,8 +25,8 @@ The platform consists of the following applications across its technology stacks
 - **URL**: <https://www.organiclever.com>
 - **Technology**: Next.js 16 (App Router) + TypeScript
 - **Deployment**: Vercel (via `prod-organiclever-www` branch)
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www`
+- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www`
+- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www`
 - **Dev Port**: 3200
 - **Location**: `apps/organiclever-www/`
 
@@ -38,8 +38,8 @@ The platform consists of the following applications across its technology stacks
 - **URL**: <https://www.oseplatform.com>
 - **Technology**: Elixir Phoenix LiveView (Absinthe GraphQL in development, test, and e2e builds)
 - **Deployment**: VM, released from `main` by the independent `ose-private` release pipeline, not by this repository (see [Deployment](./deployment.md))
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-web`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-web`
+- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ose-web`
+- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ose-web`
 - **Dev Port**: 3210
 - **Location**: `apps/ose-web/`
 - **Content**: Co-located at `apps/ose-web/priv/content/`
@@ -53,8 +53,8 @@ The platform consists of the following applications across its technology stacks
 - **Technology**: Go (`net/http`, `html/template`) + htmx
 - **Languages**: Bilingual (default English)
 - **Deployment**: VM, released from `main` by the independent `ose-private` release pipeline, not by this repository (see [Deployment](./deployment.md))
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ayokoding-web`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ayokoding-web`
+- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ayokoding-web`
+- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ayokoding-web`
 - **Dev Port**: 3102
 - **Location**: `apps/ayokoding-web/`
 - **Content**: Co-located at `apps/ayokoding-web/content/`
@@ -65,35 +65,35 @@ The platform consists of the following applications across its technology stacks
 
 - **Purpose**: Browser E2E tests for the ose-web LiveView UI
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web-fe-e2e:test:e2e`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web-fe-e2e:test:e2e`
 - **Location**: `apps/ose-web-fe-e2e/`
 
 #### ose-web-be-e2e
 
 - **Purpose**: HTTP-level E2E tests for the ose-web server, including its GraphQL API
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web-be-e2e:test:e2e`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web-be-e2e:test:e2e`
 - **Location**: `apps/ose-web-be-e2e/`
 
 #### ayokoding-web-fe-e2e
 
 - **Purpose**: Browser E2E tests for the ayokoding-web UI
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web-fe-e2e:test:e2e`
 - **Location**: `apps/ayokoding-web-fe-e2e/`
 
 #### ayokoding-web-be-e2e
 
 - **Purpose**: HTTP-level E2E tests for the ayokoding-web server, request by request
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-be-e2e:test:e2e`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web-be-e2e:test:e2e`
 - **Location**: `apps/ayokoding-web-be-e2e/`
 
 #### organiclever-www-fe-e2e
 
 - **Purpose**: Frontend E2E tests for organiclever-www UI
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www-fe-e2e:test:e2e`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www-fe-e2e:test:e2e`
 - **Location**: `apps/organiclever-www-fe-e2e/`
 
 ## C4 Level 2: Container Diagram

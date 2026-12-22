@@ -1,38 +1,51 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, cleanup } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { expect } from "vitest";
 
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "../../../../src/components/card/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "#ui/components/card";
+
+const BINARY_BASE = 2;
+function hasFlag(mask: number, flag: number): boolean {
+  return Math.floor(mask / flag) % BINARY_BASE === 1;
+}
+
+const CARD_TITLE = "Card Title";
+const CARD_DESCRIPTION = "Card description text";
+const CARD_CONTENT = "Card content here";
+const CARD_FOOTER = "Card footer here";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/card/card.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/card/card.feature"),
 );
 
-function renderCard() {
+function renderCard(): ReturnType<typeof render> {
   return render(
     <Card>
       <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card description text</CardDescription>
+        <CardTitle>{CARD_TITLE}</CardTitle>
+        <CardDescription>{CARD_DESCRIPTION}</CardDescription>
       </CardHeader>
-      <CardContent>Card content here</CardContent>
-      <CardFooter>Card footer here</CardFooter>
+      <CardContent>{CARD_CONTENT}</CardContent>
+      <CardFooter>{CARD_FOOTER}</CardFooter>
     </Card>,
   );
 }
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/card/card.feature: A card shows its title, description, content, and footer
-  Scenario("A card shows its title, description, content, and footer", ({ When, Then }) => {
+  Scenario("A card shows its title, description, content, and footer", ({ When, Then }: StepView) => {
     let title: HTMLElement;
     let description: HTMLElement;
     let content: HTMLElement;
@@ -56,21 +69,21 @@ describeFeature(feature, ({ Scenario }) => {
       expect(description.textContent).toBe("Card description text");
       expect(content.textContent).toBe("Card content here");
       expect(footer.textContent).toBe("Card footer here");
-      expect(title.compareDocumentPosition(description) & following).toBeTruthy();
-      expect(description.compareDocumentPosition(content) & following).toBeTruthy();
-      expect(content.compareDocumentPosition(footer) & following).toBeTruthy();
+      expect(hasFlag(title.compareDocumentPosition(description), following)).toBeTruthy();
+      expect(hasFlag(description.compareDocumentPosition(content), following)).toBeTruthy();
+      expect(hasFlag(content.compareDocumentPosition(footer), following)).toBeTruthy();
     });
   });
 
   // @scenario specs/libs/web-ui/behaviours/card/card.feature: Has no accessibility violations
-  Scenario("Has no accessibility violations", ({ When, Then }) => {
+  Scenario("Has no accessibility violations", ({ When, Then }: StepView) => {
     let container: HTMLElement;
 
     When(
       'the Card is rendered with title "Card Title", description "Card description text", content "Card content here", and footer "Card footer here"',
       () => {
         cleanup();
-        container = renderCard().container;
+        ({ container } = renderCard());
       },
     );
 

@@ -55,4 +55,4 @@ Every code or Mermaid block is preceded by a one-sentence "what this shows" intr
 
 ## Rule 6 — Link forward to engineering depth
 
-When a section requires hands-on engineering depth (e.g., DDD layer rules with ESLint boundary enforcement, Effect Layer composition), the section opens with a one-line TPM-skim cue and links to a deeper subsection or external doc.
+When a section requires hands-on engineering depth (e.g., DDD layer rules with Oxlint boundary enforcement, Effect Layer composition), the section opens with a one-line TPM-skim cue and links to a deeper subsection or external doc.

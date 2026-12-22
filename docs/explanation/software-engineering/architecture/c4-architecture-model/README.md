@@ -208,7 +208,7 @@ C4 diagrams MUST pass the following validation checks:
 
 **Validation Tools**:
 
-- `npm run validate:diagrams` - Planned automated accessibility and syntax checking; the script is
+- `pnpm run validate:diagrams` - Planned automated accessibility and syntax checking; the script is
   not implemented yet, and
   [tooling-standards.md](./tooling-standards.md) — Mermaid setup, diagram validation, accessibility testing — holds its specification
 - Manual review by architecture team

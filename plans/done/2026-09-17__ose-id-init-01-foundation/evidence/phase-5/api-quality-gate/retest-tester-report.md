@@ -51,7 +51,7 @@ Full sanitized request/response evidence: `retest-request-response-matrix.md`. R
 ### AET-001 — **RESOLVED**
 
 - **Original finding**: wrong-method requests to the 5 disabled-capability routes returned `405
-Method Not Allowed` with a leaked `Allow` header, instead of the contracted bare `404`.
+  Method Not Allowed` with a leaked `Allow` header, instead of the contracted bare `404`.
 - **Retest result**: 22/22 wrong-method probes across all 7 routes (both health routes + all 5
   disabled-capability routes), spanning `GET`/`POST`/`HEAD`/`OPTIONS`/`PUT`/`DELETE`/`PATCH`/`TRACE`,
   now return `404` with no `Allow` header. Zero `405` responses observed anywhere this pass.

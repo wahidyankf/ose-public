@@ -92,7 +92,7 @@ agent / skill / docs) or explicitly discards it with a reason. No entry leaves t
 - **What**: The `clang-format` npm wrapper (angular/clang-format) only bundles `darwin_x64`; on
   arm64 macOS its own `getNativeBinary()` silently falls back to the x64 binary via Rosetta, which
   then throws `assertion failed [header->version <= kProjectSourceVersion]: runtime library is
-newer than runtime` — a confirmed, upstream-acknowledged gap (the package's own error message
+  newer than runtime` — a confirmed, upstream-acknowledged gap (the package's own error message
   says "Consider installing it with your native package manager instead"), not a local
   misconfiguration. DD-36 originally classified it Tier-1 (npm-direct); reclassified to Tier-2
   (Homebrew/apt via `npm run doctor -- --fix`) instead.
@@ -138,7 +138,7 @@ newer than runtime` — a confirmed, upstream-acknowledged gap (the package's ow
   the same push fires concurrently" — not specific to Rust. Fix is re-run, not a code change;
   worth an infra-side fix (per-workflow cache isolation or a concurrency lock) if it keeps recurring.
 - **Surfaced during**: Phase 0 push, `main-ci` run 29260619917, job "`.NET quality gate (all
-projects)`".
+  projects)`".
 - **Triage**: → pending (candidate home: extend the existing CI-concurrency infra note — same
   remediation class as rustup — to cover openapi-generator-cli, or any shared-cache tool, once a
   second occurrence confirms it's not a one-off).

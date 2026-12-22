@@ -48,7 +48,7 @@ later topic assumes this forge exists (DD-17). Neovim and every plugin/LSP used 
   its successor/maintenance status is fluid — **re-verify the correct plugin/version to pin at authoring**.
   (github.com nvim-treesitter discussions; echasnovski.com)
 - 2026-07-12 — verified: `nvim_create_autocmd(event, opts)` + `nvim_create_user_command(name, command,
-opts)` (and `vim.opt`/`vim.g`/`vim.keymap.set`) signatures are current. (neovim.io API docs)
+  opts)` (and `vim.opt`/`vim.g`/`vim.keymap.set`) signatures are current. (neovim.io API docs)
 - 2026-07-12 — verified: XDG layout — `$XDG_CONFIG_HOME/nvim/init.lua` (default `~/.config/nvim`), `lua/`
   on `runtimepath`; inspect via `stdpath('config')`. (neovim.io / archwiki)
 - 2026-07-14 — re-confirmed at authoring time (Phase 3 V step, `web-researcher`): v0.12.4 (2026-07-05) is
@@ -121,7 +121,7 @@ opts)` (and `vim.opt`/`vim.g`/`vim.keymap.set`) signatures are current. (neovim.
   ([`diagnostic.txt`](https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/diagnostic.txt));
   `vim.treesitter.start`/`query.parse`/`foldexpr`, default `an`/`in`/`]n`/`[n` selectors;
   `vim.lsp.buf.format({async})`, `get_clients`, `inlay_hint.enable` (`@since 12`), `completion.enable
-({autotrigger})`, `vim.lsp.config('*', …)` wildcard — all confirmed.
+  ({autotrigger})`, `vim.lsp.config('*', …)` wildcard — all confirmed.
 - **Deprecations corrected** —
   [`deprecated.txt`](https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/deprecated.txt):
   `vim.lsp.stop_client()` → `Client:stop()` (ex-62 fixed); `vim.lsp.codelens.refresh()` →
@@ -218,28 +218,28 @@ exercises. Contiguous `ex-01..ex-80`. Neovim and every plugin/LSP used are OSS (
 - **ex-08 · basic-normal-keymap** — `vim.keymap.set('n', '<leader>w', ':w<CR>', { desc = 'Save file' })` —
   verify `<leader>w` saves and `:verbose map <leader>w` shows the `desc`. (co-04)
 - **ex-09 · keymap-with-lua-function** — `vim.keymap.set('n', '<leader>q', function() vim.cmd('q') end,
-{ silent = true })` — verify `<leader>q` closes the window silently. (co-04)
+  { silent = true })` — verify `<leader>q` closes the window silently. (co-04)
 - **ex-10 · keymap-multiple-modes** — `vim.keymap.set({ 'n', 'v' }, '<leader>y', '"+y', ...)` — verify
   yanking in both normal and visual mode fills the system clipboard. (co-04)
 - **ex-11 · buffer-local-keymap** — inside a `FileType` autocmd, `vim.keymap.set('n', 'q', '<cmd>close<CR>',
-{ buffer = true })` — verify `q` closes only that filetype's buffers. (co-04, co-05)
+  { buffer = true })` — verify `q` closes only that filetype's buffers. (co-04, co-05)
 - **ex-12 · remove-a-keymap** — call `vim.keymap.del('n', '<leader>w')` — verify `:verbose map <leader>w`
   reports no mapping. (co-04)
 - **ex-13 · set-colorscheme** — call `vim.cmd.colorscheme('habamax')` — verify `:colorscheme` echoes
   `habamax` and the editor recolors. (co-02)
 - **ex-14 · autocmd-command-string** — `nvim_create_autocmd('BufWritePre', { pattern = '*.lua', command =
-[[%s/\s\+$//e]] })` — verify trailing whitespace is stripped when a `.lua` file saves. (co-05)
+  [[%s/\s\+$//e]] })` — verify trailing whitespace is stripped when a `.lua` file saves. (co-05)
 - **ex-15 · autocmd-yank-highlight** — `nvim_create_autocmd('TextYankPost', { callback = function()
-vim.hl.on_yank() end })` — verify yanked text flashes briefly (0.13-dev flags `hl_op()` as successor;
+  vim.hl.on_yank() end })` — verify yanked text flashes briefly (0.13-dev flags `hl_op()` as successor;
   0.12.x still uses `on_yank`). (co-05)
 - **ex-16 · augroup-scoped-autocmds** — `nvim_create_augroup('MyConfig', { clear = true })` + two autocmds
   with `group` — verify `:au MyConfig` lists exactly those two even after re-sourcing. (co-05)
 - **ex-17 · filetype-local-option** — `FileType` autocmd for `markdown` setting `vim.opt_local.wrap = true`
   — verify `.md` files wrap while other filetypes do not. (co-05, co-02)
 - **ex-18 · simple-user-command** — `nvim_create_user_command('Reload', function() vim.cmd('source
-$MYVIMRC') end, {})` — verify `:Reload` re-sources `init.lua` without error. (co-06)
+  $MYVIMRC') end, {})` — verify `:Reload` re-sources `init.lua` without error. (co-06)
 - **ex-19 · user-command-with-arg** — `nvim_create_user_command('Greet', function(o) print('Hello '..o.args)
-end, { nargs = 1 })` — verify `:Greet World` prints `Hello World`. (co-06)
+  end, { nargs = 1 })` — verify `:Greet World` prints `Hello World`. (co-06)
 - **ex-20 · split-config-into-module** — move option lines into `lua/config/options.lua`, `require` it from
   `init.lua` — verify `:lua =package.loaded['config.options']` is non-nil and options apply. (co-07)
 - **ex-21 · reload-a-module** — `:lua package.loaded['config.options']=nil; require('config.options')` after
@@ -258,13 +258,13 @@ end, { nargs = 1 })` — verify `:Greet World` prints `Hello World`. (co-06)
 - **ex-27 · termguicolors** — set `vim.o.termguicolors = true` — verify true-color rendering instead of a
   256-color-degraded palette in a truecolor terminal. (co-02)
 - **ex-28 · install-plugin-vim-pack-add** — `vim.pack.add({ 'https://github.com/sainnhe/gruvbox-material'
-})` then `:colorscheme gruvbox-material` — verify the plugin clones under `site/pack/core/opt/` and
+  })` then `:colorscheme gruvbox-material` — verify the plugin clones under `site/pack/core/opt/` and
   applies. (co-08)
 
 ### Intermediate
 
 - **ex-29 · pack-add-with-version-pin** — `vim.pack.add({ { src = '…/nvim-lspconfig', version = 'v2.0.0' }
-})` — verify `vim.pack.get({'nvim-lspconfig'})` reports the `v2.0.0` rev. (co-08)
+  })` — verify `vim.pack.get({'nvim-lspconfig'})` reports the `v2.0.0` rev. (co-08)
 - **ex-30 · pack-update-plugins** — `:lua vim.pack.update()` — verify a confirmation buffer lists pending
   diffs and accepting updates the `packlockfile`. (co-08)
 - **ex-31 · pack-remove-plugin** — `:lua vim.pack.del({'gruvbox-material'})` — verify the plugin directory is
@@ -280,7 +280,7 @@ end, { nargs = 1 })` — verify `:Greet World` prints `Hello World`. (co-06)
 - **ex-36 · enable-lsp-server** — `vim.lsp.enable('lua_ls')` (configs via nvim-lspconfig) — verify opening a
   `.lua` file attaches `lua_ls`, confirmed by `:lua =vim.lsp.get_clients()`. (co-10, co-11)
 - **ex-37 · customize-lsp-config** — `vim.lsp.config('lua_ls', { settings = { Lua = { diagnostics = {
-globals = {'vim'} } } } })` before enable — verify the "undefined global `vim`" diagnostic disappears.
+  globals = {'vim'} } } } })` before enable — verify the "undefined global `vim`" diagnostic disappears.
   (co-10)
 - **ex-38 · lsp-config-from-lsp-directory** — create `~/.config/nvim/lsp/pyright.lua` returning a config,
   then `vim.lsp.enable('pyright')` — verify auto-discovery via `:lua =vim.lsp.config.pyright`. (co-11)
@@ -297,7 +297,7 @@ globals = {'vim'} } } } })` before enable — verify the "undefined global `vim`
 - **ex-44 · lsp-format-on-save** — `BufWritePre` autocmd calling `vim.lsp.buf.format({ async = false })` —
   verify saving a misformatted file auto-reformats before the write. (co-12, co-05)
 - **ex-45 · native-completion-enable** — inside `LspAttach`, `vim.lsp.completion.enable(true, client.id,
-bufnr, { autotrigger = true })` — verify typing `.` opens native completion with no `nvim-cmp`. (co-15)
+  bufnr, { autotrigger = true })` — verify typing `.` opens native completion with no `nvim-cmp`. (co-15)
 - **ex-46 · native-completion-manual-trigger** — `vim.keymap.set('i', '<C-space>', vim.lsp.completion.get)`
   — verify Ctrl-Space opens the completion menu. (co-15)
 - **ex-47 · confirm-builtin-treesitter-highlight** — open a `.lua` file on 0.12+ with zero plugins — verify
@@ -305,7 +305,7 @@ bufnr, { autotrigger = true })` — verify typing `.` opens native completion wi
 - **ex-48 · treesitter-install-missing-parser** — install the active community fork
   [`neovim-treesitter/nvim-treesitter`](https://github.com/neovim-treesitter/nvim-treesitter) (the
   original `nvim-treesitter/nvim-treesitter` is archived and frozen since 2026-04-03), then `:TSInstall
-<lang>` for a non-bundled language — verify the parser compiles and highlighting activates next open.
+  <lang>` for a non-bundled language — verify the parser compiles and highlighting activates next open.
   (co-16)
 - **ex-49 · treesitter-manual-start** — `vim.treesitter.start(0, 'python')` in a `FileType` autocmd — verify
   highlighting turns on for that buffer. (co-16)
@@ -314,24 +314,24 @@ bufnr, { autotrigger = true })` — verify typing `.` opens native completion wi
 - **ex-51 · treesitter-node-at-cursor** — `:lua print(vim.treesitter.get_node():type())` — verify it prints
   the syntax node type under the cursor (e.g. `function_call`). (co-17)
 - **ex-52 · user-command-with-complete** — `nvim_create_user_command('SetColor', …, { nargs = 1, complete =
-'color' })` — verify `:SetColor <Tab>` tab-completes colorscheme names. (co-06)
+  'color' })` — verify `:SetColor <Tab>` tab-completes colorscheme names. (co-06)
 - **ex-53 · user-command-with-range** — `nvim_create_user_command('Upper', …, { range = true })` uppercasing
   `line1..line2` — verify `:'<,'>Upper` uppercases only the selection. (co-06)
 - **ex-54 · module-with-local-state** — `lua/config/scratch.lua` returning a table with an internal counter +
   `increment()` — verify two calls return `1` then `2`, proving module state persists. (co-07)
 - **ex-55 · module-setup-merge-pattern** — `M.setup(opts)` running `vim.tbl_deep_extend('force', defaults,
-opts or {})` — verify a merged table with untouched defaults + overridden key. (co-07, co-18)
+  opts or {})` — verify a merged table with untouched defaults + overridden key. (co-07, co-18)
 - **ex-56 · opt-local-vs-global** — set `vim.opt_local.spell = true` in one buffer — verify `:set spell?` is
   on there and off in a fresh second buffer. (co-02)
 - **ex-57 · keymap-expr-mapping** — `vim.keymap.set('i', '<Tab>', function() return vim.fn.pumvisible()==1
-and '<C-n>' or '<Tab>' end, { expr = true })` — verify `<Tab>` cycles the popup or inserts a tab. (co-04)
+  and '<C-n>' or '<Tab>' end, { expr = true })` — verify `<Tab>` cycles the popup or inserts a tab. (co-04)
 - **ex-58 · augroup-clear-idempotence** — wrap two autocmds in `augroup(..., { clear = true })`, `:source
-$MYVIMRC` thrice — verify `:au` still lists exactly the original entries, not triplicated. (co-05)
+  $MYVIMRC` thrice — verify `:au` still lists exactly the original entries, not triplicated. (co-05)
 
 ### Advanced
 
 - **ex-59 · lsp-capabilities-merge** — `vim.lsp.config('*', { capabilities = tbl_deep_extend(…,
-snippetSupport = true) })` — verify every server reports `snippetSupport = true` via
+  snippetSupport = true) })` — verify every server reports `snippetSupport = true` via
   `server_capabilities`. (co-10)
 - **ex-60 · lsp-wildcard-shared-defaults** — `vim.lsp.config('*', { root_markers = {'.git'} })` without a
   per-server marker — verify `:LspInfo` still resolves the root at the nearest `.git`. (co-10)
@@ -372,7 +372,7 @@ snippetSupport = true) })` — verify every server reports `snippetSupport = tru
   `vim.lsp.get_clients()` — verify the statusline shows the attached server name once a client attaches.
   (co-18, co-02)
 - **ex-77 · distribute-own-plugin-via-pack** — `vim.pack.add({ { src = '…/you/myplugin', version = 'main' }
-})` at your own repo — verify the module becomes `require`-able and its `plugin/` file auto-runs. (co-18,
+  })` at your own repo — verify the module becomes `require`-able and its `plugin/` file auto-runs. (co-18,
   co-08)
 - **ex-78 · lsp-handler-override-to-quickfix** — override `textDocument/references` handler to
   `setqflist`+`copen` — verify `grr` opens results in the quickfix list, not the location list. (co-10,
@@ -421,7 +421,7 @@ Integrates topics 01–03: vanilla editing fluency + Lua + a real extended confi
 - **Ordered steps**:
   1. `capstone-forge-ready/code/nvim-config/` — a self-contained config repo (init.lua + `lua/` tree +
      pinned plugin lockfile). Verify a clean `XDG_CONFIG_HOME=$(mktemp -d) nvim --headless
-"+checkhealth" "+qa"` bootstraps and reports healthy.
+     "+checkhealth" "+qa"` bootstraps and reports healthy.
   2. `capstone-forge-ready/code/sample-project/` — a small Python project. Open it in the forge; verify
      LSP diagnostics + Treesitter highlighting appear.
   3. Drive a scripted, mouse-free refactor across the sample project using motions + macros + quickfix

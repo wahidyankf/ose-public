@@ -6,7 +6,7 @@ tags:
   - onboarding
   - organiclever-www
   - development
-  - volta
+  - mise
 created: 2026-08-07
 ---
 
@@ -49,33 +49,20 @@ sudo apt-get install -y build-essential curl git
 
 ## Install the required runtimes
 
-The repository pins its Node.js and npm versions in `package.json`; Volta reads those pins when
-you enter the cloned repository. The repository tool checker is an F#/.NET application, so the
-.NET SDK must also be available before its checks can run.
-
-Install Volta on either supported operating system:
-
-```bash
-curl https://get.volta.sh | bash
-```
-
-Install the .NET SDK with Homebrew on macOS, or follow Microsoft's package instructions on Ubuntu:
-
-```bash
-# macOS
-brew install dotnet
-```
+The repository pins Node.js and pnpm in `.mise.toml`. Install mise 2026.12.6 from the official
+release for your platform, verify its published checksum, and activate it in your shell.
+The [setup guide](../how-to/setup-development-environment.md#step-3-nodejs-and-pnpm-via-mise)
+explains how to install and verify the pinned runtimes.
 
 Close and reopen the terminal so the installers can update its command path. Confirm the tools are
 available before continuing:
 
 ```bash
 git --version
-volta --version
-dotnet --version
+mise --version
 ```
 
-Each command should print a version. If `volta` or `dotnet` is still not found, reopen the terminal
+Each command should print a version. If `mise` is still not found, reopen the terminal
 once more and follow the recovery guidance below.
 
 ## Clone and prepare OSE
@@ -87,28 +74,28 @@ git clone https://github.com/wahidyankf/ose-public.git
 cd ose-public
 ```
 
-Now install the workspace dependencies through the pinned HIPPO consumer. Volta selects the Node.js
-and npm versions declared by this checkout; the guarded install also installs the repository's Git
-hooks.
+Review and trust the committed mise manifest and install its tools. Install the frozen workspace
+dependency graph through the pinned HIPPO consumer. This also installs the Git hooks.
 
 ```bash
+mise trust
+mise install node pnpm
 node --version
-npm --version
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+pnpm --version
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
-The first two commands print versions matching the `volta` values in this checkout's
-`package.json`. The installation can take a while and ends after npm has installed the workspace
-dependencies.
+The version commands print Node.js v24.24.0 and pnpm 12.29.0 from `.mise.toml`. The installation
+can take a while and ends after pnpm has installed the locked workspace dependencies.
 
 Run the read-only tool check:
 
 ```bash
-npm run doctor
+pnpm run doctor
 ```
 
 The check probes every toolchain the repository declares and installs nothing. This website path
-needs only Git, Volta, Node.js, and npm, so a report that names only other toolchains, such as
+needs only Git, mise, Node.js, and pnpm, so a report that names only other toolchains, such as
 Podman, Go, or Java, does not block this tutorial.
 
 ## Run the public website
@@ -118,7 +105,7 @@ independently deployable applications, with Nx coordinating the tasks that build
 Start its development target for `organiclever-www`:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:dev
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:dev
 ```
 
 Nx starts Next.js on the resolved port — 3200 unless `ORGANICLEVER_WWW_PORT` says otherwise — and keeps the
@@ -130,7 +117,7 @@ When you are finished, return to the terminal running the server and press <kbd>
 
 ## Recover from common setup problems
 
-### `volta` or `dotnet` is not found
+### `mise` is not found
 
 The installer has not yet updated the current shell. Close and reopen the terminal, then rerun the
 matching version command. If it is still missing, rerun the relevant installer from
@@ -143,7 +130,7 @@ targets may require it. When you need one, install rootless Podman and the Compo
 or Ubuntu as described in the setup guide, then confirm the check finds it:
 
 ```bash
-npm run doctor
+pnpm run doctor
 ```
 
 For the complete, multi-language environment and container guidance, see
@@ -161,7 +148,7 @@ is unset:
 
 ```bash
 ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- \
-  npm exec nx -- run organiclever-www:dev
+  pnpm exec nx run organiclever-www:dev
 ```
 
 Open <http://localhost:4000> instead. A value that is not a usable port number stops startup and
@@ -174,8 +161,8 @@ override, under its own variable name — see
 Regenerate the website build through its declared Nx target, then start development again:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:build
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:dev
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:build
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:dev
 ```
 
 The build target creates the local Next.js output.

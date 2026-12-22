@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import * as primitives from "../../../src/primitives/index";
+
+const primitives = await import("#ui/primitives/index");
 
 /**
  * The primitives sub-barrel (`src/primitives/index.ts`, resolved by consuming apps via the

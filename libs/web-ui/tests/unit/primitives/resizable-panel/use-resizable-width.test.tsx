@@ -1,8 +1,14 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
 
-import { useResizableWidth } from "../../../../src/primitives/resizable-panel/use-resizable-width";
-import { DEFAULT_WIDTH } from "../../../../src/primitives/resizable-panel/width-model";
+import { useResizableWidth } from "#ui/primitives/resizable-panel/use-resizable-width";
+import { DEFAULT_WIDTH } from "#ui/primitives/resizable-panel/width-model";
+
+const EXPECTED_PERSISTED_WIDTH_PX = 300;
+const COMMITTED_WIDTH_PX = 310;
+const LIVE_DRAG_WIDTH_PX = 275;
+const EXPECTED_MAX_WIDTH_PX = 350;
+const EXPECTED_MIN_WIDTH_PX = 150;
 
 describe("useResizableWidth", () => {
   beforeEach(() => {
@@ -20,14 +26,14 @@ describe("useResizableWidth", () => {
 
     const { result } = renderHook(() => useResizableWidth({ storageKey: "test-width-persisted" }));
 
-    expect(result.current.width).toBe(300);
+    expect(result.current.width).toBe(EXPECTED_PERSISTED_WIDTH_PX);
   });
 
   it("writes to localStorage key ayokoding-sidebar-width on resize-end", () => {
     const { result } = renderHook(() => useResizableWidth({ storageKey: "ayokoding-sidebar-width" }));
 
     act(() => {
-      result.current.commitWidth(310);
+      result.current.commitWidth(COMMITTED_WIDTH_PX);
     });
 
     expect(localStorage.getItem("ayokoding-sidebar-width")).toBe("310");
@@ -37,10 +43,10 @@ describe("useResizableWidth", () => {
     const { result } = renderHook(() => useResizableWidth({ storageKey: "test-update-width-no-persist" }));
 
     act(() => {
-      result.current.updateWidth(275);
+      result.current.updateWidth(LIVE_DRAG_WIDTH_PX);
     });
 
-    expect(result.current.width).toBe(275);
+    expect(result.current.width).toBe(LIVE_DRAG_WIDTH_PX);
     expect(localStorage.getItem("test-update-width-no-persist")).toBeNull();
   });
 
@@ -51,7 +57,7 @@ describe("useResizableWidth", () => {
       useResizableWidth({ storageKey: "test-width-corrupted-above", minPct: 15, maxPct: 35, viewportPx: 1000 }),
     );
 
-    expect(result.current.width).toBe(350);
+    expect(result.current.width).toBe(EXPECTED_MAX_WIDTH_PX);
   });
 
   it("re-clamps a persisted value below the min band to the minimum on mount", () => {
@@ -61,6 +67,6 @@ describe("useResizableWidth", () => {
       useResizableWidth({ storageKey: "test-width-corrupted-below", minPct: 15, maxPct: 35, viewportPx: 1000 }),
     );
 
-    expect(result.current.width).toBe(150);
+    expect(result.current.width).toBe(EXPECTED_MIN_WIDTH_PX);
   });
 });

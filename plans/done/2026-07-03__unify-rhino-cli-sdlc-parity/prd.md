@@ -298,7 +298,7 @@ Feature: Legitimate divergence is preserved
   its only real IaC drift-detection logic without any acceptance criterion catching the loss.
   Mitigation: the canonical synthesis is explicitly best-of-**three** — `validate_terraform`/
   `validate_ansible` (+ their tests) are ported from infra into the canonical `application/env/
-validate.rs` in Phase 1, asserted by the "IaC env-validation is preserved in the canonical" scenario
+  validate.rs` in Phase 1, asserted by the "IaC env-validation is preserved in the canonical" scenario
   above, and infra's env-validation scan paths move to `repo-config.yml` as data, so the same
   validators activate for infra (which declares `terraform`/`ansible` surfaces) and no-op for
   public/primer (which do not) — the Phase 5 diff matrix and Phase 4 Gate's

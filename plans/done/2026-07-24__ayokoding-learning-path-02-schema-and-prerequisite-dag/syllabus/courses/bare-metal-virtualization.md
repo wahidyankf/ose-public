@@ -388,7 +388,7 @@ Every example cites the `co-NN` it exercises. Concepts come before examples.
 - **ex-49 · ceph-three-node** — annotate the ≥3 (preferably identical) node minimum for a hyperconverged Ceph
   cluster — verify the minimum. (co-21)
 - **ex-50 · tf-proxmox-provider** — a `terraform { required_providers { proxmox = { source = "bpg/proxmox" }
-} }` block + a `provider "proxmox"` — verify `terraform init` installs the provider. (co-26)
+  } }` block + a `provider "proxmox"` — verify `terraform init` installs the provider. (co-26)
 - **ex-51 · tf-proxmox-endpoint** — the provider `endpoint` + `api_token` (from an env var / var, never
   hard-coded) — verify it authenticates against the Proxmox API. (co-26)
 - **ex-52 · tf-vm-resource** — a `proxmox_virtual_environment_vm` resource cloned from a template — verify

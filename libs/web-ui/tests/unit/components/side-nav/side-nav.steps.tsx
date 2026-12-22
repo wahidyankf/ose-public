@@ -1,10 +1,10 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { vi, expect } from "vitest";
 
-import { SideNav } from "../../../../src/components/side-nav/side-nav";
-import type { TabItem } from "../../../../src/components/tab-bar/tab-bar";
+import { SideNav } from "#ui/components/side-nav";
+import type { TabItem } from "#ui/components/tab-bar";
 
 const tabs: TabItem[] = [
   { id: "home", label: "Home", icon: "home" },
@@ -14,19 +14,36 @@ const tabs: TabItem[] = [
 const brand = { name: "OrganicLever", icon: "dumbbell", hue: "teal" as const };
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/side-nav/side-nav.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/side-nav/side-nav.feature"),
 );
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/side-nav/side-nav.feature: The side nav shows its brand and every tab
-  Scenario("The side nav shows its brand and every tab", ({ When, Then, And }) => {
+  Scenario("The side nav shows its brand and every tab", ({ When, Then, And }: StepView) => {
     let brandName: HTMLElement;
     let homeTab: HTMLElement;
     let historyTab: HTMLElement;
 
     When('I render a SideNav with brand "OrganicLever" and tabs', () => {
       cleanup();
-      render(<SideNav brand={brand} tabs={tabs} current="home" onChange={vi.fn()} />);
+      render(
+        <SideNav
+          brand={brand}
+          tabs={tabs}
+          current="home"
+          onChange={vi.fn<NonNullable<Parameters<typeof SideNav>[0]["onChange"]>>()}
+        />,
+      );
       brandName = screen.getByText("OrganicLever");
       homeTab = screen.getByText("Home");
       historyTab = screen.getByText("History");
@@ -46,8 +63,8 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/side-nav/side-nav.feature: Tab click triggers onChange with tab id
-  Scenario("Tab click triggers onChange with tab id", ({ Given, When, Then }) => {
-    const onChangeMock = vi.fn();
+  Scenario("Tab click triggers onChange with tab id", ({ Given, When, Then }: StepView) => {
+    const onChangeMock = vi.fn<NonNullable<Parameters<typeof SideNav>[0]["onChange"]>>();
 
     Given('I render a SideNav with brand "OrganicLever" and tabs', () => {
       cleanup();
@@ -67,13 +84,20 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/side-nav/side-nav.feature: The current tab is marked as current
-  Scenario("The current tab is marked as current", ({ When, Then, And }) => {
+  Scenario("The current tab is marked as current", ({ When, Then, And }: StepView) => {
     let homeButton: HTMLButtonElement | null;
     let historyButton: HTMLButtonElement | null;
 
     When('I render a SideNav with brand "OrganicLever" current "home" and tabs', () => {
       cleanup();
-      render(<SideNav brand={brand} tabs={tabs} current="home" onChange={vi.fn()} />);
+      render(
+        <SideNav
+          brand={brand}
+          tabs={tabs}
+          current="home"
+          onChange={vi.fn<NonNullable<Parameters<typeof SideNav>[0]["onChange"]>>()}
+        />,
+      );
       homeButton = screen.getByText("Home").closest("button");
       historyButton = screen.getByText("History").closest("button");
     });
@@ -88,8 +112,8 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/side-nav/side-nav.feature: Brand row click always calls onChange with home
-  Scenario("Brand row click always calls onChange with home", ({ Given, When, Then }) => {
-    const onChangeMock = vi.fn();
+  Scenario("Brand row click always calls onChange with home", ({ Given, When, Then }: StepView) => {
+    const onChangeMock = vi.fn<NonNullable<Parameters<typeof SideNav>[0]["onChange"]>>();
 
     Given('I render a SideNav with brand "OrganicLever" current "history" and tabs', () => {
       cleanup();

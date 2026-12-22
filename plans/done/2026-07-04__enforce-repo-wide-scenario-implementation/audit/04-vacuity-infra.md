@@ -72,7 +72,7 @@ in two specific, verifiable ways:
    per-level separation, but `coralpolyp-be`'s `project.json` invocation does not pass them — it uses
    the pooled whole-app-dir mode.
 2. **The `@covers`-marker engine is not wired to this command at all.** `application::
-behavior_coverage::validator::validate()` (the per-scenario, per-level, `// @covers <spec>:<title>`
+   behavior_coverage::validator::validate()` (the per-scenario, per-level, `// @covers <spec>:<title>`
    marker engine that `02-covers-adoption-infra.md` describes) is never called from
    `commands/specs_coverage.rs::run`/`run_domain` — grepping the whole `apps/rhino-cli/src/commands/`
    tree for `behavior_coverage` returns nothing. The doc-comment on `run_domain`

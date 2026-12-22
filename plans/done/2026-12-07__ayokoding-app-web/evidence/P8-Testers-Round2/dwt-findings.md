@@ -11,7 +11,7 @@ Status: complete. Totals at the end.
 - Build under test: `<home>/ose-projects/ose-public/worktrees/ayokoding-app-web` (branch
   `ayokoding-web-p8-round2`, at batch-2 commit `b68e69a94`), binary built from the worktree
   with the committed `build:assets` esbuild step, run as `ayokoding-web --port 3813
---site-url http://<loopback>:3813` from the worktree root (real corpus: content and
+  --site-url http://<loopback>:3813` from the worktree root (real corpus: content and
   manifests of `apps/ayokoding-www`). Port 3813 only; 3811/3812 belong to sibling testers.
 - Sources used for expected results: the Round-1 DWT record
   (`evidence/P8-Testers/findings/dwt-findings.md`, DWT-001..014) as the design ground truth
@@ -47,7 +47,7 @@ Classes: (a) real defect, (b) parity-with-old-app accepted difference, (c) sugge
   light and dark; en (shared markdown render, so every locale with such a block).
 - Steps:
   1. Open the route and view the first bash block (`gobuster dir -u http://testphp.vulnweb.com
--w /usr/share/wordlists/dirb/common.txt`) or either `curl -I http://example.com...` one-liner.
+     -w /usr/share/wordlists/dirb/common.txt`) or either `curl -I http://example.com...` one-liner.
   2. Read the SSR HTML (`curl` the page): the `<pre data-language="bash">` contains zero
      `<span class="tok-*">` (verified: exactly 3 fenced bash single-line blocks with 0 spans;
      all `lang=(none)` output/mermaid-source blocks are legitimately plain).
@@ -76,7 +76,7 @@ Classes: (a) real defect, (b) parity-with-old-app accepted difference, (c) sugge
   category labels ("ARCHITECTURE AND DISTRIB…", "INFRASTRUCTURE AND OPER…",
   "PRODUCT AND LEADERSHIP…") and long course labels ("Chart of Accounts and Da…",
   "Financial Statements and …") are cut mid-word at the drawer edge with `text-overflow:
-clip` and no ellipsis glyph, so a reader who does not hover (touch, keyboard) sees a
+  clip` and no ellipsis glyph, so a reader who does not hover (touch, keyboard) sees a
   truncated label with no indication it continues. Owner decision D44 keeps
   `overflow-x: clip`; every sidebar link carries `title` (EWT-11 fix verified).
 - Suggestion: add `text-overflow: ellipsis` so the truncation is at least visible.

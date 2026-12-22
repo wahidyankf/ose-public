@@ -53,14 +53,14 @@ debugging/observability basics. Testing mechanics come from
   eng-practices Small CLs** — "~100 lines reasonable, ~1000 too large" (non-absolute). **Scrum Guide 2020**
   — Definition of Done. **#NoEstimates** (Woody Zuill, ~2012) — questions estimate value, not a blanket ban.
 - 2026-07-18 — RESOLVED (supersedes the 2026-07-12 [Needs Verification] entry): `gh pr view --json
-reviewDecision` maps to GitHub's GraphQL `PullRequestReviewDecision` enum, confirmed off the primary
+  reviewDecision` maps to GitHub's GraphQL `PullRequestReviewDecision` enum, confirmed off the primary
   schema reference at <https://docs.github.com/en/graphql/reference/pulls> — exactly three values,
   `APPROVED`, `CHANGES_REQUESTED`, `REVIEW_REQUIRED` (casing as already used in this doc). The
   `reviewDecision` field itself is nullable (no dedicated "no decision" enum member — the field returns
   `null` when there's no review activity yet).
 - 2026-07-18 — re-confirmed (no material change since 2026-07-12): Conventional Commits still at stable
   **v1.0.0** (conventionalcommits.org/en/v1.0.0/); **SemVer** still at **2.0.0** (semver.org); `gh pr
-create`, `gh pr review`, `gh pr view` flags (as cited above) unchanged per the official `gh` manual
+  create`, `gh pr review`, `gh pr view` flags (as cited above) unchanged per the official `gh` manual
   (cli.github.com/manual), despite the `gh` CLI binary itself advancing to **v2.96.0** (released
   2026-07-02, github.com/cli/cli/releases) in the interim. **Ruff** remains on the **0.15** minor line
   (patch releases through 0.15.16/0.15.17 as of this check, astral.sh/blog/ruff-v0.15.0) — the
@@ -181,7 +181,7 @@ Every example cites the `co-NN` it exercises; every concept above is exercised b
 - **ex-11 · pr-description-one-concern** — write a PR description scoped to one concern with a what/why summary
   — verify a reviewer can state the PR's single purpose in one sentence. (co-06)
 - **ex-12 · request-review-with-gh** — run `gh pr review <number> --request-changes --body "needs a regression
-test"` — verify `gh pr view <number> --comments` lists the new review comment. (co-07)
+  test"` — verify `gh pr view <number> --comments` lists the new review comment. (co-07)
 - **ex-13 · approve-with-gh** — run `gh pr review <number> --approve --body "LGTM"` — verify
   `gh pr view <number> --comments` lists the approval comment. (co-07)
 - **ex-14 · minimal-ci-pipeline-lint-test-build** — a 3-stage pipeline (lint → test → build) with a Mermaid

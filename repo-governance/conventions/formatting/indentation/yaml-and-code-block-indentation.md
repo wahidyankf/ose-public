@@ -39,7 +39,7 @@ indentation question.
 
 Code blocks within documentation MUST use **language-specific idiomatic indentation**:
 
-- **JavaScript/TypeScript**: 2 spaces per indent level (aligns with project Prettier configuration)
+- **JavaScript/TypeScript**: 2 spaces per indent level (aligns with project oxfmt configuration)
 - **Python**: 4 spaces per indent level (PEP 8 standard)
 - **YAML**: 2 spaces per indent level (YAML specification)
 - **JSON**: 2 spaces per indent level (project standard)

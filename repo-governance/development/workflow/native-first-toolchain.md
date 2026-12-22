@@ -16,7 +16,7 @@ This document records the architectural decision to use native toolchain managem
 
 ## Related Documentation
 
-- [Reproducible Environments](../workflow/reproducible-environments.md) — broader reproducibility practices (Volta, lockfiles, Podman for services).
+- [Reproducible Environments](../workflow/reproducible-environments.md) — broader reproducibility practices (mise, lockfiles, Podman for services).
 - [Development Environment Setup](../../workflows/maintenance/development-environment-setup.md) — workflow for setting up a development environment.
 - Native Dev Setup Improvements Plan — completed plan that implemented the retired in-tree Doctor's `--fix` mode; `./rhino toolchain provision --apply` now runs only the provision vectors `repo-config.yml` toolchain entries declare.
 
@@ -33,11 +33,10 @@ Revisit this architectural decision if any of the following conditions change:
 
 ### Shell Restart Caveat
 
-Volta, SDKMAN, and rustup modify shell profile files. After installing any of these tools, the fixer must `source` the relevant init script before installing dependent tools:
+mise, SDKMAN, and rustup require the corresponding shell setup. After installing any of these tools, the fixer must `source` the relevant init script before installing dependent tools:
 
 ```bash
-# After Volta install
-source ~/.zshrc  # Or detect shell dynamically
+eval "$(mise activate bash)" # In Bash; use the documented activation for other shells
 
 # After SDKMAN install
 source "$HOME/.sdkman/bin/sdkman-init.sh"
@@ -48,7 +47,7 @@ source "$HOME/.cargo/env"
 
 ### Validate Before Provisioning
 
-`npm run doctor` runs the read-only `./rhino toolchain validate`, which reports drift without installing anything — the equivalent of reviewing a Terraform plan before applying. Only when it reports drift does `./rhino toolchain provision --apply`, under a transactional HIPPO guard, provision the declared toolchains; `--apply` is the explicit authorization.
+`pnpm run doctor` runs the read-only `./rhino toolchain validate`, which reports drift without installing anything — the equivalent of reviewing a Terraform plan before applying. Only when it reports drift does `./rhino toolchain provision --apply`, under a transactional HIPPO guard, provision the declared toolchains; `--apply` is the explicit authorization.
 
 ### Idempotency Contract
 

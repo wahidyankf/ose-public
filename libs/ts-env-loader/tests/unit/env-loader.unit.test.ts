@@ -7,63 +7,98 @@
  * object. The two scenarios about the default options take a fixed process double instead of the
  * real working directory and `process.env`; the real defaults are proven by the integration binding.
  */
-import path from "path";
-import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
+import { loadFeatureFromText, describeFeature } from "@amiceli/vitest-cucumber";
 import { describe, expect, it, vi } from "vitest";
-import {
-  loadTierEnv,
-  resolveTier,
-  tierEnvFilePath,
-  type EnvRecord,
-  type ProcessPort,
-  type TierEnvPort,
-} from "../../src/index";
+import { loadTierEnv, resolveTier, tierEnvFilePath } from "@open-sharia-enterprise/ts-env-loader";
+import featureText from "@specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature?raw";
 
-const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature"),
-);
+type Options = NonNullable<Parameters<typeof loadTierEnv>[0]>;
+type EnvRecord = NonNullable<Options["env"]>;
+type ProcessPort = NonNullable<Options["processPort"]>;
+type TierEnvPort = NonNullable<Options["port"]>;
+type Step = (name: string, callback: () => void | Promise<void>) => void;
+interface StepFunctions {
+  readonly Given: Step;
+  readonly And: Step;
+  readonly When: Step;
+  readonly Then: Step;
+}
+interface FeatureFunctions {
+  readonly Scenario: (name: string, define: (steps: StepFunctions) => void) => void;
+  readonly ScenarioOutline: (
+    name: string,
+    define: (steps: StepFunctions, examples: Readonly<Record<string, unknown>>) => void,
+  ) => void;
+}
 
-const appDir = path.resolve("/virtual/ts-env-loader-app");
+function parseFeatureText(value: unknown): ReturnType<typeof loadFeatureFromText> {
+  if (typeof value !== "string") {
+    throw new TypeError("Feature text must be a string");
+  }
+  return loadFeatureFromText(value);
+}
 
-function memoryPort(files: Readonly<Record<string, string>>): TierEnvPort {
+const feature = parseFeatureText(featureText);
+const appDir = "/virtual/ts-env-loader-app";
+
+function memoryPort(files: Readonly<Partial<Record<string, string>>>): TierEnvPort {
   return {
     exists: (filePath) => Object.hasOwn(files, filePath),
-    load(filePath, env) {
+    load(filePath, existing) {
+      const contributed: Record<string, string> = {};
       const source = files[filePath];
-      if (source === undefined) return;
+      if (source === undefined) {
+        return contributed;
+      }
       for (const line of source.split("\n")) {
         const separator = line.indexOf("=");
-        if (separator < 1) continue;
+        if (separator < 1) {
+          continue;
+        }
         const key = line.slice(0, separator);
-        if (env[key] === undefined) env[key] = line.slice(separator + 1);
+        if (!Object.hasOwn(existing, key)) {
+          contributed[key] = line.slice(separator + 1);
+        }
       }
+      return contributed;
     },
   };
 }
 
 function fixtureFiles(entries: Readonly<Record<string, string>>): Record<string, string> {
-  return Object.fromEntries(Object.entries(entries).map(([name, contents]) => [path.join(appDir, name), contents]));
+  return Object.fromEntries(
+    Object.entries(entries).map(([name, contents]: readonly [string, string]) => [`${appDir}/${name}`, contents]),
+  );
 }
 
 function invoke(env: EnvRecord, files: Readonly<Record<string, string>>): void {
   loadTierEnv({ appDir, env, port: memoryPort(files) });
 }
 
-/** A fixed process double: its working directory is the virtual app directory, its environment is `env`. */
+/** A fixed process double with a virtual working directory.
+ * @param {EnvRecord} env - The double's environment.
+ * @returns {ProcessPort} The fixed process boundary.
+ */
 function fixedProcess(env: EnvRecord): ProcessPort {
   return { cwd: () => appDir, env };
 }
 
 function missing(fileName: string, files: Readonly<Record<string, string>>): boolean {
-  return !Object.hasOwn(files, path.join(appDir, fileName));
+  return !Object.hasOwn(files, `${appDir}/${fileName}`);
 }
 
 function fileFixture(fileName: string, contents: string): Record<string, string> {
   return fixtureFiles({ [fileName]: contents });
 }
 
-function mergeFiles(...sets: ReadonlyArray<Readonly<Record<string, string>>>): Record<string, string> {
-  return Object.assign({}, ...sets);
+function mergeFiles(...sets: readonly Readonly<Record<string, string>>[]): Record<string, string> {
+  const merged: Record<string, string> = {};
+  for (const set of sets) {
+    for (const [name, value] of Object.entries(set)) {
+      merged[name] = value;
+    }
+  }
+  return merged;
 }
 
 function tierFile(contents = "VAR=value\n"): Record<string, string> {
@@ -87,9 +122,9 @@ function capture(action: () => void): unknown {
   }
 }
 
-describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
+describeFeature(feature, ({ Scenario, ScenarioOutline }: FeatureFunctions) => {
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: Loads the selected tier's file
-  Scenario("Loads the selected tier's file", ({ Given, When, Then }) => {
+  Scenario("Loads the selected tier's file", ({ Given, When, Then }: StepFunctions) => {
     let files: Record<string, string> = {};
     let env: EnvRecord = {};
 
@@ -103,13 +138,13 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     Then('every variable defined in ".env.stag" is applied', () => {
-      expect(env["SHARED_VAR"]).toBe("stag-value");
-      expect(env["STAG_ONLY_VAR"]).toBe("stag-only");
+      expect(env.SHARED_VAR).toBe("stag-value");
+      expect(env.STAG_ONLY_VAR).toBe("stag-only");
     });
   });
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: Process env always wins over the tier file
-  Scenario("Process env always wins over the tier file", ({ Given, When, Then, And }) => {
+  Scenario("Process env always wins over the tier file", ({ Given, When, Then, And }: StepFunctions) => {
     let files: Record<string, string> = {};
     let env: EnvRecord = {};
 
@@ -123,16 +158,16 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     Then("the process value is used", () => {
-      expect(env["SOME_VAR"]).toBe("process-value");
+      expect(env.SOME_VAR).toBe("process-value");
     });
 
     And('the ".env.local" value is not applied over it', () => {
-      expect(env["SOME_VAR"]).toBe("process-value");
+      expect(env.SOME_VAR).toBe("process-value");
     });
   });
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: Tolerates a missing tier file
-  Scenario("Tolerates a missing tier file", ({ Given, When, Then, And }) => {
+  Scenario("Tolerates a missing tier file", ({ Given, When, Then, And }: StepFunctions) => {
     let files: Record<string, string> = {};
     let env: EnvRecord = {};
     let thrown: unknown;
@@ -156,35 +191,46 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     And("the process environment is left otherwise untouched", () => {
-      expect(env["EXISTING_VAR"]).toBe("already-set");
+      expect(env.EXISTING_VAR).toBe("already-set");
     });
   });
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: Fails loudly on a stray auto-loaded env file
-  ScenarioOutline("Fails loudly on a stray auto-loaded env file", ({ Given, When, Then }, examples) => {
-    const file = String(examples["file"] ?? "");
-    let files: Record<string, string> = {};
-    let thrown: unknown;
+  ScenarioOutline(
+    "Fails loudly on a stray auto-loaded env file",
+    ({ Given, When, Then }: StepFunctions, examples: Readonly<Record<string, unknown>>) => {
+      const { file } = examples;
+      if (typeof file !== "string") {
+        throw new TypeError("Expected the file example to be a string");
+      }
+      let files: Record<string, string> = {};
+      let thrown: unknown;
 
-    // Vitest-Cucumber matches this definition against the outline's un-substituted step text, so
-    // `{string}` must match the raw "<file>" token as well as a substituted file name.
-    Given("a stray {string} sits beside the tier file", () => {
-      files = mergeFiles(tierFile(), strayFile(file));
-    });
+      // Vitest-Cucumber matches this definition against the outline's un-substituted step text, so
+      // `{string}` must match the raw "<file>" token as well as a substituted file name.
+      Given("a stray {string} sits beside the tier file", () => {
+        files = mergeFiles(tierFile(), strayFile(file));
+      });
 
-    When("the loader runs with APP_ENV set to a non-local tier", () => {
-      thrown = capture(() => invoke({ APP_ENV: "stag" }, files));
-    });
+      When("the loader runs with APP_ENV set to a non-local tier", () => {
+        thrown = capture(() => {
+          invoke({ APP_ENV: "stag" }, files);
+        });
+      });
 
-    Then('the loader throws, naming {string} and the correct ".env.<tier>" replacement', () => {
-      expect(thrown).toBeInstanceOf(Error);
-      expect((thrown as Error).message).toContain(file);
-      expect((thrown as Error).message).toContain(".env.stag");
-    });
-  });
+      Then('the loader throws, naming {string} and the correct ".env.<tier>" replacement', () => {
+        expect(thrown).toBeInstanceOf(Error);
+        if (!(thrown instanceof Error)) {
+          throw new TypeError("Expected env loading to throw an Error");
+        }
+        expect(thrown.message).toContain(file);
+        expect(thrown.message).toContain(".env.stag");
+      });
+    },
+  );
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: Tolerates a stray file at the local tier
-  Scenario("Tolerates a stray file at the local tier", ({ Given, When, Then }) => {
+  Scenario("Tolerates a stray file at the local tier", ({ Given, When, Then }: StepFunctions) => {
     let files: Record<string, string> = {};
     let thrown: unknown;
 
@@ -193,7 +239,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     When('the loader runs with APP_ENV set to "local"', () => {
-      thrown = capture(() => invoke({ APP_ENV: "local" }, files));
+      thrown = capture(() => {
+        invoke({ APP_ENV: "local" }, files);
+      });
     });
 
     Then("the loader does not throw", () => {
@@ -202,7 +250,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: The tier is local when APP_ENV is unset or empty
-  Scenario("The tier is local when APP_ENV is unset or empty", ({ Given, When, Then }) => {
+  Scenario("The tier is local when APP_ENV is unset or empty", ({ Given, When, Then }: StepFunctions) => {
     let files: Record<string, string> = {};
     let unset: EnvRecord = {};
     let empty: EnvRecord = {};
@@ -219,61 +267,70 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     Then('the ".env.local" file is applied in both cases', () => {
-      expect(unset["LOCAL_TIER_VAR"]).toBe("local-value");
-      expect(empty["LOCAL_TIER_VAR"]).toBe("local-value");
+      expect(unset.LOCAL_TIER_VAR).toBe("local-value");
+      expect(empty.LOCAL_TIER_VAR).toBe("local-value");
     });
   });
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: The tier file path is the tier's dotenv file inside the app directory
-  Scenario("The tier file path is the tier's dotenv file inside the app directory", ({ Given, When, Then }) => {
-    let computed = "";
+  Scenario(
+    "The tier file path is the tier's dotenv file inside the app directory",
+    ({ Given, When, Then }: StepFunctions) => {
+      let computed = "";
 
-    Given("the app directory is the virtual app directory", () => {
-      expect(appDir.length).toBeGreaterThan(0);
-    });
+      Given("the app directory is the virtual app directory", () => {
+        expect(appDir.length).toBeGreaterThan(0);
+      });
 
-    When('the tier file path is built for tier "stag"', () => {
-      computed = tierEnvFilePath("stag", appDir);
-    });
+      When('the tier file path is built for tier "stag"', () => {
+        computed = tierEnvFilePath("stag", appDir);
+      });
 
-    Then('the path is the ".env.stag" file inside the app directory', () => {
-      expect(computed).toBe(path.join(appDir, ".env.stag"));
-    });
-  });
+      Then('the path is the ".env.stag" file inside the app directory', () => {
+        expect(computed).toBe(`${appDir}/.env.stag`);
+      });
+    },
+  );
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: With no options the loader reads the working directory and process.env
-  Scenario("With no options the loader reads the working directory and process.env", ({ Given, When, Then }) => {
-    // The defaults are read from the injected process double, so the real process is never touched here.
-    let files: Record<string, string> = {};
-    let processPort: ProcessPort = fixedProcess({});
+  Scenario(
+    "With no options the loader reads the working directory and process.env",
+    ({ Given, When, Then }: StepFunctions) => {
+      // The defaults are read from the injected process double, so the real process is never touched here.
+      let files: Record<string, string> = {};
+      let processPort: ProcessPort = fixedProcess({});
 
-    Given('the working directory has a ".env.stag" file setting "CWD_TIER_VAR" to "from-cwd"', () => {
-      files = tierFile("CWD_TIER_VAR=from-cwd\n");
-    });
+      Given('the working directory has a ".env.stag" file setting "CWD_TIER_VAR" to "from-cwd"', () => {
+        files = tierFile("CWD_TIER_VAR=from-cwd\n");
+      });
 
-    When('the loader runs with no options and APP_ENV set to "stag"', () => {
-      processPort = fixedProcess({ APP_ENV: "stag" });
-      loadTierEnv({ port: memoryPort(files), processPort });
-    });
+      When('the loader runs with no options and APP_ENV set to "stag"', () => {
+        processPort = fixedProcess({ APP_ENV: "stag" });
+        loadTierEnv({ port: memoryPort(files), processPort });
+      });
 
-    Then('the process environment has "CWD_TIER_VAR" set to "from-cwd"', () => {
-      expect(processPort.env["CWD_TIER_VAR"]).toBe("from-cwd");
-    });
-  });
+      Then('the process environment has "CWD_TIER_VAR" set to "from-cwd"', () => {
+        expect(processPort.env.CWD_TIER_VAR).toBe("from-cwd");
+      });
+    },
+  );
 
   // @scenario specs/libs/ts-env-loader/behaviours/env-loader/env-loader.feature: Importing the package never loads a tier file
-  Scenario("Importing the package never loads a tier file", ({ Given, When, Then }) => {
+  Scenario("Importing the package never loads a tier file", ({ Given, When, Then }: StepFunctions) => {
     // Import receives no port, so this binding can only show that loading the module leaves a fixed
     // environment untouched. The file-backed proof is the integration binding of this scenario.
     const variable = "IMPORT_PROBE_VAR";
     let processPort: ProcessPort = fixedProcess({});
 
-    Given('the working directory has a ".env.stag" file setting "IMPORT_PROBE_VAR" to "from-file"', () => undefined);
+    Given('the working directory has a ".env.stag" file setting "IMPORT_PROBE_VAR" to "from-file"', () => {
+      const fixture = memoryPort(tierFile("IMPORT_PROBE_VAR=from-file\n"));
+      expect(fixture.exists(`${appDir}/.env.stag`)).toBe(true);
+    });
 
     When('the package is imported with APP_ENV set to "stag"', async () => {
       processPort = fixedProcess({ APP_ENV: "stag" });
       vi.resetModules();
-      await import("../../src/index");
+      await import("@open-sharia-enterprise/ts-env-loader");
     });
 
     Then('the process environment has no "IMPORT_PROBE_VAR" value', () => {
@@ -284,6 +341,19 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
 
 // Rule 1 of the loader contract (APP_ENV unset defaults to "local") is also exercised directly against
 // the pure `resolveTier` function; the scenario above drives the same default through `loadTierEnv`.
+describe("memory port parity", () => {
+  it("preserves owned undefined values while adding missing keys", () => {
+    const env: EnvRecord = { PRESENT_UNDEFINED: undefined };
+    const files = tierFile("PRESENT_UNDEFINED=file\nADDED=file\n");
+
+    Object.assign(env, memoryPort(files).load(`${appDir}/.env.stag`, env));
+
+    expect(Object.hasOwn(env, "PRESENT_UNDEFINED")).toBe(true);
+    expect(env.PRESENT_UNDEFINED).toBeUndefined();
+    expect(env.ADDED).toBe("file");
+  });
+});
+
 describe("resolveTier", () => {
   it("defaults to local when APP_ENV is unset", () => {
     expect(resolveTier({})).toBe("local");

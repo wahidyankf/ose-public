@@ -29,10 +29,11 @@ jobs:
               libs/web-ui/ \
               libs/web-ui-token/ \
               package.json \
-              package-lock.json \
+              pnpm-lock.yaml \
+              pnpm-workspace.yaml \
+              .mise.toml \
               nx.json \
-              tsconfig.base.json \
-              .npmrc; then
+              tsconfig.base.json; then
               echo "has-changes=false" >> "$GITHUB_OUTPUT"
             else
               echo "has-changes=true" >> "$GITHUB_OUTPUT"
@@ -53,7 +54,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: ./.github/actions/setup-node
       - name: Build Storybook
-        run: ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npx nx run web-ui:build-storybook
+        run: ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run web-ui:build-storybook
 
   deploy:
     name: Deploy to prod-web-ui

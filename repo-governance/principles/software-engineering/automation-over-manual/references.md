@@ -18,5 +18,5 @@ when_to_use: Use to find further reading behind a claim in this document.
 
 **Code Quality**:
 
-- [Prettier](https://prettier.io/) - Opinionated code formatter
+- [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) - Opinionated code formatter
 - [EditorConfig](https://editorconfig.org/) - Consistent coding styles

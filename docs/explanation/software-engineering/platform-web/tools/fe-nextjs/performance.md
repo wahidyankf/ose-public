@@ -566,7 +566,7 @@ export async function createPost(formData: FormData) {
 ### Setup Bundle Analyzer
 
 ```bash
-npm install --save-dev @next/bundle-analyzer
+pnpm add -D -E '@next/bundle-analyzer@<approved-version>'
 ```
 
 ```typescript
@@ -595,7 +595,7 @@ export default withBundleAnalyzer({
 ### Analyzing Bundle Size
 
 ```bash
-npm run analyze
+pnpm run analyze
 ```
 
 **What to look for**:
@@ -718,7 +718,7 @@ export function ProfiledComponent({ children }: { children: React.ReactNode }) {
 lighthouse https://oseplatform.com --view
 
 # CI/CD integration
-npm install -g @lhci/cli
+pnpm install -g @lhci/cli
 lhci autorun
 ```
 

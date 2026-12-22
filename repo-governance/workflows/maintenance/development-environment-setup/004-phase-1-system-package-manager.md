@@ -31,7 +31,7 @@ brew bundle
 ```
 
 This installs Go, jq, dotnet, pyenv, asdf, Clojure CLI, and Flutter. Tools managed by other
-installers (Volta, SDKMAN, rustup) still need separate installation in subsequent phases.
+installers (mise, SDKMAN, rustup) still need separate installation in subsequent phases.
 
 ## 1.2 Update system package manager
 

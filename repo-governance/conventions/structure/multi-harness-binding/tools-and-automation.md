@@ -12,7 +12,7 @@ the commit-discipline rule for their output.
 
 - **`./rhino harness adapters generate`** — generator subcommand; emits all platform-binding
   artifacts (generated agent mirrors and Tier-2 bridge files) from the canonical `agents/` and `.agents/skills/`
-  sources in a single invocation (AD4). Run it directly whenever binding sources change; there is no npm
+  sources in a single invocation (AD4). Run it directly whenever binding sources change; there is no package-script
   script wrapper.
 - **`./rhino harness adapters validate`** — deterministic subcommand (AD7); re-derives each
   committed generated binding in memory and asserts byte-equality, and refuses a tracked agent adapter.

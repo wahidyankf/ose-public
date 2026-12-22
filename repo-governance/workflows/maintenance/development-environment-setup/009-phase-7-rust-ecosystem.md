@@ -9,7 +9,7 @@ when_to_use: "Use when doctor reports rustfmt missing or when formatting Rust co
 
 Required for: `rustfmt`, which `scripts/format-staged` runs on staged `*.rs` files. No Nx project in
 this workspace is a Rust project today; the tracked Rust sources are AyoKoding course content.
-`rustfmt` is declared under `toolchains` in `repo-config.yml`, so `npm run doctor` reports it when
+`rustfmt` is declared under `toolchains` in `repo-config.yml`, so `pnpm run doctor` reports it when
 missing.
 
 This phase runs before the repository bootstrap makes the pinned `./hippo` consumer available. Its

@@ -48,12 +48,12 @@ open-sharia-enterprise/
 ├── node_modules/              # Dependencies (gitignored)
 ├── nx.json                    # Nx workspace configuration
 ├── tsconfig.base.json         # Base TypeScript configuration
-├── package.json               # Workspace manifest with npm workspaces
-├── package-lock.json          # Dependency lock file
+├── package.json               # Root package manifest and exact tool pins
+├── pnpm-workspace.yaml        # Workspace membership and dependency policy
+├── pnpm-lock.yaml          # Dependency lock file
 ├── .dockerignore              # Container build context exclusions (web app)
 ├── .nxignore                  # Files to exclude from Nx processing
 ├── .gitignore                 # Git ignore rules
-├── commitlint.config.js       # Commitlint config (on demand; no hook runs it)
 ├── CLAUDE.md                  # Claude Code guidance
 └── README.md                  # Project README
 ```
@@ -131,7 +131,7 @@ Contains reusable library packages.
 
 - `ts-` - TypeScript (future)
 - `rust-` - Rust (future)
-- `fsharp-` - F# (e.g., `fsharp-env-loader`)
+- `fsharp-` - F# (future)
 - `kt-` - Kotlin (future)
 - `py-` - Python (future)
 
@@ -183,12 +183,11 @@ libs/ts-utils/
 
 ### Current Scope
 
-F# (`fsharp-env-loader`) and TypeScript (`web-ui`, `web-ui-token`,
-`ts-env-loader`, `ayokoding-data`) libraries. No Rust library exists today.
+TypeScript libraries include `web-ui`, `web-ui-token`, `ts-env-loader`, and `ayokoding-data`.
 
 ## Nx Monorepo Projects (`apps/` and `libs/`)
 
-**Purpose**: Integrated projects (TypeScript, Rust, F#) that benefit from shared tooling and workspace integration.
+**Purpose**: Integrated projects that benefit from shared tooling and workspace integration.
 
 **Characteristics**:
 
@@ -450,13 +449,13 @@ import { formatDate } from "@open-sharia-enterprise/ts-utils";
 
 ```bash
 # View full dependency graph
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph
 
 # View specific project dependencies
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph --focus=organiclever-www
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph --focus=organiclever-www
 
 # View affected projects
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph --affected
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph --affected
 ```
 
 ## Path Mappings

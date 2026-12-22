@@ -107,7 +107,7 @@ owns every gate's command and order; list them with `./rhino gate list`. See
 1. **Staged-path guard** (the `tracked-paths` check): refuses a secret, machine-local file, or generated agent adapter
    by its path
 2. **Formatting** (the `format-staged` mutation gate):
-   - Formats staged files by extension (Prettier and each language's formatter)
+   - Formats staged files by extension (Oxfmt and each language's formatter)
    - Applies the formatted bytes to the index
 
 Every other check, including the Markdown lint, the file-type linters, the configuration and environment checks, and
@@ -151,7 +151,9 @@ Pre-push runs no `test:quick`, no Markdown lint, and no tree or environment chec
    formatters over the changed paths and fails on any difference.
 3. One job per detected language (TypeScript, .NET, Flutter, Go, Python) runs affected
    `typecheck`, `lint`, and `test:quick` (plus `compat:min-version` where declared).
-4. The stable `quality-gate` join fails if any of those jobs failed.
+4. When OrganicLever image inputs change, `organiclever-image-amd64` builds on a verified native Linux AMD64 runner,
+   checks ports 3200 and 3320, and scans the local image for vulnerabilities. The image stays on the runner.
+5. The stable `quality-gate` join fails if any required job failed.
 
 **Purpose**: Full quality gate on every PR. The registry is the check-set source of truth for the
 `pull-request` surface; `gate validate` checks its composition. The workflow has no push trigger:
@@ -219,7 +221,7 @@ rules are in [Scheduled Test-and-Request Workflows](../../../repo-governance/dev
 **Steps:**
 
 1. Detect changes in `apps/organiclever-www/` vs `prod-organiclever-www` branch
-2. If changes exist (or `force_deploy=true`): setup Node (Volta)
+2. If changes exist (or `force_deploy=true`): install Node.js and pnpm through pinned mise
 3. Install dependencies and run `nx build organiclever-www`
 4. Force-push `main` to `prod-organiclever-www`; Vercel auto-builds
 
@@ -234,7 +236,7 @@ rules are in [Scheduled Test-and-Request Workflows](../../../repo-governance/dev
 **Steps:**
 
 1. Compare the Storybook inputs with `prod-web-ui`: `libs/web-ui/`, its `web-ui-token` workspace
-   dependency, and the root package, Nx, TypeScript, and npm configuration files that affect the
+   dependency, and the root package, Nx, TypeScript, and pnpm configuration files that affect the
    build.
 2. Build the shared `web-ui` lib's Storybook (`nx run web-ui:build-storybook`) only when that
    comparison finds a change.
@@ -243,6 +245,10 @@ rules are in [Scheduled Test-and-Request Workflows](../../../repo-governance/dev
 **Purpose**: Poll daily for Storybook-input changes and publish the `web-ui` component library's
 Storybook to `prod-web-ui` only when the deployed baseline is stale. Unchanged scheduled or manual
 runs are no-ops, avoiding both the Storybook build and the Vercel deployment.
+
+The Vercel install and build commands for OrganicLever and Web UI run `scripts/vercel-toolchain.sh`.
+It verifies the pinned mise release and uses Node.js 24.24.0 and pnpm 12.29.0 for the frozen install and build.
+Vercel manages the function runtime within Node.js 24.x and rolls out its patch updates.
 
 ### PR Quality Gate Workflow (duplicate entry)
 
@@ -292,7 +298,7 @@ runs are no-ops, avoiding both the Storybook build and the Vercel deployment.
 1. **Start Development**:
 
    ```bash
-   ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev [project-name]
+   ./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev [project-name]
    ```
 
 2. **Make Changes**:

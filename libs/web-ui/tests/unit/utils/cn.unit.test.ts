@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { cn } from "../../../src/utils/cn";
+import { cn } from "#ui/utils/cn";
 
 describe("cn", () => {
   // @scenario specs/libs/web-ui/behaviours/utils/cn.feature: cn joins class names and lets the later Tailwind utility win a conflict

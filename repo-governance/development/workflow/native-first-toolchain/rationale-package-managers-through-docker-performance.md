@@ -9,18 +9,18 @@ when_to_use: Use when justifying why native toolchain management beats IaC or co
 
 Every major package manager handles re-installation gracefully:
 
-| Command                        | Re-run Behaviour                | Idempotent? | Notes                  |
-| ------------------------------ | ------------------------------- | ----------- | ---------------------- |
-| `brew install go`              | Fetches manifest, skips install | Yes         | Network call but no-op |
-| `volta install node@X`         | Silent no-op                    | Yes         |                        |
-| `cargo install cargo-llvm-cov` | Downloads index, skips          | Yes         | Slow but safe          |
-| `asdf plugin add X`            | "already added"                 | Yes         |                        |
-| `pyenv install X`              | "already exists"                | Yes         |                        |
-| `curl get.volta.sh \| bash`    | Re-installs                     | Yes         | Noisy but safe         |
-| `rustup-init -y`               | Non-interactive install         | Yes         | Must use `-y` flag     |
-| `brew install --cask flutter`  | Skips if installed              | Yes         | Must use `--cask`      |
-| `sudo apt-get install -y X`    | "already newest version"        | Yes         | Ubuntu/Linux           |
-| `sudo snap install X`          | "already installed"             | Yes         | Ubuntu/Linux           |
+| Command                         | Re-run Behaviour                | Idempotent? | Notes                  |
+| ------------------------------- | ------------------------------- | ----------- | ---------------------- |
+| `brew install go`               | Fetches manifest, skips install | Yes         | Network call but no-op |
+| `mise install`                  | Silent no-op                    | Yes         |                        |
+| `cargo install cargo-llvm-cov`  | Downloads index, skips          | Yes         | Slow but safe          |
+| `asdf plugin add X`             | "already added"                 | Yes         |                        |
+| `pyenv install X`               | "already exists"                | Yes         |                        |
+| `Install verified mise release` | Re-installs                     | Yes         | Noisy but safe         |
+| `rustup-init -y`                | Non-interactive install         | Yes         | Must use `-y` flag     |
+| `brew install --cask flutter`   | Skips if installed              | Yes         | Must use `--cask`      |
+| `sudo apt-get install -y X`     | "already newest version"        | Yes         | Ubuntu/Linux           |
+| `sudo snap install X`           | "already installed"             | Yes         | Ubuntu/Linux           |
 
 No external state file or convergence engine is needed when the underlying tools already guarantee idempotency.
 

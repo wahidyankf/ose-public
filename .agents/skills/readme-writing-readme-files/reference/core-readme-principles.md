@@ -49,8 +49,8 @@ Uses Nx for the monorepo. ← What's Nx? What's a monorepo?
 ✅ **Good**:
 
 ```markdown
-This project uses Volta for Node.js version management. Volta automatically
-switches to the correct Node.js and npm versions based on package.json
+This project uses mise for Node.js version management. mise automatically
+switches to the correct Node.js and pnpm versions based on package.json
 configuration. This ensures all developers have identical environments.
 
 Benefits include simplified onboarding and zero version conflicts.
@@ -59,8 +59,8 @@ Benefits include simplified onboarding and zero version conflicts.
 ❌ **Bad** (8 lines in one paragraph):
 
 ```markdown
-This project uses Volta for Node.js version management which automatically
-switches to the correct Node.js and npm versions based on package.json
+This project uses mise for Node.js version management which automatically
+switches to the correct Node.js and pnpm versions based on package.json
 configuration ensuring all developers have identical environments and this
 provides benefits including simplified onboarding and zero version conflicts
 and removes the need for manual version switching and solves many common

@@ -37,7 +37,7 @@ Each rule is one obligation, stated so a reviewer can tell when it is followed a
   `format` field. CC1 adds "or, for `format: capstone`, the declaration sentence". The adapter is the
   higher layer; the skill is amended to agree (Phase 0 reads the merged wording first).
 - **Plan 05's module** `code-example-harness.md` states HC1–HC8 (run contract, determinism, `mode:
-static`, illustrations). CC5 to CC7 add capstone-specific limits on top and do not repeat them. Nothing
+  static`, illustrations). CC5 to CC7 add capstone-specific limits on top and do not repeat them. Nothing
   here loosens an HC rule.
 - **Plan 02's path-model module** states the rules for phases, `assumes`, and `status: outline`. CG1 is
   one more path-model rule. It goes into that module if it exists (Phase 0 finds its merged name; planned
@@ -103,7 +103,7 @@ Add at the end of the "Annotated Concept" → Mode bullet in `tutorial-kinds.md`
 left, which Phase 0 reads first):
 
 > A course whose `format` is `capstone` declares its mode in the first sentence of `## How this course is
-organized` in `learning/overview.md`: "This is an annotated-concept course (standard mode) with N worked
+> organized` in `learning/overview.md`: "This is an annotated-concept course (standard mode) with N worked
 > examples in K themes." or "This is an annotated-concept course (no-code mode) with N worked scenarios in
 > K themes."; the gate reads the mode from that sentence.
 
@@ -122,7 +122,7 @@ Add under "Content Rules" in `ayokoding-web.md`:
   Sharia module are linked (Phase 0 finds the merged lines).
 - `reference/README.md`: one index entry for `capstone-courses.md`.
 - The two `apps-ayokoding-web-authoring-annotated-concept` reference files: add "or, for `format:
-capstone`, the declaration sentence in `learning/overview.md`" to the sentence that names where the
+  capstone`, the declaration sentence in `learning/overview.md`" to the sentence that names where the
   designation lives.
 
 If Phase 0 finds that another plan already added any of these sentences, the rule is recorded as `Not

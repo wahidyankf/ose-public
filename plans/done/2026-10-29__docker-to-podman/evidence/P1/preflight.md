@@ -63,7 +63,7 @@ drained, and the table reports the rerun results.
 - The fake competitor and the direct provider version probe do not prove native `podman compose` wrapper
   dispatch. That is a separate acceptance item.
 - The Phase 1 item asks for doctor output on both supported platforms. The receipts hold a `./rhino toolchain
-validate` run on Ubuntu only. No macOS doctor run is in them.
+  validate` run on Ubuntu only. No macOS doctor run is in them.
 - The receipts do not include the fake call log text. They do not show it here.
 
 ## Omitted

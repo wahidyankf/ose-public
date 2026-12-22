@@ -1,35 +1,52 @@
 "use client";
 
-import * as React from "react";
-import { Sheet } from "../sheet/sheet";
-import { Button } from "../button/button";
-import { cn } from "../../utils/cn";
+import { useInfoTipOpen } from "./use-info-tip-open";
+import type { JSX } from "react";
+import { Sheet } from "#ui/components/sheet";
+import { Button } from "#ui/components/button";
+import { cn } from "#ui/utils/cn";
+
+const INFO_GLYPH = "i";
+const DISMISS_LABEL = "Got it";
 
 export interface InfoTipProps {
-  title: string;
-  text: string;
+  readonly title: string;
+  readonly text: string;
 }
 
-export function InfoTip({ title, text }: InfoTipProps) {
-  const [open, setOpen] = React.useState(false);
+export function InfoTip({ title, text }: InfoTipProps): JSX.Element {
+  const [open, setOpen] = useInfoTipOpen();
 
   return (
     <>
       <button
         type="button"
         aria-label={title}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+        }}
         className={cn(
           "inline-flex h-5 w-5 items-center justify-center rounded-full bg-secondary text-xs text-muted-foreground hover:bg-[var(--hue-sky-wash)]",
         )}
       >
-        i
+        {INFO_GLYPH}
       </button>
       {open && (
-        <Sheet title={title} onClose={() => setOpen(false)}>
+        <Sheet
+          title={title}
+          onClose={() => {
+            setOpen(false);
+          }}
+        >
           <p>{text}</p>
-          <Button variant="outline" onClick={() => setOpen(false)} className="mt-4 w-full">
-            Got it
+          <Button
+            variant="outline"
+            onClick={() => {
+              setOpen(false);
+            }}
+            className="mt-4 w-full"
+          >
+            {DISMISS_LABEL}
           </Button>
         </Sheet>
       )}

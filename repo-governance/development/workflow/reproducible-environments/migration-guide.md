@@ -1,38 +1,16 @@
 ---
-description: Step-by-step migration paths for adding Volta pinning or Podman Compose to an existing project.
-when_to_use: Use when retrofitting Volta version pinning or Podman Compose into a project that does not yet have them.
+description: Step-by-step migration paths for adopting the JavaScript toolchain or Podman Compose to an existing project.
+when_to_use: Use when retrofitting runtime pinning or Podman Compose into a project that does not yet have them.
 ---
 
 # Migration Guide
 
-## Adding Volta to Existing Project
+## Adopting the JavaScript Toolchain
 
-1. **Install Volta** (team members):
-
-   ```bash
-   curl https://get.volta.sh | bash
-   ```
-
-2. **Pin versions** (project maintainer):
-
-   ```bash
-   volta pin node@24.13.1
-   volta pin npm@11.10.1
-   ```
-
-   This updates package.json with volta field.
-
-3. **Commit changes**:
-
-   ```bash
-   git add package.json
-   git commit -m "chore: pin Node.js and npm versions with Volta"
-   ```
-
-4. **Update documentation** (README.md):
-   - Add Volta to prerequisites
-   - Update setup instructions
-   - Document how Volta auto-manages versions
+Follow the [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md).
+Set the runtime through `.mise.toml`, declare the exact pnpm version in `package.json`, and produce the
+pnpm lockfile. Reconcile all CI, Docker, gate, and setup declarations with those pins. Preserve all
+applicable native-language gates and established teaching examples. Run the registered checks before landing.
 
 ## Adding Podman Compose to Existing Project
 
@@ -49,7 +27,7 @@ when_to_use: Use when retrofitting Volta version pinning or Podman Compose into 
 2. **Create Dockerfile.be.dev**:
 
    ```dockerfile
-   FROM docker.io/library/node:24.13.1-alpine
+   FROM docker.io/library/node:24.24.0-alpine
    # ... configuration
    ```
 

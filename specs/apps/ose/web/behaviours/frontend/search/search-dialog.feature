@@ -47,3 +47,11 @@ Feature: Search Dialog
     And the visitor presses "ControlOrMeta+k"
     And the visitor types "nonexistent-term-xyz" into the search dialog
     Then the search dialog reports "No results found."
+
+  # Behaviour: OSE-WEB-023
+  Scenario: The dialog handles a malformed search response
+    When a visitor opens the home page
+    And the visitor presses "ControlOrMeta+k"
+    And the search API returns a malformed result
+    And the visitor submits a search query
+    Then the search dialog reports "Search is unavailable. Try the search page."

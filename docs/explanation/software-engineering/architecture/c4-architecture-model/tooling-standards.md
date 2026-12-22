@@ -101,25 +101,17 @@ code --install-extension bpruitt-goddard.mermaid-markdown-syntax-highlighting
 
 ## Validation Tools
 
-### Mermaid CLI (Optional)
+### Repository diagram validation
 
-**OPTIONAL**: For automated validation in CI/CD.
-
-**Installation**:
-
-```bash
-npm install -g @mermaid-js/mermaid-cli
-```
-
-**Usage**:
+The repository's RHINO gate checks Mermaid label length and colour contrast. Use the rendered diagram to review
+syntax and layout.
 
 ```bash
-# Validate syntax
-mmdc -i diagram.md -o output.svg
-
-# Batch validate
-find docs -name "*.md" -exec mmdc -i {} -o /tmp/test.svg \;
+./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino md mermaid validate
 ```
+
+Mermaid CLI is an optional preview tool. If a project installs it as an approved pinned development dependency,
+run its local `mmdc` executable through `pnpm exec` to render a diagram.
 
 ### Accessibility Validation
 
@@ -133,12 +125,8 @@ find docs -name "*.md" -exec mmdc -i {} -o /tmp/test.svg \;
 - Orange #DE8F05 on white background: ✅ Passes (contrast ratio 4.5:1)
 - Teal #029E73 on white background: ✅ Passes (contrast ratio 4.5:1)
 
-**Automated validation** (future):
-
-```bash
-# Future: npm run validate:diagrams
-# Will extract colors from Mermaid diagrams and validate WCAG compliance
-```
+The RHINO Mermaid validator checks the declared colour-contrast and label-length rules automatically. Review
+rendered diagrams for accessibility issues beyond those checks.
 
 ## Diagram-as-Code Workflow
 
@@ -201,7 +189,7 @@ git commit -m "docs(architecture): add Zakat system context diagram"
 
 ### Future: Automated Validation
 
-**Planned validation script** (`npm run validate:diagrams`):
+**Planned validation script** (`pnpm run validate:diagrams`):
 
 ```bash
 #!/bin/bash

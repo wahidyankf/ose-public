@@ -12,7 +12,7 @@ FAIL: **Problem**: Relying on humans to remember checks.
 ```bash
 # FAIL: Manual checklist - often skipped
 # Before committing:
-# - Did I run Prettier? (maybe)
+# - Did I run oxfmt? (maybe)
 # - Did I check the commit message format? (probably not)
 # - Did I validate the documentation? (forgot)
 ```
@@ -38,8 +38,8 @@ git push
 FAIL: **Problem**: Different developers use different formatters.
 
 ```bash
-# Developer A uses Prettier
-# Developer B uses ESLint --fix
+# Developer A uses oxfmt
+# Developer B uses Oxlint --fix
 # Developer C manually formats
 # Result: Inconsistent code style
 ```

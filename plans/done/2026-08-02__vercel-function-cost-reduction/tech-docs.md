@@ -389,7 +389,7 @@ containing both IDs. An ignore rule was added.
 ### Measured operational limits
 
 - `since: "24h"` and `since: "72h"` return; `since: "7d"` fails with `Aggregate query failed:
-timed out`. **72h is the widest usable window.**
+  timed out`. **72h is the widest usable window.**
 - `group_by` truncates to the top _N_ with a "showing top N" footer; pass `limit` explicitly or lose
   rows silently.
 - `get_web_analytics` is unusable here: `400 web_analytics_not_enabled` on `ayokoding-www`. Web

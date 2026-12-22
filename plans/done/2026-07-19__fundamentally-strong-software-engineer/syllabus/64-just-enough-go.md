@@ -57,7 +57,7 @@ to topic 65). This opens Pass 4.
   explicit (`Type(expr)`), no implicit numeric coercion. `[Verified]`
 - **Functions** — spec + Effective Go: multiple return values, named result params + naked `return`,
   variadic `...T` and slice unpacking `f(s...)`; canonical `func (file *File) Write(b []byte) (n int, err
-error)`. `[Verified]`
+  error)`. `[Verified]`
 - **Control flow & `defer`** — spec: `for` is the ONLY loop construct ("Go has no other loop constructs");
   deferred calls run "immediately before the surrounding function returns, in the reverse order in which
   they were deferred" (LIFO). `[Verified]`

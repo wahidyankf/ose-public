@@ -16,9 +16,9 @@ To discover <information / risk class / quality attribute>
 Derive charters from the goal. Example for "verify the activities REST endpoints":
 
 - `Explore POST /activities with boundary and malformed payloads (empty, missing required, wrong
-types, oversized, Unicode) to discover validation and error-envelope defects.`
+  types, oversized, Unicode) to discover validation and error-envelope defects.`
 - `Explore GET /activities pagination + filtering across page boundaries and invalid params to
-discover contract-conformance defects against openapi.yaml.`
+  discover contract-conformance defects against openapi.yaml.`
 
 ## 2. Apply tours to vary the angle of attack
 

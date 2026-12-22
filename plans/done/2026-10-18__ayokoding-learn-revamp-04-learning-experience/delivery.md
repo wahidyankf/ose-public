@@ -1075,7 +1075,7 @@ depicts a state with completed courses, so this is arguably per-spec.
   `apps/ayokoding-www/src/app/globals.css` + `globals-focus-ring.unit.test.ts` (compiled-CSS proof)
   and `libs/web-ui` button regression tests (shared primitive untouched); UIW-002 → `min-h-11`
   targets in `context-bar.tsx` (+ `context-bar.test.tsx`); UIW-003 → designed `focus-visible:ring-2
-ring-ring` on the three `lesson-nav.tsx` controls (+ `lesson-nav.test.tsx`); UIW-004 →
+  ring-ring` on the three `lesson-nav.tsx` controls (+ `lesson-nav.test.tsx`); UIW-004 →
   `normalizeHeadingLevels` in `content/core/parser.ts` (+ `parser.unit.test.ts` cases). Focused suites:
   22 + 22 + 8 = 52 tests pass (orchestrator reran each file, `--maxWorkers=1`).
 - [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md):
@@ -1095,12 +1095,12 @@ ring-ring` on the three `lesson-nav.tsx` controls (+ `lesson-nav.test.tsx`); UIW
       `curl` (independent of any browser) returns 500 for 10/10 sampled chunk URLs plus both page
       stylesheets (e.g. `/_next/static/chunks/08t744_1h7x4u.js` → `500`, body `Internal Server Error`);
       headless Chromium logs `Refused to execute script … because its MIME type ('text/plain') is not
-executable` and `Refused to apply style … not a supported stylesheet MIME type` for every chunk,
+  executable` and `Refused to apply style … not a supported stylesheet MIME type` for every chunk,
       and the lesson context bar measures 115×18 px with UA-default focus (no Tailwind, no designed
       rings). Departs from the static-delivery/content-rendering contract (pages must arrive styled and
       functional) and blocks live re-verification of UIW-001…UIW-003 plus every JS-dependent spec
       (path rail, breadcrumb path context, Start/prev/next dynamics). Steps: `curl -s -o /dev/null -w
-'%{http_code}' http://localhost:3101/_next/static/chunks/08t744_1h7x4u.js` → `500`; open any
+  '%{http_code}' http://localhost:3101/_next/static/chunks/08t744_1h7x4u.js` → `500`; open any
       `/en/learn` page in a browser → unstyled. Reproducibility: Always (2026-10-17). — fix with a
       regression test
 - [x] **EWT-002:** Six lesson pages render two identical h1s (page-title h1 plus the authoring `# Title`
@@ -1118,8 +1118,8 @@ executable` and `Refused to apply style … not a supported stylesheet MIME type
       `normalizeHeadingLevels` (it bails on the document-global minimum instead of the first body
       heading) — **MEDIUM**. Affected: `backend-essentials-with-go/learning/beginner` (29×h3 sections,
       then `## References` at line 2363) and `ios-app-development/learning/{beginner,intermediate,
-advanced}` (`### Example N` sections followed by a trailing `## Why …` / `## Production
-boundary`); live outline reads h1 "Beginner Examples" → h3 "Example 1 …" with the h2s only at
+  advanced}` (`### Example N` sections followed by a trailing `## Why …` / `## Production
+  boundary`); live outline reads h1 "Beginner Examples" → h3 "Example 1 …" with the h2s only at
       the end. Departs from WCAG 1.3.1, the same criterion as UIW-004 (which this retest confirms
       fixed only for bodies whose _minimum_ level is h3). Steps: open any listed page → first body
       heading is h3 under the h1. Bulk sweep covered ≤4 learning pages per course over 182 courses, so
@@ -1225,7 +1225,7 @@ boundary`); live outline reads h1 "Beginner Examples" → h3 "Example 1 …" wit
       Heuristic 2. Steps: open the sidebar → read the section list. — fix with a regression test
 - [x] **UWT-015:** Path breadcrumb links carry a self-referential `?path=` query — **LOW (1)**. The crumb
       for the current path points at its own URL plus `?path=<itself>` (e.g. `backend-track?path=careers/
-immediately-effective/backend-track`), and the phase anchor slug contains "fixture"
+  immediately-effective/backend-track`), and the phase anchor slug contains "fixture"
       (`#phase-fixture-core`). Departs from URL naturalness (no cruft or leakage) and Heuristic 4. Steps:
       hover the path crumb on any roadmap/course page. — fix with a regression test
 - **Design leg ran 2026-10-17 (`swe-web-tester`, design charter, production standalone

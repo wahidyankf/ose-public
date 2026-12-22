@@ -1,7 +1,30 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AlertCircle, CheckCircle } from "lucide-react";
 
 import { Alert, AlertTitle, AlertDescription } from "./alert";
+
+const HEADS_UP_LABEL = "Heads up!";
+const HEADS_UP_MESSAGE = "You can add components to your app using the cli.";
+const ALERT_TITLE_LABEL = "Alert title";
+const ALERT_DESCRIPTION = "Alert description goes here with more details about the message.";
+const DEFAULT_ALERT_LABEL = "Default alert";
+const DEFAULT_ALERT_MESSAGE = "This is a default informational alert message.";
+const SESSION_EXPIRED_MESSAGE = "Your session has expired. Please log in again.";
+const SAVED_CHANGES_MESSAGE = "Your changes have been saved successfully.";
+const ERROR_LABEL = "Error";
+const RETRY_LATER_MESSAGE = "Something went wrong. Please try again later.";
+const SIMPLE_NOTIFICATION_LABEL = "Simple notification";
+const BRIEF_NOTIFICATION_MESSAGE = "A brief message without a title.";
+const SUCCESS_LABEL = "Success";
+const SUCCESS_MESSAGE = "Operation completed successfully.";
+const WARNING_LABEL = "Warning";
+const WARNING_MESSAGE = "Proceed with caution — this action may have consequences.";
+const INFO_LABEL = "Info";
+const INFO_MESSAGE = "Here is some useful information for you.";
+const DEFAULT_LABEL = "Default";
+const DEFAULT_INFORMATION_MESSAGE = "Informational message for the user.";
+const DESTRUCTIVE_LABEL = "Destructive";
+const RETRY_MESSAGE = "Something went wrong. Please try again.";
 
 const meta: Meta<typeof Alert> = {
   title: "Feedback/Alert",
@@ -23,19 +46,19 @@ export default meta;
 type Story = StoryObj<typeof Alert>;
 
 export const Default: Story = {
-  render: (args) => (
-    <Alert {...args}>
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>You can add components to your app using the cli.</AlertDescription>
+  render: ({ variant }) => (
+    <Alert variant={variant}>
+      <AlertTitle>{HEADS_UP_LABEL}</AlertTitle>
+      <AlertDescription>{HEADS_UP_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
 
 export const Interactive: Story = {
-  render: (args) => (
-    <Alert {...args}>
-      <AlertTitle>Alert title</AlertTitle>
-      <AlertDescription>Alert description goes here with more details about the message.</AlertDescription>
+  render: ({ variant }) => (
+    <Alert variant={variant}>
+      <AlertTitle>{ALERT_TITLE_LABEL}</AlertTitle>
+      <AlertDescription>{ALERT_DESCRIPTION}</AlertDescription>
     </Alert>
   ),
 };
@@ -44,8 +67,8 @@ export const VariantDefault: Story = {
   name: "Variant / Default",
   render: () => (
     <Alert variant="default">
-      <AlertTitle>Default alert</AlertTitle>
-      <AlertDescription>This is a default informational alert message.</AlertDescription>
+      <AlertTitle>{DEFAULT_ALERT_LABEL}</AlertTitle>
+      <AlertDescription>{DEFAULT_ALERT_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -54,8 +77,8 @@ export const VariantDestructive: Story = {
   name: "Variant / Destructive",
   render: () => (
     <Alert variant="destructive">
-      <AlertTitle>Error</AlertTitle>
-      <AlertDescription>Your session has expired. Please log in again.</AlertDescription>
+      <AlertTitle>{ERROR_LABEL}</AlertTitle>
+      <AlertDescription>{SESSION_EXPIRED_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -65,8 +88,8 @@ export const WithIconDefault: Story = {
   render: () => (
     <Alert variant="default">
       <CheckCircle />
-      <AlertTitle>Success</AlertTitle>
-      <AlertDescription>Your changes have been saved successfully.</AlertDescription>
+      <AlertTitle>{SUCCESS_LABEL}</AlertTitle>
+      <AlertDescription>{SAVED_CHANGES_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -76,8 +99,8 @@ export const WithIconDestructive: Story = {
   render: () => (
     <Alert variant="destructive">
       <AlertCircle />
-      <AlertTitle>Error</AlertTitle>
-      <AlertDescription>Something went wrong. Please try again later.</AlertDescription>
+      <AlertTitle>{ERROR_LABEL}</AlertTitle>
+      <AlertDescription>{RETRY_LATER_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -86,7 +109,7 @@ export const TitleOnly: Story = {
   name: "Title Only",
   render: () => (
     <Alert>
-      <AlertTitle>Simple notification</AlertTitle>
+      <AlertTitle>{SIMPLE_NOTIFICATION_LABEL}</AlertTitle>
     </Alert>
   ),
 };
@@ -95,7 +118,7 @@ export const DescriptionOnly: Story = {
   name: "Description Only",
   render: () => (
     <Alert>
-      <AlertDescription>A brief message without a title.</AlertDescription>
+      <AlertDescription>{BRIEF_NOTIFICATION_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -105,8 +128,8 @@ export const VariantSuccess: Story = {
   render: () => (
     <Alert variant="success">
       <CheckCircle />
-      <AlertTitle>Success</AlertTitle>
-      <AlertDescription>Operation completed successfully.</AlertDescription>
+      <AlertTitle>{SUCCESS_LABEL}</AlertTitle>
+      <AlertDescription>{SUCCESS_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -116,8 +139,8 @@ export const VariantWarning: Story = {
   render: () => (
     <Alert variant="warning">
       <AlertCircle />
-      <AlertTitle>Warning</AlertTitle>
-      <AlertDescription>Proceed with caution — this action may have consequences.</AlertDescription>
+      <AlertTitle>{WARNING_LABEL}</AlertTitle>
+      <AlertDescription>{WARNING_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -126,8 +149,8 @@ export const VariantInfo: Story = {
   name: "Variant / Info",
   render: () => (
     <Alert variant="info">
-      <AlertTitle>Info</AlertTitle>
-      <AlertDescription>Here is some useful information for you.</AlertDescription>
+      <AlertTitle>{INFO_LABEL}</AlertTitle>
+      <AlertDescription>{INFO_MESSAGE}</AlertDescription>
     </Alert>
   ),
 };
@@ -138,13 +161,13 @@ export const AllVariants: Story = {
     <div className="flex flex-col gap-4">
       <Alert variant="default">
         <CheckCircle />
-        <AlertTitle>Default</AlertTitle>
-        <AlertDescription>Informational message for the user.</AlertDescription>
+        <AlertTitle>{DEFAULT_LABEL}</AlertTitle>
+        <AlertDescription>{DEFAULT_INFORMATION_MESSAGE}</AlertDescription>
       </Alert>
       <Alert variant="destructive">
         <AlertCircle />
-        <AlertTitle>Destructive</AlertTitle>
-        <AlertDescription>Something went wrong. Please try again.</AlertDescription>
+        <AlertTitle>{DESTRUCTIVE_LABEL}</AlertTitle>
+        <AlertDescription>{RETRY_MESSAGE}</AlertDescription>
       </Alert>
     </div>
   ),

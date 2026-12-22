@@ -105,7 +105,7 @@ otherwise annotated diagrams and real tool output.
     model; **license correction**: Nebula is **MIT**, not GPLv3 as this syllabus previously flagged for
     checking — confirmed by directly fetching the raw `LICENSE` file at
     `raw.githubusercontent.com/slackhq/nebula/master/LICENSE` (`MIT License, Copyright (c) 2018-2019 Slack
-Technologies, Inc.`), actively maintained (v1.10.3, 2026-02-06). Sources: tailscale.com/docs/reference/derp-servers,
+    Technologies, Inc.`), actively maintained (v1.10.3, 2026-02-06). Sources: tailscale.com/docs/reference/derp-servers,
     tailscale.com/docs/concepts/control-data-planes, github.com/juanfont/headscale, github.com/slackhq/nebula
     (repo + raw LICENSE file, both 2026-07-18).
   - **TCP congestion control**: `[Verified]` — **CUBIC** remains the Linux default (since kernel 2.6.19,
@@ -114,8 +114,8 @@ Technologies, Inc.`), actively maintained (v1.10.3, 2026-02-06). Sources: tailsc
     still **not an RFC**. Source: datatracker.ietf.org/doc/draft-ietf-ccwg-bbr.
   - **TLS 1.3 = RFC 9846 re-check**: `[Verified]`, skeptically re-confirmed against the raw RFC text itself
     (not just search snippets) — `rfc-editor.org/rfc/rfc9846.txt`'s header block reads `Request for Comments:
-9846 ... Obsoletes: 5077, 5246, 6961, 7627, 8422, 8446 ... July 2026 ... Updates: 5705, 6066 ...
-Category: Standards Track`, authored by E. Rescorla; RFC 8446's own datatracker history page confirms
+    9846 ... Obsoletes: 5077, 5246, 6961, 7627, 8422, 8446 ... July 2026 ... Updates: 5705, 6066 ...
+    Category: Standards Track`, authored by E. Rescorla; RFC 8446's own datatracker history page confirms
     "Obsoleted by RFC 9846." No correction needed — the prior 2026-07-12 entry was already accurate.
   - No unresolved "to verify" / `[Needs Verification]` line remains blocking authoring: the two residual
     exact-wording items above (curl `-v` HTTP/3 negotiation string; tcpdump `-v` wscale per-field output
@@ -273,7 +273,7 @@ is exercised by ≥1 example.
   write awaiting an ACK) meeting delayed ACK (receiver withholds that ACK) and producing a visible stall —
   verify the stall is attributed to both sides' behavior. (co-10)
 - **ex-23 · tcp-nodelay-socket-option** — a Python client sets `sock.setsockopt(socket.IPPROTO_TCP,
-socket.TCP_NODELAY, 1)` before sending small writes — verify latency drops versus the default
+  socket.TCP_NODELAY, 1)` before sending small writes — verify latency drops versus the default
   (Nagle-enabled) socket. (co-10, co-11)
 - **ex-24 · so-reuseaddr-restart** — a Python server sets `SO_REUSEADDR` before `bind` — verify an immediate
   restart on the same port succeeds without an "address already in use" error. (co-11)

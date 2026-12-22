@@ -11,15 +11,18 @@ invocation, or another creation mechanism—run BOTH steps from that new worktre
 ```bash
 # Set the active worktree root as the command workdir.
 
+# Activate the pinned repository toolchain before Step 1.
+mise install
+
 # Step 1: Node/Nx workspace dependencies (node_modules/) and Husky hooks
-rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 
 # Step 2: Validate the declared native toolchains (read-only)
-rtk npm run doctor
+rtk pnpm run doctor
 
 # Only when step 2 reports a missing or drifted toolchain: provision, then validate again
 rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply
-rtk npm run doctor
+rtk pnpm run doctor
 ```
 
 Each worktree needs its own ignored `node_modules/`. The guarded install there also runs the
@@ -32,14 +35,14 @@ commit holds, so a new worktree may have none until this step; a linked worktree
 override. A failure there prints one warning and does not fail the install.
 
 **Order matters.** Run the guarded install first so the hooks and Node tooling exist before any
-Git mutation. Run `rtk npm run doctor` second: its package script already runs
+Git mutation. Run `rtk pnpm run doctor` second: its package script already runs
 `./rhino toolchain validate` under an ephemeral HIPPO guard, so never wrap it in a second guard.
 
-**Validate first; provision only on reported drift.** `npm run doctor` never installs anything and
-rejects every argument with exit 2, so the retired `npm run doctor -- --fix` form fails. When it
+**Validate first; provision only on reported drift.** `pnpm run doctor` never installs anything and
+rejects every argument with exit 2, so the retired `pnpm run doctor -- --fix` form fails. When it
 reports a missing or drifted toolchain, `./rhino toolchain provision --apply` runs the provision
 vectors the `repo-config.yml` toolchain entries declare; `--apply` is the explicit authorization, and the
-transactional HIPPO class admits that mutation. Then re-run `rtk npm run doctor` and continue only
+transactional HIPPO class admits that mutation. Then re-run `rtk pnpm run doctor` and continue only
 when it is clean. Install a tool whose entry declares no provision vector through the phase the
 [Tool Inventory](../../../workflows/maintenance/development-environment-setup/002-tool-inventory.md) names.
 

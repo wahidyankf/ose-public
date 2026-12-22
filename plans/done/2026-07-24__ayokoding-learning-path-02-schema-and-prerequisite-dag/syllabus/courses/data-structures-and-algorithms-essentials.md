@@ -176,7 +176,7 @@ statements (DD-20/DD-30). Each cites the `co-NN` it exercises. Contiguous `ex-01
 - **ex-26 · type-hints-on-collections** — annotate `list[int]` and `dict[str, int]` parameters — verify
   the function runs correctly on typed inputs via `assert`. (co-22)
 - **ex-27 · singly-linked-list-build** — build nodes with a `Node` class (`val: int`, `next:
-Optional["Node"]`) — verify traversal prints the values in order. (co-07, co-22)
+  Optional["Node"]`) — verify traversal prints the values in order. (co-07, co-22)
 - **ex-28 · linked-list-length** — count nodes by traversal — verify the length via `assert`. (co-07)
 
 ### Intermediate

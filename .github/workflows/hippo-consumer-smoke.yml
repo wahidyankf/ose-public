@@ -47,10 +47,7 @@ jobs:
       - name: Set up Node.js without workspace installation
         uses: ./.github/actions/setup-node
         with:
-          run-npm-ci: "false"
-
-      - name: Set up .NET for Rhino config validation
-        uses: ./.github/actions/setup-dotnet
+          install-dependencies: "false"
 
       - name: Verify the hermetic consumer contract
         run: ./.github/scripts/test-hippo-consumer.sh

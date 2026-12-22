@@ -13,9 +13,9 @@ in it, and `stylua` exists solely for the `*.lua` corpus.
 The `format-staged` gate in `repo-config.yml` runs both formatters at pre-commit and replays them
 on the pull-request surface in CI.
 
-`go` and `golangci-lint` are declared under `toolchains` in `repo-config.yml`, so `npm run doctor`
+`go` and `golangci-lint` are declared under `toolchains` in `repo-config.yml`, so `pnpm run doctor`
 reports either one when missing. Neither entry declares provisioning, so 4.1 and 4.2 below are the
-install. `stylua` is an npm dependency, so the guarded `npm install` in Phase 11 installs it.
+install. `stylua` is an pnpm dependency, so the guarded `pnpm install --frozen-lockfile` in Phase 11 installs it.
 
 ## 4.1 Install Go
 
@@ -44,6 +44,6 @@ The version matches the `golangci-lint-version` input of `.github/actions/setup-
 
 ## 4.3 Lua formatting
 
-Nothing to install: `stylua` comes from the npm lockfile. Lua itself is not required.
+Nothing to install: `stylua` comes from the pnpm lockfile. Lua itself is not required.
 
-**Success criteria**: after Phase 11, `npm exec --no -- stylua --version` returns a version string.
+**Success criteria**: after Phase 11, `pnpm exec --no -- stylua --version` returns a version string.

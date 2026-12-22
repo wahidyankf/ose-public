@@ -7,13 +7,13 @@ when_to_use: Use when seeking further reading on version manager tooling or repr
 
 **Version Management**:
 
-- [Volta](https://volta.sh/) - Hassle-free JavaScript tool manager
+- [mise](https://mise.jdx.dev/) - Hassle-free JavaScript tool manager
 - [nvm](https://github.com/nvm-sh/nvm) - Node Version Manager
 - [asdf](https://asdf-vm.com/) - Multi-language version manager
 
 **Dependency Locking**:
 
-- [npm ci](https://docs.npmjs.com/cli/v10/commands/npm-ci) - Clean install from lockfile
+- [pnpm install --frozen-lockfile](https://pnpm.io/cli/install) - Clean install from lockfile
 - [Why lockfiles matter](https://snyk.io/blog/what-is-package-lock-json/)
 - [Deterministic Builds](https://reproducible-builds.org/)
 

@@ -68,7 +68,7 @@
 
 - `GET /favicon.ico` → 200 `image/svg+xml` (served from embedded `assets/favicon.svg`).
 - Clean load of `/en/`: zero pageerrors, zero console errors (no `Failed to load
-resource` anywhere in the pass).
+  resource` anywhere in the pass).
 
 ### E5 — FIXED: mermaid/math render, tabs have semantics
 

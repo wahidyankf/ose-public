@@ -369,7 +369,7 @@ outputs:
    now, Prior art, Proposed direction, Rough scope & non-goals, Risks & open questions, What
    success looks like).
 7. **Provenance** — append `> Relocated from <repo>/plans/ideas/<file> on YYYY-MM-DD by
-plan-ideas-grooming.` to the moved file's existing provenance blockquote, preserving the
+   plan-ideas-grooming.` to the moved file's existing provenance blockquote, preserving the
    original content above it. When a file is renamed without relocation (Step 9's rename case),
    append the analogous `> Renamed from <old-file> on YYYY-MM-DD by plan-ideas-grooming.` line
    instead.

@@ -1,5 +1,5 @@
 ---
-description: "Phase 11: clone, run guarded npm install, restore or initialize local env files, then run Doctor to verify every tool."
+description: "Phase 11: clone, run guarded pnpm install --frozen-lockfile, restore or initialize local env files, then run Doctor to verify every tool."
 when_to_use: "Use when bootstrapping the repository itself after language toolchains are installed."
 ---
 
@@ -16,15 +16,15 @@ cd open-sharia-enterprise
 
 **Condition**: Skip if already cloned.
 
-## 11.2 Install npm dependencies
+## 11.2 Install pnpm dependencies
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
 This also triggers Husky to install git hooks (pre-commit, commit-msg, pre-push).
 
-**Success criteria**: the guarded `npm install` exits 0. `.husky/pre-commit`, `.husky/commit-msg`,
+**Success criteria**: the guarded `pnpm install --frozen-lockfile` exits 0. `.husky/pre-commit`, `.husky/commit-msg`,
 `.husky/pre-push` exist.
 
 ## 11.3 Restore environment files
@@ -59,7 +59,7 @@ work on and fill in the required values.
 ## 11.4 Run doctor to verify all tools
 
 ```bash
-npm run doctor
+pnpm run doctor
 ```
 
 **Success criteria**: it exits 0 and prints `checked <n> declared toolchains, no findings`.

@@ -162,7 +162,7 @@ up the deliberate contrast with the actor model in
 - **co-24 · goroutine-leak** — goroutines are not garbage-collected; one blocked forever on a send/receive
   leaks resources — every goroutine must have a guaranteed exit (via close, cancellation, or draining).
 - **co-25 · deadlock** — a cycle where every goroutine waits on another (`fatal error: all goroutines are
-asleep - deadlock!`); unbuffered self-sends and circular channel waits are the classic causes.
+  asleep - deadlock!`); unbuffered self-sends and circular channel waits are the classic causes.
 - **co-26 · csp-vs-actor** — CSP (Go channels: anonymous processes, synchronous rendezvous, the channel is
   the address) contrasts with the actor model (BEAM processes: identity-addressed, async mailboxes) —
   set up for [`67-actor-model-concurrency`](./67-actor-model-concurrency.md).
@@ -284,7 +284,7 @@ Contiguous `ex-01..ex-78`. Every example cites the `co-NN` it exercises. Concept
 - **ex-64 · goroutine-leak-detect** — count goroutines before/after with `runtime.NumGoroutine` — verify
   the leak is observable. (co-24)
 - **ex-65 · deadlock-all-asleep** — an unbuffered send with no receiver in `main` — verify `fatal error:
-all goroutines are asleep - deadlock!`. (co-25)
+  all goroutines are asleep - deadlock!`. (co-25)
 - **ex-66 · deadlock-unbuffered-selfsend** — a goroutine sending to itself on an unbuffered channel —
   verify the deadlock. (co-25)
 - **ex-67 · deadlock-fix** — fix the deadlock with a buffer or a second goroutine — verify it completes. (co-25)

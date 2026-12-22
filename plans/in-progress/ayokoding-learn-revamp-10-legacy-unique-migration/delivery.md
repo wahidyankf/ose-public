@@ -1448,7 +1448,7 @@ coordinator instance runs it.
 - [ ] [AI] The draft PR is open, and the last checkpoint head has a green `Quality gate`.
 
 > **Pause Safety**: the courses are committed and green. Safe to stop. To resume: `rtk git log
---oneline -20` and the ledger.
+> --oneline -20` and the ledger.
 
 ---
 

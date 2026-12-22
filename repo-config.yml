@@ -736,7 +736,6 @@ policies:
         - glob: "apps/organiclever-www/README.md"
         - glob: "apps/organiclever-www-fe-e2e/README.md"
         - glob: "libs/ayokoding-data/README.md"
-        - glob: "libs/fsharp-env-loader/README.md"
         - glob: "libs/ts-env-loader/README.md"
         - glob: "libs/web-ui/README.md"
         - glob: "libs/web-ui-token/README.md"
@@ -784,6 +783,8 @@ policies:
         - ".git/**"
         - "**/worktrees/**"
         - "**/node_modules/**"
+        - "apps/ose-web/deps/**"
+        - "apps/ose-web/_build/**"
         - "**/local-tmp/**"
         - "**/generated-reports/**"
         - "**/coverage/**"
@@ -1136,10 +1137,8 @@ policies:
         - apps/*/test/unit/**/*_test.exs
         - apps/*/tests/unit/**/*.ts
         - apps/*/tests/unit/**/*.tsx
-        - apps/*/tests/unit/**/*.fs
         - libs/*/tests/unit/**/*.ts
         - libs/*/tests/unit/**/*.tsx
-        - libs/*/tests/unit/**/*.fs
       integration:
         # The end-to-end homes run on the executing machine against a local server or binary, so by C12 and
         # Q14 their suites are also integration-level tests (the e2e level is the same suite against a
@@ -1150,9 +1149,7 @@ policies:
         - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
         - apps/*/test/integration/**/*_test.exs
         - apps/*/tests/integration/**/*.ts
-        - apps/*/tests/integration/**/*.fs
         - libs/*/tests/integration/**/*.ts
-        - libs/*/tests/integration/**/*.fs
         # web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
         - libs/*/tests/e2e/**/*.ts
       e2e:
@@ -1162,7 +1159,7 @@ policies:
         - apps/*-e2e/src/**/*.ts
         - libs/*/tests/e2e/**/*.ts
     # The test files of a runner that executes whole feature files (godog, playwright-bdd,
-    # vitest-cucumber, pytest-bdd, TickSpec), so a `<feature>: *` reference covers the file (B05).
+    # vitest-cucumber, pytest-bdd), so a `<feature>: *` reference covers the file (B05).
     whole-file:
       - apps/ayokoding-web/tests/bdd/**/*_test.go
       - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
@@ -1243,15 +1240,14 @@ environment:
 toolchains:
   entries:
     - { id: git, executable: git, probe: [--version], required: true }
-    - { id: volta, executable: volta, probe: [--version], required: true }
     - { id: node, executable: node, probe: [--version], required: true }
-    - { id: npm, executable: npm, probe: [--version], required: true }
-    - { id: dotnet, executable: dotnet, probe: [--version], required: true }
+    - { id: pnpm, executable: pnpm, probe: [--version], required: true }
     - { id: go, executable: go, probe: [version], required: true }
     - { id: golangci-lint, executable: golangci-lint, probe: [version], required: true }
     # A JRE stays required because openapi-generator-cli runs `java -jar`;
     # no first-party project is written in Java.
     - { id: java, executable: java, probe: [--version], required: true }
+    - { id: google-java-format, executable: google-java-format, probe: [--version], required: true }
     - { id: podman, executable: podman, probe: [--version], required: true }
     - { id: podman-compose, executable: podman-compose, probe: [--version], required: true }
     - { id: jq, executable: jq, probe: [--version], required: true }
@@ -1260,14 +1256,11 @@ toolchains:
     # cache, the formatters are those `scripts/format-staged` calls per staged extension, and
     # `shellcheck`, `hadolint`, and `actionlint` back the three lint gates (`actionlint` also runs
     # `shellcheck` over every workflow `run:` block).
-    # Deliberately undeclared, per the cross-language lint-strictness policy: npm-lockfile tools
-    # (prettier, markdownlint-cli2, stylua, buildifier), `gofmt` and `npx` (shipped with go and
-    # npm), the digest-pinned scanner, base utilities.
+    # Deliberately undeclared: pnpm lockfile tools (oxfmt, markdownlint-cli2, stylua,
+    # buildifier), `gofmt` (shipped with Go), the digest-pinned scanner, and base utilities.
     - { id: bash, executable: bash, probe: [--version], required: true }
     - { id: curl, executable: curl, probe: [--version], required: true }
     - { id: rustfmt, executable: rustfmt, probe: [--version], required: true }
-    - { id: fantomas, executable: fantomas, probe: [--version], required: true }
-    - { id: csharpier, executable: csharpier, probe: [--version], required: true }
     - { id: ruff, executable: ruff, probe: [--version], required: true }
     - { id: mix, executable: mix, probe: [--version], required: true }
     - { id: dart, executable: dart, probe: [--version], required: true }
@@ -1521,12 +1514,99 @@ gates:
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
+    - id: js-toolchain
+      type: check
+      command:
+        executable: node
+        args:
+          - { literal: scripts/check-js-toolchain.mjs }
+      run-on:
+        pull-request:
+          reason: "Validate the tracked JavaScript toolchain against the adopted convention."
+    - id: js-toolchain-tests
+      type: check
+      command:
+        executable: node
+        args:
+          - { literal: --test }
+          - { literal: scripts/check-js-toolchain.test.mjs }
+      run-on:
+        pull-request:
+          reason: "Exercise the JavaScript toolchain validator's positive and negative cases."
+    - id: js-lint
+      type: check
+      command:
+        executable: pnpm
+        args:
+          [
+            { literal: exec },
+            { literal: oxlint },
+            { literal: -c },
+            { literal: .oxlintrc.json },
+            { literal: --deny-warnings },
+            { literal: --type-aware },
+            { literal: --report-unused-disable-directives },
+            { literal: . },
+          ]
+      run-on:
+        pull-request:
+          reason: "Check all operational JavaScript and TypeScript with the shared typed policy."
+    - id: js-typecheck
+      type: check
+      command:
+        executable: pnpm
+        args:
+          [
+            { literal: exec },
+            { literal: tsc },
+            { literal: -p },
+            { literal: tsconfig.scripts.json },
+            { literal: --pretty },
+            { literal: "false" },
+          ]
+      run-on:
+        pull-request:
+          reason: "Type-check the operational JavaScript source with checkJs."
+    - id: js-project-typecheck
+      type: check
+      command:
+        executable: pnpm
+        args:
+          [
+            { literal: exec },
+            { literal: nx },
+            { literal: run-many },
+            { literal: -t },
+            { literal: typecheck },
+            {
+              literal: "--projects=ayokoding-web-be-e2e,ayokoding-web-fe-e2e,organiclever-www,organiclever-www-fe-e2e,ose-web-be-e2e,ose-web-fe-e2e,ayokoding-data,ts-env-loader,web-ui,web-ui-token",
+            },
+            { literal: --skip-nx-cache },
+          ]
+      run-on:
+        pull-request:
+          reason: "Type-check every TypeScript project independent of affected selection."
+    - id: js-ose-web-typecheck
+      type: check
+      command:
+        executable: pnpm
+        args:
+          [
+            { literal: exec },
+            { literal: nx },
+            { literal: run },
+            { literal: "ose-web:typecheck:js" },
+            { literal: --skip-nx-cache },
+          ]
+      run-on:
+        pull-request:
+          reason: "Type-check OSE Web's classic browser scripts with checkJs independent of affected selection."
     - id: markdownlint
       type: check
       command:
-        executable: npx
+        executable: pnpm
         args:
-          - literal: --no
+          - literal: exec
           - literal: markdownlint-cli2
           - literal: "**/*.md"
       run-on:
@@ -1727,10 +1807,6 @@ extensions:
         path: libs/ayokoding-data
         kind: library
         stacks: [typescript]
-      fsharp-env-loader:
-        path: libs/fsharp-env-loader
-        kind: library
-        stacks: [fsharp]
       ts-env-loader:
         path: libs/ts-env-loader
         kind: library

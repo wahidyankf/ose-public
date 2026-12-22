@@ -300,7 +300,7 @@ This plan's rendering layer must never hardcode a depth invariant. Concretely:
   `arc-landing.tsx` for the careers-only 2-segment arc root, `path-landing.tsx` for the terminal
   segment) dispatches on **segment count found**, not on a hardcoded expectation of which category
   produces which count — the dispatch table is `{2: [category | arc | terminal-skills], 3:
-[terminal-careers]}` disambiguated by the first segment, never `{careers: 3, skills: 2}` baked in as
+  [terminal-careers]}` disambiguated by the first segment, never `{careers: 3, skills: 2}` baked in as
   a constant.
 - **Fixture proof (R2, this plan's own testing obligation)**: because the shell must provably handle
   both depths, this plan's fixture set includes **both** a `careers/`-shaped 3-segment fixture manifest
@@ -350,7 +350,7 @@ deep, so a course-in-path breadcrumb can reach **6 crumbs**: `Home / Learn / Car
 - **Residual tension, now largely resolved by the code itself**: this plan's own
   [Learner Journey](./prd.md#learner-journey-end-to-end) states a "no multi-line breadcrumb wrap on
   small screens" principle — the current component **structurally guarantees** this (`overflow-x-auto
-whitespace-nowrap` forbids wrapping outright), so the "how many lines does it wrap to" question this
+  whitespace-nowrap` forbids wrapping outright), so the "how many lines does it wrap to" question this
   section originally flagged is now moot. The residual, still-open question is narrower: does the
   mobile ellipsis-collapse read correctly at a full 6-segment careers trail (does the single `…` crumb
   communicate the hidden middle segments clearly), and is the tablet-band horizontal-scroll fallback

@@ -8,7 +8,8 @@ import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import path from "node:path";
+import { env as inheritedEnvironment } from "node:process";
 import test from "node:test";
 
 const WORKFLOW = ".github/workflows/pr-quality-gate.yml";
@@ -30,30 +31,47 @@ function declaredLanguageTags() {
   );
 }
 
-// One entry per job that runs `nx affected`, with the exclude lists it passes.
+/** One entry per job that runs nx affected, with the exclude lists it passes.
+ * @param {string} workflow
+ * @returns {Map<string, Set<string>[]>}
+ */
 function lanes(workflow) {
+  /** @type {Map<string, Set<string>[]>} */
   const found = new Map();
   let job = null;
   for (const line of workflow.split("\n")) {
-    const header = /^ {2}([a-z][a-z0-9-]*):\s*$/.exec(line);
-    if (header) job = header[1];
-    const exclude = /--exclude='([^']*)'/.exec(line);
-    if (job && exclude) {
-      if (!found.has(job)) found.set(job, []);
-      found.get(job).push(new Set(exclude[1].split(",").filter(Boolean)));
+    const header = /^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/u.exec(line)?.groups?.job;
+    if (header !== undefined) {
+      job = header;
+    }
+    const exclude = /--exclude='(?<tags>[^']*)'/u.exec(line)?.groups?.tags;
+    if (job && exclude !== undefined) {
+      const lists = found.get(job) ?? [];
+      lists.push(new Set(exclude.split(",").filter(Boolean)));
+      found.set(job, lists);
     }
   }
   return found;
 }
 
+/**
+ * @param {string} workflow
+ * @param {string} jobName
+ * @returns {Set<string>}
+ */
 function setupActions(workflow, jobName) {
+  /** @type {Set<string>} */
   const actions = new Set();
   let job = null;
   for (const line of workflow.split("\n")) {
-    const header = /^ {2}([a-z][a-z0-9-]*):\s*$/.exec(line);
-    if (header) job = header[1];
-    const uses = /uses:\s*\.\/\.github\/actions\/setup-([a-z]+)\s*$/.exec(line);
-    if (job === jobName && uses) actions.add(uses[1]);
+    const header = /^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/u.exec(line)?.groups?.job;
+    if (header !== undefined) {
+      job = header;
+    }
+    const uses = /uses:\s*\.\/\.github\/actions\/setup-(?<action>[a-z]+)\s*$/u.exec(line)?.groups?.action;
+    if (job === jobName && uses !== undefined) {
+      actions.add(uses);
+    }
   }
   return actions;
 }
@@ -65,7 +83,10 @@ test("every language lane excludes every language but its own", () => {
 
   for (const [job, excludeLists] of lanes(workflow)) {
     const own = `lang:${job === "typescript" ? "ts" : job}`;
-    if (!declared.has(own)) continue; // a lane for a language no project declares yet
+    // A lane for a language no project declares yet.
+    if (!declared.has(own)) {
+      continue;
+    }
 
     for (const excluded of excludeLists) {
       const missing = [...declared].filter((tag) => tag !== own && !excluded.has(`tag:${tag}`));
@@ -92,15 +113,21 @@ test("the repository policy job sets up every language the staged formatter form
   const available = new Set(
     execFileSync("git", ["ls-files", "--", ".github/actions"], { encoding: "utf8" })
       .split("\n")
-      .map((path) => /^\.github\/actions\/setup-([a-z]+)\//.exec(path)?.[1])
-      .filter(Boolean),
+      .flatMap((filename) => {
+        const language = /^\.github\/actions\/setup-(?<language>[a-z]+)\//u.exec(filename)?.groups?.language;
+        return language === undefined ? [] : [language];
+      }),
   );
 
   for (const tag of declaredLanguageTags()) {
     const language = tag.slice("lang:".length);
-    if (!available.has(language)) continue;
+    if (!available.has(language)) {
+      continue;
+    }
     // The formatter names the language only when it has a formatter for its files.
-    if (!formatter.includes(`${language}_paths`)) continue;
+    if (!formatter.includes(`${language}_paths`)) {
+      continue;
+    }
     assert.ok(
       present.has(language),
       `${WORKFLOW}: the ${POLICY_JOB} job has no setup-${language} step, so the pull-request surface ` +
@@ -109,11 +136,11 @@ test("the repository policy job sets up every language the staged formatter form
   }
 });
 
-// A composite action is not always enough. prettier is installed into node_modules rather than
+// A composite action is not always enough. oxfmt is installed into node_modules rather than
 // onto PATH, so the policy job has to prepend its bin directory before it runs the pull-request
 // surface. ruff needs no entry here: it resolves from the required toolchain on PATH, so it is not
 // a project-local install.
-const PROJECT_LOCAL_FORMATTERS = [{ binary: "prettier", bin: "node_modules/.bin" }];
+const PROJECT_LOCAL_FORMATTERS = [{ binary: "oxfmt", bin: "node_modules/.bin" }];
 
 test("the repository policy job puts every project-local formatter on PATH", () => {
   const workflow = readFileSync(WORKFLOW, "utf8");
@@ -122,17 +149,23 @@ test("the repository policy job puts every project-local formatter on PATH", () 
   let job = null;
   const jobLines = [];
   for (const line of workflow.split("\n")) {
-    const header = /^ {2}([a-z][a-z0-9-]*):\s*$/.exec(line);
-    if (header) job = header[1];
-    if (job === POLICY_JOB) jobLines.push(line);
+    const header = /^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/u.exec(line)?.groups?.job;
+    if (header !== undefined) {
+      job = header;
+    }
+    if (job === POLICY_JOB) {
+      jobLines.push(line);
+    }
   }
   assert.ok(jobLines.length > 0, `${WORKFLOW}: no ${POLICY_JOB} job`);
   const jobText = jobLines.join("\n");
 
   for (const { binary, bin } of PROJECT_LOCAL_FORMATTERS) {
     // Only demand the PATH entry while the formatter still calls the binary bare.
-    const callsBare = new RegExp(`(^|[^\\w/-])${binary} `, "m").test(formatter);
-    if (!callsBare) continue;
+    const callsBare = new RegExp(String.raw`(?:^|[^\w/-])${binary} `, "mu").test(formatter);
+    if (!callsBare) {
+      continue;
+    }
     assert.ok(
       jobText.includes(bin),
       `${WORKFLOW}: the ${POLICY_JOB} job never puts ${bin} on PATH, so the pull-request surface ` +
@@ -148,7 +181,7 @@ test("the repository policy job puts every project-local formatter on PATH", () 
 test("the quality gate triggers on pull requests only and never branches on a push", () => {
   const live = readFileSync(WORKFLOW, "utf8")
     .split("\n")
-    .filter((line) => !/^\s*#/.test(line));
+    .filter((line) => !/^\s*#/u.test(line));
   const problems = [];
 
   // The `on:` block runs from its key to the next top-level key.
@@ -156,22 +189,24 @@ test("the quality gate triggers on pull requests only and never branches on a pu
   assert.notEqual(start, -1, `${WORKFLOW}: the workflow has no block-style \`on:\` key`);
   const block = [];
   for (const line of live.slice(start + 1)) {
-    if (/^\S/.test(line)) break;
+    if (/^\S/u.test(line)) {
+      break;
+    }
     block.push(line);
   }
 
-  const events = block.map((line) => /^ {2}([a-z_]+):/.exec(line)?.[1]).filter(Boolean);
+  const events = block.map((line) => /^ {2}(?<event>[a-z_]+):/u.exec(line)?.groups?.event).filter(Boolean);
   if (events.join(",") !== "pull_request") {
     problems.push(`on: triggers [${events.join(", ")}], expected only [pull_request]`);
   }
-  const types = block.map((line) => /^ {4}types:\s*\[([^\]]*)\]\s*$/.exec(line)?.[1]).find(Boolean);
+  const types = block.map((line) => /^ {4}types:\s*\[(?<types>[^\]]*)\]\s*$/u.exec(line)?.groups?.types).find(Boolean);
   const listed = (types ?? "").split(",").map((type) => type.trim());
   if (listed.join(",") !== "opened,synchronize,reopened") {
     problems.push(`pull_request types are [${listed.join(", ")}], expected [opened, synchronize, reopened]`);
   }
 
   for (const line of live) {
-    if (/github\.event_name\s*==\s*['"]push['"]/.test(line) || /github\.event\.before/.test(line)) {
+    if (/github\.event_name\s*==\s*['"]push['"]/u.test(line) || /github\.event\.before/u.test(line)) {
       problems.push(`push-only expression can never be true here: ${line.trim()}`);
     }
   }
@@ -182,16 +217,20 @@ test("the quality gate triggers on pull requests only and never branches on a pu
 // The detect step decides which lanes run. The ose-web e2e homes boot Phoenix through their Playwright
 // webServer, and they become affected without apps/ose-web changing, so their affected state must
 // reach the TypeScript integration lane as its own output: has-elixir alone misses them.
+/**
+ * @param {string} workflow
+ * @returns {string}
+ */
 function detectRunBlock(workflow) {
   const lines = workflow.split("\n");
   const start = lines.indexOf("      - id: detect");
   assert.notEqual(start, -1, `${WORKFLOW}: no detect step`);
   const run = lines.findIndex((line, index) => index > start && line === "        run: |");
   assert.notEqual(run, -1, `${WORKFLOW}: the detect step has no run block`);
-  const end = lines.findIndex((line, index) => index > run && /^ {2}\S/.test(line));
+  const end = lines.findIndex((line, index) => index > run && /^ {2}\S/u.test(line));
   return lines
     .slice(run + 1, end)
-    .map((line) => line.replace(/^ {10}/, ""))
+    .map((line) => line.replace(/^ {10}/u, ""))
     .join("\n");
 }
 
@@ -200,22 +239,26 @@ function detectRunBlock(workflow) {
 const FAKE_HIPPO = `#!/usr/bin/env bash
 while [ "$1" != "--" ]; do shift; done; shift
 case "$*" in
-  "npx nx show projects --affected") printf '%s\\n' $FAKE_AFFECTED ;;
-  "npx nx show project "*" --json") echo '{"tags":["lang:ts"]}' ;;
+  "pnpm exec nx show projects --affected") printf '%s\\n' $FAKE_AFFECTED ;;
+  "pnpm exec nx show project "*" --json") echo '{"tags":["lang:ts"]}' ;;
   *) echo "unexpected: $*" >&2; exit 9 ;;
 esac
 `;
 
+/**
+ * @param {string} affected
+ * @returns {string[]}
+ */
 function runDetect(affected) {
-  const dir = mkdtempSync(join(tmpdir(), "detect-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "detect-"));
   try {
-    writeFileSync(join(dir, "hippo"), FAKE_HIPPO, { mode: 0o755 });
-    writeFileSync(join(dir, "detect.sh"), detectRunBlock(readFileSync(WORKFLOW, "utf8")));
-    const output = join(dir, "github-output");
+    writeFileSync(path.join(dir, "hippo"), FAKE_HIPPO, { mode: 0o755 });
+    writeFileSync(path.join(dir, "detect.sh"), detectRunBlock(readFileSync(WORKFLOW, "utf8")));
+    const output = path.join(dir, "github-output");
     writeFileSync(output, "");
-    execFileSync("bash", [join(dir, "detect.sh")], {
+    execFileSync("bash", [path.join(dir, "detect.sh")], {
       cwd: dir,
-      env: { ...process.env, FAKE_AFFECTED: affected, GITHUB_OUTPUT: output },
+      env: { ...inheritedEnvironment, FAKE_AFFECTED: affected, GITHUB_OUTPUT: output },
       encoding: "utf8",
     });
     return readFileSync(output, "utf8").split("\n").filter(Boolean);
@@ -224,6 +267,11 @@ function runDetect(affected) {
   }
 }
 
+/**
+ * @param {readonly string[]} outputLines
+ * @param {string} key
+ * @returns {string | undefined}
+ */
 function lastValue(outputLines, key) {
   return outputLines
     .filter((line) => line.startsWith(`${key}=`))
@@ -247,11 +295,11 @@ test("typescript-integration installs Elixir when has-elixir or has-elixir-e2e i
   );
   assert.notEqual(setup, -1, `${WORKFLOW}: typescript-integration has no setup-elixir step`);
   assert.equal(
-    lines[setup + 1].trim(),
+    lines[setup + 1]?.trim(),
     "if: needs.detect.outputs.has-ts == 'true' && (needs.detect.outputs.has-elixir == 'true' || needs.detect.outputs.has-elixir-e2e == 'true')",
   );
   assert.ok(
-    lines.includes("      has-elixir-e2e: ${{ steps.detect.outputs.has-elixir-e2e }}"),
+    lines.includes(`      has-elixir-e2e: \${{ steps.detect.outputs.has-elixir-e2e }}`),
     `${WORKFLOW}: detect does not declare the has-elixir-e2e job output`,
   );
 });

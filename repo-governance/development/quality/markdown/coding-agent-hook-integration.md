@@ -15,7 +15,7 @@ Automatically runs after Edit/Write/MultiEdit operations on markdown files.
 
 **Actions**:
 
-1. Runs Prettier to format the file
+1. Runs oxfmt to format the file
 2. Runs markdownlint-cli2 to fix violations
 
 **Requirements**: `jq` must be installed for JSON parsing

@@ -62,7 +62,7 @@ Known gaps and caveats:
   removed before merge. `scripts/e2e-playwright-config.test.mjs` proved the selection in both directions while the
   knob existed; it was deleted with the knob in `60a35faf1`, and it never proved the CI run.
 - The browser install step is the shared `setup-playwright` action, unchanged. It runs `npx playwright install
---with-deps`, unless a cache entry matches the Playwright version, in which case it restores cached browsers. A
+  --with-deps`, unless a cache entry matches the Playwright version, in which case it restores cached browsers. A
   branch can restore only caches saved from `main` or from its own branch, so the first run may install fresh.
 - The reusable workflow's guard that skips row 26 when the project is missing is dropped, so a missing project fails.
 - Steps keep default gating, so a failed earlier step skips the later steps. A dispatch also runs the workflow's
@@ -96,7 +96,7 @@ Observed facts only:
 - Row 33 (`ayokoding-www-fe-e2e:test:e2e`, `E2E_FULL_MATRIX=1`): 1,236 tests on 2 workers, 1,231 passed, 4 skipped, 1
   failed (28.0m).
 - The failed case was `[firefox] Learning progress accessibility > Progress screens pass automated accessibility
-checks`. It hit the 150 s test timeout in `page.waitForURL` at `tests/e2e/steps/support/complete-course.ts:78`,
+  checks`. It hit the 150 s test timeout in `page.waitForURL` at `tests/e2e/steps/support/complete-course.ts:78`,
   called from `progress-store.steps.ts:535`. The same scenario took 14.6 s on chromium and 23.5 s on webkit in this run.
 - Web-UI E2E extra: 148 passed (2.2m).
 
@@ -173,14 +173,14 @@ Observed facts only:
 - Runner tuple line: `ubuntu/resolute/amd64 selects podman=5.7.0+ds2-3build1`. The `setup-podman`, `setup-playwright`
   and Ayo stack health steps passed (`running healthy`).
 - Production build in the job (`ayokoding-www:build`, a prerequisite of the FE E2E target): `Successfully ran target
-build for project ayokoding-www and 2 tasks it depends on`.
+  build for project ayokoding-www and 2 tasks it depends on`.
 - Row 26 (`ayokoding-www-be-e2e:test:e2e`): 37 passed (24.2 s of test time, 8m21s step).
 - Row 33 (`ayokoding-www-fe-e2e:test:e2e`, three browser projects, zero retries): 1,235 passed and 4 skipped, 0 failed
   (37.5 m of test time, 45m17s step). The earlier run had 1,232 passed and 4 skipped; the difference of three is the new
   Mermaid, canonical-fallback and sidebar scenarios. The `if: failure()` upload step was skipped.
 - Web-UI E2E extra: 148 passed (1.9 m).
 - The proof job concluded `success`. `Unit and static behaviour coverage` passed. `Complete local-resource Integration
-suites` failed only on `ferret-cli:test:integration` (6 failed, 500 passed, the `test_hook_registrations` cases), the
+  suites` failed only on `ferret-cli:test:integration` (6 failed, 500 passed, the `test_hook_registrations` cases), the
   baseline failure also seen on main's scheduled runs; the other four integration projects passed.
   `Complete public-boundary E2E suites` was skipped because of that failure, so the new `setup-podman` line in the `e2e`
   job did not run in this dispatch (it is covered by the contract test, `scripts/setup-podman-contract.test.mjs`).
@@ -219,7 +219,7 @@ The branch was deleted after the run.
 
 - `setup-podman` selected `podman=5.7.0+ds2-3build1` for `ubuntu/resolute/amd64`.
 - Row 20: `Test Files 13 passed (13)`, `Tests 192 passed (192)`, then `Successfully ran target test:integration for
-project ayokoding-www and 3 tasks it depends on`. The counts equal the earlier receipt from run 40667489060 on
+  project ayokoding-www and 3 tasks it depends on`. The counts equal the earlier receipt from run 40667489060 on
   `88a20850c`. Row 20 now has a CI receipt on the final runtime inputs.
 
 ## Run 40783837245 (head dc701041b): the setup-podman capability step on a real runner

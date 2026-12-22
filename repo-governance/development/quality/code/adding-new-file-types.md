@@ -8,19 +8,19 @@ when_to_use: "Use when a new file type needs lint coverage."
 To add formatting for a new file type:
 
 1. Add its extension to the `case` statement in `scripts/format-staged`, routing it to the
-   formatter (for a Prettier-supported type, add it to the Prettier branch)
+   formatter (for a oxfmt-supported type, add it to the oxfmt branch)
 2. Add a case to `scripts/format-staged.test.mjs` proving the new path is formatted
 3. Declare a new native formatter binary under `toolchains` in `repo-config.yml`, so
-   `npm run doctor` reports it when missing; tools installed through the npm lockfile stay
+   `pnpm run doctor` reports it when missing; tools installed through the pnpm lockfile stay
    undeclared, as the comment there explains
 4. Stage a sample file and run `./rhino gate run --surface pre-commit`
 
-**Example** (routing a new extension to Prettier):
+**Example** (routing a new extension to oxfmt):
 
 ```bash
 case "$path" in
   *.md | *.json | *.yml | *.yaml | *.toml)
-    prettier_paths+=("$path")
+    oxfmt_paths+=("$path")
     ;;
 esac
 ```

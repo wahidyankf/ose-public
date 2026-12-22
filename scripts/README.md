@@ -20,6 +20,10 @@ belong here.
   `.formatter.exs` and `import_deps` relative to the current directory, so it must `cd` into
   the project root, while `format-staged` passes paths relative to the monorepo root. Pass
   `--check` for the non-mutating form.
+- [`vercel-toolchain.sh`](./vercel-toolchain.sh) — Verifies the pinned mise release and runs the frozen install,
+  OrganicLever build, or Web UI Storybook build with the pinned Node.js and pnpm versions.
+
+The `js-toolchain` gate runs `scripts/check-js-toolchain.mjs`; `js-toolchain-tests` runs its regression tests.
 
 ## The lint gate wrappers
 
@@ -35,7 +39,7 @@ before calling the tool; the tool itself cannot be pointed at an arbitrary path 
   or local composite action path changed, because a caller can break against an unchanged file.
   Use when tracing the `actionlint` gate.
 
-`lint-gates.test.mjs` proves each selector in both directions and runs in `npm run test:validators`.
+`lint-gates.test.mjs` proves each selector in both directions and runs in `pnpm run test:validators`.
 
 ## The public-safety gate
 
@@ -54,14 +58,10 @@ copy from a resolved full `main` commit; its history-aware range screen was port
 At pre-commit Rhino applies the formatted bytes to the index; on the pull-request surface it
 replays `format-staged` and fails on any change, so no separate verify gate exists.
 
-Under `apps/ayokoding-web/content/**` only Markdown is formatted: the course's example sources (Go, Elixir, Java,
-and the other teaching languages) are the programs lessons mirror byte for byte, so `format-staged` never hands them to
-a formatter. Two legacy lessons are the exception, exempt by exact path until the trailing spaces in their fences are fixed, because Prettier would strip those spaces. `*.java` needs
-no wrapper: `format-staged` routes it through the shared Prettier call with `prettier-plugin-java`,
-which formats any path given to it. `.prettierrc.json` loads that plugin only for
-`*.java` through an `overrides` entry, because a plugin loaded everywhere would also reformat the
-Java code fences in Markdown; `prettier-snapshot-config.mjs` resolves an override's plugin names
-exactly like the top-level ones.
+`format-staged` skips the teaching corpus under `apps/ayokoding-web/content/**` to preserve the original bytes.
+Operational JavaScript, TypeScript, Markdown and supported web formats use Oxfmt through the checked-in safe wrapper.
+`*.java` uses the pinned `google-java-format` executable. SQL uses the locked `sql-formatter` package.
+The staged gate retains the other existing language formatters.
 
 ## Adding a script here
 

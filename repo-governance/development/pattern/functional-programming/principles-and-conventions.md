@@ -21,6 +21,6 @@ This practice respects the following core principles:
 
 This practice implements/respects the following conventions:
 
-- **[Code Quality Convention](../../quality/code.md)**: Prettier formats functional code consistently. ESLint can enforce functional patterns (prefer-const, no-mutation rules).
+- **[Code Quality Convention](../../quality/code.md)**: oxfmt formats functional code consistently. Oxlint can enforce functional patterns (prefer-const, no-mutation rules).
 
 - **[Implementation Workflow](../../workflow/implementation.md)**: Functional patterns introduced in "Make it Right" stage after functionality works. Start simple, refactor to functional style, then optimize if needed.

@@ -103,7 +103,7 @@ Strict gates on the new code:
   slices and stating entry nil guards. Final: exit 0, no output.
 - `go vet ./tests/bdd/` clean after correcting the godog
   `AfterScenarioHook` signature to `(context.Context, *Scenario, error)
-(context.Context, error)`.
+  (context.Context, error)`.
 - `go build ./...` and `go test -count=1 -run '^$' ./...`: exit 0.
 
 ## Fixtures
@@ -168,7 +168,7 @@ was not made; the handoff recipe for root is:
    no catalog. Selection flags mirror validate (`--course`,
    `--include-inert`); `--write` fans out per lesson via
    `content.RewriteLesson` plus `content.WriteUpdates(courseDir,
-updates)`, then re-checks for the exit status (0 when no finding
+   updates)`, then re-checks for the exit status (0 when no finding
    remains, 1 otherwise).
 3. Add `runSync` in `internal/adapters/cli` mirroring `runValidate`
    (flags `--course`, `--include-inert`, `--write`; findings render

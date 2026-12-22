@@ -30,7 +30,7 @@
     {
       "id": "skill/apps-organiclever-www-developing-content",
       "path": ".agents/skills/apps-organiclever-www-developing-content/SKILL.md",
-      "digest": "3dcca374d21aab1757de141e662e12616585be7ad6a99abffa04a28b2ef926a9"
+      "digest": "ec87d972692f2b5c879aabd224005690cbf84bb66591a2b5a2115e17f3475fea"
     },
     {
       "id": "skill/building-command-line-interfaces",
@@ -350,7 +350,7 @@
     {
       "id": "instruction",
       "path": "AGENTS.md",
-      "digest": "a3933b31e595d681fe98aea218d8f24b89dbea813c6a9bd533f14f9af7a07de8"
+      "digest": "6a1ebfdcce1f794d768b4ea4474988c3b2e0407d95927c4f2ff660147ecae64e"
     },
     {
       "id": "agent/agent-maker",
@@ -590,7 +590,7 @@
     {
       "id": "agent/repo-setup-manager",
       "path": "agents/repo-setup-manager.md",
-      "digest": "87bb65e459c37b8bb0ba9c546fda0d3bff2aea37c59d8321bab50cf0a4b7d2d0"
+      "digest": "cec57948ab340de09801dece0885a04ea4fd388d98fa14d6ac65a984cc33e62a"
     },
     {
       "id": "agent/repo-workflow-checker",

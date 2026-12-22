@@ -131,7 +131,7 @@ Everything with an ❌ or ⚠️ above. Grouped by owning phase:
   (same 6-project gap as `namedInputs.specs`, found during the Phase 0 re-audit); fix
   `.opencode/agent/` bug; agree `*.cs/.clj/.dart` mechanism.
 - **infra propagation (Phase 4)**: regenerate rhino-cli to canonical; relicense to MIT; `npx nx`/`npm
-run` → direct `cargo run`; inline tool-lint → lint-staged; pre-commit shebang/Step comments; add
+  run` → direct `cargo run`; inline tool-lint → lint-staged; pre-commit shebang/Step comments; add
   `compat-min-version`/`env-validate` jobs; verify/align `gherkin-cardinality` invocation style
   (already wired); lower-kebab workflow `name:`; add missing targets to 6 projects; full
   `namedInputs.specs`; wire cucumber.
@@ -553,7 +553,7 @@ Each phase is a git-mechanical checkpoint; reverting is a `git revert` of that p
   `audit/` evidence + behavior-baseline snapshot; revert with `git revert <audit-commit-sha>` if the
   audit itself needs correcting.
 - **Phase 1 (public canonical synthesis)**: revert the synthesis commits (`git revert
-<phase-1-commit-range>`) to restore public's pre-synthesis rhino-cli. Because Phases 3–4 propagate
+  <phase-1-commit-range>`) to restore public's pre-synthesis rhino-cli. Because Phases 3–4 propagate
   **from** Phase 1's output, if Phase 1 is reverted after Phase 3/4 have already landed, prefer (a)
   re-running Phase 1 to a corrected canonical form and re-propagating, over (b) reverting Phase 4
   then Phase 3 in that order to unwind the propagation first.
@@ -569,7 +569,7 @@ Each phase is a git-mechanical checkpoint; reverting is a `git revert` of that p
   landed and need unwinding for a corrected re-port: `git revert <phase-4-commit-range>`, then
   re-run Phase 4. Phases 1–3 stand on their own and are not unwound.
 - **Phase 5 (verification/archival)**: revert the archival `git mv` commit in each repo (`git revert
-<archival-commit-sha>`) to restore the plan to `plans/in-progress/` if a post-archival regression is
+  <archival-commit-sha>`) to restore the plan to `plans/in-progress/` if a post-archival regression is
   found before the next work session.
 
 **General rule**: `ose-infra` is a normal, non-bare repository — rollback there uses the same

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import * as webUi from "../../src/index";
+
+const webUi = await import("#ui/index");
 
 /**
  * The package's public barrel (`src/index.ts`) is never imported by a component test, since every

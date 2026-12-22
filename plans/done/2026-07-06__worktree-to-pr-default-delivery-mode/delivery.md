@@ -179,7 +179,7 @@ stateDiagram-v2
       — acceptance: `grep -c "Delivery Mode" repo-governance/conventions/structure/worktree-path.md` ≥ 1.
   - _Suggested executor: `repo-rules-maker`_
   - **Done**: added `## Relationship to Delivery Mode` section after `## Purpose`. `grep -c
-"Delivery Mode" worktree-path.md` = 3.
+    "Delivery Mode" worktree-path.md` = 3.
 
 ### Local Quality Gates (Before Push)
 
@@ -191,7 +191,7 @@ stateDiagram-v2
       — acceptance: all three exit 0.
   - **Done**: mermaid validator's 4 reported failures are pre-existing negative-test fixtures under
     `apps/rhino-cli/tests/fixtures/state/` (unrelated to this diff, confirmed via `git diff
---name-only origin/main...HEAD`). Links validator caught one real regression (a forward
+    --name-only origin/main...HEAD`). Links validator caught one real regression (a forward
     reference to a Phase-2-only file) — fixed by converting to backtick prose; re-run confirmed
     zero broken links in both changed files. Heading-hierarchy clean.
 - [x] [AI] Run affected gates: `npx nx affected -t typecheck lint test:quick specs:behavior:coverage`
@@ -585,7 +585,7 @@ stateDiagram-v2
 
 - [x] [AI] Flip to ready: `gh pr ready`; confirm `gh pr checks` all green and `mergeable` is `MERGEABLE`.
       — acceptance: PR ready + mergeable + review loop done. Done: PR #6 flipped to ready, `isDraft:
-false`.
+  false`.
 - [x] [HUMAN] Review and click **Merge** on the infra PR (outside the AI done-boundary).
       — handoff: `[AI]` reached the infra done-definition and marked the PR ready. Resume signal:
       `gh pr view --json state` returns `MERGED`. Done: merged 2026-07-06T13:29:22Z.

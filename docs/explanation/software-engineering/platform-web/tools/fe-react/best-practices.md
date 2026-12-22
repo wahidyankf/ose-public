@@ -147,8 +147,8 @@ apps/my-react-app/
 │   ├── setup.ts
 │   └── mocks/
 ├── .env.example               # Environment template
-├── .eslintrc.cjs              # ESLint config
-├── .prettierrc                # Prettier config
+├── .oxlintrc.json             # Strict Oxlint configuration
+├── .oxfmtrc.json              # Oxfmt configuration
 ├── tsconfig.json              # TypeScript config
 ├── vite.config.ts             # Vite config
 └── package.json               # Dependencies

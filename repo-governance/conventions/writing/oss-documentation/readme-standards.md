@@ -85,8 +85,8 @@ All READMEs must include:
 
 Brief description of what the project does.
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)]()
-[![License](https://img.shields.io/badge/license-MIT-blue)]()
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](<>)
+[![License](https://img.shields.io/badge/license-MIT-blue)](<>)
 
 ## Why This Project?
 
@@ -103,12 +103,12 @@ Brief description of what the project does.
 ## Prerequisites
 
 - Node.js 24.x or higher
-- npm 11.x or higher
+- pnpm 12.29.0
 
 ## Installation
 
 \```bash
-npm install @open-sharia-enterprise/package-name
+pnpm add --save-exact @open-sharia-enterprise/package-name@<exact-version>
 \```
 
 ## Basic Usage

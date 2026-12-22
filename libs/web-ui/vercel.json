@@ -1,6 +1,7 @@
 {
   "framework": null,
-  "buildCommand": "npx nx run web-ui:build-storybook",
+  "installCommand": "bash ../../scripts/vercel-toolchain.sh install",
+  "buildCommand": "bash ../../scripts/vercel-toolchain.sh storybook",
   "outputDirectory": "storybook-static",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

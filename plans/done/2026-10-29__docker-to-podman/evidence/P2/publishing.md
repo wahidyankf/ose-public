@@ -47,7 +47,7 @@ size of its standard input and never contacts a registry. The token was a fake s
   appeared in **no** argument.
 - The auth file existed after login and was gone after the cleanup step.
 - `build --layers --format docker -f apps/<app>/Dockerfile -t ghcr.io/wahidyankf/<app>:latest -t
-ghcr.io/wahidyankf/<app>:<commit sha> .` and a `push` of each tag, both with the same auth file.
+  ghcr.io/wahidyankf/<app>:<commit sha> .` and a `push` of each tag, both with the same auth file.
 
 ## Unchanged publication contract
 

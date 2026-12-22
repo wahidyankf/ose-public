@@ -1,6 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "./table";
+import { Table, TableHeader, TableBody, TableCaption } from "./table";
+import { TableStoryEmptyRow } from "./table-story-empty-row";
+import { TableStoryHeadingRow2 } from "./table-story-heading-row2";
+import { TableStoryTokyoRow } from "./table-story-tokyo-row";
+import { TableStorySingaporeRow } from "./table-story-singapore-row";
+import { TableStoryHeadingRow } from "./table-story-heading-row";
+
+const TABLE_CAPTION = "Software-engineering roles (IC + management)";
 
 const meta: Meta<typeof Table> = {
   title: "Primitives/Table",
@@ -13,48 +20,38 @@ export default meta;
 type Story = StoryObj<typeof Table>;
 
 export const Default: Story = {
-  render: () => (
-    <Table>
-      <TableCaption>Software-engineering roles (IC + management)</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Country</TableHead>
-          <TableHead>City</TableHead>
-          <TableHead className="text-right">Essential savings (USD)</TableHead>
-        </TableRow>
-      </TableHeader>
+  render: () => {
+    const headingRow = <TableStoryHeadingRow />;
+    const singaporeRow = <TableStorySingaporeRow />;
+    const tokyoRow = <TableStoryTokyoRow />;
+    const headingSection = <TableHeader>{headingRow}</TableHeader>;
+    const dataSection = (
       <TableBody>
-        <TableRow>
-          <TableCell>Singapore</TableCell>
-          <TableCell>Singapore</TableCell>
-          <TableCell className="text-right">$4,200</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell>Japan</TableCell>
-          <TableCell>Tokyo</TableCell>
-          <TableCell className="text-right">$3,100</TableCell>
-        </TableRow>
+        {singaporeRow}
+        {tokyoRow}
       </TableBody>
-    </Table>
-  ),
+    );
+    return (
+      <Table>
+        <TableCaption>{TABLE_CAPTION}</TableCaption>
+        {headingSection}
+        {dataSection}
+      </Table>
+    );
+  },
 };
 
 export const Empty: Story = {
-  render: () => (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Country</TableHead>
-          <TableHead>City</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell colSpan={2} className="text-center text-muted-foreground">
-            No cities match the selected filters.
-          </TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
-  ),
+  render: () => {
+    const headingRow = <TableStoryHeadingRow2 />;
+    const emptyRow = <TableStoryEmptyRow />;
+    const headingSection = <TableHeader>{headingRow}</TableHeader>;
+    const dataSection = <TableBody>{emptyRow}</TableBody>;
+    return (
+      <Table>
+        {headingSection}
+        {dataSection}
+      </Table>
+    );
+  },
 };

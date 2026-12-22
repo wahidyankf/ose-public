@@ -42,7 +42,7 @@ boundary sits on the target.
 - Remove each artifact a dispatched task creates on the target once the step that needed it ends. At a handoff, the
   target holds only the task worktree and its installed dependencies. After the work ends, remove the worktree and its
   branch, then delete the dispatch record last. The dispatch note lists the target's `/var/tmp` entries, `git worktree
-list`, containers, and disk use before the first remote step and after teardown. Never remove what existed before the
+  list`, containers, and disk use before the first remote step and after teardown. Never remove what existed before the
   task or what another session made, unless the owner authorized it. (RD-B4, unenforced by decision: the state exists only on the target; review
   compares the listings with what the task created.)
 - Each dispatch has one dispatch record identifying the dispatch semantically and listing what it created and what

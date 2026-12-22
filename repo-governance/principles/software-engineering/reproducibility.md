@@ -15,14 +15,14 @@ when_to_use: Use when setting up or auditing a project's development environment
 
 ## Applying It
 
-- [How It Applies](./reproducibility/how-it-applies.md) — Shows reproducible patterns for Volta-based version pinning, lockfile-based dependency installs, and explicit dependency version ranges. Use when pinning a runtime version or dependency and needing a concrete reproducible-versus-floating example.
+- [How It Applies](./reproducibility/how-it-applies.md) — Shows reproducible patterns for mise-based version pinning, lockfile-based dependency installs, and explicit dependency version ranges. Use when pinning a runtime version or dependency and needing a concrete reproducible-versus-floating example.
 - [How It Applies — Environment, Containers, and Setup Docs](./reproducibility/how-it-applies-environment-containers-and-setup-docs.md) — Shows reproducible patterns for environment variable configuration, Compose service definitions, and documented setup steps. Use when configuring environment variables, containerizing a multi-service local setup, or writing onboarding setup instructions.
 - [Anti-Patterns](./reproducibility/anti-patterns.md) — Catalogs common reproducibility anti-patterns — "works on my machine", floating dependencies, undocumented system dependencies, and manual setup — with fixes. Use when diagnosing an environment-specific bug or refactoring an undocumented manual setup process.
 - [PASS: Best Practices](./reproducibility/pass-best-practices.md) — Summarizes seven concrete best practices for reproducible environments, from pinning runtimes to using deterministic build tools. Use as a quick checklist when setting up or auditing a project's environment and build reproducibility.
 
 ## Worked Example
 
-- [Example from This Repository](./reproducibility/example-from-this-repository.md) — Demonstrates this repository's own Volta pinning, committed lockfile, documented setup, and automated git hooks as evidence of reproducibility. Use when pointing to a concrete, working example of reproducibility already applied in this repository.
+- [Example from This Repository](./reproducibility/example-from-this-repository.md) — Demonstrates this repository's own mise pinning, committed lockfile, documented setup, and automated git hooks as evidence of reproducibility. Use when pointing to a concrete, working example of reproducibility already applied in this repository.
 
 ## Further Reading
 

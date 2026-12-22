@@ -169,7 +169,7 @@ flowchart TD
       invokes the real `rhino-cli specs behavior-coverage validate` CLI end-to-end against a fixture repo
       containing a `@covers`-marked scenario whose test is skipped at runtime, tagged
       `// @covers specs/apps/rhino/behavior/rhino-cli/gherkin/specs/behavior-coverage.feature:<scenario
-title>`. Command: `cargo test -p rhino-cli --test spec_coverage`. Acceptance: new scenario fails
+  title>`. Command: `cargo test -p rhino-cli --test spec_coverage`. Acceptance: new scenario fails
       (cross-check not implemented; command currently only checks step-text traceability).
   - **Gherkin (binds) →** "A marked-but-unexecuted scenario fails the central gate" (AC-2)
 
@@ -194,7 +194,7 @@ title>`. Command: `cargo test -p rhino-cli --test spec_coverage`. Acceptance: ne
     cross-check" (the not-executed case), "A marked-but-failed scenario fails the runtime cross-check"
     (executed-but-failed), and "A marked-and-passed scenario passes the runtime cross-check" (the positive
     control, proving the check isn't vacuously always-fail). All 3 drive `rhino-cli specs behavior-coverage
-validate` in three-level mode (`--unit-dir`/`--integration-dir`/`--e2e-dir`) plus new
+    validate` in three-level mode (`--unit-dir`/`--integration-dir`/`--e2e-dir`) plus new
     `--unit-report`/`--integration-report`/`--e2e-report` flags (didn't exist pre-GREEN) pointing at a
     JSON run-report fixture. Verified genuine RED by `git stash`-ing every `src/` change (keeping the test
     and feature-file additions) and re-running: all 3 new scenarios failed (`--unit-report` unrecognized by
@@ -248,19 +248,19 @@ validate` in three-level mode (`--unit-dir`/`--integration-dir`/`--e2e-dir`) plu
     deliberate testing choice, not a workaround for unreachability). Promoted `TestLevel` to `Copy`
     (clippy's `needless_pass_by_value`/`clone_on_copy` flagged the alternative), removing several
     redundant `.clone()` calls in the pre-existing `validator.rs` too. `cargo clippy --all-targets -- -D
-warnings`: 0 issues. `cargo fmt --check`: clean. `cargo test -p rhino-cli`: 1139 passed, 1 ignored,
+    warnings`: 0 issues. `cargo fmt --check`: clean. `cargo test -p rhino-cli`: 1139 passed, 1 ignored,
     0 failed (both debug and `--release`).
 - [x] [AI] Regenerate the golden-master: `cargo test --release -p rhino-cli --test golden_master` (per
       `enforce-identical-rhino-cli-gherkin/delivery.md` §"1i. Regenerate golden-master"); review the diff
       for intent before freezing. Propagate the byte-identical `apps/rhino-cli/` to ose-primer and
       ose-infra using the dependency plan's exact Phase 3/Phase 4 commands. Command (ose-primer):
       `rsync -a --delete --exclude=target --exclude=dist --exclude=cover.out --exclude=lcov.info
-~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-primer/apps/rhino-cli/`.
+  ~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-primer/apps/rhino-cli/`.
       Command (ose-infra):
       `rsync -a --delete --exclude=target --exclude=dist --exclude=cover.out --exclude=lcov.info
-~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-infra/apps/rhino-cli/`.
+  ~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-infra/apps/rhino-cli/`.
       Acceptance: `diff -rq --exclude=target --exclude=dist apps/rhino-cli
-../ose-primer/apps/rhino-cli` and the equivalent comparison against `ose-infra` show only
+  ../ose-primer/apps/rhino-cli` and the equivalent comparison against `ose-infra` show only
       untracked-artifact/README diffs.
   - **Done 2026-07-04.** `cargo test --release -p rhino-cli --test golden_master`: passed, **zero diff**
     (`git status --porcelain apps/rhino-cli/tests/golden-master/` empty) — same root cause class as the
@@ -289,7 +289,7 @@ warnings`: 0 issues. `cargo fmt --check`: clean. `cargo test -p rhino-cli`: 1139
     passed, 1 ignored. `ose-infra`: 1139 passed, 1 ignored. `cargo clippy --all-targets -- -D warnings` and
     `cargo fmt --check` clean in all three (rhino-cli source is byte-identical, so this reruns the exact
     same checks against the exact same code). Golden-master (one of the 7 test suites `cargo test -p
-rhino-cli` runs) passes with zero corpus diff in all three.
+    rhino-cli` runs) passes with zero corpus diff in all three.
 - [x] [AI] `apps/rhino-cli` byte-identical across the three repos.
   - **Done 2026-07-04.** Confirmed via per-file `diff` (`Cargo.toml`, `Cargo.lock`, `project.json`,
     `LICENSE`) and `diff -rq` (`src/`, `tests/`) against both siblings — all empty. Gherkin behavior tree
@@ -348,8 +348,8 @@ rhino-cli` runs) passes with zero corpus diff in all three.
       `apps/crud-be-csharp-aspnetcore/tests/DemoBeCsas.Tests/DemoBeCsas.Tests.csproj` — have no
       CI-forbid-only equivalent, so add a fail-on-skip guard as a grep check for the xunit `Skip =`
       attribute: `grep -rn 'Skip\s*=' apps/organiclever-be/tests apps/ose-be/tests apps/crane-cli/tests
-libs/fsharp-crane-core/tests` (in `ose-public`) and `grep -rn 'Skip\s*=' apps/crud-be-fsharp-giraffe/tests
-apps/crud-be-csharp-aspnetcore/tests` (in `ose-primer`) must each return 0 matches, wired into each
+  libs/fsharp-crane-core/tests` (in `ose-public`) and `grep -rn 'Skip\s*=' apps/crud-be-fsharp-giraffe/tests
+  apps/crud-be-csharp-aspnetcore/tests` (in `ose-primer`) must each return 0 matches, wired into each
       project's test target per `audit/05-reporters.md`. Verify by planting `[Fact(Skip = "temp")]` in one
       test file in each repo — the grep check catches it and fails the tier; revert. Acceptance: ignored
       test fails the tier in both repos.
@@ -362,8 +362,8 @@ apps/crud-be-csharp-aspnetcore/tests` (in `ose-primer`) must each return 0 match
       the bare `AppWorld::run(path).await` entrypoint with no `.fail_on_skipped()` at all, silently passing
       with `80 scenarios (76 passed, 4 skipped)`. Fixed: `tests/unit/main.rs` now uses
       `AppWorld::cucumber().fail_on_skipped().filter_run_and_exit(path, |feature, _rule, scenario| { let
-is_codegen = |t: &[String]| t.iter().any(|x| x == "codegen"); !is_codegen(&feature.tags) &&
-!is_codegen(&scenario.tags) })` — the `filter_run_and_exit` predicate excludes `@codegen`-tagged
+  is_codegen = |t: &[String]| t.iter().any(|x| x == "codegen"); !is_codegen(&feature.tags) &&
+  !is_codegen(&scenario.tags) })` — the `filter_run_and_exit` predicate excludes `@codegen`-tagged
       scenarios (tests OTHER languages' codegen targets by name, not implementable here), mirroring Go's
       `~@codegen`/Kotlin's `not @codegen`. The 2 remaining `@test-support` scenarios were genuinely missing
       step implementations (new `tests/unit/steps/test_api_steps.rs`, mirroring every sibling
@@ -528,7 +528,7 @@ For each project in the batch:
         "N/A — <reason>" note.
   - [ ] [AI] **RED**: write the failing test for the scenario in the project's test suite at its declared
         level(s), tagged `// @covers <spec-path>:<scenario-title>`. Add a `**Gherkin (binds) →**
-"<scenario title>"` annotation to this checkbox plus the scenario's verbatim
+    "<scenario title>"` annotation to this checkbox plus the scenario's verbatim
         Given/When/Then block (copied exactly from the project's `.feature` file), per the
         Gherkin-tagged-delivery-steps convention this plan's own Phase 1 RED step follows. Command:
         `nx run <project>:test:unit` (or the scenario's declared-level target). Acceptance: test fails,
@@ -677,7 +677,7 @@ are logged here rather than instantiated as individual checkboxes, since most ba
   `ose-infra`'s 4 batches, and the 10-lib BDD-framework migration (Final Gate blocker).
 - **First of the 10 plain-test-runner libs fully migrated — `rust-commons` (`ose-public`).** Added a
   real cucumber-rs harness (`tests/check_links.rs`, `cucumber = "0.23.0"` dev-dependency, `[[test]]
-harness = false`) wiring both `check-links.feature` scenarios to the real
+  harness = false`) wiring both `check-links.feature` scenarios to the real
   `rust_commons::links::check_links` function; removed `@wip`, tagged both scenarios `@unit`. Root
   cause of an initial false "Missing scenarios (2)" gap: `checker.rs`'s one-to-one mode dispatches `.rs`
   test files through the same `// Scenario: <title>` comment-marker convention Go/Java/Kotlin/C#/Dart
@@ -746,7 +746,7 @@ harness = false`) wiring both `check-links.feature` scenarios to the real
   product decision (fix `NatsClient` to fail fast, or rewrite the Gherkin to match actual best-effort
   behavior) before it can be marked — not fabricating a passing test or vacuous marker for it.
   **Secondary finding:** `apps/ose-be/tests/unit/Steps/*.fs` and `tests/integration/Steps/
-DbMigrationSteps.fs` are dead TickSpec step bindings — no `FeatureRunner.fs` wires them to the `.feature`
+  DbMigrationSteps.fs` are dead TickSpec step bindings — no `FeatureRunner.fs` wires them to the `.feature`
   files (unlike `crud-be-fsharp-giraffe`, which has a real `Integration/FeatureRunner.fs` +
   `Unit/UnitFeatureRunner.fs`), so `@covers` markers were placed on the plain `[<Fact>]` tests that
   actually execute, not the inert Steps files. Coverage is non-vacuous today, but this is architectural
@@ -1015,7 +1015,7 @@ DbMigrationSteps.fs` are dead TickSpec step bindings — no `FeatureRunner.fs` w
       `@local-fullstack`-tag-partitioned `$test.skip()` calls) confirmed a legitimate non-gap.
 - [x] [AI] Move plan: `git mv plans/in-progress/enforce-repo-wide-scenario-implementation plans/done/<completion-date>__enforce-repo-wide-scenario-implementation`.
       **Done 2026-07-04**: `git mv plans/in-progress/enforce-repo-wide-scenario-implementation
-plans/done/2026-07-04__enforce-repo-wide-scenario-implementation` (24 files renamed, tracked as
+  plans/done/2026-07-04__enforce-repo-wide-scenario-implementation` (24 files renamed, tracked as
       git renames).
 - [x] [AI] Update `plans/in-progress/README.md` (remove entry) + `plans/done/README.md` (add entry).
       **Done 2026-07-04**: `plans/in-progress/README.md`'s Active Plans section emptied to "_None
@@ -1023,7 +1023,7 @@ plans/done/2026-07-04__enforce-repo-wide-scenario-implementation` (24 files rena
       scope and the 13-lib BDD-migration finding.
 - [x] [AI] Commit: `chore(plans): move enforce-repo-wide-scenario-implementation to done`.
       **Done 2026-07-04**: landed as `f35e675d5` — `docs(plans): move
-enforce-repo-wide-scenario-implementation to done` (`docs` scope used instead of `chore` since
+  enforce-repo-wide-scenario-implementation to done` (`docs` scope used instead of `chore` since
       the change is plan-documentation-only, consistent with this plan's own prior commits'
       `docs(plans):` convention); pushed to `origin/main`, all 4 CI workflows (`pr-quality-gate`,
       `validate-env`, `main-ci`, `publish-images`) green.

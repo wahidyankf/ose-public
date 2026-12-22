@@ -26,7 +26,7 @@
 - Two codemod bugs were caught by the dry run BEFORE any write and fixed: (1) a strip expression
   that deleted the whole title (`'67 · X' -> ''`), (2) a replacement dict keyed on the stripped
   title so the apply wrote unchanged content. Samples verified `'67 · Actor-Model Concurrency' ->
-'Actor-Model Concurrency'`.
+  'Actor-Model Concurrency'`.
 
 ## GREEN (apply)
 

@@ -466,7 +466,7 @@ Feature: rhino-cli changes land as one paired cross-repo merge
 - The `harness:` registry in `repo-config.yml`, extended with catalog fields, the `.agents/skills`
   mirror target, and the vendored-subdirectory declaration.
 - The rhino-cli harness command family: `bindings generate`, `bindings validate`, `duplication
-validate`, `sync validate`, `claude validate`, `audit`, plus new `catalog` and `ownership` nouns and
+  validate`, `sync validate`, `claude validate`, `audit`, plus new `catalog` and `ownership` nouns and
   the `sync triage` / `sync promote` capabilities.
 - Binding directories: `.claude/` (unchanged as source), `.opencode/agents/` (unchanged as
   generated), `.codex/` (raised to generated), `.agents/skills/` (new generated real-file mirror with

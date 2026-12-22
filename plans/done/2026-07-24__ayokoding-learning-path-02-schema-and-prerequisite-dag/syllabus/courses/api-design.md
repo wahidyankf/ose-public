@@ -89,8 +89,8 @@ type-annotated (DD-39) — every snippet carries type hints in the pyright-clean
 - **Hypermedia formats** — JSON:API v1.1 (`application/vnd.api+json`, [jsonapi.org](https://jsonapi.org/));
   HAL (`_links` required, `_embedded` optional, `application/hal+json`, Mike Kelly Internet-Draft, never an
   RFC). Siren `[Web-cited: kevinswiber/siren GitHub repo (media type`application/vnd.siren+json`, IANA-
-registered 2012-11-27; the spec lives in the repo README, never became an RFC) —
-https://github.com/kevinswiber/siren ; accessed 2026-07-22]` — confirmed: a GitHub-hosted hypermedia spec,
+  registered 2012-11-27; the spec lives in the repo README, never became an RFC) —
+  https://github.com/kevinswiber/siren ; accessed 2026-07-22]` — confirmed: a GitHub-hosted hypermedia spec,
   not a formal standards-track document.
 - **REST-vs-GraphQL-vs-gRPC positioning** — no single primary source states the three-way comparison; it
   is synthesized from each project's stated design goals (REST = cacheable/ubiquitous via RFC 9111,

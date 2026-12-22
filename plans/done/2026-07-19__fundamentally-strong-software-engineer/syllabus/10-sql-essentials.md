@@ -209,7 +209,7 @@ Contiguous `ex-01..ex-80`.
 - **ex-27 · enforce-foreign-key** — `PRAGMA foreign_keys=ON`, then insert a book with a nonexistent
   `author_id` — verify the orphan is rejected. (co-03)
 - **ex-28 · inner-join-two-tables** — `SELECT book.title, author.name FROM book JOIN author ON
-book.author_id = author.id` — verify each book pairs with its author. (co-13)
+  book.author_id = author.id` — verify each book pairs with its author. (co-13)
 - **ex-29 · python-connect-and-query** — `conn: sqlite3.Connection = sqlite3.connect('app.db')`, run a
   `SELECT`, `rows: list[tuple[int, str]] = cur.fetchall()` — verify the script prints the rows. (co-19, co-21)
 - **ex-30 · python-parameterized-insert** — `cur.execute("INSERT INTO author(name) VALUES (?)", (name,))`
@@ -297,7 +297,7 @@ book.author_id = author.id` — verify each book pairs with its author. (co-13)
 - **ex-68 · savepoint-partial-rollback** — `SAVEPOINT sp` ... `ROLLBACK TO sp` inside a larger transaction
   — verify only the inner work is undone. (co-18)
 - **ex-69 · python-report-function** — a typed `def report(conn: sqlite3.Connection) -> list[tuple[str,
-int]]` running a `GROUP BY` — verify the returned rows match hand-computed expectations. (co-15, co-21)
+  int]]` running a `GROUP BY` — verify the returned rows match hand-computed expectations. (co-15, co-21)
 - **ex-70 · group-concat** — `SELECT author_id, group_concat(title, '; ') FROM book GROUP BY author_id` —
   verify titles concatenate per group. (co-15)
 - **ex-71 · anti-join-missing** — `LEFT JOIN ... WHERE right.id IS NULL` — verify authors with zero books
@@ -315,7 +315,7 @@ int]]` running a `GROUP BY` — verify the returned rows match hand-computed exp
 - **ex-77 · design-3nf-schema** — design a 3–4 table 3NF schema (author/book/publisher/tag) with PK/FK
   constraints — verify no transitive dependency remains. (co-05, co-07, co-01)
 - **ex-78 · correlated-subquery** — `SELECT title, (SELECT count(*) FROM review r WHERE r.book_id =
-book.id) FROM book` — verify a per-row computed count. (co-08)
+  book.id) FROM book` — verify a per-row computed count. (co-08)
 - **ex-79 · report-join-group-having** — a single query joining, grouping, and `HAVING`-filtering an
   aggregate report — verify it matches expected values. (co-15, co-16, co-13)
 - **ex-80 · pytest-rollback-integration** — a `pytest` case that forces a failing transaction and asserts

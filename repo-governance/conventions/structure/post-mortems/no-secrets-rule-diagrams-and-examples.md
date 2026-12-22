@@ -52,7 +52,7 @@ PASS — well-formed action item table:
 ```markdown
 | #   | Action                                                               | Owner      | Priority | Ticket                            | Status |
 | --- | -------------------------------------------------------------------- | ---------- | -------- | --------------------------------- | ------ |
-| 1   | Add generated binding dirs to .prettierignore                        | Maintainer | P0       | plans/backlog/prettierignore-fix/ | Open   |
+| 1   | Add generated binding dirs to oxfmt ignorePatterns                   | Maintainer | P0       | plans/backlog/prettierignore-fix/ | Open   |
 | 2   | Add parity-guard smoke test to pre-push hook for .amazonq/ artifacts | Maintainer | P1       | —                                 | Open   |
 | 3   | Evaluate Rhino emit-bindings idempotency on re-run                   | Maintainer | P2       | —                                 | Open   |
 ```

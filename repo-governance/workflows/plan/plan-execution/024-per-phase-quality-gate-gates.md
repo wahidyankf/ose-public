@@ -14,7 +14,7 @@ After completing all items in a delivery phase, verify the phase's authored gate
 
    ```bash
    ./rhino gate run --surface pre-push
-   ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- affected -t test:quick
+   ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx affected -t test:quick
    ```
 
    (the first is the registry-declared gate set `.husky/pre-push` invokes, which runs no `test:quick`; the second runs affected `test:quick`)
@@ -24,8 +24,8 @@ After completing all items in a delivery phase, verify the phase's authored gate
    affected E2E flow:
 
    ```bash
-   ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:integration
-   ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:e2e -- <touched-flow spec or case filter>
+   ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx affected -t test:integration
+   ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx affected -t test:e2e -- <touched-flow spec or case filter>
    ```
 
    Scope the E2E invocation to the touched flow (its spec path or case filter), never the

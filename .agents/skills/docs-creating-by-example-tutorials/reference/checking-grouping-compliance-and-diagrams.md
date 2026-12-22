@@ -44,7 +44,7 @@ for the full standard. For each tutorial's `overview.md`:
 5. **Path correctness** — link path MUST be `/en/learn/...<tutorial-base>/<level>` (no trailing
    slash, lowercase level). Flag MEDIUM for malformed paths.
 6. **Subsection headings** — MUST be `### {Beginner|Intermediate|Advanced|Production} (Examples
-N–M)` (en-dash, not hyphen). Flag LOW for deviations.
+   N–M)` (en-dash, not hyphen). Flag LOW for deviations.
 
 The link checker (`./rhino md internal-link validate`) validates no anchors and skips the published
 content trees, so also flag any bullet pointing to a non-existent anchor (CRITICAL).

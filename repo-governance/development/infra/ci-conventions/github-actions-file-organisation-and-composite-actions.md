@@ -9,7 +9,7 @@ when_to_use: Use when creating or locating a workflow file or action.
 
 | Artifact                     | Path pattern                                                | Concrete examples (after-state)                                                                                                                   |
 | ---------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Composite action             | `.github/actions/{name}/action.yml`                         | `setup-dotnet`, `setup-node`, `setup-rust`                                                                                                        |
+| Composite action             | `.github/actions/{name}/action.yml`                         | `setup-node`, `setup-rust`                                                                                                                        |
 | Reusable workflow            | `.github/workflows/_reusable-{purpose}.yml`                 | `_reusable-www-test-local-deploy.yml`, `_reusable-app-test-local-deploy-stag.yml`, `_reusable-app-test-stag.yml`, `_reusable-be-build-deploy.yml` |
 | www deploy workflow          | `.github/workflows/{domain}-www-test-local-deploy-prod.yml` | `organiclever-www-test-local-deploy-prod.yml`                                                                                                     |
 | VM-served site workflow      | `.github/workflows/{domain}-test-deploy-prod.yml`           | `ayokoding-web-test-deploy-prod.yml`, `ose-web-test-deploy-prod.yml`                                                                              |
@@ -30,7 +30,7 @@ infrastructure from top-level entry-point workflows in the GitHub Actions UI.
 Each language or tool that requires non-trivial setup lives in its own composite action under
 `.github/actions/{name}/action.yml`. A composite action encapsulates:
 
-- Tool version pinning (via Volta, `setup-dotnet`, etc.)
+- Tool version pinning (via mise and other declared pins)
 - Dependency caching configuration
 - Any post-setup verification steps
 
@@ -40,7 +40,6 @@ the language into any workflow.
 **Examples**:
 
 ```
-.github/actions/setup-dotnet/action.yml
 .github/actions/setup-node/action.yml
 .github/actions/setup-rust/action.yml
 ```

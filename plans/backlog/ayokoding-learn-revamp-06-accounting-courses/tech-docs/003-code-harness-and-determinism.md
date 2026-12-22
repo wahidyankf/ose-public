@@ -193,12 +193,12 @@ runs:
 - The harness installs the lockfile into an environment image before any run; the build is the only
   step with network access. Runs stay offline.
 - Code reads the connection from the environment: `pg8000.dbapi.connect(host=os.environ["PGHOST"],
-user=os.environ["PGUSER"], database=os.environ["PGDATABASE"])`.
+  user=os.environ["PGUSER"], database=os.environ["PGDATABASE"])`.
 
 ### Rules for Every Database Unit
 
 1. **Own schema.** Each unit starts with `DROP SCHEMA IF EXISTS <unit_schema> CASCADE; CREATE SCHEMA
-<unit_schema>; SET search_path TO <unit_schema>;`. The harness runs everything twice, and plan
+   <unit_schema>; SET search_path TO <unit_schema>;`. The harness runs everything twice, and plan
    05's contract does not promise a fresh database for the second execution, so a unit must not rely
    on an empty database.
 2. **Quiet notices.** The first `DROP SCHEMA IF EXISTS` prints a NOTICE on the first execution only,

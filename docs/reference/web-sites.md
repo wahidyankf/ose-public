@@ -35,8 +35,8 @@ the sitemap, feed, robots `Sitemap` line, and canonical links are built from. It
 information. An invalid value stops startup with a message that names the setting.
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www --port=4000       # flag
-ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www # variable
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www --port=4000       # flag
+ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www # variable
 ./hippo run --class service --resource-tier standard --disk-path . -- podman run -e ORGANICLEVER_WWW_PORT=4000 …            # container
 ```
 

@@ -11,17 +11,17 @@ This practice respects the following core principles:
 
 - **[Reproducibility First](../../../principles/software-engineering/reproducibility.md)**: All environment configuration is explicit, version-controlled, and reproducible. Eliminates "works on my machine" problems through deterministic setup.
 
-- **[Automation Over Manual](../../../principles/software-engineering/automation-over-manual.md)**: Environment setup automated through version managers (Volta), lockfiles, scripts, and containers. Manual setup steps eliminated or documented.
+- **[Automation Over Manual](../../../principles/software-engineering/automation-over-manual.md)**: Environment setup automated through version managers (mise), lockfiles, scripts, and containers. Manual setup steps eliminated or documented.
 
-- **[Explicit Over Implicit](../../../principles/software-engineering/explicit-over-implicit.md)**: Runtime versions pinned explicitly (package.json volta field). Dependencies locked with exact versions (package-lock.json). No implicit system dependencies.
+- **[Explicit Over Implicit](../../../principles/software-engineering/explicit-over-implicit.md)**: Runtime versions pinned explicitly (.mise.toml). Dependencies locked with exact versions (pnpm-lock.yaml). No implicit system dependencies.
 
-- **[Simplicity Over Complexity](../../../principles/general/simplicity-over-complexity.md)**: Use simple, proven tools (Volta, npm lockfiles, Podman) instead of complex custom solutions. Minimum configuration for maximum reproducibility.
+- **[Simplicity Over Complexity](../../../principles/general/simplicity-over-complexity.md)**: Use simple, proven tools (mise, pnpm lockfiles, Podman) instead of complex custom solutions. Minimum configuration for maximum reproducibility.
 
 ## Conventions Implemented/Respected
 
 This practice implements/respects the following conventions:
 
-- **[Code Quality Convention](../../quality/code.md)**: Reproducible environments enable consistent automated quality checks. Same Node.js/npm versions mean same Prettier, ESLint, and test results across machines.
+- **[Code Quality Convention](../../quality/code.md)**: Reproducible environments enable consistent automated quality checks. Same Node.js/pnpm versions mean same oxfmt, oxlint, and test results across machines.
 
 - **[Trunk Based Development](../trunk-based-development.md)**: Reproducible CI/CD environments ensure consistent validation of commits to main branch. No environment-specific failures.
 
@@ -31,8 +31,8 @@ This practice implements/respects the following conventions:
 
 Reproducible environments require:
 
-1. **Runtime version management**: Volta for Node.js/npm pinning
-2. **Dependency locking**: package-lock.json for deterministic installs
+1. **Runtime version management**: mise for Node.js/pnpm pinning
+2. **Dependency locking**: pnpm-lock.yaml for deterministic installs
 3. **Configuration management**: .env.example for required environment variables
 4. **Container definitions**: Podman and `podman compose` (with the `podman-compose` provider) for complex setups
 5. **Documentation**: Clear setup instructions for onboarding

@@ -78,9 +78,9 @@ a local or mockable model so no paid key is required to learn the shapes (DD-20)
   API uses named semantic events (`response.output_text.delta`, `response.completed`) — a three-way teachable
   difference. Sources: [Anthropic streaming](https://platform.claude.com/docs/en/build-with-claude/streaming), [OpenAI streaming](https://developers.openai.com/api/docs/guides/streaming-responses) (fetched, verbatim).
 - **Structured output** — OpenAI Structured Outputs: `response_format: {type: "json_schema", json_schema:
-{…, strict: true}}` requiring a `required` array listing all keys + `additionalProperties: false`; minimum
+  {…, strict: true}}` requiring a `required` array listing all keys + `additionalProperties: false`; minimum
   `gpt-4o-mini`/`gpt-4o-2024-08-06`. Anthropic has no JSON-mode flag — the pattern is `tool_choice: {type:
-"tool", name: …}` with `strict: true`. Sources: [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs), [Anthropic tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) (fetched, verbatim).
+  "tool", name: …}` with `strict: true`. Sources: [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs), [Anthropic tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) (fetched, verbatim).
 - **Tool calling** — Anthropic `tools: [{name, description, input_schema}]` (name regex
   `^[a-zA-Z0-9_-]{1,64}$`); response `tool_use` block `{id, name, input}` (input is a **parsed object**);
   reply as `role: "user"` with a `tool_result` block `{tool_use_id, content}` that "must come FIRST in the
@@ -116,8 +116,8 @@ a local or mockable model so no paid key is required to learn the shapes (DD-20)
   model used to generate." OpenAI Evals: schema data-spec + `testing_criteria` + golden JSONL. Sources:
   [Anthropic develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), [OpenAI Evals](https://developers.openai.com/api/docs/guides/evals) (fetched, verbatim).
 - **Cost / caching / batching** — Anthropic prompt caching `cache_control: {type: "ephemeral", ttl:
-"5m"|"1h"}`; 5-min write = 1.25× input, 1-hr = 2×, read = 0.1× (90% off); `total_input_tokens =
-cache_read + cache_creation + input`. Batch APIs give a **50% discount** (both providers). Sources:
+  "5m"|"1h"}`; 5-min write = 1.25× input, 1-hr = 2×, read = 0.1× (90% off); `total_input_tokens =
+  cache_read + cache_creation + input`. Batch APIs give a **50% discount** (both providers). Sources:
   [Anthropic prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Anthropic batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing) (fetched, verbatim). OpenAI prompt caching is automatic (no code change), applies to prompts over **1,024 tokens** (growing in 128-token increments), and gives a **50% discount** on cached input — confirmed [Web-cited: OpenAI "Prompt Caching in the API" — https://openai.com/index/api-prompt-caching/ ; OpenAI prompt-caching guide — https://developers.openai.com/api/docs/guides/prompt-caching ; accessed 2026-07-22].
 - **Rate limits / moderation** — Anthropic uses a **token bucket** ("capacity is continuously replenished …
   rather than being reset at fixed intervals"); headers `retry-after`, `anthropic-ratelimit-*`. OpenAI headers

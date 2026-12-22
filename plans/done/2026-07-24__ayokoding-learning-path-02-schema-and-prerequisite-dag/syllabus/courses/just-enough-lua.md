@@ -196,16 +196,16 @@ Colocated under `just-enough-lua/learning/code/`; each a complete runnable `.lua
 - **ex-24 · function-basic-definition-call** — `local function add(a,b) return a+b end print(add(2,3))` —
   verify prints `5`. (co-05)
 - **ex-25 · function-default-parameter-idiom** — `local function greet(name) name=name or "world" return
-"Hello "..name end print(greet())` — verify prints `Hello world`. (co-02, co-05)
+  "Hello "..name end print(greet())` — verify prints `Hello world`. (co-02, co-05)
 - **ex-26 · function-multiple-return-values** — `local function minmax(a,b) if a<b then return a,b else
-return b,a end end local lo,hi=minmax(5,2) print(lo,hi)` — verify prints `2 5`. (co-08)
+  return b,a end end local lo,hi=minmax(5,2) print(lo,hi)` — verify prints `2 5`. (co-08)
 
 ### Intermediate
 
 - **ex-27 · varargs-basic-sum** — `local function sum(...) local s=0 for _,v in ipairs({...}) do s=s+v end
-return s end print(sum(1,2,3))` — verify prints `6`. (co-09)
+  return s end print(sum(1,2,3))` — verify prints `6`. (co-09)
 - **ex-28 · varargs-select-count** — `local function count(...) return select('#', ...) end
-print(count(1,nil,3))` — verify prints `3`, showing `select('#')` counts a `nil` that `#` on a table would
+  print(count(1,nil,3))` — verify prints `3`, showing `select('#')` counts a `nil` that `#` on a table would
   miss. (co-09)
 - **ex-29 · table-insert-append** — `local t={1,2} table.insert(t,3) print(t[3])` — verify prints `3`. (co-17)
 - **ex-30 · table-insert-at-position** — `table.insert(t,1,0) print(t[1])` — verify prints `0` with existing
@@ -236,69 +236,69 @@ print(count(1,nil,3))` — verify prints `3`, showing `select('#')` counts a `ni
 - **ex-43 · string-match-pattern-captures** — `print(string.match("key=value", "(%w+)=(%w+)"))` — verify
   prints `key value`. (co-16)
 - **ex-44 · string-gmatch-word-iteration** — `for word in string.gmatch("one two three", "%a+") do
-io.write(word,"|") end` — verify prints `one|two|three|`. (co-16)
+  io.write(word,"|") end` — verify prints `one|two|three|`. (co-16)
 - **ex-45 · string-gsub-substitution-count** — `local s,n=string.gsub("hello world","o","0") print(s,n)` —
   verify prints `hell0 w0rld 2`. (co-16)
 - **ex-46 · generic-for-stateless-iterator** — a custom `range(n)` returning an `(f, s, control)` triplet
   used as `for i in range(3) do print(i) end` — verify prints `1`, `2`, `3` with no closure involved.
   (co-05)
 - **ex-47 · closures-counter-factory** — `local function makeCounter() local n=0 return function() n=n+1
-return n end end local c=makeCounter() print(c(),c(),c())` — verify prints `1 2 3`. (co-07)
+  return n end end local c=makeCounter() print(c(),c(),c())` — verify prints `1 2 3`. (co-07)
 - **ex-48 · closures-independent-instances** — two counters built from `makeCounter()` — verify each keeps
   its own separate count; advancing one leaves the other unchanged. (co-07)
 - **ex-49 · function-recursion-factorial** — `local function fact(n) if n==0 then return 1 else return
-n*fact(n-1) end end print(fact(5))` — verify prints `120`. (co-05)
+  n*fact(n-1) end end print(fact(5))` — verify prints `120`. (co-05)
 - **ex-50 · function-as-callback-argument** — `local function apply(f,x) return f(x) end print(apply(function(x)
-return x*x end, 5))` — verify prints `25`. (co-05)
+  return x*x end, 5))` — verify prints `25`. (co-05)
 - **ex-51 · function-returning-function-adder** — `local function adder(n) return function(x) return x+n end
-end local add5=adder(5) print(add5(10))` — verify prints `15`. (co-05, co-07)
+  end local add5=adder(5) print(add5(10))` — verify prints `15`. (co-05, co-07)
 - **ex-52 · table-mixed-array-and-map** — `local t={1,2,3,name="mix"} print(#t, t.name)` — verify prints
   `3 mix`. (co-04)
 - **ex-53 · metatable-index-function-default** — `setmetatable(t, {__index=function() return "N/A" end})
-print(t.missing)` — verify prints `N/A` for any undefined key. (co-10, co-11)
+  print(t.missing)` — verify prints `N/A` for any undefined key. (co-10, co-11)
 - **ex-54 · metatable-index-table-inheritance** — `setmetatable(t, {__index=defaults})
-print(t.inherited_field)` — verify prints the value stored in `defaults`, showing lookup falls through the
+  print(t.inherited_field)` — verify prints the value stored in `defaults`, showing lookup falls through the
   metatable. (co-10, co-11)
 - **ex-55 · metatable-tostring-custom-print** — `setmetatable(p, {__tostring=function(p) return
-"Point("..p.x..","..p.y..")" end}) print(p)` — verify prints `Point(1,2)`. (co-10)
+  "Point("..p.x..","..p.y..")" end}) print(p)` — verify prints `Point(1,2)`. (co-10)
 - **ex-56 · metatable-add-operator-overload** — `Vector.__add=function(a,b) return
-Vector.new(a.x+b.x,a.y+b.y) end print((v1+v2).x)` — verify prints the summed `x` component. (co-10)
+  Vector.new(a.x+b.x,a.y+b.y) end print((v1+v2).x)` — verify prints the summed `x` component. (co-10)
 - **ex-57 · modules-require-return-table-and-caching** — a `mymodule.lua` returning `{greet=function()
-return "hi" end}`; `local m1=require("mymodule") local m2=require("mymodule") print(m1.greet(), m1==m2)` —
+  return "hi" end}`; `local m1=require("mymodule") local m2=require("mymodule") print(m1.greet(), m1==m2)` —
   verify prints `hi true`, proving `require` caches the module. (co-14)
 - **ex-58 · error-raise-with-message-and-pcall** — `local ok,err=pcall(function() error("boom") end)
-print(ok, err)` — verify prints `false` plus a message ending in `boom`. (co-13)
+  print(ok, err)` — verify prints `false` plus a message ending in `boom`. (co-13)
 
 ### Advanced
 
 - **ex-59 · error-raise-table-object** — `local ok,err=pcall(function() error({code=42}) end)
-print(err.code)` — verify prints `42`, showing `error()` can raise any value, not just a string. (co-13)
+  print(err.code)` — verify prints `42`, showing `error()` can raise any value, not just a string. (co-13)
 - **ex-60 · assert-custom-message** — `local ok,err=pcall(function() assert(false,"custom failure") end)
-print(err)` — verify prints `custom failure`. (co-13)
+  print(err)` — verify prints `custom failure`. (co-13)
 - **ex-61 · xpcall-with-traceback-handler** — `xpcall(function() error("oops") end, debug.traceback)` —
   verify the handler's returned string contains `stack traceback`. (co-13, co-17)
 - **ex-62 · error-level-suppress-position** — `local ok,err=pcall(function() error("raw", 0) end)
-print(err)` — verify prints exactly `raw` with no `file:line:` prefix. (co-13)
+  print(err)` — verify prints exactly `raw` with no `file:line:` prefix. (co-13)
 - **ex-63 · metatable-eq-operator** — `mt.__eq=function(a,b) return a.id==b.id end` on two distinct table
   objects sharing the same `id` — verify `a==b` prints `true` despite different table identities. (co-10)
 - **ex-64 · metatable-call-operator** — `mt.__call=function(self,...) return "called" end setmetatable(t,mt)
-print(t(1,2))` — verify prints `called`, showing a table can be invoked like a function. (co-10)
+  print(t(1,2))` — verify prints `called`, showing a table can be invoked like a function. (co-10)
 - **ex-65 · oop-class-with-index-metatable** — `Animal={} Animal.__index=Animal function Animal.new(name)
-return setmetatable({name=name}, Animal) end function Animal:speak() return self.name.." makes a sound" end
-print(Animal.new("Rex"):speak())` — verify prints `Rex makes a sound`. (co-11, co-12)
+  return setmetatable({name=name}, Animal) end function Animal:speak() return self.name.." makes a sound" end
+  print(Animal.new("Rex"):speak())` — verify prints `Rex makes a sound`. (co-11, co-12)
 - **ex-66 · oop-inheritance-chain-setmetatable** — `Dog=setmetatable({}, {__index=Animal}) Dog.__index=Dog`
   then a `Dog` instance calls the inherited `:speak()` — verify prints the unchanged parent message.
   (co-11, co-12)
 - **ex-67 · oop-method-override** — `function Dog:speak() return self.name.." barks" end` — verify a `Dog`
   instance prints `barks` while an `Animal` instance still prints the base message. (co-11, co-12)
 - **ex-68 · coroutine-create-and-resume** — `co=coroutine.create(function() print("a") coroutine.yield()
-print("b") end) coroutine.resume(co) coroutine.resume(co)` — verify prints `a` then `b` across two
+  print("b") end) coroutine.resume(co) coroutine.resume(co)` — verify prints `a` then `b` across two
   separate resumes. (co-15)
 - **ex-69 · coroutine-yield-value-exchange** — `coroutine.yield(x)` and `coroutine.resume(co, y)` passing
   values in both directions — verify the value sent through `resume` is returned from `yield` inside the
   coroutine. (co-15)
 - **ex-70 · coroutine-wrap-as-iterator** — `local gen=coroutine.wrap(function() for i=1,3 do
-coroutine.yield(i) end end) for v in gen do io.write(v," ") end` — verify prints `1 2 3` followed by a
+  coroutine.yield(i) end end) for v in gen do io.write(v," ") end` — verify prints `1 2 3` followed by a
   trailing space. (co-15)
 - **ex-71 · coroutine-status-transitions** — `print(coroutine.status(co))` checked before resuming, from
   inside the coroutine, and after it finishes — verify prints `suspended`, `running`, `dead` respectively.
@@ -314,13 +314,13 @@ coroutine.yield(i) end end) for v in gen do io.write(v," ") end` — verify prin
 - **ex-76 · rawget-rawequal-bypass-metamethods** — `rawget(t,"x")` and `rawequal(a,b)` on tables carrying
   `__index`/`__eq` — verify the raw calls ignore the metamethods, differing from plain `.x`/`==`. (co-10)
 - **ex-77 · varargs-table-constructor** — `local function collect(...) return {...} end local
-t=collect(1,2,3) print(#t, t[1], t[3])` — verify prints `3 1 3`. (co-09)
+  t=collect(1,2,3) print(#t, t[1], t[3])` — verify prints `3 1 3`. (co-09)
 - **ex-78 · neovim-vim-tbl-deep-extend-merge** — `:lua print(vim.inspect(vim.tbl_deep_extend("force",
-{a=1,b={c=2}}, {b={c=3}})))` — verify output shows `b.c` overridden to `3` while `a` stays `1`. (co-18)
+  {a=1,b={c=2}}, {b={c=3}})))` — verify output shows `b.c` overridden to `3` while `a` stays `1`. (co-18)
 - **ex-79 · neovim-vim-tbl-map-filter** — `:lua print(vim.inspect(vim.tbl_map(function(x) return x*2 end,
-{1,2,3})))` — verify `vim.inspect` output shows the doubled values `2, 4, 6`. (co-18)
+  {1,2,3})))` — verify `vim.inspect` output shows the doubled values `2, 4, 6`. (co-18)
 - **ex-80 · neovim-vim-keymap-set-callback** — `:lua vim.keymap.set('n', '<leader>x', function() print("mapped")
-end, {desc="test"})` then trigger the mapping — verify `mapped` appears in `:messages`. (co-18)
+  end, {desc="test"})` then trigger the mapping — verify `mapped` appears in `:messages`. (co-18)
 - **ex-81 · neovim-vim-opt-scalar-option** — `:lua vim.opt.tabstop = 2` then `:lua print(vim.o.tabstop)` —
   verify prints `2`. (co-18)
 - **ex-82 · neovim-vim-api-buf-set-lines** — `:lua vim.api.nvim_buf_set_lines(0,0,-1,false,{"hello","world"})`

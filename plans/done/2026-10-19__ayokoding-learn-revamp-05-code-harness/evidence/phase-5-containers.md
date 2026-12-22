@@ -125,6 +125,6 @@ which is their RED phase and outside this task's file set.
   handler in `internal/adapters/cli/cli.go` already calls the hook and
   returns 130); wiring it to real runs is root's step alongside AC-5.3.
 - The sweep lists `ps -a --filter label=ayokoding.run --format
-{{.Names}}|{{.CreatedAt}}` and the network analogue, parsing RFC
+  {{.Names}}|{{.CreatedAt}}` and the network analogue, parsing RFC
   3339 or Docker's CreatedAt layout; E2E (AC-5.5) validates the argv
   against real Docker.

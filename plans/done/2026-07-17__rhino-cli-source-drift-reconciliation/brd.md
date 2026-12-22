@@ -24,7 +24,7 @@ OpenTofu version extraction) that `ose-primer` lacks — a union-surface gap, no
   [e2e-scenario-coverage-gap-detector](../2026-07-18__e2e-scenario-coverage-gap-detector/README.md)
   plan) must be added byte-identically to all three repos. Introducing it on top of already-drifted
   source risks compounding the divergence or masking it `[Repo-grounded: sibling plan explicitly
-names this plan as its predecessor]`.
+  names this plan as its predecessor]`.
 - **Drift grows silently.** There is no standing tri-repo `diff` gate catching per-file src drift
   today (only the `repo-config.yml` schema-parity gate), so drift accumulates until a manual audit
   (like this one) surfaces it `[Repo-grounded]`.
@@ -58,7 +58,7 @@ consume the artifacts:
   benefit from) an identical rhino-cli base `[Repo-grounded]`.
 - **Reviewer / `pr-review-maker` / `pr-review-fixer`**: consume each repo's draft PR through the
   PR-Review Maker→Fixer Cycle before merge `[Repo-grounded: .claude/agents/pr-review-maker.md,
-.claude/agents/pr-review-fixer.md]`.
+  .claude/agents/pr-review-fixer.md]`.
 
 ## Business-Level Success Metrics
 

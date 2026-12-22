@@ -43,15 +43,20 @@ Technology stack summary, quality tools, and future architecture considerations 
 ### Infrastructure
 
 - **Monorepo**: Nx workspace
-- **Node.js**: 24.13.1 LTS (Volta-managed)
-- **Package Manager**: npm 11.10.1
+- **Node.js**: 24.24.0 LTS (mise-managed)
+- **Package Manager**: pnpm 12.29.0
 - **Git Workflow**: Trunk-Based Development
 - **CI**: GitHub Actions
 - **CD**: Vercel (Next.js apps)
 
+Repository-controlled build environments use the exact Node.js and pnpm pins. Vercel manages its
+function runtime within a selected Node.js major version and rolls out patch updates automatically.
+See [Vercel's supported Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+
 ### Quality Tools
 
-- **Formatting**: Prettier 3.6.2
+- **Linting**: Oxlint 1.97.0 with typed rules via tsgolint 7.0.2009
+- **Formatting**: Oxfmt 0.82.0
 - **Markdown Linting**: markdownlint-cli2 0.21.0
 - **Link Validation**: `./rhino md internal-link validate` (pinned RHINO executable)
 - **Commit Linting**: Commitlint config for Conventional Commits, run on demand (no hook or CI step runs it)

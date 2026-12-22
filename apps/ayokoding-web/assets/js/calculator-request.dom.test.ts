@@ -2,15 +2,25 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { initCalculatorRequests, requestKey } from "./calculator-request";
 
+const noopCallback = (): void => undefined;
+
 // The calculator fragment the form replaces. Its request targets the fragment, so the guard recognises the form's requests.
 function mount(): HTMLElement {
   document.body.innerHTML = `<div data-fragment="calculator"><form data-input-form></form></div><div id="other"></div>`;
-  return document.querySelector<HTMLElement>('[data-fragment="calculator"]') as HTMLElement;
+  const fragment = document.querySelector('[data-fragment="calculator"]');
+  if (!(fragment instanceof globalThis.HTMLElement)) {
+    throw new TypeError("missing calculator fragment fixture");
+  }
+  return fragment;
 }
 
-// configRequest announces one htmx request the way htmx 2 does: cancelable, with its verb, path, parameters, and target.
+// The `configRequest` helper announces one htmx request the way htmx 2 does: cancelable, with its verb, path, parameters, and target.
 // The return value is false when a listener cancelled the request.
-function configRequest(target: Element | null, gross: string, path = "/htmx/calculator?locale=en"): boolean {
+function configRequest(
+  target: Readonly<Pick<Element, "dispatchEvent">> | null,
+  gross: string,
+  path = "/htmx/calculator?locale=en",
+): boolean {
   const event = new CustomEvent("htmx:configRequest", {
     bubbles: true,
     cancelable: true,
@@ -44,7 +54,7 @@ describe("requestKey", () => {
 });
 
 describe("one results request per calculator edit", () => {
-  let dispose: () => void = () => undefined;
+  let dispose: () => void = noopCallback;
   let fragment: HTMLElement;
 
   beforeEach(() => {
@@ -96,7 +106,7 @@ describe("one results request per calculator edit", () => {
   });
 
   it("leaves requests whose target is not the calculator fragment alone", () => {
-    const other = document.getElementById("other");
+    const other = document.querySelector("#other");
     expect(configRequest(other, "45")).toBe(true);
     expect(configRequest(other, "45")).toBe(true);
   });
@@ -127,6 +137,16 @@ describe("one results request per calculator edit", () => {
     const event = new Event("htmx:configRequest", { bubbles: true, cancelable: true });
     fragment.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
+  });
+
+  it("ignores malformed request details without forgetting the preceding calculator request", () => {
+    expect(configRequest(fragment, "45")).toBe(true);
+    for (const detail of [null, "unrelated", {}]) {
+      const event = new CustomEvent("htmx:configRequest", { bubbles: true, cancelable: true, detail });
+      fragment.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+    }
+    expect(configRequest(fragment, "45")).toBe(false);
   });
 
   it("compares the calculator's own requests after the fragment is replaced", () => {

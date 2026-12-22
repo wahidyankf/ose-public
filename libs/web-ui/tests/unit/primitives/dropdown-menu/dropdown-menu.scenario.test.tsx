@@ -1,48 +1,30 @@
+import type { JSX } from "react/jsx-runtime";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { useState } from "react";
 import { describe, it, expect } from "vitest";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-} from "../../../../src/primitives/dropdown-menu/dropdown-menu";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "#ui/primitives/dropdown-menu";
+import { ViewOptions } from "./view-options";
 
-/** Radix opens a menu on a primary pointer-down on its trigger. */
-function openMenu(trigger: HTMLElement) {
+const ACCOUNT_MENU_LABEL = "Account";
+const PROFILE_ITEM_LABEL = "Profile";
+const BILLING_ITEM_LABEL = "Billing";
+const LOGOUT_ITEM_LABEL = "Log out";
+
+/**
+ * Radix opens a menu on a primary pointer-down on its trigger.
+ * @param {HTMLElement} trigger - The rendered menu trigger receiving the primary mouse pointer event.
+ */
+function openMenu(trigger: HTMLElement): void {
   fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
 }
 
-function AccountMenu() {
+function AccountMenu(): JSX.Element {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger>Account</DropdownMenuTrigger>
+      <DropdownMenuTrigger>{ACCOUNT_MENU_LABEL}</DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem>Profile</DropdownMenuItem>
-        <DropdownMenuItem>Billing</DropdownMenuItem>
-        <DropdownMenuItem>Log out</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-function ViewOptions() {
-  const [showHidden, setShowHidden] = useState(false);
-  const [size, setSize] = useState("small");
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger>View</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuCheckboxItem checked={showHidden} onCheckedChange={setShowHidden}>
-          Show hidden
-        </DropdownMenuCheckboxItem>
-        <DropdownMenuRadioGroup value={size} onValueChange={setSize}>
-          <DropdownMenuRadioItem value="small">Small</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="large">Large</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
+        <DropdownMenuItem>{PROFILE_ITEM_LABEL}</DropdownMenuItem>
+        <DropdownMenuItem>{BILLING_ITEM_LABEL}</DropdownMenuItem>
+        <DropdownMenuItem>{LOGOUT_ITEM_LABEL}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

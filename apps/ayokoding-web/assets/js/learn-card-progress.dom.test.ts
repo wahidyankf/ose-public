@@ -3,26 +3,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // The browser wiring registers one DOMContentLoaded listener when the progress module loads. Each test renders a fresh
 // Learn home and dispatches that event, so the same pass fills every card against the record the test seeds.
-import { PROGRESS_KEY, emptyRecord, type ProgressRecord } from "./progress";
-
-const el = <T extends Element>(selector: string): T => {
-  const found = document.querySelector<T>(selector);
-  if (found === null) throw new Error(`fixture missing ${selector}`);
-  return found;
-};
+import type { ProgressRecord } from "./progress";
+import { PROGRESS_KEY, emptyRecord, renderContinueCard } from "./progress";
 
 function render(html: string): void {
   document.body.innerHTML = html;
   document.dispatchEvent(new Event("DOMContentLoaded"));
 }
 
-function seedRecord(completed: string[]): void {
+function seedRecord(completed: readonly string[]): void {
   localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...emptyRecord(), completed }));
 }
 
-// card renders one careers card with its progress line, its meter, and its counted courses (P6L-01). Each counted course
+// The `card` helper renders one careers card with its progress line, its meter, and its counted courses (P6L-01). Each counted course
 // lists its page keys, the course's own sequence, so the card reads the same completed pages as the course (AYB-076).
-function card(lessons: { "go-basics": string; "go-web": string }): string {
+function card(lessons: Readonly<{ "go-basics": string; "go-web": string }>): string {
   return `<div class="path-card">
     <p class="path-card-progress">
       <span data-path-status data-status-not-started="Not started" data-status-in-progress="In progress" data-status-done="Done">Not started</span>
@@ -49,6 +44,34 @@ beforeEach(() => {
 afterEach(() => {
   document.body.innerHTML = "";
 });
+
+// The showModal and closeDialog helpers model the modal methods a browser provides for the reset dialog.
+function showModal(this: HTMLDialogElement): void {
+  this.setAttribute("open", "");
+}
+
+function closeDialog(this: HTMLDialogElement, result?: string): void {
+  if (result !== undefined) {
+    this.returnValue = result;
+  }
+  this.removeAttribute("open");
+  this.dispatchEvent(new Event("close"));
+}
+
+// The installDialogStubs helper gives jsdom the modal methods a browser provides for the reset dialog.
+function installDialogStubs(): void {
+  HTMLDialogElement.prototype.showModal = showModal;
+  HTMLDialogElement.prototype.close = closeDialog;
+}
+
+// The chooseReset helper presses a button in the open reset dialog, or closes it without a choice like Escape.
+function chooseReset(choice: "confirm" | "cancel" | "escape"): void {
+  const dialog = document.querySelector("dialog[data-progress-reset-dialog]");
+  if (!(dialog instanceof HTMLDialogElement)) {
+    throw new TypeError("reset dialog missing");
+  }
+  dialog.close(choice === "escape" ? undefined : choice);
+}
 
 describe("Learn card progress wiring (P6L-01)", () => {
   it("keeps a card Not started with an empty meter when no lesson is complete", () => {
@@ -156,10 +179,59 @@ const visibleTitle = (): string =>
   document.querySelector("[data-continue-card] [data-continue-view]:not([hidden]) .continue-title")?.textContent ?? "";
 const resumeName = (): string => document.querySelector("[data-continue-name]")?.textContent ?? "";
 const resumeNote = (): string => document.querySelector<HTMLElement>("[data-continue-note]")?.textContent ?? "";
-const noteHidden = (): boolean => document.querySelector<HTMLElement>("[data-continue-note]")?.hidden ?? false;
-const primary = (): HTMLAnchorElement => el<HTMLAnchorElement>("[data-progress-control='continue-primary']");
+const noteHidden = (): boolean => Boolean(document.querySelector<HTMLElement>("[data-continue-note]")?.hidden);
+const primary = (): HTMLAnchorElement => {
+  const anchor = document.querySelector("[data-progress-control='continue-primary']");
+  if (!(anchor instanceof HTMLAnchorElement)) {
+    throw new TypeError("fixture missing continue-card primary link");
+  }
+  return anchor;
+};
 
 describe("Continue card (AYB-096 to AYB-098)", () => {
+  const incompleteRecord: ProgressRecord = {
+    ...emptyRecord(),
+    completed: ["go-basics/setup"],
+    lastCourse: "go-basics",
+  };
+
+  it.each([
+    "[data-continue-view='start']",
+    "[data-continue-view='resume']",
+    "[data-continue-name]",
+    "[data-continue-note]",
+    "[data-progress-control='continue-primary']",
+  ])("leaves the incomplete continue card unchanged when %s is missing", (selector: string) => {
+    document.body.innerHTML = continueCardPage;
+    const continueCard = document.querySelector("[data-continue-card]");
+    const missing = continueCard?.querySelector(selector);
+    if (continueCard === null || missing === null || missing === undefined) {
+      throw new TypeError("fixture missing required continue-card control");
+    }
+    missing.remove();
+    const before = continueCard.outerHTML;
+    expect(() => {
+      renderContinueCard(document, incompleteRecord);
+    }).not.toThrow();
+    expect(continueCard.outerHTML).toBe(before);
+  });
+
+  it("leaves the continue card unchanged when its primary control is not an anchor", () => {
+    document.body.innerHTML = continueCardPage;
+    const continueCard = document.querySelector("[data-continue-card]");
+    if (continueCard === null) {
+      throw new TypeError("fixture missing continue card");
+    }
+    const replacement = document.createElement("span");
+    replacement.dataset.progressControl = "continue-primary";
+    primary().replaceWith(replacement);
+    const before = continueCard.outerHTML;
+    expect(() => {
+      renderContinueCard(document, incompleteRecord);
+    }).not.toThrow();
+    expect(continueCard.outerHTML).toBe(before);
+  });
+
   it("keeps the start card when nothing is remembered (AYB-098)", () => {
     render(continueCardPage);
     expect(visibleTitle()).toBe("Start learning");
@@ -227,11 +299,23 @@ describe("Continue card (AYB-096 to AYB-098)", () => {
   });
 
   it("returns to the start card after the reader resets progress (AYB-044, AYB-096)", () => {
-    window.confirm = () => true;
+    installDialogStubs();
     seedWith({ completed: ["go-basics/setup"], lastCourse: "go-basics" });
-    render(continueCardPage);
+    document.body.innerHTML = continueCardPage;
+    document
+      .querySelector("[data-progress-control='reset-trigger']")
+      ?.parentElement?.insertAdjacentHTML(
+        "beforeend",
+        '<dialog data-progress-reset-dialog><form method="dialog"><p data-reset-question></p><button type="submit" value="cancel" autofocus>Cancel</button><button type="submit" value="confirm">Reset</button></form></dialog>',
+      );
+    document.dispatchEvent(new Event("DOMContentLoaded"));
     expect(visibleTitle()).toBe("Continue learning");
-    el<HTMLButtonElement>("[data-progress-control='reset-trigger']").click();
+    const reset = document.querySelector("[data-progress-control='reset-trigger']");
+    if (!(reset instanceof HTMLButtonElement)) {
+      throw new TypeError("fixture missing reset button");
+    }
+    reset.click();
+    chooseReset("confirm");
     expect(visibleTitle()).toBe("Start learning");
     expect(primary().getAttribute("href")).toBe("/en/learn#career-paths");
     expect(primary().textContent).toBe("Choose a path");

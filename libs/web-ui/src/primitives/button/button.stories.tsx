@@ -1,6 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "./button";
+
+const DESTRUCTIVE_LABEL = "Destructive";
+const OUTLINE_LABEL = "Outline";
+const SECONDARY_LABEL = "Secondary";
+const GHOST_LABEL = "Ghost";
+const LINK_LABEL = "Link";
+const EXTRA_SMALL_LABEL = "Extra Small";
+const SMALL_LABEL = "Small";
+const DEFAULT_LABEL = "Default";
+const LARGE_LABEL = "Large";
 
 const meta: Meta<typeof Button> = {
   title: "Primitives/Button",
@@ -34,12 +44,12 @@ export const AllVariants: Story = {
   name: "All Variants",
   render: () => (
     <div className="flex flex-wrap gap-2">
-      <Button variant="default">Default</Button>
-      <Button variant="destructive">Destructive</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="link">Link</Button>
+      <Button variant="default">{DEFAULT_LABEL}</Button>
+      <Button variant="destructive">{DESTRUCTIVE_LABEL}</Button>
+      <Button variant="outline">{OUTLINE_LABEL}</Button>
+      <Button variant="secondary">{SECONDARY_LABEL}</Button>
+      <Button variant="ghost">{GHOST_LABEL}</Button>
+      <Button variant="link">{LINK_LABEL}</Button>
     </div>
   ),
 };
@@ -48,10 +58,10 @@ export const AllSizes: Story = {
   name: "All Sizes",
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="xs">Extra Small</Button>
-      <Button size="sm">Small</Button>
-      <Button size="default">Default</Button>
-      <Button size="lg">Large</Button>
+      <Button size="xs">{EXTRA_SMALL_LABEL}</Button>
+      <Button size="sm">{SMALL_LABEL}</Button>
+      <Button size="default">{DEFAULT_LABEL}</Button>
+      <Button size="lg">{LARGE_LABEL}</Button>
     </div>
   ),
 };

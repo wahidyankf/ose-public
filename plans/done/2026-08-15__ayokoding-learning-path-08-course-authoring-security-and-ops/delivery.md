@@ -640,7 +640,7 @@ FINAL_PR: #201 — sole terminal archival PR; downstream consumption is permitte
       exits 0. Fix ALL failures, including preexisting ones (Root Cause Orientation), committing
       preexisting fixes separately.
       _Implementation note (2026-08-15): the equivalent npm-24-safe form `npm exec nx -- affected -t
-typecheck lint test:quick test:unit specs:behavior:coverage` exited 0. The literal form lets
+  typecheck lint test:quick test:unit specs:behavior:coverage` exited 0. The literal form lets
       npm consume `-t` and fails before Nx receives its required targets._
 - [x] [AI] Build the site: `npm exec nx run ayokoding-www:build` — acceptance: exits 0.
       _Implementation note (2026-08-15): build exited 0 after the supersession and local-link repairs._
@@ -724,7 +724,7 @@ typecheck lint test:quick test:unit specs:behavior:coverage` exited 0. The liter
       _Implementation note (2026-08-15): the `en`-only locale assertion exited 0._
 - [x] [AI] Start dev server: `npm exec nx dev ayokoding-www` — acceptance: server up on port 3101.
       _Implementation note (2026-08-15): the required production preview (`npm exec nx -- start
-ayokoding-www`) served the already-green build on port 3101; `next dev` itself accepted the port
+  ayokoding-www`) served the already-green build on port 3101; `next dev` itself accepted the port
       but did not finish loading a route, so it was stopped and not treated as verification evidence._
 - [x] [AI] **Sample-verify authored course pages** — for **all eleven** authored courses, at breakpoints
       375 / 768 / 1280 px, via Playwright MCP: `browser_navigate` to `/en/learn/courses/<course-id>`,

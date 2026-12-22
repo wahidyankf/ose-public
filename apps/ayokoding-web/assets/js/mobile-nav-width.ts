@@ -5,23 +5,26 @@
 export const MOBILE_NAV_WIDTH_KEY = "ayokoding-mobilenav-width";
 
 const DEFAULT_WIDTH = "280";
-const PRESETS: readonly string[] = ["280", "360"];
+const PRESETS: ReadonlySet<string> = new Set(["280", "360"]);
 
 function isPreset(value: string | null | undefined): value is string {
-  return value !== null && value !== undefined && PRESETS.includes(value);
+  return value !== null && value !== undefined && PRESETS.has(value);
 }
 
-function readWidth(storage: Storage | null): string {
-  let stored: string | null = null;
+function readStoredWidth(storage: Readonly<Pick<Storage, "getItem">> | null): string | null {
   try {
-    stored = storage ? storage.getItem(MOBILE_NAV_WIDTH_KEY) : null;
+    return storage ? storage.getItem(MOBILE_NAV_WIDTH_KEY) : null;
   } catch {
-    stored = null;
+    return null;
   }
+}
+
+function readWidth(storage: Readonly<Pick<Storage, "getItem">> | null): string {
+  const stored = readStoredWidth(storage);
   return isPreset(stored) ? stored : DEFAULT_WIDTH;
 }
 
-function storeWidth(storage: Storage | null, width: string): void {
+function storeWidth(storage: Readonly<Pick<Storage, "setItem">> | null, width: string): void {
   try {
     storage?.setItem(MOBILE_NAV_WIDTH_KEY, width);
   } catch {
@@ -29,21 +32,26 @@ function storeWidth(storage: Storage | null, width: string): void {
   }
 }
 
-// browserStorage returns the page's local storage, or null when the browser blocks access to it.
+// The `browserStorage` helper returns the page's local storage, or null when the browser blocks access to it.
 export function browserStorage(): Storage | null {
   try {
-    return window.localStorage;
+    return globalThis.localStorage;
   } catch {
     return null;
   }
 }
 
-// initMobileNavWidth applies the stored width to the sheet and keeps the width presets in step with it. A page with no
+// The `initMobileNavWidth` helper applies the stored width to the sheet and keeps the width presets in step with it. A page with no
 // sheet is left alone.
-export function initMobileNavWidth(doc: Document, storage: Storage | null): void {
-  const sheet = doc.getElementById("mobile-nav");
-  if (!sheet) return;
-  const buttons = Array.from(doc.querySelectorAll<HTMLButtonElement>("[data-width-preset]"));
+export function initMobileNavWidth(
+  doc: Readonly<Pick<Document, "querySelector" | "querySelectorAll">>,
+  storage: Readonly<Pick<Storage, "getItem" | "setItem">> | null,
+): void {
+  const sheet = doc.querySelector<HTMLElement>("#mobile-nav");
+  if (!sheet) {
+    return;
+  }
+  const buttons = [...doc.querySelectorAll<HTMLButtonElement>("[data-width-preset]")];
   const apply = (width: string): void => {
     sheet.dataset.width = width;
     for (const button of buttons) {

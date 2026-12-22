@@ -2,7 +2,8 @@ import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { graphql, state } from "./helpers";
+import { graphql, requireFields, requireRows, requireSequence, requireText, state } from "./helpers";
+import { hostEnv } from "./env";
 
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Retrieve a page by slug
 // @scenario specs/apps/ose/web/behaviours/backend/content/content-retrieval.feature: Updates are listed newest first
@@ -13,7 +14,16 @@ import { graphql, state } from "./helpers";
 
 const { When, Then } = createBdd();
 
-When("the content service retrieves the page by slug {string}", async ({ request }, slug: string) => {
+type StepRegistration = Parameters<typeof When>;
+type StepCallback = Extract<StepRegistration, [unknown, unknown]>[1];
+type StepFixtures = Parameters<StepCallback>[0];
+type Request = StepFixtures["request"];
+
+interface RequestFixtures {
+  readonly request: Readonly<Pick<Request, "post">>;
+}
+
+When("the content service retrieves the page by slug {string}", async ({ request }: RequestFixtures, slug: string) => {
   const data = await graphql(
     request,
     `
@@ -31,10 +41,10 @@ When("the content service retrieves the page by slug {string}", async ({ request
     `,
     { slug },
   );
-  state.pageResult = data["page"];
+  state.pageResult = data.page;
 });
 
-When("the content service lists all updates", async ({ request }) => {
+When("the content service lists all updates", async ({ request }: RequestFixtures) => {
   const data = await graphql(
     request,
     `
@@ -49,42 +59,42 @@ When("the content service lists all updates", async ({ request }) => {
       }
     `,
   );
-  state.updatesResult = data["updates"];
+  state.updatesResult = data.updates;
 });
 
 Then("the response contains the page title", async () => {
-  const page = state.pageResult as Record<string, unknown>;
-  expect(page["title"]).toBeTruthy();
+  const page = requireFields(state.pageResult, "page result");
+  expect(page.title).toBeTruthy();
 });
 
 Then("the response contains rendered HTML content", async () => {
-  const page = state.pageResult as Record<string, unknown>;
-  expect(page["html"] as string).toContain("<");
+  const page = requireFields(state.pageResult, "page result");
+  expect(requireText(page.html, "page HTML")).toContain("<");
 });
 
 Then("the response contains extracted headings", async () => {
-  const page = state.pageResult as Record<string, unknown>;
-  expect((page["headings"] as unknown[]).length).toBeGreaterThan(0);
+  const page = requireFields(state.pageResult, "page result");
+  expect(requireSequence(page.headings, "page headings").length).toBeGreaterThan(0);
 });
 
 Then("the updates are returned sorted by date descending", async () => {
-  const updates = state.updatesResult as Array<{ date: string }>;
-  const dates = updates.map((update) => update.date);
-  expect([...dates].sort().reverse()).toEqual(dates);
+  const updates = requireRows(state.updatesResult, "updates");
+  const dates = updates.map((update) => requireText(update.date, "update date"));
+  expect([...dates].toSorted().toReversed()).toEqual(dates);
 });
 
 Then("each update contains title, date, summary, and tags", async () => {
-  const updates = state.updatesResult as Array<Record<string, unknown>>;
+  const updates = requireRows(state.updatesResult, "updates");
   for (const update of updates) {
-    expect(update["title"]).toBeTruthy();
-    expect(update["date"]).toBeTruthy();
-    expect(update["summary"]).toBeTruthy();
-    expect(update["tags"]).toBeTruthy();
+    expect(update.title).toBeTruthy();
+    expect(update.date).toBeTruthy();
+    expect(update.summary).toBeTruthy();
+    expect(update.tags).toBeTruthy();
   }
 });
 
 Then("the draft page is not included in the results", async () => {
-  const updates = state.updatesResult as Array<{ slug: string }>;
+  const updates = requireRows(state.updatesResult, "updates");
   expect(updates.every((update) => update.slug !== "2026-02-09-draft")).toBe(true);
 });
 
@@ -93,10 +103,12 @@ Then("the response is null", async () => {
 });
 
 Then("every listed update is read from that directory", async () => {
-  const dir = process.env["OSE_WEB_CONTENT_DIR"] as string;
+  const dir = requireText(hostEnv().OSE_WEB_CONTENT_DIR, "content directory");
   const files = await readdir(path.join(dir, "updates"));
-  const slugs = new Set(files.filter((file) => file.endsWith(".md")).map((file) => file.replace(/\.md$/, "")));
-  const updates = state.updatesResult as Array<{ slug: string }>;
+  const slugs = new Set(files.filter((file) => file.endsWith(".md")).map((file) => file.replace(/\.md$/u, "")));
+  const updates = requireRows(state.updatesResult, "updates");
   expect(updates.length).toBeGreaterThan(0);
-  for (const update of updates) expect(slugs.has(update.slug)).toBe(true);
+  for (const update of updates) {
+    expect(slugs.has(requireText(update.slug, "update slug"))).toBe(true);
+  }
 });

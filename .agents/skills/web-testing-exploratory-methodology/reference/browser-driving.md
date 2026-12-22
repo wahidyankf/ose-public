@@ -12,7 +12,7 @@ exists.
    discovery; `Bash curl -sS -D - -o /dev/null` for headers/redirects/TLS/status; `curl` each
    discovered link for status codes; fetch `robots.txt`/`sitemap.xml`.
 2. **Interactive / visual / responsive (when the goal needs it)** — write a Playwright script to
-   `local-tmp/` and run it via `npx playwright` to navigate, click, fill, resize to each breakpoint,
+   `local-tmp/` and run it via `pnpm exec playwright` to navigate, click, fill, resize to each breakpoint,
    capture screenshots (compare to mockups), read console errors, and capture network failures.
    Iterate the navigate/screenshot pass over EVERY supported locale × EVERY breakpoint. Save
    screenshots that a finding cites under the resolved evidence root (named
@@ -20,7 +20,7 @@ exists.
    [Evidence Capture Convention](../../../../repo-governance/development/quality/evidence-capture.md)):
    local findings evidence by default, host-plan evidence in `delivery` mode, or new-plan evidence
    only in explicitly authorized `plan` mode. Run
-   `npx lighthouse <url> --output=json` for Core Web Vitals where available (save reports to
+   `pnpm exec lighthouse <url> --output=json` for Core Web Vitals where available (save reports to
    `evidence/`). Treat tooling absence gracefully — fall back to the baseline and record the
    limitation under "areas not covered".
 3. **Ground-truth comparison** — `Read`/`Glob`/`Grep` the plan `assets/`, `specs/**`, source, and

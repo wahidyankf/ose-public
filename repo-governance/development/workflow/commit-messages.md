@@ -46,7 +46,7 @@ This document explains the commit message convention used in the open-sharia-ent
 
 **Format enforced by Commitlint; composition checked by review.** The `commit-msg` hook runs Commitlint on each
 message, and the `pull-request` surface lints each of the PR's commits. Reviewers assess composition
-against the thematic boundary test. Commitlint (`commitlint.config.js`) validates message syntax, not whether a commit
+against the thematic boundary test. Commitlint (`package.json` `commitlint` key) validates message syntax, not whether a commit
 is semantically cohesive, independently revertible, or the fewest valid partition of an authorized change set.
 
 ## External Resources

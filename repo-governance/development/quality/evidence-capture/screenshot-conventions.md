@@ -33,11 +33,11 @@ Zero screenshots for a UI verification step is a finding under
 
 ## How to Capture
 
-Write a Playwright script to `local-tmp/` and run it via `npx playwright`:
+Write a Playwright script to `local-tmp/` and run it via `pnpm exec playwright`:
 
 ```bash
 # Example: capture homepage at all breakpoints in all locales
-npx playwright test local-tmp/capture-evidence.spec.ts
+pnpm exec playwright test local-tmp/capture-evidence.spec.ts
 ```
 
 Or use Playwright MCP `browser_take_screenshot` for interactive captures. Either way, save

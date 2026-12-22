@@ -4,7 +4,7 @@
     "rootDir": ".",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
@@ -18,12 +18,11 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "esModuleInterop": true,
-    "baseUrl": ".",
     "paths": {
-      "@open-sharia-enterprise/ts-*": ["libs/ts-*/src/index.ts"],
-      "@open-sharia-enterprise/web-ui": ["libs/web-ui/src/index.ts"],
-      "@open-sharia-enterprise/web-ui/primitives": ["libs/web-ui/src/primitives/index.ts"],
-      "@open-sharia-enterprise/web-ui-token": ["libs/web-ui-token/src/index.ts"]
+      "@open-sharia-enterprise/ts-*": ["./libs/ts-*/src/index.ts"],
+      "@open-sharia-enterprise/web-ui": ["./libs/web-ui/src/index.ts"],
+      "@open-sharia-enterprise/web-ui/primitives": ["./libs/web-ui/src/primitives/index.ts"],
+      "@open-sharia-enterprise/web-ui-token": ["./libs/web-ui-token/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp", "dist"]

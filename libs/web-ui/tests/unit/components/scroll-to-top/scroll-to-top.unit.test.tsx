@@ -1,10 +1,15 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { act, render, fireEvent } from "@testing-library/react";
-import ScrollToTop from "../../../../src/components/scroll-to-top/scroll-to-top";
+import { ScrollToTop } from "#ui/components/scroll-to-top";
+
+const SCROLLED_OFFSET_PX = 400;
+const BEYOND_CUSTOM_THRESHOLD_OFFSET_PX = 600;
 
 describe("ScrollToTop", () => {
   beforeEach(() => {
-    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    vi.spyOn(globalThis, "scrollTo").mockImplementation(() => {
+      /* JSDOM does not implement scrolling; the spy records the request. */
+    });
   });
 
   afterEach(() => {
@@ -19,10 +24,12 @@ describe("ScrollToTop", () => {
   it("renders button when page is scrolled down", async () => {
     const { queryByRole } = render(<ScrollToTop />);
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(400);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(SCROLLED_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     expect(queryByRole("button")).not.toBeNull();
   });
@@ -30,10 +37,12 @@ describe("ScrollToTop", () => {
   it("scrolls to top when button is clicked", async () => {
     const { getByRole } = render(<ScrollToTop />);
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(400);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(SCROLLED_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     const button = getByRole("button");
     fireEvent.click(button);
@@ -47,10 +56,12 @@ describe("ScrollToTop", () => {
   it("has correct accessibility attributes", async () => {
     const { getByRole } = render(<ScrollToTop />);
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(400);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(SCROLLED_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     const button = getByRole("button");
     expect(button.getAttribute("aria-label")).toBe("Scroll to top");
@@ -59,17 +70,21 @@ describe("ScrollToTop", () => {
   it("respects custom threshold prop", async () => {
     const { queryByRole } = render(<ScrollToTop threshold={500} />);
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(400);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(SCROLLED_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     expect(queryByRole("button")).toBeNull();
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(600);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(BEYOND_CUSTOM_THRESHOLD_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     expect(queryByRole("button")).not.toBeNull();
   });
@@ -77,22 +92,26 @@ describe("ScrollToTop", () => {
   it("applies custom buttonClassName when provided", async () => {
     const { getByRole } = render(<ScrollToTop buttonClassName="custom-btn" />);
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(400);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(SCROLLED_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     const button = getByRole("button");
-    expect(Array.from(button.classList)).toContain("custom-btn");
+    expect([...button.classList]).toContain("custom-btn");
   });
 
   it("wraps the button in a div carrying className when className is provided", async () => {
     const { container } = render(<ScrollToTop className="wrapper" />);
 
-    vi.spyOn(window, "pageYOffset", "get").mockReturnValue(400);
-    fireEvent.scroll(window);
+    vi.spyOn(globalThis, "pageYOffset", "get").mockReturnValue(SCROLLED_OFFSET_PX);
+    fireEvent.scroll(globalThis.window);
 
-    await act(async () => {});
+    await act(async () => {
+      /* Flush the React update queued by the preceding scroll. */
+    });
 
     const wrapper = container.querySelector("div.wrapper");
     expect(wrapper).not.toBeNull();

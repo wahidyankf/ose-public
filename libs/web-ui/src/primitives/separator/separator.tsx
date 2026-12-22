@@ -1,16 +1,16 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps, JSX } from "react";
 import { Separator as SeparatorPrimitive } from "radix-ui";
 
-import { cn } from "../../utils/cn";
+import { cn } from "#ui/utils/cn";
 
 function Separator({
   className,
   orientation = "horizontal",
   decorative = true,
   ...props
-}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
+}: ComponentProps<typeof SeparatorPrimitive.Root>): JSX.Element {
   return (
     <SeparatorPrimitive.Root
       data-slot="separator"

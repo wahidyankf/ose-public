@@ -11,7 +11,7 @@ when_to_use: Use when deciding whether new guidance belongs in AGENTS.md or in a
 
 - PASS: Project-wide guidance for ALL agents
 - PASS: Project overview and context
-- PASS: Environment setup (Volta, Node.js, npm)
+- PASS: Environment setup (mise, Node.js, pnpm)
 - PASS: Git hooks and commit conventions
 - PASS: High-level documentation organization
 - PASS: Reference to this AI agents convention

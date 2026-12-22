@@ -110,7 +110,7 @@ driving standard tooling (nmap, sqlmap, Burp/ZAP). Pairs with [`60-defensive-sec
   ("a network packet analyzer… neither an intrusion detection system nor does it actively manipulate network
   traffic") + [RFC 826 ARP](https://datatracker.ietf.org/doc/html/rfc826) (the protocol ARP-spoofing abuses).
   ARP-spoofing-as-attack-technique `[Web-cited: MITRE ATT&CK T1557.002 ARP Cache Poisoning, a sub-technique
-of Adversary-in-the-Middle (T1557) — https://attack.mitre.org/techniques/T1557/002/ ; accessed 2026-07-22]`.
+  of Adversary-in-the-Middle (T1557) — https://attack.mitre.org/techniques/T1557/002/ ; accessed 2026-07-22]`.
 - **CVSS / CVE / NVD / Exploit-DB** `[Verified]` — [FIRST CVSS](https://www.first.org/cvss/) (current **v4.0**;
   v3.1 Base/Temporal/Environmental still dominant) + [NVD CVE process](https://nvd.nist.gov/general/cve-process)
   (CVE = "a dictionary or glossary of vulnerabilities… for specific code bases") +

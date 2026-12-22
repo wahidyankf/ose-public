@@ -13,7 +13,7 @@ when_to_use: "Use when reviewing for these two quality anti-patterns."
 
 ```bash
 # .husky/pre-commit
-prettier --write .  # Formats ALL files (slow!)
+oxfmt .  # Formats ALL files (slow!)
 git add .           # Stages unintended changes!
 ```
 

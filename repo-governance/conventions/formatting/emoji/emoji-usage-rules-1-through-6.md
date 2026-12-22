@@ -94,8 +94,8 @@ PASS: **Correct:**
 
 Install dependencies:
 \`\`\`bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 \`\`\`
 ```
 
@@ -106,8 +106,8 @@ FAIL: **Incorrect:**
 
 Install dependencies:
 \`\`\`bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 \`\`\`
 ```
 

@@ -29,7 +29,7 @@ Table columns (use this exact structure):
 ```markdown
 | #   | Action                                                     | Owner      | Priority | Ticket                            | Status |
 | --- | ---------------------------------------------------------- | ---------- | -------- | --------------------------------- | ------ |
-| 1   | Add generated binding dirs to .prettierignore              | Maintainer | P0       | plans/backlog/prettierignore-fix/ | Open   |
+| 1   | Add generated binding dirs to oxfmt ignorePatterns         | Maintainer | P0       | plans/backlog/prettierignore-fix/ | Open   |
 | 2   | Document generated-artifact exclusion pattern in AGENTS.md | Maintainer | P1       | —                                 | Open   |
 ```
 

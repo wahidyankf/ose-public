@@ -199,7 +199,7 @@ Thresholds and tier semantics are **unchanged** from the pre-plan D12 — only t
   [Post-Cutover Monitoring Plan](../../../repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
   already names as a goal ("per-discipline acceptance rate") but had no mechanism to actually record.
   `pr-review-synthesis-maker.md`'s Consolidated Review Header gains a `**Per-specialist raw
-findings**` field (raw count per fanned-out specialist, including zero-finding specialists and
+  findings**` field (raw count per fanned-out specialist, including zero-finding specialists and
   DD-10 skips with their reason), and every posted finding gains a `**Raised by**:` byline naming its
   originating specialist(s) — a Deduplicate-function merge keeps every contributing name, so a
   multiply-corroborated finding (this cycle's scout→synthesis wiring bug, independently caught by

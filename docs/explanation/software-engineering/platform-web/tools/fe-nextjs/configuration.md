@@ -79,16 +79,13 @@ const nextConfig: NextConfig = {
     // Fail build on type errors
     ignoreBuildErrors: false,
   },
-
-  // ESLint configuration
-  eslint: {
-    // Fail build on lint errors
-    ignoreDuringBuilds: false,
-  },
 };
 
 export default nextConfig;
 ```
+
+Run the project's strict Oxlint and TypeScript checks as separate required gates. The Next.js configuration above
+keeps build-time type errors enabled.
 
 ### OSE Platform Configuration
 

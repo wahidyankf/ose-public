@@ -1,18 +1,31 @@
 // HTTP helpers for the Playwright E2E adapter. Every call goes through the
 // page's own request context so cookies and origin match what the browser
 // sends, and every exchange is recorded for the network-privacy assertions.
-import { expect, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expectDefined } from "./assertions";
 import { stateFor } from "./state";
 
-export type FetchOptions = {
-  method?: string;
-  maxRedirects?: number;
-  headers?: Record<string, string>;
-};
+export { inSequence } from "#support/sequence";
 
-// fetchText performs one recorded request and stores the response on the
+export const HTTP_STATUS_NOT_FOUND = 404;
+
+export const HTTP_STATUS_OK = 200;
+
+type RequestPage = Readonly<{
+  request: Readonly<Pick<Page["request"], "fetch">>;
+}>;
+
+type NavigationPage = Readonly<Pick<Page, "content" | "goto">>;
+
+export interface FetchOptions {
+  readonly method?: string;
+  readonly maxRedirects?: number;
+  readonly headers?: Readonly<Record<string, string>>;
+}
+
+// The `fetchText` helper performs one recorded request and stores the response on the
 // scenario state for the Then steps to assert.
-export async function fetchText(page: Page, url: string, options: FetchOptions = {}): Promise<void> {
+export async function fetchText(page: RequestPage, url: string, options: FetchOptions = {}): Promise<void> {
   const state = stateFor(page);
   const method = options.method ?? "GET";
   state.exchanges.push({ method, url });
@@ -31,9 +44,9 @@ export async function fetchText(page: Page, url: string, options: FetchOptions =
   state.headers = headers;
 }
 
-// gotoPage navigates the real browser to a URL and stores the response on
+// The `gotoPage` helper navigates the real browser to a URL and stores the response on
 // the scenario state, recording the exchange like any other request.
-export async function gotoPage(page: Page, url: string): Promise<void> {
+export async function gotoPage(page: NavigationPage, url: string): Promise<void> {
   const state = stateFor(page);
   state.exchanges.push({ method: "GET", url });
   state.lastUrl = url;
@@ -47,26 +60,26 @@ export async function gotoPage(page: Page, url: string): Promise<void> {
   state.headers = headers;
 }
 
-// statusOf returns the last recorded response status.
-export function statusOf(page: Page): number {
-  const status = stateFor(page).status;
-  expect(status, "no recorded response status").toBeDefined();
-  return status as number;
+// The `statusOf` helper returns the last recorded response status.
+export function statusOf(page: object): number {
+  const { status } = stateFor(page);
+  expectDefined(status, "no recorded response status");
+  return status;
 }
 
-// bodyOf returns the last recorded response body.
-export function bodyOf(page: Page): string {
-  const body = stateFor(page).body;
-  expect(body, "no recorded response body").toBeDefined();
-  return body as string;
+// The `bodyOf` helper returns the last recorded response body.
+export function bodyOf(page: object): string {
+  const { body } = stateFor(page);
+  expectDefined(body, "no recorded response body");
+  return body;
 }
 
-// headerOf returns one last recorded response header, case-insensitively.
-export function headerOf(page: Page, name: string): string {
+// The `headerOf` helper returns one last recorded response header, case-insensitively.
+export function headerOf(page: object, name: string): string {
   return stateFor(page).headers?.[name.toLowerCase()] ?? "";
 }
 
-// locationOf returns the Location header of the last recorded response.
-export function locationOf(page: Page): string {
+// The `locationOf` helper returns the Location header of the last recorded response.
+export function locationOf(page: object): string {
   return headerOf(page, "location");
 }

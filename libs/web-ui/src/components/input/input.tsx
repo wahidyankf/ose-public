@@ -1,12 +1,17 @@
-import * as React from "react";
+import type { ComponentProps, JSX } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "#ui/utils/cn";
 
-/** Styled text input that forwards all native `<input>` props. Includes focus ring, error, and disabled states.
+/**
+ * Styled text input that forwards all native `<input>` props. Includes focus ring, error, and disabled states.
+ * @param {ComponentProps<"input">} props - Native input attributes forwarded to the rendered control.
+ * @param {(ComponentProps<"input">)["className"]} props.className - Classes merged with the fixed input styles.
+ * @param {(ComponentProps<"input">)["type"]} props.type - The native input type controlling its browser behavior.
+ * @returns {JSX.Element} The styled native input element.
  * @example
  * <Input type="email" placeholder="you@example.com" />
  */
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({ className, type, ...props }: ComponentProps<"input">): JSX.Element {
   return (
     <input
       type={type}

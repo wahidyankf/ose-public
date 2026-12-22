@@ -16,7 +16,7 @@ This practice implements and respects the following core principles:
 - Pre-commit hooks automatically format staged markdown files
 - Pre-push hooks prevent committing markdown violations
 - coding agent PostToolUse hooks format/lint markdown after Edit/Write operations
-- Single command (`npm run lint:md:fix`) auto-fixes 99.5% of violations
+- Single command (`pnpm run lint:md:fix`) auto-fixes 99.5% of violations
 
 See [Automation Over Manual Principle](../../../principles/software-engineering/automation-over-manual.md) for foundational rationale.
 
@@ -24,7 +24,7 @@ See [Automation Over Manual Principle](../../../principles/software-engineering/
 
 **Implementation**: Quality rules are explicitly defined and transparent:
 
-- Explicit configuration files (`.markdownlint-cli2.jsonc`, `.prettierrc.json`)
+- Explicit configuration files (`.markdownlint-cli2.jsonc`, `.oxfmtrc.json`)
 - Documented enabled/disabled rules with rationale
 - Clear violation messages with fix guidance
 - No "magic" formatting - all rules traceable to configuration
@@ -35,9 +35,9 @@ See [Explicit Over Implicit Principle](../../../principles/software-engineering/
 
 **Implementation**: Minimal configuration, maximum automation:
 
-- Only two complementary tools (Prettier + markdownlint-cli2)
+- Only two complementary tools (oxfmt + markdownlint-cli2)
 - Intentionally disabled overly strict rules (18 disabled rules)
-- Simple npm scripts (`lint:md`, `format:md`)
+- Simple pnpm scripts (`lint:md`, `format:md`)
 - Zero-config for most use cases
 
 See [Simplicity Over Complexity Principle](../../../principles/general/simplicity-over-complexity.md) for foundational rationale.
@@ -63,7 +63,7 @@ See [Content Quality Convention](../../../conventions/writing/quality.md) for qu
 
 - MD007: List indentation must be 2 spaces per level
 - MD010: No hard tabs (spaces only)
-- Prettier auto-formats to 2-space indentation
+- oxfmt auto-formats to 2-space indentation
 
 See [Indentation Convention](../../../conventions/formatting/indentation.md) for indentation standards.
 

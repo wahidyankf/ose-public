@@ -39,23 +39,23 @@ OSE maps fixed CPU allocation only to `NX_PARALLEL` and `DOTNET_PROCESSOR_COUNT`
 receive it, lower positive values survive, and higher values are clamped. Inner commands inherit
 the session; never add another outer guard or an unowned ecosystem mapping.
 
-Runs of `prettier` and `markdownlint-cli2`, in any mode over any files, need no HIPPO admission. Such
+Runs of `oxfmt` and `markdownlint-cli2`, in any mode over any files, need no HIPPO admission. Such
 passes are bounded and restartable, so queueing them behind heavy runs costs time and saves no
 capacity. All other compute stays guarded.
 
 Every compute-bearing `package.json` script here, except the four Markdown scripts (`lint:md`,
 `lint:md:fix`, `format:md`, `format:md:check`), already carries its own guard, either invoking
-`./hippo run` directly or delegating to one that does. `npm run <script>` is therefore already
+`./hippo run` directly or delegating to one that does. `pnpm run <script>` is therefore already
 admitted, and wrapping one in an outer `./hippo run` makes each inner call wait on a lease its own
 ancestor holds. The run then stalls near zero CPU while `./hippo status` still reports `normal`, so
-it reads as a slow build rather than as self-contention. `npm install` and `npm exec` are not
+it reads as a slow build rather than as self-contention. `pnpm install --frozen-lockfile` and `pnpm exec` are not
 scripts and do take the outer boundary, except for runs of the two tools above — that is what the
 `AGENTS.md` and `README.md` examples show.
 
 ## The boundary is not paperwork on a command that would have been fine
 
 Two properties make a single Nx invocation far larger than it reads. A target whose command is
-itself a chain of nested `npm exec -- nx run` calls multiplies under `run-many`: one fan-out over
+itself a chain of nested `pnpm exec nx run` calls multiplies under `run-many`: one fan-out over
 four projects and three targets expands into dozens of concurrent Node processes, which surfaces
 only as a raised listener warning. And a target can transitively start a server — an E2E project
 whose Playwright `webServer` runs a dev server pulls a bundler and a browser in behind it.

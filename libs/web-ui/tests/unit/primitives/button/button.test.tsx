@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Button, buttonVariants } from "../../../../src/primitives/button/button";
+import { Button } from "#ui/primitives/button";
+import { buttonVariants } from "#ui/index";
+
+const DEFAULT_BUTTON_LABEL = "Click me";
+const NAVIGATION_BUTTON_LABEL = "Go";
+const SAVE_BUTTON_LABEL = "Save";
 
 // UIW-001: keyboard focus must stay visible on every control built from the
 // shared Button primitive (WCAG 2.4.7). These are the exact utilities that
@@ -16,26 +21,26 @@ const FOCUS_RING_CLASSES = [
 
 describe("Button primitive", () => {
   it("mounts in the DOM", () => {
-    render(<Button>Click me</Button>);
-    expect(screen.getByRole("button", { name: /click me/i })).toBeTruthy();
+    render(<Button>{DEFAULT_BUTTON_LABEL}</Button>);
+    expect(screen.getByRole("button", { name: /click me/iu })).toBeTruthy();
   });
 
   it("renders as its child element when asChild is true", () => {
     render(
       <Button asChild>
-        <a href="#go">Go</a>
+        <a href="#go">{NAVIGATION_BUTTON_LABEL}</a>
       </Button>,
     );
     const link = screen.getByRole("link", { name: "Go" });
-    expect(link.getAttribute("data-slot")).toBe("button");
+    expect(link.dataset.slot ?? null).toBe("button");
   });
 });
 
 describe("Button primitive keyboard focus (UIW-001)", () => {
   it("renders the visible focus-ring utilities on the default button", () => {
-    render(<Button>Save</Button>);
+    render(<Button>{SAVE_BUTTON_LABEL}</Button>);
 
-    const classes = screen.getByRole("button", { name: "Save" }).className.split(/\s+/);
+    const classes = screen.getByRole("button", { name: "Save" }).className.split(/\s+/u);
     for (const focusClass of FOCUS_RING_CLASSES) {
       expect(classes).toContain(focusClass);
     }
@@ -48,7 +53,7 @@ describe("Button primitive keyboard focus (UIW-001)", () => {
     { variant: "link", size: "default" },
     { variant: "destructive", size: "sm" },
   ] as const)("keeps the focus ring on variant=%s size=%s", (options) => {
-    const classes = buttonVariants(options).split(/\s+/);
+    const classes = buttonVariants(options).split(/\s+/u);
     for (const focusClass of FOCUS_RING_CLASSES) {
       expect(classes).toContain(focusClass);
     }

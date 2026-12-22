@@ -440,18 +440,16 @@ function logMemoryUsage(): void {
 setInterval(logMemoryUsage, 10000);
 ```
 
-### Memory Profiling with Clinic
+### Memory Profiling with Node.js
 
 ```bash
-# Install clinic
-npm install -g clinic
-
-# Profile memory
-clinic doctor -- node app.js
-
-# Memory heap profiling
-clinic heapprofiler -- node app.js
+# Record a heap allocation profile in an ignored scratch directory
+mkdir -p local-tmp
+node --heap-prof --heap-prof-dir=local-tmp app.js
 ```
+
+Open the resulting heap profile in a compatible profiling tool. Run the application with synthetic data when the
+profile might contain sensitive values.
 
 ### Finding Memory Leaks
 

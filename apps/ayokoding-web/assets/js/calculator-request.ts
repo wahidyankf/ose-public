@@ -5,36 +5,46 @@
 // once; this module starts nothing on import, so a second guard never runs beside the first.
 
 // The parameters htmx reports on htmx:configRequest: the verb, the path, the form's parameters, and the target element.
-type ConfigDetail = {
+interface ConfigDetail {
   verb?: unknown;
   path?: unknown;
   parameters?: unknown;
   target?: unknown;
-};
+}
 
 const failureEvents = ["htmx:responseError", "htmx:sendError", "htmx:swapError"];
 
-// requestKey names a request by its verb, path, and parameters, or returns null for a request that names no path.
-export function requestKey(detail: ConfigDetail): string | null {
+// The `requestKey` helper names a request by its verb, path, and parameters, or returns null for a request that names no path.
+export function requestKey(detail: Readonly<ConfigDetail>): string | null {
   if (typeof detail.path !== "string") {
     return null;
   }
   return JSON.stringify([detail.verb ?? "", detail.path, detail.parameters ?? {}]);
 }
 
-// isCalculatorFragment reports whether a request's target is the calculator fragment the form replaces.
+// The `isCalculatorFragment` helper reports whether a request's target is the calculator fragment the form replaces.
 function isCalculatorFragment(target: unknown): boolean {
-  return target instanceof Element && target.getAttribute("data-fragment") === "calculator";
+  return (target instanceof HTMLElement || target instanceof SVGElement) && target.dataset.fragment === "calculator";
 }
 
-// initCalculatorRequests wires the guard into the document and returns a function that removes its listeners.
-export function initCalculatorRequests(doc: Document): () => void {
+// The `initCalculatorRequests` helper wires the guard into the document and returns a function that removes its listeners.
+export function initCalculatorRequests(
+  doc: Readonly<Pick<Document, "addEventListener" | "removeEventListener">>,
+): () => void {
   let last: string | null = null;
 
-  // onConfigRequest cancels a calculator request whose key equals the last one sent, and remembers every other one.
-  function onConfigRequest(event: Event): void {
-    const detail = (event as CustomEvent<ConfigDetail>).detail;
-    if (!isCalculatorFragment(detail?.target)) {
+  // The `onConfigRequest` helper cancels a calculator request whose key equals the last one sent, and remembers every other one.
+  function onConfigRequest(event: unknown): void {
+    if (!(event instanceof CustomEvent)) {
+      return;
+    }
+    const detail: unknown = event.detail;
+    if (
+      typeof detail !== "object" ||
+      detail === null ||
+      !("target" in detail) ||
+      !isCalculatorFragment(detail.target)
+    ) {
       return;
     }
     const key = requestKey(detail);
@@ -48,7 +58,7 @@ export function initCalculatorRequests(doc: Document): () => void {
     last = key;
   }
 
-  // onFailure forgets the last request, so a repeat of a request that failed is sent.
+  // The `onFailure` helper forgets the last request, so a repeat of a request that failed is sent.
   function onFailure(): void {
     last = null;
   }

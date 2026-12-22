@@ -78,11 +78,10 @@ Findings fail at the threshold [Lint Strictness](../cross-language-lint-strictne
 a unit test, never integration evidence. Whether coverage has a floor is recorded under
 [Layers and Adapters](../../behaviour-driven-development.md).
 
-## Illustrative Example
+## Toolchain
 
-As an illustration only: `typescript-eslint`'s type-checked configuration enforces `no-explicit-any`, the `no-unsafe-*`
-rules, `no-non-null-assertion`, and `no-floating-promises`; Prettier formats, with `eslint-config-prettier` disabling
-overlapping rules; and `tsc --noEmit` is the type check.
+Use the strict typed oxlint rules, oxfmt and TypeScript gates required by the
+[JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md).
 
 ## Enforcement
 

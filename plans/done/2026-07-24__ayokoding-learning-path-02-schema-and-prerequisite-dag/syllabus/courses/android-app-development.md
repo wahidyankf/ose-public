@@ -58,7 +58,7 @@ Studio + the Android SDK/Gradle are the practical baseline (emulator/AVD); the t
   Compose BOM ~**2026.06.01**. Android 16 (**API 36**) is unambiguously stable
   (developer.android.com/tools/releases/platforms); Android 17 (**API 37**, "Cinnamon Bun") reached GA on
   **2026-06-16** — `[Web-cited: "Android 17 is here", Android Developers Blog (2026-06-16) —
-https://android-developers.googleblog.com/2026/06/Android-17.html ; accessed 2026-07-22]` (version-
+  https://android-developers.googleblog.com/2026/06/Android-17.html ; accessed 2026-07-22]` (version-
   volatile: API 36 remains a safe current-stable target, and API 37 is now GA — re-verify the newest stable
   API level immediately before publish). `[Verified]` on Studio/AGP/Kotlin/Compose-BOM.
 - **Activity lifecycle** — developer.android.com/guide/components/activities/activity-lifecycle, verbatim
@@ -89,7 +89,7 @@ https://android-developers.googleblog.com/2026/06/Android-17.html ; accessed 202
   ... automatically cancelled when the ViewModel is cleared"; UDF = "state flows down and events flow up";
   layers = UI / (optional) domain / data, with the repository classes "expos[ing] data to the rest of the
   app" and "centraliz[ing] changes to the data." `StateFlow` + `stateIn(viewModelScope,
-SharingStarted.WhileSubscribed(5_000), initialValue)` is the recommended UI-state output;
+  SharingStarted.WhileSubscribed(5_000), initialValue)` is the recommended UI-state output;
   `collectAsStateWithLifecycle` (in `lifecycle-runtime-compose`) collects lifecycle-aware. Exact
   `collectAsStateWithLifecycle` signature not captured verbatim — `[Unverified]` on the exact signature
   (confirm the parameter list against the AndroidX `lifecycle-runtime-compose` reference at authoring),

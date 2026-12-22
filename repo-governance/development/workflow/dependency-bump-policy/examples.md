@@ -7,7 +7,7 @@ when_to_use: Use as a reference when classifying a real bump into Path A, B, or 
 
 ## Example 1: Path A (LTS, Recent Patch)
 
-Node.js: `package.json` `volta.node` = `"24.15.0"`. Released 2026-04-15 (30 days before the bump on 2026-05-15). LTS Krypton confirmed. CVE-clean per NVD. **Decision: keep at 24.15.0** — LTS path overrides the 60-day rule.
+Node.js (historical example): `.mise.toml` Node pin = `"24.15.0"`. Released 2026-04-15 (30 days before the bump on 2026-05-15). LTS Krypton confirmed. CVE-clean per NVD. **Decision: keep at 24.15.0** — LTS path overrides the 60-day rule.
 
 ## Example 2: Path B (Non-LTS, Eligible Older Version)
 

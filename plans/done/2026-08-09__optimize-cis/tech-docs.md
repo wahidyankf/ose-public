@@ -373,7 +373,7 @@ while every build actually runs on `1.95.0`. The check cannot detect the drift i
   Rust requirement as `>= 1.80 (MSRV) | apps/coralpolyp-be/Cargo.toml`, but that file declares
   `1.88`. The doc is stale and is the likely origin of the orphaned `1.80` toolchain.
 - `ose-primer` and the private sibling both carry `docs/.../rust/README.md:84` → `**Version**: Rust 1.82+
-(stable)`, a hardcoded number matching no declaration. `ose-public` and `beaver-nest` instead
+  (stable)`, a hardcoded number matching no declaration. `ose-public` and `beaver-nest` instead
   point at `Cargo.toml` with no number — the correct pattern, and the one to converge on.
 
 **Why `1.95.0` and not the newest.** Latest stable is **1.97.1**, released 2026-07-14 — 25 days old

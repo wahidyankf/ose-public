@@ -9,6 +9,7 @@ Use these conventions to decide where a document belongs, how to name it, and ho
 
 ## Documents
 
+- [JavaScript Toolchain Convention](./javascript-toolchain.md) — The package manager, runtime, strict lint, format, and teaching scope. Use when setting up or reviewing JavaScript tooling.
 - [App README vs Specs Convention](./app-readme-vs-specs.md) — Defines what content lives in app/infra READMEs vs specs/, the logical-owner-corpus spec tree shape, and the PM-readability contract for specs/. Use when deciding whether content belongs in an app README or in its specs/ tree, or when shaping a specs/apps/ tree.
 - [Command-Line Interface Convention](./command-line-interface.md) — Fixes the exit vocabulary and stream, input, output, diagnostic, and help behaviour of a command-line tool. Read before building or changing a command-line entry point.
 - [Deterministic vs AI Validation Split Convention](./deterministic-vs-ai-validation-split.md) — Which validation layer owns which governance category. Use when placing a validation rule.

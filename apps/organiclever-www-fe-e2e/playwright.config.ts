@@ -7,7 +7,12 @@ import { defineBddConfig } from "playwright-bdd";
 // which would read a developer's real .env.local instead of test fixtures.
 process.env.APP_ENV ??= "test";
 
-const workspaceRoot = path.resolve(__dirname, "../..");
+const workspaceRoot = path.resolve(import.meta.dirname, "../..");
+const inCi = Boolean(process.env.CI);
+const ciRetries = 2;
+const configuredBaseUrl = process.env.BASE_URL;
+const baseUrl =
+  configuredBaseUrl === undefined || configuredBaseUrl === "" ? "http://localhost:3200" : configuredBaseUrl;
 
 const testDir = defineBddConfig({
   featuresRoot: workspaceRoot,
@@ -19,23 +24,23 @@ const testDir = defineBddConfig({
 export default defineConfig({
   testDir,
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  forbidOnly: inCi,
+  retries: inCi ? ciRetries : 0,
+  workers: inCi ? 1 : undefined,
   reporter: [["list"], ["html"], ["junit", { outputFile: "test-results/junit.xml" }]],
   use: {
-    baseURL: process.env.BASE_URL || "http://localhost:3200",
+    baseURL: baseUrl,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "npx nx run organiclever-www:start",
+    command: "pnpm exec nx run organiclever-www:start",
     url: "http://localhost:3200",
     reuseExistingServer: true,
-    timeout: 120000,
+    timeout: 120_000,
     cwd: workspaceRoot,
   },
-  projects: process.env.CI
+  projects: inCi
     ? [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }]
     : [
         { name: "chromium", use: { ...devices["Desktop Chrome"] } },

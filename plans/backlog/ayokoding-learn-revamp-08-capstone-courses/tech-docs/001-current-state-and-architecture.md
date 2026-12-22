@@ -35,7 +35,7 @@ outline` to all eight; plan 03 adds `category`, `description`, and, for an outli
   binding for shape 2, `capstone-data-pipeline`; the exemption that replaces it is in
   [006](./006-e2e-rebinding-and-testing-strategy.md#modified-feature-course-landing-headerfeature-plan-03).
 - **Outline anchors.** After plan 07 merges, these eight are the only courses left with `status:
-outline`, so some E2E steps written in plans 02 to 04 name one of them as "an outline course"
+  outline`, so some E2E steps written in plans 02 to 04 name one of them as "an outline course"
   ([006](./006-e2e-rebinding-and-testing-strategy.md#outline-anchors-tests-that-use-a-real-outline-course)).
 - **Prerequisite readiness.** Every prerequisite is an existing, filled course, with one in-plan
   exception (`capstone-lead-at-altitude` needs `capstone-concurrency-and-systems`). Two prerequisites are

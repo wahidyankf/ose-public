@@ -63,7 +63,7 @@ Next.js usage in this platform follows the software engineering principles from 
 2. **[Explicit Over Implicit](../../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Next.js enforces through file-system routing, explicit data fetching, clear rendering strategies
 3. **[Immutability Over Mutability](../../../../../../repo-governance/principles/software-engineering/immutability.md)** - Use immutable state updates, Server Components (read-only), pure server functions
 4. **[Pure Functions Over Side Effects](../../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - Server Components are pure, Server Actions handle side effects, functional core patterns
-5. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Next.js enables through Volta pinning, package-lock.json, consistent builds, predictable caching
+5. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Next.js enables through mise pins, pnpm-lock.yaml, consistent builds, predictable caching
 
 **See Also**: [Functional Programming](functional-programming.md) — for FP patterns with Next.js.
 
@@ -683,7 +683,7 @@ Production-ready out of the box:
 Excellent development workflow:
 
 - **TypeScript First** - Built-in TypeScript support
-- **ESLint Integration** - Opinionated linting rules
+- **External quality gates** - Run the project's strict Oxlint, Oxfmt and TypeScript checks explicitly
 - **Fast Refresh** - Instant updates without losing state
 - **Error Overlay** - Clear error messages in development
 - **Turbopack** - Fast development builds (Next.js 16+)
@@ -1009,25 +1009,31 @@ export function isWealthAboveNisab(wealth: Money, nisab: NisabThreshold): boolea
 **Create new Next.js application:**
 
 ```bash
-# Using create-next-app
-npx create-next-app@latest ose-platform-nextjs \
+# Use an approved exact create-next-app release
+pnpm dlx 'create-next-app@<approved-version>' ose-platform-nextjs \
   --typescript \
   --tailwind \
-  --eslint \
+  --no-linter \
+  --use-pnpm \
+  --skip-install \
   --app \
   --src-dir \
   --import-alias "@/*"
 
-# Or in Nx workspace (future)
-nx generate @nx/next:application ose-platform-nextjs
+# Or in an Nx workspace with an approved @nx/next dependency
+pnpm exec nx generate @nx/next:application ose-platform-nextjs
 
-# Install dependencies
+# After establishing exact approved dependency versions and workspace policy
 cd ose-platform-nextjs
-npm install
+pnpm install
+pnpm audit --audit-level=low
 
 # Start development server
-npm run dev
+pnpm run dev
 ```
+
+Commit the generated lockfile and use `pnpm install --frozen-lockfile` in subsequent setups. See the official
+[create-next-app options](https://nextjs.org/docs/app/api-reference/cli/create-next-app) for generator flags.
 
 ### Configuration
 
@@ -1461,76 +1467,63 @@ Extensions:
 
 ### Code Quality
 
-**ESLint** (built-in):
+Use the repository's strict `.oxlintrc.json` and `.oxfmtrc.json`, with oxlint 1.97.0, oxlint-tsgolint 7.0.2009,
+oxfmt 0.82.0 and TypeScript 7.0.2. Enable the supported framework rules in the project's lint configuration.
 
-```javascript
-// .eslintrc.json
-{
-  "extends": ["next/core-web-vitals", "next/typescript"],
-  "rules": {
-    // Custom rules
-  }
-}
+```bash
+pnpm exec oxlint -c .oxlintrc.json --deny-warnings --type-aware .
+pnpm exec oxfmt --check .
+pnpm exec tsc -p tsconfig.json
 ```
 
-**Prettier**:
-
-```json
-{
-  "semi": true,
-  "singleQuote": true,
-  "tabWidth": 2,
-  "trailingComma": "es5",
-  "printWidth": 100
-}
-```
+Next.js 16 requires external lint execution as part of the project's quality gates. See the
+[version 16 migration guide](https://nextjs.org/docs/app/guides/upgrading/version-16#next-lint-command).
 
 ### Reproducible Development
 
-**Version Management** (package.json):
+**Version management** (`.mise.toml`):
 
-```json
-{
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  },
-  "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
-  }
-}
+```toml
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
 ```
+
+Set `"packageManager": "pnpm@12.29.0"` in `package.json`.
 
 **Docker Development**:
 
+Select a verified, approved toolchain image by digest that contains the pinned Node.js and pnpm versions. This
+example assumes one Next.js application with standalone output and accepts that image as a build argument.
+
 ```dockerfile
-FROM docker.io/library/node:24-alpine AS base
+ARG TOOLCHAIN_IMAGE
+FROM ${TOOLCHAIN_IMAGE} AS base
 
 # Install dependencies only when needed
 FROM base AS deps
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 # Development
 FROM base AS dev
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "run", "dev"]
 
 # Production build
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 # Production runner
 FROM base AS runner
 WORKDIR /app
-ENV NODE_ENV production
+ENV NODE_ENV=production
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static

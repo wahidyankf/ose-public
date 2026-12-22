@@ -27,8 +27,8 @@ when_to_use: Use when justifying investment in version pinning or environment au
 
 **Apply from day one for**:
 
-- PASS: Runtime versions (Node.js, npm, Python, Java)
-- PASS: Dependency versions (package-lock.json, yarn.lock)
+- PASS: Runtime versions (Node.js, pnpm, Python, Java)
+- PASS: Dependency versions (pnpm-lock.yaml)
 - PASS: Build tool versions (webpack, TypeScript)
 - PASS: Development tools (linters, formatters)
 - PASS: Environment configuration (env vars, config files)

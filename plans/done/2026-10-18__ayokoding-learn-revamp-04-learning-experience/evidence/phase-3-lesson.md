@@ -52,7 +52,7 @@ the new E2E step files (fixed in the steps, no app weakening):
   Analytics `POST` beacon. Narrowed to: no request carries the key or the record (any origin), and
   every request to the app's own origin is `GET`.
 - S4 asserted zero `role="alert"` elements, but lesson content legitimately renders web-ui `<Alert
-role="alert">` callouts; changed to assert that no alert reports an error.
+  role="alert">` callouts; changed to assert that no alert reports an error.
 
 ### Deferred: Phase 3 DEV screenshot
 

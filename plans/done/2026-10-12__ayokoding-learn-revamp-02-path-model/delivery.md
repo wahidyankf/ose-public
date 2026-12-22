@@ -371,7 +371,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 ### AC-1.1 — Frontmatter schema accepts only `outline`
 
 - [x] [AI] **RED:** in `tests/unit/features/content/core/schemas.test.ts` add cases: `status:
-"outline"` parses; no `status` parses; `status: "draft"` fails. Run
+  "outline"` parses; no `status` parses; `status: "draft"` fails. Run
       `UNIT-FE tests/unit/features/content/core/schemas.test.ts`. Acceptance: the `"outline"` case fails
       (the key is stripped or rejected today); save the output.
 - [x] [AI] **GREEN:** in `apps/ayokoding-www/src/features/content/core/schemas.ts` add
@@ -541,7 +541,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
       `superRefine` from tech-docs/002 to `core/schemas.ts`; add `markerNotAllowed` and the marked
       exemption to `checkPathModelIntegrity`. Rerun. Acceptance: pass.
 - [x] [AI] **REFACTOR:** put the comment `// Decision 39: plan 06 removes the accounting entries; plan 07
-deletes this module` at the top of the allowlist module and next to the schema field. Run `QUICK`.
+  deletes this module` at the top of the allowlist module and next to the schema field. Run `QUICK`.
       Acceptance: exit 0.
 
 - [x] [AI] **Freeze legacy membership:** create

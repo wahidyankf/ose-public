@@ -29,5 +29,5 @@ This protocol does **not** apply to:
 This rule applies to:
 
 - All AI agents defined in `agents/` and routed through `.claude/agents/`, `.codex/agents/`, and `.opencode/agents/`.
-- All automation scripts, npm scripts, and CI workflows that could trigger a PR merge.
+- All automation scripts, pnpm scripts, and CI workflows that could trigger a PR merge.
 - All pull requests targeting any branch in the repository.

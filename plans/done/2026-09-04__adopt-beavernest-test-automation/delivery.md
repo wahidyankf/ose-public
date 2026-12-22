@@ -704,7 +704,7 @@ difference blocks both merges.
 > mandatory `pr-leak-review` pass on the initial head found a real finding —
 > `apps/rhino-cli/tests/unit/coverage.json`, newly tracked by the relocation, embeds the committing
 > machine's absolute worktree path as coverlet's JSON dictionary keys (`machine_specific_absolute_path:
-1`), matching a defect class already fixed for `fsharp-crane-core`/`fsharp-env-loader` on the
+> 1`), matching a defect class already fixed for `fsharp-crane-core`/`fsharp-env-loader` on the
 > `ose-public` side. The actual untrack took three attempts: the first two used
 > `git commit --only -- ... coverage.json`, and `--only` re-includes a named path's current
 > working-tree content when building its temporary commit index regardless of a preceding
@@ -714,7 +714,7 @@ difference blocks both merges.
 > genuinely absent. `coverage.json` is now gitignored to prevent recurrence. A third
 > `pr-leak-review` pass came back fully clean (0 findings) on the corrected head. CI then failed a
 > second, different test — `pruneOrphans tolerates a crate whose target symlink has a malformed
-(empty-string) raw target` — a genuine kernel-level OS difference rather than a flaky test:
+> (empty-string) raw target` — a genuine kernel-level OS difference rather than a flaky test:
 > macOS/BSD's `symlink(2)` accepts an empty-string target at the syscall level, but Linux's rejects
 > it outright (`ENOENT`), so the on-disk artifact the test needs cannot be constructed there at all;
 > branched the malformed-target assertions on `RuntimeInformation.IsOSPlatform(OSX)`, keeping the OS
@@ -744,7 +744,7 @@ difference blocks both merges.
 > `test:coverage` threshold moved 95% to 99% (`/p:Include=[crane]*`, 99.83% actual, 104 tests);
 > `test:layout:validation`, `coverage:policy:validation`, and `package-manifest:policy:validation`
 > targets added and green (`native-layout-valid ... executable=13`, `coverage-policy-valid ...
-threshold=99`, `manifest-not-present`). A real production bug surfaced during this work —
+> threshold=99`, `manifest-not-present`). A real production bug surfaced during this work —
 > `PdfExtractionCache.fs`'s `CachedExtraction` record was `type private`, capping property
 > visibility below what `System.Text.Json`'s reflection converter needs, so every cache write
 > serialized as `{}` and every read silently fell through to the inner port; fixed by dropping
@@ -783,13 +783,13 @@ widen the owner allocation.
 >
 > **Pause Safety:** Phase 8B is coherent at a natural pause only after every gate above passes. Safe
 > to stop. To resume in `R-PUB:worktrees/adopt-beavernest-test-automation`: `rtk
-apps/rhino-cli/scripts/rhino-bin.sh test-contract registry validate --require-behavior-state
-active`, `rtk apps/rhino-cli/scripts/rhino-bin.sh test-contract registry validate-mapping --all`,
+> apps/rhino-cli/scripts/rhino-bin.sh test-contract registry validate --require-behavior-state
+> active`, `rtk apps/rhino-cli/scripts/rhino-bin.sh test-contract registry validate-mapping --all`,
 > and `rtk nx run-many -t
-test:quick,test:coverage,test:behavior:coverage,test:layout:validation,package-manifest:policy:validation,specs:structure-validation
---projects=fsharp-env-loader`. (The original `test:behavior:seed`-then-activate two-step never
+> test:quick,test:coverage,test:behavior:coverage,test:layout:validation,package-manifest:policy:validation,specs:structure-validation
+> --projects=fsharp-env-loader`. (The original `test:behavior:seed`-then-activate two-step never
 > shipped a `test:behavior:seed` target — see the Execution state below — so `registry
-validate`/`validate-mapping` take no `--project` filter; both are whole-registry commands.)
+> validate`/`validate-mapping` take no `--project` filter; both are whole-registry commands.)
 
 ### `D-O-PUB-FS-ENV` delivery lifecycle
 
@@ -805,7 +805,7 @@ validate`/`validate-mapping` take no `--project` filter; both are whole-registry
 > `PortResolver.fs`'s `minPort`/`maxPort` from plain `let` bindings to `[<Literal>]` — a plain
 > `let`'s module `.cctor` line is coverlet-invisible even though every port-bound test forces it to
 > run, while a true compile-time constant has no `.cctor` to miscount). `registry validate
---require-behavior-state active` now reports `bootstrap:0,active:24` — no bootstrap owner remains
+> --require-behavior-state active` now reports `bootstrap:0,active:24` — no bootstrap owner remains
 > anywhere in the registry. One real concurrency bug surfaced and was fixed during this work: the
 > env-tier scenarios mutate real process environment variables (`APP_ENV` and friends), which raced
 > under xunit's default one-collection-per-module parallelism exactly as
@@ -836,7 +836,7 @@ validate`/`validate-mapping` take no `--project` filter; both are whole-registry
 > `./index` to `../../src/index`), and `vitest.config.ts`'s `include` moved from `src/**` to
 > `tests/unit/**`. `test:layout:validation`, `coverage:policy:validation`, and
 > `package-manifest:policy:validation` targets added and green (`native-layout-valid ...
-executable=3`, `coverage-policy-valid ... threshold=99`, `manifest-consumer-verified`).
+> executable=3`, `coverage-policy-valid ... threshold=99`, `manifest-consumer-verified`).
 > PR: [wahidyankf/ose-public#440](https://github.com/wahidyankf/ose-public/pull/440).
 
 ## Phase 10A: Migrate `O-PUB-WEB-TOKEN`
@@ -858,10 +858,10 @@ executable=3`, `coverage-policy-valid ... threshold=99`, `manifest-consumer-veri
 
 > **Execution state:** Landed on `phase8-10-owners` alongside 8A/8B/9. `web-ui-token`'s
 > `test:coverage` target was an echo placeholder (`AC-COVERAGE`-vacuous); replaced with a real `npx
-vitest run --coverage --coverage.thresholds.lines=99` (6 tests, 100% lines).
+> vitest run --coverage --coverage.thresholds.lines=99` (6 tests, 100% lines).
 > `test:layout:validation`, `coverage:policy:validation`, and `package-manifest:policy:validation`
 > targets added and green (`native-layout-valid ... executable=1`, `coverage-policy-valid ...
-threshold=99`, `manifest-consumer-verified`).
+> threshold=99`, `manifest-consumer-verified`).
 > PR: [wahidyankf/ose-public#440](https://github.com/wahidyankf/ose-public/pull/440).
 
 ## Phase 10B: Migrate `O-PRI-TS-TOKEN`
@@ -1560,7 +1560,7 @@ separate lifecycle from the as-built cohesive delivery below and must not admit 
 
 > Rolled out `test:behavior:coverage:{unit,integration,e2e}` to the two remaining migrated
 > projects (`ts-ui`, `ts-ui-tokens`) that never got the target once `test-contract bdd validate
---project/--adapter` (PR #147, ported to public as PR #462) made it real. Fixed `rhino-cli`'s own
+> --project/--adapter` (PR #147, ported to public as PR #462) made it real. Fixed `rhino-cli`'s own
 > `test:behavior:coverage:*` targets to call `rhino-bin.sh` instead of raw `dotnet run`, avoiding a
 > build race under concurrent `nx run-many` fan-out — the same fix landed on the public side.
 >
@@ -1755,7 +1755,7 @@ below means that validated value, so the lifecycle remains resumable across a lo
 >
 > Independently re-verified: `test-contract bdd validate --project/--adapter` for every rolled-out
 > project reports `behavior-coverage-valid` or correctly `not-applicable`/`delegated`; `nx affected
--t test:quick --base=origin/main --head=HEAD` green across 26 projects/42 tasks (confirmed twice —
+> -t test:quick --base=origin/main --head=HEAD` green across 26 projects/42 tasks (confirmed twice —
 > once triggering the messaging regression, once clean after the fix); `dotnet test` on rhino-cli's
 > own unit suite: 2460 passed, 0 failed; `governance readme-index validate` passed; parity manifest
 > current.

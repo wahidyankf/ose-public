@@ -130,7 +130,7 @@ Memory was not the limit: about 5 GB was available throughout (7.6 GB total, swa
    build left `apps/ayokoding-www/.next` at about **18 GB** in the working tree (`.next/standalone`
    about 9.0 GB, `.next/server` about 8.9 GB, almost all of it `server/app/en/learn` prerendered
    output, 23,036 files under `server/app`). The builder stage runs `COPY apps/ayokoding-www/
-./apps/ayokoding-www/`, which therefore wrote that 18 GB into a layer before `next build` even
+   ./apps/ayokoding-www/`, which therefore wrote that 18 GB into a layer before `next build` even
    started. `.next` is gitignored, so a clean CI checkout does not have it; a developer machine
    that has built natively does.
 2. **The app-level ignore file does not apply to this build.** `apps/ayokoding-www/.dockerignore`

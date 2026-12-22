@@ -86,7 +86,7 @@ Studio + the Android SDK/Gradle are the practical baseline (emulator/AVD); the t
   ... automatically cancelled when the ViewModel is cleared"; UDF = "state flows down and events flow up";
   layers = UI / (optional) domain / data, with the repository classes "expos[ing] data to the rest of the
   app" and "centraliz[ing] changes to the data." `StateFlow` + `stateIn(viewModelScope,
-SharingStarted.WhileSubscribed(5_000), initialValue)` is the recommended UI-state output;
+  SharingStarted.WhileSubscribed(5_000), initialValue)` is the recommended UI-state output;
   `collectAsStateWithLifecycle` (in `lifecycle-runtime-compose`) collects lifecycle-aware. Exact
   `collectAsStateWithLifecycle` signature not captured verbatim — `[Needs Verification]` on the signature,
   `[Verified]` on existence + dependency + UDF/ViewModel quotes.

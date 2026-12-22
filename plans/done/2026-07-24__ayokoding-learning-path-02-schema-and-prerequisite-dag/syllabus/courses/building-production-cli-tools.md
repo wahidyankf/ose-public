@@ -71,13 +71,13 @@ flagged for re-pull at authoring time.
   code; do NOT pin a version in shipped prose, keep the toolchain at "a current stable".
 - **Rust arg-parser** — `[Verified]` at 2026-07-12, `clap` latest is **v4.6.1** and `clap_complete` (shell
   completion) is **v4.6.7** (crates.io/crates/clap, crates.io/crates/clap_complete). **`[Needs
-Verification]` at authoring** — re-pull before drafting; keep unpinned in prose.
+  Verification]` at authoring** — re-pull before drafting; keep unpinned in prose.
 - **TTY detection** — `[Verified]` `isatty(3)` / the Go `term.IsTerminal` / Rust `std::io::IsTerminal`
   (stable since Rust 1.70) are the standard interactive-terminal checks (man7.org/linux/man-pages/man3/
   isatty.3, doc.rust-lang.org/std/io/trait.IsTerminal.html). Exact Go helper package is `[Needs
-Verification]` at authoring (`golang.org/x/term` vs a parser-provided helper).
+  Verification]` at authoring (`golang.org/x/term` vs a parser-provided helper).
 - **Cross-compilation** — `[Verified]` Go uses `GOOS`/`GOARCH` env vars; Rust uses `cargo build --target
-<triple>` with `rustup target add` (go.dev/doc, doc.rust-lang.org/rustc/targets). Single static binaries
+  <triple>` with `rustup target add` (go.dev/doc, doc.rust-lang.org/rustc/targets). Single static binaries
   are the distribution model for both.
 
 ## Concepts

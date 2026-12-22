@@ -11,9 +11,9 @@ when_to_use: Use when CI fails after a push, to confirm the correct response is 
 
 ```bash
 # Before pushing
-npm test  # Verify tests pass
-npm run lint  # Verify linting passes
-npm run build  # Verify build succeeds
+pnpm test  # Verify tests pass
+pnpm run lint  # Verify linting passes
+pnpm run build  # Verify build succeeds
 
 git push origin main
 

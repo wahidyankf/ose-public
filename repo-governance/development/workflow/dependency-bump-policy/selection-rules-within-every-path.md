@@ -17,7 +17,7 @@ Rationale: staying as current as the constraints allow minimizes the upgrade gap
 
 The selected version MUST be free of known **fatal functional defects** for the capability it provides. Reject a candidate version — even when it is CVE-clean and older than 60 days — if any of the following hold:
 
-- It is **yanked or deprecated** on its registry (`npm view <pkg> deprecated`, crates.io yank flag, NuGet unlisted, etc.)
+- It is **yanked or deprecated** on its registry (`pnpm view <pkg> deprecated`, crates.io yank flag, NuGet unlisted, etc.)
 - It carries an **open release-blocker / regression advisory** from the upstream maintainer
 - It has a **widely-reported broken-build, data-loss, or crash bug** affecting its primary function
 

@@ -10,13 +10,13 @@ const bddTestDir = defineBddConfig({
   tags: "not @e2e-exempt",
 });
 
-export default defineConfig({
+const config = defineConfig({
   testDir: ".",
   snapshotDir: "./screenshots/components.visual.spec.ts",
   snapshotPathTemplate: "{snapshotDir}/{arg}{ext}",
   fullyParallel: false,
   workers: 1,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: Boolean(process.env.CI),
   reporter: "list",
   use: {
     baseURL: "http://localhost:6006",
@@ -39,7 +39,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "npx storybook dev -p 6006 --no-open --ci",
+    command: "pnpm exec storybook dev -p 6006 --no-open --ci",
     port: 6006,
     reuseExistingServer: true,
     cwd: "../..",
@@ -58,3 +58,29 @@ export default defineConfig({
     },
   ],
 });
+const {
+  testDir,
+  snapshotDir,
+  snapshotPathTemplate,
+  fullyParallel,
+  workers,
+  forbidOnly,
+  reporter,
+  use,
+  expect,
+  projects,
+} = config;
+const webServer: ReturnType<typeof defineConfig>["webServer"] = config.webServer;
+export {
+  testDir,
+  snapshotDir,
+  snapshotPathTemplate,
+  fullyParallel,
+  workers,
+  forbidOnly,
+  reporter,
+  use,
+  expect,
+  webServer,
+  projects,
+};

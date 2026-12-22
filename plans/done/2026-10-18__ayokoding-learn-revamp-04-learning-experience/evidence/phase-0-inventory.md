@@ -51,8 +51,8 @@ Bindings that assert extension-phase content is visible and must open the closed
 first after Phase 4:
 
 - E2E `apps/ayokoding-www-fe-e2e/tests/e2e/steps/course-paths.steps.ts`: `the core phase's courses
-appear before the extension phase's courses`; `an "Optional extensions" heading appears after the
-last core phase`; `every extension phase is listed under that heading` (uses the generalist-track
+  appear before the extension phase's courses`; `an "Optional extensions" heading appears after the
+  last core phase`; `every extension phase is listed under that heading` (uses the generalist-track
   fixture via `loadGeneralistTrack`).
 - Unit `apps/ayokoding-www/tests/unit/fe-steps/path-phases.steps.tsx` (core/extension ordering).
 

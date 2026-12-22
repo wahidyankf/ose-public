@@ -170,10 +170,10 @@ its terminal disposition.
 ### DU1: a gate's command shape is a claim about the tool, and it was wrong
 
 - **Observed**: the plan specified `command: golangci-lint run` behind `scope: affected-file-type,
-glob: "*.go"`, by analogy with `shellcheck` and `format-verify-gofmt`. The analogy does not hold.
+  glob: "*.go"`, by analogy with `shellcheck` and `format-verify-gofmt`. The analogy does not hold.
   Probing 2.11.3 showed `golangci-lint run pkg/a/a.go pkg/b/b.go` exits **7** with `named files must
-all be in one directory`, and invoking it where there is no `go.mod` exits **5** with `no go files
-to analyze`. Both were certain to fire — the first on any commit touching two Go packages, the
+  all be in one directory`, and invoking it where there is no `go.mod` exits **5** with `no go files
+  to analyze`. Both were certain to fire — the first on any commit touching two Go packages, the
   second on every run, since the gate invokes from the repository root.
 - **Generalizes because**: `scope: affected-file-type` is a promise that the tool accepts an
   arbitrary flat file list from the repository root. `shellcheck` and `gofmt` honour it because they
@@ -183,16 +183,16 @@ to analyze`. Both were certain to fire — the first on any commit touching two 
   shape is part of its contract" below — one subject, two symptoms. The instance is fixed here by
   `scripts/lint-golangci.sh`, following the `scripts/verify-gofmt.sh` precedent. The general rule —
   probe an unfamiliar tool against a two-directory input before claiming `scope:
-affected-file-type` — has no non-code home today: the gate schema is documented in
+  affected-file-type` — has no non-code home today: the gate schema is documented in
   `repo-config.yml`'s own comment block, so stating it durably means editing that schema, which
   belongs to a gate-machinery delivery. Handoff evidence: golangci-lint 2.11.3 exits 7 with `named
-files must all be in one directory` and 5 with `no go files to analyze`.
+  files must all be in one directory` and 5 with `no go files to analyze`.
 
 ### DU1: the config-driven doctor inventory reaches further than D-9 claimed
 
 - **Observed**: D-9 justified `doctor.extra-tools` as a way to get a `go` row without a `rhino-cli`
   edit. It turned out to do more: `repo-config validate` rejected `lint-golangci` with `unknown
-Doctor tool "golangci-lint"` until the linter was declared there too. So `extra-tools` also
+  Doctor tool "golangci-lint"` until the linter was declared there too. So `extra-tools` also
   satisfies a gate's `doctor-tools:` dependency — meaning a new gate can declare an unknown external
   tool without touching F# at all. Two tools registered, still zero `rhino-cli` diff.
 - **Generalizes because**: a decision record predicts a benefit from a mechanism's stated purpose.
@@ -259,7 +259,7 @@ Doctor tool "golangci-lint"` until the linter was declared there too. So `extra-
   provisioning the `lint` group properly. The general fix — intersect provisioning with a gate's
   declared file scope, so a dormant gate costs nothing — spans `apps/rhino-cli` and
   `.github/workflows/`, both code. Handoff evidence: `lint-golangci` is scoped `affected-file-type,
-glob: "*.go"`, yet its `doctor-tools: [golangci-lint]` is provisioned on every PR the `lint` group
+  glob: "*.go"`, yet its `doctor-tools: [golangci-lint]` is provisioned on every PR the `lint` group
   runs on, and the tool must therefore be installable on every platform that group runs on.
 
 ### DU1/DU2: an `all-file-type` gate makes the working tree part of the delivery unit
@@ -326,7 +326,7 @@ glob: "*.go"`, yet its `doctor-tools: [golangci-lint]` is provisioned on every P
 
 - **Observed**: DU1 extended `behaviour-coverage.mjs` to extract Godog bindings from `.go` files,
   and every DU1 gate passed. DU3 then failed on `owner test:unit must enforce at least 99% line
-coverage` — with a real, demonstrated 100% floor in place. `unitLineCoverageThreshold` recognises
+  coverage` — with a real, demonstrated 100% floor in place. `unitLineCoverageThreshold` recognises
   vitest, Coverlet, the XPlat collector, and JaCoCo; it had no Go arm.
 - **Generalizes**: adding a language to a validator has **two** independent halves — _reading_ the
   language's binding syntax, and _recognising_ the language's gate declarations. They live in
@@ -372,7 +372,7 @@ coverage` — with a real, demonstrated 100% floor in place. `unitLineCoverageTh
 - **Observed**: `apps/islamic-be/tools.go` carried the conventional `//go:build tools` pin. Local
   `nx run islamic-be:lint` — `golangci-lint run` over `./...` — reported zero issues. CI's `lint`
   group failed with `typechecking error: build constraints exclude all Go files in
-apps/islamic-be`. Same source tree, same linter, same version; the gate passes an explicit
+  apps/islamic-be`. Same source tree, same linter, same version; the gate passes an explicit
   per-directory list derived from the changed files, and `./...` silently skips a directory whose
   files are all build-excluded while a named directory becomes a hard typecheck failure.
 - **Generalizes because**: "it passes locally" is only evidence about the shape you ran. A gate that

@@ -41,7 +41,7 @@
 - **Observation**: none of these were regressions from this plan's diff — every failure disappeared
   when the same target was rebuilt fresh and re-run alone, outside the 25-project parallel load.
 - **Why it might generalize**: every plan's Phase-6-equivalent step (`repo-governance/workflows/plan/
-plan-execution.md` §2b) runs this same broad affected suite after a delivery-unit merge, and will
+  plan-execution.md` §2b) runs this same broad affected suite after a delivery-unit merge, and will
   keep re-hitting this same class of false failure without a documented "rebuild + isolate before
   calling it a regression" heuristic.
 - **Terminal state**: routed inline to `repo-governance/workflows/plan/plan-execution.md` (small,
@@ -57,7 +57,7 @@ plan-execution.md` §2b) runs this same broad affected suite after a delivery-un
   `net::ERR_CONNECTION_REFUSED` at `localhost:3300`.
 - **Observation**: this project's `playwright.config.ts` has no `webServer` block and its own
   `apps/ose-app-web-e2e/README.md` already documents the required manual pre-step (`nx dev
-ose-app-web` and `nx dev ose-be` before running `test:e2e`) — this is intentional (the app needs a
+  ose-app-web` and `nx dev ose-be` before running `test:e2e`) — this is intentional (the app needs a
   live F# backend, unlike its statically-buildable sibling `organiclever-app-web-e2e`), not an
   undocumented gap.
 - **Terminal state**: discarded — the durable surface (the project's own README) already catches

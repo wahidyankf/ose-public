@@ -6,7 +6,10 @@
 
 const longDate: Intl.DateTimeFormatOptions = { year: "numeric", month: "long", day: "numeric" };
 
-export function rewriteLastUpdated(root: ParentNode = document, timeZone?: string): void {
+export function rewriteLastUpdated(
+  root: Readonly<Pick<ParentNode, "querySelectorAll">> = document,
+  timeZone?: string,
+): void {
   const locale = document.documentElement.lang === "id" ? "id-ID" : "en-US";
   for (const time of root.querySelectorAll<HTMLTimeElement>("time[data-last-updated]")) {
     const instant = new Date(time.getAttribute("datetime") ?? "");

@@ -1,6 +1,8 @@
 "use client";
 
-import { cn } from "../../utils/cn";
+import type { ReactElement } from "react";
+
+import { cn } from "#ui/utils/cn";
 
 export interface ToggleProps {
   value: boolean;
@@ -9,7 +11,7 @@ export interface ToggleProps {
   disabled?: boolean;
 }
 
-export function Toggle({ value, onChange, label, disabled = false }: ToggleProps) {
+export function Toggle({ value, onChange, label, disabled = false }: Readonly<ToggleProps>): ReactElement {
   const button = (
     <button
       type="button"
@@ -17,7 +19,9 @@ export function Toggle({ value, onChange, label, disabled = false }: ToggleProps
       aria-label={label}
       aria-checked={value}
       disabled={disabled}
-      onClick={() => onChange(!value)}
+      onClick={() => {
+        onChange(!value);
+      }}
       className={cn(
         "relative inline-flex h-[28px] w-[48px] shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
         value ? "bg-[var(--hue-teal)]" : "bg-[var(--warm-200)]",
@@ -32,7 +36,7 @@ export function Toggle({ value, onChange, label, disabled = false }: ToggleProps
     </button>
   );
 
-  if (label) {
+  if (label !== undefined && label !== "") {
     return (
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-medium">{label}</span>

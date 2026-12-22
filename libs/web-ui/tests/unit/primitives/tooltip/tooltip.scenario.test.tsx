@@ -1,6 +1,9 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "../../../../src/primitives/tooltip/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider } from "#ui/primitives/tooltip";
+import { TooltipTestTrigger } from "./tooltip-test-trigger";
+
+const SAVE_TOOLTIP_TEXT = "Save draft";
 
 describe("Tooltip scenarios", () => {
   // @scenario specs/libs/web-ui/behaviours/tooltip/tooltip.feature: A tooltip shows on hover and on keyboard focus
@@ -8,20 +11,20 @@ describe("Tooltip scenarios", () => {
     render(
       <TooltipProvider delayDuration={0}>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button>Save</button>
-          </TooltipTrigger>
-          <TooltipContent>Save draft</TooltipContent>
+          <TooltipTestTrigger />
+          <TooltipContent>{SAVE_TOOLTIP_TEXT}</TooltipContent>
         </Tooltip>
       </TooltipProvider>,
     );
     const trigger = screen.getByRole("button", { name: "Save" });
 
     fireEvent.pointerMove(trigger, { pointerType: "mouse" });
-    expect((await screen.findAllByText("Save draft")).length).toBeGreaterThan(0);
+    const matchingTooltips = await screen.findAllByText("Save draft");
+    expect(matchingTooltips.length).toBeGreaterThan(0);
 
     fireEvent.pointerLeave(trigger, { pointerType: "mouse" });
     fireEvent.focus(trigger);
-    expect((await screen.findAllByText("Save draft")).length).toBeGreaterThan(0);
+    const visibleTooltips = await screen.findAllByText("Save draft");
+    expect(visibleTooltips.length).toBeGreaterThan(0);
   });
 });

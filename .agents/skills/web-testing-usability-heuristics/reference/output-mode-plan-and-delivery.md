@@ -42,7 +42,7 @@ mapped `tech-docs/` form:
   Omit only when the run captured no file-based evidence.
 
 After writing, add a one-line entry to `plans/backlog/README.md` if that index lists plans, and run
-the plan quality gate, including `rtk npm run lint:md`, over the new files.
+the plan quality gate, including `rtk pnpm run lint:md`, over the new files.
 
 ## Mode `delivery` — fold findings into an existing plan's `delivery.md`
 
@@ -60,5 +60,5 @@ Instead:
 - Fold each spec-suggestion (`USS-###`) into that same section as its own unchecked checkbox tied to
   the host plan's `specs/**` coverage steps.
 - Write cited screenshots into the **host plan's** `evidence/` subfolder.
-- Run `npm run lint:md` over the edited `delivery.md`, and return the same severity-count summary to
+- Run `pnpm run lint:md` over the edited `delivery.md`, and return the same severity-count summary to
   the orchestrator.

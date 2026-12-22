@@ -20,7 +20,7 @@ The orchestrator selects the best agent for each delivery checklist item using t
 4. **Match by framework/tool keywords**: If the item mentions a framework (Spring Boot, Ktor, FastAPI, Gin, Phoenix, Giraffe, Axum, Pedestal, Next.js, Flutter), use the agent for that framework's language.
 
 5. **Fallback (direct execution)**: If no specialized agent cleanly matches — e.g., a one-line edit to a governance
-   doc, a grep, a move of a document, or an `npm` command — the orchestrator executes the item directly via `Edit` /
+   doc, a grep, a move of a document, or a `pnpm` command — the orchestrator executes the item directly via `Edit` /
    `Bash` without delegating. Direct execution never covers creating, modifying, updating, or deleting code or
    declarative configuration, however small: such an item routes to `swe-developer`, per
    [SWE Delegation](../../../development/agents/swe-delegation.md). Other substantive changes route through an agent.

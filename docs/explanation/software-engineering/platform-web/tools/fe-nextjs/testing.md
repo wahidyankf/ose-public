@@ -60,13 +60,13 @@ This guide covers Next.js 16+ testing strategies for enterprise applications.
 
 ```bash
 # Testing libraries
-npm install --save-dev vitest @vitejs/plugin-react
-npm install --save-dev @testing-library/react @testing-library/jest-dom
-npm install --save-dev @testing-library/user-event
-npm install --save-dev @playwright/test
+pnpm add -D -E 'vitest@<approved-version>' '@vitejs/plugin-react@<approved-version>'
+pnpm add -D -E '@testing-library/react@<approved-version>' '@testing-library/jest-dom@<approved-version>'
+pnpm add -D -E '@testing-library/user-event@<approved-version>'
+pnpm add -D -E '@playwright/test@<approved-version>'
 
 # MSW for API mocking
-npm install --save-dev msw
+pnpm add -D -E 'msw@<approved-version>'
 ```
 
 ### Vitest Configuration
@@ -590,7 +590,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "npm run dev",
+    command: "pnpm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },

@@ -15,4 +15,4 @@ when_to_use: "Use when configuring or debugging a Husky git hook."
 - `.husky/post-merge` and `.husky/post-checkout` - Generate this machine's agent adapters after a merge or a branch
   checkout; they run no check and never fail
 
-**Why Husky**: Ensures all developers have the same git hooks configured automatically after running `npm install`. Hooks are stored in the repository (`.husky/` directory) for version control.
+**Why Husky**: Ensures all developers have the same git hooks configured automatically after running `pnpm install --frozen-lockfile`. Hooks are stored in the repository (`.husky/` directory) for version control.

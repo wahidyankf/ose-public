@@ -33,10 +33,10 @@ delegating item work; it never counts threads or promotes a numeric ceiling. See
   A `git worktree add` beyond the effective cap is a defect.
 - **HIPPO admits compute; read its pressure, never guess it.** Every compute-bearing node runs
   through one outer boundary from its worktree root: `rtk ./hippo run --class
-<transactional|ephemeral> --resource-tier <light|standard|heavy> --disk-path . -- <command>`. Use
-  `transactional` for writers (`npm install`, toolchain provision) and `ephemeral` for checks, tests,
-  and builds. `npm run <script>` is already guarded — never wrap it again; `npm install` and
-  `npm exec` do take the outer boundary. Before heavy work, read `./hippo status` (state/reason,
+  <transactional|ephemeral> --resource-tier <light|standard|heavy> --disk-path . -- <command>`. Use
+  `transactional` for writers (`pnpm install --frozen-lockfile`, toolchain provision) and `ephemeral` for checks, tests,
+  and builds. `pnpm run <script>` is already guarded — never wrap it again; `pnpm install --frozen-lockfile` and
+  `pnpm exec` do take the outer boundary. Before heavy work, read `./hippo status` (state/reason,
   free memory, CPU, owners, waiters). **If HIPPO is full, queue — never give up and never bypass.**
   Keep the node queued and retry the same guarded command until admission; a `capacity-deferred`
   result is never a failure, changes timing only, and never licenses a bare unguarded command.

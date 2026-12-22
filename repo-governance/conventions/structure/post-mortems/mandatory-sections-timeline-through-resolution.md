@@ -35,7 +35,7 @@ The proximate event that started the incident chain — the "what pulled the thr
 is distinct from the root cause, which is the condition that made the trigger consequential.
 
 Example distinction: Trigger = "Prettier reformatted a generated `.amazonq/` binding file after
-an `Edit` operation"; Root Cause = "Generated output files were not listed in `.prettierignore`,
+an `Edit` operation"; Root Cause = "Generated output files were not listed in `oxfmt ignorePatterns`,
 so the post-tool hook treated them as hand-authored content."
 
 ## 9. Contributing Factors

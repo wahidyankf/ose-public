@@ -49,7 +49,7 @@ describe("calculateOrderTotal", () => {
 
 ```bash
 # PASS: Profile first
-npm run profile
+pnpm run profile
 
 # Output shows:
 # calculateOrderTotal: 850ms (85% of total time) ← THIS is the bottleneck

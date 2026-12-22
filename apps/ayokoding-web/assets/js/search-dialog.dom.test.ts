@@ -1,13 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import {
-  arrowTarget,
-  enterTarget,
-  initSearchDialog,
-  statusText,
-  trapTarget,
-  type StatusMessages,
-} from "./search-dialog";
+import type { StatusMessages } from "./search-dialog";
+import { arrowTarget, enterTarget, initSearchDialog, statusText, trapTarget } from "./search-dialog";
+
+const noopCallback = (): void => undefined;
+
+const FOCUSABLE_ITEM_COUNT = 3;
+const LAST_FOCUSABLE_ITEM_INDEX = 2;
 
 // The search dialog markup layout.html renders: a header opener, the hidden dialog with its input, Close control, results
 // container, and the polite status region carrying its localised messages as data attributes.
@@ -37,37 +36,40 @@ const twoResults = `<ul data-search-results data-query="hello">
   <li data-result="/en/b"><a href="/en/b">Beta</a></li>
 </ul>`;
 
-function element<T extends HTMLElement>(selector: string): T {
-  const found = document.querySelector<T>(selector);
-  if (!found) {
-    throw new Error(`${selector} missing`);
+function element(selector: string): HTMLElement {
+  const found = document.querySelector(selector);
+  if (!(found instanceof HTMLElement)) {
+    throw new TypeError(`${selector} missing`);
   }
   return found;
 }
 
-function key(name: string, options: KeyboardEventInit = {}): KeyboardEvent {
+function key(
+  name: string,
+  options: Readonly<Pick<KeyboardEventInit, "ctrlKey" | "metaKey" | "shiftKey" | "isComposing">> = {},
+): KeyboardEvent {
   return new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true, ...options });
 }
 
-function swap(target: HTMLElement): void {
+function swap(target: Readonly<Pick<HTMLElement, "dispatchEvent">>): void {
   target.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: { elt: target } }));
 }
 
 describe("arrow keys between the input and the results", () => {
   it("moves down from the input to the first result", () => {
-    expect(arrowTarget("ArrowDown", 0, 3)).toBe(1);
+    expect(arrowTarget("ArrowDown", 0, FOCUSABLE_ITEM_COUNT)).toBe(1);
   });
 
   it("moves up from the first result back to the input", () => {
-    expect(arrowTarget("ArrowUp", 1, 3)).toBe(0);
+    expect(arrowTarget("ArrowUp", 1, FOCUSABLE_ITEM_COUNT)).toBe(0);
   });
 
   it("stays on the last result when the reader keeps pressing ArrowDown", () => {
-    expect(arrowTarget("ArrowDown", 2, 3)).toBe(2);
+    expect(arrowTarget("ArrowDown", LAST_FOCUSABLE_ITEM_INDEX, FOCUSABLE_ITEM_COUNT)).toBe(LAST_FOCUSABLE_ITEM_INDEX);
   });
 
   it("stays on the input when ArrowUp is pressed there", () => {
-    expect(arrowTarget("ArrowUp", 0, 3)).toBe(0);
+    expect(arrowTarget("ArrowUp", 0, FOCUSABLE_ITEM_COUNT)).toBe(0);
   });
 
   it("stays on the input when there are no results to move to", () => {
@@ -75,37 +77,37 @@ describe("arrow keys between the input and the results", () => {
   });
 
   it("moves nothing when focus is outside the input and results", () => {
-    expect(arrowTarget("ArrowDown", -1, 3)).toBeNull();
+    expect(arrowTarget("ArrowDown", -1, FOCUSABLE_ITEM_COUNT)).toBeNull();
   });
 
   it("moves nothing for keys other than the arrows", () => {
-    expect(arrowTarget("a", 0, 3)).toBeNull();
+    expect(arrowTarget("a", 0, FOCUSABLE_ITEM_COUNT)).toBeNull();
   });
 });
 
 describe("focus trap for Tab and Shift+Tab", () => {
   it("wraps Tab from the last control to the first", () => {
-    expect(trapTarget(3, 2, false)).toBe(0);
+    expect(trapTarget(FOCUSABLE_ITEM_COUNT, LAST_FOCUSABLE_ITEM_INDEX, false)).toBe(0);
   });
 
   it("wraps Shift+Tab from the first control to the last", () => {
-    expect(trapTarget(3, 0, true)).toBe(2);
+    expect(trapTarget(FOCUSABLE_ITEM_COUNT, 0, true)).toBe(LAST_FOCUSABLE_ITEM_INDEX);
   });
 
   it("leaves Tab between inner controls to the browser", () => {
-    expect(trapTarget(3, 1, false)).toBeNull();
+    expect(trapTarget(FOCUSABLE_ITEM_COUNT, 1, false)).toBeNull();
   });
 
   it("leaves Shift+Tab between inner controls to the browser", () => {
-    expect(trapTarget(3, 1, true)).toBeNull();
+    expect(trapTarget(FOCUSABLE_ITEM_COUNT, 1, true)).toBeNull();
   });
 
   it("pulls focus in at the first control when Tab starts outside the dialog", () => {
-    expect(trapTarget(3, -1, false)).toBe(0);
+    expect(trapTarget(FOCUSABLE_ITEM_COUNT, -1, false)).toBe(0);
   });
 
   it("pulls focus in at the last control when Shift+Tab starts outside the dialog", () => {
-    expect(trapTarget(3, -1, true)).toBe(2);
+    expect(trapTarget(FOCUSABLE_ITEM_COUNT, -1, true)).toBe(LAST_FOCUSABLE_ITEM_INDEX);
   });
 
   it("has no control to move to when the dialog holds none", () => {
@@ -113,13 +115,46 @@ describe("focus trap for Tab and Shift+Tab", () => {
   });
 });
 
-describe("status text after a results swap", () => {
-  const results = (markup: string): HTMLElement => {
-    const container = document.createElement("div");
-    container.innerHTML = markup;
-    return container;
-  };
+const results = (markup: string): HTMLElement => {
+  const container = document.createElement("div");
+  container.innerHTML = markup;
+  return container;
+};
 
+const dialog = (): HTMLElement => element("[data-search-dialog]");
+
+const input = (): HTMLElement => element("[data-search-input]");
+
+const opener = (): HTMLElement => element("#opener");
+
+function open(): void {
+  opener().click();
+}
+
+function renderResults(markup: string): void {
+  element("#results").innerHTML = markup;
+  swap(element("#results"));
+}
+
+const status = (): HTMLElement => element("[data-search-status]");
+
+function typeQuery(value: string): void {
+  const field = element("[data-search-input]");
+  if (!(field instanceof HTMLInputElement)) {
+    throw new TypeError("search input fixture is not an input");
+  }
+  field.value = value;
+}
+
+function enter(
+  options: Readonly<Pick<KeyboardEventInit, "ctrlKey" | "metaKey" | "shiftKey" | "isComposing">> = {},
+): KeyboardEvent {
+  const event = key("Enter", options);
+  element("[data-search-input]").dispatchEvent(event);
+  return event;
+}
+
+describe("status text after a results swap", () => {
   it("states a single result in the singular", () => {
     const one = `<ul data-search-results data-query="go"><li data-result="/en/a"><a href="/en/a">A</a></li></ul>`;
     expect(statusText(results(one), englishMessages)).toBe("1 result");
@@ -150,7 +185,7 @@ describe("status text after a results swap", () => {
 });
 
 describe("search dialog behaviour", () => {
-  let dispose: () => void = () => undefined;
+  let dispose: () => void = noopCallback;
 
   beforeEach(() => {
     document.body.innerHTML = dialogMarkup("");
@@ -162,20 +197,41 @@ describe("search dialog behaviour", () => {
     document.body.innerHTML = "";
   });
 
-  const dialog = (): HTMLElement => element("[data-search-dialog]");
-  const input = (): HTMLElement => element("[data-search-input]");
-  const opener = (): HTMLElement => element("#opener");
-
-  function open(): void {
-    opener().click();
-  }
-
-  function renderResults(markup: string): void {
-    element("#results").innerHTML = markup;
-    swap(element("#results"));
-  }
-
   describe("opening and closing", () => {
+    it.each(["[data-search-input]", "[data-search-results-live]", "[data-search-status]"])(
+      "does not intercept search when the required %s is missing",
+      (selector) => {
+        dispose();
+        element(selector).remove();
+        dispose = initSearchDialog(document);
+        const shortcut = key("k", { ctrlKey: true });
+        document.dispatchEvent(shortcut);
+        expect(shortcut.defaultPrevented).toBe(false);
+        expect(dialog().hasAttribute("hidden")).toBe(true);
+      },
+    );
+
+    it("does not intercept search when its input marker is on the wrong element type", () => {
+      dispose();
+      element("[data-search-input]").outerHTML = '<div data-search-input tabindex="0"></div>';
+      dispose = initSearchDialog(document);
+      const shortcut = key("k", { ctrlKey: true });
+      document.dispatchEvent(shortcut);
+      expect(shortcut.defaultPrevented).toBe(false);
+      expect(dialog().hasAttribute("hidden")).toBe(true);
+    });
+
+    it("ignores Ctrl+K while another dialog is open", () => {
+      const other = document.createElement("dialog");
+      other.setAttribute("open", "");
+      document.body.append(other);
+      const shortcut = key("k", { ctrlKey: true });
+      document.dispatchEvent(shortcut);
+      expect(shortcut.defaultPrevented).toBe(false);
+      expect(dialog().hasAttribute("hidden")).toBe(true);
+      other.remove();
+    });
+
     it("opens from the header control and focuses the input", () => {
       open();
       expect(dialog().hasAttribute("hidden")).toBe(false);
@@ -213,7 +269,7 @@ describe("search dialog behaviour", () => {
     });
 
     it("returns focus to the page control that had it when the shortcut opened the dialog", () => {
-      element<HTMLAnchorElement>("#page-link").focus();
+      element("#page-link").focus();
       document.dispatchEvent(key("k", { ctrlKey: true }));
       document.dispatchEvent(key("Escape"));
       expect(document.activeElement).toBe(element("#page-link"));
@@ -235,7 +291,7 @@ describe("search dialog behaviour", () => {
     });
 
     it("ignores Escape while the dialog is closed", () => {
-      element<HTMLAnchorElement>("#page-link").focus();
+      element("#page-link").focus();
       document.dispatchEvent(key("Escape"));
       expect(document.activeElement).toBe(element("#page-link"));
     });
@@ -333,13 +389,13 @@ describe("search dialog behaviour", () => {
     });
 
     it("moves from one result link to the next", () => {
-      element<HTMLElement>('a[href="/en/a"]').focus();
+      element('a[href="/en/a"]').focus();
       element('a[href="/en/a"]').dispatchEvent(key("ArrowDown"));
       expect(document.activeElement).toBe(element('a[href="/en/b"]'));
     });
 
     it("stays on the last result link", () => {
-      element<HTMLElement>('a[href="/en/b"]').focus();
+      element('a[href="/en/b"]').focus();
       const event = key("ArrowDown");
       element('a[href="/en/b"]').dispatchEvent(event);
       expect(event.defaultPrevented).toBe(false);
@@ -347,7 +403,7 @@ describe("search dialog behaviour", () => {
     });
 
     it("returns from the first result link to the input", () => {
-      element<HTMLElement>('a[href="/en/a"]').focus();
+      element('a[href="/en/a"]').focus();
       const event = key("ArrowUp");
       element('a[href="/en/a"]').dispatchEvent(event);
       expect(event.defaultPrevented).toBe(true);
@@ -362,7 +418,7 @@ describe("search dialog behaviour", () => {
     });
 
     it("does nothing for an arrow pressed on the Close control", () => {
-      element<HTMLElement>("#close").focus();
+      element("#close").focus();
       const event = key("ArrowDown");
       element("#close").dispatchEvent(event);
       expect(event.defaultPrevented).toBe(false);
@@ -385,8 +441,6 @@ describe("search dialog behaviour", () => {
   });
 
   describe("polite status region", () => {
-    const status = (): HTMLElement => element("[data-search-status]");
-
     it("is a polite, atomic live status region that stays visually hidden", () => {
       expect(status().getAttribute("role")).toBe("status");
       expect(status().getAttribute("aria-live")).toBe("polite");
@@ -399,6 +453,17 @@ describe("search dialog behaviour", () => {
       renderResults(twoResults);
       expect(status().textContent).toBe("2 results");
     });
+
+    for (const attribute of ["data-search-status-none", "data-search-status-one", "data-search-status-many"]) {
+      it(`clears the status when the localised ${attribute} is missing`, () => {
+        open();
+        renderResults(twoResults);
+        expect(status().textContent).toBe("2 results");
+        status().removeAttribute(attribute);
+        renderResults(twoResults);
+        expect(status().textContent).toBe("");
+      });
+    }
 
     it("states a single result in the singular", () => {
       open();
@@ -422,7 +487,7 @@ describe("search dialog behaviour", () => {
     it("ignores swaps into other targets", () => {
       open();
       const other = document.createElement("div");
-      document.body.appendChild(other);
+      document.body.append(other);
       other.dispatchEvent(new CustomEvent("htmx:afterSwap", { bubbles: true, detail: { elt: other } }));
       expect(status().textContent).toBe("");
     });
@@ -465,12 +530,6 @@ describe("a page without the search dialog", () => {
 });
 
 describe("enterTarget: the first result Enter opens", () => {
-  const results = (markup: string): HTMLElement => {
-    const container = document.createElement("div");
-    container.innerHTML = markup;
-    return container;
-  };
-
   it("is the first result link when the results are for the typed query", () => {
     expect(enterTarget(results(twoResults), "hello")?.getAttribute("href")).toBe("/en/a");
   });
@@ -497,7 +556,16 @@ describe("enterTarget: the first result Enter opens", () => {
 });
 
 describe("Enter in the search input", () => {
-  let dispose: () => void = () => undefined;
+  let dispose: () => void = noopCallback;
+
+  let clicked: string[] = [];
+  function recordClick(event: Readonly<Pick<Event, "preventDefault">> & { readonly target: unknown }): void {
+    const link = event.target;
+    if (link instanceof HTMLAnchorElement) {
+      clicked.push(link.getAttribute("href") ?? "");
+      event.preventDefault();
+    }
+  }
 
   beforeEach(() => {
     document.body.innerHTML = dialogMarkup("");
@@ -513,25 +581,6 @@ describe("Enter in the search input", () => {
     dispose();
     document.body.innerHTML = "";
   });
-
-  let clicked: string[] = [];
-  function recordClick(event: Event): void {
-    const link = event.target as HTMLAnchorElement;
-    if (link.tagName === "A") {
-      clicked.push(link.getAttribute("href") ?? "");
-      event.preventDefault();
-    }
-  }
-
-  function typeQuery(value: string): void {
-    (element("[data-search-input]") as HTMLInputElement).value = value;
-  }
-
-  function enter(options: KeyboardEventInit = {}): KeyboardEvent {
-    const event = key("Enter", options);
-    element("[data-search-input]").dispatchEvent(event);
-    return event;
-  }
 
   it("opens the first result without arrowing to it when its results are for the typed query", () => {
     typeQuery("hello");
@@ -574,7 +623,7 @@ describe("Enter in the search input", () => {
     typeQuery("hello");
     element("#results").innerHTML = twoResults;
     swap(element("#results"));
-    element<HTMLElement>('a[href="/en/b"]').focus();
+    element('a[href="/en/b"]').focus();
     const event = key("Enter");
     element('a[href="/en/b"]').dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);

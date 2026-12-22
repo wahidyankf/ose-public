@@ -45,7 +45,7 @@ with Read/Write/Edit tools.
   prior plan folder (`plan-mode=merge`).
 
 > **Output-mode note**: This explicitly invoked plan-authoring workflow passes **`output-mode:
-plan`** to each tester; tester omission would default to `local-tmp`. Each tester files its
+> plan`** to each tester; tester omission would default to `local-tmp`. Each tester files its
 > findings into the new (or merged) authorized plan folder that this workflow consolidates.
 > The **`delivery` output-mode** is the in-place rule-15 variant used when findings belong to a plan
 > already in flight: invoke each tester directly with `output-mode: delivery` and the executing

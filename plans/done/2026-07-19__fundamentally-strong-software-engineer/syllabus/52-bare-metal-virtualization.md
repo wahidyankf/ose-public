@@ -80,7 +80,7 @@ host is the unit, not the cluster on top of it.
   **OpenTofu is MPL-2.0** (a Linux Foundation project) — the license-clean drop-in. The OpenTofu "fork of
   Terraform" phrasing and the exact Terraform BUSL wording were **not** re-fetched from a primary license
   file this pass (see topic 51's DD-35 pass, which verified the Terraform BUSL wording) — `[Needs
-Verification]` on the verbatim license text here; the OpenTofu MPL-2.0 / LF-governance fact is quoted below.
+  Verification]` on the verbatim license text here; the OpenTofu MPL-2.0 / LF-governance fact is quoted below.
 - 2026-07-12 — verified: cloud-init, Packer, libvirt, ZFS, and Ceph core concepts (first-boot datasource,
   identical-image build, multi-hypervisor toolkit, RAID-Z parity, RADOS/CRUSH) are stable and quoted verbatim
   below.
@@ -384,7 +384,7 @@ Every example cites the `co-NN` it exercises. Concepts come before examples.
 - **ex-49 · ceph-three-node** — annotate the ≥3 (preferably identical) node minimum for a hyperconverged Ceph
   cluster — verify the minimum. (co-21)
 - **ex-50 · tf-proxmox-provider** — a `terraform { required_providers { proxmox = { source = "bpg/proxmox" }
-} }` block + a `provider "proxmox"` — verify `terraform init` installs the provider. (co-26)
+  } }` block + a `provider "proxmox"` — verify `terraform init` installs the provider. (co-26)
 - **ex-51 · tf-proxmox-endpoint** — the provider `endpoint` + `api_token` (from an env var / var, never
   hard-coded) — verify it authenticates against the Proxmox API. (co-26)
 - **ex-52 · tf-vm-resource** — a `proxmox_virtual_environment_vm` resource cloned from a template — verify

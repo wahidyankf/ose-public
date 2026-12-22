@@ -57,7 +57,7 @@ relative to that directory. In this monorepo, `buildCommand` runs from the app d
 
 ```json
 {
-  "buildCommand": "npx tsx src/scripts/generate-search-data.ts && next build"
+  "buildCommand": "pnpm exec tsx src/scripts/generate-search-data.ts && next build"
 }
 ```
 
@@ -77,7 +77,7 @@ The `generate-search-data` step runs in both places.
 
 ```json
 {
-  "buildCommand": "npx tsx src/scripts/generate-search-data.ts && next build"
+  "buildCommand": "pnpm exec tsx src/scripts/generate-search-data.ts && next build"
 }
 ```
 

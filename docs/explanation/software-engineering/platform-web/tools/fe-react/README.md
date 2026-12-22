@@ -59,11 +59,11 @@ All React applications MUST follow the patterns and practices documented here:
 
 React usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](../../../../../../repo-governance/principles/software-engineering/README.md):
 
-1. **[Automation Over Manual](../../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - React automates through Fast Refresh, ESLint plugins, automated testing, build optimization
+1. **[Automation Over Manual](../../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - React automates through Fast Refresh, Oxlint rules, automated testing, build optimization
 2. **[Explicit Over Implicit](../../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - React enforces through explicit props typing, clear component contracts, TypeScript integration
 3. **[Immutability Over Mutability](../../../../../../repo-governance/principles/software-engineering/immutability.md)** - React requires immutable state updates, pure components, functional updates
 4. **[Pure Functions Over Side Effects](../../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - React encourages pure rendering logic, effects isolation in useEffect, functional components
-5. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - React enables through Volta pinning, package-lock.json, deterministic builds, snapshot testing
+5. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - React enables through mise pins, pnpm-lock.yaml, deterministic builds, snapshot testing
 
 **See Also**: [Functional Programming](functional-programming.md) — for FP patterns with React.
 
@@ -521,7 +521,7 @@ Guide to security in React applications.
 - Secure API communication (HTTPS, CORS)
 - Input validation and sanitization
 - Content Security Policy (CSP)
-- Dependency security (npm audit)
+- Dependency security (`pnpm audit --audit-level=low`)
 - Secret management (environment variables)
 - Security headers
 - OWASP Top 10 for frontend
@@ -928,20 +928,21 @@ export const useZakatCalculation = () => {
 **Create new React application in Nx workspace:**
 
 ```bash
-# Generate React application with Nx
-nx generate @nx/react:application my-react-app
+# Generate React application with a reviewed @nx/react dependency
+pnpm exec nx generate @nx/react:application my-react-app
 
-# Or use Vite directly
-npm create vite@latest my-react-app -- --template react-ts
+# Or use an approved exact create-vite release
+pnpm dlx 'create-vite@<approved-version>' my-react-app --template react-ts
 
-# Install dependencies
-npm install
+# Install reviewed exact dependencies and commit the lockfile
+pnpm install
+pnpm audit --audit-level=low
 
 # Start development server (use 'dev' target, not 'serve')
-nx dev my-react-app
+pnpm exec nx dev my-react-app
 
 # Or with Vite
-npm run dev
+pnpm run dev
 ```
 
 **Project Structure**:
@@ -1032,35 +1033,11 @@ export default defineConfig({
 }
 ```
 
-**ESLint Configuration** (`.eslintrc.cjs`):
+**Oxlint configuration** (`.oxlintrc.json`):
 
-```javascript
-module.exports = {
-  root: true,
-  env: { browser: true, es2020: true },
-  extends: [
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:react/recommended",
-    "plugin:react/jsx-runtime",
-    "plugin:react-hooks/recommended",
-    "plugin:jsx-a11y/recommended",
-  ],
-  ignorePatterns: ["dist", ".eslintrc.cjs"],
-  parser: "@typescript-eslint/parser",
-  plugins: ["react-refresh"],
-  rules: {
-    "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
-    "react/prop-types": "off", // TypeScript handles this
-    "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
-  },
-  settings: {
-    react: {
-      version: "detect",
-    },
-  },
-};
-```
+Retain the repository's strict type-aware baseline. A React project enables the supported React and JSX accessibility
+plugins in its own configuration, including `react/rules-of-hooks` and `react/exhaustive-deps`. Keep component export
+and architecture restrictions enforced by the project's designated checks. TypeScript validates component prop types.
 
 ### Testing Strategy
 
@@ -1625,8 +1602,7 @@ export default defineConfig({
 
 Extensions:
 
-- ESLint
-- Prettier
+- Oxlint and Oxfmt editor integration
 - ES7+ React/Redux/React-Native snippets
 - TypeScript React code snippets
 - Tailwind CSS IntelliSense
@@ -1642,25 +1618,11 @@ Extensions:
 
 ### Code Quality Tools
 
-**ESLint**:
+Use oxlint 1.97.0, oxlint-tsgolint 7.0.2009 and oxfmt 0.82.0 with the repository's declared configurations.
 
 ```bash
-npm install -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
-npm install -D eslint-plugin-react eslint-plugin-react-hooks
-npm install -D eslint-plugin-jsx-a11y
-```
-
-**Prettier**:
-
-```json
-{
-  "semi": true,
-  "singleQuote": true,
-  "tabWidth": 2,
-  "trailingComma": "es5",
-  "printWidth": 100,
-  "arrowParens": "avoid"
-}
+pnpm exec oxlint -c .oxlintrc.json --deny-warnings --type-aware .
+pnpm exec oxfmt --check .
 ```
 
 **TypeScript**:
@@ -1678,39 +1640,42 @@ npm install -D eslint-plugin-jsx-a11y
 
 ### Reproducible React Development
 
-**Version Management** (Volta):
+**Version management** (`.mise.toml`):
 
-```json
-{
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
-}
+```toml
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
 ```
+
+Set `"packageManager": "pnpm@12.29.0"` in `package.json`.
 
 **Dependency Management**:
 
 ```bash
-# Lock file for reproducible builds
-npm install  # Creates package-lock.json
+# Generate the initial lockfile from approved exact dependencies
+pnpm install
 
 # CI environment
-npm ci  # Installs from lock file
+pnpm install --frozen-lockfile
+pnpm audit --audit-level=low
 ```
 
 **Docker Development Container**:
 
+Supply an approved image digest containing Node `24.24.0` and pnpm `12.29.0` as `TOOLCHAIN_IMAGE`.
+
 ```dockerfile
-FROM docker.io/library/node:24-alpine
+ARG TOOLCHAIN_IMAGE
+FROM ${TOOLCHAIN_IMAGE}
 
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Install dependencies
-RUN npm ci
+RUN pnpm install --frozen-lockfile
 
 # Copy source
 COPY . .
@@ -1719,7 +1684,7 @@ COPY . .
 EXPOSE 3000
 
 # Development command
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "run", "dev"]
 ```
 
 ## Resources and References

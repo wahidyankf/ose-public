@@ -8,7 +8,7 @@ owns E2E for its owner's corpus only.
 ## Run
 
 ```bash
-npx nx run ose-web-be-e2e:test:integration
+pnpm exec nx run ose-web-be-e2e:test:integration
 ```
 
 The suite boots the Phoenix app itself (`MIX_ENV=e2e mix phx.server` on port

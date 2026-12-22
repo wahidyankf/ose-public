@@ -13,7 +13,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@open-sharia-enterprise/ts-env-loader": path.resolve(__dirname, "src"),
+      "@open-sharia-enterprise/ts-env-loader": path.resolve(import.meta.dirname, "src"),
     },
   },
 });

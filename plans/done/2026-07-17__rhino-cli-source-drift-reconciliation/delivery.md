@@ -243,7 +243,7 @@ stateDiagram-v2
       `cd apps/rhino-cli && cargo test application::doctor::checker`
       — acceptance: the new test and the `doctor::checker` suite **pass** in `ose-public` -
       _2026-07-17 · Done._ Canonical content already resident. `cargo test --lib
-application::doctor::checker` (`--lib`-scoped, same fix as Cycle 1 — see `learnings.md`):
+  application::doctor::checker` (`--lib`-scoped, same fix as Cycle 1 — see `learnings.md`):
       24 passed, 0 failed, incl. `parse_clang_format_xcode_variant ... ok` and
       `parse_clang_format_llvm_variant ... ok`.
 - [x] [AI] **GREEN (ose-primer propagation)** — apply the identical bytes:
@@ -276,7 +276,7 @@ application::doctor::checker` (`--lib`-scoped, same fix as Cycle 1 — see `lear
       `cd apps/rhino-cli && cargo test application::doctor::tools`
       — acceptance: the new test and the `doctor::tools` suite **pass** in `ose-public` -
       _2026-07-17 · Done._ Canonical content already resident. `cargo test --lib
-application::doctor::tools` (`--lib`-scoped, same fix as Cycle 1 — see `learnings.md`):
+  application::doctor::tools` (`--lib`-scoped, same fix as Cycle 1 — see `learnings.md`):
       15 passed, 0 failed, incl. `build_returns_shfmt`, `build_returns_tofu`,
       `build_returns_clang_format`, `build_returns_all_known_tools` — all ok.
 - [x] [AI] **GREEN (ose-primer propagation)** — apply the identical bytes:
@@ -312,7 +312,7 @@ application::doctor::tools` (`--lib`-scoped, same fix as Cycle 1 — see `learni
       `cd apps/rhino-cli && cargo test application::repo_governance::instruction_size`
       — acceptance: the new test and the `repo_governance::instruction_size` suite **pass** in
       `ose-public` - _2026-07-17 · Done._ Canonical content already resident. `cargo test --lib
-application::repo_governance::instruction_size` (`--lib`-scoped, same fix as Cycle 1 — see
+  application::repo_governance::instruction_size` (`--lib`-scoped, same fix as Cycle 1 — see
       `learnings.md`): 25 passed, 0 failed.
 - [x] [AI] **GREEN (ose-primer propagation)** — apply the identical bytes:
       `cp apps/rhino-cli/src/application/repo_governance/instruction_size.rs ../ose-primer/apps/rhino-cli/src/application/repo_governance/instruction_size.rs`;
@@ -421,8 +421,8 @@ application::repo_governance::instruction_size` (`--lib`-scoped, same fix as Cyc
       plan's rhino-cli changes. Per this line's own Root Cause Orientation clause, fixed rather than
       deferred: ran `mix deps.get` for the 3 elixir libs + `dotnet restore` for the F# project, then
       re-ran the full affected suite — confirmed **26/26 projects green** (`Successfully ran targets
-typecheck, lint, test:quick, specs:behavior:coverage for 26 projects and 18 tasks they depend
-on`). `git status --short` in all 3 worktrees confirms only the 5 (ose-public/-infra: 4)
+  typecheck, lint, test:quick, specs:behavior:coverage for 26 projects and 18 tasks they depend
+  on`). `git status --short` in all 3 worktrees confirms only the 5 (ose-public/-infra: 4)
       expected Phase-2 files are dirty — no stray artifacts.
 
 ### Phase 3 Gate
@@ -463,7 +463,7 @@ on`). `git status --short` in all 3 worktrees confirms only the 5 (ose-public/-i
       `ose-public`'s current content verbatim (`ose-public` was the union-surface source, not a
       drift target), so `git status` on `apps/rhino-cli/src`/`tests` was clean throughout Phase 2 in
       this repo; there was nothing to stage or commit here. `git log origin/main..HEAD --
-apps/rhino-cli/src apps/rhino-cli/tests` on this branch confirms zero commits touch those
+  apps/rhino-cli/src apps/rhino-cli/tests` on this branch confirms zero commits touch those
       paths, consistent with that.
 - [x] [AI] Open a draft PR in each repo from its worktree branch:
       `gh pr create --draft --fill --base main --head rhino-cli-source-drift-reconciliation`

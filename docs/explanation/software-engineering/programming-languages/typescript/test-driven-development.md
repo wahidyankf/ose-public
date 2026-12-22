@@ -706,10 +706,10 @@ describe("DonationAnalytics", () => {
 
 ```bash
 # Jest
-npm test -- --coverage
+pnpm exec jest --coverage
 
 # Vitest
-npx vitest --coverage
+pnpm exec vitest run --coverage
 ```
 
 ### Coverage Configuration
@@ -748,7 +748,7 @@ export default defineConfig({
 
 - [ ] Simplest implementation that makes test pass
 - [ ] No premature optimization
-- [ ] All tests still passing (npm test)
+- [ ] All tests still passing (`pnpm run test:quick` for the applicable project)
 - [ ] Code follows TypeScript idioms (type safety, readonly)
 - [ ] Type definitions complete and accurate
 

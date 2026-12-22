@@ -245,7 +245,7 @@ new reviewable governance change; Phase 6's archival commit (moving this plan's 
 
 - [x] Run `npx nx run rhino-cli:test:quick` (covers markdown lint, link validation, mermaid
       validation, heading-hierarchy validation, and `rhino-cli repo-governance workflows naming
-validate` per `AGENTS.md` §Markdown Quality) — exits 0
+  validate` per `AGENTS.md` §Markdown Quality) — exits 0
   - **Date**: 2026-08-05. **Status**: Done. **Notes**: 1302 unit tests passed, 0 failed (run twice,
     once cold with `--skip-nx-cache`); specs:structure-validation 0 findings; specs:behavior:coverage
     67 specs/424 scenarios/1740 steps all covered.
@@ -409,7 +409,7 @@ validate` per `AGENTS.md` §Markdown Quality) — exits 0
   **Date**: 2026-08-05 **Status**: Complete
   **Files Changed**: none (verification only)
   **Notes**: `diff` returns no output (byte-identical); `rhino-cli repo-governance workflows
-naming validate` reports "VALIDATION PASSED (0 violations)".
+  naming validate` reports "VALIDATION PASSED (0 violations)".
 
 > **Pause Safety**: `ose-primer`'s propagation is pushed directly to its own `main`; local pre-push
 > hooks passed. Safe to stop indefinitely — independent of Phases 3-4's progress. To resume: verify
@@ -562,9 +562,9 @@ naming validate` reports "VALIDATION PASSED (0 violations)".
   (`apps/beaver-nest-fe/node_modules/`, `libs/web-ui/node_modules/`) instead of hoisting to root,
   and root-hoisted `vitest` couldn't resolve the bare specifier via Node's ESM upward walk from its
   own nested location. A first attempted fix (`npm install @vitest/coverage-v8@4.1.8 -w
-apps/beaver-nest-fe`) silently converted the exact pin to a caret range — caught against the
+  apps/beaver-nest-fe`) silently converted the exact pin to a caret range — caught against the
   "Exact pins only" policy and reverted via `git checkout -- apps/beaver-nest-fe/package.json
-package-lock.json`. Correct fix: `npm dedupe`, which hoisted the package to root without touching
+  package-lock.json`. Correct fix: `npm dedupe`, which hoisted the package to root without touching
   any pin, leaving only `package-lock.json` modified (left uncommitted — environment provisioning,
   same class as `ose-primer`'s `dotnet restore` fix, not a plan deliverable). `test:coverage`
   reran clean (9/9 tests, 97.87% stmt coverage) and the retried push succeeded with all 150
@@ -612,7 +612,7 @@ package-lock.json`. Correct fix: `npm dedupe`, which hoisted the package to root
   **Date**: 2026-08-05 **Status**: Complete — all 3 surviving entries are governance/tooling
   observations (file paths, error messages, command syntax); none contains a credential, token, or
   hostname. Verified via `grep -riE "(api[_-]?key|password|secret|token)\s*[:=]"
-learnings.md` — no match.
+  learnings.md` — no match.
 
 - [x] [AI] Apply the **repo-relevance gate** to every surviving entry — infra-private content stays
       in the private sibling only and is NEVER cross-routed into `ose-public`/`ose-primer`; public
@@ -712,7 +712,7 @@ learnings.md` — no match.
   boundary to Phases 0-4 (the grooming-workflow-authoring-and-propagation work) with an explicit
   Phase-5-Knowledge-Capture carve-out, rather than leave a written acceptance scenario silently
   violated. With that correction, verified precisely: `git log --format="" --name-only <range> |
-grep plans/ideas` for each repo's actual Phase 1-4 commit range (ose-public
+  grep plans/ideas` for each repo's actual Phase 1-4 commit range (ose-public
   `d070c6d3e..a21ff4287`; ose-primer `a664e4d68..b954ed75f`; the private sibling `f188bcc2e..329d2a84f`;
   beaver-nest `86fa76945..333f5bd6f`) — zero matches in all four repos. (A first attempt using an
   unscoped `~10`-commit range on `ose-public` produced a false-positive match from an unrelated
@@ -741,7 +741,7 @@ grep plans/ideas` for each repo's actual Phase 1-4 commit range (ose-public
 
   **Date**: 2026-08-05 **Status**: Complete — pushed `e47d1a7d7..8f72122d8` to `ose-public:origin/main`.
   Local pre-push hooks (`md links validate`, `md readme-index validate`, `harness duplication
-validate`, env validate) passed clean; no GitHub Actions CI check performed, per this plan's
+  validate`, env validate) passed clean; no GitHub Actions CI check performed, per this plan's
   explicit Delivery Mode instruction.
 
 ### Phase 6 Gate
@@ -749,8 +749,8 @@ validate`, env validate) passed clean; no GitHub Actions CI check performed, per
 - [x] [AI] `ose-public`'s `plans/done/` contains the archived folder; `plans/in-progress/` does not
 
   **Date**: 2026-08-05 **Status**: Complete — verified via `test -d
-plans/done/2026-08-05__plan-ideas-grooming-workflow` (found) and `test -d
-plans/in-progress/plan-ideas-grooming-workflow` (absent) against local `main`, which matches
+  plans/done/2026-08-05__plan-ideas-grooming-workflow` (found) and `test -d
+  plans/in-progress/plan-ideas-grooming-workflow` (absent) against local `main`, which matches
   pushed `origin/main` HEAD `8f72122d8`.
 
 > **Pause Safety**: the plan is fully archived across all bookkeeping in `ose-public`; the four

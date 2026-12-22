@@ -12,21 +12,18 @@ when_to_use: Use as a quick checklist when setting up or auditing a project's en
 ```json
 // package.json
 {
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
+  "packageManager": "pnpm@12.29.0"
 }
 ```
 
-**Alternative tools**: nvm, asdf, mise
+The committed .mise.toml is the runtime version source.
 
 ## 2. Commit Lockfiles
 
 **Always commit dependency locks**:
 
 ```bash
-git add package-lock.json yarn.lock pnpm-lock.yaml
+git add pnpm-lock.yaml
 git commit -m "chore: update lockfile"
 ```
 
@@ -38,8 +35,8 @@ git commit -m "chore: update lockfile"
 # .github/workflows/ci.yml
 - name: Check lockfile
   run: |
-    npm ci
-    git diff --exit-code package-lock.json
+    pnpm install --frozen-lockfile
+    git diff --exit-code pnpm-lock.yaml
 ```
 
 ## 4. Document System Dependencies
@@ -49,8 +46,8 @@ git commit -m "chore: update lockfile"
 ```markdown
 ## Prerequisites
 
-- Node.js 24.13.1 (Volta managed)
-- npm 11.10.1 (Volta managed)
+- Node.js 24.24.0 (mise managed)
+- pnpm 12.29.0 (mise managed)
 - Podman, rootless (for local services); the Ubuntu CI pin is in `.github/actions/setup-podman/action.yml`
 - podman-compose 1.6.0
 - PostgreSQL 16.x (Podman or local)
@@ -76,14 +73,11 @@ docker-compose.yml    # Local services
 
 echo "Setting up Open Sharia Enterprise..."
 
-# Check Volta installed
-if ! command -v volta &> /dev/null; then
-    echo "Installing Volta..."
-    curl https://get.volta.sh | bash
-fi
+# Require the installed, trusted pinned mise configuration
+mise install
 
 # Install dependencies
-npm ci
+pnpm install --frozen-lockfile
 
 # Copy environment
 if [ ! -f .env ]; then
@@ -95,7 +89,7 @@ fi
 export PODMAN_COMPOSE_PROVIDER=podman-compose
 podman compose up -d
 
-echo "Setup complete! Run 'npm run dev' to start"
+echo "Setup complete! Run 'pnpm run dev' to start"
 ```
 
 ## 7. Use Deterministic Build Tools

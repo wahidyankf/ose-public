@@ -16,7 +16,7 @@ Determine which projects are affected:
 ```bash
 # See which projects are affected by your changes (test:quick internally chains
 # types/lint -> test:unit -> test:behaviour:coverage; see Nx Target Standards)
-npx nx affected -t test:quick --dry-run
+pnpm exec nx affected -t test:quick --dry-run
 ```
 
 If a project you did not modify is failing, it is a preexisting issue. Your changes did not cause it, but you are responsible for fixing it because you discovered it.
@@ -27,10 +27,10 @@ Reproduce the failure in isolation to confirm it is preexisting:
 
 ```bash
 # Run the specific failing target for the specific project
-npx nx run <project>:typecheck
-npx nx run <project>:lint
-npx nx run <project>:test:quick
-npx nx run <project>:test:behaviour:coverage
+pnpm exec nx run <project>:typecheck
+pnpm exec nx run <project>:lint
+pnpm exec nx run <project>:test:quick
+pnpm exec nx run <project>:test:behaviour:coverage
 ```
 
 ## Step 4: Trace to Root Cause

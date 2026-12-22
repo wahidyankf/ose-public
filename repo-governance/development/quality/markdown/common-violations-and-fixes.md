@@ -27,7 +27,7 @@ Check out [example.com](https://example.com) for more info.
 This line has trailing spaces.
 ```
 
-**Fix**: Remove trailing spaces (Prettier handles this automatically)
+**Fix**: Remove trailing spaces (oxfmt handles this automatically)
 
 ## Multiple Blank Lines
 
@@ -51,7 +51,7 @@ Second paragraph.
 
 **Violation**: Using tab characters for indentation
 
-**Fix**: Use spaces instead (Prettier converts automatically)
+**Fix**: Use spaces instead (oxfmt converts automatically)
 
 ## Missing Blank Lines Around Headings
 

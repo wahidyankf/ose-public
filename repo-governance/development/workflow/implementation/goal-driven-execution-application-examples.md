@@ -22,19 +22,19 @@ when_to_use: Use as a worked reference when applying goal-driven execution to a 
 $ cat > test/api/users.test.ts
 
 # Step 2: Run tests (expect failures)
-$ npm test
+$ pnpm test
 FAIL: 3 tests (endpoint not implemented)
 
 # Step 3: Implement endpoint
 $ # ... code changes ...
 
 # Step 4: Run tests again
-$ npm test
+$ pnpm test
 FAIL: 1 test (404 case not handling correctly)
 
 # Step 5: Fix and verify
 $ # ... fix 404 handling ...
-$ npm test
+$ pnpm test
 PASS: All tests passed ✓
 
 # Step 6: Manual verification
@@ -64,7 +64,7 @@ describe('Cart total with discount', () => {
 })
 
 # Step 2: Verify test fails (confirms bug exists)
-$ npm test
+$ pnpm test
 FAIL: expected 90, got 100 ✓ (bug confirmed)
 
 # Step 3: Fix the bug
@@ -75,10 +75,10 @@ function calculateTotal(cart) {
 }
 
 # Step 4: Verify test passes
-$ npm test
+$ pnpm test
 PASS: applies 10% discount correctly ✓
 
 # Step 5: Verify no regressions
-$ npm test
+$ pnpm test
 PASS: All 47 tests passed ✓
 ```

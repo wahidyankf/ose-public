@@ -7,9 +7,7 @@ tags:
   - typescript
   - modules
   - esm
-  - npm
   - pnpm
-  - bun
 related:
   - ./best-practices.md
   - ../../../../../repo-governance/principles/software-engineering/reproducibility.md
@@ -156,8 +154,8 @@ Modern bundlers eliminate unused code through tree-shaking. Understanding this p
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 graph TD
-    accTitle: Tree-Shaking Optimization Flow
-    accDescr: Source Code ES Modules leads to Parse AST Dependency Graph; Parse AST Dependency Graph leads to Mark Used Exports; Mark Used Exports leads to Identify Unused Code; and 5 more links.
+  accTitle: Tree-Shaking Optimization Flow — diagram 4
+  accDescr: Flow between the components and decision branches described in Tree-Shaking Optimization Flow.
     Source["Source Code<br/>#40;ES Modules#41;"]:::blue
     Parse["Parse AST<br/>Dependency Graph"]:::orange
     MarkUsed["Mark Used Exports"]:::teal
@@ -175,7 +173,7 @@ graph TD
     Note2["Side effects prevent<br/>elimination"]
 
     subgraph Example["Example: Lodash"]
-        Import["import {map} from<br/>'lodash-es'"]
+        Import["import { map }<br/>from 'lodash'"]
         Used["map function"]
         Unused["filter, reduce, etc."]
         Result["Bundle includes<br/>only map"]
@@ -193,49 +191,38 @@ graph TD
     classDef default fill:#FFFFFF,stroke:#000000,color:#000000
 ```
 
+The repository pins its runtime and package manager in `.mise.toml`.
+
+```toml
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
+```
+
+The root `package.json` also records the package manager and exact development dependency versions.
+
 ```json
-// package.json with Volta
 {
-  "name": "ose-platform",
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  },
-  "dependencies": {
-    "typescript": "5.9.3",
-    "express": "5.2.1"
-  },
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
-    "@types/node": "24.13.1",
-    "vitest": "4.0.18"
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2",
+    "vitest": "4.1.11"
   }
 }
 ```
 
-### npm (11.8.0)
+### pnpm (12.29.0)
 
 ```bash
-npm ci              # Install exact versions from lockfile
-npm install pkg     # Add dependency
-npm update          # Update within semver range
-npm audit           # Check for vulnerabilities
+mise install
+pnpm install --frozen-lockfile
+pnpm audit --audit-level=low
 ```
 
-### pnpm (10.28.1)
-
-```bash
-pnpm install        # Fast, disk-efficient installs
-pnpm add pkg        # Add dependency
-pnpm update         # Update dependencies
-```
-
-### bun (1.3.6)
-
-```bash
-bun install         # Ultra-fast installs
-bun add pkg         # Add dependency
-bun update          # Update dependencies
-```
+Use `pnpm add --save-exact <package>@<approved-version>` for a new dependency. Review the resolved graph and
+commit the updated `pnpm-lock.yaml`. Introduced dependencies must satisfy the repository's minimum release age
+and vulnerability rules.
 
 ## Module Resolution
 
@@ -411,8 +398,8 @@ flowchart LR
 ```mermaid
 flowchart TD
     accTitle: Dependency Management
-    accDescr: package.json leads to npm install; npm install leads to Resolve Dependencies; Resolve Dependencies leads to Conflicts?; Conflicts? leads to Version Resolution via Yes; Conflicts? leads to Download Packages via No; and 8 more links.
-    A[package.json] --> B[npm install]
+    accDescr: package.json leads to pnpm install; pnpm install leads to Resolve Dependencies; Resolve Dependencies leads to Conflicts?; Conflicts? leads to Version Resolution via Yes; Conflicts? leads to Download Packages via No; and 8 more links.
+    A[package.json] --> B[pnpm install]
     B --> C[Resolve Dependencies]
     C --> D{Conflicts?}
 

@@ -1,8 +1,10 @@
 // Ordinary specs of the URL compatibility crawler, run against a node:http stub on a free loopback port that this file
 // starts and closes. The stub counts every request per path, so each spec proves how many attempts an address received.
 // No spec sleeps, retries, or skips.
-import http, { type IncomingMessage, type ServerResponse } from "node:http";
+
+import http from "node:http";
 import { expect, test } from "@playwright/test";
+import type { FetchOnce, Inventory, Reply, RequestFetch } from "./support/crawl";
 import {
   crawlBudgetMs,
   crawlConcurrency,
@@ -20,45 +22,94 @@ import {
   maxRedirectHops,
   parseInventory,
   sitemapStartCount,
-  type FetchOnce,
-  type Inventory,
-  type Reply,
-  type RequestFetch,
 } from "./support/crawl";
 import { resolveSiteOrigin } from "./support/origin";
 import { freePort } from "./support/servers";
 
-// Route is how the stub answers one path. `drop` ends the connection without an answer.
-type Route = { status: number; location?: string; drop?: boolean };
+const FIRST_ATTEMPT_ADDRESS_COUNT = 3;
+const TEMPORARY_REDIRECT_STATUS = 307;
+const PATTERN_EXPANDED_ADDRESS_COUNT = 7;
+const PATTERN_ROOT_ONLY_ADDRESS_COUNT = 2;
+const SMALL_INVENTORY_ADDRESS_COUNT = 4;
+const REQUESTED_HIGH_CONCURRENCY = 20;
+const EXPECTED_MAX_CONCURRENCY = 8;
+const CONCURRENCY_FIXTURE_URL_COUNT = 40;
+const EXPECTED_LIVE_CONCURRENCY = 4;
+const EXPECTED_SITEMAP_ENTRY_COUNT = 200;
+const SITEMAP_FAILURE_FIXTURE_CHECKED_COUNT = 3;
+const EXPECTED_FETCH_DEADLINE_MS = 10_000;
+const ONE_FULL_BATCH_URL_COUNT = 8;
+const TWO_BATCH_URL_COUNT = 9;
+const EXPECTED_TWO_BATCH_ROUNDS = 2;
+const REFERENCE_LIVE_URL_COUNT = 2543;
+const EXPECTED_REFERENCE_MAX_BATCH_ROUNDS = 318;
+const CONCURRENCY_CLAMP_URL_COUNT = 64;
+const UNREASONABLE_CONCURRENCY = 1000;
+const ZERO_CONCURRENCY_URL_COUNT = 5;
+const REFERENCE_LOCAL_URL_COUNT = 3291;
+const EXPECTED_REFERENCE_LOCAL_TIMEOUT_MS = 133_000;
+const EXPECTED_REFERENCE_LIVE_TIMEOUT_MS = 348_000;
+const GROWN_LIVE_URL_COUNT = 3469;
+const EXPECTED_GROWN_LIVE_TIMEOUT_MS = 464_000;
+const CUSTOM_PLANNED_REQUEST_MS = 250;
+const TWO_FULL_BATCH_URL_COUNT = 16;
+const EXPECTED_CUSTOM_TWO_ROUND_MS = 500;
+const EXPECTED_INVENTORY_START_COUNT = 3;
+const EXPECTED_SITEMAP_START_COUNT = 2;
 
-type Stub = {
-  port: number;
-  hits: Map<string, number>;
-  stats: { inFlight: number; maxInFlight: number };
-  close: () => Promise<void>;
+type IncomingMessage = http.IncomingMessage;
+type ServerResponse = http.ServerResponse;
+
+const HTTP_STATUS_PERMANENT_REDIRECT = 308;
+const HTTP_STATUS_NOT_FOUND = 404;
+const HTTP_STATUS_INTERNAL_SERVER_ERROR = 500;
+
+// Route is how the stub answers one path. `drop` ends the connection without an answer.
+interface Route {
+  readonly status: number;
+  readonly location?: string;
+  readonly drop?: boolean;
+}
+
+interface Stub {
+  readonly port: number;
+  readonly hits: ReadonlyMap<string, number>;
+  readonly stats: Readonly<{ inFlight: number; maxInFlight: number }>;
+  readonly close: () => Promise<void>;
+}
+
+type StubRequest = Readonly<Pick<IncomingMessage, "url">> & {
+  readonly socket: Readonly<Pick<IncomingMessage["socket"], "destroy">>;
+};
+type StubResponse = Readonly<Pick<ServerResponse, "writeHead" | "end">>;
+type CrawlResponse = Readonly<Pick<IncomingMessage, "resume" | "statusCode">> & {
+  readonly headers: Readonly<Pick<IncomingMessage["headers"], "location">>;
 };
 
-// startStub listens on a free loopback port. With holdUntilInFlight set, each response waits until that many requests
+// The `startStub` helper listens on a free loopback port. With holdUntilInFlight set, each response waits until that many requests
 // are in flight at once, then every held response is released and later requests answer at once.
-async function startStub(routes: Record<string, Route>, holdUntilInFlight?: number): Promise<Stub> {
+async function startStub(routes: Readonly<Record<string, Route>>, holdUntilInFlight?: number): Promise<Stub> {
   const port = await freePort();
   const hits = new Map<string, number>();
   const stats = { inFlight: 0, maxInFlight: 0 };
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
   let released = false;
-  const server = http.createServer((req: IncomingMessage, res: ServerResponse) => {
+  const server = http.createServer((req: StubRequest, res: StubResponse) => {
     const address = req.url ?? "/";
     hits.set(address, (hits.get(address) ?? 0) + 1);
     stats.inFlight += 1;
     stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);
-    const send = () => {
+    const send = (): void => {
       stats.inFlight -= 1;
       const route = routes[address] ?? { status: 404 };
-      if (route.drop) {
+      if (route.drop === true) {
         req.socket.destroy();
         return;
       }
-      res.writeHead(route.status, route.location ? { location: route.location } : {});
+      res.writeHead(
+        route.status,
+        route.location !== undefined && route.location !== "" ? { location: route.location } : {},
+      );
       res.end();
     };
     if (holdUntilInFlight === undefined || released) {
@@ -68,26 +119,38 @@ async function startStub(routes: Record<string, Route>, holdUntilInFlight?: numb
     held.push(send);
     if (stats.inFlight >= holdUntilInFlight) {
       released = true;
-      for (const release of held.splice(0)) release();
+      for (const release of held.splice(0)) {
+        release();
+      }
     }
   });
-  await new Promise<void>((resolve) => server.listen(port, "127.0.0.1", resolve));
+  await new Promise<void>((resolve) => {
+    server.listen(port, "127.0.0.1", resolve);
+  });
   return {
     port,
     hits,
     stats,
     close: async () => {
       server.closeAllConnections();
-      await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+      await new Promise<void>((resolve, reject) => {
+        server.close((error: Readonly<Error> | undefined) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve();
+          }
+        });
+      });
     },
   };
 }
 
-// fetchOnceAt performs one GET over a fresh connection per call, with redirects not followed.
+// The `fetchOnceAt` helper performs one GET over a fresh connection per call, with redirects not followed.
 function fetchOnceAt(port: number): FetchOnce {
-  return (address) =>
+  return async (address) =>
     new Promise<Reply>((resolve, reject) => {
-      const request = http.get({ host: "127.0.0.1", port, path: address, agent: false }, (response) => {
+      const request = http.get({ host: "127.0.0.1", port, path: address, agent: false }, (response: CrawlResponse) => {
         response.resume();
         resolve({ status: response.statusCode ?? 0, location: response.headers.location ?? "" });
       });
@@ -95,17 +158,17 @@ function fetchOnceAt(port: number): FetchOnce {
     });
 }
 
-// inventoryOf builds an inventory through parseInventory, so every spec also runs the real parser.
+// The `inventoryOf` helper builds an inventory through parseInventory, so every spec also runs the real parser.
 function inventoryOf(part: Partial<Inventory>): Inventory {
   return parseInventory(JSON.stringify({ sourceRevision: "spec", urls: [], redirects: [], ...part }));
 }
 
-// hitsOf returns how many requests a path received, zero when none.
-function hitsOf(stub: Stub, address: string): number {
+// The `hitsOf` helper returns how many requests a path received, zero when none.
+function hitsOf(stub: Readonly<{ hits: Readonly<Pick<Stub["hits"], "get">> }>, address: string): number {
   return stub.hits.get(address) ?? 0;
 }
 
-// chainRoutes answers `from`, `from+1`, ... with permanent redirects for `hops` hops, then 200 at the last address.
+// The `chainRoutes` helper answers `from`, `from+1`, ... with permanent redirects for `hops` hops, then 200 at the last address.
 function chainRoutes(prefix: string, hops: number): Record<string, Route> {
   const routes: Record<string, Route> = {};
   for (let hop = 0; hop < hops; hop += 1) {
@@ -136,9 +199,9 @@ test("each address gets one attempt: a 500 and a dropped connection are requeste
       fetchOnceAt(stub.port),
       maxCrawlConcurrency,
     );
-    expect(report.checked).toBe(3);
-    expect(report.failures.map((failure) => failure.url).sort()).toEqual(["/boom", "/drop"]);
-    expect(report.failures.find((failure) => failure.url === "/boom")?.status).toBe(500);
+    expect(report.checked).toBe(FIRST_ATTEMPT_ADDRESS_COUNT);
+    expect(report.failures.map((failure) => failure.url).toSorted()).toEqual(["/boom", "/drop"]);
+    expect(report.failures.find((failure) => failure.url === "/boom")?.status).toBe(HTTP_STATUS_INTERNAL_SERVER_ERROR);
     expect(hitsOf(stub, "/ok")).toBe(1);
     expect(hitsOf(stub, "/boom")).toBe(1);
     expect(hitsOf(stub, "/drop")).toBe(1);
@@ -155,7 +218,9 @@ test("a 404 fails the address", async () => {
       fetchOnceAt(stub.port),
       maxCrawlConcurrency,
     );
-    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([["/missing", 404]]);
+    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([
+      ["/missing", HTTP_STATUS_NOT_FOUND],
+    ]);
   } finally {
     await stub.close();
   }
@@ -206,7 +271,7 @@ test("a temporary 307 first hop from a literal source fails", async () => {
       maxCrawlConcurrency,
     );
     const failure = report.failures.find((item) => item.url === "/old");
-    expect(failure?.firstStatus).toBe(307);
+    expect(failure?.firstStatus).toBe(TEMPORARY_REDIRECT_STATUS);
   } finally {
     await stub.close();
   }
@@ -252,9 +317,9 @@ test("a pattern source requests its bare root and two sample sub-paths, and no m
       maxCrawlConcurrency,
     );
     // Four urls, the bare root, and the two sample sub-paths.
-    expect(report.checked).toBe(7);
+    expect(report.checked).toBe(PATTERN_EXPANDED_ADDRESS_COUNT);
     expect(report.failures).toEqual([]);
-    const blogHits = [...stub.hits.keys()].filter((address) => address.startsWith("/blog")).sort();
+    const blogHits = [...stub.hits.keys()].filter((address) => address.startsWith("/blog")).toSorted();
     expect(blogHits).toEqual(["/blog", "/blog/a", "/blog/b"]);
   } finally {
     await stub.close();
@@ -276,9 +341,9 @@ test("a pattern source with no sample urls requests only its bare root", async (
       fetchOnceAt(stub.port),
       maxCrawlConcurrency,
     );
-    expect(report.checked).toBe(2);
+    expect(report.checked).toBe(PATTERN_ROOT_ONLY_ADDRESS_COUNT);
     expect(report.failures).toEqual([]);
-    const blogHits = [...stub.hits.keys()].filter((address) => address.startsWith("/blog")).sort();
+    const blogHits = [...stub.hits.keys()].filter((address) => address.startsWith("/blog")).toSorted();
     expect(blogHits).toEqual(["/blog"]);
   } finally {
     await stub.close();
@@ -302,7 +367,7 @@ test("a clean run over a small inventory passes with the exact checked count", a
       maxCrawlConcurrency,
     );
     // Starts: /en, /en/a, /c0 (a chain of exactly maxRedirectHops permanent redirects), and /old.
-    expect(report.checked).toBe(4);
+    expect(report.checked).toBe(SMALL_INVENTORY_ADDRESS_COUNT);
     expect(report.failures).toEqual([]);
   } finally {
     await stub.close();
@@ -312,12 +377,14 @@ test("a clean run over a small inventory passes with the exact checked count", a
 test("concurrency never exceeds 8 in flight, even when 20 is requested", async () => {
   const urls = Array.from({ length: 40 }, (_, index) => `/u${index}`);
   const routes: Record<string, Route> = {};
-  for (const url of urls) routes[url] = { status: 200 };
+  for (const url of urls) {
+    routes[url] = { status: 200 };
+  }
   const stub = await startStub(routes, maxCrawlConcurrency);
   try {
-    const report = await crawlInventory(inventoryOf({ urls }), fetchOnceAt(stub.port), 20);
-    expect(maxCrawlConcurrency).toBe(8);
-    expect(report.checked).toBe(40);
+    const report = await crawlInventory(inventoryOf({ urls }), fetchOnceAt(stub.port), REQUESTED_HIGH_CONCURRENCY);
+    expect(maxCrawlConcurrency).toBe(EXPECTED_MAX_CONCURRENCY);
+    expect(report.checked).toBe(CONCURRENCY_FIXTURE_URL_COUNT);
     expect(report.failures).toEqual([]);
     expect(stub.stats.maxInFlight).toBe(maxCrawlConcurrency);
   } finally {
@@ -326,16 +393,18 @@ test("concurrency never exceeds 8 in flight, even when 20 is requested", async (
 });
 
 test("liveCrawlConcurrency is 4, a BASE_URL run requests it, and a local run keeps the maximum of 8", () => {
-  expect(liveCrawlConcurrency).toBe(4);
+  expect(liveCrawlConcurrency).toBe(EXPECTED_LIVE_CONCURRENCY);
   expect(crawlConcurrency("https://www.ayokoding.com")).toBe(liveCrawlConcurrency);
-  expect(crawlConcurrency(undefined)).toBe(maxCrawlConcurrency);
+  expect(crawlConcurrency()).toBe(maxCrawlConcurrency);
   expect(crawlConcurrency("")).toBe(maxCrawlConcurrency);
 });
 
 test("a BASE_URL crawl keeps exactly four requests in flight", async () => {
   const urls = Array.from({ length: 40 }, (_, index) => `/u${index}`);
   const routes: Record<string, Route> = {};
-  for (const url of urls) routes[url] = { status: 200 };
+  for (const url of urls) {
+    routes[url] = { status: 200 };
+  }
   const stub = await startStub(routes, liveCrawlConcurrency);
   try {
     const report = await crawlInventory(
@@ -343,7 +412,7 @@ test("a BASE_URL crawl keeps exactly four requests in flight", async () => {
       fetchOnceAt(stub.port),
       crawlConcurrency("https://www.ayokoding.com"),
     );
-    expect(report.checked).toBe(40);
+    expect(report.checked).toBe(CONCURRENCY_FIXTURE_URL_COUNT);
     expect(report.failures).toEqual([]);
     expect(stub.stats.maxInFlight).toBe(liveCrawlConcurrency);
   } finally {
@@ -354,11 +423,13 @@ test("a BASE_URL crawl keeps exactly four requests in flight", async () => {
 test("a local crawl keeps exactly eight requests in flight", async () => {
   const urls = Array.from({ length: 40 }, (_, index) => `/u${index}`);
   const routes: Record<string, Route> = {};
-  for (const url of urls) routes[url] = { status: 200 };
+  for (const url of urls) {
+    routes[url] = { status: 200 };
+  }
   const stub = await startStub(routes, maxCrawlConcurrency);
   try {
-    const report = await crawlInventory(inventoryOf({ urls }), fetchOnceAt(stub.port), crawlConcurrency(undefined));
-    expect(report.checked).toBe(40);
+    const report = await crawlInventory(inventoryOf({ urls }), fetchOnceAt(stub.port), crawlConcurrency());
+    expect(report.checked).toBe(CONCURRENCY_FIXTURE_URL_COUNT);
     expect(report.failures).toEqual([]);
     expect(stub.stats.maxInFlight).toBe(maxCrawlConcurrency);
   } finally {
@@ -369,16 +440,18 @@ test("a local crawl keeps exactly eight requests in flight", async () => {
 test("the sitemap check passes 200 entries, each requested once", async () => {
   const paths = Array.from({ length: 200 }, (_, index) => `/en/page-${index}`);
   const routes: Record<string, Route> = {};
-  for (const path of paths) routes[path] = { status: 200 };
+  for (const path of paths) {
+    routes[path] = { status: 200 };
+  }
   const stub = await startStub(routes);
   try {
     const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset>${paths
       .map((path) => `<url><loc>https://example.test${path}</loc></url>`)
       .join("")}</urlset>`;
     const report = await crawlSitemap(xml, fetchOnceAt(stub.port), maxCrawlConcurrency);
-    expect(report.checked).toBe(200);
+    expect(report.checked).toBe(EXPECTED_SITEMAP_ENTRY_COUNT);
     expect(report.failures).toEqual([]);
-    expect([...stub.hits.values()].reduce((sum, count) => sum + count, 0)).toBe(200);
+    expect([...stub.hits.values()].reduce((sum, count) => sum + count, 0)).toBe(EXPECTED_SITEMAP_ENTRY_COUNT);
   } finally {
     await stub.close();
   }
@@ -397,10 +470,14 @@ test("the sitemap check fails a 308 entry and a 404 entry, and does not follow t
       <url><loc>https://example.test/en/gone</loc></url>
     </urlset>`;
     const report = await crawlSitemap(xml, fetchOnceAt(stub.port), maxCrawlConcurrency);
-    expect(report.checked).toBe(3);
-    expect(report.failures.map((failure) => [failure.url, failure.status]).sort()).toEqual([
-      ["/en/gone", 404],
-      ["/en/moved", 308],
+    expect(report.checked).toBe(SITEMAP_FAILURE_FIXTURE_CHECKED_COUNT);
+    expect(
+      report.failures
+        .map((failure) => [failure.url, failure.status] as const)
+        .toSorted((left, right) => String(left).localeCompare(String(right))),
+    ).toEqual([
+      ["/en/gone", HTTP_STATUS_NOT_FOUND],
+      ["/en/moved", HTTP_STATUS_PERMANENT_REDIRECT],
     ]);
     expect(hitsOf(stub, "/en/target")).toBe(0);
   } finally {
@@ -447,7 +524,9 @@ test("a known dead end that ends 404 at another address fails", async () => {
       fetchOnceAt(stub.port),
       maxCrawlConcurrency,
     );
-    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([[conceptsRoot, 404]]);
+    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([
+      [conceptsRoot, HTTP_STATUS_NOT_FOUND],
+    ]);
   } finally {
     await stub.close();
   }
@@ -501,7 +580,9 @@ test("a known dead end that ends in a 500 fails", async () => {
       fetchOnceAt(stub.port),
       maxCrawlConcurrency,
     );
-    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([[conceptsRoot, 500]]);
+    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([
+      [conceptsRoot, HTTP_STATUS_INTERNAL_SERVER_ERROR],
+    ]);
   } finally {
     await stub.close();
   }
@@ -520,7 +601,9 @@ test("a 404 that is not on the allowlist fails", async () => {
       fetchOnceAt(stub.port),
       maxCrawlConcurrency,
     );
-    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([["/en/learn/unlisted", 404]]);
+    expect(report.failures.map((failure) => [failure.url, failure.status])).toEqual([
+      ["/en/learn/unlisted", HTTP_STATUS_NOT_FOUND],
+    ]);
   } finally {
     await stub.close();
   }
@@ -557,17 +640,23 @@ test("an unparseable sitemap is an error and makes no request", async () => {
 // BASE_URL-mode budget and origin. Each spec is pure or uses a stub fetch, so none needs the network.
 
 test("crawlFetchOnce makes one GET per call with redirects off and the per-request bound", async () => {
-  const calls: Array<{ url: string; options: { method: string; maxRedirects: number; timeout: number } }> = [];
+  const calls: { url: string; options: { method: string; maxRedirects: number; timeout: number } }[] = [];
   const fetchOne: RequestFetch = async (url, options) => {
     calls.push({ url, options });
-    return { status: () => 308, headers: () => ({ location: "/en/next" }), dispose: async () => {} };
+    return {
+      status: () => HTTP_STATUS_PERMANENT_REDIRECT,
+      headers: () => ({ location: "/en/next" }),
+      dispose: async () => {
+        /* The in-memory response does not own a network resource. */
+      },
+    };
   };
   const once = crawlFetchOnce(fetchOne);
   expect(await once("/en/old")).toEqual({ status: 308, location: "/en/next" });
   expect(calls).toEqual([
     { url: "/en/old", options: { method: "GET", maxRedirects: 0, timeout: crawlRequestTimeoutMs } },
   ]);
-  expect(crawlRequestTimeoutMs).toBe(10000);
+  expect(crawlRequestTimeoutMs).toBe(EXPECTED_FETCH_DEADLINE_MS);
 });
 
 test("crawlFetchOnce hands a rejected fetch to the caller with no second attempt", async () => {
@@ -581,29 +670,47 @@ test("crawlFetchOnce hands a rejected fetch to the caller with no second attempt
 });
 
 test("crawlBudgetMs is the setup allowance plus one planned request per round of the clamped concurrency", () => {
-  expect(crawlBudgetMs(0, 8)).toBe(crawlSetupAllowanceMs);
-  expect(crawlBudgetMs(1, 8)).toBe(crawlSetupAllowanceMs + crawlPlannedRequestMs);
-  expect(crawlBudgetMs(8, 8)).toBe(crawlSetupAllowanceMs + crawlPlannedRequestMs);
-  expect(crawlBudgetMs(9, 8)).toBe(crawlSetupAllowanceMs + 2 * crawlPlannedRequestMs);
-  expect(crawlBudgetMs(2543, maxCrawlConcurrency)).toBe(crawlSetupAllowanceMs + 318 * crawlPlannedRequestMs);
-  expect(crawlBudgetMs(64, 1000)).toBe(crawlBudgetMs(64, maxCrawlConcurrency));
-  expect(crawlBudgetMs(5, 0)).toBe(crawlSetupAllowanceMs + 5 * crawlPlannedRequestMs);
+  expect(crawlBudgetMs(0, EXPECTED_MAX_CONCURRENCY)).toBe(crawlSetupAllowanceMs);
+  expect(crawlBudgetMs(1, EXPECTED_MAX_CONCURRENCY)).toBe(crawlSetupAllowanceMs + crawlPlannedRequestMs);
+  expect(crawlBudgetMs(ONE_FULL_BATCH_URL_COUNT, EXPECTED_MAX_CONCURRENCY)).toBe(
+    crawlSetupAllowanceMs + crawlPlannedRequestMs,
+  );
+  expect(crawlBudgetMs(TWO_BATCH_URL_COUNT, EXPECTED_MAX_CONCURRENCY)).toBe(
+    crawlSetupAllowanceMs + EXPECTED_TWO_BATCH_ROUNDS * crawlPlannedRequestMs,
+  );
+  expect(crawlBudgetMs(REFERENCE_LIVE_URL_COUNT, maxCrawlConcurrency)).toBe(
+    crawlSetupAllowanceMs + EXPECTED_REFERENCE_MAX_BATCH_ROUNDS * crawlPlannedRequestMs,
+  );
+  expect(crawlBudgetMs(CONCURRENCY_CLAMP_URL_COUNT, UNREASONABLE_CONCURRENCY)).toBe(
+    crawlBudgetMs(CONCURRENCY_CLAMP_URL_COUNT, maxCrawlConcurrency),
+  );
+  expect(crawlBudgetMs(ZERO_CONCURRENCY_URL_COUNT, 0)).toBe(
+    crawlSetupAllowanceMs + ZERO_CONCURRENCY_URL_COUNT * crawlPlannedRequestMs,
+  );
 });
 
 test("crawlTestTimeoutMs budgets a local and a BASE_URL run by its URL count, each at its own planned request time", () => {
   // Local: 30 s setup + ceil(3291 / 8) = 412 rounds x 250 ms.
-  expect(crawlTestTimeoutMs(3291, undefined)).toBe(133000);
-  expect(crawlTestTimeoutMs(3291, "")).toBe(133000);
+  expect(crawlTestTimeoutMs(REFERENCE_LOCAL_URL_COUNT)).toBe(EXPECTED_REFERENCE_LOCAL_TIMEOUT_MS);
+  expect(crawlTestTimeoutMs(REFERENCE_LOCAL_URL_COUNT, "")).toBe(EXPECTED_REFERENCE_LOCAL_TIMEOUT_MS);
   // BASE_URL: 30 s setup + ceil(2543 / 4) = 636 rounds x 500 ms at the live concurrency of 4.
-  expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(348000);
+  expect(crawlTestTimeoutMs(REFERENCE_LIVE_URL_COUNT, "https://www.ayokoding.com")).toBe(
+    EXPECTED_REFERENCE_LIVE_TIMEOUT_MS,
+  );
   // BASE_URL inventory: 30 s setup + ceil(3469 / 4) = 868 rounds x 500 ms.
-  expect(crawlTestTimeoutMs(3469, "https://www.ayokoding.com")).toBe(464000);
-  expect(crawlTestTimeoutMs(2543, "https://www.ayokoding.com")).toBe(crawlBudgetMs(2543, liveCrawlConcurrency));
+  expect(crawlTestTimeoutMs(GROWN_LIVE_URL_COUNT, "https://www.ayokoding.com")).toBe(EXPECTED_GROWN_LIVE_TIMEOUT_MS);
+  expect(crawlTestTimeoutMs(REFERENCE_LIVE_URL_COUNT, "https://www.ayokoding.com")).toBe(
+    crawlBudgetMs(REFERENCE_LIVE_URL_COUNT, liveCrawlConcurrency),
+  );
 });
 
 test("crawlBudgetMs takes the planned request time as its third argument", () => {
-  expect(crawlBudgetMs(8, 8, 250)).toBe(crawlSetupAllowanceMs + 250);
-  expect(crawlBudgetMs(16, 8, 250)).toBe(crawlSetupAllowanceMs + 500);
+  expect(crawlBudgetMs(ONE_FULL_BATCH_URL_COUNT, EXPECTED_MAX_CONCURRENCY, CUSTOM_PLANNED_REQUEST_MS)).toBe(
+    crawlSetupAllowanceMs + CUSTOM_PLANNED_REQUEST_MS,
+  );
+  expect(crawlBudgetMs(TWO_FULL_BATCH_URL_COUNT, EXPECTED_MAX_CONCURRENCY, CUSTOM_PLANNED_REQUEST_MS)).toBe(
+    crawlSetupAllowanceMs + EXPECTED_CUSTOM_TWO_ROUND_MS,
+  );
 });
 
 test("the inventory and sitemap start counts match the addresses each crawl requests", () => {
@@ -611,10 +718,10 @@ test("the inventory and sitemap start counts match the addresses each crawl requ
     urls: ["/en", "/en/browse"],
     redirects: [{ source: "/old", status: 308, location: "/en" }],
   });
-  expect(inventoryStartCount(inventory)).toBe(3);
+  expect(inventoryStartCount(inventory)).toBe(EXPECTED_INVENTORY_START_COUNT);
   const xml =
     "<urlset><url><loc>https://www.ayokoding.com/en</loc></url><url><loc>https://www.ayokoding.com/en/browse</loc></url></urlset>";
-  expect(sitemapStartCount(xml)).toBe(2);
+  expect(sitemapStartCount(xml)).toBe(EXPECTED_SITEMAP_START_COUNT);
 });
 
 test("resolveSiteOrigin names the BASE_URL origin when no site URL is set, without a trailing slash", () => {

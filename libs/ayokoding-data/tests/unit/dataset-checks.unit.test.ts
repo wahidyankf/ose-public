@@ -18,7 +18,7 @@ import {
   checkSubstituteHarnesses,
   checkTierAnchors,
   checkUrlStateKeys,
-} from "../../src/dataset-checks";
+} from "@open-sharia-enterprise/ayokoding-data/dataset-checks";
 import {
   PROVENANCE_RECORD,
   benchmarkFixture,
@@ -134,7 +134,7 @@ describe("tier anchors", () => {
     must(missingScore.dataset.models[1], "model b").figures = must(
       missingScore.dataset.models[1],
       "model b",
-    ).figures.filter((figure) => figure.benchmark !== "bench-1");
+    ).figures.filter(({ benchmark }: { readonly benchmark: string }) => benchmark !== "bench-1");
     missingScore.benchmarks.benchmarkTierAnchors = {
       "bench-1": { ultra: "model-a", planning: "model-b", execution: "model-missing" },
     };
@@ -269,7 +269,7 @@ describe("test vectors", () => {
 });
 
 // A build script that declares the named library data files in its DATASETS array, as scripts/build-assets.sh does.
-const buildScript = (names: string[]) =>
+const buildScript = (names: readonly string[]): string =>
   [
     "#!/usr/bin/env bash",
     'readonly DATA_SOURCE="../../libs/ayokoding-data/data"',
@@ -283,7 +283,10 @@ describe("site embedding", () => {
     const files = ["ai-benchmark.json", "cost-of-living.json", "fx.json"];
     expect(checkEmbedCopies(buildScript(files), files)).toEqual([]);
 
-    expect(checkEmbedCopies(buildScript(files.slice(0, 2)), files)).toEqual(["the site does not embed fx.json"]);
+    const publishedBeforeFx = 2;
+    expect(checkEmbedCopies(buildScript(files.slice(0, publishedBeforeFx)), files)).toEqual([
+      "the site does not embed fx.json",
+    ]);
     expect(checkEmbedCopies(buildScript([...files, "extra.json"]), files)).toEqual([
       "the site embeds extra.json, which the library does not publish",
     ]);

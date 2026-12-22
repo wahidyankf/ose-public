@@ -161,7 +161,7 @@ restored daemon `24.0.2`; pulled images survived. Real digests used via
       ex-04 run-timeout 2 s, ex-05-record both runs passed. Stable over
       repeated runs.
 - [x] nondeterministic → `nondeterministic ... at line 1: first
-"0.744...", second "0.163..."`, EXIT 1. network-attempt →
+  "0.744...", second "0.163..."`, EXIT 1. network-attempt →
       exit-mismatch actual 1 (no network), EXIT 1.
 - [x] simulation → ex-01-sim passed, ex-04-bugdemo passed (exit 1 with
       failing seeds, per spec), ex-02-no-summary + ex-03-few-seeds
@@ -174,7 +174,7 @@ restored daemon `24.0.2`; pulled images survived. Real digests used via
 - [x] static-unit → `passed (static)`, EXIT 0. green-kata → passed.
       JSON render → `{"schemaVersion":1,...}`, EXIT 0.
 - [ ] services-postgres → `env-build-failed`: buildkit `failed to read
-dockerfile` inside the containers-agent `Builder.BuildEnvironment`
+  dockerfile` inside the containers-agent `Builder.BuildEnvironment`
       path (out of scope); application handling verified (finding, EXIT
       1, zero leftover containers/networks). For the containers agent.
 - [ ] interrupt 130 → other-agent scope, not attempted.

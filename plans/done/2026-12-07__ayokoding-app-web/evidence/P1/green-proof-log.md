@@ -17,7 +17,7 @@ Command: `nx -- run ayokoding-www:test:unit -- --run <2 files>
   the two characterization files flipping RED → GREEN. The remaining 39 are
   the identical pre-existing `unit-fe` collection failures
   (`Failed to resolve import "mermaid" from
-src/features/content/shell/mermaid.tsx`, in suites untouched by this
+  src/features/content/shell/mermaid.tsx`, in suites untouched by this
   packet), recorded for the coordinator as a P0/baseline item.
 
 ## 3. `ayokoding-www:validate-benchmark-reference` (HIPPO `ephemeral/standard`)

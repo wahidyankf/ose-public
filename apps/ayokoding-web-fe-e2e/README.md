@@ -7,14 +7,14 @@ real browser against the real Go server. The HTTP-only scenarios are bound by `a
 
 | Target                    | What it runs                                                                                                                                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `typecheck`               | `npx tsc --noEmit`                                                                                                                                                                                    |
-| `lint`                    | `npx oxlint .`                                                                                                                                                                                        |
+| `typecheck`               | `pnpm exec tsc --noEmit`                                                                                                                                                                              |
+| `lint`                    | `pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .`                                                                                          |
 | `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`. It starts no server and no browser.                                                                                                                   |
 | `test:e2e`                | `bddgen` and `playwright test` on `playwright.real-corpus.config.ts`, for Chromium, Firefox, and WebKit, on port 3191. `dependsOn` the `build` target of `ayokoding-web`. The command builds nothing. |
 | `test:behaviour:coverage` | `./rhino behaviour coverage validate`                                                                                                                                                                 |
 | `test:e2e:ui`             | The real-corpus config in Playwright UI mode                                                                                                                                                          |
 | `test:e2e:report`         | The Playwright HTML report                                                                                                                                                                            |
-| `deps:audit`              | `npm audit`                                                                                                                                                                                           |
+| `deps:audit`              | `pnpm audit --audit-level=low`                                                                                                                                                                        |
 
 Layers this home omits, and why:
 
@@ -45,7 +45,7 @@ The app ships no text font: its stack is `ui-sans-serif, system-ui, sans-serif`,
 fontconfig names for the generic sans family. The scenarios that count the lines of a title (AYB-114) or compare the tops of fields
 (AYB-102) measure that font. On Linux both Playwright configs launch every browser with `FONTCONFIG_FILE` set to
 `fonts/browser-fonts.conf` (see `browser-fonts.ts`), which keeps the host's configuration and puts WenQuanYi Zen Hei, the font
-`npx playwright install-deps` installs for the browsers, ahead of every other sans family. A host that also carries DejaVu Sans, as the
+`pnpm exec playwright install-deps` installs for the browsers, ahead of every other sans family. A host that also carries DejaVu Sans, as the
 GitHub-hosted ubuntu runner does, then sets the same text as one that does not. `tests/e2e/font-environment.spec.ts` fails when the
 pin does not reach a browser, before a layout scenario reports the symptom as a wrong line count.
 
@@ -56,7 +56,7 @@ pin does not reach a browser, before a layout scenario reports the symptom as a 
 - `retries: 0`, `trace: "retain-on-failure"`, one worker, no `test.skip`.
 - Timeouts: the test timeout is 15 s and the server-start timeout is 10 s. The measured basis is in
   [server-start-measure.txt](../../plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
-- The browsers must be installed on the host (`npx playwright install`). The repository's CI action runs the same command.
+- The browsers must be installed on the host (`pnpm exec playwright install`). The repository's CI action runs the same command.
 
 ## Layout
 

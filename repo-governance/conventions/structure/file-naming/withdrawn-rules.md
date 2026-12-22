@@ -18,7 +18,7 @@ do.
   a closed scope vocabulary matching its parent directory
   (`<scope>(-<qualifier>)*-<type>`), formerly the deleted `workflow-naming.md`'s Scope Vocabulary
   shard; see `git show
-3b5349a97:repo-governance/conventions/structure/workflow-naming/02-scope-vocabulary.md` for the
+  3b5349a97:repo-governance/conventions/structure/workflow-naming/02-scope-vocabulary.md` for the
   withdrawn text.
 
 Each checked one basename token against a closed vocabulary, so none prevented a real defect while

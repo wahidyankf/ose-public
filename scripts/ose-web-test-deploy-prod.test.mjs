@@ -25,23 +25,23 @@ defineDeployRequestContract({
 
 test("the quick job first runs nx run ose-web:install behind ./hippo run, before its run-many targets", () => {
   const commands = commandsOf(runScripts(requireJob(readWorkflow(WORKFLOW), "quick")));
-  assert.match(
-    commands[0] ?? "",
-    /\brun ose-web:install(\s|$)/,
-    "the first quick command is not nx run ose-web:install",
-  );
-  assert.ok(commands[0].includes("./hippo run"), "the install is not behind ./hippo run");
+  const [install] = commands;
+  assert.ok(install, "the job has no install command");
+  assert.match(install, /\brun ose-web:install(?:\s|$)/u, "the first quick command is not nx run ose-web:install");
+  assert.ok(install.includes("./hippo run"), "the install is not behind ./hippo run");
 });
 
 test("the integration job first runs nx run ose-web:install behind ./hippo run, before its run-many target", () => {
   const commands = commandsOf(runScripts(requireJob(readWorkflow(WORKFLOW), "integration")));
+  const [install] = commands;
+  assert.ok(install, "the job has no install command");
   assert.match(
-    commands[0] ?? "",
-    /\brun ose-web:install(\s|$)/,
+    install,
+    /\brun ose-web:install(?:\s|$)/u,
     "the first integration command is not nx run ose-web:install",
   );
-  assert.ok(commands[0].includes("./hippo run"), "the install is not behind ./hippo run");
-  const runMany = commands.findIndex((command) => /\brun-many\b/.test(command));
+  assert.ok(install.includes("./hippo run"), "the install is not behind ./hippo run");
+  const runMany = commands.findIndex((command) => /\brun-many\b/u.test(command));
   assert.ok(runMany > 0, "the integration job has no run-many command after the install");
 });
 

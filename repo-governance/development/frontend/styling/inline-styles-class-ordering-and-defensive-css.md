@@ -1,5 +1,5 @@
 ---
-description: No inline style={} props (except temporary migrations), automatic Tailwind class sorting via prettier-plugin-tailwindcss, and defensive CSS patterns that prevent layout breakage
+description: No inline style={} props (except temporary migrations), automatic Tailwind class sorting via oxfmt Tailwind class sorting, and defensive CSS patterns that prevent layout breakage
 when_to_use: Use when tempted to add an inline style prop, when Tailwind classes appear unsorted after save, or when a layout risks content overflow.
 ---
 
@@ -7,7 +7,7 @@ when_to_use: Use when tempted to add an inline style prop, when Tailwind classes
 
 ## No Inline `style={}` Props
 
-Use Tailwind utilities instead of inline styles. Inline styles bypass the design token system and `prettier-plugin-tailwindcss` ordering.
+Use Tailwind utilities instead of inline styles. Inline styles bypass the design token system and `oxfmt Tailwind class sorting` ordering.
 
 ```tsx
 /* Wrong */
@@ -21,17 +21,9 @@ Use Tailwind utilities instead of inline styles. Inline styles bypass the design
 
 ## Class Ordering
 
-`prettier-plugin-tailwindcss` automatically sorts Tailwind classes into canonical order on save via the pre-commit hook. Do not sort classes manually.
-
-For Tailwind v4, the plugin requires a `tailwindStylesheet` configuration option pointing to the app's `globals.css`:
-
-```json
-{
-  "tailwindStylesheet": "./src/app/globals.css"
-}
-```
-
-If classes appear unsorted after a save, verify that `tailwindStylesheet` points to the correct file for that app.
+Use oxfmt's Tailwind CSS class sorting option, `sortTailwindcss`, with the stylesheet for the applicable
+Tailwind v4 project. Its `stylesheet` path is relative to the oxfmt configuration. Verify that each project's
+configured stylesheet produces the canonical class order. The applicable format gate enforces the ordering.
 
 ## Defensive CSS Patterns
 

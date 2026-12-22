@@ -26,7 +26,7 @@ when_to_use: "Use when checking whether a test or fixture is in scope."
   a retired in-tree root-resolution test for an example of an in-scope-adjacent,
   out-of-scope-by-mutation-boundary test.
 - **Production code paths that intentionally operate on the real repository** (e.g. `./rhino gate
-run`, or any git hook logic that is _supposed_ to read/write the checkout it runs in).
+  run`, or any git hook logic that is _supposed_ to read/write the checkout it runs in).
   This convention governs test fixtures building **throwaway** repositories, not application code
   whose job is to touch the real one.
 - **Which test level a git-fixture test belongs to** (unit vs. integration) -- that classification

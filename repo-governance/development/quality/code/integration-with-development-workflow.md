@@ -18,7 +18,7 @@ git add src/index.ts
 git commit -m "feat(api): add new endpoint"
 
 # Hooks execute:
-#  Prettier formats src/index.ts          (pre-commit: format-staged)
+#  oxfmt formats src/index.ts          (pre-commit: format-staged)
 #  Commitlint checks the message          (commit-msg: commit-message)
 #  Commit succeeds
 
@@ -39,6 +39,6 @@ git push origin main
 git add src/messy.ts
 git commit -m "fix: correct validation logic"
 
-# Prettier formats messy.ts and stages it
+# oxfmt formats messy.ts and stages it
 # Commit includes formatted version automatically
 ```

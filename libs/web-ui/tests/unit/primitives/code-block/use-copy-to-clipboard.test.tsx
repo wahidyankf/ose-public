@@ -1,23 +1,32 @@
 import { renderHook, act, waitFor, cleanup } from "@testing-library/react";
 import { describe, it, expect, afterEach, vi } from "vitest";
 
-import { useCopyToClipboard } from "../../../../src/primitives/code-block/use-copy-to-clipboard";
+import { useCopyToClipboard } from "#ui/primitives/code-block/use-copy-to-clipboard";
+
+const EXPECTED_COPY_RESET_MS = 2000;
+
+type ClipboardWrite = (value: string) => Promise<void>;
 
 /**
- * jsdom does not implement `navigator.clipboard`, so every test installs a mock `writeText`.
+ * The jsdom environment does not implement `navigator.clipboard`, so every test installs a mock `writeText`.
  * Mirrors resizable-panel.test.tsx's Storage-stub approach (there via `vi.spyOn`, here via
  * `Object.defineProperty` because `navigator.clipboard` is absent entirely).
+ * @param {ClipboardWrite} writeText - The asynchronous clipboard implementation to exercise in the test.
+ * @returns {ReturnType<typeof vi.fn<ClipboardWrite>>} The installed mock, allowing assertions on its arguments and calls.
  */
-function stubClipboard(writeText: (value: string) => Promise<void>) {
+function stubClipboard(writeText: ClipboardWrite): ReturnType<typeof vi.fn<ClipboardWrite>> {
+  const mockWrite = vi.fn(writeText);
   Object.defineProperty(navigator, "clipboard", {
-    value: { writeText: vi.fn(writeText) },
+    value: { writeText: mockWrite },
     configurable: true,
   });
-  return navigator.clipboard.writeText as ReturnType<typeof vi.fn>;
+  return mockWrite;
 }
 
 /** Placeholder for a write resolver before a test assigns the real one. */
-function ignoreWrite(): void {}
+function ignoreWrite(): void {
+  /* The mock write assigns its resolver when copying starts. */
+}
 
 describe("useCopyToClipboard", () => {
   afterEach(() => {
@@ -26,7 +35,9 @@ describe("useCopyToClipboard", () => {
   });
 
   it("writes the exact value to the clipboard on copy", async () => {
-    const writeText = stubClipboard(() => Promise.resolve());
+    const writeText = stubClipboard(async () => {
+      /* The mock completes the write without accessing the host clipboard. */
+    });
     const { result } = renderHook(() => useCopyToClipboard());
 
     await act(async () => {
@@ -37,18 +48,24 @@ describe("useCopyToClipboard", () => {
   });
 
   it("flips copied true only after the write resolves", async () => {
-    stubClipboard(() => Promise.resolve());
+    stubClipboard(async () => {
+      /* The mock completes the write without accessing the host clipboard. */
+    });
     const { result } = renderHook(() => useCopyToClipboard());
 
     expect(result.current.copied).toBe(false);
     await act(async () => {
       await result.current.copy("value");
     });
-    await waitFor(() => expect(result.current.copied).toBe(true));
+    await waitFor(() => {
+      expect(result.current.copied).toBe(true);
+    });
   });
 
   it("leaves copied false when the write rejects", async () => {
-    stubClipboard(() => Promise.reject(new Error("denied")));
+    stubClipboard(async () => {
+      throw new Error("denied");
+    });
     const { result } = renderHook(() => useCopyToClipboard());
 
     await act(async () => {
@@ -61,7 +78,7 @@ describe("useCopyToClipboard", () => {
   it("no-ops the post-write state update if the component unmounted while the write was in flight", async () => {
     let resolveWrite: () => void = ignoreWrite;
     stubClipboard(
-      () =>
+      async () =>
         new Promise<void>((resolve) => {
           resolveWrite = resolve;
         }),
@@ -84,7 +101,9 @@ describe("useCopyToClipboard", () => {
 
   it("reverts copied to false after resetMs elapses", async () => {
     vi.useFakeTimers();
-    stubClipboard(() => Promise.resolve());
+    stubClipboard(async () => {
+      /* The mock completes the write without accessing the host clipboard. */
+    });
     const { result } = renderHook(() => useCopyToClipboard({ resetMs: 2000 }));
 
     await act(async () => {
@@ -93,7 +112,7 @@ describe("useCopyToClipboard", () => {
     expect(result.current.copied).toBe(true);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(2000);
+      await vi.advanceTimersByTimeAsync(EXPECTED_COPY_RESET_MS);
     });
     expect(result.current.copied).toBe(false);
 

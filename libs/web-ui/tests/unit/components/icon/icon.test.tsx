@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { describe, it, expect } from "vitest";
-import { Icon, type IconName } from "../../../../src/components/icon/icon";
+import type { IconName } from "#ui/components/icon";
+import { Icon } from "#ui/components/icon";
 
 const ALL_ICON_NAMES: IconName[] = [
   "dumbbell",
@@ -48,7 +49,7 @@ describe("Icon", () => {
   });
 
   it("renders fallback circle for unknown name", () => {
-    const { container } = render(<Icon name={"nonexistent" as string} />);
+    const { container } = render(<Icon name="nonexistent" />);
     expect(container.querySelector("circle")).toBeTruthy();
   });
 
@@ -58,6 +59,13 @@ describe("Icon", () => {
     expect(svg?.getAttribute("aria-hidden")).toBe("true");
   });
 
+  it("treats an empty accessible label as a decorative icon", () => {
+    const { container } = render(<Icon name="home" aria-label="" />);
+    const svg = container.querySelector("svg");
+    expect(svg?.getAttribute("aria-hidden")).toBe("true");
+    expect(svg?.getAttribute("aria-label")).toBeNull();
+    expect(svg?.getAttribute("role")).toBeNull();
+  });
   it("sets role=img and aria-label for labeled icon", () => {
     render(<Icon name="home" aria-label="Home" />);
     expect(screen.getByRole("img", { name: "Home" })).toBeTruthy();

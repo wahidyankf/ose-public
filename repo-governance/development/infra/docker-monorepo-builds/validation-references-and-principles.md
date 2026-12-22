@@ -43,7 +43,7 @@ This convention implements/respects the following core principles:
 
 - **[Explicit Over Implicit](../../../principles/software-engineering/explicit-over-implicit.md)**:
   Shared library source must be explicitly injected into `node_modules/` inside the container build
-  stage. Relying on npm workspace symlink resolution inside containers is implicit and will fail. Every
+  stage. Relying on pnpm workspace symlink resolution inside containers is implicit and will fail. Every
   `COPY libs/...` line is a deliberate, visible declaration of the dependency.
 
 - **[Reproducibility First](../../../principles/software-engineering/reproducibility.md)**:

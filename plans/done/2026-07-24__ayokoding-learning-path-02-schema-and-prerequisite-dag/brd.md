@@ -81,7 +81,7 @@ Consuming agents: `swe-typescript-dev` (core logic), `specs-maker` (Gherkin comp
 Every metric below is an **observable check**, not a projected number.
 
 - **The pure core exists and is IO-free** (observable): `test -d
-apps/ayokoding-www/src/features/course-paths/core` returns 0, and no file under `core/` imports
+  apps/ayokoding-www/src/features/course-paths/core` returns 0, and no file under `core/` imports
   `fs`, `path`, or React. Falsifiable in both directions — the directory does not exist today, and a
   single stray `import fs` fails the check.
 - **Order lives in the manifest** (observable): a `PathManifest` parsed from the zod schema carries
@@ -92,7 +92,7 @@ apps/ayokoding-www/src/features/course-paths/core` returns 0, and no file under 
   course whose declared, in-library prerequisite appears later in `courseOrder` than the course
   itself. Verified by unit test with both a passing and a deliberately-violating fixture.
 - **Manifest integrity is machine-checkable** (observable): `checkManifestIntegrity(manifest,
-libraryCourseIds)` reports every unresolved ID and every duplicated ID. Verified by unit test with
+  libraryCourseIds)` reports every unresolved ID and every duplicated ID. Verified by unit test with
   both a clean and a deliberately-broken fixture.
 - **Path context degrades gracefully** (observable): `parsePathContext` returns `null` for an
   unknown path ID and for an absent param, never throws. Verified by unit test.
@@ -118,7 +118,7 @@ libraryCourseIds)` reports every unresolved ID and every duplicated ID. Verified
   `apps/ayokoding-www/src/features/i18n/core/config.ts`]) render exactly as before, with a clean
   browser console. Verified by the Phase 4 no-regression sweep with committed screenshot evidence.
 - **No regressions overall** (observable): `npx nx affected -t typecheck lint test:quick test:unit
-test:integration test:e2e specs:behavior:coverage` exits 0, and
+  test:integration test:e2e specs:behavior:coverage` exits 0, and
   `npx nx run ayokoding-www:build` exits 0. Note that `ayokoding-www`'s `test:integration` and
   `test:e2e` targets are `echo` no-ops [Repo-grounded — `apps/ayokoding-www/project.json`], so they
   are run for completeness only and carry **no** evidential weight; the actual regression evidence

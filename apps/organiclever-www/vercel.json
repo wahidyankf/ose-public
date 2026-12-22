@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "installCommand": "npm install --prefix=../.. --ignore-scripts",
-  "buildCommand": "next build",
+  "installCommand": "bash ../../scripts/vercel-toolchain.sh install",
+  "buildCommand": "bash ../../scripts/vercel-toolchain.sh organic",
   "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"prod-organiclever-www\" ]",
   "headers": [
     {

@@ -8,12 +8,16 @@ import type {
   FxDataset,
   LivingDataset,
   UrlStateVector,
-} from "../../src/dataset-checks";
+} from "@open-sharia-enterprise/ayokoding-data/dataset-checks";
+
+const MEDIAN_INCREASE = 100;
+const UPPER_INCREASE = 200;
+const BASE_SALARY = 1000;
 
 const band = (base: number): Band => ({
   p25: { monthlyGrossLocal: base },
-  median: { monthlyGrossLocal: base + 100 },
-  p75: { monthlyGrossLocal: base + 200 },
+  median: { monthlyGrossLocal: base + MEDIAN_INCREASE },
+  p75: { monthlyGrossLocal: base + UPPER_INCREASE },
 });
 
 const roles = (base: number): Record<string, Band> =>
@@ -78,7 +82,7 @@ export function livingFixture(): LivingDataset {
     cities: [{ id: "city-1", countryId: "country-1", currency: "EUR" }],
     roleMatrix: {
       ladder: Array.from({ length: 15 }, (_, index) => ({ rank: index + 1 })),
-      salaries: { "country-1": roles(1000) },
+      salaries: { "country-1": roles(BASE_SALARY) },
     },
   };
 }

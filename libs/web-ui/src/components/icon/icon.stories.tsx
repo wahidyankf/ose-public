@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Icon, type IconName } from "./icon";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { IconName } from "./icon";
+import { Icon } from "./icon";
 
 const meta = {
   title: "Foundation/Icon",

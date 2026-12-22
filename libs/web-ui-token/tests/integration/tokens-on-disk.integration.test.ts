@@ -6,33 +6,33 @@
 // @scenario specs/libs/web-ui-token/behaviours/tokens/tokens-export.feature: The radius, spacing, and typography values match the documented scales
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { colorTokens } from "../../src/colors";
-import { radius } from "../../src/radius";
-import { spacing } from "../../src/spacing";
-import { typography } from "../../src/typography";
+import { colorTokens, radius, spacing, typography } from "@open-sharia-enterprise/web-ui-token";
 
-const PACKAGE_ROOT = path.resolve(__dirname, "../..");
+const PACKAGE_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const HUES = ["terracotta", "honey", "sage", "teal", "sky", "plum"];
-const SPACING_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16];
+const SPACING_STEPS = ["1", "2", "3", "4", "5", "6", "8", "10", "12", "16"];
+const SPACING_DIVISOR = 4;
+const TYPOGRAPHY_SIZE = 8;
 const DARK_VARIANT = '@custom-variant dark (&:is([data-theme="dark"] *), &:is(.dark *));';
 
-/** Reads a stylesheet from the package's src directory on disk. */
+// Read a stylesheet from the package's src directory on disk.
 function readStylesheet(name: string): string {
   return readFileSync(path.join(PACKAGE_ROOT, "src", name), "utf8");
 }
 
 function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
 }
 
 function declares(css: string, name: string): boolean {
-  return new RegExp(`^\\s*${escapeRegExp(name)}:`, "m").test(css);
+  return new RegExp(`^\\s*${escapeRegExp(name)}:`, "mu").test(css);
 }
 
 function declaredValue(css: string, name: string, from = 0): string | undefined {
-  const match = new RegExp(`^\\s*${escapeRegExp(name)}:\\s*([^;]+);`, "m").exec(css.slice(from));
+  const match = new RegExp(`^\\s*${escapeRegExp(name)}:\\s*([^;]+);`, "mu").exec(css.slice(from));
   return match?.[1].trim();
 }
 
@@ -40,12 +40,23 @@ const tokensCss = readStylesheet("tokens.css");
 
 describe("tokens.css and the package entry, read from disk", () => {
   it("The package exports every structural token module", async () => {
-    const manifest = JSON.parse(readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8")) as { main: string };
-    const entry = (await import(path.join(PACKAGE_ROOT, manifest.main))) as Record<string, unknown>;
-    expect(entry.colorTokens).toBeDefined();
-    expect(entry.radius).toBeDefined();
-    expect(entry.spacing).toBeDefined();
-    expect(entry.typography).toBeDefined();
+    const manifest: unknown = JSON.parse(readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8"));
+    if (
+      typeof manifest !== "object" ||
+      manifest === null ||
+      !("main" in manifest) ||
+      typeof manifest.main !== "string"
+    ) {
+      throw new TypeError("Package manifest must declare a main entry");
+    }
+    const entry: unknown = await import(path.join(PACKAGE_ROOT, manifest.main));
+    if (typeof entry !== "object" || entry === null) {
+      throw new TypeError("Package entry must export an object");
+    }
+    expect(Reflect.get(entry, "colorTokens")).toBeDefined();
+    expect(Reflect.get(entry, "radius")).toBeDefined();
+    expect(Reflect.get(entry, "spacing")).toBeDefined();
+    expect(Reflect.get(entry, "typography")).toBeDefined();
   });
 
   it("Importing tokens.css defines the structural radius, neutral, muted, and destructive tokens", () => {
@@ -88,8 +99,8 @@ describe("tokens.css and the package entry, read from disk", () => {
     expect(radius.DEFAULT).toBe("0.5rem");
     expect(declaredValue(tokensCss, "--radius")).toBe("0.5rem");
     for (const step of SPACING_STEPS) {
-      expect(spacing[step as keyof typeof spacing]).toBe(`${step / 4}rem`);
+      expect(Reflect.get(spacing, step)).toBe(`${Number(step) / SPACING_DIVISOR}rem`);
     }
-    expect(Object.keys(typography)).toHaveLength(8);
+    expect(Object.keys(typography)).toHaveLength(TYPOGRAPHY_SIZE);
   });
 });

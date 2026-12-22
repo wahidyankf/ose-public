@@ -10,21 +10,22 @@
  * playwright-bdd treats all keyword registrations (Given/When/Then) as synonyms,
  * so each unique step pattern must be registered exactly once.
  */
-import { createBdd } from "playwright-bdd";
-import { expect } from "@playwright/test";
+import { createBdd, test } from "playwright-bdd";
+import type { Page } from "@playwright/test";
 
-const { Given, Then } = createBdd();
+const { Given: given, Then: then } = createBdd();
+const { expect } = test;
 
-Given("I navigate to the coming-soon page", async ({ page }) => {
+given("I navigate to the coming-soon page", async ({ page }: { readonly page: Page }) => {
   await page.goto("/");
   await page.waitForLoadState("domcontentloaded");
 });
 
-Then("I see text {string}", async ({ page }, text: string) => {
+then("I see text {string}", async ({ page }: { readonly page: Page }, text: string) => {
   await expect(page.getByText(text).first()).toBeVisible();
 });
 
-Then("the page has no forms", async ({ page }) => {
+then("the page has no forms", async ({ page }: { readonly page: Page }) => {
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.locator("input, select, textarea")).toHaveCount(0);
 });

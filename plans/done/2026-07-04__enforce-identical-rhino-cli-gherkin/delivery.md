@@ -51,7 +51,7 @@ See [Worktree Path Convention](../../../repo-governance/conventions/structure/wo
     **Drift found**: `harness bindings` is 2 leaves not 1 (tech-docs §1.5 undercounts: actual is 41 leaves,
     not 40); `harness sync`'s `SyncArgs` mutating path (`harness_sync.rs`) is dead code, never wired into
     CLI dispatch (the passing "agents sync" scenarios actually invoke `harness bindings generate --harness
-opencode`); a CLI quirk where `<group> --help` exits 2 with a generic error instead of real help text
+    opencode`); a CLI quirk where `<group> --help` exits 2 with a generic error instead of real help text
     (while `rhino-cli help <group>` shows correct content but also exits 2, non-conventional for clap).
     None of these block Phase 1.
 - [x] [AI] **Hollow-scenario census**: parse the baseline output into `audit/02-hollow-census.md` —
@@ -127,8 +127,8 @@ opencode`); a CLI quirk where `<group> --help` exits 2 with a generic error inst
     and `agents/`→`harness/` renamed as expected; `repo-governance/`'s discovered 5-group split resolved by
     `git mv`-ing its 11 features across 4 destinations (2→`md/`, 4→`harness/`, 2→new `convention/`, 4 stay
     in `repo-governance/`) plus a brand-new `tests/convention.rs` binary (empty step scaffold, `harness =
-false`) since `convention` has no pre-existing binary to inherit its 9 scenarios into. Verified: `cargo
-test --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --no-fail-fast` exits 0, 228
+    false`) since `convention` has no pre-existing binary to inherit its 9 scenarios into. Verified: `cargo
+    test --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --no-fail-fast` exits 0, 228
     total / 107 passed / 121 skipped — **identical to the Phase 0 baseline**, confirming a pure
     rename/re-binding with zero behavior change. `contracts/`/`java/` left untouched (coverage map flags
     stale vocab but doesn't call for a rename). `clippy -D warnings` and `fmt --check` both clean.
@@ -213,7 +213,7 @@ test --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --no-fail-
   - **Done 2026-07-04.** All 26 scenarios passed on first execution after step-string alignment — no
     genuine CLI bugs surfaced; every assertion was derived directly from reading the real production
     validator code before writing it (`governance_{audit,vendor_audit,layer_coherence,
-traceability_audit}.rs`), corroborated against those validators' own existing unit tests. Suite-wide
+    traceability_audit}.rs`), corroborated against those validators' own existing unit tests. Suite-wide
     skip count dropped 121→95 (repo_governance 26→0; no other binary's counts changed).
 - [x] [AI] **REFACTOR**: dedupe shared step helpers in `tests/repo_governance.rs`. Command: same.
       Acceptance: still `0 skipped`, all passed.
@@ -263,13 +263,13 @@ work touches their validators).
       Acceptance: `26 scenarios (26 passed)` (corrected count, see §1a scope note), `0 skipped`, and
       `grep -c assert_cmd apps/rhino-cli/tests/repo_governance.rs` returns 0.
   - **Done 2026-07-04.** `26 scenarios (26 passed)`, `102 steps (102 passed)`, `0 skipped`; `grep -c
-assert_cmd` = 0.
+    assert_cmd` = 0.
 - [x] [AI] **REFACTOR**: dedupe any shared `MockFs`-construction helpers introduced across the converted
       step defs. Command: same. Acceptance: still `26 scenarios (26 passed)` (corrected count, see §1a scope note), `0 skipped`.
   - **Done 2026-07-04.** Consolidated `MockFs` construction behind `GovernanceWorld::write()`/
     `write_matching_layer_docs()` + typed accessor helpers `vendor()`/`layer()`/`traceability()`/`audit()`/
     `passed()`. Still 26/26, 0 skipped. `clippy -D warnings` (fixed 3 redundant-closure lints) + `fmt
---check` both clean.
+    --check` both clean.
 - [x] [AI] Edit `apps/rhino-cli/project.json`: point `test:unit` at
       `cargo test --manifest-path apps/rhino-cli/Cargo.toml --lib --test repo_governance --test env_contract --test repo_config_data_driven`
       — verified this combined invocation runs the `--lib` unit tests plus all three named binaries in one
@@ -303,9 +303,9 @@ assert_cmd` = 0.
 - [x] [AI] **RED**: in `apps/rhino-cli/tests/convention.rs`, add `#[given]/#[when]/#[then]` steps matching
       the canonical feature step text in `specs/apps/rhino/behavior/rhino-cli/gherkin/convention/**`, with
       each `#[when]` invoking the real current command (`convention emoji validate` / `convention license
-validate`) via the `assert_cmd` subprocess-spawn pattern (matching the sibling binaries' existing
+  validate`) via the `assert_cmd` subprocess-spawn pattern (matching the sibling binaries' existing
       style — this binary is not Fs-injected, so no MockFs conversion applies here). Command: `cargo test
---release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --test convention`. Acceptance:
+  --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --test convention`. Acceptance:
       scenarios execute (not skipped).
   - **Done 2026-07-04.** Verified real command names via `--help` (`convention emoji validate <path>`,
     `convention license validate`). All 9 scenarios moved from skipped to executing.
@@ -317,7 +317,7 @@ validate`) via the `assert_cmd` subprocess-spawn pattern (matching the sibling b
     row mismatching SPDX in LICENSE fails"
   - _Suggested executor: `swe-rust-dev`_
 - [x] [AI] **GREEN**: resolve each executing failure at root cause. Command: same. Acceptance: `9 scenarios
-(9 passed)`, `0 skipped`.
+  (9 passed)`, `0 skipped`.
   - **Done 2026-07-04.** All 9 scenarios passed on first execution — no genuine CLI bugs, every assertion
     derived from reading the real production validator code first. Suite-wide skip count: 95→86.
 - [x] [AI] **REFACTOR**: dedupe shared step helpers in `tests/convention.rs`. Command: same. Acceptance:
@@ -348,7 +348,7 @@ validate`) via the `assert_cmd` subprocess-spawn pattern (matching the sibling b
       Acceptance: `78 scenarios (78 passed)` (corrected count), `0 skipped`.
   - **Done 2026-07-04.** All 78 passed on first execution after step-string alignment — no source code
     under `src/` required any change; used `rhino_cli::domain::mermaid::{extract_blocks,parse_diagram,
-depth}` directly (not CLI subprocess) for the 4 internal parser-behavior scenarios. Suite-wide skip
+    depth}` directly (not CLI subprocess) for the 4 internal parser-behavior scenarios. Suite-wide skip
     count: 86→34.
 - [x] [AI] **REFACTOR**: dedupe helpers. Command: same. Acceptance: `0 skipped`.
   - **Done 2026-07-04.** Still 78/78, 0 skipped. `clippy -D warnings` + `fmt --check` clean.
@@ -395,7 +395,7 @@ depth}` directly (not CLI subprocess) for the 4 internal parser-behavior scenari
   - **Done 2026-07-04.** `4 scenarios (4 passed)`, `16 steps (16 passed)`, 0 skipped. **This was the last
     de-hollow section**: a full-suite run confirms **zero skipped scenarios anywhere** across every
     cucumber binary (repo_governance, convention, docs/md, agents/harness, workflows). `clippy -D
-warnings` + `fmt --check` clean.
+    warnings` + `fmt --check` clean.
 - [x] [AI] **REFACTOR**: none needed unless duplication appears. Command: same. Acceptance: `0 skipped`.
   - **Done 2026-07-04.** Single-line fix, no duplication introduced.
 
@@ -485,7 +485,7 @@ warnings` + `fmt --check` clean.
     that several "likely" commands named in this step's acceptance text are stale or differently-scoped,
     so each domain was bound to what actually exists, per the ddd/test-coverage precedent (call the
     internal function in-process when no matching CLI verb exists): - `behavior-coverage.feature` / `domain-coverage.feature` (8 scenarios): the live CLI verb `specs
-behavior-coverage validate` is a _different_ command (Gherkin-step-vs-test-implementation gap
+    behavior-coverage validate` is a _different_ command (Gherkin-step-vs-test-implementation gap
     checking, `commands::specs_coverage::run`) — the real per-level `@covers` engine
     (`application::behavior_coverage::validator::validate` / `application::domain_coverage`) is
     dead/unwired CLI code whose own `mod.rs` doc comments already carry `@covers` markers naming these
@@ -493,7 +493,7 @@ behavior-coverage validate` is a _different_ command (Gherkin-step-vs-test-imple
     driven as a subprocess against a synthetic git-rooted fixture. - `harness-bindings.feature` (1 scenario): `application::agents::bindings::validate_bindings` driven
     in-process against the **real repository's** `repo-config.yml` — its own `#[cfg(test)]` module
     already proves the "all 11 harnesses" claim this feature makes. - `harness-registry-driven.feature` (1 scenario): `harness naming validate` / `harness
-instruction-size validate` / `harness duplication validate` are real CLI verbs, driven as
+    instruction-size validate` / `harness duplication validate` are real CLI verbs, driven as
     subprocesses against a synthetic `repo-config.yml` with renamed (non-`.claude`/`.opencode`) tier
     directories, to prove they derive target sets from the registry rather than a hard-coded pair. - `validate-adoption.feature` / `validate-tree.feature` (8 scenarios): `specs validate-adoption` /
     `specs validate-tree` no longer exist as CLI verbs — `cli.rs`'s own test suite documents both were
@@ -572,7 +572,7 @@ instruction-size validate` / `harness duplication validate` are real CLI verbs, 
     (undefined step becomes cucumber "skipped", since `fail_on_skipped` is §1g's not-yet-landed work):
     `docs` 1 skipped, `convention` 1 skipped, `agents` 1 skipped, `specs_tree` 1 skipped (verified live
     for the `specs_tree` case by temporarily removing its step-def block and re-running — `31 scenarios
-(30 passed, 1 skipped)` — then restoring).
+    (30 passed, 1 skipped)` — then restoring).
   - **Gherkin (underpins) →** "Each leaf rhino-cli command has at least one enforcing scenario" (AC-2) —
     aggregate gap-fill RED covering every newly-authored scenario from the Phase 0 coverage map, beyond
     the named priority gap below. _Note: this step's scenario set is dynamically discovered by Phase 0's
@@ -583,7 +583,7 @@ instruction-size validate` / `harness duplication validate` are real CLI verbs, 
   - _Suggested executor: `swe-rust-dev`_
 - [x] [AI] **RED (priority gap)**: create
       `specs/apps/rhino/behavior/rhino-cli/gherkin/specs/gherkin-cardinality.feature` for `specs
-gherkin-cardinality validate`, modernizing primer's stale
+  gherkin-cardinality validate`, modernizing primer's stale
       `repo-governance-gherkin-keyword-cardinality.feature` content (command renamed from
       `repo-governance gherkin-keyword-cardinality` to `specs gherkin-cardinality validate`) + a step def
       in the relevant binary. Command: `cargo test --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --test <binary>`. Acceptance: the
@@ -692,7 +692,7 @@ gherkin-cardinality validate`, modernizing primer's stale
     cucumber binaries. RED proof: temporarily renamed the last step text in
     `tests/agent_naming_validator.rs` (`then_no_singular_trigger_path`) to a bogus, non-matching string;
     `cargo test --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --no-fail-fast --test
-agent_naming_validator` exited **101** with `1 scenario (1 failed)`, `4 steps (3 passed, 1 failed)`,
+    agent_naming_validator` exited **101** with `1 scenario (1 failed)`, `4 steps (3 passed, 1 failed)`,
     and a `thread 'main' panicked ... 1 step failed` — proving the undefined step (previously silently
     "skipped") is now converted to a hard failure.
   - **Gherkin (binds) →** "A skipped or undefined cucumber step reddens the build" (AC-12)
@@ -717,7 +717,7 @@ agent_naming_validator` exited **101** with `1 scenario (1 failed)`, `4 steps (3
       Command: same. Acceptance: exits 0, `0 skipped` in every binary.
   - **Done 2026-07-04.** No duplication introduced — the revert was a single-line text restore with no
     residual `TEMP-BOGUS` string anywhere in the tree (verified via repo-wide grep). `cargo clippy
---release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --all-targets -- -D warnings` clean;
+    --release --manifest-path apps/rhino-cli/Cargo.toml -p rhino-cli --all-targets -- -D warnings` clean;
     `cargo fmt --check` clean.
 
 ### 1h. @covers completeness for rhino-cli (Decision 7)
@@ -728,7 +728,7 @@ agent_naming_validator` exited **101** with `1 scenario (1 failed)`, `4 steps (3
       `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- specs behavior-coverage validate --shared-steps specs/apps/rhino/behavior/rhino-cli/gherkin apps/rhino-cli`
       (mirrors every other project's own `specs:behavior:coverage` Nx-target invocation — see e.g.
       `apps/crane-cli/project.json`'s `specs behavior-coverage validate --shared-steps
-specs/apps/crane/behavior/crane-cli/gherkin apps/crane-cli`). Acceptance: exit 0 with no
+  specs/apps/crane/behavior/crane-cli/gherkin apps/crane-cli`). Acceptance: exit 0 with no
       untagged/uncovered/orphan findings.
   - **Done 2026-07-04.** **Important correction**: the live CLI verb `specs behavior-coverage validate`
     dispatches to `commands::specs_coverage::run` (Gherkin-step-vs-test-implementation gap checking —
@@ -753,7 +753,7 @@ specs/apps/crane/behavior/crane-cli/gherkin apps/crane-cli`). Acceptance: exit 0
     ×1, `@env-restore-secrets` ×2, `@env-restore-dry-run` ×1) into `env-backup.feature`/`env-restore.feature`
     reusing the exact orphaned step text (also fixed 2 Given steps that named `.env` but never wrote it).
     `env` binary: 4 features/43 scenarios (was 4/37, +6), 0 skipped. Final: `specs behavior-coverage
-validate` — **0 findings**, exit 0, "57 specs, 312 scenarios, 1297 steps — all covered." Did not
+    validate` — **0 findings**, exit 0, "57 specs, 312 scenarios, 1297 steps — all covered." Did not
     retrofit `@unit`/`@integration` tags across the 57-file real Gherkin tree: no command anywhere checks
     for them (confirmed by reading `application::speccoverage::parser`, which doesn't parse `@tag` lines at
     all), and the only 6 pre-existing files using those tags are the `application::behavior_coverage`
@@ -769,7 +769,7 @@ validate` — **0 findings**, exit 0, "57 specs, 312 scenarios, 1297 steps — a
       `"cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- specs behavior-coverage validate --shared-steps specs/apps/rhino/behavior/rhino-cli/gherkin apps/rhino-cli"`
       (the required `<PATHS> <PATHS>...` positional pair — specs-dir then app-dir — mirrors every other
       project's own target, e.g. `apps/crane-cli/project.json`'s `--shared-steps
-specs/apps/crane/behavior/crane-cli/gherkin apps/crane-cli`; the bare, argument-less form exits 2
+  specs/apps/crane/behavior/crane-cli/gherkin apps/crane-cli`; the bare, argument-less form exits 2
       with a clap usage error and never reaches the coverage logic).
       Command: `nx run rhino-cli:test:specs` (chains `specs:structure-validation` +
       `specs:behavior:coverage`). Acceptance: the target's output no longer contains the string `stub`
@@ -780,7 +780,7 @@ specs/apps/crane/behavior/crane-cli/gherkin apps/crane-cli`; the bare, argument-
       `@covers` completeness.
   - **Done 2026-07-04.** Replaced the literal echo-stub command with the real
     `specs behavior-coverage validate --shared-steps specs/apps/rhino/behavior/rhino-cli/gherkin
-apps/rhino-cli` invocation. Verified the full target chain: `nx run rhino-cli:specs:behavior:coverage` —
+    apps/rhino-cli` invocation. Verified the full target chain: `nx run rhino-cli:specs:behavior:coverage` —
     output no longer contains `stub`, exits 0, identical output to the direct `cargo run` invocation;
     `nx run rhino-cli:test:specs` (chains `specs:structure-validation` + `specs:behavior:coverage`) —
     exits 0; `nx run rhino-cli:test:quick` (typecheck + lint + test:unit + test:coverage + test:specs) —
@@ -805,7 +805,7 @@ apps/rhino-cli` invocation. Verified the full target chain: `nx run rhino-cli:sp
     extractors, and reporters changed, never the clap command tree) — so no new command-surface drift
     accumulated after that freeze point. The "stale fixtures" premise for this step predates that
     synthesis commit; by execution time the corpus was already current. `cargo test --release
---test golden_master` passes (verified 4 consecutive runs, no terminal-width flakiness once run
+    --test golden_master` passes (verified 4 consecutive runs, no terminal-width flakiness once run
     outside a tty). Full suite (`cargo test --release --no-fail-fast`) still 0 failed / 0 skipped
     (1 pre-existing `#[ignore]`d unit test, unrelated — deferred-cucumber-harness gap, not touched here).
     `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` both clean.
@@ -822,7 +822,7 @@ apps/rhino-cli` invocation. Verified the full target chain: `nx run rhino-cli:sp
       (mocked/in-process, per §1a's "Mocked-unit conversion") and exits 0: `--lib` suite green,
       `repo_governance` `26 scenarios (26 passed)` (corrected count, see §1a scope note), `env_contract` and `repo_config_data_driven` each green
       — proving the mocked behaviour tier now executes inside the pre-push `test:quick` gate. `nx run
-rhino-cli:test:integration` also exits 0 — its blanket `--tests` flag runs all 21 `tests/*.rs`
+  rhino-cli:test:integration` also exits 0 — its blanket `--tests` flag runs all 21 `tests/*.rs`
       binaries (17 cucumber binaries registered as `[[test]]` entries — 13 pre-existing + 4 new from
       §1e — plus 4 Cargo-auto-discovered plain binaries with no `[[test]]` entry: `cli_smoke.rs`,
       `golden_master.rs`, `mermaid_golden_corpus.rs`, `env_validate_integration.rs`), including the
@@ -839,7 +839,7 @@ rhino-cli:test:integration` also exits 0 — its blanket `--tests` flag runs all
   - **Done 2026-07-04.** Both verified directly: exit 0. `specs behavior-coverage validate` reports "57
     specs, 312 scenarios, 1297 steps — all covered."
 - [x] [AI] `nx run rhino-cli:specs:behavior:coverage` genuinely invokes the real `specs behavior-coverage
-validate` command (output does not contain the string `stub`) — proving the pre-existing echo-stub
+  validate` command (output does not contain the string `stub`) — proving the pre-existing echo-stub
       Nx target (1h) is fixed and `nx run rhino-cli:test:quick` no longer silently no-ops this check.
   - **Done 2026-07-04.** Verified directly: output shows the real cargo run invocation, no "stub" string,
     exit 0. **Phase 1 Gate fully passes — the core acceptance of the whole plan is met.**
@@ -890,7 +890,7 @@ validate` command (output does not contain the string `stub`) — proving the pr
       standalone `rhino-cli repo-config validate` step to `.github/workflows/pr-quality-gate.yml` and
       `.github/workflows/main-ci.yml` (unconditional, not staged-gated). Acceptance: both workflow files
       contain the new step; `grep -c "repo-config validate" .github/workflows/pr-quality-gate.yml
-.github/workflows/main-ci.yml` returns 1 for each file.
+  .github/workflows/main-ci.yml` returns 1 for each file.
   - **Done 2026-07-04.** Added a new standalone `repo-config-validate` job to both workflows (mirroring
     the existing `env-validate`/`md-links` job pattern) + added it to each file's final `quality-gate`
     job's `needs:` list so it actually blocks the merge/main check. Verified: `grep -c` returns 1 for
@@ -909,8 +909,8 @@ validate` command (output does not contain the string `stub`) — proving the pr
       with wording naming pre-commit, PR, and main, preserving the table row structure. Do NOT touch the
       unrelated "pre-push/PR" prose at lines 61 and 104 — that text describes other gates and is out of
       scope for this item. Acceptance: `sed -n '254p' docs/reference/sdlc-gate-standard.md | grep -c
-"pre-push/PR"` returns 0 AND `sed -n '238p' docs/reference/sdlc-gate-standard.md | grep -c
-"pre-push/PR"` returns 0 AND both corrected lines, read back individually, each name all three of
+  "pre-push/PR"` returns 0 AND `sed -n '238p' docs/reference/sdlc-gate-standard.md | grep -c
+  "pre-push/PR"` returns 0 AND both corrected lines, read back individually, each name all three of
       pre-commit, PR, and main AND `grep -c "pre-push/PR" docs/reference/sdlc-gate-standard.md` still
       returns 2 (the untouched, unrelated occurrences at lines 61 and 104).
   - **Done 2026-07-04.** Both locations corrected (line numbers shifted slightly to 255/238 after the
@@ -942,7 +942,7 @@ validate` command (output does not contain the string `stub`) — proving the pr
 - [x] [AI] Copy canonical `apps/rhino-cli/` (excluding `target/`, `dist/`, `cover.out`, `lcov.info`) from
       ose-public into `~/ose-projects/ose-primer/apps/rhino-cli/`. Command:
       `rsync -a --delete --exclude=target --exclude=dist --exclude=cover.out --exclude=lcov.info
-~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-primer/apps/rhino-cli/`.
+  ~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-primer/apps/rhino-cli/`.
       Acceptance: `diff -rq --exclude=target --exclude=dist ose-public/apps/rhino-cli ose-primer/apps/rhino-cli`
       shows only untracked-artifact/README differences (zero source/tests/feature diffs).
   - **Done 2026-07-04.** Verified `ose-primer` clean before running (no uncommitted WIP at risk). Diff
@@ -951,8 +951,8 @@ validate` command (output does not contain the string `stub`) — proving the pr
       (`.feature` + behaviour-`README.md`); delete the 2 stale files (`env/env-validate.feature`,
       `repo-governance/repo-governance-gherkin-keyword-cardinality.feature`). Command:
       `rsync -a --delete
-~/ose-projects/ose-public/specs/apps/rhino/behavior/rhino-cli/gherkin/
-~/ose-projects/ose-primer/specs/apps/rhino/behavior/rhino-cli/gherkin/` (the `--delete`
+  ~/ose-projects/ose-public/specs/apps/rhino/behavior/rhino-cli/gherkin/
+  ~/ose-projects/ose-primer/specs/apps/rhino/behavior/rhino-cli/gherkin/` (the `--delete`
       flag removes the 2 stale files since they are absent from the canonical source). Acceptance:
       `diff -rq` of the gherkin `.feature`+README set between public and primer is empty.
   - **Done 2026-07-04.** `diff -rq` empty.
@@ -1000,7 +1000,7 @@ validate` command (output does not contain the string `stub`) — proving the pr
 - [x] [AI] Copy canonical `apps/rhino-cli/` from ose-public into
       `~/ose-projects/ose-infra/apps/rhino-cli/` (same exclusions). Command:
       `rsync -a --delete --exclude=target --exclude=dist --exclude=cover.out --exclude=lcov.info
-~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-infra/apps/rhino-cli/`.
+  ~/ose-projects/ose-public/apps/rhino-cli/ ~/ose-projects/ose-infra/apps/rhino-cli/`.
       Acceptance: `diff -rq` shows only untracked-artifact/README differences.
       **Done 2026-07-04.** Rsynced clean; infra's own README.md diverges intentionally (outside the
       strict byte-identity boundary) — its one dangling link to a public-only migration plan doc was
@@ -1008,8 +1008,8 @@ validate` command (output does not contain the string `stub`) — proving the pr
 - [x] [AI] Sync infra's gherkin tree to canonical (`.feature` + behaviour-`README.md`). Since infra's
       `.feature` set was already identical to public pre-plan, this applies the de-hollow/gap-fill deltas.
       Command: `rsync -a --delete
-~/ose-projects/ose-public/specs/apps/rhino/behavior/rhino-cli/gherkin/
-~/ose-projects/ose-infra/specs/apps/rhino/behavior/rhino-cli/gherkin/`. Acceptance:
+  ~/ose-projects/ose-public/specs/apps/rhino/behavior/rhino-cli/gherkin/
+  ~/ose-projects/ose-infra/specs/apps/rhino/behavior/rhino-cli/gherkin/`. Acceptance:
       `diff -rq` of the `.feature`+README set between public and infra is empty.
       **Done 2026-07-04.** `diff -rq` empty; path-list diff empty.
 - [x] [AI] Propagate the boundary/workflow/AGENTS edits (`CLAUDE.md` needs no separate edit — it inherits
@@ -1025,7 +1025,7 @@ validate` command (output does not contain the string `stub`) — proving the pr
       **Done 2026-07-04.** Exit 0; 0 failed; 0 skipped; 1 pre-existing known-deferred `#[ignore]`
       (same as public/primer — cucumber harness gap). Surfaced 2 genuine pre-existing governance-doc
       drift bugs in `.claude/agents/repo-rules-checker.md` (stale `convention instruction-size
-validate` command name — real command moved to the `harness` domain) and
+  validate` command name — real command moved to the `harness` domain) and
       `repo-governance/workflows/repo/repo-rules-quality-gate.md` (Step 0.5 preflight prose never
       named "instruction-size" on the same line as "Step 0.5") — both fixed at the root cause.
 

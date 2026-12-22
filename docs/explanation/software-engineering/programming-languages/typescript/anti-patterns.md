@@ -345,7 +345,7 @@ function processPossibleDonation(data: unknown): void {
 
 #### Detection
 
-- **ESLint**: `@typescript-eslint/consistent-type-assertions`, `@typescript-eslint/no-unsafe-assignment`
+- **Oxlint**: `typescript/consistent-type-assertions`, `typescript/no-unsafe-assignment`
 - **Code review**: Search for `as unknown as` pattern
 - **TypeScript compiler**: Enable `strict` mode catches many cases
 - **Runtime errors**: Unexpected undefined or type mismatch errors
@@ -598,7 +598,7 @@ try {
 - **Code review**: Functions with many primitive parameters (4+)
 - **Domain modeling**: Identify concepts that deserve value objects
 - **Bug patterns**: Frequent validation errors or wrong parameter order
-- **ESLint**: Custom rules for parameter count, naming conventions
+- **Code review**: Check parameter count and domain-specific naming conventions
 
 #### Islamic Finance Impact
 
@@ -1246,7 +1246,7 @@ function waitForDonationConfirmation(emitter: EventEmitter, donationId: string):
 
 #### Detection
 
-- **ESLint**: `no-async-promise-executor`, `no-return-await`
+- **Oxlint**: `no-async-promise-executor`
 - **Code review**: Look for `new Promise()` wrapping async functions
 - **TypeScript**: Return type analysis shows Promise<Promise<T>>
 
@@ -1412,7 +1412,7 @@ async function calculateZakatSafe(wealth: number): Promise<Result<number, Error>
 #### Detection
 
 - **Node.js warnings**: "UnhandledPromiseRejectionWarning" in console
-- **ESLint**: `@typescript-eslint/no-floating-promises`, `@typescript-eslint/no-misused-promises`
+- **Oxlint**: `typescript/no-floating-promises`, `typescript/no-misused-promises`
 - **Testing**: Unit tests timing out or showing unexpected failures
 - **Production monitoring**: Process crashes with "unhandledRejection" errors
 
@@ -2494,7 +2494,7 @@ function ZakatCalculator() {
 #### Detection
 
 - **Manual inspection**: Look for props passed through 3+ component levels
-- **ESLint rules**: `react/jsx-no-constructed-context-values`, `react/forbid-prop-types`
+- **Oxlint React plugin**: `react/jsx-no-constructed-context-values` when enabled in the React project's configuration
 - **Code review**: Check if intermediate components just pass props without using them
 - **TypeScript**: Watch for repeated interface definitions across components
 
@@ -2662,7 +2662,7 @@ function ZakatCalculator() {
 
 #### Detection
 
-- **ESLint**: `react-hooks/exhaustive-deps` rule (REQUIRED in all React projects)
+- **Oxlint React plugin**: `react/exhaustive-deps` when enabled in the React project's configuration
 - **React DevTools**: Warnings in console about missing dependencies
 - **Testing**: Unit tests failing intermittently or showing stale data
 - **Performance profiling**: Components re-rendering more than expected
@@ -3138,7 +3138,7 @@ function DonationManager() {
 
 #### Detection
 
-- **ESLint**: `react/no-direct-mutation-state` (class components), custom rules for functional components
+- **Oxlint React plugin**: `react/no-direct-mutation-state` for class components when enabled in the project
 - **Testing**: UI not updating after state changes
 - **React DevTools**: State shows old value even after "update"
 - **Code review**: Look for assignment operators (`=`, `+=`, `push`, `splice`, `sort`) on state
@@ -3346,8 +3346,8 @@ const result = donorService.addDonationToDonor("DNR-001", 1000);
 #### Detection
 
 - **Build tools**: Webpack, Rollup, or Vite warnings about circular dependencies
-- **ESLint**: `import/no-cycle` rule
-- **madge**: Visualize module dependencies: `npx madge --circular --extensions ts ./src`
+- **Oxlint**: `import/no-cycle`
+- **Module graph**: Inspect circular imports and dependency boundaries
 - **Runtime errors**: "undefined is not a function" or "Cannot read property of undefined"
 
 #### Islamic Finance Impact
@@ -3562,7 +3562,7 @@ main().catch(console.error);
 
 - **Testing**: Unit tests failing due to side effects running during import
 - **Code review**: Look for top-level `await`, `fetch`, `setInterval`, etc.
-- **ESLint**: Custom rules to detect top-level side effects
+- **Code review**: Identify top-level side effects that cross the module's intended boundary
 - **Performance profiling**: Slow application startup
 
 #### Islamic Finance Impact
@@ -3687,7 +3687,7 @@ import * as Zakat from "@/domain/zakat";
 
 - **Bundle analyzer**: `webpack-bundle-analyzer`, `rollup-plugin-visualizer`
 - **Build output**: Check bundle sizes for unexpected large modules
-- **ESLint**: `import/no-internal-modules` (configure to enforce import levels)
+- **Import boundaries**: Review import levels against the project's module dependency rules
 - **Code review**: Look for `export *` patterns
 
 #### Islamic Finance Impact
@@ -3878,9 +3878,9 @@ const contract = createMurabahaContract(10000, 0.15, {
 
 #### Detection
 
-- **ESLint**: Custom rule to detect multiple boolean parameters
+- **Code review**: Check whether boolean parameters conceal distinct operations
 - **Code review**: Functions with 2+ boolean parameters
-- **TypeScript**: Use `@typescript-eslint/naming-convention` to enforce naming
+- **Naming review**: Check type and parameter names against the repository's naming conventions
 
 #### Islamic Finance Impact
 
@@ -3983,28 +3983,18 @@ These anti-patterns reduce code quality but don't cause immediate bugs:
 
 #### Static Analysis Tools
 
-**ESLint Rules (Required)**:
+**Oxlint rules (required by the repository):**
 
-```json
-{
-  "extends": [
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:@typescript-eslint/recommended-requiring-type-checking",
-    "plugin:react-hooks/recommended"
-  ],
-  "rules": {
-    "@typescript-eslint/no-explicit-any": "error",
-    "@typescript-eslint/no-unsafe-assignment": "error",
-    "@typescript-eslint/no-unsafe-member-access": "error",
-    "@typescript-eslint/no-floating-promises": "error",
-    "@typescript-eslint/no-misused-promises": "error",
-    "react-hooks/exhaustive-deps": "error",
-    "react-hooks/rules-of-hooks": "error",
-    "import/no-cycle": "error"
-  }
-}
+The root `.oxlintrc.json` enables all rule categories at error severity. Type-aware linting includes
+`typescript/no-explicit-any`, `typescript/no-unsafe-assignment`, `typescript/no-unsafe-member-access`,
+`typescript/no-floating-promises`, `typescript/no-misused-promises`, and `import/no-cycle`.
+
+```bash
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
+  pnpm exec oxlint -c .oxlintrc.json --deny-warnings --type-aware .
 ```
+
+In a React project with the React plugin enabled, configure `react/exhaustive-deps` and `react/rules-of-hooks`.
 
 **TypeScript Compiler Options (Required)**:
 
@@ -4260,7 +4250,7 @@ function createDonation(params: {
 **Continuous Improvement**:
 
 - Track anti-patterns found in code reviews
-- Update ESLint rules based on recurring issues
+- Review Oxlint rules and project boundary checks based on recurring issues
 - Add new anti-patterns to this guide as discovered
 - Refactor legacy code to fix known anti-patterns
 

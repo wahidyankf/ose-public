@@ -23,7 +23,7 @@ exec ./hippo run --class transactional --resource-tier standard --disk-path . --
 
 **What it automates**:
 
-- Code formatting with Prettier
+- Code formatting with oxfmt
 - Automatically stages formatted files
 - Blocks commit if formatting fails
 - Runs only on staged files (fast)
@@ -32,7 +32,7 @@ exec ./hippo run --class transactional --resource-tier standard --disk-path . --
 
 ```bash
 # FAIL: Manual process - error-prone
-# 1. Developer remembers to run Prettier
+# 1. Developer remembers to run oxfmt
 # 2. Developer runs on all files (slow)
 # 3. Developer might forget
 # 4. Inconsistent formatting in commits

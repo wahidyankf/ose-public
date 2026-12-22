@@ -8,8 +8,8 @@ R3 scope tutorial gates; R4 scope `content/en/learn/courses/_index.md` + generat
 
 - Falsifiable: one obligation per rule; violating/conforming examples recorded in the
   canonical homes (R1: course `_index.md` with no `category` vs `category:
-data-and-databases`; R2: stored `estimatedHours` off by one vs equal; R3: `format:
-annotated-concept-no-code` selecting no-code vs `annotated-concept` standard; R4:
+  data-and-databases`; R2: stored `estimatedHours` off by one vs equal; R3: `format:
+  annotated-concept-no-code` selecting no-code vs `annotated-concept` standard; R4:
   generated link list in `learn/courses/_index.md` vs frontmatter-only file).
 - Already-sufficient search: `repo-governance/`, `.agents/`, `AGENTS.md` — no existing rule
   carried R1/R2/R4; R3 narrows (not contradicts) the existing mode sentence.

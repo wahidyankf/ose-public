@@ -68,15 +68,16 @@ podman compose up
 
 ```dockerfile
 # Use specific version
-FROM docker.io/library/node:24.13.1-alpine
+FROM docker.io/library/node:24.24.0-alpine
 
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-# Install dependencies from lockfile
-RUN npm ci
+# Install the exact verified pnpm release before the frozen install
+# Include the required workspace manifests and source in the build context
+RUN pnpm install --frozen-lockfile
 
 # Copy source code
 COPY . .
@@ -85,13 +86,13 @@ COPY . .
 EXPOSE 3000
 
 # Start development server
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "run", "dev"]
 ```
 
 **Why this works**:
 
-- Exact Node.js version (24.13.1)
-- npm ci installs from lockfile (deterministic)
+- Exact Node.js version (24.24.0)
+- pnpm install --frozen-lockfile installs from lockfile (deterministic)
 - Same environment for all developers
 - Intended to run the same on macOS (Podman machine) and Linux; verified on rootless Podman on Linux (Compose stacks and platform checks) and macOS (platform checks)
 

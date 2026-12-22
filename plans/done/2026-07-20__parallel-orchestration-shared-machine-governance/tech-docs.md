@@ -104,7 +104,7 @@ the official `git-scm.com` man pages [Web-cited via web-researcher, access 2026-
   the risk of corruption if another process is writing to the repository concurrently."
 - `git worktree remove --force --force` (double-force).
 - `git checkout -- <path>` / `git restore <path>` overwriting unstaged work; `git switch
---discard-changes`.
+  --discard-changes`.
 
 **Cross-worktree facts (git already enforces much of this for us — state them so agents don't fight
 the tool)** [git-worktree(1) §REFS / §DETAILS, git-gc(1) §NOTES —
@@ -127,7 +127,7 @@ the tool)** [git-worktree(1) §REFS / §DETAILS, git-gc(1) §NOTES —
   created a reference to. This may just cause the other process to fail or may corrupt the repository
   if the other process later adds a reference to the deleted object."
 - `rm -rf` of a worktree directory leaves orphaned admin state → **forbidden**; use `git worktree
-remove`. If a worktree directory was moved, repair with `git worktree repair`.
+  remove`. If a worktree directory was moved, repair with `git worktree repair`.
 
 **Safer equivalents the convention prescribes** (not the destructive form):
 
@@ -885,7 +885,7 @@ verbatim excerpts in the "Currency gap to flag" paragraph above.
   `[HUMAN]`-merge default for `*-to-pr` plans generally; other plans still require `[HUMAN]` merge
   unless they carry the same explicit authorization. Applies to: the merge checkboxes in `delivery.md`
   Phase 5, Phase 6, and Phase 7 (each cross-references DD-10), and the `## Delivery Mode:
-worktree-to-pr` declaration at the top of `delivery.md`.
+  worktree-to-pr` declaration at the top of `delivery.md`.
   **Status: DISSOLVED BY DELTA 12 — bootstrap timing.** Delta 12 makes `[AI]` merge the repo-wide
   default, so this per-plan exception stops being an exception the moment Phase 4 lands. The two
   framings are **sequential, not contradictory**: this plan must merge its own Phase 5/6/7 PRs under

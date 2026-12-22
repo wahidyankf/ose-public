@@ -106,7 +106,7 @@ and the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/
 
 1. [AI] Sync the shared worktree to latest `origin/main` and branch:
    `git fetch origin && git checkout main && git pull && git checkout -b
-shared-course-library-and-learning-paths/<phase-slug>`.
+   shared-course-library-and-learning-paths/<phase-slug>`.
 2. [AI] Stage only this phase's paths (`git add <explicit paths>` — never `git add -A`), commit
    thematically (Conventional Commits, imperative, no period), push the branch, open a **draft PR**
    against `main` (`gh pr create --draft --base main ...`) — CI runs on the PR.
@@ -718,9 +718,9 @@ Scenario: The navigation feature meets accessibility requirements
       exist yet). This RED step exists because the a11y scenario was previously bound only by the
       REFACTOR step below, which gave it no prior failing state.
       **Do NOT target `ayokoding-www:test:e2e`**: that target is `echo 'no-op: target not applicable
-for this project'` and always exits 0, so any RED clause pointed at it can never fail. E2E for
+  for this project'` and always exits 0, so any RED clause pointed at it can never fail. E2E for
       this app lives entirely in the paired `ayokoding-www-fe-e2e` project (`npx bddgen && npx
-playwright test`).
+  playwright test`).
 - [ ] [AI] **GREEN (a11y)** — add the landmark roles, accessible labels, `aria-current`, focus
       styling, and locale-correct `lang` attribute so the scenario passes — command:
       `npx nx run ayokoding-www-fe-e2e:test:e2e`
@@ -1201,7 +1201,7 @@ wherever the content now lives.
       [tech-docs §Path `interview-ready/software-engineer`](./tech-docs.md#path-interview-readysoftware-engineer-interview-first)
       and [syllabus/paths/README.md](./syllabus/paths/README.md), **restricted to the 33 shipped topics + 4 existing capstones already live under `<COURSES>`** (the five deferred interview-technique
       bodies are inserted later, DD-27) — acceptance: the manifest loads + validates (`npx nx run
-ayokoding-www:test:unit` exits 0); references only extant courses; the five deferred course IDs
+  ayokoding-www:test:unit` exits 0); references only extant courses; the five deferred course IDs
       are absent from the published `courseOrder` right now —
       `grep -E "coding-interview|take-home-and-live-coding|system-design-interview|behavioral-and-leadership-interviews|capstone-interview-loop" <MANIFESTS>interview-ready/software-engineer.yaml`
       returns nothing (falsifiable both ways: after Phase 12 Band 9 lands and grows this manifest, the
@@ -1499,7 +1499,7 @@ deploy), applying the convention:
 
 - [ ] [AI] Author the manifest **data file**
       `<MANIFESTS>immediately-effective/software-engineer-to-ai-engineer.yaml`: `pathId:
-immediately-effective/software-engineer-to-ai-engineer`, `title`, `description`, and the ordered
+  immediately-effective/software-engineer-to-ai-engineer`, `title`, `description`, and the ordered
       `courseOrder` = the six new AI courses, smoke-test-scoped (DD-33 — the harness-cluster courses
       this path's full 15-course composition also walks are not authored until Phase 12 Band 5/8),
       ordered per the settled order in
@@ -2113,7 +2113,7 @@ immediately-effective/software-engineer-to-ai-engineer`, `title`, `description`,
 - [ ] [AI] Sync the shared worktree to latest `origin/main` and run the full affected suite:
       `npx nx affected -t typecheck lint test:quick test:unit test:integration test:e2e specs:behavior:coverage` + `npx nx run ayokoding-www:build` — acceptance: all exit 0 on the integrated `main`.
 - [ ] [AI] Monitor the final `main` CI run (poll every ~2 min; one `gh run view --json
-status,conclusion` per wakeup; never `gh run watch`) — acceptance: all GitHub Actions green; fix root
+  status,conclusion` per wakeup; never `gh run watch`) — acceptance: all GitHub Actions green; fix root
       causes and push follow-ups (own PR → review → `[AI]` merge) until green.
 - [ ] [AI] Confirm `prod-ayokoding-www` serves all four paths + the full 127-course library; re-dispatch
       `apps-ayokoding-www-deployer` if any earlier deploy lagged — acceptance: production serves the
@@ -2181,7 +2181,7 @@ status,conclusion` per wakeup; never `gh run watch`) — acceptance: all GitHub 
       viewports); every one is embedded in `prd.md` with viewport-specific alt text; Screen 3's
       selection reads **Option B — Left path rail**; no "Selection: PENDING" remains.
 - [ ] [AI] Move: `git mv plans/in-progress/shared-course-library-and-learning-paths/
-plans/done/YYYY-MM-DD__shared-course-library-and-learning-paths/` using today's completion date (the
+  plans/done/YYYY-MM-DD__shared-course-library-and-learning-paths/` using today's completion date (the
       `evidence/` subfolder moves with it).
 - [ ] [AI] Update `plans/in-progress/README.md` — remove the plan entry.
 - [ ] [AI] Update `plans/done/README.md` — add the plan entry with completion date.

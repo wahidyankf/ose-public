@@ -1,26 +1,47 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, cleanup } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { expect } from "vitest";
 
-import { Alert, AlertTitle, AlertDescription } from "../../../../src/components/alert/alert";
+import { Alert, AlertTitle, AlertDescription } from "#ui/components/alert";
+import { ALERT_VARIANTS, requireFixtureChoice } from "#ui/utils/fixture-choice";
+
+const ERROR_TITLE = "Error";
+const ALERT_TRAILING_CONTENT = " content";
+
+const FIXTURE_WARNING_TEXT = "Warning";
+const FIXTURE_SOMETHING_HAPPENED_TEXT = "Something happened";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/alert/alert.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/alert/alert.feature"),
 );
 
-describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+  ScenarioOutline: (
+    description: string,
+    callback: Parameters<FeatureContext["ScenarioOutline"]>[1],
+  ) => ReturnType<FeatureContext["ScenarioOutline"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario, ScenarioOutline }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/alert/alert.feature: Renders default alert with title and description
-  Scenario("Renders default alert with title and description", ({ When, Then, And }) => {
+  Scenario("Renders default alert with title and description", ({ When, Then, And }: StepView) => {
     let alert: HTMLElement;
 
     When('the Alert is rendered with title "Warning" and description "Something happened"', () => {
       cleanup();
       render(
         <Alert>
-          <AlertTitle>Warning</AlertTitle>
-          <AlertDescription>Something happened</AlertDescription>
+          <AlertTitle>{FIXTURE_WARNING_TEXT}</AlertTitle>
+          <AlertDescription>{FIXTURE_SOMETHING_HAPPENED_TEXT}</AlertDescription>
         </Alert>,
       );
       alert = screen.getByRole("alert");
@@ -40,12 +61,12 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/alert/alert.feature: A destructive alert shows its content in the destructive colour
-  Scenario("A destructive alert shows its content in the destructive colour", ({ When, Then }) => {
+  Scenario("A destructive alert shows its content in the destructive colour", ({ When, Then }: StepView) => {
     let alert: HTMLElement;
 
     When('the Alert is rendered with variant "destructive" and content "Error"', () => {
       cleanup();
-      render(<Alert variant="destructive">Error</Alert>);
+      render(<Alert variant="destructive">{ERROR_TITLE}</Alert>);
       alert = screen.getByRole("alert");
     });
 
@@ -57,17 +78,17 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/alert/alert.feature: Has no accessibility violations
-  Scenario("Has no accessibility violations", ({ When, Then }) => {
+  Scenario("Has no accessibility violations", ({ When, Then }: StepView) => {
     let container: HTMLElement;
 
     When('the Alert is rendered with title "Warning" and description "Something happened"', () => {
       cleanup();
-      container = render(
+      ({ container } = render(
         <Alert>
-          <AlertTitle>Warning</AlertTitle>
-          <AlertDescription>Something happened</AlertDescription>
+          <AlertTitle>{FIXTURE_WARNING_TEXT}</AlertTitle>
+          <AlertDescription>{FIXTURE_SOMETHING_HAPPENED_TEXT}</AlertDescription>
         </Alert>,
-      ).container;
+      ));
     });
 
     Then("the alert should have no accessibility violations", async () => {
@@ -77,31 +98,39 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/alert/alert.feature: Each alert variant is marked with its name
-  ScenarioOutline("Each alert variant is marked with its name", ({ When, Then }, examples) => {
-    let alert: HTMLElement;
-    const variant = String(examples["variant"] ?? "");
+  ScenarioOutline(
+    "Each alert variant is marked with its name",
+    ({ When, Then }: StepView, examples: Readonly<Record<string, string | null | undefined>>) => {
+      let alert: HTMLElement;
+      const variant = requireFixtureChoice(ALERT_VARIANTS, examples.variant, "alert variant");
 
-    When('I render an Alert with variant "<variant>"', () => {
-      cleanup();
-      render(<Alert variant={variant as "success" | "warning" | "info" | "destructive"}>{variant} content</Alert>);
-      alert = screen.getByRole("alert");
-    });
+      When('I render an Alert with variant "<variant>"', () => {
+        cleanup();
+        render(
+          <Alert variant={variant}>
+            {variant}
+            {ALERT_TRAILING_CONTENT}
+          </Alert>,
+        );
+        alert = screen.getByRole("alert");
+      });
 
-    Then('the alert should have data-variant "<variant>"', () => {
-      expect(alert.getAttribute("data-variant")).toBe(variant);
-    });
-  });
+      Then('the alert should have data-variant "<variant>"', () => {
+        expect(alert.dataset.variant ?? null).toBe(variant);
+      });
+    },
+  );
 
   // @scenario specs/libs/web-ui/behaviours/alert/alert.feature: AlertTitle and AlertDescription are announced with the alert
-  Scenario("AlertTitle and AlertDescription are announced with the alert", ({ When, Then }) => {
+  Scenario("AlertTitle and AlertDescription are announced with the alert", ({ When, Then }: StepView) => {
     let alert: HTMLElement;
 
     When('the Alert is rendered with title "Warning" and description "Something happened"', () => {
       cleanup();
       render(
         <Alert>
-          <AlertTitle>Warning</AlertTitle>
-          <AlertDescription>Something happened</AlertDescription>
+          <AlertTitle>{FIXTURE_WARNING_TEXT}</AlertTitle>
+          <AlertDescription>{FIXTURE_SOMETHING_HAPPENED_TEXT}</AlertDescription>
         </Alert>,
       );
       alert = screen.getByRole("alert");

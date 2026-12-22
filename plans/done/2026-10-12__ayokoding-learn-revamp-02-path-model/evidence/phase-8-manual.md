@@ -179,10 +179,10 @@ outline rows. Verdict: PASS at 375/768/1280, `lang="en"`, 0 console errors.
 ## Rendered production sign-off (BUILD + start)
 
 - `BUILD` (`rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-npm exec nx -- run ayokoding-www:build`): exit 0, canonical command, no shed, no
+  npm exec nx -- run ayokoding-www:build`): exit 0, canonical command, no shed, no
   substitution. No `.env.local` needed (every key in `.env.example` is OPTIONAL).
 - Production server (`rtk ./hippo run --class service --resource-tier standard
---disk-path . -- npm exec nx -- run ayokoding-www:start`): first request 200
+  --disk-path . -- npm exec nx -- run ayokoding-www:start`): first request 200
   immediately. Repeated the IR path and course-in-path checks at 375 and 1280
   against the selected prd.md hi-fi images (S1-A phase sections, S2-A grouped full
   list):

@@ -246,7 +246,7 @@ All four steps land in the **same PR**, as separate commits, so `main` never hol
 
 1. **Expand.** `PathManifestSchema` accepts either shape. A legacy file
    (`{..., courseOrder}`) normalizes to one phase `{id: "all-courses", title: <manifest title>, kind:
-"core", courses: courseOrder}` with no outcome. The outcome refine applies only to the new shape.
+   "core", courses: courseOrder}` with no outcome. The outcome refine applies only to the new shape.
    `frontmatterSchema` accepts `status`. Every existing test stays green.
 2. **Migrate.** Rewrite the 4 career manifests to the phases in [004](./004-path-composition.md).
    Reshape the 4 skills manifests mechanically: one `all-courses` phase with today's `courseOrder`,

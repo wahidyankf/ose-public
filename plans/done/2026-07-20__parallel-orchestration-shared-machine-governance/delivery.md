@@ -148,7 +148,7 @@ until this plan's PR merges. See DD-10's bootstrap-timing paragraph for the full
   - **Date**: 2026-07-20 — **Status**: DONE
   - **Files Changed**: none tracked (cargo target-share symlinks are gitignored)
   - **Notes**: Exit 0. `Summary: 16/16 tools OK, 0 warning, 0 missing`; `Nothing to fix — all tools
-are installed.` First run performed the cargo target-share fix-up for the four Rust crates
+    are installed.` First run performed the cargo target-share fix-up for the four Rust crates
     (`ayokoding-cli`, `ose-cli`, `rhino-cli`, `rust-commons`) — expected for a fresh worktree, since
     each crate's `target/` must be redirected to the shared store. A confirming second run reported
     `4 already correct, 0 created`, proving convergence is stable rather than re-fixing every run.
@@ -255,7 +255,7 @@ are installed.` First run performed the cargo target-share fix-up for the four R
   - **Date**: 2026-07-20 — **Status**: DONE
   - **Files Changed**: `repo-governance/development/agents/agent-workflow-orchestration.md` (§Parallelism Budget)
   - **Notes**: Rewrote the two fixed-cap paragraphs into four: the N+1 accounting (`1 main thread +
-N background = N+1`, default N=3), the why-3 rationale, the adjustable/never-self-promoted rule,
+    N background = N+1`, default N=3), the why-3 rationale, the adjustable/never-self-promoted rule,
     and the same-machine assumption. The "requires explicit user permission to exceed two" paragraph
     was **replaced rather than retained** — under an adjustable N it would have re-imposed the very
     fixed ceiling this delta removes.
@@ -552,7 +552,7 @@ N background = N+1`, default N=3), the why-3 rationale, the adjustable/never-sel
     specifically here: on a shared machine, a false completion signal is what another actor builds on.
   - **Verified both directions**: **0** immediately before this edit, **3** after, with the distinct
     terms listed rather than merely counted (`escalated and recorded`, `no-verify`, `weakening an
-acceptance criterion`). The Phase 2 Gate's own four-term check already returns **4**.
+    acceptance criterion`). The Phase 2 Gate's own four-term check already returns **4**.
 - [x] [AI] Cross-link the new convention from the stage-explicit-paths guidance, and edit
       `git-push-safety.md`'s `## Related Documentation` section (lines 188-194) to add the reciprocal
       "see also" link to `no-destructive-git-operations.md` (the new convention already links to
@@ -638,7 +638,7 @@ acceptance criterion`). The Phase 2 Gate's own four-term check already returns *
       grounded in a live 2026-07-19 incident, per tech-docs §Delta 5): (1) test merge state with
       `gh pr list --head <branch> --state all`, **never** `git merge-base --is-ancestor` — every PR
       here is squash-merged, so ancestry false-negatives on every merged branch; (2) `git status
---porcelain` the worktree and read any dirty diff, recovering content found nowhere else to
+  --porcelain` the worktree and read any dirty diff, recovering content found nowhere else to
       `main` before removal — a merged PR does not imply an empty working tree; (3) check
       `git log origin/<branch>..<branch>` for unpushed commits; (4) always non-force
       `git worktree remove`, never `rm -rf`; (5) never remove a worktree this plan did not create
@@ -727,7 +727,7 @@ acceptance criterion`). The Phase 2 Gate's own four-term check already returns *
     `agent-workflow-orchestration.md` supplies the DAG position — cleanup as the terminal node.
   - **Verified both directions**: the acceptance grep returned **0** immediately before this edit and
     returns **4** after, with all four distinct filenames listed rather than counted. `md links
-validate` exit **0**, so all five entries resolve as links — including
+    validate` exit **0**, so all five entries resolve as links — including
     `../infra/temporary-files.md`, whose relative path crosses directories and was confirmed to exist
     before relying on it.
 
@@ -754,7 +754,7 @@ validate` exit **0**, so all five entries resolve as links — including
     classes as a named list up front, with the observation that stopping after the first is the
     common failure.
   - **Gate 1 (lint + links)**: `npm run lint:md:fix` exit 0, `Summary: 0 error(s)`; `md links
-validate` exit 0; `md heading-hierarchy validate` exit 0 (run additionally — a new file with nine
+    validate` exit 0; `md heading-hierarchy validate` exit 0 (run additionally — a new file with nine
     `##` sections is where a level skip would hide).
 
 > **Pause Safety**: both new conventions exist and lint clean; the concurrency edits are stable. Safe
@@ -976,7 +976,7 @@ validate` exit 0; `md heading-hierarchy validate` exit 0 (run additionally — a
     guidance on when a plan should say so.
   - **Acceptance defect caught and fixed mid-item**: the first draft returned **1 of the required 2**.
     Neither miss was a content gap — both were **line-wrapping and markup artifacts**. `only
-where.*explicitly` spanned a line break (grep is line-based), and `\[AI\] merges` failed because
+    where.*explicitly` spanned a line break (grep is line-based), and `\[AI\] merges` failed because
     the prose wrote <code>`[AI]` merges</code>, putting a backtick between `]` and the space. Rewrapped
     the sentence and dropped the backticks on that one occurrence. Now returns **3**, with all three
     distinct terms listed. Recorded because the same two artifacts would silently fail any
@@ -1629,7 +1629,7 @@ where.*explicitly` spanned a line break (grep is line-based), and `\[AI\] merges
   - **2026-07-20**: returns **2** hits.
 - [x] [AI] `npx nx affected -t lint` + `npm run lint:md:fix` + link validation — exit 0
   - **2026-07-20**: `npm run lint:md:fix` linted **2978 files, 0 errors**. `rhino-cli md links
-validate` reports no broken link in any file this plan touched. `npx nx affected -t lint`
+    validate` reports no broken link in any file this plan touched. `npx nx affected -t lint`
     (`--base` = the recorded ose-public baseline SHA) reports **"No tasks were run"** — correct and
     expected, since this plan changes only governance markdown, `.github/`, and binding artifacts,
     touching no Nx project source. Recorded explicitly so the empty result reads as _verified
@@ -1677,9 +1677,9 @@ validate` reports no broken link in any file this plan touched. `npx nx affected
 ### Commit Guidelines
 
 - [ ] [AI] Commit thematically with Conventional Commits (e.g., `docs(governance): adopt N+1
-parallel-orchestration model`, `docs(governance): add no-destructive-git-operations convention`,
+  parallel-orchestration model`, `docs(governance): add no-destructive-git-operations convention`,
       `docs(governance): add worktree-and-artifact-cleanup convention`, `chore(bindings): regenerate
-opencode + amazonq`) — acceptance: separate cohesive commits; no `git add -A` (explicit paths only)
+  opencode + amazonq`) — acceptance: separate cohesive commits; no `git add -A` (explicit paths only)
 
 ### PR & Post-Push CI Verification
 
@@ -1698,7 +1698,7 @@ opencode + amazonq`) — acceptance: separate cohesive commits; no `git add -A` 
       the 0-CRITICAL/0-HIGH addendum) hold — (a) 3 `pr-review-maker`→`pr-review-fixer` cycles complete,
       (b) **0 CRITICAL + 0 HIGH findings outstanding**, (c) branch **up-to-date with latest
       `origin/main`** (if behind, bring forward non-destructively: `git fetch origin && git merge
---ff-only origin/main` or a forward merge — NEVER `reset --hard`/force), (d) all PR quality gates
+  --ff-only origin/main` or a forward merge — NEVER `reset --hard`/force), (d) all PR quality gates
       green, (e) **the Delta 11 surface-conditional tester gates have been run and their defect findings
       resolved** — for THIS PR the surface is neither UI nor API, so record the explicit exemption in the
       PR description rather than leaving it implicit. `[AI]` merges per Delta 12's default (DD-10

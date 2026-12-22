@@ -17,7 +17,7 @@ when_to_use: Use when an agent or Skill change needs to propagate across the mul
 - `./rhino harness adapters validate` - every committed generated adapter; the `harness-adapters`
   pull-request gate runs it
 
-Neither command has an npm script wrapper.
+Neither command has an pnpm script wrapper.
 
 **Conversion Logic**:
 

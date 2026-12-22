@@ -23,7 +23,7 @@ plans/done/2026-07-16__ayokoding-resizable-docs-sidebar, plans/ideas.md]`.
 - **The gap is a recurring, known category of risk, not a one-off.** The repo already carries ~104
   pre-existing unbound scenarios tracked informally in `plans/ideas.md` `[Repo-grounded]`; the same
   root cause recurred twice within a single PR `[Repo-grounded: plans/ideas.md ayokoding-www-fe-e2e
-note]`.
+  note]`.
 - **Manual detection does not scale and has already missed cases.** Reviewers (human or AI) currently
   must run `bddgen` and hand-count bound vs. declared scenarios per feature file; cycle 3 of the
   resizable-docs-sidebar PR review caught a 7-scenario gap that cycle 1's own documented awareness did
@@ -38,7 +38,7 @@ the artifacts:
   fast local signal (pre-push) when a new `@e2e` scenario ships unbound.
 - **Reviewer hat / `pr-review-maker` / `ci-checker`**: consume the `specs:e2e:coverage` gate result
   as a mechanical, reviewer-visible signal in the PR CI run `[Repo-grounded: .claude/agents/ci-checker.md,
-.claude/agents/pr-review-maker.md]`.
+  .claude/agents/pr-review-maker.md]`.
 - **Toolchain-maintainer hat**: owns `rhino-cli` and its byte-identity obligation across
   `ose-public` / `ose-primer` / `ose-infra` `[Repo-grounded: docs/reference/sdlc-gate-standard.md]`.
 
@@ -47,7 +47,7 @@ the artifacts:
 - **A newly-added unbound `@e2e` scenario is caught before merge** by an automated gate rather than by
   a human hand-counting — measured by the reproducible acceptance scenarios in `prd.md` passing
   `[Judgment call: the gate either fires on a new gap or it does not; the acceptance tests make this
-observable]`.
+  observable]`.
 - **Zero disruption to the existing ~104-scenario backlog** — the validator ships without requiring
   any pre-existing gap to be fixed first (baseline-aware) `[Judgment call]`.
 - **No new manual step for reviewers** — the signal appears in the gate reviewers already read

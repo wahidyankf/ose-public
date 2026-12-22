@@ -13,7 +13,7 @@ makes them, per [SWE Delegation](../../agents/swe-delegation.md).
 When an app adds an import from a shared library (e.g., `@open-sharia-enterprise/ts-new-lib`):
 
 - [ ] Add `COPY libs/ts-new-lib/src/ ./node_modules/@open-sharia-enterprise/ts-new-lib/src/` to the
-      app's Dockerfile (after `npm ci`)
+      app's Dockerfile (after `pnpm install --frozen-lockfile`)
 - [ ] Add `COPY libs/ts-new-lib/package.json ./node_modules/@open-sharia-enterprise/ts-new-lib/`
       to the app's Dockerfile
 - [ ] Update all docker-compose CI overlays that build that app — check
@@ -62,8 +62,8 @@ change, check all CI overlays for that app.
 ### Pitfall 4: Missing hoisted transitive dependency
 
 **Scenario**: A container build fails on a module that is not a direct dependency of the app. The
-package exists in the monorepo root `node_modules/` because npm hoisted it from a transitive
+package exists in the monorepo root `node_modules/` because it is present only as a transitive
 dependency.
 
-**Fix**: Add the transitive dependency explicitly to the app's `package.json` so `npm ci` installs
+**Fix**: Add the transitive dependency explicitly to the app's `package.json` so `pnpm install --frozen-lockfile` installs
 it in the container.

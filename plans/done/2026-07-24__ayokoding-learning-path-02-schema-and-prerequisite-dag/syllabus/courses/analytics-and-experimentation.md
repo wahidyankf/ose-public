@@ -104,8 +104,8 @@ small statistics stack.
   experiment bucket, so ramp % and holdout are the same mechanism. `[Unverified]` on exact wording (LaunchDarkly docs revise; mechanism taught, not quoted).
 - **Currency risk (confirmed)** — Segment's `analytics-python` SDK is in **maintenance mode**;
   `[Web-cited: Segment/Twilio "Analytics for Python" library docs classify it as a maintenance library —
-"sends data as intended but receives no new feature support and only critical maintenance updates" —
-https://segment.com/docs/connections/sources/catalog/libraries/server/python/ ; accessed 2026-07-22]`.
+  "sends data as intended but receives no new feature support and only critical maintenance updates" —
+  https://segment.com/docs/connections/sources/catalog/libraries/server/python/ ; accessed 2026-07-22]`.
   Do NOT teach it as the current recommended instrumentation path. Worked examples instrument via a
   hand-rolled typed event writer to a local SQL table instead, so nothing depends on a stale vendor SDK.
 - **`[Unverified]` (paywalled / 403 at fetch time)** — Amazon's specific email-OEC formula, the

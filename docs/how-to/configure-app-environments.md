@@ -16,15 +16,15 @@ created: 2026-08-12
 
 # How to Configure App Environments
 
-Every Next.js app and F# backend in this monorepo selects its runtime configuration tier through a
+Every Next.js app in this monorepo selects its runtime configuration tier through a
 single process variable, `APP_ENV`, and loads exactly one `.env.<tier>` file for that tier. This
 guide shows you how to work with that contract across those applications and their Playwright e2e
 suites. The Flutter Web client is a deliberate no-runtime-environment exception.
 
 ## Prerequisites
 
-- A working checkout with guarded `./hippo run --class transactional --resource-tier standard --disk-path . -- npm install`
-  already run and a clean `npm run doctor`
+- A working checkout with guarded `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile`
+  already run and a clean `pnpm run doctor`
 - An `apps/<app>/.env.local` file for the app you are configuring (scaffold one with
   `./rhino env init`, or copy `apps/<app>/.env.example`)
 
@@ -54,7 +54,7 @@ during a test run.
 
 ## The `APP_ENV` contract
 
-Every tier loader in the repo — Next.js and F# alike — implements the same five rules:
+Every tier loader in the repo implements the same five rules:
 
 1. **Tier selector** — read `APP_ENV` from the process environment; unset means `local`.
 2. **One file** — load `.env.<tier>` and no other tier file.
@@ -63,8 +63,7 @@ Every tier loader in the repo — Next.js and F# alike — implements the same f
 4. **Missing file is not an error** — a tier file that doesn't exist on disk is the normal case
    in CI, where real environment variables are set with no file present.
 5. **Fail loudly only on required-but-absent config, not on the missing file itself** — that
-   validation is a separate concern (`env.ts`'s `createEnv()` for Next.js, `envy`/typed config
-   parsing for F#), unchanged by the loader.
+   validation is a separate concern (`env.ts`'s `createEnv()` for Next.js), unchanged by the loader.
 
 Rule 3 is what makes rule 4 safe: because a file value can never overwrite a process-set value,
 CI can inject real secrets as process environment variables with no tier file on disk at all, and

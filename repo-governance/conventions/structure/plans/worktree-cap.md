@@ -12,7 +12,7 @@ touching **N** repositories therefore provisions **at most N worktrees total**, 
 mode works in the primary checkout and provisions no worktree.
 
 This caps a genuinely scarce shared resource: each worktree is a full checkout plus a converged
-polyglot toolchain (guarded `npm install`, then read-only `npm run doctor`, provisioning only on
+polyglot toolchain (guarded `pnpm install --frozen-lockfile`, then read-only `pnpm run doctor`, provisioning only on
 reported drift), and on the
 same-machine assumption
 (other agents, engineers, and CI runners sharing this disk concurrently — see the

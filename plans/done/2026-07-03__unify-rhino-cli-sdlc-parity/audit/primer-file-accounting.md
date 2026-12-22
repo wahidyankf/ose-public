@@ -33,7 +33,7 @@ task list, which independently corroborate every finding below.
    specs — no `testcoverage`). `application/mod.rs` likewise never declares `pub mod testcoverage;`.
    `internal/testcoverage.rs` (flat shim) and `application/testcoverage/mod.rs` glob-re-export
    **from each other** (`pub use crate::application::testcoverage::*;` / `pub use
-crate::internal::testcoverage::*;`) — a circular pair that would fail to compile if either were
+   crate::internal::testcoverage::*;`) — a circular pair that would fail to compile if either were
    ever actually wired in. `cli.rs` has an explicit regression test
    (`test_coverage_validate_no_longer_parses`, "§2a-cov RED: test-coverage validate command removed")
    proving the CLI surface was deliberately decommissioned. Despite this, `delivery.md`'s Phase 1 task

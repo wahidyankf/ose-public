@@ -22,9 +22,9 @@ when_to_use: Use before pushing, to run the pre-push checklist, or when planning
 
 **Pre-push checklist**:
 
-- [ ] All tests pass locally (`npm test`)
-- [ ] Linting passes (`npm run lint`)
-- [ ] Build succeeds (`npm run build`)
+- [ ] All tests pass locally (`pnpm test`)
+- [ ] Linting passes (`pnpm run lint`)
+- [ ] Build succeeds (`pnpm run build`)
 - [ ] The resulting `main` state is safe to deploy to production immediately
 - [ ] Incomplete behaviour is complete-and-inert behind a temporary production-disabled feature flag
 - [ ] Both flag paths pass and rollout, rollback, and removal are recorded

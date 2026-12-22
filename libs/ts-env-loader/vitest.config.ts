@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import path from "path";
+import path from "node:path";
 
 export default defineConfig({
   test: {
@@ -13,7 +13,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@open-sharia-enterprise/ts-env-loader": path.resolve(__dirname, "src"),
+      "@open-sharia-enterprise/ts-env-loader": path.resolve(import.meta.dirname, "src"),
+      "@specs": path.resolve(import.meta.dirname, "../../specs"),
     },
   },
 });

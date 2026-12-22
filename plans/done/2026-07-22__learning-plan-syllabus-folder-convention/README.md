@@ -40,7 +40,7 @@ That transmission has already failed twice, and both failures are verifiable in 
 1. **Two concurrent authors invented their own templates.** While plans 06 and 07 were being
    authored on 2026-07-22, both agents began drafting syllabi in formats of their own and had to be
    redirected by hand to mirror an existing course file. `[Judgment call — reported by the
-orchestrating session; no committed artifact records the redirection]`
+   orchestrating session; no committed artifact records the redirection]`
 2. **A format fork already landed, inside the canonical corpus, and no gate caught it.** 17 of plan
    02's 120 course files render their `co-NN` concepts and `ex-NN` worked examples as an **ordered
    list**, while 97 use **bullets** — and the same 17 files also omit the `**Short summary**` header

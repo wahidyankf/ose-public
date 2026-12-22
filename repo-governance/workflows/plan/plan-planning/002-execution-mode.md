@@ -21,11 +21,11 @@ across all turns.
 git fetch origin
 git worktree add -b <identifier> worktrees/<identifier> origin/main
 cd worktrees/<identifier>
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
-npm run doctor
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
+pnpm run doctor
 # Only when doctor reports drift: provision, then validate again
 ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply
-npm run doctor
+pnpm run doctor
 ```
 
 All subsequent file operations — including the plan files written by `plan-maker` — are relative

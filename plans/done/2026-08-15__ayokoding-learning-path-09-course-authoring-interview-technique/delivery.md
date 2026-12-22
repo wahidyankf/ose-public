@@ -176,7 +176,7 @@ No phase may create an additional worktree or branch. The final phase is the onl
       returns `0`. Record the printed path to `evidence/phase-0-snapshot.txt` as
       `SYLLABUS_ROOT=<path>`. **Do not write this as a `test -d plans/done/*__…/syllabus/courses`
       glob** — this harness runs zsh, where an unmatched glob is a fatal error, not a literal; `git
-ls-files` expands its own quoted pathspec so neither zsh nor RTK ever sees the `*`.
+  ls-files` expands its own quoted pathspec so neither zsh nor RTK ever sees the `*`.
 - [x] [AI] **Verify repository baseline — the parent plan's own Phase 0 established** — command
       (single line):
       `git log --oneline -1 -- plans/done/2026-08-02__ayokoding-learning-path-04-course-authoring/delivery.md | grep -c .`
@@ -671,7 +671,7 @@ because its settled prerequisite array is empty.
 
 - [x] [AI] Verify ALL delivery checklist items above are ticked.
 - [x] [AI] Verify ALL quality gates pass (local + CI): `npm exec nx affected -t typecheck lint test:quick
-test:unit specs:behavior:coverage` all exit 0 for `ayokoding-www`. Fix ALL failures, including
+  test:unit specs:behavior:coverage` all exit 0 for `ayokoding-www`. Fix ALL failures, including
       preexisting ones (Root Cause Orientation).
 - [x] [AI] Verify ALL manual assertions pass with committed evidence in `evidence/` (15 screenshots +
       the Phase 0/2 snapshot text files).

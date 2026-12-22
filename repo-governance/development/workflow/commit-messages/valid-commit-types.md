@@ -17,7 +17,7 @@ The project uses the following types based on [Angular's commit convention](http
 | `perf`     | Performance improvement                        | `perf: optimize database query`                        |
 | `test`     | Test changes                                   | `test: add unit tests for auth module`                 |
 | `build`    | Build, packaging, or compiler configuration    | `build(nx): wire namedInputs for cache invalidation`   |
-| `chore`    | Dependency updates and repository housekeeping | `chore(deps): resync package-lock.json`                |
+| `chore`    | Dependency updates and repository housekeeping | `chore(deps): resync pnpm-lock.yaml`                   |
 | `ci`       | CI/CD configuration changes                    | `ci: add GitHub Actions workflow`                      |
 | `revert`   | Revert a previous commit                       | `revert: feat(auth): remove two-factor authentication` |
 

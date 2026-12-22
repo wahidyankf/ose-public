@@ -12,14 +12,14 @@ Integration failure occurs, as on `main`.
 ## Facts from the code
 
 - `apps/ayokoding-cli/project.json`: `test:integration` is `AYOKODING_BDD_ADAPTER=integration go test -count=1
-./tests/bdd ./tests/integration/...`; `test:e2e` runs `apps/ayokoding-cli/scripts/test-e2e.sh`, which builds the
+  ./tests/bdd ./tests/integration/...`; `test:e2e` runs `apps/ayokoding-cli/scripts/test-e2e.sh`, which builds the
   binary and runs `AYOKODING_BDD_ADAPTER=e2e go test -count=1 ./tests/bdd`.
 - `tests/bdd/podman_steps_test.go`: `nativePodman()` is true only for the `e2e` adapter. For any other adapter the
   steps build a fake `podman` and fake `podman-compose` in a temporary directory (`buildFakeContainer`), so Integration
   needs no engine. The Integration Go tests (`tests/integration/containers_test.go`) also compile and use the fake
   container CLI.
 - For `e2e` the steps use the real engine: `exec.LookPath("podman")`, the real `scripts/container-runtime-check
---compose`, `exec.LookPath("podman-compose")` and a check that `podman compose version` prints
+  --compose`, `exec.LookPath("podman-compose")` and a check that `podman compose version` prints
   `podman-compose version 1.6.0`, real builds with `--pull=never --network=none`, and real runs.
 - The workflow is byte-identical to `main` (`git diff origin/main -- .github/workflows/non-product-full-quality.yml`
   was empty before the edit below).
@@ -75,7 +75,7 @@ that the `e2e` job contains the setup step exactly once, that it comes before th
 
 - RED: `node --test scripts/setup-podman-contract.test.mjs` exit 1, 16 tests, 15 pass, 1 fail:
   `the e2e job must install Podman through the setup action exactly once, so the ayokoding-cli adapter finds
-podman-compose` (`0 !== 1`).
+  podman-compose` (`0 !== 1`).
 - GREEN: same command exit 0, 16 of 16. `npm run test:validators` exit 0, 198 of 198 (was 197). The repo `actionlint`
   gate (`./scripts/lint-workflows`) exit 0. Prettier check on both edited files exit 0.
 

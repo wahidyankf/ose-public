@@ -13,7 +13,7 @@ test**. It is never noise to tolerate, and never a reason to re-run the job.
 This rule binds when a test passes and fails **on the same code**. A build tool's flake label is
 not evidence that it did. Nx reports `Nx detected a flaky task` whenever one task hash produced
 two outcomes, and a task hash covers only Nx's _declared_ inputs — `node_modules/` is not one of
-them. An `npm install`, a toolchain install, or a cache wipe between the two runs therefore
+them. An `pnpm install --frozen-lockfile`, a toolchain install, or a cache wipe between the two runs therefore
 produces the label with no nondeterminism anywhere.
 
 So before step 1, name what changed outside the declared inputs between the two runs. If something

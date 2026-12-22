@@ -1,0 +1,52 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "lib": ["ES2024", "DOM"],
+    "types": ["node"]
+  },
+  "include": [
+    "scripts/**/*.js",
+    "scripts/**/*.cjs",
+    "scripts/**/*.mjs",
+    "apps/**/*.js",
+    "apps/**/*.mjs",
+    "apps/**/*.cjs",
+    "apps/ayokoding-web/assets/js/**/*.ts",
+    "apps/ayokoding-web/tests/unit/**/*.ts",
+    "libs/**/*.js",
+    "libs/**/*.mjs",
+    "libs/**/*.cjs",
+    ".pi/**/*.js",
+    ".pi/**/*.mjs",
+    ".opencode/**/*.js",
+    ".opencode/**/*.mjs",
+    ".opencode/**/*.ts",
+    "plans/**/*.js",
+    "plans/**/*.mjs",
+    "plans/**/*.cjs"
+  ],
+  "exclude": [
+    "node_modules",
+    "apps/ayokoding-web/content/*/learn/courses/**",
+    "**/storybook-static/**",
+    "**/_build/**",
+    "**/deps/**",
+    "**/coverage/**",
+    "**/.next/**",
+    "apps/ayokoding-web/internal/adapters/in/web/assets/dist/*.js",
+    "local-tmp",
+    "worktrees",
+    "plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/webkit-focus-probe.cjs",
+    "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.mjs",
+    "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Harness/e2e-304-probe.js"
+  ]
+}

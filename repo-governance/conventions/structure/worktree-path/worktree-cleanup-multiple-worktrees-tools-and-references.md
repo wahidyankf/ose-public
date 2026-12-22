@@ -11,7 +11,7 @@ When removing a worktree:
 
 1. Resolve the declared repository-relative route from the plan's Provisioned Worktree Identity
    against the selected repository root, then reconcile the resulting runtime path with `git
-worktree list --porcelain`. Inventory every plan-created and current branch from the Delivery
+   worktree list --porcelain`. Inventory every plan-created and current branch from the Delivery
    Branch Inventory and `git -C <resolved-runtime-path> branch --show-current`; a missing identity, path
    conflict, or unclassified branch blocks removal.
 2. Apply the canonical [mandatory pre-removal checks](../../../development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md): each PR-mode branch needs its exact merged-PR/head

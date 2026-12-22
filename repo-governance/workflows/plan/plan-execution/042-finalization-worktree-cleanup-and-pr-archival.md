@@ -12,7 +12,7 @@ when_to_use: Use when cleaning up a plan's worktree after a direct push, or movi
    `{final-report}`, and final `pass` before cleanup.
    1. Resolve the declared repository-relative route from the plan's Provisioned Worktree Identity
       against the selected repository root and reconcile the resulting runtime path with `git
-worktree list --porcelain`. Inventory every plan-created/current branch; the initial
+      worktree list --porcelain`. Inventory every plan-created/current branch; the initial
       identity branch may differ after normal switching. Missing identity, path conflict, or
       unclassified branch blocks removal; never derive ownership from a familiar path.
    2. Apply the canonical

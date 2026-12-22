@@ -83,7 +83,7 @@ three sibling repos.
   PR quality gate (server-side backstop).
 - The Claude resolved tree (`CLAUDE.md` + recursive `@imports`) checked as a composite surface.
 - Deterministic preflight category (`instruction-size`) integrated into the `repo-governance
-audit` orchestrator and consumed by `repo-rules-checker`.
+  audit` orchestrator and consumed by `repo-rules-checker`.
 - Governance: new convention, principle backlink, checker/workflow updates.
 - Parity across all three repos (`ose-public`, `ose-primer`, `ose-infra`).
 

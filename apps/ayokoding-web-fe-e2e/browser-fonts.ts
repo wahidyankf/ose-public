@@ -4,7 +4,11 @@ import path from "node:path";
 // at fonts/browser-fonts.conf so that the generic sans family resolves to the same font on every host (see that file for
 // why). Other platforms resolve fonts through their own system service, which that file does not govern, so they keep the
 // plain process environment.
-export const browserEnv: NodeJS.ProcessEnv = {
-  ...process.env,
-  ...(process.platform === "linux" ? { FONTCONFIG_FILE: path.join(__dirname, "fonts", "browser-fonts.conf") } : {}),
-};
+export function browserEnv(base: Readonly<Record<string, string | undefined>>): Record<string, string | undefined> {
+  return {
+    ...base,
+    ...(globalThis.process.platform === "linux"
+      ? { FONTCONFIG_FILE: path.join(__dirname, "fonts", "browser-fonts.conf") }
+      : {}),
+  };
+}

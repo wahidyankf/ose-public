@@ -48,7 +48,7 @@ file, including files without URLs), snapshotted before any content conversion t
 `rename-sections.py` (`--dry-run` then apply; both `python3 -I` from the worktree root):
 
 - Dry run matched the recorded Phase 0 values exactly: **23 headings** renamed (21 × `## Accuracy
-notes`, 1 × `## Accuracy notes and citations`, 1 × `### Accuracy notes`; same heading level kept),
+  notes`, 1 × `## Accuracy notes and citations`, 1 × `### Accuracy notes`; same heading level kept),
   **36 anchors** fixed (`…#accuracy-notes` → `…#references`), **32** "Accuracy notes" link texts
   renamed to "References" (the 4 remaining anchors carry non-Accuracy link texts such as
   "Overview"/"topic overview", which the rule leaves unchanged), across **48 ledger files**. Checked:

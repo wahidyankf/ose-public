@@ -21,10 +21,10 @@ harness-local derived images. Corroborated on this host:
 - `docker image inspect ayokoding-toolchain/shell:<tag>` →
   `RepoDigests=[]`, arch `arm64` (same for `lua`). Locally-built images
   carry no RepoDigest, so the daemon answers `Unable to find image
-locally` + `pull access denied` = exit 125, while the bare tag resolves.
+  locally` + `pull access denied` = exit 125, while the bare tag resolves.
 - The RED run below reproduced the exact production argv
   (`... ayokoding-toolchain/python:<hash>@sha256:<hash> python3
-example.py`) through the fake runtime.
+  example.py`) through the fake runtime.
 
 `isLocalImage` only skipped the registry pull; the run still used the
 unresolvable digest ref.
@@ -35,11 +35,11 @@ RED (both fail on assertions, never on build errors):
 
 - `TestPlanRunResolvesLocalDigestToBareTag` (`containerplan/run_test.go`):
   `derived local` row — `argv misses image
-"ayokoding-toolchain/shell:<hash>"`, argv held the `@sha256:`-suffixed
+  "ayokoding-toolchain/shell:<hash>"`, argv held the `@sha256:`-suffixed
   ref. `environment local` and `official pinned` rows passed pre-fix.
 - `TestRunExecutesLocalDerivedImageByBareTag` (`application/run_test.go`):
   `local derived runs by bare tag` row — `argv misses "
-ayokoding-toolchain/python:<hash> "` through the full
+  ayokoding-toolchain/python:<hash> "` through the full
   `application.Run` double-run. `official keeps its digest ref` passed
   pre-fix.
 
@@ -70,7 +70,7 @@ apps/ayokoding-cli/tests/testdata/toolchain-smoke examples check
 ## Gates
 
 - `CLI-BUILD` (`go build -trimpath -o dist/ayokoding-cli
-./cmd/ayokoding-cli`, the `build` target's command): exit 0.
+  ./cmd/ayokoding-cli`, the `build` target's command): exit 0.
 - `CLI-QUICK` (`nx run ayokoding-cli:test:quick --skip-nx-cache`):
   exit 0 on 2nd attempt — attempt 1 died to hippo pressure-shed
   (`hippo.limit.pressure-shed` after a memory warning, environment, not
@@ -78,7 +78,7 @@ apps/ayokoding-cli/tests/testdata/toolchain-smoke examples check
   `typecheck`, `test:unit` (coverage gate 100.00%, 24/24), and all four
   `test:coverage` adapters green.
 - Race-detector runs of both touched packages (`go test -race
-./internal/domain/containerplan/ ./internal/application/`): ok.
+  ./internal/domain/containerplan/ ./internal/application/`): ok.
 - Leftover sweeps after the fixture runs: `docker ps -a --filter
-label=ayokoding.run` empty, `docker network ls --filter
-name=ayokoding-` empty.
+  label=ayokoding.run` empty, `docker network ls --filter
+  name=ayokoding-` empty.

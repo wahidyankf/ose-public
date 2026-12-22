@@ -14,7 +14,7 @@ introduces commits not previously present on the current branch, and before the 
    pre-rebase ref is available via `git reflog`) or `git log --oneline ORIG_HEAD..HEAD` immediately
    after the operation.
 2. **Read the full diff, not just the commit list.** Use `git diff <old-ref>..<new-ref>` — or `git
-show` per commit for a large range — and actually read it. A file list is not a substitute for
+   show` per commit for a large range — and actually read it. A file list is not a substitute for
    reading the changed lines.
 3. **Assess the complete active state.** Reconcile the diff against the current task, the whole
    plan, every active assumption, the actor-owned file-touch ledger, and all completed and remaining

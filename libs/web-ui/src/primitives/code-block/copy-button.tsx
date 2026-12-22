@@ -1,32 +1,35 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps, JSX, MouseEvent } from "react";
 import { Check, Copy, X } from "lucide-react";
 
-import { cn } from "../../utils/cn";
-import { Button } from "../button/button";
+import { cn } from "#ui/utils/cn";
+import { Button } from "#ui/primitives/button";
+import { useRef } from "react";
 import { useCopyToClipboard } from "./use-copy-to-clipboard";
 
-export interface CopyButtonProps extends React.ComponentProps<"button"> {
+const DEFAULT_COPY_RESET_MS = 2000;
+
+export type CopyButtonProps = ComponentProps<"button"> & {
   /** Exact text written to the clipboard. */
-  value: string;
+  readonly value: string;
   /**
    * `aria-label` in the resting state. Web-ui primitives are locale-agnostic, so consuming apps
    * pass a localized string; defaults to the English "Copy" (mirrors the resizable-panel
    * `handleAriaLabel` locale-agnostic-with-English-default precedent).
    */
-  copyLabel?: string;
+  readonly copyLabel?: string;
   /** Announced via the live region on success and used as the success-state `aria-label`. */
-  copiedLabel?: string;
+  readonly copiedLabel?: string;
   /**
    * Announced via the live region on failure and used as the error-state `aria-label`/`title`, so a
    * denied/failed clipboard write gives the visitor an explicit cue instead of a silent no-op.
    * Defaults to the English "Copy failed".
    */
-  errorLabel?: string;
+  readonly errorLabel?: string;
   /** How long the success/error state persists before reverting. Defaults to 2000ms. */
-  resetMs?: number;
-}
+  readonly resetMs?: number;
+};
 
 /**
  * A standalone, reusable copy affordance (copy any string). Composes the `Button` primitive
@@ -36,26 +39,45 @@ export interface CopyButtonProps extends React.ComponentProps<"button"> {
  * `title` mirrors the current `aria-label` so sighted mouse users get a tooltip too. Icons are
  * `aria-hidden` because the accessible name comes from `aria-label`; keyboard operability
  * (Enter/Space) is native to the underlying `<button>`.
+ * @param {CopyButtonProps} props - Clipboard behavior and native button attributes.
+ * @param {(CopyButtonProps)["value"]} props.value - The text sent to the clipboard.
+ * @param {(CopyButtonProps)["copyLabel"]} props.copyLabel - Accessible label and tooltip for the initial copy action.
+ * @param {(CopyButtonProps)["copiedLabel"]} props.copiedLabel - Accessible label and tooltip after a successful write.
+ * @param {(CopyButtonProps)["errorLabel"]} props.errorLabel - Accessible label and tooltip after a failed write.
+ * @param {(CopyButtonProps)["resetMs"]} props.resetMs - Time in milliseconds before feedback reverts to the initial state.
+ * @param {(CopyButtonProps)["className"]} props.className - Classes merged with the copy control's state-dependent styles.
+ * @param {(CopyButtonProps)["onClick"]} props.onClick - Optional caller handler invoked before the clipboard operation.
+ * @returns {JSX.Element} The copy control and its accessible status feedback.
  */
 function CopyButton({
   value,
   copyLabel = "Copy",
   copiedLabel = "Copied",
   errorLabel = "Copy failed",
-  resetMs = 2000,
+  resetMs = DEFAULT_COPY_RESET_MS,
   className,
   onClick,
   ...props
-}: CopyButtonProps) {
+}: CopyButtonProps): JSX.Element {
   const { copied, error, copy } = useCopyToClipboard({ resetMs });
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  // The latest copy is kept in a ref, so the click handler never leaves a promise unhandled.
+  const latestCopy = useRef<Promise<void>>(Promise.resolve());
+  const handleClick = (event: MouseEvent<HTMLButtonElement>): void => {
     onClick?.(event);
-    void copy(value);
+    latestCopy.current = copy(value);
   };
 
   // Current state's label drives both the accessible name and the native `title` tooltip.
-  const label = copied ? copiedLabel : error ? errorLabel : copyLabel;
+  let label = copyLabel;
+  let Icon = Copy;
+  if (copied) {
+    label = copiedLabel;
+    Icon = Check;
+  } else if (error) {
+    label = errorLabel;
+    Icon = X;
+  }
 
   return (
     <>
@@ -79,7 +101,7 @@ function CopyButton({
         )}
         {...props}
       >
-        {copied ? <Check aria-hidden="true" /> : error ? <X aria-hidden="true" /> : <Copy aria-hidden="true" />}
+        <Icon aria-hidden="true" />
       </Button>
       {/*
         Always-present polite live region: a native `<output>` (implicit `role="status"` +
@@ -90,7 +112,7 @@ function CopyButton({
         same role.
       */}
       <output aria-live="polite" className="sr-only">
-        {copied ? copiedLabel : error ? errorLabel : ""}
+        {copied || error ? label : ""}
       </output>
     </>
   );

@@ -883,7 +883,7 @@ collide. The coordinator then commits the batches one after the other, so each c
       into one bullet; `how-to/add-programming-language.md` line 212 repoints to
       `courses/golang-in-depth/overview.md` only if that file exists (otherwise to the course directory, with the
       text changed to match). Then: add the Batch A groups to `ACTIVE_GROUPS`, run `UNIT-NODE
-tests/unit/redirects/docs-repoint.unit.test.ts` (exit 0), `FORMAT-MD` on the batch's files, `LINT-MD`, and
+  tests/unit/redirects/docs-repoint.unit.test.ts` (exit 0), `FORMAT-MD` on the batch's files, `LINT-MD`, and
       `LINK-VALIDATE` (exit 0, no finding in a batch file). Commit 6
       `docs(software-engineering): repoint language prerequisites to courses` (the batch files and the
       `ACTIVE_GROUPS` edit).
@@ -1130,7 +1130,7 @@ owns it and rerun this list.
       assertion); T4's sitemap mock and expectation (flipped); T10's sitemap expectation (flipped); T15's sidebar
       binding (Paths, then Courses, no item named Legacy); the Learn-home component test of A8 (the Legacy
       assertion becomes "no link to `learn/legacy`"). New step phrases: `its only structural buckets are paths
-and courses` and `the page has no link to an address containing {string}`, bound in every layer that runs
+  and courses` and `the page has no link to an address containing {string}`, bound in every layer that runs
       them.
 - [ ] [AI] **Characterization tests (T16).** Add to `tests/unit/app/sitemap.unit.test.ts` a test that a content
       map without a legacy entry emits no `/learn/legacy` URL, and to `tests/unit/app/robots.unit.test.ts` a test
@@ -1202,7 +1202,7 @@ and courses` and `the page has no link to an address containing {string}`, bound
 > All checks below must pass before starting Phase 6.
 
 - [ ] [AI] `apps/ayokoding-web/content/en/learn/legacy` does not exist; the deletion commit reads `1150 files
-changed`; `learn/` has exactly the directories `courses` and `paths`
+  changed`; `learn/` has exactly the directories `courses` and `paths`
       (`find apps/ayokoding-web/content/en/learn -mindepth 1 -maxdepth 1 -type d`).
 - [ ] [AI] `QUICK`, `E2E-QUICK`, `BE-E2E-QUICK`, and `INTEGRATION` exit 0; `VALIDATE-INDEXES` and `LINK-VALIDATE`
       exit 0; the three greps and the allowlist are in `<plan>/evidence/phase-5-deletion.md`.
@@ -1551,7 +1551,7 @@ harness belongs to an earlier plan: it is reported, not fixed here.
 ### Verdict
 
 - [ ] [AI] Compute the verdict and write it as the last line of the evidence file: `PASS` (all 17 pass), `PASS
-with N user-deferred courses` (all 17 pass and `DEFERRED_BY_USER` holds N entries with recorded user
+  with N user-deferred courses` (all 17 pass and `DEFERRED_BY_USER` holds N entries with recorded user
       decisions), or `FAIL` (any check failed or evidence is incomplete).
 - [ ] [AI] Commit the evidence file with the message `docs(plans): record ayokoding-learn-revamp-14 evidence`
       (a second commit with the commit 12 message, covering only `<plan>/evidence/phase-10-series-completion-gate.md`
@@ -1576,7 +1576,7 @@ with N user-deferred courses` (all 17 pass and `DEFERRED_BY_USER` holds N entrie
 > All checks below must pass before starting Plan Archival.
 
 - [ ] [AI] The evidence file holds all 17 sections and its last line is `PASS` or `PASS with N user-deferred
-courses`. A `FAIL` or `BLOCKED` verdict ends execution here and is reported.
+  courses`. A `FAIL` or `BLOCKED` verdict ends execution here and is reported.
 - [ ] [AI] Nothing outside `plans/` changed since the measured head.
 
 > **Pause Safety**: the PR is open and green and nothing is archived or merged, so `main` is untouched. Safe to

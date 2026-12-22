@@ -1,20 +1,33 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { expect, vi } from "vitest";
-import type { ChangeEvent } from "react";
 
-import { Input } from "../../../../src/components/input/input";
+import { Input } from "#ui/components/input";
+
+const EXPECTED_CHANGE_COUNT = 2;
+
+const EMAIL_LABEL = "Email";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/input/input.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/input/input.feature"),
 );
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/input/input.feature: An input is a focusable textbox
-  Scenario("An input is a focusable textbox", ({ When, Then }) => {
+  Scenario("An input is a focusable textbox", ({ When, Then }: StepView) => {
     let input: HTMLElement;
 
     When('the Input is rendered with aria-label "test input"', () => {
@@ -30,7 +43,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/input/input.feature: Supports disabled state
-  Scenario("Supports disabled state", ({ When, Then }) => {
+  Scenario("Supports disabled state", ({ When, Then }: StepView) => {
     let input: HTMLElement;
 
     When('the Input is rendered as disabled with aria-label "disabled input"', () => {
@@ -45,7 +58,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/input/input.feature: An input is at least 44 pixels tall (touch target)
-  Scenario("An input is at least 44 pixels tall (touch target)", ({ When, Then }) => {
+  Scenario("An input is at least 44 pixels tall (touch target)", ({ When, Then }: StepView) => {
     let input: HTMLElement;
 
     When("I render an Input", () => {
@@ -62,17 +75,17 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/input/input.feature: Has no accessibility violations
-  Scenario("Has no accessibility violations", ({ When, Then }) => {
+  Scenario("Has no accessibility violations", ({ When, Then }: StepView) => {
     let container: HTMLElement;
 
     When('the Input is rendered with a label "Email" associated via htmlFor', () => {
       cleanup();
-      container = render(
+      ({ container } = render(
         <div>
-          <label htmlFor="email-input">Email</label>
+          <label htmlFor="email-input">{EMAIL_LABEL}</label>
           <Input id="email-input" type="email" />
         </div>,
-      ).container;
+      ));
     });
 
     Then("the input should have no accessibility violations", async () => {
@@ -82,7 +95,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/input/input.feature: An input with aria-invalid shows its invalid state
-  Scenario("An input with aria-invalid shows its invalid state", ({ When, Then }) => {
+  Scenario("An input with aria-invalid shows its invalid state", ({ When, Then }: StepView) => {
     let input: HTMLElement;
 
     When("I render an Input with aria-invalid set", () => {
@@ -98,9 +111,9 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/input/input.feature: Typing in an input reports each change to onChange
-  Scenario("Typing in an input reports each change to onChange", ({ Given, When, Then }) => {
+  Scenario("Typing in an input reports each change to onChange", ({ Given, When, Then }: StepView) => {
     const seen: string[] = [];
-    const onChange = vi.fn((event: ChangeEvent<HTMLInputElement>) => {
+    const onChange = vi.fn((event: Readonly<{ target: Readonly<Pick<HTMLInputElement, "value">> }>) => {
       seen.push(event.target.value);
     });
 
@@ -119,7 +132,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
 
     Then("onChange should be called once per keystroke with the value so far", () => {
-      expect(onChange).toHaveBeenCalledTimes(2);
+      expect(onChange).toHaveBeenCalledTimes(EXPECTED_CHANGE_COUNT);
       expect(seen).toEqual(["a", "ab"]);
     });
   });

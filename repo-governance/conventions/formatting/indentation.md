@@ -58,7 +58,7 @@ created: 2025-12-12
   - Install dependencies:
 
 ```bash
-npm install oauth2-provider
+pnpm add --save-exact oauth2-provider@<approved-version>
 ```
 
 - Configure the provider:

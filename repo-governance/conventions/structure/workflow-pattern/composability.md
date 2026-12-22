@@ -23,8 +23,8 @@ Mixed composition example — agents, procedures, and nested workflows in one wo
 ```markdown
 ### 1. Prepare Environment (Procedure)
 
-Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install`, then
-`rtk npm run doctor`; provision with `./rhino toolchain provision --apply` only if it reports drift.
+Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile`, then
+`rtk pnpm run doctor`; provision with `./rhino toolchain provision --apply` only if it reports drift.
 
 ### 2. Validate Docs (Nested Workflow)
 

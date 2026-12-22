@@ -99,8 +99,8 @@ Real binary proofs (`go build -trimpath -o /tmp/ayokoding-cli
   exit 0, fence bytes restored; second `sync` → exit 0, file unchanged.
 - `toolchains build lua` through an argv-logging shim round real `docker`:
   `buildx build --load --tag
-ayokoding-toolchain/lua:3b2f3dc54d52710af0d9961a36317b2cfa88c1738bc7869ae1dad19e6283e7b0
---file Dockerfile <ctx>`; context dir holds the Dockerfile; the tag is
+  ayokoding-toolchain/lua:3b2f3dc54d52710af0d9961a36317b2cfa88c1738bc7869ae1dad19e6283e7b0
+  --file Dockerfile <ctx>`; context dir holds the Dockerfile; the tag is
   byte-identical to `catalog.yaml`. (Before the base-reference fix the same
   run emitted `.../lua:5813bf0f...`, proving the defect and the fix.)
 - A failing container CLI maps to exit 2 naming
@@ -115,8 +115,8 @@ Gates:
   success.
 - `nx run ayokoding-cli:test:e2e` (built binary, e2e adapter) → success.
 - `node --test scripts/format-staged.test.mjs
-scripts/workflow-language-lanes.test.mjs
-scripts/behaviour-coverage.test.mjs` → fail 0.
+  scripts/workflow-language-lanes.test.mjs
+  scripts/behaviour-coverage.test.mjs` → fail 0.
 - `go tool nilaway ... ./...` → exit 0, no output.
 - `go tool shfmt -d scripts` → exit 0. `gofumpt --diff` → empty.
 - `nx run ayokoding-cli:test:quick` → FAILS at `lint` on the single

@@ -16,7 +16,7 @@ This guide shows you how to create a new reusable library in the `libs/` folder 
 
 ## Prerequisites
 
-- Node.js 24.13.1 and npm 11.10.1 (managed by Volta)
+- Node.js 24.24.0 and pnpm 12.29.0 (managed by mise)
 - Nx workspace initialized
 - Understanding of the library's purpose and scope
 
@@ -225,15 +225,15 @@ const result = functionName("example");
 
 # Build library
 
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ts-[name]
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build ts-[name]
 
 # Run fast quality gate (PR gate standard)
 
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-[name]:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-[name]:test:quick
 
 # Run isolated unit tests
 
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-[name]:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-[name]:test:unit
 \`\`\`
 
 ## Dependencies
@@ -254,23 +254,23 @@ MIT
 ### Step 8: Install Dependencies
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
 ### Step 9: Test Library
 
 ```bash
 # Build library
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ts-[name]
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build ts-[name]
 
 # Run fast quality gate (PR gate standard)
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-[name]:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-[name]:test:quick
 
 # Run isolated unit tests
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-[name]:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-[name]:test:unit
 
 # View dependency graph
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph
 ```
 
 ### Step 10: Use Library in Apps
@@ -299,9 +299,9 @@ export default function Component() {
 - [ ] `tsconfig.json` and `tsconfig.build.json` created
 - [ ] `package.json` created with library metadata
 - [ ] `README.md` created with API documentation
-- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ts-[name]` builds successfully
-- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-[name]:test:quick` passes (fast quality gate)
-- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-[name]:test:unit` runs tests successfully
+- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build ts-[name]` builds successfully
+- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-[name]:test:quick` passes (fast quality gate)
+- [ ] `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-[name]:test:unit` runs tests successfully
 - [ ] Build creates `dist/` directory with compiled JS
 - [ ] Library can be imported using `@open-sharia-enterprise/ts-[name]`
 
@@ -328,7 +328,7 @@ ts-users imports ts-auth  ❌ CIRCULAR DEPENDENCY
 **Use the guarded Nx graph to monitor dependencies**:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph # View full dependency graph
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph # View full dependency graph
 ```
 
 ### Language Boundaries
@@ -363,7 +363,7 @@ TypeScript libraries can only directly import other TypeScript libraries. To use
 **Solution**: Ensure `tsx` is installed as devDependency:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install -D tsx
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm add -D tsx
 ```
 
 ### Issue: Build creates no output

@@ -1,5 +1,5 @@
 ---
-description: "Phase 8 (full scope only): install Erlang and Elixir so mix format can format the Elixir course corpora."
+description: "Phase 8 (full scope only): install the secured Erlang/OTP and Elixir toolchain for OSE Web."
 when_to_use: "Use when setting up Elixir/Erlang under full scope."
 ---
 
@@ -7,55 +7,51 @@ when_to_use: "Use when setting up Elixir/Erlang under full scope."
 
 **Condition**: `{input.scope} == full`
 
-Required for: formatting only. This repository ships no Elixir application or library. The `*.ex`
-and `*.exs` files it tracks are AyoKoding course corpora under `apps/ayokoding-web/content/**`,
-and the `format-staged` gate in `repo-config.yml` keeps them formatted through
-`scripts/format-elixir.sh`, which shells out to `mix format` from the nearest `mix.exs` ancestor.
-`./rhino toolchain validate` checks `mix` (its probe needs a working Erlang), so doctor reports a
-missing Elixir install.
+Required for the OSE Web application in `apps/ose-web`, its Mix tests and the operational Elixir formatter.
+The staged formatter excludes AyoKoding course content. `./rhino toolchain validate` probes `mix`.
 
-**No version is pinned.** There is no `.tool-versions` file at the repository root; any Erlang/OTP
-and Elixir pair new enough to run `mix format` will do. The commands below use a known-good pair.
+## 8.1 Install the pinned runtime
 
-## 8.1 Install asdf version manager
+Install Erlang/OTP 29.2 and Elixir 1.20.5 built for OTP 29 with the workstation's managed tooling setup.
+Use the exact releases and verify the published artifact identity for the host platform.
+The [CI setup action](../../../../.github/actions/setup-elixir/action.yml) uses these exact runtime versions.
 
-```bash
-# macOS
-brew install asdf
+On the verified Linux x86-64 runtime route, OTP uses the official Ubuntu 24.04 build and Elixir uses its official
+OTP 29 release archive. The OTP distribution includes example PEM files in its documentation. The managed runtime
+installer selects the executable/runtime closure without materializing those sample key files.
 
-# Linux
-git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.15.0
-echo '. "$HOME/.asdf/asdf.sh"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-**Success criteria**: `asdf --version` returns a version string.
-
-## 8.2 Install Erlang
+Verify the versions from a fresh shell before installing Mix tools.
 
 ```bash
-asdf plugin add erlang
-asdf install erlang 27.3
-
-# Set global default
-asdf global erlang 27.3
+elixir --version
+elixir -e 'IO.puts(File.read!(Path.join([List.to_string(:code.root_dir()), "releases", "29", "OTP_VERSION"])))'
 ```
 
-**Note**: Erlang compilation requires build dependencies. On macOS: `brew install autoconf
-openssl wxwidgets`. On Linux: `sudo apt-get install -y build-essential autoconf libncurses-dev
-libssl-dev`.
+**Success criteria**: Erlang/OTP reports 29.2 and Elixir reports 1.20.5.
 
-**Success criteria**: `erl -noshell -eval 'io:format("~s",[erlang:system_info(otp_release)]),halt().'`
-shows `27`.
+## 8.2 Install the verified Mix tools
 
-## 8.3 Install Elixir
+The [repository bootstrap](../../../../scripts/install-beam-tools.sh) builds Hex 2.8.0 and Rebar 3.28.1
+from checksum-pinned sources. Rebar's vendored `ssl_verify_fun` is replaced with the verified 1.1.8 release.
+The bootstrap omits the three public Hex test PEM fixtures that are unnecessary for the production archive.
+The managed workstation setup installs these exact native outputs at Mix's normal local tool paths.
+CI runs the same bootstrap after provisioning the pinned runtime.
 
 ```bash
-asdf plugin add elixir
-asdf install elixir 1.19.5-otp-27
-
-# Set global default
-asdf global elixir 1.19.5-otp-27
+mix hex.info
+rebar3 version
+mix --version
 ```
 
-**Success criteria**: `mix format --help` runs without error.
+**Success criteria**: Hex reports 2.8.0, Rebar reports 3.28.1, and Mix runs on the pinned runtime.
+
+## 8.3 Verify OSE Web dependencies
+
+From the repository root, run the declared project install target and the read-only toolchain check.
+
+```bash
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install
+pnpm run doctor
+```
+
+**Success criteria**: the Mix dependency lock remains unchanged and the full toolchain doctor reports no findings.

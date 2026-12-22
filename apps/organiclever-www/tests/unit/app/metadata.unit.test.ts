@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { siteMetadata } from "../../../src/app/metadata";
+import { siteMetadata } from "@/app/metadata";
 
 describe("siteMetadata", () => {
   it("declares the OrganicLever title and description", () => {

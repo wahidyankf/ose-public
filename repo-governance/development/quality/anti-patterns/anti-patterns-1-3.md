@@ -14,8 +14,8 @@ when_to_use: "Use when reviewing for these three quality anti-patterns."
 ```bash
 # Developer's manual workflow (error-prone)
 # 1. Write code
-# 2. Manually run prettier (sometimes forgotten)
-# 3. Manually run eslint (sometimes forgotten)
+# 2. Manually run oxfmt (sometimes forgotten)
+# 3. Manually run oxlint (sometimes forgotten)
 # 4. Commit (with inconsistent formatting!)
 ```
 

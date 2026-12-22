@@ -81,7 +81,7 @@ if (!version || !config.includes(expected)) {
 
 # Direct compute leaves carry one outer admission. Composite and lifecycle
 # aliases delegate to those leaves, so they must not add a nested admission.
-# Leaves that only run `prettier` or `markdownlint-cli2` (the four Markdown ones
+# Leaves that only run the safe oxfmt wrapper or `markdownlint-cli2` (the four Markdown ones
 # below) are deliberately unguarded, since those tools need no HIPPO admission in
 # any mode. The removed Rhino-CLI package aliases must stay absent
 # rather than acquiring a local compatibility implementation.
@@ -100,8 +100,8 @@ for (const name of guarded) {
 const markdownOnly = {
   "lint:md": `markdownlint-cli2 "**/*.md"`,
   "lint:md:fix": `markdownlint-cli2 --fix "**/*.md"`,
-  "format:md": `prettier --write "**/*.md"`,
-  "format:md:check": `prettier --check "**/*.md"`
+  "format:md": `node scripts/format-oxfmt.mjs markdown-write --`,
+  "format:md:check": `node scripts/format-oxfmt.mjs markdown-check --`
 };
 for (const [name, command] of Object.entries(markdownOnly)) {
   if (scripts[name] !== command || scripts[name].includes("./hippo run")) process.exit(1);
@@ -243,13 +243,37 @@ grep -F 'tofu-version:' .github/actions/setup-lint-tools/action.yml
 grep -F 'opentofu/opentofu/releases/download/${TOFU_VERSION}' .github/actions/setup-lint-tools/action.yml
 grep -F '"$bin/tofu" --version' .github/actions/setup-lint-tools/action.yml
 
-# A retained F# path can require Fantomas under the actual Husky environment.
-# Discover its .NET runtime from the installed toolchain; a machine-specific
-# root would make the hook pass only on the authoring workstation.
-grep -F 'dotnet --list-runtimes' scripts/format-staged
-if grep -Eq 'DOTNET_ROOT=["'"'"']?/' scripts/format-staged; then
-	echo "format-staged must not hardcode DOTNET_ROOT" >&2
-	exit 1
-fi
-
+# Teaching source files are preserved and no live project owns a .NET formatter.
+format_fixture="$temporary_root/retired-dotnet-format"
+mkdir -p "$format_fixture/apps/ayokoding-web/content" "$format_fixture/bin"
+printf '%s\n' 'let value=  1' >"$format_fixture/apps/ayokoding-web/content/example.fs"
+printf '%s\n' 'let script=  2' >"$format_fixture/apps/ayokoding-web/content/example.fsx"
+printf '%s\n' 'class Example{ public int Value=3; }' >"$format_fixture/apps/ayokoding-web/content/example.cs"
+for extension in fs fsx cs; do
+	cp "$format_fixture/apps/ayokoding-web/content/example.$extension" "$format_fixture/original.$extension"
+done
+printf '%s\n' 'package active' >"$format_fixture/active.go"
+for retired_tool in dotnet fantomas csharpier; do
+	cat >"$format_fixture/bin/$retired_tool" <<'SH'
+#!/bin/sh
+printf '%s\n' "retired tool invoked: $0" >&2
+exit 97
+SH
+	chmod +x "$format_fixture/bin/$retired_tool"
+done
+cat >"$format_fixture/bin/gofmt" <<'SH'
+#!/bin/sh
+printf '%s\n' "$*" >"$FORMAT_WITNESS"
+SH
+chmod +x "$format_fixture/bin/gofmt"
+(
+	cd "$format_fixture"
+	PATH="$format_fixture/bin:$PATH" FORMAT_WITNESS="$format_fixture/active-format.log" \
+		"$repository_root/scripts/format-staged" apps/ayokoding-web/content/example.fs \
+		apps/ayokoding-web/content/example.fsx apps/ayokoding-web/content/example.cs active.go
+)
+for extension in fs fsx cs; do
+	cmp "$format_fixture/original.$extension" "$format_fixture/apps/ayokoding-web/content/example.$extension"
+done
+test "$(cat "$format_fixture/active-format.log")" = '-w active.go'
 echo "hippo consumer contract tests passed"

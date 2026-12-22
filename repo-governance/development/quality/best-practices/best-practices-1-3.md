@@ -22,8 +22,8 @@ exec ./hippo run --class transactional --resource-tier standard --disk-path . --
 ```bash
 # Manual quality checks (DO NOT DO THIS)
 # Developer manually runs:
-prettier --write .
-eslint --fix .
+oxfmt .
+oxlint --fix .
 # Often forgotten before commit!
 ```
 

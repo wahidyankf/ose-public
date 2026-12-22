@@ -33,7 +33,7 @@ exec ./hippo run --class transactional --resource-tier standard --disk-path . --
 ```bash
 case "$path" in
   *.md | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.json | *.yml | *.yaml | *.css | *.scss)
-    prettier_paths+=("$path")
+    oxfmt_paths+=("$path")
     ;;
   *.rs) rust_paths+=("$path") ;;
 esac

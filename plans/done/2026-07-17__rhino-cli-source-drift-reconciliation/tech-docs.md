@@ -93,7 +93,7 @@ flowchart LR
   dev environment per Phase 0 baseline).
 - `repo_governance/instruction_size.rs`: **Not a union gap or a per-repo value — pure stylistic
   difference.** `ose-primer` (2026-07-04) has one test using `assert!(findings[0].path ==
-"AGENTS.md")` where `ose-public` (2026-07-13) and `ose-infra` (identical to `ose-public` here)
+  "AGENTS.md")` where `ose-public` (2026-07-13) and `ose-infra` (identical to `ose-public` here)
   use `assert_eq!(findings[0].path, "AGENTS.md")` — functionally identical, `assert_eq!` gives
   better failure diagnostics. Canonical = `assert_eq!` form (majority + more idiomatic).
 - `tests/doctor.rs`: **Union-surface gap, directly follows `doctor/tools.rs`.** `ose-public`

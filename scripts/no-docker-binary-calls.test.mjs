@@ -5,10 +5,10 @@
 // strings that look like calls are listed in ALLOWLIST with a reason, and a stale entry fails the suite too.
 import { strict as assert } from "node:assert";
 import { readdirSync, readFileSync } from "node:fs";
-import { basename, extname, join, relative, resolve, sep } from "node:path";
+import nodePath from "node:path";
 import test from "node:test";
 
-const ROOT = resolve(import.meta.dirname, "..");
+const ROOT = nodePath.resolve(import.meta.dirname, "..");
 const SELF = "scripts/no-docker-binary-calls.test.mjs";
 const SCANNED_ROOTS = ["apps", "infra", "libs", "scripts", ".github"];
 const ROOT_FILES = ["package.json"];
@@ -63,65 +63,100 @@ const ALLOWLIST = [
 
 const DOCKER_SUBCOMMANDS =
   "compose|build|buildx|run|exec|ps|pull|push|images?|network|volume|info|version|login|logout|inspect|logs|cp|rm|rmi|stop|start|tag|system|container|context|load|save|kill|events|commit|create";
+const MAX_EVIDENCE_LINE_LENGTH = 160;
 
 const RULES = [
   {
     name: "docker binary run as argv[0]",
     pattern:
-      /(?:\bspawn(?:Sync)?|\bexeca(?:Sync)?|\bexec(?:Sync|File|FileSync)?|\bfork|\bCommand(?:::new)?|\bProcessBuilder|\bProcessStartInfo|\bPopen|\bsubprocess\.\w+|\bProcess\.Start|\bFileName\s*=)\s*\(?\s*(?:\[\s*)?(["'`])docker\1/g,
+      /(?:\bspawn(?:Sync)?|\bexeca(?:Sync)?|\bexec(?:Sync|File|FileSync)?|\bfork|\bCommand(?:::new)?|\bProcessBuilder|\bProcessStartInfo|\bPopen|\bsubprocess\.\w+|\bProcess\.Start|\bFileName\s*=)\s*\(?\s*(?:\[\s*)?(?<quote>["'`])docker\k<quote>/gu,
   },
   {
     name: "docker binary as an argv array element before a subcommand",
-    pattern: new RegExp(`(["'\`])docker\\1\\s*,\\s*(["'\`])(?:${DOCKER_SUBCOMMANDS})\\2`, "g"),
+    pattern: new RegExp(
+      `(?<binaryQuote>["'\`])docker\\k<binaryQuote>\\s*,\\s*(?<commandQuote>["'\`])(?:${DOCKER_SUBCOMMANDS})\\k<commandQuote>`,
+      "gu",
+    ),
   },
   {
     name: "docker command line in a shell, script, or manifest",
     pattern: new RegExp(
       `(?:^|[\\s;&|(\`"']|\\$\\()docker\\s+(?:${DOCKER_SUBCOMMANDS}|--version|--help)(?![\\w-])|\\b(?:which|command -v|type|hash)\\s+docker\\b`,
-      "gm",
+      "gmu",
     ),
   },
   {
     name: "Docker daemon socket or environment",
-    pattern: /DOCKER_HOST|DOCKER_CONTEXT|docker\.sock/g,
+    pattern: /DOCKER_HOST|DOCKER_CONTEXT|docker\.sock/gu,
   },
 ];
 
+/**
+ * @param {string} dir
+ * @returns {string[]}
+ */
 function filesUnder(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return SKIPPED_DIRS.has(entry.name) ? [] : filesUnder(path);
+    const path = nodePath.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      return SKIPPED_DIRS.has(entry.name) ? [] : filesUnder(path);
+    }
     return [path];
   });
 }
 
-const toRepoPath = (path) => relative(ROOT, path).split(sep).join("/");
+/**
+ * @param {string} path
+ * @returns {string}
+ */
+const toRepoPath = (path) => nodePath.relative(ROOT, path).split(nodePath.sep).join("/");
 
 // Executed code: a code or workflow extension, a named manifest, or an extensionless helper under a scripts directory.
+/**
+ * @param {string} file
+ * @returns {boolean}
+ */
 function isExecutedCode(file) {
-  const name = basename(file);
-  if (MANIFEST_NAMES.has(name)) return true;
-  if (CODE_EXTENSIONS.has(extname(name))) return true;
-  return extname(name) === "" && file.split("/").includes("scripts");
+  const name = nodePath.basename(file);
+  if (MANIFEST_NAMES.has(name)) {
+    return true;
+  }
+  if (CODE_EXTENSIONS.has(nodePath.extname(name))) {
+    return true;
+  }
+  return nodePath.extname(name) === "" && file.split("/").includes("scripts");
 }
 
 const executedFiles = [
-  ...SCANNED_ROOTS.flatMap((root) => filesUnder(resolve(ROOT, root))).map(toRepoPath),
+  ...SCANNED_ROOTS.flatMap((root) => filesUnder(nodePath.resolve(ROOT, root))).map((filename) => toRepoPath(filename)),
   ...ROOT_FILES,
 ]
   .filter((file) => isExecutedCode(file) && file !== SELF)
-  .sort();
+  .toSorted();
 
-const readRepo = (file) => readFileSync(resolve(ROOT, file), "utf8");
+/**
+ * @param {string} file
+ * @returns {string}
+ */
+const readRepo = (file) => readFileSync(nodePath.resolve(ROOT, file), "utf8");
 
 // Returns one `file:line: rule: line text` entry per docker call found in the text.
+/**
+ * @param {string} file
+ * @param {string} text
+ * @returns {string[]}
+ */
 function hitsIn(file, text) {
-  if (text.includes("\0")) return [];
+  if (text.includes("\0")) {
+    return [];
+  }
   const lines = text.split("\n");
   return RULES.flatMap(({ name, pattern }) =>
     [...text.matchAll(pattern)].map((match) => {
       const line = text.slice(0, match.index).split("\n").length;
-      return `${file}:${line}: ${name}: ${lines[line - 1].trim().slice(0, 160)}`;
+      const evidence = lines[line - 1];
+      assert.ok(evidence !== undefined, "docker call must be on a scanned line");
+      return `${file}:${line}: ${name}: ${evidence.trim().slice(0, MAX_EVIDENCE_LINE_LENGTH)}`;
     }),
   );
 }

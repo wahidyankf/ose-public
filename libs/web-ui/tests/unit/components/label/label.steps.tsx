@@ -1,33 +1,45 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { expect } from "vitest";
 
-import { Label } from "../../../../src/components/label/label";
+import { Label } from "#ui/components/label";
+
+const FIXTURE_EMAIL_TEXT = "Email";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/label/label.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/label/label.feature"),
 );
 
-function renderLabelWithInput() {
+function renderLabelWithInput(): ReturnType<typeof render> {
   return render(
     <div>
-      <Label htmlFor="email-input">Email</Label>
+      <Label htmlFor="email-input">{FIXTURE_EMAIL_TEXT}</Label>
       <input id="email-input" type="email" />
     </div>,
   );
 }
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/label/label.feature: A label shows its text
-  Scenario("A label shows its text", ({ When, Then }) => {
+  Scenario("A label shows its text", ({ When, Then }: StepView) => {
     let label: HTMLElement;
 
     When('the Label is rendered with text "Email"', () => {
       cleanup();
-      render(<Label>Email</Label>);
+      render(<Label>{FIXTURE_EMAIL_TEXT}</Label>);
       label = screen.getByText("Email");
     });
 
@@ -37,7 +49,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/label/label.feature: A label names its form control and focuses it when clicked
-  Scenario("A label names its form control and focuses it when clicked", ({ When, Then, And }) => {
+  Scenario("A label names its form control and focuses it when clicked", ({ When, Then, And }: StepView) => {
     When('the Label is rendered with text "Email" associated to input "email-input"', () => {
       cleanup();
       renderLabelWithInput();

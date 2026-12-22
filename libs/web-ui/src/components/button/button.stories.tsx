@@ -1,7 +1,21 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SearchIcon, PlusIcon, TrashIcon } from "lucide-react";
 
 import { Button } from "./button";
+
+const XS_LABEL = "XS";
+const SMALL_LABEL = "Small";
+const LARGE_LABEL = "Large";
+const ADD_ITEM_LABEL = "Add item";
+const SEARCH_LABEL = "Search";
+const DELETE_LABEL = "Delete";
+const DEFAULT_LABEL = "Default";
+const DESTRUCTIVE_LABEL = "Destructive";
+const OUTLINE_LABEL = "Outline";
+const SECONDARY_LABEL = "Secondary";
+const GHOST_LABEL = "Ghost";
+const LINK_LABEL = "Link";
+const LINK_BUTTON_TEXT = "Link rendered as button";
 
 const meta: Meta<typeof Button> = {
   title: "Feedback/Button",
@@ -75,12 +89,12 @@ export const AllVariants: Story = {
   name: "All Variants",
   render: () => (
     <div className="flex flex-wrap gap-3">
-      <Button variant="default">Default</Button>
-      <Button variant="destructive">Destructive</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="link">Link</Button>
+      <Button variant="default">{DEFAULT_LABEL}</Button>
+      <Button variant="destructive">{DESTRUCTIVE_LABEL}</Button>
+      <Button variant="outline">{OUTLINE_LABEL}</Button>
+      <Button variant="secondary">{SECONDARY_LABEL}</Button>
+      <Button variant="ghost">{GHOST_LABEL}</Button>
+      <Button variant="link">{LINK_LABEL}</Button>
     </div>
   ),
 };
@@ -109,10 +123,10 @@ export const AllSizes: Story = {
   name: "All Sizes",
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button size="xs">XS</Button>
-      <Button size="sm">Small</Button>
-      <Button size="default">Default</Button>
-      <Button size="lg">Large</Button>
+      <Button size="xs">{XS_LABEL}</Button>
+      <Button size="sm">{SMALL_LABEL}</Button>
+      <Button size="default">{DEFAULT_LABEL}</Button>
+      <Button size="lg">{LARGE_LABEL}</Button>
     </div>
   ),
 };
@@ -143,15 +157,15 @@ export const WithLeadingIcon: Story = {
     <div className="flex flex-wrap gap-3">
       <Button>
         <PlusIcon />
-        Add item
+        {ADD_ITEM_LABEL}
       </Button>
       <Button variant="outline">
         <SearchIcon />
-        Search
+        {SEARCH_LABEL}
       </Button>
       <Button variant="destructive">
         <TrashIcon />
-        Delete
+        {DELETE_LABEL}
       </Button>
     </div>
   ),
@@ -166,22 +180,22 @@ export const AllVariantsDisabled: Story = {
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Button variant="default" disabled>
-        Default
+        {DEFAULT_LABEL}
       </Button>
       <Button variant="destructive" disabled>
-        Destructive
+        {DESTRUCTIVE_LABEL}
       </Button>
       <Button variant="outline" disabled>
-        Outline
+        {OUTLINE_LABEL}
       </Button>
       <Button variant="secondary" disabled>
-        Secondary
+        {SECONDARY_LABEL}
       </Button>
       <Button variant="ghost" disabled>
-        Ghost
+        {GHOST_LABEL}
       </Button>
       <Button variant="link" disabled>
-        Link
+        {LINK_LABEL}
       </Button>
     </div>
   ),
@@ -206,7 +220,7 @@ export const AsChildLink: Story = {
   name: "AsChild (renders as <a>)",
   render: () => (
     <Button asChild>
-      <a href="/docs">Link rendered as button</a>
+      <a href="https://example.com/docs">{LINK_BUTTON_TEXT}</a>
     </Button>
   ),
 };

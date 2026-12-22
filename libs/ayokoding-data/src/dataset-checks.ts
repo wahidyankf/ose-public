@@ -4,8 +4,11 @@
 
 export type Finding = string;
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const KNOWN_CALCULATOR_KEYS = [
+type DeepReadonly<T> = T extends object ? { readonly [K in keyof T]: DeepReadonly<T[K]> } : T;
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/u;
+const ROLE_LADDER_SIZE = 15;
+const KNOWN_CALCULATOR_KEYS = new Set([
   "tab",
   "region",
   "countryId",
@@ -15,14 +18,23 @@ const KNOWN_CALCULATOR_KEYS = [
   "area",
   "gross",
   "minRole",
-];
+]);
 const OFFERED_EXTRA_HARNESS = "command-code-pro";
 
-export type Figure = { benchmark: string; version: string; value: number; source: string };
+export interface Figure {
+  benchmark: string;
+  version: string;
+  value: number;
+  source: string;
+}
 
-export type Model = { id: string; access: string; figures: Figure[] };
+export interface Model {
+  id: string;
+  access: string;
+  figures: Figure[];
+}
 
-export type BenchmarkDataset = {
+export interface BenchmarkDataset {
   dataset: { lastUpdated: string; models: Model[] };
   benchmarks: {
     specs: { id: string; version: string }[];
@@ -33,15 +45,15 @@ export type BenchmarkDataset = {
   };
   operators: { checkedOn: string }[];
   priceSources: { checkedOn: string }[];
-};
+}
 
-export type Band = {
+export interface Band {
   p25: { monthlyGrossLocal: number };
   median: { monthlyGrossLocal: number };
   p75: { monthlyGrossLocal: number };
-};
+}
 
-export type LivingDataset = {
+export interface LivingDataset {
   snapshotDate: string;
   countries: {
     id: string;
@@ -49,21 +61,27 @@ export type LivingDataset = {
   }[];
   cities: { id: string; countryId: string; currency: string }[];
   roleMatrix: { ladder: { rank: number }[]; salaries: Record<string, Record<string, Band>> };
-};
+}
 
-export type FxDataset = { fxSnapshotDate: string; ratesUsdPerUnit: Record<string, number> };
+export interface FxDataset {
+  fxSnapshotDate: string;
+  ratesUsdPerUnit: Record<string, number>;
+}
 
-export type BenchmarkVector = {
+export interface BenchmarkVector {
   compositeIndex: Record<string, number | null>;
   substitutes: { target: string; options: { id: string }[] };
-};
+}
 
-export type CalculatorVector = {
+export interface CalculatorVector {
   essentialsLocal: { city: string }[];
   savingsRow: { city: string }[];
-};
+}
 
-export type UrlStateVector = { benchmark?: unknown; calculator?: { state: Record<string, unknown> }[] };
+export interface UrlStateVector {
+  benchmark?: unknown;
+  calculator?: { state: Record<string, unknown> }[];
+}
 
 export function checkInventory(present: readonly string[], required: readonly string[]): Finding[] {
   return required.filter((rel) => !present.includes(rel)).map((rel) => `missing ${rel}`);
@@ -73,7 +91,7 @@ export function checkProvenanceDates(record: string, dates: readonly string[]): 
   return dates.filter((date) => !record.includes(date)).map((date) => `provenance must carry ${date}`);
 }
 
-export function checkBenchmarkModels(data: BenchmarkDataset): Finding[] {
+export function checkBenchmarkModels(data: DeepReadonly<BenchmarkDataset>): Finding[] {
   const findings: Finding[] = [];
   const ids = data.dataset.models.map((model) => model.id);
   if (new Set(ids).size !== ids.length) {
@@ -99,7 +117,7 @@ export function checkBenchmarkModels(data: BenchmarkDataset): Finding[] {
   return findings;
 }
 
-export function checkCityResolution(living: LivingDataset, fx: FxDataset): Finding[] {
+export function checkCityResolution(living: DeepReadonly<LivingDataset>, fx: DeepReadonly<FxDataset>): Finding[] {
   if (living.cities.length === 0) {
     return ["no calculator cities are listed"];
   }
@@ -118,8 +136,8 @@ export function checkCityResolution(living: LivingDataset, fx: FxDataset): Findi
 }
 
 export function checkRateHome(
-  fx: FxDataset,
-  living: Record<string, unknown>,
+  fx: DeepReadonly<FxDataset>,
+  living: Readonly<Record<string, unknown>>,
   otherDataFiles: Readonly<Record<string, string>>,
 ): Finding[] {
   const findings: Finding[] = [];
@@ -137,7 +155,7 @@ export function checkRateHome(
       findings.push(`${name} must not hold a rate table`);
     }
   }
-  if (fx.ratesUsdPerUnit["USD"] !== 1) {
+  if (fx.ratesUsdPerUnit.USD !== 1) {
     findings.push("the USD rate must be 1");
   }
   for (const [code, rate] of rates) {
@@ -148,7 +166,11 @@ export function checkRateHome(
   return findings;
 }
 
-export function checkSnapshotDates(data: BenchmarkDataset, living: LivingDataset, fx: FxDataset): Finding[] {
+export function checkSnapshotDates(
+  data: DeepReadonly<BenchmarkDataset>,
+  living: DeepReadonly<LivingDataset>,
+  fx: DeepReadonly<FxDataset>,
+): Finding[] {
   const findings: Finding[] = [];
   for (const date of [living.snapshotDate, fx.fxSnapshotDate, data.dataset.lastUpdated]) {
     if (!ISO_DATE.test(date)) {
@@ -165,7 +187,7 @@ export function checkSnapshotDates(data: BenchmarkDataset, living: LivingDataset
   return findings;
 }
 
-export function checkTierAnchors(data: BenchmarkDataset): Finding[] {
+export function checkTierAnchors(data: DeepReadonly<BenchmarkDataset>): Finding[] {
   const findings: Finding[] = [];
   for (const [benchmark, tiers] of Object.entries(data.benchmarks.benchmarkTierAnchors)) {
     const floorOf = (tier: string): number => {
@@ -195,15 +217,15 @@ export function checkTierAnchors(data: BenchmarkDataset): Finding[] {
   return findings;
 }
 
-export function checkSubstituteHarnesses(data: BenchmarkDataset): Finding[] {
+export function checkSubstituteHarnesses(data: DeepReadonly<BenchmarkDataset>): Finding[] {
   const findings: Finding[] = [];
   const { substituteHarnesses, rosterCatalogHarnesses, defaultSubstituteHarness } = data.benchmarks;
   if (substituteHarnesses.length === 0) {
     findings.push("no substitute harnesses are listed");
   }
-  const offered = [...rosterCatalogHarnesses, OFFERED_EXTRA_HARNESS];
+  const offered = new Set([...rosterCatalogHarnesses, OFFERED_EXTRA_HARNESS]);
   for (const harness of substituteHarnesses) {
-    if (!offered.includes(harness)) {
+    if (!offered.has(harness)) {
       findings.push(`substitute harness ${harness} is not an offered catalog harness`);
     }
   }
@@ -213,17 +235,17 @@ export function checkSubstituteHarnesses(data: BenchmarkDataset): Finding[] {
   return findings;
 }
 
-export function checkRoleMatrix(living: LivingDataset): Finding[] {
+export function checkRoleMatrix(living: DeepReadonly<LivingDataset>): Finding[] {
   const findings: Finding[] = [];
   const { ladder, salaries } = living.roleMatrix;
-  if (ladder.length !== 15) {
+  if (ladder.length !== ROLE_LADDER_SIZE) {
     findings.push(`the ladder must have 15 rungs, found ${ladder.length}`);
   }
   if (ladder.some((rung, index) => rung.rank !== index + 1)) {
     findings.push("the ladder ranks must run 1 to 15 in order");
   }
   for (const [countryId, roles] of Object.entries(salaries)) {
-    if (Object.keys(roles).length !== 15) {
+    if (Object.keys(roles).length !== ROLE_LADDER_SIZE) {
       findings.push(`${countryId} must list 15 roles`);
     }
     for (const [role, band] of Object.entries(roles)) {
@@ -242,7 +264,7 @@ export function checkRoleMatrix(living: LivingDataset): Finding[] {
   return findings;
 }
 
-export function checkEffectiveRates(living: LivingDataset): Finding[] {
+export function checkEffectiveRates(living: DeepReadonly<LivingDataset>): Finding[] {
   const findings: Finding[] = [];
   for (const country of living.countries) {
     const { low, mid, high } = country.effectiveRate;
@@ -256,7 +278,10 @@ export function checkEffectiveRates(living: LivingDataset): Finding[] {
   return findings;
 }
 
-export function checkBenchmarkVectors(vector: BenchmarkVector, data: BenchmarkDataset): Finding[] {
+export function checkBenchmarkVectors(
+  vector: DeepReadonly<BenchmarkVector>,
+  data: DeepReadonly<BenchmarkDataset>,
+): Finding[] {
   const stored = new Set(data.dataset.models.map((model) => model.id));
   const findings: Finding[] = [];
   const names = Object.keys(vector.compositeIndex);
@@ -279,7 +304,10 @@ export function checkBenchmarkVectors(vector: BenchmarkVector, data: BenchmarkDa
   return findings;
 }
 
-export function checkCalculatorVectors(vector: CalculatorVector, living: LivingDataset): Finding[] {
+export function checkCalculatorVectors(
+  vector: DeepReadonly<CalculatorVector>,
+  living: DeepReadonly<LivingDataset>,
+): Finding[] {
   const stored = new Set(living.cities.map((city) => city.id));
   const findings: Finding[] = [];
   if (vector.essentialsLocal.length === 0) {
@@ -293,7 +321,7 @@ export function checkCalculatorVectors(vector: CalculatorVector, living: LivingD
   return findings;
 }
 
-export function checkUrlStateKeys(vector: UrlStateVector): Finding[] {
+export function checkUrlStateKeys(vector: DeepReadonly<UrlStateVector>): Finding[] {
   const findings: Finding[] = [];
   if (vector.benchmark === undefined) {
     findings.push("url-state must keep benchmark");
@@ -303,7 +331,7 @@ export function checkUrlStateKeys(vector: UrlStateVector): Finding[] {
   }
   for (const { state } of vector.calculator ?? []) {
     for (const key of Object.keys(state)) {
-      if (!KNOWN_CALCULATOR_KEYS.includes(key)) {
+      if (!KNOWN_CALCULATOR_KEYS.has(key)) {
         findings.push(`unknown calculator state key ${key}`);
       }
     }
@@ -313,14 +341,14 @@ export function checkUrlStateKeys(vector: UrlStateVector): Finding[] {
 
 // The site's build script declares the shared datasets it copies in one DATASETS array. The check compares that list
 // with the files the library publishes: every published file must be embedded, and no other file may be.
-const DATASETS_ARRAY = /^\s*(?:readonly\s+)?DATASETS=\(([^)]*)\)/m;
+const DATASETS_ARRAY = /^\s*(?:readonly\s+)?DATASETS=\((?<entries>[^)]*)\)/mu;
 
 export function checkEmbedCopies(buildScript: string, dataFiles: readonly string[]): Finding[] {
-  const declared = DATASETS_ARRAY.exec(buildScript.replace(/#.*$/gm, ""));
+  const declared = DATASETS_ARRAY.exec(buildScript.replaceAll(/#.*$/gmu, ""));
   if (declared === null) {
     return ["the build script declares no DATASETS array, so the site's copy list cannot be read"];
   }
-  const copied = (declared[1] ?? "").split(/\s+/).filter((name) => name !== "");
+  const copied = (declared.groups?.entries ?? "").split(/\s+/u).filter((name) => name !== "");
   const findings: Finding[] = [];
   for (const name of dataFiles) {
     if (!copied.includes(name)) {

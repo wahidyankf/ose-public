@@ -19,7 +19,7 @@ when_to_use: "Use when debugging a commit-msg or pre-push hook."
 **What It Validates**:
 
 - The message follows the [Conventional Commits](https://www.conventionalcommits.org/) format that
-  `commitlint.config.js` sets. See [Commit Message Convention](../../workflow/commit-messages.md) for complete rules.
+  the `commitlint` key in `package.json` sets. See [Commit Message Convention](../../workflow/commit-messages.md) for complete rules.
 - It does **not** screen the message for public-safety shapes. The message-safety screen runs at the pull-request
   surface, and the pre-push leak scan covers the messages of the pushed commits.
 

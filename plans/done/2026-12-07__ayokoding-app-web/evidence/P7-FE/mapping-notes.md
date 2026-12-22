@@ -28,7 +28,7 @@
 - The 40 `adapt` rows keep their `adapt` disposition. The tRPC envelope rows of `backend/*` map to their HTTP
   counterparts, and the Next prerender and tRPC-asset rows of `frontend/content/static-delivery.feature` map to the
   server-rendered page (`A lesson page is readable without browser scripts`) and to `The retired RPC interface is not
-served`. They are not dropped, because each has a replacement scenario.
+  served`. They are not dropped, because each has a replacement scenario.
 
 ## Dropped rows (25, exactly the ledger's `implementation-only` rows)
 

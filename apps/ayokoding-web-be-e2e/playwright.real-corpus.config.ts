@@ -31,35 +31,49 @@ const testDir = defineBddConfig({
 
 const baseUrl = process.env.BASE_URL;
 
-export default defineConfig({
+const isCI = Boolean(process.env.CI);
+
+const {
+  testDir: configuredTestDir,
+  timeout,
+  fullyParallel,
+  workers,
+  forbidOnly,
+  retries,
+  reporter,
+  use,
+  webServer,
+  projects,
+} = defineConfig({
   testDir,
   // Measured basis: the longest test took 1.6 s in the be run (evidence/P3-E2E/be-e2e-1.raw.txt). 15 s bounds a hang.
-  timeout: 15000,
+  timeout: 15_000,
   fullyParallel: false,
   workers: 1,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: isCI,
   // Zero retries everywhere: a failure is evidence, never flake to absorb.
   retries: 0,
-  reporter: process.env.CI ? [["list"], ["html"]] : "list",
+  reporter: isCI ? [["list"], ["html"]] : "list",
   use: {
     baseURL: baseUrl ?? "http://localhost:3191",
     trace: "retain-on-failure",
   },
   // Playwright owns a fresh server on 3191 unless BASE_URL names the server under test.
-  webServer: baseUrl
-    ? undefined
-    : {
-        command: "apps/ayokoding-web/dist/ayokoding-web",
-        url: "http://localhost:3191/en",
-        reuseExistingServer: false,
-        // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
-        timeout: 10000,
-        cwd: workspaceRoot,
-        env: {
-          AYOKODING_WEB_PORT: "3191",
-          AYOKODING_WEB_SITE_URL: siteOrigin,
+  webServer:
+    baseUrl !== undefined && baseUrl !== ""
+      ? undefined
+      : {
+          command: "apps/ayokoding-web/dist/ayokoding-web",
+          url: "http://localhost:3191/en",
+          reuseExistingServer: false,
+          // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
+          timeout: 10_000,
+          cwd: workspaceRoot,
+          env: {
+            AYOKODING_WEB_PORT: "3191",
+            AYOKODING_WEB_SITE_URL: siteOrigin,
+          },
         },
-      },
   projects: [
     {
       name: "bdd-http",
@@ -67,3 +81,15 @@ export default defineConfig({
     },
   ],
 });
+export {
+  configuredTestDir as testDir,
+  timeout,
+  fullyParallel,
+  workers,
+  forbidOnly,
+  retries,
+  reporter,
+  use,
+  webServer,
+  projects,
+};

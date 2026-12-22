@@ -15,7 +15,7 @@ near-end retest, folded back into the host plan. Do not create a new plan folder
   plan's `specs/**` coverage steps.
 - Write cited captures into the **host plan's** `evidence/` subfolder (same naming), so the evidence
   travels with the plan it belongs to.
-- Run `npm run lint:md` over the edited `delivery.md`, and return the same severity-count summary to
+- Run `pnpm run lint:md` over the edited `delivery.md`, and return the same severity-count summary to
   the orchestrator.
 
 ### Mode `local-tmp` — a throwaway findings file for direct fixing

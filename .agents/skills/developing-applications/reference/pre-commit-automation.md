@@ -9,7 +9,7 @@ Each Husky hook runs one surface of the `repo-config.yml` gate registry through
 
 1. **Guard staged paths**: The `tracked-paths` gate refuses a secret, machine-local file, or generated
    agent adapter by its path.
-2. **Format staged files**: The `format-staged` gate runs Prettier and each language's formatter on
+2. **Format staged files**: The `format-staged` gate runs oxfmt and each language's formatter on
    staged files and stages the result. The hook runs no other check; linting and validation run on the
    pull-request surface.
 
@@ -41,7 +41,7 @@ Each Husky hook runs one surface of the `repo-config.yml` gate registry through
 
 **What This Means**:
 
-- Don't manually format code (Prettier handles it)
+- Don't manually format code (oxfmt handles it)
 - Don't worry about markdown formatting (automated)
 - Run `./rhino md internal-link validate` when you add, move, or rename a Markdown file (`md-internal-link`
   checks links only on the pull request)
@@ -56,7 +56,7 @@ Each Husky hook runs one surface of the `repo-config.yml` gate registry through
 
 **Common Failures**:
 
-- **Markdown linting (PR quality gate)**: Run `npm run lint:md:fix` to auto-fix
+- **Markdown linting (PR quality gate)**: Run `pnpm run lint:md:fix` to auto-fix
 - **Formatting replay on a PR**: Commit through the pre-commit hook so `format-staged` formats the
   file, or run `./rhino gate run --surface pre-commit` on the staged change
 - **Test failures (PR quality gate)**: Fix the failing test, commit, push again

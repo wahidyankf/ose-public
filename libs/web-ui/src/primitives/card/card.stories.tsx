@@ -1,7 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from "./card";
-import { Button } from "../button/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./card";
+import { Button } from "#ui/primitives/button";
+import { CardActionEdit } from "./card-action-edit";
+
+const CARD_TITLE_LABEL = "Card Title";
+const CARD_DESCRIPTION = "Card description goes here.";
+const CARD_BODY_TEXT = "Card content area with your main information.";
+const ACTION_LABEL = "Action";
+const CARD_WITH_ACTION_LABEL = "Card with Action";
+const ACTION_CARD_DESCRIPTION = "A card demonstrating the action slot.";
+const ACTION_CARD_BODY = "Content area for the card body.";
+const SIMPLE_CARD_CONTENT = "A simple card with only content.";
 
 const meta: Meta<typeof Card> = {
   title: "Primitives/Card",
@@ -17,14 +27,14 @@ export const Default: Story = {
   render: () => (
     <Card className="w-80">
       <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card description goes here.</CardDescription>
+        <CardTitle>{CARD_TITLE_LABEL}</CardTitle>
+        <CardDescription>{CARD_DESCRIPTION}</CardDescription>
       </CardHeader>
       <CardContent>
-        <p>Card content area with your main information.</p>
+        <p>{CARD_BODY_TEXT}</p>
       </CardContent>
       <CardFooter>
-        <Button size="sm">Action</Button>
+        <Button size="sm">{ACTION_LABEL}</Button>
       </CardFooter>
     </Card>
   ),
@@ -35,16 +45,12 @@ export const WithAction: Story = {
   render: () => (
     <Card className="w-80">
       <CardHeader>
-        <CardTitle>Card with Action</CardTitle>
-        <CardDescription>A card demonstrating the action slot.</CardDescription>
-        <CardAction>
-          <Button size="sm" variant="outline">
-            Edit
-          </Button>
-        </CardAction>
+        <CardTitle>{CARD_WITH_ACTION_LABEL}</CardTitle>
+        <CardDescription>{ACTION_CARD_DESCRIPTION}</CardDescription>
+        <CardActionEdit />
       </CardHeader>
       <CardContent>
-        <p>Content area for the card body.</p>
+        <p>{ACTION_CARD_BODY}</p>
       </CardContent>
     </Card>
   ),
@@ -54,7 +60,7 @@ export const Simple: Story = {
   render: () => (
     <Card className="w-80">
       <CardContent>
-        <p>A simple card with only content.</p>
+        <p>{SIMPLE_CARD_CONTENT}</p>
       </CardContent>
     </Card>
   ),

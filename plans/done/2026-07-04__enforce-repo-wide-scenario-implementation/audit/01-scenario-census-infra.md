@@ -31,7 +31,7 @@ scenarios are counted once in the dedup total (2 + 8, not 4 + 16).
   `Scenario:`; zero `Scenario Outline:` in this project).
 - 13 scenarios carry a literal `@unit` tag immediately above `Scenario:` (all in
   `gherkin/specs/{behavior-coverage,domain-coverage,harness-bindings,harness-registry-driven,
-worktree-agnostic,env-staged-guard}.feature` — i.e., rhino-cli's own meta-specs about its coverage
+  worktree-agnostic,env-staged-guard}.feature` — i.e., rhino-cli's own meta-specs about its coverage
   tooling). Zero literal `@integration` or `@e2e` scenario tags exist anywhere in this project.
 - A naive `grep -c "@unit\|@integration\|@e2e"` over the raw file text returns 16/2/2 — inflated
   because `behavior-coverage.feature` and `domain-coverage.feature` are meta-specs that describe the

@@ -75,7 +75,7 @@ human readability without adding maintenance burden.
 - [ ] Edit `apps/organiclever-www/src/server/trpc.ts`: wrap the public router with
       `unstable_cache(..., { revalidate: 300 })`. Verify the named caching cases with the focused
       runner command; phase/pre-PR full regression proof runs
-      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:test:quick`
+      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:test:quick`
       — all tests pass.
 ```
 

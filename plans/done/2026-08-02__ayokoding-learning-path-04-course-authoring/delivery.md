@@ -446,7 +446,7 @@ No phase may create an additional worktree or branch. The final phase is the onl
   repo-wide as of 2026-07-22) — use this exact form.
 
   **Date**: 2026-07-26. **Status**: Done. **Files Changed**: none (read-only check). `rhino-cli md
-links validate` exited 0 with "All links valid! No broken links found."; grep for this plan's
+  links validate` exited 0 with "All links valid! No broken links found."; grep for this plan's
   folder name found no matching line.
 
 - [x] [AI] **Confirm no manifest file changed in this phase** — this phase only writes

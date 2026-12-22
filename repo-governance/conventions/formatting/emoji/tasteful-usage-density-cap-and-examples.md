@@ -74,9 +74,9 @@ Authentication uses OAuth2 with PKCE. Validate every token server-side.
 
 ## 📗 Installation
 
-👉 Run `npm install`.
+👉 Run `pnpm install --frozen-lockfile`.
 
 ## 📕 Usage
 
-👉 Run `npm start`.
+👉 Run `pnpm start`.
 ```

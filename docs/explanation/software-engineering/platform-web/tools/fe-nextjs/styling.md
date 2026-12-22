@@ -254,9 +254,12 @@ export function ProgressBar({ progress, color = '#4caf50' }: ProgressBarProps) {
 
 ### Installation and Setup
 
+The following configuration illustrates Tailwind CSS 3. For a project using that major version, select approved
+exact releases of the packages before running its initialization command.
+
 ```bash
-npm install -D tailwindcss postcss autoprefixer
-npx tailwindcss init -p
+pnpm add -D -E 'tailwindcss@<approved-3.x-version>' 'postcss@<approved-version>' 'autoprefixer@<approved-version>'
+pnpm exec tailwindcss init -p
 ```
 
 ```typescript
@@ -499,14 +502,7 @@ html {
 
 body {
   font-family:
-    var(--font-inter),
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--text-primary);
   background-color: var(--background);
   line-height: 1.6;
@@ -616,8 +612,8 @@ Next.js supports CSS-in-JS libraries with special configuration for Server Compo
 ### styled-components Setup
 
 ```bash
-npm install styled-components
-npm install -D @types/styled-components
+pnpm add -E 'styled-components@<approved-version>'
+pnpm add -D -E '@types/styled-components@<approved-version>'
 ```
 
 ```typescript
@@ -769,8 +765,8 @@ export function Button({
 ### Emotion Setup
 
 ```bash
-npm install @emotion/react @emotion/styled
-npm install -D @emotion/cache
+pnpm add -E '@emotion/react@<approved-version>' '@emotion/styled@<approved-version>'
+pnpm add -D -E '@emotion/cache@<approved-version>'
 ```
 
 ```typescript
@@ -990,11 +986,7 @@ const interVariable = Inter({
 ```css
 /* globals.css */
 body {
-  font-family:
-    var(--font-inter),
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 code,
@@ -1507,7 +1499,7 @@ export default config;
 ### Bundle Analysis
 
 ```bash
-npm install -D @next/bundle-analyzer
+pnpm add -D -E '@next/bundle-analyzer@<approved-version>'
 ```
 
 ```typescript
@@ -1527,7 +1519,7 @@ export default bundleAnalyzer(config);
 
 ```bash
 # Analyze bundle
-ANALYZE=true npm run build
+ANALYZE=true pnpm run build
 ```
 
 ## 🕌 OSE Platform Examples

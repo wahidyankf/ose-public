@@ -13,7 +13,7 @@ exists.
 1. **Baseline** — `WebFetch` the target(s) for rendered HTML/CSS and link discovery; identify the
    routes and the locale-prefix structure.
 2. **Render, measure, screenshot (per breakpoint × per locale)** — write a Playwright script to
-   `local-tmp/` and run it via `npx playwright` to navigate each route, resize to each breakpoint,
+   `local-tmp/` and run it via `pnpm exec playwright` to navigate each route, resize to each breakpoint,
    read **computed styles** for the elements under test (colour, spacing, font, radius, shadow), and
    capture screenshots. Iterate the render/measure/screenshot pass over EVERY supported locale × EVERY
    breakpoint (375 / 768 / 1280, plus 320/1440 when `thorough`). Save cited screenshots under the

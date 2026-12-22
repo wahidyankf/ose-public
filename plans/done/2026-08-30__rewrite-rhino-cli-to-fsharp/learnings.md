@@ -1601,7 +1601,7 @@ Per rule, the fallback layer (the document that already owns the subject) is:
 - **R1, R3**: `repo-governance/development/infra/ci-conventions/ci-toolchain-parity-checklist-invariants-a-and-b.md`
   (Invariants A/B) — the existing home for exactly this class of CI-shape/hook-shape rule.
 - **R2**: no existing `repo-governance/` document owns this subject specifically (`grep -rln
-"parity-manifest" repo-governance/` finds only the generic multi-repo-parity-planning workflow,
+  "parity-manifest" repo-governance/` finds only the generic multi-repo-parity-planning workflow,
   which doesn't name `rhino-cli`); Step 4's own text is explicit that "a new document is created
   only when no existing one owns the subject" — so the fallback for R2 is a **new**
   `repo-governance/` document.

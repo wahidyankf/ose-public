@@ -19,7 +19,7 @@ CSS and Tailwind v4 conventions for all frontend applications in the open-sharia
 
 - [Accessibility First](../../principles/content/accessibility-first.md) — Touch target minimums, no hidden content, and WCAG AA contrast requirements (via design tokens) all enforce this principle directly.
 - [Simplicity Over Complexity](../../principles/general/simplicity-over-complexity.md) — Utility-first styling keeps style logic in one place (the TSX file) and avoids abstract CSS class hierarchies.
-- [Explicit Over Implicit](../../principles/software-engineering/explicit-over-implicit.md) — `@theme` tokens, `@custom-variant dark`, and `prettier-plugin-tailwindcss` ordering make every styling decision visible and auditable.
+- [Explicit Over Implicit](../../principles/software-engineering/explicit-over-implicit.md) — `@theme` tokens, `@custom-variant dark`, and oxfmt Tailwind class ordering make every styling decision visible and auditable.
 
 ## Conventions Implemented/Respected
 

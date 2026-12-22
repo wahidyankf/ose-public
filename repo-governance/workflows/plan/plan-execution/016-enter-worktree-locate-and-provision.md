@@ -17,12 +17,12 @@ when_to_use: Use when a plan's worktree does not yet exist and must be provision
      other new single-file formal plan.
 2. **If the section is missing**: terminate immediately with status `fail`. An invocation branch
    cannot replace or bypass the mandatory declaration. Emit: `Worktree specification missing — add
-a "## Worktree" section to <delivery.md|README.md> per
-repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification
-before re-invoking plan execution.`
+   a "## Worktree" section to <delivery.md|README.md> per
+   repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification
+   before re-invoking plan execution.`
 3. **Parse the declared worktree path** (format: `worktrees/<plan-identifier>/`).
    If the plan records the documented authoring-worktree exception with `Provisioning status:
-pending`, treat provisioning and identity initialization below as a blocking gate. No delivery
+   pending`, treat provisioning and identity initialization below as a blocking gate. No delivery
    packet may begin first.
 4. **Go to the designated worktree — navigate or provision** (default behaviour; no user prompt needed):
    - Check whether the worktree is already registered: `rtk git worktree list --porcelain` from the repo root, and confirm the directory `<repo-root>/worktrees/<plan-identifier>` exists.
@@ -40,11 +40,11 @@ pending`, treat provisioning and identity initialization below as a blocking gat
 
      3. If `rtk git worktree add` fails (e.g., path already exists as a stale entry), run `rtk git worktree prune` and retry once; if it still fails, terminate with status `fail` and emit the error output verbatim.
      4. From the new worktree root, immediately run
-        `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install`, then
-        `rtk npm run doctor`, to install its dependencies, activate Husky hooks, and validate
+        `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile`, then
+        `rtk pnpm run doctor`, to install its dependencies, activate Husky hooks, and validate
         tooling; only when Doctor reports drift, run
         `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`
-        and `rtk npm run doctor` again, per
+        and `rtk pnpm run doctor` again, per
         [Worktree Toolchain Initialization](../../../development/workflow/worktree-setup.md).
      5. Add the immutable [Provisioned Worktree Identity](../../../conventions/structure/plans/worktree-specification.md#worktree-identity-record) and initial [Delivery Branch Inventory](../../../conventions/structure/plans/worktree-specification.md#delivery-branch-inventory) entry to the plan using its declared repository-relative route, the branch returned by `rtk git worktree add`, the executor identity, and current UTC time. Reconcile the resolved runtime path with `rtk git worktree list --porcelain`, but keep that host-specific path in ignored runtime evidence rather than the plan. The entry is `provisioned`/`active`; its proof is that exact creation command and timestamp. A missing, conflicting, or uninitialized record blocks later cleanup.
         Replace `Provisioning status: pending` with `Provisioning status: provisioned` in the same

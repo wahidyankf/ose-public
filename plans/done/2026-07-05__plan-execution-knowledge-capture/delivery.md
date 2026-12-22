@@ -134,7 +134,7 @@ See [Worktree Path Convention](../../../repo-governance/conventions/structure/wo
       — done: `lint:md:fix` 0 errors across 3863 files. Found+fixed 3 broken relative links introduced
       by this phase's new file (`knowledge-capture.md` referenced `../security/no-secrets-in-committed-files.md`,
       corrected to `../../conventions/security/no-secrets-in-committed-files.md`). After the fix, `md links
-validate` drops back to the preexisting repo-wide baseline of 90 broken links (none in any file
+  validate` drops back to the preexisting repo-wide baseline of 90 broken links (none in any file
       touched this phase — confirmed via grep, all 90 are stale references inside archived
       `plans/done/**` files, unrelated to this change). `md mermaid validate` reports its preexisting 4
       violations/8 warnings, all in unrelated files (test fixtures under
@@ -167,7 +167,7 @@ validate` drops back to the preexisting repo-wide baseline of 90 broken links (n
   - done via repo-workflow-maker agent: added item 7 "Knowledge Capture — running log (as-you-go)"
     to the Step 2 execution loop (renumbered Atomic Sync Ritual to 8, Proceed to 9) and added a
     "Knowledge Capture pre-archival gate" block before `**Logic**:` in `### 8. Finalization and
-Archival`, both cross-referencing `repo-governance/development/quality/knowledge-capture.md`;
+    Archival`, both cross-referencing `repo-governance/development/quality/knowledge-capture.md`;
     grep count = 8 (≥3 required)
 - [x] [AI] Edit `repo-governance/workflows/plan/plan-planning.md`: note in `### 4. Plan Creation` that
       `plan-maker` emits the Knowledge Capture phase + `learnings.md` scaffold
@@ -199,9 +199,9 @@ Archival`, both cross-referencing `repo-governance/development/quality/knowledge
 > All checks below must pass before starting Phase 3.
 
 - [x] [AI] `grep -L knowledge-capture repo-governance/workflows/plan/plan-planning.md
-repo-governance/workflows/plan/plan-execution.md repo-governance/workflows/plan/plan-quality-gate.md
-repo-governance/workflows/plan/plan-multi-repo-parity-planning.md
-repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md`
+  repo-governance/workflows/plan/plan-execution.md repo-governance/workflows/plan/plan-quality-gate.md
+  repo-governance/workflows/plan/plan-multi-repo-parity-planning.md
+  repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md`
       — expected: empty output (every workflow references the convention)
       — done: empty output, independently re-verified after the subagent's edits
 - [x] [AI] `npm run lint:md:fix` exits 0 and
@@ -263,7 +263,7 @@ repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md`
 - [x] [AI] Confirm binding sync is clean: `git status --short .opencode .amazonq`
       — acceptance: only intended regenerated files changed; no stale drift
   - done — only the 4 expected `.opencode/agents/{plan-checker,plan-execution-checker,plan-fixer,
-plan-maker}.md` mirrors changed (SKILL.md has no `.opencode` mirror per the Skills-not-mirrored
+    plan-maker}.md` mirrors changed (SKILL.md has no `.opencode` mirror per the Skills-not-mirrored
     binding rule); `.amazonq/` shows no diff since `AGENTS.md` itself was untouched this phase; no
     stale drift
 
@@ -451,7 +451,7 @@ plan-maker}.md` mirrors changed (SKILL.md has no `.opencode` mirror per the Skil
       — acceptance: `test -f ~/ose-projects/ose-infra/repo-governance/development/quality/knowledge-capture.md`; binding status clean
       — done: `knowledge-capture.md` created + doc cross-references updated (commit `a3273536a`); all
       five `plan-*` workflows reference knowledge-capture (commit `065be7a7d`); the 4 `.claude/agents/
-plan-*.md` files + SKILL.md edited (commit `c1a7b7d25`); `generate:bindings` re-synced
+  plan-*.md` files + SKILL.md edited (commit `c1a7b7d25`); `generate:bindings` re-synced
       `.opencode`/`.amazonq` mirrors (commit `9fb7c48c4`) — exited 0, no stale drift.
 - [x] [AI] In the infra copy of `knowledge-capture.md`, ensure the repo-relevance gate explicitly
       states that infra-specific learnings stay in `ose-infra` only and NEVER cross-route to the public

@@ -3,7 +3,8 @@
 set -euo pipefail
 
 source_dir="$(mktemp -d "${RUNNER_TEMP}/beam-source.XXXXXX")"
-tool_dir="$(mktemp -d "${RUNNER_TEMP}/beam-tools.XXXXXX")"
+tool_dir="${BEAM_TOOLS_DIR:-$(mktemp -d "${RUNNER_TEMP}/beam-tools.XXXXXX")}"
+mkdir -p "$tool_dir"
 complete=false
 cleanup() {
 	rm -rf "$source_dir"
@@ -27,6 +28,13 @@ if [[ "$(uname -s)" == Linux ]]; then
 	printf 'Ubuntu libssl3t64 installed=%s candidate=%s\n' "$installed" "$candidate"
 	test -n "$candidate"
 	test "$installed" = "$candidate"
+fi
+
+# A restored tool directory that finished an earlier run already holds the verified Hex and Rebar.
+if [[ -f "$tool_dir/.complete" ]]; then
+	complete=true
+	printf 'MIX_ARCHIVES=%s\nMIX_REBAR3=%s\n' "$tool_dir/archives" "$tool_dir/rebar3" >>"$GITHUB_ENV"
+	exit 0
 fi
 
 fetch_verified() {
@@ -84,11 +92,12 @@ install -m 0755 "$rebar_source/_build/prod/bin/rebar3" "$tool_dir/rebar3"
 "$tool_dir/rebar3" version
 
 export MIX_ARCHIVES="$tool_dir/archives"
-mkdir "$MIX_ARCHIVES"
+mkdir -p "$MIX_ARCHIVES"
 (
 	cd "$source_dir/hex-a0e90d9519aebef0bc49b679a8caa9869e76b1e3"
 	MIX_ENV=prod mix archive.build -o "$source_dir/hex-2.8.0.ez"
 )
 mix archive.install "$source_dir/hex-2.8.0.ez" --force
 printf 'MIX_ARCHIVES=%s\nMIX_REBAR3=%s\n' "$MIX_ARCHIVES" "$tool_dir/rebar3" >>"$GITHUB_ENV"
+touch "$tool_dir/.complete"
 complete=true

@@ -105,6 +105,21 @@ function parseRecord(text) {
 }
 
 /**
+ * The literal arguments of a repo-config gate, so a check can read the command the gate actually runs.
+ * @param {string} id
+ * @returns {unknown[]}
+ */
+function gateArguments(id) {
+  const document = recordOf(load(read("repo-config.yml")));
+  const { entries } = recordOf(document.gates);
+  const entry = Array.isArray(entries)
+    ? entries.map((item) => recordOf(item)).find((item) => item.id === id)
+    : undefined;
+  const { args } = recordOf(entry?.command);
+  return Array.isArray(args) ? args.map((argument) => recordOf(argument).literal) : [];
+}
+
+/**
  * @param {readonly string[]} files
  * @param {Readonly<Record<string, unknown>>} pkg
  */
@@ -1285,21 +1300,6 @@ function checkVersionLiterals(files, nodeVersion, pnpmVersion) {
       }
     }
   }
-}
-
-/**
- * The literal arguments of a repo-config gate, so a check can read the command the gate actually runs.
- * @param {string} id
- * @returns {unknown[]}
- */
-function gateArguments(id) {
-  const document = recordOf(load(read("repo-config.yml")));
-  const { entries } = recordOf(document.gates);
-  const entry = Array.isArray(entries)
-    ? entries.map((item) => recordOf(item)).find((item) => item.id === id)
-    : undefined;
-  const args = recordOf(entry?.command).args;
-  return Array.isArray(args) ? args.map((argument) => recordOf(argument).literal) : [];
 }
 
 const files = tracked();

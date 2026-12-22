@@ -1,3 +1,4 @@
+import { env as inheritedEnvironment } from "node:process";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
@@ -419,7 +420,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
   const fixture = mkdtempSync(path.join(os.tmpdir(), "toolchain-test-"));
   const templates = path.join(fixture, "empty-templates");
   mkdirSync(templates);
-  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
+  const env = Object.fromEntries(Object.entries(inheritedEnvironment).filter(([key]) => !key.startsWith("GIT_")));
   Object.assign(env, {
     GIT_CEILING_DIRECTORIES: path.dirname(fixture),
     GIT_CONFIG_GLOBAL: os.devNull,

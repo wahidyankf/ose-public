@@ -1,9 +1,9 @@
 # Build context: workspace root (../../.. from infra/dev/organiclever-www/).
 FROM docker.io/library/node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS base
-# Apply the exact security packages shared by the AMD64 and ARM64 builds.
+# Upgrade the security-relevant Alpine packages. Versions are not pinned: .hadolint.yaml ignores DL3018 because exact
+# apk pins break when Alpine drops a superseded revision, and the base image digest above pins the rest.
 RUN apk add --no-cache --upgrade \
-    busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.37.0-r35 \
-    libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 zlib=1.4-r0 \
+    busybox busybox-binsh ssl_client libcrypto3 libssl3 zlib \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx \
     && rm -rf /usr/local/lib/node_modules/npm \
     && test "$(node --version)" = v24.24.0 \

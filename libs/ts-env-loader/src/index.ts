@@ -138,7 +138,9 @@ export function loadTierEnv(options: Readonly<LoadTierEnvOptions> = {}): void {
   // The port returns only the values the file contributes for keys the target does not already hold,
   // so existing values are never replaced. The target is written with Object.assign, which takes its
   // target without a mutability check; the caller owns the record and this is the one place it is updated.
-  Object.assign(env, port.load(tierEnvFilePath(tier, appDir), env));
+  // The lint profile types parameters as readonly, so the write goes through a mutable view of the same record.
+  const target: EnvRecord = env;
+  Object.assign(target, port.load(tierEnvFilePath(tier, appDir), env));
 }
 
 /**

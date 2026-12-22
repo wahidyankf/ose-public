@@ -41,15 +41,24 @@ seven days old and clear of known CVEs.
 Violated when: the key is absent or lower, a younger version installs without a recorded waiver, or a toolchain pin
 fails the advisory check.
 
-**4.** CI installs dependencies with `pnpm install --frozen-lockfile`.
+**4.** CI installs dependencies with `pnpm install --frozen-lockfile`, and each job that provisions the selected
+mise-managed Node image retires that image's bundled `npm` and `npx` launchers and package tree directly after
+provisioning it and directly before the install. The retirement validates the managed image and its launchers before
+removal, keeps Node and pnpm, and fails the job when retirement or verification fails.
 
-Reason: a CI install that updates the lockfile tests versions no one reviewed.
+Reason: the bundled npm and npx are not in the project's pnpm lockfile, so the lockfile does not record their
+dependency tree.
 
-Followed when: every CI install step runs that command.
+Followed when: every CI install runs that command. Each job or composite action that provisions Node.js, through a
+`setup-node` step, a mise action whose `install_args` name `node` or name nothing, or a `mise install` or `mise use`
+that names `node` or nothing, runs the retirement script directly after that step and the frozen install directly after
+the retirement. The retirement step carries no `if:`, `continue-on-error:`, or `working-directory:` key, so a failed
+retirement or verification fails the job and the image holds no bundled `npm` or `npx`.
 
-Violated when: a CI install step omits `--frozen-lockfile`, or runs `npm`, `yarn`, or a bare `pnpm install`.
-
-**5.** The pull-request gate runs `pnpm audit --audit-level=low`, and its exit code decides the gate.
+Violated when: a CI install omits `--frozen-lockfile` or runs `npm`, `yarn`, or a bare `pnpm install`; a job that
+provisions the image does not run the retirement step directly after provisioning and the frozen install directly after
+it; the retirement step carries an `if:`, `continue-on-error:`, or `working-directory:` key, or runs a command other
+than the retirement script; or bundled `npm` or `npx` remains in the selected managed Node image.
 
 Reason: a known vulnerability in a dependency must stop a merge.
 

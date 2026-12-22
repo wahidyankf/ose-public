@@ -11,7 +11,8 @@ when_to_use: >-
 
 | Rules         | Disposition    | Enforced by                                                                 |
 | ------------- | -------------- | --------------------------------------------------------------------------- |
-| 1-4, 6, 8, 14 | gated          | a `js-toolchain` check on the pull-request surface                          |
+| 1-3, 6, 8, 14 | gated          | a `js-toolchain` check on the pull-request surface                          |
+| 4             | partly covered | `js-toolchain` checks installs and retirement order; review checks coverage |
 | 13            | partly covered | `js-toolchain` checks headings and reasons; fit and autofix are reviewed    |
 | 5             | gated          | the pull-request audit gate                                                 |
 | 7             | gated          | an `oxlint` check on the pull-request surface                               |

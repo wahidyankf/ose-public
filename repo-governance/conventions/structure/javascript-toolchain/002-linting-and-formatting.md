@@ -38,7 +38,7 @@ Followed when: those files change only through oxfmt, and no Prettier, Biome, or
 
 Violated when: any other formatter runs on those files, or one is configured for them.
 
-**10.** The pull-request gate runs `oxfmt --check` and fails on any unformatted file. Pre-commit may format staged
+**10.** The pull-request gate replays `format-staged` on the changed files with verify-clean and fails on any file that the replay would change. Pre-commit may format staged
 files.
 
 Reason: a check that formats instead of checking never fails.

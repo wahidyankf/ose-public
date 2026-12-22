@@ -1596,6 +1596,14 @@ gates:
       run-on:
         pull-request:
           reason: "Type-check the operational JavaScript source with checkJs."
+    - id: js-audit
+      type: check
+      command:
+        executable: pnpm
+        args: [{ literal: audit }, { literal: --audit-level=low }]
+      run-on:
+        pull-request:
+          reason: "C6: the dependency audit reads current advisories, so it runs at pull-request only (rule 5)."
     - id: js-project-typecheck
       type: check
       command:

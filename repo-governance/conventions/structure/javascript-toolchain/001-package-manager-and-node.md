@@ -60,8 +60,13 @@ provisions the image does not run the retirement step directly after provisionin
 it; the retirement step carries an `if:`, `continue-on-error:`, or `working-directory:` key, or runs a command other
 than the retirement script; or bundled `npm` or `npx` remains in the selected managed Node image.
 
-**5.** Withdrawn. No pull-request gate audits known vulnerabilities in dependencies, and the scheduled dependency audit
-workflow cannot stop a merge. Restoring a merge gate for known vulnerabilities is an owner decision.
+**5.** The pull-request gate runs `pnpm audit --audit-level=low`, and its exit code decides the gate.
+
+Reason: a known vulnerability in a dependency must stop a merge.
+
+Followed when: the gate runs the command and fails when it exits non-zero.
+
+Violated when: no gate runs it, or the step ignores its exit code.
 
 **6.** mise is the only source of the Node.js version. Rule 14 is the only exception.
 

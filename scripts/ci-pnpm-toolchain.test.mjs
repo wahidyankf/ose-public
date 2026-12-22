@@ -78,6 +78,20 @@ test("the mise npm environment gives npm two different configuration files", (t)
   assert.match(npm.stdout, /registry\.npmjs\.org/u);
 });
 
+test("the pull-request gate runs the dependency audit that rule 5 requires", () => {
+  const config = read("repo-config.yml");
+  const entry = config.split("    - id: js-audit\n")[1]?.split("\n    - id: ")[0];
+  assert.ok(entry, "repo-config.yml declares a js-audit check");
+  assert.match(entry, /executable: pnpm/u);
+  assert.match(entry, /\{ literal: audit \}/u);
+  assert.match(entry, /\{ literal: --audit-level=low \}/u);
+  assert.match(entry, /run-on:\n {8}pull-request:/u);
+  assert.match(
+    read("repo-governance/conventions/structure/javascript-toolchain/001-package-manager-and-node.md"),
+    /\*\*5\.\*\* The pull-request gate runs `pnpm audit --audit-level=low`/u,
+  );
+});
+
 test("Playwright setup resolves its installed executable through pnpm", () => {
   const action = read(".github/actions/setup-playwright/action.yml");
   assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright --version/u);

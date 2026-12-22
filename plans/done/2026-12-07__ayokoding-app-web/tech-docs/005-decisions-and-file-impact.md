@@ -373,6 +373,8 @@ native `confirm()` is not old parity — but it is functional, safe, and accessi
 surface work (markup, focus trap, styling, localized strings that already exist) with a cost/benefit call that belongs
 to the owner. The oracle evidence is recorded here; reversal means authorizing and building that dialog.
 
+**Superseded (owner authorization, 2026-12-23).** The owner has authorized the styled reset dialog, so the native `confirm()` is no longer the kept behaviour. The target is the old styled dialog (`resetDialogTitle`/`resetDialogBody`) with its existing localized strings. Building that dialog is new surface work and is not done by this note; the entry above stays as the record of the original coordinator decision.
+
 **D79 — Single-line shell fences fall back to the fish lexer (coordinator decision, 2026-12-06; fixes R2D-01,
 reversible).** Chroma's shell lexers return a one-line command as a single `Text` token, so three one-line `bash`
 blocks rendered single-colour while the old page colours command, flags, strings, and comments distinctly

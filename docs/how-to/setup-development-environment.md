@@ -77,7 +77,7 @@ cd ose-public
 mise trust
 mise install node pnpm
 ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile # Installs deps + git hooks
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec playwright install # Installs test browsers
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install # Installs test browsers
 
 # 5. Verify
 pnpm run doctor
@@ -315,7 +315,7 @@ uncommitted.
 ### Step 6: Install Playwright Browsers
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec playwright install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install
 ```
 
 This downloads Chromium, Firefox, and WebKit (~500 MB total). Required for all `*-e2e`
@@ -324,7 +324,7 @@ projects.
 On Linux, also install system dependencies:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec playwright install-deps
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
 ```
 
 ## Verification
@@ -437,13 +437,13 @@ lsof -i :5434
 Re-install browsers:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec playwright install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install
 ```
 
 On Linux, also run:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec playwright install-deps
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
 ```
 
 ## Version Reference

@@ -12,7 +12,7 @@ exists.
    discovery; `Bash curl -sS -D - -o /dev/null` to read the redirect/locale-prefix/trailing-slash
    structure that feeds the URL-naturalness pass.
 2. **Interactive walkthrough & responsive passes** — write a Playwright script to `local-tmp/` and
-   run it via `pnpm exec playwright` to navigate each task step, click, fill benign data, resize to each
+   run it via `pnpm --filter ayokoding-web-fe-e2e exec playwright` to navigate each task step, click, fill benign data, resize to each
    breakpoint, capture screenshots, read console/network for surprising behaviour, and time perceived
    latency on key interactions (flag > ~400 ms without a progress indicator). Iterate the walkthrough
    over EVERY supported locale × EVERY breakpoint, and save cited screenshots under the resolved

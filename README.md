@@ -86,7 +86,6 @@ Before installing dependencies, have these tools available:
 
 - Git to clone the repository.
 - mise 2026.12.6 to install Node.js and pnpm from [`.mise.toml`](./.mise.toml).
-- The .NET SDK used by the repository's F# projects.
 - Rust (`rustfmt`) only when you edit Rust course content; no workspace project is written in Rust.
 - Rootless Podman and `jq` only for container-based or broader local-tooling work. Neither is needed for
   the first `organiclever-www` website run.

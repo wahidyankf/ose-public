@@ -51,6 +51,6 @@ without regenerating it first.
 
 ## Related Documents
 
-- [Per-Project Dependency Restoration](./per-project-dependency-restoration.md) — the F#/.NET sibling gap.
+- [Per-Project Dependency Restoration](./per-project-dependency-restoration.md) — the sibling gap for ecosystems that need an explicit install step.
 - [Codegen Dependency Chain](../../infra/nx-targets/codegen-dependency-chain.md) — the `dependsOn` wiring that makes Nx invocations immune.
 - [OpenAPI Contract-First](../../pattern/openapi-contract-first.md) — the pattern that owns codegen.

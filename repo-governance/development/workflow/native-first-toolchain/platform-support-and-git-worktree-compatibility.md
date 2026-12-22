@@ -10,8 +10,8 @@ when_to_use: Use when setting up the toolchain on Ubuntu/Linux, or when confirmi
 Toolchain setup supports both **macOS** and **Ubuntu/Linux**. Install commands differ per platform:
 
 - **macOS**: Homebrew (`brew install`), Homebrew casks (`brew install --cask`)
-- **Ubuntu**: apt (`sudo apt-get install`), curl scripts (mise, rustup, dotnet-install)
-- **Cross-platform**: mise, rustup, dotnet-install, cargo — same install commands on both platforms
+- **Ubuntu**: apt (`sudo apt-get install`), curl scripts (mise, rustup)
+- **Cross-platform**: mise, rustup, cargo — same install commands on both platforms
 
 Ubuntu requires system build dependencies before compiling some toolchains:
 

@@ -32,7 +32,7 @@ dependencies and Git hooks; never invent or infer an equivalent command.
 - [Independent Drift Layers and the `postinstall` Hook](./worktree-setup/independent-drift-layers-and-the-postinstall-hook.md) — Why both steps are independently required.
 - [Dependency Isolation, Language Breadth, and Idempotency](./worktree-setup/dependency-isolation-language-breadth-and-idempotency.md) — Why every new worktree needs the init.
 - [What Goes Wrong Without Both Steps](./worktree-setup/what-goes-wrong-and-nx-node-modules-dependency.md) — Build/test/lint/cache failure modes.
-- [Per-Project Dependency Restoration](./worktree-setup/per-project-dependency-restoration.md) — The F#/.NET `dotnet restore` gap.
+- [Per-Project Dependency Restoration](./worktree-setup/per-project-dependency-restoration.md) — The per-project restore gap for ecosystems that need an explicit install step.
 - [Per-Project Generated Sources](./worktree-setup/per-project-generated-sources.md) — The gitignored-codegen gap that surfaces as a broken import.
 - [Sibling-Repo Relative Paths From Inside a Worktree](./worktree-setup/sibling-repo-relative-paths.md) — Correct path nesting in multi-repo plans.
 - [Absolute Source Paths in Delivery-Checklist Commands](./worktree-setup/absolute-source-paths-in-delivery-checklist-commands.md) — Worktree copy vs. stale primary-checkout path.

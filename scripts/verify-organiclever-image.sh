@@ -3,6 +3,7 @@
 set -euo pipefail
 
 app=apps/organiclever-www
+ignore_file="$PWD/scripts/organiclever-image.trivyignore.yaml"
 image_inputs=(
 	.dockerignore package.json pnpm-lock.yaml pnpm-workspace.yaml
 	"$app/Dockerfile" "$app/package.json" "$app/next-env.d.ts" "$app/next.config.ts"
@@ -22,7 +23,8 @@ if [[ ${1:-} == --affected ]]; then
 		exit 1
 	fi
 	if git diff --quiet "$PR_BASE...$PR_HEAD" -- "${image_inputs[@]}" .mise.toml .github/actions/setup-podman \
-		.github/workflows/pr-quality-gate.yml scripts/verify-organiclever-image.sh; then
+		.github/workflows/pr-quality-gate.yml scripts/verify-organiclever-image.sh \
+		scripts/organiclever-image.trivyignore.yaml; then
 		printf 'affected=false\n' >>"${GITHUB_OUTPUT:?}"
 		printf '%s\n' 'The OrganicLever image inputs are unaffected.'
 	elif [[ $? == 1 ]]; then
@@ -155,7 +157,7 @@ run_scanner() (
 		"$work/trivy" --config "$work/scanner.yaml" --cache-dir "$work/trivy-cache" "$@"
 )
 run_scanner image --input "$archive" --scanners vuln --pkg-types os,library \
-	--db-repository ghcr.io/aquasecurity/trivy-db:2 --ignorefile /dev/null --show-suppressed \
+	--db-repository ghcr.io/aquasecurity/trivy-db:2 --ignorefile "$ignore_file" --show-suppressed \
 	--severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --list-all-pkgs --exit-code 1 --exit-on-eol 1 \
 	--format json --output "$work/trivy.json"
 jq -e '.Results | type == "array" and

@@ -55,7 +55,7 @@ flowchart TD
    `-useFixtureArticles YES -resetSavedArticles YES`. The reset argument clears SwiftData saved
    articles before each launch, so the test can tap fixture article `article-1`, assert `Save`, then
    verify the `Save` -> `Unsave` -> `Save` sequence deterministically. Run `xcodebuild test -scheme
-FocusList -destination 'platform=iOS Simulator,name=iPhone 16'`.
+   FocusList -destination 'platform=iOS Simulator,name=iPhone 16'`.
 
 ## Complete source artifacts
 

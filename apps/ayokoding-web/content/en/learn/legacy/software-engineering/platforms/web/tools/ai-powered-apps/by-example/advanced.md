@@ -300,8 +300,8 @@ const searchTool = tool({
 
 // Stop tool — no execute function:
 const provideFinalAnswerTool = tool({
-  description: `Use this tool to provide the final answer when you have gathered 
-enough information and are ready to respond to the user. 
+  description: `Use this tool to provide the final answer when you have gathered
+enough information and are ready to respond to the user.
 Do NOT use other tools after calling this one.`,
   // => description: clearly instructs model to call this only when done
 
@@ -478,7 +478,7 @@ const financialAgent = new Agent({
   name: "Financial Specialist",
   // => name: identifies agent in logs and handoff decisions
 
-  instructions: `You are a Sharia-compliant financial advisor. 
+  instructions: `You are a Sharia-compliant financial advisor.
 Specialize in Zakat calculation, Islamic banking, and halal investments.
 Be precise with numbers and always cite the fiqh basis for your rulings.`,
   // => instructions: the agent's system prompt (role, expertise, behavior)
@@ -495,7 +495,7 @@ Be precise with numbers and always cite the fiqh basis for your rulings.`,
 
 const generalAgent = new Agent({
   name: "General Assistant",
-  instructions: `You are a helpful general assistant. 
+  instructions: `You are a helpful general assistant.
 For specialized financial and Sharia questions, hand off to the Financial Specialist.`,
   model: "gpt-4o",
 
@@ -543,8 +543,8 @@ const topicRelevanceGuardrail = inputGuardrail({
   }),
   // => schema: structured output from the guardrail LLM call
 
-  instructions: `Determine if the user query is relevant to Islamic finance, 
-Zakat, or Sharia-compliant business. 
+  instructions: `Determine if the user query is relevant to Islamic finance,
+Zakat, or Sharia-compliant business.
 Respond with isRelevant: true if relevant, false otherwise.`,
   // => instructions: guardrail LLM's decision prompt
 
@@ -570,7 +570,7 @@ const halluccinationGuardrail = outputGuardrail({
     suspiciousClaims: z.array(z.string()),
   }),
 
-  instructions: `Review the agent's response for factual accuracy in the context 
+  instructions: `Review the agent's response for factual accuracy in the context
 of Islamic finance. Flag any suspicious claims or made-up citations.`,
 
   model: "gpt-4o-mini",
@@ -626,7 +626,7 @@ import { Agent, run, createSession } from "@openai/agents";
 
 const advisorAgent = new Agent({
   name: "Personal Finance Advisor",
-  instructions: `You are a personal Sharia finance advisor. 
+  instructions: `You are a personal Sharia finance advisor.
 Remember previous information the user has shared about their finances.
 Build on prior context without asking for information already provided.`,
   model: "gpt-4o",

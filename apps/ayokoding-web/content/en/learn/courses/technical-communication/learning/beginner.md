@@ -69,7 +69,7 @@ the bottom, in the order a reader is actually likely to need them.
 **Decision artifact**:
 
 > **Proposal: add two Postgres read replicas for `shipment_db`.** Read-heavy endpoints (`GET
-/shipments/{id}`, `GET /shipments?customer_id=`) currently compete with order-ingestion writes for
+> /shipments/{id}`, `GET /shipments?customer_id=`) currently compete with order-ingestion writes for
 > the same connection pool and the same I/O, which is the direct cause of this morning's latency
 > spike (Scenario 1). Routing reads to two replicas separates that contention with no change to write
 > behavior.

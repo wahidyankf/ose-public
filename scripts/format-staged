@@ -26,8 +26,8 @@ for path in "$@"; do
 	[[ -f "$path" ]] || continue
 
 	case "$path" in
-	# Teaching sources and their mirrored Markdown remain byte-identical.
-	apps/ayokoding-web/content/*) ;;
+	# Teaching code under course content remains byte-identical; the course prose is formatted.
+	apps/ayokoding-web/content/*/code/*) ;;
 	*.md | *.mdx | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.json | *.jsonc | *.json5 | *.json.example | *.yml | *.yaml | *.toml | *.css | *.scss | *.less | *.html | *.vue | *.svelte | *.astro | *.graphql | *.gql)
 		oxfmt_paths+=("$path")
 		;;

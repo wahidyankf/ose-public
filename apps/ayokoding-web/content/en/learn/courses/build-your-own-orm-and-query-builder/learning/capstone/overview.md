@@ -1055,7 +1055,7 @@ just one.
 - Every listing on this page is the complete file, runnable exactly as shown -- nothing here is a
   fragment that depends on code the page does not also show.
 - `pyright` run against the whole `learning/capstone/code/` directory reports `0 errors, 0 warnings, 0
-informations`.
+  informations`.
 
 ---
 

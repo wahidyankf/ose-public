@@ -410,7 +410,7 @@ exact, checked license, closing the loop Example 80 already opened.
   citations (Examples 25-27).
 - `pyright kv.py`, `pyright doc.py`, and `pyright wide.py` (run from inside `learning/capstone/code/`,
   which is where this course's own `pyrightconfig.json` applies its `strict` mode) each report `0
-errors, 0 warnings, 0 informations`.
+  errors, 0 warnings, 0 informations`.
 - Every listing on this page (`kv.py`, `doc.py`, `wide.py`) is the complete file, runnable exactly as
   shown -- nothing here is a fragment that depends on code the page does not also show.
 

@@ -813,7 +813,7 @@ data would have issued.
 ## Acceptance criteria
 
 - `report_three_tiers.py`'s three tiers return byte-for-byte identical results: `sql_result ==
-builder_result == orm_result`, and the hand-computed totals (`Platform: 16.50`, `Growth: 12.50`) match
+  builder_result == orm_result`, and the hand-computed totals (`Platform: 16.50`, `Growth: 12.50`) match
   every tier's output exactly, including Barbara's zero-assignment row contributing `0`, not a dropped row.
 - `relationships_and_n_plus_1.py`'s N+1 measurement is exact, not approximate: 6 queries before the fix
   (1 parent + 5 members, Barbara's empty one included), a constant 2 after `selectinload` -- and the
@@ -831,7 +831,7 @@ builder_result == orm_result`, and the hand-computed totals (`Platform: 16.50`, 
 - No query anywhere across all four scripts uses string interpolation to build SQL where a value varies
   -- every raw-SQL value is a `%s` placeholder (co-05) or an ORM/Core bound parameter.
 - `pyright` (this topic's own `pyrightconfig.json`, strict mode) reports `0 errors, 0 warnings, 0
-informations` across all four capstone scripts, and `ruff format --check` is clean.
+  informations` across all four capstone scripts, and `ruff format --check` is clean.
 - Every listing on this page (`seed.py`, `report_three_tiers.py`, `relationships_and_n_plus_1.py`,
   `migration_and_bulk.py`) is the complete, verbatim file, runnable exactly as shown, in the order the
   four "Step" headings present them -- nothing here is a fragment depending on code the page does not

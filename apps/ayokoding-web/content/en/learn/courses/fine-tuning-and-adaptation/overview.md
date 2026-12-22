@@ -256,7 +256,7 @@ artefact so the analysis stays reproducible without one.
   each library's releases before relying on them, and never state a spine concept in terms of a
   library's parameter name. This course's runnable code
   uses real import statements and class names (`from peft import LoraConfig, TaskType,
-get_peft_model`, `transformers.AutoModelForCausalLM`, `trl.SFTTrainer`) as illustrative, mocked
+  get_peft_model`, `transformers.AutoModelForCausalLM`, `trl.SFTTrainer`) as illustrative, mocked
   code -- never a live call -- which is a different claim from stating a spine concept in terms of a
   library's parameter name.
 - **Licence-sensitive running example**: this course's running worked example

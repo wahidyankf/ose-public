@@ -1606,7 +1606,7 @@ export async function generateProductImage(productName: string, style: string): 
     model: openai.image("dall-e-3"), // => DALL-E 3: OpenAI's highest quality image model
     // => alternatives: openai.image('dall-e-2'), stabilityai.image('stable-diffusion-3')
 
-    prompt: `Professional product photo of ${productName}, ${style} style, 
+    prompt: `Professional product photo of ${productName}, ${style} style,
 white background, high quality, commercial photography`,
     // => prompt: detailed text description of the desired image
     // => more detail = better quality result

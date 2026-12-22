@@ -3137,7 +3137,7 @@ done
 
 **Key Takeaway**: Use `*` for any-length wildcards, `?` for single-character matching, and `[...]` for character sets - globbing happens before command execution and matches filenames (not file contents), and remember to quote glob patterns when you want them literal.
 
-**Why It Matters**: Glob patterns enable scripts to work with files dynamically without maintaining lists. Deployment cleanup scripts use _.log to delete old logs, backup scripts use _.conf to collect configuration files, and validation scripts use \*_/_.yaml to check all YAML files recursively. Understanding that globs expand to matching filenames - not the pattern itself - prevents bugs when no files match and the literal pattern is passed to commands.
+**Why It Matters**: Glob patterns enable scripts to work with files dynamically without maintaining lists. Deployment cleanup scripts use _.log to delete old logs, backup scripts use *.conf to collect configuration files, and validation scripts use \**/_.yaml to check all YAML files recursively. Understanding that globs expand to matching filenames - not the pattern itself - prevents bugs when no files match and the literal pattern is passed to commands.
 
 ---
 

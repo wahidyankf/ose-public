@@ -195,7 +195,7 @@ test("formats the selected source config without leaking temporary stylesheet pa
   }
 });
 
-test("whole-tree enumeration selects tracked and nonignored files without course content", () => {
+test("whole-tree enumeration selects tracked and nonignored files, but not course code", () => {
   const root = mkdtempSync(nodePath.join(tmpdir(), "ose-formatter-git-"));
   try {
     const env = {
@@ -205,12 +205,13 @@ test("whole-tree enumeration selects tracked and nonignored files without course
       GIT_CEILING_DIRECTORIES: tmpdir(),
     };
     execFileSync("git", ["init", "-q", "--template=", root], { env });
-    mkdirSync(nodePath.join(root, "apps/ayokoding-web/content"), { recursive: true });
+    mkdirSync(nodePath.join(root, "apps/ayokoding-web/content/en/learn/example/code"), { recursive: true });
     writeFileSync(nodePath.join(root, ".gitignore"), "ignored.json\n");
     writeFileSync(nodePath.join(root, "tracked.json"), "{}");
     writeFileSync(nodePath.join(root, "ignored.json"), "{}");
     writeFileSync(nodePath.join(root, "untracked.ts"), "export {};");
     writeFileSync(nodePath.join(root, "apps/ayokoding-web/content/lesson.md"), "# Lesson");
+    writeFileSync(nodePath.join(root, "apps/ayokoding-web/content/en/learn/example/code/sample.md"), "# Sample");
     execFileSync(
       "git",
       [
@@ -223,6 +224,7 @@ test("whole-tree enumeration selects tracked and nonignored files without course
         ".gitignore",
         "tracked.json",
         "apps/ayokoding-web/content/lesson.md",
+        "apps/ayokoding-web/content/en/learn/example/code/sample.md",
       ],
       { env },
     );
@@ -230,7 +232,8 @@ test("whole-tree enumeration selects tracked and nonignored files without course
     assert.ok(paths.includes("tracked.json"));
     assert.ok(paths.includes("untracked.ts"));
     assert.equal(paths.includes("ignored.json"), false);
-    assert.equal(paths.includes("apps/ayokoding-web/content/lesson.md"), false);
+    assert.equal(paths.includes("apps/ayokoding-web/content/lesson.md"), true);
+    assert.equal(paths.includes("apps/ayokoding-web/content/en/learn/example/code/sample.md"), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

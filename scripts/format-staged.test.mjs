@@ -46,7 +46,7 @@ function fixture(prefix) {
 
 test("formats selected JSON and SQL while leaving Java, course content and unselected files unchanged", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-oxc-"));
-  const course = "apps/ayokoding-web/content/en/learn/courses/example/lesson.md";
+  const course = "apps/ayokoding-web/content/en/learn/courses/example/code/lesson.md";
   try {
     mkdirSync(path.join(root, "apps/project"), { recursive: true });
     mkdirSync(path.join(root, course, ".."), { recursive: true });
@@ -135,7 +135,7 @@ test("fails when a selected formatter is absent without downloading anything", (
 
 test("preserves each selected course source byte-for-byte and formats an operational path with spaces", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-course-"));
-  const course = "apps/ayokoding-web/content/en/learn/courses/example";
+  const course = "apps/ayokoding-web/content/en/learn/courses/example/code";
   const samples = {
     "a.java": "class A{int x=1;}\n",
     "a.sql": "select  * from t;\n",

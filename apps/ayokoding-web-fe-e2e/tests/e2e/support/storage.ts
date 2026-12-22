@@ -1,6 +1,7 @@
 // Browser-storage helpers for the Playwright E2E adapter. Progress lives in this origin's localStorage under the
 // v1 schema the app stores. This project keeps its own copy of that contract, so the suite reads and writes the
 // real storage API without importing app code from the sibling app.
+import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
 /** PROGRESS_KEY is the localStorage key the app stores learning progress under. */
@@ -97,6 +98,7 @@ export async function clearProgress(page: StoragePage): Promise<void> {
   await page.evaluate((key: string) => {
     globalThis.localStorage.removeItem(key);
   }, PROGRESS_KEY);
+  expect(await readRaw(page)).toBeNull();
 }
 
 // The storedKeys helper lists every localStorage key this origin holds.

@@ -171,8 +171,8 @@ func checkBenchmarkFixtureVector(t *testing.T) {
 		t.Fatalf("decode benchmark fixture: %v", decodeErr)
 	}
 	benchVector, found := benchVectors["harness=command-code-pro&tier=planning"]
-	if !found || len(benchVector.Models) != 12 || benchVector.Count != 12 || benchVector.Empty {
-		t.Fatalf("fixture benchmark vector = %+v, want 12 ordered shared-dataset models", benchVector)
+	if !found || len(benchVector.Models) != 13 || benchVector.Count != 13 || benchVector.Empty {
+		t.Fatalf("fixture benchmark vector = %+v, want 13 ordered shared-dataset models", benchVector)
 	}
 	if benchVector.Models[0].Name != "Mistral 5 Flash" || benchVector.Models[1].Name != "Muse Ember 1.1" {
 		t.Fatalf("fixture benchmark vector = %+v, want Mistral 5 Flash first in consensus order", benchVector)

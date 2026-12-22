@@ -257,7 +257,7 @@ func TestBenchmarkPage(t *testing.T) {
 	}
 	body := vector.Body.String()
 	// Current-codec vector from the shared dataset: filterCounts pins
-	// harness=command-code-pro&tier=planning to 12 models in
+	// harness=command-code-pro&tier=planning to 13 models in
 	// libs/ayokoding-data/test-vectors/benchmark.json, rendered in consensus
 	// order (tier, then agreeing benchmarks, then benchmarks rated, then id)
 	// with each model's agreeing count and blended price. The order assertion
@@ -273,7 +273,7 @@ func TestBenchmarkPage(t *testing.T) {
 		}
 		previous = at
 	}
-	for _, marker := range []string{"3 of 3 benchmarks", "2 of 4 benchmarks", "2 of 3 benchmarks", "$0.308", "$0.14", "$2.15", "$0.238", "$3.00", `data-count="12"`} {
+	for _, marker := range []string{"3 of 3 benchmarks", "2 of 4 benchmarks", "2 of 3 benchmarks", "$0.308", "$0.14", "$2.15", "$0.238", "$3.00", `data-count="13"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("benchmark misses vector figure %q", marker)
 		}
@@ -323,7 +323,7 @@ func TestHtmxBenchmarkFragment(t *testing.T) {
 		t.Fatalf("benchmark fragment status = %d, want 200", vector.Code)
 	}
 	body := vector.Body.String()
-	for _, marker := range []string{`data-fragment="benchmark"`, "Claude Sonnet 5.5", "GPT-6 Sol", "Gemini 4 Argon", `data-count="12"`} {
+	for _, marker := range []string{`data-fragment="benchmark"`, "Claude Sonnet 5.5", "GPT-6 Sol", "Gemini 4 Argon", `data-count="13"`} {
 		if !strings.Contains(body, marker) {
 			t.Fatalf("benchmark fragment misses %q", marker)
 		}

@@ -343,7 +343,7 @@ Given("a benchmark URL contains invalid or unknown filter values", async ({ page
 Then("the tool uses the existing codec's valid defaults for those values", async ({ page }: ToolFixtures) => {
   // Unknown scalars recover to unset under the current codec, so the
   // comparison stays usable over the full shared roster.
-  expect(bodyOf(page)).toContain('data-count="121"');
+  expect(bodyOf(page)).toContain('data-count="123"');
   expect(bodyOf(page)).not.toContain("data-invalid-filters");
 });
 
@@ -362,7 +362,7 @@ When("either implementation reads the data and generates its reference results",
 Then(
   "model figures, prices, ordering policies, and reference results remain unchanged",
   async ({ page }: ToolFixtures) => {
-    expect(bodyOf(page)).toContain('data-count="12"');
+    expect(bodyOf(page)).toContain('data-count="13"');
     expectBenchmarkOrder(bodyOf(page));
     for (const marker of benchPrices) {
       expect(bodyOf(page)).toContain(marker);

@@ -82,10 +82,10 @@ func requireSpecVersions(t *testing.T, dataset *benchmark.Dataset, specs []bench
 func TestLoadDatasetPreservesOrderDatesAndProvenance(t *testing.T) {
 	t.Parallel()
 	dataset := benchmarkDataset(t)
-	if dataset.LastUpdated != "2026-12-21" {
+	if dataset.LastUpdated != "2026-12-22" {
 		t.Fatalf("lastUpdated = %q, want the shared source date", dataset.LastUpdated)
 	}
-	if len(dataset.Models) != 121 {
+	if len(dataset.Models) != 123 {
 		t.Fatalf("models = %d, want the shared roster size", len(dataset.Models))
 	}
 	if dataset.Models[0].ID != "claude-fable-5-2" {

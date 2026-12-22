@@ -79,7 +79,9 @@ needed job finished `success`. It is the required check of the ruleset.
 | `quality-gate`             | aggregate            | requires every job above to be `success`                      |
 
 The OrganicLever image job checks its input paths against the pull request base. When affected, it verifies a native
-Linux AMD64 runner, builds the image locally, checks ports 3200 and 3320, and scans the image for vulnerabilities at every severity, unfixed findings included, and honours only the dated waivers in [security waivers](security-waivers.md).
+Linux AMD64 runner, builds the image locally, checks ports 3200 and 3320, and scans the image for vulnerabilities
+at every severity, unfixed findings included. It honours only the dated waivers in
+[security waivers](security-waivers.md).
 The image stays on the runner. The job succeeds without a build when its inputs are unchanged.
 
 ## Scheduled and Deployment Workflows

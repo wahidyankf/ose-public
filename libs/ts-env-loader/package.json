@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "@amiceli/vitest-cucumber": "6.3.0",
+    "@open-sharia-enterprise/ts-env-loader": "workspace:*",
     "@vitest/coverage-v8": "4.1.12",
     "vite": "8.1.7",
     "vitest": "4.1.12"

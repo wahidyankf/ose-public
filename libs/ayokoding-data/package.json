@@ -6,6 +6,7 @@
   "type": "module",
   "devDependencies": {
     "@amiceli/vitest-cucumber": "6.3.0",
+    "@open-sharia-enterprise/ayokoding-data": "workspace:*",
     "@vitest/coverage-v8": "4.1.12",
     "vitest": "4.1.12"
   }

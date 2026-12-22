@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { env } from "node:process";
+import { load as loadYaml } from "js-yaml";
 import test from "node:test";
 
 /** @param {string} file
@@ -11,6 +12,25 @@ import test from "node:test";
  */
 const read = (file) => readFileSync(file, "utf8");
 const setup = read(".github/actions/setup-node/action.yml");
+
+/**
+ * @param {unknown} value - JSON or YAML value candidate.
+ * @returns {value is Record<string, unknown>}
+ */
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * @param {unknown} value - JSON object candidate.
+ * @returns {Record<string, unknown>}
+ */
+function requireObject(value) {
+  if (!isObject(value)) {
+    throw new TypeError("Expected a JSON object");
+  }
+  return value;
+}
 
 /** @param {string} directory
  * @returns {string[]}
@@ -89,6 +109,73 @@ test("the pull-request gate runs the dependency audit that rule 5 requires", () 
   assert.match(
     read("repo-governance/conventions/structure/javascript-toolchain/001-package-manager-and-node.md"),
     /\*\*5\.\*\* The pull-request gate runs `pnpm audit --audit-level=low`/u,
+  );
+});
+
+test("each library that imports its own package name declares it as a workspace dev dependency", () => {
+  /**
+   * @param {string} directory
+   * @returns {string[]} The TypeScript and JavaScript files under a library, outside installed and generated trees.
+   */
+  const sourceFiles = (directory) => {
+    const found = [];
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const name = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        if (!["node_modules", "coverage", "dist"].includes(entry.name)) {
+          found.push(...sourceFiles(name));
+        }
+      } else if (/\.(?:ts|tsx|mjs|js)$/u.test(entry.name)) {
+        found.push(name);
+      }
+    }
+    return found;
+  };
+  for (const library of readdirSync("libs", { withFileTypes: true })) {
+    const directory = path.join("libs", library.name);
+    const manifestPath = path.join(directory, "package.json");
+    if (!library.isDirectory() || !existsSync(manifestPath)) {
+      continue;
+    }
+    const manifest = requireObject(JSON.parse(read(manifestPath)));
+    const packageName = String(manifest.name);
+    const devDependencies = requireObject(manifest.devDependencies ?? {});
+    const importsItself = sourceFiles(directory).some((file) => {
+      const text = read(file);
+      return text.includes(`"${packageName}"`) || text.includes(`"${packageName}/`);
+    });
+    if (importsItself) {
+      assert.equal(devDependencies[packageName], "workspace:*", `${directory} imports ${packageName} by name`);
+    }
+  }
+});
+
+test("the gate inventory lists every check that runs on the pull-request surface", () => {
+  /** @type {string[]} */
+  const ids = [];
+  /** @param {unknown} node */
+  const visit = (node) => {
+    if (Array.isArray(node)) {
+      for (const child of node) {
+        visit(child);
+      }
+    } else if (isObject(node)) {
+      const runOn = node["run-on"];
+      const pullRequest = isObject(runOn) && "pull-request" in runOn;
+      if (node.type === "check" && typeof node.id === "string" && pullRequest) {
+        ids.push(node.id);
+      }
+      for (const child of Object.values(node)) {
+        visit(child);
+      }
+    }
+  };
+  visit(loadYaml(read("repo-config.yml")));
+  const inventory = read("docs/reference/gate-inventory.md");
+  assert.ok(ids.length > 0, "repo-config.yml declares pull-request checks");
+  assert.deepEqual(
+    ids.filter((id) => !inventory.includes(`\`${id}\``)),
+    [],
   );
 });
 

@@ -1,5 +1,5 @@
 /** Real-filesystem adapter for the APP_ENV tier-loader behaviour. */
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
@@ -43,6 +43,20 @@ it("preserves an owned undefined environment value while loading missing keys", 
     expect(Object.hasOwn(env, "PRESENT_UNDEFINED")).toBe(true);
     expect(env.PRESENT_UNDEFINED).toBeUndefined();
     expect(env.ADDED).toBe("file");
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+it("tolerates a tier file path that exists but cannot be read", () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "ts-env-loader-unreadable-"));
+  try {
+    mkdirSync(path.join(directory, ".env.stag"));
+    const env: EnvRecord = { APP_ENV: "stag" };
+
+    loadTierEnv({ appDir: directory, env });
+
+    expect(Object.keys(env)).toEqual(["APP_ENV"]);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

@@ -496,6 +496,9 @@ importers:
       '@amiceli/vitest-cucumber':
         specifier: 6.3.0
         version: 6.3.0(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
+      '@open-sharia-enterprise/ayokoding-data':
+        specifier: workspace:*
+        version: 'link:'
       '@vitest/coverage-v8':
         specifier: 4.1.12
         version: 4.1.12(@types/node@24.19.2)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
@@ -512,6 +515,9 @@ importers:
       '@amiceli/vitest-cucumber':
         specifier: 6.3.0
         version: 6.3.0(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
+      '@open-sharia-enterprise/ts-env-loader':
+        specifier: workspace:*
+        version: 'link:'
       '@vitest/coverage-v8':
         specifier: 4.1.12
         version: 4.1.12(@types/node@24.19.2)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
@@ -642,6 +648,9 @@ importers:
       '@amiceli/vitest-cucumber':
         specifier: 6.3.0
         version: 6.3.0(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
+      '@open-sharia-enterprise/web-ui-token':
+        specifier: workspace:*
+        version: 'link:'
       '@vitest/coverage-v8':
         specifier: 4.1.12
         version: 4.1.12(@types/node@24.19.2)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)

@@ -213,6 +213,47 @@ test("keeps course content outside code as authored, formatting only its Markdow
   }
 });
 
+/**
+ * @param {unknown} value - JSON object candidate.
+ * @returns {value is Record<string, unknown>}
+ */
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * @param {unknown} value - JSON object candidate.
+ * @returns {Record<string, unknown>}
+ */
+function requireObject(value) {
+  if (!isObject(value)) {
+    throw new TypeError("Expected a JSON object");
+  }
+  return value;
+}
+
+test("formats course lesson Markdown with the repository Oxfmt rules and leaves course data alone", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-lesson-"));
+  const directory = "apps/ayokoding-web/content/en/learn/courses/example";
+  const lesson = `${directory}/lesson.md`;
+  const data = `${directory}/data.json`;
+  const table = "# Lesson\n\n| Name | Value |\n| - | - |\n| a | 1 |\n";
+  const json = '{"a":1}\n';
+  try {
+    mkdirSync(path.join(root, directory), { recursive: true });
+    const config = requireObject(JSON.parse(readFileSync(path.join(repository, ".oxfmtrc.json"), "utf8")));
+    delete config.sortTailwindcss;
+    writeFileSync(path.join(root, ".oxfmtrc.json"), JSON.stringify(config));
+    writeFileSync(path.join(root, lesson), table);
+    writeFileSync(path.join(root, data), json);
+    execFileSync(staged, [lesson, data], { cwd: root, env, stdio: "pipe" });
+    assert.match(readFileSync(path.join(root, lesson), "utf8"), /\| a {4}\| 1 {5}\|/u);
+    assert.equal(readFileSync(path.join(root, data), "utf8"), json);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("formats a TypeScript fence in ordinary Markdown", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-markdown-"));
   try {

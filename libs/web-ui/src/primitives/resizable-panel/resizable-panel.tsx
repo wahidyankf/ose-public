@@ -67,8 +67,8 @@ function ResizablePanel({
     viewportPx,
   });
   // Starts at `viewportPx ?? 0` (never reads `window` during render) so the initial client
-  // render matches the server-rendered HTML exactly; the effect below corrects it to the real
-  // viewport width right after mount, avoiding a React hydration-mismatch warning.
+  // render matches the server-rendered HTML exactly. The real viewport width is read from an external
+  // store with `useSyncExternalStore` after hydration, so no effect corrects it.
   const resolvedViewportPx = useResolvedViewportPx(viewportPx);
 
   const minPx = (minPct / PERCENT_SCALE) * resolvedViewportPx;

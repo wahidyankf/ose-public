@@ -33,7 +33,7 @@
     "glm-5.3": 2.15,
     "kimi-k3": 6.0,
     "claude-opus-5": 10.0,
-    "gpt-5.6-sol": 8.0,
+    "gpt-5.6-sol": 11.25,
     "claude-sonnet-5": 4.0,
     "gemini-4-argon": 8.0,
     "claude-haiku-4-5": 2.0,
@@ -54,7 +54,7 @@
   "filterCounts": [
     {
       "state": {},
-      "count": 121
+      "count": 123
     },
     {
       "state": {
@@ -66,20 +66,20 @@
       "state": {
         "tier": "ultra"
       },
-      "count": 17
+      "count": 19
     },
     {
       "state": {
         "harness": "command-code-pro",
         "tier": "planning"
       },
-      "count": 12
+      "count": 13
     },
     {
       "state": {
         "harness": "opencode-go"
       },
-      "count": 32
+      "count": 33
     }
   ],
   "substitutes": {

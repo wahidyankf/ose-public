@@ -10,12 +10,12 @@ to run locally. For a local first success, start from the
 | Action             | What it prepares                                                                                                               | Used when                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
 | `setup-node`       | The pinned Node.js toolchain, dependencies, and Nx cache                                                                       | A workflow runs workspace tasks                            |
-| `setup-java`       | The pinned Temurin JDK for openapi-generator-cli                                                                               | A workflow generates API contract code or formats Java     |
+| `setup-java`       | The pinned Temurin JDK for openapi-generator-cli                                                                               | A workflow generates API contract code                     |
 | `setup-rust`       | The pinned Rust toolchain and Rust quality tools                                                                               | A workflow validates Rust work                             |
 | `setup-go`         | The pinned Go toolchain, its caches, and golangci-lint                                                                         | A workflow validates Go work                               |
 | `setup-elixir`     | The pinned Elixir/OTP runtime, verified Hex and Rebar, and the Mix build cache                                                 | A workflow validates Elixir work                           |
 | `setup-python`     | The pinned Python, checksum-verified uv, and the uv cache                                                                      | A workflow validates Python work                           |
-| `setup-lint-tools` | Digest-verified shellcheck, hadolint, actionlint, ruff, tofu, and the pinned Java formatter                                    | A workflow runs the lint gates or the pull-request surface |
+| `setup-lint-tools` | Digest-verified shellcheck, hadolint, actionlint, ruff, and tofu                                                               | A workflow runs the lint gates or the pull-request surface |
 | `setup-playwright` | Browsers and operating-system dependencies                                                                                     | A workflow runs browser E2E checks                         |
 | `setup-podman`     | Rootless Podman, its pinned podman-compose provider, the rootless assertion, and the cgroup v2, DNS and overlay-storage checks | A workflow builds an image or runs a Compose stack         |
 

@@ -15,7 +15,7 @@ gate — at pre-commit on staged files, and as a no-change replay on the pull-re
 The full extension-to-formatter table is in
 [Formatting and File-Type Linting](../../infra/nx-targets/formatting-and-file-type-linting.md).
 
-Preserve the existing language-specific formatter routes, including native Java formatting. Keep AyoKoding
+Preserve the existing language-specific formatter routes. Keep AyoKoding
 course artifacts unchanged during the migration. JavaScript, TypeScript, JSON and Markdown use oxfmt per
 the [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md).
 

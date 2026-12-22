@@ -58,6 +58,10 @@
     ".agents/agents/catalog.json",
     ".agents/agents/provenance.json",
     "apps/ayokoding-web/content/**/code/**",
+    "apps/ayokoding-web/content/**",
+    "!apps/ayokoding-web/content/**/*.md",
+    "!apps/ayokoding-web/content/**/*.mdx",
+    "apps/ayokoding-web/content/**/code/**",
     "worktrees/**"
   ],
   "overrides": [

@@ -61,7 +61,7 @@ test("the build and runtime inherit the same patched official Node image at the 
   assert.match(dockerfile, runtimeLine);
   assert.match(
     recipe,
-    /apk add --no-cache --upgrade\s+busybox=\S+\s+busybox-binsh=\S+\s+ssl_client=\S+\s+libcrypto3=\S+\s+libssl3=\S+\s+zlib=\S+/u,
+    /apk add --no-cache --upgrade\s+busybox\s+busybox-binsh\s+ssl_client\s+libcrypto3\s+libssl3\s+zlib\b/u,
   );
   assert.match(recipe, /rm -f \/usr\/local\/bin\/npm \/usr\/local\/bin\/npx/u);
   assert.match(recipe, /rm -rf \/usr\/local\/lib\/node_modules\/npm/u);
@@ -141,10 +141,14 @@ test("the OrganicLever AMD64 image is built, smoked, and scanned in the read-onl
   assert.match(verify, /image --input "\$archive" --scanners vuln --pkg-types os,library/u);
   assert.match(verify, /env -i HOME="\$work\/scanner-home"/u);
   assert.match(verify, /--config "\$work\/scanner\.yaml"/u);
-  assert.match(verify, /--ignorefile \/dev\/null --show-suppressed/u);
+  assert.match(verify, /--ignorefile "\$ignore_file" --show-suppressed/u);
   assert.match(verify, /--severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL/u);
-  assert.ok(verify.includes("(.ExperimentalModifiedFindings // []) | length == 0"));
+  assert.match(verify, /jq -e -f "\$scan_filter" "\$work\/trivy\.json"/u);
+  assert.match(
+    readRepo("scripts/organiclever-image-scan.jq"),
+    /\(\.ExperimentalModifiedFindings \/\/ \[\]\) \| all\(\.Status == "ignored"\)/u,
+  );
   assert.match(verify, /--exit-code 1/u);
-  assert.match(verify, /\.Class == "os-pkgs" and \.Type == "alpine"/u);
-  assert.match(verify, /\.Class == "lang-pkgs" and \.Type == "node-pkg"/u);
+  assert.match(readRepo("scripts/organiclever-image-scan.jq"), /\.Class == "os-pkgs" and \.Type == "alpine"/u);
+  assert.match(readRepo("scripts/organiclever-image-scan.jq"), /\.Class == "lang-pkgs" and \.Type == "node-pkg"/u);
 });

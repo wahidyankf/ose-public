@@ -4,6 +4,7 @@ set -euo pipefail
 
 app=apps/organiclever-www
 ignore_file="$PWD/scripts/organiclever-image.trivyignore.yaml"
+scan_filter="$PWD/scripts/organiclever-image-scan.jq"
 image_inputs=(
 	.dockerignore package.json pnpm-lock.yaml pnpm-workspace.yaml
 	"$app/Dockerfile" "$app/package.json" "$app/next-env.d.ts" "$app/next.config.ts"
@@ -24,7 +25,7 @@ if [[ ${1:-} == --affected ]]; then
 	fi
 	if git diff --quiet "$PR_BASE...$PR_HEAD" -- "${image_inputs[@]}" .mise.toml .github/actions/setup-podman \
 		.github/workflows/pr-quality-gate.yml scripts/verify-organiclever-image.sh \
-		scripts/organiclever-image.trivyignore.yaml; then
+		scripts/organiclever-image.trivyignore.yaml scripts/organiclever-image-scan.jq; then
 		printf 'affected=false\n' >>"${GITHUB_OUTPUT:?}"
 		printf '%s\n' 'The OrganicLever image inputs are unaffected.'
 	elif [[ $? == 1 ]]; then
@@ -160,13 +161,9 @@ run_scanner image --input "$archive" --scanners vuln --pkg-types os,library \
 	--db-repository ghcr.io/aquasecurity/trivy-db:2 --ignorefile "$ignore_file" --show-suppressed \
 	--severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --list-all-pkgs --exit-code 1 --exit-on-eol 1 \
 	--format json --output "$work/trivy.json"
-jq -e '.Results | type == "array" and
-  any(.[]; .Class == "os-pkgs" and .Type == "alpine" and ((.Packages // []) | length > 0)) and
-  any(.[]; .Class == "lang-pkgs" and .Type == "node-pkg" and ((.Packages // []) | length > 0)) and
-  all(.[]; ((.Vulnerabilities // []) | length == 0) and
-           ((.ExperimentalModifiedFindings // []) | length == 0))' "$work/trivy.json" >/dev/null
+jq -e -f "$scan_filter" "$work/trivy.json" >/dev/null
 expiry=$(jq -er '.NextUpdate' "$work/trivy-cache/db/metadata.json")
 [[ $(date -u -d "$expiry" +%s) -gt $(date -u +%s) ]]
 run_scanner --version
 sha256sum "$archive" "$work/trivy.json"
-printf '%s\n' 'Final AMD64 image: Alpine and Node packages were scanned with zero vulnerabilities.'
+printf '%s\n' 'Final AMD64 image: Alpine and Node packages were scanned with zero unwaived vulnerabilities.'

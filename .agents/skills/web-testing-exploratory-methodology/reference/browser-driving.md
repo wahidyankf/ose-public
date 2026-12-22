@@ -11,8 +11,7 @@ exists.
 1. **Baseline (always available)** — `WebFetch` the target(s) for rendered HTML, meta, and link
    discovery; `Bash curl -sS -D - -o /dev/null` for headers/redirects/TLS/status; `curl` each
    discovered link for status codes; fetch `robots.txt`/`sitemap.xml`.
-2. **Interactive / visual / responsive (when the goal needs it)** — write a Playwright script to
-   `local-tmp/` and run it via `pnpm --filter ayokoding-web-fe-e2e exec playwright` to navigate, click, fill, resize to each breakpoint,
+2. **Interactive / visual / responsive (when the goal needs it)** — drive the browser with the Playwright MCP tools to navigate, click, fill, resize to each breakpoint,
    capture screenshots (compare to mockups), read console errors, and capture network failures.
    Iterate the navigate/screenshot pass over EVERY supported locale × EVERY breakpoint. Save
    screenshots that a finding cites under the resolved evidence root (named

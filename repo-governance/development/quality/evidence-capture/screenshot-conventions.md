@@ -33,12 +33,18 @@ Zero screenshots for a UI verification step is a finding under
 
 ## How to Capture
 
-Write a Playwright script to `local-tmp/` and run it via `pnpm --filter ayokoding-web-fe-e2e exec playwright`:
+Capture with the Playwright screenshot command, run from the e2e project. `pnpm --filter` runs it from the project
+directory, so give it an absolute output path. Example: the homepage at each breakpoint in one locale, with the app
+served on port 3191:
 
 ```bash
-# Example: capture homepage at all breakpoints in all locales
-pnpm --filter ayokoding-web-fe-e2e exec playwright test ../../local-tmp/capture-evidence.spec.ts
+for size in 375,812 768,1024 1280,800; do
+  pnpm --filter ayokoding-web-fe-e2e exec playwright screenshot --viewport-size="$size" http://localhost:3191/en "$PWD/plans/<plan-folder>/evidence/phase-1-homepage-en-${size%%,*}px.png"
+done
 ```
+
+Repeat for each locale the app supports. A spec file in `local-tmp/` is not collected by the e2e project, and the
+repository root cannot import `@playwright/test`.
 
 Or use Playwright MCP `browser_take_screenshot` for interactive captures. Either way, save
 screenshots to the plan's `evidence/` subfolder, not to `local-tmp/`.

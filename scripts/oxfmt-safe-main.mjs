@@ -56,6 +56,7 @@ const supported = (filename) => extensions.has(path.extname(filename)) || filena
 function excludedPath(filename) {
   return (
     (filename.startsWith("apps/ayokoding-web/content/") && filename.includes("/code/")) ||
+    (filename.startsWith("apps/ayokoding-web/content/") && !/\.mdx?$/u.test(filename)) ||
     filename
       .split("/")
       .some(

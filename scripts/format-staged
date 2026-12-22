@@ -28,6 +28,12 @@ for path in "$@"; do
 	case "$path" in
 	# Teaching code under course content remains byte-identical; the course prose is formatted.
 	apps/ayokoding-web/content/*/code/*) ;;
+	# Course content outside code is prose: only its Markdown is formatted, and every other file stays as authored.
+	apps/ayokoding-web/content/*)
+		if [[ "$path" == *.md || "$path" == *.mdx ]]; then
+			oxfmt_paths+=("$path")
+		fi
+		;;
 	*.md | *.mdx | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.json | *.jsonc | *.json5 | *.json.example | *.yml | *.yaml | *.toml | *.css | *.scss | *.less | *.html | *.vue | *.svelte | *.astro | *.graphql | *.gql)
 		oxfmt_paths+=("$path")
 		;;

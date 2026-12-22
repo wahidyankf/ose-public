@@ -35,19 +35,47 @@ test("CI installs pinned mise tools and uses the frozen pnpm lock", () => {
   assert.match(setup, /version:\s*2026\.12\.6/u);
   assert.match(setup, /install_args:\s*node pnpm/u);
   assert.match(setup, /pnpm install --frozen-lockfile --ignore-scripts/u);
-  assert.match(setup, /pnpm store path/u);
+  assert.match(setup, /--store-dir "\$RUNNER_TEMP\/pnpm-store"/u);
+  assert.match(setup, /path: \$\{\{ runner\.temp \}\}\/pnpm-store/u);
   assert.match(setup, /hashFiles\('pnpm-lock\.yaml'\)/u);
   assert.match(setup, /inputs\.install-dependencies == 'true'/u);
 });
+
+// Rule 4 requires the retirement step after provisioning Node.js, and its name and command name npm on purpose.
+const retirementStep =
+  /^\s*(?:- name: Retire bundled npm from managed Node|run: python3 -I -B scripts\/retire-ci-node-npm\.py "\$\(command -v mise\)")$/u;
 
 test("active GitHub workflows and actions do not invoke retired JavaScript tools", () => {
   const findings = files(".github").flatMap((file) =>
     read(file)
       .split("\n")
       .map((line, index) => ({ path: file, line: index + 1, text: line }))
+      .filter(({ text }) => !retirementStep.test(text))
       .filter(({ text }) => /\b(?:npm|npx|volta|prettier|eslint|biome)\b|package-lock\.json/iu.test(text)),
   );
   assert.deepEqual(findings, []);
+});
+
+test("the mise npm environment gives npm two different configuration files", (t) => {
+  const miseEnvironment = read(".mise.toml");
+  const userConfig = /^NPM_CONFIG_USERCONFIG\s*=\s*"(?<value>[^"]+)"/mu.exec(miseEnvironment)?.groups?.value;
+  const globalConfig = /^NPM_CONFIG_GLOBALCONFIG\s*=\s*"(?<value>[^"]+)"/mu.exec(miseEnvironment)?.groups?.value;
+  assert.ok(userConfig, "NPM_CONFIG_USERCONFIG must be set in .mise.toml");
+  assert.ok(globalConfig, "NPM_CONFIG_GLOBALCONFIG must be set in .mise.toml");
+  // The npm CLI refuses to load one file as both the user and the global configuration.
+  assert.notEqual(globalConfig, userConfig);
+
+  const npm = spawnSync("npm", ["config", "get", "registry"], {
+    encoding: "utf8",
+    env: { ...env, NPM_CONFIG_USERCONFIG: userConfig, NPM_CONFIG_GLOBALCONFIG: globalConfig },
+  });
+  if (npm.error && "code" in npm.error && npm.error.code === "ENOENT") {
+    t.skip("npm is retired from the managed Node image, so the npm load check needs an npm on PATH");
+    return;
+  }
+  assert.equal(npm.stderr.includes("double-loading config"), false, npm.stderr);
+  assert.equal(npm.status, 0, npm.stderr);
+  assert.match(npm.stdout, /registry\.npmjs\.org/u);
 });
 
 test("Playwright setup resolves its installed executable through pnpm", () => {

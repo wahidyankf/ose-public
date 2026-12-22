@@ -179,6 +179,40 @@ test("preserves each selected course source byte-for-byte and formats an operati
   }
 });
 
+test("keeps course content outside code as authored, formatting only its Markdown", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-content-"));
+  const drill = "apps/ayokoding-web/content/en/learn/courses/example/drilling/kata-01/before";
+  const samples = {
+    "drill.py": "def f( x ):\n  return x\n",
+    "drill.json": '{"a":1}\n',
+    "capstone.toml": "a =   1\n",
+  };
+  const lesson = "apps/ayokoding-web/content/en/learn/courses/example/lesson.md";
+  const lessonText = "# Lesson\n\n```ts\nconst x=  1;\n```\n";
+  try {
+    mkdirSync(path.join(root, drill), { recursive: true });
+    mkdirSync(path.dirname(path.join(root, lesson)), { recursive: true });
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    for (const [name, contents] of Object.entries(samples)) {
+      writeFileSync(path.join(root, drill, name), contents);
+    }
+    writeFileSync(path.join(root, lesson), lessonText);
+    execFileSync(staged, [...Object.keys(samples).map((name) => path.join(drill, name)), lesson], {
+      cwd: root,
+      env,
+      stdio: "pipe",
+    });
+    for (const [name, contents] of Object.entries(samples)) {
+      assert.equal(readFileSync(path.join(root, drill, name), "utf8"), contents, name);
+    }
+    const formatted = readFileSync(path.join(root, lesson), "utf8");
+    assert.notEqual(formatted, lessonText);
+    assert.match(formatted, /const x = 1;/u);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("formats a TypeScript fence in ordinary Markdown", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-markdown-"));
   try {

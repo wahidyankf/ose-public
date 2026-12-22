@@ -14,7 +14,7 @@ when_to_use: >-
 | 1-3, 6, 8, 14 | gated          | a `js-toolchain` check on the pull-request surface                                      |
 | 4             | partly covered | `js-toolchain` checks installs and retirement order; review checks coverage             |
 | 13            | partly covered | `js-toolchain` checks headings and reasons; fit and autofix are reviewed                |
-| 5             | gated          | the pull-request audit gate                                                             |
+| 5             | withdrawn      | none: rule 5 is withdrawn, so no pull-request gate audits dependencies                  |
 | 7             | gated          | an `oxlint` check on the pull-request surface                                           |
 | 9, 10         | gated          | `format-staged`, which runs oxfmt, and a pull-request verify-clean of the changed files |
 | 11            | partly covered | `js-toolchain` rejects competing formatter packages; review checks the rest             |

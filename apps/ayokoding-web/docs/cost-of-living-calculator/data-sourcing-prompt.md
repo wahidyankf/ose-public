@@ -148,9 +148,9 @@ Output one JSON object keyed by level, each = { p25, median, p75, nonSalaryComp 
 1. Translate the tool's JSON into the existing shapes of `fx.json` and `cost-of-living.json` (`cities`, `countries`, and
    `roleMatrix` keep the field shapes already there).
 2. Update `fxSnapshotDate` in `fx.json`, and `snapshotDate` at the top level and in `roleMatrix` of `cost-of-living.json`.
-3. Run the dataset's own guards: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-data:test:unit`
-   (the structural invariants of the JSON files), then `... -- npm exec nx -- run ayokoding-web:test:unit` and
-   `... -- npm exec nx -- run ayokoding-web:typecheck` (the Go calculator tests and build checks).
+3. Run the dataset's own guards: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx -- run ayokoding-data:test:unit`
+   (the structural invariants of the JSON files), then `... -- pnpm exec nx -- run ayokoding-web:test:unit` and
+   `... -- pnpm exec nx -- run ayokoding-web:typecheck` (the Go calculator tests and build checks).
 4. Spot-check a few cities in the running calculator before committing.
 
 ## See also

@@ -1543,6 +1543,16 @@ gates:
       run-on:
         pull-request:
           reason: "Exercise the policy router's refusal of calls under a checkout git cannot resolve."
+    - id: oxfmt-safe-tests
+      type: check
+      command:
+        executable: bash
+        args:
+          - literal: -c
+          - literal: "node --test scripts/oxfmt-safe-apply.test.mjs scripts/oxfmt-safe-config.test.mjs scripts/oxfmt-safe-css.test.mjs scripts/oxfmt-safe-entry.test.mjs scripts/oxfmt-safe-main.test.mjs scripts/oxfmt-safe-mirror.test.mjs scripts/oxfmt-safe-toolchain.test.mjs scripts/format-oxfmt-security.test.mjs && python3 -I -B scripts/oxfmt-safe-exchange.test.py"
+      run-on:
+        pull-request:
+          reason: "Exercise the safe Oxfmt wrapper: its config and CSS refusals, its mirror, and its copyback."
     - id: js-lint
       type: check
       command:

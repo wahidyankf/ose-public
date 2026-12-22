@@ -1,4 +1,4 @@
-"""Descriptor-based formatter copyback primitives; integration is still pending."""
+"""Descriptor-based formatter copyback primitives, called by oxfmt-safe-apply.mjs."""
 
 import ctypes
 import hashlib

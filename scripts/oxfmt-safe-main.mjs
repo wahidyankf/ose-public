@@ -1,3 +1,9 @@
+// Formats files with the pinned Oxfmt through the safe wrapper. A direct oxfmt call cannot provide these guards:
+// it does not refuse executable config or CSS directives (@plugin, @config), does not verify that sources are
+// unchanged before writing, and does not format a mirror with nested config disabled. The wrapper does all three:
+// oxfmt-safe-config.mjs and oxfmt-safe-css.mjs refuse those inputs, oxfmt-safe-main.mjs formats a scratch mirror,
+// and oxfmt-safe-apply.mjs with oxfmt-safe-exchange.py copies back only bytes whose sources still match.
+// Its tests run in the oxfmt-safe-tests gate.
 import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";

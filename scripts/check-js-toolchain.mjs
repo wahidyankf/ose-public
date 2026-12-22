@@ -41,6 +41,9 @@ const NODE_IMAGE_TAG =
 const IMAGE_DIGEST = /^sha256:[a-f\d]{64}$/u;
 const DOCKERFILE = /(?:^|\/)Dockerfile(?:\.[^/]*)?$/u;
 const WORKFLOW = /^\.github\/(?:workflows\/.+\.ya?ml|actions\/.+\/action\.ya?ml)$/u;
+// The Node.js and pnpm literals that a script or a Dockerfile repeats outside .mise.toml and packageManager.
+const NODE_LITERAL = /node --version\)" = v(?<version>\d+\.\d+\.\d+)/gu;
+const PNPM_LITERAL = /(?:pnpm --version\)" = |pnpm_version=)"?(?<version>\d+\.\d+\.\d+)/gu;
 const MAX_COLUMNS = 120;
 const GIT_OUTPUT_LIMIT = 67_108_864;
 // The line above a reason comment: a second comment line there means the reason runs past one line.
@@ -508,12 +511,42 @@ function checkOxlintConfig(files) {
   }
 }
 
+/**
+ * Each version literal that a script or a Dockerfile repeats must equal its source, so a bump that misses one fails
+ * here rather than in a production build.
+ * @param {readonly string[]} files
+ * @param {string | null} nodeVersion
+ * @param {string} pnpmVersion
+ */
+function checkVersionLiterals(files, nodeVersion, pnpmVersion) {
+  const names = files.filter(
+    (file) =>
+      file === "scripts/vercel-toolchain.sh" ||
+      (DOCKERFILE.test(file) && !/^apps\/ayokoding-web\/content\/[^/]+\/learn\/courses\//u.test(file)),
+  );
+  for (const name of names) {
+    const text = read(name);
+    for (const match of text.matchAll(NODE_LITERAL)) {
+      if (match.groups?.version !== nodeVersion) {
+        fail("6", `${name} pins Node.js ${match.groups?.version}, not the .mise.toml version`);
+      }
+    }
+    for (const match of text.matchAll(PNPM_LITERAL)) {
+      if (match.groups?.version !== pnpmVersion) {
+        fail("6", `${name} pins pnpm ${match.groups?.version}, not the packageManager version`);
+      }
+    }
+  }
+}
+
 const files = tracked();
 const pkg = parseRecord(read("package.json"));
 checkPackage(files, pkg);
 const nodeVersion = checkMise(files, pkg);
 checkWorkflows(files);
 checkDockerfiles(files, nodeVersion);
+const packageManager = typeof pkg.packageManager === "string" ? pkg.packageManager : "";
+checkVersionLiterals(files, nodeVersion, packageManager.replace(/^pnpm@/u, ""));
 checkSources(files);
 checkOxlintConfig(files);
 checkTypeCheck(files);

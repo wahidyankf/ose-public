@@ -194,6 +194,33 @@ await test("the toolchain checker accepts supported headings and rejects class f
     writeFileSync(action, `description: "Run pnpm install"\n${actionOriginal}`);
     run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
+    const vercel = path.join(fixture, "scripts/vercel-toolchain.sh");
+    const vercelOriginal =
+      'test "$("$scratch/mise" exec -- node --version)" = v24.24.0\ntest "$("$scratch/mise" exec -- pnpm --version)" = 12.29.0\n';
+    mkdirSync(path.dirname(vercel), { recursive: true });
+    writeFileSync(vercel, vercelOriginal);
+    guardedGit(["add", "scripts/vercel-toolchain.sh"]);
+    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    assert.equal(run.status, 0, run.stderr);
+    writeFileSync(vercel, vercelOriginal.replace("v24.24.0", "v24.23.0"));
+    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    assert.equal(run.status, 1, "a Vercel Node.js literal that differs from .mise.toml must be rejected");
+    assert.match(run.stderr, /scripts\/vercel-toolchain\.sh pins Node\.js 24\.23\.0/u);
+    writeFileSync(vercel, vercelOriginal.replace("= 12.29.0", "= 12.28.0"));
+    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    assert.equal(run.status, 1, "a Vercel pnpm literal that differs from packageManager must be rejected");
+    writeFileSync(vercel, vercelOriginal);
+    const pinDockerfile = path.join(fixture, "apps/organiclever-www/Dockerfile");
+    mkdirSync(path.dirname(pinDockerfile), { recursive: true });
+    writeFileSync(pinDockerfile, 'RUN pnpm_version=12.29.0; \\\n    test "$(pnpm --version)" = "$pnpm_version"\n');
+    guardedGit(["add", "apps/organiclever-www/Dockerfile"]);
+    writeFileSync(pinDockerfile, 'RUN pnpm_version=12.28.0; \\\n    test "$(pnpm --version)" = "$pnpm_version"\n');
+    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    assert.equal(run.status, 1, "a Dockerfile pnpm literal that differs from packageManager must be rejected");
+    assert.match(run.stderr, /apps\/organiclever-www\/Dockerfile pins pnpm 12\.28\.0/u);
+    writeFileSync(pinDockerfile, 'RUN pnpm_version=12.29.0; \\\n    test "$(pnpm --version)" = "$pnpm_version"\n');
+    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    assert.equal(run.status, 0, run.stderr);
     const workflow = path.join(fixture, ".github/workflows/fixture.yml");
     writeFileSync(
       workflow,

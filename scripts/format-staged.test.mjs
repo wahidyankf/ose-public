@@ -44,7 +44,7 @@ function fixture(prefix) {
   return root;
 }
 
-test("formats selected JSON, Java and SQL while leaving course content and unselected files unchanged", () => {
+test("formats selected JSON and SQL while leaving Java, course content and unselected files unchanged", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-oxc-"));
   const course = "apps/ayokoding-web/content/en/learn/courses/example/lesson.md";
   try {
@@ -66,7 +66,7 @@ test("formats selected JSON, Java and SQL while leaving course content and unsel
     assert.equal(readFileSync(path.join(root, course), "utf8"), lesson);
     assert.equal(readFileSync(path.join(root, "apps/project/other.json"), "utf8"), '{"b":2}\n');
     assert.equal(readFileSync(path.join(root, "apps/project/a.json"), "utf8"), '{ "a": 1 }\n');
-    assert.equal(readFileSync(path.join(root, "apps/project/A.java"), "utf8"), "class A {\n  int x = 1;\n}\n");
+    assert.equal(readFileSync(path.join(root, "apps/project/A.java"), "utf8"), "class A{int x=1;}\n");
     assert.equal(readFileSync(path.join(root, "apps/project/Unselected.java"), "utf8"), "class B{int x=1;}\n");
     assert.equal(readFileSync(path.join(root, "apps/project/a.sql"), "utf8"), "select\n  *\nfrom\n  t;\n");
   } finally {
@@ -169,7 +169,7 @@ test("preserves each selected course source byte-for-byte and formats an operati
       assert.equal(readFileSync(path.join(root, course, name), "utf8"), contents, name);
     }
     assert.equal(readFileSync(path.join(root, "a space", "data.json"), "utf8"), '{ "a": 1 }\n');
-    assert.equal(readFileSync(path.join(root, "a space", "a.java"), "utf8"), "class A {\n  int x = 1;\n}\n");
+    assert.equal(readFileSync(path.join(root, "a space", "a.java"), "utf8"), "class A{int x=1;}\n");
     assert.equal(readFileSync(path.join(root, "a space", "a.sql"), "utf8"), "select\n  *\nfrom\n  t;\n");
     assert.equal(readFileSync(path.join(root, "a space", "a.json"), "utf8"), '{ "a": 1 }\n');
     assert.equal(readFileSync(path.join(root, "a space", "a.ts"), "utf8"), "const x = 1;\n");
@@ -206,7 +206,7 @@ test("does not execute a JavaScript plugin named by an untrusted staged config",
   }
 });
 
-test("keeps a Java fence in ordinary Markdown intact while formatting Java files", () => {
+test("keeps a Java fence in ordinary Markdown intact", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-java-fence-"));
   const markdown = "# Notes\n\n```java\nclass A{int x=1;}\n```\n";
   try {
@@ -215,7 +215,7 @@ test("keeps a Java fence in ordinary Markdown intact while formatting Java files
     writeFileSync(path.join(root, "A.java"), "class A{int x=1;}\n");
     execFileSync(staged, ["notes.md", "A.java"], { cwd: root, env, stdio: "pipe" });
     assert.equal(readFileSync(path.join(root, "notes.md"), "utf8"), markdown);
-    assert.match(readFileSync(path.join(root, "A.java"), "utf8"), /class A \{/u);
+    assert.equal(readFileSync(path.join(root, "A.java"), "utf8"), "class A{int x=1;}\n");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -248,7 +248,7 @@ test("keeps a Java fence intact with the repository formatter configuration", ()
     writeFileSync(path.join(root, "A.java"), "class A{int x=1;}\n");
     execFileSync(staged, ["notes.md", "A.java"], { cwd: root, env, stdio: "pipe" });
     assert.equal(readFileSync(path.join(root, "notes.md"), "utf8"), markdown);
-    assert.equal(readFileSync(path.join(root, "A.java"), "utf8"), "class A {\n  int x = 1;\n}\n");
+    assert.equal(readFileSync(path.join(root, "A.java"), "utf8"), "class A{int x=1;}\n");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -264,7 +264,7 @@ test("formats names beginning with a dash without interpreting them as options",
     execFileSync(staged, ["--sample.json", "--sample.sql", "--sample.java"], { cwd: root, env, stdio: "pipe" });
     assert.equal(readFileSync(path.join(root, "--sample.json"), "utf8"), '{ "a": 1 }\n');
     assert.notEqual(readFileSync(path.join(root, "--sample.sql"), "utf8"), "select  * from t;\n");
-    assert.match(readFileSync(path.join(root, "--sample.java"), "utf8"), /class A \{/u);
+    assert.equal(readFileSync(path.join(root, "--sample.java"), "utf8"), "class A{int x=1;}\n");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

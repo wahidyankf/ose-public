@@ -60,7 +60,7 @@ replays `format-staged` and fails on any change, so no separate verify gate exis
 
 `format-staged` skips the teaching corpus under `apps/ayokoding-web/content/**` to preserve the original bytes.
 Operational JavaScript, TypeScript, Markdown and supported web formats use Oxfmt through the checked-in safe wrapper.
-`*.java` uses the pinned `google-java-format` executable. SQL uses the locked `sql-formatter` package.
+SQL uses the locked `sql-formatter` package.
 The staged gate retains the other existing language formatters.
 
 ## Adding a script here

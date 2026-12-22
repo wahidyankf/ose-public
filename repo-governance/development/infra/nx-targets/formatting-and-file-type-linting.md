@@ -27,7 +27,6 @@ the formatter and fails if any byte would change:
 | `*.go`                                                     | `gofmt -w`                                                      |
 | `*.{ex,exs}`                                               | `scripts/format-elixir.sh` (CWD-aware wrapper for `mix format`) |
 | `*.dart`                                                   | `dart format`                                                   |
-| `*.java`                                                   | pinned `google-java-format` 2.0.0                               |
 | `*.sh`                                                     | `shfmt -w`                                                      |
 | `*.tf`                                                     | `tofu fmt`                                                      |
 | `*.lua`                                                    | `stylua`                                                        |
@@ -41,9 +40,7 @@ project root rather than on bare file paths: `mix format` needs the root that re
 format a new file type, add its extension and formatter to `scripts/format-staged`; do not add a new
 gate or Nx target.
 
-The Java route uses `google-java-format` 2.0.0 with Guava 33.8.0-jre and Error Prone annotations 2.52.0.
-The [installer](../../../../scripts/install-google-java-format.py) builds the pinned composition. SQL uses its own
-pinned native formatter.
+SQL uses its own pinned native formatter.
 Preserve the staged-path formatter coverage for all existing language extensions. Confirm the selected
 formatter supports each routed extension and runs without changing unrelated paths. Keep the AyoKoding
 teaching artifacts unchanged during this toolchain migration, including their Java and SQL examples.

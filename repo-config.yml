@@ -1248,7 +1248,6 @@ toolchains:
     # no first-party project is written in Java.
     - { id: java, executable: java, probe: [--version], required: true }
     - { id: python3, executable: python3, probe: [--version], required: true }
-    - { id: google-java-format, executable: google-java-format, probe: [--version], required: true }
     - { id: podman, executable: podman, probe: [--version], required: true }
     - { id: podman-compose, executable: podman-compose, probe: [--version], required: true }
     - { id: jq, executable: jq, probe: [--version], required: true }

@@ -17,8 +17,8 @@ The registry gates run from the `repo-config.yml` gate registry through `./rhino
 `pull-request` surface in CI's always-run `repository-policy` job (formatting replays and must stay clean), and only
 `format-staged` also at `pre-commit` in the Husky hook (formatting applies to the index).
 `scripts/format-staged` selects oxfmt and the applicable native formatters, `rustfmt`, `ruff format`, `gofmt`, `mix`
-(through `scripts/format-elixir.sh`), `dart format`, `shfmt`, `tofu fmt`, `stylua`,
-`clang-format`, or `buildifier` by extension; `*.java` goes through a pinned `google-java-format` 1.35.0. The JavaScript toolchain, lint, type check, audit and format checks follow the
+(through `scripts/format-elixir.sh`), `dart format`, `shfmt`, `tofu fmt`, `stylua`, `clang-format`, or `buildifier` by
+extension. The JavaScript toolchain, lint, type check, audit and format checks follow the
 [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md).
 
 The three file-type lint gates receive the staged or changed paths and select their own files:

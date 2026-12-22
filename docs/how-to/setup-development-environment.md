@@ -218,29 +218,6 @@ does three things:
    its exit code, so a failed or skipped check never stops the install
 3. Sets up Husky git hooks (pre-commit, commit-msg, pre-push)
 
-### Java formatter on the full setup path
-
-Install a Java runtime version 21 or newer and Python 3 before installing the formatter.
-The [repository installer](../../scripts/install-google-java-format.py) composes Google Java Format
-2.0.0 with the audited Guava 33.8.0-jre and Error Prone annotations 2.52.0 versions, verifying
-the official input checksums and the final executable. The ordinary staged-file gate only invokes
-the installed formatter for selected operational Java files. AyoKoding course content is excluded.
-
-Run the installer from the repository root and create its launcher on the first installation.
-
-```bash
-formatter_root="$HOME/.local/share/google-java-format/2.0.0-guava-33.8.0-jre"
-./hippo run --class transactional --resource-tier light --disk-path . -- \
-  python3 scripts/install-google-java-format.py --prefix "$formatter_root"
-mkdir -p "$HOME/.local/bin"
-ln -s "$formatter_root/bin/google-java-format" "$HOME/.local/bin/google-java-format"
-export PATH="$HOME/.local/bin:$PATH"
-google-java-format --version   # Version 2.0.0
-```
-
-The installer also verifies an existing exact installation at the same prefix, so an existing
-launcher that resolves to this prefix can be reused.
-
 ### BEAM toolchain on the full setup path
 
 OSE Web uses Erlang/OTP 29.2 and Elixir 1.20.5 with Hex 2.8.0 and Rebar 3.28.1.

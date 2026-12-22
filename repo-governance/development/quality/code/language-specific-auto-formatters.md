@@ -8,10 +8,9 @@ when_to_use: "Use when checking which formatter applies to a given language."
 The following language-specific formatters run automatically through the `format-staged` registry
 gate — at pre-commit on staged files, and as a no-change replay on the pull-request surface:
 
-| Language | Tool                              | Trigger                         |
-| -------- | --------------------------------- | ------------------------------- |
-| Rust     | `rustfmt --edition 2024`          | `format-staged` gate (`*.rs`)   |
-| Java     | pinned `google-java-format` 2.0.0 | `format-staged` gate (`*.java`) |
+| Language | Tool                     | Trigger                       |
+| -------- | ------------------------ | ----------------------------- |
+| Rust     | `rustfmt --edition 2024` | `format-staged` gate (`*.rs`) |
 
 The full extension-to-formatter table is in
 [Formatting and File-Type Linting](../../infra/nx-targets/formatting-and-file-type-linting.md).

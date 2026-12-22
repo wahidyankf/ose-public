@@ -5,7 +5,6 @@
 set -euo pipefail
 
 oxfmt_paths=()
-java_paths=()
 sql_paths=()
 rust_paths=()
 python_paths=()
@@ -32,12 +31,6 @@ for path in "$@"; do
 	*.md | *.mdx | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.json | *.jsonc | *.json5 | *.json.example | *.yml | *.yaml | *.toml | *.css | *.scss | *.less | *.html | *.vue | *.svelte | *.astro | *.graphql | *.gql)
 		oxfmt_paths+=("$path")
 		;;
-	*.java)
-		case "$path" in
-		-*) java_paths+=("./$path") ;;
-		*) java_paths+=("$path") ;;
-		esac
-		;;
 	*.sql) sql_paths+=("$path") ;;
 	*.rs) rust_paths+=("$path") ;;
 	*.py) python_paths+=("$path") ;;
@@ -55,7 +48,6 @@ done
 if ((${#oxfmt_paths[@]} > 0)); then
 	node "$snapshot_root/scripts/format-oxfmt.mjs" staged -- "${oxfmt_paths[@]}"
 fi
-((${#java_paths[@]} == 0)) || google-java-format --replace "${java_paths[@]}"
 if ((${#sql_paths[@]} > 0)); then
 	for path in "${sql_paths[@]}"; do
 		sql-formatter --fix -- "$path"

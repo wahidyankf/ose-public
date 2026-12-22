@@ -58,7 +58,7 @@
         "{projectRoot}/.credo.exs",
         "{projectRoot}/mix.exs",
         "{projectRoot}/mix.lock",
-        "{projectRoot}/.oxlintrc.json",
+        "{workspaceRoot}/.oxlintrc.json",
         "{projectRoot}/priv/static/js/**/*.js",
         "{projectRoot}/tests/unit/**/*.ts",
         "{projectRoot}/test/support/**/*.ex"

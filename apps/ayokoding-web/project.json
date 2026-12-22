@@ -61,7 +61,6 @@
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
         "{projectRoot}/assets/js/**/*",
-        "{projectRoot}/.oxlintrc.json",
         "{projectRoot}/.golangci.yml"
       ]
     },

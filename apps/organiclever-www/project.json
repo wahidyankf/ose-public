@@ -39,7 +39,7 @@
         "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "{projectRoot}"
       },
-      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/oxlint.json", "{projectRoot}/tsconfig.json"]
+      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/tsconfig.json"]
     },
     "test:unit": {
       "executor": "nx:run-commands",

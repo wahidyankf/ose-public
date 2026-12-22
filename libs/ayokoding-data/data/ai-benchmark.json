@@ -1,6 +1,6 @@
 {
   "dataset": {
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "models": [
       {
         "id": "claude-fable-5-2",
@@ -136,6 +136,52 @@
         }
       },
       {
+        "id": "claude-opus-5-6",
+        "name": "Claude Opus 5.6",
+        "vendor": "Anthropic",
+        "line": "Opus",
+        "releaseDate": "2026-12-21",
+        "access": "general",
+        "harnesses": ["claude-code", "command-code", "cursor", "opencode-zen"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 53.18,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Opus 5.6 (Max, Default Fallback)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 68.69,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Opus 5.6 (Max, Default Fallback) (provider fallback on 22 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 57.53,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Opus 5.6 (Max, Default Fallback) (provider fallback on 33 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 4,
+          "output": 20,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 10.92,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
+        }
+      },
+      {
         "id": "claude-opus-5-5",
         "name": "Claude Opus 5.5",
         "vendor": "Anthropic",
@@ -223,36 +269,49 @@
         }
       },
       {
-        "id": "claude-opus-4-8",
-        "name": "Claude Opus 4.8",
+        "id": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6",
         "vendor": "Anthropic",
-        "line": "Opus",
-        "releaseDate": "2026-05-28",
+        "line": "Sonnet",
+        "releaseDate": "2026-12-21",
         "access": "general",
-        "harnesses": ["claude-code", "command-code", "cursor", "opencode-zen"],
+        "harnesses": ["claude-code", "command-code", "command-code-pro", "cursor", "opencode-zen"],
         "figures": [
           {
-            "benchmark": "deep-swe",
-            "version": "1.1",
-            "value": 58.97,
-            "operator": "datacurve",
-            "config": "mini-swe-agent, max effort",
-            "source": "https://deepswe.datacurve.ai/"
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 49.88,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Sonnet 5.6 (Max, Default Fallback)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           },
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 23.64,
-            "operator": "terminal-bench",
-            "config": "Claude Code, max effort",
-            "source": "https://www.tbench.ai/leaderboard"
+            "value": 67.68,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Sonnet 5.6 (Max, Default Fallback) (provider fallback on 12 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 54.3,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - Claude Sonnet 5.6 (Max, Default Fallback) (provider fallback on 38 attempts)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "price": {
-          "input": 5,
-          "output": 25,
+          "input": 2,
+          "output": 10,
           "source": "https://platform.claude.com/docs/en/about-claude/pricing",
           "listedBy": "vendor"
+        },
+        "costPerTask": {
+          "usd": 3.93,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -338,31 +397,6 @@
         "price": {
           "input": 2,
           "output": 10,
-          "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "listedBy": "vendor"
-        }
-      },
-      {
-        "id": "claude-sonnet-4-6",
-        "name": "Claude Sonnet 4.6",
-        "vendor": "Anthropic",
-        "line": "Sonnet",
-        "releaseDate": "2026-02-17",
-        "access": "general",
-        "harnesses": ["claude-code", "command-code", "command-code-pro", "cursor", "opencode-zen"],
-        "figures": [
-          {
-            "benchmark": "deep-swe",
-            "version": "1.1",
-            "value": 29.93,
-            "operator": "datacurve",
-            "config": "mini-swe-agent, high effort",
-            "source": "https://deepswe.datacurve.ai/"
-          }
-        ],
-        "price": {
-          "input": 3,
-          "output": 15,
           "source": "https://platform.claude.com/docs/en/about-claude/pricing",
           "listedBy": "vendor"
         }
@@ -691,7 +725,7 @@
         "line": "Sol",
         "releaseDate": "2026-07-09",
         "access": "general",
-        "harnesses": ["codex-cli", "command-code", "command-code-pro", "cursor", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-zen"],
         "figures": [
           {
             "benchmark": "deep-swe",
@@ -711,11 +745,10 @@
           }
         ],
         "price": {
-          "input": 4,
-          "output": 20,
+          "input": 5,
+          "output": 30,
           "source": "https://developers.openai.com/api/docs/pricing",
-          "listedBy": "vendor",
-          "note": "Promotional price, held at least through 2026-11-21."
+          "listedBy": "vendor"
         }
       },
       {
@@ -725,7 +758,7 @@
         "line": "Terra",
         "releaseDate": "2026-07-09",
         "access": "general",
-        "harnesses": ["codex-cli", "command-code", "command-code-pro", "cursor", "opencode-zen"],
+        "harnesses": ["command-code", "command-code-pro", "cursor", "opencode-zen"],
         "figures": [
           {
             "benchmark": "deep-swe",
@@ -925,7 +958,7 @@
           }
         ],
         "costPerTask": {
-          "usd": 9.46,
+          "usd": 9.47,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         },
@@ -978,7 +1011,7 @@
           "listedBy": "vendor"
         },
         "costPerTask": {
-          "usd": 4.45,
+          "usd": 4.42,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
@@ -1154,6 +1187,7 @@
         "name": "Gemini 3.5 Flash",
         "vendor": "Google",
         "line": "Gemini Flash",
+        "releaseDate": "2026-05-19",
         "access": "general",
         "harnesses": ["command-code", "command-code-pro", "opencode-zen"],
         "figures": [
@@ -1540,6 +1574,22 @@
           "source": "https://docs.z.ai/guides/overview/pricing",
           "listedBy": "vendor",
           "note": "Free on the Z.ai API."
+        }
+      },
+      {
+        "id": "kimi-k3.2-flash",
+        "name": "Kimi K3.2 Flash",
+        "vendor": "Moonshot AI",
+        "line": "Kimi Flash",
+        "releaseDate": "2026-12-22",
+        "access": "general",
+        "harnesses": ["opencode-go"],
+        "figures": [],
+        "price": {
+          "input": 0.3,
+          "output": 1.2,
+          "source": "https://opencode.ai/inference/go/v1/models",
+          "listedBy": "opencode"
         }
       },
       {
@@ -2883,7 +2933,7 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 65.15,
+            "value": 65.66,
             "operator": "artificial-analysis",
             "config": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3137,6 +3187,52 @@
           "source": "https://opencode.ai/inference/go/v1/models",
           "listedBy": "opencode",
           "note": "Free Contributor serving variant; check provider data-use terms."
+        }
+      },
+      {
+        "id": "subq-savant-1.5",
+        "name": "SubQ Savant 1.5",
+        "vendor": "Subquadratic",
+        "line": "SubQ Savant",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [
+          {
+            "benchmark": "frontiercode-aa",
+            "version": "2.0",
+            "value": 31.13,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - SubQ Savant 1.5",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 48.99,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - SubQ Savant 1.5",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 73.66,
+            "operator": "artificial-analysis",
+            "config": "Claude Code - SubQ Savant 1.5",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
+        "price": {
+          "input": 0.1,
+          "output": 0.5,
+          "source": "https://docs.subq.ai/using-the-api/models/",
+          "listedBy": "vendor",
+          "note": "Published standard list price. Vendor advertises a 50% discount through December 27 PST."
+        },
+        "costPerTask": {
+          "usd": 0.5,
+          "operator": "artificial-analysis",
+          "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
       },
       {
@@ -3572,14 +3668,14 @@
       "name": "Artificial Analysis — Coding Agent Index v2.1",
       "shortName": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/agents/coding-agents",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-22"
     },
     {
       "id": "datacurve",
       "name": "Datacurve — DeepSWE v1.1 leaderboard",
       "shortName": "Datacurve",
       "url": "https://deepswe.datacurve.ai/",
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-22",
       "sourceUpdated": "2026-09-22"
     },
     {
@@ -3587,7 +3683,7 @@
       "name": "Terminal-Bench — official 4.1 leaderboard",
       "shortName": "Terminal-Bench board",
       "url": "https://www.tbench.ai/leaderboard",
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-22",
       "sourceUpdated": "2026-12-20"
     },
     {
@@ -3595,20 +3691,20 @@
       "name": "Vals AI — Terminal-Bench 4.1",
       "shortName": "Vals AI",
       "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
-      "checkedOn": "2026-12-21",
-      "sourceUpdated": "2026-12-20"
+      "checkedOn": "2026-12-22",
+      "sourceUpdated": "2026-12-21"
     }
   ],
   "priceSources": [
     {
       "name": "Anthropic",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-22"
     },
     {
       "name": "OpenAI",
       "url": "https://developers.openai.com/api/docs/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-22"
     },
     {
       "name": "Google",
@@ -3658,7 +3754,7 @@
     {
       "name": "OpenCode Go",
       "url": "https://opencode.ai/inference/go/v1/models",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-22"
     },
     {
       "name": "OpenCode Zen",
@@ -3693,7 +3789,7 @@
     {
       "name": "Command Code",
       "url": "https://commandcode.ai/models",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-22"
     },
     {
       "name": "Amazon",
@@ -3708,7 +3804,7 @@
     {
       "name": "Subquadratic",
       "url": "https://docs.subq.ai/using-the-api/models/",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-22"
     },
     {
       "name": "Tencent",

@@ -7,14 +7,18 @@ and its corresponding provenance below.
 
 ## AI benchmark — `data/ai-benchmark.json`
 
-- **Last checked as a whole** on `2026-12-21` (`dataset.lastUpdated`). This
-  refresh updates the roster and prices and upgrades two benchmark pins.
-  Terminal-Bench moves from 4.0 to 4.1 and SWE-Atlas moves from QnA to QnA-AA.
-  DeepSWE 1.1 and FrontierCode-AA 2.0 retain their pins. Superseded figures
-  have been removed. Historical figures remain where no current result on
-  the pinned version exists. The refreshed roster contains 121 models, with
-  independent figures for 38 on DeepSWE, 61 on Terminal-Bench, 30 on SWE-Atlas,
-  and 31 on FrontierCode-AA.
+- **Last checked as a whole** on `2026-12-22` (`dataset.lastUpdated`). The
+  2026-12-22 refresh is data-only. It adds Claude Opus 5.6, Claude Sonnet 5.6,
+  Kimi K3.2 Flash, and SubQ Savant 1.5. It removes Claude Opus 4.8 and Claude
+  Sonnet 4.6, which fall out of the three-generation window. It updates prices,
+  Codex harness listings, one Terminal-Bench figure, and cost-per-task values,
+  and it adds a release date to Gemini 3.5 Flash. Benchmark pins, tier anchors,
+  and tier rules are unchanged. The 2026-12-21 refresh moved Terminal-Bench from
+  4.0 to 4.1 and SWE-Atlas from QnA to QnA-AA; DeepSWE 1.1 and FrontierCode-AA
+  2.0 retain their pins. Superseded figures have been removed. Historical
+  figures remain where no current result on the pinned version exists. The
+  refreshed roster contains 123 models, with independent figures for 36 on
+  DeepSWE, 63 on Terminal-Bench, 33 on SWE-Atlas, and 34 on FrontierCode-AA.
 - **Roster rule.** Every model from the four frontier vendors (Anthropic,
   OpenAI, Google, xAI); every model on the catalog harnesses (OpenCode Go and
   Command Code) with an identified vendor; each listed harness's own in-house
@@ -48,10 +52,13 @@ and its corresponding provenance below.
   model an OpenCode harness sells (`listedBy: "opencode"`), else the Command
   Code-listed rate (`listedBy: "commandcode"`).
 - **Operator checks.** The refresh read the current benchmark publications on
-  `2026-12-21`. The official board and Vals report updates on `2026-12-20`, and
-  Datacurve reports `2026-09-22`. The 23 pricing sources in `priceSources`
-  all have a `checkedOn` date of `2026-12-21`. The refresh adds vendor
-  pricing sources from Amazon, Meituan, Subquadratic, and Tencent.
+  `2026-12-22`. The four benchmark operators carry `checkedOn` `2026-12-22`.
+  The official board reports an update on `2026-12-20`, Vals reports
+  `2026-12-21`, and Datacurve still reports `2026-09-22`. Of the 23 pricing
+  sources in `priceSources`, five (Anthropic, OpenAI, OpenCode Go, Command
+  Code, and Subquadratic) carry `2026-12-22`; the other 18 keep `2026-12-21`.
+  The 2026-12-21 refresh added vendor pricing sources from Amazon, Meituan,
+  Subquadratic, and Tencent.
 - **Scoring configuration.** A model matches the highest anchor whose raw score
   it meets or exceeds on each pinned benchmark. Below the execution anchor it
   is fast. The model needs scores on at least two benchmarks to qualify for a

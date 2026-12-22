@@ -119,18 +119,18 @@ cmd_denies "the exact fan-out that exhausted the host" "rtk npm exec nx -- run-m
 cmd_denies "unguarded npx" "rtk npx nx run ose-id-web:build"
 cmd_denies "unguarded npx playwright" "npx playwright test"
 
-# --- prettier and markdownlint-cli2 without HIPPO admission ------------------------------------------
+# --- markdownlint-cli2 without HIPPO admission ------------------------------------------
 # Only these two tools, and only through a spelling that refuses to install a missing tool. Verified
 # with npm 11: `npx --no-install` and `npm exec --no` cancel the fetch, but `npm exec --no-install` only
 # warns and still installs, so it does not qualify. File arguments are never inspected.
-cmd_allows "npx no-install prettier check" "npx --no-install prettier --check x.md"
+cmd_denies "npx no-install prettier check" "npx --no-install prettier --check x.md"
 cmd_allows "rtk npx no-install markdownlint-cli2" "rtk npx --no-install markdownlint-cli2 '**/*.md'"
 cmd_allows "npm exec no separator markdownlint-cli2" 'npm exec --no -- markdownlint-cli2 "**/*.md"'
-cmd_allows "npm exec no-flag prettier without separator" "npm exec --no prettier -- --help"
-cmd_allows "rtk npm exec no-flag prettier with separator" "rtk npm exec --no -- prettier --check ."
-cmd_allows "env assignment before an admitted tool" "CI=1 npx --no-install prettier --check ."
-cmd_allows "path-qualified npx before an admitted tool" "/usr/bin/npx --no-install prettier --check ."
-cmd_allows "admitted prettier with an output redirect" "npx --no-install prettier --check . >/tmp/prettier.log"
+cmd_denies "npm exec no-flag prettier without separator" "npm exec --no prettier -- --help"
+cmd_denies "rtk npm exec no-flag prettier with separator" "rtk npm exec --no -- prettier --check ."
+cmd_denies "env assignment before an admitted tool" "CI=1 npx --no-install prettier --check ."
+cmd_denies "path-qualified npx before an admitted tool" "/usr/bin/npx --no-install prettier --check ."
+cmd_denies "admitted prettier with an output redirect" "npx --no-install prettier --check . >/tmp/prettier.log"
 # `npx --no` exits 0 without running the tool when the tool is missing, so it is not an accepted spelling.
 cmd_denies "npx --no prettier write" "npx --no prettier --write ."
 cmd_denies "rtk npx --no markdownlint-cli2" "rtk npx --no markdownlint-cli2 '**/*.md'"
@@ -375,12 +375,12 @@ cmd_allows "xargs with no program runs echo" "git ls-files | xargs"
 cmd_allows "xargs echo" "echo npm ci | xargs echo"
 cmd_allows "xargs echo with harmless options" "git ls-files | xargs -r -0 echo"
 cmd_allows "xargs --version" "xargs --version"
-cmd_allows "xargs exempt prettier" "git ls-files '*.md' | xargs prettier --check"
-cmd_allows "xargs exempt prettier with separate and attached values" "git ls-files -z | xargs -0 -n 1 -P 4 prettier --check"
-cmd_allows "xargs exempt prettier with a separate delimiter value" "git ls-files | xargs -d , prettier --check"
-cmd_allows "xargs no-install prettier" "xargs npx --no-install prettier --check"
+cmd_denies "xargs exempt prettier" "git ls-files '*.md' | xargs prettier --check"
+cmd_denies "xargs exempt prettier with separate and attached values" "git ls-files -z | xargs -0 -n 1 -P 4 prettier --check"
+cmd_denies "xargs exempt prettier with a separate delimiter value" "git ls-files | xargs -d , prettier --check"
+cmd_denies "xargs no-install prettier" "xargs npx --no-install prettier --check"
 cmd_allows "xargs npm exec no-install markdownlint-cli2" "git ls-files '*.md' | xargs npm exec --no -- markdownlint-cli2"
-cmd_allows "find -exec exempt prettier" "find . -name '*.md' -exec prettier --check {} +"
+cmd_denies "find -exec exempt prettier" "find . -name '*.md' -exec prettier --check {} +"
 cmd_allows "find -exec no-install markdownlint-cli2" "find . -name '*.md' -exec npx --no-install markdownlint-cli2 {} +"
 cmd_allows "find -exec echo" "find . -exec echo {} \\;"
 cmd_allows "find without an exec action is not a launcher" "find . -name '*.md' -print"
@@ -393,7 +393,7 @@ cmd_denies "guarded command after a negation" "! npm ci"
 cmd_denies "guarded command in a brace group" "{ npm ci; }"
 cmd_denies "path-qualified env hides nothing" "/usr/bin/env npm ci"
 cmd_denies "path-qualified nice hides nothing" "/usr/bin/nice npm ci"
-cmd_allows "exempt tool in a then branch" "if true; then prettier --check .; fi"
+cmd_allows "markdownlint in a then branch" "if true; then markdownlint-cli2 "**/*.md"; fi"
 cmd_allows "harmless command in a then branch" "if true; then echo ok; fi"
 
 # --- A launcher with an option hides its program; the guard refuses rather than guesses ------------

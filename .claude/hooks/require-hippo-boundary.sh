@@ -69,10 +69,10 @@ JSON
 	exit 0
 }
 
-launcher_hint="Run the program itself inside the boundary, not behind xargs or find -exec, which this guard cannot classify. Only echo, or prettier or markdownlint-cli2 named directly or in an allowed no-install spelling, may run behind them."
+launcher_hint="Run the program itself inside the boundary, not behind xargs or find -exec, which this guard cannot classify. Only echo, or markdownlint-cli2 named directly or in an allowed no-install spelling, may run behind them."
 wrapper_hint="Run the program itself inside the boundary, without the wrapper or its options, because they hide the program from this guard."
 
-# Only these two tools run without HIPPO admission, and only through a no-install spelling that fails closed when the
+# Only markdownlint-cli2 runs without HIPPO admission, and only through a no-install spelling that fails closed when the
 # tool is missing: `npx --no-install <tool>`, or `npm exec --no -- <tool>` where the `--` is optional. Verified with
 # npm 11: `npx --no` exits 0 without running a missing tool, and `npm exec --no-install` only warns and still
 # installs, so neither spelling is accepted. A version suffix, a path, any other flag, or any other tool stays guarded.
@@ -88,17 +88,17 @@ unadmitted_tool() {
 	[ "$seen" -eq 1 ] || return 1
 	if [ "$separator" = yes ] && [ "${1:-}" = "--" ]; then shift; fi
 	case "${1:-}" in
-	prettier | markdownlint-cli2) return 0 ;;
+	markdownlint-cli2) return 0 ;;
 	esac
 	return 1
 }
 
 # An intermediary that runs a program of its own is judged by that program. The words it appends come from stdin
-# or from find, so only the fixed words before them may decide. Harmless: `echo`, or one of the two tools in an
+# or from find, so only the fixed words before them may decide. Harmless: `echo`, or markdownlint-cli2 in an
 # allowed spelling. Anything else, including no program at all, is refused.
 launched_safe() {
 	case "${1:-}" in
-	echo | prettier | markdownlint-cli2) return 0 ;;
+	echo | markdownlint-cli2) return 0 ;;
 	npx) unadmitted_tool --no-install no "${@:2}" ;;
 	npm) [ "${2:-}" = exec ] && unadmitted_tool --no yes "${@:3}" ;;
 	*) return 1 ;;

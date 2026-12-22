@@ -49,7 +49,7 @@ JSON
 	exit 0
 }
 
-launcher_hint="Run the program itself inside the boundary, not behind xargs or find -exec, which this guard cannot classify. Only echo, or prettier or markdownlint-cli2 named directly or in an allowed no-install spelling, may run behind them."
+launcher_hint="Run the program itself inside the boundary, not behind xargs or find -exec, which this guard cannot classify. Only echo, or markdownlint-cli2 named directly or in an allowed no-install spelling, may run behind them."
 wrapper_hint="Run the program itself inside the boundary, without the wrapper or its options, because they hide the program from this guard."
 
 # Only these two tools run without HIPPO admission, and only through a no-install spelling that fails closed when the
@@ -68,7 +68,7 @@ unadmitted_tool() {
 	[ "$seen" -eq 1 ] || return 1
 	if [ "$separator" = yes ] && [ "${1:-}" = "--" ]; then shift; fi
 	case "${1:-}" in
-	prettier | markdownlint-cli2) return 0 ;;
+	markdownlint-cli2) return 0 ;;
 	esac
 	return 1
 }
@@ -78,7 +78,7 @@ unadmitted_tool() {
 # allowed spelling. Anything else, including no program at all, is refused.
 launched_safe() {
 	case "${1:-}" in
-	echo | prettier | markdownlint-cli2) return 0 ;;
+	echo | markdownlint-cli2) return 0 ;;
 	npx) unadmitted_tool --no-install no "${@:2}" ;;
 	npm) [ "${2:-}" = exec ] && unadmitted_tool --no yes "${@:3}" ;;
 	*) return 1 ;;
